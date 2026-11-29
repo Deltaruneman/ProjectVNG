@@ -77,6 +77,11 @@ func set_aim_mode(_enabled: bool) -> void:
 func get_aim_screen_point() -> Vector2:
 	return _aim_pointer if _aim_pointer_valid else get_viewport().get_mouse_position()
 
+
+func set_touch_aim_screen_point(point: Vector2) -> void:
+	_aim_pointer = point.clamp(Vector2.ZERO, get_viewport().get_visible_rect().size)
+	_aim_pointer_valid = true
+
 func top_down_aim_point() -> Vector3:
 	if not is_instance_valid(target):
 		return global_position

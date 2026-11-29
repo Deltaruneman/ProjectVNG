@@ -203,7 +203,7 @@ func _update_automatic_stairs(delta: float) -> void:
 		stop_automatic_stairs()
 		return
 	# Movement keys cancel the assist; normal gravity and world collision stay active.
-	if Input.get_vector("left", "right", "up", "down").length() > 0.1:
+	if _get_movement_vector().length() > 0.1:
 		stop_automatic_stairs()
 		return
 	var offset := _stair_route[0] - global_position
@@ -781,11 +781,20 @@ func can_control_camera() -> bool:
 
 
 func get_camera_movement_input() -> Vector3:
-	var input := Input.get_vector("left", "right", "up", "down")
+	var input := _get_movement_vector()
 	var active_camera := get_viewport().get_camera_3d()
 	if active_camera != null and active_camera.get_parent() is CameraRig:
 		return (active_camera.get_parent() as CameraRig).movement_vector(input)
 	return Vector3(input.x, 0.0, input.y)
+
+
+func _get_movement_vector() -> Vector2:
+	var input := Input.get_vector("left", "right", "up", "down")
+	var controls := get_tree().get_first_node_in_group("mobile_controls")
+	if controls != null and controls.has_method("get_movement_vector"):
+		var joystick_input: Vector2 = controls.call("get_movement_vector")
+		input += joystick_input
+	return input.limit_length(1.0)
 
 
 func face_movement(motion: Vector3) -> void:

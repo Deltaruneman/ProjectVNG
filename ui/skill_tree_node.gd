@@ -6,6 +6,15 @@ signal hover_changed(source: Control, title: String, description: String, color:
 
 const NODE_SIZE := Vector2(108.0, 116.0)
 const LARGE_NODE_SIZE := Vector2(132.0, 132.0)
+const PIXEL_ICONS := {
+	"sword": ["...#...", "..###..", "...#...", "...#...", "...#...", "..###..", ".##.##."],
+	"spark": ["...#...", "..###..", ".#####.", "#######", ".#####.", "..###..", "...#..."],
+	"heart": [".##.##.", "#######", "#######", ".#####.", "..###..", "...#...", "......."],
+	"shield": [".#####.", "#######", "#######", ".#####.", "..###..", "...#...", "...#..."],
+	"leaf": ["...##..", "..####.", ".######", "#######", ".#####.", "..###..", "...#..."],
+	"boot": ["..###..", "..###..", "..###..", "..###..", "..#####", ".######", "#######"],
+	"wing": ["#......", "##.....", "####...", "######.", ".#####.", "..###..", "...#..."],
+}
 
 var icon_text := "✦"
 var icon_texture: Texture2D = null
@@ -17,11 +26,13 @@ var action_callback: Callable = Callable()
 var rank_text := ""
 var accent_color := Color("83d9ed")
 var available := false
+var reachable := false
 var action_available := false
 var purchased := false
 var selected := false
 var focused := false
 var prominent_icon := false
+var locked := false
 var layout_size := NODE_SIZE
 var _hovered := false
 
@@ -74,6 +85,13 @@ func _draw() -> void:
 	if available:
 		fill = Color("ead8a9")
 		border = element_ink
+	elif reachable:
+		fill = Color("dfcea4")
+		border = Color("8a704d")
+	else:
+		fill = Color("c8c0ad")
+		border = Color("817a69")
+		element_ink = Color("6f6858")
 
 	if selected:
 		fill = Color("e9cb86")
@@ -88,7 +106,7 @@ func _draw() -> void:
 		draw_circle(center, radius + 7.0, Color(1.0, 0.76, 0.14, 0.16))
 		draw_arc(center, radius + 3.0, 0.0, TAU, 64, Color("ffd64a"), 2.0, true)
 	draw_circle(center, radius, fill)
-	draw_arc(center, radius, 0.0, TAU, 64, border, 2.0 if available or purchased else 1.0, true)
+	draw_arc(center, radius, 0.0, TAU, 64, border, 2.0 if available or purchased else (1.6 if reachable else 1.0), true)
 	draw_arc(center, radius - 4.0, 0.0, TAU, 64, Color(border, 0.35), 1.0, true)
 	if selected or focused or has_focus():
 		draw_arc(center, radius + 4.0, 0.0, TAU, 64, border, 1.5, true)
@@ -98,12 +116,34 @@ func _draw() -> void:
 	var font: Font = ThemeDB.fallback_font
 	if icon_texture != null:
 		var icon_size := Vector2.ONE * (68.0 if prominent_icon else 58.0)
-		var tint := Color(1.0, 0.94, 0.8) if available or purchased else Color(0.65, 0.57, 0.44, 0.6)
+		var tint := Color(1.0, 0.94, 0.8) if available or purchased else (Color(0.88, 0.80, 0.64) if reachable else Color(0.65, 0.57, 0.44, 0.6))
 		draw_texture_rect(icon_texture, Rect2(center - icon_size * 0.5, icon_size), false, tint)
+	elif PIXEL_ICONS.has(icon_text):
+		_draw_pixel_icon(center, element_ink)
 	else:
 		var icon_font_size := 24 if prominent_icon else 20
 		draw_string(font, Vector2(0.0, center.y + 7.0), icon_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, icon_font_size, element_ink)
-	var rank_y := 112.0 if prominent_icon else 96.0
-	var title_y := 128.0 if prominent_icon else 112.0
-	draw_string(font, Vector2(0.0, rank_y), rank_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, 15, Color("79582f"))
-	draw_string(font, Vector2(0.0, title_y), title_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, 17, Color("4c3525") if available or purchased else Color("8e7956"))
+	if locked:
+		_draw_lock(center + Vector2(28.0, 27.0))
+	var rank_y := 109.0 if prominent_icon else 93.0
+	var title_y := 125.0 if prominent_icon else 111.0
+	draw_string(font, Vector2(0.0, rank_y), rank_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, 16, Color("604326"))
+	draw_string(font, Vector2(0.0, title_y), title_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, 18, Color("382619") if reachable or purchased else Color("6f5940"))
+
+
+func _draw_pixel_icon(center: Vector2, color: Color) -> void:
+	var pattern: Array = PIXEL_ICONS[icon_text]
+	var cell := 5.0
+	var origin := center - Vector2(17.5, 17.5)
+	for y in pattern.size():
+		var row: String = pattern[y]
+		for x in row.length():
+			if row.substr(x, 1) == "#":
+				draw_rect(Rect2(origin + Vector2(x, y) * cell, Vector2(cell, cell)), color)
+
+
+func _draw_lock(center: Vector2) -> void:
+	var ink := Color("4c3829")
+	draw_rect(Rect2(center + Vector2(-6.0, -1.0), Vector2(12.0, 9.0)), ink)
+	draw_rect(Rect2(center + Vector2(-3.0, -7.0), Vector2(6.0, 8.0)), Color("d8c18c"))
+	draw_rect(Rect2(center + Vector2(-2.0, -6.0), Vector2(4.0, 6.0)), ink)

@@ -29108,3 +29108,84 @@ Included files and purpose: `scenes/camera/wall_occlusion.gd` removes the extra 
 Shared effects: only camera-side rendering opacity selection changes. Lower-screen centerline blockers still fade; walls/floors/ceilings, physics, materials, camera framing and restoration behavior are otherwise unchanged. This is within the user-approved N44 camera-presentation scope; no separate teammate review is claimed.
 
 Verification: static source inspection and `git diff --check` only. No Godot run/rendered check was performed, so the actual left/right placements and fade visuals remain unverified. No tests added/run, commit or push; unrelated existing work was preserved.
+
+## 2026-11-28 — Mobile joystick and touch gameplay controls
+Status: source implementation complete; mobile runtime, touch-release behavior and desktop regression remain unverified. Bao directly requested the mobile controls. No teammate/reviewer sign-off is claimed.
+
+Included files and purpose:
+- `ui/mobile_controls.gd`: touch-only virtual left joystick, responsive action buttons, multi-touch aim pointer handling, and routing through existing action names. Loads the provided joystick PNGs as runtime images so this change does not require generated texture-import/cache files.
+- `ui/mobile_controls.tscn`: full-screen HUD overlay for the mobile control script.
+- `ui/hud.tscn`: mounts the overlay in the existing gameplay HUD.
+- `scenes/player/player.gd`: combines joystick direction with the existing keyboard vector and uses the combined vector to cancel automatic stair assistance.
+- `scenes/camera/camera_rig.gd`: exposes a narrow setter for touch screen aim; camera framing and movement remain unchanged.
+- `ui/pause_menu.gd`: accepts the existing `ui_cancel` action for opening/closing pause/settings flows from a touch button while retaining Escape mapping.
+- `specs/002-mobile-controls/tasks.md` and `specs/002-mobile-controls/validation.md`: scope, owner, acceptance criteria, review boundary and separate static/runtime status.
+- `docs/project-changes-2026-11-14.txt`: this cumulative implementation record.
+
+Shared-system/integration effects: movement still uses the existing camera-relative player path; attacks, jump, carry, skills 1–4, skill cast, weapon throw, dash, parry, ultimate, quick item, interact, inventory, skill tree and pause reuse existing action handlers. A second right-side touch updates the same screen pointer used for mouse skill aiming. No InputMap remap, combat balance, enemy, map, save, or progression code changed. Scope includes only the camera's input-pointer setter, not camera framing. The user-provided `assets/vendor/Joystick Pack/` was already untracked at baseline and was used without modifying its PNG files.
+
+Verification: static source review confirmed the declared action names match existing InputMap actions; `git diff --check` passed. No automated tests or Godot playthrough were run. Mobile visibility, multitouch, action press/release, aim targeting, menu taps and desktop regression are not runtime-verified. No independent teammate acceptance is implied.
+
+Known issue/unfinished work: tracked `.godot/uid_cache.bin` is modified in the shared worktree, but this task did not edit it or launch Godot; it is preserved for review. A separate N65 Skill Tree task/validation append and edits to `ui/skill_tree_layout.gd`, `ui/skill_tree_graph.gd`, and `ui/skill_tree_node.gd` also appeared in the shared worktree; those files were left untouched. Restart/reimport/runtime validation is still pending; no commit or push was made.
+
+## N65 — Skill Tree folio clarity and interaction (2026-11-28)
+Status: source implementation complete; runtime/visual verification pending. Owner: Bao (Player skills / Skill Tree). The user supplied the review findings; no separate teammate agreement, owner sign-off or acceptance is claimed.
+
+Included files and purpose:
+- `ui/skill_tree_layout.gd`: keep the existing selection/hover detail panel and make the disabled idle confirmation explicit; harmonize Vietnamese tab/chapter wording; clarify SP earned per character level and remaining/allocated counts; identify the current Dao Găm element and explain folio page numbers; center the two-node mobility branch; move the drag hint away from the page; enlarge zoom controls; separate reset from close and require ConfirmationDialog approval; use full names and clearer stat descriptions.
+- `ui/skill_tree_graph.gd`: strengthen open/closed dependency lines and draw direction arrows along prerequisite paths.
+- `ui/skill_tree_node.gd`: draw pixel-style stat pictograms, lock badges, and improve node label contrast/spacing while retaining available, purchased and focused treatments.
+- `specs/001-integrate-basement-stage/tasks.md`, `validation.md`: record N65 scope, acceptance criteria, evidence and open validation.
+- `docs/project-changes-2026-11-14.txt`: this cumulative implementation record.
+
+Shared-system/integration effects: presentation-only changes reuse existing `GameManager` purchase/reset APIs. Skill IDs, costs, gates, allocated ranks, book pause/input lifecycle, existing root book art and other skill/combat behavior remain unchanged. The existing dirty mobile-controls/HUD/pause/camera/Player changes and tracked UID cache were preserved; no adjacent system file was edited for N65.
+
+Verification: static source/copy inspection and `git diff --check` on the three UI scripts passed. No test, Godot run or rendered screenshot was requested or performed. No runtime parse, pixel layout, font fallback, reset-dialog placement, input behavior or visual acceptance is claimed.
+
+Known limits/unfinished work: verify node icons, lock badges, line arrows, text fit, handle placement, zoom reset and refund confirmation in a rendered Godot run before calling the feature visually verified. Mobile pinch and gamepad focus navigation are deferred as a separate input/layout task. No teammate sign-off, commit or push.
+
+### N65 parser follow-up — resolve SkillTreeUI load error (2026-11-28)
+Included file and purpose: `ui/skill_tree_node.gd` removes an extra tab at line 131 that had made a `draw_string` statement invalid at class scope. This parse failure prevented `SkillTreeNode`, then `TREE_NODE` in `skill_tree_layout.gd`, and finally `skill_tree.gd` from resolving. No resource path was changed.
+
+Integration effect: indentation-only parser fix in the existing Skill Tree UI node script; no gameplay, progression, IDs, scene wiring, cache or other files were changed for this follow-up.
+
+Verification: the Godot 4.7.2 editor reloaded `skill_tree_node.gd`, `skill_tree_layout.gd`, and the derived `skill_tree.gd` without script errors; scoped `git diff --check` passed. The layout script still showed 11 warnings, not individually reviewed. No scene/gameplay run or automated test was performed; runtime behavior is not claimed verified.
+
+=== 2026-11-28 Inventory redesign N66: shared three-column frame; source updated, runtime pending ===
+Task status: implementation updated in source; Godot verification pending. User requested a common loadout/grid/details layout across equipment, consumable and farm tabs. Bao inventory UI/catalog display scope; existing inventory/save/farming/gameplay APIs retained; no owner or teammate agreement inferred.
+Files and purpose:
+- ui/inventory_menu.gd: fixed four-slot loadout column with Q key chip, live attack/HP summary, center category tabs/counts and filled/empty grid cells (minimum20), merged seed/produce grid with zero-count dimming, first-item selection, detail type/stats/description and existing equip/use actions, B/Q/Esc footer.
+- scripts/item_catalog.gd: display the starter as “Kiếm cũ” and make the reusable consumable slot label independent of its Q shortcut.
+- specs/001-integrate-basement-stage/tasks.md and validation.md: N66 scope, status, source findings and verification limits.
+Shared-system effects: no save format, inventory state, combat formulas, item ownership, farm rules, bag capacity, input map or Player behavior changed. Current Player values and existing catalog/farm state are read only. This edit is in a working tree containing unrelated existing changes; those are preserved.
+Verification: static source/API inspection only. No Godot parse, rendered test, screenshot or compact viewport inspection run; layout, glyph/text fit, keyboard navigation and runtime actions remain unverified. No acceptance or independent review claimed. No commit/push.
+
+N66 parser correction: `ui/inventory_menu.gd` now explicitly types and converts the empty-slot icon definition as `String` because `Dictionary.get()` returns Variant and project warnings are fatal. Reported location resolved by static inspection. Godot was not rerun; later diagnostics remain unverified. Task/validation correction recorded above.
+
+=== 2026-11-28 Inventory visual correction N67: grayscale empty cells; runtime pending ===
+User says colored/inconsistent empty cells can be mistaken for owned items and asks to match the supplied visual more closely. Included files and purpose:
+- ui/inventory_menu.gd: shared charcoal/gray StyleBoxFlat and 72×72 sizing for empty bag/loadout cells and zero-count farm cells; code-drawn monochrome equipment glyphs; grayscale dimming of zero-count farm art. Owned item tiles retain their color.
+- specs/001-integrate-basement-stage/tasks.md and validation.md: N67 scope, implementation status and verification limits.
+Shared-system effects: presentation only; no inventory data, item behavior, save schema, farm interaction, input or gameplay system changed. Verification: static inspection and `git diff --check` only. No Godot run or screenshot comparison; draw/shader appearance and final reference match remain unverified. No reviewer agreement, commit or push.
+
+=== 2026-11-28 Inventory equipment size N68: enlarged loadout tiles; runtime pending ===
+User says equipped items need to be the largest and most intuitive contents of their slots. Included: `ui/inventory_menu.gd` enlarges the four left loadout cells to100×100, expands equipped art to80×76, gives the equipped badge a wider row, and enlarges centered empty glyphs. Middle inventory/farm tiles remain72×72. This is UI-only; item actions, inventory/save, gameplay and the three-column grid logic remain unchanged. Static source/diff review only; no Godot visual check. Loadout fit, sprite scale and final resemblance to reference remain unverified. N68 task and validation status are recorded above. No reviewer agreement or commit/push.
+
+## 2026-11-28 — N69 Title menu and new-game confirmation redesign
+Status: source updated; Godot runtime/render verification pending. User directly requested the supplied-reference redesign. This is scoped to the title-menu UI; no teammate approval or reviewer acceptance is claimed.
+
+Included files and purpose: `ui/main_menu.gd` reorganizes the logo, Foxy portrait, four elemental orbs and compact menu; animates Fire/Earth/Water (ice orb art)/Wind with offset phases; highlights Continue; separates Quit with a dashed rule and red-brown color; adds language/version/status placements; and replaces the OS ConfirmationDialog with a dimmed stone-frame modal whose Back button gets focus and whose New Game action remains red-brown. The modal names permanent deletion and displays the current already-loaded checkpoint ID. `specs/001-integrate-basement-stage/tasks.md` and `validation.md` record acceptance, scope and verification state; this cumulative record documents the implementation.
+
+Shared-system/integration effects: title menu still calls the existing `GameManager.continue_game()`, `GameManager.new_game()`, `PauseMenu.open_title_settings()` and quit paths. It reads the existing `GameManager.checkpoint_id`; no GameManager/SaveSystem API, save format, gameplay, input map or other shared system was changed. The language control is a visual element; no localization behavior was added. The pre-existing modified files/cache and unrelated tasks in the shared worktree were preserved.
+
+Verification: static source/API review only. No test, Godot parse/run, screenshot, or UI interaction was performed. Script load, responsive fit, button styling, element motion, checkpoint text and dialog keyboard focus remain runtime-unverified. No commit/push.
+Known errors/unfinished work: no error was observed in static source or diff formatting review; Godot parser/runtime errors remain unknown because the project was not launched. The language control has no localization action because the project does not currently provide a title-menu language flow. Runtime parse, screenshot comparison and input interaction are still outstanding.
+
+## 2026-11-29 — N70 Skill Tree reset confirmation
+Status: source updated; Godot layout/input verification pending. User supplied a screenshot of the oversized reset prompt and asked to fix it. No separate teammate sign-off is claimed.
+
+Included files and purpose: `ui/skill_tree_layout.gd` replaces the native ConfirmationDialog with a compact, centered, wrapped in-scene panel over a click-blocking dark shade; “Quay lại” is the default focused gold action and Esc cancel, “Hoàn điểm” is red-brown, focus returns to the reset trigger on dismissal, and the panel recenters after resizing. `specs/001-integrate-basement-stage/tasks.md` and `validation.md` record acceptance and verification limits; this file records the cumulative implementation.
+
+Shared-system/integration effects: confirmation still invokes the existing `GameManager.reset_skill_tree()` path. Its refund, allocation, form, unlock and save behavior are unchanged; no shared system or progression code was edited. Existing dirty worktree changes, including the N65 Skill Tree edits and tracked UID cache, were preserved.
+
+Verification: source inspection and scoped `git diff --check` only. No test, Godot launch, input run or screenshot inspection was performed. Actual modal dimensions/wrapping, focus behavior, Esc handling and click blocking remain runtime-unverified. No commit/push.

@@ -16,10 +16,10 @@ const FOLIO := preload("res://ui/skill_tree_folio.gd")
 const SKILL_ICON_ROOT := "res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/"
 
 const FORMS := [
-	{"id": "wind", "name": "Kiếm Lốc · Wind", "short": "Phong", "color": Color("6acfff")},
-	{"id": "fire", "name": "Kiếm Lửa · Fire", "short": "Hỏa", "color": Color("ff8155")},
-	{"id": "ice", "name": "Kiếm Băng · Ice", "short": "Băng", "color": Color("a4efff")},
-	{"id": "lightning", "name": "Kiếm Sấm Sét · Lightning", "short": "Lôi", "color": Color("ffe16b")},
+	{"id": "wind", "name": "Kiếm Gió", "short": "Phong", "color": Color("6acfff")},
+	{"id": "fire", "name": "Kiếm Lửa", "short": "Hỏa", "color": Color("ff8155")},
+	{"id": "ice", "name": "Kiếm Băng", "short": "Băng", "color": Color("a4efff")},
+	{"id": "lightning", "name": "Kiếm Sấm Sét", "short": "Lôi", "color": Color("ffe16b")},
 ]
 const ACTIVE_SKILLS := {
 	"wind": ["Phi Dao Gió", "Phong Bộc", "Quét Kiếm Phi Gió", "Lốc Xoáy"],
@@ -72,7 +72,7 @@ const SKILL_DESCRIPTIONS := {
 	"Quét Kiếm Phi Gió": "Lướt xa hơn, gây sát thương cho mọi kẻ địch trên đường; hạ gục được mục tiêu sẽ hồi chiêu ngay.",
 	"Hỏa Cầu": "Phóng quả cầu lửa bay thẳng, không quay về; gây sát thương và thiêu đốt mục tiêu: 0,5 sát thương mỗi giây trong 1 giây.",
 	"Ma Hỏa": "Triệu hồi ma hỏa, phát nổ sau 5 giây quanh vị trí người chơi.",
-	"Hỏa Nộ": "Mất 5 HP (giữ lại tối thiểu 1 HP), gây sát thương vòng lửa trong 3 giây.",
+	"Hỏa Nộ": "Mất 5 máu (giữ lại tối thiểu 1 máu), gây sát thương vòng lửa trong 3 giây.",
 	"Băng Cầu": "Phóng quả cầu băng bay thẳng, không quay về; gây sát thương và làm chậm mục tiêu trong 2 giây.",
 	"Hầm Mộ Băng Giá": "Đóng băng kẻ địch trong vùng hình nón phía trước.",
 	"Khiên Băng": "Tạo khiên đỡ trọn vẹn một đòn đánh của người chơi trong 8 giây.",
@@ -84,23 +84,23 @@ const SKILL_DESCRIPTIONS := {
 	"Sét Đánh": "Triệu hồi phân thân sét đuổi theo kẻ địch, đánh thường trong 5 giây rồi phát nổ gây sát thương và choáng.",
 	"Lôi Bạo": "Phóng thích vụ nổ điện quanh người, làm choáng kẻ địch.",
 	"Cái Chết Tựa Cơn Gió": "Tuyệt kỹ diện rộng; tăng tốc độ di chuyển.",
-	"Trăng Tối": "Trong 3,6 giây, lướt vòng quanh địch gần con trỏ trong tầm, gây sát thương và làm chậm kẻ địch trên đường đi. Miễn sát thương khi thi triển; kết thúc sẽ hồi kỹ năng Wind đã mở khóa.",
+	"Trăng Tối": "Trong 3,6 giây, lướt vòng quanh địch gần con trỏ trong tầm, gây sát thương và làm chậm kẻ địch trên đường đi. Miễn sát thương khi thi triển; kết thúc sẽ hồi các kỹ năng Phong đã mở khóa.",
 	"Hỏa Kiếm": "Tuyệt kỹ lửa gây sát thương diện rộng và cháy 0,5 sát thương mỗi giây trong 1 giây.",
-	"Hỏa Thần Giáng Lâm": "Mất 10 HP (giữ lại tối thiểu 1 HP) để bùng nổ diện rộng và gây cháy 0,5 sát thương mỗi giây trong 1 giây.",
+	"Hỏa Thần Giáng Lâm": "Mất 10 máu (giữ lại tối thiểu 1 máu) để bùng nổ diện rộng và gây cháy 0,5 sát thương mỗi giây trong 1 giây.",
 	"Chân Băng": "Đóng băng và gây sát thương kẻ địch quanh bạn.",
 	"Kỷ Băng Hà": "Đóng băng kẻ địch toàn khu vực và gây sát thương băng.",
 	"Tâm Bão": "Gây bão điện diện rộng quanh người.",
 	"Thiên Lôi": "Sét đánh toàn bộ kẻ địch trong khu vực.",
 }
 const CHARACTER_NODES := [
-	{"id": "char_attack", "name": "Tấn Công", "short": "Tấn Công", "icon": "ATK", "desc": "+1 sát thương đòn đánh thường", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 0},
-	{"id": "char_crit", "name": "Sắc Bén", "short": "Sắc Bén", "icon": "CRT", "desc": "+1 sát thương dao phóng mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 1},
-	{"id": "char_element", "name": "Cộng Hưởng", "short": "Cộng Hưởng", "icon": "ELM", "desc": "+1 sát thương kỹ năng nguyên tố", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 2},
-	{"id": "char_health", "name": "Sinh Lực", "short": "Sinh Lực", "icon": "HP", "desc": "+1 giới hạn máu tối đa", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 0},
-	{"id": "char_heal", "name": "Hồi Phục", "short": "Hồi Phục", "icon": "RGN", "desc": "Tự hồi 1 máu mỗi 60/40/20 giây ở bậc 1/2/3. Không tính thời gian tạm dừng.", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 1},
-	{"id": "char_parry", "name": "Phản Đòn", "short": "Phản Đòn", "icon": "DEF", "desc": "+0,05 giây thời gian Parry mỗi cấp", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 2, "req": 2},
-	{"id": "char_dash", "name": "Bước Gió", "short": "Bước Gió", "icon": "DSH", "desc": "Giảm 0,1 giây hồi chiêu Dash mỗi cấp", "branch": "Cơ động", "color": Color("e4cb78"), "max": 3, "req": 0},
-	{"id": "char_speed", "name": "Nhanh Nhẹn", "short": "Nhanh Nhẹn", "icon": "SPD", "desc": "+0,5 m/s tốc độ di chuyển mỗi cấp", "branch": "Cơ động", "color": Color("e4cb78"), "max": 3, "req": 1},
+		{"id": "char_attack", "name": "Tấn Công", "short": "Tấn Công", "icon": "sword", "desc": "+1 sát thương đòn đánh thường mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 0},
+		{"id": "char_crit", "name": "Sắc Bén", "short": "Sắc Bén", "icon": "spark", "desc": "+1 sát thương dao phóng mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 1},
+		{"id": "char_element", "name": "Cộng Hưởng", "short": "Cộng Hưởng", "icon": "spark", "desc": "+1 sát thương kỹ năng nguyên tố mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 2},
+		{"id": "char_health", "name": "Sinh Lực", "short": "Sinh Lực", "icon": "heart", "desc": "+1 giới hạn máu tối đa mỗi cấp", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 0},
+		{"id": "char_heal", "name": "Hồi Phục", "short": "Hồi Phục", "icon": "leaf", "desc": "Tự hồi 1 máu sau mỗi 60 / 40 / 20 giây khi đang chơi, theo bậc 1 / 2 / 3.", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 1},
+		{"id": "char_parry", "name": "Phản Đòn", "short": "Phản Đòn", "icon": "shield", "desc": "Tăng 0,05 giây thời gian đỡ đòn mỗi cấp", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 2, "req": 2},
+		{"id": "char_dash", "name": "Bước Gió", "short": "Bước Gió", "icon": "boot", "desc": "Giảm 0,1 giây hồi chiêu lướt mỗi cấp", "branch": "Cơ động", "color": Color("e4cb78"), "max": 3, "req": 0},
+		{"id": "char_speed", "name": "Nhanh Nhẹn", "short": "Nhanh Nhẹn", "icon": "wing", "desc": "+0,5 m/s tốc độ di chuyển mỗi cấp", "branch": "Cơ động", "color": Color("e4cb78"), "max": 3, "req": 1},
 ]
 
 var _balance_label: Label
@@ -109,6 +109,11 @@ var _content: VBoxContainer
 var _description_title: Label
 var _description_body: Label
 var _confirm_button: Button
+var _reset_shade: ColorRect
+var _reset_dialog: PanelContainer
+var _reset_back_button: Button
+var _reset_confirm_button: Button
+var _reset_trigger_button: Button
 var _selected_node: SkillTreeNode
 var _hovered_node: SkillTreeNode
 var _zoom_percent: Label
@@ -163,6 +168,7 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED and is_instance_valid(_book_body):
 		_layout_book()
+		_layout_reset_dialog()
 
 
 func _process(_delta: float) -> void:
@@ -182,6 +188,11 @@ func _match_parent_canvas_scale() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(_reset_shade) and _reset_shade.visible:
+		if event.is_action_pressed("ui_cancel"):
+			_close_skill_tree_reset()
+			get_viewport().set_input_as_handled()
+		return
 	if _book_dragging:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 			_book_dragging = false
@@ -419,14 +430,14 @@ func _build() -> void:
 
 	var drag_handle := Control.new()
 	drag_handle.name = "BookDragHandle"
-	drag_handle.position = Vector2(100, 338)
-	drag_handle.size = Vector2(880, 48)
+	drag_handle.position = Vector2(100, 316)
+	drag_handle.size = Vector2(880, 38)
 	drag_handle.mouse_default_cursor_shape = Control.CURSOR_MOVE
 	drag_handle.tooltip_text = "Kéo để di chuyển cửa sổ kỹ năng"
 	drag_handle.gui_input.connect(_on_book_drag_input)
 	_page_content.add_child(drag_handle)
-	var drag_hint := _label("⋮⋮  Kéo để di chuyển", 16, INK)
-	drag_hint.position = Vector2(320, 8)
+	var drag_hint := _label("⋮⋮  Kéo để di chuyển", 16, Color("49321f"))
+	drag_hint.position = Vector2(320, 4)
 	drag_handle.add_child(drag_hint)
 
 	var left := VBoxContainer.new()
@@ -435,7 +446,7 @@ func _build() -> void:
 	left.size = Vector2(384.0, 580.0)
 	left.add_theme_constant_override("separation", 12)
 	_page_content.add_child(left)
-	var imprint := _label("T O W E R   O F   A R C A N A", 12, Color("8b6a40"))
+	var imprint := _label("T O W E R   O F   A R C A N A", 14, Color("654a30"))
 	imprint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	left.add_child(imprint)
 	var title := _label("Cổ thư kỹ năng", 34, INK)
@@ -476,27 +487,32 @@ func _build() -> void:
 	_confirm_button.custom_minimum_size.y = 40.0
 	_confirm_button.add_theme_font_size_override("font_size", 15)
 	_style_book_button(_confirm_button)
-	_confirm_button.visible = false
+	_confirm_button.visible = true
+	_confirm_button.disabled = true
+	_confirm_button.text = "CHỌN KỸ NĂNG"
 	_confirm_button.pressed.connect(_confirm_selected_node_action)
 	left.add_child(_confirm_button)
 	var footer := HBoxContainer.new()
-	footer.add_theme_constant_override("separation", 12)
+	footer.add_theme_constant_override("separation", 18)
 	left.add_child(footer)
 	var reset := Button.new()
-	reset.text = "Hoàn điểm miễn phí"
+	_reset_trigger_button = reset
+	reset.text = "Hoàn điểm"
+	reset.custom_minimum_size.x = 170.0
 	reset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	reset.add_theme_font_size_override("font_size", 14)
+	reset.tooltip_text = "Hoàn lại toàn bộ SP đã phân bổ sau khi xác nhận"
 	_style_book_button(reset)
-	reset.pressed.connect(func() -> void:
-		if not _transitioning:
-			GameManager.reset_skill_tree())
+	reset.pressed.connect(_request_skill_tree_reset)
 	footer.add_child(reset)
 	var close := Button.new()
 	close.text = "Khép sách · T"
+	close.custom_minimum_size.x = 150.0
 	close.add_theme_font_size_override("font_size", 14)
 	_style_book_button(close)
 	close.pressed.connect(func() -> void: set_open(false))
 	footer.add_child(close)
+
 
 	var right := VBoxContainer.new()
 	right.name = "RightPage"
@@ -512,10 +528,10 @@ func _build() -> void:
 	_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_theme_constant_override("separation", 6)
 	right.add_child(_content)
-	var hint := _label("Cuộn: thu / phóng · Chuột trái/giữa: kéo", 12, Color("806743"))
+	var hint := _label("Cuộn: thu / phóng · Chuột trái/giữa: kéo", 14, Color("49321f"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	right.add_child(hint)
-	_page_number = _label("", 14, Color("806743"))
+	_page_number = _label("", 15, Color("49321f"))
 	_page_number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	right.add_child(_page_number)
 	_transition = _make_book_texture("BookAnimation")
@@ -530,6 +546,7 @@ func _build() -> void:
 	_input_shield.mouse_filter = Control.MOUSE_FILTER_STOP
 	_input_shield.visible = false
 	add_child(_input_shield)
+	_build_reset_confirmation()
 	_layout_book()
 
 
@@ -587,7 +604,7 @@ func _layout_book() -> void:
 	var centered := viewport_size * 0.5 - BOOK_PIVOT + Vector2(shift_x, shift)
 	_book_body.position = centered
 	# Keep the drag handle reachable even when the player moves the book to an edge.
-	var handle_bounds := _book_body.get_transform() * Rect2(Vector2(100, 338), Vector2(880, 48))
+	var handle_bounds := _book_body.get_transform() * Rect2(Vector2(100, 316), Vector2(880, 38))
 	_book_offset.x = clampf(_book_offset.x, 8.0 - handle_bounds.position.x, viewport_size.x - 8.0 - handle_bounds.end.x)
 	_book_offset.y = clampf(_book_offset.y, 8.0 - handle_bounds.position.y, viewport_size.y - 16.0 - handle_bounds.end.y)
 	_book_body.position = centered + _book_offset
@@ -605,10 +622,10 @@ func _refresh() -> void:
 	_confirm_button.visible = false
 	var total_points: int = GameManager.total_skill_points()
 	var spent_points: int = GameManager.allocated_skill_points()
-	_balance_label.text = "%d SP còn lại   ·   %d / %d đã ghi" % [GameManager.skill_points, spent_points, total_points]
+	_balance_label.text = "%d SP khả dụng   ·   %d / %d SP đã phân bổ" % [GameManager.skill_points, spent_points, total_points]
 	_progress.value = 0.0 if total_points == 0 else 100.0 * float(spent_points) / float(total_points)
-	_chapter_title.text = "I. Binh khí & nguyên tố" if _tab == "weapon" else "II. Tu luyện bản thân"
-	_page_number.text = "—  2  —" if _tab == "weapon" else "—  4  —"
+	_chapter_title.text = "I · Vũ khí và nguyên tố" if _tab == "weapon" else "II · Nhân vật"
+	_page_number.text = "—  TRANG 1–2 · PHẦN I  —" if _tab == "weapon" else "—  TRANG 3–4 · PHẦN II  —"
 	for tab_id: String in _tabs:
 		(_tabs[tab_id] as Button).set_pressed_no_signal(tab_id == _tab)
 	_reset_skill_description()
@@ -623,19 +640,19 @@ func _refresh() -> void:
 func _build_weapon_tree() -> void:
 	var current_form: String = GameManager.weapon_form
 	if current_form == "":
-		_description_title.text = "CHỌN NGUYÊN TỐ"
-		_description_body.text = "Chọn nguyên tố rồi xác nhận bên trái. Mỗi nhánh cần 1 SP.\n\nCuộn để zoom; chuột trái/giữa để kéo."
+		_description_title.text = "DAO GĂM CƠ BẢN · CHỌN NGUYÊN TỐ"
+		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP.\n\nCuộn để thu/phóng; chuột trái hoặc giữa để kéo cây."
 	else:
-		_description_title.text = "CÂY VŨ KHÍ"
+		_description_title.text = "DAO GĂM · %s" % str(_form_data(current_form).short).to_upper()
 		var ultimate_milestones := "5 / 8 SP"
 		if current_form == "wind":
 			ultimate_milestones = "5 / 10 SP"
-		_description_body.text = "Mốc kỹ năng: 1 / 4 / 6 / 9 SP; tuyệt kỹ %s. Chiêu tốn 1 / 2 / 3 / 4 SP; tuyệt kỹ 4 / 5 SP. Chọn kỹ năng rồi xác nhận bên trái.\n\nCuộn để zoom; chuột trái/giữa để kéo." % ultimate_milestones
+		_description_body.text = "Mở chiêu khi đã nhận đủ 1 / 4 / 6 / 9 SP; tuyệt kỹ ở mốc %s. Chiêu tốn 1 / 2 / 3 / 4 SP, tuyệt kỹ tốn 4 / 5 SP. Rê chuột hoặc chọn nút để xem hiệu ứng và điều kiện." % ultimate_milestones
 	var graph: SkillTreeGraph = TREE_GRAPH.new()
 	_prepare_graph(graph)
 	var root_color := Color("e5d08d")
 	var root_position := Vector2(0.5, 0.84)
-	_make_node(graph, root_position, "D", "Dao Găm", "CƠ BẢN", root_color, false, false, false, "Dao Găm Cơ Bản")
+	_make_node(graph, root_position, "sword", "Dao Găm", "VŨ KHÍ GỐC", root_color, false, true, false, "Dao Găm Cơ Bản · vũ khí hiện tại", Callable(), "", true)
 	if current_form == "":
 		var form_positions: Array[Vector2] = [Vector2(0.27, 0.65), Vector2(0.73, 0.65), Vector2(0.27, 0.35), Vector2(0.73, 0.35)]
 		for index in FORMS.size():
@@ -649,7 +666,7 @@ func _build_weapon_tree() -> void:
 			var form_callback := func() -> void:
 				GameManager.spend_skill_point("form_" + form_id, form_id)
 			var form_tooltip := "%s\nChọn nguyên tố này để mở cây kỹ năng tương ứng. Tốn 1 SP." % str(form_data["name"])
-			_make_node(graph, position, form_id.substr(0, 1).to_upper(), str(form_data["short"]), "0/1", form_color, can_choose, already_chosen, false, form_tooltip, form_callback, _skill_icon_path(form_id + "_orb"), true, "CHỌN NGUYÊN TỐ")
+			_make_node(graph, position, form_id.substr(0, 1).to_upper(), str(form_data["short"]), "0/1 · 1 SP", form_color, can_choose, already_chosen, false, form_tooltip, form_callback, _skill_icon_path(form_id + "_orb"), true, "CHỌN NGUYÊN TỐ", GameManager.weapon_form != "")
 		return
 
 	var selected_form: Dictionary = _form_data(current_form)
@@ -704,7 +721,7 @@ func _add_evolution_node(graph: SkillTreeGraph, position: Vector2, data: Diction
 		tooltip = "%s\n%s\nĐã tiến hóa" % [data.name, data.desc]
 	var purchase_callback := func() -> void:
 		GameManager.spend_skill_point(str(data.id))
-	_make_node(graph, position, str(data.icon), str(data.short), "1/1" if rank > 0 else "%d SP" % cost, color.lightened(0.12), can_buy, rank > 0, false, tooltip, purchase_callback, _skill_icon_path(str(data.icon_asset)), false, "TIẾN HÓA")
+	_make_node(graph, position, str(data.icon), str(data.short), "1/1" if rank > 0 else "%d SP" % cost, color.lightened(0.12), can_buy, rank > 0, false, tooltip, purchase_callback, _skill_icon_path(str(data.icon_asset)), false, "TIẾN HÓA", not GameManager.unlocked_skills.has(str(data.requires)) or GameManager.total_skill_points() < int(data.req))
 
 
 func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String, skill_name: String, short_name: String, icon: String, requirement: int, description: String, ultimate: bool, color: Color) -> void:
@@ -724,12 +741,12 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 	var action_label := "HỌC TUYỆT KỸ" if ultimate else "HỌC CHIÊU"
 	if unlocked and ultimate:
 		action_label = "CHỌN TUYỆT KỸ"
-	_make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label)
+	_make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label, not unlocked and GameManager.total_skill_points() < requirement)
 
 
 func _build_character_tree() -> void:
-	_description_title.text = "CÂY NHÂN VẬT"
-	_description_body.text = "Mỗi cấp nhận 3 SP. Bậc nâng cấp cao tốn nhiều SP hơn. Rê chuột xem giá; chọn rồi xác nhận bên trái."
+	_description_title.text = "NHÂN VẬT · 3 SP MỖI LẦN LÊN CẤP"
+	_description_body.text = "Mỗi lần nhân vật lên cấp, nhận 3 điểm kỹ năng (SP). Cấp nâng cao tốn nhiều SP hơn. Rê chuột hoặc chọn kỹ năng để xem hiệu ứng, điều kiện và giá nâng cấp."
 	var branch_header := HBoxContainer.new()
 	for data in [
 		{"name": "TẤN CÔNG", "color": Color("ff9c73")},
@@ -740,8 +757,8 @@ func _build_character_tree() -> void:
 		label.text = str(data.name)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		label.add_theme_font_size_override("font_size", 12)
-		label.add_theme_color_override("font_color", Color("72523a"))
+		label.add_theme_font_size_override("font_size", 14)
+		label.add_theme_color_override("font_color", Color("49321f"))
 		branch_header.add_child(label)
 	_content.add_child(branch_header)
 
@@ -754,11 +771,13 @@ func _build_character_tree() -> void:
 		for node_data: Dictionary in CHARACTER_NODES:
 			if node_data.branch == branches[column]:
 				branch_nodes.append(node_data)
+		var row_positions: Array = [0.16, 0.50, 0.84] if branch_nodes.size() == 3 else [0.31, 0.69]
 		for row in branch_nodes.size():
 			var node_data: Dictionary = branch_nodes[row]
-			var position := Vector2(columns[column], [0.16, 0.5, 0.84][row])
+			var position := Vector2(columns[column], float(row_positions[row]))
 			if row > 0:
-				graph.add_link(Vector2(columns[column], [0.16, 0.5, 0.84][row - 1]), position, node_data.color.darkened(0.3))
+				var previous_id := str(branch_nodes[row - 1].id)
+				graph.add_link(Vector2(columns[column], float(row_positions[row - 1])), position, node_data.color.darkened(0.3), int(GameManager.skill_allocations.get(previous_id, 0)) > 0)
 			var rank := int(GameManager.skill_allocations.get(node_data.id, 0))
 			var required := int(node_data.req)
 			var cost := GameManager.skill_point_cost(str(node_data.id))
@@ -766,10 +785,10 @@ func _build_character_tree() -> void:
 			var tooltip := "%s\n%s\nNhánh %s · Mốc %d điểm · %s" % [node_data.name, node_data.desc, node_data.branch, required, "Đã tối đa" if rank >= int(node_data.max) else "Tốn %d SP" % cost]
 			var upgrade_callback := func() -> void:
 				GameManager.spend_skill_point(str(node_data.id))
-			_make_node(graph, position, str(node_data.icon), str(node_data.short), ("%d/%d" % [rank, node_data.max]) + (" · %d SP" % cost if rank < int(node_data.max) else ""), node_data.color, can_buy, rank > 0, false, tooltip, upgrade_callback, "", false, "NÂNG CẤP")
+			_make_node(graph, position, str(node_data.icon), str(node_data.short), ("%d/%d" % [rank, node_data.max]) + (" · %d SP" % cost if rank < int(node_data.max) else ""), node_data.color, can_buy, rank > 0, false, tooltip, upgrade_callback, "", false, "NÂNG CẤP", GameManager.total_skill_points() < required)
 
 
-func _make_node(graph: SkillTreeGraph, position: Vector2, icon: String, title: String, rank: String, accent: Color, available: bool, purchased: bool, selected: bool, tooltip: String, callback: Callable = Callable(), icon_path: String = "", prominent_icon: bool = false, action_label: String = "HỌC KỸ NĂNG") -> SkillTreeNode:
+func _make_node(graph: SkillTreeGraph, position: Vector2, icon: String, title: String, rank: String, accent: Color, available: bool, purchased: bool, selected: bool, tooltip: String, callback: Callable = Callable(), icon_path: String = "", prominent_icon: bool = false, action_label: String = "HỌC KỸ NĂNG", locked: bool = false) -> SkillTreeNode:
 	var node: SkillTreeNode = TREE_NODE.new()
 	node.prominent_icon = prominent_icon
 	node.layout_size = SkillTreeNode.LARGE_NODE_SIZE if prominent_icon else SkillTreeNode.NODE_SIZE
@@ -785,9 +804,11 @@ func _make_node(graph: SkillTreeGraph, position: Vector2, icon: String, title: S
 	node.action_label = action_label
 	node.action_callback = callback
 	node.available = available
+	node.reachable = not locked
 	node.action_available = available
 	node.purchased = purchased
 	node.selected = selected
+	node.locked = locked
 	node.tooltip_text = ""
 	node.hover_changed.connect(_show_skill_description)
 	node.activated.connect(_on_skill_node_activated.bind(node))
@@ -811,12 +832,12 @@ func _prepare_graph(graph: SkillTreeGraph) -> void:
 func _make_zoom_controls() -> HBoxContainer:
 	var controls := HBoxContainer.new()
 	controls.alignment = BoxContainer.ALIGNMENT_END
-	controls.custom_minimum_size.y = 30.0
-	controls.add_theme_constant_override("separation", 2)
+	controls.custom_minimum_size.y = 36.0
+	controls.add_theme_constant_override("separation", 5)
 	var zoom_out := Button.new()
 	zoom_out.text = "−"
-	zoom_out.custom_minimum_size = Vector2(32.0, 28.0)
-	zoom_out.add_theme_font_size_override("font_size", 12)
+	zoom_out.custom_minimum_size = Vector2(40.0, 36.0)
+	zoom_out.add_theme_font_size_override("font_size", 16)
 	_style_book_button(zoom_out)
 	zoom_out.pressed.connect(func() -> void: _set_graph_zoom(_graph_zoom - 0.15))
 	controls.add_child(zoom_out)
@@ -830,15 +851,15 @@ func _make_zoom_controls() -> HBoxContainer:
 	controls.add_child(_zoom_percent)
 	var zoom_in := Button.new()
 	zoom_in.text = "+"
-	zoom_in.custom_minimum_size = Vector2(32.0, 28.0)
-	zoom_in.add_theme_font_size_override("font_size", 12)
+	zoom_in.custom_minimum_size = Vector2(40.0, 36.0)
+	zoom_in.add_theme_font_size_override("font_size", 16)
 	_style_book_button(zoom_in)
 	zoom_in.pressed.connect(func() -> void: _set_graph_zoom(_graph_zoom + 0.15))
 	controls.add_child(zoom_in)
 	var zoom_reset := Button.new()
 	zoom_reset.text = "↺"
-	zoom_reset.custom_minimum_size = Vector2(32.0, 28.0)
-	zoom_reset.add_theme_font_size_override("font_size", 10)
+	zoom_reset.custom_minimum_size = Vector2(40.0, 36.0)
+	zoom_reset.add_theme_font_size_override("font_size", 15)
 	zoom_reset.tooltip_text = "Đặt lại zoom"
 	_style_book_button(zoom_reset)
 	zoom_reset.pressed.connect(func() -> void: _set_graph_zoom(1.0, true))
@@ -851,6 +872,115 @@ func _set_graph_zoom(value: float, reset_pan: bool = false) -> void:
 	if is_instance_valid(_active_graph):
 		_active_graph.set_zoom(_graph_zoom, reset_pan)
 	_update_zoom_label()
+
+
+func _build_reset_confirmation() -> void:
+	_reset_shade = ColorRect.new()
+	_reset_shade.name = "SkillResetShade"
+	_reset_shade.color = Color(0.012, 0.01, 0.008, 0.72)
+	_reset_shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	_reset_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_reset_shade.visible = false
+	_reset_shade.z_index = 1
+	add_child(_reset_shade)
+
+	_reset_dialog = PanelContainer.new()
+	_reset_dialog.name = "SkillResetConfirmation"
+	_reset_dialog.mouse_filter = Control.MOUSE_FILTER_STOP
+	_reset_dialog.visible = false
+	_reset_dialog.z_index = 2
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("27303a")
+	panel_style.border_color = Color("c3a875")
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(4)
+	panel_style.content_margin_left = 24.0
+	panel_style.content_margin_right = 24.0
+	panel_style.content_margin_top = 18.0
+	panel_style.content_margin_bottom = 18.0
+	_reset_dialog.add_theme_stylebox_override("panel", panel_style)
+	add_child(_reset_dialog)
+
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+	_reset_dialog.add_child(body)
+	var title := _label("⚠  Hoàn điểm kỹ năng?", 21, Color("f1c56b"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(title)
+	var separator := HSeparator.new()
+	separator.add_theme_color_override("color", Color("a78b5a"))
+	body.add_child(separator)
+	var message := _label("Tất cả điểm kỹ năng đã phân bổ sẽ được hoàn lại. Bạn có muốn tiếp tục không?", 16, Color("f0e8d8"))
+	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	message.custom_minimum_size.y = 48.0
+	body.add_child(message)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 12)
+	body.add_child(actions)
+	_reset_back_button = Button.new()
+	_reset_back_button.text = "▶  Quay lại"
+	_reset_back_button.custom_minimum_size = Vector2(0.0, 46.0)
+	_reset_back_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_reset_back_button.add_theme_font_size_override("font_size", 16)
+	_style_reset_confirmation_button(_reset_back_button, true)
+	_reset_back_button.pressed.connect(_close_skill_tree_reset)
+	actions.add_child(_reset_back_button)
+	_reset_confirm_button = Button.new()
+	_reset_confirm_button.text = "Hoàn điểm"
+	_reset_confirm_button.custom_minimum_size = Vector2(0.0, 46.0)
+	_reset_confirm_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_reset_confirm_button.add_theme_font_size_override("font_size", 16)
+	_style_reset_confirmation_button(_reset_confirm_button, false)
+	_reset_confirm_button.pressed.connect(_confirm_skill_tree_reset)
+	actions.add_child(_reset_confirm_button)
+
+func _style_reset_confirmation_button(button: Button, safe_action: bool) -> void:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("d99b4e") if safe_action else Color("87483f")
+	style.border_color = Color("ffe0a0") if safe_action else Color("ad675b")
+	style.set_border_width_all(2 if safe_action else 1)
+	style.set_corner_radius_all(3)
+	var hover := style.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("efad60") if safe_action else Color("a35b50")
+	var focus := style.duplicate() as StyleBoxFlat
+	focus.border_color = Color("fff0bb")
+	focus.set_border_width_all(3)
+	button.add_theme_stylebox_override("normal", style)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", style)
+	button.add_theme_stylebox_override("focus", focus)
+	button.add_theme_color_override("font_color", Color("27190e") if safe_action else Color("f2dfc3"))
+	button.add_theme_color_override("font_hover_color", Color("27190e") if safe_action else Color("fff0db"))
+
+func _layout_reset_dialog() -> void:
+	if not is_instance_valid(_reset_dialog):
+		return
+	var viewport_size := get_viewport_rect().size
+	var dialog_size := Vector2(minf(500.0, viewport_size.x - 32.0), minf(250.0, viewport_size.y - 32.0))
+	_reset_dialog.size = dialog_size
+	_reset_dialog.position = (viewport_size - dialog_size) * 0.5
+
+func _request_skill_tree_reset() -> void:
+	if _transitioning or not is_instance_valid(_reset_dialog):
+		return
+	_layout_reset_dialog()
+	_reset_shade.show()
+	_reset_dialog.show()
+	_reset_back_button.grab_focus()
+
+func _close_skill_tree_reset() -> void:
+	if is_instance_valid(_reset_dialog):
+		_reset_dialog.hide()
+	if is_instance_valid(_reset_shade):
+		_reset_shade.hide()
+	if is_instance_valid(_reset_trigger_button) and _is_open:
+		_reset_trigger_button.grab_focus()
+
+func _confirm_skill_tree_reset() -> void:
+	if not _transitioning:
+		_close_skill_tree_reset()
+		GameManager.reset_skill_tree()
 
 
 func _on_graph_zoom_changed(value: float) -> void:
@@ -867,17 +997,19 @@ func _reset_skill_description() -> void:
 	if not is_instance_valid(_description_title) or not is_instance_valid(_description_body):
 		return
 	if is_instance_valid(_confirm_button):
-		_confirm_button.visible = false
+		_confirm_button.visible = true
+		_confirm_button.disabled = true
+		_confirm_button.text = "CHỌN KỸ NĂNG"
 	_description_title.add_theme_color_override("font_color", INK)
 	if _tab == "character":
-		_description_title.text = "CÂY NHÂN VẬT"
-		_description_body.text = "Điểm dùng chung cho các nhánh. Rê chuột xem chi tiết; chọn kỹ năng rồi xác nhận bên trái.\n\nCuộn để zoom; chuột trái/giữa để kéo."
+		_description_title.text = "NHÂN VẬT"
+		_description_body.text = "Điểm kỹ năng dùng chung cho các nhánh. Chọn một nút để xem hiệu ứng, điều kiện và giá nâng cấp; nút xác nhận sẽ sáng khi có thể mua."
 	elif GameManager.weapon_form == "":
-		_description_title.text = "CHỌN NGUYÊN TỐ"
-		_description_body.text = "Chọn nguyên tố rồi xác nhận bên trái. Mỗi nhánh cần 1 SP.\n\nCuộn để zoom; chuột trái/giữa để kéo."
+		_description_title.text = "DAO GĂM CƠ BẢN · CHỌN NGUYÊN TỐ"
+		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP."
 	else:
-		_description_title.text = "CÂY VŨ KHÍ"
-		_description_body.text = "Mốc kỹ năng: 1 / 4 / 6 / 9 SP. Tiến hóa và tuyệt kỹ cần mở nhánh trước. Chọn kỹ năng rồi xác nhận bên trái.\n\nCuộn để zoom; chuột trái/giữa để kéo."
+		_description_title.text = "DAO GĂM · %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
+		_description_body.text = "Mở chiêu khi đã nhận đủ 1 / 4 / 6 / 9 SP. Rê chuột hoặc chọn nút để xem hiệu ứng, điều kiện và giá."
 
 
 func _show_skill_description(source: Control, title: String, description: String, color: Color) -> void:
@@ -900,11 +1032,10 @@ func _show_skill_description(source: Control, title: String, description: String
 	_description_body.text = description
 	_description_title.add_theme_color_override("font_color", Color("60472f").lerp(color.darkened(0.48), 0.25))
 	if is_instance_valid(_confirm_button):
-		var show_action := is_instance_valid(_selected_node) and source == _selected_node \
-			and _selected_node.action_callback.is_valid()
-		if not show_action:
-			_confirm_button.release_focus()
-		_confirm_button.visible = show_action
+		_confirm_button.release_focus()
+		_confirm_button.visible = true
+		_confirm_button.disabled = true
+		_confirm_button.text = "CHỌN KỸ NĂNG"
 
 
 func _on_skill_node_activated(node: SkillTreeNode) -> void:
@@ -928,7 +1059,9 @@ func _show_selected_node() -> void:
 	if not is_instance_valid(_confirm_button) or not _selected_node.action_callback.is_valid():
 		if is_instance_valid(_confirm_button):
 			_confirm_button.release_focus()
-			_confirm_button.visible = false
+			_confirm_button.visible = true
+			_confirm_button.disabled = true
+			_confirm_button.text = "CHỈ XEM"
 		return
 	_confirm_button.visible = true
 	_confirm_button.disabled = not _selected_node.action_available

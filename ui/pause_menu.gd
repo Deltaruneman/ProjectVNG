@@ -184,12 +184,12 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if not is_open:
-		if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		if event.is_action_pressed("ui_cancel"):
 			if open_menu():
 				get_viewport().set_input_as_handled()
 		return
 	if not _binding_action.is_empty():
-		if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		if event.is_action_pressed("ui_cancel"):
 			_cancel_binding()
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 			var error := GameSettings.bind_event(_binding_action, _binding_slot, event)
@@ -198,7 +198,7 @@ func _input(event: InputEvent) -> void:
 				_cancel_binding()
 		get_viewport().set_input_as_handled()
 		return
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+	if event.is_action_pressed("ui_cancel"):
 		if not _confirmation.is_empty():
 			_cancel_confirmation()
 		elif _page == "settings":

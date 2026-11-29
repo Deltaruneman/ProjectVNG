@@ -6,6 +6,29 @@ const FARM_ICONS := "res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/"
 const GOLD := Color("f1e2b6")
 const INK := Color("3f2419")
 const SKIN_ROOT := "res://assets/ui/hearthmark/"
+
+class InventorySlotGlyph extends Control:
+	var kind: String = ""
+
+	func _draw() -> void:
+		var ink := Color("a3a8b0")
+		draw_set_transform(Vector2(7, 7), 0.0, Vector2(1.25, 1.25))
+		match kind:
+			"main":
+				draw_line(Vector2(23, 5), Vector2(23, 31), ink, 2.0, true)
+				draw_line(Vector2(13, 31), Vector2(33, 31), ink, 2.0, true)
+				draw_line(Vector2(23, 32), Vector2(23, 42), ink, 2.0, true)
+				draw_line(Vector2(19, 42), Vector2(27, 42), ink, 2.0, true)
+			"armor":
+				var shield := PackedVector2Array([Vector2(23, 5), Vector2(36, 10), Vector2(34, 28), Vector2(23, 40), Vector2(12, 28), Vector2(10, 10), Vector2(23, 5)])
+				draw_polyline(shield, ink, 2.0, true)
+			"consumable":
+				var bottle := PackedVector2Array([Vector2(18, 5), Vector2(28, 5), Vector2(28, 15), Vector2(34, 23), Vector2(34, 38), Vector2(12, 38), Vector2(12, 23), Vector2(18, 15), Vector2(18, 5)])
+				draw_polyline(bottle, ink, 2.0, true)
+			"charm":
+				draw_line(Vector2(23, 5), Vector2(23, 14), ink, 2.0, true)
+				draw_arc(Vector2(23, 28), 13.0, 0.0, TAU, 24, ink, 2.0, true)
+
 var is_open := false
 var page := "equipment"
 var selected := ""
@@ -13,6 +36,7 @@ var _previous_mouse := Input.MOUSE_MODE_VISIBLE
 var _closing := false
 var _root: Control
 var _panel: PanelContainer
+var _loadout: VBoxContainer
 var _list: VBoxContainer
 var _detail: VBoxContainer
 var _balance: Label
@@ -22,10 +46,15 @@ var _title: Label
 var _skin_data: Dictionary = {}
 var _skin_cache: Dictionary = {}
 var _cheat_menu: CanvasLayer
+var _grayscale_material: ShaderMaterial
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 115
+	var grayscale_shader := Shader.new()
+	grayscale_shader.code = "shader_type canvas_item;\nvoid fragment() { vec4 texel = texture(TEXTURE, UV) * COLOR; float gray = dot(texel.rgb, vec3(0.299, 0.587, 0.114)); COLOR = vec4(vec3(gray), texel.a); }"
+	_grayscale_material = ShaderMaterial.new()
+	_grayscale_material.shader = grayscale_shader
 	_skin_data = JSON.parse_string(FileAccess.get_file_as_string(SKIN_ROOT + "slices.json"))
 	_build()
 	_cheat_menu = CHEAT_MENU_SCRIPT.new()
@@ -96,17 +125,30 @@ func _build() -> void:
 	_balance = _label("", 17)
 	header.add_child(_balance)
 	_button(header, "Đóng · Esc", close_menu)
-	_tabs = HBoxContainer.new()
-	body.add_child(_tabs)
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	columns.add_theme_constant_override("separation", 18)
+	columns.add_theme_constant_override("separation", 12)
 	body.add_child(columns)
-	_list = _scroll_column(columns, 1.25)
-	_detail = _scroll_column(columns, 1.0, true)
-	_status = _label("B · Túi đồ", 14)
+	_loadout = _scroll_column(columns, 0.82)
+	_list = _scroll_column(columns, 1.35)
+	_detail = _scroll_column(columns, 1.08, true)
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 12)
+	body.add_child(footer)
+	var shortcut_hint := HBoxContainer.new()
+	shortcut_hint.add_theme_constant_override("separation", 12)
+	shortcut_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(shortcut_hint)
+	for shortcut in [["B", "Mở/đóng túi"], ["Q", "Dùng nhanh"], ["Esc", "Đóng"]]:
+		var group := HBoxContainer.new()
+		group.add_theme_constant_override("separation", 4)
+		shortcut_hint.add_child(group)
+		_key_chip(group, str(shortcut[0]))
+		group.add_child(_label(str(shortcut[1]), 13))
+	_status = _label("", 13)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(_status)
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	footer.add_child(_status)
 
 func _scroll_column(parent: Control, ratio: float, parchment: bool = false) -> VBoxContainer:
 	var holder := PanelContainer.new()
@@ -145,6 +187,14 @@ func _button(parent: Control, value: String, action: Callable) -> Button:
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button
+
+func _key_chip(parent: Control, value: String) -> void:
+	var chip := PanelContainer.new()
+	chip.add_theme_stylebox_override("panel", _skin("slot_normal", 3))
+	parent.add_child(chip)
+	var key := _label(value, 10)
+	key.add_theme_color_override("font_color", GOLD)
+	chip.add_child(key)
 
 func _clear(parent: Node) -> void:
 	for child in parent.get_children():
@@ -224,12 +274,16 @@ func _refresh() -> void:
 		return
 	_refresh_balance()
 	_layout.call_deferred()
-	_clear(_tabs)
+	_clear(_loadout)
 	_clear(_list)
 	_clear(_detail)
 	_title.text = "BÀN ENCHANT" if page == "enchant" else "TÚI ĐỒ"
+	_build_loadout()
+	_tabs = HBoxContainer.new()
+	_tabs.add_theme_constant_override("separation", 6)
+	_list.add_child(_tabs)
 	for entry in [["equipment", "Trang bị"], ["consumables", "Tiêu hao"], ["farm_items", "Nông sản"]]:
-		var tab := _button(_tabs, entry[1], _show_page.bind(entry[0]))
+		var tab := _button(_tabs, "%s  %d" % [entry[1], _tab_count(str(entry[0]))], _show_page.bind(entry[0]))
 		for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 			tab.add_theme_stylebox_override(state, _skin("tab_wood_active" if page == entry[0] else "tab_wood_inactive", 10))
 		tab.add_theme_color_override("font_disabled_color", GOLD)
@@ -240,8 +294,6 @@ func _refresh() -> void:
 	if page == "farm_items":
 		_build_farm_items()
 		return
-	if page == "equipment":
-		_equipment_summary()
 	_paragraph(_list, "VẬT PHẨM TRONG TÚI" if page == "equipment" else "VẬT PHẨM TIÊU HAO")
 	var grid := GridContainer.new()
 	grid.name = "InventoryGrid"
@@ -249,43 +301,137 @@ func _refresh() -> void:
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	_list.add_child(grid)
-	var found := false
+	var visible_items: Array[String] = []
 	for uid: String in GameManager.inventory.items:
 		var data := CATALOG.item(GameManager.inventory.items[uid].definition)
 		if data.slot == "offhand":
 			continue
-		if (data.slot == "consumable") != (page == "consumables"):
+		if page == "consumables" and data.slot != "consumable":
 			continue
-		found = true
+		if page == "equipment" and data.slot == "consumable":
+			continue
+		visible_items.append(uid)
+	if not visible_items.is_empty() and not visible_items.has(selected):
+		selected = visible_items[0]
+	for uid: String in visible_items:
 		_item_tile(grid, uid)
-	if not found:
-		_paragraph(_list, "Túi đang trống. P → Nhận bộ vật phẩm để thử.")
-	var has_detail := false
-	if GameManager.inventory.items.has(selected):
-		var slot := str(CATALOG.item(GameManager.inventory.items[selected].definition).slot)
-		if (slot == "consumable") == (page == "consumables"):
-			_item_details(selected)
-			has_detail = true
-	if not has_detail:
-		_paragraph(_detail, "CHỌN MỘT VẬT PHẨM")
-		_paragraph(_detail, "Bấm vào ô đồ để xem đặc tính, trang bị hoặc sử dụng. Nhãn TRANG BI cho biết vật phẩm đã được trang bị.")
+	for index in range(maxi(20, visible_items.size()) - visible_items.size()):
+		_empty_grid_tile(grid, index + visible_items.size() + 1)
+	if visible_items.is_empty():
+		_paragraph(_detail, "Chưa có vật phẩm ở mục này.")
+	else:
+		_item_details(selected)
 
-func _build_farm_items() -> void:
-	var raw: Variant = GameManager.flags.get("garden_farm_v1", {})
-	var farm: Dictionary = raw if raw is Dictionary else {}
+func _tab_count(target: String) -> int:
+	if target == "equipment":
+		var equipment_total := 0
+		for uid: String in GameManager.inventory.items:
+			var slot := str(CATALOG.item(GameManager.inventory.items[uid].definition).slot)
+			if slot in ["main", "armor", "charm"]:
+				equipment_total += 1
+		return equipment_total
+	if target == "consumables":
+		var consumable_total := 0
+		for uid: String in GameManager.inventory.items:
+			if CATALOG.item(GameManager.inventory.items[uid].definition).slot == "consumable":
+				consumable_total += int(GameManager.inventory.items[uid].get("count", 1))
+		return consumable_total
+	var farm := _farm_data()
 	var seeds: Dictionary = farm.get("seeds", {}) if farm.get("seeds", {}) is Dictionary else {}
 	var produce: Dictionary = farm.get("produce", {}) if farm.get("produce", {}) is Dictionary else {}
+	var farm_total := 0
+	for crop: String in FARM_CROPS:
+		farm_total += maxi(0, int(seeds.get(crop, 0))) + maxi(0, int(produce.get(crop, 0)))
+	return farm_total
+
+func _farm_data() -> Dictionary:
+	var raw: Variant = GameManager.flags.get("garden_farm_v1", {})
+	return raw if raw is Dictionary else {}
+
+func _empty_grid_tile(parent: Control, number: int) -> void:
+	var tile := PanelContainer.new()
+	tile.name = "EmptySlot_%d" % number
+	tile.custom_minimum_size = Vector2(72, 72)
+	tile.add_theme_stylebox_override("panel", _empty_slot_style())
+	parent.add_child(tile)
+
+func _empty_slot_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("292b30")
+	style.border_color = Color("737982")
+	style.set_border_width_all(2)
+	style.content_margin_left = 3.0
+	style.content_margin_top = 3.0
+	style.content_margin_right = 3.0
+	style.content_margin_bottom = 3.0
+	return style
+
+func _build_loadout() -> void:
+	_paragraph(_loadout, "ĐANG TRANG BỊ")
+	for slot_row in [["main", "armor"], ["consumable", "charm"]]:
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", 8)
+		_loadout.add_child(line)
+		for slot: String in slot_row:
+			var box := VBoxContainer.new()
+			box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			line.add_child(box)
+			var heading_row := HBoxContainer.new()
+			heading_row.alignment = BoxContainer.ALIGNMENT_CENTER
+			box.add_child(heading_row)
+			heading_row.add_child(_label("Tiêu hao" if slot == "consumable" else str(CATALOG.SLOTS[slot]).replace(" · Q", ""), 12))
+			if slot == "consumable":
+				_key_chip(heading_row, "Q")
+			var uid := str(GameManager.inventory.equipped.get(slot, ""))
+			if GameManager.inventory.items.has(uid):
+				_item_tile(box, uid, true)
+			else:
+				_empty_equipment_slot(box, slot)
+	var stats_panel := PanelContainer.new()
+	stats_panel.add_theme_stylebox_override("panel", _skin("panel_stone", 8))
+	stats_panel.size_flags_vertical = Control.SIZE_SHRINK_END
+	_loadout.add_child(stats_panel)
+	var summary := VBoxContainer.new()
+	stats_panel.add_child(summary)
+	var player := get_tree().get_first_node_in_group("player") as Player
+	_paragraph(summary, "Sát thương  %d" % (player.attack_damage if player != null else 0))
+	_paragraph(summary, "HP tối đa  %d" % (player.max_health if player != null else 0))
+
+func _empty_equipment_slot(parent: Control, slot: String) -> void:
+	var tile := PanelContainer.new()
+	tile.name = "EmptyEquipment_%s" % slot
+	tile.custom_minimum_size = Vector2(100, 100)
+	tile.add_theme_stylebox_override("panel", _empty_slot_style())
+	var icon := InventorySlotGlyph.new()
+	icon.kind = slot
+	icon.custom_minimum_size = Vector2(64, 64)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	tile.add_child(center)
+	center.add_child(icon)
+	parent.add_child(tile)
+
+func _build_farm_items() -> void:
+	var farm := _farm_data()
+	var seeds: Dictionary = farm.get("seeds", {}) if farm.get("seeds", {}) is Dictionary else {}
+	var produce: Dictionary = farm.get("produce", {}) if farm.get("produce", {}) is Dictionary else {}
+	_paragraph(_list, "HẠT GIỐNG & NÔNG SẢN")
+	var grid := GridContainer.new()
+	grid.name = "FarmItemsGrid"
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	_list.add_child(grid)
+	var ids: Array[String] = []
 	for kind in ["seeds", "produce"]:
-		_paragraph(_list, "HẠT GIỐNG" if kind == "seeds" else "NÔNG SẢN")
-		var grid := GridContainer.new()
-		grid.name = "FarmSeeds" if kind == "seeds" else "FarmProduce"
-		grid.columns = 4
-		grid.add_theme_constant_override("h_separation", 8)
-		grid.add_theme_constant_override("v_separation", 8)
-		_list.add_child(grid)
 		var counts: Dictionary = seeds if kind == "seeds" else produce
 		for crop: String in FARM_CROPS:
+			var id := "farm:%s:%s" % [kind, crop]
+			ids.append(id)
 			_farm_tile(grid, kind, crop, maxi(0, int(counts.get(crop, 0))))
+	if not ids.has(selected):
+		selected = ids[0]
 	var parts := selected.split(":")
 	if parts.size() == 3 and parts[0] == "farm" and parts[1] in ["seeds", "produce"] and FARM_CROPS.has(parts[2]):
 		var kind := str(parts[1])
@@ -300,6 +446,8 @@ func _build_farm_items() -> void:
 		_paragraph(_detail, ("Hạt giống · " if kind == "seeds" else "Nông sản · ") + str(FARM_CROPS[crop]))
 		_paragraph(_detail, "Số lượng: %d" % maxi(0, count))
 		_paragraph(_detail, "Dùng F tại ô đất trống để trồng. Cây lớn sau 90 giây." if kind == "seeds" else "Thu hoạch từ cây đã trưởng thành trong khu vườn.")
+		if kind == "seeds" and count > 0:
+			_button(_detail, "Trồng hạt giống", func() -> void: _status.text = "Mang hạt giống đến một ô đất trống và nhấn F.")
 	else:
 		_paragraph(_detail, "CHỌN MỘT VẬT PHẨM")
 		_paragraph(_detail, "Chọn hạt giống hoặc nông sản để xem số lượng và thông tin.")
@@ -312,88 +460,77 @@ func _farm_tile(parent: Control, kind: String, crop: String, count: int) -> void
 	var id := "farm:%s:%s" % [kind, crop]
 	var tile := _button(parent, "", _select.bind(id))
 	tile.name = "Farm_%s_%s" % [kind, crop]
-	tile.custom_minimum_size = Vector2(84, 94)
+	tile.custom_minimum_size = Vector2(72, 72)
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var asset := "slot_selected" if selected == id or state in ["pressed", "focus"] else ("slot_hover" if state == "hover" else "slot_normal")
-		tile.add_theme_stylebox_override(state, _skin(asset, 6))
+		if count == 0:
+			tile.add_theme_stylebox_override(state, _empty_slot_style())
+		else:
+			var asset := "slot_selected" if selected == id or state in ["pressed", "focus"] else ("slot_hover" if state == "hover" else "slot_normal")
+			tile.add_theme_stylebox_override(state, _skin(asset, 6))
 	var icon := TextureRect.new()
 	icon.texture = _farm_icon(kind, crop)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.position = Vector2(14, 8)
-	icon.size = Vector2(56, 52)
+	icon.position = Vector2(12, 3)
+	icon.size = Vector2(48, 44)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tile.add_child(icon)
-	var caption := _label(str(FARM_CROPS[crop]), 12)
-	caption.position = Vector2(5, 65)
-	caption.size = Vector2(74, 20)
+	var caption := _label(("Hạt · " if kind == "seeds" else "Nông · ") + str(FARM_CROPS[crop]), 11)
+	caption.position = Vector2(3, 49)
+	caption.size = Vector2(66, 18)
 	caption.clip_text = true
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tile.add_child(caption)
 	var badge := _label(str(count), 14)
 	badge.name = "Count"
-	badge.position = Vector2(60, 3)
+	badge.position = Vector2(52, 3)
 	badge.add_theme_color_override("font_color", GOLD)
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tile.add_child(badge)
-
-func _equipment_summary() -> void:
-	_paragraph(_list, "ĐANG TRANG BỊ")
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	_list.add_child(row)
-	for slot: String in CATALOG.SLOTS:
-		var column := VBoxContainer.new()
-		row.add_child(column)
-		var heading := _label(str(CATALOG.SLOTS[slot]), 12)
-		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		column.add_child(heading)
-		var uid := str(GameManager.inventory.equipped[slot])
-		if uid != "":
-			_item_tile(column, uid, true)
-		else:
-			var empty := _button(column, "—", func() -> void: pass)
-			empty.custom_minimum_size = Vector2(84, 72)
-			empty.add_theme_stylebox_override("normal", _skin("slot_normal", 6))
-			empty.add_theme_stylebox_override("disabled", _skin("slot_normal", 6))
-			empty.disabled = true
+	if count == 0:
+		icon.material = _grayscale_material
+		icon.modulate = Color(0.66, 0.68, 0.72, 0.82)
+		caption.add_theme_color_override("font_color", Color("9398a0"))
+		badge.add_theme_color_override("font_color", Color("a0a5ac"))
 
 func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 	var entry: Dictionary = GameManager.inventory.items[uid]
 	var data := CATALOG.item(entry.definition)
 	var is_equipped := GameManager.inventory.equipped.values().has(uid)
 	var tile := _button(parent, "", _select.bind(uid))
-	tile.custom_minimum_size = Vector2(84, 72 if equipment else 94)
+	tile.custom_minimum_size = Vector2(100, 100) if equipment else Vector2(72, 72)
 	tile.tooltip_text = ""
+	var equipped_highlight := is_equipped
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var art := "slot_selected" if selected == uid or state in ["pressed", "focus"] else ("slot_hover" if state == "hover" else "slot_normal")
+		var art := "slot_selected" if selected == uid or equipped_highlight or state in ["pressed", "focus"] else ("slot_hover" if state == "hover" else "slot_normal")
 		tile.add_theme_stylebox_override(state, _skin(art, 6))
 	var icon := TextureRect.new()
 	icon.texture = CATALOG.texture(entry.definition)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.position = Vector2(14, 18) if is_equipped else Vector2(14, 8)
-	icon.size = Vector2(56, 42) if is_equipped else Vector2(56, 52)
+	icon.position = Vector2(10, 18) if equipment else Vector2(12, 3)
+	icon.size = Vector2(80, 76) if equipment else Vector2(48, 44)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tile.add_child(icon)
 	if not equipment:
 		var caption := _label(str(data.name).split(" · ")[0], 12)
-		caption.position = Vector2(5, 65)
-		caption.size = Vector2(74, 20)
+		caption.position = Vector2(3, 51)
+		caption.size = Vector2(66, 18)
 		caption.clip_text = true
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.add_child(caption)
 	if is_equipped or data.slot == "consumable":
-		var badge := _label("TRANG BI" if data.slot != "consumable" else str(entry.count), 9 if data.slot != "consumable" else 14)
+		var badge := _label(str(entry.count) if data.slot == "consumable" else "ĐANG DÙNG", 9 if data.slot != "consumable" else 14)
 		badge.name = "EquippedBadge" if data.slot != "consumable" else "StackCount"
 		if data.slot != "consumable":
-			badge.position = Vector2(2, 2)
-			badge.size = Vector2(80, 16)
+			badge.position = Vector2(3, 2) if equipment else Vector2(2, 2)
+			badge.size = Vector2(94, 16) if equipment else Vector2(66, 16)
+			badge.add_theme_font_size_override("font_size", 10 if equipment else 8)
 			badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		else:
-			badge.position = Vector2(60, 3)
+			badge.position = Vector2(52, 3)
 		badge.add_theme_color_override("font_color", GOLD)
 		if data.slot != "consumable":
 			badge.add_theme_color_override("font_outline_color", INK)
@@ -402,6 +539,8 @@ func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 		tile.add_child(badge)
 
 func _select(uid: String) -> void:
+	if uid.begins_with("farm:"):
+		page = "farm_items"
 	if page == "equipment" and GameManager.inventory.items.has(uid) and CATALOG.item(GameManager.inventory.items[uid].definition).slot == "consumable":
 		page = "consumables"
 	selected = uid
@@ -417,7 +556,18 @@ func _item_details(uid: String) -> void:
 	art.custom_minimum_size = Vector2(100, 90)
 	_detail.add_child(art)
 	_paragraph(_detail, str(data.name))
+	_paragraph(_detail, "Loại · " + str(CATALOG.SLOTS.get(data.slot, "Vật phẩm")).replace(" · Q", ""))
+	if data.slot == "consumable":
+		_paragraph(_detail, "Số lượng · %d" % int(entry.get("count", 1)))
+	if data.has("bonus"):
+		_paragraph(_detail, "Sát thương cộng thêm · +%d" % int(data.bonus))
+	if data.has("health"):
+		_paragraph(_detail, "HP tối đa · +%d" % int(data.health))
+	if data.has("skill_damage_bonus"):
+		_paragraph(_detail, "Sát thương kỹ năng · +%d" % int(data.skill_damage_bonus))
 	_paragraph(_detail, str(data.description))
+	if GameManager.inventory.equipped.values().has(uid):
+		_paragraph(_detail, "ĐANG DÙNG")
 	for enchant: String in entry.enchants:
 		_paragraph(_detail, "%s %d" % [CATALOG.ENCHANTS.get(enchant, {}).get("name", enchant), entry.enchants[enchant]])
 	for enchant: String in entry.get("inactive_enchants", {}):

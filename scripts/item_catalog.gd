@@ -14,7 +14,7 @@ const ENCHANTS := {
 	"resonance": {"name": "Cường hóa cộng hưởng", "text": "+1 sát thương skill cùng hệ mỗi cấp", "max": 3, "elemental": true},
 	"affliction": {"name": "Dư âm nguyên tố", "text": "+1 giây hiệu ứng nguyên tố mỗi cấp", "max": 3, "elemental": true},
 }
-const SLOTS := {"main": "Vũ khí", "consumable": "Tiêu hao · Q", "armor": "Giáp", "charm": "Bùa"}
+const SLOTS := {"main": "Vũ khí", "consumable": "Tiêu hao", "armor": "Giáp", "charm": "Bùa"}
 const WEAPON_ELEMENTS := {"sword": "lightning", "axe": "ice", "spear": "fire", "dagger": "wind"}
 const ELEMENTS := {"wind": "Phong", "fire": "Hỏa", "ice": "Băng", "lightning": "Lôi"}
 
@@ -24,7 +24,7 @@ static func definitions() -> Dictionary:
 	if not _definitions.is_empty():
 		return _definitions
 	var items := {
-		"starter_blade": {"name": "Blade cũ", "slot": "main", "legacy": true, "unlimited_enchants": true, "texture_path": "res://assets/models/objects/item4.png", "description": "Blade khởi đầu với hình gốc. Không có hệ riêng. Không giới hạn số dòng hay cấp enchant; vẫn tiêu SP theo cấp."},
+		"starter_blade": {"name": "Kiếm cũ", "slot": "main", "legacy": true, "unlimited_enchants": true, "texture_path": "res://assets/models/objects/item4.png", "description": "Kiếm khởi đầu với hình gốc. Không có hệ riêng. Không giới hạn số dòng hay cấp enchant; vẫn tiêu SP theo cấp."},
 		"bow": {"name": "Cung săn", "slot": "offhand", "icon": "BowT1", "projectile_icon": "SpearT1", "description": "Bắn một mũi tên theo tâm ngắm. Không có hệ riêng; nâng cấp skill 1 truyền nguyên tố đang dùng."},
 		"throwing_knife": {"name": "Dao ném", "slot": "offhand", "icon": "DaggerT1", "projectile_icon": "DaggerT1", "description": "Ném dao theo tâm ngắm. Không có hệ riêng; nâng cấp skill 1 truyền nguyên tố đang dùng."},
 		"armor": {"name": "Giáp hộ vệ", "slot": "armor", "icon": "ArmorT1", "description": "Ô giáp thử nghiệm. Chỉ số chờ thiết kế."},

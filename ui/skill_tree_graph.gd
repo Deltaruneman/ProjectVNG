@@ -109,13 +109,22 @@ func _draw() -> void:
 	for index in _link_starts.size():
 		var start := _transform_point(size * _link_starts[index])
 		var finish := _transform_point(size * _link_ends[index])
-		var color := Color("a58a5f")
+		var color := Color("987e58")
 		if _link_unlocked[index]:
-			color = Color("775331").lerp(_link_colors[index].darkened(0.5), 0.24)
+			color = Color("67472b").lerp(_link_colors[index], 0.34)
 		else:
-			color.a = 0.55
+			color.a = 0.84
 		var bend := (finish.y - start.y) * 0.48
 		var points := PackedVector2Array()
 		for step in 17:
 			points.append(start.bezier_interpolate(start + Vector2(0, bend), finish - Vector2(0, bend), finish, float(step) / 16.0))
-		draw_polyline(points, color, (1.8 if _link_unlocked[index] else 1.0) * zoom_level, true)
+		draw_polyline(points, color, (3.2 if _link_unlocked[index] else 1.8) * zoom_level, true)
+		var direction := (points[16] - points[15]).normalized()
+		var side := Vector2(-direction.y, direction.x)
+		var arrow_size := (6.0 if _link_unlocked[index] else 4.0) * zoom_level
+		var arrow_center := points[15]
+		draw_colored_polygon(PackedVector2Array([
+			arrow_center + direction * arrow_size,
+			arrow_center - direction * arrow_size + side * arrow_size * 0.72,
+			arrow_center - direction * arrow_size - side * arrow_size * 0.72,
+		]), color)

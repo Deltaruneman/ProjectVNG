@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://mnro5au0t0ks"
 path.s3tc="res://.godot/imported/chest_gold_close_01.png-1f8f8a0219c0bed6c8f7ad59da27f2c1.s3tc.ctex"
+path.etc2="res://.godot/imported/chest_gold_close_01.png-1f8f8a0219c0bed6c8f7ad59da27f2c1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/object/chest/chest_gold_close_01.png"
-dest_files=["res://.godot/imported/chest_gold_close_01.png-1f8f8a0219c0bed6c8f7ad59da27f2c1.s3tc.ctex"]
+dest_files=["res://.godot/imported/chest_gold_close_01.png-1f8f8a0219c0bed6c8f7ad59da27f2c1.s3tc.ctex", "res://.godot/imported/chest_gold_close_01.png-1f8f8a0219c0bed6c8f7ad59da27f2c1.etc2.ctex"]
 
 [params]
 
