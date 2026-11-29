@@ -16,7 +16,8 @@ const SIZES := [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1600, 900), Ve
 const LIMITS := [0, 30, 60, 90, 120, 144, 165, 240]
 const BASE := {
 	"master": 1.0, "music": 0.8, "sfx": 1.0, "ui": 0.8,
-	"mute": false, "background_mute": true, "window_mode": 0, "resolution": 1,
+	"mute": false, "music_muted": false, "sfx_muted": false, "ui_muted": false,
+	"background_mute": true, "window_mode": 0, "resolution": 1,
 	"vsync": true, "fps_limit": 0, "render_scale": 1.0, "msaa": 0, "show_fps": false,
 }
 var values: Dictionary = {}
@@ -202,10 +203,17 @@ func clear_binding(action: String, slot: int) -> String:
 
 func binding_text(binding: Dictionary) -> String:
 	if binding.has("key"):
-		return OS.get_keycode_string(binding.key)
+		var key := int(binding.key)
+		var display := {
+			KEY_UP: "↑", KEY_DOWN: "↓", KEY_LEFT: "←", KEY_RIGHT: "→",
+			KEY_SPACE: "Space", KEY_ENTER: "Enter", KEY_KP_ENTER: "Enter",
+			KEY_ESCAPE: "Esc", KEY_SHIFT: "Shift", KEY_TAB: "Tab", KEY_BACKSPACE: "Backspace",
+			KEY_DELETE: "Delete", KEY_HOME: "Home", KEY_END: "End",
+		}
+		return str(display[key]) if display.has(key) else OS.get_keycode_string(key)
 	if binding.has("mouse"):
 		return {1: "Chuột trái", 2: "Chuột phải", 3: "Chuột giữa", 8: "Chuột 4", 9: "Chuột 5"}.get(binding.mouse, "Chuột")
-	return "—"
+	return "Chưa gán"
 
 func apply_bindings() -> void:
 	for action: String in bindings:
@@ -233,7 +241,7 @@ func apply_audio() -> void:
 	for pair in [["Master", "master"], ["Music", "music"], ["SFX", "sfx"], ["UI", "ui"]]:
 		var index := AudioServer.get_bus_index(pair[0])
 		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(0.0001, values[pair[1]])))
-		AudioServer.set_bus_mute(index, values[pair[1]] <= 0.0)
+		AudioServer.set_bus_mute(index, values[pair[1]] <= 0.0 or values.get(pair[1] + "_muted", false))
 	AudioServer.set_bus_mute(0, values.mute or values.master <= 0.0 or (values.background_mute and not _focused))
 
 func _notification(what: int) -> void:

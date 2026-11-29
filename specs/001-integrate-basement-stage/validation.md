@@ -2927,3 +2927,111 @@ The user-provided screenshot shows the built-in `ConfirmationDialog` consuming a
 Files/purpose: `ui/skill_tree_layout.gd` implements the compact modal, focus/cancel handling and responsive centering; `specs/001-integrate-basement-stage/tasks.md` and this validation entry record scope and status; `docs/project-changes-2026-11-14.txt` records this follow-up cumulatively.
 
 Verification: source review and scoped `git diff --check` only. No Godot parse, runtime or rendered screenshot check was performed; actual dimensions, wrapping, focus and click blocking remain visually/runtime-unverified. No reviewer acceptance is claimed. Existing dirty files and tracked cache changes were preserved; no commit/push.
+
+## N71 — Title menu polish and animated scene (2026-11-29)
+Status: implemented in source; visual/runtime verification pending. Owner: title-menu presentation; `ui/pause_menu.gd` changes only the shared settings tab labels/content. No teammate approval or reviewer acceptance is claimed.
+
+Included files and purpose:
+- `ui/main_menu.gd`: adds separated VI/EN controls, a centered taller action panel with a drop shadow and opening animation, a warm ARCANA shimmer and star between DAY/NIGHT, animated Foxy/orbiting elemental orbs, mouse parallax across distant/near tower layers, locally timed day/night color, mist/embers/vignette, hover/focus arrows and generated short UI tones, press scale, keyboard navigation bindings and footer hints, Continue disable state/save checkpoint+file-date display, overwrite/quit confirmation, Credits/Achievements panels, and a fade before Continue/New Game.
+- `ui/pause_menu.gd`: splits existing Controls, Audio and Graphics controls into four tabs by adding a Language tab that explicitly reports English translation is not available yet; existing controls and settings calls remain in place.
+- `specs/001-integrate-basement-stage/tasks.md`: records N71 scope and acceptance criteria.
+- `docs/project-changes-2026-11-14.txt`: records included files, shared settings effect and verification limits cumulatively.
+
+Shared-system/integration effects: Continue and New Game still call existing `GameManager` APIs; checkpoint label reads the loaded ID; save date comes from file modification time. No save-schema, gameplay, progression, stage, combat, input gameplay action or settings data key changed. Settings UI gains a fourth informational tab; no locale setting or translation table exists. The Achievements entry is an explicit placeholder because no achievement system is present. Save payload has no playtime or screenshot metadata, so neither is shown. Existing project audio assets inspected are environmental and spell/UI effect sources, not menu music; no new menu music/ambient loop was added. No first-launch studio splash was added because the project has no supplied studio identity/startup flow. These features remain follow-up work if desired.
+
+Verification: source review and `git diff --check` passed. No automated tests were requested or run. A Godot executable was not available in the command environment, so script parsing, shader rendering, panel fit, all mouse/keyboard/gamepad paths, save-date display, transitions and audio playback remain unverified. No commit/push.
+
+## N72 — Settings visual and interaction follow-up (2026-11-29)
+Status: source updated; Godot runtime/render review pending. User supplied settings review; no independent teammate approval or reviewer acceptance claimed.
+
+Included files and purpose:
+- `ui/pause_menu.gd`: replaces the flat rounded shell with the shared stone pixel frame, wood button/tab/scroll skins and inherited pixel font; fully covers the title menu behind settings; adds open/close fade-scale, bottom scroll fade/right inset, category-grouped binding rows with Primary/Secondary headings and in-cell hover clear buttons, contextual tab hints, focus/hover row shading, capture blink, dirty Apply enablement, discard confirmation, explicit all-settings reset prompt, and existing-channel mute toggles for Music/SFX/UI. The existing display settings remain; unsupported accessibility/render options are identified rather than simulated.
+- `scripts/autoload/game_settings.gd`: adds persisted `music_muted`, `sfx_muted` and `ui_muted` flags for the existing audio buses; updates key labels for arrows, Space, Enter, Esc, etc., and labels empty bindings “Chưa gán”. Existing saved files inherit false defaults without a format version change.
+- `ui/main_menu.gd`: corrects missing closing parentheses on mouse enter/exit signal connections reported at line 406.
+- `specs/001-integrate-basement-stage/tasks.md` and `validation.md`: record N72 scope/status/evidence.
+- `docs/project-changes-2026-11-14.txt`: cumulative implementation record.
+
+Shared-system effects: `GameSettings.apply_audio()` now checks optional mute flags on the existing Music, SFX and UI buses; their persisted volume sliders still set level. No Voice/Ambient bus, controller rebinding, screen-shake, brightness, integer pixel scale, accessibility controls or localization backend exists in the current settings model, so those are not exposed as working controls. Existing display confirmation/apply and settings file version remain unchanged. No gameplay or save-progress change.
+
+Verification: static source review and `git diff --check` passed. No tests were requested or run. The reported malformed mouse callbacks were corrected by source inspection; the Godot parser was not available to confirm compilation. Visual layout, shader fade, focus/hover, dirty/discard behavior, audio mute persistence, controller navigation and display confirmation remain runtime-unverified. No commit/push.
+
+## N73 — Scene-loading pause flag type inference (2026-11-29)
+Status: source correction applied; Godot parser/runtime verification pending. User reported `Cannot infer the type of "menu_owns_pause"` at `ui/scene_loading.gd:165`.
+
+Included files and purpose: `ui/scene_loading.gd` explicitly declares `menu_owns_pause: bool` and casts each dynamic menu ownership property with `bool(...)`; `specs/001-integrate-basement-stage/tasks.md` records N73 criteria/status; `docs/project-changes-2026-11-14.txt` records this correction cumulatively.
+
+Integration effect: none intended beyond making the existing OR expression's boolean type explicit. The pause-owner decision, loader acquisition, menu close order and restoration behavior are otherwise unchanged.
+
+Verification: source inspection and `git diff --check` passed. No tests requested or run. Godot was unavailable, so parser acceptance and loading/pause runtime behavior remain unverified. No reviewer agreement, commit or push.
+
+## N74 — Settings tab match indentation (2026-11-29)
+Status: source indentation corrected; Godot parser verification pending. User reports `Expected ":" or "when" after "match" patterns` at `ui/pause_menu.gd:400`.
+
+Included files and purpose: `ui/pause_menu.gd` dedents `_set_tab_hint(index)` so it runs once after the tab match; `specs/001-integrate-basement-stage/tasks.md` records N74 criteria/status; `docs/project-changes-2026-11-14.txt` records the fix cumulatively.
+
+Integration effect: no tab contents, index mapping, settings values or actions changed. All tabs still share their hint update after content is built.
+
+Verification: source indentation review and `git diff --check` passed. No tests requested or run. Godot parser/runtime was not run, so the editor's exact diagnostic clearance remains unverified. No reviewer agreement, commit or push.
+
+## N75 — Title-menu panel StyleBox type mismatch (2026-11-29)
+Status: source correction applied; Godot parser/render verification pending. User reported the `StyleBoxTexture`/`StyleBoxFlat` type mismatch at `ui/main_menu.gd:117`.
+
+Included files and purpose: `ui/main_menu.gd` keeps `InventoryMenu._skin("panel_stone", 24)` as the panel's StyleBoxTexture and draws the drop shadow through a separate transparent Panel with a StyleBoxFlat; `specs/001-integrate-basement-stage/tasks.md` records criteria/status; `docs/project-changes-2026-11-14.txt` records the correction cumulatively.
+
+Integration effect: panel position/size, pixel frame and menu behavior remain the same; only the drop shadow is rendered by a sibling panel.
+
+Verification: source review and `git diff --check` passed. No tests requested or run. Godot was unavailable, so type checking and the resulting shadow appearance remain unverified. No reviewer agreement, commit or push.
+
+## N76 — PauseMenu skin initialization order (2026-11-29)
+Status: source correction applied; Godot runtime verification pending. User reports `Invalid access to property or key 'panel_stone'` from `InventoryMenu._skin()` called by `PauseMenu._build_shell()`.
+
+Included files and purpose: `ui/pause_menu.gd` defers shell construction and dependent signal/layout setup to the idle/deferred phase; `specs/001-integrate-basement-stage/tasks.md` records N76 criteria/status; `docs/project-changes-2026-11-14.txt` records this correction cumulatively.
+
+Integration effect: no autoload order, shared skin data, settings behavior or game logic changed. The settings shell is built once later in startup, after InventoryMenu's `_ready()` has loaded its skin dictionary and shared theme.
+
+Verification: confirmed `PauseMenu` precedes `InventoryMenu` in the autoload list and confirmed the existing `_ready()` call path reads `_skin()` during shell construction; static source review and `git diff --check` passed. No tests requested or run. Godot runtime verification was not performed, so deferred initialization behavior remains unverified. No reviewer agreement, commit or push.
+
+## N77 — Title-menu modal null Label and achievements (2026-11-29)
+Status: source updated; runtime verification pending. User reported a null-instance `.text` assignment while requesting an integrated achievement list.
+
+Included files and purpose: `ui/main_menu.gd` stores direct confirmation Label references instead of resolving fragile child paths at every modal update, guards missing controls, and replaces the placeholder with seven read-only achievements computed from current checkpoint, B2 clear, level, skill and EXP-source progress. The modal expands for the list but remains constrained to the viewport. `specs/001-integrate-basement-stage/tasks.md` records the acceptance criteria and implementation state; `docs/project-changes-2026-11-14.txt` records the change cumulatively.
+
+Integration effects: reads existing `GameManager`/`SaveSystem` state only; no autoload, save schema, progression rules, rewards, gameplay or shared ownership system changed. Achievements are derived/displayed and have no separate unlock persistence.
+
+Verification: static source inspection and `git diff --check` passed. No tests or Godot runtime interaction were requested/performed. Exact runtime source of the user's null error and successful modal rendering/input behavior remain unverified. No reviewer agreement, commit or push.
+
+## N78 — Credits removal, achievement scrolling and full-screen shade (2026-11-29)
+Status: source updated; Godot visual/input verification pending. User asks to remove Credits, improve vertical scrolling in Achievements and notes the dark overlay does not cover the whole screen.
+
+Included files and purpose: `ui/main_menu.gd` removes the Credits button/handler, places the achievement Label in a vertical ScrollContainer, routes `ui_up`/`ui_down` through that container while the long modal is open, and reapplies full-viewport anchors/size to the menu root and modal shade during layout. `specs/001-integrate-basement-stage/tasks.md` records N78 criteria/status; `docs/project-changes-2026-11-14.txt` records this implementation cumulatively.
+
+Integration effects: no save, achievement criteria, GameManager or gameplay changes. Existing modal actions remain.
+
+Verification: static source inspection and `git diff --check` only. No tests or Godot runtime interaction were requested/performed. Mouse-wheel/controller scroll feel, clipped text, modal close focus and full-screen coverage across resolutions remain unverified. No reviewer agreement, commit or push.
+
+## N79 — Achievement cards, hints, progress and scroll presentation (2026-11-29)
+Status: source updated; Godot visual/input verification pending.
+
+Included files and purpose: `ui/main_menu.gd` replaces the single centered text block with 12 left-aligned achievement cards, each with a dedicated icon, two-line bold-title/hint-or-completion description, muted locked state and colored unlocked/locked badge; adds an opened/12 progress label and bar; increases dialog height, reduces spacing, widens/insets the pixel scrollbar and adds a bottom fade while more entries remain. Achievement conditions continue to derive from tracked checkpoint, floor-clear, weapon-form, skill, level and EXP-source state. `specs/001-integrate-basement-stage/tasks.md` contains N79 acceptance and implementation status; this record and `docs/project-changes-2026-11-14.txt` record validation and limits.
+
+Integration effects: no save/schema, GameManager mutation, gameplay or reward changes. The cards only read existing progress values.
+
+Verification: static source review and `git diff --check` only. No tests or Godot runtime visual/input run requested/performed. Row clipping, text wrapping, bottom-fade timing, wheel/controller scroll, and appearance across viewport sizes remain unverified. No reviewer agreement, commit or push.
+
+## N80 — Achievement density, alignment and scrollbar gutter (2026-11-29)
+Status: source updated; Godot visual/input verification pending.
+
+Included files and purpose: `ui/main_menu.gd` puts the opened count, meter and explicit percent on one aligned row; expands the modal to the viewport limit; keeps 10px list-bottom padding; gives the scrollbar an empty transparent track, visible gold thumb and reserved inset gutter; aligns the progress row and cards; improves locked hint contrast and removes the redundant locked badge. The achievement list remains 12 entries with the lower-edge fade. `specs/001-integrate-basement-stage/tasks.md` records N80 scope/status, and the cumulative change record documents the update.
+
+Integration effects: presentation only; no achievement criteria, save data, game progression or shared systems changed.
+
+Verification: static source review and `git diff --check` only. No Godot visual/input check or tests requested/performed. The modal's actual visible row count, scrollbar positioning, right-edge contrast, progress readout and close spacing remain unverified. No reviewer agreement, commit or push.
+
+## N81 — Compact achievement rows with unique icons (2026-11-29)
+Status: source updated; Godot visual verification pending.
+
+Included files and purpose: `ui/main_menu.gd` reduces each card from 70px to 60px, trims internal padding/gaps, reduces icon and body type sizes while retaining the two-line hierarchy, and assigns a distinct decorative symbol to each of the 12 milestones. Unlock conditions, hints, progress row, fade and scrolling behavior remain as in N80. `specs/001-integrate-basement-stage/tasks.md` records N81 criteria/status; this file and the cumulative project-change record capture verification limits.
+
+Integration effects: presentation-only; no achievement criterion, save, progression or shared-system change.
+
+Verification: static source review and `git diff --check` only. No tests or Godot visual run requested/performed. Actual number of visible cards, text fit and icon glyph rendering remain unverified. No reviewer agreement, commit or push.

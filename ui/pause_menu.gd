@@ -17,6 +17,9 @@ var _panel: PanelContainer
 var _body: VBoxContainer
 var _tabs: HBoxContainer
 var _content: VBoxContainer
+var _scroll_frame: Control
+var _scroll: ScrollContainer
+var _scroll_fade: ColorRect
 var _footer: HBoxContainer
 var _status: Label
 var _title: Label
@@ -27,6 +30,9 @@ var _dialog_accept: Button
 var _dialog_cancel: Button
 var _fps: Label
 var _tab_index := 0
+var _apply_button: Button
+var _binding_tween: Tween
+var _panel_tween: Tween
 var _resume_guard := 0
 var _closing := false
 var _from_title := false
@@ -34,6 +40,9 @@ var _from_title := false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 120
+	call_deferred("_finish_ready")
+
+func _finish_ready() -> void:
 	_build_shell()
 	get_viewport().size_changed.connect(_layout)
 	get_tree().scene_changed.connect(_scene_changed)
@@ -46,22 +55,13 @@ func _build_shell() -> void:
 	_root.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(_root)
 	var shade := ColorRect.new()
-	shade.color = Color(0.015, 0.025, 0.04, 0.86)
+	shade.color = Color("101421")
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(shade)
 	_panel = PanelContainer.new()
-	_panel.add_theme_stylebox_override("panel", _style(INK, GOLD.darkened(0.35), 28))
+	_panel.add_theme_stylebox_override("panel", InventoryMenu._skin("panel_stone", 24))
 	_root.add_child(_panel)
-	var theme := Theme.new()
-	theme.default_font_size = 17
-	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var fill := Color("202e39") if state in ["normal", "disabled"] else Color("344652")
-		var border := GOLD if state == "focus" else Color("50616a")
-		theme.set_stylebox(state, "Button", _style(fill, border, 10))
-		theme.set_stylebox(state, "OptionButton", _style(fill, border, 10))
-	theme.set_color("font_color", "Label", Color("e7e4da"))
-	theme.set_color("font_color", "Button", Color("f5e6c4"))
-	theme.set_color("font_disabled_color", "Button", Color("8c9496"))
+	var theme: Theme = InventoryMenu._panel.theme
 	_panel.theme = theme
 	_body = VBoxContainer.new()
 	_body.add_theme_constant_override("separation", 16)
@@ -75,20 +75,43 @@ func _build_shell() -> void:
 	_tabs = HBoxContainer.new()
 	_tabs.add_theme_constant_override("separation", 8)
 	_body.add_child(_tabs)
-	var scroll := ScrollContainer.new()
-	scroll.name = "ContentScroll"
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.follow_focus = true
-	_body.add_child(scroll)
+	_scroll_frame = Control.new()
+	_scroll_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_body.add_child(_scroll_frame)
+	_scroll = ScrollContainer.new()
+	_scroll.name = "ContentScroll"
+	_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.follow_focus = true
+	_scroll_frame.add_child(_scroll)
+	_scroll.get_v_scroll_bar().custom_minimum_size.x = 18
+	var content_margin := MarginContainer.new()
+	content_margin.add_theme_constant_override("margin_right", 22)
+	content_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(content_margin)
 	_content = VBoxContainer.new()
 	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_content.add_theme_constant_override("separation", 12)
-	scroll.add_child(_content)
-	_status = _label("", 15)
+	content_margin.add_child(_content)
+	_scroll_fade = ColorRect.new()
+	_scroll_fade.name = "ScrollFade"
+	_scroll_fade.anchor_left = 0.0
+	_scroll_fade.anchor_right = 1.0
+	_scroll_fade.anchor_top = 0.84
+	_scroll_fade.anchor_bottom = 1.0
+	_scroll_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fade_shader := Shader.new()
+	fade_shader.code = "shader_type canvas_item; void fragment() { float a = smoothstep(0.0, 1.0, UV.y) * 0.9; COLOR = vec4(0.063, 0.078, 0.129, a); }"
+	var fade_material := ShaderMaterial.new()
+	fade_material.shader = fade_shader
+	_scroll_fade.material = fade_material
+	_scroll_frame.add_child(_scroll_fade)
+	_status = _label("", 18)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_status.custom_minimum_size.y = 38
-	_status.modulate = GOLD
+	_status.custom_minimum_size.y = 44
+	_status.add_theme_color_override("font_color", Color("f1e2b6"))
 	_body.add_child(_status)
 	_footer = HBoxContainer.new()
 	_footer.add_theme_constant_override("separation", 10)
@@ -99,7 +122,7 @@ func _build_shell() -> void:
 	_root.add_child(_modal_shade)
 	_modal_shade.hide()
 	_dialog = PanelContainer.new()
-	_dialog.add_theme_stylebox_override("panel", _style(Color("1b2934"), GOLD, 30))
+	_dialog.add_theme_stylebox_override("panel", InventoryMenu._skin("panel_stone", 24))
 	_dialog.theme = theme
 	_root.add_child(_dialog)
 	var dialog_body := VBoxContainer.new()
@@ -128,8 +151,8 @@ func _style(fill: Color, border: Color, margin: int) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = fill
 	style.border_color = border
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(5)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(0)
 	style.content_margin_left = margin
 	style.content_margin_right = margin
 	style.content_margin_top = margin
@@ -194,8 +217,10 @@ func _input(event: InputEvent) -> void:
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 			var error := GameSettings.bind_event(_binding_action, _binding_slot, event)
 			_status.text = error if not error.is_empty() else "Đã đổi phím. Chọn Áp dụng để lưu."
+			_status.add_theme_color_override("font_color", Color("f28a72") if not error.is_empty() else Color("c9e8b2"))
 			if error.is_empty():
 				_cancel_binding()
+				_refresh_apply_button()
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("ui_cancel"):
@@ -223,6 +248,7 @@ func open_menu() -> bool:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.show()
+	_animate_root(true)
 	_show_home()
 	return true
 
@@ -233,8 +259,11 @@ func close_menu() -> void:
 		GameSettings.restore(_baseline)
 	_cancel_binding()
 	_hide_confirmation()
-	_root.hide()
 	_closing = true
+	_animate_root(false)
+	if is_instance_valid(_panel_tween):
+		await _panel_tween.finished
+	_root.hide()
 	# Let the closing input leave Input's just-pressed state before gameplay resumes.
 	_resume_guard += 1
 	var guard := _resume_guard
@@ -256,6 +285,7 @@ func _process(delta: float) -> void:
 		_fps.text = "%d FPS" % Engine.get_frames_per_second()
 	if is_open:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		_scroll_fade.visible = _scroll.get_v_scroll_bar().max_value > 0.0
 	if _confirmation == "display":
 		_display_seconds -= delta
 		_dialog_text.text = "Giữ chế độ màn hình này?\nTự khôi phục sau %d giây." % ceili(_display_seconds)
@@ -310,15 +340,17 @@ func open_settings() -> void:
 	_title.text = "Cài đặt"
 	_clear(_tabs)
 	_clear(_footer)
-	for index in 3:
-		var button := _button(["Điều khiển", "Âm thanh", "Hiển thị"][index], _show_tab.bind(index))
+	for index in 4:
+		var button := _button(["Điều khiển", "Âm thanh", "Hình ảnh", "Ngôn ngữ"][index], _show_tab.bind(index))
 		button.toggle_mode = true
 		_tabs.add_child(button)
-	_footer.add_child(_button("Mặc định", func(): _show_confirmation("reset", "Khôi phục toàn bộ cài đặt mặc định?\nChọn Áp dụng sau đó để lưu thay đổi.", "Khôi phục")))
+	_footer.add_child(_button("Mặc định · tất cả", func(): _show_confirmation("reset", "Khôi phục toàn bộ cài đặt và phím về mặc định? Bạn có thể Hủy để giữ cấu hình cũ.", "Khôi phục tất cả")))
 	_footer.add_child(_button("Hủy  ·  Esc", _cancel_settings))
-	_footer.add_child(_button("Áp dụng", _apply_settings))
+	_apply_button = _button("Áp dụng  ·  Enter", _apply_settings)
+	_footer.add_child(_apply_button)
 	_show_tab(0)
 	(_tabs.get_child(0) as Button).grab_focus()
+	_refresh_apply_button()
 	if not GameSettings.load_notice.is_empty():
 		_status.text = GameSettings.load_notice
 
@@ -328,34 +360,31 @@ func _show_tab(index: int) -> void:
 	_tab_index = index
 	_clear(_content)
 	_binding_buttons.clear()
-	(_body.get_node("ContentScroll") as ScrollContainer).scroll_vertical = 0
-	for i in 3:
-		(_tabs.get_child(i) as Button).set_pressed_no_signal(i == index)
-	_status.text = "Âm thanh được nghe thử ngay. Áp dụng để lưu; Hủy để hoàn tác."
+	_scroll.scroll_vertical = 0
+	for i in 4:
+		var tab := _tabs.get_child(i) as Button
+		tab.set_pressed_no_signal(i == index)
+		_style_tab(tab, i == index)
 	match index:
 		0:
-			var note := _label("Chọn một ô rồi nhấn phím / nút chuột. Esc hủy gán; × xóa ô phụ.", 15)
-			note.modulate = GOLD
+			var note := _label("Chọn ô phím rồi nhấn phím hoặc nút chuột. Esc hủy gán.", 17)
+			note.add_theme_color_override("font_color", Color("ffe2a0"))
 			_content.add_child(note)
-			for action: String in GameSettings.ACTIONS:
-				var row := _row(GameSettings.ACTIONS[action])
-				for slot in 2:
-					var button := _button(GameSettings.binding_text(GameSettings.bindings[action][slot]), _start_binding.bind(action, slot))
-					button.custom_minimum_size.x = 150
-					row.add_child(button)
-					_binding_buttons[action + str(slot)] = button
-					var clear := _button("×", _clear_binding.bind(action, slot))
-					clear.tooltip_text = "Xóa ô phím (giữ ít nhất một ô)"
-					clear.size_flags_horizontal = Control.SIZE_SHRINK_END
-					row.add_child(clear)
+			_add_binding_header()
+			for group in _binding_groups():
+				_group_heading(group[0])
+				for action: String in group[1]:
+					var row := _row(GameSettings.ACTIONS[action])
+					row.add_child(_binding_cell(action, 0))
+					row.add_child(_binding_cell(action, 1))
 		1:
-			for pair in [["Âm lượng tổng", "master"], ["Nhạc nền", "music"], ["Hiệu ứng chiến đấu", "sfx"], ["Giao diện", "ui"]]:
-				_slider(pair[0], pair[1], 0, 1, 0.01)
+			for pair in [["Âm lượng tổng", "master", ""], ["Nhạc nền", "music", "music_muted"], ["Hiệu ứng", "sfx", "sfx_muted"], ["Giao diện", "ui", "ui_muted"]]:
+				_slider(pair[0], pair[1], 0, 1, 0.01, pair[2])
 			_toggle("Tắt toàn bộ âm thanh", "mute")
 			_toggle("Tắt tiếng khi chuyển sang ứng dụng khác", "background_mute")
 			_content.add_child(_button("Nghe thử hiệu ứng", _preview_sound.bind("SFX")))
 			_content.add_child(_button("Nghe thử giao diện", _preview_sound.bind("UI")))
-			_status.text = "Nhạc nền áp dụng cho kênh Music khi màn chơi có nhạc. Màn chơi hiện tại chưa có nhạc nền."
+			_content.add_child(_label("Giọng nói / Ambient: chưa có kênh riêng trong bản hiện tại.", 14))
 		2:
 			_option("Chế độ màn hình", "window_mode", ["Cửa sổ", "Cửa sổ không viền", "Toàn màn hình"], [0, 1, 2])
 			_option("Kích thước cửa sổ", "resolution", ["960 × 540", "1280 × 720", "1600 × 900", "1920 × 1080", "2560 × 1440"], [0, 1, 2, 3, 4])
@@ -364,23 +393,143 @@ func _show_tab(index: int) -> void:
 			_slider("Tỷ lệ kết xuất 3D", "render_scale", 0.5, 1.0, 0.05)
 			_option("Khử răng cưa MSAA", "msaa", ["Tắt", "2×", "4×", "8×"], [0, 1, 2, 3])
 			_toggle("Hiện bộ đếm FPS", "show_fps")
-			_status.text = "Hiển thị áp dụng khi bấm Áp dụng. Đổi cửa sổ cần xác nhận trong 15 giây.\nKích thước chỉ dùng cho chế độ cửa sổ; game nhúng trong editor có thể bỏ qua."
+			_content.add_child(_label("Tỷ lệ pixel nguyên, độ sáng và rung màn hình chưa có tùy chọn trong bản hiện tại.", 14))
+		3:
+			var language_note := _label("Ngôn ngữ hiện tại: Tiếng Việt", 19)
+			language_note.modulate = GOLD
+			_content.add_child(language_note)
+			_content.add_child(_label("Bản dịch English chưa có trong bản hiện tại.", 16))
+			_content.add_child(_label("Khi có gói ngôn ngữ, lựa chọn sẽ xuất hiện tại đây.", 14))
+	_set_tab_hint(index)
+	_refresh_apply_button()
 
 func _row(text: String) -> HBoxContainer:
+	var frame := PanelContainer.new()
+	frame.custom_minimum_size.y = 46
+	frame.mouse_filter = Control.MOUSE_FILTER_PASS
+	var frame_skin := StyleBoxFlat.new()
+	frame_skin.bg_color = Color(0.1, 0.13, 0.16, 0.18)
+	frame_skin.border_color = Color(0.48, 0.38, 0.24, 0.3)
+	frame_skin.set_border_width_all(1)
+	frame_skin.set_corner_radius_all(0)
+	frame.add_theme_stylebox_override("panel", frame_skin)
+	frame.mouse_entered.connect(func(): frame.modulate = Color("fff0d0"))
+	frame.mouse_exited.connect(func(): frame.modulate = Color.WHITE)
+	_content.add_child(frame)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	frame.add_child(row)
 	var label := _label(text)
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.custom_minimum_size.x = 280
 	row.add_child(label)
-	_content.add_child(row)
 	return row
+
+func _group_heading(text: String) -> void:
+	var heading := _label(text.to_upper(), 16)
+	heading.add_theme_color_override("font_color", Color("e4a356"))
+	_content.add_child(heading)
+
+func _binding_groups() -> Array:
+	return [
+		["Di chuyển", ["up", "down", "left", "right", "jump", "dash"]],
+		["Chiến đấu", ["attack", "parry", "carry", "weapon_throw", "skill", "quick_item", "ultimate", "active_skill_1", "active_skill_2", "active_skill_3", "active_skill_4"]],
+		["Giao diện", ["interact", "inventory", "cheat_menu", "skill_tree"]],
+	]
+
+func _add_binding_header() -> void:
+	var header := HBoxContainer.new()
+	var action := _label("HÀNH ĐỘNG", 14)
+	action.custom_minimum_size.x = 280
+	header.add_child(action)
+	for heading in ["Phím chính", "Phím phụ"]:
+		var label := _label(heading, 14)
+		label.custom_minimum_size.x = 205
+		label.add_theme_color_override("font_color", Color("f1e2b6"))
+		header.add_child(label)
+	_content.add_child(header)
+
+func _binding_cell(action: String, slot: int) -> Control:
+	var cell := HBoxContainer.new()
+	cell.custom_minimum_size.x = 205
+	cell.add_theme_constant_override("separation", 4)
+	var button := _button(_binding_display(GameSettings.bindings[action][slot]), _start_binding.bind(action, slot))
+	button.custom_minimum_size = Vector2(158, 42)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.add_theme_font_size_override("font_size", 15)
+	cell.add_child(button)
+	_binding_buttons[action + str(slot)] = button
+	var clear := _button("×", _clear_binding.bind(action, slot))
+	clear.custom_minimum_size = Vector2(32, 42)
+	clear.size_flags_horizontal = Control.SIZE_SHRINK_END
+	clear.tooltip_text = "Xóa phím phụ" if slot == 1 else "Xóa phím chính"
+	clear.hide()
+	cell.add_child(clear)
+	button.mouse_entered.connect(func(): clear.show())
+	button.focus_entered.connect(func(): clear.show())
+	button.focus_exited.connect(func():
+		if not button.is_hovered() and not clear.has_focus(): clear.hide())
+	clear.focus_exited.connect(func():
+		if not button.has_focus() and not button.is_hovered() and not clear.is_hovered(): clear.hide())
+	clear.mouse_exited.connect(func():
+		if not button.has_focus() and not button.is_hovered() and not clear.has_focus(): clear.hide())
+	return cell
+
+func _binding_display(binding: Dictionary) -> String:
+	var value := GameSettings.binding_text(binding)
+	return "Chưa gán" if value == "—" else value
+
+func _style_tab(button: Button, active: bool) -> void:
+	var skin := "tab_wood_active" if active else "tab_wood_inactive"
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		button.add_theme_stylebox_override(state, InventoryMenu._skin(skin, 8))
+	button.add_theme_color_override("font_color", Color("fff0c9") if active else Color("d0c4aa"))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+
+func _set_tab_hint(index: int) -> void:
+	var hints := [
+		"Điều khiển: chọn ô để gán; phím trùng sẽ được báo. Hủy bỏ thay đổi bằng Hủy.",
+		"Âm thanh được nghe thử ngay. Tắt tiếng từng kênh rồi Áp dụng để lưu.",
+		"Hình ảnh áp dụng khi bấm Áp dụng. Chế độ/kích thước cửa sổ cần xác nhận.",
+		"Ngôn ngữ hiện tại là Tiếng Việt; chưa có bảng dịch khác.",
+	]
+	_status.text = hints[index]
+	_status.add_theme_color_override("font_color", Color("f1e2b6"))
+
+func _is_dirty() -> bool:
+	return not _baseline.is_empty() and (GameSettings.values != _baseline.values or GameSettings.bindings != _baseline.bindings)
+
+func _refresh_apply_button() -> void:
+	if not is_instance_valid(_apply_button): return
+	var dirty := _is_dirty()
+	_apply_button.disabled = not dirty
+	var skin := "button_a_wood_hover" if dirty else "button_a_wood_disabled"
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		_apply_button.add_theme_stylebox_override(state, InventoryMenu._skin(skin, 8))
+	_apply_button.add_theme_color_override("font_color", Color("fff0c9") if dirty else Color("b98e5a"))
+
+func _animate_root(showing: bool) -> void:
+	if is_instance_valid(_panel_tween):
+		_panel_tween.kill()
+	_root.pivot_offset = _root.size * 0.5
+	if showing:
+		_root.scale = Vector2(0.985, 0.985)
+		_root.modulate.a = 0.0
+		_panel_tween = create_tween().set_parallel(true)
+		_panel_tween.tween_property(_root, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_panel_tween.tween_property(_root, "modulate:a", 1.0, 0.18)
+	else:
+		_panel_tween = create_tween().set_parallel(true)
+		_panel_tween.tween_property(_root, "scale", Vector2(0.985, 0.985), 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+		_panel_tween.tween_property(_root, "modulate:a", 0.0, 0.16)
 
 func _edit(key: String, value: Variant) -> void:
 	GameSettings.values[key] = value
 	GameSettings.apply_audio()
 	GameSettings.changed.emit()
+	_refresh_apply_button()
 
-func _slider(text: String, key: String, low: float, high: float, step: float) -> void:
+func _slider(text: String, key: String, low: float, high: float, step: float, mute_key: String = "") -> void:
 	var row := _row(text)
 	var slider := HSlider.new()
 	slider.custom_minimum_size = Vector2(270, 35)
@@ -398,6 +547,13 @@ func _slider(text: String, key: String, low: float, high: float, step: float) ->
 	slider.value_changed.connect(func(value: float):
 		_edit(key, value)
 		update.call(value))
+	if not mute_key.is_empty():
+		var mute := CheckButton.new()
+		mute.text = "Tắt"
+		mute.tooltip_text = "Tắt riêng kênh %s" % text
+		mute.button_pressed = GameSettings.values[mute_key]
+		row.add_child(mute)
+		mute.toggled.connect(func(value: bool): _edit(mute_key, value))
 
 func _toggle(text: String, key: String) -> void:
 	var row := _row(text)
@@ -423,24 +579,44 @@ func _start_binding(action: String, slot: int) -> void:
 	_binding_slot = slot
 	_binding_button = _binding_buttons[action + str(slot)]
 	_binding_button.text = "Nhấn phím…"
-	_status.text = "Đang gán «%s» — Esc để hủy. Phím trùng sẽ không được ghi đè." % GameSettings.ACTIONS[action]
+	_binding_button.add_theme_color_override("font_color", Color("fff0c9"))
+	for state in ["normal", "hover", "pressed", "focus"]:
+		_binding_button.add_theme_stylebox_override(state, InventoryMenu._skin("button_a_wood_hover", 8))
+	if is_instance_valid(_binding_tween): _binding_tween.kill()
+	_binding_tween = create_tween().set_loops()
+	_binding_tween.tween_property(_binding_button, "modulate", Color(1.25, 1.12, 0.82), 0.38)
+	_binding_tween.tween_property(_binding_button, "modulate", Color.WHITE, 0.38)
+	_status.text = "Đang gán «%s» — Esc để hủy. Nếu phím trùng, sẽ hiện cảnh báo." % GameSettings.ACTIONS[action]
 
 func _cancel_binding() -> void:
 	if is_instance_valid(_binding_button) and not _binding_action.is_empty():
-		_binding_button.text = GameSettings.binding_text(GameSettings.bindings[_binding_action][_binding_slot])
+		_binding_button.text = _binding_display(GameSettings.bindings[_binding_action][_binding_slot])
+		_binding_button.modulate = Color.WHITE
+		_binding_button.remove_theme_stylebox_override("normal")
+		_binding_button.remove_theme_stylebox_override("hover")
+		_binding_button.remove_theme_stylebox_override("pressed")
+		_binding_button.remove_theme_stylebox_override("focus")
+	if is_instance_valid(_binding_tween): _binding_tween.kill()
 	_binding_action = ""
 	_binding_button = null
 
 func _clear_binding(action: String, slot: int) -> void:
-	_status.text = GameSettings.clear_binding(action, slot)
-	(_binding_buttons[action + str(slot)] as Button).text = GameSettings.binding_text(GameSettings.bindings[action][slot])
+	var message := GameSettings.clear_binding(action, slot)
+	_status.text = message if not message.is_empty() else "Đã xóa phím gán."
+	_status.add_theme_color_override("font_color", Color("f28a72") if not message.is_empty() else Color("f1e2b6"))
+	(_binding_buttons[action + str(slot)] as Button).text = _binding_display(GameSettings.bindings[action][slot])
+	_refresh_apply_button()
 
 func _cancel_settings() -> void:
 	_cancel_binding()
-	GameSettings.restore(_baseline)
-	_show_home()
+	if _is_dirty():
+		_show_confirmation("discard", "Có thay đổi chưa lưu. Bỏ toàn bộ thay đổi và quay lại?", "Bỏ thay đổi")
+	else:
+		GameSettings.restore(_baseline)
+		_show_home()
 
 func _apply_settings() -> void:
+	if not _is_dirty(): return
 	_cancel_binding()
 	GameSettings.apply()
 	if GameSettings.values.window_mode != _baseline.values.window_mode or GameSettings.values.resolution != _baseline.values.resolution:
@@ -456,6 +632,8 @@ func _save_settings() -> void:
 		return
 	_baseline = GameSettings.snapshot()
 	_status.text = "Đã áp dụng và lưu cài đặt."
+	_status.add_theme_color_override("font_color", Color("c9e8b2"))
+	_refresh_apply_button()
 
 func _show_confirmation(kind: String, text: String, accept_text: String) -> void:
 	_confirmation = kind
@@ -493,6 +671,9 @@ func _accept_confirmation() -> void:
 	match kind:
 		"main_menu": GameManager.return_to_main_menu()
 		"display": _save_settings()
+		"discard":
+			GameSettings.restore(_baseline)
+			_show_home()
 		"reset":
 			GameSettings.values = GameSettings.defaults.duplicate(true)
 			GameSettings.bindings = GameSettings.default_bindings.duplicate(true)
@@ -500,7 +681,8 @@ func _accept_confirmation() -> void:
 			GameSettings.apply_audio()
 			GameSettings.changed.emit()
 			_show_tab(_tab_index)
-			_status.text = "Đã chọn mặc định. Áp dụng để lưu; Hủy để giữ cài đặt cũ."
+			_status.text = "Đã khôi phục mặc định cho toàn bộ cài đặt và phím. Áp dụng để lưu; Hủy để giữ cũ."
+			_refresh_apply_button()
 
 func _preview_sound(bus: String) -> void:
 	var audio := AudioStreamPlayer.new()

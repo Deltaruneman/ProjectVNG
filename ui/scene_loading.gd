@@ -162,7 +162,7 @@ func _load(path: String) -> void:
 	await processing_frame
 	# Acquire pause before menus close; their resume requests cannot briefly
 	# release gameplay while the cover is taking over. This is a normal process callback.
-	var menu_owns_pause := PauseMenu.is_open or PauseMenu._closing or InventoryMenu.is_open or InventoryMenu._closing or bool(InventoryMenu._cheat_menu.is_open) or bool(InventoryMenu._cheat_menu._closing)
+	var menu_owns_pause: bool = bool(PauseMenu.is_open) or bool(PauseMenu._closing) or bool(InventoryMenu.is_open) or bool(InventoryMenu._closing) or bool(InventoryMenu._cheat_menu.is_open) or bool(InventoryMenu._cheat_menu._closing)
 	_restore_pause = get_tree().paused and not menu_owns_pause
 	get_tree().paused = true
 	await PauseMenu.close_menu()
