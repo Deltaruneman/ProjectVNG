@@ -18,7 +18,7 @@ script = ExtResource("1")
 kind = "necromancer"
 attack_cooldown = 2.0
 movement_speed = 1.6
-max_health = 14
+max_health = 100
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1308769044]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.734, 0)

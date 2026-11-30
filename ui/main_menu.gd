@@ -242,10 +242,12 @@ func _build_confirmation() -> void:
 	confirmation_panel.hide()
 	add_child(confirmation_panel)
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 8)
+	body.add_theme_constant_override("separation", 6)
 	confirmation_panel.add_child(body)
 	_confirmation_title = _label("⚠  Bắt đầu hành trình mới?", 20, Color("f6bf55"))
 	_confirmation_title.name = "DialogTitle"
+	_confirmation_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_confirmation_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(_confirmation_title)
 	body.add_child(HSeparator.new())
 	var achievement_progress_margin := MarginContainer.new()
@@ -396,12 +398,17 @@ func _checkpoint_description() -> String:
 	return "Checkpoint gần nhất: %s" % checkpoint_name
 
 func _layout() -> void:
-	var viewport := get_viewport().get_visible_rect().size
+	var viewport_size := get_viewport().get_visible_rect().size
+	_layout_for_viewport(viewport_size)
+	# PanelContainer/ScrollContainer relayout can change the modal's minimum size
+	# after it is shown. Reapply the viewport clamp after those container passes.
+	if is_instance_valid(confirmation_panel) and confirmation_panel.visible:
+		call_deferred("_layout_for_viewport", viewport_size)
+
+func _layout_for_viewport(viewport: Vector2) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	size = viewport
 	confirmation_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	confirmation_shade.position = Vector2.ZERO
-	confirmation_shade.size = viewport
 	var factor := minf(viewport.x / 1000.0, viewport.y / 580.0)
 	_content_root.scale = Vector2.ONE * factor
 	_content_root.position = (viewport - Vector2(960, 540) * factor) * 0.5
@@ -588,9 +595,9 @@ func _save_summary() -> String:
 	return floor_name
 
 func _checkpoint_short_name() -> String:
-	if GameManager.checkpoint_id == "b1_start": return "B1 · Lối vào tầng hầm"
-	if GameManager.checkpoint_id == "b2_start": return "B2 · Tầng hầm sâu"
-	if GameManager.checkpoint_id == "b3_start": return "B3 · Tầng hầm sâu"
+	if GameManager.checkpoint_id in ["b1_start", "f1_start"]: return "B1 · Lối vào tầng hầm"
+	if GameManager.checkpoint_id in ["b2_start", "f2_start"]: return "B2 · Tầng hầm sâu"
+	if GameManager.checkpoint_id in ["b3_start", "f3_start"]: return "B3 · Phòng kẻ canh giữ"
 	return "điểm bắt đầu" if GameManager.checkpoint_id.is_empty() else GameManager.checkpoint_id.replace("_", " ")
 
 func _continue_game() -> void:
@@ -601,7 +608,7 @@ func _ask_new_game() -> void:
 	if _starting: return
 	_return_focus = get_viewport().gui_get_focus_owner()
 	if SaveSystem.has_save():
-		_set_confirmation_copy("⚠  Bắt đầu hành trình mới?", "Tiến trình hiện tại của Foxy sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới", true)
+		_set_confirmation_copy("⚠  Bắt đầu hành trình mới?", "Tiến trình hiện tại của Foxy sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới", false)
 		confirmation_shade.show()
 		confirmation_panel.show()
 		(confirmation_back as Button).grab_focus()
@@ -629,13 +636,17 @@ func _set_confirmation_copy(title: String, message: String, action_text: String,
 		push_error("Title menu confirmation controls were not initialized.")
 		return
 	_modal_tall = tall
+	# A short confirmation gets a fixed message viewport so its action row stays
+	# inside the dialog. Long achievement content expands into the available area.
+	_achievement_scroll_frame.custom_minimum_size.y = 0.0 if tall else 54.0
+	_achievement_scroll_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL if tall else Control.SIZE_SHRINK_BEGIN
 	_confirmation_message.show()
 	_achievement_list.hide()
 	_achievement_progress_label.hide()
 	_achievement_progress_bar.hide()
 	_achievement_percentage_label.hide()
 	_achievement_fade.hide()
-	_confirmation_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_confirmation_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if tall else ScrollContainer.SCROLL_MODE_DISABLED
 	_confirmation_scroll.scroll_vertical = 0
 	_confirmation_title.text = title
 	_confirmation_message.text = message
@@ -661,11 +672,11 @@ func _ask_quit() -> void:
 func _achievement_entries() -> Array[Dictionary]:
 	var checkpoint_id := str(GameManager.checkpoint_id)
 	var flags: Dictionary = GameManager.flags
-	var reached_b1 := checkpoint_id in ["b1_start", "b2_start", "b3_start"]
+	var reached_b1 := checkpoint_id in ["b1_start", "b2_start", "b3_start", "f1_start", "f2_start", "f3_start"]
 	var cleared_b1 := bool(flags.get("story_b1_clear", false))
-	var reached_b2 := checkpoint_id in ["b2_start", "b3_start"] or bool(flags.get("b2_cleared", false))
-	var cleared_b2 := bool(flags.get("b2_cleared", false))
-	var reached_b3 := checkpoint_id == "b3_start"
+	var reached_b2 := checkpoint_id in ["b2_start", "b3_start", "f2_start", "f3_start"] or bool(flags.get("b2_cleared", false))
+	var cleared_b2 := bool(flags.get("b2_cleared", false)) or bool(flags.get("bsm2_room3", false))
+	var reached_b3 := checkpoint_id in ["b3_start", "f3_start"]
 	var skill_count := GameManager.unlocked_skills.size()
 	var spent_ranks := 0
 	for raw_rank: Variant in GameManager.skill_allocations.values():

@@ -29292,3 +29292,361 @@ Included files and purpose: `ui/main_menu.gd` reduces card height to 60px, trims
 Shared-system effects: presentation-only; no save, progression, reward or gameplay changes.
 
 Verification: static source review and `git diff --check` only. No tests or Godot visual run requested/performed. Visible card count, text fit and glyph appearance remain unverified. No reviewer sign-off, commit or push.
+
+## N82 — Gameplay HUD readability (2026-11-29)
+Status: source updated; runtime visual/input verification pending.
+
+Included files and purpose:
+- `ui/player_hud.gd`: use an unsegmented `TextureProgressBar` for HP; show current/max health with outlined text; build a 14px rage bar aligned to the health bar with purple fill, gold ready state, localized label and value; make the cyan experience bar and its localized level/experience labels a compact centered unit beneath the skill row; unify slot frames, enlarge slots/key hints, outline key labels, replace empty/ultimate text placeholders with glyphs, and add held-key feedback. Existing active-skill/ultimate/dash/parry cooldown timers now show their overlay/countdown consistently.
+- `ui/hud.tscn`: make the health bar 240×20 and enable its readout; enlarge and align the rage meter.
+- `specs/001-integrate-basement-stage/tasks.md`: record N82 acceptance and implemented source status separately from pending rendered review.
+- `specs/001-integrate-basement-stage/validation.md`: record static findings/checks and pending runtime verification.
+- `docs/project-changes-2026-11-14.txt`: preserve this cumulative implementation record.
+
+Integration effects: HUD presentation only. InputMap actions, combat/progression values, skill unlocks, and cooldown calculations/save data remain unchanged; the display consumes existing signals and timers. No shared gameplay system or save schema was changed.
+
+Verification: static source review checked the retained `TextureProgressBar` type, existing action mappings/value sources, and cooldown state wiring. `git diff --check` passed; Git reported CRLF-to-LF notices for the two Markdown records. No automated tests or Godot run were performed. Parser/runtime acceptance, visual contrast, font glyph fallback, screen-size fit, and actual pressed/cooldown appearance remain unverified. No errors known from static review; no reviewer agreement, commit, or push claimed.
+
+## N83 — Rage formatting and screen-fit regression (2026-11-29)
+Status: source updated; targeted Godot runtime checks pass.
+
+Included files and purpose: `ui/player_hud.gd` replaces unsupported `%g` rage formatting with numeric string conversion and computes a centered scale for the complete bottom HUD group, including menu and quick-item shortcuts; XP bar/labels are laid out against the viewport. `ui/main_menu.gd` shares the viewport-size layout path between resize signals and direct layout checks, avoids resetting full-rect anchored Control sizes during resize, and wraps the New Game confirmation title so the panel can shrink on narrow screens. `tests/quick_item_hud_check.gd` asserts rage text/value and HUD bounds at five viewport sizes. `tests/main_menu_check.gd` adds a layout-only path that opens the real New Game confirmation and checks its panel and buttons at the same five sizes. `ui/hud.tscn` carries the N82 bar scene geometry. `specs/001-integrate-basement-stage/tasks.md`, `validation.md` and this file record the acceptance/status/evidence cumulatively.
+
+Integration effects: presentation/layout only; InputMap actions, gameplay values, cooldown calculations, menu actions, progression and save schema remain unchanged. The HUD fixture passed 129/129; the menu layout fixture passed 26/26 under Godot 4.7.2 headless with exit code 0, using an isolated temporary project/user-data identity (`ArcanaN83`). The checks cover 480×270, 360×360, 360×270, 800×270 and 270×480. A first cold temporary copy lacked the imported potion texture; copying the existing import cache resolved the fixture-only issue.
+
+Known diagnostics/limits: final logs show vendor invalid-UID fallback warnings, an existing opposite-anchor warning in `ui/cheat_menu.gd:115`, and one resource-in-use shutdown error after the HUD fixture; no GDScript parse/script error was reported. The menu layout run stops after the visible confirmation flow and does not claim the game-stage handoff. No interactive screenshot or pixel-level contrast, cooldown countdown or pressed-state review was performed. `git diff --check` passed after the record update; Git emitted only its existing CRLF-to-LF working-copy notices. No reviewer agreement, commit or push claimed.
+
+## N84 — Match HUD reference layout and keep modal notices visible (2026-11-29)
+Status: source updated; requested geometry/visibility fixtures pass. Interactive rendering remains unverified.
+
+Included files and purpose:
+- `ui/player_hud.gd`: scale the gameplay HUD from the 480×270 reference viewport; keep health/rage aligned at top-left, skill/item groups above the lower edge, and put level/experience labels above a nearly full-width XP bar; draw level-up notices on a separate CanvasLayer above the gameplay HUD and clear of the bars.
+- `ui/main_menu.gd`: reapply full-viewport anchors on layout, and keep short confirmation copy in a compact message viewport with no unrelated checkpoint row or scrollbar so its Back/New Game action row stays inside the modal; long achievement dialogs continue using an expanding scroll area.
+- `scripts/autoload/game_settings.gd` and `project.godot`: use fullscreen for first-run defaults without replacing saved window-mode preferences.
+- `tests/quick_item_hud_check.gd`: assert rage formatting, XP width, notice visibility/layer order/non-overlap, and HUD bounds at five target viewport sizes.
+- `tests/main_menu_check.gd`: open the actual confirmation flow, verify its actions are visible/contained, and check the full-rect shade and menu controls against the stretched logical viewport.
+- `specs/001-integrate-basement-stage/tasks.md` and `validation.md`: record acceptance, implementation status, verification evidence and remaining limits.
+
+Integration effects: presentation/layout and first-run display preference only. InputMap, gameplay values, cooldown calculations, progression, save schema, menu actions and shared gameplay systems are unchanged. The existing user settings file was read without modification and contains `window_mode=0`, which continues to take precedence over fullscreen defaults.
+
+Verification: Godot 4.7.2 headless HUD fixture passed 150/150 and New Game/menu layout fixture passed 42/42 at 480×270, 360×360, 360×270, 800×270 and 270×480. Non-headless fixture runs passed 151/151 (HUD, including square-window bounds) and 42/42 (menu). The isolated 480×270 HUD and confirmation renders were inspected: HP/rage are upper-left, skill/item groups sit above the bottom XP strip, and the modal frame/actions are visible. No rage formatting error appeared in the final HUD run. Existing logs include vendor invalid-UID fallback warnings, the unrelated `ui/cheat_menu.gd:115` opposite-anchor warning, and one resource-in-use error at headless HUD fixture shutdown.
+
+`git diff --check` exited 0; Git emitted only CRLF-to-LF working-copy notices.
+
+Limits: renders were reviewed at the isolated 480×270 test size, not pixel-compared at the user's 1280×720 size. Desktop fullscreen transition, cooldown/pressed-state visual review, and complete new-game scene handoff were not run. No reviewer agreement, commit or push claimed.
+
+## N85 — Match player HUD scale to supplied reference (2026-11-29)
+Status: source updated; targeted geometry/runtime checks pass and the rendered HUD was visually compared to the supplied reference. No reviewer agreement claimed.
+
+Included files and purpose: `ui/player_hud.gd` applies the reference-relative 0.6 base scale, reference-matched HP/Rage/XP geometry, compact XP labels, and anchor compensation for scaled bottom/right/center controls; `ui/hud.tscn` sets HP to 194×18 and Rage to 194×13 source units, yielding about 116×11 and 116×8 rendered units at the 480×270 design viewport; `tests/quick_item_hud_check.gd` checks canvas-transformed dimensions, positions, viewport bounds, the 246px bottom cluster, rage formatting and notice placement across five viewports, and captures a clean baseline render; `specs/001-integrate-basement-stage/tasks.md` and `validation.md` record acceptance, implementation, verification evidence and limitations.
+
+Integration effects: presentation/layout only. Existing HP, Rage and XP values/signals, input actions, skills, cooldowns, progression, saves, main-menu behavior, shared gameplay systems and user display settings remain unchanged.
+
+Verification: Godot 4.7.2 headless HUD fixture passed 200/200; rendered console-backed fixture passed 201/201 at 480×270, 360×360, 360×270, 800×270 and 270×480. The clean baseline image from the 480×270 design viewport in a 1280×720 fixture window was inspected against the supplied image. Fixture assertions cover HP 116.4×10.8 at (12,10.2), Rage 116.4×7.8 at (12,22.2), bottom utility/skill cluster 246px wide and 16.8px above the lower edge, and XP 212×4 at x≈121 with 9px bottom inset. No rage formatting or script parse error appeared. `git diff --check` exited 0; Git emitted only CRLF-to-LF working-copy notices.
+
+Known diagnostics/limits: Godot emits vendor invalid-UID fallbacks, the existing unrelated `ui/cheat_menu.gd:115` opposite-anchor warning, and fixture shutdown reports 3 leaked ObjectDB instances plus 1 resource still in use. The render is an isolated HUD fixture rather than the full stage; no automated pixel-difference comparison or reviewer agreement is claimed. No commit or push.
+
+## N86 — Level 1 waves, hidden room and skill practice (2026-11-29)
+Status: source implemented; Godot/runtime verification pending. User stated all required approvals are in place; no separate teammate sign-off was provided in this thread.
+
+Included files and purpose: `levels/objects/room/wave_enemy_entry.gd`, `wave_data.gd`, `room_wave_config.gd` and their `.gd.uid` files define/register typed wave Resources; `levels/objects/room/room_wave_spawner.gd` and its `.gd.uid` handle marker-based spawn, 5m player spacing, short disabled/collisionless reveal, health/tree-exit/fall/summon tracking, wave UI and gate audio; `levels/level_1/room_1_waves.tres` and `room_2_waves.tres` provide the 3/4/6 and 4/6/1 samples; `levels/objects/room/basement_room.gd` delegates only for rooms with an assigned wave provider; `levels/level_1/basement_1.tscn` keeps Room1 as a no-wave Spawn Room with dummy, assigns wave 1 to first-combat Room2 and wave 2 to boss Room3, places combat markers/gates, preserves hidden-room setup, and gates the exit on `bsm1_room3`; `levels/level_1/secret_wall.gd`, `hidden_room_reveal.gd` and its `.gd.uid` add a warm clue light and fade reveal on the existing wall-break event; `levels/objects/room/floor_exit.gd` adds a clear-flag prerequisite and fade while retaining GameManager stage transition; `scenes/enemies/training_dummy.gd` and `.tscn` create a stationary 1000-HP barrel-art target without attack/EXP and add a layer-16 HurtArea compatible with the player's hit mask (live damage reception is unverified); `scripts/autoload/game_manager.gd` grants/saves 3 skill points for a fresh New Game and updates the checkpoint baseline; `.godot/global_script_class_cache.cfg` is the generated custom-class registry; `specs/001-integrate-basement-stage/tasks.md`, `validation.md` and this cumulative record document scope/status/evidence.
+
+Integration effects: the existing static `BasementRoom` flow remains for the no-wave Spawn Room and every unassigned room. First-combat Room2 and boss Room3 use their assigned spawners and existing clear flags; the exit waits for Room3's `bsm1_room3`. The save schema and chest IDs are unchanged. Existing loaded saves receive no extra skill points. The live B1→Basement2 exit is preserved because `res://levels/level_2.tscn` does not exist in this repository; the FloorExit export default uses that requested path, while the existing scene override remains `res://levels/level_1/basement_2.tscn`. The user's unrelated pre-existing menu/HUD/settings changes were preserved.
+
+Correction after the user's layout clarification: the top-left Room1 Spawn Room has no waves and keeps the dummy; Room2 is the first wave combat room; Room3 is the later enemy/boss room. The dummy now includes a player-mask-compatible HurtArea, but actual hit reception still needs a gameplay check.
+
+Runtime-error follow-up: user reported `_find_spawn_point()` could not find `SpawnPoints` on `B1/Room2/WaveSpawner`. Static scene review found both combat rooms already contain `SpawnPoints` and the correct relative NodePaths, but the two `WaveSpawner` node declarations omitted `node_paths=PackedStringArray("spawn_points", "enemies_container")`. Added that reference metadata to both Room2 and Room3. This is a static fix for exported Node reference resolution; the original runtime error has not been rechecked in Godot.
+
+Enemy-theme follow-up: user requested themed Level 1 enemies based on the B1 roster in `basement_full.tscn`, excluding crab-style wave spawns. Replaced the melee and ranged PackedScene paths in both Level 1 wave Resources with `skeleton_warrior.tscn` and `skeleton_mage.tscn`; the Room3 final boss remains `undead_executioner.tscn`. Counts and wave structure are unchanged. Static resource-path review only; no Godot load or combat playtest was run.
+
+Verification: static source/scene wiring review only, including the corrected resource-room mapping and dummy collision layer; `git diff --check` exited 0 with only Git's CRLF-to-LF working-copy notices. No Godot parser/load, automated tests or gameplay playtest were run. Runtime behavior and scene/resource parsing are not claimed verified. The integrated scene follows the existing three-room flow then continues to Basement2. The broader T022–T024 checkpoint/reset handshake remains pending. No reviewer agreement, commit or push claimed.
+
+## N87 — B2 finite waves, boss-only B3 and boss spawn lifecycle (2026-11-30)
+Status: implemented; isolated headless checks191/191 pass, engine exit0. User requested missing mini-boss follow-up and extension to B2/B3, B3 boss only. Prior user-reported authorization retained; no independent review/sign-off.
+
+Included files and purpose: levels/objects/room/room_wave_spawner.gd positions before _ready, guards duplicate wave transitions and defers tree-exit fallback; levels/level_1/room_2_waves.tres makes count1 explicit; levels/level_1/b2_regular_waves.tres and b2_final_waves.tres configure3/4/6 and4/6/1 themed Skeleton Warrior/Mage/Executioner waves; levels/level_1/b3_boss_waves.tres has one Dark Fairy in one wave; levels/level_1/basement_2.tscn wires3 rooms with4 markers each and exit prerequisite bsm2_room3; levels/level_1/basement_3.tscn wires the single boss room with5 markers and exit prerequisite bsm3_boss; tests/basement_wave_check.gd and .tscn add an isolated scene fixture; specs/001-integrate-basement-stage/tasks.md and validation.md record scope/evidence/remaining checks; this file preserves the cumulative record.
+
+Shared/integration effects: B1 uses the hardened common spawner; B2/B3 replace empty auto-cleared rooms with finite combat and gate transitions. Existing clear/checkpoint/chest keys, next-stage targets and save schema remain. Existing saved completed rooms stay completed. B3 has no ordinary-enemy wave; Dark Fairy skills/effects/summons retain their prefab behavior. Legacy basement_full/basement_b3 scenes and unrelated dirty UI/settings/cache files were preserved. No production save modification or cache editing/generator run.
+
+Verification: unchanged B1 baseline already spawned Executioner withHP180; original missing-boss report was not reproduced, so its exact cause is not established. Final isolated Godot4.7.2 headless scene run (ArcanaWave-N87-20261130, private ArcanaWaveN87 user directory) passed191/191, WAVE_FAILURES=0, exit0. Six encounter actor counts13/11,13/13/11,1 match resources; Executioners reveal in final waves, Dark Fairy alone in B3 withHP60. Checks include references, gates, HP, spacing, cached boss origin, health-signal/direct-free accounting and restored-clear suppression. git diff --check passes. Initial isolated attempts without UID cache failed autoload compilation, resolved by copying cache to the disposable project. Final diagnostics retain vendor UID fallbacks, existing cheat-menu anchor warning and10 ObjectDB/1 resource at shutdown. No final script/runtime error observed.
+
+Limitations/unfinished: manual collision/traversal, camera visibility, boss combat/summon/cinematic and exit fade playtests not done; original user-specific symptom remains unreproduced. T022-T024 checkpoint/reset integration remains pending. No full-game acceptance, reviewer agreement, commit or push claimed.
+
+## N88/N89 — Split basement story/menu, per-room chests and wave teardown fix (2026-11-30)
+Status: implemented. N88 rendered route13/13 pass; N89/wave+chest fixture224/224 pass headless and rendered, engine exit0. User-requested Main Menu->B1, story B1/B2/B3, chest per cleared combat room and urgent null-tree spawn follow-up. Existing user-reported approvals retained; no teammate acceptance claimed.
+
+Included files/purpose: scripts/autoload/game_manager.gd adds NEW_GAME_STAGE for fresh/no-checkpoint start while preserving legacy FIRST_STAGE/checkpoint mapping; ui/main_menu.gd adds split-checkpoint names/achievement support; ui/scene_loading.gd labels B1/B2/B3 loading destinations; levels/level_1/basement_story.gd sequences practice, floor arrival/clear and awaited departure dialogue with persistent seen flags; levels/objects/room/floor_exit.gd finishes outstanding route story before fading; levels/objects/room/room_wave_spawner.gd waits for boss defeated rather than zeroHP, and cancels deferred enemy-removal/advance callbacks after Stage removal; levels/level_1/basement_1.tscn and basement_2.tscn add missing unique per-room chest reward markers/IDs; dialog/timelines/basement_practice.dtl, basement_1_clear.dtl, basement_2_arrival.dtl, basement_2_clear.dtl, basement_3_arrival.dtl and generated matching .dtl.uid files add route-specific text; tests/basement_route_story_check.gd/.gd.uid/.tscn verify actual menu/Dialogic/exits; tests/basement_wave_check.gd extends physical trigger/chest/restoration/teardown checks; tests/main_menu_check.gd expects NEW_GAME_STAGE for New Game; specs/001-integrate-basement-stage/tasks.md and validation.md plus this record preserve task/evidence/limits.
+
+Integration effects: Main Menu New Game now enters basement_1, with no-checkpoint Continue/death fallback there; loaded old integrated checkpoints retain their previous destination. Current f1/f2/f3 checkpoints continue through split scenes. Possession/practice -> B1-clear -> B2-arrival/clear -> B3-arrival -> existing DarkFairy intro/defeat -> Garden. World/input/camera use existing dialogue ownership/restoration; departure awaits pending story. Six combat rooms yield one persistent chest each, Spawn Room none. Final-room existing chest IDs/loot schema retained; opened chest claim logic unchanged. Real user save was only inspected read-only, not reset/modified. Unrelated dirty files, tracked caches and pre-existing editor TMP preserved; no generator/cache reset/commit/push.
+
+Verification: private ArcanaWave-N87-20261130 copy/private ArcanaWaveN87 user directory, Godot4.7.2. Final Compatibility rendered story13/13, exit0, n88-final-story.txt/.log; drives actual New Game, possession choice, interrupted/replayed arrival, B2 save/Continue without repeat, real floor exit callbacks through Garden, and boss health0 waiting for defeated/reward. Initial headless story attempt waits on existing renderer frame_post_draw, so rendered scene was used. Wave fixture physical overlap starts all6 encounters, counts/configured bosses pass, spacing/HP/gates pass, exactly1 chest per clear/repeat/restoration pass. Final224/224 headless and rendered, exit0; no final parse/runtime script error. User null-tree stack reproduced exactly with pre-guard disposable variant223/1, then fixed variant224/0: Stage removal with3 living tracked enemies no longer requests a timer or writes clear. git diff --check passes.
+
+Known diagnostics/limits: final logs retain vendor UID fallbacks, existing CheatMenu anchor warning and shutdown ObjectDB/resource leaks (rendered story24/1, rendered wave12/1, headless wave16/3). Original ordinary no-spawn symptom was not reproduced in current actual-overlap fixtures; current real save has first-combat room and chest already completed, which intentionally suppresses respawn. This observation does not prove the cause of the user's session. Reload running scene for fresh coroutine state. Manual dialogue timing/shot composition, natural boss combat/cinematics, opened-loot regression, all legacy suites and full campaign/export remain unverified. T022-T024 broader handshake still open. No independent reviewer/full-feature acceptance.
+
+## N90 — Wave2 early-removal stall, explicit pending spawns and clear popup (2026-11-30)
+Status: implemented; matching failure reproduced before fix, focused headless14/14 and rendered15/15 after fix, full rendered wave regression224/224, exit0. User requests all planned actors spawn before calculating clear and a clear announcement styled like wave text. Prior reported authorization retained, no independent teammate acceptance.
+
+Included files/purpose: levels/objects/room/room_wave_spawner.gd adds _pending_spawns/_spawned_count, centralizes completion behind finished spawning plus pending0 plus empty live set, delays actual enemy instantiate/add_child until warning FX finishes, and shows Đã dọn sạch phòng! through the existing centered gold/shadow fade/scale announcement path with32px text fitted to the360px box and cleanup. tests/basement_spawn_race_check.gd/.tscn simulate first wave2 actor removal on child_entered_tree, deliver lethal hits through actual HurtArea/death animation to remaining actors, check counts/clear/gates/reward and capture popup fade. specs/001-integrate-basement-stage/tasks.md and validation.md plus this cumulative file record scope, evidence and limits.
+
+Shared/integration effects: all split-floor wave providers receive the same completion rule; living actors and pending spawn slots are independent. Boss defeated/cinematic gates, distance/config counts, existing scene/chest/save keys and N89 teardown cancellation retained. No polling _process for enemy accounting, no enemy-AI/Player changes, generator run, cache cleanup or production save modification. User running state is not patched; reload current scene to replace old coroutine. Other dirty files preserved.
+
+Before/after evidence: old spawner adds hidden actors before reveal await; removing one during await makes _spawn_enemy return false and abort remaining wave entries. Isolated baseline reproduces first-combat Wave2 stall exactly in control flow: entered[3,1,0],6 failed checks, no clear/chest/open gates, exit1 (n90-before). Current headless focused14/14 and rendered final15/15 yield[3,4,6], pending0/live-set empty at clear, one clear event/reward and open gates, exit0 (n90-after, n90-final-popup). This is a verified implementation defect matching the symptom; the specific caller in the user's original session was not captured. Existing six-room rendered physics-trigger/HP/spacing/boss/gate/chest/restoration/teardown suite224/224, WAVE_FAILURES=0, exit0 (n90-wave). Final font/clip-only adjustment rechecked with15 rendered assertions. Popup image user://n90-room-clear.png in private ArcanaWaveN87 directory inspected: centered readable Vietnamese message, gold/shadow style and reward chest visible. git diff --check passes.
+
+Known diagnostics/limitations: vendor UID fallback/known CheatMenu anchor warnings and shutdown resource/ObjectDB diagnostics remain (focused race4 objects/1 resource). Final runs have no script/runtime error. Full natural combat/skill timing, all legacy/cinematic suites and exports not run. Prior visible-only tests did not cover removal before reveal finished. No root-cause attribution to a particular Player skill, manual full-campaign acceptance, reviewer agreement, commit or push claimed.
+
+## N91–N93 — Batch wave follow-through, boss encounters and parry weapon pose (2026-11-30)
+Status: implemented, focused tests pass; natural combat/visual art review pending. User requests all enemies of a wave spawn together, then restores mini boss/boss dialogue and asks held weapon fixed to right hand with parry animation. Earlier user-reported owner approvals carry forward; no independent teammate sign-off. User stopped Computer Use in previous turn; it was not resumed.
+
+Included files/purpose: levels/objects/room/room_wave_spawner.gd batches wave positions with floor/clearance/separation and post-FX distance recheck, one-frame spawn and awaited Executioner story; levels/level_1/basement_story.gd supplies per-floor once-only, interruption-retry intro; dialog/timelines/basement_executioner_intro.dtl supplies contextual lines; scenes/player/weapon/floating_blade.gd keeps grip on camera screen-right and interpolates parry transform; scenes/player/parry.gd drives/reset pose while retaining gameplay phases; tests/basement_wave_check.gd asserts same-frame batch and B1 wave2 composition; tests/basement_boss_dialogue_check.gd/.tscn exercise actual Dialogic final waves/B3 proximity; tests/parry_weapon_pose_check.gd/.tscn exercise actual Player pose across cameras/directions; specs/001-integrate-basement-stage/tasks.md and validation.md plus this log record scope/results/limits.
+
+Integration: new Executioner flags distinguish B1/B2 and are set only after story_done; interruptions retry. B3 existing Dark Fairy intro/defeat and Castle existing timeline preserved. Boss wave waits before appearance; player/world restored afterward. Existing wave counts, gate/chest flags, parry window/success/damage, inventory, save schema and enemy AI unchanged. Shared blade placement uses screen-right for all camera-relative facings; anatomical hand matching each sprite frame remains to be visually reviewed. No save reset, generators, cache cleanup, commit/push.
+
+Verification: isolated ArcanaWave-N87-20261130 / private ArcanaWaveN87 user data, Godot4.7.2. n92-boss-final rendered13/13 exit0: B1/B2 final wave dialogue/flags/interruption and actual B3 Dark Fairy proximity intro. n93 headless and rendered48/48 each exit0: right screen side, parry motion/reset at4 facings x4 camera yaws. n92-wave-final headless371/371 exit0: six floor wave batches, same-frame B1 wave2 2 Warrior + 2 Mage, separation/distance, gate/chest/restoration/teardown. git diff --check passes. Existing vendor UID fallback, CheatMenu anchor warning, and fixture shutdown ObjectDB/resource-in-use diagnostics remain; no final script error observed. B3 defeat cinematic, natural player combat/parry/attack interruption, every weapon texture and full campaign/manual visual art review remain unverified; no full feature acceptance or teammate sign-off.
+
+## N94 — Attach held weapon to anatomical left hand (2026-11-30)
+Status: implemented; focused Godot fixture passes. Visual art alignment remains unverified.
+
+Included files and purpose: `scenes/player/weapon/floating_blade.gd` projects the character’s anatomical left-hand axis into the camera-facing billboard plane and positions/tilts the held weapon from that offset; `tests/parry_weapon_pose_check.gd` now checks anatomical hand projection, parry movement and pose restoration instead of a fixed screen-right side; `specs/001-integrate-basement-stage/tasks.md`, `validation.md`, and this cumulative record capture the clarification, acceptance and evidence.
+
+Integration effects: held weapon screen position now changes with facing so it follows the same character hand. Parry phase/timing/hitbox, attacks, inventory, save data and other player systems are unchanged. No production save or scene/cache edits.
+
+Verification: disposable Godot4.7.2 headless Player/weapon fixture passed48/48 checks (four facings × four camera yaws; hand attachment, parry pose movement and reset), exit0. Existing diagnostics: vendor invalid-UID fallbacks, CheatMenu opposite-anchor warning and fixture shutdown3 ObjectDB instances/1 resource still in use. No final script/runtime error observed. `git diff --check` exited0 with existing CRLF-to-LF notices.
+
+Limitations: no rendered screenshot/art-pixel inspection, natural combat/parry test, attack-interruption test, or all-weapon texture review. The fixture validates transforms against the projected left-hand axis; it does not prove exact pixel grip placement in every animation frame. No reviewer agreement, commit or push claimed.
+
+## N95 — Back-worn weapon and increased B2 Wizards (2026-11-30)
+Status: implemented; focused Player and wave fixtures pass. Final visual art review remains pending.
+
+Included files and purpose: `scenes/player/weapon/floating_blade.gd` removes the anatomical-hand/parry weapon pose and places the sprite diagonally across the Player’s back, using the existing behind-body depth helper; `scenes/player/parry.gd` restores the prior parry-state behavior; `levels/level_1/b2_regular_waves.tres` adds Skeleton Mages while keeping each regular-room wave total at3/4/6 (Mage counts1/3/3); `levels/level_1/b2_final_waves.tres` raises final-room Mage counts to1/4 while preserving totals4/6 and the one Executioner; `tests/parry_weapon_pose_check.gd` checks back placement, render depth and a stationary weapon during parry; feature task/validation records document scope and results.
+
+Integration effects: no weapon attack trajectories, parry timing/hitbox, wave totals, B2 boss, save keys or save data changed. Only the displayed resting weapon placement and B2 regular-enemy composition changed. No generator, cache cleanup, production save edit, commit or push.
+
+Verification: isolated Godot4.7.2 headless Player fixture passed64/64 across four facings × four camera yaws, checking back offset, sprite depth behind Player, and unchanged weapon pose during/after parry. Existing six-room wave fixture with copied revised B2 resources logs `WAVE_FAILURES=0`; B2 Room1/Room2 batches follow the new 1/2, 3/1 and 3/3 Mage/Warrior counts and complete13/13 actors each; B2 Room3 completes4/6/1 with one Executioner. Saved log: `C:/Users/BaoHo/AppData/Local/Temp/ArcanaWaveN95/basement_wave_check.log`. Existing warnings include vendor invalid-UID fallback, CheatMenu anchor warning and fixture shutdown ObjectDB/resource-in-use messages; no final script error in the log. `git diff --check` exited0 with existing CRLF-to-LF notices.
+
+Limitations: no rendered screenshot confirms exact weapon pixels against every equipped weapon texture; no manual parry/combat run or full campaign run. No reviewer agreement claimed.
+
+## N96 — Keep the floating weapon visible over the back-facing sprite (2026-11-30)
+Status: implemented; Godot headless and rendered fixtures pass. Lit-scene color/contrast remains unverified.
+
+Included files and purpose: `scenes/player/weapon/floating_blade.gd` positions the weapon using projected world-space back and shoulder directions, adds a subtle vertical bob/sway, and places it slightly in front of the character Sprite3D so the back-facing pose does not occlude it; `tests/parry_weapon_pose_check.gd` checks attachment through all facings/camera yaws, front visibility, left/right orientation, bobbing, and no parry pose; task/validation records plus this cumulative log document the clarification and evidence. This supersedes N95’s behind-body-layer render placement. B2 enemy resources are unchanged from N95.
+
+Integration effects: weapon follows the character’s facing and floats near the upper back while remaining visible when the back sprite faces the camera. It remains static during parry apart from its normal gentle float. Parry timing/hitbox, weapon attacks, inventory, B2 wave totals and boss, save schema/data remain unchanged. `parry.gd` is restored to the pre-weapon-pose state. No production save, scene, cache or generator changes.
+
+Verification: isolated Godot4.7.2 headless and Compatibility rendered weapon fixtures both passed66/66, four facings × four camera yaws. Checks include facing-relative back/shoulder projection, visible-side depth, left/right orientation, bobbing, and stable pose on parry enter/exit. Inspected `C:/Users/BaoHo/AppData/Roaming/ArcanaWaveN87/n96_weapon_back_preview.png`, captured with back-facing body frame: the sword appears beside the shoulder over the sprite. Existing fixture diagnostics: vendor invalid-UID fallback warnings, CheatMenu anchor warning and shutdown3 ObjectDB instances/1 resource still in use. The isolated preview has no stage lighting, so weapon color/contrast in the actual lit level remains unverified. `git diff --check` exited0; existing CRLF-to-LF notices only.
+
+Limitations: no full-gameplay render/playtest or review of every weapon texture. No independent reviewer sign-off, commit or push claimed.
+
+## N97 — Main Menu route, restored floating weapon, B2 Necromancer and Coming Soon gate (2026-11-30)
+Status: implemented and focused Godot fixtures pass. The user’s latest instruction superseded N97’s initial center-back-over-body weapon placement. The exact pre-held floating implementation was located in repository commit `4460ee59` and restored; a small `update_held_pose()` adapter remains for existing cinematic callers. No independent teammate approval is claimed.
+
+Included files and purposes: `scenes/player/weapon/floating_blade.gd` restores the historical authored resting mount with subtle bob, sway and tilt, including its top-down behind-body depth helper, while retaining existing attack/temporary-pose APIs and a compatibility adapter; `tests/parry_weapon_pose_check.gd` now asserts that legacy float/sway and no added parry pose. `levels/level_1/b2_final_waves.tres` replaces only B2’s final boss entry with one Necromancer; `levels/level_1/basement_story.gd`, `levels/objects/room/room_wave_spawner.gd`, and `dialog/timelines/basement_necromancer_intro.dtl` show a once-only B2 intro before the boss spawns; `tests/basement_boss_dialogue_check.gd` covers it. `levels/level_1/garden.tscn` marks Door_to_castle Coming Soon and `levels/level_1/castle.tscn` removes that property from Castle’s future-floor door. `tests/basement_wave_check.gd` now suppresses the right B2 intro flag and counts Necromancer as the boss; `tests/basement_route_story_check.gd` advances UI frames, invokes the menu’s New Game action directly, and asserts both door placements. `specs/001-integrate-basement-stage/tasks.md` and `validation.md` capture updated scope/evidence. Main Menu and `GameManager.NEW_GAME_STAGE` already route New Game to Basement1, so those source files were not changed.
+
+Shared-system effects: only B2’s final boss prefab and its once-only intro/flag change; B2 regular/final totals, B1 Executioner and B3 Dark Fairy remain as authored. Door overlay behavior stays shared; only the two scene instance properties moved. Player parry behavior/timing and weapon combat calls are not changed. No production save was reset or edited. No generator/cache cleanup was performed.
+
+Verification: disposable Godot 4.7.2 test project and private user-data directory. Weapon fixture `PARRY_POSE_CHECKS=34 FAILURES=0`, exit0. Actual B1/B2/B3 boss dialogue fixture `BOSS_DIALOGUE_CHECKS=15 FAILURES=0`, exit0; B2 dialogue precedes the actual Necromancer spawn. Six-room physical wave fixture `WAVE_FAILURES=0`, exit0, including B2 encounter counts, boss, chest/gates and restoration. Route/story fixture `STORY_CHECKS=15 FAILURES=0`, exit0, covering B1 entry with three skill points, B1→B2→B3→Garden and both Coming Soon placements. Direct Garden scene launch in the current project exited0. The isolated route test used `_new_game()` directly and a temporary-only headless SceneLoading edit to skip render-frame waits; production SceneLoading was not altered by the harness. The actual UI click/confirmation fade was not exercised; source wiring and destination constant were inspected. `git diff --check` passes.
+
+Known diagnostics/limitations: Godot logs vendor invalid-UID fallback warnings, the pre-existing CheatMenu anchor warning, and fixture shutdown ObjectDB/resource-in-use diagnostics; passing runs ended without script errors. A first Garden load in the isolated copy failed while supporting script copies were stale; after syncing, the fixture and direct current-project Garden launch passed. No manual playthrough, rendered art review of the restored weapon, independent reviewer sign-off, commit or push is claimed.
+
+## N98 — Restore the original held blade, shrink it and lower its grip (2026-11-30)
+Status: implementation complete; Godot visual/runtime verification pending. This latest user correction supersedes the prior floating/back-mount weapon requests. No independent teammate approval is claimed.
+
+Included files and purposes: `scenes/player/weapon/floating_blade.gd` restores the hand-held pose from the original tracked baseline, applies scale 0.82 only to the legacy blade and lowers its projected hand anchor from -45 to -48 source pixels; `tests/parry_weapon_pose_check.gd` updates the existing fixture’s expected held position, legacy size and unchanged parry transform; `specs/001-integrate-basement-stage/tasks.md` and `validation.md` record this follow-up and outstanding verification.
+
+Shared-system effects: weapon remains attached to the original direction-relative hand; this follow-up only reduces legacy blade art size and moves its anchor slightly down. Non-legacy equipment scale, player direction handling, parry state/timing, attacks and saves are unchanged. No unrelated dirty workspace files were reverted.
+
+Verification: `git diff --check` passes. No Godot test or game session was run for this small visual follow-up. No new runtime errors were observed because runtime was not launched.
+
+Limitations/unfinished: confirm the 0.82 scale and three-pixel offset in rendered play and run the focused weapon fixture. No production save changes, reviewer agreement, commit or push claimed.
+
+## N99 — Move the held weapon to the left hand side (2026-11-30)
+Status: implemented; visual/runtime verification pending. No independent teammate approval is claimed.
+
+Included files and purposes: `scenes/player/weapon/floating_blade.gd` reverses the facing-dependent horizontal hand offset to place the weapon on the character’s left side; `tests/parry_weapon_pose_check.gd` updates the existing expected offset; N99 task and validation records capture scope and limitations.
+
+Shared-system effects: this changes only the held weapon’s horizontal placement. N98’s reduced legacy blade scale and lower hand anchor remain in effect. Parry timing, weapon attacks, equipment definitions and saves are unchanged.
+
+Verification: `git diff --check` passes. No Godot run or rendered visual review was performed for this follow-up.
+
+Limitations/unfinished: visually confirm left-side placement for each facing and run the focused weapon fixture. No production save changes, reviewer agreement, commit or push claimed.
+
+## N100 — Opposite-hand grip, upright sword tip and outward front edge (2026-11-30)
+Status: implemented; visual/runtime verification pending. No independent teammate approval is claimed.
+
+Included files and purposes: `scenes/player/weapon/floating_blade.gd` restores the opposite hand offset, aligns the sword tip vertically upward and applies a deterministic flip for the front-facing `down` pose so the edge points outward; `tests/parry_weapon_pose_check.gd` updates the existing fixture’s hand-side, flip and upright-basis expectations; N100 task and validation entries record scope and status.
+
+Shared-system effects: weapon hand position and sprite orientation change. The N98 reduced legacy blade scale and lower hand anchor remain. Parry timing, attacks, inventory, camera controls and saves are unchanged.
+
+Verification: `git diff --check` passes. No Godot test or rendered gameplay review was performed for this follow-up.
+
+Limitations/unfinished: visually verify the sharpened side and upright point against the actual asset for front and side views, then run the focused weapon fixture. No production save changes, reviewer agreement, commit or push claimed.
+
+## N101 — Correct the blade tip to render pointing upward (2026-11-30)
+Status: implemented; runtime/visual verification pending. No independent teammate approval is claimed.
+
+Included files and purposes: `scenes/player/weapon/floating_blade.gd` uses the billboard target angle that renders the blade tip upward while keeping `Sprite3D.flip_h` as a horizontal mirror for the front-facing sharpened edge; `tests/parry_weapon_pose_check.gd` updates the upright-angle expectation; N101 task and validation records note the user-provided screenshot and remaining visual check.
+
+Shared-system effects: only the weapon sprite orientation target changes. The opposite hand placement, legacy scale 0.82, lowered grip, parry and combat behavior are unchanged.
+
+Verification: `git diff --check` passes. No Godot run/render was performed for this correction.
+
+Limitations/unfinished: confirm tip-up orientation and outward edge in a rendered front-facing view, then run the focused pose fixture. No production save changes, reviewer agreement, commit or push claimed.
+
+## N102 — Lean the upright sword 30 degrees outward (2026-11-30)
+Status: implemented; visual/runtime verification pending. No independent teammate approval is claimed.
+
+Included files and purposes: `scenes/player/weapon/floating_blade.gd` tilts the tip target 30 degrees outward from the Player’s center according to the occupied hand; `tests/parry_weapon_pose_check.gd` updates the existing fixture’s expected transform; N102 task/validation entries record scope and status.
+
+Shared-system effects: blade tilt changes from vertical to a 30-degree outward lean while remaining tip-up. The horizontal front-facing flip, opposite-hand placement, N98 legacy scale/lower anchor, parry, attacks and saves are unchanged.
+
+Verification: `git diff --check` passes. No Godot test or rendered gameplay review was performed for this adjustment.
+
+Limitations/unfinished: visually check the lean direction and angle from front/side views and run the focused weapon fixture. No production save changes, reviewer agreement, commit or push claimed.
+
+## N103 — Reverse the 30-degree lean and switch hands (2026-11-30)
+Status: implemented; visual/runtime verification pending. No independent teammate approval is claimed.
+
+Included files and purposes: `scenes/player/weapon/floating_blade.gd` moves the grip to the opposite hand, reverses the 30-degree tilt, and inverts horizontal facing flip so the front-view sharpened side remains outward; `tests/parry_weapon_pose_check.gd` updates the expected hand, flip and angle. N103 task and validation entries record this correction.
+
+Shared-system effects: weapon hand position and tilt direction change; front-facing edge orientation is maintained. Tip-up orientation, reduced legacy size, lowered grip, parry, attacks, inventory and saves are otherwise unchanged.
+
+Verification: `git diff --check` passes. No Godot run or rendered gameplay review was performed for this adjustment.
+
+Limitations/unfinished: confirm the new hand/tilt from the supplied viewpoints and run the focused weapon fixture. No production save changes, reviewer agreement, commit or push claimed.
+
+## N104 — Keep separate Left/Right hand poses and correct Right grip (2026-11-30)
+Status: implemented; visual/runtime verification pending. No independent teammate approval is claimed.
+
+Included files and purposes: `scenes/player/weapon/floating_blade.gd` keeps the distinct Left/Right offsets and horizontally mirrors the Right-facing sword grip; `tests/parry_weapon_pose_check.gd` updates the expected Right-facing flip; N104 task and validation entries record the reference-specific correction.
+
+Shared-system effects: only the Right-facing grip orientation changes; the Left-facing pose remains as shown by the user. The reversed 30-degree lean, tip-up intent, N98 reduced legacy size/lower anchor, parry, attack and save behavior are preserved.
+
+Verification: `git diff --check` passes. No Godot run or rendered gameplay review was performed for this update.
+
+Limitations/unfinished: visually confirm the Right-facing grip uses the other hand, then run the focused weapon fixture. No production save changes, reviewer agreement, commit or push claimed.
+
+## N105 — Swap Right-facing grip and rotate clockwise (2026-11-30)
+Status: implemented; rendered verification pending. No independent teammate approval is claimed.
+
+Included files and purposes: scenes/player/weapon/floating_blade.gd moves the Right-facing sword grip to the opposite side and rotates only that pose 90 degrees clockwise. Feature task and validation records document the change.
+
+Shared-system effects: only the Right-facing weapon pose is affected. Left/up/down poses, parry, attacks, inventory and saved settings remain unchanged.
+
+Verification: git diff --check passes. No Godot run or rendered gameplay review was performed.
+
+Limitations/unfinished: confirm the Right-facing grip and clockwise orientation visually. No production save changes, reviewer agreement, commit or push claimed.
+
+## N106 — Reverse Right-facing weapon rotation (2026-11-30)
+Status: implemented; rendered verification pending. No independent teammate approval is claimed.
+
+Included files and purposes: scenes/player/weapon/floating_blade.gd rotates only the Right-facing pose an additional 180 degrees based on the user's screenshot correction. Feature task and validation records document the change.
+
+Shared-system effects: only Right-facing sword orientation changes. Its grip position, other directions, parry, attacks, inventory and saved settings remain unchanged.
+
+Verification: git diff --check passes. No Godot run or rendered gameplay review was performed.
+
+Limitations/unfinished: visually confirm the corrected Right-facing orientation. No production save changes, reviewer agreement, commit or push claimed.
+
+## N107 — Apply the corrected sword angle to Left (2026-11-30)
+Status: implemented; rendered verification pending. No independent teammate approval is claimed.
+
+Included files and purposes: scenes/player/weapon/floating_blade.gd applies the corrected Right-facing angle to Left as requested; task and validation records capture the scope.
+
+Shared-system effects: Left/Right use the same sword angle while retaining their own grip offsets and sprite flips. Up/Down, parry, attacks, inventory and saved settings remain unchanged.
+
+Verification: git diff --check passes. No Godot run or rendered gameplay review was performed.
+
+Limitations/unfinished: visually confirm Left and Right poses in-game. No production save changes, reviewer agreement, commit or push claimed.
+
+## N108 — Commit all current basement and gameplay changes (2026-11-30)
+Status: included in the user-requested all-changes commit. This ledger records the complete staged scope before commit. No reviewer sign-off is claimed.
+
+Included files and purposes:
+- `.godot/global_script_class_cache.cfg` — regenerated cache index for new global scripts/classes.
+- `.godot/scene_groups_cache.cfg` — regenerated scene group cache.
+- `.godot/uid_cache.bin` — regenerated Godot resource UID cache (binary).
+- `dialog/characters/undead_executioner.dch` — character dialogue definitions for the Executioner story.
+- `dialog/timelines/dark_fairy_intro.dtl` — existing Dark Fairy introduction timing/content adjustment.
+- `dialog/timelines/basement_1_clear.dtl` — Basement 1 clear story dialogue.
+- `dialog/timelines/basement_1_clear.dtl.uid` — Godot UID for Basement 1 clear dialogue.
+- `dialog/timelines/basement_2_arrival.dtl` — Basement 2 arrival dialogue.
+- `dialog/timelines/basement_2_arrival.dtl.uid` — Godot UID for Basement 2 arrival dialogue.
+- `dialog/timelines/basement_2_clear.dtl` — Basement 2 clear dialogue.
+- `dialog/timelines/basement_2_clear.dtl.uid` — Godot UID for Basement 2 clear dialogue.
+- `dialog/timelines/basement_3_arrival.dtl` — Basement 3 arrival dialogue.
+- `dialog/timelines/basement_3_arrival.dtl.uid` — Godot UID for Basement 3 arrival dialogue.
+- `dialog/timelines/basement_executioner_intro.dtl` — mini-boss intro dialogue.
+- `dialog/timelines/basement_executioner_intro.dtl.uid` — Godot UID for Executioner intro dialogue.
+- `dialog/timelines/basement_necromancer_intro.dtl` — Necromancer intro dialogue.
+- `dialog/timelines/basement_necromancer_intro.dtl.uid` — Godot UID for Necromancer intro dialogue.
+- `dialog/timelines/basement_practice.dtl` — Basement practice-room dialogue.
+- `dialog/timelines/basement_practice.dtl.uid` — Godot UID for practice dialogue.
+- `docs/project-changes-2026-11-14.txt` — cumulative implementation, scope, verification and limitation ledger.
+- `levels/level_1/basement_1.tscn` — B1 layout, training dummy, room waves, chest and story wiring.
+- `levels/level_1/basement_2.tscn` — B2 encounter waves, boss, dialogue and room wiring.
+- `levels/level_1/basement_3.tscn` — B3 boss encounter and progression wiring.
+- `levels/level_1/basement_full.tscn` — full-basement enemy/theme scene adjustments.
+- `levels/level_1/basement_story.gd` — basement arrival, clear and boss-dialogue progression.
+- `levels/level_1/castle.tscn` — remove the Coming Soon marker from Castle.
+- `levels/level_1/garden.tscn` — move Coming Soon marker to the Garden-to-Castle gate.
+- `levels/level_1/secret_wall.gd` — secret-wall interaction/reveal behavior.
+- `levels/level_1/hidden_room_reveal.gd` — hidden-room discovery and fade-in.
+- `levels/level_1/hidden_room_reveal.gd.uid` — Godot UID for hidden-room reveal script.
+- `levels/level_1/room_1_waves.tres` — B1 first-room wave data.
+- `levels/level_1/room_2_waves.tres` — B1 second-room wave data.
+- `levels/level_1/b2_regular_waves.tres` — B2 regular-wave enemy composition.
+- `levels/level_1/b2_final_waves.tres` — B2 final-wave Necromancer composition.
+- `levels/level_1/b3_boss_waves.tres` — B3 boss-only wave data.
+- `levels/level_1/basement_1.tscn~RF19c0c0ef.TMP` — temporary B1 scene snapshot present in the working tree; included because the request was to commit every current change.
+- `levels/objects/room/basement_room.gd` — shared room wave activation, completion and reward integration.
+- `levels/objects/room/floor_exit.gd` — gated basement exit/progression behavior.
+- `levels/objects/room/room_wave_config.gd` — typed room wave configuration resource.
+- `levels/objects/room/room_wave_config.gd.uid` — Godot UID for room wave configuration.
+- `levels/objects/room/room_wave_spawner.gd` — batch wave spawn, enemy tracking, clear popup and teardown handling.
+- `levels/objects/room/room_wave_spawner.gd.uid` — Godot UID for wave spawner.
+- `levels/objects/room/wave_data.gd` — wave data resource.
+- `levels/objects/room/wave_data.gd.uid` — Godot UID for wave data resource.
+- `levels/objects/room/wave_enemy_entry.gd` — enemy scene/count entry resource.
+- `levels/objects/room/wave_enemy_entry.gd.uid` — Godot UID for enemy entry resource.
+- `project.godot` — project input action and resource configuration changes.
+- `scenes/enemies/arcane/evil_wizard_2.tscn` — Wizard scene integration/configuration.
+- `scenes/enemies/arcane/necromancer.tscn` — Necromancer encounter scene configuration.
+- `scenes/enemies/arcane/undead_executioner.tscn` — Executioner intro/encounter scene wiring.
+- `scenes/enemies/darkfairy/darkfairy.tscn` — B3 Dark Fairy encounter adjustment.
+- `scenes/enemies/skeleton/skeleton_mage.tscn` — Skeleton Mage encounter adjustments.
+- `scenes/enemies/skeleton/skeleton_warrior.tscn` — Skeleton Warrior encounter adjustments.
+- `scenes/enemies/training_dummy.gd` — training dummy behavior for skill practice.
+- `scenes/enemies/training_dummy.gd.uid` — Godot UID for training dummy script.
+- `scenes/enemies/training_dummy.tscn` — training dummy scene/prefab.
+- `scenes/player/player.tscn` — player scene skill/weapon integration.
+- `scenes/player/weapon/floating_blade.gd` — held blade pose, facing-specific grip and corrected Left/Right angle.
+- `scripts/autoload/game_manager.gd` — basement campaign progression/save flags and reward integration.
+- `scripts/autoload/game_settings.gd` — input/settings migration and binding integration.
+- `specs/001-integrate-basement-stage/tasks.md` — feature task status and acceptance/ownership notes.
+- `specs/001-integrate-basement-stage/validation.md` — verification evidence and known limitations.
+- `tests/main_menu_check.gd` — menu-to-basement route check.
+- `tests/quick_item_hud_check.gd` — quick-item HUD check adjustments.
+- `tests/basement_boss_dialogue_check.gd` — boss dialogue/wave integration fixture.
+- `tests/basement_boss_dialogue_check.gd.uid` — Godot UID for boss dialogue fixture.
+- `tests/basement_boss_dialogue_check.tscn` — boss dialogue fixture scene.
+- `tests/basement_route_story_check.gd` — route and story progression fixture.
+- `tests/basement_route_story_check.gd.uid` — Godot UID for route/story fixture.
+- `tests/basement_route_story_check.tscn` — route/story fixture scene.
+- `tests/basement_spawn_race_check.gd` — spawn/removal race regression fixture.
+- `tests/basement_spawn_race_check.gd.uid` — Godot UID for spawn-race fixture.
+- `tests/basement_spawn_race_check.tscn` — spawn-race fixture scene.
+- `tests/basement_wave_check.gd` — basement wave, clear and reward fixture.
+- `tests/basement_wave_check.gd.uid` — Godot UID for wave fixture.
+- `tests/basement_wave_check.tscn` — wave fixture scene.
+- `tests/parry_weapon_pose_check.gd` — weapon pose/parry fixture expectations.
+- `tests/parry_weapon_pose_check.gd.uid` — Godot UID for weapon fixture.
+- `tests/parry_weapon_pose_check.tscn` — weapon pose fixture scene.
+- `ui/hud.tscn` — HUD node/layout updates for controls and skill display.
+- `ui/main_menu.gd` — New Game route to Basement 1.
+- `ui/player_hud.gd` — skill, wave, clear and quick-item HUD behavior.
+- `ui/scene_loading.gd` — transition/fade scene-loading integration.
+
+Shared-system effects: integrates the Basement 1–3 route, wave/resource/spawner system, enemy/boss dialogue, chest and hidden-room flow, skill-practice dummy, menu/exit progression, HUD/settings, and the latest held-blade Left/Right poses. Tracked `.godot` files are generated caches and the `.TMP` path is explicitly a temporary snapshot; both are included at the user's request. No unrelated tracked/untracked paths outside the reviewed status list are included.
+
+Verification: `git diff --check` passes. Earlier focused fixtures and checks are documented under N89–N97; this commit-preparation turn did not run Godot tests or playtests. The latest weapon-pose corrections N105–N107 remain visually unverified. No reviewer agreement is claimed.
+
+Limitations/unfinished: visually review latest Left/Right sword poses; the temporary snapshot and generated cache files were requested for inclusion and should be treated as such. No push performed.

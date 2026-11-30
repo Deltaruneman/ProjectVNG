@@ -15,6 +15,57 @@ func frames(count: int = 3) -> void:
 	for i in count:
 		await get_tree().process_frame
 
+func displayed_rect(control: Control) -> Rect2:
+	return control.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, control.size)
+
+func check_hud_bounds(viewport_size: Vector2i) -> void:
+	get_viewport().size = viewport_size
+	await frames(4)
+	hud._apply_viewport_layout()
+	await frames(2)
+	var viewport_rect := Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size)
+	var controls: Array[Control] = [
+		hud._bar as Control,
+		hud.get_node("RageMeter") as Control,
+		hud._experience_bar,
+		hud._level_label,
+		hud._experience_label,
+		hud._skill_bar_frame,
+		hud._stamina_bar,
+		hud._menu_shortcuts as Control,
+		hud._quick_panel,
+		hud._level_notice,
+		hud._potion_hud,
+	]
+	for slot: PanelContainer in hud._skill_slot_panels:
+		controls.append(slot)
+	var inventory_shortcut := hud._menu_shortcuts.get_node("BackpackShortcut") as Control
+	controls.append(inventory_shortcut)
+	for control: Control in controls:
+		check(viewport_rect.encloses(displayed_rect(control)), "%s fits HUD viewport %s" % [control.name, viewport_size])
+	var ui_scale := hud._viewport_ui_scale
+	var experience_scale := ui_scale / 0.6
+	var health_rect := displayed_rect(hud._bar as Control)
+	var rage_rect := displayed_rect(hud.get_node("RageMeter") as Control)
+	var experience_rect := displayed_rect(hud._experience_bar)
+	var skill_rect := displayed_rect(hud._skill_bar_frame)
+	check(absf(health_rect.size.x - 116.4 * ui_scale / 0.6) < 1.0 and absf(health_rect.size.y - 10.8 * ui_scale / 0.6) < 1.0, "HP bar matches reference scale %s" % viewport_size)
+	check(absf(health_rect.position.x - 12.0 * ui_scale / 0.6) < 1.0 and absf(health_rect.position.y - 10.2 * ui_scale / 0.6) < 1.0, "HP bar matches reference top-left inset %s" % viewport_size)
+	check(absf(rage_rect.size.x - 116.4 * ui_scale / 0.6) < 1.0 and absf(rage_rect.size.y - 7.8 * ui_scale / 0.6) < 1.0, "rage bar matches reference scale %s" % viewport_size)
+	check(absf(rage_rect.position.x - 12.0 * ui_scale / 0.6) < 1.0 and absf(rage_rect.position.y - 22.2 * ui_scale / 0.6) < 1.0, "rage bar matches reference top-left inset %s" % viewport_size)
+	check(absf(experience_rect.size.x - 212.0 * experience_scale) < 1.0 and absf(experience_rect.size.y - 4.0 * experience_scale) < 1.0, "EXP track matches reference scale %s" % viewport_size)
+	check(absf(experience_rect.position.x - (viewport_rect.size.x * 0.473 - experience_rect.size.x * 0.5)) < 1.0 and absf(viewport_rect.end.y - experience_rect.end.y - 9.0 * experience_scale) < 1.0, "EXP track matches reference position and bottom inset %s" % viewport_size)
+	var level_label_gap := experience_rect.position.x - displayed_rect(hud._level_label).end.x
+	var experience_label_gap := displayed_rect(hud._experience_label).position.x - experience_rect.end.x
+	check(level_label_gap >= 0.0 and level_label_gap <= 6.0 * experience_scale and experience_label_gap >= 0.0 and experience_label_gap <= 6.0 * experience_scale, "EXP labels sit beside their track ends %s" % viewport_size)
+	var lower_left := minf(displayed_rect(hud._menu_shortcuts).position.x, minf(displayed_rect(hud._quick_panel).position.x, skill_rect.position.x))
+	var lower_right := maxf(displayed_rect(hud._menu_shortcuts).end.x, maxf(displayed_rect(hud._quick_panel).end.x, skill_rect.end.x))
+	check(absf(lower_right - lower_left - 410.0 * ui_scale) < 1.0, "bottom HUD group matches reference width %s" % viewport_size)
+	check(absf(viewport_rect.end.y - skill_rect.end.y - 28.0 * ui_scale) < 1.0, "bottom HUD group matches reference edge inset %s" % viewport_size)
+	check(not displayed_rect(hud._level_notice).intersects(rage_rect), "level-up notice stays clear of rage bar %s" % viewport_size)
+	check(absf(displayed_rect(hud._level_notice).get_center().x - viewport_rect.size.x * 0.5) < 1.0, "level-up notice remains centered after HUD scaling %s" % viewport_size)
+	check(hud._level_notice_canvas.layer > hud.layer, "level-up notice canvas stays above gameplay HUD %s" % viewport_size)
+
 func q(echo: bool = false) -> void:
 	for pressed in [true, false]:
 		var event := InputEventKey.new()
@@ -32,7 +83,7 @@ func capture(name: String) -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	if not "ArcanaInventory" in OS.get_user_data_dir():
+	if not "ArcanaN83" in OS.get_user_data_dir():
 		get_tree().quit(2)
 		return
 	SaveSystem.save_path = "user://quick-item-hud-fixture.json"
@@ -66,6 +117,18 @@ func _ready() -> void:
 	hud = preload("res://ui/hud.tscn").instantiate()
 	add_child(hud)
 	await frames(8)
+	await capture("baseline")
+	hud._on_level_gained(2)
+	await frames(2)
+	check(hud._level_notice.is_visible_in_tree() and hud._level_notice.modulate.a > 0.0, "level-up notice appears on its own visible canvas")
+	var initial_rage := hud._rage_bar.value
+	hud._on_rage_changed(35.5, 100.0)
+	check(hud._rage_value_label.text == "35.5 / 100" and is_equal_approx(hud._rage_bar.value, 35.5), "rage readout formats fractional values safely")
+	hud._on_rage_changed(initial_rage, Player.MAX_RAGE)
+	for size: Vector2i in [Vector2i(480, 270), Vector2i(360, 360), Vector2i(360, 270), Vector2i(800, 270), Vector2i(270, 480)]:
+		await check_hud_bounds(size)
+	get_viewport().size = Vector2i(480, 270)
+	await frames(4)
 	var potion := GameManager.grant_item("healing_potion", 3)
 	check(GameManager.equip_item(potion), "assign owned potion into quick slot")
 	check(GameManager.inventory.equipped.consumable == potion, "quick selection stored")

@@ -4,11 +4,11 @@
 &"_translation_id": "",
 &"color": Color(0.84, 0.79, 0.73, 1),
 &"custom_info": {
-	"prefix": "",
-	"sound_mood_default": "",
-	"sound_moods": {},
-	"style": "",
-	"suffix": ""
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "",
+"suffix": ""
 },
 &"default_portrait": "",
 &"description": "",

@@ -17,7 +17,7 @@ const LIMITS := [0, 30, 60, 90, 120, 144, 165, 240]
 const BASE := {
 	"master": 1.0, "music": 0.8, "sfx": 1.0, "ui": 0.8,
 	"mute": false, "music_muted": false, "sfx_muted": false, "ui_muted": false,
-	"background_mute": true, "window_mode": 0, "resolution": 1,
+	"background_mute": true, "window_mode": 2, "resolution": 1,
 	"vsync": true, "fps_limit": 0, "render_scale": 1.0, "msaa": 0, "show_fps": false,
 }
 var values: Dictionary = {}

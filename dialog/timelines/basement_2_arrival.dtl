@@ -1,0 +1,5 @@
+foxy: Lại một tầng hầm... Nhưng những dấu vết ma thuật ở đây rõ hơn hẳn.
+foxy: Đám lính xương này đang canh giữ thứ gì? Có lẽ quyển sách đã dẫn mình đi đúng đường.
+foxy: Cứ dọn từng phòng. Mỗi chiếc rương có thể giúp ta chuẩn bị cho kẻ đang chờ phía trên.
+[signal arg="story_done"]
+[end_timeline]

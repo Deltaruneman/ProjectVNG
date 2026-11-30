@@ -14,8 +14,7 @@
 [ext_resource type="Script" uid="uid://ba22qpqsy7om5" path="res://levels/objects/decor/decor_prop.gd" id="dc_prop"]
 [ext_resource type="PackedScene" uid="uid://dlvkr70bk3b3u" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/rubble_half.gltf" id="dc_rubble"]
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="dc_torch"]
-[ext_resource type="Script" uid="uid://bdyi4wj2jooul" path="res://levels/level_1/prison_notebook.gd" id="notebook"]
-[ext_resource type="Script" uid="uid://b2eobbyacfwr1" path="res://scripts/interactive_area_3d.gd" id="notebook_interact"]
+[ext_resource type="Script" uid="uid://bntrvbw6cejev" path="res://levels/level_1/hidden_room_reveal.gd" id="hidden_reveal"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r_camera"]
 [ext_resource type="PackedScene" uid="uid://crb65yxteq68h" path="res://levels/objects/checkpoint/checkpoint.tscn" id="r_checkpoint"]
 [ext_resource type="Script" uid="uid://dmn6rhtdbdtnp" path="res://levels/objects/room/floor_exit.gd" id="r_exit"]
@@ -25,11 +24,15 @@
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="r_mvp"]
 [ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="r_player"]
 [ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="r_room"]
+[ext_resource type="Resource" uid="uid://b34pfhdibuin4" path="res://levels/level_1/room_1_waves.tres" id="r_room1_waves"]
+[ext_resource type="Resource" uid="uid://du51jurne5ajg" path="res://levels/level_1/room_2_waves.tres" id="r_room2_waves"]
 [ext_resource type="Script" uid="uid://d2g47jkbtln4" path="res://levels/stage.gd" id="r_stage"]
 [ext_resource type="Script" uid="uid://ccsjcrmtbn32x" path="res://levels/level_1/basement_story.gd" id="r_story"]
+[ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="r_wave_spawner"]
 [ext_resource type="PackedScene" path="res://levels/objects/experience_point/floor_clear_chest.tscn" id="secret_chest"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="secret_hurt"]
 [ext_resource type="Script" uid="uid://bnrpc1cgos3cn" path="res://levels/level_1/secret_wall.gd" id="secret_wall"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="training_dummy"]
 
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
@@ -72,9 +75,6 @@ emission_energy_multiplier = 3.0
 [sub_resource type="BoxMesh" id="BoxMesh_jnqiw"]
 material = SubResource("StandardMaterial3D_8shw5")
 size = Vector3(0.25, 0.5, 0.25)
-
-[sub_resource type="SphereShape3D" id="NotebookRange"]
-radius = 1.5
 
 [node name="Stage" type="Node3D" unique_id=556359450]
 script = ExtResource("r_stage")
@@ -214,12 +214,15 @@ transform = Transform3D(-0.99999994, 0, -0.00040730633, 0, 1, 0, 0.00040730633, 
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
-[node name="Room2" type="Node3D" parent="B1" unique_id=315599372 node_paths=PackedStringArray("enemies", "entry_gates", "exit_gates")]
+[node name="Room2" type="Node3D" parent="B1" unique_id=315599372 node_paths=PackedStringArray("enemies", "entry_gates", "exit_gates", "clear_reward", "wave_spawner")]
 script = ExtResource("r_room")
 clear_flag = "bsm1_room2"
 enemies = NodePath("Enemies")
 entry_gates = [NodePath("Gates/Entry1")]
 exit_gates = [NodePath("Gates/Exit1")]
+clear_reward = NodePath("ClearReward")
+clear_reward_chest_id = "b1_room2_clear"
+wave_spawner = NodePath("WaveSpawner")
 
 [node name="Trigger" type="Area3D" parent="B1/Room2" unique_id=222135342]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 2, 44)
@@ -232,6 +235,32 @@ shape = SubResource("BoxShape3D_5")
 
 [node name="Enemies" type="Node3D" parent="B1/Room2" unique_id=1129684513]
 metadata/note = "Đặt quái của phòng vào đây. Giết hết thì rào đỏ mở."
+
+[node name="SpawnPoints" type="Node3D" parent="B1/Room2" unique_id=146729830]
+
+[node name="Point1" type="Marker3D" parent="B1/Room2/SpawnPoints" unique_id=148662130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 1, 36)
+
+[node name="Point2" type="Marker3D" parent="B1/Room2/SpawnPoints" unique_id=612607466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 1, 36)
+
+[node name="Point3" type="Marker3D" parent="B1/Room2/SpawnPoints" unique_id=1396330736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 1, 52)
+
+[node name="Point4" type="Marker3D" parent="B1/Room2/SpawnPoints" unique_id=237457111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 1, 52)
+
+[node name="Point5" type="Marker3D" parent="B1/Room2/SpawnPoints" unique_id=105423163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 44)
+
+[node name="WaveSpawner" type="Node" parent="B1/Room2" unique_id=562490786 node_paths=PackedStringArray("spawn_points", "enemies_container")]
+script = ExtResource("r_wave_spawner")
+config = ExtResource("r_room1_waves")
+spawn_points = NodePath("../SpawnPoints")
+enemies_container = NodePath("../Enemies")
+
+[node name="ClearReward" type="Marker3D" parent="B1/Room2" unique_id=228653738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 44)
 
 [node name="Gates" type="Node3D" parent="B1/Room2" unique_id=1889517352]
 
@@ -307,7 +336,7 @@ transform = Transform3D(-0.99999994, 0, -0.00040730633, 0, 1, 0, 0.00040730633, 
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
-[node name="Room3" type="Node3D" parent="B1" unique_id=898730341 node_paths=PackedStringArray("enemies", "entry_gates", "exit_gates", "clear_reward")]
+[node name="Room3" type="Node3D" parent="B1" unique_id=898730341 node_paths=PackedStringArray("enemies", "entry_gates", "exit_gates", "clear_reward", "wave_spawner")]
 script = ExtResource("r_room")
 clear_flag = "bsm1_room3"
 enemies = NodePath("Enemies")
@@ -315,6 +344,7 @@ entry_gates = [NodePath("Gates/Entry1")]
 exit_gates = [NodePath("Gates/Exit1")]
 clear_reward = NodePath("ClearReward")
 clear_reward_chest_id = "basement_1_clear"
+wave_spawner = NodePath("WaveSpawner")
 
 [node name="Trigger" type="Area3D" parent="B1/Room3" unique_id=1730634709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 2, 90)
@@ -327,6 +357,29 @@ shape = SubResource("BoxShape3D_6")
 
 [node name="Enemies" type="Node3D" parent="B1/Room3" unique_id=687592696]
 metadata/note = "Đặt quái của phòng vào đây. Giết hết thì rào đỏ mở."
+
+[node name="SpawnPoints" type="Node3D" parent="B1/Room3" unique_id=1008170998]
+
+[node name="Point1" type="Marker3D" parent="B1/Room3/SpawnPoints" unique_id=1577047660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 1, 83)
+
+[node name="Point2" type="Marker3D" parent="B1/Room3/SpawnPoints" unique_id=971283183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 83)
+
+[node name="Point3" type="Marker3D" parent="B1/Room3/SpawnPoints" unique_id=1171196329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 1, 97)
+
+[node name="Point4" type="Marker3D" parent="B1/Room3/SpawnPoints" unique_id=809155530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 97)
+
+[node name="Point5" type="Marker3D" parent="B1/Room3/SpawnPoints" unique_id=378839797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 90)
+
+[node name="WaveSpawner" type="Node" parent="B1/Room3" unique_id=682601126 node_paths=PackedStringArray("spawn_points", "enemies_container")]
+script = ExtResource("r_wave_spawner")
+config = ExtResource("r_room2_waves")
+spawn_points = NodePath("../SpawnPoints")
+enemies_container = NodePath("../Enemies")
 
 [node name="Gates" type="Node3D" parent="B1/Room3" unique_id=1090115775]
 
@@ -417,6 +470,7 @@ monitorable = false
 script = ExtResource("r_exit")
 target_stage = "res://levels/level_1/basement_2.tscn"
 target_spawn = "f2_start"
+required_clear_flag = "bsm1_room3"
 metadata/note = "Cuối hành lang tối: bước vào là sang basement_2.tscn."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="B1/ExitToB2" unique_id=1222015223]
@@ -713,7 +767,17 @@ transform = Transform3D(-0.0001731052, 0, -0.85, 0, 0.85, 0, 0.85, 0, -0.0001731
 script = ExtResource("dc_prop")
 model = ExtResource("dc_banner_a")
 
+[node name="TrainingDummy" parent="B1" unique_id=1123466128 instance=ExtResource("training_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.856705, 1, 13.213166)
+
+[node name="TrainingDummyLabel" type="Label3D" parent="B1/TrainingDummy" unique_id=1923591414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+pixel_size = 0.01
+billboard = 1
+text = "Training Dummy"
+
 [node name="B1_5" type="Node3D" parent="." unique_id=1596855732]
+script = ExtResource("hidden_reveal")
 metadata/floor_level = 0
 metadata/secret = true
 
@@ -758,23 +822,7 @@ mesh = SubResource("BoxMesh_jnqiw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 1, 15)
 chest_id = "basement_b1_secret"
 guaranteed_weapon = false
-
-[node name="PrisonNotebook" type="Node3D" parent="B1_5" unique_id=2013082330]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 1.15, 13)
-script = ExtResource("notebook")
-
-[node name="Label" type="Label3D" parent="B1_5/PrisonNotebook" unique_id=463184671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
-pixel_size = 0.007
-billboard = 1
-text = "Sổ ghi chép"
-
-[node name="InteractiveArea3D" type="Area3D" parent="B1_5/PrisonNotebook" unique_id=644853838]
-script = ExtResource("notebook_interact")
-prompt_height = 1.1
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="B1_5/PrisonNotebook/InteractiveArea3D" unique_id=1780433022]
-shape = SubResource("NotebookRange")
+offscreen_indicator_enabled = false
 
 [node name="Spawn" type="Marker3D" parent="." unique_id=659636734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 13)

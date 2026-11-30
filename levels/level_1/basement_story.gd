@@ -36,10 +36,16 @@ func _process(_delta: float) -> void:
 		else:
 			play_event("possession", "story_possession")
 		return
+	var next := _next_route_event()
+	if not next.is_empty():
+		play_event(next[0], next[1])
+		return
 	if _stage.has_node("B1") and not GameManager.flags.get("story_b1_clear", false) and _b1_cleared():
 		play_event("b1_clear", "story_b1_clear")
 
 func _b1_cleared() -> bool:
+	if _stage.scene_file_path == "res://levels/level_1/basement_1.tscn":
+		return GameManager.is_door_unlocked("bsm1_room2") and GameManager.is_door_unlocked("bsm1_room3")
 	if GameManager.is_door_unlocked("b1_split_cleared"):
 		return true
 	var zones := _stage.get_node_or_null("B1/EnemyZones")
@@ -54,6 +60,41 @@ func _b1_cleared() -> bool:
 			return false
 	return enemy_zone_count > 0
 
+
+## Only the split route uses these beats; legacy integrated scenes retain their text.
+func _next_route_event() -> PackedStringArray:
+	var candidates: Array[PackedStringArray] = []
+	match _stage.scene_file_path:
+		"res://levels/level_1/basement_1.tscn":
+			candidates.append(PackedStringArray(["basement_practice", "story_basement_practice"]))
+			if _b1_cleared():
+				candidates.append(PackedStringArray(["basement_1_clear", "story_b1_clear"]))
+		"res://levels/level_1/basement_2.tscn":
+			candidates.append(PackedStringArray(["basement_2_arrival", "story_b2_arrival"]))
+			if GameManager.is_door_unlocked("bsm2_room3"):
+				candidates.append(PackedStringArray(["basement_2_clear", "story_b2_clear"]))
+		"res://levels/level_1/basement_3.tscn":
+			candidates.append(PackedStringArray(["basement_3_arrival", "story_b3_arrival"]))
+	for event in candidates:
+		if not GameManager.flags.get(event[1], false):
+			return event
+	return PackedStringArray()
+
+
+## The exit owns its fade only after any outstanding floor dialogue has finished.
+func prepare_departure() -> bool:
+	while is_inside_tree():
+		if busy or Dialogic.current_timeline != null or get_tree().paused:
+			await get_tree().process_frame
+			continue
+		var next := _next_route_event()
+		if next.is_empty():
+			return true
+		await play_event(next[0], next[1])
+		if not GameManager.flags.get(next[1], false):
+			return false
+	return false
+
 func wants_boss_story(kind: StringName) -> bool:
 	return not GameManager.flags.get("story_dark_fairy_" + str(kind), false)
 
@@ -61,6 +102,39 @@ func play_boss_story(kind: StringName) -> void:
 	while busy or Dialogic.current_timeline != null or get_tree().paused:
 		await get_tree().process_frame
 	await play_event("dark_fairy_" + str(kind), "story_dark_fairy_" + str(kind))
+
+
+## Split-floor Executioners are separate encounters with separate seen flags.
+func prepare_executioner_intro() -> bool:
+	var flag := ""
+	match _stage.scene_file_path:
+		"res://levels/level_1/basement_1.tscn": flag = "story_b1_executioner_intro"
+		"res://levels/level_1/basement_2.tscn": flag = "story_b2_executioner_intro"
+		_: return true
+	while is_inside_tree() and not GameManager.flags.get(flag, false):
+		if busy or Dialogic.current_timeline != null or get_tree().paused or GameManager.is_changing():
+			await get_tree().process_frame
+			continue
+		await play_event("basement_executioner_intro", flag)
+		if not is_instance_valid(_stage.player) or _stage.player.health <= 0:
+			return false
+	return is_inside_tree()
+
+
+## B2's final wave now uses the Necromancer; reuse the established intro with a
+## split-floor flag so it does not consume Castle's separate story beat.
+func prepare_necromancer_intro() -> bool:
+	if _stage.scene_file_path != "res://levels/level_1/basement_2.tscn":
+		return true
+	var flag := "story_b2_necromancer_intro_seen"
+	while is_inside_tree() and not GameManager.flags.get(flag, false):
+		if busy or Dialogic.current_timeline != null or get_tree().paused or GameManager.is_changing():
+			await get_tree().process_frame
+			continue
+		await play_event("basement_necromancer_intro", flag)
+		if not is_instance_valid(_stage.player) or _stage.player.health <= 0:
+			return false
+	return is_inside_tree()
 
 func play_event(event: String, seen_flag: String = "") -> void:
 	if busy or Dialogic.current_timeline != null or not is_instance_valid(_stage.player) or _stage.player.health <= 0:

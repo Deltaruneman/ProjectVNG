@@ -18,6 +18,9 @@ signal scene_change_failed
 var _scene_loading: CanvasLayer
 
 const FIRST_STAGE := "res://levels/level_1/basement_full.tscn"
+## Fresh runs use the authored split-floor route. FIRST_STAGE stays the legacy
+## integrated checkpoint target so existing b1_start/b2_start saves remain valid.
+const NEW_GAME_STAGE := "res://levels/level_1/basement_1.tscn"
 const BASEMENT_UID := "uid://mjb8sv4t2f20"
 const BASEMENT_CHECKPOINTS := {
 	"b1_start": {"floor": "b1", "rank": 1},
@@ -181,7 +184,7 @@ func continue_game() -> void:
 	load_game()
 	if has_checkpoint_conflict(): return
 	_booted = true
-	var path := checkpoint_stage if checkpoint_id != "" else FIRST_STAGE
+	var path := checkpoint_stage if checkpoint_id != "" else NEW_GAME_STAGE
 	change_stage(path, checkpoint_id, false)
 
 
@@ -240,7 +243,7 @@ func respawn() -> void:
 	if checkpoint_id != "":
 		change_stage(checkpoint_stage, checkpoint_id, false, true)
 	else:
-		change_stage(FIRST_STAGE, "", false, true)
+		change_stage(NEW_GAME_STAGE, "", false, true)
 
 
 ## A checkpoint was touched: remember it and save the game right away.
@@ -660,7 +663,12 @@ func new_game() -> void:
 	SaveSystem.delete_save()
 	reset()
 	_booted = true    # nothing left to continue
-	change_stage(FIRST_STAGE, "", false)
+	# A fresh level-1 run starts with the three points awarded for its first level.
+	skill_points = PROGRESSION.SKILL_POINTS_PER_LEVEL
+	_checkpoint_progress = _capture_checkpoint_progress()
+	skill_progress_changed.emit()
+	save_game()
+	change_stage(NEW_GAME_STAGE, "", false)
 
 
 ## Forgets everything held in memory, as if the game had just started without a save file.

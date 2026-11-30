@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dfiplm8m4n26x"]
 
-[ext_resource type="Script" path="res://scenes/enemies/skeleton/skeleton.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/monsters/skeleton/Fantasy Skeleton Enemies/Skeleton Warrior.png" id="2"]
-[ext_resource type="AnimationLibrary" path="res://scenes/enemies/skeleton/skeleton_warrior_anims.tres" id="3"]
-[ext_resource type="Script" path="res://scripts/hurt_area_3d.gd" id="4"]
+[ext_resource type="Script" uid="uid://c1gqnesasqdfx" path="res://scenes/enemies/skeleton/skeleton.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dsssegb1q132n" path="res://assets/monsters/skeleton/Fantasy Skeleton Enemies/Skeleton Warrior.png" id="2"]
+[ext_resource type="AnimationLibrary" uid="uid://e1u5fxh13qtp" path="res://scenes/enemies/skeleton/skeleton_warrior_anims.tres" id="3"]
+[ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="4"]
 
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.35
@@ -12,18 +12,17 @@ height = 1.2
 [sub_resource type="SphereShape3D" id="sight"]
 radius = 9.0
 
-[node name="SkeletonWarrior" type="CharacterBody3D"]
+[node name="SkeletonWarrior" type="CharacterBody3D" unique_id=753657012]
 collision_layer = 8
 collision_mask = 9
 script = ExtResource("1")
-attack_damage = 0.5
-movement_speed = 2.5
-max_health = 5
-ranged = false
-attack_range = 1.5
+attack_range = 2.0
+attack_cooldown = 0.5
+movement_speed = 4.0
+max_health = 10
 
-[node name="Sprite3D" type="Sprite3D" parent="."]
-position = Vector3(0, 0.75, 0)
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=642252710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 pixel_size = 0.0625
 billboard = 1
 texture_filter = 0
@@ -31,30 +30,30 @@ texture = ExtResource("2")
 hframes = 13
 vframes = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1555301632]
 libraries/ = ExtResource("3")
-autoplay = "idle"
+autoplay = &"idle"
 
-[node name="Direction" type="Node3D" parent="."]
+[node name="Direction" type="Node3D" parent="." unique_id=1266376235]
 
-[node name="HurtArea3D" type="Area3D" parent="Direction"]
-position = Vector3(0, 0.6, 0)
+[node name="HurtArea3D" type="Area3D" parent="Direction" unique_id=1409949091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("4")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D"]
-scale = Vector3(1.25, 1.25, 1.25)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=600258646]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
 shape = SubResource("body")
 
-[node name="DetectPlayerArea3D" type="Area3D" parent="Direction"]
-position = Vector3(0, 0.6, 0)
+[node name="DetectPlayerArea3D" type="Area3D" parent="Direction" unique_id=506181100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/DetectPlayerArea3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/DetectPlayerArea3D" unique_id=628550273]
 shape = SubResource("sight")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.6, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=358070502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("body")

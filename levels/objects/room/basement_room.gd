@@ -22,6 +22,8 @@ signal cleared
 ## Nơi rơi rương khi clear (để trống = không có rương).
 @export var clear_reward: Marker3D
 @export var clear_reward_chest_id := ""
+## Optional finite waves. Rooms without a provider keep the existing static-enemy flow.
+@export var wave_spawner: RoomWaveSpawner
 
 const CHEST := preload("res://levels/objects/experience_point/floor_clear_chest.tscn")
 
@@ -38,6 +40,18 @@ func _ready() -> void:
 	if trigger != null:
 		trigger.body_entered.connect(_on_body_entered)
 	var restored := not clear_flag.is_empty() and GameManager.is_door_unlocked(clear_flag)
+	if wave_spawner != null:
+		_had_enemies = true
+		wave_spawner.waves_completed.connect(_on_waves_completed)
+		if restored:
+			wave_spawner.mark_completed()
+			_complete(false)
+			return
+		for gate in entry_gates:
+			gate.open(false)
+		for gate in exit_gates:
+			gate.close(false)
+		return
 	if enemies != null:
 		for child in enemies.get_children():
 			if not child is EnemyCharacter:
@@ -72,6 +86,15 @@ func _on_body_entered(body: Node3D) -> void:
 	_locked_in = true
 	for gate in entry_gates:
 		gate.close()
+	if wave_spawner != null:
+		for gate in exit_gates:
+			gate.close()
+		wave_spawner.play_gate_sound(true)
+		wave_spawner.start_waves()
+
+
+func _on_waves_completed() -> void:
+	_complete(true)
 
 
 func _defeat_key(enemy: Node) -> String:
@@ -115,6 +138,8 @@ func _complete(animated: bool) -> void:
 		GameManager.save_game()
 	for gate in entry_gates + exit_gates:
 		gate.open(animated)
+	if animated and wave_spawner != null:
+		wave_spawner.play_gate_sound(false)
 	# Rương chỉ rơi ở phòng thật sự có quái; floor_clear_chest tự nhớ đã nhặt hay chưa.
 	if clear_reward != null and _had_enemies:
 		var chest := CHEST.instantiate()

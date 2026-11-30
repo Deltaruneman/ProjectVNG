@@ -8,19 +8,22 @@ const BASIC_DAGGER_ICON := "res://assets/sprites/object/blade/blade_throw_1.png"
 const SKILL_TREE_BOOK_ICON_SHEET := "res://assets/ui/craftpix-net-809047-free-animated-magic-book-pixel-art-asset-pack/PNG/Open_book.png"
 const SKILL_TREE_BOOK_ICON_REGION := Rect2(829.0, 628.0, 246.0, 183.0)
 const MENU_CANVAS_LAYER := 100
+const REFERENCE_UI_SCALE := 0.6
+const REFERENCE_EXP_BAR_WIDTH := 212.0
+const REFERENCE_EXP_CENTER_RATIO := 0.473
 
 # Kích thước skill bar (chỉnh ở đây)
-const SLOT_W := 29.0
-const SLOT_H := 29.0
+const SLOT_W := 36.0
+const SLOT_H := 36.0
 const SLOT_GAP := 2
 const BAR_PAD := 2
-const BAR_BOTTOM := 22.0
+const BAR_BOTTOM := 28.0
 const DASH_SLOT := 4
 const PARRY_SLOT := 5
 const ULTIMATE_SLOT := 6
 const SKILL_TREE_SLOT := 7
 const SLOT_COUNT := 8
-const DEFENSE_SLOT_W := 22.0
+const DEFENSE_SLOT_W := SLOT_W
 const DEFENSE_GROUP_GAP := 6.0
 const SKILL_SLOT_HIGHLIGHT_SECONDS := 0.45
 const LOW_HEALTH_VIGNETTE_SHADER := """
@@ -41,7 +44,7 @@ void fragment() {
 ## - Nếu chưa gán -> tự vẽ một thanh máu đơn giản bằng code (để vẫn có HUD khi chưa có asset).
 ## Tự tìm player qua group "player" và lắng nghe tín hiệu health_changed.
 
-@export var margin: Vector2 = Vector2(24, 24)
+@export var margin: Vector2 = Vector2(20, 17)
 @export var tween_time: float = 0.2
 
 @export_group("Texture (pixel bar)")
@@ -73,11 +76,13 @@ var _potion_seconds: Dictionary[String, Label] = {}
 var _potion_shield_bar: ProgressBar
 var _stamina_bar: ProgressBar
 var _label: Label
+var _health_icon: Label
 var _fill: StyleBoxFlat ## chỉ có ở chế độ fallback
 var _tween: Tween
 var _player: BaseCharacter
 var _rage_bar: ProgressBar
 var _rage_label: Label
+var _rage_value_label: Label
 var _skill_points_label: Label
 var _skill_controls_label: Label
 var _ultimate_skill_label: Label
@@ -102,15 +107,23 @@ var _critical_health_active := false
 var _skill_tree_is_open := false
 var _input_key_labels: Array[Label] = []
 var _experience_bar: ProgressBar
+var _experience_canvas: CanvasLayer
+var _level_notice_canvas: CanvasLayer
 var _experience_label: Label
 var _level_label: Label
 var _level_notice: Label
 var _book_badge: Label
 var _notice_tween: Tween
+var _skill_bar_frame: Control
+var _menu_shortcuts: Control
+var _potion_hud: Control
+var _viewport_ui_scale := 1.0
 
 
 func _ready() -> void:
 	layer = 1 # HUD gameplay; menu dùng PlayerHUD.MENU_CANVAS_LAYER
+	get_viewport().size_changed.connect(_apply_viewport_layout)
+	_apply_viewport_layout()
 	add_to_group("hud")
 	if texture_progress != null:
 		_build_texture_bar()
@@ -137,9 +150,11 @@ func _ready() -> void:
 		_on_stamina_changed((_player as Player).stamina, Player.MAX_STAMINA)
 		_rage_bar = get_node_or_null("RageMeter/RageBar") as ProgressBar
 		_rage_label = get_node_or_null("RageMeter/RageLabel") as Label
+		_configure_rage_meter()
 		_build_skill_bar()
 		_build_quick_item()
 		_build_potion_hud()
+		_apply_viewport_layout()
 		GameManager.inventory_changed.connect(_refresh_quick_item)
 		GameSettings.changed.connect(_refresh_quick_item)
 		(_player as Player).active_skill_slot_changed.connect(_on_active_skill_slot_changed)
@@ -191,12 +206,12 @@ func _process(delta: float) -> void:
 
 func _refresh_skill_points() -> void:
 	if _skill_points_label != null:
-		_skill_points_label.text = "✦ %d SP" % GameManager.skill_points
+		_skill_points_label.text = "✦ %d ĐIỂM" % GameManager.skill_points
 	if _experience_bar != null:
 		_experience_bar.max_value = GameManager.exp_to_next_level()
 		_experience_bar.value = GameManager.experience
-		_experience_label.text = "%d / %d EXP" % [GameManager.experience, GameManager.exp_to_next_level()]
-		_level_label.text = "LV. %d" % GameManager.player_level
+		_experience_label.text = "%d / %d KN" % [GameManager.experience, GameManager.exp_to_next_level()]
+		_level_label.text = "CẤP %d" % GameManager.player_level
 	if _book_badge != null:
 		_book_badge.visible = GameManager.skill_points > 0
 		_book_badge.text = str(GameManager.skill_points)
@@ -217,9 +232,10 @@ func _build_skill_bar() -> void:
 	var bar_h := SLOT_H + 2.0 * (BAR_PAD + 1.0)
 	var frame := HBoxContainer.new()
 	frame.name = "SkillBar"
+	_skill_bar_frame = frame
 	var viewport_width := get_viewport().get_visible_rect().size.x
 	var viewport_center_x := viewport_width * 0.5
-	var local_center_x := transform.affine_inverse() * Vector2(viewport_center_x, 0.0)
+	var local_center_x := transform.affine_inverse() * Vector2(viewport_center_x + 65.0 * _viewport_ui_scale, 0.0)
 	var center_anchor_x := local_center_x.x / viewport_width
 	frame.alignment = BoxContainer.ALIGNMENT_CENTER
 	frame.add_theme_constant_override("separation", int(DEFENSE_GROUP_GAP))
@@ -245,15 +261,16 @@ func _build_skill_bar() -> void:
 		_stamina_bar.size = Vector2(bar_w, 7.0)
 		_stamina_bar.custom_minimum_size = _stamina_bar.size
 
-	var main_row := _create_skill_group(frame, "PrimarySkills", Color(0.015, 0.025, 0.035, 0.55), Color(0.19, 0.25, 0.28, 0.6))
-	var defense_row := _create_skill_group(frame, "DefenseSkills", Color(0.018, 0.045, 0.055, 0.72), Color("4a929a"))
+	var main_row := _create_skill_group(frame, "PrimarySkills", Color("111a20", 0.92), Color("53636c"))
+	var defense_row := _create_skill_group(frame, "DefenseSkills", Color("111a20", 0.92), Color("53636c"))
 	var menu_row := HBoxContainer.new()
 	menu_row.name = "MenuShortcuts"
+	_menu_shortcuts = menu_row
 	menu_row.anchor_left = center_anchor_x
 	menu_row.anchor_right = center_anchor_x
 	menu_row.anchor_top = 1.0
 	menu_row.anchor_bottom = 1.0
-	menu_row.offset_left = frame.offset_left - 116.0
+	menu_row.offset_left = frame.offset_left - 130.0
 	menu_row.offset_right = frame.offset_left - 50.0
 	menu_row.offset_top = frame.offset_top
 	menu_row.offset_bottom = frame.offset_bottom
@@ -276,12 +293,12 @@ func _build_quick_item() -> void:
 	_quick_panel.anchor_bottom = 1.0
 	_quick_panel.offset_left = bar.offset_left - 46.0
 	_quick_panel.offset_right = bar.offset_left - 8.0
-	_quick_panel.offset_top = bar.offset_top - 3.0
+	_quick_panel.offset_top = bar.offset_top
 	_quick_panel.offset_bottom = bar.offset_bottom
 	_quick_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("161d22")
-	style.border_color = Color("b7a477")
+	style.border_color = Color("687780")
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(3)
 	_quick_panel.add_theme_stylebox_override("panel", style)
@@ -299,15 +316,19 @@ func _build_quick_item() -> void:
 	_quick_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.add_child(_quick_icon)
 	_quick_key = Label.new()
-	_quick_key.position = Vector2(3, 25)
-	_quick_key.add_theme_font_size_override("font_size", 8)
-	_quick_key.add_theme_color_override("font_color", Color("e9d6a8"))
+	_quick_key.position = Vector2(3, 22)
+	_quick_key.add_theme_font_size_override("font_size", 9)
+	_quick_key.add_theme_color_override("font_color", Color("ffffff"))
+	_quick_key.add_theme_color_override("font_outline_color", Color("10161b"))
+	_quick_key.add_theme_constant_override("outline_size", 2)
 	content.add_child(_quick_key)
 	_quick_count = Label.new()
-	_quick_count.position = Vector2(18, 25)
-	_quick_count.size = Vector2(16, 10)
+	_quick_count.position = Vector2(18, 22)
+	_quick_count.size = Vector2(16, 12)
 	_quick_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_quick_count.add_theme_font_size_override("font_size", 8)
+	_quick_count.add_theme_font_size_override("font_size", 9)
+	_quick_count.add_theme_color_override("font_outline_color", Color("10161b"))
+	_quick_count.add_theme_constant_override("outline_size", 2)
 	content.add_child(_quick_count)
 	_refresh_quick_item()
 
@@ -317,6 +338,7 @@ func _build_potion_hud() -> void:
 	stack.name = "PotionHUD"
 	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(stack)
+	_potion_hud = stack
 	stack.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	stack.offset_right = -margin.x
 	stack.offset_left = -margin.x
@@ -459,7 +481,8 @@ func _refresh_quick_item() -> void:
 	_quick_icon.texture = preload("res://scripts/item_catalog.gd").texture(str(entry.definition)) if count > 0 else null
 	_quick_count.text = str(count)
 	_quick_key.text = _input_hint("quick_item", true)
-	_quick_panel.modulate = Color.WHITE if count > 0 else Color(0.6, 0.6, 0.6, 1)
+	_quick_panel.modulate = Color.WHITE
+	_quick_icon.modulate = Color.WHITE if count > 0 else Color("7a858b")
 	_quick_panel.tooltip_text = "B · Túi đồ → Tiêu hao → Gán vào ô %s" % _input_hint("quick_item") if count == 0 else "%s · %s · ×%d" % [_input_hint("quick_item"), GameManager.inventory.definition_for_slot("consumable").get("name", ""), count]
 
 
@@ -490,7 +513,7 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var slot_style := StyleBoxFlat.new()
 	slot_style.bg_color = Color("17232c")
-	slot_style.border_color = Color("68737a")
+	slot_style.border_color = Color("687780")
 	slot_style.set_border_width_all(1)
 	slot_style.set_corner_radius_all(3)
 	slot.add_theme_stylebox_override("panel", slot_style)
@@ -519,8 +542,8 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 	placeholder.set_anchors_preset(Control.PRESET_FULL_RECT)
 	placeholder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	placeholder.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	placeholder.add_theme_font_size_override("font_size", 11 if SLOT_W < 32.0 else 13)
-	placeholder.add_theme_color_override("font_color", Color("ccd6dc"))
+	placeholder.add_theme_font_size_override("font_size", 15)
+	placeholder.add_theme_color_override("font_color", Color("73828a"))
 	placeholder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.add_child(placeholder)
 	_skill_slot_placeholders.append(placeholder)
@@ -552,18 +575,20 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 
 	var key_label := Label.new()
 	if is_defense_slot:
-		key_label.position = Vector2(0.0, 0.0)
-		key_label.size = Vector2(12.0, 8.0)
-		key_label.add_theme_font_size_override("font_size", 6)
+		key_label.position = Vector2(0.0, SLOT_H - 14.0)
+		key_label.size = Vector2(20.0, 13.0)
+		key_label.add_theme_font_size_override("font_size", 8)
 	else:
-		key_label.position = Vector2(slot_width - 4.0 - 14.0, SLOT_H - 4.0 - 11.0)
-		key_label.size = Vector2(14.0, 11.0)
-		key_label.add_theme_font_size_override("font_size", 6)
+		key_label.position = Vector2(slot_width - 4.0 - 18.0, SLOT_H - 4.0 - 14.0)
+		key_label.size = Vector2(18.0, 14.0)
+	key_label.add_theme_font_size_override("font_size", 8)
 	key_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	key_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	key_label.text = _input_hint(_slot_input_action(index), true)
 	_input_key_labels.append(key_label)
-	key_label.add_theme_color_override("font_color", Color("fff2cf"))
+	key_label.add_theme_color_override("font_color", Color("ffffff"))
+	key_label.add_theme_color_override("font_outline_color", Color("10161b"))
+	key_label.add_theme_constant_override("outline_size", 2)
 	key_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.add_child(key_label)
 	if index == SKILL_TREE_SLOT:
@@ -579,7 +604,7 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 		placeholder.visible = false
 		key_label.visible = true
 		slot_style.bg_color = Color(0.05, 0.06, 0.07, 0.45)
-		slot_style.border_color = Color("384148")
+		slot_style.border_color = Color("687780")
 		key_label.add_theme_color_override("font_color", Color("ffe19a"))
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
 		slot.tooltip_text = "T · Cây kỹ năng"
@@ -619,6 +644,9 @@ func _refresh_skill_bar() -> void:
 			_skill_slot_placeholders[index].text = _input_hint("skill_tree", true)
 	for index in 4:
 		var slot_number := index + 1
+		var press_action := _slot_input_action(index)
+		if index == 0 and GameManager.weapon_form == "" and not GameManager.inventory.id_for_slot("main").is_empty():
+			press_action = "weapon_throw"
 		var skill_id := player.get_active_skill_id_for_slot(slot_number)
 		var icon_name := _skill_icon_name(skill_id)
 		var icon_texture: Texture2D = _load_skill_icon(icon_name) if icon_name != "" else _load_basic_projectile_icon(GameManager.weapon_form if slot_number == 1 else "")
@@ -631,17 +659,19 @@ func _refresh_skill_bar() -> void:
 		_skill_slot_icons[index].texture = icon_texture
 		_skill_slot_icons[index].modulate = Color.WHITE
 		_skill_slot_placeholders[index].visible = icon_texture == null
-		_skill_slot_placeholders[index].text = "—" if skill_id == "" else "?"
+		_skill_slot_placeholders[index].text = "◇" if skill_id == "" else "✧"
 		var remaining := player.get_active_skill_cooldown_for_slot(slot_number)
 		_skill_slot_cooldown_overlays[index].visible = remaining > 0.0
 		_skill_slot_cooldown_labels[index].visible = remaining > 0.0
 		_skill_slot_cooldown_labels[index].text = str(ceili(remaining)) if remaining > 0.0 else ""
-		var neutral_border := Color("68737a")
+		var neutral_border := Color("687780")
 		var highlight_remaining := _skill_slot_highlight_remaining if _skill_slot_highlight_slot == slot_number else 0.0
 		var fade_start := SKILL_SLOT_HIGHLIGHT_SECONDS * 0.55
 		var fade_progress := clampf((fade_start - highlight_remaining) / maxf(SKILL_SLOT_HIGHLIGHT_SECONDS - fade_start, 0.001), 0.0, 1.0)
-		_skill_slot_styles[index].border_color = Color("52f19a").lerp(neutral_border, fade_progress) if highlight_remaining > 0.0 else neutral_border
-		_skill_slot_styles[index].set_border_width_all(2 if highlight_remaining > fade_start else 1)
+		var pressed := Input.is_action_pressed(press_action)
+		_skill_slot_styles[index].bg_color = Color("2a4246") if pressed else Color("17232c")
+		_skill_slot_styles[index].border_color = Color("f5f0d9") if pressed else (Color("52f19a").lerp(neutral_border, fade_progress) if highlight_remaining > 0.0 else neutral_border)
+		_skill_slot_styles[index].set_border_width_all(2 if pressed or highlight_remaining > fade_start else 1)
 		var title := _skill_display_name(skill_id)
 		if skill_id.begins_with("offhand_"):
 			title = str(GameManager.inventory.definition_for_slot("offhand").get("name", "Vũ khí phụ")) + (" · " + GameManager.weapon_form if GameManager.weapon_form != "" else "")
@@ -655,8 +685,8 @@ func _refresh_skill_bar() -> void:
 			_skill_slot_panels[index].tooltip_text += "\nNém thẳng theo chuột tối đa 7 m; chạm vật cản thì rơi. F để nhặt lại."
 		elif skill_id != "":
 			_skill_slot_panels[index].tooltip_text += " · Giữ để ngắm, thả để thi triển"
-	_refresh_action_slot(DASH_SLOT, "dash", _input_hint("dash") + " · Dash", maxf(0.0, player.dash_cooldown_timer))
-	_refresh_action_slot(PARRY_SLOT, "parry", _input_hint("parry") + " · Parry", maxf(0.0, player.parry_cooldown_timer))
+	_refresh_action_slot(DASH_SLOT, "dash", _input_hint("dash") + " · Lướt", maxf(0.0, player.dash_cooldown_timer))
+	_refresh_action_slot(PARRY_SLOT, "parry", _input_hint("parry") + " · Đỡ đòn", maxf(0.0, player.parry_cooldown_timer))
 
 	var ultimate_id := GameManager.selected_ultimate_skill
 	var ultimate_icon := _skill_icon_name(ultimate_id)
@@ -665,14 +695,16 @@ func _refresh_skill_bar() -> void:
 	_skill_slot_icons[ultimate_slot].texture = ultimate_texture
 	_skill_slot_icons[ultimate_slot].modulate = Color.WHITE if ultimate_id != "" else Color("65717b")
 	_skill_slot_placeholders[ultimate_slot].visible = ultimate_texture == null
-	_skill_slot_placeholders[ultimate_slot].text = _input_hint("ultimate", true) if ultimate_id == "" else "?"
+	_skill_slot_placeholders[ultimate_slot].text = "☆" if ultimate_id == "" or ultimate_texture == null else "✧"
 	var ultimate_remaining := player.get_ultimate_cooldown_remaining()
 	_skill_slot_cooldown_overlays[ultimate_slot].visible = ultimate_remaining > 0.0
 	_skill_slot_cooldown_labels[ultimate_slot].visible = ultimate_remaining > 0.0
 	_skill_slot_cooldown_labels[ultimate_slot].text = str(ceili(ultimate_remaining)) if ultimate_remaining > 0.0 else ""
 	var ultimate_ready := ultimate_id != "" and player.rage >= Player.MAX_RAGE and ultimate_remaining <= 0.0
-	_skill_slot_styles[ultimate_slot].border_color = Color("f3d36a") if ultimate_ready else Color("ad7be8")
-	_skill_slot_styles[ultimate_slot].set_border_width_all(2 if ultimate_ready else 1)
+	var ultimate_pressed := Input.is_action_pressed("ultimate")
+	_skill_slot_styles[ultimate_slot].bg_color = Color("2a4246") if ultimate_pressed else Color("17232c")
+	_skill_slot_styles[ultimate_slot].border_color = Color("f5f0d9") if ultimate_pressed else (Color("f3d36a") if ultimate_ready else Color("687780"))
+	_skill_slot_styles[ultimate_slot].set_border_width_all(2 if ultimate_ready or ultimate_pressed else 1)
 	var ultimate_status := "Chưa chọn tuyệt kỹ"
 	if ultimate_id != "":
 		if ultimate_ready:
@@ -682,7 +714,7 @@ func _refresh_skill_bar() -> void:
 		else:
 			ultimate_status = "Đang nạp nộ khí"
 	_skill_slot_panels[ultimate_slot].tooltip_text = "%s · %s · %s" % [_input_hint("ultimate"), _skill_display_name(ultimate_id), ultimate_status]
-	_skill_slot_panels[SKILL_TREE_SLOT].tooltip_text = _input_hint("skill_tree") + " · Cây kỹ năng · %d SP chưa dùng" % GameManager.skill_points
+	_skill_slot_panels[SKILL_TREE_SLOT].tooltip_text = _input_hint("skill_tree") + " · Cây kỹ năng · %d điểm chưa dùng" % GameManager.skill_points
 
 
 func _slot_input_action(index: int) -> String:
@@ -714,11 +746,13 @@ func _refresh_action_slot(slot_index: int, action_id: String, action_name: Strin
 	_skill_slot_icons[slot_index].modulate = Color.WHITE if remaining <= 0.0 else Color("8daeb1")
 	_skill_slot_placeholders[slot_index].visible = icon_texture == null
 	_skill_slot_placeholders[slot_index].text = "D" if slot_index == DASH_SLOT else "P"
-	_skill_slot_cooldown_overlays[slot_index].visible = false
+	_skill_slot_cooldown_overlays[slot_index].visible = remaining > 0.0
 	_skill_slot_cooldown_labels[slot_index].visible = remaining > 0.0
 	_skill_slot_cooldown_labels[slot_index].text = "%.1f" % remaining if remaining > 0.0 else ""
-	_skill_slot_styles[slot_index].border_color = Color("76e3d2") if remaining <= 0.0 else Color("53747c")
-	_skill_slot_styles[slot_index].set_border_width_all(2 if remaining <= 0.0 else 1)
+	var pressed := Input.is_action_pressed(action_id)
+	_skill_slot_styles[slot_index].bg_color = Color("2a4246") if pressed else Color("17232c")
+	_skill_slot_styles[slot_index].border_color = Color("f5f0d9") if pressed else Color("687780")
+	_skill_slot_styles[slot_index].set_border_width_all(2 if pressed else 1)
 	_skill_slot_panels[slot_index].tooltip_text = "%s · %s" % [action_name, "Sẵn sàng" if remaining <= 0.0 else "%.1fs" % remaining]
 
 
@@ -917,7 +951,62 @@ func _on_rage_changed(current: float, maximum: float) -> void:
 		return
 	_rage_bar.max_value = maximum
 	_rage_bar.value = current
+	if _rage_value_label != null:
+		_rage_value_label.text = "%s / %s" % [
+			str(snappedf(current, 0.1)).trim_suffix(".0"),
+			str(snappedf(maximum, 0.1)).trim_suffix(".0")]
 	_refresh_rage_label()
+
+
+func _configure_rage_meter() -> void:
+	var meter := get_node_or_null("RageMeter") as Control
+	if meter == null or _rage_bar == null or _rage_label == null:
+		return
+	var health_control := _bar as Control
+	var health_size := health_control.size * health_control.scale if health_control != null else bar_size
+	meter.position = Vector2(margin.x, margin.y + health_size.y + 2.0)
+	meter.size = Vector2(health_size.x, 13.0)
+	_rage_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_rage_bar.offset_left = 0.0
+	_rage_bar.offset_top = 0.0
+	_rage_bar.offset_right = 0.0
+	_rage_bar.offset_bottom = 0.0
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color("121820")
+	track.border_color = Color("687780")
+	track.set_border_width_all(1)
+	track.set_corner_radius_all(2)
+	var rage_fill := StyleBoxFlat.new()
+	rage_fill.bg_color = Color("a66bf2")
+	rage_fill.set_corner_radius_all(2)
+	_rage_bar.add_theme_stylebox_override("background", track)
+	_rage_bar.add_theme_stylebox_override("fill", rage_fill)
+	_rage_label.reparent(_rage_bar)
+	_rage_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_rage_label.offset_left = 7.0
+	_rage_label.offset_right = -80.0
+	_rage_label.offset_top = 0.0
+	_rage_label.offset_bottom = 0.0
+	_rage_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_rage_label.add_theme_font_size_override("font_size", 9)
+	_rage_label.add_theme_color_override("font_outline_color", Color("10131a"))
+	_rage_label.add_theme_constant_override("outline_size", 2)
+	_rage_value_label = Label.new()
+	_rage_value_label.name = "RageValue"
+	_rage_value_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_rage_value_label.offset_left = 0.0
+	_rage_value_label.offset_right = -7.0
+	_rage_value_label.offset_top = 0.0
+	_rage_value_label.offset_bottom = 0.0
+	_rage_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_rage_value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_rage_value_label.add_theme_font_size_override("font_size", 9)
+	_rage_value_label.add_theme_color_override("font_color", Color.WHITE)
+	_rage_value_label.add_theme_color_override("font_outline_color", Color("10131a"))
+	_rage_value_label.add_theme_constant_override("outline_size", 2)
+	_rage_value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rage_bar.add_child(_rage_value_label)
+	_rage_bar.move_child(_rage_label, _rage_bar.get_child_count() - 1)
 
 
 func _refresh_rage_label() -> void:
@@ -927,10 +1016,99 @@ func _refresh_rage_label() -> void:
 	var ready := GameManager.selected_ultimate_skill != "" and player.rage >= Player.MAX_RAGE and player.get_ultimate_cooldown_remaining() <= 0.0
 	_rage_label.text = "TUYỆT KỸ SẴN SÀNG" if ready else "NỘ KHÍ"
 	_rage_label.add_theme_color_override("font_color", Color("ffe173") if ready else Color("d1c7ff"))
+	var fill_style := _rage_bar.get_theme_stylebox("fill") as StyleBoxFlat
+	if fill_style != null:
+		fill_style.bg_color = Color("f0ad42") if ready else Color("a66bf2")
+
+
+func _apply_viewport_layout() -> void:
+	var viewport_size := get_viewport().get_visible_rect().size
+	var main_group_width := (SLOT_COUNT - 3) * SLOT_W + (SLOT_COUNT - 4) * SLOT_GAP + 2.0 * (BAR_PAD + 1.0)
+	var defense_group_width := 2.0 * DEFENSE_SLOT_W + SLOT_GAP + 2.0 * (BAR_PAD + 1.0)
+	var hud_width := main_group_width + defense_group_width + DEFENSE_GROUP_GAP + 130.0
+	var reference_scale := REFERENCE_UI_SCALE * minf(viewport_size.x / 480.0, viewport_size.y / 270.0)
+	var available_scale := (viewport_size.x - 24.0) / maxf(hud_width, 1.0)
+	_viewport_ui_scale = maxf(0.1, minf(reference_scale, available_scale))
+	transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
+	if _level_notice_canvas != null:
+		_level_notice_canvas.transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
+	if _experience_canvas != null:
+		_layout_experience_bar(viewport_size)
+	if _potion_hud != null:
+		var right_anchor := 1.0 / _viewport_ui_scale
+		_potion_hud.anchor_left = right_anchor
+		_potion_hud.anchor_right = right_anchor
+	if _skill_bar_frame != null:
+		var local_center_x := transform.affine_inverse() * Vector2(viewport_size.x * 0.5 + 65.0 * _viewport_ui_scale, 0.0)
+		var center_anchor_x := local_center_x.x / maxf(viewport_size.x, 1.0)
+		var bottom_anchor := 1.0 / _viewport_ui_scale
+		_skill_bar_frame.anchor_left = center_anchor_x
+		_skill_bar_frame.anchor_right = center_anchor_x
+		_skill_bar_frame.anchor_top = bottom_anchor
+		_skill_bar_frame.anchor_bottom = bottom_anchor
+		var bar_h := SLOT_H + 2.0 * (BAR_PAD + 1.0)
+		_skill_bar_frame.offset_top = -(bar_h + BAR_BOTTOM)
+		_skill_bar_frame.offset_bottom = -BAR_BOTTOM
+		if _menu_shortcuts != null:
+			_menu_shortcuts.anchor_left = center_anchor_x
+			_menu_shortcuts.anchor_right = center_anchor_x
+			_menu_shortcuts.anchor_top = bottom_anchor
+			_menu_shortcuts.anchor_bottom = bottom_anchor
+			_menu_shortcuts.offset_top = _skill_bar_frame.offset_top
+			_menu_shortcuts.offset_bottom = _skill_bar_frame.offset_bottom
+		if _quick_panel != null:
+			_quick_panel.anchor_left = center_anchor_x
+			_quick_panel.anchor_right = center_anchor_x
+			_quick_panel.anchor_top = bottom_anchor
+			_quick_panel.anchor_bottom = bottom_anchor
+			_quick_panel.offset_top = _skill_bar_frame.offset_top
+			_quick_panel.offset_bottom = _skill_bar_frame.offset_bottom
+		if _stamina_bar != null:
+			_stamina_bar.anchor_left = center_anchor_x
+			_stamina_bar.anchor_right = center_anchor_x
+			_stamina_bar.anchor_top = bottom_anchor
+			_stamina_bar.anchor_bottom = bottom_anchor
+			_stamina_bar.offset_left = _skill_bar_frame.offset_left
+			_stamina_bar.offset_right = _skill_bar_frame.offset_right
+			_stamina_bar.offset_top = -(bar_h + BAR_BOTTOM + 10.0)
+			_stamina_bar.offset_bottom = -(bar_h + BAR_BOTTOM + 3.0)
+
+
+func _layout_experience_bar(viewport_size: Vector2) -> void:
+	if _experience_bar == null:
+		return
+	var experience_scale := _viewport_ui_scale / REFERENCE_UI_SCALE
+	var half_width := REFERENCE_EXP_BAR_WIDTH * 0.5 * experience_scale
+	var label_scale := experience_scale
+	var center_anchor_x := REFERENCE_EXP_CENTER_RATIO
+	_experience_bar.anchor_left = center_anchor_x
+	_experience_bar.anchor_right = center_anchor_x
+	_experience_bar.offset_left = -half_width
+	_experience_bar.offset_right = half_width
+	_experience_bar.offset_top = -13.0 * experience_scale
+	_experience_bar.offset_bottom = -9.0 * experience_scale
+	_level_label.anchor_left = center_anchor_x
+	_level_label.anchor_right = center_anchor_x
+	_level_label.offset_left = -half_width - 22.0 * label_scale
+	_level_label.offset_right = -half_width - 4.0 * label_scale
+	_level_label.offset_top = -20.0 * label_scale
+	_level_label.offset_bottom = -14.0 * label_scale
+	_level_label.add_theme_font_size_override("font_size", maxi(5, roundi(7.0 * label_scale)))
+	_experience_label.anchor_left = center_anchor_x
+	_experience_label.anchor_right = center_anchor_x
+	_experience_label.offset_left = half_width + 4.0 * label_scale
+	_experience_label.offset_right = half_width + 40.0 * label_scale
+	_experience_label.offset_top = -20.0 * label_scale
+	_experience_label.offset_bottom = -14.0 * label_scale
+	_experience_label.add_theme_font_size_override("font_size", maxi(5, roundi(7.0 * label_scale)))
+	if _level_notice != null:
+		var notice_center_anchor_x := 0.5 / _viewport_ui_scale
+		_level_notice.anchor_left = notice_center_anchor_x
+		_level_notice.anchor_right = notice_center_anchor_x
 
 
 func _build_texture_bar() -> void:
-	var bar := preload("res://ui/segmented_health_bar.gd").new()
+	var bar := TextureProgressBar.new()
 	bar.texture_under = texture_under
 	bar.texture_progress = texture_progress
 	bar.texture_over = texture_over
@@ -980,10 +1158,33 @@ func _build_label() -> void:
 	if texture_progress != null and not show_label:
 		return
 	_label = Label.new()
-	_label.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_label.offset_left = 14.0
+	_label.offset_right = -5.0
+	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_label.add_theme_font_size_override("font_size", 12)
+	_label.add_theme_color_override("font_color", Color.WHITE)
+	_label.add_theme_color_override("font_outline_color", Color("1b1012"))
+	_label.add_theme_constant_override("outline_size", 2)
 	_bar.add_child(_label)
+	_health_icon = Label.new()
+	_health_icon.name = "HealthIcon"
+	_health_icon.text = "♡"
+	_health_icon.anchor_top = 0.0
+	_health_icon.anchor_bottom = 1.0
+	_health_icon.offset_left = 3.0
+	_health_icon.offset_right = 17.0
+	_health_icon.offset_top = 0.0
+	_health_icon.offset_bottom = 0.0
+	_health_icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_health_icon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_health_icon.add_theme_font_size_override("font_size", 10)
+	_health_icon.add_theme_color_override("font_color", Color.WHITE)
+	_health_icon.add_theme_color_override("font_outline_color", Color("1b1012"))
+	_health_icon.add_theme_constant_override("outline_size", 1)
+	_health_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bar.add_child(_health_icon)
 
 
 func _on_health_changed(current: float, maximum: int) -> void:
@@ -1030,7 +1231,7 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 func _refresh(current: float, maximum: int, animate: bool) -> void:
 	_bar.max_value = maximum
 	if _label != null:
-		_label.text = "%s / %d" % [str(current), maximum] + "HP"
+		_label.text = "%s / %d" % [str(snappedf(current, 0.1)).trim_suffix(".0"), maximum]
 	_critical_health_active = maximum > 0 and current > 0 and current * 3 <= maximum
 	if _low_health_warning != null:
 		_low_health_warning.visible = _critical_health_active and not _skill_tree_is_open
@@ -1053,62 +1254,92 @@ func _build_experience_bar() -> void:
 	canvas.name = "ExperienceHUD"
 	canvas.layer = layer
 	add_child(canvas)
+	_experience_canvas = canvas
 	var frame := Control.new()
 	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(frame)
 	_experience_bar = ProgressBar.new()
 	_experience_bar.name = "ExperienceBar"
-	_experience_bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	_experience_bar.offset_top = -3.0
+	var viewport_size := get_viewport().get_visible_rect().size
+	var half_width := REFERENCE_EXP_BAR_WIDTH * 0.5 * (_viewport_ui_scale / REFERENCE_UI_SCALE)
+	_experience_bar.anchor_left = REFERENCE_EXP_CENTER_RATIO
+	_experience_bar.anchor_right = REFERENCE_EXP_CENTER_RATIO
+	_experience_bar.anchor_top = 1.0
+	_experience_bar.anchor_bottom = 1.0
+	_experience_bar.offset_left = -half_width
+	_experience_bar.offset_right = half_width
+	_experience_bar.offset_top = -13.0
+	_experience_bar.offset_bottom = -9.0
 	_experience_bar.show_percentage = false
 	_experience_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var background := StyleBoxFlat.new()
-	background.bg_color = Color("101a25")
-	background.border_color = Color("426072")
-	background.border_width_top = 1
+	background.bg_color = Color("101820")
+	background.border_color = Color("74838c")
+	background.set_border_width_all(1)
+	background.set_corner_radius_all(2)
 	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("79958d")
-	fill.border_color = Color("a2fff0")
-	fill.border_width_top = 1
+	fill.bg_color = Color("32b8e5")
+	fill.set_corner_radius_all(2)
 	_experience_bar.add_theme_stylebox_override("background", background)
 	_experience_bar.add_theme_stylebox_override("fill", fill)
 	frame.add_child(_experience_bar)
 	_level_label = Label.new()
 	_level_label.name = "LevelLabel"
-	_level_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	_level_label.offset_left = 5
-	_level_label.offset_top = -20
-	_level_label.offset_right = 95
-	_level_label.offset_bottom = -7
-	_level_label.add_theme_font_size_override("font_size", 9)
-	_level_label.add_theme_color_override("font_color", Color("abfff0"))
+	_level_label.anchor_left = REFERENCE_EXP_CENTER_RATIO
+	_level_label.anchor_right = REFERENCE_EXP_CENTER_RATIO
+	_level_label.anchor_top = 1.0
+	_level_label.anchor_bottom = 1.0
+	_level_label.offset_left = -half_width - 22.0
+	_level_label.offset_top = -20.0
+	_level_label.offset_right = -half_width - 4.0
+	_level_label.offset_bottom = -14.0
+	_level_label.add_theme_font_size_override("font_size", 7)
+	_level_label.add_theme_color_override("font_color", Color("ffffff"))
+	_level_label.add_theme_color_override("font_outline_color", Color("101820"))
+	_level_label.add_theme_constant_override("outline_size", 1)
 	_level_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(_level_label)
 	_experience_label = Label.new()
 	_experience_label.name = "ExperienceLabel"
-	_experience_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	_experience_label.offset_left = -140
-	_experience_label.offset_right = -5
-	_experience_label.offset_top = -20
-	_experience_label.offset_bottom = -7
+	_experience_label.anchor_left = REFERENCE_EXP_CENTER_RATIO
+	_experience_label.anchor_right = REFERENCE_EXP_CENTER_RATIO
+	_experience_label.anchor_top = 1.0
+	_experience_label.anchor_bottom = 1.0
+	_experience_label.offset_left = half_width + 4.0
+	_experience_label.offset_right = half_width + 40.0
+	_experience_label.offset_top = -20.0
+	_experience_label.offset_bottom = -14.0
 	_experience_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_experience_label.add_theme_font_size_override("font_size", 8)
+	_experience_label.add_theme_font_size_override("font_size", 7)
+	_experience_label.add_theme_color_override("font_color", Color.WHITE)
+	_experience_label.add_theme_color_override("font_outline_color", Color("101820"))
+	_experience_label.add_theme_constant_override("outline_size", 1)
 	_experience_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(_experience_label)
+	_level_notice_canvas = CanvasLayer.new()
+	_level_notice_canvas.name = "LevelNoticeLayer"
+	_level_notice_canvas.layer = layer + 3
+	_level_notice_canvas.transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
+	add_child(_level_notice_canvas)
+	var notice_frame := Control.new()
+	notice_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	notice_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_level_notice_canvas.add_child(notice_frame)
 	_level_notice = Label.new()
 	_level_notice.name = "LevelUpNotice"
 	_level_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_level_notice.offset_left = -150
-	_level_notice.offset_right = 150
-	_level_notice.offset_top = 42
-	_level_notice.offset_bottom = 72
+	_level_notice.offset_left = -220
+	_level_notice.offset_right = 220
+	_level_notice.offset_top = 76
+	_level_notice.offset_bottom = 106
 	_level_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_level_notice.add_theme_font_size_override("font_size", 13)
 	_level_notice.add_theme_color_override("font_color", Color("ffe19a"))
 	_level_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_level_notice.modulate.a = 0.0
-	frame.add_child(_level_notice)
+	notice_frame.add_child(_level_notice)
+	_layout_experience_bar(viewport_size)
 	_refresh_skill_points()
 
 
@@ -1117,7 +1348,7 @@ func _on_level_gained(level: int) -> void:
 		return
 	if _notice_tween != null and _notice_tween.is_valid():
 		_notice_tween.kill()
-	_level_notice.text = "LÊN CẤP %d  ·  +3 SP" % level
+	_level_notice.text = "LÊN CẤP %d  ·  +3 ĐIỂM KỸ NĂNG" % level
 	_level_notice.modulate.a = 1.0
 	_notice_tween = create_tween()
 	_notice_tween.tween_interval(2.0)
@@ -1132,7 +1363,7 @@ func _build_inventory_shortcut(row: HBoxContainer) -> void:
 	button.focus_mode = Control.FOCUS_NONE
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("17232c")
-	style.border_color = Color("68737a")
+	style.border_color = Color("687780")
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(3)
 	button.add_theme_stylebox_override("normal", style)
@@ -1149,7 +1380,11 @@ func _build_inventory_shortcut(row: HBoxContainer) -> void:
 	button.add_child(icon)
 	var key := Label.new()
 	key.text = _input_hint("inventory", true)
-	key.position = Vector2(17, 18)
-	key.add_theme_font_size_override("font_size", 6)
+	key.position = Vector2(3, SLOT_H - 14.0)
+	key.size = Vector2(18, 13)
+	key.add_theme_font_size_override("font_size", 8)
+	key.add_theme_color_override("font_color", Color.WHITE)
+	key.add_theme_color_override("font_outline_color", Color("10161b"))
+	key.add_theme_constant_override("outline_size", 2)
 	key.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(key)

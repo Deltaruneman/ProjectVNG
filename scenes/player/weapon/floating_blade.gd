@@ -56,21 +56,23 @@ func update_held_pose() -> void:
 		return
 	var facing: String = player._view_direction()
 	var sprite := $Sprite3D as Sprite3D
-	if facing == "left":
-		sprite.flip_h = false
-	elif facing == "right":
-		sprite.flip_h = true
+	sprite.flip_h = facing in ["left", "down", "right"]
 	var body := player.get_node("Sprite3D") as Sprite3D
 	# Hand pixels in the existing 64px Foxy frames (right/left hand by facing).
 	# Use the billboard plane so the grip remains attached at the elevated angle.
-	var hand_x := -7.0 if facing in ["down", "left"] else 7.0
-	var hand_y := body.texture.get_height() / float(body.vframes) * 0.5 + body.offset.y - 45.0
+	var hand_x := 7.0 if facing in ["down", "left", "right"] else -7.0
+	var hand_y := body.texture.get_height() / float(body.vframes) * 0.5 + body.offset.y - 48.0
 	global_position = body.global_position + (camera.global_basis.x * hand_x + camera.global_basis.y * hand_y) * body.pixel_size
-	var tip := Vector2(signf(hand_x) * 0.45, 1.0)
+	var tip_angle := deg_to_rad(-signf(hand_x) * 30.0)
+	if facing in ["right", "left"]:
+		# Keep the Right pose orientation stable while moving the grip, then rotate it clockwise.
+		tip_angle = deg_to_rad(300.0)
+	var tip := Vector2.DOWN.rotated(tip_angle)
 	if sprite.texture != null:
 		var size := sprite.texture.get_size()
 		var definition: Dictionary = GameManager.inventory.definition_for_slot("main")
 		var legacy: bool = definition.get("legacy", false)
+		sprite.scale = Vector3.ONE * (0.82 if legacy else 1.0)
 		var source_tip := PI / 2.0 if legacy else 3.0 * PI / 4.0
 		if sprite.flip_h:
 			source_tip = PI - source_tip

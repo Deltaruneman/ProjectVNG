@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/crab/barrel.tscn" id="barrel"]
+[ext_resource type="Script" path="res://scenes/enemies/training_dummy.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/hurt_area_3d.gd" id="hurt_area"]
+
+[sub_resource type="CapsuleShape3D" id="DummyHurtShape"]
+radius = 0.55
+height = 1.5
+
+[node name="TrainingDummy" instance=ExtResource("barrel")]
+script = ExtResource("script")
+max_health = 1000
+exp_point_drop = 0
+movement_speed = 0.0
+
+[node name="HurtArea3D" type="Area3D" parent="Direction"]
+position = Vector3(0, 0.75, 0)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("hurt_area")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D"]
+shape = SubResource("DummyHurtShape")

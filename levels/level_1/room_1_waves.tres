@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="RoomWaveConfig" format=3 uid="uid://b34pfhdibuin4"]
+
+[ext_resource type="Script" uid="uid://cx68wya0afy4c" path="res://levels/objects/room/room_wave_config.gd" id="config"]
+[ext_resource type="Script" uid="uid://ovkx0bl8sbky" path="res://levels/objects/room/wave_enemy_entry.gd" id="entry"]
+[ext_resource type="PackedScene" uid="uid://dfiplm8m4n26x" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="melee"]
+[ext_resource type="PackedScene" uid="uid://cuj64tj6us5wl" path="res://scenes/enemies/skeleton/skeleton_mage.tscn" id="ranged"]
+[ext_resource type="Script" uid="uid://ba28djart854y" path="res://levels/objects/room/wave_data.gd" id="wave"]
+
+[sub_resource type="Resource" id="w1_melee"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("melee")
+count = 3
+
+[sub_resource type="Resource" id="w1"]
+script = ExtResource("wave")
+entries = Array[ExtResource("entry")]([SubResource("w1_melee")])
+
+[sub_resource type="Resource" id="w2_melee"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("melee")
+count = 2
+
+[sub_resource type="Resource" id="w2_ranged"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("ranged")
+count = 2
+
+[sub_resource type="Resource" id="w2"]
+script = ExtResource("wave")
+entries = Array[ExtResource("entry")]([SubResource("w2_melee"), SubResource("w2_ranged")])
+
+[sub_resource type="Resource" id="w3_melee"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("melee")
+count = 4
+
+[sub_resource type="Resource" id="w3_ranged"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("ranged")
+count = 2
+
+[sub_resource type="Resource" id="w3"]
+script = ExtResource("wave")
+entries = Array[ExtResource("entry")]([SubResource("w3_melee"), SubResource("w3_ranged")])
+
+[resource]
+script = ExtResource("config")
+waves = Array[ExtResource("wave")]([SubResource("w1"), SubResource("w2"), SubResource("w3")])

@@ -1,0 +1,6 @@
+foxy: Tên cai ngục cuối cùng cũng gục rồi. Tiếng động trong tầng này đã lắng xuống.
+foxy: Một chiếc rương! Ta nên xem có gì hữu ích trước khi đi tiếp.
+[signal arg="story_ladder"]
+foxy: Lối đi cuối hành lang đã thông. Hẳn nó dẫn lên tầng tiếp theo.
+[signal arg="story_done"]
+[end_timeline]

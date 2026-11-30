@@ -1357,7 +1357,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 2.6943367)
 id = "castle_to_next"
 locked = true
 unlock_flag = "castle_f2_cleared"
-coming_soon = true
 metadata/note = "Cửa lên tầng sau (To 4). Khóa tới khi dọn hết bãi quái F2. Gán target_stage/target_door khi có scene tầng sau."
 
 [node name="Roof" type="Node3D" parent="." unique_id=1937085599]

@@ -42,6 +42,13 @@ directories/dch_directory={
 directories/dtl_directory={
 "b1_clear": "res://dialog/timelines/b1_clear.dtl",
 "b2_locked": "res://dialog/timelines/b2_locked.dtl",
+"basement_1_clear": "res://dialog/timelines/basement_1_clear.dtl",
+"basement_2_arrival": "res://dialog/timelines/basement_2_arrival.dtl",
+"basement_2_clear": "res://dialog/timelines/basement_2_clear.dtl",
+"basement_3_arrival": "res://dialog/timelines/basement_3_arrival.dtl",
+"basement_executioner_intro": "res://dialog/timelines/basement_executioner_intro.dtl",
+"basement_necromancer_intro": "res://dialog/timelines/basement_necromancer_intro.dtl",
+"basement_practice": "res://dialog/timelines/basement_practice.dtl",
 "castle_arrival": "res://dialog/timelines/castle_arrival.dtl",
 "dark_fairy_defeat": "res://dialog/timelines/dark_fairy_defeat.dtl",
 "dark_fairy_intro": "res://dialog/timelines/dark_fairy_intro.dtl",
@@ -68,6 +75,7 @@ glossary/default_case_sensitive=true
 
 window/size/viewport_width=480
 window/size/viewport_height=270
+window/size/mode=3
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
