@@ -29650,3 +29650,14 @@ Shared-system effects: integrates the Basement 1–3 route, wave/resource/spawne
 Verification: `git diff --check` passes. Earlier focused fixtures and checks are documented under N89–N97; this commit-preparation turn did not run Godot tests or playtests. The latest weapon-pose corrections N105–N107 remain visually unverified. No reviewer agreement is claimed.
 
 Limitations/unfinished: visually review latest Left/Right sword poses; the temporary snapshot and generated cache files were requested for inclusion and should be treated as such. No push performed.
+
+## N109 — Swap Left-facing grip as well as angle (2026-11-30)
+Status: implemented; rendered verification pending. No independent teammate approval is claimed.
+
+Included files and purposes: `scenes/player/weapon/floating_blade.gd` moves the Left-facing grip to the opposite hand while retaining the shared Left/Right sword angle; `tests/parry_weapon_pose_check.gd` updates expected grip and angle calculations. Task and validation records document the correction.
+
+Shared-system effects: Left-facing grip changes; Right grip and shared Left/Right angle, Up/Down poses, parry, attacks, inventory and saved settings remain unchanged.
+
+Verification: `git diff --check` passes. No Godot run or rendered gameplay review was performed.
+
+Limitations/unfinished: visually confirm both side-facing grips and run the focused fixture when verification is requested. No reviewer agreement is claimed; this follow-up is included in a separate commit under the earlier user authorization. No push performed.

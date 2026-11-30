@@ -39,7 +39,7 @@ func _run() -> void:
 			player.change_direction(facing)
 			player._apply_direction()
 			blade.update_held_pose()
-			var hand_x := 7.0 if facing in ["down", "left"] else -7.0
+			var hand_x := 7.0 if facing in ["down", "right"] else -7.0
 			var hand_y := body.texture.get_height() / float(body.vframes) * 0.5 + body.offset.y - 48.0
 			var expected_position := body.global_position + (cam.global_basis.x * hand_x + cam.global_basis.y * hand_y) * body.pixel_size
 			check(sprite.global_position.distance_to(expected_position) < 0.02, "weapon holds the opposite hand and sits lower for " + facing)
@@ -49,7 +49,10 @@ func _run() -> void:
 			var source_tip: float = PI / 2.0 if is_legacy else 3.0 * PI / 4.0
 			if expected_flip_h:
 				source_tip = PI - source_tip
-			var expected_basis := cam.global_basis * Basis(Vector3.BACK, Vector2.DOWN.rotated(-signf(hand_x) * deg_to_rad(30.0)).angle() - source_tip)
+			var expected_tip_angle := deg_to_rad(-signf(hand_x) * 30.0)
+			if facing in ["left", "right"]:
+				expected_tip_angle = deg_to_rad(300.0)
+			var expected_basis := cam.global_basis * Basis(Vector3.BACK, Vector2.DOWN.rotated(expected_tip_angle).angle() - source_tip)
 			check(blade.global_basis.is_equal_approx(expected_basis), "blade tip stays upright for " + facing)
 			var rest := blade.global_transform
 			var parry := player.get_node("States/Parry")

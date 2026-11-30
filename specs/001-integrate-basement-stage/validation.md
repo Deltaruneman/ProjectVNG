@@ -3290,3 +3290,14 @@ Integration effects: combines the existing basement progression/wave/dialogue/HU
 Verification: `git diff --check` passes. No new tests or playtests were run during commit preparation. N105–N107 weapon poses remain visually unverified.
 
 Limitations: no reviewer sign-off is claimed; no push requested/performed.
+
+## N109 — Swap Left-facing grip as well as angle (2026-11-30)
+Status: source and fixture expectations updated; rendered verification pending.
+
+Included files and purpose: `scenes/player/weapon/floating_blade.gd` moves only the Left-facing grip to the opposite hand while preserving the shared Left/Right rotation; `tests/parry_weapon_pose_check.gd` updates expected Left/Right grip offsets and angle.
+
+Integration effects: Left grip moves to the opposite projected hand. Right pose and shared Left/Right angle are unchanged; Up/Down, combat, parry, inventory and saves remain unchanged.
+
+Verification: `git diff --check` passes. Godot fixture and rendered gameplay were not run.
+
+Limitations: visually confirm both side-facing grip positions in-game. No reviewer sign-off, commit or push claimed.

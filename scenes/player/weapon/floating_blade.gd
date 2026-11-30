@@ -60,12 +60,12 @@ func update_held_pose() -> void:
 	var body := player.get_node("Sprite3D") as Sprite3D
 	# Hand pixels in the existing 64px Foxy frames (right/left hand by facing).
 	# Use the billboard plane so the grip remains attached at the elevated angle.
-	var hand_x := 7.0 if facing in ["down", "left", "right"] else -7.0
+	var hand_x := 7.0 if facing in ["down", "right"] else -7.0
 	var hand_y := body.texture.get_height() / float(body.vframes) * 0.5 + body.offset.y - 48.0
 	global_position = body.global_position + (camera.global_basis.x * hand_x + camera.global_basis.y * hand_y) * body.pixel_size
 	var tip_angle := deg_to_rad(-signf(hand_x) * 30.0)
 	if facing in ["right", "left"]:
-		# Keep the Right pose orientation stable while moving the grip, then rotate it clockwise.
+		# Keep side-facing orientation stable while moving the grip, then rotate it clockwise.
 		tip_angle = deg_to_rad(300.0)
 	var tip := Vector2.DOWN.rotated(tip_angle)
 	if sprite.texture != null:
