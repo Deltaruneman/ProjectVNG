@@ -45,7 +45,10 @@ func control_jump() -> bool:
 #Return true if attacking
 func control_attack() -> bool:
 	var player := obj as Player
-	if Input.is_action_just_pressed("attack") and player != null and player.attack_input_cooldown <= 0.0 and GameManager.inventory.id_for_slot("main") != "":
+	if Input.is_action_pressed("attack") and not Input.is_action_just_pressed("dash") \
+			and player != null and player.health > 0 and not player.is_talking \
+			and not player._is_gameplay_menu_open() and player.attack_input_cooldown <= 0.0 \
+			and GameManager.inventory.id_for_slot("main") != "":
 		change_state(fsm.states.attack)
 		return true
 	return false
@@ -72,6 +75,8 @@ func take_damage(damage: float = 1.0) -> void:
 	var hp_damage: float = obj.absorb_potion_damage(damage)
 	if damage > 0 and hp_damage == 0:
 		return
+	if hp_damage > 0:
+		PLAYER_HIT_FX.camera_impulse(obj, 0.12, 0.22)
 	obj.take_damage(hp_damage)
 	if obj.health <= 0 :
 		change_state(fsm.states.dead)

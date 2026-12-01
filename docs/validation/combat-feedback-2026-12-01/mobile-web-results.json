@@ -1,0 +1,86 @@
+[
+  {
+    "device": "desktop",
+    "pass": true,
+    "report": {
+      "buttons": 0,
+      "height": 270,
+      "jump": false,
+      "movement": 0,
+      "texture": false,
+      "visible": false,
+      "width": 584
+    },
+    "errors": []
+  },
+  {
+    "device": "touch-laptop",
+    "pass": true,
+    "report": {
+      "buttons": 0,
+      "height": 270,
+      "jump": false,
+      "movement": 0,
+      "texture": false,
+      "visible": false,
+      "width": 584
+    },
+    "errors": []
+  },
+  {
+    "device": "android",
+    "pass": true,
+    "report": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_point": [
+        549,
+        222
+      ],
+      "buttons": 17,
+      "height": 270,
+      "joy": [
+        82,
+        195
+      ],
+      "jump": false,
+      "jump_point": [
+        546,
+        162
+      ],
+      "movement": 0,
+      "texture": true,
+      "visible": true,
+      "width": 584
+    },
+    "errors": []
+  },
+  {
+    "device": "iphone",
+    "pass": true,
+    "report": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_point": [
+        549,
+        222
+      ],
+      "buttons": 17,
+      "height": 270,
+      "joy": [
+        82,
+        195
+      ],
+      "jump": false,
+      "jump_point": [
+        546,
+        162
+      ],
+      "movement": 0,
+      "texture": true,
+      "visible": true,
+      "width": 584
+    },
+    "errors": []
+  }
+]

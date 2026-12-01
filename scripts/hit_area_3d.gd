@@ -13,6 +13,10 @@ var attacker: Node3D = null
 var projectile_consumed := false
 ## Optional contact-time adjustment for this hitbox. The stored damage stays unchanged.
 var damage_modifier := Callable()
+## Optional target-aware modifier applied after weapon/potion scaling.
+var contact_damage_modifier := Callable()
+## Optional gate for automatic contacts; explicit hit() callers stay independent.
+var contact_filter := Callable()
 
 ## Emitted AFTER damage has been dealt, so outside code can do more with it (a bullet uses it
 ## to destroy itself).
@@ -52,8 +56,12 @@ func hit(hurt_area: Node) -> void:
 				break
 			ancestor = ancestor.get_parent()
 	var hit_damage: float = damage_modifier.call(damage) if damage_modifier.is_valid() else damage
+	if contact_damage_modifier.is_valid():
+		hit_damage = float(contact_damage_modifier.call(hurt_area, hit_damage))
 	hurt_area.take_damage(hit_dir.normalized(), hit_damage, source)
 
 func _on_area_entered(area: Area3D) -> void:
+	if contact_filter.is_valid() and not contact_filter.call(area):
+		return
 	hit(area)
 	hitted.emit(area)

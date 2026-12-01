@@ -13,6 +13,8 @@ const BattleFX := preload("res://scenes/player/battle_vfx.gd")
 
 @export var exp_point_drop := 1
 var _exp_point_dropped := false
+var _feedback_health := 0.0
+var _death_feedback_played := false
 var projectile_speed_scale := 1.0
 
 ## Common framework for every enemy. Every child node below is OPTIONAL — attach whichever an
@@ -36,9 +38,13 @@ var detect_player_area: Area3D
 var found_player: Node3D = null
 var _skill_slow_base_speed := -1.0
 var _skill_slow_factor := 1.0
-var _skill_slow_until_msec := 0
+var _skill_slow_remaining := 0.0
 var _skill_freeze_until_msec := 0
 var _skill_freeze_running := false
+var _skill_stun_remaining := 0.0
+var _skill_stun_running := false
+var _stun_previous_physics := true
+var _stun_animation_playing := false
 const BURN_DAMAGE := 0.5
 const BURN_DURATION := 1.0
 var _skill_burn_remaining := 0.0
@@ -65,11 +71,21 @@ func _ready() -> void:
 	_init_hurt_area()
 	super._ready()
 	health = max_health
+	_feedback_health = health
+	health_changed.connect(_on_feedback_health_changed)
 	add_child(HEALTH_BAR_SCENE.instantiate())
 	if exp_point_drop > 0:
 		health_changed.connect(_on_exp_point_health_changed)
 	if anim_player != null:
 		anim_player.animation_started.connect(_on_enemy_animation_started)
+
+
+func _on_feedback_health_changed(current: float, _maximum: int) -> void:
+	var previous := _feedback_health
+	_feedback_health = current
+	if current <= 0.0 and previous > 0.0 and not _death_feedback_played:
+		_death_feedback_played = true
+		BattleFX.enemy_death(self)
 
 
 func _on_enemy_animation_started(animation_name: StringName) -> void:
@@ -101,6 +117,34 @@ func _drop_exp_points(points: int, pickup_id: String = "") -> void:
 	pickup.global_position = global_position
 
 
+## Unlike movement-only freeze on legacy mobs, stun also suspends AI/cast frames.
+func apply_skill_stun(duration: float) -> void:
+	if duration <= 0.0 or health <= 0.0:
+		return
+	if not _skill_stun_running:
+		_stun_previous_physics = is_physics_processing()
+		_stun_animation_playing = anim_player != null and anim_player.is_playing()
+	_skill_stun_running = true
+	_skill_stun_remaining = maxf(_skill_stun_remaining, duration)
+	stop_horizontal()
+	set_physics_process(false)
+	if anim_player != null:
+		anim_player.pause()
+
+func _update_skill_stun(delta: float) -> void:
+	if not _skill_stun_running:
+		return
+	_skill_stun_remaining = maxf(0.0, _skill_stun_remaining - delta)
+	if health <= 0.0:
+		_skill_stun_running = false
+		_skill_stun_remaining = 0.0
+		return # Let the lethal hurt callback own death animation/removal.
+	if _skill_stun_remaining <= 0.0:
+		_skill_stun_running = false
+		set_physics_process(_stun_previous_physics)
+		if _stun_animation_playing and anim_player != null and not anim_player.is_playing():
+			anim_player.play()
+
 func apply_skill_freeze(duration: float) -> void:
 	if duration <= 0.0 or health <= 0:
 		return
@@ -125,8 +169,7 @@ func is_skill_frozen() -> bool:
 
 
 func is_skill_slowed() -> bool:
-	return _skill_slow_base_speed >= 0.0 and Time.get_ticks_msec() < _skill_slow_until_msec
-
+	return _skill_slow_base_speed >= 0.0 and _skill_slow_remaining > 0.0
 
 func apply_skill_slow(duration: float, speed_factor: float = 0.5) -> void:
 	if duration <= 0.0 or health <= 0:
@@ -135,17 +178,36 @@ func apply_skill_slow(duration: float, speed_factor: float = 0.5) -> void:
 		_skill_slow_base_speed = movement_speed
 	_skill_slow_factor = minf(_skill_slow_factor, clampf(speed_factor, 0.1, 1.0))
 	movement_speed = _skill_slow_base_speed * _skill_slow_factor
-	_skill_slow_until_msec = maxi(_skill_slow_until_msec, Time.get_ticks_msec() + int(duration * 1000.0))
-	var wait_time := maxf(0.0, float(_skill_slow_until_msec - Time.get_ticks_msec()) / 1000.0)
-	await get_tree().create_timer(wait_time).timeout
-	if is_inside_tree() and Time.get_ticks_msec() >= _skill_slow_until_msec:
+	_skill_slow_remaining = maxf(_skill_slow_remaining, duration)
+
+func _update_skill_slow(delta: float) -> void:
+	if _skill_slow_base_speed < 0.0:
+		return
+	_skill_slow_remaining = maxf(0.0, _skill_slow_remaining - delta)
+	if _skill_slow_remaining <= 0.00001 or health <= 0.0:
 		movement_speed = _skill_slow_base_speed
 		_skill_slow_base_speed = -1.0
 		_skill_slow_factor = 1.0
+		_skill_slow_remaining = 0.0
 
 
 ## Burning has fixed balance: 0.5 HP each second, refreshed for one second.
 ## Process elapsed game time so timer overshoot cannot discard the final tick.
+## Periodic skill damage must survive ordinary hurt frames without re-staggering.
+## Reuse the existing synchronous DOT guard; lethal hits still use real hurt/death callbacks.
+func apply_periodic_skill_hit(source: Node3D, direction: Vector3, damage: float) -> bool:
+	if health <= 0.0 or damage <= 0.0 or is_queued_for_deletion():
+		return false
+	var hurt := get_node_or_null("Direction/HurtArea3D") as HurtArea3D
+	if hurt == null:
+		return false
+	var before := health
+	var previous := _skill_burn_applying
+	_skill_burn_applying = true
+	hurt.take_damage(direction, damage, source)
+	_skill_burn_applying = previous
+	return health < before
+
 func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _duration: float = BURN_DURATION, _tick_interval: float = 1.0) -> void:
 	if health <= 0:
 		return
@@ -156,6 +218,8 @@ func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _du
 
 
 func _process(delta: float) -> void:
+	_update_skill_slow(delta)
+	_update_skill_stun(delta)
 	if not _skill_burn_running:
 		return
 	if health > 0:
@@ -312,3 +376,25 @@ func _on_player_in_sight(_player_pos: Vector3) -> void:
 ## Called when the fox leaves range.
 func _on_player_not_in_sight() -> void:
 	pass
+
+
+func combat_line_clear(target_position: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.7, target_position + Vector3.UP * 0.7, 1)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+func combat_approach_direction(target_position: Vector3) -> Vector3:
+	var offset := target_position - global_position
+	offset.y = 0.0
+	if combat_line_clear(target_position):
+		return offset.normalized()
+	var finder := GridPathfinder.find(self)
+	if finder != null:
+		var route := finder.find_path(global_position, target_position)
+		for index in range(1, route.size()):
+			# The first point is the nearest cell, often behind us; following it
+			# afresh every frame makes the actor oscillate across cell boundaries.
+			var step: Vector3 = route[index] - global_position
+			step.y = 0.0
+			if step.length() > 0.65:
+				return step.normalized()
+	return Vector3.ZERO

@@ -135,11 +135,11 @@ func restore(payload: Variant) -> void:
 				break
 			var id := str(offer.id)
 			var rank := int(items[offer_weapon].enchants.get(id, 0)) + 1
-			if int(offer.get("rank", 0)) != rank or int(offer.get("cost", 0)) != rank:
+			if int(offer.get("rank", 0)) != rank or int(offer.get("cost", 0)) != rank * 20:
 				offers.clear()
 				break
 			used[id] = true
-			offers.append({"id": id, "rank": rank, "cost": rank})
+			offers.append({"id": id, "rank": rank, "cost": rank * 20})
 	if not saved_offers is Array or offers.size() != saved_offers.size() or offers.is_empty():
 		offers.clear()
 		offer_weapon = ""
@@ -185,22 +185,22 @@ func roll_enchants(uid: String) -> Array[Dictionary]:
 	for index in mini(3, pool.size()):
 		var id := pool[index]
 		var rank := int(items[uid].enchants.get(id, 0)) + 1
-		offers.append({"id": id, "rank": rank, "cost": rank})
+		offers.append({"id": id, "rank": rank, "cost": rank * 20})
 	return offers.duplicate(true)
 
-func apply_enchant(uid: String, index: int, available_sp: int, epoch: int) -> int:
+func apply_enchant(uid: String, index: int, available_gold: int, epoch: int) -> int:
 	if epoch != offer_epoch:
 		return 0
 	if uid != offer_weapon or offers.is_empty() or index < 0 or index >= offers.size():
 		return 0
 	var offer := offers[index]
-	if not eligible_enchants(uid).has(str(offer.id)) or available_sp < int(offer.cost):
+	if not eligible_enchants(uid).has(str(offer.id)) or available_gold < int(offer.cost):
 		return 0
 	if int(items[uid].enchants.get(offer.id, 0)) + 1 != int(offer.rank):
 		return 0
 	items[uid].enchants[offer.id] = int(offer.rank)
 	var cost := int(offer.cost)
-	enchant_spent += cost
+	# Legacy SP ledger is retained only for save migration.
 	offers.clear()
 	offer_weapon = ""
 	return cost

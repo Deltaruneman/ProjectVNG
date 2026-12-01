@@ -1,30 +1,30 @@
 extends PlayerState
 
 const BattleFX := preload("res://scenes/player/battle_vfx.gd")
-const CHARGE_THRESHOLD := 0.4
-const MAX_CHARGE_HOLD := 1.0
+const RANGE_VFX := preload("res://scenes/player/melee_range_vfx.gd")
 const COMBO_END_RECOVERY := 0.5
 const STRIKE_RECOVERY := 0.2
-const CHARGE_DASH_SPEED := 13.0
-const CHARGE_DAGGER_SPEED := 16.0
 const COMBO_COUNTS := {"sword": 3, "axe": 3, "spear": 4, "dagger": 1}
 const COMBO_BEATS := {"sword": 0.25, "axe": 0.32, "spear": 0.2, "dagger": 0.2}
-const CHARGE_DAMAGE := {"sword": 2.0, "axe": 3.0, "spear": 2.0, "dagger": 1.5}
 
-const PHASE_INPUT := 0
 const PHASE_COMBO := 1
-const PHASE_HEAVY := 2
-const PHASE_DASH_OUT := 3
-const PHASE_DASH_HIT := 4
-const PHASE_DASH_RETURN := 5
 const PHASE_RECOVER := 6
 const PHASE_LINK := 7
-const PHASE_AXE_AIR := 8
 const COMBO_LINK_TIME := 0.3
+const LIGHT_IMPACT_HOLD := 0.045
+const HEAVY_IMPACT_HOLD := 0.065
 
-var _phase := PHASE_INPUT
+var _swing_contacts: Dictionary = {}
+var _contact_health: Dictionary = {}
+var _impact_remaining := 0.0
+var _impact_played := false
+
+var _phase := PHASE_COMBO
 var _kind := "sword"
 var _element := ""
+var _normal_element := ""
+var _normal_speed_multiplier := 1.0
+var _element_contacts: Dictionary = {}
 var _weapon: Node3D
 var _home_position := Vector3.ZERO
 var _home_rotation := Vector3.ZERO
@@ -32,28 +32,22 @@ var _recovery_start_position := Vector3.ZERO
 var _recovery_start_rotation := Vector3.ZERO
 var _hand_position := Vector3(0.34, 1.05, 0.24)
 var _elapsed := 0.0
-var _charge_time := 0.0
 var _strike_index := -1
-var _strike_fx_played := false
 var _hit_active := false
-var _dash_target: EnemyCharacter
-var _dash_destination := Vector3.ZERO
-var _dash_return_origin := Vector3.ZERO
 var _previous_shape_scale := Vector3.ONE
 var _previous_shape_position := Vector3.ZERO
 var _hit_shape: CollisionShape3D
+var _range_vfx: Node3D
 var _hit_area: HitArea3D
 var _combo_beat := 0.25
 var _combo_count := 1
-var _charge_hit_connected := false
 var _sprite: Sprite3D
 var _home_transform := Transform3D.IDENTITY
 var _sprite_transform := Transform3D.IDENTITY
 var _sprite_offset := Vector2.ZERO
 var _weapon_processing := true
 var _buffered := false
-var _buffer_released := false
-var _buffer_hold := 0.0
+var _attack_was_pressed := false
 var _pose_origin := Vector3.ZERO
 var _pose_tip_origin := Vector3.FORWARD
 var _last_grip := Vector3.ZERO
@@ -64,10 +58,6 @@ var _return_offset := Vector2.ZERO
 var _return_basis := Basis.IDENTITY
 var _next_strike := 0
 var _old_anim_speed := 1.0
-var _flight_start := Vector3.ZERO
-var _flight_time := 0.0
-var _flight_duration := 0.3
-var _axe_descending := false
 var _body_offset := Vector2.ZERO
 var _legacy_blade := false
 var _legacy_blade_suppressed := false
@@ -76,6 +66,7 @@ var _recovery_lock_duration := STRIKE_RECOVERY
 
 
 func _enter() -> void:
+	_reset_swing_contacts()
 	obj.stop_horizontal()
 	var equipment: Dictionary = GameManager.inventory.definition_for_slot("main")
 	_legacy_blade = bool(equipment.get("legacy", false))
@@ -110,23 +101,25 @@ func _enter() -> void:
 			_sprite.offset.x = -_sprite.offset.x
 	_hit_area = obj.get_node("Direction/HitArea3D") as HitArea3D
 	_hit_shape = _hit_area.get_node("CollisionShape3D") as CollisionShape3D
+	if not is_instance_valid(_range_vfx):
+		_range_vfx = RANGE_VFX.new()
+		_range_vfx.name = "MeleeRangeFX"
+		_hit_shape.add_child(_range_vfx)
+	_range_vfx.configure(_hit_shape, BattleFX._load_pixelfx_frames("melee/sword-slash"), RANGE_VFX.color_for_element(_element))
 	_previous_shape_scale = _hit_shape.scale
 	_previous_shape_position = _hit_shape.position
 	_hit_area.damage = obj.roll_weapon_damage(obj.attack_damage)
-	_phase = PHASE_INPUT
 	_pose_origin = _home_position
 	_elapsed = 0.0
-	_charge_time = 0.0
 	_strike_index = -1
 	_next_strike = 0
 	_buffered = false
-	_buffer_released = false
-	_buffer_hold = 0.0
 	_old_anim_speed = obj.anim_player.speed_scale
 	_body_offset = (obj.get_node("Sprite3D") as Sprite3D).offset
-	_strike_fx_played = false
 	_hit_active = false
 	_set_hit_active(false)
+	_attack_was_pressed = Input.is_action_pressed("attack")
+	_start_combo() # Press starts a normal strike immediately; holding only repeats it.
 
 
 func _update(delta: float) -> void:
@@ -135,66 +128,33 @@ func _update(delta: float) -> void:
 		return
 	if _phase in [PHASE_COMBO, PHASE_LINK]:
 		_capture_next_click(delta)
+	if _impact_remaining > 0.0:
+		_impact_remaining = maxf(0.0, _impact_remaining - delta)
+		obj.stop_horizontal()
+		return
 	match _phase:
-		PHASE_INPUT:
-			_update_input_charge(delta)
 		PHASE_COMBO:
 			_update_combo(delta)
-		PHASE_HEAVY:
-			_update_heavy(delta)
-		PHASE_DASH_OUT:
-			_update_dash_out(delta)
-		PHASE_DASH_HIT:
-			_update_dash_hit(delta)
-		PHASE_DASH_RETURN:
-			_update_dash_return(delta)
 		PHASE_RECOVER:
 			_update_recovery(delta)
 		PHASE_LINK:
 			_update_link(delta)
-		PHASE_AXE_AIR:
-			_update_axe_air(delta)
 
 
-func _update_input_charge(delta: float) -> void:
-	_charge_time += delta
-	var t := _ease_out(_charge_time / 0.12)
-	_set_weapon_pose(_pose_origin.lerp(_hand_position, t), Vector3(0.0, 0.4, 1.0))
-	if _charge_time >= MAX_CHARGE_HOLD:
-		_start_charged_attack()
-	elif not Input.is_action_pressed("attack"):
-		if _charge_time >= CHARGE_THRESHOLD:
-			_start_charged_attack()
-		else:
-			_start_combo()
-
-
-func _capture_next_click(delta: float) -> void:
-	if Input.is_action_just_pressed("attack") and not _buffered:
+func _capture_next_click(_delta: float) -> void:
+	var pressed := Input.is_action_pressed("attack")
+	if pressed and not _attack_was_pressed:
 		_buffered = true
-		_buffer_released = false
-		_buffer_hold = 0.0
-	if _buffered and not _buffer_released:
-		_buffer_hold += delta
-		if not Input.is_action_pressed("attack"):
-			_buffer_released = true
+	_attack_was_pressed = pressed
 
 
 func _consume_next_click() -> bool:
-	if not _buffered:
+	if not _buffered and not Input.is_action_pressed("attack"):
 		return false
 	_buffered = false
 	_next_strike = (_strike_index + 1) % _combo_count
 	_pose_origin = _last_grip
-	if _buffer_released:
-		if _buffer_hold >= CHARGE_THRESHOLD:
-			_phase = PHASE_INPUT
-			_start_charged_attack()
-		else:
-			_start_combo()
-	else:
-		_phase = PHASE_INPUT
-		_charge_time = _buffer_hold
+	_start_combo()
 	return true
 
 
@@ -209,17 +169,23 @@ func _update_link(delta: float) -> void:
 		_finish_attacking(true)
 
 func _start_combo() -> void:
+	if is_instance_valid(_range_vfx):
+		_range_vfx.cancel()
+	_prepare_swing(true)
 	BattleFX.play_skill_sound(obj, "weapon_attack_" + _kind)
 	_hit_area.damage_modifier = obj.potion_normal_attack_damage
 	_phase = PHASE_COMBO
 	_elapsed = 0.0
 	_strike_index = _next_strike
-	_strike_fx_played = false
 	_pose_origin = _last_grip
 	_pose_tip_origin = _last_tip
 	_play_attack_pose(0.0)
 	var equipment: Dictionary = GameManager.inventory.definition_for_slot("main")
-	var tempo := maxf(0.35, float(equipment.get("tempo", 1.0)))
+	_normal_element = obj.get_normal_attack_element()
+	_normal_speed_multiplier = obj.normal_attack_speed_multiplier(_normal_element)
+	_element = _normal_element if _normal_element != "" else str(equipment.get("resonance", ""))
+	_range_vfx.configure(_hit_shape, BattleFX._load_pixelfx_frames("melee/sword-slash"), RANGE_VFX.color_for_element(_element))
+	var tempo := maxf(0.35, float(equipment.get("tempo", 1.0))) * _normal_speed_multiplier
 	var reach := float(equipment.get("reach", 1.0)) * (1.0 + 0.1 * GameManager.inventory.enchant_rank("main", "reach"))
 	_hit_shape.scale = _previous_shape_scale * Vector3(float(equipment.get("width", 1.0)), 1.0, reach)
 	_hit_shape.position.z = _previous_shape_position.z * reach
@@ -233,10 +199,9 @@ func _update_combo(delta: float) -> void:
 	var progress := clampf(_elapsed / _combo_beat, 0.0, 1.0)
 	var hit_window := progress >= 0.34 and progress <= 0.66
 	_apply_combo_pose(progress, _strike_index)
-	if hit_window and not _strike_fx_played:
-		_spawn_strike_fx(false)
-		_strike_fx_played = true
 	_set_hit_active(hit_window)
+	if is_instance_valid(_range_vfx):
+		_range_vfx.advance_swing(progress, hit_window, _strike_index % 2 == 1)
 	_play_attack_pose(progress)
 	_apply_combo_movement()
 	if _kind == "spear" and hit_window:
@@ -250,8 +215,7 @@ func _update_combo(delta: float) -> void:
 			# The final hit closes this combo. Discard surplus buffered clicks so
 			# button mashing cannot skip the end-of-combo recovery.
 			_buffered = false
-			_buffer_released = false
-			_buffer_hold = 0.0
+
 			_finish_attacking(true)
 		else:
 			_phase = PHASE_LINK
@@ -346,184 +310,6 @@ func _apply_combo_movement() -> void:
 	obj.velocity.x = drift.x
 	obj.velocity.z = drift.z
 
-func _start_charged_attack() -> void:
-	if _phase != PHASE_INPUT:
-		return
-	if not obj.try_spend_stamina(Player.STAMINA_CHARGE_COST):
-		if obj.stamina_exhausted:
-			return
-		_start_combo()
-		return
-	BattleFX.play_skill_sound(obj, "weapon_attack_" + _kind)
-	_elapsed = 0.0
-	_strike_index = -1
-	var equipment: Dictionary = GameManager.inventory.definition_for_slot("main")
-	var reach := float(equipment.get("reach", 1.0)) * (1.0 + 0.1 * GameManager.inventory.enchant_rank("main", "reach"))
-	var width := float(equipment.get("width", 1.0))
-	match _kind:
-		"sword":
-			reach *= 1.65
-			width *= 1.15
-		"axe":
-			reach *= 1.35
-			width *= 2.0
-		"spear":
-			reach *= 1.5
-			width *= 0.85
-		"dagger":
-			reach *= 1.2
-	_hit_shape.scale = _previous_shape_scale * Vector3(width, 1.0, reach)
-	_hit_shape.position.z = _previous_shape_position.z * reach
-	var multiplier := float(CHARGE_DAMAGE[_kind])
-	_hit_area.damage = obj.roll_weapon_damage(maxi(1, ceili(float(obj.attack_damage) * multiplier)))
-	_set_hit_active(false)
-	_dash_return_origin = obj.global_position
-	if not _charge_hit_connected:
-		_hit_area.hitted.connect(_on_charge_hit)
-		_charge_hit_connected = true
-	if _kind == "axe":
-		_phase = PHASE_AXE_AIR
-		_axe_descending = false
-		obj.velocity.y = 8.5
-	elif _kind in ["spear", "dagger"]:
-		_begin_target_dash()
-	else:
-		_phase = PHASE_HEAVY
-		_elapsed = 0.0
-		_strike_fx_played = false
-
-
-func _begin_target_dash() -> void:
-	_dash_target = _nearest_enemy()
-	var dash_direction := obj.forward().normalized()
-	if is_instance_valid(_dash_target):
-		dash_direction = _dash_target.global_position - obj.global_position
-		dash_direction.y = 0.0
-		if dash_direction.length_squared() > 0.001:
-			dash_direction = dash_direction.normalized()
-			obj.call("face_movement", dash_direction)
-		var stop_distance := 0.45 if _kind == "dagger" else 0.9
-		_dash_destination = _dash_target.global_position - dash_direction * stop_distance
-	else:
-		_dash_destination = obj.global_position + dash_direction * (2.0 if _kind == "dagger" else 3.0)
-	if _kind == "dagger" and is_instance_valid(_dash_target) and obj.global_position.distance_to(_dash_destination) < 0.15:
-		_dash_destination = obj.global_position + dash_direction * 0.15
-	_phase = PHASE_DASH_OUT
-	_flight_start = obj.global_position
-	_flight_time = 0.0
-	_flight_duration = clampf(_flight_start.distance_to(_dash_destination) / CHARGE_DAGGER_SPEED, 0.2, 0.65)
-	_set_hit_active(false)
-	_spawn_strike_fx(false)
-
-
-func _update_dash_out(delta: float) -> void:
-	if _kind == "dagger":
-		_play_attack_pose(0.35)
-		_set_weapon_pose(_hand_position + Vector3(0.0, 0.0, 0.7), Vector3(0.0, 0.0, 1.0))
-		if _fly_segment(delta, _dash_destination, 0.8):
-			_phase = PHASE_DASH_HIT
-			_elapsed = 0.0
-			_spawn_strike_fx(true)
-		return
-	var toward := _dash_destination - obj.global_position
-	toward.y = 0.0
-	if toward.length() <= 0.55:
-		obj.stop_horizontal()
-		_phase = PHASE_DASH_HIT
-		_elapsed = 0.0
-		_spawn_strike_fx(true)
-		return
-	var direction := toward.normalized()
-	if obj.test_move(obj.global_transform, direction * minf(0.18, toward.length())):
-		obj.stop_horizontal()
-		_phase = PHASE_DASH_HIT
-		_elapsed = 0.0
-		_spawn_strike_fx(true)
-		return
-	var speed := CHARGE_DAGGER_SPEED if _kind == "dagger" else CHARGE_DASH_SPEED
-	var frame_speed := minf(speed, toward.length() / maxf(delta, 0.001))
-	obj.velocity.x = direction.x * frame_speed
-	obj.velocity.z = direction.z * frame_speed
-	_set_weapon_pose(_hand_position + Vector3(0.0, 0.0, 0.85), Vector3(0.0, 0.0, 1.0))
-
-
-func _update_dash_hit(delta: float) -> void:
-	_elapsed += delta
-	_play_attack_pose(0.45 + _elapsed * 2.0)
-	if _kind == "dagger":
-		obj.velocity.y = obj.gravity * delta if not obj.is_on_floor() else 0.0
-	_set_hit_active(_elapsed <= 0.14)
-	_set_weapon_pose(Vector3(0.1, 1.0, 0.85), Vector3(0.0, 0.0, 1.0))
-	if _elapsed > 0.14:
-		_set_hit_active(false)
-		if _kind == "dagger":
-			_phase = PHASE_DASH_RETURN
-			_flight_start = obj.global_position
-			_flight_time = 0.0
-			_flight_duration = clampf(_flight_start.distance_to(_dash_return_origin) / CHARGE_DAGGER_SPEED, 0.2, 0.65)
-		else:
-			_finish_attacking()
-
-
-func _update_dash_return(delta: float) -> void:
-	_play_attack_pose(0.8)
-	_set_weapon_pose(_hand_position, Vector3(0.0, 0.0, 1.0))
-	if _fly_segment(delta, _dash_return_origin, 0.95):
-		_finish_attacking()
-
-
-func _fly_segment(delta: float, destination: Vector3, height: float) -> bool:
-	_flight_time += delta
-	var t := clampf(_flight_time / _flight_duration, 0.0, 1.0)
-	var desired := _flight_start.lerp(destination, smoothstep(0.0, 1.0, t))
-	desired.y += sin(t * PI) * height + 0.035
-	var motion := desired - obj.global_position
-	# Probe the full frame's 3D path; retain collision/gravity through Player movement.
-	var blocked := obj.test_move(obj.global_transform, motion)
-	obj.velocity = motion / maxf(delta, 0.001)
-	if not obj.is_on_floor():
-		obj.velocity.y += obj.gravity * delta
-	if blocked:
-		obj.stop_horizontal()
-		return true
-	return t >= 1.0
-
-
-func _update_axe_air(delta: float) -> void:
-	_elapsed += delta
-	obj.stop_horizontal()
-	_set_hit_active(false)
-	_play_attack_pose(0.15 if not _axe_descending else 0.36)
-	_set_weapon_pose(Vector3(0.15, 1.55, 0.0), Vector3(0.0, 1.0, -0.15))
-	if _elapsed >= 0.23 or obj.is_on_ceiling():
-		_axe_descending = true
-		obj.velocity.y = -18.0
-	if _axe_descending and obj.is_on_floor():
-		obj.velocity.y = 0.0
-		_phase = PHASE_HEAVY
-		_elapsed = 0.68 * 0.38
-		_strike_fx_played = false
-	elif _elapsed > 1.5:
-		# No ground underneath: release state and let normal falling continue.
-		_finish_attacking()
-
-func _update_heavy(delta: float) -> void:
-	_elapsed += delta
-	var progress := clampf(_elapsed / 0.68, 0.0, 1.0)
-	_play_attack_pose(progress)
-	var active := progress >= 0.38 and progress <= 0.64
-	_set_hit_active(active)
-	if active and not _strike_fx_played:
-		_spawn_strike_fx(true)
-		_strike_fx_played = true
-	var raised := Vector3(0.18, 1.5, 0.0) if _kind == "axe" else Vector3(0.2, 1.0, -0.2)
-	var end := Vector3(0.12, 0.65, 0.85) if _kind == "axe" else Vector3(0.1, 1.0, 1.15)
-	var t := _ease_out((progress - 0.28) / 0.36)
-	var tip := Vector3(0.0, 1.0, -0.3).slerp(Vector3(0.0, -0.65, 1.0).normalized(), t) if _kind == "axe" else Vector3(0.0, 0.0, 1.0)
-	_set_weapon_pose(raised.lerp(end, t), tip)
-	if progress >= 1.0:
-		_finish_attacking()
-
 func _update_recovery(delta: float) -> void:
 	_elapsed += delta
 	var t := smoothstep(0.0, 0.2, _elapsed)
@@ -536,12 +322,14 @@ func _update_recovery(delta: float) -> void:
 		change_state(fsm.states.idle)
 
 func _finish_attacking(combo_finished: bool = false) -> void:
+	if is_instance_valid(_range_vfx):
+		_range_vfx.cancel()
 	_set_hit_active(false)
 	if combo_finished:
 		# Only attack input is locked after the full combo; other states handle movement and dash.
 		var player := obj as Player
 		if player != null:
-			player.attack_input_cooldown = maxf(player.attack_input_cooldown, COMBO_END_RECOVERY)
+			player.attack_input_cooldown = maxf(player.attack_input_cooldown, COMBO_END_RECOVERY / _normal_speed_multiplier)
 		obj.anim_player.speed_scale = _old_anim_speed
 		(obj.get_node("Sprite3D") as Sprite3D).offset = _body_offset
 		if _legacy_blade_suppressed:
@@ -572,91 +360,59 @@ func _finish_attacking(combo_finished: bool = false) -> void:
 	obj.stop_horizontal()
 
 
-func _spawn_strike_fx(charged: bool) -> void:
-	var direction := obj.forward().normalized()
-	var position := obj.global_position + Vector3.UP * 0.82 + direction * (1.0 if charged else 0.82)
-	if _kind == "spear":
-		direction = _world_weapon_tip_direction()
-		position = _weapon_fx_position(direction)
-	var effect_id := "melee/sword-slash"
-	var extent := 1.05
-	match _kind:
-		"axe":
-			effect_id = "impacts/ground-slam" if charged else "melee/sword-slash"
-			extent = 1.65 if charged else 0.85
-			if charged:
-				position = obj.global_position + Vector3.UP * 0.12 + direction * 0.55
-				direction = Vector3.ZERO # Ground shock stays upright at every facing.
-				BattleFX.weapon_attack_effect(obj, "melee/thrust", position + Vector3.UP * 1.45, _element, Vector3.DOWN, 1.7)
-		"spear":
-			effect_id = "melee/spear-sweep" if not charged and _strike_index == 2 else "melee/thrust"
-			extent = 1.55 if charged else 1.0
-		"dagger":
-			effect_id = "melee/dagger-flurry" if charged else "melee/thrust"
-			extent = 1.15 if charged else 0.68
-		"sword":
-			effect_id = "melee/thrust" if charged else "melee/sword-slash"
-			extent = 1.35 if charged else 0.9
-	var effect := BattleFX.weapon_attack_effect(obj, effect_id, position, _element, direction, extent)
-	if effect != null:
-		effect.speed_scale = 2.8 if charged else 2.0
-		effect.flip_v = not charged and _strike_index == 1 and _kind in ["sword", "axe"]
+func _reset_swing_contacts() -> void:
+	_element_contacts.clear()
+	_swing_contacts.clear()
+	_contact_health.clear()
+	_impact_remaining = 0.0
+	_impact_played = false
 
 
-func _world_weapon_tip_direction() -> Vector3:
-	if not is_instance_valid(_weapon):
-		return obj.forward().normalized()
-	var source_tip := Vector3(cos(_source_tip_angle), sin(_source_tip_angle), 0.0)
-	var world_tip: Vector3 = _weapon.global_basis * source_tip
-	return world_tip.normalized() if world_tip.length_squared() > 0.001 else obj.forward().normalized()
+func _prepare_swing(aim_normal_attack: bool = false) -> void:
+	_reset_swing_contacts()
+	# Commit direction at a new strike, never rotate through an active swing.
+	var aim: Vector3 = obj.get_melee_attack_direction() if aim_normal_attack else obj.get_camera_movement_input()
+	if aim.length() > 0.1:
+		obj.face_movement(aim)
 
 
-func _weapon_fx_position(direction: Vector3) -> Vector3:
-	if not is_instance_valid(_weapon):
-		return obj.global_position + Vector3.UP * 0.82 + direction * 0.82
-	var weapon_extent := 1.15
-	if is_instance_valid(_sprite) and _sprite.texture != null:
-		# Spear sweeps are wide, centered sprites. Start their center farther out
-		# from the animated weapon tip so the inner half doesn't wash over Player.
-		weapon_extent = clampf(_sprite.texture.get_size().x * _sprite.pixel_size * 0.75, 1.15, 1.8)
-	return _weapon.global_position + direction * (weapon_extent + 0.35)
-
-
-func _nearest_enemy() -> EnemyCharacter:
-	var nearest: EnemyCharacter
-	var nearest_distance := INF
-	for candidate: Node in obj.get_tree().get_nodes_in_group("enemies"):
-		if not is_instance_valid(candidate) or not (candidate is EnemyCharacter):
-			continue
-		var enemy := candidate as EnemyCharacter
-		if enemy.health <= 0:
-			continue
-		var distance := obj.global_position.distance_squared_to(enemy.global_position)
-		if distance < nearest_distance:
-			nearest = enemy
-			nearest_distance = distance
-	return nearest
-
-
-func _on_charge_hit(area: Area3D) -> void:
+func accept_melee_contact(area: Area3D) -> bool:
+	# Shape disabling is deferred; reject queued contacts immediately on cancellation.
+	if not _hit_active or fsm.current_state != self or fsm._next_state != self:
+		return false
+	if not is_instance_valid(area) or area.is_queued_for_deletion() or not area is HurtArea3D:
+		return false
 	var enemy := obj.call("_get_enemy_from_hurt_area", area) as EnemyCharacter
-	if enemy == null or enemy.health <= 0:
+	var target: Node = enemy if enemy != null else area
+	if target.is_queued_for_deletion() or (enemy != null and enemy.health <= 0):
+		return false
+	var id := target.get_instance_id()
+	if _swing_contacts.has(id):
+		return false
+	# Reserve before damage callbacks to make nested/re-entrant delivery safe.
+	_swing_contacts[id] = true
+	if enemy != null:
+		_contact_health[area.get_instance_id()] = enemy.health
+	return true
+
+
+func on_melee_contact(area: Area3D) -> void:
+	if not _hit_active or _phase != PHASE_COMBO:
 		return
-	var direction := enemy.global_position - obj.global_position
-	direction.y = 0.0
-	if direction.length_squared() <= 0.001:
-		direction = obj.forward()
-	direction = direction.normalized()
-	var force := 0.0
-	match _kind:
-		"sword": force = 12.0
-		"axe":
-			force = 9.0
-			enemy.velocity.y = maxf(enemy.velocity.y, 7.5)
-		"spear": force = 10.0
-	if force > 0.0:
-		enemy.velocity.x += direction.x * force
-		enemy.velocity.z += direction.z * force
+	var enemy := obj.call("_get_enemy_from_hurt_area", area) as EnemyCharacter
+	if enemy == null or enemy.health >= float(_contact_health.get(area.get_instance_id(), enemy.health)):
+		return
+	var id := enemy.get_instance_id()
+	if not _element_contacts.has(id):
+		_element_contacts[id] = true
+		obj.apply_normal_attack_element(enemy, _normal_element)
+	if _impact_played:
+		return
+	_impact_played = true
+	var strong := _combo_count > 1 and _strike_index == _combo_count - 1
+	_impact_remaining = HEAVY_IMPACT_HOLD if strong else LIGHT_IMPACT_HOLD
+	BattleFX.melee_contact(obj, enemy.global_position + Vector3.UP * 0.8, _element, obj.forward(), strong)
+	BattleFX.camera_impulse(obj, 0.075 if strong else 0.035, 0.16 if strong else 0.10)
 
 
 func _set_hit_active(active: bool) -> void:
@@ -713,6 +469,9 @@ func _ease_out(value: float) -> float:
 
 
 func _exit() -> void:
+	if is_instance_valid(_range_vfx):
+		_range_vfx.cancel()
+	_reset_swing_contacts()
 	if is_instance_valid(_hit_area):
 		_hit_area.damage_modifier = Callable()
 	if is_instance_valid(_hit_shape):
@@ -725,15 +484,10 @@ func _exit() -> void:
 		_sprite.transform = _sprite_transform
 		_sprite.offset = _sprite_offset
 		_weapon.set_process(_weapon_processing)
-	if is_instance_valid(_hit_area) and _charge_hit_connected and _hit_area.hitted.is_connected(_on_charge_hit):
-		_hit_area.hitted.disconnect(_on_charge_hit)
-	_charge_hit_connected = false
 	if _legacy_blade_suppressed and is_instance_valid(obj):
 		obj.suppress_blade(false)
 		_legacy_blade_suppressed = false
 	if is_instance_valid(obj):
-		if _kind == "dagger" and _phase in [PHASE_DASH_OUT, PHASE_DASH_HIT, PHASE_DASH_RETURN]:
-			obj.velocity.y = minf(obj.velocity.y, 0.0)
 		obj.anim_player.speed_scale = _old_anim_speed
 		(obj.get_node("Sprite3D") as Sprite3D).offset = _body_offset
 		obj.stop_horizontal()

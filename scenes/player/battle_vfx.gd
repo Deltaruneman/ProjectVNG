@@ -57,8 +57,45 @@ static func impact(parent: Node3D, position: Vector3, form: String, direction: V
 	return _spawn_pixelfx(parent, "impacts/hit-spark", position, form, direction, scale, 0.0, process_while_paused)
 
 
+static func camera_impulse(source: Node3D, strength: float, duration: float) -> void:
+	if not is_instance_valid(source) or not source.is_inside_tree():
+		return
+	var camera := source.get_viewport().get_camera_3d()
+	if camera == null or not camera.get_parent() is CameraRig:
+		return
+	if not camera.is_position_in_frustum(source.global_position + Vector3.UP * 0.7):
+		return
+	(camera.get_parent() as CameraRig).add_screen_shake(strength, duration)
+
+
+static func melee_contact(player: Node3D, position: Vector3, form: String, direction: Vector3, strong: bool) -> Node2D:
+	var effect := impact(player, position, form, direction, 0.8 if strong else 0.55)
+	if effect != null:
+		effect.name = "MeleeContactSpark"
+		effect.set_meta("melee_contact_feedback", true)
+		var sprite := effect.get_child(0) as AnimatedSprite2D
+		sprite.offset.y += 20.0 # Stock spark is authored 20px above its ground pivot.
+		sprite.speed_scale = 1.8
+	return effect
+
+
+static func enemy_death(enemy: Node3D) -> Node2D:
+	# Overlay owns this world anchor, so an enemy's queue_free never cuts it off.
+	var effect := _spawn_pixelfx(enemy, "spawn/poof", enemy.global_position + Vector3.UP * 0.15, "", Vector3.ZERO, 1.15)
+	if effect != null:
+		effect.name = "EnemyDeathPoof"
+		effect.set_meta("enemy_death_feedback", true)
+		(effect.get_child(0) as AnimatedSprite2D).speed_scale = 2.2
+	camera_impulse(enemy, 0.055, 0.14)
+	return effect
+
+
 static func ultimate_impact_frame(parent: Node3D, position: Vector3, form: String) -> Node2D:
 	return _spawn_pixelfx(parent, "impacts/impact-frame", position, form, Vector3.ZERO, 10.5, 0.0, true)
+
+
+static func arcana_reward(player: Node3D) -> Node2D:
+	return _spawn_pixelfx(player, "pickups/collect-burst", player.global_position + Vector3.UP, "", Vector3.ZERO, 1.4)
 
 
 static func parry_success(player: Node3D, attacker: Node3D = null) -> Node2D:
@@ -125,7 +162,13 @@ static func enemy_status(target: Node3D, status_id: String, duration: float) -> 
 			_attach_status_fx(target, "BattleStatusBurning", "pvfx", "status/burning-aura", duration, 0.48, 0.76, Vector3.UP * 0.9)
 		"slowed":
 			_attach_status_fx(target, "BattleStatusIceSlow", "pvfx", "status/frozen-chill", duration, 0.52, 0.76, Vector3.UP * 0.9)
-			_attach_status_fx(target, "BattleStatusSlowClock", "pixelfx", "status/slowed", duration, 0.2, 0.96, Vector3.UP * 1.7)
+			var icon_position := Vector3.UP * 3.4
+			if target is BaseCharacter:
+				icon_position = target.to_local(target.sprite.to_global(Vector3(0.0, target.sprite.get_aabb().end.y + 1.45, 0.0)))
+			var view_camera := target.get_viewport().get_camera_3d()
+			if view_camera != null:
+				icon_position += target.global_basis.inverse() * view_camera.global_basis.x * 1.6
+			_attach_status_fx(target, "BattleStatusSlowClock", "pixelfx", "status/slowed", duration, 0.2, 0.96, icon_position)
 		"frozen":
 			_attach_status_one_shot(target, "BattleStatusFreezeHit", "ice/freeze-encase", 0.48, Vector3.UP * 0.9)
 		"electrified":

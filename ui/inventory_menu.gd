@@ -1,4 +1,5 @@
 extends CanvasLayer
+
 const CATALOG := preload("res://scripts/item_catalog.gd")
 const CHEAT_MENU_SCRIPT := preload("res://ui/cheat_menu.gd")
 const FARM_CROPS := {"broccoli": "Bông cải", "cucumber": "Dưa leo", "spinach": "Rau bina", "pineapple": "Dứa"}
@@ -231,6 +232,8 @@ func _open_after_cheat(target: String) -> void:
 	open_menu(target)
 
 func open_menu(target: String = "equipment") -> bool:
+	if target == "trade":
+		return false
 	if is_open or _closing or get_tree().paused or GameManager.is_changing():
 		return false
 	var player := get_tree().get_first_node_in_group("player") as Player
@@ -262,12 +265,14 @@ func close_menu() -> void:
 	Input.mouse_mode = _previous_mouse
 
 func _show_page(target: String) -> void:
+	if target == "trade":
+		return # Trading belongs to the Garden NPC.
 	page = target
 	_refresh()
 
 func _refresh_balance() -> void:
 	if _balance != null:
-		_balance.text = "%d SP" % GameManager.skill_points
+		_balance.text = "%d Vàng · %d SP" % [GameManager.gold, GameManager.skill_points]
 
 func _refresh() -> void:
 	if not is_open:
@@ -605,7 +610,7 @@ func _build_enchant() -> void:
 	_paragraph(_detail, str(definition.name))
 	var unlimited: bool = definition.get("unlimited_enchants", false)
 	var line_count: int = GameManager.inventory.items[selected].enchants.size()
-	_paragraph(_detail, "Blade: vô hạn dòng/cấp · SP theo cấp" if unlimited else "Đã có %d / 3 dòng · Cấp I / II / III: 1 / 2 / 3 SP" % line_count)
+	_paragraph(_detail, "Blade: vô hạn dòng/cấp · 20 Vàng mỗi cấp" if unlimited else "Đã có %d / 3 dòng · Cấp I / II / III: 20 / 40 / 60 Vàng" % line_count)
 	var choices := GameManager.prepare_enchants(selected)
 	if choices.is_empty():
 		_paragraph(_detail, "Đã tối đa 3 dòng và cấp enchant cho vũ khí này.")
@@ -617,10 +622,10 @@ func _build_enchant() -> void:
 			continue
 		var offer: Dictionary = choices[index]
 		var enchant: Dictionary = CATALOG.ENCHANTS[offer.id]
-		var button := _button(_detail, "%s %d · %d SP" % [enchant.name, offer.rank, offer.cost], _enchant.bind(selected, index, GameManager.inventory.offer_epoch))
-		button.disabled = GameManager.skill_points < int(offer.cost)
+		var button := _button(_detail, "%s %d · %d Vàng" % [enchant.name, offer.rank, offer.cost], _enchant.bind(selected, index, GameManager.inventory.offer_epoch))
+		button.disabled = GameManager.gold < int(offer.cost)
 		_paragraph(_detail, str(enchant.text))
 	_paragraph(_detail, "Chỉ vũ khí có cộng hưởng mới nhận enchant nguyên tố.")
 
 func _enchant(uid: String, index: int, epoch: int) -> void:
-	_status.text = "Đã enchant vũ khí." if GameManager.enchant_weapon(uid, index, epoch) else "Lựa chọn hết hạn hoặc không đủ SP."
+	_status.text = "Đã enchant vũ khí." if GameManager.enchant_weapon(uid, index, epoch) else "Lựa chọn hết hạn hoặc không đủ Vàng."

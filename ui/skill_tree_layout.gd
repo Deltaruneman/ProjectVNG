@@ -7,6 +7,9 @@ const BOOK_OPEN_SHEET := MAGIC_BOOK_ROOT + "Open_book.png"
 const BOOK_CLOSE_SHEET := MAGIC_BOOK_ROOT + "Close_book.png"
 const BOOK_TURN_LEFT_SHEET := MAGIC_BOOK_ROOT + "Turning_pages_left.png"
 const BOOK_TURN_RIGHT_SHEET := MAGIC_BOOK_ROOT + "Turning_pages_right.png"
+const ARCANA_PAGE_TURNS := 5
+const BOOK_FRAME_SECONDS := 0.012
+const BOOK_EDGE_FRAME_SECONDS := 0.018
 const BOOK_OPEN_FRAME := Rect2(816.0, 544.0, 272.0, 272.0)
 const BOOK_DESIGN_SIZE := Vector2(1088.0, 1088.0)
 const BOOK_ART_SIZE := Vector2(984.0, 732.0)
@@ -52,7 +55,7 @@ const WEAPON_EVOLUTIONS := {
 		{"id": "evo_wind_tornado", "name": "Cuồng Phong", "short": "Cuồng Phong", "icon": "✧", "icon_asset": "wind_nova", "desc": "Lốc Xoáy lớn hơn và làm chậm lâu hơn.", "req": 10, "requires": "active_wind_4"},
 	],
 	"fire": [
-		{"id": "evo_fire_ember", "name": "Tàn Hỏa", "short": "Tàn Hỏa", "icon": "✦", "icon_asset": "fire_star", "desc": "Hỏa cầu gây cháy: 0,5 sát thương mỗi giây, duy trì 1 giây.", "req": 3, "requires": "active_fire_1"},
+		{"id": "evo_fire_ember", "name": "Tàn Hỏa", "short": "Tàn Hỏa", "icon": "✦", "icon_asset": "fire_star", "desc": "Kéo dài dấu Lửa từ 4 lên 5 giây để dễ nối combo.", "req": 3, "requires": "active_fire_1"},
 		{"id": "evo_fire_inferno", "name": "Bùng Nổ", "short": "Bùng Nổ", "icon": "✹", "icon_asset": "fire_nova", "desc": "Ma Hỏa, Hỏa Nộ và Hỏa Thần có bán kính nổ tăng 1m.", "req": 7, "requires": "active_fire_2"},
 		{"id": "evo_fire_meteor", "name": "Mưa Lửa", "short": "Mưa Lửa", "icon": "☄", "icon_asset": "fire_nova", "desc": "Mưa Thiên Thạch gây thêm sát thương và thiêu đốt.", "req": 10, "requires": "active_fire_4"},
 	],
@@ -71,8 +74,8 @@ const SKILL_DESCRIPTIONS := {
 	"Phong Bộc": "Trong 5 giây, tăng tốc độ chạy và sát thương đòn đánh.",
 	"Quét Kiếm Phi Gió": "Lướt xa hơn, gây sát thương cho mọi kẻ địch trên đường; hạ gục được mục tiêu sẽ hồi chiêu ngay.",
 	"Hỏa Cầu": "Phóng quả cầu lửa bay thẳng, không quay về; gây sát thương và thiêu đốt mục tiêu: 0,5 sát thương mỗi giây trong 1 giây.",
-	"Ma Hỏa": "Triệu hồi ma hỏa, phát nổ sau 5 giây quanh vị trí người chơi.",
-	"Hỏa Nộ": "Mất 5 máu (giữ lại tối thiểu 1 máu), gây sát thương vòng lửa trong 3 giây.",
+	"Ma Hỏa": "Tụ lửa rồi nổ sau 1,2 giây quanh người chơi. Nối sau Hỏa Cầu để kích nổ dấu Lửa.",
+	"Hỏa Nộ": "Tốn 1 máu, cần trên 1 HP để dùng. Gây sát thương vòng lửa trong 3 giây; có thể kích nổ dấu combo.",
 	"Băng Cầu": "Phóng quả cầu băng bay thẳng, không quay về; gây sát thương và làm chậm mục tiêu trong 2 giây.",
 	"Hầm Mộ Băng Giá": "Đóng băng kẻ địch trong vùng hình nón phía trước.",
 	"Khiên Băng": "Tạo khiên đỡ trọn vẹn một đòn đánh của người chơi trong 8 giây.",
@@ -89,8 +92,14 @@ const SKILL_DESCRIPTIONS := {
 	"Hỏa Thần Giáng Lâm": "Mất 10 máu (giữ lại tối thiểu 1 máu) để bùng nổ diện rộng và gây cháy 0,5 sát thương mỗi giây trong 1 giây.",
 	"Chân Băng": "Đóng băng và gây sát thương kẻ địch quanh bạn.",
 	"Kỷ Băng Hà": "Đóng băng kẻ địch toàn khu vực và gây sát thương băng.",
-	"Tâm Bão": "Gây bão điện diện rộng quanh người.",
+	"Tâm Bão": "Gây sát thương Lôi liên tục lên kẻ địch gần người chơi trong 2 giây.",
 	"Thiên Lôi": "Sét đánh toàn bộ kẻ địch trong khu vực.",
+}
+const NORMAL_ATTACK_TRAITS := {
+	"fire": "Đòn thường thiêu đốt 0,5 HP trong 1 giây; đánh tiếp làm mới hiệu ứng.",
+	"ice": "Đòn thường làm chậm 50% trong 1 giây.",
+	"lightning": "Đòn thường làm choáng 0,2 giây, tạm dừng hành động trong thời gian choáng.",
+	"wind": "Đòn thường và nhịp nghỉ cuối combo nhanh hơn 25%.",
 }
 const CHARACTER_NODES := [
 		{"id": "char_attack", "name": "Tấn Công", "short": "Tấn Công", "icon": "sword", "desc": "+1 sát thương đòn đánh thường mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 0},
@@ -122,6 +131,11 @@ var _book_dragging := false
 var _book_offset := Vector2.ZERO
 var _graph_zoom := 1.15
 var _tab := "weapon"
+var _arcana_selection := ""
+var _book_serif: Font
+var _book_title: Label
+var _folio_hint: Label
+var _arcana_lines: VBoxContainer
 var _is_open := false
 var _book_animation: Tween
 var _book_body: Control
@@ -267,6 +281,9 @@ func _begin_open() -> void:
 	_new_sequence()
 	_book_animation.tween_property(_shade, "modulate:a", 1.0, 0.14)
 	_append_sheet(BOOK_OPEN_SHEET, 4, 3)
+	if _tab == "arcana":
+		for turn in ARCANA_PAGE_TURNS:
+			_append_sheet(BOOK_TURN_LEFT_SHEET, 4, 4)
 	_book_animation.tween_callback(_show_open_frame)
 	_book_animation.tween_property(_page_content, "modulate:a", 1.0, 0.18)
 	_book_animation.tween_callback(_finish_open)
@@ -302,7 +319,7 @@ func _append_sheet(path: String, columns: int, rows: int) -> void:
 		var region := Rect2(Vector2(index % columns, int(index / columns)) * frame_size, frame_size)
 		var progress := float(index) / float(frame_count - 1)
 		_book_animation.tween_callback(_set_transition_frame.bind(sheet, region, progress, path, _sheet_bounds[path][index]))
-		_book_animation.tween_interval(0.065 if index == 0 or index == frame_count - 1 else 0.045)
+		_book_animation.tween_interval(BOOK_EDGE_FRAME_SECONDS if index == 0 or index == frame_count - 1 else BOOK_FRAME_SECONDS)
 
 
 func _set_transition_frame(sheet: Texture2D, region: Rect2, progress: float, path: String, bounds: Rect2) -> void:
@@ -338,6 +355,9 @@ func _finish_open() -> void:
 
 
 func _finish_close() -> void:
+	var arcana := _arcana_controller()
+	if arcana != null:
+		arcana.is_open = false
 	_transition.visible = false
 	visible = false
 	_transitioning = false
@@ -378,7 +398,9 @@ func _turn_to_tab(tab_id: String) -> void:
 	_book_animation.tween_callback(func() -> void:
 		_page_content.visible = false
 		_book_art.visible = false)
-	_append_sheet(BOOK_TURN_LEFT_SHEET if tab_id == "character" else BOOK_TURN_RIGHT_SHEET, 4, 4)
+	var turns := ARCANA_PAGE_TURNS if tab_id == "arcana" or _tab == "arcana" else 1
+	for turn in turns:
+		_append_sheet(BOOK_TURN_RIGHT_SHEET if _tab == "arcana" or tab_id == "weapon" else BOOK_TURN_LEFT_SHEET, 4, 4)
 	_book_animation.tween_callback(func() -> void:
 		_tab = tab_id
 		_refresh()
@@ -450,9 +472,11 @@ func _build() -> void:
 	imprint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	left.add_child(imprint)
 	var title := _label("Cổ thư kỹ năng", 34, INK)
+	_book_title = title
 	var serif := SystemFont.new()
 	serif.font_names = PackedStringArray(["Georgia", "Noto Serif", "Times New Roman"])
 	title.add_theme_font_override("font", serif)
+	_book_serif = serif
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	left.add_child(title)
 	_balance_label = _label("", 16, INK)
@@ -471,6 +495,7 @@ func _build() -> void:
 	left.add_child(tabs)
 	_add_tab(tabs, "weapon", "I · VŨ KHÍ")
 	_add_tab(tabs, "character", "II · NHÂN VẬT")
+	_add_tab(tabs, "arcana", "◈ ẤN")
 	_description_title = _label("", 22, INK)
 	_description_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	left.add_child(_description_title)
@@ -482,7 +507,13 @@ func _build() -> void:
 	_description_body = _label("", 18, Color("655039"))
 	_description_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_description_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_description_body)
+	var description_column := VBoxContainer.new()
+	description_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(description_column)
+	description_column.add_child(_description_body)
+	_arcana_lines = VBoxContainer.new()
+	_arcana_lines.add_theme_constant_override("separation", 10)
+	description_column.add_child(_arcana_lines)
 	_confirm_button = Button.new()
 	_confirm_button.custom_minimum_size.y = 40.0
 	_confirm_button.add_theme_font_size_override("font_size", 15)
@@ -529,6 +560,7 @@ func _build() -> void:
 	_content.add_theme_constant_override("separation", 6)
 	right.add_child(_content)
 	var hint := _label("Cuộn: thu / phóng · Chuột trái/giữa: kéo", 14, Color("49321f"))
+	_folio_hint = hint
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	right.add_child(hint)
 	_page_number = _label("", 15, Color("49321f"))
@@ -626,13 +658,36 @@ func _refresh() -> void:
 	_progress.value = 0.0 if total_points == 0 else 100.0 * float(spent_points) / float(total_points)
 	_chapter_title.text = "I · Vũ khí và nguyên tố" if _tab == "weapon" else "II · Nhân vật"
 	_page_number.text = "—  TRANG 1–2 · PHẦN I  —" if _tab == "weapon" else "—  TRANG 3–4 · PHẦN II  —"
+	_tabs["arcana"].text = "◈ ẤN +" if _arcana_controller() != null and not _arcana_controller().pending.is_empty() else "◈ ẤN"
 	for tab_id: String in _tabs:
 		(_tabs[tab_id] as Button).set_pressed_no_signal(tab_id == _tab)
 	_reset_skill_description()
 	for child in _content.get_children():
 		_content.remove_child(child)
 		child.queue_free()
-	if _tab == "weapon":
+	var arcana := _arcana_controller()
+	if arcana != null:
+		arcana.is_open = _is_open and _tab == "arcana"
+	for line: Node in _arcana_lines.get_children():
+		_arcana_lines.remove_child(line)
+		line.queue_free()
+	var violet := _tab == "arcana"
+	_arcana_lines.visible = violet
+	_book_art.modulate = Color("b9a2ef") if violet else Color.WHITE
+	_transition.modulate = _book_art.modulate
+	_shade.color = Color(0.055, 0.025, 0.12, 0.92) if violet else Color(0.055, 0.038, 0.028, 0.9)
+	_book_title.text = "Cổ thư ấn chú" if violet else "Cổ thư kỹ năng"
+	if violet:
+		_book_title.remove_theme_font_override("font")
+		_chapter_title.remove_theme_font_override("font")
+	else:
+		_book_title.add_theme_font_override("font", _book_serif)
+		_chapter_title.add_theme_font_override("font", _book_serif)
+	_folio_hint.text = "◈ Chọn ấn · Chọn dòng · Xác nhận" if violet else "Cuộn: thu / phóng · Chuột trái/giữa: kéo"
+	_reset_trigger_button.visible = not violet
+	if violet:
+		_build_arcana_page()
+	elif _tab == "weapon":
 		_build_weapon_tree()
 	else:
 		_build_character_tree()
@@ -644,10 +699,10 @@ func _build_weapon_tree() -> void:
 		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP.\n\nCuộn để thu/phóng; chuột trái hoặc giữa để kéo cây."
 	else:
 		_description_title.text = "DAO GĂM · %s" % str(_form_data(current_form).short).to_upper()
-		var ultimate_milestones := "5 / 8 SP"
+		var ultimate_milestones := "7 / 11 SP"
 		if current_form == "wind":
-			ultimate_milestones = "5 / 10 SP"
-		_description_body.text = "Mở chiêu khi đã nhận đủ 1 / 4 / 6 / 9 SP; tuyệt kỹ ở mốc %s. Chiêu tốn 1 / 2 / 3 / 4 SP, tuyệt kỹ tốn 4 / 5 SP. Rê chuột hoặc chọn nút để xem hiệu ứng và điều kiện." % ultimate_milestones
+			ultimate_milestones = "7 / 11 SP"
+		_description_body.text = "Mở chiêu khi đã nhận đủ 1 / 3 / 5 / 7 SP; tuyệt kỹ ở mốc %s. Chiêu tốn 1 / 1 / 2 / 2 SP, tuyệt kỹ tốn 3 / 4 SP. Rê chuột hoặc chọn nút để xem hiệu ứng và điều kiện." % ultimate_milestones
 	var graph: SkillTreeGraph = TREE_GRAPH.new()
 	_prepare_graph(graph)
 	var root_color := Color("e5d08d")
@@ -665,7 +720,7 @@ func _build_weapon_tree() -> void:
 			graph.add_link(root_position, position, form_color.darkened(0.15), already_chosen)
 			var form_callback := func() -> void:
 				GameManager.spend_skill_point("form_" + form_id, form_id)
-			var form_tooltip := "%s\nChọn nguyên tố này để mở cây kỹ năng tương ứng. Tốn 1 SP." % str(form_data["name"])
+			var form_tooltip := "%s\nChọn nguyên tố này để mở cây kỹ năng tương ứng. Tốn 1 SP.\n%s" % [str(form_data["name"]), str(NORMAL_ATTACK_TRAITS.get(form_id, ""))]
 			_make_node(graph, position, form_id.substr(0, 1).to_upper(), str(form_data["short"]), "0/1 · 1 SP", form_color, can_choose, already_chosen, false, form_tooltip, form_callback, _skill_icon_path(form_id + "_orb"), true, "CHỌN NGUYÊN TỐ", GameManager.weapon_form != "")
 		return
 
@@ -679,9 +734,9 @@ func _build_weapon_tree() -> void:
 	var active_positions: Array[Vector2] = [Vector2(0.18, 0.50), Vector2(0.39, 0.50), Vector2(0.61, 0.50), Vector2(0.82, 0.50)]
 	for index in active_names.size():
 		var skill_id := "active_%s_%d" % [current_form, index + 1]
-		var required: int = [1, 4, 6, 9][index]
+		var required: int = [1, 3, 5, 7][index]
 		var position: Vector2 = active_positions[index]
-		graph.add_link(form_position, position, form_color.darkened(0.3), GameManager.unlocked_skills.has(skill_id))
+		graph.add_link(form_position if index == 0 else active_positions[index - 1], position, form_color.darkened(0.3), GameManager.unlocked_skills.has(skill_id))
 		_add_skill_node(graph, position, skill_id, str(active_names[index]), str(short_names[index]), str(index + 1), required, str(SKILL_DESCRIPTIONS.get(active_names[index], "Kỹ năng vũ khí.")), false, form_color)
 
 	var ultimate_names: Array = ULTIMATE_SKILLS[current_form]
@@ -698,17 +753,11 @@ func _build_weapon_tree() -> void:
 		graph.add_link(active_positions[required_slot], evolution_positions[index], form_color.darkened(0.4), GameManager.skill_allocations.has(evolution_data[index]["id"]))
 		_add_evolution_node(graph, evolution_positions[index], evolution_data[index], form_color)
 	var ultimate_positions: Array[Vector2] = [Vector2(0.35, 0.16), Vector2(0.65, 0.16)]
-	for index in evolution_positions.size():
-		graph.add_link(evolution_positions[index], ultimate_positions[mini(index, 1)], form_color.darkened(0.45), GameManager.skill_allocations.has(evolution_data[index]["id"]))
-	graph.add_link(active_positions[0], ultimate_positions[0], form_color.darkened(0.45), GameManager.unlocked_skills.has("active_%s_1" % current_form))
 	graph.add_link(active_positions[1], ultimate_positions[0], form_color.darkened(0.45), GameManager.unlocked_skills.has("active_%s_2" % current_form))
-	graph.add_link(active_positions[2], ultimate_positions[1], form_color.darkened(0.45), GameManager.unlocked_skills.has("active_%s_3" % current_form))
 	graph.add_link(active_positions[3], ultimate_positions[1], form_color.darkened(0.45), GameManager.unlocked_skills.has("active_%s_4" % current_form))
 	for index in ultimate_names.size():
 		var skill_id := "ultimate_%s_%d" % [current_form, index + 1]
-		var required: int = [5, 8][index]
-		if current_form == "wind" and index == 1:
-			required = 10
+		var required: int = [7, 11][index]
 		_add_skill_node(graph, ultimate_positions[index], skill_id, str(ultimate_names[index]), str(ultimate_short[index]), "R", required, str(SKILL_DESCRIPTIONS.get(ultimate_names[index], "Tuyệt kỹ.")), true, form_color)
 
 
@@ -732,6 +781,14 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 	var is_selected := ultimate and skill_id == GameManager.selected_ultimate_skill
 	if is_selected:
 		rank_text = "ĐANG DÙNG"
+	var definition := GameManager.PROGRESSION.definition(skill_id)
+	requirement = int(definition.get("gate", requirement))
+	description += "\n\n" + GameManager.PROGRESSION.combo_description(skill_id)
+	if definition.has("requires"):
+		var prerequisite := str(definition.requires)
+		var form := prerequisite.get_slice("_", 1)
+		var prerequisite_name := str(ACTIVE_SKILLS[form][int(prerequisite.get_slice("_", 2)) - 1]) if prerequisite.begins_with("active_") else str({"wind": "Kiếm Gió", "fire": "Kiếm Lửa", "ice": "Kiếm Băng", "lightning": "Kiếm Sấm Sét"}.get(form, form))
+		description += "\nCần học: " + prerequisite_name
 	var tooltip := "%s\n%s\n%s" % [skill_name, description, "Đã mở khóa" if unlocked else "Mốc %d điểm · Tốn %d SP" % [requirement, cost]]
 	var skill_callback := func() -> void:
 		if unlocked and ultimate:
@@ -741,12 +798,13 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 	var action_label := "HỌC TUYỆT KỸ" if ultimate else "HỌC CHIÊU"
 	if unlocked and ultimate:
 		action_label = "CHỌN TUYỆT KỸ"
-	_make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label, not unlocked and GameManager.total_skill_points() < requirement)
+	var prerequisite_missing := definition.has("requires") and not GameManager.skill_allocations.has(str(definition.requires)) and not GameManager.unlocked_skills.has(str(definition.requires))
+	_make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label, not unlocked and (GameManager.total_skill_points() < requirement or prerequisite_missing))
 
 
 func _build_character_tree() -> void:
-	_description_title.text = "NHÂN VẬT · 3 SP MỖI LẦN LÊN CẤP"
-	_description_body.text = "Mỗi lần nhân vật lên cấp, nhận 3 điểm kỹ năng (SP). Cấp nâng cao tốn nhiều SP hơn. Rê chuột hoặc chọn kỹ năng để xem hiệu ứng, điều kiện và giá nâng cấp."
+	_description_title.text = "NHÂN VẬT · 2 SP MỖI LẦN LÊN CẤP"
+	_description_body.text = "Mỗi lần nhân vật lên cấp, nhận 2 điểm kỹ năng (SP). Mỗi bậc chỉ số tốn 1 SP; Vàng dùng riêng cho giao dịch. Rê chuột hoặc chọn kỹ năng để xem hiệu ứng, điều kiện và giá nâng cấp."
 	var branch_header := HBoxContainer.new()
 	for data in [
 		{"name": "TẤN CÔNG", "color": Color("ff9c73")},
@@ -1009,7 +1067,7 @@ func _reset_skill_description() -> void:
 		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP."
 	else:
 		_description_title.text = "DAO GĂM · %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
-		_description_body.text = "Mở chiêu khi đã nhận đủ 1 / 4 / 6 / 9 SP. Rê chuột hoặc chọn nút để xem hiệu ứng, điều kiện và giá."
+		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nMở chiêu khi đã nhận đủ 1 / 3 / 5 / 7 SP. Rê chuột hoặc chọn nút để xem hiệu ứng, điều kiện và giá."
 
 
 func _show_skill_description(source: Control, title: String, description: String, color: Color) -> void:
@@ -1075,6 +1133,17 @@ func _show_selected_node() -> void:
 
 
 func _confirm_selected_node_action() -> void:
+	if _tab == "arcana":
+		var arcana := _arcana_controller()
+		var id := str(_confirm_button.get_meta("arcana_id", ""))
+		var index := int(_confirm_button.get_meta("arcana_index", -1))
+		if arcana != null and arcana.inscribe(id, index):
+			_arcana_selection = ""
+			_refresh()
+			var line := _arcana_lines.get_child(index) as Control
+			line.modulate = Color("e6c5ff")
+			line.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(line, "modulate", Color.WHITE, 0.7)
+		return
 	if _transitioning or not _is_open:
 		return
 	if not is_instance_valid(_selected_node) or not _selected_node.action_available \
@@ -1159,3 +1228,109 @@ func _on_book_drag_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_book_dragging = event.pressed
 		get_viewport().set_input_as_handled()
+
+
+func _arcana_controller() -> Node:
+	var stage := GameManager.current_stage
+	return stage.get_node_or_null("ArcanaRewards") if is_instance_valid(stage) else null
+
+func open_arcana() -> void:
+	if _transitioning:
+		return
+	if _is_open:
+		_turn_to_tab("arcana")
+	else:
+		_tab = "arcana"
+		set_open(true)
+
+func _arcana_card(parent: Control, title: String, text: String, action: Callable, accent: Color, compact: bool = false) -> Button:
+	var button := Button.new()
+	button.text = title + "\n" + text
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.custom_minimum_size.y = 60 if compact else 72
+	button.add_theme_font_size_override("font_size", 14 if compact else 16)
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("36234f") if state == "normal" else Color("58406f")
+		style.border_color = accent
+		style.set_border_width_all(2)
+		style.set_corner_radius_all(7)
+		style.set_content_margin_all(8)
+		button.add_theme_stylebox_override(state, style)
+	button.add_theme_color_override("font_color", Color("f4e8ff"))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.add_theme_color_override("font_pressed_color", Color.WHITE)
+	button.pressed.connect(action)
+	parent.add_child(button)
+	return button
+
+func _build_arcana_page() -> void:
+	var arcana := _arcana_controller()
+	_confirm_button.hide()
+	_chapter_title.text = "◈ ẤN CHÚ ARCANA ◈"
+	_page_number.text = "—  ẤN CHÚ · TỐI ĐA BA DÒNG  —"
+	_balance_label.text = "CỔ THƯ TỬ TINH · ARCANA"
+	_description_title.text = "Ba dòng định mệnh"
+	_description_title.add_theme_color_override("font_color", Color("52306a"))
+	_description_body.text = "Chọn ấn → chọn dòng → xác nhận. Ba dòng có hiệu lực trong màn này."
+	if arcana == null:
+		return
+	arcana.prepare_offers()
+	if _arcana_selection not in arcana.offers:
+		_arcana_selection = ""
+	if not arcana.inscriptions_changed.is_connected(_refresh):
+		arcana.inscriptions_changed.connect(_refresh)
+	_progress.value = float(arcana.slots.size()) / 3.0 * 100.0
+	# The right folio holds both the permanent inscriptions and the pending choice list.
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_child(scroll)
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_theme_constant_override("separation", 10)
+	scroll.add_child(column)
+	for index in 3:
+		var id: String = arcana.slots[index] if index < arcana.slots.size() else ""
+		var title := "%s · %s" % [["I", "II", "III"][index], str(arcana.BLESSINGS[id][0]) if id != "" else "Dòng chưa khắc"]
+		var text := str(arcana.BLESSINGS[id][1]) if id != "" else "Một khoảng trống chờ dấu ấn."
+		_arcana_card(_arcana_lines, title, text, _choose_arcana_line.bind(index), Color("c497e8") if id != "" else Color("806993"), true)
+	if _arcana_selection != "":
+		_description_title.text = "◈ " + str(arcana.BLESSINGS[_arcana_selection][0])
+		_description_body.text = str(arcana.BLESSINGS[_arcana_selection][1]) + "\n\nChọn một dòng ở trang bên trái. Dòng đã có sẽ được thay sau khi xác nhận."
+	if not arcana.can_inscribe():
+		column.add_child(_label("Ấn chú đang niêm phong trong chiến đấu.", 17, Color("52306a")))
+	elif arcana.offers.is_empty():
+		var summary := _label("◈\n\nNhững dòng đã khắc đang có hiệu lực.\n\nDọn phòng mới để tìm thêm ấn chú.", 24, Color("52306a"))
+		summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		column.add_child(summary)
+	else:
+		column.add_child(_label("◈ Ấn mới · chọn rồi khắc vào một dòng", 18, Color("52306a")))
+		for id: String in arcana.offers:
+			_arcana_card(column, str(arcana.BLESSINGS[id][0]), str(arcana.BLESSINGS[id][1]), func() -> void:
+				_arcana_selection = id
+				_refresh(), Color("e0bb74"))
+
+func _choose_arcana_line(index: int) -> void:
+	var arcana := _arcana_controller()
+	if arcana == null:
+		return
+	if _arcana_selection == "":
+		if index < arcana.slots.size():
+			var id: String = arcana.slots[index]
+			_description_title.text = "Dòng %d · %s" % [index + 1, arcana.BLESSINGS[id][0]]
+			_description_body.text = str(arcana.BLESSINGS[id][1])
+		return
+	if index > arcana.slots.size():
+		_description_body.text = "Hãy khắc vào dòng trống đầu tiên."
+		return
+	var id := _arcana_selection
+	var old := str(arcana.BLESSINGS[arcana.slots[index]][0]) if index < arcana.slots.size() else "Dòng trống"
+	_description_title.text = "Xác nhận dòng %d" % (index + 1)
+	_description_body.text = old + " → " + str(arcana.BLESSINGS[id][0]) + "\n\n" + str(arcana.BLESSINGS[id][1])
+	_confirm_button.visible = true
+	_confirm_button.disabled = false
+	_confirm_button.text = "GHI ĐÈ DÒNG %d" % (index + 1) if index < arcana.slots.size() else "KHẮC DÒNG %d" % (index + 1)
+	_confirm_button.set_meta("arcana_id", id)
+	_confirm_button.set_meta("arcana_index", index)

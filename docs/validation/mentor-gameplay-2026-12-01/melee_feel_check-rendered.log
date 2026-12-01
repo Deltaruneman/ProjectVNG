@@ -1,0 +1,118 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS physical light strike reaches combo link
+PASS actual physics overlap deals one hit and one reward notification
+PASS actual damage schedules local impact hold
+PASS impact does not pause or slow the world
+PASS next physical strike completes
+PASS next strike rearms the same target
+PASS controlled first contact applies damage and reward once
+PASS light impact hold is 45ms
+PASS repeat/re-entry contact cannot duplicate damage or rewards
+PASS one sweep may hit another enemy
+PASS crowd contacts cannot extend impact hold
+PASS multiple hurtboxes cannot duplicate an enemy contact
+PASS non-damage area cannot generate melee rewards
+PASS inactive hit window rejects delayed contact
+PASS pending cancellation rejects contact before deferred shape disable
+PASS exit clears local hold
+PASS explicit hit remains available outside melee state
+PASS unconfigured shared hitbox keeps automatic damage behavior
+PASS final combo contact uses 65ms hold
+PASS stationary charged contact uses 65ms hold
+PASS airborne/dash hit keeps its trajectory timing
+PASS dead target gives no new contact rewards
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS active swing does not turn when movement changes
+PASS next swing commits camera-relative input direction
+PASS no movement keeps prior facing
+PASS impact holds weapon timeline briefly
+PASS tap during impact is buffered with release
+PASS weapon timeline resumes automatically
+PASS impact-buffered tap advances once
+PASS dash cancels immediately during impact hold
+PASS dash cleanup clears hold and active contact window
+PASS final combo retains half-second attack cooldown and releases movement
+PASS surplus final-strike click stays discarded
+PASS mouse projects onto attack plane 1/0.0/(1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 1/0.0/(-1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 1/0.0/(0.0, 0.0, -1.0)
+PASS mouse projects onto attack plane 1/0.0/(0.0, 0.0, 1.0)
+PASS mouse projects onto attack plane 1/1.5707963267949/(1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 1/1.5707963267949/(-1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 1/1.5707963267949/(0.0, 0.0, -1.0)
+PASS mouse projects onto attack plane 1/1.5707963267949/(0.0, 0.0, 1.0)
+PASS mouse projects onto attack plane 1/3.14159265358979/(1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 1/3.14159265358979/(-1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 1/3.14159265358979/(0.0, 0.0, -1.0)
+PASS mouse projects onto attack plane 1/3.14159265358979/(0.0, 0.0, 1.0)
+PASS mouse projects onto attack plane 0/0.0/(1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 0/0.0/(-1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 0/0.0/(0.0, 0.0, -1.0)
+PASS mouse projects onto attack plane 0/0.0/(0.0, 0.0, 1.0)
+PASS mouse projects onto attack plane 0/1.5707963267949/(1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 0/1.5707963267949/(-1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 0/1.5707963267949/(0.0, 0.0, -1.0)
+PASS mouse projects onto attack plane 0/1.5707963267949/(0.0, 0.0, 1.0)
+PASS mouse projects onto attack plane 0/3.14159265358979/(1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 0/3.14159265358979/(-1.0, 0.0, 0.0)
+PASS mouse projects onto attack plane 0/3.14159265358979/(0.0, 0.0, -1.0)
+PASS mouse projects onto attack plane 0/3.14159265358979/(0.0, 0.0, 1.0)
+PASS off-viewport pointer has safe fallback
+PASS mouse assist selects nearby enemy in aim cone
+PASS mouse assist rejects behind and outside narrow cone
+PASS controller auto-target uses wider forward cone
+PASS auto mode can turn to nearby enemy behind when forward target disappears
+PASS hidden spawn cannot be selected
+PASS dead target cannot be selected
+PASS other-floor target rejected
+PASS distant target does not turn melee
+PASS pointer alignment beats a closer off-axis enemy
+PASS world wall blocks target assistance
+PASS target becomes eligible after wall removal
+PASS auto mode returns direction toward selected enemy
+PASS no target preserves current forward direction
+PASS controller event selects automatic aiming
+PASS mouse motion restores pointer aiming
+PASS touch event selects automatic aiming
+PASS viewport mouse position controls actual melee aim
+PASS normal strike commits actual mouse direction
+PASS moving mouse cannot rotate an already committed swing
+PASS next combo strike reacquires new mouse direction
+MELEE_N124_RESULT 78/78 FAILURES=0

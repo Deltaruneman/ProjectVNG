@@ -65,8 +65,9 @@ func _physics_process(delta: float) -> void:
 				else:
 					_play(&"idle")
 			else:
-				velocity.x = offset.normalized().x * movement_speed
-				velocity.z = offset.normalized().z * movement_speed
+				var approach := combat_approach_direction(found_player.global_position)
+				velocity.x = approach.x * movement_speed
+				velocity.z = approach.z * movement_speed
 				_play(&"walk")
 		else:
 			_play(&"idle")

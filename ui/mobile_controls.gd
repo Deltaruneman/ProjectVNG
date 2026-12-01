@@ -3,28 +3,35 @@ extends Control
 
 const JOYSTICK_BACKGROUND_PATH := "res://assets/vendor/Joystick Pack/Background/Background 3 Medium.png"
 const JOYSTICK_HANDLE_PATH := "res://assets/vendor/Joystick Pack/Handles/Handle 3 Medium.png"
-const JOYSTICK_DIAMETER := 112.0
+const JOYSTICK_DIAMETER := 100.0
 const JOYSTICK_DEADZONE := 0.12
+const ATTACK_AIM_DEADZONE := 0.3
 
 const ACTION_BUTTONS := [
-	{"action": "ui_cancel", "label": "PAUSE", "size": 34.0, "group": "utility", "column": 0},
-	{"action": "inventory", "label": "BAG", "size": 34.0, "group": "utility", "column": 1},
-	{"action": "skill_tree", "label": "TREE", "size": 34.0, "group": "utility", "column": 2},
-	{"action": "quick_item", "label": "ITEM", "size": 34.0, "group": "utility", "column": 3},
+	{"action": "ui_cancel", "label": "DỪNG", "size": 34.0, "group": "utility", "column": 0},
+	{"action": "inventory", "label": "TÚI", "size": 34.0, "group": "utility", "column": 1},
+	{"action": "skill_tree", "label": "SÁCH", "size": 34.0, "group": "utility", "column": 2},
+	{"action": "quick_item", "label": "ĐỒ", "size": 34.0, "group": "utility", "column": 3},
 	{"action": "active_skill_1", "label": "1", "size": 38.0, "group": "skills", "column": 0},
 	{"action": "active_skill_2", "label": "2", "size": 38.0, "group": "skills", "column": 1},
 	{"action": "active_skill_3", "label": "3", "size": 38.0, "group": "skills", "column": 2},
 	{"action": "active_skill_4", "label": "4", "size": 38.0, "group": "skills", "column": 3},
 	{"action": "ultimate", "label": "ULT", "size": 38.0, "group": "skills", "column": 4},
-	{"action": "skill", "label": "CAST", "size": 38.0, "group": "skills", "column": 5},
-	{"action": "weapon_throw", "label": "THROW", "size": 38.0, "group": "skills", "column": 6},
-	{"action": "interact", "label": "USE", "size": 40.0, "group": "context", "column": 0},
-	{"action": "carry", "label": "CARRY", "size": 40.0, "group": "context", "column": 1},
-	{"action": "attack", "label": "ATK", "size": 54.0, "group": "combat", "column": 0},
-	{"action": "jump", "label": "JUMP", "size": 44.0, "group": "combat", "column": 1},
-	{"action": "dash", "label": "DASH", "size": 42.0, "group": "combat", "column": 2},
-	{"action": "parry", "label": "PARRY", "size": 42.0, "group": "combat", "column": 3},
+	{"action": "skill", "label": "PHÉP", "size": 38.0, "group": "skills", "column": 5},
+	{"action": "weapon_throw", "label": "NÉM", "size": 38.0, "group": "skills", "column": 6},
+	{"action": "interact", "label": "DÙNG", "size": 40.0, "group": "context", "column": 0},
+	{"action": "carry", "label": "MANG", "size": 40.0, "group": "context", "column": 1},
+	{"action": "attack", "label": "ĐÁNH", "size": 62.0, "group": "combat", "column": 0},
+	{"action": "jump", "label": "NHẢY", "size": 44.0, "group": "combat", "column": 1},
+	{"action": "dash", "label": "LƯỚT", "size": 42.0, "group": "combat", "column": 2},
+	{"action": "parry", "label": "ĐỠ", "size": 42.0, "group": "combat", "column": 3},
 ]
+
+var _repeat_attack_held := false
+var _attack_touch_index := -1
+var _attack_vector := Vector2.ZERO
+var _attack_handle: TextureRect
+var _has_focus := true
 
 var _joystick_zone: Control
 var _joystick_handle: TextureRect
@@ -44,7 +51,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	visible = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+	visible = is_mobile_device()
 	if not visible:
 		return
 	_base_texture = _load_pack_texture(JOYSTICK_BACKGROUND_PATH)
@@ -60,43 +67,78 @@ func get_movement_vector() -> Vector2:
 
 
 func _input(event: InputEvent) -> void:
-	if not visible:
+	if not _mobile_combat_available() or _joystick_zone == null:
 		return
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
-		if touch.pressed:
-			if _aim_touch_index == -1 and touch.position.x >= size.x * 0.38 \
-					and not _is_on_control_button(touch.position):
-				_aim_touch_index = touch.index
-				_update_aim_point(touch.position)
-		elif touch.index == _aim_touch_index:
-			_aim_touch_index = -1
+		if not touch.pressed or touch.canceled:
+			if touch.index == _attack_touch_index:
+				_end_repeat_attack()
+				get_viewport().set_input_as_handled()
+			if touch.index == _joystick_touch_index:
+				_reset_joystick()
+				get_viewport().set_input_as_handled()
+			if touch.index == _aim_touch_index:
+				_aim_touch_index = -1
+			return
+		if _joystick_touch_index == -1 and _joystick_zone.get_global_rect().has_point(touch.position):
+			_joystick_touch_index = touch.index
+			_set_joystick_from_local(touch.position - _joystick_zone.global_position)
+			get_viewport().set_input_as_handled()
+		elif _attack_touch_index == -1 and touch.position.distance_to(_button_centers.attack) <= float(_button_sizes.attack) * 0.5:
+			_attack_touch_index = touch.index
+			_begin_repeat_attack()
+			_update_attack_drag(touch.position)
+			get_viewport().set_input_as_handled()
+		elif _aim_touch_index == -1 and touch.position.x >= size.x * 0.38 and not _is_on_control_button(touch.position):
+			_aim_touch_index = touch.index
+			_update_aim_point(touch.position)
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
-		if drag.index == _aim_touch_index:
+		if drag.index == _attack_touch_index:
+			_update_attack_drag(drag.position)
+			get_viewport().set_input_as_handled()
+		elif drag.index == _joystick_touch_index:
+			_set_joystick_from_local(drag.position - _joystick_zone.global_position)
+			get_viewport().set_input_as_handled()
+		elif drag.index == _aim_touch_index:
 			_update_aim_point(drag.position)
 
 
+func get_attack_vector() -> Vector2:
+	return _attack_vector if _mobile_combat_available() and _repeat_attack_held else Vector2.ZERO
+
+
+func _update_attack_drag(point: Vector2) -> void:
+	var radius := float(_button_sizes.attack) * 0.5
+	var offset: Vector2 = (point - _button_centers.attack) / radius
+	_attack_vector = offset.normalized() if offset.length() > ATTACK_AIM_DEADZONE else Vector2.ZERO
+	if _attack_handle != null:
+		_attack_handle.visible = _repeat_attack_held
+		_attack_handle.position = _button_centers.attack + offset.limit_length() * radius * 0.65 - _attack_handle.size * 0.5
+
+static func is_mobile_device() -> bool:
+	# Web exports do not inherit the native "mobile" feature tag.
+	# A touchscreen laptop is still a desktop: touch capability alone is insufficient.
+	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+
+
 func _load_pack_texture(path: String) -> Texture2D:
-	var image := Image.new()
-	var error := image.load(path)
-	if error != OK:
-		push_warning("MobileControls: joystick texture could not be loaded: %s" % path)
-		return null
-	return ImageTexture.create_from_image(image)
+	# Imported resources survive PCK/Web export; raw Image.load(PNG) does not.
+	return load(path) as Texture2D
 
 
 func _create_joystick() -> void:
 	_joystick_zone = Control.new()
 	_joystick_zone.name = "MovementJoystick"
-	_joystick_zone.mouse_filter = Control.MOUSE_FILTER_STOP
-	_joystick_zone.gui_input.connect(_on_joystick_input)
+	_joystick_zone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_joystick_zone)
 
 	var background := TextureRect.new()
 	background.name = "Background"
 	background.texture = _base_texture
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	background.stretch_mode = TextureRect.STRETCH_SCALE
 	background.modulate = Color(0.92, 0.95, 1.0, 0.58)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -105,6 +147,7 @@ func _create_joystick() -> void:
 	_joystick_handle = TextureRect.new()
 	_joystick_handle.name = "Handle"
 	_joystick_handle.texture = _handle_texture
+	_joystick_handle.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_joystick_handle.stretch_mode = TextureRect.STRETCH_SCALE
 	_joystick_handle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_joystick_handle.modulate = Color(0.88, 0.92, 1.0, 0.85)
@@ -116,9 +159,12 @@ func _create_action_buttons() -> void:
 		var action := str(spec.action)
 		var button := TouchScreenButton.new()
 		button.name = "Touch_%s" % action
-		button.action = action
+		button.action = "" if action == "attack" else action
+		if action == "attack":
+			button.pressed.connect(_begin_repeat_attack)
+			button.released.connect(_end_repeat_attack)
 		button.texture_normal = _base_texture
-		button.texture_pressed = _handle_texture
+		button.texture_pressed = _base_texture
 		button.modulate = Color(0.92, 0.95, 1.0, 0.78)
 		button.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
 		button.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -128,6 +174,9 @@ func _create_action_buttons() -> void:
 		button.shape_centered = true
 		button.shape_visible = false
 		add_child(button)
+		# ATK retains its finger outside the original circle.
+		if action == "attack":
+			button.set_process_input(false)
 		_button_nodes[action] = button
 
 		var label := Label.new()
@@ -143,15 +192,24 @@ func _create_action_buttons() -> void:
 		add_child(label)
 		_button_labels[action] = label
 
+	_attack_handle = TextureRect.new()
+	_attack_handle.name = "AttackAimHandle"
+	_attack_handle.texture = _handle_texture
+	_attack_handle.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_attack_handle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_attack_handle.modulate = Color(1.0, 0.85, 0.5, 0.9)
+	_attack_handle.hide()
+	add_child(_attack_handle)
 
 func _layout_controls() -> void:
 	if _joystick_zone == null:
 		return
+	_cancel_touches()
 	var viewport_size := get_viewport_rect().size
 	var ui_scale := clampf(minf(viewport_size.x / 480.0, viewport_size.y / 270.0), 0.72, 1.4)
 	var joystick_diameter := JOYSTICK_DIAMETER * ui_scale
 	_joystick_zone.size = Vector2.ONE * joystick_diameter
-	_joystick_zone.position = Vector2(10.0, viewport_size.y - joystick_diameter - 10.0)
+	_joystick_zone.position = Vector2(10.0, viewport_size.y - joystick_diameter - 25.0)
 	var handle_diameter := joystick_diameter * 0.42
 	_joystick_handle.size = Vector2.ONE * handle_diameter
 	_update_joystick_handle()
@@ -166,17 +224,17 @@ func _layout_controls() -> void:
 			"utility":
 				center = Vector2(viewport_size.x - (20.0 + 42.0 * column) * ui_scale, 20.0 * ui_scale)
 			"skills":
-				center = Vector2(viewport_size.x - (22.0 + 44.0 * column) * ui_scale, 76.0 * ui_scale)
+				center = Vector2(viewport_size.x - (22.0 + 44.0 * (column % 4)) * ui_scale, (70.0 + 44.0 * (column / 4)) * ui_scale)
 			"context":
-				center = Vector2(viewport_size.x - (44.0 + 56.0 * column) * ui_scale, 118.0 * ui_scale)
+				center = Vector2(viewport_size.x - (206.0 + 50.0 * column) * ui_scale, viewport_size.y - 100.0 * ui_scale)
 			"combat":
 				match column:
-					0: center = Vector2(viewport_size.x - 42.0 * ui_scale, viewport_size.y - 43.0 * ui_scale)
-					1: center = Vector2(viewport_size.x - 96.0 * ui_scale, viewport_size.y - 99.0 * ui_scale)
-					2: center = Vector2(viewport_size.x - 96.0 * ui_scale, viewport_size.y - 31.0 * ui_scale)
-					_: center = Vector2(viewport_size.x - 154.0 * ui_scale, viewport_size.y - 58.0 * ui_scale)
+					0: center = Vector2(viewport_size.x - 35.0 * ui_scale, viewport_size.y - 48.0 * ui_scale)
+					1: center = Vector2(viewport_size.x - 38.0 * ui_scale, viewport_size.y - 108.0 * ui_scale)
+					2: center = Vector2(viewport_size.x - 93.0 * ui_scale, viewport_size.y - 46.0 * ui_scale)
+					_: center = Vector2(viewport_size.x - 101.0 * ui_scale, viewport_size.y - 102.0 * ui_scale)
 		var button := _button_nodes[action] as TouchScreenButton
-		button.position = center
+		button.position = center - Vector2.ONE * button_size * 0.5
 		button.scale = Vector2.ONE * (button_size / maxf(float(_base_texture.get_width()) if _base_texture != null else 1.0, 1.0))
 		var shape := button.shape as CircleShape2D
 		shape.radius = 0.5 * maxf(float(_base_texture.get_width()) if _base_texture != null else 1.0, 1.0)
@@ -186,21 +244,7 @@ func _layout_controls() -> void:
 		label.add_theme_font_size_override("font_size", maxi(8, roundi((10.0 if group != "combat" else 11.0) * ui_scale)))
 		_button_centers[action] = center
 		_button_sizes[action] = button_size
-
-
-func _on_joystick_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch:
-		var touch := event as InputEventScreenTouch
-		if touch.pressed and _joystick_touch_index == -1:
-			_joystick_touch_index = touch.index
-			_set_joystick_from_local(touch.position)
-		elif not touch.pressed and touch.index == _joystick_touch_index:
-			_reset_joystick()
-	elif event is InputEventScreenDrag:
-		var drag := event as InputEventScreenDrag
-		if drag.index == _joystick_touch_index:
-			_set_joystick_from_local(drag.position)
-	get_viewport().set_input_as_handled()
+	_attack_handle.size = Vector2.ONE * 22.0 * ui_scale
 
 
 func _set_joystick_from_local(point: Vector2) -> void:
@@ -254,3 +298,58 @@ func _unhandled_input(event: InputEvent) -> void:
 	if skill_tree != null and skill_tree.has_method("set_open"):
 		skill_tree.call("set_open", not skill_tree.visible)
 		get_viewport().set_input_as_handled()
+
+
+func _mobile_combat_available() -> bool:
+	if not _has_focus or not is_visible_in_tree() or get_tree().paused:
+		return false
+	var actor := get_tree().get_first_node_in_group("player") as Player
+	return actor != null and actor.health > 0 and not actor.is_talking and not actor._is_gameplay_menu_open()
+
+func _begin_repeat_attack() -> void:
+	if not _mobile_combat_available():
+		return
+	_repeat_attack_held = true
+	Input.action_press("attack")
+
+func _end_repeat_attack() -> void:
+	if _repeat_attack_held:
+		Input.action_release("attack")
+	_repeat_attack_held = false
+	_attack_touch_index = -1
+	_attack_vector = Vector2.ZERO
+	if _attack_handle != null:
+		_attack_handle.hide()
+
+func _physics_process(delta: float) -> void:
+	var available := _mobile_combat_available()
+	for action: String in _button_nodes:
+		# Utility panels and pause remain tappable while gameplay is blocked.
+		var enabled := available or (is_visible_in_tree() and _has_focus and action in ["ui_cancel", "inventory", "skill_tree"])
+		_button_nodes[action].visible = enabled
+		if action == "attack":
+			_button_nodes[action].set_process_input(false)
+		_button_labels[action].visible = enabled
+	if not available:
+		_cancel_touches()
+		return
+
+func _cancel_touches() -> void:
+	_end_repeat_attack()
+	_reset_joystick()
+	_aim_touch_index = -1
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_has_focus = false
+		_cancel_touches()
+		# Hiding a TouchScreenButton releases its native InputMap action.
+		for button: TouchScreenButton in _button_nodes.values():
+			button.hide()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_has_focus = true
+
+
+func _exit_tree() -> void:
+	_cancel_touches()

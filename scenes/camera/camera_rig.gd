@@ -12,6 +12,13 @@ var top_down_distance := 22.0
 var eye_height := 1.35
 
 @export var target: Node3D
+## Cosmetic translation only; zero disables shake without changing gameplay aim.
+@export_range(0.0, 1.0, 0.05) var screen_shake_intensity := 1.0
+var _shake_strength := 0.0
+var _shake_remaining := 0.0
+var _shake_duration := 0.0
+var _shake_elapsed := 0.0
+var _shake_offset := Vector3.ZERO
 var focus_offset := Vector3(0.0, 1.3, 0.0)
 var orbit_distance := 5.5
 var min_zoom := 3.0
@@ -82,12 +89,45 @@ func set_touch_aim_screen_point(point: Vector2) -> void:
 	_aim_pointer = point.clamp(Vector2.ZERO, get_viewport().get_visible_rect().size)
 	_aim_pointer_valid = true
 
+func project_aim_ray_origin(point: Vector2) -> Vector3:
+	# Translation never alters a perspective ray's direction. Remove only the
+	# cosmetic offset so mouse/touch attacks, skills and throws keep stable aim.
+	return camera.project_ray_origin(point) - _shake_offset
+
+func add_screen_shake(strength: float, duration: float) -> void:
+	if not _can_control() or screen_shake_intensity <= 0.0:
+		return
+	_shake_strength = maxf(_shake_strength, clampf(strength, 0.0, 0.18))
+	_shake_duration = maxf(_shake_remaining, clampf(duration, 0.01, 0.3))
+	_shake_remaining = _shake_duration
+	_shake_elapsed = 0.0
+
+func clear_screen_shake() -> void:
+	_shake_strength = 0.0
+	_shake_remaining = 0.0
+	_shake_offset = Vector3.ZERO
+
+func _update_screen_shake(delta: float) -> void:
+	if not _can_control() or screen_shake_intensity <= 0.0 \
+			or (target.has_method("_is_gameplay_menu_open") and target.call("_is_gameplay_menu_open")):
+		clear_screen_shake()
+		return
+	_shake_remaining = maxf(0.0, _shake_remaining - delta)
+	if _shake_remaining <= 0.0:
+		clear_screen_shake()
+		return
+	_shake_elapsed += delta
+	var envelope := pow(_shake_remaining / _shake_duration, 2.0)
+	var strength := _shake_strength * clampf(screen_shake_intensity, 0.0, 1.0) * envelope
+	var local_offset := Vector2(sin(_shake_elapsed * 79.0), sin(_shake_elapsed * 103.0 + 0.7)).limit_length()
+	_shake_offset = (camera.global_basis.x * local_offset.x + camera.global_basis.y * local_offset.y) * strength
+
 func top_down_aim_point() -> Vector3:
 	if not is_instance_valid(target):
 		return global_position
 	var point := get_aim_screen_point()
 	var hit: Variant = Plane(Vector3.UP, target.global_position.y + 0.65).intersects_ray(
-		camera.project_ray_origin(point), camera.project_ray_normal(point))
+		project_aim_ray_origin(point), camera.project_ray_normal(point))
 	return hit if hit is Vector3 else target.global_position
 
 func facing_vector() -> Vector3:
@@ -135,6 +175,7 @@ func movement_vector(input: Vector2) -> Vector3:
 	return Vector3(input.x, 0.0, input.y).rotated(Vector3.UP, yaw)
 
 func snap_to_target() -> void:
+	clear_screen_shake()
 	if not is_instance_valid(target):
 		return
 	_apply_fixed_view()
@@ -146,6 +187,9 @@ func snap_to_target() -> void:
 	reset_physics_interpolation()
 
 func _process(delta: float) -> void:
+	_update_screen_shake(delta)
+	if get_tree().paused and is_instance_valid(target):
+		_place_camera()
 	if not get_tree().paused and is_instance_valid(target) and camera.is_current():
 		var focus := target.get_global_transform_interpolated().origin + focus_offset
 		if absf(focus.y - _follow_height) > teleport_snap_distance:
@@ -186,7 +230,7 @@ func _boom_direction() -> Vector3:
 
 func _place_camera(_check_shoulder_collision: bool = false) -> void:
 	var boom := _boom_direction()
-	camera.global_position = global_position + boom * current_distance
+	camera.global_position = global_position + boom * current_distance + _shake_offset
 	camera.global_basis = Basis.looking_at(-boom)
 
 func _release_mouse() -> void:

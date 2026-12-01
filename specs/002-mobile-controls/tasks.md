@@ -1,6 +1,6 @@
 # Mobile Controls Task
 
-**Status:** Source implementation complete; mobile runtime verification pending.
+**Status:** Implemented; N128/N129 native integration and exported-component browser emulation verified. Physical device/full-game export acceptance pending.
 **Owner:** Bao (player movement, combat, skills, and skill UI).
 **User authorization:** Bao directly requested a mobile joystick and touch actions that cover desktop gameplay controls.
 **Feature scope:** Add a touch-only movement joystick and on-screen action buttons to the existing HUD. Reuse the supplied Joystick Pack under `assets/vendor/Joystick Pack/`. Keep each action routed through the current InputMap/gameplay handlers and preserve keyboard/mouse behavior.
@@ -29,3 +29,54 @@
 - Static review: confirm all advertised actions use existing InputMap names; review press/release cleanup, touch-only visibility, layout, and bounded diffs; run `git diff --check`.
 - Runtime acceptance (not run unless requested): Godot playthrough on a touch device or touch simulator for joystick movement, concurrent joystick/action/aim touches, aim-release behavior, menu taps, pause/cancel, and desktop regression. Until observed, these behaviors remain unverified.
 - No unresolved design question blocks the implementation. No independent teammate sign-off is claimed; implementation is within Bao's ownership.
+
+## N128 — Reference-driven mobile combat update
+User requests Soul Knight-like mobile action using current assets, and supplies a video with hold-to-repeat attack. This supersedes the old attack-button hold-to-charge behavior only: ATK becomes repeated short normal attacks, a separate CHARGE button retains held attack. Keyboard/mouse unchanged. Existing user authorization persists, no independent reviewer acceptance. AC: simultaneous joystick+attack, release/pause/dialogue/menu/hide cleanup, automatic nearby targeting, no accidental charge from ATK, and separately usable charge. Tests must exercise current Player state machine plus simulated touch buttons; real phone/export testing remains separate.
+
+### N128 follow-up — Mobile Web detection and right-thumb layout
+User confirms Web delivery: show touch controls on phones, hide on desktop (including touchscreen laptops). Use Godot runtime web_android/web_ios tags, native mobile tag; do not use touchscreen availability as a platform proxy. Reuse imported Texture2D resources so Joystick Pack loads from exported PCK. Arrange separate skill rows, right-thumb attack/jump/dash/parry cluster and context buttons without overlap. Blox Fruits Modern Controls public showcase and user video are design references; exact latest layout not independently reproduced. Validate desktop absence, separated hit circles, resource loading and existing Player flows; actual phone/browser remains separate acceptance. N126 fixture found B2 Room1 cover crossed grid cells; align those two props with cell centers to preserve physical clearance along graph routes.
+
+### N128 final state
+- [x] Native rendered actual Player/control integration: 18/18.
+- [x] Exported real touch component: desktop and touchscreen laptop hidden; Android/iPhone browser emulation visible with packaged textures and two-touch movement+jump/release: 4/4 profiles.
+- [x] Existing desktop hotbar/status UI preserved; touch hit circles separated; existing joystick textures reused.
+- [ ] Physical phones, Safari/WebKit, full game export/performance, natural campaign and independent review not performed. See validation ledger for scope and diagnostics.
+
+## N129 — Two-thumb directional combat (2026-12-01)
+Owner: Bao. User requests existing-asset Soul Knight-like gameplay/control improvements. Scope: mobile_controls, Player melee input adapter, focused mobile fixture. Existing dirty work preserved; no independent review agreement.
+Acceptance before implementation: hold ATK retains auto-target/repeat; drag ATK selects camera-relative heading without a third finger or off-direction target snapping. Release/cancel clears repeat/heading. Movement finger remains captured outside its circle and cannot be stolen. Menu/dialogue/pause/hide/focus loss clears held actions and touch IDs; fresh touch required on return. Existing charge and PC pointer retained. Existing Joystick Pack supplies the aim handle.
+Verification: real Player fixture with InputEventScreenTouch/Drag, concurrent movement/attack, direction, cancel/re-entry and menu cleanup; disposable-project rendered integration and melee regression. Physical phones/Safari and natural campaign remain separate. Status: in progress.
+
+### N129 final state
+- [x] Captured movement + attack sticks, center auto aim/manual drag, release/cancel and camera projection implemented using existing art.
+- [x] Real Player fixture: 34/34 headless-local-input and final rendered; native held carry releases on pause; focus/dialogue/hide cleanup and fresh-touch re-entry covered.
+- [x] Melee regression: windowed rendered 78/78, including actual OS cursor and per-strike direction.
+- [x] Exported touch component: desktop/touch-laptop/Android/iPhone Chromium emulation 4/4, simultaneous movement+jump and movement+attack drag outside circles, touchCancel clears both.
+- [ ] Physical phones/Safari, natural campaign/menu usability, safe-area/orientation acceptance, full game Web export/performance and independent review remain pending.
+
+
+## N130 — Immediate held melee and combat feedback (2026-12-01)
+Owner: Bao (input/combat/camera/FX); Duy shared enemy health signal integration under existing recorded N116/N117 cross-owner user authorization. No new teammate/reviewer approval claimed. User explicitly removes melee charge, superseding N128/N129 charge-preservation guidance on PC and mobile. Scope: weapon_attack.gd, player_state.gd, player.gd aim-ray adapter, mobile_controls.gd, camera_rig.gd, battle_vfx.gd, enemy.gd; existing pixelfx spawn/poof export; focused feedback fixture and mobile regression. Preserve existing dirty changes, slash/ice-shield assets, enemy death animations, loot, wave timing, saves and generators.
+Acceptance before implementation: first normal swing starts on press; sustained PC/touch hold chains normal strikes and restarts after authored combo cooldown without charge/stamina cost; tap stops after one strike, release stops future repeats, dash cancels immediately, interrupted touch requires fresh press. Remove mobile CHARGE. Bounded short camera translation reacts to confirmed melee damage/player damage/death, keeps yaw/pitch and gameplay aim unchanged, clears on pause/control loss/snap and has exported intensity control. Enemy death adds one short world-anchored poof independent of enemy deletion, no false death on initialization/repeat health notifications, no loot/clear changes. Checks: disposable Godot/custom-user actual Player/CameraRig/Enemy scenes, sustained four-weapon input, touch integration, rendered shake amplitude/decay/aim and death lifecycle; relevant wave/impact regressions and diff check. Physical phones/Safari/natural campaign and independent review remain separate. Status: implementation in progress; runtime unverified.
+
+
+### N130 final state — implemented and controlled-runtime verified
+- [x] PC/touch press starts ordinary swing immediately; five weapons including starter blade repeat on sustained hold, stop on release and preserve end-of-combo cooldown. Tap does not buffer itself; dash cancels. Charge attacks and the dedicated touch charge button removed by explicit user instruction.
+- [x] Damage-confirmed pixel contact spark/stronger finisher impulse, received-damage shake, one-shot enemy poof, stable gameplay aim and configurable/capped shake integrated using existing assets.
+- [x] Godot4.7.2 Compatibility/ANGLE rendered feedback47/47, melee76/76 including actual OS pointer, mobile33/33; actual basement wave regression371 PASS and WAVE_FAILURES=0. Exported real mobile component Chromium/Edge emulation4/4 with17 mobile buttons and no page errors.
+- [x] Contact sheets plus rendered death/mobile screenshots inspected; git diff --check passes (existing CRLF normalization warnings).
+- [ ] Physical phone/Safari, natural full campaign feel/balance, complete-game Web export/performance and independent owner/reviewer acceptance remain unverified. Existing shutdown ObjectDB/resource warnings persist. No commit/push. Detailed evidence in validation.md and docs/validation/combat-feedback-2026-12-01/.
+
+
+## N135–N137 shared gameplay follow-up (2026-12-01)
+Garden merchant owns trading; bag no longer offers it. Tâm Bão now2s sustained nearby Lightning damage. Selected-element normal traits and Wind tempo apply through the same normal attack state for keyboard/mouse and existing held touch ATK; touch routing/layout unchanged. Native actual scene fixtures31/19/29 and melee76/economy62/farm68 pass. Physical touch/browser full-game behavior and natural balance remain separate acceptance. See main feature task/validation records; no independent sign-off.
+
+
+## N138 — Reference-style control guide popup (2026-12-01)
+Owner Bao. User requests an instruction popup matching attached visual reference. Add independent HUD canvas: dark translucent card, gold border/title, white labels/cyan instructions below health. Accurate PC InputMap/mobile instructions, non-modal input-transparent body, close and reopen buttons, session-only collapsed state, hidden during menus/dialogue/death. Responsive bounds avoid joystick and action circles. No save/input bindings, combat, map, generator or ownership changes. Actual HUD fixture and existing mobile regression plus rendered screenshot inspection required. Preserve all previous dirty changes/caches. Status in progress; physical phone/Safari and independent reviewer acceptance remain unverified.
+
+### N138 final task state — implemented and controlled-runtime verified
+- [x] Reference-style non-modal dark/gold control card under health; white/cyan rows, close button and question-mark reopen. Body ignores mouse/touch. Session-only collapse survives actual Player/HUD recreation; no save/settings mutation.
+- [x] PC uses current InputMap bindings and refreshes remaps; mobile reads actual action labels, explains joystick and auto/manual aim plus held normal attack. Hidden during dialogue, pause/menus and death; responsive separate canvas avoids joystick/action circles in rendered landscape/portrait.
+- [x] Godot4.7.2 Compatibility/ANGLE actual HUD fixture21/21 and existing actual mobile integration33/33 pass. Three screenshots inspected. Detailed conditions/limits in validation.md and docs/validation/control-guide-2026-12-01/.
+- [ ] Physical phone/Safari, natural full-game usability and independent reviewer acceptance remain unverified. Existing vendor UID fallback, anchor and shutdown diagnostics persist. Prior dirty changes/caches preserved. No commit/push.

@@ -1,5 +1,60 @@
 extends Node
 
+const TRADE_PRICES := {"healing_potion": 40, "protection_potion": 35, "strength_potion": 35, "venom_potion": 30, "sword": 80, "axe": 80, "spear": 80, "dagger": 80}
+
+func _migrate_economy(data: Dictionary) -> void:
+	if data.is_empty() or int(data.get("economy_version", 0)) >= 2:
+		return
+	var old_inventory: Dictionary = data.get("inventory", {})
+	var old_flags: Dictionary = data.get("flags", {})
+	var seed_refund := maxi(0, int(old_flags.get("farm_seed_spent", 0)))
+	var refund := maxi(0, int(old_inventory.get("enchant_spent", 0))) + maxi(0, int(old_flags.get("farm_seed_spent", 0)))
+	data["skill_points"] = int(data.get("skill_points", 0)) + refund
+	old_inventory["enchant_spent"] = 0
+	old_inventory["offers"] = []
+	old_flags["farm_seed_spent"] = 0
+	data["inventory"] = old_inventory
+	data["flags"] = old_flags
+	data["gold"] = 50
+	data["economy_version"] = 2
+	var checkpoint: Dictionary = data.get("checkpoint_progress", {})
+	if not checkpoint.is_empty():
+		var snapshot_inventory: Dictionary = checkpoint.get("inventory", {})
+		checkpoint["skill_points"] = int(checkpoint.get("skill_points", 0)) + maxi(0, int(snapshot_inventory.get("enchant_spent", 0))) + seed_refund
+		snapshot_inventory["enchant_spent"] = 0
+		snapshot_inventory["offers"] = []
+		checkpoint["inventory"] = snapshot_inventory
+		checkpoint["gold"] = 50
+		checkpoint["garden_farm_v1"] = old_flags.get("garden_farm_v1", {}).duplicate(true)
+		data["checkpoint_progress"] = checkpoint
+
+func buy_trade_item(id: String) -> bool:
+	if has_checkpoint_conflict() or not TRADE_PRICES.has(id) or gold < int(TRADE_PRICES[id]):
+		return false
+	var uid := inventory.grant(id)
+	if uid.is_empty():
+		return false
+	gold -= int(TRADE_PRICES[id])
+	notify_inventory_changed()
+	return true
+
+func sell_trade_item(uid: String) -> bool:
+	if has_checkpoint_conflict() or not inventory.items.has(uid) or uid in inventory.equipped.values():
+		return false
+	var item: Dictionary = inventory.items[uid]
+	if str(item.definition) == "starter_blade" or not flags.get("thrown_main_weapon", {}).is_empty():
+		return false
+	gold += maxi(1, int(TRADE_PRICES.get(str(item.definition), 40)) / 4)
+	if int(item.get("count", 1)) > 1:
+		item.count -= 1
+	else:
+		inventory.items.erase(uid)
+	inventory.offers.clear()
+	inventory.offer_weapon = ""
+	notify_inventory_changed()
+	return true
+
+
 ## Everything that has to outlive a stage change: where the fox appears in the next stage, the last
 ## checkpoint, world flags (an unlocked door), and the fox's health while it walks through a door.
 ##
@@ -56,6 +111,7 @@ signal level_gained(level: int)
 signal skill_progress_changed
 var player_level := 1
 var experience := 0
+var gold := 50
 var skill_spending: Dictionary = {}
 const INVENTORY_STATE := preload("res://scripts/inventory_state.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
@@ -398,6 +454,8 @@ func save_game() -> void:
 	payload["flags"] = merged_flags
 	payload["player_level"] = player_level
 	payload["experience"] = experience
+	payload["gold"] = gold
+	payload["economy_version"] = 2
 	payload["skill_spending"] = skill_spending
 	payload["skill_points"] = skill_points
 	payload["skill_allocations"] = skill_allocations
@@ -422,6 +480,7 @@ func award_experience(amount: int, source_id: String = "") -> bool:
 	if source_id != "":
 		collected_exp_points.append(source_id)
 	experience += amount
+	gold += maxi(1, amount / 2)
 	while experience >= exp_to_next_level():
 		experience -= exp_to_next_level()
 		player_level += 1
@@ -443,6 +502,8 @@ func _capture_checkpoint_progress() -> Dictionary:
 	return {
 		"player_level": player_level,
 		"experience": experience,
+		"gold": gold,
+		"garden_farm_v1": flags.get("garden_farm_v1", {}).duplicate(true),
 		"collected_exp_points": collected_exp_points.duplicate(),
 		"skill_points": skill_points,
 		"skill_spending": skill_spending.duplicate(true),
@@ -483,6 +544,8 @@ func _restore_checkpoint_progress() -> void:
 		for collectible: Variant in saved_collectibles:
 			collected_exp_points.append(str(collectible))
 	inventory.restore(_checkpoint_progress.get("inventory", inventory.serialize()))
+	gold = maxi(0, int(_checkpoint_progress.get("gold", gold)))
+	flags["garden_farm_v1"] = _checkpoint_progress.get("garden_farm_v1", {}).duplicate(true)
 	var checkpoint_enemy_slots: Variant = _checkpoint_progress.get("enemy_zone_defeated_slots", {})
 	if checkpoint_enemy_slots is Dictionary:
 		flags["enemy_zone_defeated_slots"] = checkpoint_enemy_slots.duplicate(true)
@@ -539,7 +602,7 @@ func can_purchase_skill(node_id: String) -> bool:
 		return false
 	if data.has("form") and weapon_form != str(data.form):
 		return false
-	return not data.has("requires") or unlocked_skills.has(str(data.requires))
+	return not data.has("requires") or skill_allocations.has(str(data.requires)) or unlocked_skills.has(str(data.requires))
 
 
 func spend_skill_point(node_id: String, form: String = "") -> bool:
@@ -591,7 +654,7 @@ func allocated_skill_points() -> int:
 
 
 func total_skill_points() -> int:
-	return skill_points + allocated_skill_points() + inventory.enchant_spent + maxi(0, int(flags.get("farm_seed_spent", 0)))
+	return skill_points + allocated_skill_points()
 
 
 ## Reads the save file into memory. Doesn't move the fox — register_stage() does that for the
@@ -599,6 +662,7 @@ func total_skill_points() -> int:
 ## Unsupported references are retained for review, not deleted or redirected.
 func load_game() -> void:
 	var data := SaveSystem.load_data()
+	_migrate_economy(data)
 	_loaded_payload = data.duplicate(true)
 	checkpoint_stage = str(data.get("stage", ""))
 	checkpoint_id = str(data.get("checkpoint", ""))
@@ -606,6 +670,7 @@ func load_game() -> void:
 	inventory.restore(data.get("inventory", {}))
 	player_level = maxi(1, int(data.get("player_level", 1)))
 	experience = maxi(0, int(data.get("experience", 0)))
+	gold = maxi(0, int(data.get("gold", 50)))
 	var saved_spending: Variant = data.get("skill_spending", {})
 	skill_spending = saved_spending.duplicate(true) if saved_spending is Dictionary else {}
 	skill_points = maxi(0, int(data.get("skill_points", 0)))
@@ -649,7 +714,7 @@ func load_game() -> void:
 		# currently loaded values as their baseline rather than inventing a rollback for old saves.
 		var current_progress := _capture_checkpoint_progress()
 		for key: String in ["skill_points", "skill_spending", "skill_allocations", "weapon_form",
-				"unlocked_skills", "selected_ultimate_skill", "chest_loot"]:
+				"unlocked_skills", "selected_ultimate_skill", "chest_loot", "gold", "garden_farm_v1"]:
 			if not _checkpoint_progress.has(key):
 				_checkpoint_progress[key] = current_progress[key]
 	else:
@@ -664,7 +729,7 @@ func new_game() -> void:
 	reset()
 	_booted = true    # nothing left to continue
 	# A fresh level-1 run starts with the three points awarded for its first level.
-	skill_points = PROGRESSION.SKILL_POINTS_PER_LEVEL
+	skill_points = PROGRESSION.INITIAL_SKILL_POINTS
 	_checkpoint_progress = _capture_checkpoint_progress()
 	skill_progress_changed.emit()
 	save_game()
@@ -681,6 +746,7 @@ func reset() -> void:
 	flags = {}
 	player_level = 1
 	experience = 0
+	gold = 50
 	skill_spending.clear()
 	skill_points = 0
 	skill_allocations = {}
@@ -775,10 +841,10 @@ func _throw_poison_potion(player: Player) -> String:
 
 
 func enchant_weapon(uid: String, choice: int, epoch: int) -> bool:
-	var cost := inventory.apply_enchant(uid, choice, skill_points, epoch)
+	var cost := inventory.apply_enchant(uid, choice, gold, epoch)
 	if cost <= 0:
 		return false
-	skill_points -= cost
+	gold -= cost
 	notify_inventory_changed()
 	return true
 

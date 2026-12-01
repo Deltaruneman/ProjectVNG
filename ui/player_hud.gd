@@ -1348,7 +1348,7 @@ func _on_level_gained(level: int) -> void:
 		return
 	if _notice_tween != null and _notice_tween.is_valid():
 		_notice_tween.kill()
-	_level_notice.text = "LÊN CẤP %d  ·  +3 ĐIỂM KỸ NĂNG" % level
+	_level_notice.text = "LÊN CẤP %d  ·  +%d ĐIỂM KỸ NĂNG" % [level, GameManager.PROGRESSION.SKILL_POINTS_PER_LEVEL]
 	_level_notice.modulate.a = 1.0
 	_notice_tween = create_tween()
 	_notice_tween.tween_interval(2.0)

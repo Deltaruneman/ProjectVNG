@@ -24,6 +24,9 @@ func _run() -> void:
 	add_child(player)
 	player.set_physics_process(false)
 	await get_tree().process_frame
+	player.fsm.set_physics_process(false)
+	# Player creates its own current camera during ready; restore the fixture camera.
+	cam.make_current()
 	var blade := player.blade
 	var sprite := blade.get_node("Sprite3D") as Sprite3D
 	var body := player.get_node("Sprite3D") as Sprite3D
@@ -37,20 +40,24 @@ func _run() -> void:
 		await get_tree().process_frame
 		for facing in ["up", "down", "left", "right"]:
 			player.change_direction(facing)
+			player._check_changed_direction()
+			player._check_changed_animation()
 			player._apply_direction()
-			blade.update_held_pose()
+			blade._process(0.0)
 			var hand_x := 7.0 if facing in ["down", "right"] else -7.0
 			var hand_y := body.texture.get_height() / float(body.vframes) * 0.5 + body.offset.y - 48.0
 			var expected_position := body.global_position + (cam.global_basis.x * hand_x + cam.global_basis.y * hand_y) * body.pixel_size
-			check(sprite.global_position.distance_to(expected_position) < 0.02, "weapon holds the opposite hand and sits lower for " + facing)
+			check(cam.unproject_position(sprite.global_position).distance_to(cam.unproject_position(expected_position)) < 0.5, "visible weapon grip stays at the hand for " + facing)
 			check(sprite.scale.is_equal_approx(expected_scale), "legacy blade uses the smaller size")
-			var expected_flip_h := facing in ["left", "down", "right"]
-			check(sprite.flip_h == expected_flip_h, "front-facing pose flips blade edge outward")
+			var expected_flip_h: bool = facing in ["down", "right"]
+			check(sprite.flip_h == expected_flip_h, "Left weapon is mirrored relative to Right; other facing flips retained")
 			var source_tip: float = PI / 2.0 if is_legacy else 3.0 * PI / 4.0
 			if expected_flip_h:
 				source_tip = PI - source_tip
 			var expected_tip_angle := deg_to_rad(-signf(hand_x) * 30.0)
-			if facing in ["left", "right"]:
+			if facing == "left":
+				expected_tip_angle = deg_to_rad(120.0)
+			elif facing == "right":
 				expected_tip_angle = deg_to_rad(300.0)
 			var expected_basis := cam.global_basis * Basis(Vector3.BACK, Vector2.DOWN.rotated(expected_tip_angle).angle() - source_tip)
 			check(blade.global_basis.is_equal_approx(expected_basis), "blade tip stays upright for " + facing)
@@ -58,7 +65,7 @@ func _run() -> void:
 			var parry := player.get_node("States/Parry")
 			parry._enter()
 			parry._update(0.08)
-			blade.update_held_pose()
+			blade._process(0.0)
 			check(blade.global_transform.is_equal_approx(rest), "parry leaves the held weapon pose unchanged")
 			parry._exit()
 	print("PARRY_POSE_CHECKS=", count, " FAILURES=", failures)

@@ -29661,3 +29661,722 @@ Shared-system effects: Left-facing grip changes; Right grip and shared Left/Righ
 Verification: `git diff --check` passes. No Godot run or rendered gameplay review was performed.
 
 Limitations/unfinished: visually confirm both side-facing grips and run the focused fixture when verification is requested. No reviewer agreement is claimed; this follow-up is included in a separate commit under the earlier user authorization. No push performed.
+
+## N110 — Add optional recovery and NPC branches to basement_1 (2026-11-30)
+Status: implemented; static checks pass; Godot runtime behavior and Quan review remain pending.
+
+Included files and purpose:
+- `levels/level_1/basement_1.tscn` adds two optional side rooms to the existing connector by extending B1 floor/wall GridMaps, opening one door on each side, and placing two NPCs.
+- `levels/objects/npc/basement_side_npc.gd` and `basement_side_npc.tscn` provide simple visible NPCs, F prompts, dialogue calls, repeat lines, and one-time saved reward flags. They call existing `GameManager.award_experience` and `grant_item` APIs.
+- `dialog/characters/b1_caretaker.dch` and `b1_researcher.dch` define the new Dialogic speakers.
+- `dialog/timelines/b1_recovery_npc.dtl`, `b1_recovery_npc_repeat.dtl`, `b1_researcher_npc.dtl`, and `b1_researcher_npc_repeat.dtl` contain first and repeat conversations. Linh gives one healing potion; Khoa gives one EXP point.
+- `specs/001-integrate-basement-stage/tasks.md` records T094 scope, acceptance criteria, ownership/review boundary and current check state.
+- `specs/001-integrate-basement-stage/validation.md` records static evidence and outstanding runtime checks.
+
+Integration effects: Floor and Wall GridMaps in standalone `basement_1` grow from 825 to 923 floor cells and 244 to 296 wall cells. Two one-cell doors connect both rooms to the existing connector. The Pathfinder still references these same GridMaps, so the extension uses existing navigation inputs. Combat rooms, the main route beyond those two openings, checkpoints, player, shared manager scripts, save serializer, libraries, and caches are unchanged. No generator was run.
+
+Verification: static PowerShell inspection confirmed unique cells, both floor thresholds, both open doors and internal room doorways, and all dialogue/scene resource paths. `git diff --check` passes. No Godot scene load or gameplay test was run; runtime behavior is NOT VERIFIED.
+
+Limitations and unfinished work: confirm the authored room appearance and GridMap wall orientation, physical traversal in and out, F prompt/dialogue flow, persistent potion/EXP reward, and repeat dialogue in Godot. T094 remains runtime-unverified. Quan review/sign-off is pending; no reviewer agreement is claimed.
+
+## N111 — Move the two B1 side rooms to the marked spaces and add paths (2026-11-30)
+Status: source layout updated per the supplied screenshot; static checks pass; Godot and reviewer validation remain pending. This supersedes N110's initial side-room coordinates while preserving its NPCs, dialogue, and rewards.
+
+Included-file purposes in this follow-up:
+- `levels/level_1/basement_1.tscn` restores the original middle-corridor wall cells, moves the recovery room to x52–58/z24–30 and the NPC room to x64–70/z43–49, adds a rightward branch to each, and moves each NPC with its room.
+- `specs/001-integrate-basement-stage/tasks.md` updates T094 to record the screenshot-directed relocation and current static result.
+- `specs/001-integrate-basement-stage/validation.md` records new room/path coordinates, current cell counts, checks and outstanding runtime/review work.
+- `.godot/uid_cache.bin` is a tracked Godot resource cache that became modified after adding the new UID-tracked sources. It was not hand-edited or discarded and is preserved for review.
+- `dialog/characters/b1_caretaker.dch.uid` and `dialog/characters/b1_researcher.dch.uid` are generated resource-identity sidecars for the new NPC characters.
+- `dialog/timelines/b1_recovery_npc.dtl.uid`, `b1_recovery_npc_repeat.dtl.uid`, `b1_researcher_npc.dtl.uid`, and `b1_researcher_npc_repeat.dtl.uid` are generated resource-identity sidecars for their dialogue timelines.
+- `levels/objects/npc/basement_side_npc.gd.uid` is the generated identity sidecar for the scene-local NPC script.
+
+Integration effects: both optional rooms now sit in the screenshot's open areas to the right of the existing connector. The upper branch runs east along z29; the lower branch runs east along z34 and turns south at x63. Updated B1 GridMaps contain 975 unique floor cells and 383 unique wall cells (baseline before N110: 825/244). Existing combat and shared gameplay/save scripts remain outside this relocation change. No generator was run.
+
+Verification: static inspection confirmed all room/path floor cells, four unblocked corridor/room openings, connected floor junctions, NPC coordinates, and unique GridMap keys. `git diff --check` passes. Godot was not run; collision and traversal are not runtime-verified.
+
+Limitations: visually confirm the new placement, wall orientation, room entry/return and dialog/reward persistence in Godot. Quan review/sign-off remains pending. The generated UID sidecars and modified tracked cache are intentionally preserved for review rather than cleaned up.
+
+## N112 — Rotate the sword 180 degrees when the player faces Left (2026-11-30)
+Status: source and existing fixture expectation updated; visual/runtime verification pending.
+
+Included files and purpose: `scenes/player/weapon/floating_blade.gd` sets the Left-facing held sword angle to 120° (the prior 300° side-facing angle plus 180°, normalized); `tests/parry_weapon_pose_check.gd` updates the existing expected Left angle while retaining Right at 300°; `specs/001-integrate-basement-stage/tasks.md` records N112 scope and acceptance; `specs/001-integrate-basement-stage/validation.md` records static evidence and pending runtime checks.
+
+Integration effects: only the held sword's Left-facing angle changes. Left/Right grip positions, horizontal flips, Right/up/down angles, parry and attacks remain as before. No Player/combat API, inventory or save changes. Existing B1 changes, `.godot/uid_cache.bin`, generated UID sidecars, and the already-modified `project.godot` were left untouched.
+
+Verification: static source/fixture inspection and `git diff --check` pass. The Godot pose fixture and in-game render were not run; no runtime behavior is claimed.
+
+Limitations: confirm the Left pose in the actual game. Bao review/sign-off, commit and push are not claimed.
+
+## N113 — Put the supplied Traveler sprite and story into B1 (2026-11-30)
+Status: source wiring and dialogue updated; Godot import/render verification pending.
+
+Included-file purposes:
+- `assets/npc/Traveler.png` is the user-supplied source image; it was inspected and referenced without alteration.
+- `levels/objects/npc/basement_side_npc.gd` accepts an optional texture, displays it on Sprite3D, and hides placeholder meshes only when a texture is supplied.
+- `levels/objects/npc/basement_side_npc.tscn` adds the pixel-sized, nearest-filtered billboard Sprite3D; untextured NPCs keep the simple capsule/sphere appearance.
+- `levels/level_1/basement_1.tscn` references the PNG, renames the Khoa/Researcher instance Traveler, and assigns its texture while retaining its current transform and one-time EXP reward configuration.
+- `dialog/characters/b1_researcher.dch` changes the display name/description to Traveler and uses the supplied image as the normal portrait.
+- `dialog/timelines/b1_researcher_npc.dtl` and `b1_researcher_npc_repeat.dtl` update the first and repeat Vietnamese conversation to match Traveler's story; the reward call/flag behavior remains unchanged.
+- `specs/001-integrate-basement-stage/tasks.md` records N113 acceptance and scope; `validation.md` records static checks and pending runtime work.
+
+Integration effects: only the textured Traveler receives the new pixel-art billboard and matching Dialogic portrait; Linh retains the simple placeholder mesh. Existing B1 room placement, NPC transforms, interaction flow, saved reward flag, EXP API, Player and shared Dialogic systems are unchanged. No project file, cache, or save was edited for this slice.
+
+Verification: static checks passed for image paths, B1 assignment, NPC sprite configuration, Traveler character/timeline identity and retained reward configuration. `git diff --check` passes. Godot image import, scene rendering, portrait/dialogue playback and reward behavior were not run and remain unverified.
+
+Limitations: verify the automatic texture import, sprite scale/feet alignment, billboard appearance, and Dialogic portrait in Godot. No teammate review/sign-off, commit or push is claimed.
+
+## N114 — Put Foxy-sized Traveler in the first side room (2026-11-30)
+Status: scene/script updated; static checks pass; Godot appearance verification remains pending.
+
+Included-file purposes:
+- `levels/level_1/basement_1.tscn` removes the RecoveryCaretaker/Linh instance and moves the existing Traveler instance to that room's transform, (110, 0, 54). Its texture, dialogue and EXP reward references remain assigned.
+- `levels/objects/npc/basement_side_npc.gd` computes Sprite3D pixel size from Foxy's 64 px frame and the assigned texture height, keeping Traveler's 256 px sprite at the same 4×4 world-unit dimensions.
+- `specs/001-integrate-basement-stage/tasks.md` updates T094's current NPC arrangement and records N114 acceptance/status.
+- `specs/001-integrate-basement-stage/validation.md` records source dimensions, size arithmetic, scene state and pending runtime checks.
+- `assets/npc/Traveler.png` remains the user-supplied source asset and was not altered.
+
+Integration effects: the first side room now contains Traveler with the supplied image; the caretaker actor is removed. No room geometry, interaction flow, EXP source/flag, dialogue, Player, shared save/dialogue systems, other user edits, `.godot` cache, UID sidecars or project settings were changed by N114.
+
+Verification: static inspection confirms one B1 NPC instance, the Traveler transform/image/reward/dialogue references, Foxy's 64×64 frame dimensions, and matching 4×4 world-unit sprite size. `git diff --check` passes. Godot import and rendered appearance were not checked.
+
+Limitations: confirm in Godot that the image import succeeds and the sprite aligns at Foxy's size in the room. No teammate review/sign-off, commit or push is claimed.
+
+## N115 — Change Traveler's gift to one healing potion (2026-11-30)
+Status: reward configuration and dialogue updated; static checks pass; runtime interaction remains unverified.
+
+Included-file purposes:
+- `levels/level_1/basement_1.tscn` replaces Traveler's one-time EXP configuration with `reward_item = "healing_potion"`, preserving his texture, position, dialogue references, and existing reward flag.
+- `dialog/timelines/b1_researcher_npc.dtl` changes Traveler's first conversation to promise the healing potion.
+- `dialog/timelines/b1_researcher_npc_repeat.dtl` changes his repeat line to refer to the potion already given.
+- `specs/001-integrate-basement-stage/tasks.md` records N115 scope/status; `validation.md` records the item-ID/source check and save-state limitation.
+
+Integration effects: uses the existing item catalog entry and `GameManager.grant_item` path through the existing NPC reward script. No EXP is awarded; no inventory, Player, save schema, or shared reward code changed. The previous one-time reward flag is retained, so a save that already recorded the Traveler's earlier EXP gift remains claimed and will not receive a second gift. New or unclaimed interactions receive one potion.
+
+Verification: static checks confirm the catalog definition, scene reward property, grant path, potion dialogue and retained claim flag; `git diff --check` passes. No Godot dialogue/inventory check was run.
+
+Limitations: verify the interaction and potion in game. No reviewer sign-off, commit or push is claimed.
+
+## N116 — Arcana blessings, combat procs and encounter feedback (2026-11-30)
+Status: implemented; isolated Godot integration and rendered checks pass. User explicitly confirmed all required permissions for gameplay/FX changes. Owners/review boundary: Bao (combat/build/UI), Lam/Quan (room rewards), Duy (enemy status APIs). No independent teammate acceptance claimed.
+
+Included files and purpose:
+- ui/arcana_rewards.gd and ui/arcana_rewards.gd.uid: stage-scoped reward controller; six nonstacking blessings; deterministic three-choice offers; one claim per cleared wave room; saved choices through existing GameManager flags; responsive, focusable modal with deferral, owned-blessing tooltip, proc notices and current-wave/live-plus-pending-enemy display. The UID was generated in the disposable Godot copy.
+- levels/stage.gd: attach the reward controller to each Stage; its badge remains hidden where no rewards exist.
+- levels/objects/room/basement_room.gd: register wave-enabled rooms for reward discovery; empty spawn/static rooms are excluded.
+- scenes/player/player.gd: call reward procs from the existing successful melee-hit hook.
+- scenes/player/parry.gd: call reward procs only after a successful parry.
+- scenes/player/battle_vfx.gd: expose one-shot Arcana reward burst through the existing pixelfx loader.
+- assets/effects/pixelfx/pickups/collect-burst/collect-burst.png: unmodified pixelfx reward sprite-sheet export.
+- assets/effects/pixelfx/pickups/collect-burst/collect-burst.json: exported frame timing/pivot metadata.
+- assets/effects/pixelfx/pickups/collect-burst/collect-burst.png.import: Godot-generated texture identity/import configuration from the isolated copy.
+- assets/effects/pixelfx/pickups/collect-burst/README.md: export provenance, metadata usage and retained MIT attribution.
+- tests/arcana_rewards_check.gd, tests/arcana_rewards_check.gd.uid and tests/arcana_rewards_check.tscn: isolated integration fixture for offers/claims, persistence, stage scope, actual Player hit/parry hooks, bounded resources/cooldowns, dialogue/combat gating, modal layout/pause lifecycle, and FX creation/cleanup; generated script UID included.
+- specs/001-integrate-basement-stage/spec.md: N116 design and shared integration boundary.
+- specs/001-integrate-basement-stage/plan.md: stage/controller integration plan and verified outcome with outstanding campaign acceptance.
+- specs/001-integrate-basement-stage/tasks.md: N116 acceptance criteria, authorization and completion/verification state.
+- specs/001-integrate-basement-stage/validation.md: actual checks and limitations.
+- docs/validation/arcana-blessings-2026-11-30/n116-headless-final.log: 32/32 headless checks.
+- docs/validation/arcana-blessings-2026-11-30/n116-rendered.log and n116-rendered-errors.log: final 32/32 rendered checks and engine diagnostics.
+- docs/validation/arcana-blessings-2026-11-30/n116-waves.log: existing wave regression, 371 PASS / 0 FAIL.
+- docs/validation/arcana-blessings-2026-11-30/n116-rewards.png and n116-reward-fx.png: captured reward selection UI and in-world pickup burst.
+- docs/project-changes-2026-11-14.txt: this cumulative record.
+
+Gameplay/integration effects: Ember applies existing fixed burn; Frost applies a 1.5-second slow, each with a 2-second proc cooldown. Tempo reduces active-skill cooldowns 0.5s on melee hit (1s internal cooldown); Fury grants +5 rage on melee hit (1s). Resolve grants 20 stamina on successful parry (1s); Reprise grants 10 rage plus 1s active-cooldown reduction on successful parry (2s). Resource values clamp to maxima; active cooldowns clamp to zero. No ultimate cooldown reduction. Stage-specific flags preserve choices across reload/death, while other stage paths have separate choices; New Game uses existing flag reset. Already-cleared wave rooms may claim their new reward once. Rewards are available through the upper-right badge; modal opening is blocked during room combat, dialogue, other menus, exhaustion, stairs and ultimate cinematic. Existing chest/gate/story signals remain in place. Source map, save serializer, slash and ice shield implementations were not changed by this slice.
+
+Verification: Godot 4.7.2 Compatibility/ANGLE on a disposable project with custom user directory ArcanaN116-review. Headless fixture 32/32, final rendered fixture 32/32, engine exit 0. Layout bounds checked at 480x270, 270x480 and 360x270; 960x540 render inspected for readable descriptions/actions and visible reward burst. Existing basement_wave_check passes 371 checks / WAVE_FAILURES=0; only its directory guard was adapted in the disposable copy. Actual source fixture and wave code remain unchanged by that guard adaptation. One initial new-fixture run stopped on assigning an untyped Array to typed pending; fixture now uses assign and final runs pass. Initial copy/import setup was incomplete due locked editor cache; subsequent copy excluded editor/export/shader caches and imported without script parse/compile errors. git diff --check passes.
+
+Known diagnostics/limits: vendor BattleFX invalid-UID path fallbacks, existing CheatMenu anchor warning, and shutdown ObjectDB/resource-in-use diagnostics remain in logs (4 instances/1 resource in new fixture, 12/1 in wave regression). No claim that these diagnostics were fixed. Controlled fixtures exercise real hooks and rooms but do not establish full-campaign balance, natural controller/mouse combat pacing, every dialogue/scene-transition combination or full export acceptance. Blessings apply per scene/stage; last-room rewards have limited use before leaving that stage. New FX preview and rendered pickup were inspected; no human playtest/sign-off claimed. Existing dirty B1/NPC, sword pose, project settings and tracked .godot cache changes were preserved. No generator, real-save/settings edit, commit or push performed.
+
+N117 — Linked skill progression and Gold economy (continued 2026-12-01)
+Status: implemented; initial headless/rendered integration 53/53 each, expanded final validation pending below. User permits skill/asset changes and previously states all cross-owner permissions obtained. Bao progression/combat/UI; Lam/Quan farm/trade; Duy enemy-status interfaces. No independent review agreement claimed.
+Included files and purposes:
+- scripts/skill_progression.gd: 10 EXP per reward point, thresholds 120+60 per level, 2 SP per level, 3 starting SP, flat character-rank cost, sequential active prerequisites/costs, ultimate prerequisites, shared combo descriptions.
+- scripts/autoload/game_manager.gd: Gold save/load and initial 50, reward Gold, validated buy/sell APIs, economy version 2 migration returning old seed/enchant SP, checkpoint Gold/farm rollback and legacy prerequisite compatibility.
+- scripts/inventory_state.gd: enchant quotes and restore use 20 Gold per rank; stop charging SP and retain old spending only for migration.
+- levels/sketch/farm_controller.gd: seed shop costs 10 Gold, matching affordability/text/save; same farm ownership boundary.
+- scripts/hit_area_3d.gd: optional target-aware contact modifier so combo damage enters one existing hurt event after weapon/potion scaling; unchanged default for other hitboxes.
+- scenes/player/player.gd: timed owner/element combo marks, support-to-melee priming, single-use +50% finishers, bounded resource returns, area/beam integration, colored Vietnamese target marker and existing pixelfx sparks; Ma Hoa 1.2-second paused-safe windup; Hoa No costs 1 HP with low-HP guard; fire evolution extends mark.
+- ui/inventory_menu.gd: separate Gold/SP balance, scrollable buy/sell tab, enchant Gold labels/affordability.
+- ui/player_hud.gd: level-up notification uses actual 2-SP constant.
+- ui/skill_tree_layout.gd: sequential graph and actual ultimate prerequisite edges, new gates/costs, combo and named prerequisite descriptions, fire evolution/windup/HP-cost text.
+- tests/progression_economy_combo_check.gd and .tscn: isolated actual-manager/Player/HitArea/farm/menu/save fixture; no production save writes.
+- specs/001-integrate-basement-stage/{spec.md,plan.md,tasks.md,validation.md}: N117 design, integration boundaries and actual completion/validation status (final results appended after verification).
+- docs/project-changes-2026-11-14.txt: cumulative implementation and verification record.
+Integrations: Gold and stock roll back with inventory at death to prevent purchase/refund duplication; old spending refunds once using economy_version=2 while learned skills/exact respec ledger survive. Trade is available from inventory; no new physical merchant placement. Combo consumes same-owner/same-element mark once, +50% rounded up minimum 1, restores 16 stamina for Wind or 8 otherwise, Fire burns, Ice freezes 0.6s, Lightning reduces active cooldowns 0.5s. Resource reward capped once per 0.3s to bound area-hit multiplication. Basic projectile mark lasts 4s; Fire evolution 5s; Wind2/Ice3/Lightning3 charge next melee for 5s. Slash, ice-shield art and all other existing source art preserved; reuse pixelfx exports, no new bitmap asset claimed.
+Initial verification: Godot 4.7.2 isolated copy ArcanaN116-review, headless and Compatibility/ANGLE each 53 checks/0 failures; trade screenshot reviewed, combo label refinement and additional farm/tree checks follow. Known existing vendor UID fallbacks, CheatMenu anchor warning, shutdown 4 ObjectDB/1 resource diagnostics persist. Full natural campaign pacing, combat balance and export remain pending; no teammate acceptance/commit/push. Temporary edit helper tools/rework_progression_n117.cjs was removed after applying source edits; no shipped helper.
+
+N117 final validation and follow-up fixes (2026-12-01)
+Status: implementation and focused validation complete; campaign balance/export/reviewer acceptance pending. Final Godot 4.7.2 headless 61/61 and rendered Compatibility/ANGLE 61/61; N116 regression 32/32; git diff --check passes. Actual selected-skill description, shop with stocked sale column, colored target mark and combat burst inspected.
+Follow-up fixes in already listed files: inventory_state.gd validates restored quotes against rank*20 Gold, not the previous rank SP; inventory_menu.gd wraps sale item name separately from short sell button to prevent panel overflow; Player places label below health bar and binds support charge to its element; skill_tree_layout.gd shows actual prerequisite names and allows legacy unlocked prerequisites consistently. Fixture adds actual farm transaction, persisted enchant quote, populated sale column and selected skill-description checks. Initial populated-store bounds failure was fixed and the final suite passes.
+Additional included files/purposes:
+- tests/progression_economy_combo_check.gd.uid: Godot-generated script identity copied from isolated import; no source cache edited.
+- docs/validation/progression-economy-2026-12-01/n117-import.log: initial isolated editor import, no script parse failures.
+- docs/validation/progression-economy-2026-12-01/n117-headless.log: final 61-check integration results and headless diagnostics.
+- docs/validation/progression-economy-2026-12-01/n117-rendered.log: final 61-check rendered integration results.
+- docs/validation/progression-economy-2026-12-01/n117-rendered-errors.log: actual rendered engine diagnostics.
+- docs/validation/progression-economy-2026-12-01/n117-arcana-regression.log: 32-check N116 regression after combat integration changes.
+- docs/validation/progression-economy-2026-12-01/n117-trade.png: populated buy/sell UI and Gold/SP balance.
+- docs/validation/progression-economy-2026-12-01/n117-skill-tree.png: selected Ice node with named prerequisite and combo description.
+- docs/validation/progression-economy-2026-12-01/n117-combo.png: rendered combat burst and feedback.
+- docs/validation/progression-economy-2026-12-01/n117-mark.png: colored DẤU BĂNG mark positioned below target health bar.
+Known diagnostics/limits: final headless N117 shutdown reports 8 ObjectDB instances/3 resources, rendered and N116 4/1; vendor UID fallbacks and CheatMenu anchor warning remain. No final script parse/compile/runtime errors observed. Fixtures call real gameplay APIs in controlled scenes and do not prove full natural campaign balance, every enemy/controller interaction, all transitions or export. No reviewer acceptance invented. Unrelated dirty B1/Traveler, sword poses, project.godot and .godot cache preserved. No generator, production-save/settings write, commit or push.
+
+N118 — Arcana grimoire and elevated enemy status (2026-12-01)
+Status: implementation in progress, initial isolated book checks 26/26 headless/rendered; visual refinement and final regressions pending below. User requested smaller/removed combo toast, higher enemy statuses, seal icon in skill book, repeated page turns, distinct folio color, three saved inscriptions and explicit overwrite. Authorization carries from the user; Bao UI/combat, Duy status presentation, Lam/Quan room reward interface, no independent acceptance.
+Files/purposes in this implementation group:
+- ui/arcana_rewards.gd: separate stage-scoped room claims from three active slots, legacy save fallback to first three unique valid effects, validated inscription/replacement API, revisit without pending reward, remove old reward modal and hide floating badge; book owns pause; compact other notifications retained.
+- ui/skill_tree_layout.gd: seal tab and pending indicator, twice-turning opening/transition, violet folio, left inscription lines/right offers, destination selection plus explicit confirmation/overwrite, review existing effects, engraving pulse, normal skill palette restoration and shared modal lifecycle.
+- scenes/player/player.gd: remove large combo damage toast; position combo mark above sprite-relative health anchor.
+- scenes/player/battle_vfx.gd: elevate existing pixelfx slow-clock icon above sprite-relative health anchor and offset horizontally from mark; body status effects unchanged. Existing slash/ice shield preserved.
+- tests/arcana_book_check.gd and .tscn: isolated real-stage opening/transition/slot/replacement/save/revisit/legacy migration and projected status checks; final render captures.
+- tests/arcana_rewards_check.gd: adapt previous reward fixture to book UI and three equipped effects; verify unslotted effects do not proc and book manages pause.
+- specs/001-integrate-basement-stage/tasks.md: N118 acceptance and validation state.
+- docs/project-changes-2026-11-14.txt: cumulative record; final spec/plan/validation and evidence inventory follow.
+Shared effects: historical room claims remain claimed after replacing a line; offered pool excludes currently slotted effects, so a replaced effect may be offered again by a later room. Only three slots contribute combat procs. Save fields use arcana_rewards:<stage>:slots, old room-key dictionary remains compatible. Prior saves with more than three effects keep all reward claims but only their first three valid unique effects stay active. Effects remain stage-scoped. No SP/Gold charge for inscription. Book closes without spending an unconfirmed room choice. Full campaign/controller acceptance pending; no commit/push/generator or actual reviewer agreement.
+
+N118 final result (2026-12-01)
+Implemented and focused validation complete. Godot 4.7.2 headless book fixture 29/29, final rendered Compatibility/ANGLE 29/29, adapted three-slot combat/proc regression 27/27 and progression/economy/combo regression 61/61. Final book screenshots inspected at 960x540; three lines visible together, overwrite requires destination and explicit confirmation, mark/clock are above health and clock is separated along camera-right. Bounds checked at 270x480 and 360x270. git diff --check passes.
+Additional included files/purposes:
+- specs/001-integrate-basement-stage/spec.md: superseding N118 three-line reward/save/UI rules and migration limitation.
+- specs/001-integrate-basement-stage/plan.md: controller/book division, shared pause/save/FX interfaces and check plan.
+- specs/001-integrate-basement-stage/validation.md: actual checks, transient issues corrected and known limits.
+- docs/validation/arcana-book-2026-12-01/n118-import.log: initial disposable editor import.
+- docs/validation/arcana-book-2026-12-01/n118-headless.log: final 29-check book/save/status/bounds results.
+- docs/validation/arcana-book-2026-12-01/n118-rendered.log and n118-rendered-errors.log: final 29 rendered checks and actual engine diagnostics.
+- docs/validation/arcana-book-2026-12-01/n118-procs.log: 27 adapted slotted-proc/lifecycle regression checks.
+- docs/validation/arcana-book-2026-12-01/n118-progression.log: 61 progression/economy/combo regression checks.
+- docs/validation/arcana-book-2026-12-01/n118-choices.png: violet seal folio with three empty lines and three offers.
+- docs/validation/arcana-book-2026-12-01/n118-overwrite.png: explicit replacement destination confirmation.
+- docs/validation/arcana-book-2026-12-01/n118-inscribed.png: all three active inscribed lines and completion view.
+- docs/validation/arcana-book-2026-12-01/n118-statuses.png: elevated mark/slow-clock, no large combo toast.
+Transient issues fixed: empty-offer typed-array assignment; a broad font replacement briefly caused a parse error and was narrowed; initial regression rage assertion assumed an unslotted effect. Final test logs have no script parse/compile/runtime errors. Known existing BattleFX UID fallback, CheatMenu anchor warning and shutdown ObjectDB/resource cleanup (4 instances/1 resource) remain, not claimed fixed. No new bitmap assets: existing book animation and pixelfx status reused; UI styling/engraving pulse implemented in code. Natural campaign/controller flow, every enemy sprite/camera combination, export and independent reviewer agreement remain unverified. Unrelated B1/NPC, sword pose, project.godot and .godot cache work preserved. No production save/settings writes, generator, commit or push.
+
+N119/N120 — Faster repeated Arcana turns and Left weapon mirror (2026-12-01)
+Status: implemented; final validation in progress below. User requests faster/more turns in both directions across the seal tab and horizontally mirrored Left weapon. Bao-owned presentation; prior user permission retained, no independent reviewer sign-off.
+Files and purposes:
+- ui/skill_tree_layout.gd: five page-sheet cycles when opening Arcana or crossing into/out of the seal tab, one fast cycle for ordinary tab changes, frame holds reduced from 45/65ms to 12/18ms; existing fades/pause/input-shield lifecycle retained.
+- tests/arcana_book_check.gd: existing integration fixture checks opening completes within 1.9s, leaving Arcana remains animated at 0.5s and completes within 1.7s, while all inscription/save/pause checks remain.
+- scenes/player/weapon/floating_blade.gd: invert only Left horizontal flip from true to false relative to previous appearance; existing hand anchor, 120-degree Left tip target, scale and other facings retained.
+- tests/parry_weapon_pose_check.gd: expected Left flip updated, existing four-facing/four-camera pose/parry coverage retained.
+- specs/001-integrate-basement-stage/tasks.md: acceptance and check state for N119/N120.
+- specs/001-integrate-basement-stage/validation.md: final actual results and limitations, appended after check.
+- docs/project-changes-2026-11-14.txt: this cumulative record.
+Integration effects: existing book sheets reused, no new asset/save/combat API. Source-tip compensation keeps the weapon tip direction stable while mirroring the source sprite. Unrelated working-tree and tracked Godot cache edits preserved. First requested rendered run did not execute because automatic approval review timed out, then retried once; timeout did not indicate an unsafe action. No production save/settings write, generator, commit or push. Runtime results follow, no acceptance invented.
+
+N119/N120 final verification (2026-12-01)
+Implementation/focused checks complete: rendered Godot 4.7.2 book fixture 30/30, including five fast turns on entry and exit, opening complete by 1.9s and exit by 1.7s; weapon fixture headless 80/80 across four facings/four camera yaws, flip/scale/projected grip/tip basis/parry stability. git diff --check passes.
+Additional included evidence files/purposes:
+- docs/validation/book-speed-weapon-left-2026-12-01/n119-rendered.log: final 30 book checks and timing conditions.
+- docs/validation/book-speed-weapon-left-2026-12-01/n119-rendered-errors.log: actual rendered engine diagnostics.
+- docs/validation/book-speed-weapon-left-2026-12-01/n120-pose.log: final 80 pose checks and engine diagnostics.
+Pose fixture corrections: explicit bool type for flip expectation; restore fixture current camera after Player creates its camera; commit queued facing before animation; invoke normal blade frame update; compare projected grip positions because production depth placement intentionally alters world coordinates. Initial stale-fixture failures corrected; production camera/direction/depth systems unchanged. Disposable test guard adapted only in copy; source isolation guard retained.
+Known limits: existing BattleFX invalid UID path fallback, CheatMenu anchor warning and exit cleanup diagnostics remain (book 4 ObjectDB/1 resource, pose 3/1). No final script errors in saved logs. Human visual acceptance/full campaign/export not claimed. No new art/save schema, actual teammate acceptance, production-save/settings write, generator, commit or push. Existing unrelated changes preserved.
+
+N121 — First-room dummy tutorial (2026-12-01)
+Status: implementation added; runtime verification not performed in this turn. User requests tutorial around first-room training dummy to explain core mechanics. Existing permission persists; Bao owns Player/combat/UI. Shared systems touched only in B1 scene composition. No independent reviewer agreement claimed.
+Included files/purposes:
+- levels/level_1/basement_dummy_tutorial.gd: stage-local nonblocking prompt sequence starting after story_basement_practice; approach dummy, land a normal hit, try dash and parry, learn Wind form/active1 in the skill book and use it. Skippable, action labels follow InputMap, completion saved under tutorial_b1_dummy_v1. Includes succinct EXP/SP/Gold/Arcana primer.
+- levels/level_1/basement_1.tscn: instantiate tutorial CanvasLayer with tutorial script after BasementStory, reference real existing Player/dummy/SkillTree. No geometry/resource generator or dummy AI modifications.
+- specs/001-integrate-basement-stage/tasks.md: N121 acceptance and explicit verification state.
+- docs/project-changes-2026-11-14.txt: cumulative implementation record.
+Integration: opening practice dialogue already explains the dummy and three starting points; tutorial waits for its saved story flag and current live B1 scene, and won't start on progressed saves that already completed it. Skip/completion persist so re-entry doesn't restart. Player/dummy controls are not locked and no enemy is spawned. Runtime integration/rendering was not checked per current instruction. Potential limitation: tutorial expects player to reach and hit the authored dummy, and the parry exercise teaches timing against later attackers because the dummy is stationary. No save/settings writes, commit or push.
+
+N121 follow-up — Remove the tutorial popup (2026-12-01)
+User requested removing the current popup. Removed levels/level_1/basement_dummy_tutorial.gd and its DummyTutorial CanvasLayer/resource from basement_1.tscn; restored the existing Training Dummy label. This reverses the unverified popup implementation while retaining its historical task/evidence record. No runtime test run.
+
+N122 — Use seal names for elemental combo marks (2026-12-01)
+User requests replacing “Dấu Gió/Lửa/Băng/Sét” wording with “Ấn Phong/Hỏa/Băng/Lôi”. scenes/player/player.gd label now uses “ẤN PHONG/HỎA/BĂNG/LÔI”. Only displayed names change; element behavior, IDs, colors and slot mechanics stay the same. Static diff review only; no runtime render or save change.
+
+N123 — Replace unsupported menu glyphs in itch/Web build (2026-12-01)
+Status: implemented; browser/itch rendering not verified. User screenshot reports tofu glyphs in the main menu. The shared menu button puts a ▶ before hovered/focused labels, explaining the box before “Cài đặt”; source also used ✦ in the subtitle/header and arrow symbols in the footer.
+Files and purposes:
+- ui/main_menu.gd: use DAY & NIGHT, remove the decorative glyph from “HÀNH TRÌNH CỦA FOXY”, spell navigation as LÊN/XUỐNG, and use ASCII > for the focus/hover marker. Menu actions, focus state, theme and layout are unchanged.
+- specs/001-integrate-basement-stage/tasks.md: record N123 scope/status.
+- specs/001-integrate-basement-stage/validation.md: record static findings and browser-render limitation.
+- docs/project-changes-2026-11-14.txt: cumulative record.
+Integration effects: no gameplay, input action, save, art asset, or external dependency change. Static source review only; no tests were added or run. Godot/browser/itch render and actual display remain unverified. Existing unrelated working-tree changes preserved; no commit or push.
+
+N124 — Reliable, steerable melee impact (2026-12-01)
+Status: source implemented; runtime verification in progress, not yet accepted.
+User requested researched combat improvement. Existing N116/N117 user-reported cross-owner authorization retained; no independent Bao/Duy review claimed.
+Files/purpose: scenes/player/states/weapon_attack.gd — per-swing enemy/contact ledger, deferred-cancel guard, per-strike movement-facing commit, damage-confirmed local weapon hold (45ms light,65ms final/heavy), buffer/dash preserved; scenes/player/player.gd — persistent melee-only automatic contact gate and feedback listener; scripts/hit_area_3d.gd — optional automatic-contact filter before damage/reward signal, direct hit() unchanged; tests/melee_feel_check.gd and .tscn — isolated actual Player/dummy contact plus adversarial callback/input regression; specs/001-integrate-basement-stage/tasks.md — scope/ownership/acceptance; validation.md — results to follow; docs/validation/melee-feel-2026-12-01/ — import/run evidence; this cumulative record — file inventory/integration/limitations.
+Integration: Player melee filters each target once per swing before elemental modifiers, rage, enchantment or Arcana reward callbacks. Other HitArea instances without filter and direct scripted hit calls retain current behavior. No enemy AI/damage values, charge stamina costs, combo counts, half-second final attack cooldown, map, save schema, slash/ice-shield or generated source caches changed. Active swing heading remains committed; new strike can use current camera-relative movement input. Local hold does not change Engine.time_scale, globally pause, or alter dash/airborne trajectories.
+References reviewed: https://gdkeys.com/keys-to-combat-design-1-anatomy-of-an-attack/ (Nicolas Kraj's attack-phase/impact design) and https://docs.godotengine.org/en/stable/classes/class_area3d.html (physics overlap/enter behavior). Exact hold values are project tuning, not universal claims.
+Verification: git diff --check passed before fixture addition; Godot import/fixtures pending in disposable ArcanaMeleeN124 project/private user directory. Source tracked caches and existing unrelated dirty changes preserved. No generator, commit, push, teammate acceptance or natural full-campaign claim. Existing weapon_combo_check has obsolete PHASE_RECOVER expectations despite current attack-only cooldown; new focused fixture checks current documented behavior and reuses its setup helpers instead of changing those legacy expectations.
+
+N125–N128 — Mentor/mobile reference implementation group (2026-12-01)
+Status: implemented, focused verification in progress; not independent reviewer acceptance. User explicitly asks to apply mentor feedback, continue after quota reset, create SKILL.md, reuse existing assets and approach Soul Knight mobile feel; supplied video99.53s reviewed through12 timestamped frames. Observed left joystick/right main attack, hold-to-repeat instructions, room enemies and cover; no external art imported into game.
+Files and purpose:
+- levels/sketch/farm_controller.gd: replace90s wait with persisted3-round tending; guarantee1 produce, all3 successes grant2; legacy crops immediately ready; preserve10Gold seeds/brewing/checkpoint flag.
+- ui/harvest_timing.gd: deterministic2s green-window timing UI, debounce and timeout, existing panel/icon styling.
+- levels/level_1/b2_regular_waves.tres, b2_final_waves.tres: introduce existing EvilWizard1 ranged and EvilWizard2 close-range roles without changing wave totals or bosses.
+- levels/level_1/basement_1.tscn, basement_2.tscn: eight small existing crate-cover instances with collision/path-blocker membership; preserve dirty B1 work; configure Floor_ prefix so existing pathfinder recognizes MVP floors. No generators/map-cell/library edits.
+- scripts/enemy.gd: shared opt-in combat line-of-sight and path approach helpers; scenes/enemies/skeleton/skeleton.gd: route chase around cover, guard melee through walls; scenes/enemies/arcane/arcane_enemy.gd: use approach helper during chase. Other mobs unchanged, damage/boss patterns retained.
+- scenes/player/player.gd: expand controller/mobile nearby targeting to surrounding enemies with alignment preference; PC pointer cone remains narrow. Continues N124 changes in already dirty file.
+- ui/mobile_controls.gd: reuse Joystick Pack, enlarge ATK, hold-to-repeat normal attacks, separate CHARGE, cleanup on pause/dialogue/hide/focus loss/exit. No InputMap remapping; desktop charge unchanged.
+- tests/mentor_gameplay_check.gd/.tscn: real farm save/reward and scene collision/traversal/enemy routing checks; tests/mobile_mentor_check.gd/.tscn: current Player+touch-control hold/release/charge/pause/joystick checks; tests/melee_feel_check.gd: update auto-target expectations.
+- .agents/skills/mentor-gameplay/SKILL.md: requested reusable review-to-gameplay skill; skill-creator used, bundled quick_validate.py reports Skill is valid (PyYAML in disposable tool directory).
+- specs/001-integrate-basement-stage/tasks.md, validation.md, spec.md, plan.md: group scope/design/evidence; specs/002-mobile-controls/tasks.md, validation.md: intentional hold behavior change and mobile evidence; docs/validation/mentor-gameplay-2026-12-01/: logs/screenshots; this cumulative record.
+Integration/limits: source save/cache files untouched; all runs in ArcanaMeleeN124 temporary project and custom user dir. New harvest fields stay inside existing garden_farm_v1 checkpoint boundary. Reference video/tools remain temporary, not game dependencies. Initial fixture had root-scene/Pathfinder selection mistakes and overestimated3m dash; corrected fixture rather than changing dash. Then found genuine zero-point floor-name mismatch; fixed scene config.66/66 initial farm/cover checks passed, expanded actual enemy/mobile/rendered/wave/progression checks pending. Known existing vendor UID fallback, CheatMenu anchor, ObjectDB/resource shutdown diagnostics remain. No commit/push, phone/export/full-campaign acceptance or teammate sign-off claimed.
+
+N128 Web follow-up (2026-12-01), source implementation pending final checks: user explicitly requests phone-only Web joystick and Blox Fruits modern-inspired placement. ui/mobile_controls.gd uses native mobile/web_android/web_ios tags, exported Texture2D loading, two skill rows and separated combat/context buttons. tests/mobile_mentor_check.gd adds desktop absence and all-button hit-circle separation checks. ui/hud.tscn isolates mobile CanvasLayer from PlayerHUD scaling. levels/level_1/basement_2.tscn aligns Room1 cover to grid centers (z11/17), preventing capsule clipping on adjacent path. scripts/enemy.gd skips nearest-cell waypoint to prevent per-frame reversal. specs/002-mobile-controls/tasks.md records AC; final validation/log append will follow. Integration: same InputMap and resources; no publish, external art or save/schema changes. Reference: Godot stable feature_tags docs explicitly specify web_android/web_ios; public Blox Fruits Modern UI showcase https://www.youtube.com/watch?v=NrtZdmbhkIw available in search metadata only, exact current layout not independently watched. User-supplied gameplay video sampled earlier. Real phone/browser validation not yet performed; no reviewer agreement.
+
+N124–N128 FINAL implementation group and Web follow-up (2026-12-01)
+Status: implemented and controlled-fixture verified; not independently accepted by reviewers. Latest Web requirement supersedes general touchscreen visibility. Web Android/iOS use runtime tags and packaged resources; touchscreen laptops remain desktop. Two skill rows and right-thumb combat cluster reference user video and Blox Fruits modern-control grouping without copying external art or claiming exact latest layout recreation.
+Final file inventory/purpose:
+- scenes/player/player.gd: melee input-device tracking, pointer/near-target direction and contact hookups; preserve pre-existing progression/Arcana edits.
+- scenes/player/states/weapon_attack.gd: per-swing deduplication, strike heading, local impact hold and cancellation/buffer.
+- scripts/hit_area_3d.gd: optional automatic-contact gate; direct hit callers retain behavior.
+- levels/sketch/farm_controller.gd: three short timing rounds and atomic persisted harvest; prior Gold economy preserved.
+- ui/harvest_timing.gd: timing track/input debounce and success/timeout signal.
+- ui/harvest_timing.gd.uid: Godot script identity.
+- levels/level_1/b2_regular_waves.tres: existing Wizard1/2 variety with original regular wave totals.
+- levels/level_1/b2_final_waves.tres: existing Wizard1/2 lead-in with original boss and totals.
+- levels/level_1/basement_1.tscn: two crate covers and matching floor prefix; pre-existing NPC/story edits preserved.
+- levels/level_1/basement_2.tscn: six crate covers, cell-centered Room1 and matching floor prefix.
+- scripts/enemy.gd: LOS and route waypoint approach helper, skip nearest-cell reversal.
+- scenes/enemies/skeleton/skeleton.gd: cover-aware chase and melee LOS.
+- scenes/enemies/arcane/arcane_enemy.gd: route-aware chase; original boss patterns/damage preserved.
+- ui/mobile_controls.gd: phone/Web detection, export-safe current art, hold-repeat/separate charge, independent touch geometry and nonoverlapping layout.
+- ui/hud.tscn: dedicated MobileLayer CanvasLayer to avoid PlayerHUD scaling.
+- tests/melee_feel_check.gd: focused Player/dummy contact, aiming/camera and interrupt fixture.
+- tests/melee_feel_check.tscn: isolated melee fixture scene.
+- tests/melee_feel_check.gd.uid: fixture script identity.
+- tests/mentor_gameplay_check.gd: farm/save and actual cover/player/enemy physics fixture.
+- tests/mentor_gameplay_check.tscn: mentor fixture scene.
+- tests/mentor_gameplay_check.gd.uid: fixture script identity.
+- tests/mobile_mentor_check.gd: real Player touch adapter integration and layout fixture.
+- tests/mobile_mentor_check.tscn: mobile fixture scene.
+- tests/mobile_mentor_check.gd.uid: fixture script identity.
+- tests/mobile_web_smoke.cjs: disposable exported-component Chromium visibility/resource/multitouch check with explicit stub boundary.
+- .agents/skills/mentor-gameplay/SKILL.md: requested reusable gameplay review skill, includes Web evidence distinctions.
+- specs/001-integrate-basement-stage/spec.md: final gameplay and mobile Web behavior.
+- specs/001-integrate-basement-stage/plan.md: implementation/verification boundary.
+- specs/001-integrate-basement-stage/tasks.md: N124–N128 acceptance and actual status.
+- specs/001-integrate-basement-stage/validation.md: actual results, failures resolved, known diagnostics and limits.
+- specs/002-mobile-controls/tasks.md: mobile hold semantics, phone-only Web scope and completion state.
+- specs/002-mobile-controls/validation.md: native and component Web evidence; physical/full-game limits.
+- docs/project-changes-2026-11-14.txt: cumulative file/integration/check/review record.
+- docs/validation/melee-feel-2026-12-01/import.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/melee-feel-2026-12-01/headless.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/melee-feel-2026-12-01/rendered.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/melee-feel-2026-12-01/rendered-errors.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/import.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/headless.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mobile-headless.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/progression-regression.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mentor_gameplay_check-rendered.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mentor_gameplay_check-errors.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mobile_mentor_check-rendered.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mobile_mentor_check-errors.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/melee_feel_check-rendered.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/melee_feel_check-errors.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/basement_wave_check-rendered.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/basement_wave_check-errors.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/routing-debug.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mobile_mentor_check-rendered-errors.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mentor_gameplay_check-rendered-errors.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mobile-web-run.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mobile-web-import.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/basement_wave_check-rendered-errors.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mobile-web-diagnose.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mobile-web-export.log: runtime/import/export diagnostic evidence; final versus historical status in validation/README.
+- docs/validation/mentor-gameplay-2026-12-01/mobile-web-android.png: rendered visual evidence.
+- docs/validation/mentor-gameplay-2026-12-01/mobile-web-iphone.png: rendered visual evidence.
+- docs/validation/mentor-gameplay-2026-12-01/mobile-web-results.json: browser profile visibility/resource/error results.
+- docs/validation/mentor-gameplay-2026-12-01/mentor-timing.png: rendered visual evidence.
+- docs/validation/mentor-gameplay-2026-12-01/mentor-harvest-result.png: rendered visual evidence.
+- docs/validation/mentor-gameplay-2026-12-01/mentor-cover-b1.png: rendered visual evidence.
+- docs/validation/mentor-gameplay-2026-12-01/mentor-cover-b2.png: rendered visual evidence.
+- docs/validation/mentor-gameplay-2026-12-01/combo-mobile-mentor.png: rendered visual evidence.
+- docs/validation/mentor-gameplay-2026-12-01/combo-n124-melee.png: rendered visual evidence.
+- docs/validation/mentor-gameplay-2026-12-01/README.md: evidence index, reproducibility, final/historical distinction.
+Verification: final melee rendered78/78; farm/cover headless68/68 and rendered68/68; mobile rendered18/18; progression/economy61/61; final basement waves371 PASS lines and WAVE_FAILURES=0. Exported real touch component passes4/4 Chromium desktop/touch-laptop/Android/iPhone profiles, including two-finger movement+jump and release on mobile, textures from PCK, no browser pageerrors. Skill quick_validate reports valid; git diff --check passes with CRLF warnings. Screenshots visually inspected.
+Integration: optional melee filter precedes elemental/Arcana callbacks, does not change direct HitArea.hit; farm fields remain inside existing garden_farm_v1 checkpoint policy; existing scenes/enemies/Joystick Pack reused. No InputMap, production export preset, camera framing, damage/charge costs, boss identity or wave total changes. Scene-local path prefix and chase helper changes under prior user cross-owner authorization. No map/library generator or tracked cache cleanup.
+Resolved development errors: obsolete cursor injection/test cooldown/dash assumptions corrected; actual path graph floor-prefix mismatch fixed; nearest-cell routing reversal fixed; B2 Room1 cover aligned to cells to clear capsules; TextureRect min-size and HUD scaling fixed; attack/dash circles separated. Tiny Web fixture initially missed ETC2 import (already present in real project), causing export configuration failure; corrected fixture, final CLI export succeeds. Temporary tooling attempts do not add dependencies to game.
+Known limitations/errors: vendor UID fallback, CheatMenu anchor and ObjectDB/resource shutdown diagnostics remain. Original inherited weapon_combo fixture has obsolete recovery assertions and is not claimed passed. Actual physical Android/iPhone/Safari, browser safe areas, full-game Web performance/hosting, natural full-campaign balance and independent owner/reviewer acceptance remain unverified. Earlier failed logs retained as historical evidence. Tests use disposable projects/private user directories; no production saves/settings written, no commit/push. Existing unrelated dirty work, including tracked .godot/uid_cache.bin, preserved.
+Sources: https://docs.godotengine.org/en/stable/tutorials/export/feature_tags.html (Web device tags); https://gdkeys.com/keys-to-combat-design-1-anatomy-of-an-attack/ (combat phases/impact); https://docs.godotengine.org/en/stable/classes/class_area3d.html (physics contacts). Blox Fruits showcase https://www.youtube.com/watch?v=NrtZdmbhkIw reviewed via public search metadata; exact current video layout not independently reproduced. No implied teammate sign-off.
+
+N129 implementation group — two-thumb directional combat (2026-12-01)
+User authorization: improve game toward Soul Knight mobile using existing assets and change controls. Owner/review boundary: Bao player input/combat; no new teammate approval claimed. Existing N124–N128 and unrelated dirty work preserved.
+Implemented: ATK captures one touch ID; center hold retains ordinary repeat/automatic targets, drag beyond 30% radius selects camera-relative heading without off-axis snap, release/cancel clears aim. Global joystick touch capture continues outside its circle. Joystick Pack handle shows manual direction. Gameplay buttons hide/release during blocked play; pause/bag/book remain reachable. Focus loss and layout changes cancel touch ownership; native pressed images retain full background size. PC pointer/charge, attack timing/damage, maps/enemies and saves unchanged.
+Files/purpose:
+- ui/mobile_controls.gd: captured dual touch, attack vector/handle, interruption cleanup, stable pressed texture.
+- scenes/player/player.gd: consume optional touch attack vector via existing CameraRig movement projection before auto targeting.
+- tests/mobile_mentor_check.gd: viewport-local touch/drag/cancel, simultaneous sticks, native action pause release, focus/re-entry and four-yaw actual Player checks.
+- tests/mobile_web_smoke.cjs: exported-component browser two-finger attack drag/cancel, browser error assertion, current evidence output.
+- specs/002-mobile-controls/tasks.md: pre-implementation acceptance and mobile task status.
+- docs/project-changes-2026-11-14.txt: cumulative scope/integration/evidence record.
+Verification so far: headless-local-input and rendered Player fixture 34/34. Initial headless 26/34 was incorrect fixture screen-space injection; corrected to Viewport.push_input(event, true) for local coordinates. Final post-visual-fix render, melee regression and Web checks pending. Rendering inspection found pressed handle PNG was smaller than background; use the same background for pressed buttons and a separate aim handle. Known vendor UID/anchor warnings and shutdown resource leaks retained, not fixed. Physical phone/Safari, natural campaign/full export and reviewer acceptance unverified. No commit/push or generator.
+
+N129 FINAL verification and record synchronization (2026-12-01)
+Status: implemented and controlled-fixture verified; independent review/physical-device acceptance not claimed.
+Additional included records:
+- specs/001-integrate-basement-stage/tasks.md: integration task summary/status.
+- specs/001-integrate-basement-stage/validation.md: actual native/Web outcomes and historical failures.
+- specs/002-mobile-controls/tasks.md: final mobile completion/remaining checks.
+- specs/002-mobile-controls/validation.md: detailed control verification, source and limits.
+- docs/validation/mobile-directional-2026-12-01/README.md: reproduction/evidence guide.
+Evidence file inventory:
+- docs/validation/mobile-directional-2026-12-01/combo-mobile-directional.png: rendered fixture image.
+- docs/validation/mobile-directional-2026-12-01/combo-mobile-directional.png.import: editor-generated image import sidecar, preserved.
+- docs/validation/mobile-directional-2026-12-01/combo-mobile-mentor.png: rendered fixture image.
+- docs/validation/mobile-directional-2026-12-01/combo-mobile-mentor.png.import: editor-generated image import sidecar, preserved.
+- docs/validation/mobile-directional-2026-12-01/final-rendered-errors.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/final-rendered.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/headless-local-input.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/headless.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/melee-rendered-errors.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/melee-rendered.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/melee-windowed-errors.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/melee-windowed.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/mobile-web-android.png: rendered fixture image.
+- docs/validation/mobile-directional-2026-12-01/mobile-web-export.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/mobile-web-import.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/mobile-web-iphone.png: rendered fixture image.
+- docs/validation/mobile-directional-2026-12-01/mobile-web-results.json: browser profile result details.
+- docs/validation/mobile-directional-2026-12-01/rendered.log: runtime/export diagnostics; final vs historical identified in README.
+- docs/validation/mobile-directional-2026-12-01/web-run.log: runtime/export diagnostics; final vs historical identified in README.
+Final checks: real Player mobile headless34/34 and final rendered34/34; normal-window rendered melee78/78; actual exported-component Chromium emulation4/4 with simultaneous attack/movement, off-circle drag and cancel; node syntax check and git diff --check pass. Visual inspection complete. Initial wrong-coordinate fixture and hidden-helper mouse failures retained as historical evidence; final tests supersede them.
+Integration: same InputMap actions, same attack state timing/cost/damage, same target filtering in automatic mode; manual vector bypasses target snap intentionally. No save schema, map/enemy, slash or ice-shield changes. Native gameplay buttons hide/release when blocked; utility controls remain reachable.
+Known diagnostics/limits: vendor UID fallback, CheatMenu anchor, same-state warning and shutdown resources remain; not claimed fixed. Physical phones/Safari, real safe areas/orientation, complete game Web performance, natural campaign/menu usability and independent reviewers remain pending. No commit/push, production-save edits, generator or cleanup of pre-existing caches. New evidence .import sidecars observed from the already-open editor and preserved. Skill applied: .agents/skills/mentor-gameplay/SKILL.md.
+
+
+## N130 — Immediate held melee and combat feedback (2026-12-01)
+Owner: Bao (input/combat/camera/FX); Duy shared enemy health signal integration under existing recorded N116/N117 cross-owner user authorization. No new teammate/reviewer approval claimed. User explicitly removes melee charge, superseding N128/N129 charge-preservation guidance on PC and mobile. Scope: weapon_attack.gd, player_state.gd, player.gd aim-ray adapter, mobile_controls.gd, camera_rig.gd, battle_vfx.gd, enemy.gd; existing pixelfx spawn/poof export; focused feedback fixture and mobile regression. Preserve existing dirty changes, slash/ice-shield assets, enemy death animations, loot, wave timing, saves and generators.
+Acceptance before implementation: first normal swing starts on press; sustained PC/touch hold chains normal strikes and restarts after authored combo cooldown without charge/stamina cost; tap stops after one strike, release stops future repeats, dash cancels immediately, interrupted touch requires fresh press. Remove mobile CHARGE. Bounded short camera translation reacts to confirmed melee damage/player damage/death, keeps yaw/pitch and gameplay aim unchanged, clears on pause/control loss/snap and has exported intensity control. Enemy death adds one short world-anchored poof independent of enemy deletion, no false death on initialization/repeat health notifications, no loot/clear changes. Checks: disposable Godot/custom-user actual Player/CameraRig/Enemy scenes, sustained four-weapon input, touch integration, rendered shake amplitude/decay/aim and death lifecycle; relevant wave/impact regressions and diff check. Physical phones/Safari/natural campaign and independent review remain separate. Status: implementation in progress; runtime unverified.
+
+N130 implementation update: first contact per swing now adds existing pixelfx impacts/hit-spark (faster playback, finisher scale) alongside bounded camera response. Existing normal slash output preserved; removed obsolete charged attack FX branches. Regression fixtures updated only where charge expectations are superseded: mobile separate CHARGE and two synthetic heavy-phase cases; contact dedup, health/Arcana, dash and cursor checks retained. New feedback fixture covers five weapons including starter blade, missed swings, camera amplitude/decay/pause/aim, received damage and actual Skeleton death/EXP lifecycle. Initial rendered feedback41/41, mobile33/33 passed; interim melee77/78 failed obsolete charged-contact expectation, not a reported gameplay regression. Final rerun pending. Web initial launch missing NODE_PATH; rerunning with bundled Playwright.
+
+
+N130 FINAL IMPLEMENTATION GROUP — 2026-12-01
+User requested existing-asset Soul Knight-like mobile feel, additional combat/death feedback and removal of charge in favor of held normal attacks. Implemented and controlled-runtime verified as detailed below; no natural-campaign or independent reviewer acceptance is claimed. Ownership Bao with Duy common-health cosmetic integration, under prior user-reported N116/N117 cross-owner authorization. All baseline dirty work preserved.
+Included files and purposes:
+- scenes/player/states/weapon_attack.gd: immediate ordinary strike; held/tapped combo buffering; remove charged combat/FX branches; confirmed-hit contact spark and bounded shake; preserve contact ledger, strike aim and normal slash output.
+- scenes/player/states/player_state.gd: held melee entry eligibility/dash priority and camera feedback for actual received HP damage.
+- scenes/player/player.gd: use unshaken camera origin for melee pointer and throw plane targeting; other pre-existing Player work preserved.
+- scenes/camera/camera_rig.gd: bounded configurable translation-only shake, decay and interruption/snap cleanup; stable gameplay aim ray API.
+- scenes/player/battle_vfx.gd: shared narrow camera/contact/poof helpers reusing existing effects; preserve shield/emberline ring/slash implementations.
+- scripts/enemy.gd: observe positive-to-zero health after initialization once for cosmetic poof, independent of EXP flag; preserve AI/death/loot interfaces.
+- ui/mobile_controls.gd: remove CHARGE/pulse synthesis; ATK owns a held InputMap action and releases through existing touch interruption cleanup; keep two-thumb aim and art.
+- assets/effects/pixelfx/spawn/poof/poof.png: bundled pixelfx stock poof sheet exported locally, no upstream changes/external art.
+- assets/effects/pixelfx/spawn/poof/poof.json: original exported frame timing/pivot metadata.
+- assets/effects/pixelfx/spawn/poof/poof.png.import: Godot-generated asset import sidecar, not hand-edited cache.
+- tests/combat_feedback_check.gd: focused actual-scene47-case input/camera/feedback/death/EXP fixture; disposable custom-user guard.
+- tests/combat_feedback_check.gd.uid: Godot-generated stable script identity.
+- tests/combat_feedback_check.tscn: run focused combat feedback fixture.
+- tests/melee_feel_check.gd: retain contact/aim regression; update buffered-tap assertion after charge removal, remove two obsolete charge-only synthetic cases.
+- tests/mobile_mentor_check.gd: replace obsolete CHARGE behavior/bounds with absence assertion; retain actual touch integration.
+- tests/mobile_web_smoke.cjs: assert17 mobile actions and write this group evidence separately; existing browser control checks retained.
+- specs/001-integrate-basement-stage/spec.md: record explicit latest no-charge design and shared review boundary.
+- specs/001-integrate-basement-stage/plan.md: N130 incremental integration plan and verification boundaries.
+- specs/001-integrate-basement-stage/tasks.md: pre-implementation scope/criteria and final implemented/verified/pending status.
+- specs/001-integrate-basement-stage/validation.md: final runtime results, historical failures, diagnostics and limitations.
+- specs/002-mobile-controls/tasks.md: explicit user supersession of preserved-charge direction and final mobile task status.
+- specs/002-mobile-controls/validation.md: mobile/PC/shared FX integration evidence and physical-device limits.
+- docs/project-changes-2026-11-14.txt: cumulative per-file purpose, integration, results, known errors/limits and no-sign-off record.
+- docs/validation/combat-feedback-2026-12-01/: retained runtime/import/Web logs and JSON results, rendered death/touch/browser screenshots plus Godot-generated image import sidecars. Exact included evidence files: combat-death-poof.png, feedback-final-rendered.log, feedback-rendered.log, import.log, melee-final-rendered.log, melee-final2-rendered.log, melee-rendered.log, mobile-controls.png, mobile-final-rendered.log, mobile-rendered.log, mobile-web-android.png, mobile-web-android.png.import, mobile-web-export.log, mobile-web-import.log, mobile-web-iphone.png, mobile-web-iphone.png.import, mobile-web-results.json, waves-rendered.log, web-final-run.log, web-run.log. Historical failures are retained and labelled in validation; final logs are feedback-final-rendered, melee-final2-rendered, mobile-final-rendered, waves-rendered, web-final-run.
+Shared-system effects: all PlayerState normal attacks use held attack; mobile holds the same action instead of pulsing it. Weapon damage/tempo/contact dedup, end-combo cooldown, dash, save formats and enemy death/EXP/wave/chest logic remain intact. Cosmetic CameraRig origin is removed from melee/skill/throw targeting rays. EnemyCharacter health listener is FX-only; overlay owns the fast poof beyond enemy deletion. Existing pixelfx MIT/vendor attribution retained; no slash/ice-shield asset edits, generator or new art download.
+
+
+## N130 validation — Held melee, shake and death FX (2026-12-01)
+Final source checked in disposable ArcanaMeleeN124/custom user directory with fixture-specific saves, Godot4.7.2 Compatibility/ANGLE, rendered960x540. No production save/settings writes or tracked cache cleanup. This is controlled actual-scene evidence, not a natural campaign playthrough.
+- feedback-final-rendered.log:47/47, exit0. Actual Player sword/axe/spear/dagger/starter Blade: immediate press; sustained ordinary repeat across complete combos and recovery; no charge/attack stamina cost; release stops and misses do not shake. Tap produces one strike; dash cancels. Real CameraRig translation visibly changes across frames, amplitude<=0.18, unchanged rotation and melee/skill aim within0.005, complete decay, intensity0/pause/dialogue/snap cleanup. Actual physics melee contact produces spark and shake; received damage produces shake. Actual Skeleton HurtArea/death callback produces exactly one external poof, keeps death state, exactly one EXP drop, survives enemy deletion and frees after playback.
+- melee-final2-rendered.log:76/76, exit0. Existing actual overlap/contact dedup/re-entry/separate targets/cancel/Arcana/impact hold/buffer/dash/target eligibility and real OS-cursor aim checks pass. Old stationary-charge/dash-charge-only synthetic hold cases removed because those attack branches no longer exist; no contact regression was weakened. Initial melee-rendered.log stopped at old _buffer_released lookup; interim melee-final-rendered.log77/78 failed old charged-contact expectation. Those historical logs are not acceptance.
+- mobile-final-rendered.log:33/33, exit0. Actual Player/touch component: hold-repeat, nearby auto aim, concurrent joystick/manual drag, captured fingers beyond circles, cancel/release/dialogue/pause/hide/focus cleanup and fresh-touch re-entry, native carry release, actual textures/layout and four camera yaws. Separate-charge check replaced by button-absence assertion; one removed-button bounds check is obsolete. mobile-rendered.log33/33 is earlier evidence; final run includes the contact spark.
+- waves-rendered.log:371 PASS, WAVE_FAILURES=0, exit0. Actual B1/B2/B3 physical entry, complete configured batches, boss count, health-zero and queue_free removal, clear/gates, one chest, save/restore and teardown preserved. Only the existing fixture custom-user guard was adapted in the disposable copy; repository wave fixture unchanged.
+- web-final-run.log/mobile-web-results.json:4/4 Chromium/Edge device emulation, no page errors. Desktop/touch laptop hidden; Android/iPhone17 controls, packaged art, simultaneous movement+jump and movement+dragged attack/cancel pass. This exports real touch script with explicit stub Player/CameraRig, not full game combat or real phones/Safari. Initial web-run.log lacked module search path; resolved using bundled Playwright via NODE_PATH, no install/download.
+- Visual inspection: bundled poof/hit-spark rendered contact sheets; combat-death-poof.png shows compact poof at dying Skeleton, mobile-controls.png shows17-action layout without CHARGE; mobile-web-android.png/mobile-web-iphone.png exported layout. Poof uses original49 frames/30fps/pivot metadata at2.2 playback; contact spark original16 frames/30fps at1.8. Existing slash and ice shield assets/cast ring untouched.
+- Diagnostics: vendor BattleFX UID fallbacks and CheatMenu anchor warning persist. Final feedback9 ObjectDB/1 resource, melee8/1, waves12/1 at shutdown; exact object origins not investigated or claimed fixed. No final script parse/compile/runtime exceptions. Review actual mobile-final-rendered.log for its exit counts. Import log has existing2 ObjectDB exit warning. git diff --check passes with existing CRLF normalization warnings only.
+- Limitations: no physical Android/iPhone multitouch, Safari/WebKit, safe areas/orientation/device performance, full-game Web build/hosting, natural campaign feel/balance, all enemy/cinematic variants or independent reviewer acceptance. Existing recorded cross-owner user authorization retained; no invented sign-off. Source worktree already had extensive dirty changes and .godot/uid_cache.bin modified; preserved, no hand-edit/discard. Existing source editor may auto-generate .uid/.import sidecars. No map/library generators, new external art, production saves, commit or push.
+
+Final task status: implementation complete for requested input/feedback scope; controlled runtime checks pass. Production and campaign acceptance, real phone/Safari/full-game Web performance and independent review remain pending. Existing shutdown cleanup warnings remain known diagnostics. No commit/push requested or performed.
+
+
+## N131 — Readable melee hitbox slash (2026-12-01)
+Owner: Bao. Explicit user request: add slash feedback so the player can understand attack reach. Scope: existing WeaponAttack visual integration, a small runtime range-slash helper/shader and actual-scene verification. Reuse exported pixelfx melee/sword-slash frames; no raster/legacy slash/shield edits and no combat, enemy, map or save-rule changes. Existing dirty N124–N130 work preserved; no new cross-owner edits or independent reviewer approval claimed.
+Acceptance before implementation: a ground-plane slash footprint is aligned to the actual BoxShape3D transform/size (including equipment width/reach and reach enchant); low wind-up preview and brighter active window make the real X/Z footprint readable in all four directions. Reuse existing art inside a translucent edge/fill constrained to that footprint. Keep depth testing, pause with the attack timeline, hide immediately on exit/dash/cancel, and reuse one mesh per Player without accumulation. Authored billboard slash, committed strike direction, hold-repeat, hit timing/damage/dedup and all previous FX remain unchanged. Checks: disposable Godot/custom user actual Player, four facings/five weapons/reach enchant, rendered visual footprint/active window/cancellation/pooling and existing melee regression. Physical phones/natural campaign remain separate. Status: in progress, runtime unverified.
+
+N131 rendered iteration: initial fixture84/86 missed the first short active window while first Player/HUD/shader pipelines initialized; later19 direction/weapon cases and geometry/cancel checks passed. Add initial fixture warm-up before timed cases; preserve original failed log. Visual inspection found the north-facing ground slash covered by the Player billboard. Keep a subtle exact-footprint ground plane and draw the existing slash on a second plane near the top of that same real hitbox, both depth-tested and X/Z-constrained; one reusable helper with two fixed meshes, no per-strike allocations. This refines the earlier one-mesh assumption for four-direction readability without changing hitbox/damage. Final verification pending.
+
+
+N131 FINAL IMPLEMENTATION GROUP — 2026-12-01
+User requested slash effects to reveal the attack hitbox range. Bao-owned cosmetic integration complete and controlled-runtime verified; no independent acceptance or teammate sign-off invented. Prior dirty changes preserved.
+Files and purposes:
+- scenes/player/states/weapon_attack.gd: create/reuse the range helper; drive visuals from existing strike progress/active flag; hide on strike reset/end/exit; all collision/damage/aim behavior preserved.
+- scenes/player/melee_range_vfx.gd: cosmetic child of actual BoxShape3D, two fixed meshes with shared box-sized geometry, atlas metadata sampling and per-attack timing/cancellation.
+- scenes/player/melee_range_vfx.gd.uid: Godot-generated stable helper script identity copied from disposable import.
+- scenes/player/melee_range.gdshader: depth-tested nearest-filtered stock atlas slash and subtle actual-footprint rim/fill; no depth-test bypass.
+- scenes/player/melee_range.gdshader.uid: Godot-generated stable shader identity copied from disposable import.
+- tests/melee_range_check.gd: guarded actual-scene86-case fixture for five weapons/four directions, exact footprint geometry, reach enchant, pause/dash/repeat/cleanup; untimed initial render warm-up.
+- tests/melee_range_check.gd.uid: Godot-generated stable fixture script identity.
+- tests/melee_range_check.tscn: entry scene for the focused range fixture.
+- specs/001-integrate-basement-stage/spec.md: latest explicit range-feedback requirement and non-gameplay scope.
+- specs/001-integrate-basement-stage/plan.md: narrow rendering integration and validation boundaries.
+- specs/001-integrate-basement-stage/tasks.md: pre-implementation acceptance, visual refinement and final implemented/verified/pending state.
+- specs/001-integrate-basement-stage/validation.md: actual rendered results, historical failures, diagnostics and limits.
+- specs/002-mobile-controls/validation.md: shared combat visual scope, unchanged touch input and no new device acceptance.
+- docs/project-changes-2026-11-14.txt: cumulative per-file/status/integration/evidence/limits record.
+- docs/validation/melee-range-2026-12-01/: exact included evidence files combo-range-axe.png, combo-range-enchanted-spear.png, combo-range-spear.png, combo-range-sword-down.png, combo-range-sword-left.png, combo-range-sword-right.png, combo-range-sword-up.png, import.log, melee-rendered.log, range-final-rendered.log, range-rendered.log. Logs retain initial84/86 and final86/86 range checks, final76/76 melee regression and import diagnostics; PNGs are final rendered direction/weapon/enchant visuals. Any generated image .import sidecars are engine metadata, not hand-edited caches.
+Integration effects: only WeaponAttack owns and advances the additional visual helper; it inherits actual BoxShape3D width/depth/offset/scale/rotation, with no duplicate weapon-range constants. Two depth-tested planes are reused across every strike (subtle lower footprint, raised existing-art cut for north-facing readability), share geometry and cached texture, and are freed with Player. Existing main slash, shield, contact/Arcana/EXP/camera/mobile/save behavior preserved. No assets modified or downloaded and no shared enemy/map/UI-input code changes.
+
+
+## N131 validation — Slash communicates actual hitbox (2026-12-01)
+- Final range-final-rendered.log:86/86, engine exit0. Godot4.7.2 Compatibility/ANGLE,960x540 rendered, disposable ArcanaMeleeN124/custom user directory and fixture-specific save. Actual Player sword/axe/spear/dagger/starter Blade at down/right/up/left directions: real active hit window reached, visual active strength1, all four rendered mesh footprint corners match actual transformed BoxShape3D within0.001, and strike heading stays committed. Reach3 enchant expands the real spear box and visual together. Pause freezes atlas frame, dash hides immediately, sustained hold reuses one helper/two meshes without accumulating effects and release/combo end leaves no visible indicator.
+- melee-rendered.log:76/76, engine exit0. Existing real physics damage/dedup/separate/re-entrant contacts, interruption, health/Arcana callbacks, impact hold, buffering/dash, aim eligibility and actual OS-cursor direction checks remain passing. No damage/range/input/timing logic changed by N131.
+- Visual inspection: final combo-range-sword-down/right/up/left.png, combo-range-axe.png, combo-range-spear.png and combo-range-enchanted-spear.png. Initial ground-only version was hidden by the Player billboard when facing north; upper in-box cut makes that direction readable while lower footprint remains grounded. All art pixels stay inside the plane extents. Existing sword-slash PNG/JSON and authored billboard slash remain unchanged; no generated bitmap or external art.
+- Historical range-rendered.log:84/86, first sword-down case missed the short active window while subsequent19 scenarios passed. Initial Player/HUD/shader startup timing is a hypothesis, not an instrumented diagnosis; adding an initial untimed warm-up to the fixture yields86/86. No cold-start performance fix or natural first-attack acceptance is claimed. Original failed log retained; current PNGs are final-render screenshots.
+- Diagnostics: no final GDScript/shader parse/compile/runtime exceptions observed. Existing vendor BattleFX UID fallbacks and CheatMenu anchor warning persist; final range25 ObjectDB/1 resource and melee30/3 reported at shutdown, exact object origins not investigated or claimed fixed. Import log retains2 ObjectDB shutdown warning. git diff --check passes with existing CRLF normalization warnings.
+- Limits: controlled fixtures, not a natural campaign; no physical phones/Safari/full-game Web GPU/performance or cold-start acceptance, all terrain/cover occlusion scenarios, independent owner/reviewer agreement. Root worktree was already extensively dirty including tracked .godot/uid_cache.bin; preserved, no cache hand-edit/discard, no map/library generator, production-save/settings write, commit or push.
+
+
+### N131 final state
+- [x] Existing slash atlas reused for an in-box cut plus subtle exact-footprint preview; size/rotation inherit actual hitbox, equipment and reach enchant. No art/damage/timing/input changes.
+- [x] Low wind-up, bright active frame, frozen pause/impact phase, immediate dash/exit/end hiding and one reusable two-mesh helper implemented.
+- [x] Actual Player rendered range86/86 across five weapons/four directions; existing melee76/76 including OS cursor. All four sword directions and spear/axe/enchant screenshots inspected.
+- [ ] Natural campaign/cold-start performance, real phones/full-game Web GPU and independent reviewer acceptance remain unverified. Existing engine shutdown cleanup warnings remain. See N131 validation and evidence directory; no commit/push.
+
+No commit/push performed.
+
+
+## N132 — Single horizontal sword sweep, corrected user intent (2026-12-01)
+Owner Bao. User clarifies N131: one animated sword sweep lying flat in X/Z and sized to actual hitbox, not a rectangular footprint/overlay. Supersede N131 rim/fill/two-plane design. Scope existing melee_range helper/shader and WeaponAttack visual dispatch only; reuse unchanged bundled sword-slash atlas, crop transparent padding in UVs, one reusable horizontal mesh near top of real hit volume for top-down readability. Remove old duplicate camera-facing normal slash dispatch. Preserve normal attack timing/damage/contact/hold/aim, all non-melee effects, enemy/map/save code and baseline dirty work. Acceptance before implementation: no footprint/border/fill, one animated visible crescent per strike, its plane X/Z dimensions/transform follow hitbox including equipment/enchant, moving frames and alternating sweep, immediate dash/end cleanup, no growth with hold. Checks existing actual Player range fixture updated for single elevated plane and animation progression, four facings/five weapons/enchant, rendered screenshot inspection and76-case melee regression. No new owner approval or natural/device acceptance claimed.
+
+
+## N133 — Match Arcana-to-personal page-turn direction (2026-12-01)
+Owner Bao. User explicitly requests Arcana/Ấn -> personal skills to flip in the same direction as Arcana -> elemental skills. Inspect actual current tab IDs and turn sheets; preserve all other tab directions, five-leaf cadence, page content and pause ownership. Scope one direction-selection branch in ui/skill_tree_layout.gd (already dirty) and observed-sheet assertions in existing arcana_book_check fixture. Acceptance before implementation: both Arcana exits use the same existing RIGHT sheet and complete on the selected tab with normal book tint/content; other transitions unchanged. Validate actual rendered book transition/atlas sheets in disposable project/custom user, not just a static expression. No independent reviewer acceptance claimed.
+
+
+N132 FINAL IMPLEMENTATION GROUP — 2026-12-01
+Task: corrected user intent, one horizontal sword-sweep animation sized to actual hitbox. Implemented and controlled-runtime verified; supersedes N131 presentation, no independent acceptance. Bao scope only.
+Files/purposes:
+- scenes/player/melee_range_vfx.gd: one reusable horizontal mesh, actual BoxShape3D X/Z/upper height, UV crop of existing blade pixels, advancing crescent/fade/mirror, pause/impact/cancel synchronization. Removes prior second mesh and ground footprint.
+- scenes/player/melee_range.gdshader: sample transparent slash RGBA only; removed rim, fill and footprint uniforms. Depth testing retained.
+- scenes/player/states/weapon_attack.gd: remove duplicate old normal billboard FX dispatch, one-use visual flag and unused FX tip-placement functions; retain actual swing/contacts/controls.
+- tests/melee_range_check.gd: adapt real geometry expectation to upper in-box plane, assert one horizontal mesh per weapon/direction and atlas advancement; keep86 prior meaningful checks and add21 (107 total).
+- specs/001-integrate-basement-stage/spec.md, plan.md, tasks.md, validation.md: corrected design/integration/status/evidence and acceptance limits; previous N131 history preserved.
+- specs/002-mobile-controls/validation.md: shared visual correction and explicit unchanged touch routing/no device acceptance.
+- docs/project-changes-2026-11-14.txt: cumulative per-file/integration/status/evidence record.
+- docs/validation/horizontal-sweep-2026-12-01/: exact evidence files combo-range-axe.png, combo-range-enchanted-spear.png, combo-range-spear.png, combo-range-sword-down.png, combo-range-sword-left.png, combo-range-sword-right.png, combo-range-sword-up.png, melee-rendered.log, sweep-rendered.log; final sweep/melee logs and four-facing/weapon/enchant rendered images. Engine-generated image .import sidecars, if later generated, are metadata.
+Integration: one shared normal-melee sweep inherits real collision transform and equipment scale. No hitbox dimensions, damage/timing, targeting/hold-repeat, non-melee VFX, enemy, map, save or asset resources modified. Existing dirty work and tracked .godot/uid_cache.bin preserved.
+
+
+## N132 validation — Single horizontal sword sweep (2026-12-01)
+- Godot4.7.2 Compatibility/ANGLE, rendered960x540 disposable ArcanaMeleeN124/custom user and unique fixture save. docs/validation/horizontal-sweep-2026-12-01/sweep-rendered.log:107/107, engine exit0. Existing actual Player fixture expanded to assert exactly one mesh with horizontal normal at five weapons x four directions, matching actual BoxShape3D corners/width/depth/rotation/upper in-box height, active visibility, reach3 enchant, advancing atlas frames, frozen pause, immediate dash hiding, repeated hold without FX accumulation and final release/end cleanup. Untimed fixture render warm-up retained; no cold-start performance acceptance claimed.
+- Same source melee-rendered.log:76/76, engine exit0. Actual collision/contact dedup/re-entry/separate targets/interruption, impact hold, callbacks, buffering/dash and real OS-pointer targeting remain passing. N132 changes only normal-attack visual dispatch/helper/shader.
+- Final screenshots inspected: combo-range-sword-down/up/right/left.png, axe/spear and enchanted-spear captures. One moving crescent is horizontal and follows attack reach; previous rectangular outline/fill and second duplicate slash are absent. Source sword-slash PNG/JSON unchanged. Sharp from bundled runtime was used read-only to measure visible blade pixels; no bitmap editing/download. Crop UV Rect2(22,16,88,78) is art-specific, while world size is taken from the actual shape.
+- Known diagnostics remain: vendor BattleFX UID fallbacks, CheatMenu anchors, exit ObjectDB/resource-in-use reports (sweep25/1, melee30/3). No final script/shader parse/compile/runtime exceptions. git diff --check passes with existing CRLF warnings only. Physical phones/full-game Web GPU, cold-start performance, natural campaign/terrain coverage and independent acceptance not performed. No generators, production-save/settings writes, cache edits, commit or push.
+
+N133 FINAL IMPLEMENTATION GROUP — 2026-12-01
+Task: Arcana -> personal skills page-turn matches Arcana -> elemental skills. Bao-owned scoped UI presentation implemented and controlled-runtime verified; no teammate/reviewer sign-off inferred.
+Files/purposes:
+- ui/skill_tree_layout.gd: change one existing turn-sheet selection condition; source Arcana uses RIGHT for either target, preserving other routes and existing dirty UI changes.
+- tests/arcana_book_check.gd: compare actual atlas sheets during both live exit tweens, capture personal turn and assert final character tab/tint/pause; existing reward/slot/save/UI checks retained.
+- specs/001-integrate-basement-stage/spec.md, plan.md, tasks.md, validation.md: explicit user requirement, implementation boundary, result and limitations.
+- docs/project-changes-2026-11-14.txt: cumulative group/file/purpose/integration/diagnostic record.
+- docs/validation/book-turn-direction-2026-12-01/: exact evidence files arcana-to-personal-turn.png, book-rendered.log;33-check rendered log and live transition screenshot.
+Integration: only Arcana-source page direction condition changes; same right-turn sheet, five-leaf cadence, final refresh and pause flow reused. No book art, progression or save format changes.
+
+
+## N133 validation — Arcana to personal matches elemental turn (2026-12-01)
+- docs/validation/book-turn-direction-2026-12-01/book-rendered.log:33 checks/0 failures, engine exit0, actual B1 Stage/Arcana/SkillTree in the same disposable Godot4.7.2 Compatibility/ANGLE project/custom user directory. Only fixture custom-user guard was adapted in the disposable copy (ArcanaN116-review -> ArcanaMeleeN124); production guard/source path unchanged.
+- During live tween, Arcana -> weapon/elemental observed BOOK_TURN_RIGHT_SHEET; after returning to Arcana, Arcana -> character/personal observed that same sheet at0.5s. Final personal tab completes with normal tint and retained book pause ownership. Existing five-turn timing, pause restoration, claim/inscription/overwrite/slots/save/reload and responsive book checks also pass. arcana-to-personal-turn.png inspected during actual animation.
+- Source diff against task baseline: one direction-selection condition changed in skill_tree_layout.gd; all pre-existing dirty UI content preserved. No other page navigation rule was changed.
+- Known diagnostics: vendor UID fallback/anchor warnings and shutdown4 ObjectDB/1 resource remain; no final script parse/compile/runtime exceptions. Real touch-device/browser animation and independent visual acceptance remain unverified. No production-save/settings writes, cache edits, commit or push.
+
+
+### N132 final state
+- [x] Superseded N131 rectangle/ground preview with one animated horizontal sword sweep, cropped from unchanged existing art and fitted to real box size/heading/reach/enchant. Removed duplicate normal billboard slash; gameplay untouched.
+- [x] Rendered actual Player sweep107/107, melee76/76; all four facings and enlarged spear screenshots inspected.
+- [ ] Natural campaign/cold-start/device/full-game Web performance and independent acceptance remain unverified; existing engine shutdown cleanup warnings persist.
+
+### N133 final state
+- [x] Arcana -> personal now uses the same existing RIGHT animation as Arcana -> elemental. Other tab directions/cadence/content/pause unchanged.
+- [x] Rendered actual Arcana book33/33 including observed live sheet equality and final personal-page pause/tint.
+- [ ] Real-device/browser animation and independent reviewer acceptance remain unverified. No commit/push.
+
+No commit/push performed.
+
+
+## N134 — Ground-level full-width elemental sweep (2026-12-01)
+Owner Bao. User requests lowering the single horizontal sword sweep almost to the ground, filling the hitbox width, and coloring by element. Supersedes N132 upper-plane placement and weak source-tint treatment. Scope existing melee_range helper/shader, its WeaponAttack configure color argument and existing actual Player sweep fixture. Preserve one mesh, actual box X/Z/reach/enchant, normal strike timings/damage/contacts/aim/hold, other FX, assets and unrelated dirty work. Acceptance before implementation: the plane sits at the real hitbox bottom+0.025 (authored Player ground height~0.075), width/depth still match actual box; animated per-frame source crop removes width padding so the bright blade occupies~90%+ of plane width during active frames. Recolor source blue to Wind mint, Fire orange/red, Ice blue and Lightning yellow with a bright white core, based on equipped resonance. Neutral blade remains pale. Preserve depth test and natural actor/terrain occlusion, pause/impact/dash/end cleanup. Check actual Player all facings/five weapons/enchant, rendered frame motion, low height, mesh count, actual elemental colors/screenshots and relevant melee regression in disposable project/custom user. Phone/full-game Web/campaign acceptance and independent sign-off remain separate.
+
+
+N134 FINAL IMPLEMENTATION GROUP — 2026-12-01
+User requests almost-ground-height sword sweep, large enough across actual hitbox, and elemental color. Bao-owned implementation and controlled runtime verified; no independent acceptance/sign-off invented. Existing dirty work including N133 page-turn correction preserved.
+Included files/purposes:
+- scenes/player/melee_range_vfx.gd: lower existing one-plane effect to actual box bottom+0.025; measured per-frame vertical source crop to remove width padding; local elemental/neutral palette function; preserve mesh count/animation/cancellation.
+- scenes/player/melee_range.gdshader: recolor source luminance to selected element and retain bright white core, replacing weak blue multiply treatment; depth testing/transparent single slash unchanged.
+- scenes/player/states/weapon_attack.gd: pass equipped-resonance slash palette into existing helper configure; all gameplay and other visual dispatch unchanged.
+- tests/melee_range_check.gd: expect low-plane geometry; actual source-pixel coverage>=90% and real equipped color assertions across20 weapon/direction cases; capture all elemental/neutral right-facing variants; retain prior107 checks (147 total).
+- specs/001-integrate-basement-stage/spec.md: latest low/width/color requirement overrides elevated N132 presentation.
+- specs/001-integrate-basement-stage/plan.md: UV-only sizing/recolor integration and actual-scene verification.
+- specs/001-integrate-basement-stage/tasks.md: pre-implementation criteria and final implemented/verified/pending status.
+- specs/001-integrate-basement-stage/validation.md: actual147/76 runtime evidence, diagnostics and acceptance limits.
+- specs/002-mobile-controls/validation.md: shared presentation result and unchanged mobile input/no real-device acceptance.
+- docs/project-changes-2026-11-14.txt: cumulative file/purpose/task/integration/evidence/known-errors/limits record.
+- docs/validation/ground-element-sweep-2026-12-01/: exact included evidence files combo-range-axe.png, combo-range-dagger.png, combo-range-enchanted-spear.png, combo-range-spear.png, combo-range-starter_blade.png, combo-range-sword-down.png, combo-range-sword-left.png, combo-range-sword-right.png, combo-range-sword-up.png, melee-rendered.log, sweep-rendered.log. Final logs147/147 sweep and76/76 melee, rendered direction/weapon/element/enchant screenshots; any engine-generated PNG .import sidecars are metadata.
+Shared integration effects: only normal-melee cosmetic height/UV crop/color changes. Mesh still inherits real shape extents/offset/scale/facing; no damage-range or catalog element changes, no input/hold/dash/camera/enemy/map/save changes. Existing source sheets, shield/non-melee effects, original UI page work and tracked caches preserved.
+
+
+## N134 validation — Ground-level width and elemental color (2026-12-01)
+- Godot4.7.2 Compatibility/ANGLE rendered960x540, disposable ArcanaMeleeN124/custom user directory, user://ground-element-sweep-n134-fixture.json. sweep-rendered.log147/147, engine exit0; melee-rendered.log76/76, engine exit0. Evidence: docs/validation/ground-element-sweep-2026-12-01/.
+- Actual Player five weapons x four directions: one horizontal mesh, plane corners match real box X/Z and lower face+0.025 within0.001 (authored ground-relative height~0.075), committed heading/real hit window and bright active state correct. Reading current sampled source pixels at active frames confirms bright blade spans>=90% of world-width UV range, removing prior padding shrinkage while keeping actual mesh extents. Equipment reach/width, reach3 enchant, changing frames, pause freeze, dash hiding, hold reuse and release/end cleanup remain passing.
+- All20 weapon/direction cases verify actual shader palette selected from equipped resonance: sword/lightning yellow, axe/ice blue, spear/fire orange-red, dagger/wind mint, starter Blade neutral pale. Shader replaces source blue body with elemental hue and preserves white highlights. Visual inspection of final right-facing sword/axe/spear/dagger captures confirms distinct colors and low placement; remaining direction/weapon/enchant screenshots retained. Existing source PNG/JSON untouched; bundled Sharp was used read-only to measure source pixels.
+- Existing76-case real melee overlap/contact dedup/re-entry/separate targets/cancel, callbacks, impact/buffer/dash, aim eligibility and actual OS cursor all pass. No damage, hitbox size, element rule, input or camera behavior changed.
+- Known diagnostics: vendor BattleFX UID fallbacks/CheatMenu anchor warnings and shutdown ObjectDB/resource-in-use remain (sweep25/1, melee30/3). No final GDScript/shader parse/compile/runtime exceptions. git diff --check passes with existing CRLF warnings only.
+- Limits: controlled flat-floor fixture, not natural campaign; depth testing intentionally keeps ground slash naturally occluded by actors/terrain (north-facing cut may be partly behind Player). No all-terrain/slope/campaign, physical phones/Safari/full-game Web GPU, cold-start performance or independent reviewer acceptance. Prior extensive dirty changes/cache retained; no production-save/settings writes, generators, art edits/downloads, cache hand-edit/discard, commit or push.
+
+
+### N134 final state
+- [x] Single horizontal sweep lowered to the real hitbox bottom+0.025, width/depth still exactly follow actual hitbox and equipment/enchant. Per-frame UV crop expands visible blade width without increasing damage range.
+- [x] Equipped-element colors implemented: Wind mint, Fire orange/red, Ice blue, Lightning yellow; neutral pale, white core retained. No bitmap edits or duplicate/range-outline FX.
+- [x] Actual Player rendered147/147 plus melee76/76; all four palette screenshots inspected.
+- [ ] Natural campaign/terrain/actor occlusion coverage, cold-start and real phone/full-game Web GPU acceptance, independent review remain unverified. Existing shutdown warnings persist. No commit/push.
+
+No commit/push performed.
+
+
+## N135 — Garden NPC trading, remove backpack shop (2026-12-01)
+User explicitly moves buying/selling to a Garden NPC and removes it from backpack. Bao owns inventory/UI, Lam Garden farm merchant integration under prior recorded N116/N117 cross-owner user authorization; no independent sign-off claimed. Scope InventoryMenu trade UI removal/rejection, existing Farm merchant dialogue/menu (Garden-only item trade), seed_merchant timeline and actual UI/transaction fixture. Reuse existing GameManager buy/sell prices, atomic checkpoint/save transaction guards, merchant sprite, seed/brew paths and UI panel. No shop-price/economy/save schema/map generator changes. Acceptance before implementation: bag has no trade tab or trade entry; Garden NPC can open item buy/sell after dialogue, non-Garden seed sellers cannot; transactions show prices/Gold and protect equipped/starter items/stacks/checkpoint conflicts; close/return releases interaction, stale callbacks cannot trade after closing; seed/brew/harvest and existing bag features remain available. Validate actual Garden/dialogue/menu, real buy/sell persistence/rejection, backpack and relevant progression/farm regressions in disposable project/custom user. Status in progress.
+
+
+## N136 — Tâm Bão sustained nearby Lightning damage for2s (2026-12-01)
+User explicitly changes ultimate_lightning_1 from a burst into continuous Lightning damage to nearby enemies for2 seconds. Bao owns Player/skill; Duy shared periodic-damage delivery helper under prior recorded N116/N117 cross-owner authorization, no independent reviewer acceptance. Scope Player finite physics-time storm, narrow EnemyCharacter periodic-hit delivery through existing HurtArea (same stagger bypass as burn, no AI rewrite), skill-book description, actual-scene fixture. Preserve current7m radius/2.5m floor band,20s cooldown/rage requirement/cinematic and existing damage budget: current scaled4x attack total split into8 fractional ticks at0,.25,..1.75s, effect active until2s. Re-evaluate live eligible nearby targets each tick around current Player; one initial combo consume/first-contact freeze/reward per target, no self-generated rage from DOT or repeated stagger. Stop on death/dialogue/removal; pause freezes duration; no stacking. Retain existing lightning FX/status assets, normal control and other ultimates. Validate per-tick real HP/timestamps, moving targets/player, range/floor/dead exclusions, pause/death/teardown and real Skeleton lethal death/EXP; relevant combat/economy regression. Status in progress.
+
+
+## N137 — Chosen-element normal-attack traits (2026-12-01)
+User explicitly requests normal attacks inherit the chosen element: Fire burns, Ice slows, Lightning stuns, Wind increases attack speed. Bao combat/skill UI; Duy existing enemy status APIs under prior recorded N116/N117 user authorization, no new AI edits or independent review approval. Scope Player selected-element trait delivery, WeaponAttack per-strike element/tempo snapshot and damage-confirmed per-target hook, skill-book descriptions and focused fixture. Source of truth is GameManager.weapon_form chosen through skill tree, not fixed equipment resonance. Before choosing, normal hits have no passive trait; keep equipment-only visual tint fallback. Conservative reversible tuning: existing burn0.5HP/1s refresh/no stacks; Ice50% slow1s; Lightning existing freeze/stun0.2s; Wind25% faster normal swing and combo-end attack recovery. No basic-attack stamina/damage/range change. Use selected element for slash tint after choosing; snapshot at each strike and reset tempo when changing/clearing. Apply states only to real living damage-confirmed normal contacts, once per target per swing; preserve contact/Arcana/skill/ultimate interfaces, N135 shop and N136 storm. Tests actual Player/HitArea/Enemy overlap, no-element/miss/duplicates/multiple victims, Fire tick/refresh, Ice slow/expiry, Lightning stun/release, Wind tempo/recovery and element switching; relevant melee/economy/storm/farm checks. No natural campaign/device balance acceptance claimed. Status in progress.
+
+N135 visual follow-up before final handoff: shop screenshot showed scrolling/focus could hide the merchant title/Gold. Move existing farm-panel title outside scroll (fixed header) and add actual scroll/bounds assertion; retain transaction/list/seed/brew behavior. Earlier30/30 trade,19/19 storm,62/62 economy and68/68 farm results remain historical until final changed-source checks.
+
+N137 scope refinement from source inspection: existing apply_skill_freeze only disables movement; Arcane explicitly stops animation/actions, but Skeleton/common FSM do not. For true Lightning normal-hit stun, add a narrow EnemyCharacter game-time stun API that temporarily pauses its physics AI and current AnimationPlayer, refreshes without stacking, and restores prior processing/playback after0.2s. Drive expiry from the existing Enemy _process so pause stops the stun clock; keep existing freeze/burn APIs unchanged. Include scripts/enemy.gd in N137 boundary under recorded prior Duy coordination authorization; verify real Skeleton attack animation cannot advance during stun and resumes without permanent lock.
+
+N137 interim verification: first trait fixture14/27 because its manual GameManager.reset left0 SP, so all four actual form purchases correctly failed; dependent trait checks were invalid setup. Seed actual initial3 SP in the isolated fixture (same existing N117 convention), retain failed log and rerun. No product skill price/prerequisite change. N135 fixed-title final trade31/31 passed; final current-source regressions pending.
+
+N137 verification follow-up: corrected initial SP setup reaches26/27; actual Ice expiry/restoration check failed while other selected-element traits passed. Existing slow implementation combines a SceneTree wait with a wall-clock deadline and starts another coroutine on every refresh; source shows an early callback can skip restoration, and later duplicate callbacks can restore already-cleared base=-1. Exact failing callback timing was not instrumented (root-cause timing remains hypothesis). Replace this narrow slow lifetime with one game-time remaining duration in existing Enemy _process, refreshed by max duration and restoring base speed once. Test real expiry, pause and repeated-hit refresh. This also affects existing slow skill callers; preserve speed factor/refresh semantics and run relevant regressions under prior shared owner authorization.
+
+
+N135–N137 FINAL HANDOFF — 2026-12-01
+Three explicitly requested objectives implemented and controlled-runtime verified. Preserve all earlier dirty work and recorded Bao/Lam/Duy ownership authorization; no independent reviewer/teammate acceptance inferred.
+
+N135 FINAL IMPLEMENTATION GROUP — Garden NPC item trade
+Task status: implemented; controlled-runtime checks as recorded below. Files/purposes:
+- ui/inventory_menu.gd: remove trade builder/tab/count and refuse obsolete trade entry; preserve ordinary backpack/enchant UI and pre-existing dirty work.
+- levels/sketch/farm_controller.gd: Garden-only merchant signal/menu, catalog-priced buy/sell controls using existing transaction backend; safe back/close/stale callbacks; fixed title/Gold outside scrolling rows; preserve seed/brew/harvest.
+- dialog/timelines/seed_merchant.dtl: add Garden-only item_trade choice after existing seed/brew; clarify seed-shop label and update stale90s farming hint to existing three-round tending.
+- tests/garden_trade_check.gd: actual Garden interact/Dialogic/menu, buy/sell/save/Gold/stack/equipped/stale/checkpoint/back/seed/brew/non-Garden/bag/fixed-header31-case fixture.
+- tests/garden_trade_check.gd.uid: Godot-generated fixture script identity.
+- tests/garden_trade_check.tscn: focused merchant integration entry scene.
+- tests/progression_economy_combo_check.gd: replace obsolete in-backpack shop expectation with rejected trade entry plus ordinary three-tab bag checks; retain economic transaction tests.
+- docs/validation/garden-npc-trade-2026-12-01/: exact evidence files backpack-final.png, backpack.png, economy-rendered.log, farm-final-rendered.log, farm-rendered.log, npc-shop-final.png, npc-shop.png, trade-final-rendered.log, trade-rendered.log. Logs retain initial/intermediate/final runs and rendered images; final acceptance files are named in validation. Later engine-generated image .import sidecars are metadata.
+Shared-system/integration effects: Existing Farm/merchant owns UI entry; GameManager buy/sell prices, atomic persistence and guards remain authoritative and unmodified. Garden scene placement/resources/generators unchanged. Merchant scrolling header corrected after visual review.
+
+N136 FINAL IMPLEMENTATION GROUP — Sustained2s Tâm Bão
+Task status: implemented; controlled-runtime checks as recorded below. Files/purposes:
+- scenes/player/player.gd: finite physics-time2s/8-tick nearby Lightning storm, damage-budget split, target reevaluation, no stacking/self-rage, pause/death/dialogue/removal behavior; preserve cooldown/rage/cinematic and other ultimates.
+- scripts/enemy.gd: narrow apply_periodic_skill_hit API through actual HurtArea with synchronous existing DOT stagger bypass and lethal callback/EXP preservation.
+- ui/skill_tree_layout.gd: Tâm Bão description states continuous nearby Lightning damage for2s; prior page-turn fix preserved.
+- tests/lightning_storm_check.gd: actual Player HP callback cadence/budget/targets/movement/pause/cancel/Skeleton death/EXP/teardown19-case fixture.
+- tests/lightning_storm_check.gd.uid: Godot-generated fixture identity.
+- tests/lightning_storm_check.tscn: focused sustained Lightning integration entry scene.
+- docs/validation/lightning-storm-2026-12-01/: exact evidence files import.log, lightning-storm.png, storm-final-rendered.log, storm-final2-rendered.log, storm-rendered.log. Logs retain initial/intermediate/final runs and rendered images; final acceptance files are named in validation. Later engine-generated image .import sidecars are metadata.
+Shared-system/integration effects: Bao Player plus Duy existing periodic hurt/death interface under prior recorded authorization; fractional HP already supported. Existing scaled4x total budget/7m radius/2.5m floor band/20s cooldown/rage and resource art preserved, presentation now2s. No detached async damage timers.
+
+N137 FINAL IMPLEMENTATION GROUP — Selected-element ordinary traits
+Task status: implemented; controlled-runtime checks as recorded below. Files/purposes:
+- scenes/player/player.gd: chosen-element resolver, trait constants/delivery and Wind tempo multiplier, using existing burn/slow/status art; no trait before choosing.
+- scenes/player/states/weapon_attack.gd: per-strike chosen element/visual snapshot and Wind swing/recovery scaling; once-per-target passive after actual HP drop, before one-impact-hold guard; preserve damage/collision/aim/dedup/hold input.
+- scripts/enemy.gd: game-time true stun pauses/restores prior physics AI/current animation; refreshed single-clock slow expiry restores base once, replacing old coroutine/deadline defect; existing burn unchanged.
+- ui/skill_tree_layout.gd: selected form/tooltips explain ordinary hit traits and duration/tempo; N133 matching Arcana exit direction retained.
+- tests/normal_element_traits_check.gd: real SP form selection/Player contacts, neutral vs selected traits, two-target burn/duplicate/no stack/expiry, slow pause/refresh/restore, Skeleton action stun/resume and Wind tempo/recovery/reset/switch29-case fixture.
+- tests/normal_element_traits_check.gd.uid: Godot-generated fixture identity.
+- tests/normal_element_traits_check.tscn: focused selected-element ordinary combat entry scene.
+- docs/validation/normal-element-traits-2026-12-01/: exact evidence files combo-normal-fire.png, combo-normal-ice.png, combo-normal-lightning.png, combo-normal-wind-to-fire.png, economy-final-rendered.log, economy-rendered.log, import.log, melee-final-rendered.log, melee-rendered.log, traits-final-rendered.log, traits-final2-rendered.log, traits-rendered.log. Logs retain initial/intermediate/final runs and rendered images; final acceptance files are named in validation. Later engine-generated image .import sidecars are metadata.
+Shared-system/integration effects: Chosen skill-tree form is authoritative for normal-hit traits and chosen slash tint; fixed weapon resonance remains stat/art fallback before choosing. No damage/range/stamina/progression price/save schema changes. Shared slow lifecycle also serves existing skills; current economy/farm/storm/melee regressions pass. Prior cross-owner authorization retained, no independent approval invented.
+
+Shared documentation files/purposes for each group:
+- specs/001-integrate-basement-stage/spec.md: explicit latest requirements/tuning and preserved boundaries.
+- specs/001-integrate-basement-stage/plan.md: incremental UI/combat/shared-status integration and verification strategy.
+- specs/001-integrate-basement-stage/tasks.md: pre-implementation scope/criteria, evidence-driven refinements and final implemented/verified/pending status.
+- specs/001-integrate-basement-stage/validation.md: separated N135/N136/N137 results, original failures/corrections, diagnostics and limitations.
+- specs/002-mobile-controls/tasks.md and validation.md: shared held-touch combat path/merchant scope and explicit lack of new real-device acceptance.
+- docs/project-changes-2026-11-14.txt: cumulative per-group included-file purpose/status/integration/evidence/known-error/unfinished-work record.
+
+
+## N135 validation — Garden NPC trade, no backpack shop (2026-12-01)
+- Final docs/validation/garden-npc-trade-2026-12-01/trade-final-rendered.log:31/31, engine exit0, actual Garden Stage/Player/Farm/Dialogic/InventoryMenu in disposable ArcanaMeleeN124/custom user directory, Godot4.7.2 Compatibility/ANGLE rendered. Native startup window requested960x540; existing test-user settings/DPI may size captures differently. No physical-device claim.
+- Actual near-NPC interact reaches dialogue; seed choice2 and brewing choice3 preserved; new item trade choice4 hands directly to merchant UI with Player interaction lock and no residual timeline. Real purchase buttons spend unchanged40 Gold/potion, merge stacks, sell exactly one at existing quarter price and remove final item; equipped starter absent from sales. Save contains Gold/inventory together. Insufficient Gold/checkpoint conflict/stale sale/closed-shop callbacks cannot mutate. Back returns to dialogue, seeds still cost10 Gold, brewing still opens, close restores movement. Non-Garden merchant rejects signal/panel. Bag rejects old trade entry and shows three ordinary tabs, pauses/closes correctly.
+- Final merchant fixed-header screenshot npc-shop-final.png inspected: merchant name and200 Gold remain visible while rows scroll; backpack-final.png shows no trade tab. Earlier npc-shop.png/trade-rendered.log30/30 predate the fixed-header refinement and are retained as history.
+- Current economy-final-rendered.log (under normal-element-traits evidence):62/62, exit0; actual existing prices/save/migration/enchant/stack protections and updated backpack expectation pass. Final farm-final-rendered.log:68/68, exit0; existing active harvest timing/save/reload/seed/brew plus integrated cover/route checks pass after header/status changes. Original economics fixture was61 checks; one additional explicit obsolete-trade rejection assertion makes62, no transaction safety test removed. Only its disposable custom-user guard was adapted.
+- Limits: controlled actual-scene/UI fixtures, not natural full campaign or real touch/browser shop acceptance. No price/schema/generator/map composition change. Existing vendor UID/anchor and shutdown ObjectDB/resource warnings persist (trade4/1, economy4/1, farm6/1); exact object origins not investigated. No final script/shader runtime exceptions. No production saves/settings/cache manipulation, commit or push; no independent reviewer sign-off.
+
+## N136 validation — Tâm Bão sustained nearby Lightning damage (2026-12-01)
+- Final docs/validation/lightning-storm-2026-12-01/storm-final2-rendered.log:19/19, engine exit0, current Player/Enemy source, Godot4.7.2 Compatibility/ANGLE rendered in same disposable custom user project. Earlier storm-rendered.log/storm-final-rendered.log19/19 are prior source snapshots; final2 includes final slow/stun integration.
+- Actual cast produces a fractional first hit, consumes rage and unchanged20s cooldown once, rejects overlapping cast. Real near-target HP signals record exactly8 pulses with first at0 and last~1.75 game seconds; both nearby targets receive preserved total scaled damage. Far/other-floor/hidden exclusions pass, active flag ends at2s with no later hits/no self-rage. Repositioning actual Player causes old target to stop and new nearby target to receive later ticks. Pause freezes HP and elapsed game time, resumes correctly; dialogue/death cancel future damage. Actual Skeleton in ordinary hurt state still receives periodic damage and lethal callback/EXP drop; freeing caster leaves no detached damage loop.
+- lightning-storm.png inspected: existing ultimate presentation and enemy electrical statuses/sparks. No new bitmap/asset/AI rewrite for storm. Tâm Bão description updated to continuous nearby Lightning damage for2s.
+- Limits: no natural campaign balance/all enemy variants/long performance or real phone/browser export, cinematic input playthrough or independent acceptance. Existing vendor UID/anchor and shutdown8 ObjectDB/1 resource warnings persist; import2 ObjectDB. No final parse/compile/runtime exceptions. Unique fixture saves only; no production writes/cache discard/generator/commit/push.
+
+## N137 validation — Selected-element normal attack traits (2026-12-01)
+- Final docs/validation/normal-element-traits-2026-12-01/traits-final2-rendered.log:29/29, engine exit0. Actual Player/HitArea/Enemy and real GameManager form purchase (initial3 SP) in isolated custom user directory. Ordinary fixed-element weapon has no passive before selecting; buying chosen form alone works without first active skill. Choosing Fire on Lightning sword applies Fire to every damaged target and updates slash color; rejected duplicate cannot re-damage/refresh. Real DOT applies0.5 HP and expires; held hits refresh one burn rather than stack. Ice real contact slows4->2, pause freezes timer, duplicate refresh preserves base/factor, expiry restores4. Lightning chosen on neutral Blade pauses actual Skeleton physics AI/AnimationPlayer; pause freezes stun clock, animation cannot advance while stunned, expiry restores both. Wind same-weapon swing beat is base/1.25 and combo recovery0.4s; clearing selection restores baseline, Wind->Fire next hit burns with no retained haste.
+- Actual controlled status screenshots combo-normal-fire/ice/lightning.png and normal-wind-to-fire.png inspected (plain fixture environment, not campaign art). Reuse existing status effects; skill-tree descriptions include traits/durations and selected-element rule.
+- Final melee-final-rendered.log:76/76, exit0 after final slow fix, including actual collision/dedup/separate/re-entrant contacts, callbacks/buffer/dash, target eligibility and real OS-cursor aiming. economy-final-rendered.log62/62, farm-final-rendered.log68/68 and storm-final2-rendered.log19/19 also pass on final shared code.
+- Historical failures retained: traits-rendered.log14/27 used manual GameManager.reset without initial SP, so actual form purchases correctly failed; corrected isolated setup to initial3 SP without product pricing changes. traits-final-rendered.log26/27 exposed real slow expiry not restoring movement. Static old implementation had multiple refresh coroutines and mixed Timer/wall-clock deadlines; exact failing callback timing not instrumented. Replaced with one refreshed game-time slow lifecycle, added pause/refresh cases, final29/29 confirms current restoration. Prior baseline lookup found no external direct use of removed slow deadline property/await slow method.
+- Known diagnostics: existing vendor BattleFX UID fallback/anchor warnings and shutdown resource reports remain (traits20 ObjectDB/5 resources; final melee counts in log). Categories are known; exact leak origins not audited or claimed fixed. No final GDScript/shader parse/compile/runtime exceptions; git diff --check passes with existing CRLF normalization warnings.
+- Limits: controlled fixtures rather than natural campaign balance/all enemy/cinematic/tween variants; no physical phones/Safari/full-game Web performance or independent owner/reviewer acceptance. Tuning is current implementation, not playtester agreement. Prior extensive dirty work and tracked .godot/uid_cache.bin preserved; no production-save/settings writes, cache hand-edit/discard, generators, external art, commit or push.
+
+
+### N135 final state
+- [x] Backpack trade tab/builder/entry removed; actual Garden merchant dialogue owns item buy/sell using existing transaction backend/prices. Seed/brew and inventory equipment/consumables/farm preserved.
+- [x] Fixed merchant title/Gold stays visible while rows scroll. Real dialogue/UI/save/stale/checkpoint/non-Garden checks31/31; economy62/62 and farm68/68 pass.
+- [ ] Natural campaign/phone/browser shop acceptance and independent review remain pending; known shutdown diagnostics remain.
+
+### N136 final state
+- [x] Tâm Bão deals8 fractional Lightning ticks over2s around current Player, preserving old total budget/radius/cooldown/rage; finite targeting, pause/cancel and real periodic lethal callbacks implemented.
+- [x] Actual HP/movement/pause/death/teardown/Skeleton EXP integration19/19, final shared-code regression passes; description/presentation synchronized.
+- [ ] Full campaign balance/all enemy/cinematic variants, real device/browser performance and independent acceptance remain unverified.
+
+### N137 final state
+- [x] Selected-element ordinary attacks: Fire0.5HP/1s refreshable burn, Ice50%/1s slow, Lightning true0.2s action/animation stun, Wind1.25x swing/recovery rate. Selected color/tempo snapshot and per-target damage-confirmed delivery preserve other combat.
+- [x] Slow expiry repaired as one game-time lifecycle after real26/27 failure; restore/pause/refresh now verified. Selected-trait fixture29/29, final melee76/76, economy62/62, farm68/68, storm19/19 pass.
+- [ ] Natural campaign/balance, all actors/cinematics, real phone/full-game Web and independent reviewer acceptance remain unverified. No commit/push; detailed diagnostics/evidence in validation ledger.
+
+Production saves/settings and tracked caches were not validation targets. No new art/download, generator, unrelated refactor, commit or push. Existing vendor UID/anchor and shutdown ObjectDB/resource diagnostics remain known; no cleanup fix or reviewer agreement claimed.
+
+
+## N138 — Reference-style control guide popup (2026-12-01)
+Owner Bao. User requests an instruction popup matching attached visual reference. Add independent HUD canvas: dark translucent card, gold border/title, white labels/cyan instructions below health. Accurate PC InputMap/mobile instructions, non-modal input-transparent body, close and reopen buttons, session-only collapsed state, hidden during menus/dialogue/death. Responsive bounds avoid joystick and action circles. No save/input bindings, combat, map, generator or ownership changes. Actual HUD fixture and existing mobile regression plus rendered screenshot inspection required. Preserve all previous dirty changes/caches. Status in progress; physical phone/Safari and independent reviewer acceptance remain unverified.
+
+### N138 final task state — implemented and controlled-runtime verified
+- [x] Reference-style non-modal dark/gold control card under health; white/cyan rows, close button and question-mark reopen. Body ignores mouse/touch. Session-only collapse survives actual Player/HUD recreation; no save/settings mutation.
+- [x] PC uses current InputMap bindings and refreshes remaps; mobile reads actual action labels, explains joystick and auto/manual aim plus held normal attack. Hidden during dialogue, pause/menus and death; responsive separate canvas avoids joystick/action circles in rendered landscape/portrait.
+- [x] Godot4.7.2 Compatibility/ANGLE actual HUD fixture21/21 and existing actual mobile integration33/33 pass. Three screenshots inspected. Detailed conditions/limits in validation.md and docs/validation/control-guide-2026-12-01/.
+- [ ] Physical phone/Safari, natural full-game usability and independent reviewer acceptance remain unverified. Existing vendor UID fallback, anchor and shutdown diagnostics persist. Prior dirty changes/caches preserved. No commit/push.
+
+N138 every included file and purpose:
+- ui/control_guide.gd — builds/stylizes guide, live PC/mobile rows, session collapse, game-state visibility and responsive control-clear positioning.
+- ui/control_guide.gd.uid — engine-generated stable script identity copied from disposable editor import.
+- ui/hud.tscn — additive guide script and independent layer21; pre-existing mobile integration retained.
+- tests/control_guide_check.gd — guarded actual Player/HUD fixture and PC remap/state/layout checks; uses isolated custom user saves.
+- tests/control_guide_check.gd.uid — engine-generated fixture script identity.
+- tests/control_guide_check.tscn — controlled fixture entry scene.
+- specs/001-integrate-basement-stage/tasks.md and specs/002-mobile-controls/tasks.md — scope, acceptance and final implemented/verified/pending state.
+- specs/001-integrate-basement-stage/validation.md and specs/002-mobile-controls/validation.md — observed conditions/results, visual inspection and explicit limitations.
+- docs/validation/control-guide-2026-12-01/import.log — disposable import output.
+- docs/validation/control-guide-2026-12-01/guide-rendered.log — actual guide21/21 output and diagnostics.
+- docs/validation/control-guide-2026-12-01/mobile-regression.log — existing mobile33/33 output and diagnostics.
+- docs/validation/control-guide-2026-12-01/desktop.png, mobile-landscape.png, mobile-portrait.png — inspected rendered HUD evidence.
+- docs/project-changes-2026-11-14.txt — cumulative N138 implementation/verification/file/integration record.
+
+N138 integration/evidence/limits:
+## N138 validation — Reference-style HUD control guide (2026-12-01)
+- Shipped ui/hud.tscn now instantiates independent layer21/control_guide.gd above existing mobile layer20; no combat/input binding changes. Card body/containers/labels use MOUSE_FILTER_IGNORE; only close/reopen buttons capture GUI input and have no keyboard focus. Session static collapse is not saved. Auto-hide uses actual Player health/dialogue/gameplay-menu guards (skill book owns pause). PC labels read current InputMap; mobile labels read actual mobile_controls.
+- docs/validation/control-guide-2026-12-01/import.log: disposable editor/import succeeds. guide-rendered.log: CONTROL_GUIDE_RESULT21/21 FAILURES=0, engine exit0. Actual Player/HUD instantiated in tests/control_guide_check.tscn, isolated custom user directory ArcanaMeleeN124 on Godot4.7.2 Compatibility/ANGLE, Dummy audio. Checks initial expanded card, pointer-transparent body, PC movement/held attack/skill text, live remap P and restore, close/reopen via signals, static collapse across HUD recreation, hide/return for dialogue/pause/death; simulated mobile component with real textures/buttons/labels; card viewport bounds and no joystick/action-circle intersections in landscape/portrait. Does not claim physical button pressing from signal checks or physical-device acceptance.
+- mobile-regression.log: MOBILE_MENTOR_RESULT33/33 FAILURES=0, engine exit0. Existing actual Player/mobile fixture verifies real viewport touch dispatch for moving while held attacking, release/cancel/pause/focus behavior, target aim and four CameraRig yaws. No mobile control routing/layout changed for N138.
+- Inspected desktop.png and mobile-landscape.png (1440x900) and mobile-portrait.png (540x960): dark translucent rounded gold card/title, white/cyan aligned rows, below health and clear of joystick/action buttons, text contained. Gray controlled fixture background rather than campaign art. Startup 960x540 is overridden by test-user settings; portrait size is set by fixture.
+- Known diagnostics: pre-existing BattleFX invalid UID path fallbacks and CheatMenu anchor warning; guide shutdown4 ObjectDB/1 resource and mobile8 ObjectDB/3 resources. Exact origins not audited/fixed. No GDScript/shader parse/compile/runtime exception. No production save/settings access, tracked cache hand-edit/discard, generator, external art, commit or push. Physical phone/Safari, natural campaign usability, full-game Web perf and independent owner/reviewer acceptance unverified.
+
+Acceptance distinction: user requested visual reference; task implemented and controlled-runtime checks passed. No teammate/reviewer agreement or physical-device acceptance invented. Preserve prior N124–N137 and other dirty work, including tracked .godot/uid_cache.bin; source editor/import ran only in disposable project. No commit/push.
+
+N138 final static verification: git diff --check exit0; only existing CRLF normalization warnings. Additional included file docs/validation/control-guide-2026-12-01/diff-check.log records that output. New guide/fixture scripts checked for whitespace. HUD compared against pre-N138 temporary backup: one script resource and one additive GuideLayer/Control only, preserving prior mobile layer and all existing nodes.

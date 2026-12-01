@@ -16,6 +16,9 @@ extends Node3D
 func _ready() -> void:
 	if get_node_or_null("Hud") == null:
 		add_child(preload("res://ui/hud.tscn").instantiate())
+	var arcana := preload("res://ui/arcana_rewards.gd").new()
+	arcana.name = "ArcanaRewards"
+	add_child(arcana)
 	GameManager.register_stage(self)
 	load("res://levels/objects/experience_point/floor_clear_chest.gd").restore_pending.call_deferred(self)
 

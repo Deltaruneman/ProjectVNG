@@ -50,6 +50,9 @@ func try_parry() -> bool:
 	timer = SUCCESS_TIME
 	var attacker: Node3D = obj.get_node("Direction/HurtArea3D").attacker
 	BattleFX.parry_success(obj, attacker)
+	var rewards := obj.get_parent().get_node_or_null("ArcanaRewards")
+	if rewards != null:
+		rewards.on_parry(obj)
 	if is_instance_valid(attacker) and attacker.has_method("parry_from_player"):
 		attacker.parry_from_player(obj)
 	elif is_instance_valid(attacker) and attacker is EnemyCharacter:

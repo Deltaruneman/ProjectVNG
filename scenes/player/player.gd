@@ -1,5 +1,91 @@
 class_name Player
 extends BaseCharacter
+
+func _prime_combo(enemy: EnemyCharacter, form: String) -> void:
+	if enemy.health <= 0 or form != GameManager.weapon_form or not GameManager.unlocked_skills.has("active_%s_1" % form):
+		return
+	var mark := enemy.get_node_or_null("ArcanaComboMark") as Timer
+	if mark == null:
+		mark = Timer.new()
+		mark.name = "ArcanaComboMark"
+		mark.one_shot = true
+		enemy.add_child(mark)
+	mark.set_meta("form", form)
+	mark.set_meta("owner_id", get_instance_id())
+	mark.start(5.0 if form == "fire" and GameManager.skill_allocations.has("evo_fire_ember") else 4.0)
+	var label := enemy.get_node_or_null("ComboMarkLabel") as Label3D
+	if label == null:
+		label = Label3D.new()
+		label.name = "ComboMarkLabel"
+		label.font_size = 24
+		label.outline_size = 8
+		label.pixel_size = 0.015
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.no_depth_test = true
+		label.position = enemy.to_local(enemy.sprite.to_global(Vector3(0.0, enemy.sprite.get_aabb().end.y + 1.1, 0.0)))
+		enemy.add_child(label)
+		mark.timeout.connect(label.hide)
+	label.text = "ẤN " + str({"wind": "PHONG", "fire": "HỎA", "ice": "BĂNG", "lightning": "LÔI"}.get(form, ""))
+	label.modulate = {"wind": Color("9effce"), "fire": Color("ffb56b"), "ice": Color("9ceaff"), "lightning": Color("dbc2ff")}.get(form, Color.WHITE)
+	label.show()
+	BattleFX.impact(enemy, enemy.global_position + Vector3.UP * 1.5, form, Vector3.ZERO, 0.24)
+
+func _consume_combo(enemy: EnemyCharacter, base_damage: int) -> int:
+	if enemy.health <= 0 or not GameManager.unlocked_skills.has("active_%s_1" % GameManager.weapon_form):
+		return 0
+	var mark := enemy.get_node_or_null("ArcanaComboMark") as Timer
+	if mark == null or mark.is_stopped() or mark.get_meta("form", "") != GameManager.weapon_form or mark.get_meta("owner_id", 0) != get_instance_id():
+		return 0
+	mark.stop()
+	var label := enemy.get_node_or_null("ComboMarkLabel") as Label3D
+	if label != null:
+		label.hide()
+	var form := GameManager.weapon_form
+	BattleFX.impact(enemy, enemy.global_position + Vector3.UP, form, Vector3.ZERO, 0.7)
+	if form == "ice":
+		enemy.apply_skill_freeze(0.6)
+	elif form == "fire":
+		enemy.apply_skill_burn(self)
+	var lock := get_node_or_null("ComboRewardLock") as Timer
+	if lock == null:
+		lock = Timer.new()
+		lock.name = "ComboRewardLock"
+		lock.one_shot = true
+		add_child(lock)
+	if lock.is_stopped():
+		lock.start(0.3)
+		stamina = minf(MAX_STAMINA, stamina + (16.0 if form == "wind" else 8.0))
+		stamina_changed.emit(stamina, MAX_STAMINA)
+		if form == "lightning":
+			for id: Variant in _active_skill_cooldowns:
+				_active_skill_cooldowns[id] = maxf(0.0, float(_active_skill_cooldowns[id]) - 0.5)
+
+	return maxi(1, ceili(float(base_damage) * 0.5))
+
+func _arm_combo() -> void:
+	var charge := get_node_or_null("ComboAttunement") as Timer
+	if charge == null:
+		charge = Timer.new()
+		charge.name = "ComboAttunement"
+		charge.one_shot = true
+		add_child(charge)
+	charge.set_meta("form", GameManager.weapon_form)
+	charge.start(5.0)
+
+func _combo_contact_damage(area: Node, damage: float) -> float:
+	var enemy := _get_enemy_from_hurt_area(area as Area3D)
+	return damage + float(_consume_combo(enemy, ceili(damage))) if enemy != null else damage
+
+func _melee_combo(area: Area3D) -> void:
+	var enemy := _get_enemy_from_hurt_area(area)
+	if enemy == null or enemy.health <= 0:
+		return
+	var charge := get_node_or_null("ComboAttunement") as Timer
+	if charge != null and not charge.is_stopped():
+		charge.stop()
+		if charge.get_meta("form", "") == GameManager.weapon_form:
+			_prime_combo(enemy, GameManager.weapon_form)
+
 const OFFHAND_PROJECTILE := preload("res://scenes/objects/offhand_projectile.gd")
 const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
 const BattleFX := preload("res://scenes/player/battle_vfx.gd")
@@ -49,11 +135,15 @@ signal active_skill_slot_changed(slot: int, skill_id: String)
 var rage := 0.0
 var stamina := MAX_STAMINA
 var attack_input_cooldown := 0.0
+var _melee_pointer_input := true
 var _stamina_regen_delay := 0.0
 var _health_regen_elapsed := 0.0
 var _health_regen_rank := 0
 var stamina_exhausted := false
 const MAX_RAGE := 100.0
+const NORMAL_ICE_SLOW_DURATION := 1.0
+const NORMAL_LIGHTNING_STUN_DURATION := 0.2
+const NORMAL_WIND_SPEED_MULTIPLIER := 1.25
 var selected_active_slot := 1
 const ACTIVE_SKILL_COOLDOWNS := {
 	"basic_dagger": 1.2,
@@ -69,6 +159,15 @@ const ULTIMATE_SKILL_COOLDOWNS := {
 	"ultimate_lightning_1": 20.0, "ultimate_lightning_2": 25.0,
 }
 var _active_skill_cooldowns: Dictionary = {}
+const LIGHTNING_STORM_DURATION := 2.0
+const LIGHTNING_STORM_INTERVAL := 0.25
+const LIGHTNING_STORM_TICKS := 8
+const LIGHTNING_STORM_RADIUS := 7.0
+var _lightning_storm_active := false
+var _lightning_storm_elapsed := 0.0
+var _lightning_storm_tick := 0
+var _lightning_storm_total_damage := 0
+var _lightning_storm_contacts: Dictionary = {}
 var _ultimate_cooldown_remaining := 0.0
 var _ultimate_cinematic_running := false
 var _ultimate_visual_layer: CanvasLayer
@@ -134,7 +233,10 @@ func _ready() -> void:
 	maxjump = 1
 	fsm = FSM.new(self, $States, $States/Idle, true)
 	super._ready()
+	$Direction/HitArea3D.contact_filter = $States/Attack.accept_melee_contact
+	$Direction/HitArea3D.hitted.connect($States/Attack.on_melee_contact)
 	$Direction/HitArea3D.hitted.connect(_on_attack_hit)
+	$Direction/HitArea3D.contact_damage_modifier = _combo_contact_damage
 	died.connect(_finish_ultimate_presentation)
 	_base_attack_damage = attack_damage
 	_base_max_health = max_health
@@ -236,6 +338,7 @@ func _update_automatic_stairs(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_update_lightning_storm(delta)
 	_update_health_regeneration(delta)
 	_update_stamina(delta)
 	if is_climbing_stairs():
@@ -490,6 +593,12 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.25):
+		_melee_pointer_input = false
+	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
+		_melee_pointer_input = false
+	elif event is InputEventMouseButton or (event is InputEventMouseMotion and event.relative.length_squared() > 0.0):
+		_melee_pointer_input = true
 	if _is_gameplay_menu_open() or is_talking:
 		return
 	if is_climbing_stairs():
@@ -880,8 +989,32 @@ func skill_effect_position(aim: Vector3, distance: float = 0.9, height: float = 
 	return global_position + Vector3.UP * height + aim * distance
 
 
+func get_normal_attack_element() -> String:
+	return GameManager.weapon_form if GameManager.weapon_form in ["wind", "fire", "ice", "lightning"] else ""
+
+func normal_attack_speed_multiplier(element: String) -> float:
+	return NORMAL_WIND_SPEED_MULTIPLIER if element == "wind" else 1.0
+
+func apply_normal_attack_element(enemy: EnemyCharacter, element: String) -> void:
+	if not is_instance_valid(enemy) or enemy.health <= 0.0 or enemy.is_queued_for_deletion():
+		return
+	match element:
+		"fire":
+			enemy.apply_skill_burn(self)
+			BattleFX.enemy_status(enemy, "burning", EnemyCharacter.BURN_DURATION)
+		"ice":
+			enemy.apply_skill_slow(NORMAL_ICE_SLOW_DURATION, 0.5)
+			BattleFX.enemy_status(enemy, "slowed", NORMAL_ICE_SLOW_DURATION)
+		"lightning":
+			enemy.apply_skill_stun(NORMAL_LIGHTNING_STUN_DURATION)
+			BattleFX.enemy_status(enemy, "electrified", NORMAL_LIGHTNING_STUN_DURATION)
+
 func _on_attack_hit(_area: Area3D) -> void:
+	_melee_combo(_area)
 	_weapon_hit_effect(_area, "main")
+	var rewards := get_parent().get_node_or_null("ArcanaRewards")
+	if rewards != null:
+		rewards.on_melee_hit(self, _area)
 	_try_blood_charm_heal()
 	_gain_rage(12.5)
 
@@ -891,6 +1024,7 @@ func _on_skill_hit(area: Area3D, elemental_form: String = "") -> void:
 	_gain_rage(12.5)
 	var enemy := _get_enemy_from_hurt_area(area)
 	if enemy != null:
+		_prime_combo(enemy, elemental_form)
 		if elemental_form == "fire":
 			var burn_duration := EnemyCharacter.BURN_DURATION
 			var burn_damage := EnemyCharacter.BURN_DAMAGE
@@ -974,6 +1108,7 @@ func cast_active_skill(active_id: String) -> bool:
 	var effect_position := skill_effect_position(aim)
 	match active_id:
 		"active_wind_2":
+			_arm_combo()
 			BattleFX.swing(self, effect_position, "wind", aim)
 			_apply_timed_buff(1, 2.0, 5.0)
 		"active_wind_3":
@@ -996,7 +1131,7 @@ func cast_active_skill(active_id: String) -> bool:
 			BattleFX.charge(self, global_position + Vector3.UP * 0.65, "fire", 0.65)
 			var inferno_rank := int(GameManager.skill_allocations.get("evo_fire_inferno", 0))
 			var blast_radius := 5.0 + float(inferno_rank)
-			var timer := get_tree().create_timer(5.0)
+			var timer := get_tree().create_timer(1.2, false)
 			timer.timeout.connect(func() -> void:
 				if is_inside_tree():
 					var blast_center := global_position
@@ -1004,7 +1139,9 @@ func cast_active_skill(active_id: String) -> bool:
 					BattleFX.play_skill_sound(self, "fire_impact")
 					_damage_enemies_in_shape(blast_center, aim, "circle", blast_radius, 0.0, 360.0, damage * 2))
 		"active_fire_3":
-			health = maxf(1, health - 5)
+			if health <= 1:
+				return false
+			health -= 1
 			_fire_rage_sequence.call_deferred(damage, aim)
 		"active_fire_4":
 			var meteor_rank := int(GameManager.skill_allocations.get("evo_fire_meteor", 0))
@@ -1019,6 +1156,7 @@ func cast_active_skill(active_id: String) -> bool:
 			BattleFX.play_pvfx(self, "ice/frost-breath", global_position + Vector3.UP * 0.55, cone_reach * 0.5, Color.WHITE, aim, 0.72)
 			_damage_enemies_in_shape(global_position, aim, "cone", cone_reach, 0.0, cone_half_angle, damage * 2, 2.0 + 0.5 * float(frostbite_rank), 0.0, 2 * shatter_rank)
 		"active_ice_3":
+			_arm_combo()
 			ice_shield = 1
 			_ice_shield_generation += 1
 			var shield_generation := _ice_shield_generation
@@ -1041,6 +1179,7 @@ func cast_active_skill(active_id: String) -> bool:
 			var chain_reach := 7.0 + float(chain_rank)
 			_cast_lightning_beam(aim, damage, chain_reach, chain_rank)
 		"active_lightning_3":
+			_arm_combo()
 			var lightning_rank := int(GameManager.skill_allocations.get("evo_lightning_storm", 0))
 			var stage := get_tree().current_scene
 			if stage == null:
@@ -1088,7 +1227,7 @@ func _cast_lightning_beam(aim: Vector3, skill_damage: int, reach: float, chain_r
 	if impact_direction.length_squared() < 0.001:
 		impact_direction = Vector3(beam_direction.x, 0.0, beam_direction.y)
 	var hit_position := target_position
-	hurt_area.take_damage(impact_direction.normalized(), skill_damage * 2, self)
+	hurt_area.take_damage(impact_direction.normalized(), skill_damage * 2 + _consume_combo(target, skill_damage * 2), self)
 	_gain_rage(12.5)
 	if is_instance_valid(target):
 		var freeze_duration := 0.45 + 0.2 * float(chain_rank) + elemental_status_duration_bonus(true)
@@ -1221,7 +1360,7 @@ func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reac
 			var impact_direction := offset_3d.normalized()
 			if impact_direction.length_squared() < 0.001:
 				impact_direction = Vector3(aim_2d.x, 0.0, aim_2d.y)
-			var final_damage := damage
+			var final_damage := damage + _consume_combo(enemy, damage)
 			if bonus_vs_frozen > 0 and enemy.is_skill_frozen():
 				final_damage += bonus_vs_frozen
 			hurt_area.take_damage(impact_direction, final_damage, self)
@@ -1339,6 +1478,8 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 	if stamina_exhausted:
 		return false
 	var skill_id: String = skill_id_override if skill_id_override != "" else GameManager.selected_ultimate_skill
+	if skill_id == "ultimate_lightning_1" and _lightning_storm_active:
+		return false
 	if not _is_ultimate_ready(skill_id):
 		return false
 	if not _cast_aim_point_valid:
@@ -1380,20 +1521,7 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 	elif skill_id == "ultimate_ice_1":
 		BattleFX.shield(self, global_position, "ice", 2.0, 1.0)
 	elif skill_id == "ultimate_lightning_1":
-		BattleFX.ultimate_impact(self, "lightning/static-burst", vfx_position, 5.2, Color("effdff"))
-		for lightning_enemy_near: Node in get_tree().get_nodes_in_group("enemies"):
-			if not (lightning_enemy_near is EnemyCharacter):
-				continue
-			var lightning_target_near := lightning_enemy_near as EnemyCharacter
-			var offset_near := lightning_target_near.global_position - global_position
-			var offset_near_2d := Vector2(offset_near.x, offset_near.z)
-			if lightning_target_near.health <= 0 or absf(offset_near.y) > 2.5 or offset_near_2d.length() > radius:
-				continue
-			var chain_vector_near := offset_near
-			var chain_direction_near := Vector3(chain_vector_near.x, 0.0, chain_vector_near.z)
-			var chain_length_near := chain_direction_near.length()
-			BattleFX.ultimate_impact(self, "lightning/chain-lightning", global_position + Vector3.UP * 1.35, maxf(chain_length_near * 0.55, 1.2), Color("e5fbff"), chain_direction_near)
-			BattleFX.ultimate_impact(self, "lightning/lightning-strike", lightning_target_near.global_position + Vector3.UP * 0.35, 3.0, Color("f4fdff"))
+		BattleFX.ultimate_impact(self, "lightning/static-burst", vfx_position, 5.2, Color("fff2a8"))
 	elif skill_id == "ultimate_lightning_2":
 		BattleFX.ultimate_impact(self, "lightning/static-burst", vfx_position, 5.6, Color("effdff"))
 		for lightning_enemy_global: Node in get_tree().get_nodes_in_group("enemies"):
@@ -1422,6 +1550,8 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 				_apply_skill_bonuses())
 	if skill_id == "ultimate_ice_1":
 		_ice_pillar_pulses.call_deferred(damage)
+	elif skill_id == "ultimate_lightning_1":
+		pass # Finite periodic damage starts after the rage/cooldown transaction below.
 	else:
 		var ultimate_shape := "global" if skill_id in ["ultimate_ice_2", "ultimate_lightning_2"] else "circle"
 		var ultimate_freeze := 1.0 if skill_id in ["ultimate_ice_2", "ultimate_lightning_2"] else (0.8 if skill_id == "ultimate_lightning_1" else 0.0)
@@ -1431,15 +1561,62 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 	rage = 0.0
 	_ultimate_cooldown_remaining = get_ultimate_cooldown_duration(skill_id)
 	rage_changed.emit(rage, MAX_RAGE)
+	if skill_id == "ultimate_lightning_1":
+		_start_lightning_storm(damage)
 	return true
 
+
+func _start_lightning_storm(total_damage: int) -> void:
+	_lightning_storm_active = true
+	_lightning_storm_elapsed = 0.0
+	_lightning_storm_tick = 0
+	_lightning_storm_total_damage = total_damage
+	_lightning_storm_contacts.clear()
+	_update_lightning_storm(0.0)
+
+func _update_lightning_storm(delta: float) -> void:
+	if not _lightning_storm_active:
+		return
+	if health <= 0.0 or is_talking or not is_inside_tree():
+		_lightning_storm_active = false
+		_lightning_storm_contacts.clear()
+		return
+	_lightning_storm_elapsed = minf(LIGHTNING_STORM_DURATION, _lightning_storm_elapsed + delta)
+	while _lightning_storm_tick < LIGHTNING_STORM_TICKS and _lightning_storm_elapsed + 0.00001 >= float(_lightning_storm_tick) * LIGHTNING_STORM_INTERVAL:
+		_apply_lightning_storm_pulse()
+		_lightning_storm_tick += 1
+	if _lightning_storm_elapsed >= LIGHTNING_STORM_DURATION:
+		_lightning_storm_active = false
+		_lightning_storm_contacts.clear()
+
+func _apply_lightning_storm_pulse() -> void:
+	var damage := float(_lightning_storm_total_damage) / float(LIGHTNING_STORM_TICKS)
+	for candidate: Node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := candidate as EnemyCharacter
+		if enemy == null or enemy.is_queued_for_deletion() or enemy.health <= 0.0 or not enemy.is_visible_in_tree():
+			continue
+		var offset := enemy.global_position - global_position
+		if absf(offset.y) > 2.5 or Vector2(offset.x, offset.z).length() > LIGHTNING_STORM_RADIUS:
+			continue
+		var id := enemy.get_instance_id()
+		var first := not _lightning_storm_contacts.has(id)
+		var bonus := _consume_combo(enemy, _lightning_storm_total_damage) if first else 0
+		var direction := Vector3(offset.x, 0.0, offset.z).normalized()
+		if not enemy.apply_periodic_skill_hit(self, direction, damage + float(bonus)):
+			continue
+		_lightning_storm_contacts[id] = true
+		if first:
+			enemy.apply_skill_freeze(0.8 + elemental_status_duration_bonus(true))
+			_try_blood_charm_heal()
+		BattleFX.enemy_status(enemy, "electrified", LIGHTNING_STORM_INTERVAL + 0.05)
+		BattleFX.impact(self, enemy.global_position + Vector3.UP * 0.55, "lightning", direction, 0.5)
 
 func _ultimate_presentation_duration(skill_id: String) -> float:
 	match skill_id:
 		"ultimate_wind_1": return 1.4
 		"ultimate_fire_1", "ultimate_fire_2", "ultimate_ice_2": return 2.4
 		"ultimate_ice_1": return 2.0
-		"ultimate_lightning_1": return 1.9
+		"ultimate_lightning_1": return LIGHTNING_STORM_DURATION
 		"ultimate_lightning_2": return 0.9
 	return 1.2
 
@@ -1849,6 +2026,88 @@ func _place_sprite_at_body_depth(sprite: SpriteBase3D, depth_offset: float) -> v
 	sprite.no_depth_test = false
 
 
+func get_melee_attack_direction() -> Vector3:
+	var movement := get_camera_movement_input()
+	var aim := movement.normalized() if movement.length() > 0.1 else forward().normalized()
+	var pointer := _melee_pointer_input
+	var controls := get_tree().get_first_node_in_group("mobile_controls") as Control
+	if controls != null and controls.is_visible_in_tree():
+		pointer = false
+		if controls.has_method("get_attack_vector"):
+			var stick: Vector2 = controls.call("get_attack_vector")
+			if stick.length_squared() > 0.01:
+				var active_camera := get_viewport().get_camera_3d()
+				if active_camera != null and active_camera.get_parent() is CameraRig:
+					return (active_camera.get_parent() as CameraRig).movement_vector(stick).normalized()
+				return Vector3(stick.x, 0.0, stick.y).normalized()
+	var camera := get_viewport().get_camera_3d()
+	if pointer and camera != null:
+		var screen := get_viewport().get_mouse_position()
+		if camera.get_parent() is CameraRig:
+			screen = camera.get_parent().get_aim_screen_point()
+		var pointed := _melee_direction_from_screen(camera, screen)
+		if pointed.length_squared() > 0.001:
+			aim = pointed
+	var target := _find_melee_aim_target(aim, pointer)
+	if target != null:
+		var offset := target.global_position - global_position
+		offset.y = 0.0
+		return offset.normalized()
+	return aim
+
+
+func _melee_direction_from_screen(camera: Camera3D, screen: Vector2) -> Vector3:
+	if not get_viewport().get_visible_rect().has_point(screen):
+		return Vector3.ZERO
+	# Aim through torso height, on the player's floor, rather than picking a roof.
+	var plane := Plane(Vector3.UP, global_position.y + 0.75)
+	var ray_origin := camera.project_ray_origin(screen)
+	if camera.get_parent() is CameraRig:
+		ray_origin = (camera.get_parent() as CameraRig).project_aim_ray_origin(screen)
+	var point: Variant = plane.intersects_ray(ray_origin, camera.project_ray_normal(screen))
+	if not point is Vector3:
+		return Vector3.ZERO
+	var offset: Vector3 = point - global_position
+	offset.y = 0.0
+	return offset.normalized() if offset.length_squared() > 0.04 else Vector3.ZERO
+
+
+func _find_melee_aim_target(aim: Vector3, pointer: bool) -> EnemyCharacter:
+	var reach := float(GameManager.inventory.definition_for_slot("main").get("reach", 1.0))
+	reach *= 1.0 + 0.1 * GameManager.inventory.enchant_rank("main", "reach")
+	var radius := clampf(1.8 * reach + 0.65, 2.0, 4.0)
+	var min_alignment := cos(deg_to_rad(25.0)) if pointer else -1.0
+	var best: EnemyCharacter
+	var best_score := INF
+	for node: Node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as EnemyCharacter
+		if enemy == null or enemy.is_queued_for_deletion() or enemy.health <= 0 or not enemy.is_visible_in_tree():
+			continue
+		if enemy.process_mode == Node.PROCESS_MODE_DISABLED or enemy.get_node_or_null("Direction/HurtArea3D") == null:
+			continue
+		var offset := enemy.global_position - global_position
+		if absf(offset.y) > 1.5:
+			continue
+		offset.y = 0.0
+		var distance := offset.length()
+		if distance < 0.05 or distance > radius:
+			continue
+		var alignment := aim.dot(offset / distance)
+		if alignment < min_alignment:
+			continue
+		var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.75, enemy.global_position + Vector3.UP * 0.75, collision_mask)
+		query.exclude = [get_rid(), enemy.get_rid()]
+		if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
+			continue
+		# Pointer precision wins over a closer off-axis enemy; distance breaks ties.
+		var angle_weight := 2.0 if pointer else 0.65
+		var score := (1.0 - alignment) / (1.0 - min_alignment) * angle_weight + distance / radius
+		if score < best_score:
+			best_score = score
+			best = enemy
+	return best
+
+
 func get_mouse_throw_target() -> Vector3:
 	var camera := get_viewport().get_camera_3d()
 	var point := global_position + forward().normalized() * 7.0
@@ -1857,6 +2116,8 @@ func get_mouse_throw_target() -> Vector3:
 		if camera.get_parent() is CameraRig:
 			mouse = camera.get_parent().get_aim_screen_point()
 		var from := camera.project_ray_origin(mouse)
+		if camera.get_parent() is CameraRig:
+			from = (camera.get_parent() as CameraRig).project_aim_ray_origin(mouse)
 		var ray := camera.project_ray_normal(mouse)
 		var ground: Variant = Plane(Vector3.UP, global_position.y).intersects_ray(from, ray)
 		if ground is Vector3:

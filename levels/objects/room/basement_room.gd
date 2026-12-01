@@ -41,6 +41,7 @@ func _ready() -> void:
 		trigger.body_entered.connect(_on_body_entered)
 	var restored := not clear_flag.is_empty() and GameManager.is_door_unlocked(clear_flag)
 	if wave_spawner != null:
+		add_to_group("arcana_reward_rooms")
 		_had_enemies = true
 		wave_spawner.waves_completed.connect(_on_waves_completed)
 		if restored:

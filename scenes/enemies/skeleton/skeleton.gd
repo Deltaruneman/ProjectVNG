@@ -26,18 +26,17 @@ func _physics_process(delta: float) -> void:
 			offset.y = 0.0
 			if absf(offset.x) > 0.01:
 				sprite.flip_h = offset.x < 0.0
-			if offset.length() <= attack_range and absf(found_player.global_position.y - global_position.y) < 1.5:
+			if offset.length() <= attack_range and absf(found_player.global_position.y - global_position.y) < 1.5 and combat_line_clear(found_player.global_position):
 				if cooldown <= 0.0:
 					attack_target = found_player.global_position + Vector3.UP * 0.7
 					_play(&"attack")
 				else:
 					_play(&"idle")
-			elif not ranged:
-				velocity.x = offset.normalized().x * movement_speed
-				velocity.z = offset.normalized().z * movement_speed
-				_play(&"walk")
 			else:
-				_play(&"idle")
+				var approach := combat_approach_direction(found_player.global_position)
+				velocity.x = approach.x * movement_speed
+				velocity.z = approach.z * movement_speed
+				_play(&"walk")
 		else:
 			_play(&"idle")
 	_update_movement(delta)
@@ -65,7 +64,7 @@ func attack() -> void:
 		register_projectile(bullet)
 	elif is_instance_valid(found_player):
 		var offset := found_player.global_position - global_position
-		if Vector2(offset.x, offset.z).length() <= attack_range and absf(offset.y) < 1.5:
+		if Vector2(offset.x, offset.z).length() <= attack_range and absf(offset.y) < 1.5 and combat_line_clear(found_player.global_position):
 			var hurt_area := found_player.get_node_or_null("Direction/HurtArea3D")
 			if hurt_area != null:
 				offset.y = 0.0

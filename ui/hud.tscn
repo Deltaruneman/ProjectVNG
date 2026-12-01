@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://vjbmo2l40p81" path="res://ui/skill_tree.gd" id="4_skill_tree"]
 [ext_resource type="PackedScene" path="res://ui/mobile_controls.tscn" id="5_mobile_controls"]
 
+[ext_resource type="Script" path="res://ui/control_guide.gd" id="6_control_guide"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBox_RageBackground"]
 bg_color = Color(0.035, 0.045, 0.075, 0.9)
 border_width_left = 1
@@ -71,4 +73,20 @@ theme_override_styles/background = SubResource("StyleBox_RageBackground")
 theme_override_styles/fill = SubResource("StyleBox_RageFill")
 show_percentage = false
 
-[node name="MobileControls" parent="." instance=ExtResource("5_mobile_controls")]
+[node name="MobileLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="MobileControls" parent="MobileLayer" instance=ExtResource("5_mobile_controls")]
+
+[node name="GuideLayer" type="CanvasLayer" parent="."]
+layer = 21
+
+[node name="ControlGuide" type="Control" parent="GuideLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_control_guide")

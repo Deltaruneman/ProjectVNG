@@ -89,7 +89,7 @@ func _ready() -> void:
 	logo_material.shader = logo_shader
 	_logo_title.material = logo_material
 	_content_root.add_child(_logo_title)
-	var subtitle := _label("D A Y   ✦   N I G H T", 16, Color("bfabd9"))
+	var subtitle := _label("D A Y   &   N I G H T", 16, Color("bfabd9"))
 	subtitle.position = Vector2(0, 178)
 	subtitle.size.x = 470
 	_content_root.add_child(subtitle)
@@ -142,7 +142,7 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
 	panel.add_child(box)
-	box.add_child(_label("✦  HÀNH TRÌNH CỦA FOXY", 18, InventoryMenu.GOLD))
+	box.add_child(_label("HÀNH TRÌNH CỦA FOXY", 18, InventoryMenu.GOLD))
 	box.add_child(HSeparator.new())
 	continue_button = _button("Tiếp tục", _continue_game)
 	continue_button.name = "Continue"
@@ -205,7 +205,7 @@ func _ready() -> void:
 	version.size = Vector2(90, 20)
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_content_root.add_child(version)
-	var controls_hint := _label("↑ ↓ / WASD / D-pad  ·  Enter chọn  ·  Esc quay lại", 11, Color("c5c6d1"))
+	var controls_hint := _label("LÊN / XUỐNG / WASD / D-pad  ·  Enter chọn  ·  Esc quay lại", 11, Color("c5c6d1"))
 	controls_hint.position = Vector2(245, 520)
 	controls_hint.size = Vector2(470, 18)
 	_content_root.add_child(controls_hint)
@@ -544,12 +544,12 @@ func _button(value: String, action: Callable) -> Button:
 	button.mouse_entered.connect(func():
 		_play_ui_tone(620.0, 0.035)
 		if button.disabled: return
-		button.text = "▶  " + str(button.get_meta("base_text", value))
+		button.text = ">  " + str(button.get_meta("base_text", value))
 		create_tween().tween_property(button, "position:x", 5.0, 0.12).as_relative())
 	button.mouse_exited.connect(func():
 		button.text = "    " + str(button.get_meta("base_text", value))
 		create_tween().tween_property(button, "position:x", -5.0, 0.12).as_relative())
-	button.focus_entered.connect(func(): button.text = "▶  " + str(button.get_meta("base_text", value)))
+	button.focus_entered.connect(func(): button.text = ">  " + str(button.get_meta("base_text", value)))
 	button.focus_exited.connect(func():
 		if not button.is_hovered(): button.text = "    " + str(button.get_meta("base_text", value)))
 	button.button_down.connect(func():

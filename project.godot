@@ -32,6 +32,8 @@ InventoryMenu="*res://ui/inventory_menu.gd"
 [dialogic]
 
 directories/dch_directory={
+"b1_caretaker": "res://dialog/characters/b1_caretaker.dch",
+"b1_researcher": "res://dialog/characters/b1_researcher.dch",
 "dark_fairy": "res://dialog/characters/dark_fairy.dch",
 "foxy": "res://dialog/characters/foxy.dch",
 "mushroom": "res://dialog/characters/mushroom.dch",
@@ -41,6 +43,10 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "b1_clear": "res://dialog/timelines/b1_clear.dtl",
+"b1_recovery_npc": "res://dialog/timelines/b1_recovery_npc.dtl",
+"b1_recovery_npc_repeat": "res://dialog/timelines/b1_recovery_npc_repeat.dtl",
+"b1_researcher_npc": "res://dialog/timelines/b1_researcher_npc.dtl",
+"b1_researcher_npc_repeat": "res://dialog/timelines/b1_researcher_npc_repeat.dtl",
 "b2_locked": "res://dialog/timelines/b2_locked.dtl",
 "basement_1_clear": "res://dialog/timelines/basement_1_clear.dtl",
 "basement_2_arrival": "res://dialog/timelines/basement_2_arrival.dtl",

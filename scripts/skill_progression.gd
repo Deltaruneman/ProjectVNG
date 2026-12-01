@@ -1,7 +1,16 @@
 extends RefCounted
 
-const EXP_PER_POINT := 20
-const SKILL_POINTS_PER_LEVEL := 3
+static func combo_description(skill_id: String) -> String:
+	var form := skill_id.get_slice("_", 1)
+	var benefit := {"wind": "Gió: hồi 16 Thể lực.", "fire": "Lửa: thiêu đốt và hồi 8 Thể lực.", "ice": "Băng: đóng băng 0,6s và hồi 8 Thể lực.", "lightning": "Sét: giảm hồi kỹ năng 0,5s và hồi 8 Thể lực."}
+	var description := "Chiêu 1 đặt dấu 4 giây. Đòn thường, chiêu diện rộng hoặc Xích Lôi tiêu dấu: +50% sát thương (làm tròn lên, tối thiểu 1). " + str(benefit.get(form, ""))
+	if skill_id in ["active_wind_2", "active_ice_3", "active_lightning_3"]:
+		description += " Chiêu này còn cường hóa đòn thường kế tiếp trong 5s để đặt dấu."
+	return description
+
+const EXP_PER_POINT := 10
+const SKILL_POINTS_PER_LEVEL := 2
+const INITIAL_SKILL_POINTS := 3
 const FORMS := ["wind", "fire", "ice", "lightning"]
 # id: [maximum rank, earned-SP gate, base cost]
 const CHARACTER := {
@@ -25,12 +34,12 @@ const EVOLUTIONS := {
 }
 
 static func exp_to_next_level(level: int) -> int:
-	return 100 + maxi(0, level - 1) * 50
+	return 120 + maxi(0, level - 1) * 60
 
 static func definition(node_id: String) -> Dictionary:
 	if CHARACTER.has(node_id):
 		var data: Array = CHARACTER[node_id]
-		return {"max": data[0], "gate": data[1], "cost": data[2], "scaling": true}
+		return {"max": data[0], "gate": data[1], "cost": 1, "scaling": false}
 	if EVOLUTIONS.has(node_id):
 		var data: Array = EVOLUTIONS[node_id]
 		return {"max": 1, "gate": data[0], "cost": data[1], "requires": data[2], "form": node_id.get_slice("_", 1)}
@@ -42,7 +51,7 @@ static func definition(node_id: String) -> Dictionary:
 		if str(slot) != parts[2]:
 			return {}
 		if parts[0] == "active" and slot >= 1 and slot <= 4:
-			return {"max": 1, "gate": [1, 4, 6, 9][slot - 1], "cost": slot, "form": parts[1]}
+			return {"max": 1, "gate": [1, 3, 5, 7][slot - 1], "cost": [1, 1, 2, 2][slot - 1], "form": parts[1], "requires": ("form_" + parts[1]) if slot == 1 else "active_%s_%d" % [parts[1], slot - 1]}
 		if parts[0] == "ultimate" and slot >= 1 and slot <= 2:
-			return {"max": 1, "gate": (10 if parts[1] == "wind" else 8) if slot == 2 else 5, "cost": slot + 3, "form": parts[1]}
+			return {"max": 1, "gate": [7, 11][slot - 1], "cost": slot + 2, "form": parts[1], "requires": "active_%s_%d" % [parts[1], 2 if slot == 1 else 4]}
 	return {}
