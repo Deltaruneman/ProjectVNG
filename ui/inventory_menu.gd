@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+const ART := preload("res://ui/arcana_theme.gd")
 const CATALOG := preload("res://scripts/item_catalog.gd")
 const CHEAT_MENU_SCRIPT := preload("res://ui/cheat_menu.gd")
 const FARM_CROPS := {"broccoli": "Bông cải", "cucumber": "Dưa leo", "spinach": "Rau bina", "pineapple": "Dứa"}
@@ -12,23 +13,9 @@ class InventorySlotGlyph extends Control:
 	var kind: String = ""
 
 	func _draw() -> void:
-		var ink := Color("a3a8b0")
-		draw_set_transform(Vector2(7, 7), 0.0, Vector2(1.25, 1.25))
-		match kind:
-			"main":
-				draw_line(Vector2(23, 5), Vector2(23, 31), ink, 2.0, true)
-				draw_line(Vector2(13, 31), Vector2(33, 31), ink, 2.0, true)
-				draw_line(Vector2(23, 32), Vector2(23, 42), ink, 2.0, true)
-				draw_line(Vector2(19, 42), Vector2(27, 42), ink, 2.0, true)
-			"armor":
-				var shield := PackedVector2Array([Vector2(23, 5), Vector2(36, 10), Vector2(34, 28), Vector2(23, 40), Vector2(12, 28), Vector2(10, 10), Vector2(23, 5)])
-				draw_polyline(shield, ink, 2.0, true)
-			"consumable":
-				var bottle := PackedVector2Array([Vector2(18, 5), Vector2(28, 5), Vector2(28, 15), Vector2(34, 23), Vector2(34, 38), Vector2(12, 38), Vector2(12, 23), Vector2(18, 15), Vector2(18, 5)])
-				draw_polyline(bottle, ink, 2.0, true)
-			"charm":
-				draw_line(Vector2(23, 5), Vector2(23, 14), ink, 2.0, true)
-				draw_arc(Vector2(23, 28), 13.0, 0.0, TAU, 24, ink, 2.0, true)
+		var names := {"main":"combat","armor":"shield","consumable":"potion","charm":"celestial"}
+		var artwork: Texture2D = preload("res://ui/arcana_theme.gd").icon(str(names.get(kind,"inventory")))
+		draw_texture_rect(artwork,Rect2(Vector2(8,8),Vector2(48,48)),false,Color(1,1,1,0.65))
 
 var is_open := false
 var page := "equipment"
@@ -70,6 +57,8 @@ func _ready() -> void:
 	_root.hide()
 
 func _skin(asset: String, inset: float = 12.0) -> StyleBoxTexture:
+	var generated := ART.legacy_skin(asset, inset)
+	if generated != null: return generated
 	var key := asset + str(inset)
 	if _skin_cache.has(key):
 		return _skin_cache[key]
@@ -98,6 +87,7 @@ func _build() -> void:
 	shade.color = Color(0.02, 0.03, 0.055, 0.92)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(shade)
+	ART.add_background(_root)
 	_panel = PanelContainer.new()
 	_panel.add_theme_stylebox_override("panel", _skin("panel_stone", 18))
 	_root.add_child(_panel)
@@ -109,16 +99,29 @@ func _build() -> void:
 		theme.set_stylebox(state, "Button", _skin(asset, 10))
 	theme.set_color("font_color", "Button", GOLD)
 	theme.set_color("font_hover_color", "Button", Color.WHITE)
-	theme.set_color("font_disabled_color", "Button", Color("b98e5a"))
+	theme.set_color("font_disabled_color", "Button", Color("a49aa9"))
 	theme.set_stylebox("scroll", "VScrollBar", _skin("scroll_track", 3))
 	for state in ["grabber", "grabber_highlight", "grabber_pressed"]:
 		theme.set_stylebox(state, "VScrollBar", _skin("scroll_thumb", 3))
+	var focus_ring := ART.skin("button-hover",10).duplicate() as StyleBoxTexture
+	focus_ring.draw_center = false
+	theme.set_stylebox("focus","Button",focus_ring)
+	theme.set_stylebox("hover_pressed","Button",ART.skin("button-pressed",10))
+	theme.set_color("font_pressed_color","Button",ART.LIGHT)
+	theme.set_color("font_hover_pressed_color","Button",ART.LIGHT)
 	_panel.theme = theme
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 10)
 	_panel.add_child(body)
 	var header := HBoxContainer.new()
 	body.add_child(header)
+	var header_icon := TextureRect.new()
+	header_icon.texture = ART.icon("inventory")
+	header_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	header_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	header_icon.custom_minimum_size = Vector2(30,30)
+	header_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	header.add_child(header_icon)
 	_title = _label("TÚI ĐỒ", 26)
 	_title.add_theme_color_override("font_color", GOLD)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -178,12 +181,13 @@ func _paragraph(parent: Control, value: String) -> void:
 	var label := _label(value)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if parent == _detail:
-		label.add_theme_color_override("font_color", INK)
+		label.add_theme_color_override("font_color", ART.LIGHT)
 	parent.add_child(label)
 
 func _button(parent: Control, value: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = value
+	ART.infer_icon(button, value)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.pressed.connect(action)
 	parent.add_child(button)
@@ -293,6 +297,7 @@ func _refresh() -> void:
 			tab.add_theme_stylebox_override(state, _skin("tab_wood_active" if page == entry[0] else "tab_wood_inactive", 10))
 		tab.add_theme_color_override("font_disabled_color", GOLD)
 		tab.disabled = page == entry[0]
+		ART.style_tab(tab, page == entry[0], 10)
 	if page == "enchant":
 		_build_enchant()
 		return
@@ -360,16 +365,8 @@ func _empty_grid_tile(parent: Control, number: int) -> void:
 	tile.add_theme_stylebox_override("panel", _empty_slot_style())
 	parent.add_child(tile)
 
-func _empty_slot_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("292b30")
-	style.border_color = Color("737982")
-	style.set_border_width_all(2)
-	style.content_margin_left = 3.0
-	style.content_margin_top = 3.0
-	style.content_margin_right = 3.0
-	style.content_margin_bottom = 3.0
-	return style
+func _empty_slot_style() -> StyleBoxTexture:
+	return ART.skin("panel-body",3)
 
 func _build_loadout() -> void:
 	_paragraph(_loadout, "ĐANG TRANG BỊ")
@@ -393,7 +390,7 @@ func _build_loadout() -> void:
 			else:
 				_empty_equipment_slot(box, slot)
 	var stats_panel := PanelContainer.new()
-	stats_panel.add_theme_stylebox_override("panel", _skin("panel_stone", 8))
+	stats_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 8))
 	stats_panel.size_flags_vertical = Control.SIZE_SHRINK_END
 	_loadout.add_child(stats_panel)
 	var summary := VBoxContainer.new()

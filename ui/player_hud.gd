@@ -90,7 +90,7 @@ var _low_health_warning: Label
 var _low_health_vignette_layer: CanvasLayer
 var _skill_tree_layer: CanvasLayer
 var _vignette_material: ShaderMaterial
-var _status_strip: HBoxContainer
+var _status_strip: HFlowContainer
 var _skill_slot_panels: Array[PanelContainer] = []
 var _skill_slot_styles: Array[StyleBoxFlat] = []
 var _skill_slot_highlight_slot := 0
@@ -347,14 +347,21 @@ func _build_potion_hud() -> void:
 	stack.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	stack.grow_vertical = Control.GROW_DIRECTION_END
 
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_END
+	var row := HFlowContainer.new()
+	row.name = "PotionBadges"
+	row.alignment = FlowContainer.ALIGNMENT_END
+	row.add_theme_constant_override("h_separation", 4)
+	row.add_theme_constant_override("v_separation", 4)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stack.add_child(row)
 	var shield := _add_potion_badge(row, "protection_potion")
 	_add_potion_badge(row, "strength_potion")
 	_add_potion_badge(row, "venom_potion")
 	_build_healing_potion_feedback(row)
+
+	# Skill buffs share the potion corner; containers wrap long labels safely.
+	_status_strip.reparent(stack)
+	_status_strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	_potion_shield_bar = ProgressBar.new()
 	_potion_shield_bar.name = "PotionShieldBar"
@@ -392,7 +399,7 @@ func _show_potion_rejection(reason: String, notice: Label, timer: Timer) -> void
 		timer.start(1.5)
 
 
-func _add_potion_badge(parent: HBoxContainer, definition: String) -> VBoxContainer:
+func _add_potion_badge(parent: Container, definition: String) -> VBoxContainer:
 	var badge := PanelContainer.new()
 	badge.name = definition
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -446,7 +453,7 @@ func _refresh_potion_buffs() -> void:
 	_potion_seconds["venom_potion"].text = "%ds" % ceili(poison_time)
 
 
-func _build_healing_potion_feedback(parent: HBoxContainer) -> void:
+func _build_healing_potion_feedback(parent: Container) -> void:
 	var holder := Control.new()
 	holder.name = "HealingPotionFeedback"
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -835,10 +842,11 @@ func _build_low_health_warning() -> void:
 
 
 func _build_status_strip() -> void:
-	_status_strip = HBoxContainer.new()
+	_status_strip = HFlowContainer.new()
 	_status_strip.name = "ActiveStatusStrip"
-	_status_strip.position = Vector2(margin.x, margin.y + 70.0)
-	_status_strip.add_theme_constant_override("separation", 2)
+	_status_strip.alignment = FlowContainer.ALIGNMENT_END
+	_status_strip.add_theme_constant_override("h_separation", 4)
+	_status_strip.add_theme_constant_override("v_separation", 4)
 	_status_strip.visible = false
 	_status_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_status_strip)
@@ -852,12 +860,12 @@ func _build_status_strip() -> void:
 		style.border_color = border_colors[index]
 		style.set_border_width_all(1)
 		style.set_corner_radius_all(3)
-		style.set_content_margin_all(1.0)
+		style.set_content_margin_all(3.0)
 		chip.add_theme_stylebox_override("panel", style)
 		_status_strip.add_child(chip)
 		_status_chips.append(chip)
 		var label := Label.new()
-		label.add_theme_font_size_override("font_size", 6)
+		label.add_theme_font_size_override("font_size", 10)
 		label.add_theme_color_override("font_color", border_colors[index])
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		chip.add_child(label)
@@ -1038,6 +1046,11 @@ func _apply_viewport_layout() -> void:
 		var right_anchor := 1.0 / _viewport_ui_scale
 		_potion_hud.anchor_left = right_anchor
 		_potion_hud.anchor_right = right_anchor
+		var buff_width := minf(360.0, viewport_size.x / _viewport_ui_scale * 0.46 - margin.x)
+		_potion_hud.custom_minimum_size.x = buff_width
+		_potion_hud.size.x = buff_width
+		_potion_hud.offset_left = -margin.x - buff_width
+		_potion_hud.offset_right = -margin.x
 	if _skill_bar_frame != null:
 		var local_center_x := transform.affine_inverse() * Vector2(viewport_size.x * 0.5 + 65.0 * _viewport_ui_scale, 0.0)
 		var center_anchor_x := local_center_x.x / maxf(viewport_size.x, 1.0)

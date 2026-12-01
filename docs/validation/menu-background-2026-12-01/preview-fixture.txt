@@ -1,0 +1,46 @@
+extends Node
+var failures := 0
+func check(ok: bool, message: String):
+	print("PASS " if ok else "FAIL ", message)
+	if not ok: failures += 1
+func frames(count: int):
+	for i in count:
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+func _ready():
+	if not "ArcanaN83MenuArt" in OS.get_user_data_dir():
+		get_tree().quit(2)
+		return
+	run.call_deferred()
+func run():
+	SaveSystem.save_path = "user://art-preview-fixture.json"
+	var menu = load("res://ui/main_menu.tscn").instantiate()
+	add_child(menu)
+	get_window().mode = Window.MODE_WINDOWED
+	get_window().size = Vector2i(1280,720)
+	await frames(45)
+	check(menu.MENU_BACKGROUND.get_size() == Vector2(1672,941), "approved background texture loaded")
+	check(menu.new_button.has_focus(), "New Game retains keyboard focus")
+	get_viewport().get_texture().get_image().save_png("D:/VNG/ProjectVNG/docs/validation/menu-background-2026-12-01/main-menu-landscape.png")
+	menu.settings_button.pressed.emit()
+	await frames(5)
+	check(PauseMenu.is_open and get_tree().paused, "existing settings button opens settings")
+	PauseMenu._cancel_settings()
+	await get_tree().create_timer(0.5).timeout
+	await frames(5)
+	check(not PauseMenu.is_open and not get_tree().paused, "settings closes back to menu")
+	get_window().size = Vector2i(540,960)
+	await frames(12)
+	get_viewport().get_texture().get_image().save_png("D:/VNG/ProjectVNG/docs/validation/menu-background-2026-12-01/main-menu-portrait.png")
+	var fixture_save := FileAccess.open(SaveSystem.save_path, FileAccess.WRITE)
+	fixture_save.store_string("{}")
+	fixture_save.close()
+	menu.new_button.pressed.emit()
+	await frames(5)
+	check(menu.confirmation_panel.visible, "New Game button opens confirmation")
+	get_viewport().get_texture().get_image().save_png("D:/VNG/ProjectVNG/docs/validation/menu-background-2026-12-01/confirmation-portrait.png")
+	menu.confirmation_back.pressed.emit()
+	await frames(3)
+	check(not menu.confirmation_panel.visible, "confirmation Back returns to menu")
+	print("MENU_ART_FAILURES=",failures)
+	get_tree().quit(0 if failures == 0 else 1)

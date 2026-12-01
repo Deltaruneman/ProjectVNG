@@ -1,0 +1,68 @@
+extends "res://tests/weapon_combo_check.gd"
+var hud: PlayerHUD
+func _ready():
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if not "ArcanaN83MenuArt" in OS.get_user_data_dir():
+		get_tree().quit(2)
+		return
+	run_buffs.call_deferred()
+func rect(control: Control) -> Rect2:
+	return control.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, control.size)
+func run_buffs():
+	SaveSystem.save_path = "user://unified-buff-fixture.json"
+	GameManager.reset()
+	camera = Camera3D.new()
+	add_child(camera)
+	camera.position = Vector3(4,5,7)
+	camera.look_at(Vector3(0,0.7,0))
+	await fresh("sword")
+	player.set_physics_process(false)
+	player.set_process(false)
+	hud = get_tree().get_first_node_in_group("hud") as PlayerHUD
+	check(hud != null, "real Player owns HUD")
+	check(player.apply_potion("protection_potion") == "", "actual protection potion applies")
+	check(player.apply_potion("strength_potion") == "", "actual strength potion applies")
+	player._apply_timed_buff(2,1.0,6.0)
+	player.ice_shield = 1
+	player._track_hud_status("shield",6.0)
+	await frames(5)
+	check(hud._status_strip.get_parent() == hud._potion_hud, "skill statuses share potion stack")
+	check(hud.get_node_or_null("ActiveStatusStrip") == null, "old under-health status strip removed")
+	check(hud._status_strip.get_child_count() == 3 and hud._status_strip.visible, "all three skill statuses visible")
+	check(hud._potion_badges["strength_potion"].visible and hud._potion_shield_bar.value > 0, "potion timers and shield meter remain visible")
+	var i := 0
+	for size: Vector2i in [Vector2i(1280,720),Vector2i(720,720),Vector2i(540,960),Vector2i(800,300)]:
+		get_window().mode = Window.MODE_WINDOWED
+		get_window().size = size
+		await frames(12)
+		hud._apply_viewport_layout()
+		await frames(3)
+		var viewport := get_viewport().get_visible_rect()
+		check(viewport.encloses(rect(hud._potion_hud)), "buff stack fits " + str(size))
+		check(rect(hud._potion_hud).position.x > viewport.size.x * 0.5, "all buffs on right side " + str(size))
+		check(not rect(hud._status_strip).intersects(rect(hud._bar as Control)), "status strip clears HP " + str(size))
+		check(rect(hud._status_strip).position.y >= rect(hud._potion_badges["protection_potion"]).end.y, "skills below potion badges " + str(size))
+		var fits := true
+		for chip in hud._status_chips:
+			fits = fits and viewport.encloses(rect(chip))
+		check(fits, "all skill labels remain onscreen " + str(size))
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("D:/VNG/ProjectVNG/docs/validation/unified-buffs-2026-12-01/buffs-%d.png" % i)
+		i += 1
+	hud.set_skill_tree_open(true)
+	check(not hud._status_strip.is_visible_in_tree() and not hud._potion_badges["strength_potion"].is_visible_in_tree(), "skill tree hides entire buff stack")
+	hud.set_skill_tree_open(false)
+	check(hud._status_strip.is_visible_in_tree() and hud._potion_badges["strength_potion"].is_visible_in_tree(), "closing skill tree restores buff stack")
+	check(hud._status_strip.mouse_filter == Control.MOUSE_FILTER_IGNORE and hud._potion_hud.mouse_filter == Control.MOUSE_FILTER_IGNORE, "buff containers pass pointer input")
+	var old_text := hud._status_chip_labels[0].text
+	player._process(1.2)
+	hud._refresh_status_strip()
+	check(hud._status_chip_labels[0].text != old_text, "skill countdown text updates")
+	player._process(10.0)
+	player._tick_potion_effects(10.0)
+	hud._refresh_status_strip()
+	hud._refresh_potion_buffs()
+	check(not hud._status_strip.visible and not hud._potion_badges["strength_potion"].visible and not hud._potion_badges["protection_potion"].visible, "expired skills and potions disappear from same area")
+	print("UNIFIED_BUFF_RESULT ",checks-failures,"/",checks)
+	get_tree().quit(0 if failures == 0 else 1)

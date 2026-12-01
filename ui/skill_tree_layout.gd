@@ -1,5 +1,7 @@
 extends Control
 
+const ART := preload("res://ui/arcana_theme.gd")
+
 const TREE_GRAPH := preload("res://ui/skill_tree_graph.gd")
 const TREE_NODE := preload("res://ui/skill_tree_node.gd")
 const MAGIC_BOOK_ROOT := "res://assets/ui/craftpix-net-809047-free-animated-magic-book-pixel-art-asset-pack/PNG/"
@@ -426,6 +428,7 @@ func _build() -> void:
 	_shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_shade)
+	ART.add_background(_shade,0.8)
 
 	_book_body = Control.new()
 	_book_body.name = "Spellbook"
@@ -661,6 +664,7 @@ func _refresh() -> void:
 	_tabs["arcana"].text = "◈ ẤN +" if _arcana_controller() != null and not _arcana_controller().pending.is_empty() else "◈ ẤN"
 	for tab_id: String in _tabs:
 		(_tabs[tab_id] as Button).set_pressed_no_signal(tab_id == _tab)
+		ART.style_tab(_tabs[tab_id], tab_id == _tab, 6)
 	_reset_skill_description()
 	for child in _content.get_children():
 		_content.remove_child(child)
@@ -1180,40 +1184,8 @@ func _form_data(form_id: String) -> Dictionary:
 
 
 func _style_book_button(button: Button) -> void:
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.54, 0.38, 0.19, 0.07)
-	normal.border_color = Color("a28453")
-	normal.border_width_bottom = 1
-	normal.set_corner_radius_all(2)
-	normal.content_margin_left = 9.0
-	normal.content_margin_right = 9.0
-	normal.content_margin_top = 6.0
-	normal.content_margin_bottom = 6.0
-	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color(0.54, 0.38, 0.19, 0.18)
-	hover.border_color = Color("765132")
-	var pressed := normal.duplicate() as StyleBoxFlat
-	pressed.bg_color = Color("775033")
-	pressed.border_color = Color("513323")
-	var disabled := normal.duplicate() as StyleBoxFlat
-	disabled.bg_color = Color(0.54, 0.38, 0.19, 0.04)
-	disabled.border_color = Color("bca77d")
-	var focus := StyleBoxFlat.new()
-	focus.bg_color = Color.TRANSPARENT
-	focus.border_color = Color("926537")
-	focus.set_border_width_all(1)
-	button.add_theme_stylebox_override("normal", normal)
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_stylebox_override("pressed", pressed)
-	button.add_theme_stylebox_override("hover_pressed", pressed)
-	button.add_theme_stylebox_override("disabled", disabled)
-	button.add_theme_stylebox_override("focus", focus)
-	button.add_theme_color_override("font_color", INK)
-	button.add_theme_color_override("font_hover_color", Color("392618"))
-	button.add_theme_color_override("font_pressed_color", Color("f5e4bc"))
-	button.add_theme_color_override("font_hover_pressed_color", Color("f5e4bc"))
-	button.add_theme_color_override("font_disabled_color", Color("97815e"))
-
+	ART.style_button(button,6)
+	ART.infer_icon(button,button.text)
 
 func _progress_style(color: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -1250,17 +1222,8 @@ func _arcana_card(parent: Control, title: String, text: String, action: Callable
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.custom_minimum_size.y = 60 if compact else 72
 	button.add_theme_font_size_override("font_size", 14 if compact else 16)
-	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("36234f") if state == "normal" else Color("58406f")
-		style.border_color = accent
-		style.set_border_width_all(2)
-		style.set_corner_radius_all(7)
-		style.set_content_margin_all(8)
-		button.add_theme_stylebox_override(state, style)
-	button.add_theme_color_override("font_color", Color("f4e8ff"))
-	button.add_theme_color_override("font_hover_color", Color.WHITE)
-	button.add_theme_color_override("font_pressed_color", Color.WHITE)
+	ART.style_button(button,8)
+	ART.button_icon(button,"celestial")
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button

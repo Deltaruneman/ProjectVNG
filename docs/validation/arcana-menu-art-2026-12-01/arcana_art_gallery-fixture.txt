@@ -1,0 +1,61 @@
+extends "res://tests/weapon_combo_check.gd"
+const ART = preload("res://ui/arcana_theme.gd")
+func _ready():
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if not "ArcanaN83MenuArt" in OS.get_user_data_dir():
+		get_tree().quit(2)
+		return
+	run_gallery.call_deferred()
+func snap(name: String):
+	await frames(10)
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("D:/VNG/ProjectVNG/docs/validation/arcana-menu-art-2026-12-01/"+name+".png")
+func run_gallery():
+	SaveSystem.save_path = "user://arcana-art-gallery.json"
+	GameManager.reset()
+	get_window().mode = Window.MODE_WINDOWED
+	get_window().size = Vector2i(1280,720)
+	var menu = load("res://ui/main_menu.tscn").instantiate()
+	add_child(menu)
+	await snap("main-menu")
+	menu.settings_button.pressed.emit()
+	await get_tree().create_timer(0.4).timeout
+	await snap("settings")
+	PauseMenu._show_tab(1)
+	await snap("settings-audio")
+	get_window().size = Vector2i(540,960)
+	await snap("settings-portrait")
+	PauseMenu._cancel_settings()
+	await get_tree().create_timer(0.4).timeout
+	menu.queue_free()
+	await frames(3)
+	camera = Camera3D.new()
+	add_child(camera)
+	camera.position = Vector3(4,5,7)
+	camera.look_at(Vector3(0,0.7,0))
+	await fresh("sword")
+	player.set_physics_process(false)
+	GameManager.grant_item("healing_potion",3)
+	GameManager.grant_item("armor")
+	get_window().size = Vector2i(1280,720)
+	InventoryMenu.open_menu("equipment")
+	await snap("inventory")
+	InventoryMenu._show_page("consumables")
+	await snap("consumables")
+	get_window().size = Vector2i(540,960)
+	await snap("inventory-portrait")
+	InventoryMenu.close_menu()
+	await get_tree().create_timer(0.4).timeout
+	get_window().size = Vector2i(1280,720)
+	var book = player.get_node("Hud/SkillTreeLayer/SkillTree")
+	book.set_open(true)
+	await get_tree().create_timer(2.0).timeout
+	await snap("skill-book")
+	book._turn_to_tab("character")
+	await get_tree().create_timer(1.2).timeout
+	await snap("skill-book-character")
+	check(InventoryMenu._panel.get_theme_stylebox("panel") is StyleBoxTexture,"inventory panel uses image skin")
+	check(PauseMenu._panel.get_theme_stylebox("panel") is StyleBoxTexture,"pause panel uses image skin")
+	check(ART.icon("inventory").get_size() == Vector2(64,64),"prepared icon dimensions")
+	print("ART_GALLERY_FAILURES=",failures)
+	get_tree().quit(0 if failures == 0 else 1)

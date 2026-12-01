@@ -30562,3 +30562,221 @@ Evidence files included individually:
 - docs/validation/harvest-trade-projectiles-2026-12-01/trade-console.log: engine stdout/stderr and shutdown diagnostics
 - docs/validation/harvest-trade-projectiles-2026-12-01/trade-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
 Final git diff --check exit0; existing CRLF warnings only. Task statuses: implemented and controlled-runtime verified; natural gameplay/device/owner review remain pending. No commit/push.
+
+N146 — Main menu illustrated background (2026-12-01), implementation group started.
+User authorizes using the generated day/night tower background in the actual main menu. Owner Bao/UI; scope assets/ui/main_menu/day-night-tower.png (approved scenery), its engine-generated import metadata, ui/main_menu.gd (cover backdrop/text contrast), specs/001-integrate-basement-stage/tasks.md and validation.md (task/evidence), this cumulative record. Acceptance/checks recorded in tasks.md before implementation. No shared gameplay/save/input interface changes planned; no other-owner modifications or reviewer agreement claimed. Existing .godot/uid_cache.bin modification and five docs/validation/harvest-trade-projectiles-2026-12-01 PNG import sidecars preserved. Implementation/runtime verification pending; no commit/push.
+
+N146 final — implemented and controlled-runtime verified; no independent reviewer acceptance.
+Included files and purposes:
+- assets/ui/main_menu/day-night-tower.png: exact approved generated1672x941 background, byte-identical to original (SHA256 checked); now project-local.
+- assets/ui/main_menu/day-night-tower.png.import: Godot-generated texture import metadata, copied from isolated import; lossless non-VRAM texture.
+- ui/main_menu.gd: preloaded centered cover illustration replaces code-drawn procedural towers/sky/mist/system-clock tint;28% dark overlay, viewport-wide vignette and label shadows; existing particles, title/Foxy/menu/input/save behavior retained.
+- specs/001-integrate-basement-stage/tasks.md: N146 scope/acceptance before implementation and final status.
+- specs/001-integrate-basement-stage/validation.md: exact controlled checks, initial failures, warnings and limitations.
+- docs/project-changes-2026-11-14.txt: this cumulative integration/file/evidence record.
+Evidence under docs/validation/menu-background-2026-12-01/:
+- import.log: initial isolated editor/import log, including corrected initial argument-order parse failure and2 ObjectDB shutdown leaks.
+- import-console.log: corresponding initial editor stdout/stderr.
+- layout.log: final existing headless layout fixture42/42.
+- layout-console.log: final headless stdout/stderr.
+- preview-initial.log: historical rendered4/6 fixture result, missing close-animation wait and synthetic save.
+- preview.log: final rendered6/6 checks, no script/runtime errors.
+- preview-console.log: final engine stdout and6/6 assertions.
+- preview-stderr.log: known vendor BattleFX invalid UID path fallbacks and CheatMenu anchor warning; no final leak report.
+- preview-fixture.txt: exact temporary rendered preview fixture; outside runtime resources.
+- main-menu-landscape.png: inspected1280x720 menu.
+- main-menu-portrait.png: inspected540x960 menu, centered crop.
+- confirmation-portrait.png: inspected portrait confirmation with isolated synthetic save.
+Checks: Godot4.7.2 Compatibility/ANGLE D3D11 AMD780M, disposable %TEMP%/ArcanaMeleeN124 with dedicated custom user ArcanaN83MenuArt. Headless layout42/42 after final vignette update; rendered6/6 exact texture/focus/settings open-and-cancel/confirmation/Back, via button signals. SHA256 copied image matches original. Initial swapped draw call parameters corrected; Python alias unavailable so edits used PowerShell. Initial fixture timing/no-save assumptions corrected without product logic changes.
+Integration: no gameplay, map, camera, save schema or owner interfaces changed; no generators, production saves/settings access, source cache hand-edit/discard, commit or push. Incoming .godot/uid_cache.bin modification and five harvest evidence import sidecars preserved.
+Limitations/unfinished: physical device/Web/full-game export and independent review unverified. Portrait intentionally crops scene edges and can omit tower, retaining existing compact UI. Existing footer hint/status crowding visible; outside scope. Prior vendor/anchor diagnostics retained. User request authorizes integration; no teammate agreement invented. Final diff whitespace check follows.
+Final git diff --check passed (exit0; existing line-ending warnings only).
+
+N147/N148 implementation group (2026-12-01): user requests unified buff HUD position and generated UI art. Before implementation, N147 acceptance/owner/scope/checks and N148 preview-only scope recorded in tasks.md. Files planned: ui/player_hud.gd (presentation/layout), focused rendered fixture if needed, tasks.md/validation.md and this cumulative record, exact evidence. No potion mechanics, skill rules, saves, map, other-owner interfaces or generators. Prior N146 and initial dirty cache/import sidecars preserved. No teammate agreement invented; implementation/runtime checks pending.
+
+N147/N148 final (2026-12-01) — buff presentation implemented/controlled-runtime verified; art previews generated, not integrated.
+Included files and purposes:
+- ui/player_hud.gd: move skill ATK/speed/ice-shield strip from below HP into existing top-right potion stack; right-aligned wrapping rows, readable10px labels, bounded width and right offsets. Potion/skill mechanics, countdown sources, shield-meter behavior and saves unchanged; only HUD container helper parent types generalized to Container for Flow support.
+- specs/001-integrate-basement-stage/tasks.md: pre-implementation owner/scope/acceptance/checks and final N147/N148 statuses.
+- specs/001-integrate-basement-stage/validation.md: two separate verification/generation records, exact conditions, failed initial fixture and unresolved limits.
+- docs/project-changes-2026-11-14.txt: this cumulative file/evidence/integration record.
+Evidence under docs/validation/unified-buffs-2026-12-01/:
+- buffs-initial.log: retained initial offscreen-bound failures and nonexistent temporary-fixture API call.
+- buffs.log: final rendered32/32 assertions and diagnostics.
+- buffs-console.log: final stdout32/32.
+- buffs-stderr.log: vendor UID/anchor warnings,3 ObjectDB/1resource shutdown diagnostics.
+- buffs-0.png:1280x720 simultaneous potion/skill buff capture, visually inspected.
+- buffs-1.png:720x720 capture.
+- buffs-2.png:540x960 portrait capture, visually inspected.
+- buffs-3.png:800x300 short-wide capture.
+- fixture.txt: exact temporary real-Player/HUD rendered fixture snapshot.
+- quick-hud.log: existing quick-item/HUD rendered regression201/201.
+- quick-hud-console.log: regression stdout201/201.
+- quick-hud-stderr.log: known vendor/anchor warnings,3 ObjectDB/1resource shutdown diagnostics.
+Runtime conditions: isolated %TEMP%/ArcanaMeleeN124, separate custom-user ArcanaN83MenuArt; Godot4.7.2 Compatibility/ANGLE D3D11 AMD780M.32/32: real potion application, skill status setup, four aspect ratios, bounds/right-side/HP separation, hide/restore and controlled countdown/expiry.201/201 existing Q/HUD/menus/inventory/bounds regression. Initial right-edge expansion fixed via explicit offsets. Initial fixture API corrected to actual Player._process; Player process/physics frozen for layout stability and time advanced explicitly, no natural-combat claim.
+N148 generated all five requested purple-stone/gold/amethyst preview categories with built-in imagegen and inspected them inline. Exact output paths and prompt set summarized in validation.md. Earlier chat-only image preference honored; generated files stay in built-in storage and no project art reskin claimed. Button/tab sheets still require slicing, dimensional/pixel and nine-patch checks before engine use.
+Integration/shared effects: presentation-only HUD; no shared mechanics/save/owner interface changes, no independent teammate approval. Prior N146 source/docs/assets and incoming .godot/uid_cache.bin plus harvest evidence import sidecars preserved. No generators, production saves/settings, source cache hand-edit/discard, commit or push.
+Known errors/limits: final runs have no script parse/runtime exceptions; existing vendor/anchor/shutdown diagnostics unresolved. Maximum poisoned/healing badge load, physical devices/Web/natural campaign and independent reviewer acceptance unverified. UI art generation is complete as previews, integration was not requested in this group. Diff whitespace check follows.
+N147/N148 final git diff --check passed, exit0; line-ending warnings only.
+
+N149 implementation group started (2026-12-01): user explicitly requests applying the generated UI kit. Owner/scope/review boundary/acceptance/checks recorded before implementation in tasks.md. Shared UI styling affects InventoryMenu consumers main/pause/settings/Garden; skill-book control artwork only, existing book animations preserved. Planned files/assets/helpers/adapters and evidence will be listed in final record. No mechanics/save/map changes, no teammate acceptance invented. Incoming source cache and N146/N147 changes preserved. Verification pending.
+
+N149 final — applied Arcana menu artwork (2026-12-01). User authorization is the explicit request to apply the reviewed previews; no teammate/owner/reviewer sign-off invented.
+Implementation files and purposes:
+- ui/arcana_theme.gd: cached image-backed nine-patch panel/body/button/tab styling, focus border overlay, selected-tab contrast, bitmap icons and input-transparent menu backdrop.
+- ui/arcana_theme.gd.uid: Godot-generated script identity.
+- tools/prepare_arcana_ui.gd: explicit offline crop/normalization of approved UI sheets into21 slices; no runtime execution/map generation.
+- tools/prepare_arcana_ui.gd.uid: Godot-generated script identity.
+- ui/inventory_menu.gd: shared skin-name adapter, common bitmap button theme, title/equipment-placeholder icons, dark detail/stat/slot frames, light text on dark background, input/layout/transaction behavior retained.
+- ui/main_menu.gd: bitmap button/confirmation/language states replace flat overrides; correct focus/disabled/active contrast and relevant menu icons. N146 tower background preserved.
+- ui/pause_menu.gd: generated backdrop/menu action icons/tab-state styles, keeping settings/pause logic.
+- ui/skill_tree_layout.gd: generated book-button/tab/Arcana-card skins and backdrop, preserving existing book animation/parchment/node art/progression rules.
+- levels/sketch/farm_controller.gd: visual-only existing merchant Mua/Ban tab icon/style update. Merchant/brewing panel/buttons inherit common skin. No farm/economy behavior change or Lam agreement claimed.
+- specs/001-integrate-basement-stage/tasks.md: N149 owner/review boundary/scope/acceptance before implementation and final state.
+- specs/001-integrate-basement-stage/validation.md: exact conditions/results/baselines/limitations.
+- docs/project-changes-2026-11-14.txt: cumulative record and individual artifact manifest below.
+Runtime: isolated %TEMP%/ArcanaMeleeN124 with dedicated ArcanaN83MenuArt data, Godot4.7.2 Compatibility/ANGLE D3D11 AMD780M. Final main-layout42/42, quick HUD201/201, Garden trade34/34, book pause/cinematic65/65, gallery3/3 plus inspected screenshots. Source project/prod saves/settings not launched. Tests use direct APIs/signals and InputEvents; physical-device acceptance not implied.
+Broad suite failures remain: inventory156/171 with exactly15 same failing labels against pre-art HEAD inventory baseline; settings41/53 with exactly12 same failing labels against pre-art HEAD inventory/pause/skill-tree baseline. Existing settings fixture ContentScroll lookup fixed only in disposable copy; original fixture initial error/hang retained. baseline-comparison.txt enumerates labels. No new failing labels, but broad suites do not pass and existing behavior not declared correct. No unrelated product fixes or weakened assertions.
+Diagnostics: known vendor UID path fallback, CheatMenu anchor/isolated basement warnings and ObjectDB/resource shutdown diagnostics. Final no new script parse/compile/runtime exceptions. Source imports/cache changes preserved without manual cache edit/discard.
+Limitations/unfinished: existing15 inventory/12 settings failures, portrait tiny existing layouts/main footer crowding, natural campaign, physical phones/Web/export and independent review. Static image skins are not an input/responsive redesign. No map/library generator, production data, commit or push.
+Project-local artwork and evidence manifest (each included file listed with purpose):
+- assets/ui/arcana/button-disabled.png: Normalized approved bitmap UI slice/nine-patch state: button-disabled.
+- assets/ui/arcana/button-disabled.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/button-hover.png: Normalized approved bitmap UI slice/nine-patch state: button-hover.
+- assets/ui/arcana/button-hover.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/button-normal.png: Normalized approved bitmap UI slice/nine-patch state: button-normal.
+- assets/ui/arcana/button-normal.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/button-pressed.png: Normalized approved bitmap UI slice/nine-patch state: button-pressed.
+- assets/ui/arcana/button-pressed.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-book.png: Normalized64x64 approved menu icon: book.
+- assets/ui/arcana/icon-book.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-celestial.png: Normalized64x64 approved menu icon: celestial.
+- assets/ui/arcana/icon-celestial.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-combat.png: Normalized64x64 approved menu icon: combat.
+- assets/ui/arcana/icon-combat.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-craft.png: Normalized64x64 approved menu icon: craft.
+- assets/ui/arcana/icon-craft.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-exit.png: Normalized64x64 approved menu icon: exit.
+- assets/ui/arcana/icon-exit.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-gold.png: Normalized64x64 approved menu icon: gold.
+- assets/ui/arcana/icon-gold.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-inventory.png: Normalized64x64 approved menu icon: inventory.
+- assets/ui/arcana/icon-inventory.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-map.png: Normalized64x64 approved menu icon: map.
+- assets/ui/arcana/icon-map.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-potion.png: Normalized64x64 approved menu icon: potion.
+- assets/ui/arcana/icon-potion.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-settings.png: Normalized64x64 approved menu icon: settings.
+- assets/ui/arcana/icon-settings.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-shield.png: Normalized64x64 approved menu icon: shield.
+- assets/ui/arcana/icon-shield.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/icon-trophy.png: Normalized64x64 approved menu icon: trophy.
+- assets/ui/arcana/icon-trophy.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/panel-body.png: Normalized approved bitmap UI slice/nine-patch state: panel-body.
+- assets/ui/arcana/panel-body.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/panel.png: Normalized approved bitmap UI slice/nine-patch state: panel.
+- assets/ui/arcana/panel.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/README.md: Source provenance, slice dimensions/nine-patch margins and preparation instructions.
+- assets/ui/arcana/source/background.png: Exact approved original image, preserved for source/reproducibility; background also used directly.
+- assets/ui/arcana/source/background.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/source/buttons.png: Exact approved original image, preserved for source/reproducibility; background also used directly.
+- assets/ui/arcana/source/buttons.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/source/icons.png: Exact approved original image, preserved for source/reproducibility; background also used directly.
+- assets/ui/arcana/source/icons.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/source/panel.png: Exact approved original image, preserved for source/reproducibility; background also used directly.
+- assets/ui/arcana/source/panel.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/source/tabs.png: Exact approved original image, preserved for source/reproducibility; background also used directly.
+- assets/ui/arcana/source/tabs.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/tab-active.png: Normalized approved bitmap UI slice/nine-patch state: tab-active.
+- assets/ui/arcana/tab-active.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/tab-hover.png: Normalized approved bitmap UI slice/nine-patch state: tab-hover.
+- assets/ui/arcana/tab-hover.png.import: Godot-generated texture import metadata.
+- assets/ui/arcana/tab-inactive.png: Normalized approved bitmap UI slice/nine-patch state: tab-inactive.
+- assets/ui/arcana/tab-inactive.png.import: Godot-generated texture import metadata.
+- docs/validation/arcana-menu-art-2026-12-01/arcana_art_gallery-console.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/arcana_art_gallery-fixture.txt: Exact disposable fixture snapshot; guards/legacy scroll lookup changes documented, source tests unchanged.
+- docs/validation/arcana-menu-art-2026-12-01/arcana_art_gallery-stderr.log: Exact engine diagnostics including known shutdown errors/warnings.
+- docs/validation/arcana-menu-art-2026-12-01/arcana_art_gallery.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/baseline-comparison.txt: All15 inventory/12 settings failing labels proven identical to pre-art baseline.
+- docs/validation/arcana-menu-art-2026-12-01/consumables.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+- docs/validation/arcana-menu-art-2026-12-01/gallery-console.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/gallery-stderr.log: Exact engine diagnostics including known shutdown errors/warnings.
+- docs/validation/arcana-menu-art-2026-12-01/gallery.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/garden_trade_check-console.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/garden_trade_check-fixture.txt: Exact disposable fixture snapshot; guards/legacy scroll lookup changes documented, source tests unchanged.
+- docs/validation/arcana-menu-art-2026-12-01/garden_trade_check-stderr.log: Exact engine diagnostics including known shutdown errors/warnings.
+- docs/validation/arcana-menu-art-2026-12-01/garden_trade_check.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/import-console.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/import-final-console.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/import-final.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/import.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/inventory_check-console.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/inventory_check-fixture.txt: Exact disposable fixture snapshot; guards/legacy scroll lookup changes documented, source tests unchanged.
+- docs/validation/arcana-menu-art-2026-12-01/inventory_check-stderr.log: Exact engine diagnostics including known shutdown errors/warnings.
+- docs/validation/arcana-menu-art-2026-12-01/inventory_check.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/inventory-baseline-console.log: Controlled pre-art HEAD UI baseline engine output/diagnostics.
+- docs/validation/arcana-menu-art-2026-12-01/inventory-baseline-stderr.log: Controlled pre-art HEAD UI baseline engine output/diagnostics.
+- docs/validation/arcana-menu-art-2026-12-01/inventory-baseline.log: Controlled pre-art HEAD UI baseline engine output/diagnostics.
+- docs/validation/arcana-menu-art-2026-12-01/inventory-portrait.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+- docs/validation/arcana-menu-art-2026-12-01/inventory.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+- docs/validation/arcana-menu-art-2026-12-01/main-layout-console.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/main-layout.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/main-menu.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+- docs/validation/arcana-menu-art-2026-12-01/prepare.log: Offline21-slice Godot preparation output and engine diagnostics.
+- docs/validation/arcana-menu-art-2026-12-01/quick_item_hud_check-console.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/quick_item_hud_check-stderr.log: Exact engine diagnostics including known shutdown errors/warnings.
+- docs/validation/arcana-menu-art-2026-12-01/quick_item_hud_check.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/settings_menu_check-console.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/settings_menu_check-fixture.txt: Exact disposable fixture snapshot; guards/legacy scroll lookup changes documented, source tests unchanged.
+- docs/validation/arcana-menu-art-2026-12-01/settings_menu_check-stderr.log: Exact engine diagnostics including known shutdown errors/warnings.
+- docs/validation/arcana-menu-art-2026-12-01/settings_menu_check.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/settings-audio.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+- docs/validation/arcana-menu-art-2026-12-01/settings-baseline-console.log: Controlled pre-art HEAD UI baseline engine output/diagnostics.
+- docs/validation/arcana-menu-art-2026-12-01/settings-baseline-stderr.log: Controlled pre-art HEAD UI baseline engine output/diagnostics.
+- docs/validation/arcana-menu-art-2026-12-01/settings-baseline.log: Controlled pre-art HEAD UI baseline engine output/diagnostics.
+- docs/validation/arcana-menu-art-2026-12-01/settings-initial.log: Historical fixture error evidence, not a final success.
+- docs/validation/arcana-menu-art-2026-12-01/settings-portrait.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+- docs/validation/arcana-menu-art-2026-12-01/settings.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+- docs/validation/arcana-menu-art-2026-12-01/skill_tree_menu_check-console.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/skill_tree_menu_check-fixture.txt: Exact disposable fixture snapshot; guards/legacy scroll lookup changes documented, source tests unchanged.
+- docs/validation/arcana-menu-art-2026-12-01/skill_tree_menu_check-stderr.log: Exact engine diagnostics including known shutdown errors/warnings.
+- docs/validation/arcana-menu-art-2026-12-01/skill_tree_menu_check.log: Exact Godot import/render/regression assertions and diagnostics; final/historical status as above.
+- docs/validation/arcana-menu-art-2026-12-01/skill-book-character.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+- docs/validation/arcana-menu-art-2026-12-01/skill-book.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+- docs/validation/arcana-menu-art-2026-12-01/source-hashes.txt: SHA256 equivalence of5 source PNGs to approved generated originals.
+- docs/validation/arcana-menu-art-2026-12-01/trade-buy.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+- docs/validation/arcana-menu-art-2026-12-01/trade-sell.png: Rendered actual-menu screenshot; gallery files are final theme renders.
+N149 final whitespace check passed (git diff --check exit0; existing line-ending warnings only). Unexpected concurrent working-tree change: assets/npc/Traveler.png became modified after this task started; this implementation did not read/write/copy that file. Preserved unchanged by this agent and excluded from N149 ownership/verification. No cache or unrelated file cleanup performed.
+
+N150 implementation group started2026-12-01. User's3 screenshots identify5 visual regressions after N149. Pre-implementation acceptance/owner/scope/checks recorded in tasks.md. Planned changes only main_menu.gd (layout/colors/orbit), arcana_theme.gd (focus text and separate heading frame), scene_loading.gd (explicit header/body alignment), task/validation ledger and evidence. Existing scene loading state machine/save behavior and other-owner systems retained. Preserve incoming N146-N149, Traveler.png and cache/import sidecars. No new image generation/generators/teammate acceptance/commit/push. Verification pending.
+
+N150 final — user's5 screenshot-reported UI defects implemented and controlled-render verified (2026-12-01).
+Included source/document files and purposes:
+- ui/main_menu.gd: quiet outer frames + explicit framed heading, save/status inside menu VBox and non-overlapping footer, remove dark Continue overrides, centered stable button labels (no hover/press displacement), purple border-focused Back, evenly spaced portrait-centered element orbit/center pivots.
+- ui/arcana_theme.gd: explicit light button focus text and correct active/inactive tab focus contrast; reusable layout-controlled heading frame sampling existing bitmap region, no new PNG.
+- ui/scene_loading.gd: quiet card + explicit centered heading row, wrapping aligned destination/status, centered portrait/percent and matching error-Back style. Threaded load/pause/error/retry state machine untouched.
+- specs/001-integrate-basement-stage/tasks.md: N150 owner/scope/acceptance before implementation and final state.
+- specs/001-integrate-basement-stage/validation.md: five separate requested defect checks, exact methods/results and limits.
+- docs/project-changes-2026-11-14.txt: this cumulative file/evidence/integration record.
+Results: existing headless layout42/42; new focused rendered78/78, Godot4.7.2 Compatibility/ANGLE D3D11 AMD780M. Isolated %TEMP%/ArcanaMeleeN124 custom-user ArcanaN83MenuArt, fixture-only B2 save; no production project/user data launched. No-save/actual saved-and-focused Continue, main buttons/header/save/status bounds at4 window ratios, seven elapsed orbit samples across full revolution, confirmation Back face/focus/cancel/save preservation; deterministic23% loading layout at3 ratios plus real minimal-scene swap, invalid PackedScene failure/Back and actual retry to main menu. Direct APIs/signals, not physical device/touch acceptance. Visuals inspected for saved/no-save main, portrait, focused confirmation, loading23% and error Back.
+Root causes addressed: stale brown font_focus_color on enabled Continue; baked decorative title area unrelated to label layout; independent absolute footer positions; orbit rotation around top-left with unequal radii/non-quarter phases; Back incorrectly styled as gold active tab. N149 no-save gallery missed the enabled/focused-Continue case. Existing menu audio preserved, hover displacement/text-prefix and press-scale effects removed to keep artwork/text aligned.
+Diagnostics: existing vendor BattleFX UID text fallback and CheatMenu anchor warnings. Expected Scene loading failed:res://icon.svg warning from explicit negative test. No final new script parse/compile/runtime exception or focused-render shutdown leak diagnostic. Prior N14915 inventory/12 settings baseline failures remain open; not rerun or claimed fixed by this visual task.
+Limitations: project stretch may produce logical viewports different from requested physical window sizes; portrait keeps existing compact menu design. All languages, physical phones/Web/export, natural full campaign and independent owner review unverified. No new bitmap generation, map/library generator, shared gameplay/save interfaces, production data, cache hand-edit/discard, commit or push. Incoming Traveler.png, cache and all N146-N149/source import changes preserved.
+Evidence manifest:
+- docs/validation/menu-alignment-2026-12-01/confirmation-focused.png: Inspected purple Back with gold edge-only focus and aligned modal screenshot.
+- docs/validation/menu-alignment-2026-12-01/destination-fixture.txt: Exact disposable fixture snapshot; source tests unchanged.
+- docs/validation/menu-alignment-2026-12-01/fixture.txt: Exact disposable fixture snapshot; source tests unchanged.
+- docs/validation/menu-alignment-2026-12-01/layout-console.log: Existing headless main-menu layout42/42 assertions and engine output.
+- docs/validation/menu-alignment-2026-12-01/layout.log: Existing headless main-menu layout42/42 assertions and engine output.
+- docs/validation/menu-alignment-2026-12-01/loading-1920.png: Controlled23% loading presentation at indicated physical window width.
+- docs/validation/menu-alignment-2026-12-01/loading-540.png: Controlled23% loading presentation at indicated physical window width.
+- docs/validation/menu-alignment-2026-12-01/loading-960.png: Controlled23% loading presentation at indicated physical window width.
+- docs/validation/menu-alignment-2026-12-01/loading-error.png: Inspected actual failure screen/focused Back screenshot.
+- docs/validation/menu-alignment-2026-12-01/loading-real.png: Actual loader during successful minimal scene transition screenshot.
+- docs/validation/menu-alignment-2026-12-01/main-no-save.png: Inspected no-save disabled Continue/New Game focus screenshot.
+- docs/validation/menu-alignment-2026-12-01/main-portrait.png: Inspected portrait main layout/orbit/save/footer screenshot.
+- docs/validation/menu-alignment-2026-12-01/main-with-save.png: Inspected actual isolated checkpoint/focused Continue screenshot.
+- docs/validation/menu-alignment-2026-12-01/rendered-console.log: Focused actual-menu/loader78/78 assertions and engine output.
+- docs/validation/menu-alignment-2026-12-01/rendered-stderr.log: Known vendor/anchor warnings and expected invalid-scene negative-test warning.
+- docs/validation/menu-alignment-2026-12-01/rendered.log: Focused actual-menu/loader78/78 assertions and engine output.
+N150 final git diff --check passed (exit0; line-ending warnings only). Concurrent unrelated files appeared during the task: assets/npc/Untitled 11-30-2026 02-28-58.png and its .png.import. This agent did not create/edit them; preserved and excluded from N150 ownership/verification along with incoming Traveler.png. No unrelated cleanup.

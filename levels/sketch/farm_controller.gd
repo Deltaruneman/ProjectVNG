@@ -138,6 +138,7 @@ func _make_ui() -> void:
 		tab.custom_minimum_size.y = 42
 		tab.pressed.connect(_select_trade_tab.bind(mode))
 		trade_tabs.add_child(tab)
+		preload("res://ui/arcana_theme.gd").button_icon(tab,"gold" if mode == "sell" else "inventory")
 	choices = VBoxContainer.new()
 	choices.add_theme_constant_override("separation", 6)
 	content.add_child(choices)
@@ -344,6 +345,7 @@ func _refresh_menu() -> void:
 	trade_tabs.visible = menu_page == "trade"
 	for tab: Button in trade_tabs.get_children():
 		tab.button_pressed = (tab.name == "BuyTab") == (trade_mode == "buy")
+		preload("res://ui/arcana_theme.gd").style_tab(tab,tab.button_pressed)
 	if menu_page == "harvest":
 		_build_harvesting()
 	elif menu_page == "brew":

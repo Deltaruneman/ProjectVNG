@@ -1,5 +1,7 @@
 extends Control
 
+const ART := preload("res://ui/arcana_theme.gd")
+
 var continue_button: Button
 var new_button: Button
 var settings_button: Button
@@ -35,6 +37,8 @@ var _language_en: Button
 var _return_focus: Control
 var _logo_title: Label
 
+const MENU_BACKGROUND := preload("res://assets/ui/main_menu/day-night-tower.png")
+
 const ELEMENT_PATHS := [
 	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/fire/fire_orb.png",
 	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/earth/earth_orb.png",
@@ -42,7 +46,7 @@ const ELEMENT_PATHS := [
 	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/wind/wind_orb.png",
 ]
 const ELEMENT_BASES := [Vector2(120, 320), Vector2(350, 320), Vector2(165, 420), Vector2(305, 420)]
-const ELEMENT_PHASES := [0.0, 1.7, 3.1, 4.6]
+const ELEMENT_PHASES := [0.0, PI * 0.5, PI, PI * 1.5]
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -62,7 +66,9 @@ func _ready() -> void:
 	var vignette_material := ShaderMaterial.new()
 	vignette_material.shader = vignette_shader
 	vignette.material = vignette_material
-	_content_root.add_child(vignette)
+	add_child(vignette)
+	move_child(vignette, 0)
+	vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	_language_vi = _button("VI", func(): _select_language("VI"))
 	_language_en = _button("EN", func(): _select_language("EN"))
@@ -109,6 +115,7 @@ func _ready() -> void:
 		var icon := TextureRect.new()
 		icon.texture = load(str(ELEMENT_PATHS[i]))
 		icon.size = Vector2(36, 36)
+		icon.pivot_offset = icon.size * 0.5
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.position = ELEMENT_BASES[i]
@@ -137,30 +144,16 @@ func _ready() -> void:
 	shadow_skin.set_corner_radius_all(0)
 	panel_shadow.add_theme_stylebox_override("panel", shadow_skin)
 	_content_root.add_child(panel_shadow)
-	panel.add_theme_stylebox_override("panel", InventoryMenu._skin("panel_stone", 24))
+	panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 24))
 	_content_root.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
 	panel.add_child(box)
-	box.add_child(_label("HÀNH TRÌNH CỦA FOXY", 18, InventoryMenu.GOLD))
-	box.add_child(HSeparator.new())
+	box.add_child(ART.heading(_label("HÀNH TRÌNH CỦA FOXY", 18, InventoryMenu.GOLD)))
 	continue_button = _button("Tiếp tục", _continue_game)
 	continue_button.name = "Continue"
 	continue_button.custom_minimum_size.y = 48
-	continue_button.add_theme_color_override("font_color", Color("26190f"))
-	continue_button.add_theme_color_override("font_hover_color", Color("26190f"))
-	continue_button.add_theme_color_override("font_focus_color", Color("26190f"))
-	var selected_style := StyleBoxFlat.new()
-	selected_style.bg_color = Color("e4a356")
-	selected_style.border_color = Color("ffe6a4")
-	selected_style.set_border_width_all(2)
-	selected_style.set_corner_radius_all(2)
-	selected_style.shadow_color = Color(1.0, 0.72, 0.3, 0.55)
-	selected_style.shadow_size = 8
-	continue_button.add_theme_stylebox_override("normal", selected_style)
-	continue_button.add_theme_stylebox_override("hover", selected_style)
-	continue_button.add_theme_stylebox_override("focus", selected_style)
-	continue_button.add_theme_stylebox_override("pressed", selected_style)
+	ART.style_button(continue_button)
 	box.add_child(continue_button)
 	new_button = _button("Chơi mới", _ask_new_game)
 	new_button.name = "NewGame"
@@ -179,35 +172,31 @@ func _ready() -> void:
 		box.add_child(divider)
 		var quit := _button("Thoát", _ask_quit)
 		quit.custom_minimum_size.y = 38
-		var quit_style := StyleBoxFlat.new()
-		quit_style.bg_color = Color("68433d")
-		quit_style.border_color = Color("8d5b50")
-		quit_style.set_border_width_all(1)
-		quit_style.set_corner_radius_all(2)
-		quit.add_theme_stylebox_override("normal", quit_style)
-		quit.add_theme_stylebox_override("hover", quit_style)
+		ART.style_button(quit)
 		box.add_child(quit)
 
-	save_details = _label("", 12, Color("c5c6d1"))
-	save_details.position = Vector2(555, 484)
-	save_details.size = Vector2(360, 36)
+	var footer_space := Control.new()
+	footer_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	footer_space.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(footer_space)
+	save_details = _label("", 11, Color("c5c6d1"))
+	save_details.name = "SaveDetails"
 	save_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	save_details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_content_root.add_child(save_details)
-	status = _label("", 14, Color("e3d8c2"))
-	status.position = Vector2(555, 511)
-	status.size = Vector2(360, 46)
+	box.add_child(save_details)
+	status = _label("", 11, Color("e3d8c2"))
+	status.name = "MenuStatus"
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_content_root.add_child(status)
+	box.add_child(status)
 	var version := _label("v0.1.0", 11, Color("9d9ab0"))
 	version.position = Vector2(20, 508)
 	version.size = Vector2(90, 20)
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_content_root.add_child(version)
 	var controls_hint := _label("LÊN / XUỐNG / WASD / D-pad  ·  Enter chọn  ·  Esc quay lại", 11, Color("c5c6d1"))
-	controls_hint.position = Vector2(245, 520)
-	controls_hint.size = Vector2(470, 18)
+	controls_hint.position = Vector2(180, 514)
+	controls_hint.size = Vector2(620, 18)
 	_content_root.add_child(controls_hint)
 
 	_build_confirmation()
@@ -238,7 +227,7 @@ func _build_confirmation() -> void:
 	confirmation_panel = PanelContainer.new()
 	confirmation_panel.name = "NewGameConfirmation"
 	confirmation_panel.z_index = 101
-	confirmation_panel.add_theme_stylebox_override("panel", InventoryMenu._skin("panel_stone", 22))
+	confirmation_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 22))
 	confirmation_panel.hide()
 	add_child(confirmation_panel)
 	var body := VBoxContainer.new()
@@ -367,20 +356,8 @@ func _build_confirmation() -> void:
 	confirmation_start.name = "ConfirmAction"
 	confirmation_start.custom_minimum_size = Vector2(0, 44)
 	confirmation_start.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var back_style := StyleBoxFlat.new()
-	back_style.bg_color = Color("e4a356")
-	back_style.border_color = Color("ffe6a4")
-	back_style.set_border_width_all(2)
-	back_style.set_corner_radius_all(2)
-	confirmation_back.add_theme_stylebox_override("normal", back_style)
-	confirmation_back.add_theme_stylebox_override("focus", back_style)
-	var start_style := StyleBoxFlat.new()
-	start_style.bg_color = Color("87483f")
-	start_style.border_color = Color("a75c4d")
-	start_style.set_border_width_all(1)
-	start_style.set_corner_radius_all(2)
-	confirmation_start.add_theme_stylebox_override("normal", start_style)
-	confirmation_start.add_theme_stylebox_override("hover", start_style)
+	ART.style_button(confirmation_back)
+	ART.style_button(confirmation_start)
 	actions.add_child(confirmation_back)
 	actions.add_child(confirmation_start)
 
@@ -420,48 +397,18 @@ func _layout_for_viewport(viewport: Vector2) -> void:
 
 func _draw() -> void:
 	var viewport := get_viewport().get_visible_rect().size
-	var clock := Time.get_datetime_dict_from_system()
-	var hour := float(clock.hour) + float(clock.minute) / 60.0 + float(clock.second) / 3600.0
-	var day := clampf(0.5 + 0.5 * cos((hour - 12.0) * TAU / 24.0), 0.12, 1.0)
-	var night_color := Color("101421")
-	var day_color := Color("425469")
-	draw_rect(Rect2(Vector2.ZERO, viewport), night_color.lerp(day_color, day * 0.72))
-	var pointer := _pointer_parallax
-	var glow := Vector2(viewport.x * 0.25, viewport.y * 0.55) + pointer * 0.08
-	for i in range(12, 0, -1):
-		draw_circle(glow, float(i) * viewport.y * 0.055, Color(0.95, 0.55, 0.28, 0.008 + day * 0.008))
-	var logo_glow := Vector2(viewport.x * 0.24, viewport.y * 0.27) + pointer * 0.04
-	for i in range(8, 0, -1):
-		draw_circle(logo_glow, float(i) * 18.0, Color(0.95, 0.48, 0.2, 0.012))
-	# Far towers drift less and stay hazy; nearer spires have sharper edges.
-	for i in 13:
-		var x := float(i) * viewport.x / 12.0
-		var height := viewport.y * (0.18 + 0.07 * sin(float(i) * 2.3))
-		var width := viewport.x * 0.075
-		var offset := pointer * (0.018 + float(i % 3) * 0.006)
-		var tower := Color("26283d").lerp(Color("8a8990"), day * 0.24)
-		tower.a = 0.32
-		draw_rect(Rect2(Vector2(x, viewport.y * 0.83 - height) + offset, Vector2(width, height)), tower)
-		draw_colored_polygon(PackedVector2Array([Vector2(x - 7, viewport.y * 0.83 - height) + offset, Vector2(x + width * 0.5, viewport.y * 0.83 - height - 34) + offset, Vector2(x + width + 7, viewport.y * 0.83 - height) + offset]), tower)
+	# Cover the viewport without stretching the approved illustration. Crop equally
+	# on opposite edges for narrow/tall windows; no background Control takes input.
+	var image_size := MENU_BACKGROUND.get_size()
+	var cover_scale := maxf(viewport.x / image_size.x, viewport.y / image_size.y)
+	var source_size := viewport / cover_scale
+	var source_rect := Rect2((image_size - source_size) * 0.5, source_size)
+	draw_texture_rect_region(MENU_BACKGROUND, Rect2(Vector2.ZERO, viewport), source_rect)
+	draw_rect(Rect2(Vector2.ZERO, viewport), Color(0.025, 0.02, 0.06, 0.28))
 	for i in 50:
 		var at := Vector2(fposmod(float(i) * 173.3, viewport.x), fposmod(float(i) * 97.7, viewport.y))
 		var twinkle := 0.5 + 0.5 * sin(_elapsed * (0.7 + float(i % 4) * 0.15) + float(i))
 		draw_circle(at + Vector2(sin(_elapsed * 0.12 + i) * 10.0, -fposmod(_elapsed * (3.0 + float(i % 5)), viewport.y)), 0.6 + twinkle * 0.8, Color(1.0, 0.78, 0.45, 0.1 + twinkle * 0.35))
-	var base := viewport.y * 0.88
-	for i in 10:
-		var x := float(i) * viewport.x / 9.0
-		var height := viewport.y * (0.13 + 0.03 * sin(float(i) * 3.1))
-		var near_tower := Color("151b2a").lerp(Color("303746"), day * 0.45)
-		var offset := pointer * (0.05 + float(i % 2) * 0.025)
-		draw_rect(Rect2(Vector2(x, base - height) + offset, Vector2(viewport.x * 0.065, height)), near_tower)
-		draw_colored_polygon(PackedVector2Array([Vector2(x - 5, base - height) + offset, Vector2(x + viewport.x * 0.032, base - height - 30) + offset, Vector2(x + viewport.x * 0.07, base - height) + offset]), near_tower)
-	for i in 4:
-		var mist_y := viewport.y * (0.66 + float(i) * 0.045) + sin(_elapsed * 0.25 + float(i)) * 9.0
-		draw_rect(Rect2(Vector2(fposmod(_elapsed * (8.0 + i * 2.0), viewport.x) - viewport.x * 0.4, mist_y), Vector2(viewport.x * 0.48, 20.0)), Color(0.69, 0.69, 0.81, 0.018))
-	# Gentle dark edges frame the logo and panel while warm light remains behind Foxy.
-	var edge := Color(0.015, 0.025, 0.05, 0.2)
-	draw_rect(Rect2(0, 0, viewport.x, 26), edge)
-	draw_rect(Rect2(0, viewport.y - 22, viewport.x, 22), edge)
 
 func _process(delta: float) -> void:
 	_elapsed += delta
@@ -473,11 +420,10 @@ func _process(delta: float) -> void:
 	for i in _element_icons.size():
 		var phase := float(ELEMENT_PHASES[i])
 		var angle := phase + _elapsed * 0.36
-		var center := Vector2(235, 352)
-		var radius := 88.0 if i % 2 == 0 else 104.0
-		_element_icons[i].position = center + Vector2(cos(angle) * radius, sin(angle) * 42.0) - Vector2(18, 18)
-		_element_icons[i].position.y += sin(_elapsed * 1.8 + phase) * 4.0
-		_element_icons[i].rotation = angle * 0.12
+		var center := _portrait.position + _portrait.size * 0.5
+		var orbit := Vector2(cos(angle) * 112.0, sin(angle) * 72.0)
+		_element_icons[i].position = center + orbit - _element_icons[i].size * 0.5
+		_element_icons[i].rotation = sin(angle) * 0.12
 		_element_icons[i].modulate = Color(1.0, 0.82 + 0.18 * sin(_elapsed * 2.5 + phase), 0.66 + 0.26 * sin(_elapsed * 2.5 + phase), 1.0)
 	if is_instance_valid(_achievement_fade) and is_instance_valid(_confirmation_scroll) and is_instance_valid(_achievement_list):
 		var can_scroll := _modal_tall and is_instance_valid(confirmation_panel) and confirmation_panel.visible
@@ -531,31 +477,24 @@ func _label(value: String, font_size: int, color: Color) -> Label:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_shadow_color", Color(0.025, 0.02, 0.06, 0.9))
+	label.add_theme_constant_override("shadow_offset_x", 1)
+	label.add_theme_constant_override("shadow_offset_y", 2)
 	return label
 
 func _button(value: String, action: Callable) -> Button:
 	var button := Button.new()
+	ART.style_button(button)
+	ART.infer_icon(button,value)
 	button.set_meta("base_text", value)
-	button.text = "    " + value
+	button.text = value
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 	button.custom_minimum_size.y = 42
 	button.pressed.connect(func():
 		_play_ui_tone(880.0, 0.08)
 		action.call())
-	button.mouse_entered.connect(func():
-		_play_ui_tone(620.0, 0.035)
-		if button.disabled: return
-		button.text = ">  " + str(button.get_meta("base_text", value))
-		create_tween().tween_property(button, "position:x", 5.0, 0.12).as_relative())
-	button.mouse_exited.connect(func():
-		button.text = "    " + str(button.get_meta("base_text", value))
-		create_tween().tween_property(button, "position:x", -5.0, 0.12).as_relative())
-	button.focus_entered.connect(func(): button.text = ">  " + str(button.get_meta("base_text", value)))
-	button.focus_exited.connect(func():
-		if not button.is_hovered(): button.text = "    " + str(button.get_meta("base_text", value)))
-	button.button_down.connect(func():
-		create_tween().tween_property(button, "scale", Vector2(0.985, 0.96), 0.06))
-	button.button_up.connect(func():
-		create_tween().tween_property(button, "scale", Vector2.ONE, 0.08))
+	button.mouse_entered.connect(func(): _play_ui_tone(620.0, 0.035))
 	return button
 
 func _play_ui_tone(frequency: float, duration: float) -> void:
@@ -579,11 +518,11 @@ func _play_ui_tone(frequency: float, duration: float) -> void:
 
 func _refresh_continue() -> void:
 	continue_button.disabled = not SaveSystem.has_save() or GameManager.has_checkpoint_conflict()
-	status.text = "Nhấn Chơi mới để bắt đầu hành trình." if not SaveSystem.has_save() else "Tiếp tục từ checkpoint gần nhất."
+	status.text = "Chọn Chơi mới để bắt đầu." if not SaveSystem.has_save() else "Sẵn sàng tiếp tục từ checkpoint."
 	continue_button.tooltip_text = "Chưa có tiến trình đã lưu." if not SaveSystem.has_save() else "Tiếp tục tại checkpoint gần nhất."
 	save_details.text = _save_summary() if SaveSystem.has_save() else "Chưa có dữ liệu lưu"
 	if SaveSystem.has_save() and GameManager.has_checkpoint_conflict():
-		status.text = "Checkpoint chưa tương thích. Có thể bắt đầu hành trình mới."
+		status.text = "Checkpoint chưa tương thích. Hãy chọn Chơi mới."
 
 func _save_summary() -> String:
 	var floor_name := "Checkpoint: " + _checkpoint_short_name()
@@ -591,7 +530,7 @@ func _save_summary() -> String:
 	var modified := FileAccess.get_modified_time(absolute_path)
 	if modified > 0:
 		var date := Time.get_datetime_dict_from_unix_time(modified)
-		return "%s   ·   Đã lưu %02d/%02d/%04d" % [floor_name, date.day, date.month, date.year]
+		return "%s\nĐã lưu %02d/%02d/%04d" % [floor_name, date.day, date.month, date.year]
 	return floor_name
 
 func _checkpoint_short_name() -> String:
@@ -817,12 +756,7 @@ func _select_language(language: String) -> void:
 	_language_vi.tooltip_text = "Tiếng Việt đang được chọn" if language == "VI" else "Chọn Tiếng Việt"
 	_language_en.tooltip_text = "English · bản dịch chưa có" if language == "EN" else "Chọn English · bản dịch chưa có"
 	for pair in [[_language_vi, language == "VI"], [_language_en, language == "EN"]]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("e4a356") if pair[1] else Color("26313f")
-		style.border_color = Color("ffe6a4") if pair[1] else Color("657180")
-		style.set_border_width_all(1)
-		(pair[0] as Button).add_theme_stylebox_override("normal", style)
-		(pair[0] as Button).add_theme_stylebox_override("pressed", style)
+		ART.style_tab(pair[0] as Button, bool(pair[1]), 4)
 
 func _animate_panel_in() -> void:
 	if not is_instance_valid(_title_panel): return

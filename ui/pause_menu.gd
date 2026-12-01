@@ -1,5 +1,6 @@
 extends CanvasLayer
 ## A single pause owner. Existing Skill Tree / cinematics keep their own pause.
+const ART := preload("res://ui/arcana_theme.gd")
 const GOLD := Color("dbc38a")
 const INK := Color("101820")
 var is_open := false
@@ -58,6 +59,7 @@ func _build_shell() -> void:
 	shade.color = Color("101421")
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(shade)
+	ART.add_background(_root)
 	_panel = PanelContainer.new()
 	_panel.add_theme_stylebox_override("panel", InventoryMenu._skin("panel_stone", 24))
 	_root.add_child(_panel)
@@ -168,6 +170,7 @@ func _label(text: String, font_size: int = 17) -> Label:
 func _button(text: String, callback: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
+	ART.infer_icon(button,text)
 	button.custom_minimum_size.y = 42
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.pressed.connect(callback)
@@ -480,11 +483,7 @@ func _binding_display(binding: Dictionary) -> String:
 	return "Chưa gán" if value == "—" else value
 
 func _style_tab(button: Button, active: bool) -> void:
-	var skin := "tab_wood_active" if active else "tab_wood_inactive"
-	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		button.add_theme_stylebox_override(state, InventoryMenu._skin(skin, 8))
-	button.add_theme_color_override("font_color", Color("fff0c9") if active else Color("d0c4aa"))
-	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	ART.style_tab(button,active)
 
 func _set_tab_hint(index: int) -> void:
 	var hints := [

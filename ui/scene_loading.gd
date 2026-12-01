@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Owned by GameManager so the cover survives replacement of the current scene.
 signal finished(success: bool)
 signal processing_frame
+const ART := preload("res://ui/arcana_theme.gd")
 const MIN_DISPLAY_SECONDS := 0.45
 var busy := false
 var _error := false
@@ -42,19 +43,20 @@ func _ready() -> void:
 	_card = PanelContainer.new()
 	_card.position = Vector2(150,120)
 	_card.size = Vector2(660,310)
-	_card.add_theme_stylebox_override("panel",InventoryMenu._skin("panel_stone",30))
+	_card.add_theme_stylebox_override("panel",ART.skin("panel-body",24))
 	_design.add_child(_card)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation",14)
 	_card.add_child(column)
 	_heading = _label("HÀNH TRÌNH TIẾP DIỄN",22,InventoryMenu.GOLD)
-	column.add_child(_heading)
+	column.add_child(ART.heading(_heading,44))
 	column.add_child(HSeparator.new())
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation",24)
 	column.add_child(row)
 	_portrait = TextureRect.new()
 	_portrait.custom_minimum_size = Vector2(96,96)
+	_portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	var atlas := AtlasTexture.new()
@@ -68,6 +70,7 @@ func _ready() -> void:
 	row.add_child(details)
 	_destination = _label("",24,Color("fff0c9"))
 	_destination.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_destination.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.add_child(_destination)
 	_status = _label("Đang chuẩn bị…",16,Color("cbbbdc"))
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -87,9 +90,11 @@ func _ready() -> void:
 	meter.add_child(_progress)
 	_percent = _label("0%",15,InventoryMenu.GOLD)
 	_percent.custom_minimum_size.x = 46
+	_percent.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	meter.add_child(_percent)
 	_back = Button.new()
 	_back.text = "Quay lại"
+	ART.style_button(_back)
 	_back.custom_minimum_size.y = 44
 	_back.pressed.connect(_cancel_failed_load)
 	column.add_child(_back)

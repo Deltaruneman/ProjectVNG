@@ -1,0 +1,143 @@
+extends Node
+var checks := 0
+var failures := 0
+var menu: Control
+const EVIDENCE := "D:/VNG/ProjectVNG/docs/validation/menu-alignment-2026-12-01/"
+func check(ok: bool, label: String):
+	checks += 1
+	if not ok: failures += 1
+	print("PASS " if ok else "FAIL ",label)
+func frames(count: int = 4):
+	for i in count:
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+func rect(control: Control) -> Rect2:
+	return control.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,control.size)
+func capture(name: String):
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(EVIDENCE+name+".png")
+func screen(size: Vector2i):
+	get_window().mode = Window.MODE_WINDOWED
+	get_window().size = size
+	await frames(10)
+func _ready():
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if not "ArcanaN83MenuArt" in OS.get_user_data_dir():
+		get_tree().quit(2)
+		return
+	run.call_deferred()
+func heading_fits(label: Label, name: String):
+	var frame := label.get_parent() as Control
+	check(rect(frame).encloses(rect(label)),name+" label fits explicit header frame")
+	check(rect(label).get_center().distance_to(rect(frame).get_center()) < 1.0,name+" text is centered in header")
+func menu_bounds(name: String):
+	var view := get_viewport().get_visible_rect()
+	check(view.encloses(rect(menu._title_panel)),name+" main panel fits viewport")
+	for control: Control in [menu.continue_button,menu.new_button,menu.settings_button,menu.save_details,menu.status]:
+		check(rect(menu._title_panel).encloses(rect(control)),name+" "+control.name+" stays inside panel")
+	check(not rect(menu.save_details).intersects(rect(menu.status)),name+" save and status do not overlap")
+	check(not rect(menu.status).intersects(Rect2(menu._content_root.get_global_transform()*Vector2(180,514),Vector2(620,18)*menu._content_root.scale)),name+" status clears footer hint")
+func wait_loading(loader, label: String):
+	var deadline := Time.get_ticks_msec()+15000
+	while loader.busy and Time.get_ticks_msec()<deadline:
+		await frames(1)
+	check(not loader.busy,label+" finishes")
+func run():
+	SaveSystem.save_path = "user://menu-alignment-fixture.json"
+	GameManager.reset()
+	SaveSystem.delete_save()
+	await screen(Vector2i(1920,1080))
+	menu = load("res://ui/main_menu.tscn").instantiate()
+	get_tree().root.add_child(menu)
+	get_tree().current_scene = menu
+	await get_tree().create_timer(0.4).timeout
+	await frames()
+	check(menu.continue_button.disabled and menu.new_button.has_focus(),"no-save Continue disabled and New Game focused")
+	await capture("main-no-save")
+	GameManager.flags["story_possession"] = true
+	GameManager.checkpoint_stage = GameManager.FIRST_STAGE
+	GameManager.checkpoint_id = "b2_start"
+	GameManager.save_game()
+	menu._refresh_continue()
+	menu.continue_button.grab_focus()
+	await frames()
+	check(not menu.continue_button.disabled and menu.continue_button.has_focus(),"real saved checkpoint enables and focuses Continue")
+	check(menu.continue_button.get_theme_color("font_focus_color").get_luminance() > 0.7,"focused Continue has high-luminance text on dark button")
+	check(menu.continue_button.text == "Tiếp tục","focused label stays unpadded and centered")
+	await capture("main-with-save")
+	for size: Vector2i in [Vector2i(1920,1080),Vector2i(960,540),Vector2i(720,720),Vector2i(540,960)]:
+		await screen(size)
+		menu_bounds(str(size))
+		var header = menu._title_panel.get_child(0).get_child(0)
+		heading_fits(header.get_child(0),"main "+str(size))
+		if size == Vector2i(540,960): await capture("main-portrait")
+	var orbit_ok := true
+	var opposite_ok := true
+	for at: float in [0.0,1.0,3.0,5.0,9.0,13.0,17.0]:
+		menu._elapsed = at
+		menu._process(0)
+		var center: Vector2 = menu._portrait.position+menu._portrait.size*0.5
+		var offsets: Array[Vector2] = []
+		for icon: TextureRect in menu._element_icons:
+			var offset := icon.get_transform()*(icon.size*0.5)-center
+			offsets.append(offset)
+			orbit_ok = orbit_ok and absf(pow(offset.x/112.0,2)+pow(offset.y/72.0,2)-1.0)<0.001
+		opposite_ok = opposite_ok and (offsets[0]+offsets[2]).length()<0.01 and (offsets[1]+offsets[3]).length()<0.01
+	check(orbit_ok,"rotated icon centers remain on portrait-centered ellipse across full orbit")
+	check(opposite_ok,"four elements remain evenly spaced and opposite through full orbit")
+	await screen(Vector2i(1920,1080))
+	var old_rect := rect(menu.continue_button)
+	menu.continue_button.mouse_entered.emit()
+	await frames(12)
+	check(rect(menu.continue_button).is_equal_approx(old_rect),"hover does not translate frame or text")
+	menu._ask_new_game()
+	await frames(5)
+	check(menu.confirmation_back.has_focus(),"Back gets safe initial confirmation focus")
+	var normal := menu.confirmation_back.get_theme_stylebox("normal") as StyleBoxTexture
+	var focus := menu.confirmation_back.get_theme_stylebox("focus") as StyleBoxTexture
+	check(normal.texture.resource_path.ends_with("button-normal.png"),"Back keeps purple normal background")
+	check(not focus.draw_center,"Back focused skin draws only its border")
+	check(menu.confirmation_back.get_theme_color("font_focus_color").get_luminance()>0.7,"focused Back text remains light")
+	await capture("confirmation-focused")
+	menu.confirmation_back.pressed.emit()
+	await frames()
+	check(not menu.confirmation_panel.visible,"Back closes confirmation without changing saved checkpoint")
+	check(GameManager.checkpoint_id == "b2_start" and SaveSystem.has_save(),"confirmation cancel preserves save")
+	GameManager._ensure_scene_loading()
+	var loader = GameManager._scene_loading
+	# Hold only presentation state for deterministic progress screenshots.
+	loader.busy = true
+	loader._root.show()
+	loader._destination.text = "Hầm ngục · Tầng 1"
+	loader._progress.value = 23
+	for size: Vector2i in [Vector2i(1920,1080),Vector2i(960,540),Vector2i(540,960)]:
+		await screen(size)
+		heading_fits(loader._heading,"loading "+str(size))
+		check(rect(loader._card).encloses(rect(loader._heading)) and rect(loader._card).encloses(rect(loader._destination)) and rect(loader._card).encloses(rect(loader._status)),"loading text stays inside card "+str(size))
+		check(absf(rect(loader._destination).position.x-rect(loader._status).position.x)<1,"loading details share left alignment "+str(size))
+		check(not rect(loader._heading).intersects(rect(loader._destination)),"loading header clears details "+str(size))
+		await capture("loading-"+str(size.x))
+	loader.busy = false
+	loader._root.hide()
+	await screen(Vector2i(1280,720))
+	loader.start("res://tests/menu_visual_destination.tscn")
+	await frames(3)
+	check(loader.busy and loader._root.visible,"real loading immediately covers previous menu")
+	await capture("loading-real")
+	await wait_loading(loader,"real scene transition")
+	check(get_tree().current_scene.scene_file_path == "res://tests/menu_visual_destination.tscn" and not get_tree().paused,"real scene swap restores input and pause")
+	loader.start("res://icon.svg")
+	var deadline := Time.get_ticks_msec()+10000
+	while not loader._error and Time.get_ticks_msec()<deadline: await frames(1)
+	check(loader._error and loader._back.has_focus(),"invalid scene shows focused error Back")
+	heading_fits(loader._heading,"loading error")
+	check(not (loader._back.get_theme_stylebox("focus") as StyleBoxTexture).draw_center,"loading error Back also uses border-only focus")
+	await capture("loading-error")
+	loader._back.pressed.emit()
+	await frames(8)
+	check(not loader.busy and not loader._root.visible and not get_tree().paused,"error Back releases loading and pause")
+	loader.start("res://ui/main_menu.tscn")
+	await wait_loading(loader,"retry to real main menu")
+	check(get_tree().current_scene.scene_file_path == "res://ui/main_menu.tscn","real menu can load after failure")
+	print("MENU_ALIGNMENT_RESULT ",checks-failures,"/",checks)
+	get_tree().quit(0 if failures == 0 else 1)

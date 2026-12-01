@@ -1,0 +1,53 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS real Player owns HUD
+PASS actual protection potion applies
+PASS actual strength potion applies
+PASS skill statuses share potion stack
+PASS old under-health status strip removed
+PASS all three skill statuses visible
+PASS potion timers and shield meter remain visible
+PASS buff stack fits (1280, 720)
+PASS all buffs on right side (1280, 720)
+PASS status strip clears HP (1280, 720)
+PASS skills below potion badges (1280, 720)
+PASS all skill labels remain onscreen (1280, 720)
+PASS buff stack fits (720, 720)
+PASS all buffs on right side (720, 720)
+PASS status strip clears HP (720, 720)
+PASS skills below potion badges (720, 720)
+PASS all skill labels remain onscreen (720, 720)
+PASS buff stack fits (540, 960)
+PASS all buffs on right side (540, 960)
+PASS status strip clears HP (540, 960)
+PASS skills below potion badges (540, 960)
+PASS all skill labels remain onscreen (540, 960)
+PASS buff stack fits (800, 300)
+PASS all buffs on right side (800, 300)
+PASS status strip clears HP (800, 300)
+PASS skills below potion badges (800, 300)
+PASS all skill labels remain onscreen (800, 300)
+PASS skill tree hides entire buff stack
+PASS closing skill tree restores buff stack
+PASS buff containers pass pointer input
+PASS skill countdown text updates
+PASS expired skills and potions disappear from same area
+UNIFIED_BUFF_RESULT 32/32
