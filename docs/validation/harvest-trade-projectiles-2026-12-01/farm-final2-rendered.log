@@ -1,0 +1,162 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 24.10.39.05.241016 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon 760M Graphics
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:63)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS one seed plants and releases control without starting minigame
+PASS new crop grows and cannot be harvested early
+PASS early harvest UI is rejected
+PASS mature crop harvest owns interaction and timing UI
+PASS opening/held click cannot accidentally score immediately
+PASS green window records one successful round
+PASS stale duplicate round callback is rejected
+PASS cancel releases player and freezes unfinished round
+PASS completed round saved before leaving
+PASS reload resumes second round without spending another seed
+PASS three good timings grant two produce exactly once
+PASS duplicate finish/harvest cannot grant more produce
+PASS three timeouts still harvest one produce in six seconds
+PASS old mature timestamp save uses harvest minigame
+PASS harvested ingredients still brew a potion
+PASS remapped interact action performs timing input
+PASS farm panel fits (480, 270)
+PASS farm panel fits (270, 480)
+PASS old active-tending save preserves completed rounds at harvest
+PASS checkpoint conflict cannot spend seeds or plant
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS authored cover count B1
+PASS cover participates in enemy pathfinding
+PASS cover blocks aiming/projectile world ray
+PASS enemy route can go around cover
+PASS actual Player cannot walk through cover
+PASS actual Player walks around cover through side lane
+Player: starting with state Dash
+PASS actual Dash travels its full3m in the open side lane
+Player: changing from state Dash to Idle
+PASS cover participates in enemy pathfinding
+PASS cover blocks aiming/projectile world ray
+PASS enemy route can go around cover
+PASS actual Player cannot walk through cover
+PASS actual Player walks around cover through side lane
+Player: changing from state Idle to Dash
+PASS actual Dash travels its full3m in the open side lane
+Player: changing from state Dash to Idle
+ENEMY_DEBUG pos=(64.0061, 1.010941, 39.91158) player=(66.0, 1.1, 41.0) target=Player:<CharacterBody3D#258553680570> state=walk route=[(65.0, 2.0, 39.0), (65.0, 2.0, 41.0)] approach=(0.877741, 0.0, 0.479135) velocity=(3.510963, 0.0, 1.916543)
+PASS actual enemy steers around cover res://scenes/enemies/skeleton/skeleton_warrior.tscn
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS authored cover count B2
+PASS cover participates in enemy pathfinding
+PASS cover blocks aiming/projectile world ray
+PASS enemy route can go around cover
+PASS actual Player cannot walk through cover
+PASS actual Player walks around cover through side lane
+Player: starting with state Dash
+PASS actual Dash travels its full3m in the open side lane
+Player: changing from state Dash to Idle
+PASS cover participates in enemy pathfinding
+PASS cover blocks aiming/projectile world ray
+PASS enemy route can go around cover
+PASS actual Player cannot walk through cover
+PASS actual Player walks around cover through side lane
+Player: changing from state Idle to Dash
+PASS actual Dash travels its full3m in the open side lane
+Player: changing from state Dash to Idle
+PASS cover participates in enemy pathfinding
+PASS cover blocks aiming/projectile world ray
+PASS enemy route can go around cover
+PASS actual Player cannot walk through cover
+PASS actual Player walks around cover through side lane
+Player: changing from state Idle to Dash
+PASS actual Dash travels its full3m in the open side lane
+Player: changing from state Dash to Idle
+PASS cover participates in enemy pathfinding
+PASS cover blocks aiming/projectile world ray
+PASS enemy route can go around cover
+PASS actual Player cannot walk through cover
+PASS actual Player walks around cover through side lane
+Player: changing from state Idle to Dash
+PASS actual Dash travels its full3m in the open side lane
+Player: changing from state Dash to Idle
+PASS cover participates in enemy pathfinding
+PASS cover blocks aiming/projectile world ray
+PASS enemy route can go around cover
+PASS actual Player cannot walk through cover
+PASS actual Player walks around cover through side lane
+Player: changing from state Idle to Dash
+PASS actual Dash travels its full3m in the open side lane
+Player: changing from state Dash to Idle
+PASS cover participates in enemy pathfinding
+PASS cover blocks aiming/projectile world ray
+PASS enemy route can go around cover
+PASS actual Player cannot walk through cover
+PASS actual Player walks around cover through side lane
+Player: changing from state Idle to Dash
+PASS actual Dash travels its full3m in the open side lane
+Player: changing from state Dash to Idle
+ENEMY_DEBUG pos=(14.02398, 1.010941, 9.923095) player=(16.0, 1.1, 11.0) target=Player:<CharacterBody3D#359871288177> state=walk route=[(15.0, 2.0, 9.0), (15.0, 2.0, 11.0)] approach=(0.878069, 0.0, 0.478535) velocity=(2.282978, 0.0, 1.244191)
+PASS actual enemy steers around cover res://scenes/enemies/arcane/evil_wizard_2.tscn
+MENTOR_RESULT 72/72 FAILURES=0

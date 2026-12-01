@@ -42,3 +42,10 @@ func parry_from_player(_player: Node3D) -> void:
 	linear_velocity = reverse.normalized() * speed
 	$HitArea3D.attacker = _player
 	$HitArea3D.set_deferred("collision_mask", 16)
+
+
+func destroy_by_melee() -> bool:
+	if _consumed or _reflected:
+		return false
+	_consume()
+	return true

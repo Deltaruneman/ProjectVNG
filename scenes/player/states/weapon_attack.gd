@@ -39,6 +39,7 @@ var _previous_shape_position := Vector3.ZERO
 var _hit_shape: CollisionShape3D
 var _range_vfx: Node3D
 var _hit_area: HitArea3D
+var _previous_hit_mask := 16
 var _combo_beat := 0.25
 var _combo_count := 1
 var _sprite: Sprite3D
@@ -100,6 +101,10 @@ func _enter() -> void:
 			_source_tip_angle = PI - _source_tip_angle
 			_sprite.offset.x = -_sprite.offset.x
 	_hit_area = obj.get_node("Direction/HitArea3D") as HitArea3D
+	_previous_hit_mask = _hit_area.collision_mask
+	_hit_area.collision_mask |= 32
+	if not _hit_area.body_entered.is_connected(_on_projectile_body):
+		_hit_area.body_entered.connect(_on_projectile_body)
 	_hit_shape = _hit_area.get_node("CollisionShape3D") as CollisionShape3D
 	if not is_instance_valid(_range_vfx):
 		_range_vfx = RANGE_VFX.new()
@@ -415,6 +420,16 @@ func on_melee_contact(area: Area3D) -> void:
 	BattleFX.camera_impulse(obj, 0.075 if strong else 0.035, 0.16 if strong else 0.10)
 
 
+func _on_projectile_body(body: Node3D) -> void:
+	if not _hit_active or _phase != PHASE_COMBO or fsm.current_state != self or fsm._next_state != self:
+		return
+	if not is_instance_valid(body) or body.is_queued_for_deletion() or not body.has_method("destroy_by_melee"):
+		return
+	var at := body.global_position
+	if body.destroy_by_melee():
+		BattleFX.melee_contact(obj, at, _element, obj.forward(), false)
+
+
 func _set_hit_active(active: bool) -> void:
 	if not is_instance_valid(_hit_shape) or _hit_active == active:
 		return
@@ -469,6 +484,10 @@ func _ease_out(value: float) -> float:
 
 
 func _exit() -> void:
+	if is_instance_valid(_hit_area):
+		_hit_area.collision_mask = _previous_hit_mask
+		if _hit_area.body_entered.is_connected(_on_projectile_body):
+			_hit_area.body_entered.disconnect(_on_projectile_body)
 	if is_instance_valid(_range_vfx):
 		_range_vfx.cancel()
 	_reset_swing_contacts()

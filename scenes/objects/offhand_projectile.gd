@@ -5,7 +5,7 @@ var thrower: Player
 var direction := Vector3.FORWARD
 var elemental_form := ""
 var damage := 1
-var speed := 14.0
+var speed := 19.6
 var max_distance := 7.0
 var travelled := 0.0
 var definition := "bow"

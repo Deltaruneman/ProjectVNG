@@ -23,6 +23,8 @@ var attack_target: Vector3
 var effects: Array[Node3D] = []
 var intro_seen := false
 var defeat_finished := false
+var _last_action: StringName = &""
+var _spell_count := 0
 
 @onready var melee: Area3D = $Direction/HitArea3D
 @onready var boss_bar: TextureProgressBar = $BossHUD/Bar
@@ -149,10 +151,21 @@ func _choose_attack() -> void:
 		action_index += 1
 		if global_position.distance_to(attack_target) < melee_range and next == &"castspell":
 			next = &"closeattack"
+		if next == &"createshield" and shield_hits > 0:
+			next = &"castspell"
+		if global_position.distance_to(attack_target) < melee_range and _last_action == &"closeattack":
+			next = &"teleportation"
+		_last_action = next
 		_play(next)
 	else:
 		var actions := [&"castspell", &"summonspirits", &"castspell", &"explosion"]
-		_play(actions[action_index % actions.size()])
+		var next: StringName = actions[action_index % actions.size()]
+		if global_position.distance_to(attack_target) < 3.8 and _last_action != &"explosion":
+			next = &"explosion"
+		elif next == &"explosion" and global_position.distance_to(attack_target) > 5.0:
+			next = &"castspell"
+		_last_action = next
+		_play(next)
 		action_index += 1
 
 
@@ -174,10 +187,16 @@ func close_attack() -> void:
 func cast_spell() -> void:
 	if state != &"castspell" or not _target_in_range():
 		return
+	_spell_count += 1
 	_spawn_spell(attack_target, phase, 1.25 if phase == 1 else 1.7)
 	if phase == 2:
-		for offset: Vector3 in [Vector3(2.5, 0, 0), Vector3(-2.5, 0, 0)]:
-			_spawn_spell(attack_target + offset, phase, 1.25)
+		var axis := global_position.direction_to(attack_target)
+		axis.y = 0.0
+		if axis.is_zero_approx():
+			axis = Vector3.FORWARD
+		axis = axis.normalized().rotated(Vector3.UP, PI * 0.5 if _spell_count % 2 == 0 else 0.0)
+		for side in [-1.0, 1.0]:
+			_spawn_spell(attack_target + axis * side * 2.7, phase, 1.25)
 
 
 func _spawn_spell(at: Vector3, spell_phase: int, radius: float) -> void:
@@ -306,6 +325,8 @@ func _on_animation_finished(animation: StringName) -> void:
 		phase_changed.emit(phase)
 	invincible = false
 	cooldown = attack_cooldown * (0.7 if phase == 2 else 1.0)
+	if animation == &"phase2_explosion":
+		cooldown = attack_cooldown * 1.25
 	_play(&"idle")
 
 

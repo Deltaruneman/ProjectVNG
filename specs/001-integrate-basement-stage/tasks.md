@@ -2120,3 +2120,36 @@ Owner Bao. User requests an instruction popup matching attached visual reference
 - [x] PC uses current InputMap bindings and refreshes remaps; mobile reads actual action labels, explains joystick and auto/manual aim plus held normal attack. Hidden during dialogue, pause/menus and death; responsive separate canvas avoids joystick/action circles in rendered landscape/portrait.
 - [x] Godot4.7.2 Compatibility/ANGLE actual HUD fixture21/21 and existing actual mobile integration33/33 pass. Three screenshots inspected. Detailed conditions/limits in validation.md and docs/validation/control-guide-2026-12-01/.
 - [ ] Physical phone/Safari, natural full-game usability and independent reviewer acceptance remain unverified. Existing vendor UID fallback, anchor and shutdown diagnostics persist. Prior dirty changes/caches preserved. No commit/push.
+
+## N139 — Enemy and boss tactical variety (2026-12-01)
+User explicitly authorizes previous proposal and boss extension. Scope Duy enemy AI/shared combat integration; user authorization is not teammate sign-off. Skeleton hurt preserves cooldown, locked-direction warning/lunge and ranged spacing; arcane alternating finite warning zones/projectiles, duelist/Executioner lunge and heavy recovery; Dark Fairy distance-aware choices and rotating phase-two lanes. Health/damage, finite waves, introductions, gates/rewards retained.
+Acceptance/checks: rendered actual-scene physics for warning delay/direction lock/dodge, floor/wall safety, hurt/parry interruption, cooldown, zone cadence/caps/cleanup and boss phase/recovery; existing melee/status and wave regressions. Natural campaign balance/device performance unverified.
+Status: implementation in progress; no runtime or reviewer acceptance claimed.
+
+### N139 final state
+- [x] Skeleton telegraph/lunge, finite retaliation/cooldown preservation, ranged spacing/locked aim; caster finite warned zones and cleanup.
+- [x] Executioner/duelist lunge, boss punish windows and Dark Fairy adaptive choices/alternating spell lanes.
+- [x] Rendered actual-scene fixture39/39, melee76/76, sequential traits29/29, wave371 checks/zero failures. Failed intermediate/concurrent evidence retained with limitations in validation.md.
+- [ ] Natural campaign balance, all terrain/actor variants, real devices/full-game Web and independent owner acceptance remain unverified.
+
+## N140 — Restore crop growth; timing only at harvest (2026-12-01)
+User confirms planting as before and minigame at harvest. Lam farm/save integration, Bao player interaction; authorization is user's request, no teammate approval asserted. Restore90s timestamp growth/visual stages; seed consumed once and plant UI closes; three timing rounds only on mature crop, resume/save/cancel/timeout and bonus remain atomic. Preserve old crop/partial round saves and checkpoint rules. Check actual-scene planting/growth/early rejection/harvest/input/timeout/reload/brew.
+## N141 — Necromancer hurt volume
+Duy enemy collision. Enlarge only receiving-damage capsule to match large sprite, retaining locomotion collider. Verify rendered shape and real attack-area overlap at newly covered torso/side, outside miss and ordinary-enemy isolation.
+## N142 — Merchant Buy/Sell subtabs
+Lam/Bao merchant UI. Fixed Mua/Bán selector, one list visible at a time, tab-specific stale-action guards and transaction/pricing/save behavior retained. Actual Garden/dialogue, each tab, buy/sell, scrolling/header and rejects.
+## N143 — Gold earned only from trading
+Shared progression/economy. Remove automatic Gold conversion from award_experience, covering chest and mob pickups; retain EXP/levels/SP, unique claims, chest item drops and existing starting/saved Gold. Sell remains sole gameplay Gold increment. Verify real chest opening/pickup/restore and EXP awards no Gold, sales earn Gold, save/duplicate guards and existing economy regression. No retroactive subtraction.
+Status all four: in progress; preserve incoming N139 changes, .godot/uid_cache.bin and newly generated test UID. No generators/production saves/commit/push.
+
+## N144 — Faster projectiles / N145 — Normal attacks break hostile projectiles
+User adds both requests while N140–N143 are active. Bao combat/projectile and Duy enemy projectile integration. Increase enemy/player flight speeds by40% while preserving range/damage and existing stage scaling; normal melee active volume consumes only hostile breakable projectile bodies, synchronously disarming damage and avoiding duplicate consumption. Reflected/friendly projectiles, skill contacts and inactive/cancelled swings remain excluded. Check actual flight/contact with all three hostile projectile families and existing melee/parry regressions. Status in progress; no owner/reviewer sign-off claimed.
+
+### N140–N145 final task state
+- [x] N140 restored timestamp growth; harvest-only minigame, progress/legacy/checkpoint/atomic rewards. Farm72/72.
+- [x] N141 larger separate Necromancer hurt capsule with real side/upper hits/outside miss.
+- [x] N142 fixed exclusive Mua/Bán subtabs; real Garden trade34/34.
+- [x] N143 EXP/chests no longer grant Gold; sales income and existing balances preserved. Economy62/62; real chest pickup/restore included in new26/26 fixture.
+- [x] N144 faster enemy/player flight with existing Stage scaling; descent launch and CCD for bombs.
+- [x] N145 ordinary melee destroys hostile shots, preserves reflected shots, disarms immediately and cleans up on exit. New26/26 and melee76/76.
+- [ ] Natural campaign balance, all variants/terrain/lowFPS, physical devices/full-game Web and independent reviewer acceptance not verified. Known shutdown diagnostics/historical failed fixtures remain documented. No commit/push.

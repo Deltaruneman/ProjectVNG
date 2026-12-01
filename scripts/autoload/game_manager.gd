@@ -480,7 +480,7 @@ func award_experience(amount: int, source_id: String = "") -> bool:
 	if source_id != "":
 		collected_exp_points.append(source_id)
 	experience += amount
-	gold += maxi(1, amount / 2)
+	# EXP rewards never mint Gold; selling items is the income source.
 	while experience >= exp_to_next_level():
 		experience -= exp_to_next_level()
 		player_level += 1

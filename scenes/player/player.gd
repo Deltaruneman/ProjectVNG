@@ -1869,7 +1869,7 @@ func cast_offhand() -> bool:
 	var projectile := OFFHAND_PROJECTILE.new()
 	projectile.definition = GameManager.inventory.id_for_slot("offhand")
 	if projectile.definition.begins_with("bow"):
-		projectile.speed = 18.0
+		projectile.speed = 25.2
 		projectile.max_distance = 10.0
 	projectile.elemental_form = GameManager.weapon_form
 	projectile.thrower = self

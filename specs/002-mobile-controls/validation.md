@@ -89,3 +89,9 @@ Main native controlled evidence: Garden merchant31/31, Tâm Bão19/19, chosen no
 - Known diagnostics: pre-existing BattleFX invalid UID path fallbacks and CheatMenu anchor warning; guide shutdown4 ObjectDB/1 resource and mobile8 ObjectDB/3 resources. Exact origins not audited/fixed. No GDScript/shader parse/compile/runtime exception. No production save/settings access, tracked cache hand-edit/discard, generator, external art, commit or push. Physical phone/Safari, natural campaign usability, full-game Web perf and independent owner/reviewer acceptance unverified.
 
 - Final N138 git diff --check exit0; existing CRLF warnings only, output diff-check.log.
+
+## N139 shared enemy combat (2026-12-01)
+User authorizes enemy/boss tactical improvement. Existing touch and PC fight the same modified Skeleton/arcane/Dark Fairy scenes: warned committed attacks, spacing, finite caster hazards and adaptive boss patterns. Input, mobile layout and player trait rules unchanged. Native actual-scene39/39, melee76/76, sequential traits29/29 and wave371/zero failures; see main validation ledger and docs/validation/enemy-tactics-2026-12-01 for failed concurrent Fire fixture and shutdown diagnostics. No new physical-phone/Safari/full-game Web or campaign-balance acceptance claimed.
+
+## N140–N145 shared interactions/combat (2026-12-01)
+Farm now plants normally with90s timestamp growth and minigame only at mature harvest; merchant has exclusive Mua/Bán subtabs; EXP/chests do not mint Gold. Larger Necromancer hurt shape and faster projectiles apply to PC/touch; ordinary shared WeaponAttack breaks hostile projectile bodies only during active swing. Touch routing/layout unchanged. Native controlled farm72/72, Garden trade34/34, collision/chest/projectile26/26, economy62/62 and melee76/76 pass. See main validation for exact conditions, failed intermediate fixtures, shutdown warnings and limits. No physical phone/Safari/full-game Web or natural campaign acceptance inferred.

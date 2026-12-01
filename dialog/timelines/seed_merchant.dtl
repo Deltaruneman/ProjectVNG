@@ -3,7 +3,7 @@ mushroom: Chào bạn! Bạn muốn trò chuyện hay chọn hạt cho khu vư�
 - Bắt chuyện
     foxy: Tôi muốn trồng cây. Bạn chỉ tôi cách chăm vườn nhé!
     mushroom: Mỗi ô đất nhỏ trồng được một cây. Đến gần ô đất rồi nhấn F để gieo hạt.
-    mushroom: Chăm cây qua ba nhịp ngắn để thu hoạch. Hạt và nông sản nằm trong túi Vật phẩm.
+    mushroom: Cây lớn sau 90 giây. Khi cây chín, canh ba nhịp để thu hoạch; đúng cả ba nhịp được thêm nông sản. Hạt và nông sản nằm trong túi Vật phẩm.
     jump Greeting
 - Mua hạt giống
     [signal arg="seed_shop"]

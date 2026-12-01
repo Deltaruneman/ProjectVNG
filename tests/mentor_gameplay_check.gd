@@ -46,15 +46,22 @@ func farm_checks() -> void:
 	await frames()
 	farm._open(plot)
 	farm._choose(0)
-	check(farm.data.seeds.broccoli == 1 and farm.menu_page == "tend", "one seed starts immediate tending instead of 90-second wait")
-	check(player.is_talking and farm.opened and farm.timing.running, "tending owns interaction and active timing UI")
+	check(farm.data.seeds.broccoli == 1 and not farm.opened and not player.is_talking, "one seed plants and releases control without starting minigame")
+	check(not farm._crop_ready(farm.data.plots.Plot_Test) and not farm._harvest(plot), "new crop grows and cannot be harvested early")
+	farm._start_interaction()
+	farm._show_panel(plot, "harvest")
+	check(not farm.opened, "early harvest UI is rejected")
+	farm.data.plots.Plot_Test.planted_at -= 91
+	farm._start_interaction()
+	farm._show_panel(plot, "harvest")
+	check(player.is_talking and farm.opened and farm.timing.running, "mature crop harvest owns interaction and timing UI")
 	farm.timing.set_process(false)
 	farm.timing.attempt()
 	check(farm.data.plots.Plot_Test.attempts == 0, "opening/held click cannot accidentally score immediately")
 	farm.timing.elapsed = 0.7
 	farm.timing.attempt()
 	check(farm.data.plots.Plot_Test.attempts == 1 and farm.data.plots.Plot_Test.hits == 1, "green window records one successful round")
-	farm._on_tending_attempt(true)
+	farm._on_harvest_attempt(true)
 	check(farm.data.plots.Plot_Test.attempts == 1, "stale duplicate round callback is rejected")
 	farm._close()
 	check(not player.is_talking and not farm.timing.running, "cancel releases player and freezes unfinished round")
@@ -64,7 +71,7 @@ func farm_checks() -> void:
 	farm = load("res://levels/sketch/farm_controller.gd").new()
 	world.add_child(farm)
 	farm._start_interaction()
-	farm._show_panel(plot, "tend")
+	farm._show_panel(plot, "harvest")
 	farm.timing.set_process(false)
 	check(farm.timing.round_index == 1 and farm.data.seeds.broccoli == 1, "reload resumes second round without spending another seed")
 	farm.timing.elapsed = 1.3
@@ -72,21 +79,28 @@ func farm_checks() -> void:
 	farm.timing.elapsed = 1.0
 	farm.timing.attempt()
 	check(farm.data.produce.broccoli == 2 and not farm.data.plots.has("Plot_Test"), "three good timings grant two produce exactly once")
-	farm._on_tending_attempt(true)
+	farm._on_harvest_attempt(true)
 	farm._harvest(plot)
 	check(farm.data.produce.broccoli == 2, "duplicate finish/harvest cannot grant more produce")
 	await capture("harvest-result")
 	farm._close()
 	farm._open(plot)
 	farm._choose(0)
+	farm.data.plots.Plot_Test.planted_at -= 91
+	farm._start_interaction()
+	farm._show_panel(plot, "harvest")
 	farm.timing.set_process(false)
 	for i in 3:
 		farm.timing._process(2.0)
 	check(farm.data.produce.broccoli == 3, "three timeouts still harvest one produce in six seconds")
 	farm._close()
-	farm.data.plots.Plot_Test = {"crop":"cucumber", "planted_at":Time.get_unix_time_from_system()}
-	farm._harvest(plot)
-	check(farm.data.produce.cucumber == 1, "old freshly planted save is immediately harvestable")
+	farm.data.plots.Plot_Test = {"crop":"cucumber", "planted_at":Time.get_unix_time_from_system() - 91}
+	farm._start_interaction()
+	farm._show_panel(plot, "harvest")
+	farm.timing.set_process(false)
+	for i in 3:
+		farm.timing._process(2.0)
+	check(farm.data.produce.cucumber == 1, "old mature timestamp save uses harvest minigame")
 	farm.data.produce.pineapple = 1
 	farm._start_interaction()
 	farm._show_panel(null, "brew")
@@ -97,6 +111,9 @@ func farm_checks() -> void:
 	farm.data.seeds.spinach = 1
 	farm._open(plot)
 	farm._choose(2)
+	farm.data.plots.Plot_Test.planted_at -= 91
+	farm._start_interaction()
+	farm._show_panel(plot, "harvest")
 	farm.timing.set_process(false)
 	farm.timing.elapsed = 0.7
 	var press := InputEventAction.new()
@@ -116,6 +133,24 @@ func farm_checks() -> void:
 	farm.timing.queue_redraw()
 	await capture("timing")
 	farm._close()
+	farm.data.plots.Plot_Test = {"crop":"broccoli", "planted_at":Time.get_unix_time_from_system(), "timing_version":1, "attempts":1, "hits":1}
+	farm._start_interaction()
+	farm._show_panel(plot, "harvest")
+	farm.timing.set_process(false)
+	check(farm.timing.round_index == 1, "old active-tending save preserves completed rounds at harvest")
+	farm._close()
+	farm.data.plots.erase("Plot_Test")
+	var before_conflict: Dictionary = farm.data.duplicate(true)
+	var original_checkpoint: String = GameManager.checkpoint_id
+	var original_stage: String = GameManager.checkpoint_stage
+	GameManager.checkpoint_id = "invalid"
+	GameManager.checkpoint_stage = ""
+	farm._open(plot)
+	farm._choose(0)
+	check(farm.data == before_conflict, "checkpoint conflict cannot spend seeds or plant")
+	farm._close()
+	GameManager.checkpoint_id = original_checkpoint
+	GameManager.checkpoint_stage = original_stage
 	world.queue_free()
 	await frames(4)
 

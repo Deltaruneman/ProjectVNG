@@ -3,6 +3,7 @@ extends EnemyCharacter
 signal defeated
 
 const BULLET := preload("res://scenes/enemies/skeleton/skeleton_bullet.tscn")
+const ZONE := preload("res://scenes/enemies/darkfairy/darkfairy_spell.tscn")
 const SKELETON := preload("res://scenes/enemies/skeleton/skeleton_warrior.tscn")
 
 @export_enum("wizard_1", "wizard_2", "necromancer", "executioner", "summon") var kind := "wizard_1"
@@ -22,11 +23,14 @@ var summons: Array[Node3D] = []
 var enraged := false
 var _frozen_animation := false
 var _lifetime := 18.0
+var tactics: RefCounted
+var zones: Array[Node3D] = []
 
 
 func _ready() -> void:
 	damage_stagger_enabled = kind != "executioner"
 	super._ready()
+	tactics = preload("res://scenes/enemies/enemy_tactics.gd").new(self)
 	anim_player.animation_finished.connect(_on_animation_finished)
 	fallback_hurt_finished.connect(_on_fallback_finished)
 	anim_player.play("idle")
@@ -45,7 +49,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if _frozen_animation:
 		_frozen_animation = false
-		anim_player.play()
+		if state != &"windup":
+			anim_player.play()
 	if kind == "summon":
 		_lifetime -= delta
 		if _lifetime <= 0.0:
@@ -53,6 +58,9 @@ func _physics_process(delta: float) -> void:
 			return
 	cooldown = maxf(0.0, cooldown - delta)
 	summon_timer = maxf(0.0, summon_timer - delta)
+	if tactics.update(delta):
+		_update_movement(delta)
+		return
 	if state in [&"idle", &"walk"]:
 		stop_horizontal()
 		if _has_target():
@@ -63,8 +71,20 @@ func _physics_process(delta: float) -> void:
 				if cooldown <= 0.0:
 					_begin_attack(offset)
 				else:
-					_play(&"idle")
+					if kind in ["wizard_1", "necromancer"]:
+						var step: Vector3 = tactics.spacing(offset, 3.5)
+						velocity.x = step.x * movement_speed
+						velocity.z = step.z * movement_speed
+						_play(&"walk")
+					else:
+						_play(&"idle")
 			else:
+				if kind in ["executioner", "wizard_2"] and cooldown <= 0.0 and offset.length() <= attack_range + 1.0 and _has_line_of_sight():
+					attack_target = found_player.global_position
+					attack_direction = offset.normalized()
+					attack_count += 1
+					tactics.begin(offset, kind == "executioner")
+					return
 				var approach := combat_approach_direction(found_player.global_position)
 				velocity.x = approach.x * movement_speed
 				velocity.z = approach.z * movement_speed
@@ -111,6 +131,17 @@ func attack() -> void:
 	if state not in [&"attack", &"attack2", &"skill"]:
 		return
 	if kind in ["wizard_1", "necromancer"]:
+		if attack_count % 2 == 0:
+			zones = zones.filter(func(zone): return is_instance_valid(zone))
+			if zones.size() < 2:
+				var zone := ZONE.instantiate()
+				zone.source = self
+				zone.damage = attack_damage
+				zone.radius = 1.25
+				get_parent().add_child(zone)
+				zone.global_position = attack_target - Vector3.UP * 0.7
+				zones.append(zone)
+			return
 		var bullet := BULLET.instantiate() as RigidBody3D
 		get_parent().add_child(bullet)
 		bullet.global_position = global_position + Vector3.UP * 0.7
@@ -163,6 +194,8 @@ func _spawn_summon() -> void:
 func _on_hurt_area_3d_hurt(_hit_direction: Vector3, damage: float) -> void:
 	if invincible or state in [&"death", &"appear"] or (state == &"hurt" and not _skill_burn_applying) or (_fallback_hurt_running and not _skill_burn_applying) or damage <= 0.0:
 		return
+	if not _skill_burn_applying and damage_stagger_enabled:
+		tactics.cancel()
 	take_damage(damage)
 	if _skill_burn_applying or not damage_stagger_enabled:
 		if health <= 0:
@@ -184,6 +217,7 @@ func _on_hurt_area_3d_hurt(_hit_direction: Vector3, damage: float) -> void:
 func _enter_parry_hurt(_hit_direction: Vector3) -> void:
 	if state == &"death":
 		return
+	tactics.cancel()
 	stop_horizontal()
 	state = &"hurt"
 	if has_hurt_animation():
@@ -194,7 +228,6 @@ func _enter_parry_hurt(_hit_direction: Vector3) -> void:
 
 func _on_fallback_finished() -> void:
 	if state == &"hurt" and health > 0:
-		cooldown = attack_cooldown * (0.65 if enraged else 1.0)
 		_play(&"idle")
 
 
@@ -210,6 +243,12 @@ func _die() -> void:
 
 
 func _clear_summons() -> void:
+	if tactics != null:
+		tactics.cancel()
+	for zone in zones:
+		if is_instance_valid(zone):
+			zone.queue_free()
+	zones.clear()
 	for unit in summons:
 		if is_instance_valid(unit):
 			unit.queue_free()
@@ -231,5 +270,8 @@ func _on_animation_finished(animation: StringName) -> void:
 	if animation == &"death":
 		queue_free()
 	elif state != &"death":
-		cooldown = attack_cooldown * (0.65 if enraged else 1.0)
+		if animation != &"hurt":
+			cooldown = attack_cooldown * (0.65 if enraged else 1.0)
+			if kind == "executioner" and animation == &"skill":
+				cooldown = attack_cooldown * 1.35
 		_play(&"idle")

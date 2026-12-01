@@ -77,6 +77,13 @@ func run() -> void:
 	for key: String in GameManager.inventory.items:
 		if GameManager.inventory.items[key].definition == "healing_potion": uid = key
 	check(uid != "" and GameManager.inventory.items[uid].count == 2 and GameManager.gold == 120, "repeat buy uses existing stack and prices")
+	check(farm.trade_mode == "buy" and farm.trade_tabs.visible, "trade defaults to fixed Buy subtab")
+	(farm.trade_tabs.get_node("SellTab") as Button).pressed.emit()
+	await frames(2)
+	check(farm.trade_mode == "sell" and not farm.choices.has_node("Buy_healing_potion"), "Sell subtab hides purchase list")
+	farm._trade_item("buy", "healing_potion")
+	check(GameManager.gold == 120, "stale hidden Buy callback cannot trade on Sell subtab")
+	await capture("sell-tab")
 	var starter: String = GameManager.inventory.equipped.main
 	check(not farm.choices.has_node("Sell_" + starter), "equipped starter never appears as a sale")
 	(farm.choices.get_node("Sell_" + uid) as Button).pressed.emit()
@@ -90,6 +97,7 @@ func run() -> void:
 	var saved: Dictionary = SaveSystem.load_data()
 	check(saved.gold == 140 and not saved.inventory.items.has(uid), "merchant trade persists Gold and inventory together")
 	GameManager.gold = 0
+	(farm.trade_tabs.get_node("BuyTab") as Button).pressed.emit()
 	farm._refresh_menu()
 	check((farm.choices.get_node("Buy_healing_potion") as Button).disabled, "insufficient Gold disables purchase")
 	farm._trade_item("buy", "healing_potion")

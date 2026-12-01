@@ -126,6 +126,7 @@ func _find_airborne_player() -> Node3D:
 func _drop_bullet() -> void:
 	var bullet := BULLET_SCENE.instantiate()
 	register_projectile(bullet)
+	bullet.linear_velocity = Vector3.DOWN * 3.0 * projectile_speed_scale
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_position = global_position + Vector3(0.0, -0.5, 0.0)
 

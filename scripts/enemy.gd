@@ -15,7 +15,7 @@ const BattleFX := preload("res://scenes/player/battle_vfx.gd")
 var _exp_point_dropped := false
 var _feedback_health := 0.0
 var _death_feedback_played := false
-var projectile_speed_scale := 1.0
+var projectile_speed_scale := 1.4
 
 ## Common framework for every enemy. Every child node below is OPTIONAL — attach whichever an
 ## enemy needs: a stationary barrel doesn't need a RayCast, a crab doesn't need a detection area.
@@ -60,7 +60,7 @@ func _ready() -> void:
 	while stage != null and not stage is Stage:
 		stage = stage.get_parent()
 	if stage is Stage:
-		projectile_speed_scale = stage.enemy_projectile_speed_scale
+		projectile_speed_scale = stage.enemy_projectile_speed_scale * 1.4
 		# Instance values only: never mutate shared scenes/resources or Castle defaults.
 		for property in ["attack_cooldown", "cooldown"]:
 			if property in self:

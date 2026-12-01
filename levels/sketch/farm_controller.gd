@@ -4,6 +4,7 @@ const CROPS := ["broccoli", "cucumber", "spinach", "pineapple"]
 const NAMES := ["Bông cải", "Dưa leo", "Rau bina", "Dứa"]
 const HARVEST_TIMING := preload("res://ui/harvest_timing.gd")
 const HARVEST_ROUNDS := 3
+const GROW_SECONDS := 90.0
 const FARM_KEY := "garden_farm_v1"
 const CROP_ROOT := "res://assets/vendor/free_pixel_farm_crops/crops/x1/"
 const GARDEN_SCENE := "res://levels/level_1/garden.tscn"
@@ -21,6 +22,8 @@ var menu_page := "shop"
 var talking := false
 var requested_merchant_page := ""
 var trade_notice := ""
+var trade_mode := "buy"
+var trade_tabs: HBoxContainer
 var scroll: ScrollContainer
 var close_button: Button
 var data: Dictionary
@@ -122,6 +125,19 @@ func _make_ui() -> void:
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(title)
 	box.move_child(title, 0) # Keep merchant name/Gold visible while item rows scroll.
+	trade_tabs = HBoxContainer.new()
+	trade_tabs.name = "TradeTabs"
+	box.add_child(trade_tabs)
+	box.move_child(trade_tabs, 1)
+	for mode: String in ["buy", "sell"]:
+		var tab := Button.new()
+		tab.name = "BuyTab" if mode == "buy" else "SellTab"
+		tab.text = "Mua" if mode == "buy" else "Bán"
+		tab.toggle_mode = true
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tab.custom_minimum_size.y = 42
+		tab.pressed.connect(_select_trade_tab.bind(mode))
+		trade_tabs.add_child(tab)
 	choices = VBoxContainer.new()
 	choices.add_theme_constant_override("separation", 6)
 	content.add_child(choices)
@@ -161,7 +177,7 @@ func _process(delta: float) -> void:
 		if planted.is_empty():
 			hint.text = "F: Chọn hạt và trồng"
 		else:
-			hint.text = "F: Thu hoạch" if _crop_ready(planted) else "F: Chăm cây · 3 nhịp ngắn"
+			hint.text = "F: Thu hoạch · 3 nhịp" if _crop_ready(planted) else "Đang lớn: %ds" % ceili(maxf(0.0, GROW_SECONDS - _crop_age(planted)))
 
 func _nearest() -> Node3D:
 	var nearest: Node3D = null
@@ -175,7 +191,7 @@ func _nearest() -> Node3D:
 	return nearest
 
 func _input(event: InputEvent) -> void:
-	if opened and menu_page == "tend" and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")) and not event.is_echo():
+	if opened and menu_page == "harvest" and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")) and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		if is_instance_valid(timing):
 			timing.attempt()
@@ -220,10 +236,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if planted.is_empty():
 			_open(near)
 		elif _crop_ready(planted):
-			_harvest(near)
-		else:
 			_start_interaction()
-			_show_panel(near, "tend")
+			_show_panel(near, "harvest")
 
 func _talk() -> void:
 	if talking or opened or not player.can_interact() or Dialogic.current_timeline != null:
@@ -273,6 +287,8 @@ func _show_panel(plot: Node3D, page: String) -> void:
 		_finish_interaction()
 		return
 	trade_notice = ""
+	if page == "trade":
+		trade_mode = "buy"
 	target_plot = plot
 	menu_page = page
 	opened = true
@@ -325,8 +341,11 @@ func _refresh_menu() -> void:
 	close_button.focus_neighbor_top = NodePath()
 	close_button.focus_neighbor_bottom = NodePath()
 	scroll.scroll_vertical = 0
-	if menu_page == "tend":
-		_build_tending()
+	trade_tabs.visible = menu_page == "trade"
+	for tab: Button in trade_tabs.get_children():
+		tab.button_pressed = (tab.name == "BuyTab") == (trade_mode == "buy")
+	if menu_page == "harvest":
+		_build_harvesting()
 	elif menu_page == "brew":
 		_build_brew_recipes()
 	elif menu_page == "trade":
@@ -339,41 +358,50 @@ func _build_item_trade() -> void:
 	title.text = "Thương nhân Garden · %d Vàng" % GameManager.gold
 	if trade_notice != "":
 		title.text += "\n" + trade_notice
-	var buy_label := Label.new()
-	buy_label.text = "MUA VẬT PHẨM"
-	choices.add_child(buy_label)
-	for id: String in GameManager.TRADE_PRICES:
-		var cost := int(GameManager.TRADE_PRICES[id])
-		var item := ITEM_CATALOG.item(id)
-		var button := _panel_button("Mua %s · %d Vàng" % [item.name, cost], ITEM_CATALOG.texture(id))
-		button.name = "Buy_" + id
-		button.disabled = GameManager.has_checkpoint_conflict() or GameManager.gold < cost
-		button.pressed.connect(_trade_item.bind("buy", id))
-	var sell_label := Label.new()
-	sell_label.text = "BÁN ĐỒ DƯ · mỗi lần bán 1 món"
-	choices.add_child(sell_label)
-	var count := 0
-	for uid: String in GameManager.inventory.items:
-		if uid in GameManager.inventory.equipped.values():
-			continue
-		var item: Dictionary = GameManager.inventory.items[uid]
-		if str(item.definition) == "starter_blade":
-			continue
-		var price := maxi(1, int(GameManager.TRADE_PRICES.get(str(item.definition), 40)) / 4)
-		var definition := ITEM_CATALOG.item(item.definition)
-		var button := _panel_button("Bán 1 %s (đang có %d) · %d Vàng" % [definition.name, int(item.get("count", 1)), price], ITEM_CATALOG.texture(item.definition))
-		button.name = "Sell_" + uid
-		button.disabled = GameManager.has_checkpoint_conflict() or not GameManager.flags.get("thrown_main_weapon", {}).is_empty()
-		button.pressed.connect(_trade_item.bind("sell", uid))
-		count += 1
-	if count == 0:
-		var empty := Label.new()
-		empty.text = "Không có đồ dư để bán. Đồ đang trang bị được giữ lại."
-		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		choices.add_child(empty)
+	if trade_mode == "buy":
+		var buy_label := Label.new()
+		buy_label.text = "MUA VẬT PHẨM"
+		choices.add_child(buy_label)
+		for id: String in GameManager.TRADE_PRICES:
+			var cost := int(GameManager.TRADE_PRICES[id])
+			var item := ITEM_CATALOG.item(id)
+			var button := _panel_button("Mua %s · %d Vàng" % [item.name, cost], ITEM_CATALOG.texture(id))
+			button.name = "Buy_" + id
+			button.disabled = GameManager.has_checkpoint_conflict() or GameManager.gold < cost
+			button.pressed.connect(_trade_item.bind("buy", id))
+	else:
+		var sell_label := Label.new()
+		sell_label.text = "BÁN ĐỒ DƯ · mỗi lần bán 1 món"
+		choices.add_child(sell_label)
+		var count := 0
+		for uid: String in GameManager.inventory.items:
+			if uid in GameManager.inventory.equipped.values():
+				continue
+			var item: Dictionary = GameManager.inventory.items[uid]
+			if str(item.definition) == "starter_blade":
+				continue
+			var price := maxi(1, int(GameManager.TRADE_PRICES.get(str(item.definition), 40)) / 4)
+			var definition := ITEM_CATALOG.item(item.definition)
+			var button := _panel_button("Bán 1 %s (đang có %d) · %d Vàng" % [definition.name, int(item.get("count", 1)), price], ITEM_CATALOG.texture(item.definition))
+			button.name = "Sell_" + uid
+			button.disabled = GameManager.has_checkpoint_conflict() or not GameManager.flags.get("thrown_main_weapon", {}).is_empty()
+			button.pressed.connect(_trade_item.bind("sell", uid))
+			count += 1
+		if count == 0:
+			var empty := Label.new()
+			empty.text = "Không có đồ dư để bán. Đồ đang trang bị được giữ lại."
+			empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			choices.add_child(empty)
+
+func _select_trade_tab(mode: String) -> void:
+	if not opened or menu_page != "trade" or mode not in ["buy", "sell"]:
+		return
+	trade_mode = mode
+	trade_notice = ""
+	_refresh_menu()
 
 func _trade_item(action: String, id: String) -> void:
-	if not opened or menu_page != "trade" or not offers_trading() or GameManager.is_changing():
+	if not opened or menu_page != "trade" or action != trade_mode or not offers_trading() or GameManager.is_changing():
 		return
 	var accepted := GameManager.buy_trade_item(id) if action == "buy" else GameManager.sell_trade_item(id)
 	trade_notice = ("Đã mua." if action == "buy" else "Đã bán.") if accepted else "Không thể giao dịch. Kiểm tra Vàng hoặc vật phẩm."
@@ -488,22 +516,23 @@ func _choose(index: int) -> void:
 		_refresh_menu()
 	elif menu_page == "plant" and is_instance_valid(target_plot) and not data.plots.has(_plot_key(target_plot)) and int(data.seeds.get(crop, 0)) > 0:
 		data.seeds[crop] = int(data.seeds[crop]) - 1
-		data.plots[_plot_key(target_plot)] = {"crop": crop, "planted_at": Time.get_unix_time_from_system(), "timing_version": 1, "attempts": 0, "hits": 0}
+		data.plots[_plot_key(target_plot)] = {"crop": crop, "planted_at": Time.get_unix_time_from_system(), "timing_version": 2, "attempts": 0, "hits": 0}
 		_save()
 		_update_crops()
-		_show_panel(target_plot, "tend")
+		_close()
 
-func _harvest(plot: Node3D) -> void:
-	if GameManager.has_checkpoint_conflict():
-		return
+func _harvest(plot: Node3D) -> bool:
+	if not is_instance_valid(plot) or GameManager.has_checkpoint_conflict():
+		return false
 	var record: Dictionary = data.plots.get(_plot_key(plot), {})
 	var crop := str(record.get("crop", ""))
-	if crop not in CROPS or not _crop_ready(record):
-		return
+	if crop not in CROPS or not _crop_ready(record) or int(record.get("attempts", 0)) < HARVEST_ROUNDS:
+		return false
 	data.produce[crop] = int(data.produce.get(crop, 0)) + (2 if int(record.get("hits", 0)) == HARVEST_ROUNDS else 1)
 	data.plots.erase(_plot_key(plot))
 	_save()
 	_update_crops()
+	return true
 
 func _save(inventory_changed: bool = false) -> void:
 	GameManager.flags[FARM_KEY] = data.duplicate(true)
@@ -520,26 +549,36 @@ func _update_crops() -> void:
 		if crop not in CROPS:
 			sprite.texture = null
 			continue
-		var stage := "stage4_harvest" if _crop_ready(record) else str(["stage0_seed", "stage1_sprout", "stage2_growing"][clampi(int(record.get("attempts", 0)), 0, 2)])
+		var stage := "stage4_harvest" if _crop_ready(record) else str(["stage0_seed", "stage1_sprout", "stage2_growing", "stage3_mature"][clampi(int(_crop_age(record) / GROW_SECONDS * 4.0), 0, 3)])
 		var path := CROP_ROOT + crop + "/" + crop + "_" + stage + ".png"
 		if sprite.texture == null or sprite.texture.resource_path != path:
 			sprite.texture = load(path)
 
 
-func _crop_ready(record: Dictionary) -> bool:
-	# Old planted saves no longer wait; they keep their one guaranteed harvest.
-	return not record.is_empty() and (not record.has("timing_version") or int(record.get("attempts", 0)) >= HARVEST_ROUNDS)
+func _crop_age(record: Dictionary) -> float:
+	return maxf(0.0, Time.get_unix_time_from_system() - float(record.get("planted_at", Time.get_unix_time_from_system())))
 
-func _build_tending() -> void:
+func _crop_ready(record: Dictionary) -> bool:
+	if record.is_empty():
+		return false
+	# Existing active-tending crops keep their progress and are ready for harvest.
+	if int(record.get("timing_version", 0)) == 1:
+		return true
+	return _crop_age(record) >= GROW_SECONDS
+
+func _build_harvesting() -> void:
 	if not is_instance_valid(target_plot):
 		_close()
 		return
 	var record: Dictionary = data.plots.get(_plot_key(target_plot), {})
 	var crop := str(record.get("crop", ""))
-	if crop not in CROPS or _crop_ready(record):
+	if crop not in CROPS or not _crop_ready(record):
 		_close()
 		return
-	title.text = "Chăm %s · Thu hoạch ngay sau 3 nhịp" % NAMES[CROPS.find(crop)]
+	if int(record.get("attempts", 0)) >= HARVEST_ROUNDS:
+		_finish_harvest(record)
+		return
+	title.text = "Thu hoạch %s · 3 nhịp" % NAMES[CROPS.find(crop)]
 	var instructions := Label.new()
 	instructions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	instructions.text = "Bấm khi vạch sáng vào vùng xanh. Luôn nhận 1 nguyên liệu; đúng cả 3 nhịp nhận 2. Có thể đóng và tiếp tục sau."
@@ -549,38 +588,43 @@ func _build_tending() -> void:
 	choices.add_child(timing_status)
 	timing = HARVEST_TIMING.new()
 	choices.add_child(timing)
-	timing.attempted.connect(_on_tending_attempt)
-	var button := _panel_button("Canh nhịp · F / Enter / Space", InventoryMenu._farm_icon("seeds", crop))
+	timing.attempted.connect(_on_harvest_attempt)
+	var button := _panel_button("Canh nhịp · F / Enter / Space", InventoryMenu._farm_icon("produce", crop))
 	button.pressed.connect(timing.attempt)
-	_update_tending_status(record)
+	_update_harvest_status(record)
 	timing.start_round(int(record.get("attempts", 0)))
 
-func _update_tending_status(record: Dictionary, feedback: String = "") -> void:
+func _update_harvest_status(record: Dictionary, feedback: String = "") -> void:
 	timing_status.text = "%sNhịp %d / 3 · Đúng: %d" % [feedback, mini(3, int(record.get("attempts", 0)) + 1), int(record.get("hits", 0))]
 
-func _on_tending_attempt(success: bool) -> void:
-	if not opened or menu_page != "tend" or not is_instance_valid(target_plot) or GameManager.has_checkpoint_conflict() or not is_instance_valid(timing) or timing.running:
+func _on_harvest_attempt(success: bool) -> void:
+	if not opened or menu_page != "harvest" or not is_instance_valid(target_plot) or GameManager.has_checkpoint_conflict() or not is_instance_valid(timing) or timing.running:
 		return
 	var record: Dictionary = data.plots.get(_plot_key(target_plot), {})
-	if record.is_empty() or _crop_ready(record):
+	if record.is_empty() or not _crop_ready(record) or int(record.get("attempts", 0)) >= HARVEST_ROUNDS:
 		return
 	record["attempts"] = int(record.get("attempts", 0)) + 1
 	record["hits"] = int(record.get("hits", 0)) + (1 if success else 0)
-	_save()
-	_update_crops()
-	if _crop_ready(record):
-		var crop := str(record.crop)
-		var amount := 2 if int(record.hits) == HARVEST_ROUNDS else 1
-		_harvest(target_plot)
-		menu_page = "harvest_result"
-		timing.running = false
-		for child in choices.get_children():
-			choices.remove_child(child)
-			child.queue_free()
-		timing = null
-		title.text = "Thu hoạch xong! +%d %s" % [amount, NAMES[CROPS.find(crop)]]
-		close_button.text = "Xong · Esc"
-		close_button.grab_focus()
+	if int(record.attempts) >= HARVEST_ROUNDS:
+		_finish_harvest(record)
 	else:
-		_update_tending_status(record, "Đúng nhịp! · " if success else "Tiếp tục nhé · ")
+		_save()
+		_update_harvest_status(record, "Đúng nhịp! · " if success else "Tiếp tục nhé · ")
 		timing.start_round(int(record.attempts))
+
+func _finish_harvest(record: Dictionary) -> void:
+	var crop := str(record.crop)
+	var amount := 2 if int(record.get("hits", 0)) == HARVEST_ROUNDS else 1
+	if not _harvest(target_plot):
+		_close()
+		return
+	menu_page = "harvest_result"
+	if is_instance_valid(timing):
+		timing.running = false
+	for child in choices.get_children():
+		choices.remove_child(child)
+		child.queue_free()
+	timing = null
+	title.text = "Thu hoạch xong! +%d %s" % [amount, NAMES[CROPS.find(crop)]]
+	close_button.text = "Xong · Esc"
+	close_button.grab_focus()

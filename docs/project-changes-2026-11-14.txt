@@ -30380,3 +30380,185 @@ N138 integration/evidence/limits:
 Acceptance distinction: user requested visual reference; task implemented and controlled-runtime checks passed. No teammate/reviewer agreement or physical-device acceptance invented. Preserve prior N124–N137 and other dirty work, including tracked .godot/uid_cache.bin; source editor/import ran only in disposable project. No commit/push.
 
 N138 final static verification: git diff --check exit0; only existing CRLF normalization warnings. Additional included file docs/validation/control-guide-2026-12-01/diff-check.log records that output. New guide/fixture scripts checked for whitespace. HUD compared against pre-N138 temporary backup: one script resource and one additive GuideLayer/Control only, preserving prior mobile layer and all existing nodes.
+
+## N139 — Enemy and boss tactical variety (2026-12-01)
+User explicitly authorizes previous proposal and boss extension. Scope Duy enemy AI/shared combat integration; user authorization is not teammate sign-off. Skeleton hurt preserves cooldown, locked-direction warning/lunge and ranged spacing; arcane alternating finite warning zones/projectiles, duelist/Executioner lunge and heavy recovery; Dark Fairy distance-aware choices and rotating phase-two lanes. Health/damage, finite waves, introductions, gates/rewards retained.
+Acceptance/checks: rendered actual-scene physics for warning delay/direction lock/dodge, floor/wall safety, hurt/parry interruption, cooldown, zone cadence/caps/cleanup and boss phase/recovery; existing melee/status and wave regressions. Natural campaign balance/device performance unverified.
+Status: implementation in progress; no runtime or reviewer acceptance claimed.
+
+## N139 final implementation and verification — 2026-12-01
+Implemented:
+- Skeleton melee now warns for0.45s and commits its direction before a finite0.18s colliding lunge. At close range it also warns before swinging; sideways/back dodges can miss. Hurt no longer resets attack cooldown. One1.8s maximum retaliation opportunity after hurt resists ordinary stagger during warning/attack while still taking damage; attack completion clears it. Gold warning indicates retaliation, ordinary warning orange. Parry and existing elemental stun still apply; lethal retaliation damage enters death once and clears warning.
+- Skeleton Mage and wizard/necromancer move away when close and move sideways between attacks, using world body/floor probes. Skeleton projectile aim is locked at cast start. Arcane casters alternate existing projectile with existing Dark Fairy warned ground spell, maximum2 simultaneous owned zones; death/unload clears zones.
+- Wizard2 and Executioner gain warning/lunge at near approach distance; Executioner warning0.65s. Existing boss ordinary-hit armor, summon cap and half-health enrage preserved. Heavy skill recovery1.35x base creates a punish window.
+- Dark Fairy phase1 avoids redundant active shields and teleports after close melee. Phase2 responds to close targets with explosion, replaces out-of-range explosion with spells, alternates spell-lane directions using a dedicated cast counter, and has1.25x base recovery after explosion. Zero-offset lane has a fallback direction. Existing intros/transformation/death/reward callbacks retained.
+Included source/document files and purposes:
+- scenes/enemies/enemy_tactics.gd: per-instance warning/lunge, safe spacing/body/floor checks, cancel and dead-target handling.
+- scenes/enemies/enemy_tactics.gd.uid: Godot-generated identity copied from disposable import.
+- scenes/enemies/skeleton/skeleton.gd: melee commitment/retaliation, hurt cooldown, ranged spacing/aim lock and freeze/dead/floor guards.
+- scenes/enemies/arcane/arcane_enemy.gd: caster hazards/spacing, duelist/boss lunge, cooldown/recovery and cleanup integration.
+- scenes/enemies/darkfairy/darkfairy.gd: adaptive boss decisions, alternating lanes and heavy recovery.
+- tests/enemy_tactics_check.gd and tests/enemy_tactics_check.tscn: guarded actual-scene rendered physics/damage fixture.
+- specs/001-integrate-basement-stage/tasks.md: N139 scope/criteria and final state.
+- specs/001-integrate-basement-stage/validation.md: final evidence/diagnostics/limitations.
+- specs/002-mobile-controls/validation.md: shared enemy-combat integration note.
+- docs/project-changes-2026-11-14.txt: this cumulative implementation/evidence/file record.
+Integration: existing PackedScenes automatically use new AI in configured rooms. No wave resource, spawn count, boss count, gate/chest/save schema, player damage/HP, slash/ice-shield asset or input change. Uses existing enemy/projectile/spell art and native warning mesh. User explicitly authorized implementation and boss extension; no Duy/teammate review or acceptance is asserted.
+
+Verification:
+Disposable project at %TEMP%/ArcanaMeleeN124 with custom user directory ArcanaMeleeN124; fixture-specific saves only. Godot4.7.2 Compatibility/native OpenGL3 on AMD Radeon760M. Requested960x540, actual screenshot1920x1080 from existing isolated-user settings.
+- tactics-final-rendered-current.log:39/39, engine exit0. Actual Skeleton natural approach warning and finite locked-heading movement; pause, wall/floor probes, ordinary interruption/retaliation/parry, real Player HP hit/miss and lethal death; ranged retreat; caster delayed HP-safe warning/dodge/cap/cleanup; Executioner natural warning/armor/parry/enrage/heavy recovery; Dark Fairy decisions/three zones/alternating lanes/cleanup. Some boss choices/impact callbacks invoked directly; not a natural battle or campaign.
+- melee-final-rendered.log:76/76, exit0, actual melee overlap/dedup/cancel, buffer/dash, aim eligibility and real viewport mouse regression.
+- traits-sequential-rendered.log:29/29, exit0, actual selected-element effects including Skeleton true stun/pause/restore. Earlier final concurrent run traits-final-rendered.log28/29 failed held Fire refresh/DOT-count expectation on training dummy; first traits-rendered.log29/29 and isolated sequential29/29 pass. No Fire/DOT product code or test expectation changed. Timing sensitivity under concurrent rendered load is suspected, not proven; preserve failed evidence.
+- waves-final-rendered.log:371 PASS, WAVE_FAILURES=0, exit0. Actual B1/B2/B3 entry/batches/bosses/death/gate/chest/save/restore/teardown. Only disposable fixture's custom-user guard adapted; repository wave fixture untouched.
+- enemy-warning.png, caster-zone.png, boss-lanes.png visually inspected: visible ground warnings, existing caster blast and three readable boss zones; controlled plain environment. Screenshots establish presentation only.
+Historical fixture diagnostics: first tactics run28/32 exposed horizontal-motion assertion counting floor settling, startup timing threshold and boss damage test running during fallback hurt. Follow-ups32/32 and34/34 passed. Added real melee test initially36/37 because queued wall collider still blocked line of sight until physics deletion; awaited its removal without weakening damage assertion. Final39/39 includes actual HP hit/miss. Static review also corrected lethal retaliation double-application before final run and separated spell counter from action index so natural spell choices rotate.
+Known errors/limitations: existing vendor BattleFX invalid UID path fallback and CheatMenu anchor warnings. Console shutdown reports tactics3 ObjectDB/1resource, melee8/1, waves12/1, final sequential traits20/5; exact origins not investigated or claimed fixed. No final script parse/compile/runtime exception found. Natural campaign difficulty/fun, all terrain/enemy variants, real phones/Safari/full-game Web performance and independent owner acceptance remain unverified. Spacing uses local collision/floor probes, not a full tactical navigation planner. Existing wave mixes reused; no new room layout or coordinated squad director.
+No production saves/settings access, tracked cache hand-edit/discard, map/library generators, new external assets, commit or push.
+
+N139 evidence file inventory (each included file and purpose):
+- docs/validation/enemy-tactics-2026-12-01/boss-lanes.png: inspected controlled-scene visual capture
+- docs/validation/enemy-tactics-2026-12-01/caster-zone.png: inspected controlled-scene visual capture
+- docs/validation/enemy-tactics-2026-12-01/diff-check.log: whitespace verification output
+- docs/validation/enemy-tactics-2026-12-01/enemy-warning.png: inspected controlled-scene visual capture
+- docs/validation/enemy-tactics-2026-12-01/import-console.log: disposable editor/import diagnostics
+- docs/validation/enemy-tactics-2026-12-01/import.log: disposable editor/import diagnostics
+- docs/validation/enemy-tactics-2026-12-01/melee-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/melee-final-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/melee-final-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/melee-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/tactics-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/tactics-final-console-current.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/tactics-final-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/tactics-final-rendered-current.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/tactics-final-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/tactics-final2-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/tactics-final2-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/tactics-final3-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/tactics-final3-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/tactics-final4-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/tactics-final4-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/tactics-final5-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/tactics-final5-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/tactics-final6-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/tactics-final6-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/tactics-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/traits-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/traits-final-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/traits-final-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/traits-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/traits-sequential-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/traits-sequential-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/waves-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/waves-final-console.log: engine stdout/stderr including shutdown diagnostics
+- docs/validation/enemy-tactics-2026-12-01/waves-final-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+- docs/validation/enemy-tactics-2026-12-01/waves-rendered.log: engine fixture assertions and diagnostics; historical/final status above
+N139 git diff --check exit0; existing CRLF-normalization warnings only.
+
+## N140 — Restore crop growth; timing only at harvest (2026-12-01)
+User confirms planting as before and minigame at harvest. Lam farm/save integration, Bao player interaction; authorization is user's request, no teammate approval asserted. Restore90s timestamp growth/visual stages; seed consumed once and plant UI closes; three timing rounds only on mature crop, resume/save/cancel/timeout and bonus remain atomic. Preserve old crop/partial round saves and checkpoint rules. Check actual-scene planting/growth/early rejection/harvest/input/timeout/reload/brew.
+## N141 — Necromancer hurt volume
+Duy enemy collision. Enlarge only receiving-damage capsule to match large sprite, retaining locomotion collider. Verify rendered shape and real attack-area overlap at newly covered torso/side, outside miss and ordinary-enemy isolation.
+## N142 — Merchant Buy/Sell subtabs
+Lam/Bao merchant UI. Fixed Mua/Bán selector, one list visible at a time, tab-specific stale-action guards and transaction/pricing/save behavior retained. Actual Garden/dialogue, each tab, buy/sell, scrolling/header and rejects.
+## N143 — Gold earned only from trading
+Shared progression/economy. Remove automatic Gold conversion from award_experience, covering chest and mob pickups; retain EXP/levels/SP, unique claims, chest item drops and existing starting/saved Gold. Sell remains sole gameplay Gold increment. Verify real chest opening/pickup/restore and EXP awards no Gold, sales earn Gold, save/duplicate guards and existing economy regression. No retroactive subtraction.
+Status all four: in progress; preserve incoming N139 changes, .godot/uid_cache.bin and newly generated test UID. No generators/production saves/commit/push.
+
+## N144 — Faster projectiles / N145 — Normal attacks break hostile projectiles
+User adds both requests while N140–N143 are active. Bao combat/projectile and Duy enemy projectile integration. Increase enemy/player flight speeds by40% while preserving range/damage and existing stage scaling; normal melee active volume consumes only hostile breakable projectile bodies, synchronously disarming damage and avoiding duplicate consumption. Reflected/friendly projectiles, skill contacts and inactive/cancelled swings remain excluded. Check actual flight/contact with all three hostile projectile families and existing melee/parry regressions. Status in progress; no owner/reviewer sign-off claimed.
+
+## N140–N145 final verification (2026-12-01)
+Environment: disposable %TEMP%/ArcanaMeleeN124, separate custom user directory of same name; fixture-specific saves. Godot4.7.2 Compatibility/native OpenGL3, AMD760M. Requested960x540; screenshots1920x1080 from isolated user settings. User authorized all six changes; user clarification confirms planting as before/minigame at harvest. Lam/Bao/Duy/shared progression boundaries identified in tasks; no independent teammate approval or acceptance asserted.
+
+### N140 — Plant and harvest
+Implemented90s timestamp growth with age-based seed/sprout/growing/mature art, seed cost once and immediate control release. Three-round minigame runs only on mature harvest. One guaranteed produce,2 for three successes; close/resume, timeout, stale callbacks and atomic final crop-removal/produce save retained. Old version1 rounds are resumed at harvest, old timestamp-only crops grow by age. Merchant dialogue updated.
+farm-final2-rendered.log:72/72, exit0. Actual Farm/Player/Timing UI: plant/early-harvest rejection, mature round/input, cancel/recreation/save progress, bonus exactly once, timeout guarantee, old timestamp/active-tending records, brewing, two viewport bounds and checkpoint conflict; existing cover/actual Player movement/enemy navigation checks also pass. Fixture advances planted_at by91s rather than naturally waiting90s. Harvest minigame screenshot inspected.
+
+### N141 — Necromancer hurt volume
+Separate radius0.75/height3.0 capsule centeredY1.5; movement shape untouched. changes-final3-rendered.log overall26/26, exit0, includes real HitArea contact at newly covered side/upper torso, outside miss and independent movement shape. Inspected necromancer-hurt.png has a cyan test-only capsule overlay. It is an inspection aid, not gameplay art. No natural combat/all-camera/all-animation acceptance claimed.
+
+### N142 — Mua / Bán
+Fixed subtabs above scrolling item list. Default Mua, exclusive content, selected state and tab-specific stale-handler guard; existing prices/equipped protection/one-stack-unit sale and backend checkpoint/save guards retained.
+trade-rendered.log:34/34, exit0. Actual Garden NPC F/dialogue handoff, buy/sell subtab signals and contents, hidden-action rejection, scrolling fixed header, prices/stack/depletion/stale sale, saved balance+inventory, insufficient funds/checkpoint conflict, back/seed shop/brewing, bag and non-Garden exclusion. Inspected buy-tab.png and sell-tab.png.
+
+### N143 — Gold only from sales
+Removed Gold grant from common EXP award; source scan finds sole gold+= in sell_trade_item. Chest continues existing items/10EXP orbs, never converts EXP to money; initial50 and existing saved Gold unchanged, no retroactive removal.
+changes-final3-rendered.log includes actual chest open/animation/burst/homing/persisted complete claims, mob EXP, duplicate/restore and sale income. economy-rendered.log:62 checks/0 failures, exit0, updated EXP-without-Gold expectations, all existing migration/price/stack/equipment/enchant/checkpoint/save guards and actual shared combat/UI checks. Only disposable custom-user guard adapted. No economy/save schema change.
+
+### N144 — Faster projectile flight
+Enemy projectile scale now1.4 times existing Stage scale; Skeleton/arcane already use it, Barrel impulse now uses it. Pelican begins downward at3*scale instead of rest. Player magic/outgoing offhand defaults14->19.6, return18->25.2, explicit offhand override18->25.2. Barrel/Pelican rigid bodies now use continuous collision detection; Skeleton already did.
+New fixture confirms actual Skeleton launch9.8 without Stage reduction, faster moving hostile flight into melee and player flight defaults. All spell variants/low-FPS/long-range natural combat not separately verified. No damage/range tuning.
+
+### N145 — Melee destroys hostile projectiles
+WeaponAttack temporarily includes body layer32 and owns a body_entered callback only while the ordinary state is active. Projectile destroy_by_melee rejects consumed/reflected cases and calls existing synchronous consume/disarm before deferred removal. Existing skill and hurt-area contact paths retained.
+New fixture26/26 includes natural unheld ordinary swing destroying a shot in active frames; isolated held-active-window real physics overlaps for all three hostile families; moving9.8-speed interception, reflected survival, inactive rejection, immediate disarm, duplicate idempotence and mask/callback cleanup. melee-rendered.log:76/76, exit0, real contact/dedup/re-entry/separate targets/cancel, callbacks, impact/buffer/dash and mouse/target eligibility regression. This is controlled physics evidence, not natural campaign difficulty or physical touch/browser acceptance.
+
+Historical failures retained:
+- changes-rendered.log used exact binary float equality for movement radius, expected a level from110EXP despite current120 threshold, then attempted input while Player physics was disabled and accessed missing active shape. Fixture now uses approximate radius, checks actual EXP advancement and re-enables Player processing; assertions verify natural input before collision. Failed run interrupted; no product behavior weakened.
+- farm-final-rendered.log failed parsing an inferred type on dynamic farm.data; fixture annotation corrected to Dictionary. Earlier farm-rendered.log70/70 and final farm-final2-rendered.log72/72 pass.
+- Initial whitespace check found retained trailing spaces on two changed Skill speed lines; removed. Final diff check recorded separately.
+Diagnostics: existing vendor BattleFX UID fallbacks/CheatMenu anchor warning. Console shutdown: changes4 ObjectDB/1resource, farm6/1, trade4/1, economy4/1, melee30/3. Exact leak origins not audited/fixed. No final exercised script parse/compile/runtime exceptions; resource-in-use shutdown errors remain explicit.
+Limitations: controlled fixtures rather than natural full campaign; growth clock changes/offline maturity keep old wall-clock behavior. Local spacing, all enemy/camera/terrain animations, all projectile variants/lowFPS tunneling, natural balance/fun, physical phones/Safari/full-game Web and independent reviewer acceptance remain unverified. Active melee destruction is not a general invulnerability window. No map/library generators, external assets, production saves/settings, source cache hand-edit/discard, commit or push. Incoming N139 changes and .godot/uid_cache.bin/new test UID preserved.
+
+N140–N145 included files and purposes:
+- levels/sketch/farm_controller.gd: maturity/harvest separation, atomic harvest settlement, compatibility, fixed buy/sell subtabs and stale-action guards.
+- dialog/timelines/seed_merchant.dtl: explain90s growth followed by harvest timing.
+- scenes/enemies/arcane/necromancer.tscn: independent enlarged receiving-damage capsule.
+- scripts/autoload/game_manager.gd: remove EXP-to-Gold conversion; sales remain income.
+- scripts/enemy.gd: faster default enemy projectile scale and Stage composition.
+- scenes/enemies/crab/barrel.gd: compose Barrel impulse with enemy projectile scale.
+- scenes/enemies/pelican/pelican.gd: launch dropped bomb downward using enemy scale.
+- scenes/enemies/skeleton/skeleton_bullet.gd: idempotent melee destruction through existing consume.
+- scenes/enemies/barrel/barrel_bullet.gd: same melee-destruction contract for Barrel shots.
+- scenes/enemies/pelican/pelican_bullet.gd: same contract for Pelican bombs.
+- scenes/enemies/crab/barrel_bullet.tscn: continuous collision detection at increased speed.
+- scenes/enemies/pelican/pelican_bullet.tscn: continuous collision detection for faster descent.
+- scenes/objects/skill.gd: faster player outgoing/return flight defaults.
+- scenes/objects/offhand_projectile.gd: faster existing swept offhand flight default.
+- scenes/player/player.gd: increase explicit offhand throw speed override.
+- scenes/player/states/weapon_attack.gd: active ordinary melee projectile-body contact, guard/disarm feedback and exit cleanup.
+- tests/mentor_gameplay_check.gd: update obsolete immediate-tending assertions, growth/harvest/legacy/checkpoint cases and preserve existing cover/navigation checks.
+- tests/garden_trade_check.gd: exclusive Buy/Sell UI and stale hidden-action checks, preserve existing merchant checks.
+- tests/progression_economy_combo_check.gd: replace obsolete EXP-to-Gold expectations only; preserve62 commerce/progression/combat checks.
+- tests/harvest_trade_projectile_check.gd: guarded rendered real area hits, chest pickup/save, natural/controlled melee shot destruction and speed checks; test-only cyan hurt overlay.
+- tests/harvest_trade_projectile_check.gd.uid: Godot-generated identity from isolated editor import.
+- tests/harvest_trade_projectile_check.tscn: new focused fixture scene.
+- specs/001-integrate-basement-stage/spec.md: final superseding six requested rules.
+- specs/001-integrate-basement-stage/plan.md: incremental implementation/compatibility/integration design.
+- specs/001-integrate-basement-stage/tasks.md: six scopes/acceptance boundaries and final states.
+- specs/001-integrate-basement-stage/validation.md: six separate verification records, historical failures and remaining limitations.
+- specs/002-mobile-controls/validation.md: shared input/combat consequences and device-test limits.
+- docs/project-changes-2026-11-14.txt: cumulative file/task/evidence record; no reviewer agreement invented.
+Incoming .godot/uid_cache.bin and tests/enemy_tactics_check.gd.uid were already present at start of this turn, preserved without hand-edit/discard. Prior N139 source/document/evidence work remains.
+
+Evidence files included individually:
+- docs/validation/harvest-trade-projectiles-2026-12-01/buy-tab.png: inspected UI/controlled-scene screenshot
+- docs/validation/harvest-trade-projectiles-2026-12-01/changes-console.log: engine stdout/stderr and shutdown diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/changes-final-console.log: engine stdout/stderr and shutdown diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/changes-final-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
+- docs/validation/harvest-trade-projectiles-2026-12-01/changes-final2-console.log: engine stdout/stderr and shutdown diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/changes-final2-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
+- docs/validation/harvest-trade-projectiles-2026-12-01/changes-final3-console.log: engine stdout/stderr and shutdown diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/changes-final3-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
+- docs/validation/harvest-trade-projectiles-2026-12-01/changes-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
+- docs/validation/harvest-trade-projectiles-2026-12-01/diff-check.log: final whitespace check output
+- docs/validation/harvest-trade-projectiles-2026-12-01/economy-console.log: engine stdout/stderr and shutdown diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/economy-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
+- docs/validation/harvest-trade-projectiles-2026-12-01/farm-console.log: engine stdout/stderr and shutdown diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/farm-final-console.log: engine stdout/stderr and shutdown diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/farm-final-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
+- docs/validation/harvest-trade-projectiles-2026-12-01/farm-final2-console.log: engine stdout/stderr and shutdown diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/farm-final2-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
+- docs/validation/harvest-trade-projectiles-2026-12-01/farm-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
+- docs/validation/harvest-trade-projectiles-2026-12-01/harvest-result.png: inspected UI/controlled-scene screenshot
+- docs/validation/harvest-trade-projectiles-2026-12-01/harvest-timing.png: inspected UI/controlled-scene screenshot
+- docs/validation/harvest-trade-projectiles-2026-12-01/import-console.log: isolated editor/import diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/import.log: isolated editor/import diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/melee-console.log: engine stdout/stderr and shutdown diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/melee-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
+- docs/validation/harvest-trade-projectiles-2026-12-01/necromancer-hurt.png: inspected UI/controlled-scene screenshot
+- docs/validation/harvest-trade-projectiles-2026-12-01/sell-tab.png: inspected UI/controlled-scene screenshot
+- docs/validation/harvest-trade-projectiles-2026-12-01/trade-console.log: engine stdout/stderr and shutdown diagnostics
+- docs/validation/harvest-trade-projectiles-2026-12-01/trade-rendered.log: fixture assertions and diagnostics; final versus historical status recorded above
+Final git diff --check exit0; existing CRLF warnings only. Task statuses: implemented and controlled-runtime verified; natural gameplay/device/owner review remain pending. No commit/push.

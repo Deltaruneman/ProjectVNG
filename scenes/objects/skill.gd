@@ -4,8 +4,8 @@ extends Node3D
 # Cấu trúc: Phidao (Node3D, gắn script này) > Sprite3D, HitArea3D > CollisionShape3D
 # Sát thương do HitArea3D lo (giống các đòn đánh khác của game). Script này chỉ lo bay.
 
-@export var speed := 14.0           
-@export var return_speed := 18.0    
+@export var speed := 19.6
+@export var return_speed := 25.2
 @export var max_distance := 7.0     
 @export var catch_distance := 0.8   
 @export var catch_height := 0.8    
