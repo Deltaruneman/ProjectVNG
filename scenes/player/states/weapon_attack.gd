@@ -191,8 +191,8 @@ func _start_combo() -> void:
 	_element = _normal_element if _normal_element != "" else str(equipment.get("resonance", ""))
 	_range_vfx.configure(_hit_shape, BattleFX._load_pixelfx_frames("melee/sword-slash"), RANGE_VFX.color_for_element(_element))
 	var tempo := maxf(0.35, float(equipment.get("tempo", 1.0))) * _normal_speed_multiplier
-	var reach := float(equipment.get("reach", 1.0)) * (1.0 + 0.1 * GameManager.inventory.enchant_rank("main", "reach"))
-	_hit_shape.scale = _previous_shape_scale * Vector3(float(equipment.get("width", 1.0)), 1.0, reach)
+	var reach := float(equipment.get("reach", 1.0)) * (1.0 + 0.1 * GameManager.inventory.enchant_rank("main", "reach")) * Player.NORMAL_MELEE_RANGE_SCALE
+	_hit_shape.scale = _previous_shape_scale * Vector3(float(equipment.get("width", 1.0)) * Player.NORMAL_MELEE_RANGE_SCALE, 1.0, reach)
 	_hit_shape.position.z = _previous_shape_position.z * reach
 	_set_hit_active(false)
 	_combo_beat = float(COMBO_BEATS[_kind]) / tempo

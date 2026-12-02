@@ -36,6 +36,36 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="training_dummy"]
 [ext_resource type="Texture2D" uid="uid://dq6g2oucijypw" path="res://assets/npc/Traveler.png" id="traveler_texture"]
 
+[ext_resource type="Script" path="res://levels/level_1/basement_onboarding.gd" id="onboarding"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/table_medium.gltf" id="practice_table"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chair.gltf" id="practice_chair"]
+
+[sub_resource type="StandardMaterial3D" id="TargetRed"]
+shading_mode = 0
+albedo_color = Color(0.8, 0.16, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="TargetCream"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.85, 0.62, 1)
+
+[sub_resource type="CylinderMesh" id="TargetOuter"]
+material = SubResource("TargetRed")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.08
+
+[sub_resource type="CylinderMesh" id="TargetInner"]
+material = SubResource("TargetCream")
+top_radius = 0.31
+bottom_radius = 0.31
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="TargetBullseye"]
+material = SubResource("TargetRed")
+top_radius = 0.14
+bottom_radius = 0.14
+height = 0.12
+
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
 background_color = Color(0.012, 0.01, 0.016, 1)
@@ -777,7 +807,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1, 12)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 pixel_size = 0.01
 billboard = 1
-text = "Training Dummy"
+text = "HÌNH NỘM - TẬP CHÉM"
 
 [node name="Traveler" parent="B1" unique_id=1765041240 instance=ExtResource("side_room_npc")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 110, 1, 54)
@@ -873,3 +903,50 @@ script = ExtResource("dc_prop")
 model = ExtResource("dc_crates")
 collision_size = Vector3(1.6, 2.1, 1.6)
 metadata/mentor_cover = true
+
+[node name="Onboarding" type="Node3D" parent="B1"]
+script = ExtResource("onboarding")
+
+[node name="Sprite3D" parent="B1/TrainingDummy" index="0"]
+visible = false
+
+[node name="PracticeBody" parent="B1/TrainingDummy" instance=ExtResource("dc_barrel")]
+scale = Vector3(0.7, 0.7, 0.7)
+
+[node name="Target" type="MeshInstance3D" parent="B1/TrainingDummy"]
+position = Vector3(0, 1.0, 0.8)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("TargetOuter")
+
+[node name="Inner" type="MeshInstance3D" parent="B1/TrainingDummy/Target"]
+position = Vector3(0, 0.05, 0)
+mesh = SubResource("TargetInner")
+
+[node name="Bullseye" type="MeshInstance3D" parent="B1/TrainingDummy/Target"]
+position = Vector3(0, 0.1, 0)
+mesh = SubResource("TargetBullseye")
+
+[node name="PracticeTable" type="Node3D" parent="B1/Decor/Room1"]
+position = Vector3(13, 1, 7)
+script = ExtResource("dc_prop")
+model = ExtResource("practice_table")
+collision_size = Vector3(2.6, 1.5, 1.4)
+
+[node name="PracticeChair" type="Node3D" parent="B1/Decor/Room1"]
+position = Vector3(13, 1, 9)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("dc_prop")
+model = ExtResource("practice_chair")
+collision_size = Vector3(1, 1.6, 1)
+
+[node name="PracticeCrates" type="Node3D" parent="B1/Decor/Room1"]
+position = Vector3(27, 1, 11)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_crates")
+collision_size = Vector3(2, 2.1, 2.1)
+
+[node name="PracticeBarrels" type="Node3D" parent="B1/Decor/Room1"]
+position = Vector3(27, 1, 15)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_barrels")
+collision_size = Vector3(1.8, 1.77, 1)

@@ -7,8 +7,8 @@ const SPELL := preload("res://scenes/enemies/darkfairy/darkfairy_spell.tscn")
 const SPIRIT := preload("res://scenes/enemies/darkfairy/darkfairy_spirit.tscn")
 const BOSS_CINEMATIC := preload("res://scenes/enemies/darkfairy/darkfairy_cinematic.gd")
 
-@export var detection_range := 11.0
-@export var attack_cooldown := 1.3
+@export var detection_range := 18.0
+@export var attack_cooldown := 1.1
 @export var melee_range := 2.7
 
 var phase := 1
@@ -135,6 +135,8 @@ func _finish_defeat() -> void:
 
 
 func _target_in_range() -> bool:
+	if is_instance_valid(_combat_room):
+		return is_player_in_combat_room(found_player)
 	return is_instance_valid(found_player) and found_player.health > 0 \
 		and absf(found_player.global_position.y - spawn_position.y) < 2.5 \
 		and found_player.global_position.distance_to(spawn_position) <= detection_range

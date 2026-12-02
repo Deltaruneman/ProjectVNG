@@ -1,0 +1,11 @@
+{
+  "shippedEntries": 4327,
+  "qaEntries": 4331,
+  "changedSources": [
+    ".godot/global_script_class_cache.cfg",
+    ".godot/uid_cache.bin",
+    "project.binary"
+  ],
+  "unexpected": [],
+  "note": "Compare source+size+MD5 multisets; multiple platform texture variants and raw+imported SVG can share a source."
+}

@@ -83,7 +83,6 @@ data = {
 
 [node name="Pathfinder" type="Node" parent="B2" unique_id=368771374 node_paths=PackedStringArray("floor_map", "obstacle_maps")]
 script = ExtResource("r_pathfinder")
-walkable_prefixes = PackedStringArray("Floor_", "floor_", "stair_")
 floor_map = NodePath("../World/Floor")
 obstacle_maps = [NodePath("../World/Wall")]
 
@@ -558,6 +557,20 @@ transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 26.75, 1.45, 2.12)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_banner_t")
 
+[node name="TacticalCover1" type="Node3D" parent="B2/Decor/Room1" unique_id=2065373438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, 11)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_crates")
+collision_size = Vector3(1.6, 2.1, 1.6)
+metadata/mentor_cover = true
+
+[node name="TacticalCover2" type="Node3D" parent="B2/Decor/Room1" unique_id=202110695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1, 17)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_crates")
+collision_size = Vector3(1.6, 2.1, 1.6)
+metadata/mentor_cover = true
+
 [node name="Room2" type="Node3D" parent="B2/Decor" unique_id=57876357]
 
 [node name="Pillar1" type="Node3D" parent="B2/Decor/Room2" unique_id=1446296184]
@@ -640,6 +653,20 @@ model = ExtResource("dc_banner_a")
 transform = Transform3D(-0.0001731052, 0, -0.85, 0, 0.85, 0, 0.85, 0, -0.0001731052, 61.88, 1.45, 44)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_banner_a")
+
+[node name="TacticalCover1" type="Node3D" parent="B2/Decor/Room2" unique_id=749450147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 1, 41)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_crates")
+collision_size = Vector3(1.6, 2.1, 1.6)
+metadata/mentor_cover = true
+
+[node name="TacticalCover2" type="Node3D" parent="B2/Decor/Room2" unique_id=1989675617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 1, 47)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_crates")
+collision_size = Vector3(1.6, 2.1, 1.6)
+metadata/mentor_cover = true
 
 [node name="Room3" type="Node3D" parent="B2/Decor" unique_id=38282059]
 
@@ -730,6 +757,20 @@ transform = Transform3D(-0.0001731052, 0, -0.85, 0, 0.85, 0, 0.85, 0, -0.0001731
 script = ExtResource("dc_prop")
 model = ExtResource("dc_banner_a")
 
+[node name="TacticalCover1" type="Node3D" parent="B2/Decor/Room3" unique_id=522757188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 1, 79)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_crates")
+collision_size = Vector3(1.6, 2.1, 1.6)
+metadata/mentor_cover = true
+
+[node name="TacticalCover2" type="Node3D" parent="B2/Decor/Room3" unique_id=1986050267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 1, 85)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_crates")
+collision_size = Vector3(1.6, 2.1, 1.6)
+metadata/mentor_cover = true
+
 [node name="Spawn" type="Marker3D" parent="." unique_id=667119979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, 13)
 
@@ -752,45 +793,3 @@ metadata/note = "Tường vô hình cao 10 m quanh mép sàn, dựng lúc chạy
 [node name="FallZone" type="Area3D" parent="." unique_id=1464523424]
 script = ExtResource("r_fzone")
 default_spawn = "f2_start"
-
-[node name="TacticalCover1" type="Node3D" parent="B2/Decor/Room1"]
-position = Vector3(13, 1, 11)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_crates")
-collision_size = Vector3(1.6, 2.1, 1.6)
-metadata/mentor_cover = true
-
-[node name="TacticalCover2" type="Node3D" parent="B2/Decor/Room1"]
-position = Vector3(19, 1, 17)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_crates")
-collision_size = Vector3(1.6, 2.1, 1.6)
-metadata/mentor_cover = true
-
-[node name="TacticalCover1" type="Node3D" parent="B2/Decor/Room2"]
-position = Vector3(43, 1, 41)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_crates")
-collision_size = Vector3(1.6, 2.1, 1.6)
-metadata/mentor_cover = true
-
-[node name="TacticalCover2" type="Node3D" parent="B2/Decor/Room2"]
-position = Vector3(49, 1, 47)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_crates")
-collision_size = Vector3(1.6, 2.1, 1.6)
-metadata/mentor_cover = true
-
-[node name="TacticalCover1" type="Node3D" parent="B2/Decor/Room3"]
-position = Vector3(75, 1, 79)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_crates")
-collision_size = Vector3(1.6, 2.1, 1.6)
-metadata/mentor_cover = true
-
-[node name="TacticalCover2" type="Node3D" parent="B2/Decor/Room3"]
-position = Vector3(81, 1, 85)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_crates")
-collision_size = Vector3(1.6, 2.1, 1.6)
-metadata/mentor_cover = true

@@ -1,0 +1,13 @@
+{
+  "exclusions": "docs/*,tests/*,tools/*,specs/*,exported/*,assets/vendor/pixelfx-main/*,assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/RavenmoreIconPackPreview.png,assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/256/*,assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/512/*,assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Waterfalls Rivers and Streams/*,assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Footsteps/*,assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Torch/*",
+  "guards": [
+    "docs/.gdignore",
+    "assets/vendor/pixelfx-main/.gdignore",
+    "assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/256/.gdignore",
+    "assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/512/.gdignore",
+    "assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Waterfalls Rivers and Streams/.gdignore",
+    "assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Footsteps/.gdignore",
+    "assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Torch/.gdignore"
+  ],
+  "liveEditorSyncVerified": false
+}

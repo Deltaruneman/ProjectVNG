@@ -80,3 +80,21 @@ Owner Bao. User requests an instruction popup matching attached visual reference
 - [x] PC uses current InputMap bindings and refreshes remaps; mobile reads actual action labels, explains joystick and auto/manual aim plus held normal attack. Hidden during dialogue, pause/menus and death; responsive separate canvas avoids joystick/action circles in rendered landscape/portrait.
 - [x] Godot4.7.2 Compatibility/ANGLE actual HUD fixture21/21 and existing actual mobile integration33/33 pass. Three screenshots inspected. Detailed conditions/limits in validation.md and docs/validation/control-guide-2026-12-01/.
 - [ ] Physical phone/Safari, natural full-game usability and independent reviewer acceptance remain unverified. Existing vendor UID fallback, anchor and shutdown diagnostics persist. Prior dirty changes/caches preserved. No commit/push.
+
+
+## N151 — Accessible combat and enemy pressure (2026-12-02)
+User requests aggressive enemies/larger detection, red chest-style offscreen enemy arrows, nearest-enemy normal attacks, auto tap skills/manual held aim, eight-direction slashes and +50% melee. Bao combat/HUD; Duy integration under explicit current request and recorded N116/N117 authorization. No teammate/reviewer agreement inferred. Baseline git clean. Scope Player/WeaponAttack, EnemyCharacter instance tuning, DarkFairy, reusable indicator/HUD, guide, fixtures/docs. No map/generator/save changes.
+Acceptance before implementation: normal attack picks closest live visible same-floor unoccluded enemy regardless of cursor/movement; continuous world angle supports eight compass headings; existing body art follows facing each strike; reacquire between strikes. Hit width/depth and offset1.5x after equipment/enchant. Tap skill auto aims within12m; hold>=0.3s retains pointer/manual aim. Enemy sight1.75x, movement1.1x, attack interval0.8x for detection mobs; DarkFairy18m/1.1s. Red arrows reuse chest geometry, clean up inactive/dead/hidden/other-floor targets; gold chest unchanged. Disposable/custom-user actual scenes: pursuit, diagonal expanded contacts, animation/strike lock, tap/hold, arrow lifecycle/render, melee/mobile/tactics regressions. Existing fox art has four body facings, no diagonal sprite drawings; slash/weapon/hit direction continuous. Physical device/natural campaign/independent review pending. Status in progress.
+
+### N151 final state (2026-12-02)
+- [x] Normal attack chooses nearest eligible enemy around Player and faces each new strike; mobile center hold auto targets, explicit attack-stick drag retains manual heading. Width/reach/offset1.5x, continuous slash/hit angle supports eight directions; existing body art has only four drawings.
+- [x] Tap skill chooses nearby enemy, existing0.3s hold retains manual camera aim; skill body follows target. Real Player fixture64/64 rendered, including actual thrown weapon damage; existing touch fixture33/33 headless. Combat/tactics/range/wave regressions pass (main ledger).
+- [ ] Physical touch/browser/full-game balance and independent review unverified. N152 opening-world boards read mobile action labels; no touch adapter/layout/InputMap changes. Optional guide collapses behind ?. Main task/validation and cumulative record carry evidence/limits.
+
+## N153/N154 nearby information follow-up
+- [x] Scene-local box derives touch action names; single no-leg box, full core guidance,5m reveal/6m hide. B1 rendered31/31.
+- [ ] Physical phone/Safari and natural mobile readability remain unverified; touch adapter/layout unchanged. Main ledger records full evidence and source cache/ledger recovery notes.
+
+N155 final override: concise context guide (<=6 lines), welcome near spawn/combat directly above dummy/exit; input labels retain existing mobile adapter. B1 rendered33/33, physical mobile readability remains unverified. No touch routing/layout change; main feature ledger carries details.
+
+N156: shared normal hit width/reach/offset2.25x base (another50% current), bounded acquisition radius follows; touch routing/manual attack drag unchanged. Focused actual Player64/64 rendered and existing touch integration33/33 headless pass; physical mobile balance/readability unverified. Red markers0.5x; common room awareness details in main ledger. No independent owner acceptance.

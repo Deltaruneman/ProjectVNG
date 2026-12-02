@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://7gue51q6y8d6" path="res://assets/monsters/undead/Undead executioner puppet/png/idle.png" id="2"]
 [ext_resource type="AnimationLibrary" uid="uid://3gwen4xe1jei" path="res://scenes/enemies/arcane/undead_executioner_anims.tres" id="3"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/arcane/executioner_summon.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://difhth1y28wql" path="res://scenes/enemies/arcane/executioner_summon.tscn" id="5"]
 
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.65

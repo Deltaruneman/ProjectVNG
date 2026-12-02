@@ -4,6 +4,9 @@ const CHEST_ICON := preload("res://assets/sprites/object/chest/chest_gold_close_
 
 var target: Node3D
 var active := true
+var enemy_marker := false
+var marker_scale := 1.0
+var marker_color := Color("ffcf66")
 var _edge_position := Vector2.ZERO
 var _direction := Vector2.UP
 
@@ -17,7 +20,10 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if not active or not is_instance_valid(target):
+	if not active or not is_instance_valid(target) or target.is_queued_for_deletion():
+		visible = false
+		return
+	if enemy_marker and (not target is EnemyCharacter or target.health <= 0.0 or not target.is_visible_in_tree() or target.process_mode == Node.PROCESS_MODE_DISABLED):
 		visible = false
 		return
 	var camera: Camera3D = get_viewport().get_camera_3d()
@@ -51,20 +57,25 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if not visible:
 		return
+	draw_set_transform(_edge_position, 0.0, Vector2.ONE * marker_scale)
 	var direction := _direction.normalized()
 	var side := Vector2(-direction.y, direction.x)
-	var icon_rect := Rect2(_edge_position - Vector2(11.0, 11.0), Vector2(22.0, 22.0))
+	var icon_rect := Rect2(-Vector2(11.0, 11.0), Vector2(22.0, 22.0))
 	draw_rect(icon_rect.grow(2.0), Color(0.08, 0.07, 0.08, 0.94), true)
-	draw_rect(icon_rect.grow(2.0), Color("ffcf66"), false, 2.0)
-	draw_texture_rect(CHEST_ICON, icon_rect, false)
-	var tip := _edge_position + direction * 22.0
-	var tail := _edge_position + direction * 12.0
+	draw_rect(icon_rect.grow(2.0), marker_color, false, 2.0)
+	if enemy_marker:
+		draw_line(Vector2(0, -6), Vector2(0, 2), marker_color, 3.0)
+		draw_circle(Vector2(0, 6), 1.6, marker_color)
+	else:
+		draw_texture_rect(CHEST_ICON, icon_rect, false)
+	var tip := direction * 22.0
+	var tail := direction * 12.0
 	var arrow := PackedVector2Array([
 		tip,
 		tail + side * 6.0,
 		tail - side * 6.0,
 	])
-	draw_colored_polygon(arrow, Color("ffcf66"))
+	draw_colored_polygon(arrow, marker_color)
 	var outline := PackedVector2Array(arrow)
 	outline.append(arrow[0])
 	draw_polyline(outline, Color("241d1b"), 2.0, true)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjsjys8su473f"]
 
-[ext_resource type="PackedScene" path="res://scenes/enemies/arcane/undead_executioner.tscn" id="41_a311w"]
+[ext_resource type="PackedScene" uid="uid://bmu23n8gmjlu7" path="res://scenes/enemies/arcane/undead_executioner.tscn" id="41_a311w"]
 [ext_resource type="PackedScene" uid="uid://dswx33s57ghuo" path="res://scenes/enemies/arcane/necromancer.tscn" id="42_0saqi"]
 [ext_resource type="Script" uid="uid://dlhp1k1nbtcl2" path="res://levels/objects/automatic_stairs.gd" id="auto_stairs"]
 [ext_resource type="PackedScene" uid="uid://b88utee7jpgcg" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_patternA_red.gltf" id="banner_a"]
@@ -35,7 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://dlvkr70bk3b3u" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/rubble_half.gltf" id="rubble_half"]
 [ext_resource type="PackedScene" uid="uid://ctwsls5lcmswr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/shelves.gltf" id="shelves"]
 [ext_resource type="PackedScene" uid="uid://cuj64tj6us5wl" path="res://scenes/enemies/skeleton/skeleton_mage.tscn" id="skeleton_mage"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="skeleton_warrior"]
+[ext_resource type="PackedScene" uid="uid://dfiplm8m4n26x" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="skeleton_warrior"]
 [ext_resource type="Script" uid="uid://b4nyuxbjm1tl3" path="res://levels/level_1/castle_floors.gd" id="stage"]
 [ext_resource type="PackedScene" uid="uid://cmuqipu6xx4eb" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/stairs_long.gltf" id="stairs_long"]
 [ext_resource type="PackedScene" uid="uid://c0oulfu6sje6g" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/stool.gltf" id="stool"]
@@ -1407,14 +1407,11 @@ target = NodePath("../Player")
 [node name="UndeadExecutioner" parent="UndeadExecutionerEncounter" unique_id=545841968 instance=ExtResource("41_a311w")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 50.96663, 1.2329248, 30.08551)
 exp_point_drop = 10
-attack_damage = 1.0
-max_health = 100
 
 [node name="NecromancerEncounter" type="Node3D" parent="." unique_id=554398987]
 
 [node name="Necromancer" parent="NecromancerEncounter" unique_id=439988439 instance=ExtResource("42_0saqi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102.33137, 13.399532, 9.294315)
-max_health = 100
 
 [node name="UndeadExecutionerRewardSpawn" type="Marker3D" parent="." unique_id=746886131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.96663, 1, 30.08551)

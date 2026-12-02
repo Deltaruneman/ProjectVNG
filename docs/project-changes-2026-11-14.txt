@@ -30780,3 +30780,269 @@ Evidence manifest:
 - docs/validation/menu-alignment-2026-12-01/rendered-stderr.log: Known vendor/anchor warnings and expected invalid-scene negative-test warning.
 - docs/validation/menu-alignment-2026-12-01/rendered.log: Focused actual-menu/loader78/78 assertions and engine output.
 N150 final git diff --check passed (exit0; line-ending warnings only). Concurrent unrelated files appeared during the task: assets/npc/Untitled 11-30-2026 02-28-58.png and its .png.import. This agent did not create/edit them; preserved and excluded from N150 ownership/verification along with incoming Traveler.png. No unrelated cleanup.
+
+
+N151-N153 implementation record recovery (2026-12-02): An in-place PowerShell rewrite of this large ledger stalled and was interrupted after writing only a prefix. Baseline working tree was clean before this task. Restored every original byte from HEAD plus current task records; no earlier cumulative entry is discarded. Detailed final file/evidence/integration manifest follows after N153 verification. Source task/validation/evidence files remained intact. No cache or unrelated source restored.
+
+## N151 — Accessible combat and enemy pressure (2026-12-02)
+User requests aggressive enemies/larger detection, red chest-style offscreen enemy arrows, nearest-enemy normal attacks, auto tap skills/manual held aim, eight-direction slashes and +50% melee. Bao combat/HUD; Duy integration under explicit current request and recorded N116/N117 authorization. No teammate/reviewer agreement inferred. Baseline git clean. Scope Player/WeaponAttack, EnemyCharacter instance tuning, DarkFairy, reusable indicator/HUD, guide, fixtures/docs. No map/generator/save changes.
+Acceptance before implementation: normal attack picks closest live visible same-floor unoccluded enemy regardless of cursor/movement; continuous world angle supports eight compass headings; existing body art follows facing each strike; reacquire between strikes. Hit width/depth and offset1.5x after equipment/enchant. Tap skill auto aims within12m; hold>=0.3s retains pointer/manual aim. Enemy sight1.75x, movement1.1x, attack interval0.8x for detection mobs; DarkFairy18m/1.1s. Red arrows reuse chest geometry, clean up inactive/dead/hidden/other-floor targets; gold chest unchanged. Disposable/custom-user actual scenes: pursuit, diagonal expanded contacts, animation/strike lock, tap/hold, arrow lifecycle/render, melee/mobile/tactics regressions. Existing fox art has four body facings, no diagonal sprite drawings; slash/weapon/hit direction continuous. Physical device/natural campaign/independent review pending. Status in progress.
+
+## N152 — Readable opening practice room (2026-12-02)
+User identifies sparse opening, paper-thin barrel and no objective; explicitly requests tutorial/boards/NPC guidance. Bao onboarding/combat presentation; Lam/Quan B1 scene composition and Duy dummy presentation under current request/prior cross-owner authorization, no independent acceptance claimed. Preserve N151 and observed externally regenerated .godot/uid_cache.bin. Previous N121 popup was removed by user: use optional in-world boards/wayfinding, not the removed modal.
+Acceptance before implementation: visible welcome/task board from spawn; short step sequence actual dummy hit -> actual dash -> open skill book -> clear exit direction, without gating gameplay or granting rewards. Remapped desktop/mobile action hints; no input interception, save schema or story/cinematic changes. Practice dummy has real 3D depth in B1 only; its health/hit/loot logic and all combat enemy sprites unchanged. Existing 3D props form a practice/storage cluster, with spawn/checkpoint/dummy/exit route physically clear. Signs show how to auto attack/tap/hold skills and what clearing rooms/rage/SP does. Check rendered actual B1, real player hit/dash/book progression, existing progressed save/skip/scene teardown and collision/path checks; basement waves regression. Natural user onboarding/physical phones/independent owner review remain unverified. Scope new scene-local onboarding adapter, B1 scene/dummy overrides, existing practice dialogue, focused fixture, task/validation and cumulative file record. Status in progress.
+
+### N151/N152 final task state — implemented and controlled-runtime verified
+- [x] N151 nearest normal auto aim, eight world slash/hit directions, existing body facing updates and1.5x normal width/reach/offset. Manual mobile drag retained; tap skill auto/manual0.3s hold and actual thrown damage verified. Focused rendered64/64.
+- [x] Detection1.75x, movement1.1x, attack interval0.8x on detection mobs; DarkFairy18m/1.1s. Red chest-style enemy edge markers, alive/floor/visibility cleanup and single HUD ownership.
+- [x] N152 optional in-world three-step practice boards, gold/green wayfinding and explicit exit; B1-only real3D target, table/chair/storage clusters. Existing guide collapsed behind ?. Actual B1 rendered22/22 including physical spawn->practice->exit, hit/dash/book/pause, progressed arrival and teardown.
+- [x] Regression melee76/76, mobile33/33, enemy tactics39/0fail, ground slash147/147, basement waves371 PASS/0fail; isolated final import and diff check. Existing regression source unchanged.
+- [ ] Existing art only has four body drawings; eight diagonal body sprite drawings were not created. Natural campaign balance/new-player usability, every skill variant, physical phones/Safari/Web and independent owner review remain unverified. Known shutdown/vendor/anchor diagnostics retained. Source cache unexpected change preserved; no generators/commit/push. Detailed evidence and historical failures in validation.md.
+
+## N153 — Nearby-only world information boards (2026-12-02)
+User explicitly asks boards to appear when approaching and disappear when leaving. Owner Bao scene-local onboarding; current B1 authorization retained, no new owner sign-off inferred. Scope basement_onboarding.gd visibility/first-board placement, existing opening fixture and cumulative/task/validation records. AC before implementation: each board and its attached posts/text hidden by default, reveals within5m horizontal distance, hides beyond6m, retains current state in the5–6m band to prevent flicker. Dialogue/pause/death hiding preserved, gold/green floor guidance and milestones unchanged. Move first board slightly nearer so its initial objective remains readable at actual spawn. Check real B1 arrival plus near/band/far/re-entry and existing actual Player tutorial/walk flow. Status in progress.
+
+N153 implemented:5m reveal/6m hide with horizontal hysteresis, attached content follows visibility; actual B1 rendered28/28. N154 explicitly supersedes board legs/multiple board presentation: one complete nearby info box; details/acceptance recorded before implementation in tasks.md. Prior full ledger restoration verified against HEAD after an interrupted in-place PowerShell rewrite; final per-file manifest will be appended using append-only writes.
+
+
+N151-N154 final cumulative implementation manifest (2026-12-02)
+Status: implemented; controlled runtime verified, no independent teammate/reviewer acceptance inferred. Current user requests/prior recorded cross-owner authorization cover Bao combat/HUD, Duy enemy integration and Lam/Quan B1 presentation. No commit/push or generators.
+N151 nearest ordinary auto aim, eight world slash/hit headings and1.5x hit width/reach/offset; tap skill auto within12m and existing0.3s manual hold; red chest-style enemy arrows; detector1.75x, movement1.1x, interval0.8x and DarkFairy18m/1.1s. Existing body art has four drawings; diagonal body artwork was not created.
+N152 fills practice room/3D target and optional tutorial; N153 adds5m reveal/6m hide; N154 supersedes physical boards/posts with ONE complete nearby context box and no legs. Same box covers controls, current objective, skill/SP/HP/rage/EXP, items/interactions/checkpoints, room clearance/chests/Arcana/Garden and route. User can skip practice; no reward/save schema/gate requirement added.
+Included files and purposes:
+- scenes/player/player.gd: Nearest eligible normal target; radius follows1.5x melee, shared bounded skill targeting, tap auto/manual hold, behind-camera auto aim, immediate body facing. Eight world angles, four existing body drawings.
+- scenes/player/states/weapon_attack.gd: Normal hitbox width/depth/forward offset1.5x after weapon/enchant; existing ground slash follows shape, per-strike lock/contact/hold/dash retained.
+- scenes/player/states/skillstate.gd: Cast/throw body faces committed aim direction.
+- scripts/enemy.gd: Per-instance detector shape1.75x, movement1.1x, attack/initial interval0.8x; Player-only enter/exit ownership, Stage modifiers retained.
+- scenes/enemies/darkfairy/darkfairy.gd: 18m engagement/1.1s cooldown, preserve intro/phases.
+- ui/chest_offscreen_indicator.gd: Reusable red exclamation enemy mode, existing chest projection/clamp and default gold texture unchanged; invalid/dead/hidden/disabled guards.
+- ui/enemy_offscreen_indicators.gd: Live same-floor non-practice enemy edge markers, cleanup/pause/dialogue; Player HUD owns markers, Stage fallback duplicate suppressed.
+- ui/hud.tscn: Independent enemy-indicator canvas mount.
+- ui/control_guide.gd: Accurate desktop auto-aim/manual-hold hint.
+- levels/level_1/basement_onboarding.gd: N152 optional hit/dash/book milestones and wayfinding, superseded in N154 by one complete no-leg context box at nearest of three anchors; N1535m reveal/6m hide, actual input/mobile/SP hints. No modal/input capture/gating/reward/new save fields; existing reference collapsed behind ?.
+- levels/level_1/basement_1.tscn: Mount adapter; B1-only volumetric barrel/bullseye practice target (flat sprite hidden); existing table/chair/crates/barrels with collisions/path membership. Room IDs/spawn/checkpoint/gates/waves retained.
+- dialog/timelines/basement_practice.dtl: Explicit opening direction to guidance, auto attack/dash/book and green route in existing3-line story.
+- tests/accessible_combat_check.gd: Actual Player/Enemy64-assertion combat fixture; eight2.9m contacts/body facing, nearest/strike lock/reacquisition, real auto-aimed thrown damage,13m pursuit/resource isolation, red marker lifecycle.
+- tests/accessible_combat_check.tscn: Focused actual-scene combat fixture entry.
+- tests/opening_onboarding_check.gd: Final actual B131-assertion fixture; single complete no-leg box/reuse/content/proximity/hysteresis, volumetric target, real spawn->practice->exit movement/hit/dash/book/pause, duplicate HUD ownership and progressed arrival.
+- tests/opening_onboarding_check.tscn: Focused actual-scene onboarding fixture entry.
+- specs/001-integrate-basement-stage/tasks.md: N151-N154 owners/scope/AC before implementation, final verified/open state and supersession history.
+- specs/001-integrate-basement-stage/validation.md: Separately requested behavior evidence, exact methods/results, historical errors and limits.
+- specs/002-mobile-controls/tasks.md: Shared Player/touch effect and current nearby box status.
+- specs/002-mobile-controls/validation.md: Native touch regression/current box evidence and physical-device/browser limits.
+- docs/project-changes-2026-11-14.txt: Cumulative baseline preserved byte-for-byte, task/file/integration/evidence/known-error/unbuilt record.
+- ui/enemy_offscreen_indicators.gd.uid: Godot-generated UID sidecar copied from disposable import for corresponding new script; no fabricated UID/cache edits.
+- levels/level_1/basement_onboarding.gd.uid: Godot-generated UID sidecar copied from disposable import for corresponding new script; no fabricated UID/cache edits.
+- tests/accessible_combat_check.gd.uid: Godot-generated UID sidecar copied from disposable import for corresponding new script; no fabricated UID/cache edits.
+- tests/opening_onboarding_check.gd.uid: Godot-generated UID sidecar copied from disposable import for corresponding new script; no fabricated UID/cache edits.
+Integration: common EnemyCharacter, Player and HUD plus scene-local B1/story/dummy adapters. Existing damage/HP/save schema/InputMap/map cells/room-wave scheduling/gates/counts retained. Larger normal hit volume also enlarges existing hostile-projectile interception volume. Zone leashes/stationary traps retained; detection tuning applies to actors with detector areas. Marker arrows sharing a bearing may overlap; no clustering. Optional milestones session-local; existing cleared Room2 flag skips practice on progressed arrival.
+Verification: Godot4.7.2 Compatibility/OpenGL3 AMD760M. All successful runs in disposable %TEMP%/ArcanaMeleeN124 configured with custom user dir ArcanaAccessibleN151 and fixture saves. Focused rendered combat64/64; final box/B1 rendered31/31, prior optional boards22/22 and proximity28/28 retained as historical. Regression melee76/76 rendered, touch33/33 headless actual Player/control, tactics39 assertions/0fail headless, ground slash147/147 rendered across five weapon families/four facings/enchant, actual three basement waves371PASS/WAVE_FAILURES=0 headless. Final isolated import exits0. Rendered screenshots inspected; no source project launched by this task. Regression source files unchanged; copy-only guard adaptation. No further combat edits after regressions.
+Known diagnostics/limitations: existing BattleFX UID fallback, CheatMenu anchor warning and shutdown ObjectDB/resources-in-use errors (1resource focused/opening/melee/mobile/range,3tactics) remain; origins not audited. No final exercised new parse/compile/runtime exceptions. Physical phones/Safari/full-game Web/export/performance, natural campaign/balance/new-player readability, all remap-width/language combinations, every individual active/ultimate variant and independent owner acceptance unverified. Dense nearby guidance occupies a significant view area. Revised natural practice dialogue was not replayed; fixtures seed story flags. No diagonal body artwork. Source .godot/uid_cache.bin unexpectedly changed; exact cause unknown, preserved and never hand-edited/discarded.
+Historical errors: first disposable headless attempt aborted on user-dir guard because copied source config lacked custom keys; no fixture resets/assertions ran, autoload startup may have read default-user settings (zero startup-side IO not asserted). Explicit custom keys inserted before successes. Initial54/62 showed eight actual stale body-facing failures, reproduced and corrected by committed-world fallback; final64/64 supersedes. Initial opening20 checks passed before test-only nonexistent unlocked_doors property; corrected to existing flags, later22/28/31 pass. One Python in-place source write raised OSError22; completed parts inspected and remainder applied, final loaded/verified. No auto-review rejection; workspace sandbox denial handled using authorized elevated execution.
+Ledger recovery: in-place PowerShell rewrite of large cumulative file stalled, so exact writer was stopped. Partial file was original HEAD prefix, no new user-authored unrelated content. Restored every original baseline byte from HEAD via atomic temp+replace plus current task records, and append this detailed manifest. Prefix integrity verified again after append. Earlier cumulative entries remain intact. Source/task/validation/evidence files unaffected. Future ledger writes append-only. No commit/push.
+Evidence manifest (each file/purpose):
+- docs/validation/accessible-combat-opening-2026-12-02/combo-accessible-diagonal.png: Controlled directional pose screenshot, not proof of timing.
+- docs/validation/accessible-combat-opening-2026-12-02/combo-accessible-diagonal.png.import: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/combo-accessible-red-arrows.png: Inspected red enemy edge marker screenshot.
+- docs/validation/accessible-combat-opening-2026-12-02/combo-accessible-red-arrows.png.import: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/combo-range-sword-right.png: Inspected enlarged ground slash screenshot.
+- docs/validation/accessible-combat-opening-2026-12-02/combo-range-sword-right.png.import: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/info-box-arrival.png: Final inspected single complete no-leg proximity-box screenshot in actual B1.
+- docs/validation/accessible-combat-opening-2026-12-02/info-box-exit.png: Final inspected single complete no-leg proximity-box screenshot in actual B1.
+- docs/validation/accessible-combat-opening-2026-12-02/info-box-practice.png: Final inspected single complete no-leg proximity-box screenshot in actual B1.
+- docs/validation/accessible-combat-opening-2026-12-02/n151-combat-final.log: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/n151-focused-headless.log: Historical isolation guard abort before resets/assertions.
+- docs/validation/accessible-combat-opening-2026-12-02/n151-focused-headless2.log: Historical54/62 stale-facing failures, corrected before final64/64.
+- docs/validation/accessible-combat-opening-2026-12-02/n151-melee.log: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/n151-mobile.log: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/n151-n152-import-final.log: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/n151-n152-waves.log: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/n151-range.log: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/n151-tactics.log: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/n152-opening-complete.log: Exact Godot fixture/import assertion log and diagnostics; results mapped above/README.
+- docs/validation/accessible-combat-opening-2026-12-02/n152-opening-rendered.log: Historical20 checks then test-only wrong progress API exception, corrected before successes.
+- docs/validation/accessible-combat-opening-2026-12-02/n153-proximity-final.log: Historical N153 proximity28/28 rendered assertion log.
+- docs/validation/accessible-combat-opening-2026-12-02/n154-information-box-final.log: Current final single-box31/31 rendered assertion log and diagnostics.
+- docs/validation/accessible-combat-opening-2026-12-02/opening-arrival.png: Historical inspected N152 physical boards/3D target/props, superseded by info-box screenshots.
+- docs/validation/accessible-combat-opening-2026-12-02/opening-arrival.png.import: Historical inspected N152 physical boards/3D target/props, superseded by info-box screenshots.
+- docs/validation/accessible-combat-opening-2026-12-02/opening-exit-wayfinding.png: Historical inspected N152 physical boards/3D target/props, superseded by info-box screenshots.
+- docs/validation/accessible-combat-opening-2026-12-02/opening-exit-wayfinding.png.import: Historical inspected N152 physical boards/3D target/props, superseded by info-box screenshots.
+- docs/validation/accessible-combat-opening-2026-12-02/opening-practice.png: Historical inspected N152 physical boards/3D target/props, superseded by info-box screenshots.
+- docs/validation/accessible-combat-opening-2026-12-02/opening-practice.png.import: Historical inspected N152 physical boards/3D target/props, superseded by info-box screenshots.
+- docs/validation/accessible-combat-opening-2026-12-02/README.md: Reproduction/isolation/result mapping, historical/current distinction and limits.
+- docs/validation/accessible-combat-opening-2026-12-02/implementation-record.txt: Recoverable standalone snapshot of full final task/file/integration/evidence/known-error/limit manifest.
+N151-N154 final git diff --check exit0; line-ending normalization warnings only. Ledger baseline prefix5472129 bytes verified; final box31/31. No commit/push.
+
+N155 started by explicit latest user correction: welcome/combat information needs distinct placement; combat box above dummy; shorten to main information. Scope/AC recorded before implementation. N154 dense14-line guide superseded; retain no legs/proximity/single visible box and existing optional tutorial. Source/fixture + records/evidence only, no gameplay/save/generator changes.
+
+
+N155 final — latest short contextual guidance and dummy placement (2026-12-02).
+Implemented/runtime-verified33/33, no independent owner agreement. Supersedes N154 dense complete guide by explicit user instruction: welcome near spawn, combat card at exact dummy X/Z+3.6m UP, distinct exit context; max6 core lines each. No legs,5m reveal/6m hide retained. Current tutorial objective plus main actions/route; full14-line reference removed from these proximity cards. Existing ? reference remains available. No further combat mechanics, map geometry, input, save, wave/gate/reward changes.
+Included files/purposes:
+- levels/level_1/basement_onboarding.gd: derive combat anchor above actual dummy, shorten/resize card, distinct welcome/combat/exit title and body, primary movement bindings; suppress B1 practice health overlay and hide dummy label only under combat card to prevent observed text occlusion. Real HP and other enemy UI unchanged.
+- tests/opening_onboarding_check.gd: current actual B133-assertion anchor/context/line-count/proximity/reuse/milestone/physical-route fixture; existing .tscn entry unchanged in this group.
+- specs/001-integrate-basement-stage/tasks.md + validation.md: pre-implementation N155 scope/AC, supersession and final evidence/limits.
+- specs/002-mobile-controls/tasks.md + validation.md: context touch labels preserved, native result/physical mobile limits.
+- docs/validation/accessible-combat-opening-2026-12-02/n155-concise-context-final.log: exact final rendered33/33 engine/actual scene assertion log.
+- docs/validation/accessible-combat-opening-2026-12-02/concise-welcome.png: final inspected short welcome box near spawn.
+- docs/validation/accessible-combat-opening-2026-12-02/concise-dummy.png: final inspected combat box directly above3D dummy, no bar/text overlap or legs.
+- docs/validation/accessible-combat-opening-2026-12-02/concise-exit.png: final captured short route/item/checkpoint/clearance context.
+- docs/validation/accessible-combat-opening-2026-12-02/README.md: mark current final concise evidence vs historical N152-N154 boards/dense cards.
+- docs/validation/accessible-combat-opening-2026-12-02/implementation-record.txt: standalone cumulative manifest addendum for N155.
+- docs/project-changes-2026-11-14.txt: this append-only cumulative group/status/file/integration/evidence/limitations record.
+Verification: isolated %TEMP%/ArcanaMeleeN124/custom user ArcanaAccessibleN151, Godot4.7.2 native Compatibility/OpenGL3. Actual B133/33 after final occlusion cleanup, exact dummy anchor/title/content <=6 lines, arrival/near/band/far/re-entry/single-instance reuse, real auto hit/dash/book pause and physical spawn->practice->exit route/progressed arrival. Final welcome/dummy images inspected. Previous N151 combat64/64, melee76/76, touch33/33, tactics39/0fail, ground slash147/147 and wave371PASS/0fail remain applicable; no further combat changes. Existing shutdown1resource-in-use diagnostic remains, no final new exercised script exception. Prior ledger byte-prefix integrity preserved; all writes in this group append-only.
+Limits: physical phones/Safari/Web, all remaps/languages, natural campaign/onboarding and independent owner acceptance unverified. Earlier dense/physical board presentations retained as superseded evidence. Body art still four drawings, world slash/hit supports8. Source cache unexpected origin unknown/preserved. No generators, commit or push.
+N155 final diff --check exit0; current rendered B1 fixture33/33; prior cumulative baseline prefix preserved. No commit/push.
+
+N155 final concurrent-work note: after final checks, previously-clean paths appeared modified without this task writing them: .godot/scene_groups_cache.cfg; levels/level_1/basement_2.tscn; levels/level_1/castle.tscn; scenes/enemies/arcane/executioner_summon.tscn; scenes/enemies/arcane/necromancer.tscn; scenes/enemies/arcane/undead_executioner.tscn. Existing .godot/uid_cache.bin remains modified. Preserved all of them; no revert or cache hand-edit. Inspected diff includes editor UID/unique_id/property serialization/default omission and resource reordering; exact external origin/complete behavioral equivalence not asserted. Excluded from authored file manifest/acceptance. Earlier wave/tactics regression evidence predates these concurrent scene revisions and is not verification of those revisions. Current focused B1/guide source changes passed33/33 in the disposable copy. No commit/push.
+
+N156 started2026-12-02. User requests further1.5x current melee (2.25x base), room-wide enemy awareness and0.5x red exclamation/arrow marker. Scope/owner/AC/checks recorded in active tasks before implementation. Preserve all incoming dirty changes/cache and explicit ownership; no teammate sign-off claimed. Planned files: Player melee constant/acquisition, Enemy room binding/awareness/detector guards, DarkFairy room engagement, shared edge indicator draw scale/manager red setting, focused combat/actual-room fixtures, task/validation and evidence. No generators/save/schema/scene rewrite/commit/push.
+
+
+N156 final — additional50% normal melee, whole-room enemy awareness, half-size exclamation arrows (2026-12-02).
+Status implemented and controlled-runtime verified; current user explicitly authorizes Bao combat/HUD and Duy enemy integration under recorded prior cross-owner authorization. No independent teammate/reviewer sign-off inferred. Interpret latest typed exclamation request as red enemy indicator; stated this assumption before implementation.
+Included files/purposes:
+- scenes/player/player.gd: NORMAL_MELEE_RANGE_SCALE1.5->2.25 (=another50% current), target acquisition clamp3.75..8.25; existing WeaponAttack uses same constant for width/depth/forward offset and ground slash follows real shape.
+- scripts/enemy.gd: bind authored BasementRoom Box trigger; room-aware live Player acquisition every0.15s, transformed bounds with body/jump tolerance, retain across local sphere exits and reject/clear other rooms/floors. Non-room/custom non-Box detection/leashes preserved; no resource shape/scenes/save/gate mutation.
+- scenes/enemies/darkfairy/darkfairy.gd: room-bound engagement follows common room predicate; non-room18m fallback retained, intro/phases/attack patterns unchanged.
+- ui/chest_offscreen_indicator.gd: marker_scale default1.0, local draw transform scales entire frame/!/arrow/outline at existing edge anchor, chest geometry/color/texture defaults unchanged.
+- ui/enemy_offscreen_indicators.gd: set red enemy marker_scale0.5; existing live/floor/visibility cleanup retained.
+- tests/accessible_combat_check.gd: update real eight-heading contacts to4m and assert2.25 dimensions, red0.5/gold1.0 alongside existing64 behavior checks.
+- tests/room_aggro_check.gd + tests/room_aggro_check.tscn: new actual B1 Room2 fifteen-assertion awareness/pursuit/retain/leave/floor/pause/boss fixture using authored spawn markers, wave scheduler held for controlled check.
+- tests/room_aggro_check.gd.uid: Godot-generated isolated import UID sidecar for new fixture script.
+- specs/001-integrate-basement-stage/tasks.md: N156 scope/owners/AC/checks before implementation and final checked/open state.
+- specs/001-integrate-basement-stage/validation.md: separately requested melee/room/indicator checks, exact actual results/historical failure and limits.
+- specs/002-mobile-controls/tasks.md + validation.md: shared normal tuning and native touch verification/physical-device limits; no touch adapter/input/layout change.
+- docs/project-changes-2026-11-14.txt: this append-only cumulative file/effects/evidence/known-error/unbuilt record.
+Integration: common EnemyCharacter/Player and red/chest HUD draw; normal melee projectile-interception volume also grows with hit shape. No new damage/HP/attack timing/movement speed beyond prior tuning, room-wave scheduling/gates/rewards/save schema/InputMap/map/library generator or art edits. Whole-room behavior only when actor belongs to authored BasementRoom Box trigger; Castle/non-room leashes retain previous behavior. Incoming N151-N155 and concurrent scene/cache edits preserved, no unrelated revert or cache hand-edit/discard.
+Verification: disposable %TEMP%/ArcanaMeleeN124/custom user ArcanaRoomAggroN156 explicitly inserted before import/launch. Godot4.7.2 Compatibility/OpenGL3 AMD760M. Focused rendered combat64/64 (eight real4m contacts, dimensions/facing/skill/contact/indicator), actual B1 Room2 rendered15/15 (25.61m authored corners, warrior/mage acquisition/walk/real distance closure, local detector retention, boss >18m predicate, corridor/floor/pause/re-entry). Melee76/76 and ground slash147/147 rendered; touch33/33, tactics39/0fail, three-basement waves371PASS/WAVE_FAILURES=0 headless; import exit0. Original regression sources unchanged, copy-only isolation guards. Final exercised scripts have no new parse/compile/runtime exception. Red marker screenshot inspected; slash/room captures retained. No source project or production save/settings launched by this task.
+Known errors: initial room fixture14/15 placed warrior outside actual room south boundary atz59 (actual room trigger center66,44, southz56), so geometry prevented pursuit. Changed fixture to actual spawn markers Point1/Point4/Point2; preserved navigation; final15/15. Historical log retained. Existing vendor BattleFX UID fallback, CheatMenu anchor and shutdown ObjectDB/resources-in-use warnings persist (1resource most runs,5mobile); exact leak origins not audited/fixed. Diff check result follows. No automatic approval rejection; authorized elevated tools used due workspace sandbox access denial.
+Limits/unbuilt: natural campaign balance, every authored boss pattern/room-edge/jump variant, physical phones/Safari/Web and independent owner review unverified. Boss check is actual actor under B1 Room2 with physics/cinematic disabled for predicate testing, not an authored roster change or natural boss fight. Source snapshot includes incoming concurrent scene reserializations; this group did not author those. No external assets, generators, commit or push.
+Evidence manifest:
+- docs/validation/room-aggro-melee-2026-12-02/combo-accessible-red-arrows.png: Controlled rendered screenshot; filename mapped in README; assertions establish timing/physics.
+- docs/validation/room-aggro-melee-2026-12-02/combo-range-sword-right.png: Controlled rendered screenshot; filename mapped in README; assertions establish timing/physics.
+- docs/validation/room-aggro-melee-2026-12-02/combo-room-corner-awareness.png: Controlled rendered screenshot; filename mapped in README; assertions establish timing/physics.
+- docs/validation/room-aggro-melee-2026-12-02/n156-combat-rendered.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-import.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-melee.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-mobile.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-range.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-room-initial.log: Historical14/15 with invalid outside-room spawn, corrected before final.
+- docs/validation/room-aggro-melee-2026-12-02/n156-room-rendered.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-tactics.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-waves.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/README.md: Exact result/reproduction/isolation mapping and controlled-scope limitations.
+- docs/validation/room-aggro-melee-2026-12-02/implementation-record.txt: standalone recoverable full implementation/integration/evidence/known-error/limit manifest.
+N156 final git diff --check exit0; line-ending normalization warnings only. No commit/push.
+
+
+========================================================================
+2026-12-02 — N157 WEB PACK TRIMMING (CURRENT USER AUTHORIZATION)
+N157 — Trim non-gameplay Web package (2026-12-02)
+Implemented Web preset exclusions and reusable PCK audit; no source asset deletion or gameplay/input/map/save changes. Current user directly authorizes removing non-gameplay package content. Other platform presets unchanged. Generated output is excluded from Web, ignored by Git and protected by exported/.gdignore. Incoming dirty source/cache work and deleted basement_full.tscn preserved; no original project launch, source cache hand-edit, generators, commit/push or independent reviewer agreement.
+
+Measured baseline D:/Gametest/mobi/index.pck227738132bytes/5753entries -> delivered exported/web-gameplay-2026-12-02/index.pck100171484bytes/4327entries:127566648bytes saved (56.0146%). Removed docs/validation payload99699049bytes, vendor pixelfx authoring source, test/tool/spec resources, unused Ravenmore preview/256/512 variants, unused waterfall/river/footstep/torch audio. Chopping/mining axe sound, all referenced maps/mesh libraries, dynamic icon/VFX/JSON/dialogue resources preserved. Baseline comparison finds1426removed entries and zero unexpected gameplay sources or still-packed excluded paths. Static603literal reference audit reports six already-absent paths: one save-system comment example, legacy checkpoint aliases/FIRST_STAGE, unused basement_b3 exit and old floor-exit default. These are not removed by N157; no broad legacy cleanup attempted.
+
+Fresh isolated Godot4.7.2 Web export exit0. Shipped pack full game tested in fresh loopback Edge/Chromium Android844x390 emulation: browser-originated tap on Choi moi enters real B1, Player/mobile joystick visible; before/after screenshots inspected. Zero JS pageerrors and zero console errors; requestFullscreen user-gesture warning remains. This establishes local exported menu touch in emulation, not the user's hosted itch build or a physical phone. Historical browser tests initially used an incorrect #status hidden expectation; Godot removes that DOM element. Corrected and final smoke succeeds. Direct-scene browser CLI tests were stopped after stock template explicitly rejected scene path overrides; associated timeout/error screenshots are harness failures, not map validation.
+
+To verify remaining maps without unsupported Web overrides, exported temporary QA PCK with isolated user-dir config and18-check fixture. Both exports exit0; final native headless execution from an empty physical directory passes18/18: load all5current maps (B1/B2/B3/Castle/Garden), main menu/touch scene, actual joystick images, item icon, axe/spell audio, venom-zone/orb resource, VFX JSON and real dialogue; test-script absence. Native load is not rendered campaign/transition acceptance. QA-vs-shipped source+size+MD5 signature comparison retains every shipped gameplay payload; only project.binary and generated UID/global-class caches differ, plus4fixture entries.
+
+Delivered ZIP exported/Tower-of-Arcana-web-gameplay-2026-12-02.zip89856976bytes (~89.9MB), nine Web files at ZIP root including index.html. SHA25648da86abc437010edf0b1a17451979ab9057e5a3881dedf5b9eb8184a0bdbca7. Final exported/* exclusion added after measurement; snapshot/output were separate and no exported entries existed in either measured PCK, so this additional future-output guard does not remove any measured gameplay content.
+
+Known diagnostics/limits: release export shutdown2DummyTexture RID/55ObjectDB/2resources-in-use warnings; QA export2ObjectDB warning; native QA existing CheatMenu anchor warning. No parse/resource-load failure in final exercised checks. Physical phones/Safari/itch iframe/fullscreen, natural full campaign/performance and independent owner/reviewer acceptance remain unverified. Package trimming is not a confirmed fix for the reported hosted menu bug. No upload/publish performed. Node syntax and git diff --check pass; full file purposes in docs/validation/web-pack-trim-2026-12-02/manifest.json and cumulative record.
+
+INCLUDED FILES AND PURPOSES (authored/generated by N157; incoming dirty files excluded):
+- .gitignore: Ignore generated /exported/ build artifacts in Git.
+- export_presets.cfg: Web-only exclusion filter for docs/tests/tools/specs/build output, vendor pixelfx authoring source, unused Ravenmore preview/256/512 variants and unused ambient/footstep/torch audio; other presets unchanged.
+- tools/audit_web_pack.mjs: Read-only Godot4.7 unencrypted PCKv4 inventory/size/hash audit with .import/.remap source attribution; excludes generated roots from source scans.
+- specs/001-integrate-basement-stage/tasks.md: Append N157 scope/acceptance and final implementation/verification/remaining-work state.
+- specs/001-integrate-basement-stage/validation.md: Append N157 evidence, harness limitations, warnings and physical-device/itch acceptance boundary.
+- docs/project-changes-2026-11-14.txt: Append-only cumulative N157 status, full included-file manifest, effects, verification and limitations.
+- exported/.gdignore: Generated-output scan guard for Godot; prevents importing generated splash/icons into future builds.
+- docs/validation/web-pack-trim-2026-12-02/before.json: Full source-resolved PCK inventory/hash and byte groups before filtering.
+- docs/validation/web-pack-trim-2026-12-02/snapshot-path.txt: Exact disposable source snapshot path; original project/cache not launched or hand-edited.
+- docs/validation/web-pack-trim-2026-12-02/export.log: Fresh isolated Web release export exit0; shutdown RID/ObjectDB/resource diagnostics retained.
+- docs/validation/web-pack-trim-2026-12-02/browser-menu-check.cjs: Reproducible loopback full-game Android Chromium touch smoke; new ephemeral profile, no production saves.
+- docs/validation/web-pack-trim-2026-12-02/after.json: Full source-resolved shipped PCK inventory/hash and byte groups after filtering.
+- docs/validation/web-pack-trim-2026-12-02/comparison.json: Measured56.0146% reduction,1426 removed entries, zero unexpected gameplay source removals/remaining excluded paths.
+- docs/validation/web-pack-trim-2026-12-02/browser-run.log: Historical harness failure: expected hidden status element instead of Godot removing it.
+- docs/validation/web-pack-trim-2026-12-02/browser-run-2.log: Historical harness timeout from the same incorrect hidden-status expectation; corrected in final script.
+- docs/validation/web-pack-trim-2026-12-02/browser-final.log: Final successful browser smoke execution.
+- docs/validation/web-pack-trim-2026-12-02/menu-before-tap.png: Inspected actual exported main menu at844x390 Android emulation.
+- docs/validation/web-pack-trim-2026-12-02/menu-after-tap.png: Inspected result after browser-originated NewGame tap: real B1, Player and mobile joystick during loading-cover fade.
+- docs/validation/web-pack-trim-2026-12-02/browser-results.json: Final actual browser console/pageerror capture, no errors; fullscreen user-gesture warning retained.
+- docs/validation/web-pack-trim-2026-12-02/browser-scenes-check.cjs: Attempted direct-scene browser loader; unsupported by stock Web template path overrides, not a game acceptance test.
+- docs/validation/web-pack-trim-2026-12-02/browser-scenes.log: Historical direct-scene browser timeout, superseded by explicit template diagnostic/native pack check.
+- docs/validation/web-pack-trim-2026-12-02/runtime-reference-audit.json: 603 literal path checks; six source-preexisting absent legacy/example/default paths, no newly excluded live reference. Escaped DCH strings normalized.
+- docs/validation/web-pack-trim-2026-12-02/browser-scenes-final.log: Direct-scene CLI attempt reports disable_path_overrides; stopped remaining batch, not a gameplay regression.
+- docs/validation/web-pack-trim-2026-12-02/scene-basement_2.png: Historical failed direct-scene harness error screen, not verified B2 gameplay.
+- docs/validation/web-pack-trim-2026-12-02/retained-runtime-resources.json: Explicit retention of dynamic axe audio,128px icons,64px backpack, mobile textures and27 pixelfx metadata files.
+- docs/validation/web-pack-trim-2026-12-02/scene-basement_3.png: Historical failed direct-scene harness error screen, not verified B3 gameplay.
+- docs/validation/web-pack-trim-2026-12-02/qa_pack_check.gd: 18-check pack-only load fixture; custom user-dir guard, five current maps, dynamic resources/metadata/dialogue and test exclusion.
+- docs/validation/web-pack-trim-2026-12-02/qa-export.log: Temporary QA pack export exit0 using same Web filters, with fixture entry scene and isolated user-dir project settings.
+- docs/validation/web-pack-trim-2026-12-02/qa-resources.log: Initial pack-only headless18/18 load result; existing CheatMenu anchor warning.
+- docs/validation/web-pack-trim-2026-12-02/diff-check.log: git diff --check output, exit0 before final record append; final check below.
+- docs/validation/web-pack-trim-2026-12-02/qa-pack.json: Full QA pack inventory for shipped-vs-QA payload parity.
+- docs/validation/web-pack-trim-2026-12-02/qa-pack-parity.json: All shipped gameplay/resource payload signatures retained in QA; only project.binary/global-script-cache/UID-cache differ, plus four fixture entries.
+- docs/validation/web-pack-trim-2026-12-02/qa-resources-isolated.log: Final18/18 from empty physical directory, preventing source resource fallback; custom user dir, no original save writes.
+- exported/web-gameplay-2026-12-02/index.html: Default Godot entry HTML referencing100171484-byte PCK; index.html at ZIP root.
+- exported/web-gameplay-2026-12-02/index.js: Unmodified generated Godot JavaScript runtime loader.
+- exported/web-gameplay-2026-12-02/index.wasm: Unmodified Godot4.7.2 single-thread Web runtime,39514754 bytes.
+- exported/web-gameplay-2026-12-02/index.pck: Filtered current gameplay resources,100171484 bytes/4327 entries.
+- exported/web-gameplay-2026-12-02/index.png: Generated boot splash.
+- exported/web-gameplay-2026-12-02/index.icon.png: Generated browser icon.
+- exported/web-gameplay-2026-12-02/index.apple-touch-icon.png: Generated mobile home-screen icon.
+- exported/web-gameplay-2026-12-02/index.audio.worklet.js: Generated audio worklet.
+- exported/web-gameplay-2026-12-02/index.audio.position.worklet.js: Generated positional audio worklet.
+- exported/Tower-of-Arcana-web-gameplay-2026-12-02.zip: Ready-to-upload ZIP with nine Web files at root,89856976 bytes; SHA25648da86abc437010edf0b1a17451979ab9057e5a3881dedf5b9eb8184a0bdbca7.
+- docs/validation/web-pack-trim-2026-12-02/manifest.json: Full included-file purpose manifest for N157, including generated build/evidence.
+
+Temporary verification-only artifacts outside source: disposable snapshot path in snapshot-path.txt; sibling -qa.pck and -empty-run directory; generated QA root scene/script and unique ArcanaWebTrimN157QA user dir. These are not delivered or source edits. All shipped gameplay resource payloads match QA by source/size/MD5; imported variants compared individually. No teammate sign-off invented.
+
+
+========================================================================
+N157 FOLLOW-UP — ACTUAL MOBI OUTPUT AND SOURCE GUARDS
+
+
+### N157 follow-up final observed/implemented state (2026-12-02)
+Initial report confirmed233MB current mobi PCK (232969360bytes) and source/live Export Resources exclude field empty. Earlier100MB build remained in a separate exported/ directory, so earlier task delivery did not establish the user's default mobi output was reduced. Exact writer/reset actor is unknown. Restored Web filter in source and added7source .gdignore guards to docs, pixelfx authoring source, unused Ravenmore256/512 folders and unused river/waterfall/footstep/torch audio; source assets retained. All-platform Godot scanning of these non-gameplay folders changes; other export preset options and gameplay/map/input/save interfaces unchanged. Tests/tools are not ignored by .gdignore.
+
+Computer-use helper inspected the empty live Export field but input/focus on owned modal was unreliable; text insertion was not visibly successful. A PCK/ZIP save dialog was opened unintentionally and no export action submitted by the task. Do not claim live editor close/reopen persistence. Source restoration/guards completed before interrupted shell attempt; no followup-snapshot-path.txt or followup-export.log exists, so that attempted fresh rebuild is NOT claimed completed. No task-owned replacement or backup of external mobi artifacts was recorded.
+
+After interruption, read-only inspection observed external mobi output already updated (writer unknown): D:/Gametest/mobi/index.pck100171484bytes/4327entries, SHA25610ccada4ce0ae6a3b439696532443feaa645705d8a20025038d25461f2322cfb; D:/Gametest/mobi/index.zip89336191bytes (~89.3MB). ZIP contains exactly9Web files at root; packed PCK SHA matches external file and index.html advertises100171484-byte PCK/39514754-byte WASM. Current-vs-prior inventory has no missing source identities; compiled scene/global-cache/UID payload signatures differ, so these are not asserted byte-identical builds. No gameplay resource was deliberately modified by this follow-up.
+
+Actual current mobi files served only loopback and tested in fresh Android844x390 Chromium context: NewGame touch reaches actual B1, Player/mobile joystick; screenshot inspected. Browser exit0, no page errors; fullscreen user-gesture warning persists. Native five-map18/18 evidence remains scoped to earlier QA PCK; it is not represented as new acceptance of every current compiled payload. Node syntax/diff check pass. Source Web filter still nonempty at final observation. Physical phone/Safari/itch hosting, natural campaign/performance, independent review, live editor preset persistence and fresh export with only source guards (blank preset) remain unverified. No original project launch by shell, source cache hand-edit/generator, upload, commit/push or teammate sign-off. Existing source editor/concurrent changes preserved.
+
+INCLUDED FOLLOW-UP FILES/PURPOSES; EXTERNAL ARTIFACTS ARE OBSERVED, NOT CLAIMED AUTHORED:
+- docs/.gdignore: Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings.
+- assets/vendor/pixelfx-main/.gdignore: Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings.
+- assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/256/.gdignore: Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings.
+- assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/512/.gdignore: Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings.
+- assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Waterfalls Rivers and Streams/.gdignore: Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings.
+- assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Footsteps/.gdignore: Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings.
+- assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Torch/.gdignore: Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings.
+- export_presets.cfg: Restore Web exclude_filter after observed reset to empty; other platform options unchanged.
+- specs/001-integrate-basement-stage/tasks.md: Append follow-up preimplementation scope, adjusted source-guard boundary and final observed state.
+- specs/001-integrate-basement-stage/validation.md: Append measured current mobi file/ZIP validation, actual smoke outcome and unverified live-editor persistence.
+- docs/project-changes-2026-11-14.txt: Cumulative append-only follow-up status/file-purpose/effects/results/limits.
+- docs/validation/web-pack-trim-2026-12-02/preset-before-followup.cfg: Evidence of Web filter empty before restoration; no credentials file copied.
+- docs/validation/web-pack-trim-2026-12-02/followup-source-guards.json: Restored Web exclusion patterns, exact7new .gdignore paths and explicitly false liveEditorSyncVerified flag.
+- docs/validation/web-pack-trim-2026-12-02/mobi-current-pack.json: Full inventory/hash of observed current D:/Gametest/mobi/index.pck.
+- docs/validation/web-pack-trim-2026-12-02/mobi-current-comparison.json: Current PCK100171484bytes/4327entries, no missing source identities vs delivered build; compiled payload hashes differ, no byte parity claim.
+- docs/validation/web-pack-trim-2026-12-02/mobi-zip-verification.json: Nine ZIP entries with uncompressed sizes/SHA256; packed index.pck matches external current PCK exactly.
+- docs/validation/web-pack-trim-2026-12-02/mobi-current-browser/run.log: Browser smoke exit0 on actual mobi files served loopback; no JS errors, retained fullscreen warning.
+- docs/validation/web-pack-trim-2026-12-02/mobi-current-browser/browser-results.json: Actual Android844x390 Chromium input and console/page-error capture for current mobi build.
+- docs/validation/web-pack-trim-2026-12-02/mobi-current-browser/menu-before-tap.png: Current external mobi build main-menu capture.
+- docs/validation/web-pack-trim-2026-12-02/mobi-current-browser/menu-after-tap.png: Inspected current external mobi result after browser touch: actual B1/Player/mobile joystick during loader fade.
+- docs/validation/web-pack-trim-2026-12-02/followup-manifest.json: Full authored/observed follow-up file purposes.
+- docs/validation/web-pack-trim-2026-12-02/followup-diff-check.log: Final git diff --check result output.
+- D:/Gametest/mobi/index.pck: Observed existing output updated to100171484bytes; actor of replacement unknown after interruption, not claimed task-authored.
+- D:/Gametest/mobi/index.zip: Observed existing ready Web ZIP89336191bytes with9root files; actor of rebuild unknown, inspected without replacement.
+- D:/Gametest/mobi/index.html: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.
+- D:/Gametest/mobi/index.js: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.
+- D:/Gametest/mobi/index.wasm: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.
+- D:/Gametest/mobi/index.png: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.
+- D:/Gametest/mobi/index.icon.png: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.
+- D:/Gametest/mobi/index.apple-touch-icon.png: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.
+- D:/Gametest/mobi/index.audio.worklet.js: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.
+- D:/Gametest/mobi/index.audio.position.worklet.js: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.

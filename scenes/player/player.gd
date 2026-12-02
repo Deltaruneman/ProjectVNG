@@ -96,6 +96,8 @@ const LIGHTNING_CLONE_SCRIPT := preload("res://scenes/player/lightning_clone.gd"
 const SKILL_AIM_RETICLE_SCRIPT := preload("res://scenes/player/skill_aim_reticle.gd")
 const SKILL_AIM_HOLD_TIME := 0.3
 const SKILL_AIM_RANGE := 45.0
+const NORMAL_MELEE_RANGE_SCALE := 2.25
+const SKILL_AUTO_AIM_RADIUS := 12.0
 
 const MAX_STAIR_STEP_HEIGHT := 0.75
 const STEP_LIFT_INCREMENT := 0.1
@@ -215,6 +217,7 @@ var _skill_button_held := false
 var _skill_button_action := ""
 var weapon_throw_requested := false
 var _skill_aim_active := false
+var _skill_aim_is_auto := true
 var _skill_hold_elapsed := 0.0
 var _skill_aim_point := Vector3.ZERO
 var _cast_aim_point_valid := false
@@ -745,7 +748,7 @@ func _finish_skill_aim(action: String) -> void:
 	if not _can_continue_skill_input():
 		_cancel_skill_aim()
 		return
-	# Tap and held casts both commit the current pointer target.
+	# Tap commits the nearest enemy; held aim commits the pointer target.
 	_refresh_skill_aim_point()
 	_cancel_skill_aim()
 	weapon_throw_requested = action == "weapon_throw"
@@ -784,6 +787,11 @@ func clear_skill_cast_aim() -> void:
 
 
 func _refresh_skill_aim_point() -> void:
+	_skill_aim_is_auto = not _skill_aim_active
+	if _skill_aim_is_auto:
+		var target := _find_auto_aim_target(SKILL_AUTO_AIM_RADIUS)
+		_skill_aim_point = target.global_position + Vector3.UP * 0.75 if target != null else global_position + forward().normalized() * SKILL_AUTO_AIM_RADIUS
+		return
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		_skill_aim_point = global_position + forward().normalized() * SKILL_AIM_RANGE
@@ -931,7 +939,7 @@ func _apply_direction() -> void:
 func _view_direction() -> String:
 	var active_camera := get_viewport().get_camera_3d()
 	if active_camera == null or not active_camera.get_parent() is CameraRig:
-		return direction
+		return BaseCharacter.direction_from_input(Vector2(_orbit_facing.x, _orbit_facing.z))
 	var rig := active_camera.get_parent() as CameraRig
 	var facing_in_view := _orbit_facing.rotated(Vector3.UP, -rig.yaw)
 	return BaseCharacter.direction_from_input(Vector2(facing_in_view.x, facing_in_view.z))
@@ -965,7 +973,7 @@ func get_skill_aim_direction() -> Vector3:
 	var toward_target := _skill_aim_point - global_position
 	toward_target.y = 0.0
 	var camera := get_viewport().get_camera_3d()
-	if camera != null and not (camera.get_parent() is CameraRig and camera.get_parent().view_mode == CameraRig.ViewMode.TOP_DOWN):
+	if not _skill_aim_is_auto and camera != null and not (camera.get_parent() is CameraRig and camera.get_parent().view_mode == CameraRig.ViewMode.TOP_DOWN):
 		var view_forward := -camera.global_basis.z
 		view_forward.y = 0.0
 		# A floor hit between camera and Player must not turn a ground skill backward.
@@ -2048,7 +2056,7 @@ func get_melee_attack_direction() -> Vector3:
 		var pointed := _melee_direction_from_screen(camera, screen)
 		if pointed.length_squared() > 0.001:
 			aim = pointed
-	var target := _find_melee_aim_target(aim, pointer)
+	var target := _find_melee_aim_target(aim, false)
 	if target != null:
 		var offset := target.global_position - global_position
 		offset.y = 0.0
@@ -2075,7 +2083,11 @@ func _melee_direction_from_screen(camera: Camera3D, screen: Vector2) -> Vector3:
 func _find_melee_aim_target(aim: Vector3, pointer: bool) -> EnemyCharacter:
 	var reach := float(GameManager.inventory.definition_for_slot("main").get("reach", 1.0))
 	reach *= 1.0 + 0.1 * GameManager.inventory.enchant_rank("main", "reach")
-	var radius := clampf(1.8 * reach + 0.65, 2.0, 4.0)
+	var radius := clampf(1.8 * reach * NORMAL_MELEE_RANGE_SCALE + 0.65, 3.75, 8.25)
+	return _find_auto_aim_target(radius, aim, pointer)
+
+
+func _find_auto_aim_target(radius: float, aim: Vector3 = Vector3.ZERO, pointer: bool = false) -> EnemyCharacter:
 	var min_alignment := cos(deg_to_rad(25.0)) if pointer else -1.0
 	var best: EnemyCharacter
 	var best_score := INF
@@ -2099,9 +2111,9 @@ func _find_melee_aim_target(aim: Vector3, pointer: bool) -> EnemyCharacter:
 		query.exclude = [get_rid(), enemy.get_rid()]
 		if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 			continue
-		# Pointer precision wins over a closer off-axis enemy; distance breaks ties.
+		# Automatic mode always selects the closest eligible enemy.
 		var angle_weight := 2.0 if pointer else 0.65
-		var score := (1.0 - alignment) / (1.0 - min_alignment) * angle_weight + distance / radius
+		var score := (1.0 - alignment) / (1.0 - min_alignment) * angle_weight + distance / radius if pointer else distance
 		if score < best_score:
 			best_score = score
 			best = enemy

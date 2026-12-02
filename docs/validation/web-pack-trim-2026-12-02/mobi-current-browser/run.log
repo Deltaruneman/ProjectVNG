@@ -1,0 +1,20 @@
+HTTP 200 BODY <!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Tower of Arcana</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+
+{"errors":[],"log":[{"type":"warning","text":"Failed to execute 'requestFullscreen' on 'Element': API can only be initiated by a user gesture."},{"type":"log","text":"Found 14 states"},{"type":"log","text":"adding state: Idle"},{"type":"log","text":"adding state: Run"},{"type":"log","text":"adding state: Jump"},{"type":"log","text":"adding state: Fall"},{"type":"log","text":"adding state: Attack"},{"type":"log","text":"adding state: Hurt"},{"type":"log","text":"adding state: Dead"},{"type":"log","text":"adding state: Carry"},{"type":"log","text":"adding state: Throw"},{"type":"log","text":"adding state: Skill"},{"type":"log","text":"adding state: Dash"},{"type":"log","text":"adding state: Parry"},{"type":"log","text":"adding state: WindUltimate"},{"type":"log","text":"adding state: StaminaExhausted"}],"tap":{"x":593.4655172413793,"y":151.29310344827584}}

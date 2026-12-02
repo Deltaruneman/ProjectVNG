@@ -5,16 +5,16 @@
 [ext_resource type="AnimationLibrary" uid="uid://k7u3dtgxsn3t" path="res://scenes/enemies/arcane/necromancer_anims.tres" id="3"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="4"]
 
-[sub_resource type="CapsuleShape3D" id="body"]
-radius = 0.35
-height = 1.2
-
 [sub_resource type="CapsuleShape3D" id="hurt"]
 radius = 0.75
 height = 3.0
 
 [sub_resource type="SphereShape3D" id="sight"]
 radius = 9.0
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.35
+height = 1.2
 
 [node name="Necromancer" type="CharacterBody3D" unique_id=577599392]
 collision_layer = 8

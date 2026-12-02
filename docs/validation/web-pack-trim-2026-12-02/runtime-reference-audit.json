@@ -1,0 +1,36 @@
+{
+  "literals": 603,
+  "missing": [
+    {
+      "from": "scripts\\autoload\\save_system.gd",
+      "path": "levels/level_1/stage_2.tscn",
+      "existsInSource": false
+    },
+    {
+      "from": "scripts\\autoload\\game_manager.gd",
+      "path": "levels/level_1/basement_full.tscn",
+      "existsInSource": false
+    },
+    {
+      "from": "scripts\\autoload\\game_manager.gd",
+      "path": "levels/level_1/basement_b1.tscn",
+      "existsInSource": false
+    },
+    {
+      "from": "scripts\\autoload\\game_manager.gd",
+      "path": "levels/level_1/basement_b2.tscn",
+      "existsInSource": false
+    },
+    {
+      "from": "levels\\level_1\\basement_b3.tscn",
+      "path": "levels/level_1/basement_full.tscn",
+      "existsInSource": false
+    },
+    {
+      "from": "levels\\objects\\room\\floor_exit.gd",
+      "path": "levels/level_2.tscn",
+      "existsInSource": false
+    }
+  ],
+  "note": "Six remaining literal paths are already absent from the source snapshot: legacy migration aliases and unused legacy scene/fallback. No newly excluded live resource."
+}

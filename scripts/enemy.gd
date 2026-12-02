@@ -36,6 +36,9 @@ var down_ray_cast: RayCast3D
 # Area that detects the fox
 var detect_player_area: Area3D
 var found_player: Node3D = null
+var _combat_room: BasementRoom
+var _room_trigger: CollisionShape3D
+var _room_awareness_remaining := 0.0
 var _skill_slow_base_speed := -1.0
 var _skill_slow_factor := 1.0
 var _skill_slow_remaining := 0.0
@@ -56,6 +59,15 @@ var _skill_burn_running := false
 
 
 func _ready() -> void:
+	var ancestor := get_parent()
+	while ancestor != null and not ancestor is Stage:
+		if ancestor is BasementRoom:
+			var trigger := ancestor.get_node_or_null("Trigger/CollisionShape3D") as CollisionShape3D
+			if trigger != null and trigger.shape is BoxShape3D:
+				_combat_room = ancestor
+				_room_trigger = trigger
+			break
+		ancestor = ancestor.get_parent()
 	var stage := get_parent()
 	while stage != null and not stage is Stage:
 		stage = stage.get_parent()
@@ -218,6 +230,7 @@ func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _du
 
 
 func _process(delta: float) -> void:
+	_update_room_awareness(delta)
 	_update_skill_slow(delta)
 	_update_skill_stun(delta)
 	if not _skill_burn_running:
@@ -239,6 +252,35 @@ func _process(delta: float) -> void:
 		_skill_burn_source = null
 
 
+## Whole-room awareness uses authored encounter bounds, never an unbounded map radius.
+func is_player_in_combat_room(candidate: Node3D) -> bool:
+	if not is_instance_valid(_combat_room) or not is_instance_valid(_room_trigger) or not _room_trigger.shape is BoxShape3D:
+		return false
+	if not is_instance_valid(candidate) or not candidate is Player or candidate.health <= 0 or candidate.is_queued_for_deletion():
+		return false
+	var local := _room_trigger.global_transform.affine_inverse() * candidate.global_position
+	# Include the player's body at the edge and ordinary jump height on this floor.
+	var half_size := (_room_trigger.shape as BoxShape3D).size * 0.5 + Vector3(0.8, 1.5, 0.8)
+	return absf(local.x) <= half_size.x and absf(local.y) <= half_size.y and absf(local.z) <= half_size.z
+
+
+func _update_room_awareness(delta: float) -> void:
+	if not is_instance_valid(_combat_room) or health <= 0 or not is_visible_in_tree():
+		return
+	_room_awareness_remaining -= delta
+	if _room_awareness_remaining > 0.0:
+		return
+	_room_awareness_remaining = 0.15
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if is_player_in_combat_room(player):
+		if found_player != player:
+			found_player = player
+			_on_player_in_sight(player.global_position)
+	elif found_player != null:
+		found_player = null
+		_on_player_not_in_sight()
+
+
 func _init_ray_cast() -> void:
 	if has_node("Direction/FrontRayCast3D"):
 		front_ray_cast = $Direction/FrontRayCast3D
@@ -250,6 +292,21 @@ func _init_detect_player_area() -> void:
 	if not has_node("Direction/DetectPlayerArea3D"):
 		return
 	detect_player_area = $Direction/DetectPlayerArea3D
+	# Instance-only tuning; authored/shared shape resources stay unchanged.
+	var collider := detect_player_area.get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if collider != null and collider.shape != null:
+		collider.shape = collider.shape.duplicate()
+		if collider.shape is SphereShape3D:
+			collider.shape.radius *= 1.75
+		elif collider.shape is BoxShape3D:
+			collider.shape.size *= Vector3(1.75, 1.0, 1.75)
+		elif collider.shape is CapsuleShape3D:
+			collider.shape.radius *= 1.75
+			collider.shape.height = maxf(collider.shape.height, collider.shape.radius * 2.0)
+	movement_speed *= 1.1
+	for property in ["attack_cooldown", "cooldown"]:
+		if property in self:
+			set(property, float(get(property)) * 0.8)
 	detect_player_area.body_entered.connect(_on_body_entered)
 	detect_player_area.body_exited.connect(_on_body_exited)
 
@@ -278,11 +335,19 @@ func disable_check_player_in_sight() -> void:
 
 
 func _on_body_entered(body: Node3D) -> void:
+	if not body is Player or body.health <= 0:
+		return
+	if is_instance_valid(_combat_room) and not is_player_in_combat_room(body):
+		return
 	found_player = body
 	_on_player_in_sight(body.global_position)
 
 
-func _on_body_exited(_body: Node3D) -> void:
+func _on_body_exited(body: Node3D) -> void:
+	if body != found_player:
+		return
+	if is_player_in_combat_room(body):
+		return
 	found_player = null
 	_on_player_not_in_sight()
 

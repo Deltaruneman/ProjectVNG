@@ -40,6 +40,7 @@ func _enter() -> void:
 	_cast_blade_suppressed = false
 	_cast_duration = cast_time
 	obj.stop_horizontal()
+	obj.face_movement(obj.get_skill_aim_direction())
 	var weapon_throw_requested: bool = obj.weapon_throw_requested
 	obj.weapon_throw_requested = false
 	var selected_skill_id: String = "" if weapon_throw_requested else obj.get_selected_active_skill_id()

@@ -1,0 +1,47 @@
+[
+  {
+    "file": "index.html",
+    "bytes": 5448,
+    "sha256": "05C3474D1386366E9E395A8C86272BA86E85913ADAACE6E05265FFE39EB88727"
+  },
+  {
+    "file": "index.icon.png",
+    "bytes": 5765,
+    "sha256": "662F81D7672001A6F5F928532493267C226624757DE3B5FA2908F6E5923964B7"
+  },
+  {
+    "file": "index.js",
+    "bytes": 279815,
+    "sha256": "33C94CB3175F3333B82E2A3BE5E8E86F77986F0AA2042B1631F6367A4E5BB6BA"
+  },
+  {
+    "file": "index.pck",
+    "bytes": 100171484,
+    "sha256": "10CCADA4CE0AE6A3B439696532443FEAA645705D8A20025038D25461F2322CFB"
+  },
+  {
+    "file": "index.png",
+    "bytes": 21443,
+    "sha256": "3CB4495C0B98DFBE4B663CBF2B6836473572339BEB66D902367893162A70BE0E"
+  },
+  {
+    "file": "index.wasm",
+    "bytes": 39514754,
+    "sha256": "FC74679E3B97F76878947FCD4FBE1268CBFA6188182A2E33BBC3F5DC9BFA57D0"
+  },
+  {
+    "file": "index.apple-touch-icon.png",
+    "bytes": 11939,
+    "sha256": "071CCD3C3619E62C9E27995CF1AFDE427BB1B630767801A0FE1AC33505B2F221"
+  },
+  {
+    "file": "index.audio.position.worklet.js",
+    "bytes": 2973,
+    "sha256": "BE33985BC7160D6BF9646F259CD86B259CD67B02CCB297EE5C44F8AC84327BC8"
+  },
+  {
+    "file": "index.audio.worklet.js",
+    "bytes": 7298,
+    "sha256": "5B476A9C9CE642C0EE4256436D1BC31D9C38F868ACA0F9A8E2A57C18D2DEC2A3"
+  }
+]

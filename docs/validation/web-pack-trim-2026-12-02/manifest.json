@@ -1,0 +1,181 @@
+{
+  "task": "N157",
+  "files": [
+    {
+      "file": ".gitignore",
+      "purpose": "Ignore generated /exported/ build artifacts in Git."
+    },
+    {
+      "file": "export_presets.cfg",
+      "purpose": "Web-only exclusion filter for docs/tests/tools/specs/build output, vendor pixelfx authoring source, unused Ravenmore preview/256/512 variants and unused ambient/footstep/torch audio; other presets unchanged."
+    },
+    {
+      "file": "tools/audit_web_pack.mjs",
+      "purpose": "Read-only Godot4.7 unencrypted PCKv4 inventory/size/hash audit with .import/.remap source attribution; excludes generated roots from source scans."
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/tasks.md",
+      "purpose": "Append N157 scope/acceptance and final implementation/verification/remaining-work state."
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/validation.md",
+      "purpose": "Append N157 evidence, harness limitations, warnings and physical-device/itch acceptance boundary."
+    },
+    {
+      "file": "docs/project-changes-2026-11-14.txt",
+      "purpose": "Append-only cumulative N157 status, full included-file manifest, effects, verification and limitations."
+    },
+    {
+      "file": "exported/.gdignore",
+      "purpose": "Generated-output scan guard for Godot; prevents importing generated splash/icons into future builds."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/before.json",
+      "purpose": "Full source-resolved PCK inventory/hash and byte groups before filtering."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/snapshot-path.txt",
+      "purpose": "Exact disposable source snapshot path; original project/cache not launched or hand-edited."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/export.log",
+      "purpose": "Fresh isolated Web release export exit0; shutdown RID/ObjectDB/resource diagnostics retained."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/browser-menu-check.cjs",
+      "purpose": "Reproducible loopback full-game Android Chromium touch smoke; new ephemeral profile, no production saves."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/after.json",
+      "purpose": "Full source-resolved shipped PCK inventory/hash and byte groups after filtering."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/comparison.json",
+      "purpose": "Measured56.0146% reduction,1426 removed entries, zero unexpected gameplay source removals/remaining excluded paths."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/browser-run.log",
+      "purpose": "Historical harness failure: expected hidden status element instead of Godot removing it."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/browser-run-2.log",
+      "purpose": "Historical harness timeout from the same incorrect hidden-status expectation; corrected in final script."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/browser-final.log",
+      "purpose": "Final successful browser smoke execution."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/menu-before-tap.png",
+      "purpose": "Inspected actual exported main menu at844x390 Android emulation."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/menu-after-tap.png",
+      "purpose": "Inspected result after browser-originated NewGame tap: real B1, Player and mobile joystick during loading-cover fade."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/browser-results.json",
+      "purpose": "Final actual browser console/pageerror capture, no errors; fullscreen user-gesture warning retained."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/browser-scenes-check.cjs",
+      "purpose": "Attempted direct-scene browser loader; unsupported by stock Web template path overrides, not a game acceptance test."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/browser-scenes.log",
+      "purpose": "Historical direct-scene browser timeout, superseded by explicit template diagnostic/native pack check."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/runtime-reference-audit.json",
+      "purpose": "603 literal path checks; six source-preexisting absent legacy/example/default paths, no newly excluded live reference. Escaped DCH strings normalized."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/browser-scenes-final.log",
+      "purpose": "Direct-scene CLI attempt reports disable_path_overrides; stopped remaining batch, not a gameplay regression."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/scene-basement_2.png",
+      "purpose": "Historical failed direct-scene harness error screen, not verified B2 gameplay."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/retained-runtime-resources.json",
+      "purpose": "Explicit retention of dynamic axe audio,128px icons,64px backpack, mobile textures and27 pixelfx metadata files."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/scene-basement_3.png",
+      "purpose": "Historical failed direct-scene harness error screen, not verified B3 gameplay."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/qa_pack_check.gd",
+      "purpose": "18-check pack-only load fixture; custom user-dir guard, five current maps, dynamic resources/metadata/dialogue and test exclusion."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/qa-export.log",
+      "purpose": "Temporary QA pack export exit0 using same Web filters, with fixture entry scene and isolated user-dir project settings."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/qa-resources.log",
+      "purpose": "Initial pack-only headless18/18 load result; existing CheatMenu anchor warning."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/diff-check.log",
+      "purpose": "git diff --check output, exit0 before final record append; final check below."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/qa-pack.json",
+      "purpose": "Full QA pack inventory for shipped-vs-QA payload parity."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/qa-pack-parity.json",
+      "purpose": "All shipped gameplay/resource payload signatures retained in QA; only project.binary/global-script-cache/UID-cache differ, plus four fixture entries."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/qa-resources-isolated.log",
+      "purpose": "Final18/18 from empty physical directory, preventing source resource fallback; custom user dir, no original save writes."
+    },
+    {
+      "file": "exported/web-gameplay-2026-12-02/index.html",
+      "purpose": "Default Godot entry HTML referencing100171484-byte PCK; index.html at ZIP root."
+    },
+    {
+      "file": "exported/web-gameplay-2026-12-02/index.js",
+      "purpose": "Unmodified generated Godot JavaScript runtime loader."
+    },
+    {
+      "file": "exported/web-gameplay-2026-12-02/index.wasm",
+      "purpose": "Unmodified Godot4.7.2 single-thread Web runtime,39514754 bytes."
+    },
+    {
+      "file": "exported/web-gameplay-2026-12-02/index.pck",
+      "purpose": "Filtered current gameplay resources,100171484 bytes/4327 entries."
+    },
+    {
+      "file": "exported/web-gameplay-2026-12-02/index.png",
+      "purpose": "Generated boot splash."
+    },
+    {
+      "file": "exported/web-gameplay-2026-12-02/index.icon.png",
+      "purpose": "Generated browser icon."
+    },
+    {
+      "file": "exported/web-gameplay-2026-12-02/index.apple-touch-icon.png",
+      "purpose": "Generated mobile home-screen icon."
+    },
+    {
+      "file": "exported/web-gameplay-2026-12-02/index.audio.worklet.js",
+      "purpose": "Generated audio worklet."
+    },
+    {
+      "file": "exported/web-gameplay-2026-12-02/index.audio.position.worklet.js",
+      "purpose": "Generated positional audio worklet."
+    },
+    {
+      "file": "exported/Tower-of-Arcana-web-gameplay-2026-12-02.zip",
+      "purpose": "Ready-to-upload ZIP with nine Web files at root,89856976 bytes; SHA25648da86abc437010edf0b1a17451979ab9057e5a3881dedf5b9eb8184a0bdbca7."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/manifest.json",
+      "purpose": "Full included-file purpose manifest for N157, including generated build/evidence."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "task": "N157 follow-up",
+  "files": [
+    {
+      "file": "docs/.gdignore",
+      "purpose": "Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings."
+    },
+    {
+      "file": "assets/vendor/pixelfx-main/.gdignore",
+      "purpose": "Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings."
+    },
+    {
+      "file": "assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/256/.gdignore",
+      "purpose": "Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings."
+    },
+    {
+      "file": "assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/512/.gdignore",
+      "purpose": "Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings."
+    },
+    {
+      "file": "assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Waterfalls Rivers and Streams/.gdignore",
+      "purpose": "Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings."
+    },
+    {
+      "file": "assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Footsteps/.gdignore",
+      "purpose": "Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings."
+    },
+    {
+      "file": "assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Torch/.gdignore",
+      "purpose": "Godot scan/export ignore for proven non-gameplay source folder; assets retained. Applies across platform resource scanning, not preset settings."
+    },
+    {
+      "file": "export_presets.cfg",
+      "purpose": "Restore Web exclude_filter after observed reset to empty; other platform options unchanged."
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/tasks.md",
+      "purpose": "Append follow-up preimplementation scope, adjusted source-guard boundary and final observed state."
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/validation.md",
+      "purpose": "Append measured current mobi file/ZIP validation, actual smoke outcome and unverified live-editor persistence."
+    },
+    {
+      "file": "docs/project-changes-2026-11-14.txt",
+      "purpose": "Cumulative append-only follow-up status/file-purpose/effects/results/limits."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/preset-before-followup.cfg",
+      "purpose": "Evidence of Web filter empty before restoration; no credentials file copied."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/followup-source-guards.json",
+      "purpose": "Restored Web exclusion patterns, exact7new .gdignore paths and explicitly false liveEditorSyncVerified flag."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/mobi-current-pack.json",
+      "purpose": "Full inventory/hash of observed current D:/Gametest/mobi/index.pck."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/mobi-current-comparison.json",
+      "purpose": "Current PCK100171484bytes/4327entries, no missing source identities vs delivered build; compiled payload hashes differ, no byte parity claim."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/mobi-zip-verification.json",
+      "purpose": "Nine ZIP entries with uncompressed sizes/SHA256; packed index.pck matches external current PCK exactly."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/mobi-current-browser/run.log",
+      "purpose": "Browser smoke exit0 on actual mobi files served loopback; no JS errors, retained fullscreen warning."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/mobi-current-browser/browser-results.json",
+      "purpose": "Actual Android844x390 Chromium input and console/page-error capture for current mobi build."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/mobi-current-browser/menu-before-tap.png",
+      "purpose": "Current external mobi build main-menu capture."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/mobi-current-browser/menu-after-tap.png",
+      "purpose": "Inspected current external mobi result after browser touch: actual B1/Player/mobile joystick during loader fade."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/followup-manifest.json",
+      "purpose": "Full authored/observed follow-up file purposes."
+    },
+    {
+      "file": "docs/validation/web-pack-trim-2026-12-02/followup-diff-check.log",
+      "purpose": "Final git diff --check result output."
+    },
+    {
+      "file": "D:/Gametest/mobi/index.pck",
+      "purpose": "Observed existing output updated to100171484bytes; actor of replacement unknown after interruption, not claimed task-authored."
+    },
+    {
+      "file": "D:/Gametest/mobi/index.zip",
+      "purpose": "Observed existing ready Web ZIP89336191bytes with9root files; actor of rebuild unknown, inspected without replacement."
+    },
+    {
+      "file": "D:/Gametest/mobi/index.html",
+      "purpose": "Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries."
+    },
+    {
+      "file": "D:/Gametest/mobi/index.js",
+      "purpose": "Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries."
+    },
+    {
+      "file": "D:/Gametest/mobi/index.wasm",
+      "purpose": "Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries."
+    },
+    {
+      "file": "D:/Gametest/mobi/index.png",
+      "purpose": "Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries."
+    },
+    {
+      "file": "D:/Gametest/mobi/index.icon.png",
+      "purpose": "Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries."
+    },
+    {
+      "file": "D:/Gametest/mobi/index.apple-touch-icon.png",
+      "purpose": "Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries."
+    },
+    {
+      "file": "D:/Gametest/mobi/index.audio.worklet.js",
+      "purpose": "Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries."
+    },
+    {
+      "file": "D:/Gametest/mobi/index.audio.position.worklet.js",
+      "purpose": "Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries."
+    }
+  ]
+}
