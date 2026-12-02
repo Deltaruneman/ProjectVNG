@@ -1,0 +1,120 @@
+[gd_scene load_steps=15 format=3]
+[ext_resource type="Script" path="res://levels/objects/layouts/layout_navigation.gd" id="layout_navigation"]
+[ext_resource type="Script" path="res://levels/objects/decor/decor_prop.gd" id="prop"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/pillar_decorated.gltf" id="pillar"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/table_medium.gltf" id="altar"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_shield_red.gltf" id="banner"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/stool.gltf" id="stool"]
+
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/sword_shield.gltf" id="relic"]
+
+[sub_resource type="StandardMaterial3D" id="RitualGold"]
+albedo_color = Color(0.75, 0.56, 0.34, 1)
+roughness = 0.85
+[sub_resource type="TorusMesh" id="InscribedCircle"]
+material = SubResource("RitualGold")
+inner_radius = 7.8
+outer_radius = 8.0
+rings = 48
+ring_segments = 8
+[sub_resource type="StandardMaterial3D" id="RunnerMaterial"]
+albedo_color = Color(0.35, 0.08, 0.16, 1)
+roughness = 1.0
+[sub_resource type="PlaneMesh" id="Runner"]
+material = SubResource("RunnerMaterial")
+size = Vector2(5.0, 29.0)
+[sub_resource type="PlaneMesh" id="AltarRug"]
+material = SubResource("RunnerMaterial")
+size = Vector2(16.0, 5.0)
+
+[sub_resource type="PlaneMesh" id="RunnerHem"]
+material = SubResource("RitualGold")
+size = Vector2(5.4, 29.4)
+[sub_resource type="PlaneMesh" id="AltarHem"]
+material = SubResource("RitualGold")
+size = Vector2(16.4, 5.4)
+
+[node name="Decor" type="Node3D"]
+script = ExtResource("layout_navigation")
+position = Vector3(24, 1, 20)
+
+[node name="ProcessionalHem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.01, 0)
+mesh = SubResource("RunnerHem")
+cast_shadow = 0
+[node name="AltarHem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -14)
+mesh = SubResource("AltarHem")
+cast_shadow = 0
+[node name="Relic" type="Node3D" parent="."]
+position = Vector3(0, 1.6, -14)
+scale = Vector3(2, 2, 2)
+script = ExtResource("prop")
+model = ExtResource("relic")
+
+[node name="ProcessionalRunner" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("Runner")
+cast_shadow = 0
+[node name="Circle" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.05, 0)
+scale = Vector3(1, 0.03, 1)
+mesh = SubResource("InscribedCircle")
+cast_shadow = 0
+[node name="AltarCarpet" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.018, -14)
+mesh = SubResource("AltarRug")
+cast_shadow = 0
+
+[node name="ColumnNW" type="Node3D" parent="."]
+position = Vector3(-14, 0, -10)
+scale = Vector3(1.2, 0.85, 1.2)
+script = ExtResource("prop")
+model = ExtResource("pillar")
+collision_size = Vector3(1.6, 4, 1.6)
+[node name="ColumnNE" type="Node3D" parent="."]
+position = Vector3(14, 0, -10)
+scale = Vector3(1.2, 0.85, 1.2)
+script = ExtResource("prop")
+model = ExtResource("pillar")
+collision_size = Vector3(1.6, 4, 1.6)
+[node name="ColumnSW" type="Node3D" parent="."]
+position = Vector3(-14, 0, 10)
+scale = Vector3(1.2, 0.85, 1.2)
+script = ExtResource("prop")
+model = ExtResource("pillar")
+collision_size = Vector3(1.6, 4, 1.6)
+[node name="ColumnSE" type="Node3D" parent="."]
+position = Vector3(14, 0, 10)
+scale = Vector3(1.2, 0.85, 1.2)
+script = ExtResource("prop")
+model = ExtResource("pillar")
+collision_size = Vector3(1.6, 4, 1.6)
+[node name="Altar" type="Node3D" parent="."]
+position = Vector3(0, 0, -14)
+scale = Vector3(1.8, 1.3, 1.4)
+script = ExtResource("prop")
+model = ExtResource("altar")
+collision_size = Vector3(3, 1.2, 1.2)
+[node name="BannerWest" type="Node3D" parent="."]
+position = Vector3(-7, 0.9, -17)
+scale = Vector3(1.5, 1.5, 1.5)
+script = ExtResource("prop")
+model = ExtResource("banner")
+[node name="BannerEast" type="Node3D" parent="."]
+position = Vector3(7, 0.9, -17)
+scale = Vector3(1.5, 1.5, 1.5)
+script = ExtResource("prop")
+model = ExtResource("banner")
+[node name="OfferingWest" type="Node3D" parent="."]
+position = Vector3(-5, 0, -14)
+scale = Vector3(1.8, 1.8, 1.8)
+script = ExtResource("prop")
+model = ExtResource("stool")
+collision_size = Vector3(0.8, 0.7, 0.8)
+[node name="OfferingEast" type="Node3D" parent="."]
+position = Vector3(5, 0, -14)
+scale = Vector3(1.8, 1.8, 1.8)
+script = ExtResource("prop")
+model = ExtResource("stool")
+collision_size = Vector3(0.8, 0.7, 0.8)

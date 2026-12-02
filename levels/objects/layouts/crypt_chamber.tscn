@@ -1,0 +1,68 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://levels/objects/decor/decor_prop.gd" id="prop"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="barrels"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/bed_frame.gltf" id="bed"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/bed_floor.gltf" id="bedding"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="crates"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/sword_shield.gltf" id="weapons"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_patternA_red.gltf" id="banner"]
+
+[node name="CryptChamber" type="Node3D"]
+
+[node name="PrisonBedWest" type="Node3D" parent="."]
+position = Vector3(-10, 0, -5)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+script = ExtResource("prop")
+model = ExtResource("bed")
+collision_size = Vector3(1.1, 0.7, 2.1)
+
+[node name="BeddingWest" type="Node3D" parent="."]
+position = Vector3(-10, 0.15, -5)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+script = ExtResource("prop")
+model = ExtResource("bedding")
+
+[node name="PrisonBedEast" type="Node3D" parent="."]
+position = Vector3(10, 0, -5)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+script = ExtResource("prop")
+model = ExtResource("bed")
+collision_size = Vector3(1.1, 0.7, 2.1)
+
+[node name="BeddingEast" type="Node3D" parent="."]
+position = Vector3(10, 0.15, -5)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+script = ExtResource("prop")
+model = ExtResource("bedding")
+
+[node name="SuppliesWest" type="Node3D" parent="."]
+position = Vector3(-10, 0, 6)
+scale = Vector3(1.4, 1.4, 1.4)
+script = ExtResource("prop")
+model = ExtResource("barrels")
+collision_size = Vector3(1.5, 1.6, 1.2)
+
+[node name="SuppliesEast" type="Node3D" parent="."]
+position = Vector3(10, 0, 6)
+scale = Vector3(1.25, 1.25, 1.25)
+script = ExtResource("prop")
+model = ExtResource("crates")
+collision_size = Vector3(1.6, 1.5, 1.4)
+
+[node name="PrisonBanner" type="Node3D" parent="."]
+position = Vector3(-5, 0.5, -10)
+scale = Vector3(1.3, 1.3, 1.3)
+script = ExtResource("prop")
+model = ExtResource("banner")
+
+[node name="Weapons" type="Node3D" parent="."]
+position = Vector3(5, 1.7, -10)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+script = ExtResource("prop")
+model = ExtResource("weapons")

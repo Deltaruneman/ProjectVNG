@@ -75,6 +75,8 @@ func _open() -> void:
 	var pool: Array[String] = []
 	var weapons: Array[String] = []
 	for id: String in CATALOG.definitions():
+		if CATALOG.item(id).get("night_only", false):
+			continue
 		pool.append(id)
 		if CATALOG.item(id).get("slot", "") == "main" and id != "starter_blade":
 			weapons.append(id)
@@ -82,6 +84,8 @@ func _open() -> void:
 	for index in randi_range(1, 2):
 		var choices := weapons if guaranteed_weapon and index == 0 else pool
 		items.append(choices.pick_random())
+	if GameManager.chest_has_night_herb(chest_id):
+		items.append("moon_herb")
 	GameManager.flags[_key()] = {"items": items, "claimed": []}
 	GameManager.save_game()
 	_interaction.set_process_unhandled_input(false)

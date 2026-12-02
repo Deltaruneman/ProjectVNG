@@ -1,6 +1,8 @@
 class_name Player
 extends BaseCharacter
 
+const STATUS_ICONS := preload("res://scripts/status_icons.gd")
+
 func _prime_combo(enemy: EnemyCharacter, form: String) -> void:
 	if enemy.health <= 0 or form != GameManager.weapon_form or not GameManager.unlocked_skills.has("active_%s_1" % form):
 		return
@@ -25,8 +27,22 @@ func _prime_combo(enemy: EnemyCharacter, form: String) -> void:
 		label.position = enemy.to_local(enemy.sprite.to_global(Vector3(0.0, enemy.sprite.get_aabb().end.y + 1.1, 0.0)))
 		enemy.add_child(label)
 		mark.timeout.connect(label.hide)
-	label.text = "ẤN " + str({"wind": "PHONG", "fire": "HỎA", "ice": "BĂNG", "lightning": "LÔI"}.get(form, ""))
-	label.modulate = {"wind": Color("9effce"), "fire": Color("ffb56b"), "ice": Color("9ceaff"), "lightning": Color("dbc2ff")}.get(form, Color.WHITE)
+	# Keep the native anchor and its visibility lifecycle; replace only its drawing.
+	label.text = ""
+	label.modulate = Color.WHITE
+	var icon := label.get_node_or_null("Icon") as Sprite3D
+	if icon == null:
+		icon = Sprite3D.new()
+		icon.name = "Icon"
+		icon.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		icon.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		icon.no_depth_test = true
+		icon.shaded = false
+		icon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		label.add_child(icon)
+	icon.texture = STATUS_ICONS.mark(form)
+	if icon.texture != null:
+		icon.pixel_size = 1.4 / float(icon.texture.get_width())
 	label.show()
 	BattleFX.impact(enemy, enemy.global_position + Vector3.UP * 1.5, form, Vector3.ZERO, 0.24)
 
@@ -869,7 +885,7 @@ func get_ultimate_cooldown_duration(skill_id: String) -> float:
 
 
 func _flat_skill_cooldown_reduction() -> float:
-	return float(GameManager.inventory.enchant_rank("main", "haste")) + float(GameManager.inventory.definition_for_slot("charm").get("cooldown_reduction", 0.0))
+	return float(GameManager.inventory.enchant_rank("main", "haste")) + float(GameManager.inventory.definition_for_slot("charm").get("cooldown_reduction", 0.0)) + float(GameManager.inventory.definition_for_slot("armor").get("cooldown_reduction", 0.0))
 
 
 func get_hud_statuses() -> Array[Dictionary]:
@@ -1097,7 +1113,7 @@ func _apply_skill_bonuses() -> void:
 	health = minf(health, max_health)
 	attack_damage = _base_attack_damage + int(ranks.get("char_attack", 0)) + _temp_attack_bonus + int(GameManager.inventory.definition_for_slot("main").get("bonus", 0)) + GameManager.inventory.enchant_rank("main", "sharpness")
 	_refresh_equipment_art()
-	movement_speed = _base_movement_speed + 0.5 * float(ranks.get("char_speed", 0)) + float(GameManager.inventory.definition_for_slot("charm").get("movement_speed_bonus", 0.0)) + _temp_speed_bonus
+	movement_speed = _base_movement_speed + 0.5 * float(ranks.get("char_speed", 0)) + float(GameManager.inventory.definition_for_slot("charm").get("movement_speed_bonus", 0.0)) + float(GameManager.inventory.definition_for_slot("armor").get("movement_speed_bonus", 0.0)) + _temp_speed_bonus
 	dash_cooldown = maxf(0.1, _base_dash_cooldown - 0.1 * float(ranks.get("char_dash", 0)))
 	parry_window = _base_parry_window + 0.05 * float(ranks.get("char_parry", 0))
 	maxjump = 1 # Retired movement upgrades cannot restore aerial jumps.
@@ -1914,10 +1930,10 @@ func _refresh_equipment_art() -> void:
 	if blade_sprite == null:
 		return
 	var id := GameManager.inventory.id_for_slot("main")
-	var data := ITEM_CATALOG.item(id)
+	var data := GameManager.inventory.definition_for_slot("main")
 	has_weapon = id != ""
-	blade_sprite.texture = _original_blade_texture if data.get("legacy", false) or id == "" else ITEM_CATALOG.texture(id, str(data.get("resonance", "")) != "")
-	blade_sprite.pixel_size = _original_blade_pixel_size if data.get("legacy", false) else 0.035
+	blade_sprite.texture = _original_blade_texture if data.get("legacy", false) or id == "" else GameManager.inventory.texture_for_slot("main")
+	blade_sprite.pixel_size = _original_blade_pixel_size if data.get("legacy", false) else ITEM_CATALOG.weapon_pixel_size(id, GameManager.inventory.weapon_evolution_tier)
 
 func roll_weapon_damage(base: int, slot: String = "main") -> int:
 	var chance := float(GameManager.inventory.definition_for_slot(slot).get("crit", 0.0)) + 0.1 * GameManager.inventory.enchant_rank(slot, "critical")

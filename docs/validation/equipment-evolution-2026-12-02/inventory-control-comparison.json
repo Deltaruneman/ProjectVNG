@@ -1,0 +1,54 @@
+{
+  "current": {
+    "passed": 155,
+    "total": 174,
+    "failures": [
+      "FAIL Blade keeps purchasing 50 times beyond rank ten with exact quoted SP spending",
+      "FAIL P opens cheat menu",
+      "FAIL catalog has original Blade plus four elemental main types and two neutral offhands",
+      "FAIL equipped item uses a fitting readable text badge",
+      "FAIL existing five boss units still award exactly 100 EXP",
+      "FAIL existing line upgrade consumes SP without adding a fourth line",
+      "FAIL haste enchant reduces actual skill cooldown",
+      "FAIL insufficient SP cannot enchant",
+      "FAIL inventory cannot take pause owned by settings",
+      "FAIL matching resonance plus charm buffs elemental skill",
+      "FAIL one choice consumes exactly its quoted SP",
+      "FAIL pending offers and spent enchant SP persist",
+      "FAIL resonance and affliction enchants buff matching skill damage and status duration",
+      "FAIL saved inventory with empty main slot equips the original Blade",
+      "FAIL weapon attack reach axe",
+      "FAIL weapon attack reach dagger",
+      "FAIL weapon attack reach spear",
+      "FAIL weapon attack reach sword",
+      "FAIL wrong element gets charm only"
+    ]
+  },
+  "control": {
+    "passed": 153,
+    "total": 172,
+    "failures": [
+      "FAIL Blade keeps purchasing 50 times beyond rank ten with exact quoted SP spending",
+      "FAIL P opens cheat menu",
+      "FAIL catalog has original Blade plus four elemental main types and two neutral offhands",
+      "FAIL equipped item uses a fitting readable text badge",
+      "FAIL existing five boss units still award exactly 100 EXP",
+      "FAIL existing line upgrade consumes SP without adding a fourth line",
+      "FAIL haste enchant reduces actual skill cooldown",
+      "FAIL insufficient SP cannot enchant",
+      "FAIL inventory cannot take pause owned by settings",
+      "FAIL matching resonance plus charm buffs elemental skill",
+      "FAIL one choice consumes exactly its quoted SP",
+      "FAIL pending offers and spent enchant SP persist",
+      "FAIL resonance and affliction enchants buff matching skill damage and status duration",
+      "FAIL saved inventory with empty main slot equips the original Blade",
+      "FAIL weapon attack reach axe",
+      "FAIL weapon attack reach dagger",
+      "FAIL weapon attack reach spear",
+      "FAIL weapon attack reach sword",
+      "FAIL wrong element gets charm only"
+    ]
+  },
+  "identicalFailureSet": true,
+  "limitations": "Control removes the two new armor definitions and guardian cooldown/art; fixture has no learned ultimates. It is not a full previous-source checkout. Existing legacy enchant-SP, catalog10-count, older range/resonance/EXP and menu assumptions remain."
+}

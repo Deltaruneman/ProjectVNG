@@ -12,7 +12,7 @@ func _ready() -> void:
 	attraction_delay = 0.65 + float(reward_index) * 0.025
 	if not item_id.is_empty():
 		var icon := Sprite3D.new()
-		icon.texture = CATALOG.texture(item_id)
+		icon.texture = CATALOG.texture(item_id, false, GameManager.weapon_evolution_tier())
 		if icon.texture == null:
 			icon.queue_free()
 			return

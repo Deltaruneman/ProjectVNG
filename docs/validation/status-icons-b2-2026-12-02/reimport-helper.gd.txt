@@ -1,0 +1,12 @@
+@tool
+extends EditorPlugin
+func _enter_tree() -> void:
+	_run.call_deferred()
+func _run() -> void:
+	var filesystem := EditorInterface.get_resource_filesystem()
+	await get_tree().process_frame
+	while filesystem.is_scanning():
+		await get_tree().process_frame
+	filesystem.reimport_files(PackedStringArray(["res://assets/ui/element_status_v1/mark_wind.png","res://assets/ui/element_status_v1/mark_fire.png","res://assets/ui/element_status_v1/mark_ice.png","res://assets/ui/element_status_v1/mark_lightning.png","res://assets/ui/element_status_v1/buff_attack.png","res://assets/ui/element_status_v1/buff_speed.png","res://assets/ui/element_status_v1/buff_ice_shield.png","res://assets/ui/element_status_v1/buff_protection.png","res://assets/ui/element_status_v1/buff_strength.png","res://assets/ui/element_status_v1/effect_healing.png","res://assets/ui/element_status_v1/debuff_poison.png"]))
+	print("N162_ENGINE_REIMPORT_COMPLETE")
+	get_tree().quit()

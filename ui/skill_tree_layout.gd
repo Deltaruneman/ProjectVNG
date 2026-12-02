@@ -788,6 +788,8 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 	var definition := GameManager.PROGRESSION.definition(skill_id)
 	requirement = int(definition.get("gate", requirement))
 	description += "\n\n" + GameManager.PROGRESSION.combo_description(skill_id)
+	if ultimate:
+		description += "\n\nMỗi tuyệt kỹ đã học tăng 1 bậc tiến hóa cho kiếm, rìu, thương và dao: +1/+2 sát thương cùng hình mới. Kiếm cũ giữ nguyên. Hoàn SP đổi về bậc tương ứng; đổi chiêu đang dùng không đổi bậc."
 	if definition.has("requires"):
 		var prerequisite := str(definition.requires)
 		var form := prerequisite.get_slice("_", 1)

@@ -18,6 +18,7 @@ const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
 @export var plots_path: NodePath = NodePath("../Markers")
 @export var plot_key_prefix := ""
 @export var merchant_position := Vector3(10, 1, 14)
+@export var merchant_title := "Thương nhân Garden"
 var menu_page := "shop"
 var talking := false
 var requested_merchant_page := ""
@@ -71,14 +72,14 @@ func _make_merchant() -> void:
 	body.texture = preload("res://assets/monsters/mushroom/mushroom_sprite_sheet.png")
 	body.hframes = 3
 	body.vframes = 6
-	body.frame = 1
+	body.frame = 0
 	body.pixel_size = 0.055
 	body.position.y = 0.8
 	body.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	body.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	merchant.add_child(body)
 	var label := Label3D.new()
-	label.text = "Thương nhân Garden" if offers_trading() else "Người bán hạt giống"
+	label.text = merchant_title if offers_trading() else "Người bán hạt giống"
 	label.position.y = 1.65
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 40
@@ -357,7 +358,7 @@ func _refresh_menu() -> void:
 	_focus_first.call_deferred()
 
 func _build_item_trade() -> void:
-	title.text = "Thương nhân Garden · %d Vàng" % GameManager.gold
+	title.text = merchant_title + " · %d Vàng" % GameManager.gold
 	if trade_notice != "":
 		title.text += "\n" + trade_notice
 	if trade_mode == "buy":
@@ -366,8 +367,11 @@ func _build_item_trade() -> void:
 		choices.add_child(buy_label)
 		for id: String in GameManager.TRADE_PRICES:
 			var cost := int(GameManager.TRADE_PRICES[id])
-			var item := ITEM_CATALOG.item(id)
-			var button := _panel_button("Mua %s · %d Vàng" % [item.name, cost], ITEM_CATALOG.texture(id))
+			var item := _equipment_data(id)
+			var caption := "Mua %s · %d Vàng" % [item.name, cost]
+			if item.has("short_stats"):
+				caption += "\n" + str(item.short_stats)
+			var button := _panel_button(caption, _equipment_texture(id))
 			button.name = "Buy_" + id
 			button.disabled = GameManager.has_checkpoint_conflict() or GameManager.gold < cost
 			button.pressed.connect(_trade_item.bind("buy", id))
@@ -383,8 +387,8 @@ func _build_item_trade() -> void:
 			if str(item.definition) == "starter_blade":
 				continue
 			var price := maxi(1, int(GameManager.TRADE_PRICES.get(str(item.definition), 40)) / 4)
-			var definition := ITEM_CATALOG.item(item.definition)
-			var button := _panel_button("Bán 1 %s (đang có %d) · %d Vàng" % [definition.name, int(item.get("count", 1)), price], ITEM_CATALOG.texture(item.definition))
+			var definition := _equipment_data(item.definition)
+			var button := _panel_button("Bán 1 %s (đang có %d) · %d Vàng" % [definition.name, int(item.get("count", 1)), price], _equipment_texture(item.definition))
 			button.name = "Sell_" + uid
 			button.disabled = GameManager.has_checkpoint_conflict() or not GameManager.flags.get("thrown_main_weapon", {}).is_empty()
 			button.pressed.connect(_trade_item.bind("sell", uid))
@@ -442,10 +446,17 @@ func _build_brew_recipes() -> void:
 		ingredients.name = potion + "_ingredients"
 		ingredients.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		choices.add_child(ingredients)
-		var reward := ITEM_CATALOG.item(potion)
-		var button := _panel_button("Điều chế · Nhận 1 %s" % reward.name, ITEM_CATALOG.texture(potion))
+		var reward := _equipment_data(potion)
+		var button := _panel_button("Điều chế · Nhận 1 %s" % reward.name, _equipment_texture(potion))
 		button.name = potion
 		button.pressed.connect(_brew.bind(potion))
+	var moon_ingredients := Label.new()
+	moon_ingredients.name = "moon_brew_ingredients"
+	moon_ingredients.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	choices.add_child(moon_ingredients)
+	var moon_button := _panel_button("Điều chế ánh trăng · Nhận 2 Bình hồi phục", _equipment_texture("moon_herb"))
+	moon_button.name = "moon_brew"
+	moon_button.pressed.connect(_brew_moon)
 	_refresh_brew_recipes()
 
 func _refresh_brew_recipes() -> void:
@@ -464,6 +475,17 @@ func _refresh_brew_recipes() -> void:
 		button.focus_mode = Control.FOCUS_NONE if button.disabled else Control.FOCUS_ALL
 		if not button.disabled:
 			focus_order.append(button)
+	var moon_button := choices.get_node_or_null("moon_brew") as Button
+	if moon_button != null:
+		var herb_count := 0
+		for item: Dictionary in GameManager.inventory.items.values():
+			if str(item.definition) == "moon_herb":
+				herb_count += int(item.get("count", 1))
+		(choices.get_node("moon_brew_ingredients") as Label).text = "Nguyệt thảo · %d / 1    +    Dứa · %d / 1" % [herb_count, _produce_count("pineapple")]
+		moon_button.disabled = not _can_brew_moon()
+		moon_button.focus_mode = Control.FOCUS_NONE if moon_button.disabled else Control.FOCUS_ALL
+		if not moon_button.disabled:
+			focus_order.append(moon_button)
 	focus_order.append(close_button)
 	var focus_count := focus_order.size()
 	for index in focus_count:
@@ -493,6 +515,26 @@ func _brew(potion: String) -> void:
 	for crop: String in RECIPES[potion]:
 		data.produce[crop] = _produce_count(crop) - 1
 	_save(true)
+	_refresh_brew_recipes()
+
+func _moon_herb_uid() -> String:
+	for uid: String in GameManager.inventory.items:
+		if str(GameManager.inventory.items[uid].definition) == "moon_herb":
+			return uid
+	return ""
+
+func _can_brew_moon() -> bool:
+	return not GameManager.has_checkpoint_conflict() and _produce_count("pineapple") > 0 and not _moon_herb_uid().is_empty()
+
+func _brew_moon() -> void:
+	if not opened or menu_page != "brew" or not _can_brew_moon():
+		return
+	var herb := _moon_herb_uid()
+	if GameManager.inventory.grant("healing_potion", 2).is_empty():
+		return
+	GameManager.inventory.items.erase(herb)
+	data.produce["pineapple"] = _produce_count("pineapple") - 1
+	_save(true) # Farm and inventory commit in the same existing save transaction.
 	_refresh_brew_recipes()
 
 func _focus_first() -> void:
@@ -630,3 +672,8 @@ func _finish_harvest(record: Dictionary) -> void:
 	title.text = "Thu hoạch xong! +%d %s" % [amount, NAMES[CROPS.find(crop)]]
 	close_button.text = "Xong · Esc"
 	close_button.grab_focus()
+func _equipment_data(definition: String) -> Dictionary:
+	return ITEM_CATALOG.item(definition, GameManager.weapon_evolution_tier())
+
+func _equipment_texture(definition: String) -> Texture2D:
+	return ITEM_CATALOG.texture(definition, false, GameManager.weapon_evolution_tier())

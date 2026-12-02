@@ -1,0 +1,42 @@
+[
+  {
+    "id": "00_sun",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-545d017f-e59d-48ac-a825-d6fb794c5ea3.png",
+    "destination": "assets/ui/day_night_morph_v1/00_sun.png"
+  },
+  {
+    "id": "01_early_dusk",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-532f8114-4c73-440a-9b8e-80d3bba5d737.png",
+    "destination": "assets/ui/day_night_morph_v1/01_early_dusk.png"
+  },
+  {
+    "id": "02_dusk",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-83e9705b-6d13-4b0e-a009-db0d1903397c.png",
+    "destination": "assets/ui/day_night_morph_v1/02_dusk.png"
+  },
+  {
+    "id": "03_sunset",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-04013d94-fe7e-444d-8b2a-7bcc07bc743a.png",
+    "destination": "assets/ui/day_night_morph_v1/03_sunset.png"
+  },
+  {
+    "id": "04_twilight",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-adef026f-6795-4e03-b089-5b84c9015468.png",
+    "destination": "assets/ui/day_night_morph_v1/04_twilight.png"
+  },
+  {
+    "id": "05_moonrise",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-9e4008bb-8cff-4e1e-a55c-7899205bda8e.png",
+    "destination": "assets/ui/day_night_morph_v1/05_moonrise.png"
+  },
+  {
+    "id": "06_early_night",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-4699f265-d1d8-4463-9a05-371d2f3ae049.png",
+    "destination": "assets/ui/day_night_morph_v1/06_early_night.png"
+  },
+  {
+    "id": "07_moon",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-af6e2076-c52d-40f9-ac58-edaa18aaba81.png",
+    "destination": "assets/ui/day_night_morph_v1/07_moon.png"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "grid": [
+      {
+        "node": "Floor",
+        "unchanged": true
+      },
+      {
+        "node": "Wall",
+        "unchanged": true
+      }
+    ],
+    "protectedAnchorsUnchanged": true
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "grid": [
+      {
+        "node": "Floor",
+        "unchanged": true
+      },
+      {
+        "node": "Wall",
+        "unchanged": true
+      }
+    ],
+    "protectedAnchorsUnchanged": true
+  },
+  {
+    "scene": "levels/level_1/basement_3.tscn",
+    "grid": [
+      {
+        "node": "Floor",
+        "unchanged": true
+      },
+      {
+        "node": "Wall",
+        "unchanged": true
+      }
+    ],
+    "protectedAnchorsUnchanged": true
+  }
+]

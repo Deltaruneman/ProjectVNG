@@ -16,6 +16,7 @@ var _exp_point_dropped := false
 var _feedback_health := 0.0
 var _death_feedback_played := false
 var projectile_speed_scale := 1.4
+const DAY_NIGHT_PROFILE := preload("res://scripts/day_night_enemy.gd")
 
 ## Common framework for every enemy. Every child node below is OPTIONAL — attach whichever an
 ## enemy needs: a stationary barrel doesn't need a RayCast, a crab doesn't need a detection area.
@@ -77,6 +78,8 @@ func _ready() -> void:
 		for property in ["attack_cooldown", "cooldown"]:
 			if property in self:
 				set(property, float(get(property)) * stage.enemy_attack_interval_scale)
+	GameManager.world_cycle_changed.connect(_refresh_world_phase)
+	_refresh_world_phase.call_deferred()
 	add_to_group("enemies")
 	_init_ray_cast()
 	_init_detect_player_area()
@@ -90,6 +93,10 @@ func _ready() -> void:
 		health_changed.connect(_on_exp_point_health_changed)
 	if anim_player != null:
 		anim_player.animation_started.connect(_on_enemy_animation_started)
+
+
+func _refresh_world_phase() -> void:
+	DAY_NIGHT_PROFILE.apply(self, GameManager.is_night())
 
 
 func _on_feedback_health_changed(current: float, _maximum: int) -> void:

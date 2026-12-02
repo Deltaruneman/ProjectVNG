@@ -22,6 +22,7 @@ var visual_pixel_size := 0.035
 var visual_scale := Vector3.ONE
 var prompt: Label3D
 var hit_ids: Dictionary = {}
+var _evolved_art_active := false
 
 func _ready() -> void:
 	add_to_group("thrown_weapons")
@@ -35,6 +36,8 @@ func _ready() -> void:
 	visual.scale = visual_scale
 	visual.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	add_child(visual)
+	_refresh_evolution_art()
+	GameManager.skill_progress_changed.connect(_refresh_evolution_art)
 	prompt = Label3D.new()
 	prompt.text = "F · Nhặt vũ khí"
 	prompt.position.y = 1.1
@@ -181,3 +184,11 @@ func _land(point: Vector3) -> void:
 		record["position"] = [point.x, point.y, point.z]
 		GameManager.flags[DROP_KEY] = record
 		GameManager.save_game()
+func _refresh_evolution_art() -> void:
+	if definition == "starter_blade" or not CATALOG.EVOLUTION_NAMES.has(definition) or visual == null:
+		return
+	var tier := GameManager.weapon_evolution_tier()
+	if tier > 0 or _evolved_art_active:
+		visual.texture = CATALOG.texture(definition, false, tier)
+		visual.pixel_size = CATALOG.weapon_pixel_size(definition, tier)
+	_evolved_art_active = tier > 0

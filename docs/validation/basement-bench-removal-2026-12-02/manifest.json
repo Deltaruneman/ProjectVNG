@@ -1,0 +1,31 @@
+{
+  "task": "N166",
+  "files": {
+    "scenes/previews/floor_layouts/archive_chamber.tscn": "Replace old duplicate containing ShelfWest/East with inherited clean production archive; removes six preview assemblies/models/colliders, keeps remaining props synchronized.",
+    "specs/001-integrate-basement-stage/spec.md": "Record all-basement pictured-object removal and shared preview/production source, with preserved unrelated furniture.",
+    "specs/001-integrate-basement-stage/tasks.md": "Before-edit scope/authority/acceptance and final implemented/verified/pending N166 state.",
+    "specs/001-integrate-basement-stage/validation.md": "Actual native counts, sourceaudit, before/after result and remaining editor/device/export limits.",
+    "docs/project-changes-2026-11-14.txt": "Required cumulative task state, exact files/purposes, integration/review boundaries and verification/limits.",
+    "docs/validation/basement-bench-removal-2026-12-02/after-fixture.gd.txt": "Exact temporary native10assertion audit/ray/actualwalk fixture with100frame settling; not production source.",
+    "docs/validation/basement-bench-removal-2026-12-02/after.png": "Actual cleaned inherited preview on real B2 with active native enemies; old bench positions open.",
+    "docs/validation/basement-bench-removal-2026-12-02/archive-before.tscn.txt": "Exact historical preview template reproducing the six remaining assemblies before replacement.",
+    "docs/validation/basement-bench-removal-2026-12-02/before-fixture.gd.txt": "Exact temporary native before reproduction helper,12frame settling; not production source.",
+    "docs/validation/basement-bench-removal-2026-12-02/before.png": "Actual old preview geometry reproducing brown assemblies; native wave banner present.",
+    "docs/validation/basement-bench-removal-2026-12-02/fixture.tscn.txt": "Exact temporary fixture entry; text evidence only.",
+    "docs/validation/basement-bench-removal-2026-12-02/n166-after.log": "Actual native Godot before/after or unchanged layout regression output; warnings and counts retained.",
+    "docs/validation/basement-bench-removal-2026-12-02/n166-before.log": "Actual native Godot before/after or unchanged layout regression output; warnings and counts retained.",
+    "docs/validation/basement-bench-removal-2026-12-02/n166-layout-regression.log": "Actual native Godot before/after or unchanged layout regression output; warnings and counts retained.",
+    "docs/validation/basement-bench-removal-2026-12-02/production-b2-ai-pursuit.png": "Unchanged production B2 real enemy pursuit verification capture.",
+    "docs/validation/basement-bench-removal-2026-12-02/README.md": "Conditions, exact scope, native results/history and explicit remaining limits.",
+    "docs/validation/basement-bench-removal-2026-12-02/remaining-references.json": "Scoped source scan leaves only Castle shelves reference, no basement/preview target references.",
+    "docs/validation/basement-bench-removal-2026-12-02/respawn-clock-540x960.png": "Native actual respawn clock HUD at tested viewport dimensions; no physical-device claim.",
+    "docs/validation/basement-bench-removal-2026-12-02/respawn-clock-844x390.png": "Native actual respawn clock HUD at tested viewport dimensions; no physical-device claim.",
+    "docs/validation/basement-bench-removal-2026-12-02/results.json": "Native pass/error counts,16hashes,3unchanged complete production-scene hashes and0wrapper whitespace findings.",
+    "docs/validation/basement-bench-removal-2026-12-02/source-snapshot-hashes.json": "16/16SHA256 matches for tested source/dependencies and unchanged layout regression.",
+    "docs/validation/basement-bench-removal-2026-12-02/trial-paths.json": "Disposable Godot/project and fresh N166 save/settings directory, separate from real saves.",
+    "docs/validation/basement-bench-removal-2026-12-02/user-reference.png": "User-provided screenshot used to identify remaining pictured objects, no embedded instructions.",
+    "docs/validation/basement-bench-removal-2026-12-02/manifest.json": "Exact every-included-file purpose inventory; implementation/review authority and preserved source cache distinguished."
+  },
+  "authority": "Existing user-reported allrequired map coordination authority; no independently obtained named-peer signoff",
+  "preserved": "Production maps/gameplay/economy/NPC/sourceeditor/real saves/settings/incoming tracked .godot cache untouched by implementation."
+}

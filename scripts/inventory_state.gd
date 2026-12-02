@@ -4,6 +4,8 @@ const CATALOG := preload("res://scripts/item_catalog.gd")
 var items: Dictionary = {}
 var equipped: Dictionary = {"main": "", "offhand": "", "consumable": "", "armor": "", "charm": ""}
 var next_id := 1
+# Derived from current skill unlocks by GameManager; never serialized or stored on an item.
+var weapon_evolution_tier := 0
 var resonance_upgrades: Dictionary = {}
 var enchant_spent := 0
 var offers: Array[Dictionary] = []
@@ -39,7 +41,10 @@ func equip(uid: String) -> bool:
 
 func definition_for_slot(slot: String) -> Dictionary:
 	var uid := str(equipped.get(slot, ""))
-	return CATALOG.item(items[uid].definition) if items.has(uid) else {}
+	return CATALOG.item(items[uid].definition, weapon_evolution_tier) if items.has(uid) else {}
+
+func texture_for_slot(slot: String) -> Texture2D:
+	return CATALOG.texture(id_for_slot(slot), false, weapon_evolution_tier)
 
 func id_for_slot(slot: String) -> String:
 	var uid := str(equipped.get(slot, ""))
@@ -67,6 +72,7 @@ func serialize() -> Dictionary:
 
 func restore(payload: Variant) -> void:
 	items.clear()
+	weapon_evolution_tier = 0
 	equipped = {"main": "", "offhand": "", "consumable": "", "armor": "", "charm": ""}
 	next_id = 1
 	resonance_upgrades.clear()

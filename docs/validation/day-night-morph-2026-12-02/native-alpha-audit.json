@@ -1,0 +1,58 @@
+[
+  {
+    "alpha_mode": 2,
+    "import_size": "(128.0, 128.0)",
+    "path": "res://assets/ui/day_night_morph_v1/00_sun.png",
+    "raw_size": "(1254, 1254)",
+    "used_rect": "[P: (0, 0), S: (1208, 1222)]"
+  },
+  {
+    "alpha_mode": 2,
+    "import_size": "(128.0, 128.0)",
+    "path": "res://assets/ui/day_night_morph_v1/01_early_dusk.png",
+    "raw_size": "(1254, 1254)",
+    "used_rect": "[P: (0, 29), S: (1190, 1189)]"
+  },
+  {
+    "alpha_mode": 2,
+    "import_size": "(128.0, 128.0)",
+    "path": "res://assets/ui/day_night_morph_v1/02_dusk.png",
+    "raw_size": "(1254, 1254)",
+    "used_rect": "[P: (0, 47), S: (1206, 1149)]"
+  },
+  {
+    "alpha_mode": 2,
+    "import_size": "(128.0, 128.0)",
+    "path": "res://assets/ui/day_night_morph_v1/03_sunset.png",
+    "raw_size": "(1254, 1254)",
+    "used_rect": "[P: (49, 37), S: (1165, 1161)]"
+  },
+  {
+    "alpha_mode": 2,
+    "import_size": "(128.0, 128.0)",
+    "path": "res://assets/ui/day_night_morph_v1/04_twilight.png",
+    "raw_size": "(1254, 1254)",
+    "used_rect": "[P: (41, 32), S: (1191, 1176)]"
+  },
+  {
+    "alpha_mode": 2,
+    "import_size": "(128.0, 128.0)",
+    "path": "res://assets/ui/day_night_morph_v1/05_moonrise.png",
+    "raw_size": "(1254, 1254)",
+    "used_rect": "[P: (33, 25), S: (1191, 1195)]"
+  },
+  {
+    "alpha_mode": 2,
+    "import_size": "(128.0, 128.0)",
+    "path": "res://assets/ui/day_night_morph_v1/06_early_night.png",
+    "raw_size": "(1254, 1254)",
+    "used_rect": "[P: (25, 48), S: (1177, 1166)]"
+  },
+  {
+    "alpha_mode": 2,
+    "import_size": "(128.0, 128.0)",
+    "path": "res://assets/ui/day_night_morph_v1/07_moon.png",
+    "raw_size": "(1254, 1254)",
+    "used_rect": "[P: (47, 48), S: (1145, 1166)]"
+  }
+]

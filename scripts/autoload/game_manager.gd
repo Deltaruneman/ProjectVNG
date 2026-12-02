@@ -1,6 +1,6 @@
 extends Node
 
-const TRADE_PRICES := {"healing_potion": 40, "protection_potion": 35, "strength_potion": 35, "venom_potion": 30, "sword": 80, "axe": 80, "spear": 80, "dagger": 80}
+const TRADE_PRICES := {"healing_potion": 40, "protection_potion": 35, "strength_potion": 35, "venom_potion": 30, "sword": 80, "axe": 80, "spear": 80, "dagger": 80, "armor_light": 60, "armor": 80, "armor_heavy": 100}
 
 func _migrate_economy(data: Dictionary) -> void:
 	if data.is_empty() or int(data.get("economy_version", 0)) >= 2:
@@ -69,6 +69,83 @@ signal stage_changed(stage: Stage)
 ## checkpoint.
 const MAIN_MENU := "res://ui/main_menu.tscn"
 const SCENE_LOADING := preload("res://ui/scene_loading.gd")
+const WORLD_CYCLE := preload("res://scripts/world_cycle.gd")
+signal world_cycle_changed
+var _cycle_save_elapsed := 0.0
+
+func _process(delta: float) -> void:
+	if not _world_clock_active():
+		return
+	var data := cycle_state()
+	var changed := WORLD_CYCLE.advance(data, delta)
+	flags[WORLD_CYCLE.KEY] = data
+	_cycle_save_elapsed += delta
+	if changed:
+		world_cycle_changed.emit()
+	if changed or _cycle_save_elapsed >= 15.0:
+		_cycle_save_elapsed = 0.0
+		save_game()
+
+func _world_clock_active() -> bool:
+	if get_tree().paused or is_changing() or not is_instance_valid(current_stage):
+		return false
+	var player := current_stage.player
+	if player.health <= 0 or player.is_talking or player._is_gameplay_menu_open() or Dialogic.current_timeline != null:
+		return false
+	return not InventoryMenu.is_open and not PauseMenu.is_open
+
+func cycle_state() -> Dictionary:
+	return WORLD_CYCLE.read(flags)
+
+func is_night() -> bool:
+	return bool(cycle_state().night)
+
+func capture_room_phase(chest_id: String) -> bool:
+	var data := cycle_state()
+	if not chest_id.is_empty() and not data.chest_phases.has(chest_id):
+		data.chest_phases[chest_id] = bool(data.night)
+		flags[WORLD_CYCLE.KEY] = data
+		save_game()
+	return bool(data.night)
+
+func record_cycle_room_clear(room_id: String) -> bool:
+	var data := cycle_state()
+	if not WORLD_CYCLE.clear_room(data, room_id):
+		return false
+	flags[WORLD_CYCLE.KEY] = data
+	world_cycle_changed.emit()
+	return true # The room saves its flag and unique world claim together; clock is independent.
+
+func chest_has_night_herb(chest_id: String) -> bool:
+	return bool(cycle_state().chest_phases.get(chest_id, false))
+
+func _phase_change_allowed(entering_room: Node = null) -> bool:
+	if get_tree().paused or is_changing() or has_checkpoint_conflict() or not is_instance_valid(current_stage):
+		return false
+	if Dialogic.current_timeline != null or not current_stage.player.can_interact():
+		return false
+	for node in current_stage.find_children("*", "Node3D", true, false):
+		if node is BasementRoom:
+			if node == entering_room and not node._locked_in:
+				continue
+			var trigger := node.get_node_or_null("Trigger") as Area3D
+			if trigger != null and trigger.get_overlapping_bodies().has(current_stage.player):
+				return false
+	for actor in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(actor) and current_stage.is_ancestor_of(actor) and actor.health > 0 and actor.found_player == current_stage.player:
+			if entering_room != null and actor._combat_room == entering_room and not entering_room._locked_in:
+				continue
+			return false
+	return true
+
+func rest_until_next_phase() -> bool:
+	if not is_instance_valid(current_stage) or current_stage.scene_file_path != "res://levels/level_1/garden.tscn" or not _phase_change_allowed():
+		return false
+	flags[WORLD_CYCLE.KEY] = WORLD_CYCLE.flip(cycle_state())
+	world_cycle_changed.emit()
+	save_game()
+	return true
+
 signal scene_change_failed
 var _scene_loading: CanvasLayer
 
@@ -486,7 +563,7 @@ func award_experience(amount: int, source_id: String = "") -> bool:
 		player_level += 1
 		skill_points += PROGRESSION.SKILL_POINTS_PER_LEVEL
 		level_gained.emit(player_level)
-	skill_progress_changed.emit()
+	_publish_skill_progress()
 	save_game()
 	return true
 
@@ -565,7 +642,7 @@ func _restore_checkpoint_progress() -> void:
 			if snapshot_state is Dictionary:
 				flags[str(raw_key)] = snapshot_state.duplicate(true)
 	inventory_changed.emit()
-	skill_progress_changed.emit()
+	_publish_skill_progress()
 
 
 # Compatibility adapter for existing enemy/chest reward integrations.
@@ -620,16 +697,33 @@ func spend_skill_point(node_id: String, form: String = "") -> bool:
 	if node_id.begins_with("active_") or node_id.begins_with("ultimate_"):
 		if not unlocked_skills.has(node_id):
 			unlocked_skills.append(node_id)
-	skill_progress_changed.emit()
+	_publish_skill_progress()
 	save_game()
 	return true
 
+
+func weapon_evolution_tier() -> int:
+	if not weapon_form in PROGRESSION.FORMS:
+		return 0
+	var tier := 0
+	for index in [1, 2]:
+		if unlocked_skills.has("ultimate_%s_%d" % [weapon_form, index]):
+			tier += 1
+	return tier
+
+func _publish_skill_progress() -> void:
+	var tier := weapon_evolution_tier()
+	var changed := inventory.weapon_evolution_tier != tier
+	inventory.weapon_evolution_tier = tier
+	if changed:
+		inventory_changed.emit()
+	skill_progress_changed.emit()
 
 func select_ultimate_skill(skill_id: String) -> bool:
 	if not skill_id.begins_with("ultimate_") or not unlocked_skills.has(skill_id):
 		return false
 	selected_ultimate_skill = skill_id
-	skill_progress_changed.emit()
+	_publish_skill_progress()
 	save_game()
 	return true
 
@@ -642,7 +736,7 @@ func reset_skill_tree() -> void:
 	weapon_form = ""
 	unlocked_skills.clear()
 	selected_ultimate_skill = ""
-	skill_progress_changed.emit()
+	_publish_skill_progress()
 	save_game()
 
 
@@ -699,6 +793,7 @@ func load_game() -> void:
 	if saved_collectibles is Array:
 		for collectible: Variant in saved_collectibles:
 			collected_exp_points.append(str(collectible))
+	inventory.weapon_evolution_tier = weapon_evolution_tier()
 	flags = saved_flags.duplicate(true) if saved_flags is Dictionary else {}
 	if LEGACY_BASEMENT_CHECKPOINTS.get(checkpoint_stage, "") == checkpoint_id \
 			and LEGACY_BASEMENT_CHECKPOINTS.has(checkpoint_stage):
@@ -731,13 +826,14 @@ func new_game() -> void:
 	# A fresh level-1 run starts with the three points awarded for its first level.
 	skill_points = PROGRESSION.INITIAL_SKILL_POINTS
 	_checkpoint_progress = _capture_checkpoint_progress()
-	skill_progress_changed.emit()
+	_publish_skill_progress()
 	save_game()
 	change_stage(NEW_GAME_STAGE, "", false)
 
 
 ## Forgets everything held in memory, as if the game had just started without a save file.
 func reset() -> void:
+	_cycle_save_elapsed = 0.0
 	current_stage = null
 	pending_spawn = ""
 	checkpoint_stage = ""
@@ -768,7 +864,7 @@ func reset() -> void:
 
 func notify_inventory_changed() -> void:
 	inventory_changed.emit()
-	skill_progress_changed.emit()
+	_publish_skill_progress()
 	save_game()
 
 func grant_item(definition: String, count: int = 1) -> String:

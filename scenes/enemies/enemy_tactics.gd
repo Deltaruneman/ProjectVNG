@@ -34,7 +34,7 @@ func spacing(offset: Vector3, preferred: float) -> Vector3:
 func begin(offset: Vector3, boss: bool = false) -> void:
 	cancel()
 	direction = offset.normalized()
-	dash_speed = 8.0 if boss else 6.5
+	dash_speed = (8.0 if boss else 6.5) * float(actor.get_meta("phase_dash_scale", 1.0))
 	windup = 0.65 if boss else 0.45
 	actor.set("state", &"windup")
 	actor.stop_horizontal()

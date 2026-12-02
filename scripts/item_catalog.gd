@@ -4,6 +4,13 @@ const ROOT := "res://assets/sprites/item/"
 const RAVEN := ROOT + "RavenmoreIconPack2023/RavenmoreIconPack2023/128/"
 const SHEET := ROOT + "weapons/fantasy_weapons_pack1_noglow.png"
 const GLOW_SHEET := ROOT + "weapons/fantasy_epicweapons_pack1_nobg.png"
+const EVOLVED_ART := "res://assets/items/equipment_evolution_v1/"
+const EVOLUTION_NAMES := {
+	"sword": ["Kiếm Lôi Văn", "Kiếm Thiên Lôi"],
+	"axe": ["Rìu Sương Lam", "Rìu Băng Vương"],
+	"spear": ["Thương Hồng Diệm", "Thương Nhật Viêm"],
+	"dagger": ["Dao Phong Vũ", "Dao Thiên Phong"],
+}
 const ENCHANTS := {
 	"sharpness": {"name": "Sắc bén", "text": "+1 sát thương mỗi cấp", "max": 3},
 	"critical": {"name": "Chí mạng", "text": "+10% tỉ lệ chí mạng mỗi cấp", "max": 3},
@@ -14,7 +21,7 @@ const ENCHANTS := {
 	"resonance": {"name": "Cường hóa cộng hưởng", "text": "+1 sát thương skill cùng hệ mỗi cấp", "max": 3, "elemental": true},
 	"affliction": {"name": "Dư âm nguyên tố", "text": "+1 giây hiệu ứng nguyên tố mỗi cấp", "max": 3, "elemental": true},
 }
-const SLOTS := {"main": "Vũ khí", "consumable": "Tiêu hao", "armor": "Giáp", "charm": "Bùa"}
+const SLOTS := {"main": "Vũ khí", "consumable": "Tiêu hao", "armor": "Giáp", "charm": "Bùa", "material": "Nguyên liệu"}
 const WEAPON_ELEMENTS := {"sword": "lightning", "axe": "ice", "spear": "fire", "dagger": "wind"}
 const ELEMENTS := {"wind": "Phong", "fire": "Hỏa", "ice": "Băng", "lightning": "Lôi"}
 
@@ -24,10 +31,13 @@ static func definitions() -> Dictionary:
 	if not _definitions.is_empty():
 		return _definitions
 	var items := {
+		"moon_herb": {"name": "Nguyệt thảo", "slot": "material", "night_only": true, "texture_path": "res://assets/vendor/free_pixel_farm_crops/crops/x1/spinach/spinach_stage4_harvest.png", "description": "Nguyên liệu trong rương của phòng vào lần đầu ban đêm. Kết hợp 1 Dứa tại bàn chế thuốc để nhận 2 Bình hồi phục; có thể bán cho thương nhân."},
 		"starter_blade": {"name": "Kiếm cũ", "slot": "main", "legacy": true, "unlimited_enchants": true, "texture_path": "res://assets/models/objects/item4.png", "description": "Kiếm khởi đầu với hình gốc. Không có hệ riêng. Không giới hạn số dòng hay cấp enchant; vẫn tiêu SP theo cấp."},
 		"bow": {"name": "Cung săn", "slot": "offhand", "icon": "BowT1", "projectile_icon": "SpearT1", "description": "Bắn một mũi tên theo tâm ngắm. Không có hệ riêng; nâng cấp skill 1 truyền nguyên tố đang dùng."},
 		"throwing_knife": {"name": "Dao ném", "slot": "offhand", "icon": "DaggerT1", "projectile_icon": "DaggerT1", "description": "Ném dao theo tâm ngắm. Không có hệ riêng; nâng cấp skill 1 truyền nguyên tố đang dùng."},
-		"armor": {"name": "Giáp hộ vệ", "slot": "armor", "icon": "ArmorT1", "description": "Ô giáp thử nghiệm. Chỉ số chờ thiết kế."},
+		"armor": {"name": "Giáp Hộ Vệ", "short_name": "Hộ Vệ", "slot": "armor", "health": 2, "cooldown_reduction": 0.25, "short_stats": "+2 HP · Hồi chiêu -0,25s", "texture_path": EVOLVED_ART + "armor_guard.png", "description": "+2 HP tối đa, giảm 0,25 giây hồi kỹ năng. Trang bị không hồi HP."},
+		"armor_light": {"name": "Giáp Lữ Hành", "short_name": "Lữ Hành", "slot": "armor", "health": 1, "movement_speed_bonus": 0.5, "short_stats": "+1 HP · +0,5 m/s", "texture_path": EVOLVED_ART + "armor_light.png", "description": "+1 HP tối đa, +0,5 m/s tốc độ di chuyển. Trang bị không hồi HP."},
+		"armor_heavy": {"name": "Giáp Thành Đồng", "short_name": "Thành Đồng", "slot": "armor", "health": 3, "short_stats": "+3 HP", "texture_path": EVOLVED_ART + "armor_heavy.png", "description": "+3 HP tối đa. Trang bị không hồi HP."},
 		"charm": {"name": "Bùa ma pháp", "slot": "charm", "texture_path": "res://assets/vendor/32x32_rpg_animated_free_pack_v2/static/runes/arcane_rune.png", "description": "+1 sát thương kỹ năng nguyên tố.", "skill_damage_bonus": 1},
 		"amber_rune": {"name": "Bùa hỏa ngục", "slot": "charm", "texture_path": "res://assets/vendor/32x32_rpg_animated_free_pack_v2/static/runes/amber_rune.png", "description": "Thiêu đốt gây 0,5 sát thương mỗi giây trong 1 giây; không cộng dồn sát thương cháy.", "burn_damage_bonus": 1},
 		"binding_rune": {"name": "Bùa trói buộc", "slot": "charm", "texture_path": "res://assets/vendor/32x32_rpg_animated_free_pack_v2/static/runes/binding_rune.png", "description": "+1 giây làm chậm, đóng băng và choáng.", "control_duration_bonus": 1.0},
@@ -58,10 +68,8 @@ static func definitions() -> Dictionary:
 		data.kind = kind
 		data.resonance = element
 		data.name += " · " + str(ELEMENTS[element])
-		data.description = str(data.effect) + " Cộng hưởng cố định: " + str(ELEMENTS[element]) + ". +25% sát thương skill cùng nguyên tố. Chỉ số mẫu để test."
+		data.description = str(data.effect) + " Cộng hưởng cố định: " + str(ELEMENTS[element]) + ". +2 sát thương kỹ năng cùng nguyên tố."
 		items[kind] = data
-	items.armor.description = "Giáp thử nghiệm: +2 HP tối đa."
-	items.armor.health = 2
 	_definitions = items
 	return _definitions
 
@@ -75,11 +83,23 @@ static func canonical_id(id: String) -> String:
 				return kind
 	return ""
 
-static func item(id: String) -> Dictionary:
-	return definitions().get(canonical_id(id), {})
+static func item(id: String, evolution_tier: int = 0) -> Dictionary:
+	var canonical := canonical_id(id)
+	var base: Dictionary = definitions().get(canonical, {})
+	var tier := clampi(evolution_tier, 0, 2)
+	if tier == 0 or not EVOLUTION_NAMES.has(canonical):
+		return base
+	var data: Dictionary = base.duplicate(true)
+	data.name = EVOLUTION_NAMES[canonical][tier - 1]
+	data.short_name = "%s %s" % [{"sword": "Kiếm", "axe": "Rìu", "spear": "Thương", "dagger": "Dao"}[canonical], "I" if tier == 1 else "II"]
+	data.bonus = int(base.get("bonus", 0)) + tier
+	data.evolution_tier = tier
+	data.texture_path = EVOLVED_ART + canonical + "_evolution_%d.png" % tier
+	data.description = str(base.description) + "\nTiến hóa %d/2 theo số tuyệt kỹ đã học: +%d sát thương so với dạng gốc. Hoàn SP đưa về bậc tương ứng; giữ nguyên enchant." % [tier, tier]
+	return data
 
-static func texture(id: String, glow: bool = false) -> Texture2D:
-	var data := item(id)
+static func texture(id: String, glow: bool = false, evolution_tier: int = 0) -> Texture2D:
+	var data := item(id, evolution_tier)
 	if data.is_empty():
 		return null
 	if data.has("texture_path"):
@@ -90,3 +110,10 @@ static func texture(id: String, glow: bool = false) -> Texture2D:
 		atlas.region = Rect2(Vector2(data.cell) * 32.0, Vector2(32, 32))
 		return atlas
 	return load(RAVEN + str(data.icon) + ".png") as Texture2D
+
+static func weapon_pixel_size(id: String, evolution_tier: int) -> float:
+	if EVOLUTION_NAMES.has(canonical_id(id)) and evolution_tier > 0:
+		var image := texture(id, false, evolution_tier)
+		if image != null:
+			return 1.12 / float(image.get_width())
+	return 0.035

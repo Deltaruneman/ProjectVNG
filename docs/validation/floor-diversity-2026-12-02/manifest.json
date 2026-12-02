@@ -1,0 +1,119 @@
+{
+  "task": "N159",
+  "date": "2026-12-02",
+  "status": "opt-in variants implemented; adapted gallery38/38 and N15821/21 rendered; no production rollout",
+  "files": [
+    {
+      "path": "scenes/previews/floor_gallery.gd",
+      "purpose": "Isolated three-floor tour, pre-ready local Decor swap, palette selection, native-prefix compatibility, cover footprint markers, F-key reload and38-check rendered fixture."
+    },
+    {
+      "path": "scenes/previews/floor_gallery.tscn",
+      "purpose": "Opt-in gallery entry scene; production main scene unchanged."
+    },
+    {
+      "path": "scenes/previews/floor_layouts/crypt_chamber.tscn",
+      "purpose": "Hand-authored perimeter prison beds/supplies/banners/weapons cluster with native DecorProp collision."
+    },
+    {
+      "path": "scenes/previews/floor_layouts/archive_chamber.tscn",
+      "purpose": "Hand-authored shelf islands, research/supply cluster and brass-edged teal runner."
+    },
+    {
+      "path": "scenes/previews/floor_layouts/b1_crypt.tscn",
+      "purpose": "Explicit three-room B1 cluster placement/orientation at actual authored room centers."
+    },
+    {
+      "path": "scenes/previews/floor_layouts/b2_archive.tscn",
+      "purpose": "Explicit three-room B2 shelf-layout placement/orientation."
+    },
+    {
+      "path": "scenes/previews/floor_layouts/b3_ritual.tscn",
+      "purpose": "Symmetric B3 columns, altar/relic, brass circle and bordered procession rugs; central lane clear."
+    },
+    {
+      "path": "scenes/previews/basement_visual_style.gd",
+      "purpose": "Optional root/centers/floor tint/ambient/fill/torch settings; duplicated flame materials; N158 defaults retained."
+    },
+    {
+      "path": "tools/run_visual_trial.ps1",
+      "purpose": "Add -Gallery entry option while retaining unique copy/custom user-dir and default N158 flow."
+    },
+    {
+      "path": "specs/001-integrate-basement-stage/tasks.md",
+      "purpose": "Preimplementation N159 scope/AC, preview-nav scope adjustment and final complete/pending state."
+    },
+    {
+      "path": "specs/001-integrate-basement-stage/validation.md",
+      "purpose": "Exact controlled38/38 and N15821/21 evidence, original0-point graphs, historical failures and unverified scope."
+    },
+    {
+      "path": "docs/project-changes-2026-11-14.txt",
+      "purpose": "Append-only preimplementation, scope adjustment and complete file-purpose/results/limits/handoff record."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/b1-after.png",
+      "purpose": "Visually inspected actual B1 after tour capture at fixed sample/camera and settled frozen pose."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/b1-before.png",
+      "purpose": "Visually inspected actual B1 before tour capture at fixed sample/camera and settled frozen pose."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/b2-after.png",
+      "purpose": "Visually inspected actual B2 after tour capture at fixed sample/camera and settled frozen pose."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/b2-before.png",
+      "purpose": "Visually inspected actual B2 before tour capture at fixed sample/camera and settled frozen pose."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/b3-after.png",
+      "purpose": "Visually inspected actual B3 after tour capture at fixed sample/camera and settled frozen pose."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/b3-before.png",
+      "purpose": "Visually inspected actual B3 before tour capture at fixed sample/camera and settled frozen pose."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/historical-36-of-38.log",
+      "purpose": "Historical36/38 result before private uppercase Floor_ compatibility."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/historical-route-diagnostics.log",
+      "purpose": "Exact missing B2/B3 routes before compatibility; history, not final acceptance."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/initial-diagnostics.txt",
+      "purpose": "Historical narrative/finder/graph failures and preview-only fixes; retained warnings."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/launcher-initial.log",
+      "purpose": "Actual initial -Gallery -Capture fresh snapshot setup; initial run failed/was stopped, not final acceptance."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/n158-regression.log",
+      "purpose": "Actual N15821/21 rendered regression after shared-adapter changes."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/README.md",
+      "purpose": "Launch/tour instructions, exact variant content, original-nav issue, checks and limitations with reference source."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/rendered-final.log",
+      "purpose": "Final actual gallery38/38 rendered result plus original B2/B3 graph0points and native warnings."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/trial-paths.json",
+      "purpose": "Actual launcher-created disposable project/runtime/custom user directory."
+    },
+    {
+      "path": "docs/validation/floor-diversity-2026-12-02/manifest.json",
+      "purpose": "All N159 included file purposes, plus separately preserved incoming cache observation."
+    }
+  ],
+  "preservedIncoming": {
+    "path": ".godot/uid_cache.bin",
+    "state": "incoming modified; not hand-edited/discarded; no ownership/signoff claimed"
+  }
+}

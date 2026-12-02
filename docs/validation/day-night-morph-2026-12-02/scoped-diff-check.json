@@ -1,0 +1,6 @@
+{
+  "scopedGitDiffCheckExit": 0,
+  "scope": "scripts/grid_pathfinder.gd; all new/edited code has separate zero-whitespace audit in results.json",
+  "output": [],
+  "noCodeChangesAfterLastNativeChecks": true
+}

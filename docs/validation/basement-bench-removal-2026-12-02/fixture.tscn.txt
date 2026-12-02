@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://tests/n166_bench_removal_check.gd" id="check"]
+[node name="BenchRemovalCheck" type="Node3D"]
+script = ExtResource("check")

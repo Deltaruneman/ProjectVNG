@@ -1,0 +1,64 @@
+{
+  "gitDiffCheckExit": 0,
+  "gitDiffCheckOutput": [
+    "warning: in the working copy of 'dialog/portraits/mushroom.tres', CRLF will be replaced by LF the next time Git touches it",
+    "warning: in the working copy of 'docs/project-changes-2026-11-14.txt', CRLF will be replaced by LF the next time Git touches it",
+    "warning: in the working copy of 'levels/level_1/basement_1.tscn', CRLF will be replaced by LF the next time Git touches it",
+    "warning: in the working copy of 'scripts/enemy.gd', CRLF will be replaced by LF the next time Git touches it",
+    "warning: in the working copy of 'specs/001-integrate-basement-stage/spec.md', CRLF will be replaced by LF the next time Git touches it",
+    "warning: in the working copy of 'specs/001-integrate-basement-stage/tasks.md', CRLF will be replaced by LF the next time Git touches it",
+    "warning: in the working copy of 'specs/001-integrate-basement-stage/validation.md', CRLF will be replaced by LF the next time Git touches it"
+  ],
+  "newSourceTrailingWhitespace": [],
+  "requiredNewSourceFiles": [
+    {
+      "path": "levels/objects/floor_merchant.gd",
+      "exists": true
+    },
+    {
+      "path": "levels/objects/floor_merchant.gd.uid",
+      "exists": true
+    },
+    {
+      "path": "levels/objects/floor_merchant.tscn",
+      "exists": true
+    },
+    {
+      "path": "tests/floor_merchant_check.gd",
+      "exists": true
+    },
+    {
+      "path": "tests/floor_merchant_check.gd.uid",
+      "exists": true
+    },
+    {
+      "path": "tests/floor_merchant_check.tscn",
+      "exists": true
+    },
+    {
+      "path": "tests/dialogue_portrait_check.gd",
+      "exists": true
+    },
+    {
+      "path": "tests/dialogue_portrait_check.gd.uid",
+      "exists": true
+    },
+    {
+      "path": "tests/dialogue_portrait_check.tscn",
+      "exists": true
+    },
+    {
+      "path": "dialog/portraits/undead_executioner.tres",
+      "exists": true
+    },
+    {
+      "path": "dialog/portraits/necromancer.tres",
+      "exists": true
+    },
+    {
+      "path": "dialog/portraits/undead_executioner.tscn",
+      "exists": true
+    }
+  ],
+  "scope": "Tracked diff plus new N164/N165 text files; no cache edits/discard. Runtime counts logged separately."
+}

@@ -1,0 +1,6 @@
+Historical N159 diagnostics; these are not final acceptance.
+1. Initial -Gallery -Capture launcher created a fresh isolated source/cache copy. B1 clear flags triggered story during the first12frames; shadow physics paused. Fixture also looked up GridPathfinder.find(Player) although authored finders are under B1/B2/B3. Stopped initial task-owned process; source scripts unchanged.
+2. Disable scene-local narrative/reward processing immediately after private Stage enters tree, mark route story flags seen, hide tour reward/indicator UI, remove automatically restored tour chest instances. Resolve native finder explicitly under floor root. Gallery then36/38 with actual movement/sweeps passing.
+3. Detailed route diagnostics: every B2/B3 route empty. Source B1 explicitly supports Floor_, B2/B3 defaults only floor_/stair_. Final log records original graph points0 on both. Scope amended BEFORE adding preview-only uppercase compatibility and resetting private graph state.
+4. Final gallery38/38 and N15821/21 rendered with no script/parse/runtime errors. No production navigation fix or natural gameplay acceptance inferred.
+5. Native vendor BattleFX UID fallback, CheatMenu anchors and repeated-state warnings retained. Incoming .godot/uid_cache.bin preserved, no cache hand-edit/discard. Source editor remains outside task launch.

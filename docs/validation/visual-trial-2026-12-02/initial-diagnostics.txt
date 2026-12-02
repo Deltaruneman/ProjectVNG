@@ -1,0 +1,9 @@
+Historical diagnostics, not final acceptance. Source production code was not changed to suppress these.
+Initial cacheless import: UID-only autoload bootstrap failed; import exit1. Launcher now copies imported source cache read-only into its disposable snapshot and resolves the three autoloads to existing text paths in snapshot project.godot only.
+First seeded editor import was deliberately stopped while source cache copy was still running. A subsequent editor import had no script error but remained running; deliberately stopped. Final launch uses existing imported cache and no editor/import process.
+Initial rendered hidden-window attempt could not reach frame_post_draw and reported current_scene parent was not root. Fixed by placing actual Stage under SceneTree.root and using a visible render window for requested preview/capture.
+First completed fixture:13/16. Incorrect exact0.3 floating comparison, cooldown expected1 while native HUD uses0.7, and45frames too short for jump landing. Corrected expectations and90frame landing observation.
+Expanded fixture first attempt: explicit Vector2i needed for viewport.size inference. Fixed in preview script.
+Intermediate screenshot framing manually placed Player too low. Replaced with actual physics settling before capture; final screenshots use real grounded pose.
+Original project initially clean; later tracked .godot/uid_cache.bin changed while original editor was open/new scripts appeared. Actor is not independently established. Cache left intact; never hand-edited/discarded by task.
+Final successful fixture contains existing vendor BattleFX UID fallback, CheatMenu anchor and repeated-state warnings. Physical phone/Web/full campaign and independent owner approval not established.

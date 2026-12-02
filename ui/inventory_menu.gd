@@ -313,7 +313,7 @@ func _refresh() -> void:
 	_list.add_child(grid)
 	var visible_items: Array[String] = []
 	for uid: String in GameManager.inventory.items:
-		var data := CATALOG.item(GameManager.inventory.items[uid].definition)
+		var data := _equipment_data(GameManager.inventory.items[uid].definition)
 		if data.slot == "offhand":
 			continue
 		if page == "consumables" and data.slot != "consumable":
@@ -336,14 +336,14 @@ func _tab_count(target: String) -> int:
 	if target == "equipment":
 		var equipment_total := 0
 		for uid: String in GameManager.inventory.items:
-			var slot := str(CATALOG.item(GameManager.inventory.items[uid].definition).slot)
+			var slot := str(_equipment_data(GameManager.inventory.items[uid].definition).slot)
 			if slot in ["main", "armor", "charm"]:
 				equipment_total += 1
 		return equipment_total
 	if target == "consumables":
 		var consumable_total := 0
 		for uid: String in GameManager.inventory.items:
-			if CATALOG.item(GameManager.inventory.items[uid].definition).slot == "consumable":
+			if _equipment_data(GameManager.inventory.items[uid].definition).slot == "consumable":
 				consumable_total += int(GameManager.inventory.items[uid].get("count", 1))
 		return consumable_total
 	var farm := _farm_data()
@@ -498,7 +498,7 @@ func _farm_tile(parent: Control, kind: String, crop: String, count: int) -> void
 
 func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 	var entry: Dictionary = GameManager.inventory.items[uid]
-	var data := CATALOG.item(entry.definition)
+	var data := _equipment_data(entry.definition)
 	var is_equipped := GameManager.inventory.equipped.values().has(uid)
 	var tile := _button(parent, "", _select.bind(uid))
 	tile.custom_minimum_size = Vector2(100, 100) if equipment else Vector2(72, 72)
@@ -508,7 +508,7 @@ func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 		var art := "slot_selected" if selected == uid or equipped_highlight or state in ["pressed", "focus"] else ("slot_hover" if state == "hover" else "slot_normal")
 		tile.add_theme_stylebox_override(state, _skin(art, 6))
 	var icon := TextureRect.new()
-	icon.texture = CATALOG.texture(entry.definition)
+	icon.texture = _equipment_texture(entry.definition)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.position = Vector2(10, 18) if equipment else Vector2(12, 3)
@@ -516,7 +516,7 @@ func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tile.add_child(icon)
 	if not equipment:
-		var caption := _label(str(data.name).split(" · ")[0], 12)
+		var caption := _label(str(data.get("short_name", str(data.name).split(" · ")[0])), 12)
 		caption.position = Vector2(3, 51)
 		caption.size = Vector2(66, 18)
 		caption.clip_text = true
@@ -543,16 +543,16 @@ func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 func _select(uid: String) -> void:
 	if uid.begins_with("farm:"):
 		page = "farm_items"
-	if page == "equipment" and GameManager.inventory.items.has(uid) and CATALOG.item(GameManager.inventory.items[uid].definition).slot == "consumable":
+	if page == "equipment" and GameManager.inventory.items.has(uid) and _equipment_data(GameManager.inventory.items[uid].definition).slot == "consumable":
 		page = "consumables"
 	selected = uid
 	_refresh()
 
 func _item_details(uid: String) -> void:
 	var entry: Dictionary = GameManager.inventory.items[uid]
-	var data := CATALOG.item(entry.definition)
+	var data := _equipment_data(entry.definition)
 	var art := TextureRect.new()
-	art.texture = CATALOG.texture(entry.definition)
+	art.texture = _equipment_texture(entry.definition)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art.custom_minimum_size = Vector2(100, 90)
@@ -565,9 +565,18 @@ func _item_details(uid: String) -> void:
 		_paragraph(_detail, "Sát thương cộng thêm · +%d" % int(data.bonus))
 	if data.has("health"):
 		_paragraph(_detail, "HP tối đa · +%d" % int(data.health))
+	if data.has("movement_speed_bonus"):
+		_paragraph(_detail, "Tốc độ di chuyển · +%.2f m/s" % float(data.movement_speed_bonus))
+	if data.has("cooldown_reduction"):
+		_paragraph(_detail, "Giảm hồi kỹ năng · %.2f giây" % float(data.cooldown_reduction))
+	if data.get("kind", "") in ["sword", "axe", "spear", "dagger"]:
+		_paragraph(_detail, "Tiến hóa · %d/2 · Theo số tuyệt kỹ đã học" % int(data.get("evolution_tier", 0)))
 	if data.has("skill_damage_bonus"):
 		_paragraph(_detail, "Sát thương kỹ năng · +%d" % int(data.skill_damage_bonus))
 	_paragraph(_detail, str(data.description))
+	if data.slot == "material":
+		_paragraph(_detail, "Dùng tại bàn chế thuốc Garden hoặc bán cho thương nhân.")
+		return
 	if GameManager.inventory.equipped.values().has(uid):
 		_paragraph(_detail, "ĐANG DÙNG")
 	for enchant: String in entry.enchants:
@@ -597,13 +606,13 @@ func _show_potion_rejection(reason: String) -> void:
 func _build_enchant() -> void:
 	_paragraph(_list, "Chọn một vũ khí trong túi.")
 	for uid: String in GameManager.inventory.items:
-		var data := CATALOG.item(GameManager.inventory.items[uid].definition)
+		var data := _equipment_data(GameManager.inventory.items[uid].definition)
 		if data.slot == "main":
 			_button(_list, str(data.name), _select.bind(uid))
-	if not GameManager.inventory.items.has(selected) or str(CATALOG.item(GameManager.inventory.items[selected].definition).slot) != "main":
+	if not GameManager.inventory.items.has(selected) or str(_equipment_data(GameManager.inventory.items[selected].definition).slot) != "main":
 		_paragraph(_detail, "Chọn vũ khí để xem 3 lựa chọn ngẫu nhiên.")
 		return
-	var definition := CATALOG.item(GameManager.inventory.items[selected].definition)
+	var definition := _equipment_data(GameManager.inventory.items[selected].definition)
 	_paragraph(_detail, str(definition.name))
 	var unlimited: bool = definition.get("unlimited_enchants", false)
 	var line_count: int = GameManager.inventory.items[selected].enchants.size()
@@ -626,3 +635,9 @@ func _build_enchant() -> void:
 
 func _enchant(uid: String, index: int, epoch: int) -> void:
 	_status.text = "Đã enchant vũ khí." if GameManager.enchant_weapon(uid, index, epoch) else "Lựa chọn hết hạn hoặc không đủ Vàng."
+
+func _equipment_data(definition: String) -> Dictionary:
+	return CATALOG.item(definition, GameManager.weapon_evolution_tier())
+
+func _equipment_texture(definition: String) -> Texture2D:
+	return CATALOG.texture(definition, false, GameManager.weapon_evolution_tier())

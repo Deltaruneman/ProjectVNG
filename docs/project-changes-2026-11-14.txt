@@ -31046,3 +31046,661 @@ INCLUDED FOLLOW-UP FILES/PURPOSES; EXTERNAL ARTIFACTS ARE OBSERVED, NOT CLAIMED 
 - D:/Gametest/mobi/index.apple-touch-icon.png: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.
 - D:/Gametest/mobi/index.audio.worklet.js: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.
 - D:/Gametest/mobi/index.audio.position.worklet.js: Observed current external Web companion file; index.html PCK/WASM sizes agree with actual output and ZIP entries.
+
+========================================================================
+N158 — BASEMENT VISUAL TRIAL (2026-12-02), PREIMPLEMENTATION
+User-authorized opt-in presentation experiment using an instance of existing B1. Scope/acceptance recorded in active tasks.md before implementation. Bao player/HUD presentation; runtime-local map/environment visuals only, no authored map/enemy systems, generators or gameplay rules changed. Planned files: scenes/previews/basement_visual_trial.{tscn,gd} (safe isolated preview/bootstrap and A/B controls), scenes/previews/basement_visual_style.gd (runtime-local appearance/HUD adapter), scenes/previews/contact_shadow.gd (cosmetic surface-following shadow), tools/run_visual_trial.ps1 (isolated copy/config/launch), focused render fixture/evidence under docs/validation/visual-trial-2026-12-02, task/validation records and this cumulative ledger. Exact final file manifest/results/errors/limits to follow. Initial git status clean. No owner/reviewer acceptance, verification, commit/push or production rollout claimed.
+
+========================================================================
+N158 FINAL — OPT-IN BASEMENT VISUAL CANDIDATE, 2026-12-02
+Implemented: separate preview instantiates real B1/Room2 with unique custom user dir and preview-only save path; F6 actual event toggles original/trial. Runtime-local copied floor materials reduce texture saturation/contrast, copied ambient environment and two unshadowed fill lights support cool blue-violet stone/warm amber torches. Player gets subtle cool tint and surface-following soft contact shadow, fading on jumps/hiding without ground. HUD uses purple/antique-gold frames, quieter empty slots, same geometry/hit areas/pressed/highlight/cooldown rules and smaller encounter text. Invincibility, starter blade/potions, opening-story skip and room placement are explicit sandbox setup, not campaign changes.
+Ownership/integration: Bao player/HUD presentation only; Lam/Quan authored map/library resources and Duy enemy implementations untouched. All floor/environment/material tuning occurs on duplicated instance resources, and floor collision shape resources/transforms are retained. No production project.godot/entrypoint/Player/HUD/camera/map/combat/save/input code edited. No slash/ice-shield change, generator or external assets. Adapter intentionally uses private PlayerHUD fields in opt-in experiment; production reuse/public interface/owner review remains future work. All-resources exports may collect preview scripts/scenes, but no normal game entry references or activates the trial.
+Verified: complete final tools/run_visual_trial.ps1 -Capture from source to fresh disposable snapshot exits0; actual Godot4.7.2 Compatibility ANGLE D3D11 AMD780M rendered21/21 PASS, no final script/parse/runtime errors. Covers original resource/environment restoration, unchanged cells/collision resources, floor/jump/no-ground shadows, real health changes, pressed/cooldown state, repeated restoration, actual F6 input, native844x390 and540x960 HUD bounds, real physics movement/jump/landing. Paired1920x1080 and two aspect screenshots visually inspected. Same grounded player/camera/paused pose for pair; live encounter text can refresh. Screen-ratio captures follow deliberate1HP test; native portrait scaling retained, no mobile responsive redesign.
+Known errors/history: cacheless initial import exit1/UID-autoload errors; deliberately stopped seeded editor-import attempts; hidden-render/root-parent fixture issue; initial13/16 float/cooldown/jump observation expectation errors; expanded viewport type inference; initially low manually positioned screenshot. All distinguished in initial-diagnostics.txt; final launcher uses source imported cache copy + snapshot-only text autoload paths and direct runtime loading. Existing vendor BattleFX UID fallback, CheatMenu anchor and repeated-state warnings remain. Original git status clean, later tracked .godot/uid_cache.bin changed while original editor open/new scripts present; actor not independently established, preserved intact with no hand-edit/discard. No source cache writes by the task shell; only disposable copy launched.
+Unfinished/limits: natural campaign/balance/full traversal/all terrain/performance, physical phones/touch/Web/Safari/exported release, production rollout and independent Bao/Lam/Quan/Duy/reviewer agreement NOT VERIFIED. Existing201-check HUD regression not rerun because production HUD source unchanged; dedicated adapter checks performed. This is an implemented, controlled-verified proposal for visual review, not aesthetic acceptance. No commit/push or teammate sign-off. PowerShell parser and final whitespace checks included; full verification instructions/results in evidence README.
+INCLUDED FILES AND PURPOSES (observed cache is separately labelled, not claimed authored):
+- scenes/previews/basement_visual_trial.tscn: Standalone opt-in preview entry scene; production main scene unchanged.
+- scenes/previews/basement_visual_trial.gd: Isolated bootstrap, real B1/Room2 setup, F6 A/B, deterministic rendered21-check capture fixture.
+- scenes/previews/basement_visual_trial.gd.uid: Engine-generated stable script identity from isolated import.
+- scenes/previews/basement_visual_style.gd: Runtime-local environment/floor/material/light/player tint/HUD presentation adapter and restoration.
+- scenes/previews/basement_visual_style.gd.uid: Engine-generated stable script identity from isolated import.
+- scenes/previews/contact_shadow.gd: Cosmetic soft ray-projected shadow; height fade and missing-ground hiding; no collision body.
+- scenes/previews/contact_shadow.gd.uid: Engine-generated stable script identity from isolated import.
+- tools/run_visual_trial.ps1: Clone game and imported cache to temporary directory; custom user-dir/autoload configuration; interactive or capture launch.
+- specs/001-integrate-basement-stage/tasks.md: N158 preimplementation ownership/scope/acceptance and final checked/pending state.
+- specs/001-integrate-basement-stage/validation.md: N158 exact runtime evidence, historical failures and unverified boundaries.
+- docs/project-changes-2026-11-14.txt: Cumulative preimplementation and final complete file-purpose/integration/result/limitations record.
+- docs/validation/visual-trial-2026-12-02/README.md: Launch instructions, trial behavior, evidence conditions and limitations.
+- docs/validation/visual-trial-2026-12-02/launcher.log: Actual complete final launcher -Capture output; shell exit0.
+- docs/validation/visual-trial-2026-12-02/trial-paths.json: Actual final disposable project, executable and isolated user directory paths.
+- docs/validation/visual-trial-2026-12-02/rendered-final.log: Actual final Godot rendered21/21 checks and existing warnings; no script/runtime errors.
+- docs/validation/visual-trial-2026-12-02/before.png: Inspected actual original-mode same-room/camera physically grounded capture.
+- docs/validation/visual-trial-2026-12-02/after.png: Inspected actual refined trial-mode matching capture.
+- docs/validation/visual-trial-2026-12-02/trial-844x390.png: Inspected native landscape viewport candidate; not physical mobile/touch acceptance.
+- docs/validation/visual-trial-2026-12-02/trial-540x960.png: Inspected native portrait viewport candidate; retains existing HUD scale.
+- docs/validation/visual-trial-2026-12-02/initial-diagnostics.txt: Historical bootstrap/render/fixture failures, corrections and preserved cache observation.
+- docs/validation/visual-trial-2026-12-02/manifest.json: Complete task-authored file purposes plus separately observed source cache change.
+- .godot/uid_cache.bin: Observed tracked cache changed while source editor open; actor unproven; preserved, not hand-edited or task-authored.
+Temporary verification-only copies: initial ArcanaVisualTrial-73aed1e853ba4f639eefa6964ac68131 and final ArcanaVisualTrial-4bb4250d74c447318181d8f2ffbd7d52 under user TEMP, with matching unique APPDATA directories. Final paths recorded in trial-paths.json. Source cache/source editor and real saves/settings preserved; initial temporary diagnostics not accepted as final results.
+
+N158 handoff: preview scene/controller/shadow byte hashes match the successfully tested snapshot. Opened interactive actual B1 preview from that snapshot (separate user dir); process17216 observed running and interactive startup log contains no script/runtime error at handoff. F6 comparison is available inside this game window. This startup observation is not a natural campaign/mobile acceptance result. Final task-authored source whitespace/PowerShell parser checks passed; recorded tracked UID cache retained.
+
+========================================================================
+N159 — DISTINCT FLOOR APPEARANCE/LAYOUT, PREIMPLEMENTATION (2026-12-02)
+User clarification explicitly selects appearance/layout only. Independent preview variants of actual B1/B2/B3; no production map/shared gameplay changes and no teammate approval implied. Proposed B1 warm crypt/open edges, B2 cyan archive/shelf aisles, B3 magenta ritual/symmetric perimeter. Planned files: N158 appearance adapter parameterization with unchanged defaults; new gallery controller/scene,3hand-authored DecorProp overlays, launcher scene option; focused runtime fixture/evidence and synchronized task/validation/ledger. No generators. Preserve existing N158 uncommitted files and tracked UID cache. Acceptance recorded before implementation in tasks.md; runtime unverified; final exact file purposes/results/limits to follow.
+
+N159 scoped preview integration adjustment: gallery36/38 initially fails all B2/B3 paths; inspected source B1 allows uppercase Floor_ while B2/B3 default does not for shared MVP library. Before new adapter implementation, task scope amended to record original graph points and apply uppercase prefix only to private preview pathfinder, with cache reset and derived blocker footprints. No production map/pathfinder/enemy patch or owner acceptance. Final proof must separately record baseline0points and adapted routes.
+
+========================================================================
+N159 FINAL — THREE FLOOR APPEARANCE/LAYOUT PROPOSALS, 2026-12-02
+Implemented: static authored decor/cover layouts for7existing rooms across actual B1/B2/B3 private instances. B1 warm crypt/perimeter beds+supplies/open center; B2 teal storage/paired shelf islands/research cluster/central runner; B3 plum ritual court/symmetric columns/altar relic/brass circle and bordered rugs. GalleryF1/F2/F3 changes floor, F6 reloads original/candidate at sample start. Tour resets position/progress, restores rooms as cleared, uses invincibility, suppresses its story/reward/indicator overlays and removes its automatic restored chests. These are explicit preview setup, not gameplay acceptance or new campaign rules.
+Shared integration/owners: optional settings parameterize the existing N158 adapter, with copied floor/environment/flame resources and preserved old defaults. Static DecorProp collision uses native layer1; derived large-cover footprint markers improve private graph coverage. Only private Stage Decor is replaced before readiness; authored floor/wall cells, room/gate/spawn/reward transforms, production scenes/libraries, camera/Player/HUD/enemy/encounter/save/economy rules and production main entry remain untouched. No Hades assets, map/library generator or new random route/reward mechanics. Lam/Quan production rollout review pending; no Bao/Lam/Quan/Duy/reviewer agreement invented.
+Important source-native navigation limitation: original B2/B3 pathfinders have0graph points logged in final run because lowercase defaults omit shared MVP Floor_ item names. B1 already explicitly includes uppercase. Scope amended before isolated normalization; both original/candidate gallery modes append Floor_ and reset only their private graph cache before routes/footprints build. This is NOT a production map/pathfinder/AI fix or unadapted native validation. Future owner review must consider that source issue separately.
+Verification: actual Godot4.7.2 Compatibility/ANGLE D3D11 AMD780M final gallery38/38 PASS, no final script/parse/runtime errors. Includes invariants/material immutability, full-floor palette/shadows, player-width main-lane capsule sweeps in all7rooms, adapted native graph connections from room centers to every spawn/reward/gate, actual Player aisle movement per floor, landscapeHUD, F1/F2/F3/F6 real event routing and singlePlayer reload cleanup. Graph connectivity alone does not prove every segment physical clearance.6paired images visually inspected. After shared adapter change actual N15821/21 rendered regression PASS. Source byte hashes match tested snapshot. Initial full launcher-gallery setup tested on fresh copy; corrected final captures ran directly in same copy, not a fresh final full launcher exit0. PowerShell parser/whitespace checks recorded at handoff.
+Historical/known errors: initial clear-state narrative paused fixture; lookup finder from Player returnednull because authored finders live under floor roots. Fixed preview setup; next36/38 exposed native B2/B3 graph0points. Detailed original routes/historical logs retained. Final adapted38/38. Existing vendorBattleFX UID fallback, CheatMenu anchor and repeated-state warnings remain. Incoming N158 files/docs and dirty tracked UID cache preserved; no cache hand-edit/discard or source-project shell launch.
+Unfinished/limitations: production map rollout/Lam-Quan review, natural campaign/balance/enemy pressure, full corner/traversal/dash/jump/respawn/all terrain, phones/touch/Web/export, frame-time budget and independent acceptance remain unverified. New preview assets may be collected by future all-resources exports but no normal entry activates them. User subsequently asked day/night ideas: advisory only, no cycle gameplay implementation/spec acceptance added. No commit/push, upload or publication.
+INCLUDED FILES AND PURPOSES:
+- scenes/previews/floor_gallery.gd: Isolated three-floor tour, pre-ready local Decor swap, palette selection, native-prefix compatibility, cover footprint markers, F-key reload and38-check rendered fixture.
+- scenes/previews/floor_gallery.tscn: Opt-in gallery entry scene; production main scene unchanged.
+- scenes/previews/floor_layouts/crypt_chamber.tscn: Hand-authored perimeter prison beds/supplies/banners/weapons cluster with native DecorProp collision.
+- scenes/previews/floor_layouts/archive_chamber.tscn: Hand-authored shelf islands, research/supply cluster and brass-edged teal runner.
+- scenes/previews/floor_layouts/b1_crypt.tscn: Explicit three-room B1 cluster placement/orientation at actual authored room centers.
+- scenes/previews/floor_layouts/b2_archive.tscn: Explicit three-room B2 shelf-layout placement/orientation.
+- scenes/previews/floor_layouts/b3_ritual.tscn: Symmetric B3 columns, altar/relic, brass circle and bordered procession rugs; central lane clear.
+- scenes/previews/basement_visual_style.gd: Optional root/centers/floor tint/ambient/fill/torch settings; duplicated flame materials; N158 defaults retained.
+- tools/run_visual_trial.ps1: Add -Gallery entry option while retaining unique copy/custom user-dir and default N158 flow.
+- specs/001-integrate-basement-stage/tasks.md: Preimplementation N159 scope/AC, preview-nav scope adjustment and final complete/pending state.
+- specs/001-integrate-basement-stage/validation.md: Exact controlled38/38 and N15821/21 evidence, original0-point graphs, historical failures and unverified scope.
+- docs/project-changes-2026-11-14.txt: Append-only preimplementation, scope adjustment and complete file-purpose/results/limits/handoff record.
+- docs/validation/floor-diversity-2026-12-02/b1-after.png: Visually inspected actual B1 after tour capture at fixed sample/camera and settled frozen pose.
+- docs/validation/floor-diversity-2026-12-02/b1-before.png: Visually inspected actual B1 before tour capture at fixed sample/camera and settled frozen pose.
+- docs/validation/floor-diversity-2026-12-02/b2-after.png: Visually inspected actual B2 after tour capture at fixed sample/camera and settled frozen pose.
+- docs/validation/floor-diversity-2026-12-02/b2-before.png: Visually inspected actual B2 before tour capture at fixed sample/camera and settled frozen pose.
+- docs/validation/floor-diversity-2026-12-02/b3-after.png: Visually inspected actual B3 after tour capture at fixed sample/camera and settled frozen pose.
+- docs/validation/floor-diversity-2026-12-02/b3-before.png: Visually inspected actual B3 before tour capture at fixed sample/camera and settled frozen pose.
+- docs/validation/floor-diversity-2026-12-02/historical-36-of-38.log: Historical36/38 result before private uppercase Floor_ compatibility.
+- docs/validation/floor-diversity-2026-12-02/historical-route-diagnostics.log: Exact missing B2/B3 routes before compatibility; history, not final acceptance.
+- docs/validation/floor-diversity-2026-12-02/initial-diagnostics.txt: Historical narrative/finder/graph failures and preview-only fixes; retained warnings.
+- docs/validation/floor-diversity-2026-12-02/launcher-initial.log: Actual initial -Gallery -Capture fresh snapshot setup; initial run failed/was stopped, not final acceptance.
+- docs/validation/floor-diversity-2026-12-02/n158-regression.log: Actual N15821/21 rendered regression after shared-adapter changes.
+- docs/validation/floor-diversity-2026-12-02/README.md: Launch/tour instructions, exact variant content, original-nav issue, checks and limitations with reference source.
+- docs/validation/floor-diversity-2026-12-02/rendered-final.log: Final actual gallery38/38 rendered result plus original B2/B3 graph0points and native warnings.
+- docs/validation/floor-diversity-2026-12-02/trial-paths.json: Actual launcher-created disposable project/runtime/custom user directory.
+- docs/validation/floor-diversity-2026-12-02/manifest.json: All N159 included file purposes, plus separately preserved incoming cache observation.
+Separately preserved incoming file: .godot/uid_cache.bin — already modified from prior work/editor observation; not task-authored or hand-edited. Temporary preview project/user directory ArcanaVisualTrial-57809e73507141909c6d90c8ccc160ea recorded in trial-paths.json; no real saves/settings touched.
+
+N159 handoff: interactive tested gallery opened from recorded isolated snapshot; process16068 observed running, B1 candidate READY and no startup script/runtime errors. Earlier task-owned N158 interactive process17216 closed only after exact old-snapshot command-line match. F1/F2/F3 floor selection/F6 original-candidate reload available. Final PowerShell parser/source whitespace and git diff --check pass. Current day/night response remains advisory; no new mechanic/state/save implementation.
+
+========================================================================
+N160 PREIMPLEMENTATION — MAIN LAYOUTS + DAY/NIGHT, NO FLOOR FILTERS (2026-12-02)
+Direct user scope: integrate map proposals into gameplay and apply day/night; explicitly reject per-floor color filters. Proposed actual maps maintain original source materials/common neutral light; vary structures/decor/collision and share day/night phase. Detailed AC/owner boundaries in active tasks.md. Owner approval/explicit override question pending per constitutionI; isolated implementation/verification can proceed, production affected systems remain untouched until response. Planned files include production layout scenes, optional navigation footprint helper, day/night state/stage/AI/UI/rest/ingredient integration, focused tests/launch/evidence and task/validation/ledger; exact final manifest to follow. Preserve all incoming N158/N159 and UID cache. No owner sign-off, verification, generator or commit/push claimed.
+
+N160 authorization: user explicitly confirms having obtained all required authority ('Mình đã xin được tất cả các quyền hạn'); production integration now authorized within recorded scope. Do not claim independent named-owner review/acceptance; this is user-reported coordination authorization.
+
+N160 user steering: replace proposed2-room cycle with live5-minute complete day/night cycle (150sday+150snight). This supersedes room-clear scheduling/pending transition. Shared active-game clock pauses for gameplay menus/dialogue/loading/death, persists as world state, smooth live lighting/sky transitions; current encounter profiles stay entry-locked for consistency while new rooms use current phase. No room-clear clock advancement. Task AC updated before timer implementation/runtime claims.
+
+
+========================================================================
+N160 FINAL — MAIN LAYOUTS + LIVE FIVE-MINUTE CYCLE (2026-12-02)
+STATUS: implemented and controlled-runtime verified under user-reported all required authority; no independently obtained named-peer sign-off. Supersedes proposed2room schedule/rejected per-floor filters.300active seconds150Day+150Night;6s shared natural-light/sky transition. Menus/dialogue/loading/death suspend; existing flags save clock15s/boundary/native save and retain across checkpoint inventory rollback. Active room/laterwaves entry-lock while clock/light continue. Normal main menu enters actual new maps. Native uppercaseFloor_ graph compatibility/derived wide-cover footprints; floor/wall/gameplay anchors preserved, no generator.
+INTEGRATION/OWNERS: map Lam/Quan; AI Duy; Player/HUD Bao; Garden Lam/sharedsavedstate under user-confirmed authorization. Stage clockbadge/contactshadow; Knight1.2speed/dash/1.15interval, Mage1.25interval, existingheavy1.25speed/.9interval/.75maxHP; no stacking/heal/slow loss. Bosses/slash/ice shield unchanged. First-entry-night unique chest herb, native pickup/checkpoint/trade10Gold and atomic1herb+1pineapple->2healingpotions. Garden rest nextboundary without healing/crop timestamp change. Natural materials/common light, no N158 HUD reskin.
+VERIFIED: native rendered61core/4normalmenu/10cover-respawn-jump-badge; opening33/HUD201/Garden34 rendered; waves371PASS0fail/tactics39zero failures headless. Final B1-only practice correction reran33/61/4. Native A*/physicalcapsule/mainaisles/real AI pursuit/respawn checked. Original3map geometry/protected-anchor invariants and source snapshot hashes pass. Final focused scripts no exceptions; all fixtures custom-user isolated; existing regression guard and waveDay baseline modifications TEMP ONLY. Thresholds seeded/accelerated plus actual frame progression, not full5minute stopwatch campaign.
+HISTORY: initialcore60/61 fixture omitted actual Gardenarrival flag and rest correctly rejected in dialogue; fixed setup61/61. Opening then errored/hung from omitted four practice props afterDecor swap; restored exact globalpositions/collisions, stopped only matching snapshot process, unchangedopening33/core61/menu4 pass. No acceptance weakened. Existing vendorBattleFX UIDfallback/CheatMenu anchors/repeated-state warnings persist. Initial startupshutdown diagnostics retained. Source editor UIDcache modified, origin unproven, preserved.
+UNFINISHED/LIMITS: Web ZIP/export NOT rebuilt; naturalcampaign/balance/allcorners/physicalphone/touch/Safari/Web/frame-time/independent reviewer/aesthetic acceptance unverified. Non-room engaged actors defer profile to laterphase/clear signal; basements use consistent roomlock. Preexisting portrait onboarding clipping; badge fits. Controlled clearedroom screenshots may show native rewardmarkers; brewing topcapture not bottomrecipe, verified by assertions. Original source editor leftintact; no source shellgame launch, generator/externalart/upload/commit/push. Active spec/tasks/validation and evidenceREADME fully distinguish these states.
+INCLUDED FILES AND PURPOSES:
+- levels/level_1/basement_1.tscn: Integrate crypt Decor; preserve floor/wall/anchors/dummy.
+- levels/level_1/basement_2.tscn: Integrate archive Decor and native uppercase Floor_ compatibility.
+- levels/level_1/basement_3.tscn: Integrate ritual Decor and native uppercase Floor_ compatibility.
+- levels/objects/layouts/crypt_chamber.tscn: Authored perimeter beds/supplies/banners and native prop collision.
+- levels/objects/layouts/archive_chamber.tscn: Authored paired shelf islands, research cluster and local cloth runner.
+- levels/objects/layouts/b1_crypt.tscn: Three crypt clusters plus four original practice props at original global positions/collisions.
+- levels/objects/layouts/b2_archive.tscn: Three archive clusters at existing room centers.
+- levels/objects/layouts/b3_ritual.tscn: Symmetric columns/altar/relic/bordered rugs; central aisle clear.
+- levels/objects/layouts/layout_navigation.gd: Derived wide-cover footprint markers; no map/mesh generation.
+- scripts/world_cycle.gd: Saved normalized300s active cycle,150sphases, migration/unique room/chest tracking.
+- scripts/autoload/game_manager.gd: Live clock,15s/boundary saves, pause guards, entry/chest phases and safe rest.
+- scripts/world_cycle_stage.gd: Common natural lighting/sky6s transitions, countdown badge and contact shadow.
+- scripts/contact_shadow.gd: Cosmetic soft down-ray shadow from trial, no collision body.
+- levels/stage.gd: Install cycle presentation after native stage registration.
+- levels/objects/room/basement_room.gd: Capture entry combat/chest phase; room clear never advances clock.
+- scripts/day_night_enemy.gd: Knight/Mage/existing-heavy profiles, combat lock, no stacking/heal/slow loss.
+- scripts/enemy.gd: Deferred phase profile setup and world phase signal integration.
+- scenes/enemies/enemy_tactics.gd: Compose phase dash multiplier; preserve native telegraph.
+- levels/objects/rest_station.gd: Garden native interaction waits next phase; cosmetic bed without blocking collider.
+- levels/level_1/garden.tscn: Place rest station at22,1,17.
+- scripts/item_catalog.gd: Moon herb material/icon using existing farm art; material slot label.
+- levels/objects/experience_point/floor_clear_chest.gd: One persisted night-entry herb via native unique claims; exclude from random pool.
+- levels/sketch/farm_controller.gd: Atomic1herb+1pineapple ->2healing potions; preserve four recipes.
+- ui/inventory_menu.gd: Material description without equipment action.
+- scenes/previews/floor_gallery.gd: Retire rejected per-floor palette; common neutral options/titles.
+- tests/day_night_gameplay_check.gd: 61-check isolated rendered clock/state/AI/loot/Garden/map physics fixture.
+- tests/day_night_gameplay_check.tscn: Focused integration fixture entry.
+- tests/main_entry_day_night_check.gd: Actual production menu NewGame entry and encounter assertions.
+- tests/main_entry_day_night_check.tscn: Normal main entry fixture entry.
+- tests/layout_combat_respawn_check.gd: Actual shelf AI pursuit, respawn/movement/jump and badge viewport checks.
+- tests/layout_combat_respawn_check.tscn: Rendered cover/respawn fixture entry.
+- specs/001-integrate-basement-stage/spec.md: Accepted live timed cycle/common natural palette design addendum.
+- specs/001-integrate-basement-stage/tasks.md: Authorization, superseding acceptance and final checked/pending task state.
+- specs/001-integrate-basement-stage/validation.md: Exact runtime evidence, historical failures and unverified boundaries.
+- docs/project-changes-2026-11-14.txt: Cumulative every-file purpose/integration/results/limitations ledger.
+- levels/objects/layouts/layout_navigation.gd.uid: Engine-generated stable script identity, retained with script.
+- scripts/world_cycle.gd.uid: Engine-generated stable script identity, retained with script.
+- scripts/world_cycle_stage.gd.uid: Engine-generated stable script identity, retained with script.
+- scripts/contact_shadow.gd.uid: Engine-generated stable script identity, retained with script.
+- scripts/day_night_enemy.gd.uid: Engine-generated stable script identity, retained with script.
+- levels/objects/rest_station.gd.uid: Engine-generated stable script identity, retained with script.
+- tests/day_night_gameplay_check.gd.uid: Engine-generated stable script identity, retained with script.
+- tests/main_entry_day_night_check.gd.uid: Engine-generated stable script identity, retained with script.
+- tests/layout_combat_respawn_check.gd.uid: Engine-generated stable script identity, retained with script.
+- docs/validation/main-day-night-2026-12-02/snapshot-setup.log: Actual isolated runtime/setup output; exact final/historical role in README.
+- docs/validation/main-day-night-2026-12-02/map-invariants.json: Original Floor/Wall and protected anchor comparison to HEAD.
+- docs/validation/main-day-night-2026-12-02/gameplay-preserved-final.log: Actual isolated runtime/setup output; exact final/historical role in README.
+- docs/validation/main-day-night-2026-12-02/main-entry-final.log: Actual isolated runtime/setup output; exact final/historical role in README.
+- docs/validation/main-day-night-2026-12-02/layout-combat-initial.log: Actual isolated runtime/setup output; exact final/historical role in README.
+- docs/validation/main-day-night-2026-12-02/waves-regression.log: Actual isolated runtime/setup output; exact final/historical role in README.
+- docs/validation/main-day-night-2026-12-02/tactics-regression.log: Actual isolated runtime/setup output; exact final/historical role in README.
+- docs/validation/main-day-night-2026-12-02/quick_item_hud_check-regression.log: Actual isolated runtime/setup output; exact final/historical role in README.
+- docs/validation/main-day-night-2026-12-02/garden_trade_check-regression.log: Actual isolated runtime/setup output; exact final/historical role in README.
+- docs/validation/main-day-night-2026-12-02/opening-final.log: Actual isolated runtime/setup output; exact final/historical role in README.
+- docs/validation/main-day-night-2026-12-02/gameplay-initial.log: Historical failed fixture output, superseded by final passes.
+- docs/validation/main-day-night-2026-12-02/opening_onboarding_check-regression.log: Historical failed fixture output, superseded by final passes.
+- docs/validation/main-day-night-2026-12-02/startup-initial.log: Actual isolated runtime/setup output; exact final/historical role in README.
+- docs/validation/main-day-night-2026-12-02/n160-b1-day.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/n160-b1-night.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/n160-b2-cover-pursuit.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/n160-b2-day.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/n160-b2-night.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/n160-b3-day.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/n160-b3-night.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/n160-clock-540x960.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/n160-clock-844x390.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/n160-main-new-game.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/n160-moon-brewing.png: Actual native capture; controlled conditions/inspection limitations in README.
+- docs/validation/main-day-night-2026-12-02/README.md: Evidence instructions, conditions, result summary and limitations.
+- docs/validation/main-day-night-2026-12-02/source-snapshot-hashes.json: SHA256 source/tested snapshot equality report.
+- docs/validation/main-day-night-2026-12-02/manifest.json: Complete N160 task file-purpose inventory; preserved observed cache separately.
+- .godot/uid_cache.bin: Separately preserved observed tracked cache, not task-authored; origin unproven.
+
+N160 final handoff: git diff --check and scoped source trailing-whitespace check pass (CRLF normalization warnings only).40/40 source/test SHA256 comparisons match tested snapshot. Final8acceptance/regression logs contain0SCRIPT ERROR/ERROR lines. Opened normal main menu from tested snapshot with a NEW custom user directory; original source editor untouched. Startup running/log observed separately; not fullcampaign acceptance.
+- docs/validation/main-day-night-2026-12-02/interactive-paths.json: Actual handoff process/project/log and fresh isolated save directory.
+- docs/validation/main-day-night-2026-12-02/main-interactive.log: Observed native main menu startup log, not gameplay/campaign acceptance.
+
+========================================================================
+N161 PREIMPLEMENTATION — ELEMENTAL MARK/STATUS ICON IMAGES (2026-12-02)
+User requests generation, not runtime integration. Inspected actual4combo marks,3skill statuses,2potion buffs and healing feedback/poison debuff. Scope11separate transparent pixel-stylePNG proposals; no gameplay/stat/save/camera/map edits, oldart overwrite or slash/ice-shieldVFX change. Bao presentation, no cross-owner implementation. Preserve N158-N160/observedUIDcache. Promptset: docs/art/element-status-icons-2026-12-02/prompts.json. AC/task state recorded before generation; final exactfiles/alpha/inspection/results/limits follows. Built-in imagegen, not CLI.
+
+
+N161 FINAL — GENERATED ELEMENTAL MARK/STATUS PNG PROPOSALS (2026-12-02)
+Implemented:11standalone1254x1254RGBA images using built-inimagegen, onecallperasset, transparent_background=true.4marksPhong/Hoa/Bang/Loi;5buffsATK/speed/ice-shield/protection/strength; instantaneoushealing and poisondebuff included/distinguished. All visuallyinspected inline, PNGs copiedunchanged into workspace, prompts/mapping/HTMLgallery preserved. No runtimebindingoroldartreplacement. Bao presentationassets only; no map/AI/sharedsave/gameplay/stat/HUDsource or slash/ice-shieldVFX change. N158-N160 dirtywork/cache preserved.
+Verified:11/11validRGBA PNGdecode/truealphachannel/SHA256copy equality. Visibleartalpha>=128doesnottouchcanvas. Strictzeroalphaedge check failed due generator alpha1/255edgepixels, diagnosed/documented, not erased or claimedexactzero. EarlierSystem.Drawing audit compilefailed due missingCommonreference; read-onlyNodePNGdecode supersedes. No imagepostprocessing. Exactuniform48pxgrid, final24pxreadability/in-gamebinding/browsergallery/physicaldevices/export/atlas/useraestheticacceptance pending/unverified. No gameplaytests rerun for unboundassets, no commit/push/upload or teammateacceptance.
+INCLUDED FILES AND PURPOSES:
+- assets/ui/element_status_v1/mark_wind.png: Ấn Phong — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/mark_fire.png: Ấn Hỏa — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/mark_ice.png: Ấn Băng — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/mark_lightning.png: Ấn Lôi — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/buff_attack.png: Tăng công — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/buff_speed.png: Tăng tốc — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/buff_ice_shield.png: Khiên băng — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/buff_protection.png: Hộ mệnh — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/buff_strength.png: Cường lực — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/effect_healing.png: Hồi phục — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/debuff_poison.png: Nhiễm độc — standalone generated transparent PNG proposal; not runtime-bound.
+- assets/ui/element_status_v1/mark_fire.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- assets/ui/element_status_v1/buff_attack.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- assets/ui/element_status_v1/mark_wind.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- assets/ui/element_status_v1/buff_strength.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- assets/ui/element_status_v1/buff_ice_shield.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- assets/ui/element_status_v1/mark_ice.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- assets/ui/element_status_v1/buff_protection.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- assets/ui/element_status_v1/mark_lightning.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- assets/ui/element_status_v1/buff_speed.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- assets/ui/element_status_v1/effect_healing.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- assets/ui/element_status_v1/debuff_poison.png.import: Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.
+- docs/art/element-status-icons-2026-12-02/prompts.json: Exact eleven built-in imagegen prompts.
+- docs/art/element-status-icons-2026-12-02/outputs.json: Generated-source to workspace-destination mapping.
+- docs/art/element-status-icons-2026-12-02/validation.json: RGBA alpha/visible bounds/hash equality audit for all eleven files.
+- docs/art/element-status-icons-2026-12-02/preview.html: Local gallery referencing original images with CSS display sizes, no raster edit.
+- docs/art/element-status-icons-2026-12-02/README.md: Source effect mapping, generation mode, checks and unverified integration limits.
+- docs/art/element-status-icons-2026-12-02/manifest.json: Full N161 task file-purpose inventory.
+- specs/001-integrate-basement-stage/tasks.md: N161 preimplementation acceptance and final complete/pending state.
+- specs/001-integrate-basement-stage/validation.md: Image-only validation and initial diagnostic history.
+- docs/project-changes-2026-11-14.txt: Cumulative per-file purpose, status, integration/results/limitations.
+Separately preserved: .godot/uid_cache.bin incoming/editor cache, not task-authored/hand-edited/discarded.
+
+
+========================================================================
+N162 PREIMPLEMENTATION — B2 BENCH REMOVAL + NEW ICON INTEGRATION (2026-12-02)
+User directs removing bench-like long props fromB2 and wiring N161icons into game. Map actual rendered bench shapes correspond ShelfWest/East in shared archivechamber, repeated3rooms. Planned scope archivechamber; shared statusicontexturemap; Player combo-mark presentation; PlayerHUD skill/potion/heal/poison presentation;11PNG importsize caps128; focused fixture and adapt existing N160 shelfpursuit acceptance to requested openfloor; docs/tasks/validation/evidence. Preserve researchdesk/chair/boxes/banner/runner, mechanics/realassetbytes/otherincomingwork/cache. Prior user confirms allrequired ownership authority; no named-peer signoff. AC recordedbeforeimplementation; notyetverified. No generators/commit/push.
+
+
+N162 FINAL — B2 BENCH REMOVAL + NEW ICONS IN MAIN GAME (2026-12-02)
+Implemented:removeShelfWest/Eastbench-like longshapes fromsharedarchivechamber in3B2rooms; modelresource/colliders/derivedblockersgone, otherprops andfloor/wall/anchors retained. Bindall11N161generatedimages via StatusIcons:4worldcombo billboards,3skillbuffs,2potionbuffs, instanthealingfeedback and poisondebuff. ComboMarkLabelemptyanchorretained fornativevisibility/timer/API; oneSprite3D pertarget. HUDnative labels/countdowns/shieldbar retained, healingbounded32px. No stats/comboeffects/timer/reward/save/quickslotitemart orslash/ice-shieldVFXchange. SourcePNG11/11unchanged,11importsidecarscap128. Prioruserconfirmsownershipauthority; no named-peeracceptanceinvented.
+Verified:Godot4.7.2Compatibility/ANGLE D3D11AMD780M nativeicons44/44/layout11/11/HUD201/201/combo62/0fail/livecycle61/61/mainmenu4/4; headlesswaves371PASS0fail.754assertions/7exit0/final0SCRIPTERRORorERRORlines. RealB2warrior19.6067->2.9599m,0detour throughopenedbencharea; realrespawn/move/jumpchecked. All11runtimeimages128pxafterengine-reimport insnapshot; source20/20hashmatch. Inspected4mark/B2/HUDdesktopandviewportcaptures. Controlledclearflags/addedenemies/invincibleplayer, nativeguideclose/fixturetoastsuppression andchestmarkers, notnaturalcampaign.
+History/errors:initialfixture assumedwarriorFSMnonnull, fixedfixtureonly.33/44diagnosticcached1254textures despiteimportsetting; timestampscaninsufficient. OfficialEditorFileSystem.reimport_files calledbytemporarysnapshoteditorplugin, final128pxpass. Originalsourceeditorcachedimportstateunverified/notforciblymodified, freshimportverified. Firstwave371passhad2manualdetachedstageclockerrors becauseintendedDaybaselinefreeze missed; correcttempGameManagerprocessfreeze, final371clean. Existingregressionsourceguardsuntouched; N160focusedlayouttest explicitlyupdated to requestedopenroute. VendorBattleFXUIDfallback/CheatMenuanchors/repeatedstatewarningspersist.
+Limitations/unfinished:fullcampaign/balance/allcorners/performance/physicalphones/touch/Safari/Web/export/independentownerreview or aestheticacceptanceunverified. Webnotrebuilt; originalsaves/settings/editor preserved. No map/librarygenerator/cachehandedit/discard/upload/commit/push. SourcePNG remains1254original; imported128settings/runtimeproved inisolatedcopy, cachedsourceEditorstate notclaimed. SourcewhitespacecheckpasswithCRLFwarningsonly.
+INCLUDED FILES AND PURPOSES:
+- levels/objects/layouts/archive_chamber.tscn: Remove two bench-like shelf islands and unused shelf resource; preserve other archive props.
+- scripts/status_icons.gd: Shared preloaded texture mapping for all eleven existing mark/status meanings.
+- scripts/status_icons.gd.uid: Engine-generated script identity copied from isolated import.
+- scenes/player/player.gd: Render new world mark billboards under native lifecycle anchor; no combo logic change.
+- ui/player_hud.gd: Newskill/potion/heal/poison glyphs,24pxskill slots/32pxhealing feedback; native labels/timers retained.
+- tests/status_icons_check.gd: 44-check actualB2rendered icon/resource/lifecycle/HUD fixture with isolated saves.
+- tests/status_icons_check.gd.uid: Engine-generated fixture identity.
+- tests/status_icons_check.tscn: Focused native fixture entry.
+- tests/layout_combat_respawn_check.gd: Update old shelf-detour acceptance to requested open B2 route plus absent3roomislands.
+- specs/001-integrate-basement-stage/spec.md: Accepted N162 presentation/open-floor rules.
+- specs/001-integrate-basement-stage/tasks.md: PreimplementationAC/authorization and finalcomplete/pendingstate.
+- specs/001-integrate-basement-stage/validation.md: Exactfinal/historicalevidence and limitations.
+- docs/art/element-status-icons-2026-12-02/README.md: Supersede priorimage-only statement with N162integration status.
+- docs/art/element-status-icons-2026-12-02/preview.html: Update gallery integration label; originalPNGdisplay unchanged.
+- docs/project-changes-2026-11-14.txt: Cumulative everyincludedfilepurpose/integration/results/limits record.
+- assets/ui/element_status_v1/mark_fire.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- assets/ui/element_status_v1/buff_attack.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- assets/ui/element_status_v1/mark_wind.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- assets/ui/element_status_v1/buff_strength.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- assets/ui/element_status_v1/buff_ice_shield.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- assets/ui/element_status_v1/mark_ice.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- assets/ui/element_status_v1/buff_protection.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- assets/ui/element_status_v1/mark_lightning.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- assets/ui/element_status_v1/buff_speed.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- assets/ui/element_status_v1/effect_healing.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- assets/ui/element_status_v1/debuff_poison.png.import: Set process/size_limit128 for new generated texture; retain originalPNG.
+- docs/validation/status-icons-b2-2026-12-02/n162-icons-initial.log: Historical or engine import diagnostic output; exactrole/history in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-icons-diagnostic.log: Historical or engine import diagnostic output; exactrole/history in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-icons-capture-final.log: Finalnative/headlessruntime evidence output; counts/conditions in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-layout-final.log: Finalnative/headlessruntime evidence output; counts/conditions in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-hud-regression.log: Finalnative/headlessruntime evidence output; counts/conditions in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-combo-regression.log: Finalnative/headlessruntime evidence output; counts/conditions in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-cycle-regression.log: Finalnative/headlessruntime evidence output; counts/conditions in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-main-entry.log: Finalnative/headlessruntime evidence output; counts/conditions in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-waves-regression.log: Historical or engine import diagnostic output; exactrole/history in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-waves-final.log: Finalnative/headlessruntime evidence output; counts/conditions in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-import.log: Finalnative/headlessruntime evidence output; counts/conditions in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-reimport.log: Historical or engine import diagnostic output; exactrole/history in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-engine-reimport.log: Historical or engine import diagnostic output; exactrole/history in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-texture-probe.log: Historical or engine import diagnostic output; exactrole/history in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-texture-probe-after.log: Finalnative/headlessruntime evidence output; counts/conditions in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-b2-all-marks.png: Native finalactualscene capture; controlledsetup/inspectionlimits in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-hud-540x960.png: Native finalactualscene capture; controlledsetup/inspectionlimits in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-hud-844x390.png: Native finalactualscene capture; controlledsetup/inspectionlimits in README.
+- docs/validation/status-icons-b2-2026-12-02/n162-hud-active.png: Native finalactualscene capture; controlledsetup/inspectionlimits in README.
+- docs/validation/status-icons-b2-2026-12-02/b2-open-route.png: Native finalactualscene capture; controlledsetup/inspectionlimits in README.
+- docs/validation/status-icons-b2-2026-12-02/trial-paths.json: Actualisolatedproject/runtime/customuserdirectory.
+- docs/validation/status-icons-b2-2026-12-02/reimport-helper.gd.txt: Temporary editoronly reimport helper preserved as text; never installed in source.
+- docs/validation/status-icons-b2-2026-12-02/source-snapshot-hashes.json: StaticSHA256preservation/source-snapshot comparison report.
+- docs/validation/status-icons-b2-2026-12-02/original-png-preservation.json: StaticSHA256preservation/source-snapshot comparison report.
+- docs/validation/status-icons-b2-2026-12-02/README.md: Exactchecks/conditions/results/history/unverifiedboundaries.
+- docs/validation/status-icons-b2-2026-12-02/manifest.json: CompleteN162file-purpose inventory; incomingcacheobserved separately.
+Separatelypreserved incoming .godot/uid_cache.bin: observedmodifiedcache, nottask-authored/handedited/discarded.
+
+========================================================================
+N163 PREIMPLEMENTATION — ARMOR + ULTIMATE WEAPON EVOLUTION (2026-12-02)
+User requests generation/integration. User confirms reversible character-derived tiers0/1/2 and+1/+2weapon damage, armor art+secondary stats with+1/+3HPexamples. Fouractivefamilies sword/axe/spear/dagger; starterlegacyexcluded, retired offhands remainretired. Proposedthree armors stated: lightHP1/speed.5, guardianHP2/CD.25, heavyHP3 via nativeGarden/chest.11newPNG prompts in docs/art/equipment-evolution-2026-12-02/prompts.json. Plan catalog/derivedinventory/equipmentart/ultimatepublish/inventoryandtradepresentation/loot/thrownrecovery integration, focusedisolatedfixtures/relevantregressions andcumulativedocs. OwnershipBao/Lam andsharedsave underprioruserallrequired authority, notnamed-peeracceptance. Preserveallincomingdirtywork/cache, no generator/commit/push. Acceptance recordedbeforeimplementation; generation/runtimeunverified.
+
+N163 art steering before implementation: user explicitly asks evolutions based on actual original weapon art. Regenerate8weapon outputs using each exact original catalog AtlasTexture cell as reference (32px source region exported byte-for-pixel by Godot; no creative alteration), preserve silhouette/grip/head and add tier details; generic initial8drafts superseded and mustnot be wired into game.3armor outputs remain applicable. Reference PNGs and exact prompts to be retained. No change to accepted mechanics.
+
+
+N163 FINAL — THREE ARMORS + ORIGINAL-DERIVED ULTIMATE WEAPON EVOLUTIONS (2026-12-02)
+Implemented under prior user-reported allrequired coordination authority, not independent named-peer approval. User selects reversible character learned-ultimatecount0/1/2 and+1/+2damage; armor art/secondary stats. Subsequent user steering requires exact original weapon references. Final11PNG are3armors plus8weapon evolutions, TierIfromoriginal32pxcatalogcell, TierIIfromoriginal+TierI. Initialgeneric8weapon drafts superseded/neverintegrated. Built-inimagegen transparentmode; originalgeneratedPNGs preserved, engineimport cap128, no rasterpostprocessing.
+Integration: Catalog purederived tier forms, same baseID/UID/enchant/count, all current/future weapons, selectedultimate/respec/save/checkpoint/floorweapon handling; Kiếm cũ art/stats/unlimitedenchants retained and retired offhands unchanged. Fourfamilies gain total+1/+2damage only, same tempo/reach/width/crit. Held/floorart normalizedworldwidth1.12; no hitbox/body/slash/ice-shield modifications. LightarmorHP1/speed.5, guardian existingarmorIDHP2/CD.25, heavyHP3, Garden60/80/100Gold+visible stats, nativechestpool. No heal/stack; real inventory detail and shortlabels. Base resonance description corrected to existing+2skilldamage, no new effect change.
+Verified: nativeGodot4.7.2Compatibility/ANGLE D3D11AMD780M focused109/109 afterfinalsource, mainmenu4, Garden34, melee76, lowthrow10, combo62, HUD201.496assertions in7acceptedlogs pass/exit0/0SCRIPTERRORorERRORlines. Four actual evolved-weapon ordinary attack contacts and existingcritical handling, real skillpurchases/nativeNPCbuttonbuys/save/load/checkpoint/pickup/noheal checks.35/35source/test/PNG/importSHA256match. All11RGBAimages truealpha/no alpha>=128clippededges; approximatepixelart, not exactlogicalgrid proof. Captured4swordfacings and4strikes, sampled default/front/back/inventory/shopvisuals.
+Known failures/history: legacyinventory155/174 fails19older expectations; control without newarmors/guardianCD/art (no ultimates learned) has same19labels,153/172. Not fullhistoricalcheckout or all-test-green. OldSPenchant/catalog10/reach/resonance/EXP/menu/hotkey expectations retained; sourcefixture unchanged, tempguard and earliermaterialslotcount adapted only in copy. Firstfocusedfixture wrongGardenFarmControllerpath and AtlasTextureidentitycomparison fixed in fixture, not productionhack; final109passes. ExistingvendorBattleFXUIDfallback/CheatMenuanchor/repeatedstatewarnings persist.
+Limits/unfinished: naturalcampaignbalance/chestdistribution/fullfacingindependentreview/frame-time/physicalphone/touch/Safari/Web/export and independentowner/aestheticacceptance unverified. Controlledclearedrooms/grantedSP/items/invincibility/fixtureguideclose/toastsuppression are not fullcampaign; deliberateextraacquisition/purchases explain duplicateinventoryicons. Armor has equipmentart/stats, not newFoxybodyanimations. Sourceeditor cachedimportstate unforced, freshsnapshot128verified; sourcecache/saves/settings never test-mutated or handedited/discarded. Webnotrebuilt; existingall_resources filter includes newequipment, docsalreadyexcluded. No map/librarygenerator/upload/commit/push. IncomingN158-N162/cache preserved.
+INCLUDED FILES AND PURPOSES:
+- scripts/item_catalog.gd: Three armor definitions/art/stats/short labels; pure derived weapon tier names/art/+1/+2damage, immutable base catalog, world pixel normalization and accurate matching-resonance text.
+- scripts/inventory_state.gd: Derived nonserialized evolution tier and current-tier slot definitions/textures; preserve original itemIDs/UIDs/enchants.
+- scripts/autoload/game_manager.gd: Count chosen-element learned ultimates, synchronize derived inventory tier before notifications/load; armor trade prices60/80/100Gold.
+- scenes/player/player.gd: Apply armor speed/cooldown secondary stats; resolve current evolved held art at original world scale; preserve native HP/noheal mechanics.
+- scenes/player/thrown_weapon.gd: Keep existing floor/flight weapon art synchronized through evolution/respec, preserving item UID and cast damage snapshot.
+- ui/inventory_menu.gd: Resolve evolved item art/names/stats across list/details/enchant UI; readable short labels and armor secondary/tier details.
+- ui/player_hud.gd: Neutral weapon-slot art uses the derived inventory texture helper; other status/skill presentation retained.
+- ui/skill_tree_layout.gd: Ultimate details explain tier damage, respec and Kiếm cũ exclusion.
+- levels/sketch/farm_controller.gd: Current-tier weapon name/art in buy/sell and armor stats visible before purchase; preserve native transaction guards.
+- levels/objects/experience_point/chest_pickup.gd: Native chest-drop item artwork resolves current character tier.
+- tests/equipment_evolution_check.gd: 109-assertion isolated actual-scene gear/ultimate/save/rollback/pickup/nativehit/armor-shop fixture.
+- tests/equipment_evolution_check.gd.uid: Engine-generated fixture identity from isolated import.
+- tests/equipment_evolution_check.tscn: Focused actual-scene fixture entry.
+- specs/001-integrate-basement-stage/spec.md: Accepted N163 rules and explicit original-art-reference steering.
+- specs/001-integrate-basement-stage/tasks.md: Preimplementation acceptance/ownership and final verified/pending state.
+- specs/001-integrate-basement-stage/validation.md: Exact runtime/static/image/history/control evidence and remaining limits.
+- docs/project-changes-2026-11-14.txt: Cumulative every-file purpose/integration/result/history/limitations record.
+- assets/items/equipment_evolution_v1/armor_light.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/armor_guard.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/armor_heavy.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/sword_evolution_1.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/axe_evolution_1.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/spear_evolution_1.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/dagger_evolution_1.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/sword_evolution_2.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/axe_evolution_2.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/spear_evolution_2.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/dagger_evolution_2.png: Selected generated transparent equipment art; exact original references for weapon evolutions.
+- assets/items/equipment_evolution_v1/armor_guard.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- assets/items/equipment_evolution_v1/armor_heavy.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- assets/items/equipment_evolution_v1/armor_light.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- assets/items/equipment_evolution_v1/axe_evolution_1.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- assets/items/equipment_evolution_v1/axe_evolution_2.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- assets/items/equipment_evolution_v1/dagger_evolution_1.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- assets/items/equipment_evolution_v1/dagger_evolution_2.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- assets/items/equipment_evolution_v1/spear_evolution_1.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- assets/items/equipment_evolution_v1/spear_evolution_2.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- assets/items/equipment_evolution_v1/sword_evolution_1.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- assets/items/equipment_evolution_v1/sword_evolution_2.png.import: Engine-generated import metadata with size_limit128; retained sourcePNG.
+- docs/art/equipment-evolution-2026-12-02/prompts.json: Initial3armor prompts(selected) and8generic weapon prompts(superseded history).
+- docs/art/equipment-evolution-2026-12-02/references/n163-reference-axe.png: Exact original32pxcatalog AtlasTexture cell exported by Godot, unaltered reference.
+- docs/art/equipment-evolution-2026-12-02/references/n163-reference-dagger.png: Exact original32pxcatalog AtlasTexture cell exported by Godot, unaltered reference.
+- docs/art/equipment-evolution-2026-12-02/references/n163-reference-spear.png: Exact original32pxcatalog AtlasTexture cell exported by Godot, unaltered reference.
+- docs/art/equipment-evolution-2026-12-02/references/n163-reference-sword.png: Exact original32pxcatalog AtlasTexture cell exported by Godot, unaltered reference.
+- docs/art/equipment-evolution-2026-12-02/reference-evolution-prompts.json: Exact reference-based imagegen edit prompts, including original/first-evolution image roles.
+- docs/art/equipment-evolution-2026-12-02/second-evolution-prompts.json: Exact reference-based imagegen edit prompts, including original/first-evolution image roles.
+- docs/art/equipment-evolution-2026-12-02/outputs.json: Selected eleven generated source-to-workspace mappings only.
+- docs/art/equipment-evolution-2026-12-02/image-audit.json: FullRGBAdecode/alpha/visiblebounds/sourcePNGhash audit.
+- docs/art/equipment-evolution-2026-12-02/trial-paths.json: Actual refreshed disposable project/runtime/new isolatedN163 user directory.
+- docs/art/equipment-evolution-2026-12-02/preview.html: Side-by-side original/EvolutionI/EvolutionII and3armor gallery using originalPNG display.
+- docs/art/equipment-evolution-2026-12-02/README.md: Asset source mapping/rules/generation mode/paths/verification/limitations.
+- docs/validation/equipment-evolution-2026-12-02/n163-import.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/n163-final-import.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/n163-equipment-initial.log: Historical failed fixture or inventory/control output, retained and not claimed green.
+- docs/validation/equipment-evolution-2026-12-02/n163-equipment-combat-final.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/n163-trade-regression.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/n163-melee-regression.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/n163-throw-regression.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/n163-inventory-regression.log: Historical failed fixture or inventory/control output, retained and not claimed green.
+- docs/validation/equipment-evolution-2026-12-02/n163-inventory-feature-disabled.log: Historical failed fixture or inventory/control output, retained and not claimed green.
+- docs/validation/equipment-evolution-2026-12-02/n163-combo-regression.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/n163-hud-regression.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/n163-original-reference.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/n163-armor_heavy-inventory.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-armor_light-inventory.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-armor-inventory.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-armor-merchant.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-axe-tier2-held.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-axe-tier2-swing.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-dagger-tier2-held.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-dagger-tier2-swing.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-spear-tier2-held.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-spear-tier2-swing.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-sword-final-facing-(-1.0, 0.0, 0.0).png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-sword-final-facing-(0.0, 0.0, -1.0).png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-sword-final-facing-(0.0, 0.0, 1.0).png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-sword-final-facing-(1.0, 0.0, 0.0).png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-sword-tier1-held.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-sword-tier2-held.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/n163-sword-tier2-swing.png: Native controlled actual-scene capture; setup/inspection scope in evidenceREADME.
+- docs/validation/equipment-evolution-2026-12-02/engine-reimport-helper.gd.txt: Exact temporary helper/control source as text, never installed in production.
+- docs/validation/equipment-evolution-2026-12-02/original-atlas-reference-helper.gd.txt: Exact temporary helper/control source as text, never installed in production.
+- docs/validation/equipment-evolution-2026-12-02/inventory-control-fixture.gd.txt: Exact temporary helper/control source as text, never installed in production.
+- docs/validation/equipment-evolution-2026-12-02/source-snapshot-hashes.json: 35/35SHA256 code/test/asset/import equality between source and testedsnapshot.
+- docs/validation/equipment-evolution-2026-12-02/n163-equipment-final-109.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/n163-main-entry.log: Actual final native/headless import or regression output; exactscope/counts in README.
+- docs/validation/equipment-evolution-2026-12-02/inventory-control-comparison.json: Exact19failure-label comparison, counts and control limitations.
+- docs/validation/equipment-evolution-2026-12-02/README.md: Finalruntime counts, history, controlledsetup and unverified boundaries.
+- docs/validation/equipment-evolution-2026-12-02/manifest.json: Complete N163 everyincludedfile-purpose inventory; separately preserved sourcecache observation.
+Separatelypreserved incoming .godot/uid_cache.bin: observed modified sourcecache, not task-authored/hand-edited/discarded.
+
+
+========================================================================
+N164 PREIMPLEMENTATION — PER-FLOOR TRADING NPCS / MAIN EQUIPMENT (2026-12-02)
+User asks integration plus shops per floor. Retain N163productiongear binding and verify through normalmenu/newNPCs. Planned newtrade-only FarmController subclass+packedscene, add1instance per actualB1/B2/B3, sharedexportedmerchanttitle/defaultGardenunchanged, focusednativefixture/docs/evidence. Reuseprices/canonicalinventory/derivedweaponart/Goldsave; no newfarm/crafting/loot/stock/economy rules. Safeopen/close/combat/range/stale callback guards, closeEscapeonce, no solidmerchantcollider. Prioruserallrequired authoritycoversmap/trade/equipment/UI; no named-peeragreement. Preserveincomingdirtywork/cache. PreimplementationAC/coords in tasks; exactfinalfiles/results/limitations follow. No generator/export/commit/push.
+
+## N165 — Frontal mushroom NPC and two mini-boss dialogue portraits (2026-12-02)
+User steering during N164: mushroom NPC must face viewer in world and dialogue; add dialogue portraits for both mini bosses. Use existing source sprite frames and native AtlasTexture portrait system, preserving art identity. Scope FarmController merchant frame (Garden and inherited floor traders), existing friendly mushroom NPC scene if separate; mushroom portrait front atlas cell; default portraits for Undead Executioner and Necromancer. No enemy AI/attack animation, dialogue text/timeline, new image synthesis or geometry change. Presentation Bao; map/trade Lam/Quan under earlier user-reported allrequired authority; no named-peer signoff inferred.
+AC before implementation: fixed frontal idle mushroom outside shop and front face on actual speaking turn; both mini bosses show matching original character art in real final-wave intro textbox; transparent correctly bounded atlas crops, no texture stretching/absent default. Native portrait and speaker-switch render checks plus existing boss intro/control/spawn regression; Garden and floor trade regressions after shared frame edit. Isolated snapshot/custom saves only. N164 earlier 129/129, entry5, Garden34, equipment109, waves371 passed; final files/evidence still being recorded. No generators/cachehandedit/Webexport/commit/push. Status in progress.
+
+========================================================================
+N164 + N165 FINAL — PRODUCTION INTEGRATION / NATIVE VERIFIED (2026-12-02)
+N164 adds trade-only merchants to actual B1(18,1,10),B2(-5,1,13),B3(23,1,-7), preserving N163 armor/current-tier weapons. Shared native Garden stock/prices/save/BuySell rules; no collider/new economy/farm/brew. Context/realcombat/death/pause/range/loading/dialogue guards, F/Escape ownership cleanup and native day/night clockfreeze/resume verified. Map Lam/Quan, trade Lam, equipment/UI Bao under prior user-reported allrequired authority; no independently obtained named-peer/reviewer acceptance.
+N165 user steering adds original frontal mushroom frame0 and matching dialogue atlas crop, plus default original-sprite portraits for UndeadExecutioner/Necromancer. Local inherited Executioner portrait scene selfmodulate2.8 after observing original darksprite nearly invisible against textbox. SourcePNG/globalpalette/dialoguetext/timelines/AI/combat unchanged; moving mushroom enemy unchanged. No newly generated/painted portraits or body armor animations claimed.
+N164 five accepted logs:129/129 merchants,5/5normalmenu,34/34Garden,109/109equipment,371PASSwaves/0fail (648assertions). N165 finalpostedit:18/18portrait,129/129merchants,34/34Garden,15/15bossdialogue (196assertions), allnativeexit0. Allnineacceptedgameplaylogs0SCRIPT ERROR/ERROR/FAILlines. NativeactualGardenandtwofinalwaveportraits inspected; boss regression tests interruption/retry/completion/spawn/control and unchangedDarkFairyintro. Floorfixture teleports tolocalNPCapproach then realPlayerwalk/input; fullspawnroute/naturalcampaign not driven. Controlledstoryseenflags/Gold/SP/invincibility; no real saves/settings used.
+Static:44/44N164+preservedgear SHA256 match tested snapshot;10/10N165source/test hash matches.95protectednodeblocks across3maps identicalHEAD(36/39/20):Floor/Wall/triggercollisions/gates/spawns/waves/rewards/checkpoints/PlayerCamera. NewUIDsidecars enginegenerated inisolatedcopy/copiedunchanged. Sourceeditor/cache state preserved/unforced. No map/library generators or Webexport/commit/push.
+History:initialmerchant112/114 onlyB2floor/localwalk fails at(-7,1,15); read-onlynativefloorprobe finds realz13 corridor, movedNPC(-5,1,13); final129/129 without geometryedit. Moreguards/aspectchecks and fixturecenteredoffset explain increased count. Initialportrait17/17functionalpass butdarkExecutionerobserved; localbrightness+assert andfinal18/18. ExistingGarden/equipment/wave/boss fixtureguard/save/clockbaseline adaptations onlyintemp, exacttext retained. Sourceexistingbossbaselinefixture unchanged. DirectFarmControllerfullfilewrite/atomicreplace blocked by active mappedfile; applied onlyequal-length frame1->0 byteedit, source/snapshothash verified; no editor stopped or cache changed.
+Warnings/limits:knownvendorUIDfallback/anchor/repeatedstatewarnings; finaleditorimportexit0 reports2ObjectDBleaks ateditorshutdown, nofinalgameplayexception. Legacyinventory19oldexpectationfailures (N163) remain unresolved/not rerun here; no all-suite-green claim. N164prefixcaptures reused across later reruns; finalN165folder authoritativefrontalset. B1originalonboardingboard mayoverlapNPC ininitialpresentation; notmodified. Physicallocalfloor/walk passes but noallroutes/naturalcampaign/balance/performance/physicaltouch/Safari/Web/independent aesthetic acceptance. Webnotrebuilt. Everyincludedfileandpurpose follows; no teammate acceptance invented.
+
+N164 exact included files/purposes:
+- levels/sketch/farm_controller.gd: Export local merchant title for world label and Buy/Sell header, retaining Garden default. N165 later sets original frontal frame0.
+- levels/objects/floor_merchant.gd: Trade-only native FarmController reuse, coin sign, floor/range/elevation/context/combat guards and owned interaction cleanup; direct F shop/Escape close.
+- levels/objects/floor_merchant.gd.uid: Engine-generated identity from isolated editor import.
+- levels/objects/floor_merchant.tscn: Reusable collider-free floor trader instance.
+- levels/level_1/basement_1.tscn: Static B1 trader at(18,1,10), local title; protected original map anchors unchanged.
+- levels/level_1/basement_2.tscn: Static B2 trader at(-5,1,13), corrected to real corridor floor; no geometry edit.
+- levels/level_1/basement_3.tscn: Static B3 trader at(23,1,-7), local title; original map anchors unchanged.
+- tests/floor_merchant_check.gd: 129-assertion isolated native all-floor movement/input/BuySell/save/stats/guards/clock/evolved-art/aspect fixture.
+- tests/floor_merchant_check.gd.uid: Engine-generated fixture identity from isolated import.
+- tests/floor_merchant_check.tscn: Floor merchant integration fixture entry.
+- tests/main_entry_day_night_check.gd: Add real normal-menu NewGame merchant-presence check; total5.
+- specs/001-integrate-basement-stage/spec.md: Recorded regular floor trading, frontal NPC and default mini-boss portrait rules.
+- specs/001-integrate-basement-stage/tasks.md: Before-edit scope/ownership/acceptance and final verified/pending task state.
+- specs/001-integrate-basement-stage/validation.md: Actual runtime counts, controlled setup, history, warnings and unverified limits.
+- docs/project-changes-2026-11-14.txt: Cumulative per-file implementation and validation record; no peer acceptance invented.
+- docs/validation/floor-merchants-2026-12-02/b2-floor-probe.gd.txt: Exact temporary read-only probe or adapted regression fixture as text; not installed in production.
+- docs/validation/floor-merchants-2026-12-02/equipment-fixture.gd.txt: Exact temporary read-only probe or adapted regression fixture as text; not installed in production.
+- docs/validation/floor-merchants-2026-12-02/garden-fixture.gd.txt: Exact temporary read-only probe or adapted regression fixture as text; not installed in production.
+- docs/validation/floor-merchants-2026-12-02/map-invariants.json: HEAD comparison of95protected scene-node blocks, all unchanged across three floors.
+- docs/validation/floor-merchants-2026-12-02/n164-b1-npc.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b1-shop-540x960.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b1-shop-844x390.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b1-shop.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b2-npc.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b2-shop-540x960.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b2-shop-844x390.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b2-shop.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b3-npc.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b3-shop-540x960.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b3-shop-844x390.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-b3-shop.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-equipment-regression.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/n164-final-import.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/n164-final-import.stderr.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/n164-floor-probe.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/n164-garden-regression.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/n164-import.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/n164-main-entry.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/n164-main-new-game.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/floor-merchants-2026-12-02/n164-merchants-current-final.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/n164-merchants-final.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/n164-merchants-initial.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/n164-waves-regression.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/floor-merchants-2026-12-02/README.md: Final implemented behavior, setup, exact checks/history/visual scope and remaining limits.
+- docs/validation/floor-merchants-2026-12-02/source-snapshot-hashes.json: SHA256 source/test/asset/import equality with tested snapshot; adapted baseline fixture deliberately excluded.
+- docs/validation/floor-merchants-2026-12-02/trial-paths.json: Isolated Godot/project/user-directory locations; production saves/settings not used.
+- docs/validation/floor-merchants-2026-12-02/waves-fixture.gd.txt: Exact temporary read-only probe or adapted regression fixture as text; not installed in production.
+- docs/validation/floor-merchants-2026-12-02/manifest.json: Complete exact task file-purpose inventory; separately preserved incoming source cache noted.
+
+N165 exact included files/purposes:
+- levels/sketch/farm_controller.gd: Use original frontal mushroom frame0, shared by Garden and inherited floor traders; retain native billboard.
+- dialog/portraits/mushroom.tres: Point existing portrait AtlasTexture at frontal cell(8,8,32,36).
+- dialog/characters/undead_executioner.dch: Default normal original-art portrait plus executioner-specific native portrait scene.
+- dialog/characters/necromancer.dch: Default normal original-art portrait for all existing speaking timelines.
+- dialog/portraits/undead_executioner.tres: Transparent AtlasTexture crop enclosing original idle character, no source pixel edits.
+- dialog/portraits/undead_executioner.tscn: Inherit Dialogic default portrait and lift source dark detail via Sprite2D self_modulate2.8 only here.
+- dialog/portraits/necromancer.tres: Transparent AtlasTexture crop enclosing original first idle frame.
+- tests/dialogue_portrait_check.gd: 18-assertion native Garden/world/dialogue and actual final-wave portrait visibility/identity/crop/viewport fixture.
+- tests/dialogue_portrait_check.gd.uid: Engine-generated identity from isolated import.
+- tests/dialogue_portrait_check.tscn: Frontal NPC and actual dialogue portrait fixture entry.
+- specs/001-integrate-basement-stage/spec.md: Recorded regular floor trading, frontal NPC and default mini-boss portrait rules.
+- specs/001-integrate-basement-stage/tasks.md: Before-edit scope/ownership/acceptance and final verified/pending task state.
+- specs/001-integrate-basement-stage/validation.md: Actual runtime counts, controlled setup, history, warnings and unverified limits.
+- docs/project-changes-2026-11-14.txt: Cumulative per-file implementation and validation record; no peer acceptance invented.
+- docs/validation/dialogue-portraits-2026-12-02/boss-regression-fixture.gd.txt: Exact temporary read-only probe or adapted regression fixture as text; not installed in production.
+- docs/validation/dialogue-portraits-2026-12-02/final-results.json: Machine-readable count/result/error-line audit for nine final gameplay logs.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b1-npc.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b1-shop-540x960.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b1-shop-844x390.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b1-shop.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b2-npc.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b2-shop-540x960.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b2-shop-844x390.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b2-shop.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b3-npc.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b3-shop-540x960.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b3-shop-844x390.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n164-b3-shop.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-boss-regression.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-executioner-before-readability.png: Historical actual executioner portrait before its local native brightness improvement.
+- docs/validation/dialogue-portraits-2026-12-02/n165-garden-regression.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-import.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-import.stderr.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-merchants-regression.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-mushroom-dialogue.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-mushroom-world.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-necromancer-dialogue.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-portrait-final.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-portrait-initial.log: Actual Godot import, diagnostic or native/headless validation output; acceptance/history identified in README.
+- docs/validation/dialogue-portraits-2026-12-02/n165-undead_executioner-dialogue.png: Native controlled actual-scene capture; prefix reused across reruns, final setup/inspection scope in README.
+- docs/validation/dialogue-portraits-2026-12-02/README.md: Final implemented behavior, setup, exact checks/history/visual scope and remaining limits.
+- docs/validation/dialogue-portraits-2026-12-02/source-snapshot-hashes.json: SHA256 source/test/asset/import equality with tested snapshot; adapted baseline fixture deliberately excluded.
+- docs/validation/dialogue-portraits-2026-12-02/static-checks.json: Task evidence artifact with conditions and limitations in README.
+- docs/validation/dialogue-portraits-2026-12-02/trial-paths.json: Isolated Godot/project/user-directory locations; production saves/settings not used.
+- docs/validation/dialogue-portraits-2026-12-02/manifest.json: Complete exact task file-purpose inventory; separately preserved incoming source cache noted.
+
+N164/N165 final static-check completion: git diff --check exit0; all12required new source/resource/fixture text files exist and0trailing-whitespace findings. Git reports onlyCRLF-to-LF normalization notices, retained verbatim in docs/validation/dialogue-portraits-2026-12-02/static-checks.json. This file is included in N165manifest; updated exact purpose is finaldiff/existence/whitespace audit. N164manifest48files andN165manifest45files enumerate all includedpaths, not unrelated preserved dirtywork. Finalninegameplaylogs total844passingassertions/0SCRIPT ERROR/ERROR/FAIL lines; this is scoped validation, not the failing legacyinventorysuite or naturalcampaign acceptance. Originalsourceeditor remains open; no real-save/cache reset, generator, export, commit or push performed.
+
+N164/N165 final tooling limitation: completed git diff --check exited0 and allnewsource0whitespace checks passed before last documentation append; no production code changed afterward. Two redundant final diff repeats stalled and were interrupted in task-owned sessions; command-local fsmonitor/preloadindex flags did not alter persistent Git config. Interrupted repeats are not passing evidence. First attempt to record this note was not executed: automatic approval review workspace-routing discovery timed out (review failure, not an unsafe-action finding). This retry records the limit without rerunning Git. Native gameplay results, source/snapshot hashes, map-invariants and existing per-file manifests remain completed evidence. No commit/push.
+
+## N166 — Remove pictured bench-like shelf assemblies across basements (2026-12-02)
+User supplies screenshot of remaining long brown bench-like structures and explicitly extends removal to every basement. Earlier N162 removed production B2 ShelfWest/East but left duplicate preview archive_chamber; current source audit finds shelves.gltf reference there (six assemblies across preview B2's three rooms), no matching references in production B1/B2/B3 or legacy basement_b3. Castle has unrelated shelves and is outside requested basement scope. Hypothesis: pictured remainder is preview/editor geometry; reproduce original assembly before claiming exact correspondence.
+Map Lam/Quan, presentation under previous user-reported allrequired authority; no independent named-peer approval. Preserve pre-existing N158-N165/cache/sourceeditor. Apply mentor-gameplay validation workflow. AC before edit: remove every instance of pictured model from all playable/legacy/preview basements, including generated collision/path markers; no baseline floor/wall/gate/spawn/reward/checkpoint/NPC/day-night/gear changes. Use authored scene edit, no map/library generators. Verify actual rendered preview before/after plus allbasement dependency audit, real local player movement and existing layout pursuit/respawn regression. Disposable project/new custom-user settings/save; record exactfiles/checks/limits. No commit/push/Webexport/cachehandedit. Status inprogress.
+
+========================================================================
+N166 FINAL — REMOVE PICTURED BROWN BENCH ASSEMBLIES ACROSS BASEMENTS (2026-12-02)
+User screenshot plusfollowup explicitly expands removal to allbasements. Corrected incomplete earlierN162scope: productionB2 wasclean but independentpreviewarchive stillcontainedShelfWest/East,6assemblies across3previewrooms. Actualbeforecapture reproduces samebrownlongbench-shaped shelves.gltf; noGridMapbench found (initialGridMapcause was investigation hypothesis, not established defect). Onlysceneimplementation is previewarchive inheritedinstance of alreadycleanproductionarchive; removes duplicateart/colliders and preventspreviewdrift. AllproductionB1/B2/B3, legacybasement_b3, previewB1/B3 auditedtargetfree; Castleonlyremainingreference/outsidebasementscope. Beds/stools/desks/otherchairs retained because they are differentobjects. Productionmapgeometry/anchors/day-night/NPC/gear/loot/economy and unrelateddirtywork preserved. MapLam/Quan under prioruserallrequiredcoordinationauthority; no independentlyobtainednamed-peer approval.
+ActualGodot4.7.2Compatibility/ANGLE/D3D11AMD780M in reusedisolatedsnapshot/freshN166customsave/settings: before1/1exit0reproduces6assemblies; finalafter10/10exit0 auditsalllistedbasementdependencies and clearsphysicsrays/botholdcenters; realPlayerwalkx38->beyond54 crossesoldpositions. Unchangedsource layout_combat_respawn_check11/11exit0 coversrealAI19.67999->2.95992m,detour0,actualB1respawn/onePlayer/preservednightclock/move/jump/land/HUDbounds844x390+540x960. Bothfinalruns21assertions0SCRIPT ERROR/ERROR/FAIL; beforediagnostic0errors too. Before/afterimagesinspected. Controlledstoryseenflags/invincibility/localteleports/actualroom3enemies explicit, no naturalcampaignclaim.
+Static16/16source/snapshotSHA256; completeproductionB1/B2/B3files unchanged3/3 againstincomingrecordedhashes. Wrapper0trailingwhitespace. No permanentnewtest/UID/codeadded; exacttemporaryfixture/entrytexts retained. SourceGodoteditorhasexistingliveeditinginstances; noforce-reload/discard or sourcecachehandedit, freshnative loads verified. Initialbroadgrep matchedbase64data and wildcardPowerShellsyntaxfailed; refinedanchoreditemname/scopedscan resolved without sourcechange. ExistingvendorUIDfallback/anchor/samestatewarningspersist. Physicalphones/touch/Web/Safari/fullcampaign/allcorners/performance/independentaestheticacceptance unverified; Webexportnotrebuilt. Legacyinventory19oldexpectations outsideN166. No generators/libraryedits/reimport/source-save tests/cachehandedit/upload/commit/push.
+Exact every-included-file and purpose follows:
+- scenes/previews/floor_layouts/archive_chamber.tscn: Replace old duplicate containing ShelfWest/East with inherited clean production archive; removes six preview assemblies/models/colliders, keeps remaining props synchronized.
+- specs/001-integrate-basement-stage/spec.md: Record all-basement pictured-object removal and shared preview/production source, with preserved unrelated furniture.
+- specs/001-integrate-basement-stage/tasks.md: Before-edit scope/authority/acceptance and final implemented/verified/pending N166 state.
+- specs/001-integrate-basement-stage/validation.md: Actual native counts, sourceaudit, before/after result and remaining editor/device/export limits.
+- docs/project-changes-2026-11-14.txt: Required cumulative task state, exact files/purposes, integration/review boundaries and verification/limits.
+- docs/validation/basement-bench-removal-2026-12-02/after-fixture.gd.txt: Exact temporary native10assertion audit/ray/actualwalk fixture with100frame settling; not production source.
+- docs/validation/basement-bench-removal-2026-12-02/after.png: Actual cleaned inherited preview on real B2 with active native enemies; old bench positions open.
+- docs/validation/basement-bench-removal-2026-12-02/archive-before.tscn.txt: Exact historical preview template reproducing the six remaining assemblies before replacement.
+- docs/validation/basement-bench-removal-2026-12-02/before-fixture.gd.txt: Exact temporary native before reproduction helper,12frame settling; not production source.
+- docs/validation/basement-bench-removal-2026-12-02/before.png: Actual old preview geometry reproducing brown assemblies; native wave banner present.
+- docs/validation/basement-bench-removal-2026-12-02/fixture.tscn.txt: Exact temporary fixture entry; text evidence only.
+- docs/validation/basement-bench-removal-2026-12-02/n166-after.log: Actual native Godot before/after or unchanged layout regression output; warnings and counts retained.
+- docs/validation/basement-bench-removal-2026-12-02/n166-before.log: Actual native Godot before/after or unchanged layout regression output; warnings and counts retained.
+- docs/validation/basement-bench-removal-2026-12-02/n166-layout-regression.log: Actual native Godot before/after or unchanged layout regression output; warnings and counts retained.
+- docs/validation/basement-bench-removal-2026-12-02/production-b2-ai-pursuit.png: Unchanged production B2 real enemy pursuit verification capture.
+- docs/validation/basement-bench-removal-2026-12-02/README.md: Conditions, exact scope, native results/history and explicit remaining limits.
+- docs/validation/basement-bench-removal-2026-12-02/remaining-references.json: Scoped source scan leaves only Castle shelves reference, no basement/preview target references.
+- docs/validation/basement-bench-removal-2026-12-02/respawn-clock-540x960.png: Native actual respawn clock HUD at tested viewport dimensions; no physical-device claim.
+- docs/validation/basement-bench-removal-2026-12-02/respawn-clock-844x390.png: Native actual respawn clock HUD at tested viewport dimensions; no physical-device claim.
+- docs/validation/basement-bench-removal-2026-12-02/results.json: Native pass/error counts,16hashes,3unchanged complete production-scene hashes and0wrapper whitespace findings.
+- docs/validation/basement-bench-removal-2026-12-02/source-snapshot-hashes.json: 16/16SHA256 matches for tested source/dependencies and unchanged layout regression.
+- docs/validation/basement-bench-removal-2026-12-02/trial-paths.json: Disposable Godot/project and fresh N166 save/settings directory, separate from real saves.
+- docs/validation/basement-bench-removal-2026-12-02/user-reference.png: User-provided screenshot used to identify remaining pictured objects, no embedded instructions.
+- docs/validation/basement-bench-removal-2026-12-02/manifest.json: Exact every-included-file purpose inventory; implementation/review authority and preserved source cache distinguished.
+
+## N167 — Remove floor-one merchant (2026-12-02)
+Direct user requests removing the B1 trading NPC. Scope only actualbasement_1 FloorMerchant instance and unused packedscene reference; retain B2/B3/Garden merchants, original other B1NPCs, gear/economy/day-night/geometry. Prior user-reported allrequired map authority applies, no independent named-peer signoff. Readconstitution/currenttask+validation/relevantdirtydiff; preserve incomingN158-N166/cache. AC beforeedit: normalmainmenuNewGame B1hasnoFloorMerchant/merchant-derivedUI; B2/B3nativebuy/sell/evolution/save/contextguards remainworking; no map floor/wall/spawn/checkpoint/practice/story changes. Update existingmainentry andfloortradefixture expectations (B1absence/B2+B3trade), run isolatednative existingfixtures, no newtestneeded. No generators/cachehandedit/realsave tests/Webexport/commit/push. Statusinprogress.
+
+========================================================================
+N167 FINAL — REMOVE B1 MERCHANT (2026-12-02)
+Directuserinstruction removesB1FloorMerchant only, supersedingN164/N165B1placement. Removednode+unusedresource; allotherB1text byte-text-equal toincoming after strippingexactblocks. PreserveB2/B3/Garden merchants, otherB1NPCs/geometry/checkpoints/practice/story/gear/day-night/trade. No solidcollider existed on merchant, no collision/camera/traversal implementation change. Prioruserallrequiredcoordinationauthority, no independentnamed-peeracceptance. Existingfixtures updatedfornewdesiredstate, no newtest.
+ActualnativeGodot4.7.2Compatibility/ANGLE D3D11AMD780M in disposablecopy/freshN164-N167customsave/settings: normalmenuNewGame5/5 andB1absence+B2/B3fulltrade87/87, bothexit0/92assertions0SCRIPT ERROR/ERROR/FAIL. B2/B3nativeF/Escape/BuySell/armorstats/evolution/save-load/contextguards/clock tested; controlledstoryflags/Gold/SP/invincibility retained.8/8source/snapshothashes andactualmainentrycapture. ExistingvendorUID/anchor/statewarnings maypersist; no newfinalruntimeerrors. No naturalfullcampaign/device/Web/performance/independentreview acceptance, Webnotrebuilt; legacyinventoryoldexpectations outsideN167. Sourceeditoropeninstances/caches/settings/realsaves preserved, no generators/cachehandedit/upload/commit/push. Exactallincludedfiles/purposes:
+- levels/level_1/basement_1.tscn: Remove only FloorMerchant instance at(18,1,10) and unused packed-scene reference; preserve all other content.
+- tests/main_entry_day_night_check.gd: Assert actual NewGame B1 has no removed merchant; retain normal layout/clock/encounter entry checks.
+- tests/floor_merchant_check.gd: Assert B1 absence then continue; preserve full B2/B3 native trade checks,87total.
+- specs/001-integrate-basement-stage/spec.md: Record user supersession of B1 merchant placement while B2/B3/Garden remain.
+- specs/001-integrate-basement-stage/tasks.md: Preimplementation scope/authority/AC and actual final task/verification limits.
+- specs/001-integrate-basement-stage/validation.md: Native92assertion results, unchanged-scene boundary and remaining limits.
+- docs/project-changes-2026-11-14.txt: Required cumulative task status, allincludedfiles/purposes, shared effects, checks/errors/unfinished boundaries.
+- docs/validation/remove-b1-merchant-2026-12-02/b1-before.tscn.txt: Incoming complete B1scene text to verify only NPC/resource removed.
+- docs/validation/remove-b1-merchant-2026-12-02/b1-new-game.png: Actual native normal-menu NewGame B1capture after removal.
+- docs/validation/remove-b1-merchant-2026-12-02/n167-main-entry.log: Actual native mainentry or remaining-floor trade runtime output.
+- docs/validation/remove-b1-merchant-2026-12-02/n167-merchants.log: Actual native mainentry or remaining-floor trade runtime output.
+- docs/validation/remove-b1-merchant-2026-12-02/README.md: Exact scope/conditions/results/authority and unverified boundaries.
+- docs/validation/remove-b1-merchant-2026-12-02/results.json: 8source/snapshotSHA256 comparisons,92native assertion/error counts and static scene boundary.
+- docs/validation/remove-b1-merchant-2026-12-02/trial-paths.json: Isolated snapshot and fresh custom settings/save-directory locations.
+- docs/validation/remove-b1-merchant-2026-12-02/manifest.json: Complete exact task file-purpose inventory, no unrelated preserved dirtywork claimed.
+
+## N168 — Eight generated sun-to-moon assets and remove old day/night board (2026-12-02)
+User asks generated sun gradually becoming moon in game and removal of old notification board, explicitly corrects request to multipleassets. Concrete plan stated:8separate transparent keyframePNG, smooth adjacent-frame blending, reverse path night->day; retain300active-second cycle and pause/save/encounter mechanics. Replace old rectangularpersistent DayNightBadge textpanel with compactillustrated indicator, no permanent announcementboard; preserve phase/countdown/entry-lock explanation as hovertooltip. Initialproposal transitioncorresponds liveillumination6s boundaries; artdoesnot independently advance phase. Final implementation details to record after sourcecheck.
+Scope BaoHUD and sharedworldcyclepresentation under prioruserallrequiredcoordinationauthority, no independentnamed-peer signoff. Readconstitution/active task+validation/relevantincomingdiff; preserveN158-N167/cache andNPCB1removal. Useimagegenskillbuilt-in onecallperasset, no CLI/API fallback; preserveactualgeneratedalpha andpersistselectedimages/prompts. AC before implementation:8files,legiblecoherenttransparentstyle/samecenter; sun/moon endpoints and intermediates native visible, reversible smooth transition without snapping/restarting or changingsavedclock; oldboardremoved, indicatorfitsnative desktop/landscape/portrait/hideswithskilltree and noHP/inputocclusion; actualmenu/save/pause/time regressions. Newfocused nativecheck meaningfulforanimationboundary/layout plus existingcycle/layout/mainentry relevant. No generators/sourcecachehandedit/realsaves/Webexport/commit/push. Statusinprogress.
+
+N168 validation scope extension before edit: sourceB3 was reserialized externally during generation, preserving new checkpoint/title/UID changes but dropping its explicit Floor_ walkable prefix override. Resynced currentB3 regression59/61 fails exactly B3navigation graph/path-to-markers; previoussnapshot61/61. SourceGridPathfinder default only["floor_","stair_"] rejects native MVP Floor_ names. To preserve ALL incoming B3 scene edits and avoid repeated editor-resave breakage, add uppercaseFloor_ to shared default list (one string, no A*algorithm/grid/geometry change). Map/navigation Lam/Quan under prioruserallrequiredauthority; no named-peer approval inferred. Preserve currentB3 scene bytes; rerun current-source cycle/layout native checks. NewfixtureUID was independently generated in source editor; sourceUID preserved/copied to snapshot rather than overwritten. Earlier26/28hash mismatch diagnosed, synchronized28/28 before this focused repair. No automatic scene restore or user-edit rollback.
+
+========================================================================
+N168 FINAL — EIGHT SUN/MOON ASSETS + REMOVE OLD CLOCK BOARD (2026-12-02)
+User explicitly corrects request to multipleassets: deliver8standalonePNG00..07 via builtinimagegen(onecallperasset), exactprompts/references/mapping/gallery persisted. Raw1254RGBA preservedbyte-identical8/8, native128imports8/8; visiblealpha>=128edgeclips0, first3retainfaintedgealpha1/255, no rastercleanup. Referencesmaintaincenter/palette/rightsidecrescentupperleftopening; notmathematicallyuniformpixelgridorindependentaestheticacceptance.
+WorldCycleStage removespersistentDayNightBadgePanel/Label anduses44logicalpxDayNightIndicator nearHP/rage withnarrowviewportfallback. Adjacentframepremultipliedalphashader6active secondsbothdirections, reversiblefromcurrentblend/exactendpoints/currentphaseonload; sameGameManagerclockgate freezesduringmenus/talking/pause, skilltreevisibilitybinding; tooltipretainsphase/countdown/entrylockinfo. Existing300active-secondcycle150+150/lightpalette/encounterentryprofiles/save/rewardrules unchanged. No per-floorfilters/slash/ice-shieldart or unrelatedannouncementremoval.
+Scopeextension: sourceB3reserializedduringgeneration(checkpoint/title/IDs anddroppedFloor_ override); sourcefixtureUID independentlyenginegenerated. Initial26/28source-snapshotmismatch diagnosed, preservedsourceUID/newB3/copiedtoisolated. CurrentB359/61failedexactlygraph/pathmarkerchecks becauseGridPathfinderdefaultlowercaseonly. AddliteralFloor_ toshareddefault preservingexistingfloor_/stair_/A*algorithm; leaveALLnewB3scenebytesintact. FinalcurrentB361/61+layout11/11 pass. Map/sharedAI/navigationLam/Quan/Duy andBaoHUD underprioruserallrequiredauthority; no independentlyobtainednamed-peer/revieweragreement. B1/B2unchanged, B1merchantremoval retained. B3historicalmapcomparisonfalse ispreservedexternalwork, nottask-authoredmapedit.
+FinalnativeGodot4.7.2Compatibility/ANGLE D3D11AMD780M inisolatedfreshN168userdir: indicator52/52(afterfinalalphashader), current-sourcecycle61/61+layout11/11(afternavrepair), actualmainmenu5/5(beforefinallocalshader/defaultchange);4acceptedlogs129assertions0SCRIPT ERROR/ERROR/FAIL, allnativeexit0. Realframe150boundaryvisitsall8frames, midblend/pause/talk/inventory/reverse/endpoints/viewport1920x1080+844x390+540x960HP/helpfit; realAI/respawn/move/jump/savedclock/regulargameentrycovered. 29/29source/assets/import/test/dependencyhashes,0newcodewhitespace;scopedGitdiffcheck0; observednewB3sourcebyte-identicalpreservedcopy. Sourcecache/importstateunforced, freshsnapshot128verified.
+History: initialeditor0exitloggedpreloaderrorsbeforenewPNGimport; isolatedofficialreimport8/128thenfinaleditorno newscript errors. InitialfixtureViewportoriginaltypeparseerror, stoponlymatchingisolatedrun/fixVector2i. Second50/52premature0.999break; duration-drivenendpoint/testrequires1.0=>52/52, alpha-correctshaderthen52/52. CurrentB3diagnostic59/61thenoneprefixdefaultrepair=>61/61. JSONreportfirstaggregationnullonordereddictionary, correctedexplicitsum; native logsunchanged. Historicalerrors/logsretained; no acceptanceweakened.
+KnownvendorUIDfallback/anchor/same-statewarnings andeditor-shutdown2ObjectDBleaksremain; nofinalgameplayexceptions. Capturescontrolledstory/clearflags/invincibility/seededclock/chestmarkers/toasts, notnaturaluninterrupted5minutecampaign orcleanmarketing. Sourceeditoropeninstances/cache not forciblyreloaded/discarded/handedited. Fullcampaign/naturalbalance/performance/physicaltouch/Web/Safari/independentreview unverified; legacyinventory19oldexpectations outsideN168. Gallerypathschecked,browserplaybacknotindependentlyverified. Webnotrebuilt; no generators/upload/commit/push. Exacteveryincludedfileandpurpose follows:
+- scripts/world_cycle_stage.gd: Replace old textpanel/label with illustrated glyph/tooltip,8preloadedframes/alpha-correctshader/active-clock6sreverse/exactendpoint/layout; retain lighting and phase rules.
+- scripts/grid_pathfinder.gd: Add native MVP Floor_ to defaultprefixes alongsidefloor_/stair_, fixing currentB3 navigation after external resave without modifying newscene edits/A*algorithm.
+- tests/day_night_indicator_check.gd: 52assertion isolated native art/alpha/import/shader/liveboundary/endpoints/reversal/menu/pause/visibility/layout fixture.
+- tests/day_night_indicator_check.gd.uid: Source-editor independently engine-generated fixtureUID preserved; synchronized to testedcopy.
+- tests/day_night_indicator_check.tscn: Native illustrated cycle integration fixture entry.
+- tests/main_entry_day_night_check.gd: NormalNewGame requires newillustratedindicator path, retains five-minute/B1merchantabsence/entry checks.
+- tests/layout_combat_respawn_check.gd: Existing11assertion realAI/respawn/HUDsuite now measures illustratedindicator bounds rather than removedpanel.
+- specs/001-integrate-basement-stage/spec.md: Acceptedmultipleasset/oldboardreplacement/clockpreservation and boundedsharednavigationrepair rules.
+- specs/001-integrate-basement-stage/tasks.md: BeforeimplementationAC/authority, diagnosedscopeextension and finalimplemented/verified/pending state.
+- specs/001-integrate-basement-stage/validation.md: Actualnativecounts/import andfixturehistory/source-change preservation and unverified limits.
+- docs/project-changes-2026-11-14.txt: Requiredcumulativeeveryincludedfile/purpose/integration/verification/error/unfinishedrecord; nopeeracceptanceinvented.
+- assets/ui/day_night_morph_v1/00_sun.png: SelectedstandaloneoriginalgeneratedRGBAcelestialkeyframe;rawbytespreserved, runtimeorder00..07.
+- assets/ui/day_night_morph_v1/00_sun.png.import: Godot-generatedtextureidentity/importsettings,size_limit128/sourcePNGunchanged;freshsnapshotverified.
+- assets/ui/day_night_morph_v1/01_early_dusk.png: SelectedstandaloneoriginalgeneratedRGBAcelestialkeyframe;rawbytespreserved, runtimeorder00..07.
+- assets/ui/day_night_morph_v1/01_early_dusk.png.import: Godot-generatedtextureidentity/importsettings,size_limit128/sourcePNGunchanged;freshsnapshotverified.
+- assets/ui/day_night_morph_v1/02_dusk.png: SelectedstandaloneoriginalgeneratedRGBAcelestialkeyframe;rawbytespreserved, runtimeorder00..07.
+- assets/ui/day_night_morph_v1/02_dusk.png.import: Godot-generatedtextureidentity/importsettings,size_limit128/sourcePNGunchanged;freshsnapshotverified.
+- assets/ui/day_night_morph_v1/03_sunset.png: SelectedstandaloneoriginalgeneratedRGBAcelestialkeyframe;rawbytespreserved, runtimeorder00..07.
+- assets/ui/day_night_morph_v1/03_sunset.png.import: Godot-generatedtextureidentity/importsettings,size_limit128/sourcePNGunchanged;freshsnapshotverified.
+- assets/ui/day_night_morph_v1/04_twilight.png: SelectedstandaloneoriginalgeneratedRGBAcelestialkeyframe;rawbytespreserved, runtimeorder00..07.
+- assets/ui/day_night_morph_v1/04_twilight.png.import: Godot-generatedtextureidentity/importsettings,size_limit128/sourcePNGunchanged;freshsnapshotverified.
+- assets/ui/day_night_morph_v1/05_moonrise.png: SelectedstandaloneoriginalgeneratedRGBAcelestialkeyframe;rawbytespreserved, runtimeorder00..07.
+- assets/ui/day_night_morph_v1/05_moonrise.png.import: Godot-generatedtextureidentity/importsettings,size_limit128/sourcePNGunchanged;freshsnapshotverified.
+- assets/ui/day_night_morph_v1/06_early_night.png: SelectedstandaloneoriginalgeneratedRGBAcelestialkeyframe;rawbytespreserved, runtimeorder00..07.
+- assets/ui/day_night_morph_v1/06_early_night.png.import: Godot-generatedtextureidentity/importsettings,size_limit128/sourcePNGunchanged;freshsnapshotverified.
+- assets/ui/day_night_morph_v1/07_moon.png: SelectedstandaloneoriginalgeneratedRGBAcelestialkeyframe;rawbytespreserved, runtimeorder00..07.
+- assets/ui/day_night_morph_v1/07_moon.png.import: Godot-generatedtextureidentity/importsettings,size_limit128/sourcePNGunchanged;freshsnapshotverified.
+- docs/art/day-night-morph-2026-12-02/asset-audit.json: Read-onlyrawRGBA/dimensions/sourcecopyhash/nativeimportsize/edgealphaaudit,8/8byteidentity.
+- docs/art/day-night-morph-2026-12-02/gallery.html: Interactivebidirectional8framepreview anddirectoriginalPNGlinks;no modifiedrasterexport.
+- docs/art/day-night-morph-2026-12-02/outputs.json: Eightselectedgeneratedsourcepaths andworkspacePNGdestinations.
+- docs/art/day-night-morph-2026-12-02/prompts.json: Exacteightbuilt-inimagegenprompts/anchor/middle/moonreferences, orientationcontinuity.
+- docs/art/day-night-morph-2026-12-02/README.md: Taskscope, actualbehavior/setup/history/counts/filelocations andremaininglimits.
+- docs/validation/day-night-morph-2026-12-02/b3-observed-external.tscn.txt: ObservednewsourceB3scenecheckpoint/title/serializedIDs capturedandpreservedbyte-identically;not task-authoredmapedit.
+- docs/validation/day-night-morph-2026-12-02/b3-prior-tested.tscn.txt: EarlierisolatedB3scene beforeexternalreserialization, diagnosticcomparisononly.
+- docs/validation/day-night-morph-2026-12-02/engine-reimport-helper.gd.txt: ExacttemporaryisolatedEditorFileSystem.reimport_files128pxhelper, neverproductionplugin.
+- docs/validation/day-night-morph-2026-12-02/grid-pathfinder-before.gd.txt: Before-repairdefaultprefixsourcecopy showingwhycurrentB3graphwasempty.
+- docs/validation/day-night-morph-2026-12-02/main-new-game.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-cycle-current-b3.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-cycle-current-final.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-cycle-regression.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-final-import.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-final-import.stderr.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-frame-00.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-frame-01.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-frame-02.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-frame-03.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-frame-04.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-frame-05.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-frame-06.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-frame-07.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-half-blend.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-import.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-import.stderr.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-indicator-alpha-final.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-indicator-final.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-indicator-initial.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-indicator-second.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-layout-1920x1080.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-layout-540x960.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-layout-844x390.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-layout-current-final.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-layout-regression.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-live-night.png: Nativecontrolledactual-sceneHUD/art/phase/layout ornormalentrycapture;inspection/setup limitsinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-main-entry.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-reimport.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/n168-reimport.stderr.log: ActualGodotimport/reimport/nativefinalorhistoricaldiagnosticoutput;acceptance/history identifiedinREADME.
+- docs/validation/day-night-morph-2026-12-02/native-alpha-audit.json: ActualGodotrawPNGalpha/dimensions/nonzeroalpharect/importdimensions fromfinalfixture.
+- docs/validation/day-night-morph-2026-12-02/production-map-invariants.json: HistoricalN167wholemapcomparison:B1/B2unchanged,B3externallyreserialized;readwithpreservationnoteinREADME.
+- docs/validation/day-night-morph-2026-12-02/README.md: Taskscope, actualbehavior/setup/history/counts/filelocations andremaininglimits.
+- docs/validation/day-night-morph-2026-12-02/results.json: Fouracceptednativecounter/error audit,total129,29hashes,0codewhitespace,externalB3bytepreservation;reportaggregationhistory.
+- docs/validation/day-night-morph-2026-12-02/scoped-diff-check.json: CompletedscopedGitdiffwhitespacecheck onnewnavigationdefault;no whole-repo/cache cleanup.
+- docs/validation/day-night-morph-2026-12-02/source-snapshot-hashes.json: Final29/29source/code/test/PNG/import/shareddependencyhash equality afterpreservingsourceUID/B3.
+- docs/validation/day-night-morph-2026-12-02/trial-paths.json: Disposableproject/Godot/freshN168customsaveandsettingslocation;realusersavesunused.
+- docs/validation/day-night-morph-2026-12-02/world-cycle-stage-before.gd.txt: Before-editpresentation-sourcecopy forreview;notinstalledasruntimecode.
+- docs/validation/day-night-morph-2026-12-02/manifest.json: CompleteexactN168includedfile-purposeinventory;preservedexternalB3andcacheobservationdistinguished.

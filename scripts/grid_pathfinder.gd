@@ -26,7 +26,7 @@ const NEIGHBOURS: Array[Vector3i] = [Vector3i(1, 0, 0), Vector3i(-1, 0, 0), Vect
 ## Other GridMaps whose items stand on the floor: blocks, bushes.
 @export var obstacle_maps: Array[GridMap] = []
 ## A cell whose item name starts with one of these can be walked on.
-@export var walkable_prefixes: PackedStringArray = ["floor_", "stair_"]
+@export var walkable_prefixes: PackedStringArray = ["Floor_", "floor_", "stair_"]
 
 var _astar := AStar3D.new()
 ## Grid cell -> A* point id.

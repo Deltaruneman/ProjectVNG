@@ -1,0 +1,68 @@
+[
+  {
+    "id": "mark_wind",
+    "label": "Ấn Phong",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-d54b1b0b-f613-45c3-9835-9705f92335b2.png",
+    "destination": "assets/ui/element_status_v1/mark_wind.png"
+  },
+  {
+    "id": "mark_fire",
+    "label": "Ấn Hỏa",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-d402836c-24a2-4a49-9c09-0d8034958f12.png",
+    "destination": "assets/ui/element_status_v1/mark_fire.png"
+  },
+  {
+    "id": "mark_ice",
+    "label": "Ấn Băng",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-04924965-defe-49ff-a3f9-75c0c9cfc935.png",
+    "destination": "assets/ui/element_status_v1/mark_ice.png"
+  },
+  {
+    "id": "mark_lightning",
+    "label": "Ấn Lôi",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-e212a422-c3e3-4559-85b7-790196ea576f.png",
+    "destination": "assets/ui/element_status_v1/mark_lightning.png"
+  },
+  {
+    "id": "buff_attack",
+    "label": "Tăng công",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-093f69e4-ba8b-44bd-be6e-ae4bb0b42891.png",
+    "destination": "assets/ui/element_status_v1/buff_attack.png"
+  },
+  {
+    "id": "buff_speed",
+    "label": "Tăng tốc",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-8a61ff82-0b67-4b38-84c4-45e5185b043f.png",
+    "destination": "assets/ui/element_status_v1/buff_speed.png"
+  },
+  {
+    "id": "buff_ice_shield",
+    "label": "Khiên băng",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-6cab0192-74c7-4561-b75f-ef5e6841110e.png",
+    "destination": "assets/ui/element_status_v1/buff_ice_shield.png"
+  },
+  {
+    "id": "buff_protection",
+    "label": "Hộ mệnh",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-bb565792-3ab1-4713-ac82-be02a8f0c664.png",
+    "destination": "assets/ui/element_status_v1/buff_protection.png"
+  },
+  {
+    "id": "buff_strength",
+    "label": "Cường lực",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-4858d438-6273-494c-b9a2-a1d7ddfaa879.png",
+    "destination": "assets/ui/element_status_v1/buff_strength.png"
+  },
+  {
+    "id": "effect_healing",
+    "label": "Hồi phục",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-38f33738-e149-4b3f-b6b0-cef1406870d5.png",
+    "destination": "assets/ui/element_status_v1/effect_healing.png"
+  },
+  {
+    "id": "debuff_poison",
+    "label": "Nhiễm độc",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-bdc9fe49-d135-489a-b8c2-8b3e87213f65.png",
+    "destination": "assets/ui/element_status_v1/debuff_poison.png"
+  }
+]

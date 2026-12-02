@@ -1,0 +1,14 @@
+[
+  {
+    "path": "levels/level_1/basement_1.tscn",
+    "unchanged": true
+  },
+  {
+    "path": "levels/level_1/basement_2.tscn",
+    "unchanged": true
+  },
+  {
+    "path": "levels/level_1/basement_3.tscn",
+    "unchanged": false
+  }
+]

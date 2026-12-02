@@ -31,6 +31,7 @@ var is_cleared := false
 var _remaining: Array[EnemyCharacter] = []
 var _had_enemies := false
 var _locked_in := false
+var night_at_entry := false
 
 
 func _ready() -> void:
@@ -84,6 +85,7 @@ func _on_body_entered(body: Node3D) -> void:
 	entered.emit()
 	if is_cleared or _locked_in:
 		return
+	night_at_entry = GameManager.capture_room_phase(clear_reward_chest_id)
 	_locked_in = true
 	for gate in entry_gates:
 		gate.close()
@@ -136,6 +138,7 @@ func _complete(animated: bool) -> void:
 			GameManager.flags[clear_flag] = true
 		for flag in extra_clear_flags:
 			GameManager.flags[flag] = true
+		GameManager.record_cycle_room_clear(clear_flag)
 		GameManager.save_game()
 	for gate in entry_gates + exit_gates:
 		gate.open(animated)

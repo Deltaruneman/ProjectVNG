@@ -20,6 +20,9 @@ func _ready() -> void:
 	arcana.name = "ArcanaRewards"
 	add_child(arcana)
 	GameManager.register_stage(self)
+	var cycle := preload("res://scripts/world_cycle_stage.gd").new()
+	cycle.name = "WorldCycle"
+	add_child(cycle)
 	load("res://levels/objects/experience_point/floor_clear_chest.gd").restore_pending.call_deferred(self)
 
 

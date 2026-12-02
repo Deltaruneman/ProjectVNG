@@ -1,6 +1,7 @@
 class_name PlayerHUD
 extends CanvasLayer
 
+const STATUS_ICONS := preload("res://scripts/status_icons.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
 
 const SKILL_ICON_ROOT := "res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/"
@@ -101,6 +102,7 @@ var _skill_slot_cooldown_overlays: Array[ColorRect] = []
 var _skill_slot_cooldown_labels: Array[Label] = []
 var _status_chips: Array[PanelContainer] = []
 var _status_chip_labels: Array[Label] = []
+var _status_chip_icons: Array[TextureRect] = []
 var _skill_icon_cache: Dictionary = {}
 var _action_icon_cache: Dictionary = {}
 var _critical_health_active := false
@@ -421,7 +423,7 @@ func _add_potion_badge(parent: Container, definition: String) -> VBoxContainer:
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(line)
 	var icon := TextureRect.new()
-	icon.texture = preload("res://scripts/item_catalog.gd").texture(definition)
+	icon.texture = STATUS_ICONS.potion(definition)
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -463,7 +465,10 @@ func _build_healing_potion_feedback(parent: Container) -> void:
 
 	var icon := TextureRect.new()
 	icon.name = "Icon"
-	icon.texture = preload("res://scripts/item_catalog.gd").texture("healing_potion")
+	icon.texture = STATUS_ICONS.potion("healing_potion")
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.size = Vector2(32, 32)
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.hide()
@@ -662,7 +667,7 @@ func _refresh_skill_bar() -> void:
 		if skill_id == "" and slot_number != 1:
 			icon_texture = null
 		elif GameManager.weapon_form == "":
-			icon_texture = preload("res://scripts/item_catalog.gd").texture(GameManager.inventory.id_for_slot("main")) if slot_number == 1 else null
+			icon_texture = GameManager.inventory.texture_for_slot("main") if slot_number == 1 else null
 		_skill_slot_icons[index].texture = icon_texture
 		_skill_slot_icons[index].modulate = Color.WHITE
 		_skill_slot_placeholders[index].visible = icon_texture == null
@@ -864,11 +869,23 @@ func _build_status_strip() -> void:
 		chip.add_theme_stylebox_override("panel", style)
 		_status_strip.add_child(chip)
 		_status_chips.append(chip)
+		var line := HBoxContainer.new()
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chip.add_child(line)
+		var icon := TextureRect.new()
+		icon.name = "Icon"
+		icon.custom_minimum_size = Vector2(24, 24)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(icon)
+		_status_chip_icons.append(icon)
 		var label := Label.new()
 		label.add_theme_font_size_override("font_size", 10)
 		label.add_theme_color_override("font_color", border_colors[index])
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		chip.add_child(label)
+		line.add_child(label)
 		_status_chip_labels.append(label)
 
 
@@ -884,6 +901,7 @@ func _refresh_status_strip() -> void:
 		if not has_status:
 			continue
 		var status: Dictionary = statuses[index]
+		_status_chip_icons[index].texture = STATUS_ICONS.skill(str(status.get("kind", "")))
 		var remaining := maxi(1, ceili(float(status.get("remaining", 0.0))))
 		_status_chip_labels[index].text = "%s · %ds" % [str(status.get("label", "")), remaining]
 	_status_strip.visible = visible_count > 0

@@ -1,0 +1,18 @@
+@tool
+extends EditorPlugin
+func _enter_tree() -> void:
+	_run.call_deferred()
+func _run() -> void:
+	var filesystem := EditorInterface.get_resource_filesystem()
+	await get_tree().process_frame
+	while filesystem.is_scanning():
+		await get_tree().process_frame
+	var files := PackedStringArray(["res://assets/items/equipment_evolution_v1/armor_light.png","res://assets/items/equipment_evolution_v1/armor_guard.png","res://assets/items/equipment_evolution_v1/armor_heavy.png","res://assets/items/equipment_evolution_v1/sword_evolution_1.png","res://assets/items/equipment_evolution_v1/axe_evolution_1.png","res://assets/items/equipment_evolution_v1/spear_evolution_1.png","res://assets/items/equipment_evolution_v1/dagger_evolution_1.png","res://assets/items/equipment_evolution_v1/sword_evolution_2.png","res://assets/items/equipment_evolution_v1/axe_evolution_2.png","res://assets/items/equipment_evolution_v1/spear_evolution_2.png","res://assets/items/equipment_evolution_v1/dagger_evolution_2.png"])
+	for file in files:
+		var config := ConfigFile.new()
+		if config.load(file + ".import") == OK:
+			config.set_value("params", "process/size_limit", 128)
+			config.save(file + ".import")
+	filesystem.reimport_files(files)
+	print("N163_ENGINE_REIMPORT_COMPLETE")
+	get_tree().quit()

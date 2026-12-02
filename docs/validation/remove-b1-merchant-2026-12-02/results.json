@@ -1,0 +1,73 @@
+{
+  "hashes": [
+    {
+      "path": "levels/level_1/basement_1.tscn",
+      "source": "04F6BF3D8875299B0EE6F9FFBE44A908AAE814B65B85345E858E99483477FBD4",
+      "snapshot": "04F6BF3D8875299B0EE6F9FFBE44A908AAE814B65B85345E858E99483477FBD4",
+      "match": true
+    },
+    {
+      "path": "levels/level_1/basement_2.tscn",
+      "source": "A8103CBEB87BD60C3067F844930CCE28CB5325B622A2E2ED39F6985B37DF46C9",
+      "snapshot": "A8103CBEB87BD60C3067F844930CCE28CB5325B622A2E2ED39F6985B37DF46C9",
+      "match": true
+    },
+    {
+      "path": "levels/level_1/basement_3.tscn",
+      "source": "5F486071DDE010FF9966C8E91A2A1777D08D763BF2789C32C2C70E0579617D52",
+      "snapshot": "5F486071DDE010FF9966C8E91A2A1777D08D763BF2789C32C2C70E0579617D52",
+      "match": true
+    },
+    {
+      "path": "levels/level_1/garden.tscn",
+      "source": "8730C8E562CB798DD56CAF854234693B8B2C4EE7194B20B64A7220DEB9CBA0E2",
+      "snapshot": "8730C8E562CB798DD56CAF854234693B8B2C4EE7194B20B64A7220DEB9CBA0E2",
+      "match": true
+    },
+    {
+      "path": "levels/sketch/farm_controller.gd",
+      "source": "66F9A5350CF89D93C39229A0D05E056CBCBA6E47C79413026044228D6CEF0878",
+      "snapshot": "66F9A5350CF89D93C39229A0D05E056CBCBA6E47C79413026044228D6CEF0878",
+      "match": true
+    },
+    {
+      "path": "levels/objects/floor_merchant.gd",
+      "source": "7D7BE741513A79BA7C3BDC2198C41EACEE1FDF192703414B28BD6F256BB0880B",
+      "snapshot": "7D7BE741513A79BA7C3BDC2198C41EACEE1FDF192703414B28BD6F256BB0880B",
+      "match": true
+    },
+    {
+      "path": "tests/main_entry_day_night_check.gd",
+      "source": "105FE9FC4443EC9F8AC4310F40DAD2875A4EB226A9C7BF9F34D6A7240AF9554C",
+      "snapshot": "105FE9FC4443EC9F8AC4310F40DAD2875A4EB226A9C7BF9F34D6A7240AF9554C",
+      "match": true
+    },
+    {
+      "path": "tests/floor_merchant_check.gd",
+      "source": "2FDA903E976668FE61D29695BCE8F8C7CFDDB665B20F6760DF5A0F2E65ABFC42",
+      "snapshot": "2FDA903E976668FE61D29695BCE8F8C7CFDDB665B20F6760DF5A0F2E65ABFC42",
+      "match": true
+    }
+  ],
+  "runtime": [
+    {
+      "log": "n167-main-entry.log",
+      "passes": 5,
+      "errors": 0,
+      "result": [
+        "N160_MAIN_ENTRY_RESULT 5/5 FAILURES=0"
+      ]
+    },
+    {
+      "log": "n167-merchants.log",
+      "passes": 87,
+      "errors": 0,
+      "result": [
+        "N164_FLOOR_MERCHANT_RESULT 87/87 FAILURES=0"
+      ]
+    }
+  ],
+  "b1OnlyMerchantNodeAndResourceRemoved": true,
+  "noNewSolidCollision": "Removed NPC never had a solid body; geometry/anchors untouched",
+  "limits": "Isolated native tests; source editor instances not forcibly reloaded, no Web rebuild or independent acceptance."
+}
