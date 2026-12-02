@@ -115,5 +115,5 @@ static func weapon_pixel_size(id: String, evolution_tier: int) -> float:
 	if EVOLUTION_NAMES.has(canonical_id(id)) and evolution_tier > 0:
 		var image := texture(id, false, evolution_tier)
 		if image != null:
-			return 1.12 / float(image.get_width())
+			return (1.12 * 1.25) / float(image.get_width())
 	return 0.035

@@ -75,6 +75,7 @@ func _run() -> void:
 	await equip("sword")
 	var original_damage := player.attack_damage
 	var original_count: int = GameManager.inventory.items.size()
+	GameManager.player_level = 10
 	GameManager.skill_points = 100
 	await buy("form_wind")
 	await buy("active_wind_1")
@@ -86,7 +87,7 @@ func _run() -> void:
 	for kind in weapons:
 		await equip(kind)
 		var sprite := player.get_node("Direction/Blade/Sprite3D") as Sprite3D
-		check(sprite.texture == CATALOG.texture(kind, false, 1) and is_equal_approx(sprite.texture.get_width() * sprite.pixel_size, 1.12), kind + " tier1 held weapon has new art at original world scale")
+		check(sprite.texture == CATALOG.texture(kind, false, 1) and is_equal_approx(sprite.texture.get_width() * sprite.pixel_size, 1.4), kind + " tier1 held weapon has new art at 125 percent world scale")
 		check(GameManager.inventory.items[weapons[kind]].definition == kind and InventoryMenu._equipment_data(kind).evolution_tier == 1, kind + " retains canonicalID and resolves evolved inventory presentation")
 		await capture(kind + "-tier1-held")
 	var late := GameManager.grant_item("sword")
@@ -157,11 +158,12 @@ func _run() -> void:
 	GameManager._restore_thrown_weapon(stage)
 	await frames(3)
 	var drop := get_tree().get_first_node_in_group("thrown_weapons")
-	check(drop != null and drop.visual.texture == CATALOG.texture("spear", false, 2) and is_equal_approx(drop.visual.texture.get_width() * drop.visual.pixel_size, 1.12), "actual saved-floor-weapon restore uses evolved art at correct world scale")
+	check(drop != null and drop.visual.texture == CATALOG.texture("spear", false, 2) and is_equal_approx(drop.visual.texture.get_width() * drop.visual.pixel_size, 1.4), "actual saved-floor-weapon restore uses evolved art at correct world scale")
 	GameManager.reset_skill_tree()
 	check(drop.visual.texture.get_image().get_data() == CATALOG.texture("spear").get_image().get_data() and drop.item_uid == thrown_uid, "respec updates the existing floor weapon instead of replacing its UID")
 	check(drop.pickup() and GameManager.inventory.equipped.main == thrown_uid, "native floor pickup recovers exactly the same evolved-family weapon")
 	await frames(3)
+	GameManager.player_level = 10
 	GameManager.skill_points = 100
 	await buy("form_fire")
 	for id in ["active_fire_1", "active_fire_2", "active_fire_3", "active_fire_4"]: await buy(id)

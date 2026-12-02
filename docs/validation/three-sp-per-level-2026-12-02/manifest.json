@@ -1,0 +1,15 @@
+{
+  "scripts/skill_progression.gd": "Change per-level reward2->3.",
+  "ui/skill_tree_layout.gd": "Character-page reward title/description now3SP.",
+  "tests/progression_economy_combo_check.gd": "Expect9SP after two level gains and6 totalSP after one level gain.",
+  "specs/001-integrate-basement-stage/tasks.md": "N171 scope, acceptance and task status.",
+  "specs/001-integrate-basement-stage/validation.md": "N171 actual runtime/static results and limits.",
+  "docs/project-changes-2026-11-14.txt": "Cumulative task/integration/file/verification/limitations record.",
+  "docs/validation/three-sp-per-level-2026-12-02/trial-paths.json": "Disposable project/custom user directory and guard adaptation.",
+  "docs/validation/three-sp-per-level-2026-12-02/economy-console.log": "Actual rendered Godot regression log/console/stderr.",
+  "docs/validation/three-sp-per-level-2026-12-02/economy-stderr.log": "Actual rendered Godot regression log/console/stderr.",
+  "docs/validation/three-sp-per-level-2026-12-02/economy.log": "Actual rendered Godot regression log/console/stderr.",
+  "docs/validation/three-sp-per-level-2026-12-02/source-hashes.json": "Production source/trial2/2 hash match.",
+  "docs/validation/three-sp-per-level-2026-12-02/README.md": "Executed verification setup/results/limits.",
+  "docs/validation/three-sp-per-level-2026-12-02/manifest.json": "Exact N171 included file-purpose inventory."
+}

@@ -673,7 +673,7 @@ func can_purchase_skill(node_id: String) -> bool:
 	var data := PROGRESSION.definition(node_id)
 	if data.is_empty() or int(skill_allocations.get(node_id, 0)) >= int(data.max):
 		return false
-	if skill_points < skill_point_cost(node_id) or total_skill_points() < int(data.gate):
+	if skill_points < skill_point_cost(node_id) or player_level < int(data.gate):
 		return false
 	if data.has("choose_form") and weapon_form != "":
 		return false

@@ -31704,3 +31704,76 @@ KnownvendorUIDfallback/anchor/same-statewarnings andeditor-shutdown2ObjectDBleak
 - docs/validation/day-night-morph-2026-12-02/trial-paths.json: Disposableproject/Godot/freshN168customsaveandsettingslocation;realusersavesunused.
 - docs/validation/day-night-morph-2026-12-02/world-cycle-stage-before.gd.txt: Before-editpresentation-sourcecopy forreview;notinstalledasruntimecode.
 - docs/validation/day-night-morph-2026-12-02/manifest.json: CompleteexactN168includedfile-purposeinventory;preservedexternalB3andcacheobservationdistinguished.
+
+
+## N169 — Skill tree level gates (2026-12-02)
+Owner Bao; direct user request: replace earned-SP gates with character level; four actives Lv1/3/5/8 and ultimates Lv5/10 for all forms. Existing character/evolution threshold numbers retained as levels (minimum1). Keep SP prices, prerequisites, form, legacy learned skills and respec refunds. Clean incoming tree; no independent reviewer agreement. Acceptance before implementation: excess SP cannot bypass level; exact level with funds/prerequisite opens purchase; wrong form/missing prerequisite/funds/max rank deny; real UI locks/tooltips/overview match levels; save/respec preserve learned data and refunds; EXP rewards unchanged. Check isolated Godot focused fixture and economy/combo regression; natural campaign balance/device/Web/review remain unverified.
+Planned files: scripts/skill_progression.gd (definitions); scripts/autoload/game_manager.gd (purchase level check); ui/skill_tree_layout.gd (level descriptions/locks); tests/skill_tree_level_check.gd/.tscn (boundary and UI fixture); tests/progression_economy_combo_check.gd (superseded SP-gate expectations); specs/001-integrate-basement-stage/tasks.md and validation.md (task/evidence); docs/project-changes-2026-11-14.txt (cumulative record); docs/validation/skill-tree-levels-2026-12-02/* (verification evidence). Shared GameManager purchase integration only; no save schema/unlearning/map/generator changes. Status implementation pending verification.
+
+
+## N170 — Evolved weapons display 25% larger (2026-12-02)
+Owner Bao; additional direct user request. Increase existing normalized evolved weapon art size by1.25 for both ultimate tiers/all four families using shared catalog pixel size; held/thrown/restored-floor views use existing API. Base/legacy weapon size, attack reach, hitbox and damage unchanged. Acceptance before implementation: evolved width1.40 world units versus1.12; tiers1/2 agree, respec reverts base size; actual equip/throw/load uses value. Check focused fixture and existing equipment regression with explicit level10 fixture setup. No new teammate/reviewer agreement.
+Included files: scripts/item_catalog.gd (shared evolved-only multiplier); tests/equipment_evolution_check.gd (new expected size and level10 purchase setup); focused N169 fixture and validation evidence (size/base/hitbox integration assertions); specs/001-integrate-basement-stage/tasks.md and validation.md plus cumulative change record. Status pending runtime verification.
+
+N169 fixture integration: tests/floor_merchant_check.gd explicitly grants level10 alongside its existing100SP budget for the pre-existing full-tree merchant setup; this prevents the new intentional level gates invalidating that fixture setup. Merchant regression not rerun in this group; no production merchant change.
+
+
+## N169/N170 final state — implemented, controlled-runtime verified (2026-12-02)
+N169: all forms use activeLv1/3/5/8 and ultimateLv5/10; player-level eligibility replaces earned-SP gates throughout tree. Existing other thresholds retained numerically as levels with minimum1. SP costs/prerequisites/form/max-rank, learned legacy skills and respec ledger preserved; UI locks and level descriptions agree.
+N170: evolved-only shared catalog size multiplied1.25 for both tiers/all four families; normalized width1.12->1.40. Existing held/thrown/floor consumers use it, no reach/hitbox/damage edits. Base/legacy size unchanged.
+Verification: focused headless167/167; native rendered economy/combo65/65; native equipment109/109; all exit0, total341 assertions and zero final FAIL/SCRIPT ERROR/ERROR. Source/trial6/6 hashes equal; git diff --check passes. Skill-book and sword tier2 screenshots visually inspected. Initial fixture helper-name parse error preserved and corrected; existing vendor UID/anchor warnings remain. Floor merchant full-tree fixture level10 setup updated but not rerun.
+Disposable project/fresh N169 save/settings only; guard adaptations recorded. No independent reviewer acceptance inferred. Natural campaign balance, physical touch/Web/Safari/performance remain unverified; no Web rebuild/generators/cache hand-edit/real-save tests/commit/push. Exact logs/history/paths/limitations: docs/validation/skill-tree-levels-2026-12-02/README.md.
+
+Every included file and purpose (N169/N170):
+- scripts/skill_progression.gd: Character-level gate definitions and requested active/ultimate milestones.
+- scripts/autoload/game_manager.gd: Use player level for purchase eligibility while preserving SP/prerequisite/save behavior.
+- scripts/item_catalog.gd: Increase evolved-only shared world art size25%.
+- ui/skill_tree_layout.gd: Level-based locks, tooltips and weapon overview/reset text.
+- tests/skill_tree_level_check.gd: Isolated24-node boundary, purchase, UI, legacy-save/respec and visual-size acceptance fixture.
+- tests/skill_tree_level_check.tscn: Entry scene for focused acceptance fixture.
+- tests/progression_economy_combo_check.gd: Replace superseded SP-gate expectations with level milestones and UI text.
+- tests/equipment_evolution_check.gd: Explicit level10 setup and expected evolved1.40world-unit size.
+- tests/floor_merchant_check.gd: Explicit level10 full-tree test setup; not rerun this group.
+- specs/001-integrate-basement-stage/tasks.md: Pre-implementation acceptance, scope/ownership and final task state.
+- specs/001-integrate-basement-stage/validation.md: Actual checks/results and remaining limits.
+- docs/project-changes-2026-11-14.txt: Cumulative task/file/integration/verification/limits record.
+- docs/validation/skill-tree-levels-2026-12-02/trial-paths.json: Disposable runtime/save location and temporary guard adaptations.
+- docs/validation/skill-tree-levels-2026-12-02/focused-console.log: Actual final Godot focused native/headless run log or console/stderr evidence.
+- docs/validation/skill-tree-levels-2026-12-02/focused.log: Actual final Godot focused native/headless run log or console/stderr evidence.
+- docs/validation/skill-tree-levels-2026-12-02/focused-initial-parse-console.log: Historical failed fixture helper-name parse diagnostic; superseded by final passing run.
+- docs/validation/skill-tree-levels-2026-12-02/economy-console.log: Actual final Godot economy native/headless run log or console/stderr evidence.
+- docs/validation/skill-tree-levels-2026-12-02/economy-stderr.log: Actual final Godot economy native/headless run log or console/stderr evidence.
+- docs/validation/skill-tree-levels-2026-12-02/economy.log: Actual final Godot economy native/headless run log or console/stderr evidence.
+- docs/validation/skill-tree-levels-2026-12-02/equipment-console.log: Actual final Godot equipment native/headless run log or console/stderr evidence.
+- docs/validation/skill-tree-levels-2026-12-02/equipment-stderr.log: Actual final Godot equipment native/headless run log or console/stderr evidence.
+- docs/validation/skill-tree-levels-2026-12-02/equipment.log: Actual final Godot equipment native/headless run log or console/stderr evidence.
+- docs/validation/skill-tree-levels-2026-12-02/n117-skill-tree.png: Actual rendered controlled Godot screenshot: n117-skill-tree.png
+- docs/validation/skill-tree-levels-2026-12-02/n163-sword-tier1-held.png: Actual rendered controlled Godot screenshot: n163-sword-tier1-held.png
+- docs/validation/skill-tree-levels-2026-12-02/n163-sword-tier2-held.png: Actual rendered controlled Godot screenshot: n163-sword-tier2-held.png
+- docs/validation/skill-tree-levels-2026-12-02/source-hashes.json: Six source/trial SHA256 comparisons, all equal.
+- docs/validation/skill-tree-levels-2026-12-02/diff-check.log: Successful git diff --check output; newline conversion warnings only.
+- docs/validation/skill-tree-levels-2026-12-02/README.md: Scope, executed checks, diagnostic history and limitations.
+- docs/validation/skill-tree-levels-2026-12-02/manifest.json: Exact included-file purpose inventory.
+
+
+## N171 — Three skill points per level (2026-12-02)
+Owner Bao, direct user request. Preserve incoming N169/N170 working changes and newly observed engine-generated tests/skill_tree_level_check.gd.uid. Scope: scripts/skill_progression.gd (per-level reward2->3); ui/skill_tree_layout.gd (character-page reward text2->3); tests/progression_economy_combo_check.gd (multi-level reward and single-level total expectations); tasks.md/validation.md and this cumulative record; docs/validation/three-sp-per-level-2026-12-02/* (execution evidence). Shared GameManager level-up loop already consumes the constant; HUD level notice already uses same constant, no other integration edit. Acceptance before implementation: each crossed level awards3SP; two-level jump from starting3SP yields9SP; one crossed level yields total6SP; existing Lv gates/costs/evolved size remain; UI says3SP; run existing economy/combo regression in disposable project and git diff --check. Initial3SP unchanged; no retroactive save grant requested/implemented, no save schema migration or teammate acceptance claimed. Status pending verification.
+
+
+## N171 final — implemented and controlled-runtime verified (2026-12-02)
+Each crossed character level now awards3SP, character-page title/description updated. Initial3SP and previous level gates/evolved-size edits retained; no retroactive compensation/save-format change. Existing HUD reward notice uses same constant. Godot4.7.2 rendered economy/combo65/65,0failures,exit0; verifies two-level gain->9SP from3SP and single-level gain->6totalSP, actual commerce/combo/save/menu integration. Final log0SCRIPT ERROR/ERROR/FAIL; source/trial2/2 equal, git diff --check passes. Existing vendor UID/anchor warnings remain; natural campaign balance/Web/mobile/independent review not performed. No generators/real-save tests/source-cache edits/commit/push. Incoming generated tests/skill_tree_level_check.gd.uid preserved without alteration. Full evidence: docs/validation/three-sp-per-level-2026-12-02/README.md.
+
+N171 every included file and purpose:
+- scripts/skill_progression.gd: Change per-level reward2->3.
+- ui/skill_tree_layout.gd: Character-page reward title/description now3SP.
+- tests/progression_economy_combo_check.gd: Expect9SP after two level gains and6 totalSP after one level gain.
+- specs/001-integrate-basement-stage/tasks.md: N171 scope, acceptance and task status.
+- specs/001-integrate-basement-stage/validation.md: N171 actual runtime/static results and limits.
+- docs/project-changes-2026-11-14.txt: Cumulative task/integration/file/verification/limitations record.
+- docs/validation/three-sp-per-level-2026-12-02/trial-paths.json: Disposable project/custom user directory and guard adaptation.
+- docs/validation/three-sp-per-level-2026-12-02/economy-console.log: Actual rendered Godot regression log/console/stderr.
+- docs/validation/three-sp-per-level-2026-12-02/economy-stderr.log: Actual rendered Godot regression log/console/stderr.
+- docs/validation/three-sp-per-level-2026-12-02/economy.log: Actual rendered Godot regression log/console/stderr.
+- docs/validation/three-sp-per-level-2026-12-02/source-hashes.json: Production source/trial2/2 hash match.
+- docs/validation/three-sp-per-level-2026-12-02/README.md: Executed verification setup/results/limits.
+- docs/validation/three-sp-per-level-2026-12-02/manifest.json: Exact N171 included file-purpose inventory.

@@ -28,18 +28,25 @@ func _run() -> void:
 	check(GameManager.experience == 10 and GameManager.gold == 50, "pickup grants EXP without Gold")
 	check(not GameManager.award_experience(10, "test-pickup") and GameManager.gold == 50, "duplicate source cannot mint Gold")
 	GameManager.award_experience(300)
-	check(GameManager.player_level == 3 and GameManager.experience == 10 and GameManager.skill_points == 7, "multi-level overflow awards 2 SP per level")
+	check(GameManager.player_level == 3 and GameManager.experience == 10 and GameManager.skill_points == 9, "multi-level overflow awards 3 SP per level")
 	GameManager.reset()
 	GameManager.skill_points = 3
 	check(GameManager.spend_skill_point("form_wind"), "form purchase")
 	check(not GameManager.can_purchase_skill("active_wind_2"), "cannot skip first active")
-	check(GameManager.spend_skill_point("active_wind_1") and GameManager.spend_skill_point("active_wind_2"), "starting budget buys linked starter combo")
-	check(not GameManager.can_purchase_skill("active_wind_3"), "third active waits for earned SP and funds")
+	check(GameManager.spend_skill_point("active_wind_1") and not GameManager.can_purchase_skill("active_wind_2"), "level one opens only first active")
+	check(not GameManager.can_purchase_skill("active_wind_3"), "third active waits for character level and funds")
 	GameManager.award_experience(120)
-	check(GameManager.spend_skill_point("active_wind_3") and GameManager.total_skill_points() == 5, "level two unlocks third active")
+	check(not GameManager.can_purchase_skill("active_wind_2") and GameManager.total_skill_points() == 6, "level two still locks second active despite earned SP")
+	GameManager.award_experience(180)
+	check(GameManager.spend_skill_point("active_wind_2"), "level three opens second active")
+	GameManager.player_level = 5
+	check(GameManager.spend_skill_point("active_wind_3"), "level five opens third active")
 	GameManager.skill_points = 20
 	check(not GameManager.can_purchase_skill("ultimate_wind_2"), "second ultimate requires active four")
-	check(GameManager.spend_skill_point("active_wind_4") and GameManager.can_purchase_skill("ultimate_wind_2"), "ultimate prerequisite opens")
+	GameManager.player_level = 8
+	check(GameManager.spend_skill_point("active_wind_4") and not GameManager.can_purchase_skill("ultimate_wind_2"), "level eight fourth active cannot bypass ultimate level ten")
+	GameManager.player_level = 10
+	check(GameManager.can_purchase_skill("ultimate_wind_2"), "level ten and prerequisite open ultimate")
 	GameManager.skill_spending["char_attack"] = 6
 	GameManager.skill_allocations["char_attack"] = 3
 	var refund := GameManager.total_skill_points()
@@ -217,7 +224,7 @@ func _run() -> void:
 		GameManager.skill_allocations = {"form_ice": 1, "active_ice_1": 1}
 		tree.set_open(true)
 		await get_tree().create_timer(1.3).timeout
-		check(tree._is_open and tree._description_body.text.contains("1 / 3 / 5 / 7"), "tree displays new gates")
+		check(tree._is_open and tree._description_body.text.contains("Lv1 / Lv3 / Lv5 / Lv8"), "tree displays new gates")
 		for node: Node in tree._active_graph.find_children("*", "Control", true, false):
 			if node is SkillTreeNode and node.title_text == "Hầm Băng":
 				tree._on_skill_node_activated(node)

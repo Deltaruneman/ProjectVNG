@@ -703,10 +703,7 @@ func _build_weapon_tree() -> void:
 		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP.\n\nCuộn để thu/phóng; chuột trái hoặc giữa để kéo cây."
 	else:
 		_description_title.text = "DAO GĂM · %s" % str(_form_data(current_form).short).to_upper()
-		var ultimate_milestones := "7 / 11 SP"
-		if current_form == "wind":
-			ultimate_milestones = "7 / 11 SP"
-		_description_body.text = "Mở chiêu khi đã nhận đủ 1 / 3 / 5 / 7 SP; tuyệt kỹ ở mốc %s. Chiêu tốn 1 / 1 / 2 / 2 SP, tuyệt kỹ tốn 3 / 4 SP. Rê chuột hoặc chọn nút để xem hiệu ứng và điều kiện." % ultimate_milestones
+		_description_body.text = "Mở chiêu ở Lv1 / Lv3 / Lv5 / Lv8; tuyệt kỹ ở Lv5 / Lv10. Chiêu tốn 1 / 1 / 2 / 2 SP, tuyệt kỹ tốn 3 / 4 SP. Rê chuột hoặc chọn nút để xem hiệu ứng và điều kiện."
 	var graph: SkillTreeGraph = TREE_GRAPH.new()
 	_prepare_graph(graph)
 	var root_color := Color("e5d08d")
@@ -738,7 +735,7 @@ func _build_weapon_tree() -> void:
 	var active_positions: Array[Vector2] = [Vector2(0.18, 0.50), Vector2(0.39, 0.50), Vector2(0.61, 0.50), Vector2(0.82, 0.50)]
 	for index in active_names.size():
 		var skill_id := "active_%s_%d" % [current_form, index + 1]
-		var required: int = [1, 3, 5, 7][index]
+		var required: int = [1, 3, 5, 8][index]
 		var position: Vector2 = active_positions[index]
 		graph.add_link(form_position if index == 0 else active_positions[index - 1], position, form_color.darkened(0.3), GameManager.unlocked_skills.has(skill_id))
 		_add_skill_node(graph, position, skill_id, str(active_names[index]), str(short_names[index]), str(index + 1), required, str(SKILL_DESCRIPTIONS.get(active_names[index], "Kỹ năng vũ khí.")), false, form_color)
@@ -761,7 +758,7 @@ func _build_weapon_tree() -> void:
 	graph.add_link(active_positions[3], ultimate_positions[1], form_color.darkened(0.45), GameManager.unlocked_skills.has("active_%s_4" % current_form))
 	for index in ultimate_names.size():
 		var skill_id := "ultimate_%s_%d" % [current_form, index + 1]
-		var required: int = [7, 11][index]
+		var required: int = [5, 10][index]
 		_add_skill_node(graph, ultimate_positions[index], skill_id, str(ultimate_names[index]), str(ultimate_short[index]), "R", required, str(SKILL_DESCRIPTIONS.get(ultimate_names[index], "Tuyệt kỹ.")), true, form_color)
 
 
@@ -769,12 +766,12 @@ func _add_evolution_node(graph: SkillTreeGraph, position: Vector2, data: Diction
 	var rank := int(GameManager.skill_allocations.get(data.id, 0))
 	var cost := GameManager.skill_point_cost(str(data.id))
 	var can_buy := GameManager.can_purchase_skill(str(data.id))
-	var tooltip := "%s\n%s\nCần mở kỹ năng nhánh · Mốc %d SP · Tốn %d SP" % [data.name, data.desc, data.req, cost]
+	var tooltip := "%s\n%s\nCần mở kỹ năng nhánh · Yêu cầu Lv%d · Tốn %d SP" % [data.name, data.desc, data.req, cost]
 	if rank > 0:
 		tooltip = "%s\n%s\nĐã tiến hóa" % [data.name, data.desc]
 	var purchase_callback := func() -> void:
 		GameManager.spend_skill_point(str(data.id))
-	_make_node(graph, position, str(data.icon), str(data.short), "1/1" if rank > 0 else "%d SP" % cost, color.lightened(0.12), can_buy, rank > 0, false, tooltip, purchase_callback, _skill_icon_path(str(data.icon_asset)), false, "TIẾN HÓA", not GameManager.unlocked_skills.has(str(data.requires)) or GameManager.total_skill_points() < int(data.req))
+	_make_node(graph, position, str(data.icon), str(data.short), "1/1" if rank > 0 else "%d SP" % cost, color.lightened(0.12), can_buy, rank > 0, false, tooltip, purchase_callback, _skill_icon_path(str(data.icon_asset)), false, "TIẾN HÓA", not GameManager.unlocked_skills.has(str(data.requires)) or GameManager.player_level < int(data.req))
 
 
 func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String, skill_name: String, short_name: String, icon: String, requirement: int, description: String, ultimate: bool, color: Color) -> void:
@@ -795,7 +792,7 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 		var form := prerequisite.get_slice("_", 1)
 		var prerequisite_name := str(ACTIVE_SKILLS[form][int(prerequisite.get_slice("_", 2)) - 1]) if prerequisite.begins_with("active_") else str({"wind": "Kiếm Gió", "fire": "Kiếm Lửa", "ice": "Kiếm Băng", "lightning": "Kiếm Sấm Sét"}.get(form, form))
 		description += "\nCần học: " + prerequisite_name
-	var tooltip := "%s\n%s\n%s" % [skill_name, description, "Đã mở khóa" if unlocked else "Mốc %d điểm · Tốn %d SP" % [requirement, cost]]
+	var tooltip := "%s\n%s\n%s" % [skill_name, description, "Đã mở khóa" if unlocked else "Yêu cầu Lv%d · Tốn %d SP" % [requirement, cost]]
 	var skill_callback := func() -> void:
 		if unlocked and ultimate:
 			GameManager.select_ultimate_skill(skill_id)
@@ -805,12 +802,12 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 	if unlocked and ultimate:
 		action_label = "CHỌN TUYỆT KỸ"
 	var prerequisite_missing := definition.has("requires") and not GameManager.skill_allocations.has(str(definition.requires)) and not GameManager.unlocked_skills.has(str(definition.requires))
-	_make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label, not unlocked and (GameManager.total_skill_points() < requirement or prerequisite_missing))
+	_make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label, not unlocked and (GameManager.player_level < requirement or prerequisite_missing))
 
 
 func _build_character_tree() -> void:
-	_description_title.text = "NHÂN VẬT · 2 SP MỖI LẦN LÊN CẤP"
-	_description_body.text = "Mỗi lần nhân vật lên cấp, nhận 2 điểm kỹ năng (SP). Mỗi bậc chỉ số tốn 1 SP; Vàng dùng riêng cho giao dịch. Rê chuột hoặc chọn kỹ năng để xem hiệu ứng, điều kiện và giá nâng cấp."
+	_description_title.text = "NHÂN VẬT · 3 SP MỖI LẦN LÊN CẤP"
+	_description_body.text = "Mỗi lần nhân vật lên cấp, nhận 3 điểm kỹ năng (SP). Mỗi bậc chỉ số tốn 1 SP; Vàng dùng riêng cho giao dịch. Rê chuột hoặc chọn kỹ năng để xem hiệu ứng, điều kiện và giá nâng cấp."
 	var branch_header := HBoxContainer.new()
 	for data in [
 		{"name": "TẤN CÔNG", "color": Color("ff9c73")},
@@ -843,13 +840,13 @@ func _build_character_tree() -> void:
 				var previous_id := str(branch_nodes[row - 1].id)
 				graph.add_link(Vector2(columns[column], float(row_positions[row - 1])), position, node_data.color.darkened(0.3), int(GameManager.skill_allocations.get(previous_id, 0)) > 0)
 			var rank := int(GameManager.skill_allocations.get(node_data.id, 0))
-			var required := int(node_data.req)
+			var required := int(GameManager.PROGRESSION.definition(str(node_data.id)).gate)
 			var cost := GameManager.skill_point_cost(str(node_data.id))
 			var can_buy := GameManager.can_purchase_skill(str(node_data.id))
-			var tooltip := "%s\n%s\nNhánh %s · Mốc %d điểm · %s" % [node_data.name, node_data.desc, node_data.branch, required, "Đã tối đa" if rank >= int(node_data.max) else "Tốn %d SP" % cost]
+			var tooltip := "%s\n%s\nNhánh %s · Yêu cầu Lv%d · %s" % [node_data.name, node_data.desc, node_data.branch, required, "Đã tối đa" if rank >= int(node_data.max) else "Tốn %d SP" % cost]
 			var upgrade_callback := func() -> void:
 				GameManager.spend_skill_point(str(node_data.id))
-			_make_node(graph, position, str(node_data.icon), str(node_data.short), ("%d/%d" % [rank, node_data.max]) + (" · %d SP" % cost if rank < int(node_data.max) else ""), node_data.color, can_buy, rank > 0, false, tooltip, upgrade_callback, "", false, "NÂNG CẤP", GameManager.total_skill_points() < required)
+			_make_node(graph, position, str(node_data.icon), str(node_data.short), ("%d/%d" % [rank, node_data.max]) + (" · %d SP" % cost if rank < int(node_data.max) else ""), node_data.color, can_buy, rank > 0, false, tooltip, upgrade_callback, "", false, "NÂNG CẤP", GameManager.player_level < required)
 
 
 func _make_node(graph: SkillTreeGraph, position: Vector2, icon: String, title: String, rank: String, accent: Color, available: bool, purchased: bool, selected: bool, tooltip: String, callback: Callable = Callable(), icon_path: String = "", prominent_icon: bool = false, action_label: String = "HỌC KỸ NĂNG", locked: bool = false) -> SkillTreeNode:
@@ -1073,7 +1070,7 @@ func _reset_skill_description() -> void:
 		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP."
 	else:
 		_description_title.text = "DAO GĂM · %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
-		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nMở chiêu khi đã nhận đủ 1 / 3 / 5 / 7 SP. Rê chuột hoặc chọn nút để xem hiệu ứng, điều kiện và giá."
+		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nMở chiêu ở Lv1 / Lv3 / Lv5 / Lv8; tuyệt kỹ ở Lv5 / Lv10. Rê chuột hoặc chọn nút để xem hiệu ứng, điều kiện và giá."
 
 
 func _show_skill_description(source: Control, title: String, description: String, color: Color) -> void:

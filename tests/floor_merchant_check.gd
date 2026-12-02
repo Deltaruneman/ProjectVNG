@@ -178,6 +178,7 @@ func _run() -> void:
 		GameManager._changing = false
 		merchant._show_panel(null, "brew")
 		check(not merchant.opened and not GameManager.flags.has("farm_seed_spent"), "B%d merchant cannot open farming/brewing services" % index)
+		GameManager.player_level = 10
 		GameManager.skill_points = 100
 		for skill in ["form_wind", "active_wind_1", "active_wind_2", "ultimate_wind_1", "active_wind_3", "active_wind_4", "ultimate_wind_2"]:
 			check(GameManager.spend_skill_point(skill), "B%d progression purchases " % index + skill)
