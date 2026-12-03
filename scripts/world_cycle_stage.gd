@@ -89,9 +89,12 @@ func _build_hud() -> void:
 	_layout_hud.call_deferred()
 
 func _layout_hud() -> void:
-	var hud := stage.get_node_or_null("Hud") as PlayerHUD
+	var hud := stage.player.get_node_or_null("Hud") as PlayerHUD
+	if hud == null:
+		hud = stage.get_node_or_null("Hud") as PlayerHUD
 	if hud == null:
 		return
+	_indicator.size = Vector2(32, 32) if hud._using_mobile_hud else Vector2(44, 44)
 	_canvas.transform = hud.transform
 	var bar := hud._bar as Control
 	if bar == null:
@@ -171,6 +174,8 @@ func _process(delta: float) -> void:
 	if _tick <= 0.0:
 		_tick = 0.2
 		_refresh_indicator(GameManager.cycle_state())
-	var hud := stage.get_node_or_null("Hud") as PlayerHUD
+	var hud := stage.player.get_node_or_null("Hud") as PlayerHUD
+	if hud == null:
+		hud = stage.get_node_or_null("Hud") as PlayerHUD
 	if hud != null:
 		_indicator.visible = not hud._skill_tree_is_open

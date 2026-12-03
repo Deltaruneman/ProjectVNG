@@ -1,7 +1,7 @@
 extends "res://tests/weapon_combo_check.gd"
 
 func _ready() -> void:
-	if ProjectSettings.get_setting("application/config/custom_user_dir_name", "") != "ArcanaMeleeN124":
+	if ProjectSettings.get_setting("application/config/custom_user_dir_name", "") not in ["ArcanaMeleeN124", "ArcanaMobileN173"]:
 		get_tree().quit(2)
 		return
 	mobile_checks.call_deferred()
@@ -26,6 +26,8 @@ func mobile_checks() -> void:
 	await fresh("sword")
 	var controls = get_tree().get_first_node_in_group("mobile_controls")
 	check(not controls.visible and controls._joystick_zone == null, "desktop starts without joystick or touch buttons")
+	var hud := player.get_node("Hud") as PlayerHUD
+	check(hud._skill_bar_frame.visible and hud._menu_shortcuts.visible, "desktop retains PC hotbar and menu shortcuts")
 	# Simulate a touch surface using the same shipped controls and assets.
 	controls.visible = true
 	controls._base_texture = controls._load_pack_texture(controls.JOYSTICK_BACKGROUND_PATH)
@@ -33,6 +35,33 @@ func mobile_checks() -> void:
 	controls._create_joystick()
 	controls._create_action_buttons()
 	controls._layout_controls()
+	await frames(3)
+	check(not hud._skill_bar_frame.visible and not hud._quick_panel.visible and not hud._menu_shortcuts.visible, "mobile removes duplicate PC hotbar and shortcuts")
+	check(controls._button_icons.inventory.texture != null and controls._button_icons.skill_tree.texture != null, "mobile bag and skill book use Arcana icons")
+	check(not controls._button_nodes.carry.visible and not controls._button_nodes.parry.visible and not controls._button_nodes.active_skill_2.visible, "minimal layout hides secondary actions and locked skills")
+	# Stage._ready still supports legacy levels by mounting a fallback HUD.
+	# A Player-owned HUD must remain the only input source in modern levels.
+	var duplicate_hud := preload("res://ui/hud.tscn").instantiate()
+	add_child(duplicate_hud)
+	await frames(3)
+	check(not is_instance_valid(duplicate_hud) and get_tree().get_nodes_in_group("mobile_controls").size() == 1, "legacy fallback HUD cannot duplicate or steal Player touch input")
+	# Touch-only locomotion must move the actual body, without an attack or key.
+	await frames(10)
+	var initial_position := player.position
+	var stick_center: Vector2 = controls._joystick_zone.global_position + controls._joystick_zone.size * 0.5
+	for heading in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
+		var origin := player.position
+		touch(21, stick_center, true)
+		drag(21, stick_center + heading * 34.0)
+		await frames(24)
+		var displacement := Vector2(player.position.x - origin.x, player.position.z - origin.z)
+		print("TOUCH_ONLY_DIAGNOSTIC input=",controls.get_movement_vector()," state=",player.fsm.current_state.name," velocity=",player.velocity," moved=",displacement," attack=",Input.is_action_pressed("attack"))
+		check(displacement.dot(heading) > 0.15 and not Input.is_action_pressed("attack"), "touch alone moves actual Player from idle " + str(heading))
+		touch(21, stick_center + heading * 34.0, false)
+		await frames(5)
+		check(controls.get_movement_vector() == Vector2.ZERO and Vector2(player.velocity.x,player.velocity.z).length() < 0.01,"touch-only release stops actual Player")
+	player.position = initial_position
+	await frames(3)
 	player._melee_pointer_input = false
 	var dummy := preload("res://scenes/enemies/training_dummy.tscn").instantiate() as EnemyCharacter
 	dummy.position = Vector3(0,0,-1.7)
@@ -40,11 +69,26 @@ func mobile_checks() -> void:
 	player.face_movement(Vector3.BACK)
 	await frames(5)
 	check(player.get_melee_attack_direction().dot(Vector3.FORWARD) > 0.99, "auto targeting finds nearby enemy behind player without manual aim")
+	# A thumb landing away from the center is still a press, not an aim drag.
+	var aim_center: Vector2 = controls._button_centers.attack
+	var aim_radius: float = controls._button_sizes.attack * 0.5
+	for angle in [0.0, PI/4, PI/2, 3*PI/4, PI, 5*PI/4, 3*PI/2, 7*PI/4]:
+		var landing := aim_center + Vector2.from_angle(angle) * aim_radius * 0.8
+		touch(24, landing, true)
+		check(controls.get_attack_vector() == Vector2.ZERO, "off-center ATK touch starts in auto mode " + str(angle))
+		check(player.get_melee_attack_direction().dot(Vector3.FORWARD) > 0.99, "off-center ATK still acquires enemy " + str(angle))
+		drag(24, landing + Vector2(1, 1))
+		check(controls.get_attack_vector() == Vector2.ZERO, "minor thumb jitter retains auto aim " + str(angle))
+		drag(24, landing + Vector2(-80, 0))
+		check(controls.get_attack_vector().x < -0.99, "intentional drag uses touch origin " + str(angle))
+		drag(24, landing)
+		check(controls.get_attack_vector() == Vector2.ZERO, "return to touch origin restores auto aim " + str(angle))
+		touch(24, landing, false)
 	var hp := dummy.health
 	var stamina_before := player.stamina
 	var start_position := player.position
 	controls._joystick_vector = Vector2(0.3,0)
-	controls._button_nodes.attack.pressed.emit()
+	touch(24, aim_center + Vector2.RIGHT * aim_radius * 0.8, true)
 	var saw_charge := false
 	for i in 180:
 		await frames(1)
@@ -54,7 +98,7 @@ func mobile_checks() -> void:
 	check(dummy.health <= hp - 3, "holding touch ATK lands repeated ordinary hits")
 	check(not saw_charge and player.stamina >= stamina_before - 0.1, "touch ATK never becomes a charge or spends charge stamina")
 	check(player.position.distance_to(start_position) > 0.02, "joystick movement works while holding attack")
-	controls._button_nodes.attack.released.emit()
+	touch(24, aim_center + Vector2.RIGHT * aim_radius * 0.8, false)
 	await frames(60)
 	hp = dummy.health
 	await frames(60)
@@ -136,6 +180,11 @@ func mobile_checks() -> void:
 	check(controls.get_movement_vector().x > 0, "fresh movement touch works after interruption")
 	touch(11, joy_center, false)
 	var carry_center: Vector2 = controls._button_centers.carry
+	var more_center: Vector2 = controls._more_label.get_global_rect().get_center()
+	touch(19, more_center, true)
+	touch(19, more_center, false)
+	await frames(2)
+	check(controls._more_expanded and controls._button_nodes.carry.visible and controls._button_nodes.parry.visible, "plus button reveals secondary actions with a real touch")
 	touch(14, carry_center, true)
 	await frames(1)
 	check(Input.is_action_pressed("carry"), "native carry button receives actual touch")
@@ -172,6 +221,28 @@ func mobile_checks() -> void:
 	touch(12, attack_center, false)
 	camera.make_current()
 	rig.queue_free()
+	await frames(3)
+	# Reuse the real PC HUD's computed skill presentation after form changes.
+	var saved_form := GameManager.weapon_form
+	var saved_skills := GameManager.unlocked_skills.duplicate()
+	GameManager.weapon_form = "fire"
+	GameManager.unlocked_skills.append("active_fire_1")
+	GameManager.unlocked_skills.append("active_fire_2")
+	await frames(3)
+	check(controls._button_icons.active_skill_1.texture == hud._skill_slot_icons[0].texture and controls._button_icons.active_skill_2.texture == hud._skill_slot_icons[1].texture, "mobile uses the same resolved skill textures as PC")
+	check(controls._button_nodes.active_skill_2.visible, "newly unlocked skill appears on mobile")
+	player.start_active_skill_cooldown("active_fire_2")
+	await frames(3)
+	check(controls._button_cooldowns.active_skill_2.visible and controls._button_cooldowns.active_skill_2.text == hud._skill_slot_cooldown_labels[1].text, "mobile cooldown mirrors PC after actual skill cooldown starts")
+	GameManager.weapon_form = "ice"
+	GameManager.unlocked_skills.append("active_ice_1")
+	await frames(3)
+	check(controls._button_icons.active_skill_1.texture == hud._load_skill_icon("ice_shard"), "changing equipped element refreshes the mobile icon")
+	await capture("mobile-hud-icons")
+	GameManager.weapon_form = saved_form
+	GameManager.unlocked_skills.assign(saved_skills)
+	controls._more_expanded = false
+	controls._more_label.text = "+"
 	await frames(3)
 	await capture("mobile-mentor")
 	print("MOBILE_MENTOR_RESULT ",checks-failures,"/",checks," FAILURES=",failures)

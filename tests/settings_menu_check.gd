@@ -56,7 +56,7 @@ func _ready() -> void:
 	player.set("invincible", true)
 	var rig: Node = stage.get_node("CameraRig")
 	await frames(60)
-	var skill_tree: Node = stage.get_node("Hud/SkillTreeLayer/SkillTree")
+	var skill_tree: Node = stage.player.get_node("Hud/SkillTreeLayer/SkillTree")
 	check(skill_tree != null, "real basement Skill Tree present")
 	await tap(KEY_ESCAPE)
 	check(PauseMenu.is_open and get_tree().paused, "Escape pauses real basement")
@@ -92,7 +92,7 @@ func _ready() -> void:
 	check(InputMap.action_has_event("attack", event), "rebind updates actual InputMap")
 	event.physical_keycode = KEY_O
 	check(GameSettings.bind_event("active_skill_1", 0, event).is_empty(), "skill slot key can be rebound")
-	var hud: Node = stage.get_node("Hud")
+	var hud: Node = stage.player.get_node("Hud")
 	hud.call("_refresh_skill_bar")
 	check(hud.get("_input_key_labels")[0].text == "O", "HUD shows rebound skill slot key")
 	check(GameSettings.clear_binding("jump", 0) != "", "cannot remove the final action binding")

@@ -3,15 +3,17 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync } = require('child_process');
 const root = path.resolve(__dirname, '..');
-const temporary = path.join(os.tmpdir(), 'ArcanaMobileWebN128');
-const evidence = path.join(root, 'docs/validation/combat-feedback-2026-12-01');
+const temporary = path.join(os.tmpdir(), 'ArcanaMobileWebN173');
+const evidence = process.env.MOBILE_CHECK_EVIDENCE || path.join(root, 'docs/validation/mobile-controls-2026-12-03');
 fs.mkdirSync(evidence, {recursive:true});
 const godot = process.argv[2];
 if (!godot) throw new Error('Usage: node tests/mobile_web_smoke.cjs <Godot console executable>');
 fs.mkdirSync(temporary, { recursive: true });
 for (const relative of ['ui/mobile_controls.gd', 'ui/mobile_controls.tscn',
-  'assets/vendor/Joystick Pack/Background/Background 3 Medium.png',
-  'assets/vendor/Joystick Pack/Handles/Handle 3 Medium.png']) {
+  'assets/ui/mobile_arcana_v1/joystick-base.png',
+  'assets/ui/mobile_arcana_v1/joystick-handle.png',
+  'assets/ui/mobile_arcana_v1/button-normal.png',
+  'assets/ui/mobile_arcana_v1/button-pressed.png']) {
   const target = path.join(temporary, relative);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.copyFileSync(path.join(root, relative), target);

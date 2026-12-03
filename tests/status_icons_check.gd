@@ -43,7 +43,7 @@ func _run() -> void:
 	player.set_physics_process(false)
 	player.fsm.set_physics_process(false)
 	await frames(12)
-	var hud := stage.get_node("Hud") as PlayerHUD
+	var hud := stage.player.get_node("Hud") as PlayerHUD
 	for guide in get_tree().get_nodes_in_group("control_guide"):
 		guide._close.pressed.emit()
 	var arcana := stage.get_node("ArcanaRewards")

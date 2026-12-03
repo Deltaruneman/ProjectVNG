@@ -107,7 +107,7 @@ const CHARACTER_NODES := [
 		{"id": "char_attack", "name": "Tấn Công", "short": "Tấn Công", "icon": "sword", "desc": "+1 sát thương đòn đánh thường mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 0},
 		{"id": "char_crit", "name": "Sắc Bén", "short": "Sắc Bén", "icon": "spark", "desc": "+1 sát thương dao phóng mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 1},
 		{"id": "char_element", "name": "Cộng Hưởng", "short": "Cộng Hưởng", "icon": "spark", "desc": "+1 sát thương kỹ năng nguyên tố mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 2},
-		{"id": "char_health", "name": "Sinh Lực", "short": "Sinh Lực", "icon": "heart", "desc": "+1 giới hạn máu tối đa mỗi cấp", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 0},
+		{"id": "char_health", "name": "Sinh Lực", "short": "Sinh Lực", "icon": "heart", "desc": "+1 HP tối đa mỗi cấp. Giữ nguyên HP hiện tại khi nâng cấp.", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 0},
 		{"id": "char_heal", "name": "Hồi Phục", "short": "Hồi Phục", "icon": "leaf", "desc": "Tự hồi 1 máu sau mỗi 60 / 40 / 20 giây khi đang chơi, theo bậc 1 / 2 / 3.", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 1},
 		{"id": "char_parry", "name": "Phản Đòn", "short": "Phản Đòn", "icon": "shield", "desc": "Tăng 0,05 giây thời gian đỡ đòn mỗi cấp", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 2, "req": 2},
 		{"id": "char_dash", "name": "Bước Gió", "short": "Bước Gió", "icon": "boot", "desc": "Giảm 0,1 giây hồi chiêu lướt mỗi cấp", "branch": "Cơ động", "color": Color("e4cb78"), "max": 3, "req": 0},

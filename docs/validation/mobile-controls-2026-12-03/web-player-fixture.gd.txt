@@ -1,0 +1,45 @@
+extends Node3D
+var player: Player
+func _ready() -> void:
+	SaveSystem.save_path = "user://n173-web-check.json"
+	GameManager.reset()
+	var floor_body := StaticBody3D.new()
+	var collider := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(40,0.2,40)
+	collider.shape = box
+	floor_body.add_child(collider)
+	var floor_mesh := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = box.size
+	floor_mesh.mesh = mesh
+	floor_body.add_child(floor_mesh)
+	floor_body.position.y = -0.1
+	add_child(floor_body)
+	var light := DirectionalLight3D.new()
+	light.rotation_degrees = Vector3(-50,20,0)
+	add_child(light)
+	var camera := Camera3D.new()
+	camera.position = Vector3(0,8,10)
+	add_child(camera)
+	camera.look_at(Vector3(0,0.7,0))
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 15
+	camera.make_current()
+	player = preload("res://scenes/player/player.tscn").instantiate() as Player
+	add_child(player)
+	player.invincible = true
+	# Reproduce the legacy Stage fallback; it must dispose itself.
+	add_child(preload("res://ui/hud.tscn").instantiate())
+func _process(_delta: float) -> void:
+	if not is_instance_valid(player): return
+	var c := player.get_node("Hud/MobileLayer/MobileControls")
+	var report := {"hud_count":get_tree().get_nodes_in_group("hud").size(),"controls_count":get_tree().get_nodes_in_group("mobile_controls").size(),"visible":c.visible,"buttons":c._button_nodes.size(),"texture":c._base_texture != null,"movement":c.get_movement_vector().length(),"jump":Input.is_action_pressed("jump"),"width":get_viewport().get_visible_rect().size.x,"height":get_viewport().get_visible_rect().size.y,"position":[player.position.x,player.position.z],"velocity":[player.velocity.x,player.velocity.z],"state":str(player.fsm.current_state.name) if player.fsm.current_state != null else "none","movement_enabled":player.movement_enabled,"talking":player.is_talking,"attack_input":Input.is_action_pressed("attack")}
+	if c.visible:
+		report["joy"]=[c._joystick_zone.position.x+c._joystick_zone.size.x*0.72,c._joystick_zone.position.y+c._joystick_zone.size.y*0.5]
+		report["jump_point"]=[c._button_centers.jump.x,c._button_centers.jump.y]
+		report["attack_point"]=[c._button_centers.attack.x,c._button_centers.attack.y]
+		report["attack_held"]=c._repeat_attack_held
+		report["aim_x"]=c.get_attack_vector().x
+		report["pressed_skin"]=c._button_nodes.attack.texture_normal == c._button_pressed_texture
+	JavaScriptBridge.eval("window.mobileCheck="+JSON.stringify(report))

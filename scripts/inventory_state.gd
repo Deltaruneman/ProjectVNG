@@ -52,9 +52,14 @@ func id_for_slot(slot: String) -> String:
 
 func consume_equipped_charm(definition: String) -> bool:
 	var uid := str(equipped.get("charm", ""))
+	return consume_charm_instance(uid, definition)
+
+
+func consume_charm_instance(uid: String, definition: String) -> bool:
 	if not items.has(uid) or str(items[uid].get("definition", "")) != definition:
 		return false
-	equipped["charm"] = ""
+	if str(equipped.get("charm", "")) == uid:
+		equipped["charm"] = ""
 	items.erase(uid)
 	return true
 

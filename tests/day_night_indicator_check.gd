@@ -113,7 +113,7 @@ func run() -> void:
 	get_tree().paused = false
 	GameManager.set_process(false)
 	cycle.set_process(false)
-	var hud := stage.get_node("Hud") as PlayerHUD
+	var hud := stage.player.get_node("Hud") as PlayerHUD
 	hud._skill_tree_is_open = true
 	cycle._process(0.0)
 	check(not icon.visible, "indicator hides with skill tree")

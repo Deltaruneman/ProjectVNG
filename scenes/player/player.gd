@@ -140,6 +140,7 @@ const STAMINA_EXHAUSTION_DURATION := 1.0
 
 ## Turned on throughout the Hurt state so one hit doesn't drain health every single frame in a row.
 var is_invulnerable: bool = false
+var _brimstone_grace_remaining := 0.0
 var hurt_push_direction := Vector3.ZERO
 var is_talking: bool = false
 var _movement_enabled_before_talk := true
@@ -201,7 +202,6 @@ var _original_blade_texture: Texture2D
 var _original_blade_pixel_size := 0.0625
 var _base_attack_damage := 1
 var _base_max_health := 3
-var _equipment_health_bonus := 0
 var _equipment_initialized := false
 var _base_movement_speed := 100.0
 var _base_dash_cooldown := 0.75
@@ -282,6 +282,20 @@ func _ready() -> void:
 	_aim_reticle_layer.add_child(reticle)
 	reticle.connect("pause_cancel_requested", _cancel_skill_aim)
 	_aim_reticle_layer.visible = false
+	_play_spawn_effect.call_deferred()
+
+
+func _play_spawn_effect() -> void:
+	# Stage._ready/register_stage place checkpoint/door arrivals after Player._ready.
+	await get_tree().process_frame
+	# Arrival transforms may be a little above the floor. Let the body settle so
+	# the portal is under its feet, rather than floating above the landing.
+	for frame in 30:
+		if is_on_floor():
+			break
+		await get_tree().physics_frame
+	if is_inside_tree() and health > 0:
+		BattleFX.player_spawn(self)
 
 
 var _stair_route := PackedVector3Array()
@@ -357,6 +371,7 @@ func _update_automatic_stairs(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_brimstone_grace_remaining = maxf(0.0, _brimstone_grace_remaining - delta)
 	_update_lightning_storm(delta)
 	_update_health_regeneration(delta)
 	_update_stamina(delta)
@@ -591,6 +606,21 @@ func _clear_potion_effects_on_death(current: float, _maximum: int) -> void:
 		_clear_potion_shield()
 		potion_strength_remaining = 0.0
 		potion_effects_changed.emit()
+
+
+func revive_from_brimstone() -> void:
+	# Keep the same body/transform and scene after its authored death animation.
+	velocity = Vector3.ZERO
+	hurt_push_direction = Vector3.ZERO
+	is_invulnerable = false
+	invincible = false
+	parrying = false
+	input_lock_timer = 0.0
+	movement_enabled = true
+	_brimstone_grace_remaining = 1.5
+	health = 2
+	fsm.change_state(fsm.states.idle)
+	BattleFX.brimstone_resurrection(self)
 
 
 func die() -> void:
@@ -1101,12 +1131,10 @@ func _apply_skill_bonuses() -> void:
 		_health_regen_rank = regen_rank
 		_health_regen_elapsed = 0.0
 	var extra_health := int(ranks.get("char_health", 0))
-	var previous_max := max_health
 	var armor_health := int(GameManager.inventory.definition_for_slot("armor").get("health", 0))
 	max_health = _base_max_health + extra_health + armor_health
-	# Equipping/removing armor must not become a repeatable heal action.
-	health += maxi(max_health - armor_health - (previous_max - _equipment_health_bonus), 0)
-	_equipment_health_bonus = armor_health
+	# Capacity upgrades and equipment changes preserve current HP; only a new
+	# Player starts full. The final assignment also refreshes the HUD maximum.
 	if not _equipment_initialized:
 		health = max_health
 		_equipment_initialized = true
@@ -1862,7 +1890,7 @@ func _ice_pillar_pulses(damage: int) -> void:
 ## state doesn't want to lose health (Dead) overrides take_damage().
 func _on_hurt_area_3d_hurt(hit_direction: Vector3, damage: float) -> void:
 	print("Nhan sat thuong")
-	if is_invulnerable:
+	if is_invulnerable or _brimstone_grace_remaining > 0.0:
 		return
 	if ice_shield > 0:
 		BattleFX.play_skill_sound(self, "player_hit")

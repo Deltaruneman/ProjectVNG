@@ -1,7 +1,10 @@
 extends PlayerState
 
+var _death_charm_uid := ""
+
 
 func _enter() -> void:
+	_death_charm_uid = str(GameManager.inventory.equipped.get("charm", "")) if GameManager.inventory.id_for_slot("charm") == "brimstone_rune" else ""
 	obj.change_animation("dead")
 	obj.stop_move()
 	obj.movement_enabled = false
@@ -13,6 +16,9 @@ func _enter() -> void:
 
 func _update(delta: float) -> void:
 	if update_timer(delta):
+		if GameManager.try_revive_brimstone(obj as Player, _death_charm_uid):
+			_death_charm_uid = ""
+			return
 		if obj.get_tree().current_scene is Stage:
 			obj.died.emit()
 		else:

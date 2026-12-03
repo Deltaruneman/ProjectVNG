@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PACKED_BEAM_METADATA {"act":{"hits":[],"onBody":true,"poses":[{"how":"smooth","pose":{"bx":10.0,"by":-14.0,"crouch":4.0,"fbx":4.0,"ffx":-3.0,"fx":-9.0,"fy":-14.0,"turn":1.0},"t":0.0},{"how":"smooth","pose":{"bx":10.0,"by":-14.0,"crouch":4.0,"fbx":4.0,"ffx":-3.0,"fx":-9.0,"fy":-14.0,"turn":1.0},"t":1.4},{"how":"smooth","pose":{"bx":14.0,"by":-36.0,"crouch":-1.0,"fbx":4.0,"ffx":-3.0,"fx":-13.0,"fy":-36.0,"hy":-1.0,"turn":1.15},"t":1.72},{"how":"smooth","pose":{"bx":9.0,"by":-21.0,"crouch":3.0,"fbx":-7.0,"ffx":7.0,"fx":11.0,"fy":-21.0},"t":2.1},{"how":"smooth","pose":{"bx":9.0,"by":-21.0,"crouch":3.0,"fbx":-7.0,"ffx":7.0,"fx":11.0,"fy":-21.0},"t":2.5}],"recovery":0.0,"targets":[],"windup":0.0},"columns":17.0,"fps":30.0,"frameSize":[128.0,450.0],"frames":76.0,"id":"spawn/respawn-beam","loop":false,"name":"Respawn beam","pivot":[64.0,436.0]}
+{"final_frame_size":true,"final_pivot":true,"fixture_absent":true,"metadata_present":true,"pack_loaded":true,"sheet_loads":true,"tests_excluded":true}
+RELEASE_PACK_AUDIT PASS

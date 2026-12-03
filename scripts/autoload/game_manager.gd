@@ -180,7 +180,6 @@ var checkpoint_id := ""
 var flags: Dictionary = {}
 ## The fox's health carried through a door; -1 = start with full health.
 var player_health := -1.0
-var _pending_brimstone_respawn := false
 ## Skill points live in one pool. Allocations are stored by node id so a free reset can return
 ## every spent point without changing the number earned from the world.
 const PROGRESSION := preload("res://scripts/skill_progression.gd")
@@ -230,7 +229,7 @@ func is_dialogue_active() -> bool:
 ## The only way to switch stages. `spawn_name` is a door id or a checkpoint id in the new stage
 ## ("" = the stage's default spot). `keep_health` = false for respawning and new games: full
 ## health.
-func change_stage(stage_path: String, spawn_name: String = "", keep_health: bool = true, brimstone_respawn: bool = false) -> void:
+func change_stage(stage_path: String, spawn_name: String = "", keep_health: bool = true) -> void:
 	# Refuse before dialogue/health/loading state changes. No recovery fallback is chosen.
 	if stage_path in B3_REFERENCES and not is_door_unlocked("b2_cleared"):
 		push_warning("B3 load refused until the B2 enemy zones are cleared; saved progress preserved.")
@@ -253,7 +252,6 @@ func change_stage(stage_path: String, spawn_name: String = "", keep_health: bool
 		health = current_stage.player.health
 		if health <= 0:
 			return    # a dead fox goes nowhere: respawn() takes it from here, with full health
-	_pending_brimstone_respawn = brimstone_respawn and inventory.id_for_slot("charm") == "brimstone_rune"
 	_end_dialogue()
 	_changing = true
 	pending_spawn = spawn_name
@@ -297,7 +295,6 @@ func _scene_load_finished(success: bool) -> void:
 	_changing = false
 	if not success:
 		pending_spawn = ""
-		_pending_brimstone_respawn = false
 		player_health = -1.0
 		scene_change_failed.emit()
 
@@ -307,7 +304,6 @@ func return_to_main_menu() -> void:
 	_end_dialogue()
 	_changing = true
 	pending_spawn = ""
-	_pending_brimstone_respawn = false
 	player_health = -1.0
 	_begin_scene_change(MAIN_MENU)
 
@@ -344,11 +340,6 @@ func register_stage(stage: Stage) -> void:
 				pending_spawn = checkpoint_id
 	if player_health > 0:
 		stage.player.health = player_health
-	if _pending_brimstone_respawn:
-		_pending_brimstone_respawn = false
-		if inventory.consume_equipped_charm("brimstone_rune"):
-			stage.player.health = 2
-			notify_inventory_changed()
 	if pending_spawn != "":
 		stage.place_player_at(pending_spawn)
 		pending_spawn = ""
@@ -364,19 +355,45 @@ func _on_scene_changed() -> void:
 		_changing = false
 
 
-## The fox died: back to the last checkpoint with full health — by RELOADING its stage, even when
+## Resolve the one-use charm before ordinary checkpoint rollback; the world stays alive.
+func try_revive_brimstone(actor: Player, spent_uid: String) -> bool:
+	if is_changing() or not is_instance_valid(current_stage) or current_stage.player != actor:
+		return false
+	if not is_instance_valid(actor) or actor.health > 0 or spent_uid.is_empty():
+		return false
+	if actor.fsm.current_state != actor.fsm.states.dead:
+		return false
+	if not inventory.consume_charm_instance(spent_uid, "brimstone_rune"):
+		return false
+	# Remove this exact UID from the existing checkpoint too, without rolling back
+	# current loot, encounters, inventory, position or any other progress.
+	var checkpoint_inventory: Dictionary = _checkpoint_progress.get("inventory", {})
+	var checkpoint_items: Dictionary = checkpoint_inventory.get("items", {})
+	if str(checkpoint_items.get(spent_uid, {}).get("definition", "")) == "brimstone_rune":
+		checkpoint_items.erase(spent_uid)
+		var checkpoint_equipped: Dictionary = checkpoint_inventory.get("equipped", {})
+		if str(checkpoint_equipped.get("charm", "")) == spent_uid:
+			checkpoint_equipped["charm"] = ""
+	actor.revive_from_brimstone()
+	notify_inventory_changed()
+	return true
+
+
+## The fox died without an available resurrection: back to the last checkpoint with full health — by RELOADING its stage, even when
 ## it's the stage the fox is in, so everything half-done is cleared: a carried mushroom, bullets in
 ## flight, crabs mid-chase. No checkpoint yet: the start of the game.
 func respawn() -> void:
+	if is_changing():
+		return
 	if has_checkpoint_conflict():
 		push_warning("Respawn blocked: unresolved checkpoint reference; progress preserved.")
 		return
 	_restore_checkpoint_progress()
 	save_game()
 	if checkpoint_id != "":
-		change_stage(checkpoint_stage, checkpoint_id, false, true)
+		change_stage(checkpoint_stage, checkpoint_id, false)
 	else:
-		change_stage(NEW_GAME_STAGE, "", false, true)
+		change_stage(NEW_GAME_STAGE, "", false)
 
 
 ## A checkpoint was touched: remember it and save the game right away.

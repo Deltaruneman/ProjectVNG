@@ -56,7 +56,7 @@ func _run() -> void:
 				source_tip = PI - source_tip
 			var expected_tip_angle := deg_to_rad(-signf(hand_x) * 30.0)
 			if facing == "left":
-				expected_tip_angle = deg_to_rad(120.0)
+				expected_tip_angle = deg_to_rad(30.0)
 			elif facing == "right":
 				expected_tip_angle = deg_to_rad(300.0)
 			var expected_basis := cam.global_basis * Basis(Vector3.BACK, Vector2.DOWN.rotated(expected_tip_angle).angle() - source_tip)

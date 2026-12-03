@@ -94,6 +94,31 @@ static func ultimate_impact_frame(parent: Node3D, position: Vector3, form: Strin
 	return _spawn_pixelfx(parent, "impacts/impact-frame", position, form, Vector3.ZERO, 10.5, 0.0, true)
 
 
+static func player_spawn(player: Node3D) -> Node2D:
+	return _player_respawn_beam(player, "PlayerSpawnBeam", "player_spawn")
+
+
+static func brimstone_resurrection(player: Node3D) -> Node2D:
+	return _player_respawn_beam(player, "BrimstoneResurrection", "brimstone_resurrection")
+
+
+static func _player_respawn_beam(player: Node3D, effect_name: String, tag: String) -> Node2D:
+	var effect := _spawn_pixelfx(player, "spawn/respawn-beam", player.global_position, "", Vector3.ZERO, 2.8)
+	if effect != null:
+		effect.name = effect_name
+		effect.set_meta(tag, true)
+		(effect.get_child(0) as AnimatedSprite2D).speed_scale = 1.15
+		var slam := Timer.new()
+		slam.one_shot = true
+		slam.wait_time = 0.32 / 1.15
+		effect.add_child(slam)
+		slam.timeout.connect(func() -> void:
+			if is_instance_valid(player):
+				camera_impulse(player, 0.09, 0.2))
+		slam.start()
+	return effect
+
+
 static func arcana_reward(player: Node3D) -> Node2D:
 	return _spawn_pixelfx(player, "pickups/collect-burst", player.global_position + Vector3.UP, "", Vector3.ZERO, 1.4)
 

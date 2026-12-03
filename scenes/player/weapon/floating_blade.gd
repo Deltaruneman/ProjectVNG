@@ -68,8 +68,8 @@ func update_held_pose() -> void:
 		# Keep side-facing orientation stable while moving the grip, then rotate it clockwise.
 		tip_angle = deg_to_rad(300.0)
 	elif facing == "left":
-		# 300° + 180° = 480°, normalized to one turn.
-		tip_angle = deg_to_rad(120.0)
+		# Camera-plane -90° projects as a clockwise quarter-turn on screen.
+		tip_angle = deg_to_rad(30.0)
 	var tip := Vector2.DOWN.rotated(tip_angle)
 	if sprite.texture != null:
 		var size := sprite.texture.get_size()

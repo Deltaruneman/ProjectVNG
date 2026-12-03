@@ -1,0 +1,75 @@
+{
+  "pass": true,
+  "before": {
+    "choices": [],
+    "controls_count": 1,
+    "dialogue": false,
+    "height": 270,
+    "hud_count": 1,
+    "joy": [
+      82,
+      195
+    ],
+    "movement": 0,
+    "paused": false,
+    "phase": "play",
+    "position": [
+      11,
+      13
+    ],
+    "talking": false,
+    "velocity": [
+      0,
+      0
+    ],
+    "width": 584
+  },
+  "moved": {
+    "choices": [],
+    "controls_count": 1,
+    "dialogue": false,
+    "height": 270,
+    "hud_count": 1,
+    "joy": [
+      82,
+      195
+    ],
+    "movement": 0.598930716514587,
+    "paused": false,
+    "phase": "play",
+    "position": [
+      11.3194313049316,
+      13
+    ],
+    "talking": false,
+    "velocity": [
+      4.7914457321167,
+      0
+    ],
+    "width": 584
+  },
+  "released": {
+    "choices": [],
+    "controls_count": 1,
+    "dialogue": false,
+    "height": 270,
+    "hud_count": 1,
+    "joy": [
+      82,
+      195
+    ],
+    "movement": 0,
+    "paused": false,
+    "phase": "play",
+    "position": [
+      11.9582939147949,
+      13
+    ],
+    "talking": false,
+    "velocity": [
+      0,
+      0
+    ],
+    "width": 584
+  }
+}

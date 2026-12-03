@@ -1,0 +1,99 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS visible weapon grip stays at the hand for up
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for up
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for down
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for down
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for left
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for left
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for right
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for right
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for up
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for up
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for down
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for down
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for left
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for left
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for right
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for right
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for up
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for up
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for down
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for down
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for left
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for left
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for right
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for right
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for up
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for up
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for down
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for down
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for left
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for left
+PASS parry leaves the held weapon pose unchanged
+PASS visible weapon grip stays at the hand for right
+PASS legacy blade uses the smaller size
+PASS Left weapon is mirrored relative to Right; other facing flips retained
+PASS blade tip stays upright for right
+PASS parry leaves the held weapon pose unchanged
+PARRY_POSE_CHECKS=80 FAILURES=0

@@ -31777,3 +31777,334 @@ N171 every included file and purpose:
 - docs/validation/three-sp-per-level-2026-12-02/source-hashes.json: Production source/trial2/2 hash match.
 - docs/validation/three-sp-per-level-2026-12-02/README.md: Executed verification setup/results/limits.
 - docs/validation/three-sp-per-level-2026-12-02/manifest.json: Exact N171 included file-purpose inventory.
+
+
+## N172 — Left-facing held weapon clockwise90 degrees (2026-12-03)
+Owner Bao; direct user request to rotate held weapon90 degrees clockwise when facing left. Baseline git clean; prior progression/evolution work now in current HEAD. Scope only scenes/player/weapon/floating_blade.gd left-facing camera-plane angle; keep hand grip, other facings, attack trajectory, hitboxes and weapon size. Camera-plane positive rotation projects counter-clockwise on screen, so left angle120->30 gives requested screen-clockwise90. Acceptance before implementation: rendered projected weapon tip rotates clockwise90 from baseline for all five weapon families; other three facing tips/grips unchanged; existing throw presentation remains. Check existing presentation fixture with temporary projection assertions/captures in disposable project, baseline and final runs; git diff --check. No new permanent test needed for this small reversible presentation edit. No cross-owner changes, generators/save-format edits or independent reviewer acceptance. Planned files: floating_blade.gd (angle/comment); tasks.md and validation.md (scope/results); cumulative change log; docs/validation/left-weapon-rotation-2026-12-03/* (before-source, temporary fixture, native logs/captures/hash/setup/README/manifest). Status pending verification.
+
+N172 validation scope: existing presentation baseline confirms old left tip for starter/sword but its old two-frame throw assertion fails for sword under this run; baseline intentionally stopped, retained as diagnostic, not a passing regression. Final temporary presentation fixture limits itself to20 cardinal tip/grip pairs and fixed-view check across5families, no throw acceptance claim. Existing tests/parry_weapon_pose_check.gd expected left angle updated120->30 to reflect requested behavior; native four-yaw grip/flip/scale/parry80 assertions selected. Temporary parry guard uses fresh N172 custom user directory. Concurrent external necromancer.tscn summon_limit/cooldown edits observed and preserved, outside N172 inventory/acceptance.
+
+
+## N172 final — left-facing held weapon rotated clockwise90 degrees (2026-12-03)
+Implemented within Bao scope; only left held camera-plane angle120->30 and explanatory comment changed. Existing grip/flip/size and three other facing branches untouched; parry fixture expected left angle updated. Native Godot4.7.2 rendered pose45/45 +parry80/80=125passing assertions, bothexit0, zero final SCRIPT ERROR/ERROR/FAIL. Tests cover5weapon families/four facings projectedtip+grip and four-yaw parry orientation; source/trial production hash equal, git diff --check passes. Before/after sword screenshots visually confirm lower-left->upper-left silhouette (clockwise90), controlled gray fixture/guide overlay, not natural campaign animation. Initial old full-presentation baseline throw assertions failed before source sync, diagnostic preserved/stopped; final pose-only check does not claim throw-flight acceptance. Existing vendor/anchor warnings remain; fullcampaign/device/Web/independentreview unverified. Concurrent external necromancer summon-limit/cooldown edit preserved/out of scope. No generators/cache hand-edit/real-save tests/Web rebuild/commit/push. Evidence and exact fixtures: docs/validation/left-weapon-rotation-2026-12-03/README.md.
+
+N172 every included file and purpose:
+- scenes/player/weapon/floating_blade.gd: Change only left held angle120->30 for screen-clockwise90; clarify camera-plane sign.
+- tests/parry_weapon_pose_check.gd: Update expected left angle to requested30; preserve other pose checks.
+- specs/001-integrate-basement-stage/tasks.md: Pre-implementation scope/acceptance and final N172 task state.
+- specs/001-integrate-basement-stage/validation.md: Executed evidence and limitations.
+- docs/project-changes-2026-11-14.txt: Cumulative task, file purpose, integration, verification and limits record.
+- docs/validation/left-weapon-rotation-2026-12-03/floating_blade-before.gd.txt: Exact before-edit source for comparison.
+- docs/validation/left-weapon-rotation-2026-12-03/trial-paths.json: Disposable project/user directory and temporary fixture adaptations.
+- docs/validation/left-weapon-rotation-2026-12-03/presentation-fixture.gd.txt: Exact temporary native fixture source; initial throw segment distinguished from final pose-only check.
+- docs/validation/left-weapon-rotation-2026-12-03/before-console.log: Historical baseline diagnostic log; stopped with pre-existing throw assertions, not accepted.
+- docs/validation/left-weapon-rotation-2026-12-03/before-stderr.log: Historical baseline diagnostic log; stopped with pre-existing throw assertions, not accepted.
+- docs/validation/left-weapon-rotation-2026-12-03/before.log: Historical baseline diagnostic log; stopped with pre-existing throw assertions, not accepted.
+- docs/validation/left-weapon-rotation-2026-12-03/parry-fixture.gd.txt: Exact temporary native fixture source; initial throw segment distinguished from final pose-only check.
+- docs/validation/left-weapon-rotation-2026-12-03/presentation-initial-fixture.gd.txt: Exact temporary native fixture source; initial throw segment distinguished from final pose-only check.
+- docs/validation/left-weapon-rotation-2026-12-03/after-console.log: Actual final passing native pose/parry log, console or stderr.
+- docs/validation/left-weapon-rotation-2026-12-03/after-stderr.log: Actual final passing native pose/parry log, console or stderr.
+- docs/validation/left-weapon-rotation-2026-12-03/after.log: Actual final passing native pose/parry log, console or stderr.
+- docs/validation/left-weapon-rotation-2026-12-03/combo-n172-before-left.png: Actual rendered sword left-facing before controlled screenshot, visually inspected.
+- docs/validation/left-weapon-rotation-2026-12-03/combo-n172-after-left.png: Actual rendered sword left-facing after controlled screenshot, visually inspected.
+- docs/validation/left-weapon-rotation-2026-12-03/parry-console.log: Actual final passing native pose/parry log, console or stderr.
+- docs/validation/left-weapon-rotation-2026-12-03/parry-stderr.log: Actual final passing native pose/parry log, console or stderr.
+- docs/validation/left-weapon-rotation-2026-12-03/parry.log: Actual final passing native pose/parry log, console or stderr.
+- docs/validation/left-weapon-rotation-2026-12-03/source-hashes.json: Tested production source/trial hash equality.
+- docs/validation/left-weapon-rotation-2026-12-03/README.md: Actual setup/results, baseline diagnostic and limitations.
+- docs/validation/left-weapon-rotation-2026-12-03/manifest.json: Exact included-file purpose inventory.
+
+N172 final concurrent-state observation: final Git status also shows external scenes/enemies/arcane/evil_wizard_1.tscn and .godot/uid_cache.bin changes beyond the earlier necromancer edit. Left untouched; no source editor/cache reload, discard or hand-edit performed. These files are excluded from N172 implementation/verification inventory; no acceptance of external enemy changes claimed.
+
+## N173 — Mobile joystick movement and matching Arcana control art (2026-12-03)
+Owner Bao; direct user request and clarification: joystick itself responds but Player does not move. Scope mobile input/Player adapter and new decoration assets matching existing dark-plum stone, antique-gold, amethyst Arcana menu artwork. Preserve all incoming dirty map/enemy/dialogue/weapon/cache and cumulative-record work. No independent reviewer approval claimed.
+Acceptance recorded before implementation: touch-only joystick changes actual Player position from idle/run in all cardinal directions without keyboard or attack; release/cancel/menu/focus interruption stops movement; simultaneous action remains usable; desktop input preserved. New transparent joystick base/handle and normal/pressed button artwork share the existing menu style, keep labels live and retain current action meanings/hit sizes. Checks: reproduce touch-only native actual Player behavior first, then focused regression, rendered screenshot inspection and exported-component browser checks when available. Physical phone/Safari/full-game Web acceptance remains separate.
+Planned files: ui/mobile_controls.gd and scenes/player/player.gd only where diagnosis requires; tests/mobile_mentor_check.gd and tests/mobile_web_smoke.cjs for meaningful regression/evidence isolation; assets/ui/mobile_arcana_v1/* and docs/art/mobile-controls-2026-12-03/* for original generated art, prompts/preparation provenance; specs/002-mobile-controls/tasks.md and validation.md; this cumulative record; docs/validation/mobile-controls-2026-12-03/* for exact checks/evidence. Shared boundary: Bao-owned HUD/input/Player only; no map/enemy/autoload/InputMap/schema/generator edits. Status: diagnosis and asset generation in progress; no fix/runtime acceptance claimed.
+
+### N173 scope extension — mobile HUD parity (2026-12-03)
+User additionally requests adapting PC HUD appropriately to mobile, including skill images inside cast buttons and backpack/skill-tree icons. Bao-owned ui/player_hud.gd joins the scope. Reuse its computed skill/item textures and cooldowns via a narrow read-only presentation API; touch buttons mirror selected form/equipment/ultimate/counts/SP, while duplicate PC skill/menu/quick-item strip is hidden only on mobile. Preserve health/rage/EXP/status information and desktop behavior. Acceptance: actual skill textures/cooldowns follow equipment/form/progression, live bag/book icons are input-transparent, touch menu/actions still work and portrait/landscape remain usable. No teammate sign-off implied.
+
+### N173 final user direction — simplify mobile controls
+User requests a more minimal HUD retaining core actions. Primary controls: joystick, attack, jump, dash, first skill and interact; bag/book/pause plus one + toggle. Locked extra skill slots remain hidden until learned; selected ultimate appears when available. Parry, generic spell, separate throw, carry and quick item remain accessible under +. This supersedes displaying all17 actions at once, without deleting gameplay handlers or PC bindings. Existing current touch tests are updated to open + before testing carry. Native/browser regression and final screenshot inspection still required; no claim that the reported physical-device issue is fixed.
+
+### N173 reproduced root cause and fix boundary
+Live itch.io Android-Chromium touch after closing BOTH possession and practice dialogue reproduced: joystick handle drags, Player remains at spawn; live screenshots/log/URL retained. Packed Player movement adapter token inspection matches current source around lines924–930, so an outdated adapter is not established. Static cause: levels/stage.gd _ready mounts a fallback root Hud although Player already owns Hud. Both create mobile_controls group entries; reverse input order lets root HUD consume touch while Player reads the first Player/Hud entry. Native controlled before-fix reproduction confirms groups=2, first vector=(0,0), body displacement=(0,0,0), one expected failing movement assertion.
+Fix stays within Bao-owned UI: PlayerHUD disposes a redundant fallback when the active Player already has its HUD; MobileControls child-ready guard prevents that fallback from joining the input group or capturing touches before deletion. No Stage/map/story/Player gameplay script changes required. Add duplicate-HUD regression before four-direction actual-body movement checks. Final rendered/native/Web verification still pending for this fix. Prior baseline actual-Player fixture/Web5/5 did not include the duplicate Stage fallback, and must not be cited as bug-fix proof.
+
+## N174 — Max-HP upgrades preserve current HP (2026-12-03)
+Owner Bao; direct user instruction: purchasing maximum-health capacity increases max HP and leaves current HP unchanged (example3/5 ->3/6). Scope scenes/player/player.gd skill/equipment bonus refresh and ui/skill_tree_layout.gd Sinh Lực description; actual Player purchase/HUD regression in tests/max_health_upgrade_check.gd/.tscn; task/validation/cumulative records and docs/validation/max-health-upgrade-2026-12-03/* evidence. Acceptance before implementation: real char_health purchase adds exactly1 maximum HP per rank, preserves fractional damaged/currently-full/dead HP without reviving; health_changed refreshes both HUD numerator/denominator; starting Player still spawns full; respec/removing capacity clamps only if required; normal equipment refresh does not heal. Preserve regeneration, potions, costs/ranks/save schema and all incoming dirty work. Verification in isolated existing N173 trial/custom user directory, no production save access or cross-owner changes; no independent acceptance claimed. Status pending implementation/verification.
+
+## N175 — Brimstone death/respawn respects equipped rune before checkpoint rollback (2026-12-03)
+Owner Bao; direct user bug report. Existing approved design is one-use resurrection with2HP, not an offensive skill. Static failure hypothesis: respawn restores checkpoint inventory before change_stage tests the equipped charm, so a rune acquired/equipped after checkpoint is ignored; a rune present in checkpoint may be restored and spent repeatedly. Scope scripts/autoload/game_manager.gd respawn/pending successful registration and scripts/inventory_state.gd exact-instance charm consumption; focused real Stage death/reload fixture and task/validation/cumulative evidence. No map/enemy/death timing/save schema/other item rules change.
+Acceptance before implementation: only Brimstone equipped at fatal damage grants2HP; work whether acquired/equipped before or after checkpoint; consume the exact instance once after successful load and remove that instance from the checkpoint inventory so the next death/save-load cannot recreate it; retain other charms/items and normal checkpoint rollback. Unequipped Brimstone never triggers; failed load does not consume a checkpoint rune. Verify actual Player death animation -> died signal -> real Stage reload in rendered isolated user directory. No production saves, generators, cross-owner implementation or independent acceptance claimed. Status diagnosis before implementation.
+
+N173 shared UI integration follow-up: final campaign screenshot exposed day/night icon falling back onto HP after redundant Stage/Hud removal. scripts/world_cycle_stage.gd has two UI-only lookups of Stage/Hud; resolve canonical Player/Hud first, retain legacy root fallback. No clock, lighting, map or encounter behavior changes. Update the six existing UI fixtures that addressed the redundant root HUD to Player/Hud. Verification: existing day/night indicator rendered regression including viewport/HP/help bounds, plus campaign screenshot. This is the Bao HUD integration boundary; no independent Lam/reviewer agreement or world-cycle design change claimed.
+
+## N173/N174/N175 final delivery — implemented and controlled-runtime verified (2026-12-03)
+N173 joystick root cause reproduced on public itch.io and controlled native duplicate-HUD fixture (two touch groups, first vector0 and actual displacement0). Fixed within Bao HUD/input ownership by disposing the redundant legacy fallback and preventing child-ready input capture. Native51/51, exported actual Player+fallback5/5 Chromium profiles and complete main-menu/dialogue->B1 joystick movement/release PASS. Mobile primary HUD is minimal, + retains secondary actions, skill icons/cooldowns share PC presentation, bag/book icons reused and4 transparent matching built-in ImageGen assets delivered. Portrait hit targets enlarged. Two world_cycle_stage UI lookups now use canonical Player/Hud with legacy fallback; mobile indicator32px, desktop44px. Five legacy UI fixture files/six lookup sites migrated; existing indicator49/49 run, remaining four fixtures not rerun. No map/clock/lighting/encounter formula edits or teammate review inferred.
+N174 Player max-HP capacity upgrades leave current HP unchanged, with accurate Sinh Luc description. Actual progression/HUD rendered10/10 covers fractional/damaged/full/zero HP, spawn-full, respec clamp and ordinary stat refresh.
+N175 Brimstone captures exact equipped-at-death UID before checkpoint rollback; successful respawn grants2HP and removes only that instance from live and checkpoint inventory. Actual rendered Garden lethal damage/death animation/reload20/20 covers before/after checkpoint equipment, unequipped rune, next normal death, two rune instances, save/load and injected failed-load callback. Existing save format and normal rollback retained.
+Final local Web ZIP: exported/Tower-of-Arcana-mobile-2026-12-03.zip,90361101bytes. Source/trial7/7 hashes equal; ZIP root index.html/index.pck/index.wasm checked. Production release main-menu Android-Chromium startup PASS, telemetry globals absent. release-hashes.json identifies final package/PCK. Final release export exit0 with no script/parse exception; shutdown reports2 DummyTexture RIDs,8 CanvasItem RIDs,63 ObjectDB/4 resources (earlier debug2 ObjectDB). Final native mobile4/1, indicator4/1, HP3/1, Brimstone14/1 ObjectDB/resources. Vendor UID fallbacks, anchor warnings and same-state FSM debug messages remain; exact shutdown origins not audited/fixed. git diff --check passes with existing CRLF warnings.
+Physical Android/iPhone, Safari/WebKit, full natural campaign/performance/safe-area and independent reviewer acceptance remain unverified. No production save use, generator, tracked-cache hand-edit/discard, commit, push or itch.io upload. Incoming map/enemy/dialogue/weapon/cache edits preserved. Diagnostic instrumentation exists only in docs evidence/temp and is not a production autoload. Exact included-file inventory follows and is also stored in docs/validation/mobile-controls-2026-12-03/manifest.json.
+- assets/ui/mobile_arcana_v1/button-normal.png: Prepared transparent runtime mobile control decoration.
+- assets/ui/mobile_arcana_v1/button-normal.png.import: Godot-generated Texture2D import settings and UID for the new runtime asset.
+- assets/ui/mobile_arcana_v1/button-pressed.png: Prepared transparent runtime mobile control decoration.
+- assets/ui/mobile_arcana_v1/button-pressed.png.import: Godot-generated Texture2D import settings and UID for the new runtime asset.
+- assets/ui/mobile_arcana_v1/joystick-base.png: Prepared transparent runtime mobile control decoration.
+- assets/ui/mobile_arcana_v1/joystick-base.png.import: Godot-generated Texture2D import settings and UID for the new runtime asset.
+- assets/ui/mobile_arcana_v1/joystick-handle.png: Prepared transparent runtime mobile control decoration.
+- assets/ui/mobile_arcana_v1/joystick-handle.png.import: Godot-generated Texture2D import settings and UID for the new runtime asset.
+- assets/ui/mobile_arcana_v1/README.md: Asset usage, provenance, built-in mode, exact prompt/preparation links and runtime integration notes.
+- docs/art/mobile-controls-2026-12-03/contact-sheet.png: Exact ImageGen prompt/source map, alpha/crop audit or inspected contact-sheet preview.
+- docs/art/mobile-controls-2026-12-03/preparation.json: Exact ImageGen prompt/source map, alpha/crop audit or inspected contact-sheet preview.
+- docs/art/mobile-controls-2026-12-03/prompts.json: Exact ImageGen prompt/source map, alpha/crop audit or inspected contact-sheet preview.
+- docs/art/mobile-controls-2026-12-03/source/button-normal.png: Byte-original generated image retained for provenance and non-destructive preparation.
+- docs/art/mobile-controls-2026-12-03/source/button-pressed.png: Byte-original generated image retained for provenance and non-destructive preparation.
+- docs/art/mobile-controls-2026-12-03/source/joystick-base.png: Byte-original generated image retained for provenance and non-destructive preparation.
+- docs/art/mobile-controls-2026-12-03/source/joystick-handle.png: Byte-original generated image retained for provenance and non-destructive preparation.
+- docs/project-changes-2026-11-14.txt: Cumulative implementation/verification/integration/limitations and exact included-file ledger.
+- docs/validation/brimstone-respawn-2026-12-03/README.md: Executed verification setup, actual results, known diagnostics, reproduction details and outstanding limitations.
+- docs/validation/brimstone-respawn-2026-12-03/rendered-console.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/brimstone-respawn-2026-12-03/rendered.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/brimstone-respawn-2026-12-03/source-hashes.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/max-health-upgrade-2026-12-03/README.md: Executed verification setup, actual results, known diagnostics, reproduction details and outstanding limitations.
+- docs/validation/max-health-upgrade-2026-12-03/rendered-console.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/max-health-upgrade-2026-12-03/rendered.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/max-health-upgrade-2026-12-03/source-hashes.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/baseline-console.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/baseline-fixture.gd.txt: Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build.
+- docs/validation/mobile-controls-2026-12-03/baseline-web-android-landscape.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/baseline-web-android-landscape.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/baseline-web-android-portrait.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/baseline-web-android-portrait.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/baseline-web-desktop.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/baseline-web-iphone-chromium.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/baseline-web-iphone-chromium.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/baseline-web-results.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/baseline-web-touch-laptop.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/baseline.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/campaign-before-joystick.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/campaign-moving.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/campaign-telemetry.gd.txt: Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build.
+- docs/validation/mobile-controls-2026-12-03/campaign-web-export.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/campaign-web-result.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/campaign-web.cjs: Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build.
+- docs/validation/mobile-controls-2026-12-03/campaign-web.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/day-night-console.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/day-night-regression.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/diff-check.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/duplicate-hud-baseline-console.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/duplicate-hud-baseline-fixture.gd.txt: Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build.
+- docs/validation/mobile-controls-2026-12-03/duplicate-hud-baseline.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/final-web-android-landscape.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/final-web-android-landscape.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/final-web-android-portrait.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/final-web-android-portrait.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/final-web-desktop.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/final-web-export.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/final-web-iphone-chromium.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/final-web-iphone-chromium.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/final-web-results.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/final-web-touch-laptop.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/fixed-native-fixture.gd.txt: Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build.
+- docs/validation/mobile-controls-2026-12-03/fixed-rendered-console.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/fixed-rendered.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/fixed-web-android-landscape.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/fixed-web-android-landscape.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/fixed-web-android-portrait.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/fixed-web-android-portrait.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/fixed-web-desktop.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/fixed-web-export.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/fixed-web-iphone-chromium.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/fixed-web-iphone-chromium.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/fixed-web-results.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/fixed-web-touch-laptop.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/import.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/inspect-live.cjs: Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build.
+- docs/validation/mobile-controls-2026-12-03/inspect-pack.gd.txt: Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build.
+- docs/validation/mobile-controls-2026-12-03/live-after-joystick.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/live-before-joystick.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/live-dialog-0.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/live-dialog-1.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/live-dialog-2.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/live-dialog-3.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/live-dialogue-blocks-gameplay.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/live-during-joystick.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/live-game-start.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/live-itch-page.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/live-pack-extract.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/live-pack-identifiers.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/live-pack-inspect.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/live-state.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/manifest.json: Exact N173/N174/N175 included-file and purpose inventory.
+- docs/validation/mobile-controls-2026-12-03/minimal-native.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/minimal-rendered-console.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/minimal-rendered.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/README.md: Executed verification setup, actual results, known diagnostics, reproduction details and outstanding limitations.
+- docs/validation/mobile-controls-2026-12-03/release-export.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/release-hashes.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/release-menu.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/release-smoke.cjs: Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build.
+- docs/validation/mobile-controls-2026-12-03/release-startup.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/release-zip-files.txt: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/rendered-console.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/rendered.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/skills-native.png: Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README.
+- docs/validation/mobile-controls-2026-12-03/source-hashes.json: Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list.
+- docs/validation/mobile-controls-2026-12-03/web-export.log: Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained.
+- docs/validation/mobile-controls-2026-12-03/web-player-fixture.gd.txt: Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build.
+- exported/Tower-of-Arcana-mobile-2026-12-03.zip: Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded.
+- exported/web-mobile-2026-12-03/index.apple-touch-icon.png: Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded.
+- exported/web-mobile-2026-12-03/index.audio.position.worklet.js: Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded.
+- exported/web-mobile-2026-12-03/index.audio.worklet.js: Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded.
+- exported/web-mobile-2026-12-03/index.html: Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded.
+- exported/web-mobile-2026-12-03/index.icon.png: Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded.
+- exported/web-mobile-2026-12-03/index.js: Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded.
+- exported/web-mobile-2026-12-03/index.pck: Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded.
+- exported/web-mobile-2026-12-03/index.png: Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded.
+- exported/web-mobile-2026-12-03/index.wasm: Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded.
+- scenes/player/player.gd: Max-health capacity updates preserve current HP; retain spawn-full and capacity clamp.
+- scripts/autoload/game_manager.gd: Capture exact equipped-at-death Brimstone UID before rollback; consume after successful stage registration and persist snapshot deletion.
+- scripts/inventory_state.gd: Consume the exact matching charm instance without removing another equipped charm.
+- scripts/world_cycle_stage.gd: UI-only canonical Player/Hud lookup with legacy fallback and compact mobile indicator.
+- specs/001-integrate-basement-stage/tasks.md: Cumulative task scope/acceptance/status or executed validation and limitations; prior entries preserved.
+- specs/001-integrate-basement-stage/validation.md: Cumulative task scope/acceptance/status or executed validation and limitations; prior entries preserved.
+- specs/002-mobile-controls/tasks.md: Cumulative task scope/acceptance/status or executed validation and limitations; prior entries preserved.
+- specs/002-mobile-controls/validation.md: Cumulative task scope/acceptance/status or executed validation and limitations; prior entries preserved.
+- tests/brimstone_respawn_check.gd: Actual lethal Player damage, death animation, Garden reload, exact one-use Brimstone and save/checkpoint regression.
+- tests/brimstone_respawn_check.gd.uid: Godot-generated script UID sidecar for the new focused fixture.
+- tests/day_night_indicator_check.gd: Migrate existing fixture HUD lookup from redundant Stage/Hud to canonical Player/Hud; retain existing assertions.
+- tests/layout_combat_respawn_check.gd: Migrate existing fixture HUD lookup from redundant Stage/Hud to canonical Player/Hud; retain existing assertions.
+- tests/layout_refresh_check.gd: Migrate existing fixture HUD lookup from redundant Stage/Hud to canonical Player/Hud; retain existing assertions.
+- tests/max_health_upgrade_check.gd: Actual progression purchases verify HP capacity/current/HUD, dead/full/fractional HP and respec behavior.
+- tests/max_health_upgrade_check.gd.uid: Godot-generated script UID sidecar for the new focused fixture.
+- tests/max_health_upgrade_check.tscn: Native max-HP fixture entry scene.
+- tests/mobile_mentor_check.gd: Actual Player touch-only locomotion, duplicate HUD, minimal + layout and shared HUD icon/cooldown regression.
+- tests/mobile_player_web_check.cjs: Exported actual Player/fallback HUD Chromium emulation, body displacement, release and multi-touch regression.
+- tests/mobile_web_smoke.cjs: Existing component smoke copies new texture dependencies and writes new isolated evidence.
+- tests/settings_menu_check.gd: Migrate existing fixture HUD lookup from redundant Stage/Hud to canonical Player/Hud; retain existing assertions.
+- tests/status_icons_check.gd: Migrate existing fixture HUD lookup from redundant Stage/Hud to canonical Player/Hud; retain existing assertions.
+- tools/prepare_mobile_arcana.cjs: Deterministic alpha crop, shared button bounds, nearest-neighbor asset normalization and contact sheet.
+- ui/mobile_controls.gd: Canonical touch surface; matching skin, skill/item icons, cooldowns, minimal primary actions, + secondary actions, larger portrait controls.
+- ui/player_hud.gd: Dispose redundant Stage HUD; read-only mobile action presentation; remove duplicate PC strips and position mobile status HUD.
+- ui/skill_tree_layout.gd: Sinh Luc description states max-HP-only upgrade with unchanged current HP.
+
+=== 2026-12-03 N176/N177/N178 implementation group — verification in progress ===
+Owner Bao; direct user reports mobile Web normal auto aim and clarifies Brimstone revives at death spot, additionally requests spawn FX. Existing incoming dirty changes preserved; N175 checkpoint resurrection is superseded. No independent reviewer/teammate agreement, commit/push or publication.
+Implemented files: ui/mobile_controls.gd (touch-down-relative manual aim and origin cleanup); scenes/player/dead.gd (capture death-equipped rune and try in-place revival before died/reload); scenes/player/player.gd (same-body2HP revival,1.5s independent grace and deferred spawn effect); scripts/autoload/game_manager.gd (exact rune consumption/checkpoint removal/save; remove obsolete deferred checkpoint Brimstone branch, preserve uncharmed reload); scenes/player/battle_vfx.gd (gold revival pillar and violet arrival portal); scripts/item_catalog.gd (accurate in-place/protection description); tests/mobile_mentor_check.gd (off-center8heading regression); tests/brimstone_respawn_check.gd (new same-Stage death/revival/progress/protection/spawn checks); tests/mobile_auto_aim_web_check.cjs (actual exported Player8landing attacks/manual drag/two-finger/cancel Chromium profiles); assets/effects/pixelfx/holy/holy-pillar/holy-pillar.png and .json; assets/effects/pixelfx/spawn/spawn-portal/spawn-portal.png and .json (MIT pixelfx exports; nearest filtering and metadata). specs/002-mobile-controls/tasks.md and specs/001-integrate-basement-stage/tasks.md record preimplementation acceptance. This cumulative record and docs/validation/mobile-auto-aim-2026-12-03/* and docs/validation/brimstone-in-place-2026-12-03/* retain exact diagnostics/previews/evidence; final file inventory/results to follow.
+Shared integration: Bao Player/combat/HUD and existing GameManager inventory/death interface only; no map/enemy/save-schema/generator or slash/ice-shield FX modification. Auto aim baseline54/91 with37expected failing new assertions; fixed native91/91,0fail. pixelfx holy-pillar and spawn-portal checks pass. Initial rendered --script fixture referenced Player statically before autoload singleton registration, causing bootstrap GameManager compile and cascading nil errors; retained bootstrap-failed logs, corrected fixture to dynamically obtain actual Stage Player. Rendered revival/spawn and browser/export checks still pending; do not treat static implementation as verified behavior. Physical phones/Safari/natural campaign/independent acceptance remain unverified.
+
+=== 2026-12-03 N176/N177/N178 FINAL implementation and verification ===
+User final direction: mobile ordinary attack auto aims on press anywhere; Brimstone dies and returns at same location; selected spawn/respawn-beam large and tall beyond screen top. Implemented and controlled-runtime verified, no independent reviewer agreement. Native mobile91/91; actual Player Web5/5 Chromium profiles (8damaging off-center landings each mobile profile); rendered death/spawn63/63 including6top-bound checks; PCK audit7/7; final production startup PASS with telemetry absent. git diff --check recorded separately.
+Same Stage/body/transform2HP, one exact rune consumed/checkpoint removal/save,1.5s grace, world/progress retained; normal checkpoint death preserved. Shared Bao Player/combat/HUD/GameManager inventory boundary only. Final asset128x450 width23 world half extent2.8, floor rings unscaled by height variant, upstream/slash/ice-shield untouched. Incoming unrelated dirty work preserved; previous N175 checkpoint resurrection explicitly superseded.
+Final ZIP exported/Tower-of-Arcana-mobile-2026-12-03-r2.zip: 90779892bytes SHA256 396567b3efaab58d905aec9d693ef53abdb88c206f62964cfa7d1d895e52355a. Runtime source/trial10/10 equal including exact production config. First trial-config export was replaced before final ZIP; fixtures/tests absent. No upload/commit/push. Physical phones/Safari/full campaign/performance/independent acceptance remain unverified. Final native exit11ObjectDB/1resource, mobile8/3; release2DummyTexture/8CanvasItemRIDs,63ObjectDB/4resources and existing vendor/anchor warnings retained. Historical bootstrap, timing and JSON-number audit failures are documented separately from final passing behavior; no final script/parse/compile exceptions.
+Every included file and purpose (final inventory; incoming unrelated changes excluded):
+- assets/effects/pixelfx/spawn/respawn-beam/README.md: MIT attribution and reproducible export/runtime provenance.
+- assets/effects/pixelfx/spawn/respawn-beam/export-options.json: Exact project export width/height/pivot/seed/actor options.
+- assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.json: Atlas frame rectangles, fps, non-loop and pivot metadata.
+- assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.png: Final transparent tall beam atlas.
+- assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.png.import: Godot-generated texture import sidecar.
+- docs/project-changes-2026-11-14.txt: Cumulative implementation/file inventory/shared effects/results/limitations.
+- docs/validation/brimstone-in-place-2026-12-03/README.md: Verification setup, actual results, limitations and evidence inventory.
+- docs/validation/brimstone-in-place-2026-12-03/beam-export.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/beam-import-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/beam-import.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/beam-pixelfx-check.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/bootstrap-failed-rendered-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/bootstrap-failed-rendered-stderr.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/bootstrap-failed-rendered.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/brimstone-fallen.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/brimstone-revival-light.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/brimstone-spawn-beam.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/brimstone-spawn-portal.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/diff-check.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/export/holy/holy-pillar/contact.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/export/holy/holy-pillar/holy-pillar.json: Machine-readable exact check/hash/runtime record.
+- docs/validation/brimstone-in-place-2026-12-03/export/holy/holy-pillar/holy-pillar.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/export/spawn/spawn-portal/contact.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/export/spawn/spawn-portal/spawn-portal.json: Machine-readable exact check/hash/runtime record.
+- docs/validation/brimstone-in-place-2026-12-03/export/spawn/spawn-portal/spawn-portal.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/final-beam-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/final-beam-contact.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/final-beam-rendered.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/final-beam-stderr.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/final-release-export-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/final-release-export.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/final-rendered-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/final-rendered-stderr.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/final-rendered.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/final-tall-beam-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/final-tall-beam-stderr.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/final-tall-beam.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/import-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/import.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/intermediate-rendered-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/intermediate-rendered-stderr.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/intermediate-rendered.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/manifest.json: Exact included-file/purpose inventory for N176/N177/N178, distinct from incoming unrelated work.
+- docs/validation/brimstone-in-place-2026-12-03/pixelfx-check.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/preview/fire/torch/contact.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/preview/holy/holy-pillar/contact.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/preview/holy/resurrection/contact.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/preview/spawn/respawn-beam/contact.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/preview/spawn/spawn-portal/contact.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/release-export-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/release-export.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/release-hashes.json: Machine-readable exact check/hash/runtime record.
+- docs/validation/brimstone-in-place-2026-12-03/release-menu.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/brimstone-in-place-2026-12-03/release-pack-audit-type-mismatch.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/release-pack-audit.gd.txt: Exact isolated verification instrumentation, excluded from production build.
+- docs/validation/brimstone-in-place-2026-12-03/release-pack-audit.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/release-smoke.cjs: Exact isolated verification instrumentation, excluded from production build.
+- docs/validation/brimstone-in-place-2026-12-03/release-smoke.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/release-startup.json: Machine-readable exact check/hash/runtime record.
+- docs/validation/brimstone-in-place-2026-12-03/release-zip-files.txt: Verification setup, actual results, limitations and evidence inventory.
+- docs/validation/brimstone-in-place-2026-12-03/spawn-import-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/spawn-import.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/spawn-pixelfx-check.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/tall-beam-import-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/brimstone-in-place-2026-12-03/tall-beam-import.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/README.md: Verification setup, actual results, limitations and evidence inventory.
+- docs/validation/mobile-auto-aim-2026-12-03/baseline-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/baseline.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/browser-run.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/final-native-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/final-native.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/final-touch-hit-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/final-touch-hit.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/web-android-landscape.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/web-android-landscape.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/mobile-auto-aim-2026-12-03/web-android-portrait.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/web-android-portrait.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/mobile-auto-aim-2026-12-03/web-desktop.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/web-export-console.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/web-export.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/web-fixture.gd.txt: Exact isolated verification instrumentation, excluded from production build.
+- docs/validation/mobile-auto-aim-2026-12-03/web-iphone-chromium.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- docs/validation/mobile-auto-aim-2026-12-03/web-iphone-chromium.png: Inspected/native/browser/contact-sheet evidence; README distinguishes final and historical art.
+- docs/validation/mobile-auto-aim-2026-12-03/web-results.json: Machine-readable exact check/hash/runtime record.
+- docs/validation/mobile-auto-aim-2026-12-03/web-touch-laptop.log: Exact diagnostics/result log; README distinguishes final and historical failed runs.
+- exported/Tower-of-Arcana-mobile-2026-12-03-r2.zip: Final root-index Web r2 delivery ZIP, startup/asset/hash checked; not uploaded.
+- exported/web-mobile-2026-12-03-r2/index.apple-touch-icon.png: Final local production Web r2 artifact; not uploaded.
+- exported/web-mobile-2026-12-03-r2/index.audio.position.worklet.js: Final local production Web r2 artifact; not uploaded.
+- exported/web-mobile-2026-12-03-r2/index.audio.worklet.js: Final local production Web r2 artifact; not uploaded.
+- exported/web-mobile-2026-12-03-r2/index.html: Final local production Web r2 artifact; not uploaded.
+- exported/web-mobile-2026-12-03-r2/index.icon.png: Final local production Web r2 artifact; not uploaded.
+- exported/web-mobile-2026-12-03-r2/index.js: Final local production Web r2 artifact; not uploaded.
+- exported/web-mobile-2026-12-03-r2/index.pck: Final local production Web r2 artifact; not uploaded.
+- exported/web-mobile-2026-12-03-r2/index.png: Final local production Web r2 artifact; not uploaded.
+- exported/web-mobile-2026-12-03-r2/index.wasm: Final local production Web r2 artifact; not uploaded.
+- scenes/player/battle_vfx.gd: Shared large spawn/revival beam with slam-timed configurable camera impulse.
+- scenes/player/dead.gd: Capture death-equipped rune and resolve resurrection before ordinary died/reload.
+- scenes/player/player.gd: N177 same-body revival/grace; N178 spawn after floor settle; preserve incoming max-HP edit.
+- scripts/autoload/game_manager.gd: Exact one-use in-place consumption/checkpoint deletion/save; remove old checkpoint Brimstone branch.
+- scripts/item_catalog.gd: Accurate Brimstone in-place2HP/protection description.
+- specs/001-integrate-basement-stage/tasks.md: Cumulative N177/N178 acceptance, user overrides and final state.
+- specs/001-integrate-basement-stage/validation.md: Cumulative runtime evidence, failure history and limits.
+- specs/002-mobile-controls/tasks.md: N176 scope and final auto aim status.
+- specs/002-mobile-controls/validation.md: N176 native/browser evidence and limits.
+- tests/brimstone_respawn_check.gd: Actual Stage death/revival/reload, rune persistence, FX placement/cleanup/top-bound regression.
+- tests/mobile_auto_aim_web_check.cjs: Actual Web Player8landing damage and multi-touch/manual/cancel profiles.
+- tests/mobile_mentor_check.gd: Eight off-center landings and actual held-touch damage regression; preserve incoming HUD tests.
+- tools/export_respawn_beam.mjs: Reproducible local height-only beam variant, documented actor option and atlas metadata; upstream untouched.
+- ui/mobile_controls.gd: N176 capture touch origin, auto/manual drag and reset; preserve incoming mobile art/HUD changes.

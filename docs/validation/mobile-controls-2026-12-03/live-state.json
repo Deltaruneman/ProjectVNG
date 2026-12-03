@@ -1,0 +1,97 @@
+{
+  "logs": [
+    "warning: Unrecognized feature: 'monetization'.",
+    "warning: Unrecognized feature: 'xr'.",
+    "warning: Allow attribute will take precedence over 'allowfullscreen'.",
+    "PAGEERROR screen.orientation.lock() is not available on this device.",
+    "log: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+    "log: OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "log: Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.",
+    "warning: Failed to execute 'requestFullscreen' on 'Element': API can only be initiated by a user gesture.",
+    "warning: Failed to execute 'requestFullscreen' on 'Element': API can only be initiated by a user gesture.",
+    "log: Found 14 states",
+    "log: adding state: Idle",
+    "log: adding state: Run",
+    "log: adding state: Jump",
+    "log: adding state: Fall",
+    "log: adding state: Attack",
+    "log: adding state: Hurt",
+    "log: adding state: Dead",
+    "log: adding state: Carry",
+    "log: adding state: Throw",
+    "log: adding state: Skill",
+    "log: adding state: Dash",
+    "log: adding state: Parry",
+    "log: adding state: WindUltimate",
+    "log: adding state: StaminaExhausted",
+    "log: Player: starting with state Idle",
+    "log: Player: changing from state Idle to Fall",
+    "log: Player: changing from state Fall to Idle"
+  ],
+  "responses": [
+    {
+      "url": "https://html-classic.itch.zone/html/21041045/index.html?v=1796260412",
+      "status": 200,
+      "headers": {
+        "accept-ranges": "bytes",
+        "cache-control": "max-age=2676356",
+        "cf-cache-status": "HIT",
+        "cf-ray": "a63eba567d5684a8-HKG",
+        "content-encoding": "gzip",
+        "content-length": "2284",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Thu, 03 Dec 2026 01:47:39 GMT",
+        "etag": "\"45e6f7b53f20cf8513ffd8145eb7a4e6\"",
+        "last-modified": "Thu, 03 Dec 2026 01:13:29 GMT",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=JvqtjzFZMqDConLFur9M%2F1H6smhlBHcQYetTtd5S4Nx4yvT%2Fem59WqMcvEbPX8aeS00owsuzx8x9raUsklKJDdY4Vmw%2Fo9tzVnKhKNO10YFVLX7WLl6Jh3xtietAP7KMz9xN7XGDtYL3NqtykbzKsw%3D%3D\"}]}",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding"
+      }
+    },
+    {
+      "url": "https://html-classic.itch.zone/html/21041045/index.pck",
+      "status": 200,
+      "headers": {
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "cache-control": "max-age=2676356",
+        "content-encoding": "gzip",
+        "cf-cache-status": "HIT",
+        "etag": "\"fa9e66a68e2d1c75f31ff72d387e3f2d-10\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=yEAuE6FoO9NwY1ySneZAjcP6T6ZJf1PoGX4AMBPHVXh18yLGtN4kZmbzNdetsLloBbFmkNz9PvaBXGok0n1u3jwvK064VYbZO7XRha30SP4PeXyKBjRX%2FluIQkJeWzCLD5JOrM9kybN8h2TIK8o8nQ%3D%3D\"}]}",
+        "cf-ray": "a63eba597bc20470-HKG",
+        "accept-ranges": "bytes",
+        "content-length": "82114421",
+        "date": "Thu, 03 Dec 2026 01:47:39 GMT",
+        "content-type": "application/octet-stream",
+        "last-modified": "Thu, 03 Dec 2026 01:13:32 GMT",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding"
+      }
+    },
+    {
+      "url": "https://html-classic.itch.zone/html/21041045/index.wasm",
+      "status": 200,
+      "headers": {
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "cache-control": "max-age=2676356",
+        "content-encoding": "gzip",
+        "cf-cache-status": "HIT",
+        "etag": "\"61e7c143dc51db50cec88ccae9ad0f42-2\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=xlhVjqaZAGjeisEL99n85PVwRYsMj741rdcCyIlhIX3IOtQoBpAyHPLy9jkB5MfymOu0ICgDp%2F4Qgrg9GNiSMkI0RO5ivNyipCVxc9F3%2Br0ZZ6HzZF2f%2BhFaULWhMfbR561uvqKrG0IimWCJSZfx2A%3D%3D\"}]}",
+        "cf-ray": "a63eba5978991181-HKG",
+        "accept-ranges": "bytes",
+        "content-length": "10604063",
+        "date": "Thu, 03 Dec 2026 01:47:39 GMT",
+        "content-type": "application/wasm",
+        "last-modified": "Thu, 03 Dec 2026 01:13:31 GMT",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding"
+      }
+    }
+  ],
+  "frames": [
+    "https://grandcasterikari.itch.io/tower-of-arcana",
+    "https://html-classic.itch.zone/html/21041045/index.html?v=1796260412"
+  ]
+}

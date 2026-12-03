@@ -1,0 +1,415 @@
+[
+  {
+    "device": "desktop",
+    "pass": true,
+    "before": {
+      "attack_input": false,
+      "buttons": 0,
+      "controls_count": 1,
+      "height": 270,
+      "hud_count": 1,
+      "jump": false,
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        0,
+        0
+      ],
+      "state": "Idle",
+      "talking": false,
+      "texture": false,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": false,
+      "width": 584
+    },
+    "errors": []
+  },
+  {
+    "device": "touch-laptop",
+    "pass": true,
+    "before": {
+      "attack_input": false,
+      "buttons": 0,
+      "controls_count": 1,
+      "height": 270,
+      "hud_count": 1,
+      "jump": false,
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        0,
+        0
+      ],
+      "state": "Idle",
+      "talking": false,
+      "texture": false,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": false,
+      "width": 584
+    },
+    "errors": []
+  },
+  {
+    "device": "android-landscape",
+    "pass": true,
+    "before": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        549,
+        222
+      ],
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 270,
+      "hud_count": 1,
+      "joy": [
+        82,
+        195
+      ],
+      "jump": false,
+      "jump_point": [
+        546,
+        162
+      ],
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        0,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Idle",
+      "talking": false,
+      "texture": true,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": true,
+      "width": 584
+    },
+    "moved": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        549,
+        222
+      ],
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 270,
+      "hud_count": 1,
+      "joy": [
+        82,
+        195
+      ],
+      "jump": false,
+      "jump_point": [
+        546,
+        162
+      ],
+      "movement": 0.598930716514587,
+      "movement_enabled": true,
+      "position": [
+        0.559002041816711,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Run",
+      "talking": false,
+      "texture": true,
+      "velocity": [
+        4.7914457321167,
+        0
+      ],
+      "visible": true,
+      "width": 584
+    },
+    "released": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        549,
+        222
+      ],
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 270,
+      "hud_count": 1,
+      "joy": [
+        82,
+        195
+      ],
+      "jump": false,
+      "jump_point": [
+        546,
+        162
+      ],
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        1.79828834533691,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Attack",
+      "talking": false,
+      "texture": true,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": true,
+      "width": 584
+    },
+    "errors": []
+  },
+  {
+    "device": "android-portrait",
+    "pass": true,
+    "before": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        424,
+        961.200012207031
+      ],
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 1038,
+      "hud_count": 1,
+      "joy": [
+        125.2,
+        933
+      ],
+      "jump": false,
+      "jump_point": [
+        419.200012207031,
+        865.200012207031
+      ],
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        0,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Idle",
+      "talking": false,
+      "texture": true,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": true,
+      "width": 480
+    },
+    "moved": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        424,
+        961.200012207031
+      ],
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 1038,
+      "hud_count": 1,
+      "joy": [
+        125.2,
+        933
+      ],
+      "jump": false,
+      "jump_point": [
+        419.200012207031,
+        865.200012207031
+      ],
+      "movement": 0.598930597305298,
+      "movement_enabled": true,
+      "position": [
+        0.559001922607422,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Run",
+      "talking": false,
+      "texture": true,
+      "velocity": [
+        4.79144477844238,
+        0
+      ],
+      "visible": true,
+      "width": 480
+    },
+    "released": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        424,
+        961.200012207031
+      ],
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 1038,
+      "hud_count": 1,
+      "joy": [
+        125.2,
+        933
+      ],
+      "jump": false,
+      "jump_point": [
+        419.200012207031,
+        865.200012207031
+      ],
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        1.55828857421875,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Attack",
+      "talking": false,
+      "texture": true,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": true,
+      "width": 480
+    },
+    "errors": []
+  },
+  {
+    "device": "iphone-chromium",
+    "pass": true,
+    "before": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        549,
+        222
+      ],
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 270,
+      "hud_count": 1,
+      "joy": [
+        82,
+        195
+      ],
+      "jump": false,
+      "jump_point": [
+        546,
+        162
+      ],
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        0,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Idle",
+      "talking": false,
+      "texture": true,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": true,
+      "width": 584
+    },
+    "moved": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        549,
+        222
+      ],
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 270,
+      "hud_count": 1,
+      "joy": [
+        82,
+        195
+      ],
+      "jump": false,
+      "jump_point": [
+        546,
+        162
+      ],
+      "movement": 0.598930716514587,
+      "movement_enabled": true,
+      "position": [
+        0.559002041816711,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Run",
+      "talking": false,
+      "texture": true,
+      "velocity": [
+        4.7914457321167,
+        0
+      ],
+      "visible": true,
+      "width": 584
+    },
+    "released": {
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        549,
+        222
+      ],
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 270,
+      "hud_count": 1,
+      "joy": [
+        82,
+        195
+      ],
+      "jump": false,
+      "jump_point": [
+        546,
+        162
+      ],
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        1.55828857421875,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Attack",
+      "talking": false,
+      "texture": true,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": true,
+      "width": 584
+    },
+    "errors": []
+  }
+]

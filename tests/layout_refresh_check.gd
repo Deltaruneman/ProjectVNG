@@ -110,7 +110,7 @@ func run() -> void:
 	for torch: Node in stage.find_children("Torch*", "OmniLight3D", true, false):
 		var meshes := torch.find_children("*", "MeshInstance3D", true, false)
 		check(not meshes.is_empty() and not (meshes[0] as MeshInstance3D).mesh is BoxMesh, "mounted textured torch replaces cube " + str(torch.get_path()))
-	var hud: PlayerHUD = stage.get_node("Hud")
+	var hud: PlayerHUD = stage.player.get_node("Hud")
 	check(hud.get_node("SkillBar/PrimarySkills").get_child(0).get_child_count() == 5, "combat bar has four skills plus ultimate, no book")
 	check(hud.get_node("MenuShortcuts").get_child_count() == 2, "book and backpack separate beside Q")
 	print("MENU_GEOMETRY book=",hud._skill_slot_panels[7].size," key=",hud._input_key_labels[7].position," keytext=",hud._input_key_labels[7].text," icon=",hud._skill_slot_icons[7].size," backpack=",hud.get_node("MenuShortcuts/BackpackShortcut").size)

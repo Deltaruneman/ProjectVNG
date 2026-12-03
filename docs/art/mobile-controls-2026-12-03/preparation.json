@@ -1,0 +1,66 @@
+[
+  {
+    "name": "joystick-base",
+    "width": 1254,
+    "height": 1254,
+    "l": 74,
+    "t": 72,
+    "r": 1174,
+    "b": 1182,
+    "clear": 700979,
+    "crop": {
+      "left": 65,
+      "top": 68,
+      "side": 1119
+    },
+    "target": 128
+  },
+  {
+    "name": "joystick-handle",
+    "width": 1254,
+    "height": 1254,
+    "l": 142,
+    "t": 140,
+    "r": 1109,
+    "b": 1113,
+    "clear": 848491,
+    "crop": {
+      "left": 135,
+      "top": 136,
+      "side": 982
+    },
+    "target": 64
+  },
+  {
+    "name": "button-normal",
+    "width": 1254,
+    "height": 1254,
+    "l": 84,
+    "t": 75,
+    "r": 1152,
+    "b": 1166,
+    "clear": 684055,
+    "crop": {
+      "left": 68,
+      "top": 71,
+      "side": 1100
+    },
+    "target": 128
+  },
+  {
+    "name": "button-pressed",
+    "width": 1254,
+    "height": 1254,
+    "l": 88,
+    "t": 75,
+    "r": 1150,
+    "b": 1163,
+    "clear": 688042,
+    "crop": {
+      "left": 68,
+      "top": 71,
+      "side": 1100
+    },
+    "target": 128
+  }
+]

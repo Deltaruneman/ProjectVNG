@@ -1,0 +1,15 @@
+extends Node
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+func _process(_delta: float) -> void:
+	var actor := get_tree().get_first_node_in_group("player")
+	var report := {"phase":"menu"}
+	if actor != null:
+		var controls := actor.get_node_or_null("Hud/MobileLayer/MobileControls")
+		if controls != null and controls._joystick_zone != null:
+			report={"phase":"play","hud_count":get_tree().get_nodes_in_group("hud").size(),"controls_count":get_tree().get_nodes_in_group("mobile_controls").size(),"position":[actor.global_position.x,actor.global_position.z],"movement":controls.get_movement_vector().length(),"velocity":[actor.velocity.x,actor.velocity.z],"talking":actor.is_talking,"dialogue":Dialogic.current_timeline != null,"paused":get_tree().paused,"width":get_viewport().get_visible_rect().size.x,"height":get_viewport().get_visible_rect().size.y,"joy":[controls._joystick_zone.position.x+controls._joystick_zone.size.x*0.72,controls._joystick_zone.position.y+controls._joystick_zone.size.y*0.5],"choices":[]}
+			for choice in get_tree().get_nodes_in_group("dialogic_choice_button"):
+				if choice.is_visible_in_tree():
+					var point: Vector2 = choice.get_global_transform_with_canvas() * (choice.size * 0.5)
+					report.choices.append([point.x,point.y])
+	JavaScriptBridge.eval("window.campaignCheck="+JSON.stringify(report))

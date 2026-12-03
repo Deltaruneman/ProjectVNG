@@ -19,8 +19,9 @@ script = ExtResource("1")
 kind = "wizard_2"
 attack_range = 2.1
 attack_cooldown = 1.1
+exp_point_drop = 3
 movement_speed = 2.6
-max_health = 12
+max_health = 40
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=169370969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.344, 0)

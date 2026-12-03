@@ -81,7 +81,7 @@ func _run() -> void:
 		highest = maxf(highest, stage.player.position.y)
 	check(highest > start.y + 0.5 and stage.player.is_on_floor(), "real jump and landing work after respawn on the new layout")
 	var cycle_node := stage.get_node("WorldCycle")
-	var hud := stage.get_node("Hud") as PlayerHUD
+	var hud := stage.player.get_node("Hud") as PlayerHUD
 	var original_size: Vector2i = get_viewport().size
 	for size in [Vector2i(844, 390), Vector2i(540, 960)]:
 		get_viewport().size = size

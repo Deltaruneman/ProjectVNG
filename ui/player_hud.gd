@@ -3,6 +3,7 @@ extends CanvasLayer
 
 const STATUS_ICONS := preload("res://scripts/status_icons.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
+const MOBILE_ART := preload("res://ui/arcana_theme.gd")
 
 const SKILL_ICON_ROOT := "res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/"
 const BASIC_DAGGER_ICON := "res://assets/sprites/object/blade/blade_throw_1.png"
@@ -120,9 +121,19 @@ var _skill_bar_frame: Control
 var _menu_shortcuts: Control
 var _potion_hud: Control
 var _viewport_ui_scale := 1.0
+var _using_mobile_hud := false
 
 
 func _ready() -> void:
+	# Legacy Stage._ready also mounts a HUD at the level root. The Player scene
+	# already owns one: keep a single HUD/input source instead of two overlapping
+	# touch surfaces where the last receives input and the first is read by Player.
+	var actor := get_tree().get_first_node_in_group("player")
+	if actor != null and not actor.is_ancestor_of(self) and actor.has_node("Hud"):
+		queue_free()
+		return
+	var controls := get_node_or_null("MobileLayer/MobileControls") as Control
+	_using_mobile_hud = controls != null and controls.visible
 	layer = 1 # HUD gameplay; menu dùng PlayerHUD.MENU_CANVAS_LAYER
 	get_viewport().size_changed.connect(_apply_viewport_layout)
 	_apply_viewport_layout()
@@ -193,6 +204,7 @@ func set_skill_tree_open(open: bool) -> void:
 
 
 func _process(delta: float) -> void:
+	_apply_mobile_hud()
 	_skill_slot_highlight_remaining = maxf(0.0, _skill_slot_highlight_remaining - delta)
 	_refresh_skill_bar()
 	_refresh_rage_label()
@@ -733,6 +745,41 @@ func _slot_input_action(index: int) -> String:
 	return ["active_skill_1", "active_skill_2", "active_skill_3", "active_skill_4", "dash", "parry", "ultimate", "skill_tree"][index]
 
 
+## Share the PC HUD's resolved art and cooldowns; mobile never duplicates skill rules.
+func get_mobile_action_presentation(action: String) -> Dictionary:
+	var index := ["active_skill_1", "active_skill_2", "active_skill_3", "active_skill_4", "dash", "parry", "ultimate"].find(action)
+	if index >= 0 and _skill_slot_icons.size() > index:
+		return {"icon": _skill_slot_icons[index].texture,
+			"cooldown": _skill_slot_cooldown_labels[index].text,
+			"dim": _skill_slot_cooldown_overlays[index].visible,
+			"badge": str(index + 1) if index < 4 else ""}
+	match action:
+		"inventory": return {"icon": MOBILE_ART.icon("inventory")}
+		"skill_tree": return {"icon": MOBILE_ART.icon("book"), "badge": str(GameManager.skill_points) if GameManager.skill_points > 0 else ""}
+		"quick_item": return {"icon": _quick_icon.texture if _quick_icon != null and _quick_icon.texture != null else MOBILE_ART.icon("potion"), "badge": _quick_count.text if _quick_count != null else "0"}
+		"attack": return {"icon": GameManager.inventory.texture_for_slot("main") if not GameManager.inventory.id_for_slot("main").is_empty() else MOBILE_ART.icon("combat")}
+		"weapon_throw": return {"icon": GameManager.inventory.texture_for_slot("main")}
+		"skill": return {"icon": _load_basic_projectile_icon(""), "cooldown": str(ceili((_player as Player).get_active_skill_cooldown_for_id(""))) if _player is Player and (_player as Player).get_active_skill_cooldown_for_id("") > 0.0 else ""}
+	return {}
+
+
+func _apply_mobile_hud() -> void:
+	var controls := get_node_or_null("MobileLayer/MobileControls") as Control
+	var mobile := controls != null and controls.visible
+	if mobile != _using_mobile_hud:
+		_using_mobile_hud = mobile
+		_apply_viewport_layout()
+		if not mobile:
+			for item: Control in [_skill_bar_frame, _menu_shortcuts, _quick_panel]:
+				if item != null:
+					item.visible = not _skill_tree_is_open
+	if not mobile:
+		return
+	for item: Control in [_skill_bar_frame, _menu_shortcuts, _quick_panel]:
+		if item != null:
+			item.hide()
+
+
 func _input_hint(action: String, compact: bool = false) -> String:
 	var hints: Array[String] = []
 	for event in InputMap.action_get_events(action):
@@ -1052,7 +1099,7 @@ func _apply_viewport_layout() -> void:
 	var main_group_width := (SLOT_COUNT - 3) * SLOT_W + (SLOT_COUNT - 4) * SLOT_GAP + 2.0 * (BAR_PAD + 1.0)
 	var defense_group_width := 2.0 * DEFENSE_SLOT_W + SLOT_GAP + 2.0 * (BAR_PAD + 1.0)
 	var hud_width := main_group_width + defense_group_width + DEFENSE_GROUP_GAP + 130.0
-	var reference_scale := REFERENCE_UI_SCALE * minf(viewport_size.x / 480.0, viewport_size.y / 270.0)
+	var reference_scale := (0.85 if _using_mobile_hud else REFERENCE_UI_SCALE) * minf(viewport_size.x / 480.0, viewport_size.y / 270.0)
 	var available_scale := (viewport_size.x - 24.0) / maxf(hud_width, 1.0)
 	_viewport_ui_scale = maxf(0.1, minf(reference_scale, available_scale))
 	transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
@@ -1103,10 +1150,37 @@ func _apply_viewport_layout() -> void:
 			_stamina_bar.offset_right = _skill_bar_frame.offset_right
 			_stamina_bar.offset_top = -(bar_h + BAR_BOTTOM + 10.0)
 			_stamina_bar.offset_bottom = -(bar_h + BAR_BOTTOM + 3.0)
+	if _using_mobile_hud:
+		# Keep status information near health, clear of both thumb control clusters.
+		if _stamina_bar != null:
+			_stamina_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+			_stamina_bar.position = Vector2(margin.x, margin.y + 36.0)
+			_stamina_bar.size = Vector2(bar_size.x, 6.0)
+			_stamina_bar.custom_minimum_size = _stamina_bar.size
+		if _potion_hud != null:
+			_potion_hud.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+			_potion_hud.position = Vector2(margin.x, margin.y + 68.0)
+			_potion_hud.custom_minimum_size.x = bar_size.x
+			_potion_hud.size.x = bar_size.x
 
 
 func _layout_experience_bar(viewport_size: Vector2) -> void:
 	if _experience_bar == null:
+		return
+	if _using_mobile_hud:
+		var left := margin.x * _viewport_ui_scale
+		var top := (margin.y + 51.0) * _viewport_ui_scale
+		var width := bar_size.x * _viewport_ui_scale
+		_experience_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		_experience_bar.position = Vector2(left, top)
+		_experience_bar.size = Vector2(width, 4.0)
+		for item: Label in [_level_label, _experience_label]:
+			item.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+			item.position = Vector2(left, top - 11.0)
+			item.size = Vector2(width, 10.0)
+			item.add_theme_font_size_override("font_size", 8)
+		_level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_experience_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		return
 	var experience_scale := _viewport_ui_scale / REFERENCE_UI_SCALE
 	var half_width := REFERENCE_EXP_BAR_WIDTH * 0.5 * experience_scale

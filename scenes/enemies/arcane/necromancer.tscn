@@ -20,9 +20,12 @@ height = 1.2
 collision_layer = 8
 script = ExtResource("1")
 kind = "necromancer"
-attack_cooldown = 2.0
+attack_cooldown = 1.0
+summon_limit = 5
+summon_cooldown = 2.0
+exp_point_drop = 10
 movement_speed = 1.6
-max_health = 100
+max_health = 150
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1308769044]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.734, 0)
@@ -47,6 +50,7 @@ collision_mask = 0
 script = ExtResource("4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=683062304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3251384, 0)
 shape = SubResource("hurt")
 
 [node name="DetectPlayerArea3D" type="Area3D" parent="Direction" unique_id=1077576755]

@@ -1,0 +1,305 @@
+[
+  {
+    "device": "desktop",
+    "pass": true,
+    "landings": [],
+    "errors": []
+  },
+  {
+    "device": "touch-laptop",
+    "pass": true,
+    "landings": [],
+    "errors": []
+  },
+  {
+    "device": "android-landscape",
+    "pass": true,
+    "landings": [
+      {
+        "angle": 0,
+        "hp_before": 1000,
+        "hp_after": 999,
+        "alignment": 1
+      },
+      {
+        "angle": 45,
+        "hp_before": 999,
+        "hp_after": 998,
+        "alignment": 1
+      },
+      {
+        "angle": 90,
+        "hp_before": 998,
+        "hp_after": 997,
+        "alignment": 1
+      },
+      {
+        "angle": 135,
+        "hp_before": 997,
+        "hp_after": 996,
+        "alignment": 1
+      },
+      {
+        "angle": 180,
+        "hp_before": 996,
+        "hp_after": 995,
+        "alignment": 1
+      },
+      {
+        "angle": 225,
+        "hp_before": 995,
+        "hp_after": 994,
+        "alignment": 1
+      },
+      {
+        "angle": 270,
+        "hp_before": 994,
+        "hp_after": 993,
+        "alignment": 1
+      },
+      {
+        "angle": 315,
+        "hp_before": 993,
+        "hp_after": 992,
+        "alignment": 1
+      }
+    ],
+    "released": {
+      "aim_length": 0,
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        549,
+        222
+      ],
+      "attack_radius": 31,
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 270,
+      "hud_count": 1,
+      "joy": [
+        82,
+        195
+      ],
+      "jump": false,
+      "jump_point": [
+        546,
+        162
+      ],
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        0.720000028610229,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Attack",
+      "talking": false,
+      "target_alignment": 1,
+      "target_hp": 991,
+      "texture": true,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": true,
+      "width": 584
+    },
+    "errors": []
+  },
+  {
+    "device": "android-portrait",
+    "pass": true,
+    "landings": [
+      {
+        "angle": 0,
+        "hp_before": 1000,
+        "hp_after": 999,
+        "alignment": 1
+      },
+      {
+        "angle": 45,
+        "hp_before": 999,
+        "hp_after": 998,
+        "alignment": 1
+      },
+      {
+        "angle": 90,
+        "hp_before": 998,
+        "hp_after": 997,
+        "alignment": 1
+      },
+      {
+        "angle": 135,
+        "hp_before": 997,
+        "hp_after": 995,
+        "alignment": 1
+      },
+      {
+        "angle": 180,
+        "hp_before": 995,
+        "hp_after": 993,
+        "alignment": 1
+      },
+      {
+        "angle": 225,
+        "hp_before": 993,
+        "hp_after": 991,
+        "alignment": 1
+      },
+      {
+        "angle": 270,
+        "hp_before": 991,
+        "hp_after": 990,
+        "alignment": 1
+      },
+      {
+        "angle": 315,
+        "hp_before": 990,
+        "hp_after": 989,
+        "alignment": 1
+      }
+    ],
+    "released": {
+      "aim_length": 0,
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        424,
+        961.200012207031
+      ],
+      "attack_radius": 49.6,
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 1038,
+      "hud_count": 1,
+      "joy": [
+        125.2,
+        933
+      ],
+      "jump": false,
+      "jump_point": [
+        419.200012207031,
+        865.200012207031
+      ],
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        0.660000026226044,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Attack",
+      "talking": false,
+      "target_alignment": 1,
+      "target_hp": 989,
+      "texture": true,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": true,
+      "width": 480
+    },
+    "errors": []
+  },
+  {
+    "device": "iphone-chromium",
+    "pass": true,
+    "landings": [
+      {
+        "angle": 0,
+        "hp_before": 1000,
+        "hp_after": 999,
+        "alignment": 1
+      },
+      {
+        "angle": 45,
+        "hp_before": 999,
+        "hp_after": 998,
+        "alignment": 1
+      },
+      {
+        "angle": 90,
+        "hp_before": 998,
+        "hp_after": 997,
+        "alignment": 1
+      },
+      {
+        "angle": 135,
+        "hp_before": 997,
+        "hp_after": 995,
+        "alignment": 1
+      },
+      {
+        "angle": 180,
+        "hp_before": 995,
+        "hp_after": 993,
+        "alignment": 1
+      },
+      {
+        "angle": 225,
+        "hp_before": 993,
+        "hp_after": 991,
+        "alignment": 1
+      },
+      {
+        "angle": 270,
+        "hp_before": 991,
+        "hp_after": 990,
+        "alignment": 1
+      },
+      {
+        "angle": 315,
+        "hp_before": 990,
+        "hp_after": 989,
+        "alignment": 1
+      }
+    ],
+    "released": {
+      "aim_length": 0,
+      "aim_x": 0,
+      "attack_held": false,
+      "attack_input": false,
+      "attack_point": [
+        549,
+        222
+      ],
+      "attack_radius": 31,
+      "buttons": 17,
+      "controls_count": 1,
+      "height": 270,
+      "hud_count": 1,
+      "joy": [
+        82,
+        195
+      ],
+      "jump": false,
+      "jump_point": [
+        546,
+        162
+      ],
+      "movement": 0,
+      "movement_enabled": true,
+      "position": [
+        0.660000026226044,
+        0
+      ],
+      "pressed_skin": false,
+      "state": "Attack",
+      "talking": false,
+      "target_alignment": 1,
+      "target_hp": 989,
+      "texture": true,
+      "velocity": [
+        0,
+        0
+      ],
+      "visible": true,
+      "width": 584
+    },
+    "errors": []
+  }
+]

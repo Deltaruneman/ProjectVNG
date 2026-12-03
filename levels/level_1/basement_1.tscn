@@ -3,18 +3,12 @@
 [ext_resource type="MeshLibrary" uid="uid://bjds40g7j1j0o" path="res://assets/meshes/basement_library.meshlib" id="2_0i3fv"]
 [ext_resource type="MeshLibrary" uid="uid://6qsq1khaqva3" path="res://assets/meshes/KKD_library.tres" id="2_mohxj"]
 [ext_resource type="Script" uid="uid://ddrqk72ngkeg7" path="res://scripts/grid_pathfinder.gd" id="3_0ceix"]
-[ext_resource type="PackedScene" uid="uid://b88utee7jpgcg" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_patternA_red.gltf" id="dc_banner_a"]
-[ext_resource type="PackedScene" uid="uid://cwgm1obmh0ell" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_shield_red.gltf" id="dc_banner_s"]
-[ext_resource type="PackedScene" uid="uid://cheo0ohdnowli" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_thin_red.gltf" id="dc_banner_t"]
 [ext_resource type="PackedScene" uid="uid://bjk0q2n733msr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_large.gltf" id="dc_barrel"]
-[ext_resource type="PackedScene" uid="uid://bvuea83ihdm3r" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="dc_barrels"]
-[ext_resource type="PackedScene" uid="uid://bkaqy2gncf158" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="dc_crates"]
-[ext_resource type="PackedScene" uid="uid://cduartu6sw4kx" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/keg_decorated.gltf" id="dc_keg"]
-[ext_resource type="PackedScene" uid="uid://bp7x8e1g3gxen" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/pillar_decorated.gltf" id="dc_pillar"]
 [ext_resource type="Script" uid="uid://ba22qpqsy7om5" path="res://levels/objects/decor/decor_prop.gd" id="dc_prop"]
-[ext_resource type="PackedScene" uid="uid://dlvkr70bk3b3u" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/rubble_half.gltf" id="dc_rubble"]
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="dc_torch"]
 [ext_resource type="Script" uid="uid://bntrvbw6cejev" path="res://levels/level_1/hidden_room_reveal.gd" id="hidden_reveal"]
+[ext_resource type="PackedScene" path="res://levels/objects/layouts/b1_crypt.tscn" id="n160_layout"]
+[ext_resource type="Script" uid="uid://71ugjf244aop" path="res://levels/level_1/basement_onboarding.gd" id="onboarding"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r_camera"]
 [ext_resource type="PackedScene" uid="uid://crb65yxteq68h" path="res://levels/objects/checkpoint/checkpoint.tscn" id="r_checkpoint"]
 [ext_resource type="Script" uid="uid://dmn6rhtdbdtnp" path="res://levels/objects/room/floor_exit.gd" id="r_exit"]
@@ -35,38 +29,6 @@
 [ext_resource type="PackedScene" path="res://levels/objects/npc/basement_side_npc.tscn" id="side_room_npc"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="training_dummy"]
 [ext_resource type="Texture2D" uid="uid://dq6g2oucijypw" path="res://assets/npc/Traveler.png" id="traveler_texture"]
-
-[ext_resource type="Script" path="res://levels/level_1/basement_onboarding.gd" id="onboarding"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/table_medium.gltf" id="practice_table"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chair.gltf" id="practice_chair"]
-
-[ext_resource type="PackedScene" path="res://levels/objects/layouts/b1_crypt.tscn" id="n160_layout"]
-
-[sub_resource type="StandardMaterial3D" id="TargetRed"]
-shading_mode = 0
-albedo_color = Color(0.8, 0.16, 0.15, 1)
-
-[sub_resource type="StandardMaterial3D" id="TargetCream"]
-shading_mode = 0
-albedo_color = Color(0.95, 0.85, 0.62, 1)
-
-[sub_resource type="CylinderMesh" id="TargetOuter"]
-material = SubResource("TargetRed")
-top_radius = 0.5
-bottom_radius = 0.5
-height = 0.08
-
-[sub_resource type="CylinderMesh" id="TargetInner"]
-material = SubResource("TargetCream")
-top_radius = 0.31
-bottom_radius = 0.31
-height = 0.1
-
-[sub_resource type="CylinderMesh" id="TargetBullseye"]
-material = SubResource("TargetRed")
-top_radius = 0.14
-bottom_radius = 0.14
-height = 0.12
 
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
@@ -99,6 +61,30 @@ size = Vector3(32, 3, 24)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(4, 3, 6)
+
+[sub_resource type="StandardMaterial3D" id="TargetRed"]
+shading_mode = 0
+albedo_color = Color(0.8, 0.16, 0.15, 1)
+
+[sub_resource type="CylinderMesh" id="TargetOuter"]
+material = SubResource("TargetRed")
+height = 0.08
+
+[sub_resource type="StandardMaterial3D" id="TargetCream"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.85, 0.62, 1)
+
+[sub_resource type="CylinderMesh" id="TargetInner"]
+material = SubResource("TargetCream")
+top_radius = 0.31
+bottom_radius = 0.31
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="TargetBullseye"]
+material = SubResource("TargetRed")
+top_radius = 0.14
+bottom_radius = 0.14
+height = 0.12
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8shw5"]
 albedo_color = Color(1, 0.55, 0.2, 1)
@@ -136,7 +122,6 @@ data = {
 
 [node name="Pathfinder" type="Node" parent="B1" unique_id=1613526453 node_paths=PackedStringArray("floor_map", "obstacle_maps")]
 script = ExtResource("3_0ceix")
-walkable_prefixes = PackedStringArray("Floor_", "floor_", "stair_")
 floor_map = NodePath("../World/Floor")
 obstacle_maps = [NodePath("../World/Wall")]
 
@@ -529,6 +514,21 @@ pixel_size = 0.01
 billboard = 1
 text = "HÌNH NỘM - TẬP CHÉM"
 
+[node name="PracticeBody" parent="B1/TrainingDummy" unique_id=657228173 instance=ExtResource("dc_barrel")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+
+[node name="Target" type="MeshInstance3D" parent="B1/TrainingDummy" unique_id=1924274392]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1, 0.8)
+mesh = SubResource("TargetOuter")
+
+[node name="Inner" type="MeshInstance3D" parent="B1/TrainingDummy/Target" unique_id=57136473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("TargetInner")
+
+[node name="Bullseye" type="MeshInstance3D" parent="B1/TrainingDummy/Target" unique_id=703890557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("TargetBullseye")
+
 [node name="Traveler" parent="B1" unique_id=1765041240 instance=ExtResource("side_room_npc")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 110, 1, 54)
 dialogue_timeline = "uid://dlb7u5rsk035s"
@@ -537,6 +537,9 @@ reward_flag = "b1_side_room_research_reward"
 reward_item = "healing_potion"
 body_color = Color(0.74, 0.56, 0.29, 1)
 npc_texture = ExtResource("traveler_texture")
+
+[node name="Onboarding" type="Node3D" parent="B1" unique_id=96930033]
+script = ExtResource("onboarding")
 
 [node name="B1_5" type="Node3D" parent="." unique_id=1596855732]
 script = ExtResource("hidden_reveal")
@@ -553,7 +556,6 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="Pathfinder" type="Node" parent="B1_5" unique_id=295748195 node_paths=PackedStringArray("floor_map", "obstacle_maps")]
 script = ExtResource("3_0ceix")
-walkable_prefixes = PackedStringArray("Floor_", "floor_", "stair_")
 floor_map = NodePath("../World")
 obstacle_maps = [NodePath("../../B1/HiddenGate_B1_5/B1_5Side")]
 
@@ -609,26 +611,3 @@ metadata/note = "Tường vô hình cao 10 m quanh mép sàn, dựng lúc chạy
 [node name="FallZone" type="Area3D" parent="." unique_id=1477274044]
 script = ExtResource("r_fzone")
 default_spawn = "f1_start"
-
-[node name="Onboarding" type="Node3D" parent="B1"]
-script = ExtResource("onboarding")
-
-[node name="Sprite3D" parent="B1/TrainingDummy" index="0"]
-visible = false
-
-[node name="PracticeBody" parent="B1/TrainingDummy" instance=ExtResource("dc_barrel")]
-scale = Vector3(0.7, 0.7, 0.7)
-
-[node name="Target" type="MeshInstance3D" parent="B1/TrainingDummy"]
-position = Vector3(0, 1.0, 0.8)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("TargetOuter")
-
-[node name="Inner" type="MeshInstance3D" parent="B1/TrainingDummy/Target"]
-position = Vector3(0, 0.05, 0)
-mesh = SubResource("TargetInner")
-
-[node name="Bullseye" type="MeshInstance3D" parent="B1/TrainingDummy/Target"]
-position = Vector3(0, 0.1, 0)
-mesh = SubResource("TargetBullseye")
-

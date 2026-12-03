@@ -1,0 +1,570 @@
+[
+  {
+    "file": "assets/ui/mobile_arcana_v1/button-normal.png",
+    "purpose": "Prepared transparent runtime mobile control decoration."
+  },
+  {
+    "file": "assets/ui/mobile_arcana_v1/button-normal.png.import",
+    "purpose": "Godot-generated Texture2D import settings and UID for the new runtime asset."
+  },
+  {
+    "file": "assets/ui/mobile_arcana_v1/button-pressed.png",
+    "purpose": "Prepared transparent runtime mobile control decoration."
+  },
+  {
+    "file": "assets/ui/mobile_arcana_v1/button-pressed.png.import",
+    "purpose": "Godot-generated Texture2D import settings and UID for the new runtime asset."
+  },
+  {
+    "file": "assets/ui/mobile_arcana_v1/joystick-base.png",
+    "purpose": "Prepared transparent runtime mobile control decoration."
+  },
+  {
+    "file": "assets/ui/mobile_arcana_v1/joystick-base.png.import",
+    "purpose": "Godot-generated Texture2D import settings and UID for the new runtime asset."
+  },
+  {
+    "file": "assets/ui/mobile_arcana_v1/joystick-handle.png",
+    "purpose": "Prepared transparent runtime mobile control decoration."
+  },
+  {
+    "file": "assets/ui/mobile_arcana_v1/joystick-handle.png.import",
+    "purpose": "Godot-generated Texture2D import settings and UID for the new runtime asset."
+  },
+  {
+    "file": "assets/ui/mobile_arcana_v1/README.md",
+    "purpose": "Asset usage, provenance, built-in mode, exact prompt/preparation links and runtime integration notes."
+  },
+  {
+    "file": "docs/art/mobile-controls-2026-12-03/contact-sheet.png",
+    "purpose": "Exact ImageGen prompt/source map, alpha/crop audit or inspected contact-sheet preview."
+  },
+  {
+    "file": "docs/art/mobile-controls-2026-12-03/preparation.json",
+    "purpose": "Exact ImageGen prompt/source map, alpha/crop audit or inspected contact-sheet preview."
+  },
+  {
+    "file": "docs/art/mobile-controls-2026-12-03/prompts.json",
+    "purpose": "Exact ImageGen prompt/source map, alpha/crop audit or inspected contact-sheet preview."
+  },
+  {
+    "file": "docs/art/mobile-controls-2026-12-03/source/button-normal.png",
+    "purpose": "Byte-original generated image retained for provenance and non-destructive preparation."
+  },
+  {
+    "file": "docs/art/mobile-controls-2026-12-03/source/button-pressed.png",
+    "purpose": "Byte-original generated image retained for provenance and non-destructive preparation."
+  },
+  {
+    "file": "docs/art/mobile-controls-2026-12-03/source/joystick-base.png",
+    "purpose": "Byte-original generated image retained for provenance and non-destructive preparation."
+  },
+  {
+    "file": "docs/art/mobile-controls-2026-12-03/source/joystick-handle.png",
+    "purpose": "Byte-original generated image retained for provenance and non-destructive preparation."
+  },
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Cumulative implementation/verification/integration/limitations and exact included-file ledger."
+  },
+  {
+    "file": "docs/validation/brimstone-respawn-2026-12-03/README.md",
+    "purpose": "Executed verification setup, actual results, known diagnostics, reproduction details and outstanding limitations."
+  },
+  {
+    "file": "docs/validation/brimstone-respawn-2026-12-03/rendered-console.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/brimstone-respawn-2026-12-03/rendered.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/brimstone-respawn-2026-12-03/source-hashes.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/max-health-upgrade-2026-12-03/README.md",
+    "purpose": "Executed verification setup, actual results, known diagnostics, reproduction details and outstanding limitations."
+  },
+  {
+    "file": "docs/validation/max-health-upgrade-2026-12-03/rendered-console.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/max-health-upgrade-2026-12-03/rendered.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/max-health-upgrade-2026-12-03/source-hashes.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-console.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-fixture.gd.txt",
+    "purpose": "Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-web-android-landscape.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-web-android-landscape.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-web-android-portrait.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-web-android-portrait.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-web-desktop.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-web-iphone-chromium.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-web-iphone-chromium.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-web-results.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline-web-touch-laptop.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/baseline.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/campaign-before-joystick.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/campaign-moving.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/campaign-telemetry.gd.txt",
+    "purpose": "Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/campaign-web-export.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/campaign-web-result.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/campaign-web.cjs",
+    "purpose": "Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/campaign-web.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/day-night-console.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/day-night-regression.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/diff-check.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/duplicate-hud-baseline-console.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/duplicate-hud-baseline-fixture.gd.txt",
+    "purpose": "Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/duplicate-hud-baseline.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/final-web-android-landscape.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/final-web-android-landscape.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/final-web-android-portrait.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/final-web-android-portrait.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/final-web-desktop.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/final-web-export.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/final-web-iphone-chromium.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/final-web-iphone-chromium.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/final-web-results.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/final-web-touch-laptop.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-native-fixture.gd.txt",
+    "purpose": "Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-rendered-console.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-rendered.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-web-android-landscape.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-web-android-landscape.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-web-android-portrait.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-web-android-portrait.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-web-desktop.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-web-export.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-web-iphone-chromium.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-web-iphone-chromium.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-web-results.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/fixed-web-touch-laptop.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/import.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/inspect-live.cjs",
+    "purpose": "Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/inspect-pack.gd.txt",
+    "purpose": "Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-after-joystick.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-before-joystick.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-dialog-0.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-dialog-1.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-dialog-2.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-dialog-3.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-dialogue-blocks-gameplay.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-during-joystick.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-game-start.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-itch-page.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-pack-extract.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-pack-identifiers.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-pack-inspect.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/live-state.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/manifest.json",
+    "purpose": "Exact N173/N174/N175 included-file and purpose inventory."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/minimal-native.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/minimal-rendered-console.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/minimal-rendered.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/README.md",
+    "purpose": "Executed verification setup, actual results, known diagnostics, reproduction details and outstanding limitations."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/release-export.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/release-hashes.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/release-menu.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/release-smoke.cjs",
+    "purpose": "Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/release-startup.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/release-zip-files.txt",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/rendered-console.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/rendered.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/skills-native.png",
+    "purpose": "Actual inspected rendered/native/browser evidence screenshot; final and historical conditions are distinguished in README."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/source-hashes.json",
+    "purpose": "Machine-readable actual runtime/HTTP/resource/alpha/source/package audit or archive entry list."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/web-export.log",
+    "purpose": "Exact import/export/runtime/console or diff-check diagnostics; historical failures and shutdown warnings retained."
+  },
+  {
+    "file": "docs/validation/mobile-controls-2026-12-03/web-player-fixture.gd.txt",
+    "purpose": "Exact isolated diagnostic/test instrumentation used for reproduction; excluded from production build."
+  },
+  {
+    "file": "exported/Tower-of-Arcana-mobile-2026-12-03.zip",
+    "purpose": "Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded."
+  },
+  {
+    "file": "exported/web-mobile-2026-12-03/index.apple-touch-icon.png",
+    "purpose": "Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded."
+  },
+  {
+    "file": "exported/web-mobile-2026-12-03/index.audio.position.worklet.js",
+    "purpose": "Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded."
+  },
+  {
+    "file": "exported/web-mobile-2026-12-03/index.audio.worklet.js",
+    "purpose": "Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded."
+  },
+  {
+    "file": "exported/web-mobile-2026-12-03/index.html",
+    "purpose": "Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded."
+  },
+  {
+    "file": "exported/web-mobile-2026-12-03/index.icon.png",
+    "purpose": "Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded."
+  },
+  {
+    "file": "exported/web-mobile-2026-12-03/index.js",
+    "purpose": "Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded."
+  },
+  {
+    "file": "exported/web-mobile-2026-12-03/index.pck",
+    "purpose": "Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded."
+  },
+  {
+    "file": "exported/web-mobile-2026-12-03/index.png",
+    "purpose": "Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded."
+  },
+  {
+    "file": "exported/web-mobile-2026-12-03/index.wasm",
+    "purpose": "Final locally prepared Web delivery artifact; index entry/game PCK/engine/scripts/icons; not uploaded."
+  },
+  {
+    "file": "scenes/player/player.gd",
+    "purpose": "Max-health capacity updates preserve current HP; retain spawn-full and capacity clamp."
+  },
+  {
+    "file": "scripts/autoload/game_manager.gd",
+    "purpose": "Capture exact equipped-at-death Brimstone UID before rollback; consume after successful stage registration and persist snapshot deletion."
+  },
+  {
+    "file": "scripts/inventory_state.gd",
+    "purpose": "Consume the exact matching charm instance without removing another equipped charm."
+  },
+  {
+    "file": "scripts/world_cycle_stage.gd",
+    "purpose": "UI-only canonical Player/Hud lookup with legacy fallback and compact mobile indicator."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "Cumulative task scope/acceptance/status or executed validation and limitations; prior entries preserved."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Cumulative task scope/acceptance/status or executed validation and limitations; prior entries preserved."
+  },
+  {
+    "file": "specs/002-mobile-controls/tasks.md",
+    "purpose": "Cumulative task scope/acceptance/status or executed validation and limitations; prior entries preserved."
+  },
+  {
+    "file": "specs/002-mobile-controls/validation.md",
+    "purpose": "Cumulative task scope/acceptance/status or executed validation and limitations; prior entries preserved."
+  },
+  {
+    "file": "tests/brimstone_respawn_check.gd",
+    "purpose": "Actual lethal Player damage, death animation, Garden reload, exact one-use Brimstone and save/checkpoint regression."
+  },
+  {
+    "file": "tests/brimstone_respawn_check.gd.uid",
+    "purpose": "Godot-generated script UID sidecar for the new focused fixture."
+  },
+  {
+    "file": "tests/day_night_indicator_check.gd",
+    "purpose": "Migrate existing fixture HUD lookup from redundant Stage/Hud to canonical Player/Hud; retain existing assertions."
+  },
+  {
+    "file": "tests/layout_combat_respawn_check.gd",
+    "purpose": "Migrate existing fixture HUD lookup from redundant Stage/Hud to canonical Player/Hud; retain existing assertions."
+  },
+  {
+    "file": "tests/layout_refresh_check.gd",
+    "purpose": "Migrate existing fixture HUD lookup from redundant Stage/Hud to canonical Player/Hud; retain existing assertions."
+  },
+  {
+    "file": "tests/max_health_upgrade_check.gd",
+    "purpose": "Actual progression purchases verify HP capacity/current/HUD, dead/full/fractional HP and respec behavior."
+  },
+  {
+    "file": "tests/max_health_upgrade_check.gd.uid",
+    "purpose": "Godot-generated script UID sidecar for the new focused fixture."
+  },
+  {
+    "file": "tests/max_health_upgrade_check.tscn",
+    "purpose": "Native max-HP fixture entry scene."
+  },
+  {
+    "file": "tests/mobile_mentor_check.gd",
+    "purpose": "Actual Player touch-only locomotion, duplicate HUD, minimal + layout and shared HUD icon/cooldown regression."
+  },
+  {
+    "file": "tests/mobile_player_web_check.cjs",
+    "purpose": "Exported actual Player/fallback HUD Chromium emulation, body displacement, release and multi-touch regression."
+  },
+  {
+    "file": "tests/mobile_web_smoke.cjs",
+    "purpose": "Existing component smoke copies new texture dependencies and writes new isolated evidence."
+  },
+  {
+    "file": "tests/settings_menu_check.gd",
+    "purpose": "Migrate existing fixture HUD lookup from redundant Stage/Hud to canonical Player/Hud; retain existing assertions."
+  },
+  {
+    "file": "tests/status_icons_check.gd",
+    "purpose": "Migrate existing fixture HUD lookup from redundant Stage/Hud to canonical Player/Hud; retain existing assertions."
+  },
+  {
+    "file": "tools/prepare_mobile_arcana.cjs",
+    "purpose": "Deterministic alpha crop, shared button bounds, nearest-neighbor asset normalization and contact sheet."
+  },
+  {
+    "file": "ui/mobile_controls.gd",
+    "purpose": "Canonical touch surface; matching skin, skill/item icons, cooldowns, minimal primary actions, + secondary actions, larger portrait controls."
+  },
+  {
+    "file": "ui/player_hud.gd",
+    "purpose": "Dispose redundant Stage HUD; read-only mobile action presentation; remove duplicate PC strips and position mobile status HUD."
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "purpose": "Sinh Luc description states max-HP-only upgrade with unchanged current HP."
+  }
+]
