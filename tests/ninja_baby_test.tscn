@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://b5unvqu0tffm"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/ninja_baby/ninja_baby.tscn" id="1"]
+[ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="4"]
+
+[sub_resource type="BoxMesh" id="floor_mesh"]
+size = Vector3(19, 1, 19)
+
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size = Vector3(19, 1, 19)
+
+[sub_resource type="BoxShape3D" id="wall_shape"]
+size = Vector3(19, 5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="rim_material"]
+albedo_color = Color(0.25, 0.29, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="rim_mesh"]
+material = SubResource("rim_material")
+size = Vector3(19, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="room_bounds"]
+size = Vector3(18, 5, 18)
+
+[node name="NinjaBabyTest" type="Node3D" unique_id=2059022660]
+script = ExtResource("2")
+clear_flag = "test_ninja_baby"
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=39938347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=101831368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01702118, -9.536743e-07, -0.18016434)
+mesh = SubResource("floor_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=910282285]
+shape = SubResource("floor_shape")
+
+[node name="Player" parent="." unique_id=1848144157 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2)
+max_health = 20
+
+[node name="CameraRig" parent="." unique_id=1423699680 node_paths=PackedStringArray("target") instance=ExtResource("4")]
+target = NodePath("../Player")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2059049021]
+transform = Transform3D(0.90630776, 0.36599818, -0.21130912, 0, 0.49999997, 0.86602545, 0.42261827, -0.7848856, 0.45315385, 0, 0, 0)
+
+[node name="North" type="StaticBody3D" parent="." unique_id=291003179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="North" unique_id=511127211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("wall_shape")
+
+[node name="Rim" type="MeshInstance3D" parent="North" unique_id=309824494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("rim_mesh")
+
+[node name="South" type="StaticBody3D" parent="." unique_id=1897638825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="South" unique_id=376324455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("wall_shape")
+
+[node name="Rim" type="MeshInstance3D" parent="South" unique_id=506063554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("rim_mesh")
+
+[node name="West" type="StaticBody3D" parent="." unique_id=526648222]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.25, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="West" unique_id=271700092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("wall_shape")
+
+[node name="Rim" type="MeshInstance3D" parent="West" unique_id=922340318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("rim_mesh")
+
+[node name="East" type="StaticBody3D" parent="." unique_id=701127365]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.25, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="East" unique_id=492897141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("wall_shape")
+
+[node name="Rim" type="MeshInstance3D" parent="East" unique_id=1402928145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("rim_mesh")
+
+[node name="Trigger" type="Area3D" parent="." unique_id=1724836885]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger" unique_id=1973492378]
+shape = SubResource("room_bounds")
+
+[node name="NinjaBaby" parent="." unique_id=1295446324 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, 1)
