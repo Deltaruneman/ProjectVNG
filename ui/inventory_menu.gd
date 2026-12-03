@@ -137,7 +137,6 @@ func _build() -> void:
 	body.add_child(footer)
 	var shortcut_hint := HBoxContainer.new()
 	shortcut_hint.add_theme_constant_override("separation", 12)
-	shortcut_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(shortcut_hint)
 	for shortcut in [["B", "Mở/đóng túi"], ["Q", "Dùng nhanh"], ["Esc", "Đóng"]]:
 		var group := HBoxContainer.new()
@@ -146,6 +145,7 @@ func _build() -> void:
 		_key_chip(group, str(shortcut[0]))
 		group.add_child(_label(str(shortcut[1]), 13))
 	_status = _label("", 13)
+	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	footer.add_child(_status)
