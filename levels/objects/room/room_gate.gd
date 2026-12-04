@@ -51,16 +51,11 @@ func close(animated := true) -> void:
 
 
 func _apply(want_open: bool, animated: bool) -> void:
-	is_open = want_open
+	_set_open_state(want_open)
 	if _built == null:
 		return
 	if is_instance_valid(_tween):
 		_tween.kill()
-	_shape.set_deferred("disabled", want_open)
-	if want_open:
-		remove_from_group(&"path_blockers")
-	else:
-		add_to_group(&"path_blockers")
 	var target_scale := Vector3(1, 0.001, 1) if want_open else Vector3.ONE
 	var target_energy := 0.0 if want_open else 1.6
 	if not animated:
@@ -76,6 +71,17 @@ func _apply(want_open: bool, animated: bool) -> void:
 	_tween.tween_property(_light, "light_energy", target_energy, 0.35)
 	if want_open:
 		_tween.chain().tween_callback(func() -> void: _visual.visible = false)
+
+
+func _set_open_state(want_open: bool) -> void:
+	is_open = want_open
+	if not is_instance_valid(_shape):
+		return
+	_shape.set_deferred("disabled", want_open)
+	if want_open:
+		remove_from_group(&"path_blockers")
+	else:
+		add_to_group(&"path_blockers")
 
 
 func _rebuild() -> void:
@@ -119,6 +125,10 @@ func _rebuild() -> void:
 	_light.position = Vector3(0, 1.2, 0.6)
 	_built.add_child(_light)
 
+	_build_collision()
+
+
+func _build_collision() -> void:
 	_body = StaticBody3D.new()
 	_body.collision_layer = 1
 	_body.collision_mask = 0

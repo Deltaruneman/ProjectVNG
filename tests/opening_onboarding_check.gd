@@ -110,7 +110,9 @@ func run() -> void:
 		if not get_tree().paused: break
 	check(not get_tree().paused and tutorial._board_body.text.contains("SẴN SÀNG"), "closing book restores control and clear next destination")
 	# Exit is available independently of whether optional practice was completed.
-	check(stage.get_node("B1/Room1/Gates/Exit1").is_open, "practice tutorial never gates the exit")
+	var tutorial_room := stage.get_node("B1/Room1") as BasementRoom
+	var doorway := tutorial_room.get_node("Doorway") as GridMap
+	check(tutorial_room.exit_gates.is_empty() and doorway.get_cell_item(Vector3i.ZERO) == 198, "practice exit is a static KayKit doorway")
 	await capture("exit-wayfinding")
 	Input.action_press("down")
 	for i in 180:

@@ -33025,3 +33025,70 @@ N187/N188/N189 exact included files and purposes (cumulative, not a commit or re
 - docs/validation/basement-expansion-2026-12-04/manifest.json [documentation]: Exact included file paths, purposes and role classification.
 - docs/validation/demon-slime-boss-2026-12-04/manifest.json [documentation]: Same complete N187–N189 included-file manifest for boss handoff.
 Integration effects: optional Basement side content adds independent combat/discovery/chest/XP state and a local union navigation reader. Shared combat/Player/checkpoint/save schema/camera/old bosses and Castle unchanged by this group. Old floor cell data retained, only declared main-wall connections opened. B1 Slime has2phases/full60frames and Dark Fairy-texture bar; B2 keeps existing Executioner. All final966assertions pass with0script errors/exits0; existing shutdown diagnostics and unverified campaign/device/independent review limits remain in READMEs/results. Source editor/cache output retained normally; no generators/production saves/export/publication/commit/push.
+
+
+## 2026-12-04 ICT — N190 B1.5 và rương KayKit trên tuyến chính
+
+Mốc: features/visualchanged, d7cb5a4dc75b1451332f2d03458fd73db2b95316. Phạm vi Lam/Quan, thực hiện B1.5 trước rồi mới bật hình rương ở các scene tuyến. Giữ thay đổi sẵn có ở cache, project.godot và các file import đầu vào. Không có chấp nhận độc lập được ghi nhận.
+
+File và mục đích:
+- levels/level_1/basement_1.tscn: giữ 95 ô sàn và 26 vị trí tường, tách World/Floor và World/Wall, dùng đá cùng B1 và tường KayKit. Trỏ Pathfinder và FloorBoundary đến cấu trúc mới. 3 đuốc KayKit, 2 cụm trang trí cạnh tường, rương bí mật hiện có ở (48, 1, 14), đặt 3 đòn cho cửa. Thay mặt scaffold bằng đá có cùng hộp va chạm. Giữ tọa độ lối, hitbox và thiết lập thưởng của rương.
+- levels/level_1/secret_wall.gd: vết sáng gốc và hai cấp nhánh trên mặt/đỉnh cửa cho góc nhìn trong game. Tiếp tục dùng callback hit, khóa nhận lặp, clear GridMap, cờ save và signal hiện phòng cũ.
+- levels/level_1/basement_2.tscn, basement_3.tscn, castle.tscn: bật cờ hình rương KayKit trên Stage. Garden và Main Menu được đối chiếu tuyến; các scene này không có rương thưởng đặt sẵn.
+- levels/objects/experience_point/floor_clear_chest.gd: hiển thị mô hình chest_gold KayKit khi Stage bật cờ. Nắp xoay trong 0,36 giây; luồng thả thưởng giữ mốc 0,45 giây. Giữ Sprite3D dự phòng, tương tác F, roll/số lượng phần thưởng, cờ lưu và phục hồi loot.
+- specs/001-integrate-basement-stage/tasks.md và validation.md: tiêu chí, kết quả và giới hạn. docs/validation/b15-kaykit-2026-12-04/01-khe-sang.png, 02-nut-lan-1.png, 03-nut-lan-2.png, 04-phong-b15.png, 05-ruong-dong.png và 06-ruong-mo.png: ảnh runtime của cửa, phòng và rương. File này lưu nhật ký tích lũy.
+
+Kiểm tra: import cuối thoát 0. B1.5 có render 15/15 với click chuột trái, phím di chuyển, F và nạp save. Kiểm từ spawn 1/1 và rương trong scene tuyến chính 10/10, hai lượt sau chạy headless. Ảnh runtime đã được xem. Không lỗi GDScript trong lượt đạt. Các cảnh báo UID BattleFX, MTL cũ thiếu ở lần import đầu và chẩn đoán thu hồi tài nguyên lúc thoát được giữ trong ghi chép. Chưa có playthrough tự nhiên toàn tuyến, ca dọn mọi phòng sinh rương, hoặc đánh giá độc lập khả năng nhận ra cửa. Không dùng generator, save thật, commit hoặc push.
+
+
+## 2026-12-04 ICT — N191 Khung KayKit và hiệu ứng cổng B1
+
+Mốc features/visualchanged, d7cb5a4d; thực hiện tiếp trên working tree chứa B1.5/rương KayKit N190 và các thay đổi cache/import trước đó. Phạm vi Lam/Quan, không thay hệ thống Player, AI, công thức thưởng hoặc schema save. Room1 dùng khung đi thông; không tạo trigger Hallway. Vault giữ vách kín cho đến khi Ossuary hoàn tất hai wave và giữ F để khám phá.
+
+- levels/level_1/basement_1.tscn: Room1/Gates/Exit1 và Room2/Gates/Entry1 dùng biến thể cổng B1, đặt start_open cho hai lối. RelicVaultDoor đăng ký với Ossuary. Các transform lối đi, trigger, reward ID và cờ lưu giữ vị trí/giá trị sẵn có.
+- levels/objects/room/room_gate.gd: tách phần áp trạng thái va chạm và tạo thân chặn ra hai hàm để biến thể B1 tái sử dụng. Các cổng cũ vẫn qua nhánh hiển thị ban đầu.
+- levels/level_1/b1_room_gate.gd và .gd.uid: biến thể B1 cho khung tĩnh Tutorial và phần hiển thị song sắt ở lối vào Room2. Cơ chế BasementRoom đóng/mở giữ nguyên.
+- levels/level_1/b1_relic_vault_door.gd và .gd.uid: nhận Ossuary.cleared và đổi vách sang cổng, giữ cơ chế tương tác F, collider và cờ save đã có; load trực tiếp trạng thái từ save trước đó.
+- levels/level_1/kaykit_gate_visual.gd và .gd.uid: ghép wall_doorway_sides với tam giác song sắt của wall_gated, dùng vật liệu riêng cho fade 0,5 giây. Không chỉnh MeshLibrary.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: phạm vi, bằng chứng, lỗi và kiểm tra chưa thực hiện.
+
+Kết quả: Godot 4.7.2 import thành công, headless 24/24 và render 26/26 trên bản sao có user:// riêng. Kiểm Room1 thông, Hallway không kích Room2, phím D vào trigger, va chạm trong lúc fade, clear Room2 mở lại lối, hai wave Ossuary, hiệu ứng Vault, F và trạng thái save. Xem render Room2 và Vault từ camera chơi. Lỗi MTL cũ ở import đầu, UID fallback và chẩn đoán giữ tài nguyên khi thoát đã được ghi nhận. Chưa chơi thủ công toàn tuyến, chưa có chấp nhận độc lập. Không sinh lại map, chỉnh cache đang chơi, commit hoặc push.
+
+
+## 2026-12-04 ICT — N192 Sửa respawn và hoàn thiện Doorway B1
+
+Mốc features/visualchanged d7cb5a4d. Giữ lại thay đổi chưa commit của N190/N191 và editor. Room1 và Room2 đã nạp từ scene có exit_gates=[null] và entry_gates=[null], tái hiện lỗi tại BasementRoom._complete:144 và _ready:53. Runtime mesh của N191 không phải ô GridMap. Điền NodePath trên bản sao cũ và lưu lại được, chưa biết lần đầu tham chiếu mất do thao tác nào.
+
+- levels/level_1/basement_1.tscn: Room1 bỏ gate và ref null, thêm một ô khung tĩnh. Room2 sửa NodePath Entry1 và thêm một ô GridMap Doorway. Vault thêm khung GridMap ẩn trước clear. Dùng item wall_doorway_sides, không thêm collider/trigger hay sửa world/floor.
+- levels/level_1/b1_room_gate.gd và kaykit_gate_visual.gd: chỉ dựng phần song sắt động cho gate Room2, giữ fade 0,5 giây, trạng thái va chạm và điều khiển wave trước đó.
+- levels/level_1/b1_relic_vault_door.gd: clear GridMap vách kín sau hai wave Ossuary, hiện khung và song. F và cờ save vẫn giữ logic gốc.
+- tests/opening_onboarding_check.gd: đổi assertion gate Tutorial sang xác nhận ô GridMap và mảng exit rỗng. Hai bộ chạy hiện tại/đối chứng đều 20/33 với cùng danh sách 13 ca lỗi.
+- SESSION_HANDOFF_b1_respawn_gridmap.txt và specs/001-integrate-basement-stage/{tasks.md,validation.md}: nguyên nhân, hướng tái hiện, kết quả và giới hạn. File này lưu nhóm thay đổi.
+
+Godot Editor Save + Reload qua bản sao giữ Entry1 và ô 198. Kiểm render trên scene đã lưu đạt 31/31 gồm New Game, chết thật và hồi sinh tại f1_start hai vị trí, Room2 trước/sau trigger, Vault đủ hai wave, F và Continue qua đĩa. Thumbnail dummy headless báo t null nhưng save thành công. Các chẩn đoán UID và thu hồi tài nguyên cũ được ghi nhận. Không chỉnh save thật, cache nguồn, RoomGate dùng chung, GameManager hay các scene khác; chưa kiểm lượt chơi tay xuyên B1 hoặc save đang chơi. Không commit/push.
+
+
+## 2026-12-04 ICT — N193 Mở rộng Doorway KayKit cho Basement 1–3
+
+Mốc features/visualchanged d7cb5a4dc75b1451332f2d03458fd73db2b95316, giữ toàn bộ working tree trước đợt này. Lam/Quan, chỉ đổi cách hiển thị lối vào encounter trong ba tầng. Dùng lại b1_room_gate.gd và kaykit_gate_visual.gd, không đổi các script RoomGate, wave, trigger, AI hoặc lưu tiến độ.
+
+- levels/level_1/encounter_doorway.tscn: prefab dùng script gate N192 và một ô GridMap Doorway item 198 làm khung đá. Chỉ mesh song sắt của wall_gated thay opacity, 0,5 giây. Vẫn dùng collider của RoomGate.
+- levels/level_1/basement_1.tscn: áp dụng cho Entry1 Room3. Room2 giữ nối GridMap đã kiểm từ trước. Tổng 7 lối ở Room2, Room3, Ossuary (2), WardenStores (2) và DemonSlime (EastGate).
+- levels/level_1/basement_2.tscn: áp dụng cho Entry1 Room1–3. Tổng 8 lối ở Room1–3, SealedArchive (2), RitualStudy (2) và Warden (EastGate).
+- levels/level_1/basement_3.tscn: áp dụng cho Entry1 BossRoom, 1 lối.
+- levels/level_1/basement_expansion/room.tscn: dùng prefab ở EastGate và WestGate của phòng phụ, bao gồm EastGate hai phòng boss kế thừa. WestGate ẩn của hai phòng boss vẫn luôn mở, không có trong entry_gates và không hiển thị. Exit trên tuyến chính, Tutorial, Hallway và các lối bí mật giữ nguyên hành vi.
+- specs/001-integrate-basement-stage/tasks.md và validation.md: phạm vi, kết quả và giới hạn. File này ghi nhật ký tích lũy.
+
+Kết quả: Editor Save/Reopen giữ đúng 16 refs và tile trên Basement 1–3, prefab và annex. Godot 4.7.2 headless 184/184, tất cả 12 encounter với 28 wave chạy qua luồng gốc. Runtime render kiểm thêm 64/64 trên 4 room thuộc cả ba tầng. Hai lượt thoát 0. Đã kiểm trạng thái mở trước trận, fade/va chạm khi vào phòng, chưa mở giữa waves và mở sau clear; hồi quy thưởng và nạp save thử ở room đại diện. Cảnh báo thumbnail headless, UID BattleFX, thiếu MTL đã có và chẩn đoán tài nguyên lúc thoát được ghi nhận. Chưa có playthrough bằng tay xuyên ba tầng hoặc kiểm bằng save thật. Không sửa cache nguồn, commit hoặc push.
+
+
+## 2026-12-04 ICT — N194 Dọn dấu X ở sáu lối ra Basement 1–3
+
+Mốc features/visualchanged d7cb5a4d. Giữ các thay đổi chưa commit của workspace trước task. Phạm vi Lam/Quan. Chỉ đổi sáu instance Exit1 trong ba scene, tái sử dụng encounter_doorway.tscn. Mỗi exit vẫn đóng ban đầu bằng start_open=false. NodePath, transform, width/height, các tầng đích, collision, trigger, wave và respawn theo logic sẵn có. Không đổi script hay prefab chung.
+
+- levels/level_1/basement_1.tscn: Room2 Gate Exit1 ra hành lang sang Room3, Room3 Gate Exit1 ra hành lang ExitToB2. Hai lối có Doorway dạng một ô và dùng hình song sắt KayKit trước clear.
+- levels/level_1/basement_2.tscn: Gate Exit1 của Room1, Room2 và Room3. Bỏ prefab mang dấu X, cùng mẫu Doorway với chiều đi vào.
+- levels/level_1/basement_3.tscn: Gate Exit1 của BossRoom theo cùng mẫu.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: phạm vi, kết quả và giới hạn.
+
+Kết quả: Editor Save/Reopen 2/3/1 lối. Godot 4.7.2 headless 66/66 với đủ sáu lối, render B1 26/26 với thử phím thật theo hai chiều ở hai doorway. Đã kiểm chặn trước clear, mở sau đủ wave, thưởng và khôi phục save thử. Chưa chạy xuyên tầng hoặc kích ExitToB2, các trigger nguyên trạng. Chẩn đoán thumbnail headless, MTL import cũ và tài nguyên lúc thoát được ghi nhận. Không dùng save thật, commit hoặc push.

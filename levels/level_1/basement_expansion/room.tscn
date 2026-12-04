@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/objects/room/basement_room.gd" id="room"]
-[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="gate"]
 [ext_resource type="Script" path="res://levels/objects/room/room_wave_spawner.gd" id="waves"]
 [ext_resource type="Resource" path="res://levels/level_1/basement_expansion/b1_waves.tres" id="config"]
 [ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="torch"]

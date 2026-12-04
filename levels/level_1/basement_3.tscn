@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://dmn6rhtdbdtnp" path="res://levels/objects/room/floor_exit.gd" id="r_exit"]
 [ext_resource type="Script" uid="uid://df5ktrj083yi6" path="res://levels/objects/room/floor_boundary.gd" id="r_fboundary"]
 [ext_resource type="Script" uid="uid://du4gu6x46tb3g" path="res://levels/objects/room/fall_zone.gd" id="r_fzone"]
-[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="r_gate"]
 [ext_resource type="MeshLibrary" uid="uid://6qsq1khaqva3" path="res://assets/meshes/KKD_library.tres" id="r_kkd"]
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="r_mvp"]
 [ext_resource type="Script" uid="uid://ddrqk72ngkeg7" path="res://scripts/grid_pathfinder.gd" id="r_pathfinder"]
@@ -19,6 +18,8 @@
 [ext_resource type="Script" uid="uid://d2g47jkbtln4" path="res://levels/stage.gd" id="r_stage"]
 [ext_resource type="Script" uid="uid://ccsjcrmtbn32x" path="res://levels/level_1/basement_story.gd" id="r_story"]
 [ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="wave_spawner"]
+
+[ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
 
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
@@ -45,6 +46,7 @@ size = Vector3(4, 3, 6)
 
 [node name="Stage2" type="Node3D" unique_id=1274507281]
 script = ExtResource("r_stage")
+metadata/kaykit_reward_chest = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1718676501]
 environment = SubResource("Env_basement")
@@ -119,11 +121,12 @@ enemies_container = NodePath("../Enemies")
 
 [node name="Gates" type="Node3D" parent="B3/BossRoom" unique_id=1156468964]
 
-[node name="Entry1" parent="B3/BossRoom/Gates" unique_id=1519381852 instance=ExtResource("r_gate")]
+[node name="Entry1" parent="B3/BossRoom/Gates" unique_id=1519381852 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, 1)
 
-[node name="Exit1" parent="B3/BossRoom/Gates" unique_id=1066168136 instance=ExtResource("r_gate")]
+[node name="Exit1" parent="B3/BossRoom/Gates" unique_id=1066168136 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 47, 1, 19)
+start_open = false
 
 [node name="Torches" type="Node3D" parent="B3/BossRoom" unique_id=2113441228]
 

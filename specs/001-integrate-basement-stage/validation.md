@@ -3887,3 +3887,51 @@ B1 sealed arena has independent discovery/clear/chest flags, boundary and local 
 - [ ] Natural campaign/difficulty/performance, arbitrary redesigns, real phones/controllers/touch/Safari/Web/export and independent acceptance unverified. Additional optional XP/reward balance not accepted by a reviewer. Existing UID/anchor warnings and shutdown leak/resource diagnostics retained: map22/1, editing5/1, waves12/1, story17/1, Slime12/1. Historical fixture/setup failures separated in READMEs.
 - [x] Normal Editor .uid/.import files retained; managed uid_cache199269->206456bytes observed during indexing, scene_groups_cache297bytes retained, no hand edit/discard or fabricated review. No shared Player/enemy-base/GameManager/old boss/camera/HUD implementation edits, existing library changes, Basement/library generator execution, production saves, export/publication/commit/push.
 Evidence and every included file purpose: docs/validation/basement-expansion-2026-12-04/README.md, manifest.json, results.json, invariants-final.json, hashes.json and docs/validation/demon-slime-boss-2026-12-04/README.md/asset-inventory.json. User editing guide: docs/basement-expansion-editing.txt.
+
+
+## N190 — B1.5 và rương KayKit tuyến chính (2026-12-04)
+
+Godot 4.7.2 stable, Windows, Compatibility render D3D11/ANGLE. Bản sao từ HEAD d7cb5a4 với các file đã sửa được chồng vào; probe xác nhận thư mục save thử riêng trước import. Import sau chỉnh thoát 0. Kiểm soát trạng thái hội thoại trong fixture. Không dùng save hoặc cache đang chơi để chạy thử.
+
+- B1.5 render 15/15. Phát sự kiện chuột trái qua đường input gốc, ngắm chân tường từ phía Room1 và chờ động tác đánh kết thúc giữa các cú. Lần lượt đếm đúng 1, 2, 3. Va chạm tồn tại ở hai đòn đầu, đòn thứ ba xóa cửa và hiện phòng. Phát sự kiện phím vật lý di chuyển qua cửa, Foxy giữ tiếp xúc sàn và đến rương. Phím F bật hoạt ảnh nắp, nhận item/EXP và kiểm tra save tải lại mở sẵn cửa, không có rương hay lượt nhận trùng.
+- Kiểm bổ sung từ spawn B1 1/1 bằng sự kiện phím vật lý trong Godot headless. Foxy đến sát cửa ở (36.03, 1.01, 13.30). So sánh với HEAD xác nhận 95 XZ ô sàn và 26 XZ ô tường của B1.5 giữ nguyên, dữ liệu GridMap B1 giữ nguyên.
+- Rương 10/10 trong Godot headless. Dựng rương thưởng gốc bên Foxy trong scene thật Basement 2, Basement 3 và Castle, kiểm kiểu KayKit đóng/mở bằng F và cờ loot được lưu. Không dọn từng phòng để kích toàn bộ luồng sinh rương ở ba map này. Garden không có rương thưởng đặt sẵn trong scene và không bật cờ KayKit; rương kiểm chứng được dựng trong fixture giữ kiểu cũ.
+- Ảnh chụp trong game và đã xem: docs/validation/b15-kaykit-2026-12-04/01-khe-sang.png, 02-nut-lan-1.png, 03-nut-lan-2.png, 04-phong-b15.png, 05-ruong-dong.png và 06-ruong-mo.png. Trạng thái nứt thấy trên đỉnh tường trong góc camera mặc định. Một lượt kiểm ban đầu nhấn lần hai trước khi động tác trước kết thúc; lượt sau đợi hết nhịp đánh và ghi đúng ba lần.
+- Không có lỗi script trong các lượt đạt. Các chẩn đoán gồm fallback UID BattleFX, MTL có sẵn bị thiếu ở lượt import đầu và tài nguyên giữ lại khi đóng Godot. Còn chưa kiểm: chơi tự nhiên từ đầu đến hết tuyến, mọi góc camera, mức độ người mới tự thấy cửa khi chưa được dẫn, toàn bộ lượt clear sinh rương tuyến chính và thiết bị di động.
+
+
+## N191 — Hiệu ứng cổng Room1, Room2 và RelicVault B1 (2026-12-04)
+
+Godot 4.7.2 stable, Windows, Compatibility D3D11/ANGLE. Tách thư mục user:// trước import và chạy trên bản sao của HEAD d7cb5a4 có chồng thay đổi B1.5 trước đó cùng nhóm file mới. Dùng scene basement_1.tscn thật. Lượt kiểm thiết lập cờ hội thoại đã xem và dùng sát thương kiểm soát để đẩy trận qua các wave đã có, không gọi trực tiếp hàm clear của Vault.
+
+- Headless 24/24 và có render 26/26. Room1 dùng khung và đi lọt, đứng trong Hallway không khóa Room2. Phát phím D qua Input để đi vào trigger thật của Room2. Đã xác nhận wave khởi động, song sắt từ độ mờ thấp và vẫn đang chuyển gần cuối 0,5 giây, thân Foxy bị chặn trong lúc fade, và cửa lại đi qua được sau clear.
+- RelicVault giữ vách và F chưa mở trước khi clear. Sau wave đầu, cửa vẫn kín. Hạ địch của wave 2 qua luồng sát thương thật, khung đá hiện cùng 10 song sắt tăng dần opacity trong 0,5 giây. Giữ chặn trước F; phím F được phát qua Input, mở Vault và ghi cờ save. Sau tải từ đĩa, save đã mở có khung trống. Khi chỉ có cờ clear Ossuary, Vault khôi phục cổng đóng đã hiện đủ.
+- Đã xem render quá trình hiện cổng và ảnh bổ sung từ trong Room2, thấy rõ song sắt nằm trong khung. Fixture xác nhận chính xác 120 tam giác của phần song lấy trực tiếp từ mesh wall_gated; khung wall_doorway_sides độc lập. Các scene ngoài B1 vẫn dùng hình cổng gốc.
+- Import đầu có lỗi thiếu MTL floor_tile_small.obj có từ HEAD và cảnh báo fallback UID. Sau overlay, import hoàn tất và các lượt chạy không có lỗi GDScript. Godot vẫn ghi chẩn đoán tài nguyên còn giữ khi thoát. Chưa chạy toàn tuyến bằng thao tác tay, mọi chế độ camera hoặc thiết bị di động.
+
+
+## N192 — Respawn và GridMap Doorway (2026-12-04)
+
+Trên bản sao Git d7cb5a4 có overlay working tree trong Godot 4.7.2 và user:// riêng, mở scene chưa sửa tái hiện Script Error ở BasementRoom._complete:144 (Room1 exit=[null]) và _ready:53 (Room2 entry=[null]). Kiểm soát bản cũ điền lại NodePath rồi lưu bằng EditorInterface: hai đường dẫn được giữ; chưa tái hiện sự kiện trước đây biến chúng thành null. Khung cũ là MeshInstance3D sinh runtime, không có GridMap Doorway.
+
+- EditorInterface.save_scene trả OK và reload_scene_from_path bên trong Editor Godot. Trước/sau lưu, Room1 exit=[] và tile 198 tại (0,0,0); Room2 entry=[Entry1] và tile 198 tại (0,0,0). File sau lưu giữ NodePath("Gates/Entry1") và ba node GridMap, gồm Vault. Headless editor ghi lỗi tạo thumbnail "Parameter t is null" từ dummy renderer, không gián đoạn save/reload.
+- Lượt render Compatibility trên scene đã qua editor-save đạt 31/31 và thoát 0. New Game, sát thương lethal đi vào Player Dead và luồng died -> respawn hai lần ở Room1 và giữa trận Room2, đủ HP tại f1_start. Sau đó đi vào Room2 bằng phím D từ Hallway, quan sát trạng thái open, fade, collider, reset khi chết, dọn wave và rương. Vault kín đến khi hạ wave thứ hai, sau đó clear các ô vách, hiện frame GridMap cùng song sắt, F mới mở. Continue từ save thử giữ Room2 clear, Entry1 hợp lệ và Vault mở.
+- Bộ opening_onboarding_check rộng hơn: 20/33 với 13 ca lỗi trùng tên trên đối chứng N191 (chỉ phục hồi exit/entry bị null trong bản sao để chạy được). Assertion cửa tĩnh đã cập nhật và đi qua Tutorial đạt. Không mở rộng sửa phần onboarding ngoài yêu cầu.
+- Lượt render vẫn có chẩn đoán tài nguyên lúc thoát và warning UID/anchor sẵn có; không có GDScript runtime error ở lượt đạt. Chưa chơi tự nhiên xuyên B1, chưa dùng save thật và chưa biết thao tác trước đây làm mất NodePath. Handoff có cách tái kiểm.
+
+
+## N193 — Doorway cho Basement 1–3 (2026-12-04)
+
+Rà marker X từ từng instance RoomGate tới entry_gates, Trigger, Enemies/SpawnPoints và WaveSpawner. Kết quả 7/8/1 lối theo tầng. B1 gồm Room2 mẫu cũ, Room3, hai lối Ossuary, hai lối WardenStores và EastGate DemonSlime. B2 gồm Room1, Room2, Room3, hai lối SealedArchive, hai lối RitualStudy và EastGate Warden. B3 gồm BossRoom Entry1. Các Exit1 chỉ chặn tiến độ, khung Tutorial, lối Hallway, B1.5 và các cổng bí mật không có encounter riêng không đổi. WestGate không có trong entry_gates ở hai đấu trường bí mật và tiếp tục ẩn, mở và không va chạm. So sánh byte sau khi hoàn lại riêng các đường dẫn prefab xác nhận transform, wave, trigger và logic của các scene nguồn giữ nguyên.
+
+- Dùng Godot 4.7.2, Windows, user:// cách ly. Import thoát 0. Editor Save + Reopen trên prefab, template annex và ba scene tầng xác nhận đủ 16 liên kết entry và ô GridMap 198 (wall_doorway_sides), không có null. Headless editor báo lỗi tạo thumbnail dummy renderer, việc lưu vẫn thành công.
+- Headless 184/184, 16 lối ở 12 encounter, kiểm đủ 28 wave theo sự kiện wave_spawned. Khi Player ở ngoài trigger, gate mở; lối vào đóng với collider gốc, song mờ rồi đậm trong 0,5 giây, giữ nguyên khi chuyển wave và mở khi toàn bộ wave đã clear. Xác nhận rương xuất hiện một lần và save của phòng đại diện mở cửa sau khi đọc lại. Fixture dùng body overlap thật và hạ địch bằng sát thương kiểm soát.
+- Render Compatibility 64/64 trên B1 Room3, B2 Room2 và SealedArchive, B3 BossRoom, gồm 5 lối. Bước qua trigger bằng sự kiện phím thật ở Room3, Room2 và BossRoom. Xem ảnh của các room đại diện. Cả hai lượt runtime thoát 0 và không có lỗi GDScript trong lượt đạt.
+- Chẩn đoán cũ: UID BattleFX, MTL floor_tile_small ở import đầu và ObjectDB/resource giữ khi thoát. Chưa kiểm lượt chơi bằng tay xuyên ba tầng, các góc camera hay save thật. Đợt này không chỉnh script của encounter hoặc RoomGate, cũng không kiểm lại respawn vì luồng này giữ nguyên.
+
+
+## N194 — Dọn marker X ở lối ra Basement 1–3 (2026-12-04)
+
+X đến từ prefab RoomGate cũ của sáu Exit1. Thay mẫu hiển thị bằng encounter_doorway.tscn và ghi start_open=false trên từng instance, giữ vị trí, rotation, ref exit_gates và collider mặc định (6, 10, 0.6). B1 Room2 hướng Hallway sang Room3 tại (73,1,57), Room3 hướng Hallway ExitToB2 tại (57,1,93). B2 Room1/2/3 và B3 BossRoom dùng khung cùng kiểu. So sánh byte với đầu phiên xác nhận chỉ sáu tham chiếu prefab, thuộc tính trạng thái ban đầu và khai báo resource cũ đã bỏ trong ba scene. Không đổi scene prefab hoặc script. Trigger ExitToB2 tại (30,2,93) giữ nguyên.
+
+Godot 4.7.2, Windows. Import và test trên bản sao với user:// riêng. Editor Save/Reopen xác nhận B1 2, B2 3, B3 1 lối giữ ref, ô 198 và start_open=false. Headless 66/66 cho đủ sáu lối: không có nhãn X, khóa hai hướng trước clear, giữ nguyên wave spawn/collider, mở hai hướng sau toàn bộ wave và khi nạp save. Render 26/26 ở hai lối B1: dùng input phím qua trigger, hạ địch qua luồng sát thương có kiểm soát, đi từ phòng ra Hallway rồi quay vào phòng đã clear. Đã xem ảnh hai ngưỡng B1 sau clear. Editor, headless và render thoát 0. Cảnh báo thumbnail dummy, lỗi MTL có sẵn của import đầu và chẩn đoán tài nguyên khi thoát được ghi nhận; không lỗi GDScript trên lượt đạt. Chưa chơi xuyên tầng hoặc kích chuyển tầng thật ở ExitToB2.

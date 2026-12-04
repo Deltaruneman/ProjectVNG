@@ -4,6 +4,9 @@ const REWARD_ID := "floor_clear:basement_b1" # Preserve old opened chests.
 const CATALOG := preload("res://scripts/item_catalog.gd")
 const DROP := preload("res://levels/objects/experience_point/chest_pickup.tscn")
 const OFFSCREEN_INDICATOR := preload("res://ui/chest_offscreen_indicator.gd")
+const KAYKIT_CHEST := preload("res://assets/vendor/KayKit_Dungeon/Assets/gltf/chest_gold.gltf")
+const OPEN_LID_ANGLE := -76.0
+const OPEN_FRAME_SECONDS := 0.09
 const OPEN_TEXTURE := preload("res://assets/sprites/object/chest/chest_gold_open_05.png")
 const OPEN_FRAMES := [
 	preload("res://assets/sprites/object/chest/chest_gold_open_01.png"),
@@ -19,14 +22,32 @@ var _opening := false
 @onready var _interaction: InteractiveArea3D = $InteractiveArea3D
 var _indicator_layer: CanvasLayer
 var _indicator: Control
+var _kaykit_lid: Node3D
 
 func _ready() -> void:
+	_setup_visual()
 	if _is_open():
 		_show_open()
 		_remove_open_chest.call_deferred()
 	else:
 		_create_offscreen_indicator()
 		_interaction.interacted.connect(_open)
+
+func _setup_visual() -> void:
+	var stage := get_parent()
+	while stage != null and not stage is Stage:
+		stage = stage.get_parent()
+	if stage == null or not stage.get_meta(&"kaykit_reward_chest", false):
+		return
+	var model := KAYKIT_CHEST.instantiate() as Node3D
+	_kaykit_lid = model.find_child("chest_gold_lid", true, false) as Node3D
+	if _kaykit_lid == null:
+		model.free()
+		return
+	model.name = "KayKitChest"
+	model.rotation_degrees.y = -25.0
+	add_child(model)
+	$Sprite3D.hide()
 
 func _key() -> String:
 	return "chest_loot:" + chest_id
@@ -90,15 +111,26 @@ func _open() -> void:
 	GameManager.save_game()
 	_interaction.set_process_unhandled_input(false)
 	_interaction.get_node("Prompt").hide()
-	for frame in OPEN_FRAMES:
-		$Sprite3D.texture = frame
-		await get_tree().create_timer(0.09, false).timeout
+	await _animate_open()
 	_show_open()
 	restore_pending(get_tree().current_scene, global_position + Vector3.UP * 0.8, _key())
 	queue_free()
 
+func _animate_open() -> void:
+	if is_instance_valid(_kaykit_lid):
+		var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween.tween_property(_kaykit_lid, "rotation_degrees:x", OPEN_LID_ANGLE, OPEN_FRAME_SECONDS * (OPEN_FRAMES.size() - 1))
+		await get_tree().create_timer(OPEN_FRAME_SECONDS * OPEN_FRAMES.size(), false).timeout
+		return
+	for frame in OPEN_FRAMES:
+		$Sprite3D.texture = frame
+		await get_tree().create_timer(OPEN_FRAME_SECONDS, false).timeout
+
 func _show_open() -> void:
-	$Sprite3D.texture = OPEN_TEXTURE
+	if is_instance_valid(_kaykit_lid):
+		_kaykit_lid.rotation_degrees.x = OPEN_LID_ANGLE
+	else:
+		$Sprite3D.texture = OPEN_TEXTURE
 	if is_instance_valid(_interaction):
 		_interaction.queue_free()
 

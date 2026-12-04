@@ -1,20 +1,29 @@
 [gd_scene format=3 uid="uid://bxfoq44jps0ix"]
 
-[ext_resource type="MeshLibrary" uid="uid://bjds40g7j1j0o" path="res://assets/meshes/basement_library.meshlib" id="2_0i3fv"]
-[ext_resource type="MeshLibrary" uid="uid://6qsq1khaqva3" path="res://assets/meshes/KKD_library.tres" id="2_mohxj"]
 [ext_resource type="Script" uid="uid://ddrqk72ngkeg7" path="res://scripts/grid_pathfinder.gd" id="3_0ceix"]
+[ext_resource type="Script" uid="uid://dpgldq1y7n3gf" path="res://levels/level_1/b1_room_gate.gd" id="b1_kaykit_gate"]
+[ext_resource type="Script" uid="uid://dutlgh7f6dj68" path="res://levels/level_1/b1_relic_vault_door.gd" id="b1_vault_gate"]
 [ext_resource type="PackedScene" uid="uid://bjk0q2n733msr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_large.gltf" id="dc_barrel"]
 [ext_resource type="Script" uid="uid://ba22qpqsy7om5" path="res://levels/objects/decor/decor_prop.gd" id="dc_prop"]
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="dc_torch"]
 [ext_resource type="Script" uid="uid://bntrvbw6cejev" path="res://levels/level_1/hidden_room_reveal.gd" id="hidden_reveal"]
 [ext_resource type="PackedScene" path="res://levels/objects/layouts/b1_crypt.tscn" id="n160_layout"]
+[ext_resource type="PackedScene" uid="uid://bvuea83ihdm3r" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="n187_barrels"]
+[ext_resource type="PackedScene" path="res://levels/objects/experience_point/floor_clear_chest.tscn" id="n187_chest"]
+[ext_resource type="PackedScene" uid="uid://bkaqy2gncf158" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="n187_crates"]
+[ext_resource type="PackedScene" path="res://levels/objects/layouts/crypt_chamber.tscn" id="n187_decor"]
+[ext_resource type="MeshLibrary" uid="uid://6qsq1khaqva3" path="res://assets/meshes/KKD_library.tres" id="n187_kkd"]
+[ext_resource type="Script" uid="uid://c5oaunps0ela6" path="res://levels/objects/layouts/layout_navigation.gd" id="n187_navigation"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/room.tscn" id="n187_room"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/secret.tscn" id="n187_secret"]
+[ext_resource type="Script" uid="uid://bx8kvngdcg8yb" path="res://levels/level_1/basement_expansion/navigation.gd" id="n189_navigation"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/slime_room.tscn" id="n189_room"]
 [ext_resource type="Script" uid="uid://71ugjf244aop" path="res://levels/level_1/basement_onboarding.gd" id="onboarding"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r_camera"]
 [ext_resource type="PackedScene" uid="uid://crb65yxteq68h" path="res://levels/objects/checkpoint/checkpoint.tscn" id="r_checkpoint"]
 [ext_resource type="Script" uid="uid://dmn6rhtdbdtnp" path="res://levels/objects/room/floor_exit.gd" id="r_exit"]
 [ext_resource type="Script" uid="uid://df5ktrj083yi6" path="res://levels/objects/room/floor_boundary.gd" id="r_fboundary"]
 [ext_resource type="Script" uid="uid://du4gu6x46tb3g" path="res://levels/objects/room/fall_zone.gd" id="r_fzone"]
-[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="r_gate"]
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="r_mvp"]
 [ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="r_player"]
 [ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="r_room"]
@@ -23,25 +32,13 @@
 [ext_resource type="Script" uid="uid://d2g47jkbtln4" path="res://levels/stage.gd" id="r_stage"]
 [ext_resource type="Script" uid="uid://ccsjcrmtbn32x" path="res://levels/level_1/basement_story.gd" id="r_story"]
 [ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="r_wave_spawner"]
-[ext_resource type="PackedScene" path="res://levels/objects/experience_point/floor_clear_chest.tscn" id="secret_chest"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="secret_hurt"]
 [ext_resource type="Script" uid="uid://bnrpc1cgos3cn" path="res://levels/level_1/secret_wall.gd" id="secret_wall"]
 [ext_resource type="PackedScene" path="res://levels/objects/npc/basement_side_npc.tscn" id="side_room_npc"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="training_dummy"]
 [ext_resource type="Texture2D" uid="uid://dq6g2oucijypw" path="res://assets/npc/Traveler.png" id="traveler_texture"]
 
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/room.tscn" id="n187_room"]
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/secret.tscn" id="n187_secret"]
-[ext_resource type="PackedScene" path="res://levels/objects/layouts/crypt_chamber.tscn" id="n187_decor"]
-[ext_resource type="PackedScene" path="res://levels/objects/experience_point/floor_clear_chest.tscn" id="n187_chest"]
-[ext_resource type="MeshLibrary" path="res://assets/meshes/KKD_library.tres" id="n187_kkd"]
-
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="n187_crates"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="n187_barrels"]
-[ext_resource type="Script" path="res://levels/objects/layouts/layout_navigation.gd" id="n187_navigation"]
-
-[ext_resource type="Script" path="res://levels/level_1/basement_expansion/navigation.gd" id="n189_navigation"]
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/slime_room.tscn" id="n189_room"]
+[ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
 
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
@@ -111,6 +108,7 @@ size = Vector3(0.25, 0.5, 0.25)
 
 [node name="Stage" type="Node3D" unique_id=556359450]
 script = ExtResource("r_stage")
+metadata/kaykit_reward_chest = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=390503178]
 environment = SubResource("Env_basement")
@@ -128,25 +126,25 @@ data = {
 }
 
 [node name="Wall" type="GridMap" parent="B1/World" unique_id=698018912]
-mesh_library = ExtResource("2_mohxj")
+mesh_library = ExtResource("n187_kkd")
 data = {
 "cells": PackedInt32Array(4, 0, 182, 4, 1, 1441974, 4, 2, 1441974, 4, 3, 1441974, 4, 4, 1441974, 4, 5, 1441974, 4, 6, 1441974, 4, 7, 1441974, 4, 8, 1441974, 4, 9, 1441974, 4, 10, 1441974, 4, 11, 1441974, 4, 12, 655542, 5, 0, 182, 5, 12, 655542, 6, 0, 182, 6, 12, 655542, 7, 0, 182, 7, 13, 1441974, 7, 17, 1441974, 7, 18, 1441974, 7, 19, 1441974, 7, 20, 1441974, 7, 21, 655542, 8, 0, 182, 8, 21, 655542, 9, 0, 182, 9, 13, 1048758, 9, 14, 1048758, 9, 15, 1048758, 9, 16, 1048758, 9, 17, 1048758, 9, 18, 1048758, 9, 21, 655542, 10, 0, 182, 10, 12, 655542, 10, 19, 182, 10, 21, 655542, 11, 0, 182, 11, 12, 655542, 11, 19, 182, 11, 21, 655542, 12, 0, 182, 12, 12, 655542, 12, 19, 182, 12, 21, 655542, 13, 0, 182, 13, 12, 655542, 13, 19, 182, 13, 21, 655542, 14, 0, 182, 14, 12, 655542, 14, 19, 182, 14, 21, 655542, 14, 45, 182, 14, 46, 1441974, 14, 47, 655542, 15, 0, 182, 15, 12, 655542, 15, 19, 182, 15, 21, 655542, 15, 45, 182, 15, 47, 655542, 16, 0, 182, 16, 12, 655542, 16, 19, 182, 16, 21, 655542, 16, 45, 182, 16, 47, 655542, 17, 0, 182, 17, 12, 655542, 17, 19, 182, 17, 21, 655542, 17, 45, 182, 17, 47, 655542, 18, 0, 182, 18, 12, 655542, 18, 19, 182, 18, 21, 655542, 18, 45, 182, 18, 47, 655542, 19, 0, 182, 19, 1, 1048758, 19, 2, 1048758, 19, 3, 1048758, 19, 9, 1048758, 19, 10, 1048758, 19, 11, 1048758, 19, 12, 655542, 19, 19, 182, 19, 21, 655542, 19, 45, 182, 19, 47, 655542, 20, 19, 182, 20, 21, 655542, 20, 45, 182, 20, 47, 655542, 21, 19, 182, 21, 21, 655542, 21, 45, 182, 21, 47, 655542, 22, 19, 182, 22, 21, 655542, 22, 45, 182, 22, 47, 655542, 23, 19, 182, 23, 21, 655542, 23, 45, 182, 23, 47, 655542, 24, 19, 182, 24, 21, 655542, 24, 45, 182, 24, 47, 655542, 25, 15, 182, 25, 16, 1441974, 25, 17, 1441974, 25, 18, 1441974, 25, 22, 1441974, 25, 23, 1441974, 25, 24, 1441974, 25, 25, 1441974, 25, 26, 1441974, 25, 27, 1441974, 25, 28, 655542, 25, 45, 182, 25, 47, 655542, 26, 15, 182, 26, 28, 655542, 26, 45, 182, 26, 47, 655542, 27, 15, 182, 27, 28, 655542, 27, 45, 182, 27, 47, 655542, 28, 15, 182, 28, 28, 655542, 28, 38, 182, 28, 39, 1441974, 28, 40, 1441974, 28, 41, 1441974, 28, 42, 1441974, 28, 43, 1441974, 28, 44, 1441974, 28, 48, 1441974, 28, 49, 1441974, 28, 50, 1441974, 28, 51, 655542, 29, 15, 182, 29, 28, 655542, 29, 38, 182, 29, 51, 655542, 30, 15, 182, 30, 28, 655542, 30, 38, 182, 30, 51, 655542, 31, 15, 182, 31, 28, 655542, 31, 38, 182, 31, 51, 655542, 32, 15, 182, 32, 28, 655542, 32, 38, 182, 32, 51, 655542, 33, 15, 182, 33, 28, 655542, 33, 38, 182, 33, 51, 655542, 34, 15, 182, 34, 28, 655542, 34, 38, 182, 34, 51, 655542, 35, 15, 182, 35, 29, 1441974, 35, 30, 1441974, 35, 31, 1441974, 35, 32, 1441974, 35, 33, 1441974, 35, 34, 1441974, 35, 35, 1441974, 35, 36, 1441974, 35, 37, 1441974, 35, 51, 655542, 36, 15, 182, 36, 51, 655542, 37, 15, 182, 37, 31, 1048758, 37, 32, 1048758, 37, 35, 1048758, 37, 36, 1048758, 37, 37, 1048758, 37, 51, 655542, 38, 15, 182, 38, 28, 655542, 38, 38, 182, 38, 51, 655542, 39, 15, 182, 39, 28, 655542, 39, 30, 182, 39, 38, 182, 39, 51, 655542, 40, 15, 182, 40, 16, 1048758, 40, 17, 1048758, 40, 18, 1048758, 40, 19, 1048758, 40, 20, 1048758, 40, 21, 1048758, 40, 22, 1048758, 40, 23, 1048758, 40, 24, 1048758, 40, 25, 1048758, 40, 26, 1048758, 40, 27, 1048758, 40, 28, 655542, 40, 30, 182, 40, 38, 182, 40, 51, 655542, 41, 28, 182, 41, 30, 182, 41, 38, 182, 41, 51, 655542, 42, 28, 182, 42, 30, 182, 42, 38, 182, 42, 51, 655542, 43, 28, 182, 43, 30, 182, 43, 38, 182, 43, 51, 655542, 44, 28, 182, 44, 30, 182, 44, 38, 182, 44, 51, 655542, 45, 28, 182, 45, 30, 182, 45, 38, 182, 45, 39, 1048758, 45, 40, 1048758, 45, 41, 1048758, 45, 42, 1048758, 45, 43, 1048758, 45, 44, 1048758, 45, 45, 1048758, 45, 46, 1048758, 45, 47, 1048758, 45, 48, 1048758, 45, 49, 1048758, 45, 50, 1048758, 45, 51, 655542, 46, 28, 182, 46, 30, 182, 47, 28, 182, 47, 30, 182, 48, 28, 182, 48, 30, 182, 49, 28, 182, 49, 30, 182, 50, 28, 182, 50, 30, 182, 51, 28, 182, 51, 30, 182, 52, 24, 182, 52, 25, 1441974, 52, 26, 1441974, 52, 27, 1441974, 52, 30, 182, 53, 24, 182, 53, 30, 182, 54, 24, 182, 54, 30, 182, 55, 24, 182, 55, 30, 182, 56, 24, 182, 56, 30, 182, 57, 24, 182, 57, 30, 182, 58, 24, 182, 58, 25, 1048758, 58, 26, 1048758, 58, 27, 1048758, 58, 28, 1048758, 58, 29, 1048758, 58, 30, 182, 37, 33, 1048758, 38, 30, 182, 65513, 12, 1441974, 65513, 13, 1441974, 65513, 14, 1441974, 65513, 15, 1441974, 65513, 16, 1441974, 65513, 20, 1441974, 65513, 21, 1441974, 65513, 22, 1441974, 65513, 23, 1441974, 65513, 24, 1441974, 65514, 12, 182, 65514, 24, 182, 65515, 12, 182, 65515, 24, 182, 65516, 12, 182, 65516, 24, 182, 65517, 12, 182, 65517, 24, 182, 65518, 12, 182, 65518, 24, 182, 65519, 12, 182, 65519, 24, 182, 65520, 24, 182, 65521, 24, 182, 65522, 24, 182, 65523, 12, 182, 65523, 24, 182, 65524, 12, 182, 65524, 24, 182, 65525, 12, 182, 65525, 24, 182, 65526, 12, 182, 65526, 24, 182, 65527, 12, 182, 65527, 24, 182, 65528, 12, 182, 65528, 24, 182, 65529, 12, 1441974, 65529, 13, 1441974, 65529, 14, 1441974, 65529, 15, 1441974, 65529, 16, 1441974, 65529, 20, 1441974, 65529, 21, 1441974, 65529, 22, 1441974, 65529, 23, 1441974, 65529, 24, 1441974, 65513, 32, 1441974, 65513, 33, 1441974, 65513, 34, 1441974, 65513, 35, 1441974, 65513, 36, 1441974, 65513, 40, 1441974, 65513, 41, 1441974, 65513, 42, 1441974, 65513, 43, 1441974, 65513, 44, 1441974, 65514, 32, 182, 65514, 44, 182, 65515, 32, 182, 65515, 44, 182, 65516, 32, 182, 65516, 44, 182, 65517, 32, 182, 65517, 44, 182, 65518, 32, 182, 65518, 44, 182, 65519, 32, 182, 65519, 44, 182, 65520, 32, 182, 65521, 32, 182, 65522, 32, 182, 65523, 32, 182, 65523, 44, 182, 65524, 32, 182, 65524, 44, 182, 65525, 32, 182, 65525, 44, 182, 65526, 32, 182, 65526, 44, 182, 65527, 32, 182, 65527, 44, 182, 65528, 32, 182, 65528, 44, 182, 65529, 32, 1441974, 65529, 33, 1441974, 65529, 34, 1441974, 65529, 35, 1441974, 65529, 36, 1441974, 65529, 40, 1441974, 65529, 41, 1441974, 65529, 42, 1441974, 65529, 43, 1441974, 65529, 44, 1441974, 65532, 15, 1441974, 65532, 16, 1441974, 65532, 20, 1441974, 65532, 21, 1441974, 65532, 22, 1441974, 65532, 23, 1441974, 65532, 24, 1441974, 65532, 25, 1441974, 65532, 26, 1441974, 65532, 27, 1441974, 65532, 28, 1441974, 65532, 29, 1441974, 65532, 30, 1441974, 65532, 31, 1441974, 65532, 32, 1441974, 65532, 33, 1441974, 65532, 34, 1441974, 65532, 35, 1441974, 65532, 36, 1441974, 65532, 39, 182, 65533, 39, 182, 65534, 17, 1441974, 65534, 18, 1441974, 65534, 19, 1441974, 65534, 20, 1441974, 65534, 21, 1441974, 65534, 22, 1441974, 65534, 23, 1441974, 65534, 24, 1441974, 65534, 25, 1441974, 65534, 26, 1441974, 65534, 27, 1441974, 65534, 28, 1441974, 65534, 29, 1441974, 65534, 30, 1441974, 65534, 31, 1441974, 65534, 32, 1441974, 65534, 33, 1441974, 65534, 34, 1441974, 65534, 35, 1441974, 65534, 36, 1441974, 65534, 37, 1441974, 65534, 38, 1441974, 65534, 39, 1441974, 65507, 17, 1441974, 65507, 18, 1441974, 65507, 19, 1441974, 65507, 20, 1441974, 65507, 21, 1441974, 65507, 22, 1441974, 65507, 23, 1441974, 65507, 24, 1441974, 65507, 25, 1441974, 65507, 26, 1441974, 65507, 30, 1441974, 65507, 31, 1441974, 65507, 32, 1441974, 65507, 33, 1441974, 65507, 34, 1441974, 65507, 35, 1441974, 65507, 36, 1441974, 65507, 37, 1441974, 65507, 38, 1441974, 65507, 39, 1441974, 65508, 17, 182, 65508, 39, 182, 65509, 17, 182, 65509, 20, 1441974, 65509, 21, 1441974, 65509, 22, 1441974, 65509, 23, 1441974, 65509, 24, 1441974, 65509, 25, 1441974, 65509, 26, 1441974, 65509, 27, 1441974, 65509, 28, 1441974, 65509, 29, 1441974, 65509, 30, 1441974, 65509, 31, 1441974, 65509, 32, 1441974, 65509, 33, 1441974, 65509, 34, 1441974, 65509, 35, 1441974, 65509, 36, 1441974, 65509, 39, 182, 65530, 17, 182, 65530, 19, 182, 65531, 17, 182, 65531, 19, 182, 65530, 37, 182, 65530, 39, 182, 65531, 37, 182, 65531, 39, 182, 65510, 17, 182, 65510, 19, 182, 65511, 17, 182, 65511, 19, 182, 65512, 17, 182, 65512, 19, 182, 65510, 37, 182, 65510, 39, 182, 65511, 37, 182, 65511, 39, 182, 65512, 37, 182, 65512, 39, 182, 65532, 14, 1441974, 65533, 14, 182, 65534, 14, 182, 65535, 14, 182, 65535, 16, 182, 0, 14, 182, 0, 16, 182, 1, 14, 182, 1, 16, 182, 2, 14, 182, 2, 16, 182, 3, 14, 182, 3, 16, 182, 4, 14, 182, 4, 16, 182, 5, 14, 182, 5, 16, 182, 6, 14, 182, 6, 16, 182, 65505, 27, 182, 65505, 29, 182, 65506, 27, 182, 65506, 29, 182)
 }
 
-[node name="Pathfinder" type="Node" parent="B1" unique_id=1613526453 node_paths=PackedStringArray("floor_map", "obstacle_maps", "additional_floor_maps")]
+[node name="Pathfinder" type="Node" parent="B1" unique_id=1613526453 node_paths=PackedStringArray("additional_floor_maps", "floor_map", "obstacle_maps")]
 script = ExtResource("n189_navigation")
+additional_floor_maps = [NodePath("../RoomExtra/SlimeArena/Floor")]
 floor_map = NodePath("../World/Floor")
-obstacle_maps = [NodePath("../World/Wall"), NodePath("../Expansion/SlimeArena/Wall")]
-additional_floor_maps = [NodePath("../Expansion/SlimeArena/Floor")]
+obstacle_maps = [NodePath("../World/Wall"), NodePath("../RoomExtra/SlimeArena/Wall")]
 
 [node name="HiddenGate_B1_5" type="Node3D" parent="B1" unique_id=1334025431]
 script = ExtResource("secret_wall")
-metadata/note = "Lối vào B1.5 (x = 18, z 6–7). Mở: queue_free() node này. Ẩn (visible) KHÔNG tắt va chạm."
+hits_required = 3
 
 [node name="B1_5Side" type="GridMap" parent="B1/HiddenGate_B1_5" unique_id=871275443]
-mesh_library = ExtResource("2_mohxj")
+mesh_library = ExtResource("n187_kkd")
 data = {
-"cells": PackedInt32Array(19, 5, 1048612, 19, 7, 1048612, 19, 4, 1442215, 19, 6, 1442215, 19, 8, 1442215)
+"cells": PackedInt32Array(19, 4, 1441974, 19, 6, 1441974, 19, 8, 1441974)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
@@ -159,11 +157,10 @@ script = ExtResource("secret_hurt")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="B1/HiddenGate_B1_5/HurtArea3D" unique_id=270659146]
 shape = SubResource("SecretHurtShape")
 
-[node name="Room1" type="Node3D" parent="B1" unique_id=5919990 node_paths=PackedStringArray("enemies", "exit_gates")]
+[node name="Room1" type="Node3D" parent="B1" unique_id=5919990 node_paths=PackedStringArray("enemies")]
 script = ExtResource("r_room")
 clear_flag = "bsm1_room1"
 enemies = NodePath("Enemies")
-exit_gates = [NodePath("Gates/Exit1")]
 
 [node name="Trigger" type="Area3D" parent="B1/Room1" unique_id=580623357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, 13)
@@ -177,10 +174,17 @@ shape = SubResource("BoxShape3D_4")
 [node name="Enemies" type="Node3D" parent="B1/Room1" unique_id=773526222]
 metadata/note = "Đặt quái của phòng vào đây. Giết hết thì rào đỏ mở."
 
-[node name="Gates" type="Node3D" parent="B1/Room1" unique_id=1913407646]
-
-[node name="Exit1" parent="B1/Room1/Gates" unique_id=1520762630 instance=ExtResource("r_gate")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1, 25)
+[node name="Doorway" type="GridMap" parent="B1/Room1" unique_id=1966812556]
+transform = Transform3D(1.796407, 0, 0, 0, 1, 0, 0, 0, 0.6, 17, 1, 25)
+mesh_library = ExtResource("n187_kkd")
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+collision_layer = 0
+collision_mask = 0
+data = {
+"cells": PackedInt32Array(0, 0, 198)
+}
 
 [node name="Torches" type="Node3D" parent="B1/Room1" unique_id=1556221555]
 
@@ -296,13 +300,28 @@ enemies_container = NodePath("../Enemies")
 [node name="ClearReward" type="Marker3D" parent="B1/Room2" unique_id=228653738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 44)
 
+[node name="Doorway" type="GridMap" parent="B1/Room2" unique_id=230180499]
+transform = Transform3D(-7.852344e-08, 0, 0.6, 0, 1, 0, -1.796407, 0, -2.6226834e-08, 51, 1, 41)
+mesh_library = ExtResource("n187_kkd")
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+collision_layer = 0
+collision_mask = 0
+data = {
+"cells": PackedInt32Array(0, 0, 198)
+}
+
 [node name="Gates" type="Node3D" parent="B1/Room2" unique_id=1889517352]
 
-[node name="Entry1" parent="B1/Room2/Gates" unique_id=1206242038 instance=ExtResource("r_gate")]
+[node name="Entry1" type="Node3D" parent="B1/Room2/Gates" unique_id=1206242038]
 transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 51, 1, 41)
+script = ExtResource("b1_kaykit_gate")
+start_open = true
 
-[node name="Exit1" parent="B1/Room2/Gates" unique_id=503475259 instance=ExtResource("r_gate")]
+[node name="Exit1" parent="B1/Room2/Gates" unique_id=503475259 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 1, 57)
+start_open = false
 
 [node name="Torches" type="Node3D" parent="B1/Room2" unique_id=2060655216]
 
@@ -417,11 +436,12 @@ enemies_container = NodePath("../Enemies")
 
 [node name="Gates" type="Node3D" parent="B1/Room3" unique_id=1090115775]
 
-[node name="Entry1" parent="B1/Room3/Gates" unique_id=1999386196 instance=ExtResource("r_gate")]
+[node name="Entry1" parent="B1/Room3/Gates" unique_id=1999386196 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 1, 77)
 
-[node name="Exit1" parent="B1/Room3/Gates" unique_id=402118016 instance=ExtResource("r_gate")]
+[node name="Exit1" parent="B1/Room3/Gates" unique_id=402118016 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 57, 1, 93)
+start_open = false
 
 [node name="Torches" type="Node3D" parent="B1/Room3" unique_id=273326216]
 
@@ -555,50 +575,302 @@ npc_texture = ExtResource("traveler_texture")
 [node name="Onboarding" type="Node3D" parent="B1" unique_id=96930033]
 script = ExtResource("onboarding")
 
+[node name="RoomExtra" type="Node3D" parent="B1" unique_id=1012592546]
+script = ExtResource("n187_navigation")
+metadata/note = "N187 optional dungeon loop; edit World/Floor and World/Wall. Main route remains unchanged."
+
+[node name="Ossuary" parent="B1/RoomExtra" unique_id=173195561 instance=ExtResource("n187_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 37)
+clear_flag = "b1_annex_1"
+clear_reward_chest_id = "b1_annex_1_reward"
+
+[node name="Decor" parent="B1/RoomExtra/Ossuary" unique_id=415069966 instance=ExtResource("n187_decor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="HẦM HÀI CỐT" type="Label3D" parent="B1/RoomExtra/Ossuary" unique_id=2928047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -8)
+pixel_size = 0.01
+billboard = 1
+modulate = Color(0.82, 0.72, 0.5, 1)
+text = "HẦM HÀI CỐT"
+font_size = 34
+
+[node name="RelicVault" type="Node3D" parent="B1/RoomExtra" unique_id=820252529]
+
+[node name="Floor" type="GridMap" parent="B1/RoomExtra/RelicVault" unique_id=200967690]
+mesh_library = ExtResource("r_mvp")
+data = {
+"cells": PackedInt32Array(65516, 3, 26, 65516, 4, 26, 65516, 5, 26, 65516, 6, 26, 65516, 7, 26, 65516, 8, 26, 65516, 9, 26, 65516, 10, 26, 65516, 11, 26, 65517, 3, 26, 65517, 4, 26, 65517, 5, 26, 65517, 6, 26, 65517, 7, 26, 65517, 8, 26, 65517, 9, 26, 65517, 10, 26, 65517, 11, 26, 65518, 3, 26, 65518, 4, 26, 65518, 5, 26, 65518, 6, 26, 65518, 7, 26, 65518, 8, 26, 65518, 9, 26, 65518, 10, 26, 65518, 11, 26, 65519, 3, 26, 65519, 4, 26, 65519, 5, 26, 65519, 6, 26, 65519, 7, 26, 65519, 8, 26, 65519, 9, 26, 65519, 10, 26, 65519, 11, 26, 65520, 3, 26, 65520, 4, 26, 65520, 5, 26, 65520, 6, 26, 65520, 7, 26, 65520, 8, 26, 65520, 9, 26, 65520, 10, 26, 65520, 11, 26, 65521, 3, 26, 65521, 4, 26, 65521, 5, 26, 65521, 6, 26, 65521, 7, 26, 65521, 8, 26, 65521, 9, 26, 65521, 10, 26, 65521, 11, 26, 65522, 3, 26, 65522, 4, 26, 65522, 5, 26, 65522, 6, 26, 65522, 7, 26, 65522, 8, 26, 65522, 9, 26, 65522, 10, 26, 65522, 11, 26, 65523, 3, 26, 65523, 4, 26, 65523, 5, 26, 65523, 6, 26, 65523, 7, 26, 65523, 8, 26, 65523, 9, 26, 65523, 10, 26, 65523, 11, 26, 65524, 3, 26, 65524, 4, 26, 65524, 5, 26, 65524, 6, 26, 65524, 7, 26, 65524, 8, 26, 65524, 9, 26, 65524, 10, 26, 65524, 11, 26, 65525, 3, 26, 65525, 4, 26, 65525, 5, 26, 65525, 6, 26, 65525, 7, 26, 65525, 8, 26, 65525, 9, 26, 65525, 10, 26, 65525, 11, 26, 65526, 3, 26, 65526, 4, 26, 65526, 5, 26, 65526, 6, 26, 65526, 7, 26, 65526, 8, 26, 65526, 9, 26, 65526, 10, 26, 65526, 11, 26)
+}
+
+[node name="Wall" type="GridMap" parent="B1/RoomExtra/RelicVault" unique_id=865521578]
+mesh_library = ExtResource("n187_kkd")
+data = {
+"cells": PackedInt32Array(65516, 3, 1441974, 65516, 4, 1441974, 65516, 5, 1441974, 65516, 6, 1441974, 65516, 7, 1441974, 65516, 8, 1441974, 65516, 9, 1441974, 65516, 10, 1441974, 65516, 11, 1441974, 65517, 3, 182, 65517, 11, 182, 65518, 3, 182, 65518, 11, 182, 65519, 3, 182, 65519, 11, 182, 65520, 3, 182, 65521, 3, 182, 65522, 3, 182, 65523, 3, 182, 65523, 11, 182, 65524, 3, 182, 65524, 11, 182, 65525, 3, 182, 65525, 11, 182, 65526, 3, 1441974, 65526, 4, 1441974, 65526, 5, 1441974, 65526, 6, 1441974, 65526, 7, 1441974, 65526, 8, 1441974, 65526, 9, 1441974, 65526, 10, 1441974, 65526, 11, 1441974)
+}
+
+[node name="Treasure" parent="B1/RoomExtra/RelicVault" unique_id=175081964 instance=ExtResource("n187_chest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 1, 13)
+chest_id = "b1_annex_secret_1"
+guaranteed_weapon = false
+offscreen_indicator_enabled = false
+
+[node name="TreasureLight" type="OmniLight3D" parent="B1/RoomExtra/RelicVault" unique_id=1634868439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 3, 13)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.8
+omni_range = 12.0
+
+[node name="Supplies" type="Node3D" parent="B1/RoomExtra/RelicVault" unique_id=1144024960]
+transform = Transform3D(-5.2453668e-08, 0, 1.2, 0, 1.2, 0, -1.2, 0, -5.2453668e-08, -36, 1, 9)
+script = ExtResource("dc_prop")
+model = ExtResource("n187_crates")
+blocks_path = false
+
+[node name="Barrels" type="Node3D" parent="B1/RoomExtra/RelicVault" unique_id=1589304510]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -22, 1, 9)
+script = ExtResource("dc_prop")
+model = ExtResource("n187_barrels")
+blocks_path = false
+
+[node name="RelicVaultDoor" parent="B1/RoomExtra" unique_id=57359012 node_paths=PackedStringArray("ossuary", "reveal_root") instance=ExtResource("n187_secret")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 1, 25)
+script = ExtResource("b1_vault_gate")
+ossuary = NodePath("../Ossuary")
+flag = "b1_annex_secret_1_open"
+required_clear_flag = "b1_annex_1"
+reveal_root = NodePath("../RelicVault")
+
+[node name="Doorway" type="GridMap" parent="B1/RoomExtra/RelicVaultDoor" unique_id=2024474777]
+transform = Transform3D(1.796407, 0, 0, 0, 1, 0, 0, 0, 0.6, 0, 0, 0)
+visible = false
+mesh_library = ExtResource("n187_kkd")
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+collision_layer = 0
+collision_mask = 0
+data = {
+"cells": PackedInt32Array(0, 0, 198)
+}
+
+[node name="WardenStores" parent="B1/RoomExtra" unique_id=1179781258 instance=ExtResource("n187_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 77)
+clear_flag = "b1_annex_2"
+clear_reward_chest_id = "b1_annex_2_reward"
+
+[node name="Decor" parent="B1/RoomExtra/WardenStores" unique_id=1292985138 instance=ExtResource("n187_decor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="KHO CỦA NGỤC QUAN" type="Label3D" parent="B1/RoomExtra/WardenStores" unique_id=323446844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -8)
+pixel_size = 0.01
+billboard = 1
+modulate = Color(0.82, 0.72, 0.5, 1)
+text = "KHO CỦA NGỤC QUAN"
+font_size = 34
+
+[node name="ForgottenCache" type="Node3D" parent="B1/RoomExtra" unique_id=458328589]
+
+[node name="Floor" type="GridMap" parent="B1/RoomExtra/ForgottenCache" unique_id=374285818]
+mesh_library = ExtResource("r_mvp")
+data = {
+"cells": PackedInt32Array(65516, 45, 26, 65516, 46, 26, 65516, 47, 26, 65516, 48, 26, 65516, 49, 26, 65516, 50, 26, 65516, 51, 26, 65516, 52, 26, 65516, 53, 26, 65517, 45, 26, 65517, 46, 26, 65517, 47, 26, 65517, 48, 26, 65517, 49, 26, 65517, 50, 26, 65517, 51, 26, 65517, 52, 26, 65517, 53, 26, 65518, 45, 26, 65518, 46, 26, 65518, 47, 26, 65518, 48, 26, 65518, 49, 26, 65518, 50, 26, 65518, 51, 26, 65518, 52, 26, 65518, 53, 26, 65519, 45, 26, 65519, 46, 26, 65519, 47, 26, 65519, 48, 26, 65519, 49, 26, 65519, 50, 26, 65519, 51, 26, 65519, 52, 26, 65519, 53, 26, 65520, 45, 26, 65520, 46, 26, 65520, 47, 26, 65520, 48, 26, 65520, 49, 26, 65520, 50, 26, 65520, 51, 26, 65520, 52, 26, 65520, 53, 26, 65521, 45, 26, 65521, 46, 26, 65521, 47, 26, 65521, 48, 26, 65521, 49, 26, 65521, 50, 26, 65521, 51, 26, 65521, 52, 26, 65521, 53, 26, 65522, 45, 26, 65522, 46, 26, 65522, 47, 26, 65522, 48, 26, 65522, 49, 26, 65522, 50, 26, 65522, 51, 26, 65522, 52, 26, 65522, 53, 26, 65523, 45, 26, 65523, 46, 26, 65523, 47, 26, 65523, 48, 26, 65523, 49, 26, 65523, 50, 26, 65523, 51, 26, 65523, 52, 26, 65523, 53, 26, 65524, 45, 26, 65524, 46, 26, 65524, 47, 26, 65524, 48, 26, 65524, 49, 26, 65524, 50, 26, 65524, 51, 26, 65524, 52, 26, 65524, 53, 26, 65525, 45, 26, 65525, 46, 26, 65525, 47, 26, 65525, 48, 26, 65525, 49, 26, 65525, 50, 26, 65525, 51, 26, 65525, 52, 26, 65525, 53, 26, 65526, 45, 26, 65526, 46, 26, 65526, 47, 26, 65526, 48, 26, 65526, 49, 26, 65526, 50, 26, 65526, 51, 26, 65526, 52, 26, 65526, 53, 26)
+}
+
+[node name="Wall" type="GridMap" parent="B1/RoomExtra/ForgottenCache" unique_id=697821142]
+mesh_library = ExtResource("n187_kkd")
+data = {
+"cells": PackedInt32Array(65516, 45, 1441974, 65516, 46, 1441974, 65516, 47, 1441974, 65516, 48, 1441974, 65516, 49, 1441974, 65516, 50, 1441974, 65516, 51, 1441974, 65516, 52, 1441974, 65516, 53, 1441974, 65517, 45, 182, 65517, 53, 182, 65518, 45, 182, 65518, 53, 182, 65519, 45, 182, 65519, 53, 182, 65520, 53, 182, 65521, 53, 182, 65522, 53, 182, 65523, 45, 182, 65523, 53, 182, 65524, 45, 182, 65524, 53, 182, 65525, 45, 182, 65525, 53, 182, 65526, 45, 1441974, 65526, 46, 1441974, 65526, 47, 1441974, 65526, 48, 1441974, 65526, 49, 1441974, 65526, 50, 1441974, 65526, 51, 1441974, 65526, 52, 1441974, 65526, 53, 1441974)
+}
+
+[node name="Treasure" parent="B1/RoomExtra/ForgottenCache" unique_id=488732475 instance=ExtResource("n187_chest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 1, 101)
+chest_id = "b1_annex_secret_2"
+guaranteed_weapon = false
+offscreen_indicator_enabled = false
+
+[node name="TreasureLight" type="OmniLight3D" parent="B1/RoomExtra/ForgottenCache" unique_id=310772282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 3, 101)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.8
+omni_range = 12.0
+
+[node name="Supplies" type="Node3D" parent="B1/RoomExtra/ForgottenCache" unique_id=599913113]
+transform = Transform3D(-5.2453668e-08, 0, 1.2, 0, 1.2, 0, -1.2, 0, -5.2453668e-08, -36, 1, 103)
+script = ExtResource("dc_prop")
+model = ExtResource("n187_crates")
+blocks_path = false
+
+[node name="Barrels" type="Node3D" parent="B1/RoomExtra/ForgottenCache" unique_id=1810631631]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -22, 1, 103)
+script = ExtResource("dc_prop")
+model = ExtResource("n187_barrels")
+blocks_path = false
+
+[node name="ForgottenCacheDoor" parent="B1/RoomExtra" unique_id=1429702263 node_paths=PackedStringArray("reveal_root") instance=ExtResource("n187_secret")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -29, 1, 89)
+flag = "b1_annex_secret_2_open"
+required_clear_flag = "b1_annex_2"
+reveal_root = NodePath("../ForgottenCache")
+
+[node name="HẦM NGỤC CỔ" type="Label3D" parent="B1/RoomExtra" unique_id=1145706241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.5, 31)
+pixel_size = 0.01
+billboard = 1
+modulate = Color(0.72, 0.64, 0.45, 1)
+text = "← HẦM NGỤC CỔ"
+font_size = 30
+
+[node name="HallLight0" type="OmniLight3D" parent="B1/RoomExtra" unique_id=1863762212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, 31)
+light_color = Color(1, 0.63, 0.28, 1)
+light_energy = 1.3
+omni_range = 16.0
+
+[node name="LỐI VÒNG" type="Label3D" parent="B1/RoomExtra" unique_id=343309704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.5, 57)
+pixel_size = 0.01
+billboard = 1
+modulate = Color(0.72, 0.64, 0.45, 1)
+text = "LỐI VÒNG"
+font_size = 30
+
+[node name="HallLight1" type="OmniLight3D" parent="B1/RoomExtra" unique_id=1329878569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3, 57)
+light_color = Color(1, 0.63, 0.28, 1)
+light_energy = 1.3
+omni_range = 16.0
+
+[node name="LỐI VÒNG2" type="Label3D" parent="B1/RoomExtra" unique_id=1521589799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 2.5, 57)
+pixel_size = 0.01
+billboard = 1
+modulate = Color(0.72, 0.64, 0.45, 1)
+text = "LỐI VÒNG"
+font_size = 30
+
+[node name="HallLight2" type="OmniLight3D" parent="B1/RoomExtra" unique_id=2030614860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 3, 57)
+light_color = Color(1, 0.63, 0.28, 1)
+light_energy = 1.3
+omni_range = 16.0
+
+[node name="SlimeArena" type="Node3D" parent="B1/RoomExtra" unique_id=124937445]
+
+[node name="Floor" type="GridMap" parent="B1/RoomExtra/SlimeArena" unique_id=82829177]
+mesh_library = ExtResource("r_mvp")
+data = {
+"cells": PackedInt32Array(65487, 21, 26, 65487, 22, 26, 65487, 23, 26, 65487, 24, 26, 65487, 25, 26, 65487, 26, 26, 65487, 27, 26, 65487, 28, 26, 65487, 29, 26, 65487, 30, 26, 65487, 31, 26, 65487, 32, 26, 65487, 33, 26, 65487, 34, 26, 65487, 35, 26, 65487, 36, 26, 65488, 21, 26, 65488, 22, 26, 65488, 23, 26, 65488, 24, 26, 65488, 25, 26, 65488, 26, 26, 65488, 27, 26, 65488, 28, 26, 65488, 29, 26, 65488, 30, 26, 65488, 31, 26, 65488, 32, 26, 65488, 33, 26, 65488, 34, 26, 65488, 35, 26, 65488, 36, 26, 65489, 21, 26, 65489, 22, 26, 65489, 23, 26, 65489, 24, 26, 65489, 25, 26, 65489, 26, 26, 65489, 27, 26, 65489, 28, 26, 65489, 29, 26, 65489, 30, 26, 65489, 31, 26, 65489, 32, 26, 65489, 33, 26, 65489, 34, 26, 65489, 35, 26, 65489, 36, 26, 65490, 21, 26, 65490, 22, 26, 65490, 23, 26, 65490, 24, 26, 65490, 25, 26, 65490, 26, 26, 65490, 27, 26, 65490, 28, 26, 65490, 29, 26, 65490, 30, 26, 65490, 31, 26, 65490, 32, 26, 65490, 33, 26, 65490, 34, 26, 65490, 35, 26, 65490, 36, 26, 65491, 21, 26, 65491, 22, 26, 65491, 23, 26, 65491, 24, 26, 65491, 25, 26, 65491, 26, 26, 65491, 27, 26, 65491, 28, 26, 65491, 29, 26, 65491, 30, 26, 65491, 31, 26, 65491, 32, 26, 65491, 33, 26, 65491, 34, 26, 65491, 35, 26, 65491, 36, 26, 65492, 21, 26, 65492, 22, 26, 65492, 23, 26, 65492, 24, 26, 65492, 25, 26, 65492, 26, 26, 65492, 27, 26, 65492, 28, 26, 65492, 29, 26, 65492, 30, 26, 65492, 31, 26, 65492, 32, 26, 65492, 33, 26, 65492, 34, 26, 65492, 35, 26, 65492, 36, 26, 65493, 21, 26, 65493, 22, 26, 65493, 23, 26, 65493, 24, 26, 65493, 25, 26, 65493, 26, 26, 65493, 27, 26, 65493, 28, 26, 65493, 29, 26, 65493, 30, 26, 65493, 31, 26, 65493, 32, 26, 65493, 33, 26, 65493, 34, 26, 65493, 35, 26, 65493, 36, 26, 65494, 21, 26, 65494, 22, 26, 65494, 23, 26, 65494, 24, 26, 65494, 25, 26, 65494, 26, 26, 65494, 27, 26, 65494, 28, 26, 65494, 29, 26, 65494, 30, 26, 65494, 31, 26, 65494, 32, 26, 65494, 33, 26, 65494, 34, 26, 65494, 35, 26, 65494, 36, 26, 65495, 21, 26, 65495, 22, 26, 65495, 23, 26, 65495, 24, 26, 65495, 25, 26, 65495, 26, 26, 65495, 27, 26, 65495, 28, 26, 65495, 29, 26, 65495, 30, 26, 65495, 31, 26, 65495, 32, 26, 65495, 33, 26, 65495, 34, 26, 65495, 35, 26, 65495, 36, 26, 65496, 21, 26, 65496, 22, 26, 65496, 23, 26, 65496, 24, 26, 65496, 25, 26, 65496, 26, 26, 65496, 27, 26, 65496, 28, 26, 65496, 29, 26, 65496, 30, 26, 65496, 31, 26, 65496, 32, 26, 65496, 33, 26, 65496, 34, 26, 65496, 35, 26, 65496, 36, 26, 65497, 21, 26, 65497, 22, 26, 65497, 23, 26, 65497, 24, 26, 65497, 25, 26, 65497, 26, 26, 65497, 27, 26, 65497, 28, 26, 65497, 29, 26, 65497, 30, 26, 65497, 31, 26, 65497, 32, 26, 65497, 33, 26, 65497, 34, 26, 65497, 35, 26, 65497, 36, 26, 65498, 21, 26, 65498, 22, 26, 65498, 23, 26, 65498, 24, 26, 65498, 25, 26, 65498, 26, 26, 65498, 27, 26, 65498, 28, 26, 65498, 29, 26, 65498, 30, 26, 65498, 31, 26, 65498, 32, 26, 65498, 33, 26, 65498, 34, 26, 65498, 35, 26, 65498, 36, 26, 65499, 21, 26, 65499, 22, 26, 65499, 23, 26, 65499, 24, 26, 65499, 25, 26, 65499, 26, 26, 65499, 27, 26, 65499, 28, 26, 65499, 29, 26, 65499, 30, 26, 65499, 31, 26, 65499, 32, 26, 65499, 33, 26, 65499, 34, 26, 65499, 35, 26, 65499, 36, 26, 65500, 21, 26, 65500, 22, 26, 65500, 23, 26, 65500, 24, 26, 65500, 25, 26, 65500, 26, 26, 65500, 27, 26, 65500, 28, 26, 65500, 29, 26, 65500, 30, 26, 65500, 31, 26, 65500, 32, 26, 65500, 33, 26, 65500, 34, 26, 65500, 35, 26, 65500, 36, 26, 65501, 21, 26, 65501, 22, 26, 65501, 23, 26, 65501, 24, 26, 65501, 25, 26, 65501, 26, 26, 65501, 27, 26, 65501, 28, 26, 65501, 29, 26, 65501, 30, 26, 65501, 31, 26, 65501, 32, 26, 65501, 33, 26, 65501, 34, 26, 65501, 35, 26, 65501, 36, 26, 65502, 21, 26, 65502, 22, 26, 65502, 23, 26, 65502, 24, 26, 65502, 25, 26, 65502, 26, 26, 65502, 27, 26, 65502, 28, 26, 65502, 29, 26, 65502, 30, 26, 65502, 31, 26, 65502, 32, 26, 65502, 33, 26, 65502, 34, 26, 65502, 35, 26, 65502, 36, 26, 65503, 21, 26, 65503, 22, 26, 65503, 23, 26, 65503, 24, 26, 65503, 25, 26, 65503, 26, 26, 65503, 27, 26, 65503, 28, 26, 65503, 29, 26, 65503, 30, 26, 65503, 31, 26, 65503, 32, 26, 65503, 33, 26, 65503, 34, 26, 65503, 35, 26, 65503, 36, 26, 65504, 21, 26, 65504, 22, 26, 65504, 23, 26, 65504, 24, 26, 65504, 25, 26, 65504, 26, 26, 65504, 27, 26, 65504, 28, 26, 65504, 29, 26, 65504, 30, 26, 65504, 31, 26, 65504, 32, 26, 65504, 33, 26, 65504, 34, 26, 65504, 35, 26, 65504, 36, 26)
+}
+
+[node name="Wall" type="GridMap" parent="B1/RoomExtra/SlimeArena" unique_id=1745609516]
+mesh_library = ExtResource("n187_kkd")
+data = {
+"cells": PackedInt32Array(65487, 21, 1441974, 65487, 22, 1441974, 65487, 23, 1441974, 65487, 24, 1441974, 65487, 25, 1441974, 65487, 26, 1441974, 65487, 27, 1441974, 65487, 28, 1441974, 65487, 29, 1441974, 65487, 30, 1441974, 65487, 31, 1441974, 65487, 32, 1441974, 65487, 33, 1441974, 65487, 34, 1441974, 65487, 35, 1441974, 65487, 36, 1441974, 65488, 21, 182, 65488, 36, 182, 65489, 21, 182, 65489, 36, 182, 65490, 21, 182, 65490, 36, 182, 65491, 21, 182, 65491, 36, 182, 65492, 21, 182, 65492, 36, 182, 65493, 21, 182, 65493, 36, 182, 65494, 21, 182, 65494, 36, 182, 65495, 21, 182, 65495, 36, 182, 65496, 21, 182, 65496, 36, 182, 65497, 21, 182, 65497, 36, 182, 65498, 21, 182, 65498, 36, 182, 65499, 21, 182, 65499, 36, 182, 65500, 21, 182, 65500, 36, 182, 65501, 21, 182, 65501, 36, 182, 65502, 21, 182, 65502, 36, 182, 65503, 21, 182, 65503, 36, 182, 65504, 21, 1441974, 65504, 22, 1441974, 65504, 23, 1441974, 65504, 24, 1441974, 65504, 25, 1441974, 65504, 26, 1441974, 65504, 30, 1441974, 65504, 31, 1441974, 65504, 32, 1441974, 65504, 33, 1441974, 65504, 34, 1441974, 65504, 35, 1441974, 65504, 36, 1441974)
+}
+
+[node name="DemonSlime" parent="B1/RoomExtra/SlimeArena" unique_id=349105451 instance=ExtResource("n189_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, 57)
+clear_flag = "b1_secret_slime_clear"
+clear_reward_chest_id = "b1_secret_slime_reward"
+
+[node name="SlimeArenaDoor" parent="B1/RoomExtra" unique_id=1133880499 node_paths=PackedStringArray("reveal_root") instance=ExtResource("n187_secret")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -63, 1, 57)
+flag = "b1_secret_slime_open"
+required_clear_flag = "b1_annex_2"
+reveal_root = NodePath("../SlimeArena")
+
 [node name="B1_5" type="Node3D" parent="." unique_id=1596855732]
 script = ExtResource("hidden_reveal")
 metadata/floor_level = 0
 metadata/secret = true
 
-[node name="World" type="GridMap" parent="B1_5" unique_id=1893944449]
-mesh_library = ExtResource("2_0i3fv")
-cell_center_y = false
+[node name="World" type="Node3D" parent="B1_5" unique_id=1893944449]
+
+[node name="Floor" type="GridMap" parent="B1_5/World" unique_id=2022835794]
+mesh_library = ExtResource("r_mvp")
 data = {
-"cells": PackedInt32Array(19, 2, 2, 19, 3, 2, 19, 9, 2, 19, 10, 1, 19, 11, 1, 20, 2, 1, 20, 3, 1, 20, 4, 0, 20, 5, 0, 20, 6, 0, 20, 7, 0, 20, 8, 2, 20, 9, 1, 20, 10, 1, 20, 11, 3, 21, 2, 3, 21, 3, 0, 21, 4, 0, 21, 5, 1, 21, 6, 2, 21, 7, 3, 21, 8, 0, 21, 9, 1, 21, 10, 2, 21, 11, 1, 22, 2, 3, 22, 3, 1, 22, 4, 3, 22, 5, 1, 22, 6, 1, 22, 7, 1, 22, 8, 3, 22, 9, 2, 22, 10, 3, 22, 11, 0, 23, 2, 0, 23, 3, 0, 23, 4, 2, 23, 5, 0, 23, 6, 3, 23, 7, 3, 23, 8, 1, 23, 9, 3, 23, 10, 3, 23, 11, 0, 24, 2, 1, 24, 3, 3, 24, 4, 0, 24, 5, 3, 24, 6, 3, 24, 7, 0, 24, 8, 3, 24, 9, 2, 24, 10, 3, 24, 11, 0, 25, 2, 1, 25, 3, 2, 25, 4, 3, 25, 5, 3, 25, 6, 0, 25, 7, 3, 25, 8, 3, 25, 9, 3, 25, 10, 2, 25, 11, 0, 26, 2, 2, 26, 3, 3, 26, 4, 2, 26, 5, 2, 26, 6, 3, 26, 7, 1, 26, 8, 2, 26, 9, 1, 26, 10, 2, 26, 11, 2, 27, 2, 1, 27, 3, 2, 27, 4, 0, 27, 5, 2, 27, 6, 1, 27, 7, 3, 27, 8, 0, 27, 9, 2, 27, 10, 1, 27, 11, 2, 28, 2, 3, 28, 3, 2, 28, 4, 0, 28, 5, 1, 28, 6, 3, 28, 7, 3, 28, 8, 0, 28, 9, 2, 28, 10, 2, 28, 11, 0, 65564, 3, 1441812, 131100, 3, 1441821, 65564, 4, 1441812, 131100, 4, 1441821, 65564, 5, 1441812, 131100, 5, 1441821, 65564, 6, 1441812, 131100, 6, 1441821, 65564, 7, 1441812, 131100, 7, 1441821, 65564, 8, 1441812, 131100, 8, 1441821, 65564, 9, 1441812, 131100, 9, 1441821, 65564, 10, 1441812, 131100, 10, 1441821, 65556, 2, 20, 131092, 2, 29, 65556, 11, 655386, 65557, 2, 20, 131093, 2, 29, 65557, 11, 655386, 65558, 2, 20, 131094, 2, 29, 65558, 11, 655386, 65559, 2, 20, 131095, 2, 29, 65559, 11, 655386, 65560, 2, 20, 131096, 2, 29, 65560, 11, 655386, 65561, 2, 20, 131097, 2, 29, 65561, 11, 655386, 65562, 2, 20, 131098, 2, 29, 65562, 11, 655386, 65563, 2, 20, 131099, 2, 29, 65563, 11, 655386, 65564, 2, 1441814, 131100, 2, 1441823, 65564, 11, 655388)
+"cells": PackedInt32Array(19, 2, 1048602, 19, 3, 1048602, 19, 9, 1048602, 19, 10, 655386, 19, 11, 655386, 20, 2, 655386, 20, 3, 655386, 20, 4, 26, 20, 5, 26, 20, 6, 26, 20, 7, 26, 20, 8, 1048602, 20, 9, 655386, 20, 10, 655386, 20, 11, 1441818, 21, 2, 1441818, 21, 3, 26, 21, 4, 26, 21, 5, 655386, 21, 6, 1048602, 21, 7, 1441818, 21, 8, 26, 21, 9, 655386, 21, 10, 1048602, 21, 11, 655386, 22, 2, 1441818, 22, 3, 655386, 22, 4, 1441818, 22, 5, 655386, 22, 6, 655386, 22, 7, 655386, 22, 8, 1441818, 22, 9, 1048602, 22, 10, 1441818, 22, 11, 26, 23, 2, 26, 23, 3, 26, 23, 4, 1048602, 23, 5, 26, 23, 6, 1441818, 23, 7, 1441818, 23, 8, 655386, 23, 9, 1441818, 23, 10, 1441818, 23, 11, 26, 24, 2, 655386, 24, 3, 1441818, 24, 4, 26, 24, 5, 1441818, 24, 6, 1441818, 24, 7, 26, 24, 8, 1441818, 24, 9, 1048602, 24, 10, 1441818, 24, 11, 26, 25, 2, 655386, 25, 3, 1048602, 25, 4, 1441818, 25, 5, 1441818, 25, 6, 26, 25, 7, 1441818, 25, 8, 1441818, 25, 9, 1441818, 25, 10, 1048602, 25, 11, 26, 26, 2, 1048602, 26, 3, 1441818, 26, 4, 1048602, 26, 5, 1048602, 26, 6, 1441818, 26, 7, 655386, 26, 8, 1048602, 26, 9, 655386, 26, 10, 1048602, 26, 11, 1048602, 27, 2, 655386, 27, 3, 1048602, 27, 4, 26, 27, 5, 1048602, 27, 6, 655386, 27, 7, 1441818, 27, 8, 26, 27, 9, 1048602, 27, 10, 655386, 27, 11, 1048602, 28, 2, 1441818, 28, 3, 1048602, 28, 4, 26, 28, 5, 655386, 28, 6, 1441818, 28, 7, 1441818, 28, 8, 26, 28, 9, 1048602, 28, 10, 1048602, 28, 11, 26)
 }
-metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Wall" type="GridMap" parent="B1_5/World" unique_id=849449878]
+mesh_library = ExtResource("n187_kkd")
+data = {
+"cells": PackedInt32Array(28, 3, 1441974, 28, 4, 1441974, 28, 5, 1441974, 28, 6, 1441974, 28, 7, 1441974, 28, 8, 1441974, 28, 9, 1441974, 28, 10, 1441974, 20, 2, 182, 20, 11, 655542, 21, 2, 182, 21, 11, 655542, 22, 2, 182, 22, 11, 655542, 23, 2, 182, 23, 11, 655542, 24, 2, 182, 24, 11, 655542, 25, 2, 182, 25, 11, 655542, 26, 2, 182, 26, 11, 655542, 27, 2, 182, 27, 11, 655542, 28, 2, 1441974, 28, 11, 655542)
+}
 
 [node name="Pathfinder" type="Node" parent="B1_5" unique_id=295748195 node_paths=PackedStringArray("floor_map", "obstacle_maps")]
 script = ExtResource("3_0ceix")
-floor_map = NodePath("../World")
-obstacle_maps = [NodePath("../../B1/HiddenGate_B1_5/B1_5Side")]
+floor_map = NodePath("../World/Floor")
+obstacle_maps = [NodePath("../World/Wall"), NodePath("../../B1/HiddenGate_B1_5/B1_5Side")]
 
 [node name="Torches" type="Node3D" parent="B1_5" unique_id=1683884423]
 
-[node name="Torch0" type="OmniLight3D" parent="B1_5/Torches" unique_id=133350924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 3.6, 5.4)
+[node name="Torch0" type="OmniLight3D" parent="B1_5/Torches" unique_id=803450490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 3.6, 5.6)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
 omni_attenuation = 1.2
 
-[node name="Flame" type="MeshInstance3D" parent="B1_5/Torches/Torch0" unique_id=1769900048]
+[node name="Flame" type="MeshInstance3D" parent="B1_5/Torches/Torch0" unique_id=1529936092]
 cast_shadow = 0
 mesh = SubResource("BoxMesh_jnqiw")
 
-[node name="Torch1" type="OmniLight3D" parent="B1_5/Torches" unique_id=1489846601]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.6, 3.6, 17)
+[node name="TorchModel" type="Node3D" parent="B1_5/Torches/Torch0" unique_id=560212679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_torch")
+
+[node name="Torch1" type="OmniLight3D" parent="B1_5/Torches" unique_id=709377674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 3.6, 5.6)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
 omni_attenuation = 1.2
 
-[node name="Flame" type="MeshInstance3D" parent="B1_5/Torches/Torch1" unique_id=5972853]
+[node name="Flame" type="MeshInstance3D" parent="B1_5/Torches/Torch1" unique_id=1219308584]
 cast_shadow = 0
 mesh = SubResource("BoxMesh_jnqiw")
 
-[node name="SecretChest" parent="B1_5" unique_id=1197432655 instance=ExtResource("secret_chest")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 1, 15)
+[node name="TorchModel" type="Node3D" parent="B1_5/Torches/Torch1" unique_id=1377467556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_torch")
+
+[node name="Torch2" type="OmniLight3D" parent="B1_5/Torches" unique_id=1210403240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 3.6, 22.4)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 2.2
+omni_range = 11.0
+omni_attenuation = 1.2
+
+[node name="Flame" type="MeshInstance3D" parent="B1_5/Torches/Torch2" unique_id=1861697630]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_jnqiw")
+
+[node name="TorchModel" type="Node3D" parent="B1_5/Torches/Torch2" unique_id=58250979]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.5, 0.1)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_torch")
+
+[node name="Decor" type="Node3D" parent="B1_5" unique_id=611330005]
+
+[node name="NorthCrates" type="Node3D" parent="B1_5/Decor" unique_id=754659650]
+transform = Transform3D(0.6064515, 0, 0.12890525, 0, 0.62, 0, -0.12890525, 0, 0.6064515, 43, 1.02, 7)
+script = ExtResource("dc_prop")
+model = ExtResource("n187_crates")
+collision_size = Vector3(1.6, 1.9, 1.3)
+
+[node name="SouthBarrels" type="Node3D" parent="B1_5/Decor" unique_id=26313356]
+transform = Transform3D(0.59598225, 0, -0.17089516, 0, 0.62, 0, 0.17089516, 0, 0.59598225, 54, 1.02, 20)
+script = ExtResource("dc_prop")
+model = ExtResource("n187_barrels")
+collision_size = Vector3(1.84, 1.72, 0.99)
+
+[node name="SecretChest" parent="B1_5" unique_id=1197432655 instance=ExtResource("n187_chest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 1, 14)
 chest_id = "basement_b1_secret"
 guaranteed_weapon = false
 offscreen_indicator_enabled = false
@@ -607,7 +879,7 @@ offscreen_indicator_enabled = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 13)
 
 [node name="Player" parent="." unique_id=1926871054 instance=ExtResource("r_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.095318, 1, 41.396595)
 
 [node name="CameraRig" parent="." unique_id=2041098291 node_paths=PackedStringArray("target") instance=ExtResource("r_camera")]
 target = NodePath("../Player")
@@ -619,209 +891,9 @@ script = ExtResource("r_story")
 
 [node name="FloorBoundary" type="Node3D" parent="." unique_id=1469865996 node_paths=PackedStringArray("floor_maps")]
 script = ExtResource("r_fboundary")
-floor_maps = [NodePath("../B1/World/Floor"), NodePath("../B1_5/World"), NodePath("../B1/Expansion/RelicVault/Floor"), NodePath("../B1/Expansion/ForgottenCache/Floor"), NodePath("../B1/Expansion/SlimeArena/Floor")]
+floor_maps = [NodePath("../B1/World/Floor"), NodePath("../B1_5/World/Floor"), NodePath("../B1/RoomExtra/RelicVault/Floor"), NodePath("../B1/RoomExtra/ForgottenCache/Floor"), NodePath("../B1/RoomExtra/SlimeArena/Floor")]
 metadata/note = "Tường vô hình cao 10 m quanh mép sàn, dựng lúc chạy từ ô sàn (floor_boundary.gd)."
 
 [node name="FallZone" type="Area3D" parent="." unique_id=1477274044]
 script = ExtResource("r_fzone")
 default_spawn = "f1_start"
-
-[node name="Expansion" type="Node3D" parent="B1"]
-script = ExtResource("n187_navigation")
-metadata/note = "N187 optional dungeon loop; edit World/Floor and World/Wall. Main route remains unchanged."
-
-[node name="Ossuary" parent="B1/Expansion" instance=ExtResource("n187_room")]
-position = Vector3(-29, 0, 37)
-clear_flag = "b1_annex_1"
-clear_reward_chest_id = "b1_annex_1_reward"
-
-[node name="Decor" parent="B1/Expansion/Ossuary" instance=ExtResource("n187_decor")]
-position = Vector3(0, 1, 0)
-
-[node name="Nameplate" type="Label3D" parent="B1/Expansion/Ossuary"]
-position = Vector3(0, 2.6, -8)
-pixel_size = 0.01
-font_size = 34
-billboard = 1
-text = "HẦM HÀI CỐT"
-modulate = Color(0.82, 0.72, 0.5, 1)
-
-[node name="RelicVault" type="Node3D" parent="B1/Expansion"]
-
-[node name="Floor" type="GridMap" parent="B1/Expansion/RelicVault"]
-mesh_library = ExtResource("r_mvp")
-data = {
-"cells": PackedInt32Array(65516, 3, 26, 65516, 4, 26, 65516, 5, 26, 65516, 6, 26, 65516, 7, 26, 65516, 8, 26, 65516, 9, 26, 65516, 10, 26, 65516, 11, 26, 65517, 3, 26, 65517, 4, 26, 65517, 5, 26, 65517, 6, 26, 65517, 7, 26, 65517, 8, 26, 65517, 9, 26, 65517, 10, 26, 65517, 11, 26, 65518, 3, 26, 65518, 4, 26, 65518, 5, 26, 65518, 6, 26, 65518, 7, 26, 65518, 8, 26, 65518, 9, 26, 65518, 10, 26, 65518, 11, 26, 65519, 3, 26, 65519, 4, 26, 65519, 5, 26, 65519, 6, 26, 65519, 7, 26, 65519, 8, 26, 65519, 9, 26, 65519, 10, 26, 65519, 11, 26, 65520, 3, 26, 65520, 4, 26, 65520, 5, 26, 65520, 6, 26, 65520, 7, 26, 65520, 8, 26, 65520, 9, 26, 65520, 10, 26, 65520, 11, 26, 65521, 3, 26, 65521, 4, 26, 65521, 5, 26, 65521, 6, 26, 65521, 7, 26, 65521, 8, 26, 65521, 9, 26, 65521, 10, 26, 65521, 11, 26, 65522, 3, 26, 65522, 4, 26, 65522, 5, 26, 65522, 6, 26, 65522, 7, 26, 65522, 8, 26, 65522, 9, 26, 65522, 10, 26, 65522, 11, 26, 65523, 3, 26, 65523, 4, 26, 65523, 5, 26, 65523, 6, 26, 65523, 7, 26, 65523, 8, 26, 65523, 9, 26, 65523, 10, 26, 65523, 11, 26, 65524, 3, 26, 65524, 4, 26, 65524, 5, 26, 65524, 6, 26, 65524, 7, 26, 65524, 8, 26, 65524, 9, 26, 65524, 10, 26, 65524, 11, 26, 65525, 3, 26, 65525, 4, 26, 65525, 5, 26, 65525, 6, 26, 65525, 7, 26, 65525, 8, 26, 65525, 9, 26, 65525, 10, 26, 65525, 11, 26, 65526, 3, 26, 65526, 4, 26, 65526, 5, 26, 65526, 6, 26, 65526, 7, 26, 65526, 8, 26, 65526, 9, 26, 65526, 10, 26, 65526, 11, 26)
-}
-
-[node name="Wall" type="GridMap" parent="B1/Expansion/RelicVault"]
-mesh_library = ExtResource("n187_kkd")
-data = {
-"cells": PackedInt32Array(65516, 3, 1441974, 65516, 4, 1441974, 65516, 5, 1441974, 65516, 6, 1441974, 65516, 7, 1441974, 65516, 8, 1441974, 65516, 9, 1441974, 65516, 10, 1441974, 65516, 11, 1441974, 65517, 3, 182, 65517, 11, 182, 65518, 3, 182, 65518, 11, 182, 65519, 3, 182, 65519, 11, 182, 65520, 3, 182, 65521, 3, 182, 65522, 3, 182, 65523, 3, 182, 65523, 11, 182, 65524, 3, 182, 65524, 11, 182, 65525, 3, 182, 65525, 11, 182, 65526, 3, 1441974, 65526, 4, 1441974, 65526, 5, 1441974, 65526, 6, 1441974, 65526, 7, 1441974, 65526, 8, 1441974, 65526, 9, 1441974, 65526, 10, 1441974, 65526, 11, 1441974)
-}
-
-[node name="Treasure" parent="B1/Expansion/RelicVault" instance=ExtResource("n187_chest")]
-position = Vector3(-29, 1, 13)
-chest_id = "b1_annex_secret_1"
-guaranteed_weapon = false
-offscreen_indicator_enabled = false
-
-[node name="TreasureLight" type="OmniLight3D" parent="B1/Expansion/RelicVault"]
-position = Vector3(-29, 3, 13)
-light_color = Color(1, 0.72, 0.35, 1)
-light_energy = 1.8
-omni_range = 12.0
-
-[node name="RelicVaultDoor" parent="B1/Expansion" node_paths=PackedStringArray("reveal_root") instance=ExtResource("n187_secret")]
-position = Vector3(-29, 1, 25)
-rotation_degrees = Vector3(0, 0, 0)
-flag = "b1_annex_secret_1_open"
-required_clear_flag = "b1_annex_1"
-reveal_root = NodePath("../RelicVault")
-
-[node name="WardenStores" parent="B1/Expansion" instance=ExtResource("n187_room")]
-position = Vector3(-29, 0, 77)
-clear_flag = "b1_annex_2"
-clear_reward_chest_id = "b1_annex_2_reward"
-
-[node name="Decor" parent="B1/Expansion/WardenStores" instance=ExtResource("n187_decor")]
-position = Vector3(0, 1, 0)
-
-[node name="Nameplate" type="Label3D" parent="B1/Expansion/WardenStores"]
-position = Vector3(0, 2.6, -8)
-pixel_size = 0.01
-font_size = 34
-billboard = 1
-text = "KHO CỦA NGỤC QUAN"
-modulate = Color(0.82, 0.72, 0.5, 1)
-
-[node name="ForgottenCache" type="Node3D" parent="B1/Expansion"]
-
-[node name="Floor" type="GridMap" parent="B1/Expansion/ForgottenCache"]
-mesh_library = ExtResource("r_mvp")
-data = {
-"cells": PackedInt32Array(65516, 45, 26, 65516, 46, 26, 65516, 47, 26, 65516, 48, 26, 65516, 49, 26, 65516, 50, 26, 65516, 51, 26, 65516, 52, 26, 65516, 53, 26, 65517, 45, 26, 65517, 46, 26, 65517, 47, 26, 65517, 48, 26, 65517, 49, 26, 65517, 50, 26, 65517, 51, 26, 65517, 52, 26, 65517, 53, 26, 65518, 45, 26, 65518, 46, 26, 65518, 47, 26, 65518, 48, 26, 65518, 49, 26, 65518, 50, 26, 65518, 51, 26, 65518, 52, 26, 65518, 53, 26, 65519, 45, 26, 65519, 46, 26, 65519, 47, 26, 65519, 48, 26, 65519, 49, 26, 65519, 50, 26, 65519, 51, 26, 65519, 52, 26, 65519, 53, 26, 65520, 45, 26, 65520, 46, 26, 65520, 47, 26, 65520, 48, 26, 65520, 49, 26, 65520, 50, 26, 65520, 51, 26, 65520, 52, 26, 65520, 53, 26, 65521, 45, 26, 65521, 46, 26, 65521, 47, 26, 65521, 48, 26, 65521, 49, 26, 65521, 50, 26, 65521, 51, 26, 65521, 52, 26, 65521, 53, 26, 65522, 45, 26, 65522, 46, 26, 65522, 47, 26, 65522, 48, 26, 65522, 49, 26, 65522, 50, 26, 65522, 51, 26, 65522, 52, 26, 65522, 53, 26, 65523, 45, 26, 65523, 46, 26, 65523, 47, 26, 65523, 48, 26, 65523, 49, 26, 65523, 50, 26, 65523, 51, 26, 65523, 52, 26, 65523, 53, 26, 65524, 45, 26, 65524, 46, 26, 65524, 47, 26, 65524, 48, 26, 65524, 49, 26, 65524, 50, 26, 65524, 51, 26, 65524, 52, 26, 65524, 53, 26, 65525, 45, 26, 65525, 46, 26, 65525, 47, 26, 65525, 48, 26, 65525, 49, 26, 65525, 50, 26, 65525, 51, 26, 65525, 52, 26, 65525, 53, 26, 65526, 45, 26, 65526, 46, 26, 65526, 47, 26, 65526, 48, 26, 65526, 49, 26, 65526, 50, 26, 65526, 51, 26, 65526, 52, 26, 65526, 53, 26)
-}
-
-[node name="Wall" type="GridMap" parent="B1/Expansion/ForgottenCache"]
-mesh_library = ExtResource("n187_kkd")
-data = {
-"cells": PackedInt32Array(65516, 45, 1441974, 65516, 46, 1441974, 65516, 47, 1441974, 65516, 48, 1441974, 65516, 49, 1441974, 65516, 50, 1441974, 65516, 51, 1441974, 65516, 52, 1441974, 65516, 53, 1441974, 65517, 45, 182, 65517, 53, 182, 65518, 45, 182, 65518, 53, 182, 65519, 45, 182, 65519, 53, 182, 65520, 53, 182, 65521, 53, 182, 65522, 53, 182, 65523, 45, 182, 65523, 53, 182, 65524, 45, 182, 65524, 53, 182, 65525, 45, 182, 65525, 53, 182, 65526, 45, 1441974, 65526, 46, 1441974, 65526, 47, 1441974, 65526, 48, 1441974, 65526, 49, 1441974, 65526, 50, 1441974, 65526, 51, 1441974, 65526, 52, 1441974, 65526, 53, 1441974)
-}
-
-[node name="Treasure" parent="B1/Expansion/ForgottenCache" instance=ExtResource("n187_chest")]
-position = Vector3(-29, 1, 101)
-chest_id = "b1_annex_secret_2"
-guaranteed_weapon = false
-offscreen_indicator_enabled = false
-
-[node name="TreasureLight" type="OmniLight3D" parent="B1/Expansion/ForgottenCache"]
-position = Vector3(-29, 3, 101)
-light_color = Color(1, 0.72, 0.35, 1)
-light_energy = 1.8
-omni_range = 12.0
-
-[node name="ForgottenCacheDoor" parent="B1/Expansion" node_paths=PackedStringArray("reveal_root") instance=ExtResource("n187_secret")]
-position = Vector3(-29, 1, 89)
-rotation_degrees = Vector3(0, 180, 0)
-flag = "b1_annex_secret_2_open"
-required_clear_flag = "b1_annex_2"
-reveal_root = NodePath("../ForgottenCache")
-
-[node name="Wayfinding0" type="Label3D" parent="B1/Expansion"]
-position = Vector3(11, 2.5, 31)
-font_size = 30
-pixel_size = 0.01
-billboard = 1
-text = "← HẦM NGỤC CỔ"
-modulate = Color(0.72, 0.64, 0.45, 1)
-
-[node name="HallLight0" type="OmniLight3D" parent="B1/Expansion"]
-position = Vector3(11, 3, 31)
-light_color = Color(1, 0.63, 0.28, 1)
-light_energy = 1.3
-omni_range = 16.0
-
-[node name="Wayfinding1" type="Label3D" parent="B1/Expansion"]
-position = Vector3(-5, 2.5, 57)
-font_size = 30
-pixel_size = 0.01
-billboard = 1
-text = "LỐI VÒNG"
-modulate = Color(0.72, 0.64, 0.45, 1)
-
-[node name="HallLight1" type="OmniLight3D" parent="B1/Expansion"]
-position = Vector3(-5, 3, 57)
-light_color = Color(1, 0.63, 0.28, 1)
-light_energy = 1.3
-omni_range = 16.0
-
-[node name="Wayfinding2" type="Label3D" parent="B1/Expansion"]
-position = Vector3(-55, 2.5, 57)
-font_size = 30
-pixel_size = 0.01
-billboard = 1
-text = "LỐI VÒNG"
-modulate = Color(0.72, 0.64, 0.45, 1)
-
-[node name="HallLight2" type="OmniLight3D" parent="B1/Expansion"]
-position = Vector3(-55, 3, 57)
-light_color = Color(1, 0.63, 0.28, 1)
-light_energy = 1.3
-omni_range = 16.0
-
-[node name="Supplies" type="Node3D" parent="B1/Expansion/RelicVault"]
-position = Vector3(-36, 1, 9)
-rotation_degrees = Vector3(0, 90, 0)
-scale = Vector3(1.2, 1.2, 1.2)
-script = ExtResource("dc_prop")
-model = ExtResource("n187_crates")
-blocks_path = false
-
-[node name="Barrels" type="Node3D" parent="B1/Expansion/RelicVault"]
-position = Vector3(-22, 1, 9)
-scale = Vector3(1.3, 1.3, 1.3)
-script = ExtResource("dc_prop")
-model = ExtResource("n187_barrels")
-blocks_path = false
-
-[node name="Supplies" type="Node3D" parent="B1/Expansion/ForgottenCache"]
-position = Vector3(-36, 1, 103)
-rotation_degrees = Vector3(0, 90, 0)
-scale = Vector3(1.2, 1.2, 1.2)
-script = ExtResource("dc_prop")
-model = ExtResource("n187_crates")
-blocks_path = false
-
-[node name="Barrels" type="Node3D" parent="B1/Expansion/ForgottenCache"]
-position = Vector3(-22, 1, 103)
-scale = Vector3(1.3, 1.3, 1.3)
-script = ExtResource("dc_prop")
-model = ExtResource("n187_barrels")
-blocks_path = false
-
-[node name="SlimeArena" type="Node3D" parent="B1/Expansion"]
-
-[node name="Floor" type="GridMap" parent="B1/Expansion/SlimeArena"]
-mesh_library = ExtResource("r_mvp")
-data = {
-"cells": PackedInt32Array(65487, 21, 26, 65487, 22, 26, 65487, 23, 26, 65487, 24, 26, 65487, 25, 26, 65487, 26, 26, 65487, 27, 26, 65487, 28, 26, 65487, 29, 26, 65487, 30, 26, 65487, 31, 26, 65487, 32, 26, 65487, 33, 26, 65487, 34, 26, 65487, 35, 26, 65487, 36, 26, 65488, 21, 26, 65488, 22, 26, 65488, 23, 26, 65488, 24, 26, 65488, 25, 26, 65488, 26, 26, 65488, 27, 26, 65488, 28, 26, 65488, 29, 26, 65488, 30, 26, 65488, 31, 26, 65488, 32, 26, 65488, 33, 26, 65488, 34, 26, 65488, 35, 26, 65488, 36, 26, 65489, 21, 26, 65489, 22, 26, 65489, 23, 26, 65489, 24, 26, 65489, 25, 26, 65489, 26, 26, 65489, 27, 26, 65489, 28, 26, 65489, 29, 26, 65489, 30, 26, 65489, 31, 26, 65489, 32, 26, 65489, 33, 26, 65489, 34, 26, 65489, 35, 26, 65489, 36, 26, 65490, 21, 26, 65490, 22, 26, 65490, 23, 26, 65490, 24, 26, 65490, 25, 26, 65490, 26, 26, 65490, 27, 26, 65490, 28, 26, 65490, 29, 26, 65490, 30, 26, 65490, 31, 26, 65490, 32, 26, 65490, 33, 26, 65490, 34, 26, 65490, 35, 26, 65490, 36, 26, 65491, 21, 26, 65491, 22, 26, 65491, 23, 26, 65491, 24, 26, 65491, 25, 26, 65491, 26, 26, 65491, 27, 26, 65491, 28, 26, 65491, 29, 26, 65491, 30, 26, 65491, 31, 26, 65491, 32, 26, 65491, 33, 26, 65491, 34, 26, 65491, 35, 26, 65491, 36, 26, 65492, 21, 26, 65492, 22, 26, 65492, 23, 26, 65492, 24, 26, 65492, 25, 26, 65492, 26, 26, 65492, 27, 26, 65492, 28, 26, 65492, 29, 26, 65492, 30, 26, 65492, 31, 26, 65492, 32, 26, 65492, 33, 26, 65492, 34, 26, 65492, 35, 26, 65492, 36, 26, 65493, 21, 26, 65493, 22, 26, 65493, 23, 26, 65493, 24, 26, 65493, 25, 26, 65493, 26, 26, 65493, 27, 26, 65493, 28, 26, 65493, 29, 26, 65493, 30, 26, 65493, 31, 26, 65493, 32, 26, 65493, 33, 26, 65493, 34, 26, 65493, 35, 26, 65493, 36, 26, 65494, 21, 26, 65494, 22, 26, 65494, 23, 26, 65494, 24, 26, 65494, 25, 26, 65494, 26, 26, 65494, 27, 26, 65494, 28, 26, 65494, 29, 26, 65494, 30, 26, 65494, 31, 26, 65494, 32, 26, 65494, 33, 26, 65494, 34, 26, 65494, 35, 26, 65494, 36, 26, 65495, 21, 26, 65495, 22, 26, 65495, 23, 26, 65495, 24, 26, 65495, 25, 26, 65495, 26, 26, 65495, 27, 26, 65495, 28, 26, 65495, 29, 26, 65495, 30, 26, 65495, 31, 26, 65495, 32, 26, 65495, 33, 26, 65495, 34, 26, 65495, 35, 26, 65495, 36, 26, 65496, 21, 26, 65496, 22, 26, 65496, 23, 26, 65496, 24, 26, 65496, 25, 26, 65496, 26, 26, 65496, 27, 26, 65496, 28, 26, 65496, 29, 26, 65496, 30, 26, 65496, 31, 26, 65496, 32, 26, 65496, 33, 26, 65496, 34, 26, 65496, 35, 26, 65496, 36, 26, 65497, 21, 26, 65497, 22, 26, 65497, 23, 26, 65497, 24, 26, 65497, 25, 26, 65497, 26, 26, 65497, 27, 26, 65497, 28, 26, 65497, 29, 26, 65497, 30, 26, 65497, 31, 26, 65497, 32, 26, 65497, 33, 26, 65497, 34, 26, 65497, 35, 26, 65497, 36, 26, 65498, 21, 26, 65498, 22, 26, 65498, 23, 26, 65498, 24, 26, 65498, 25, 26, 65498, 26, 26, 65498, 27, 26, 65498, 28, 26, 65498, 29, 26, 65498, 30, 26, 65498, 31, 26, 65498, 32, 26, 65498, 33, 26, 65498, 34, 26, 65498, 35, 26, 65498, 36, 26, 65499, 21, 26, 65499, 22, 26, 65499, 23, 26, 65499, 24, 26, 65499, 25, 26, 65499, 26, 26, 65499, 27, 26, 65499, 28, 26, 65499, 29, 26, 65499, 30, 26, 65499, 31, 26, 65499, 32, 26, 65499, 33, 26, 65499, 34, 26, 65499, 35, 26, 65499, 36, 26, 65500, 21, 26, 65500, 22, 26, 65500, 23, 26, 65500, 24, 26, 65500, 25, 26, 65500, 26, 26, 65500, 27, 26, 65500, 28, 26, 65500, 29, 26, 65500, 30, 26, 65500, 31, 26, 65500, 32, 26, 65500, 33, 26, 65500, 34, 26, 65500, 35, 26, 65500, 36, 26, 65501, 21, 26, 65501, 22, 26, 65501, 23, 26, 65501, 24, 26, 65501, 25, 26, 65501, 26, 26, 65501, 27, 26, 65501, 28, 26, 65501, 29, 26, 65501, 30, 26, 65501, 31, 26, 65501, 32, 26, 65501, 33, 26, 65501, 34, 26, 65501, 35, 26, 65501, 36, 26, 65502, 21, 26, 65502, 22, 26, 65502, 23, 26, 65502, 24, 26, 65502, 25, 26, 65502, 26, 26, 65502, 27, 26, 65502, 28, 26, 65502, 29, 26, 65502, 30, 26, 65502, 31, 26, 65502, 32, 26, 65502, 33, 26, 65502, 34, 26, 65502, 35, 26, 65502, 36, 26, 65503, 21, 26, 65503, 22, 26, 65503, 23, 26, 65503, 24, 26, 65503, 25, 26, 65503, 26, 26, 65503, 27, 26, 65503, 28, 26, 65503, 29, 26, 65503, 30, 26, 65503, 31, 26, 65503, 32, 26, 65503, 33, 26, 65503, 34, 26, 65503, 35, 26, 65503, 36, 26, 65504, 21, 26, 65504, 22, 26, 65504, 23, 26, 65504, 24, 26, 65504, 25, 26, 65504, 26, 26, 65504, 27, 26, 65504, 28, 26, 65504, 29, 26, 65504, 30, 26, 65504, 31, 26, 65504, 32, 26, 65504, 33, 26, 65504, 34, 26, 65504, 35, 26, 65504, 36, 26)
-}
-
-[node name="Wall" type="GridMap" parent="B1/Expansion/SlimeArena"]
-mesh_library = ExtResource("n187_kkd")
-data = {
-"cells": PackedInt32Array(65487, 21, 1441974, 65487, 22, 1441974, 65487, 23, 1441974, 65487, 24, 1441974, 65487, 25, 1441974, 65487, 26, 1441974, 65487, 27, 1441974, 65487, 28, 1441974, 65487, 29, 1441974, 65487, 30, 1441974, 65487, 31, 1441974, 65487, 32, 1441974, 65487, 33, 1441974, 65487, 34, 1441974, 65487, 35, 1441974, 65487, 36, 1441974, 65488, 21, 182, 65488, 36, 182, 65489, 21, 182, 65489, 36, 182, 65490, 21, 182, 65490, 36, 182, 65491, 21, 182, 65491, 36, 182, 65492, 21, 182, 65492, 36, 182, 65493, 21, 182, 65493, 36, 182, 65494, 21, 182, 65494, 36, 182, 65495, 21, 182, 65495, 36, 182, 65496, 21, 182, 65496, 36, 182, 65497, 21, 182, 65497, 36, 182, 65498, 21, 182, 65498, 36, 182, 65499, 21, 182, 65499, 36, 182, 65500, 21, 182, 65500, 36, 182, 65501, 21, 182, 65501, 36, 182, 65502, 21, 182, 65502, 36, 182, 65503, 21, 182, 65503, 36, 182, 65504, 21, 1441974, 65504, 22, 1441974, 65504, 23, 1441974, 65504, 24, 1441974, 65504, 25, 1441974, 65504, 26, 1441974, 65504, 30, 1441974, 65504, 31, 1441974, 65504, 32, 1441974, 65504, 33, 1441974, 65504, 34, 1441974, 65504, 35, 1441974, 65504, 36, 1441974)
-}
-
-[node name="DemonSlime" parent="B1/Expansion/SlimeArena" instance=ExtResource("n189_room")]
-position = Vector3(-80, 0, 57)
-clear_flag = "b1_secret_slime_clear"
-clear_reward_chest_id = "b1_secret_slime_reward"
-
-[node name="SlimeArenaDoor" parent="B1/Expansion" node_paths=PackedStringArray("reveal_root") instance=ExtResource("n187_secret")]
-position = Vector3(-63, 1, 57)
-rotation_degrees = Vector3(0, 90, 0)
-flag = "b1_secret_slime_open"
-required_clear_flag = "b1_annex_2"
-reveal_root = NodePath("../SlimeArena")

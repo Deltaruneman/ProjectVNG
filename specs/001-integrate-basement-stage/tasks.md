@@ -2572,3 +2572,50 @@ B1 sealed arena has independent discovery/clear/chest flags, boundary and local 
 - [ ] Natural campaign/difficulty/performance, arbitrary redesigns, real phones/controllers/touch/Safari/Web/export and independent acceptance unverified. Additional optional XP/reward balance not accepted by a reviewer. Existing UID/anchor warnings and shutdown leak/resource diagnostics retained: map22/1, editing5/1, waves12/1, story17/1, Slime12/1. Historical fixture/setup failures separated in READMEs.
 - [x] Normal Editor .uid/.import files retained; managed uid_cache199269->206456bytes observed during indexing, scene_groups_cache297bytes retained, no hand edit/discard or fabricated review. No shared Player/enemy-base/GameManager/old boss/camera/HUD implementation edits, existing library changes, Basement/library generator execution, production saves, export/publication/commit/push.
 Evidence and every included file purpose: docs/validation/basement-expansion-2026-12-04/README.md, manifest.json, results.json, invariants-final.json, hashes.json and docs/validation/demon-slime-boss-2026-12-04/README.md/asset-inventory.json. User editing guide: docs/basement-expansion-editing.txt.
+
+## N190 — Mẫu B1.5 và rương KayKit tuyến chính (2026-12-04, kế hoạch)
+Lam/Quan, branch features/visualchanged, HEAD d7cb5a4d. Giữ các file cache và import đang thay đổi trước task. Mẫu B1.5 giữ ô sàn và lối vào hiện có, sàn đá cùng B1, tường và vật trang trí KayKit. Cửa cùng hitbox/cờ lưu, khe sáng ban đầu và hai cấp nứt trước khi mở bằng đòn thứ ba. Dịch rương bí mật hiện hữu vào giữa phòng, giữ ID và lựa chọn loot. Sau khi làm mẫu, áp dụng hình rương KayKit đóng/mở cho rương thưởng ở các Stage tuyến chính bằng cờ scene. Không đổi Player, AI, callback thưởng, schema save hoặc scene ngoài tuyến. Kiểm tra click chuột trái trong Godot, chuyển động qua cửa đã mở, F nhận thưởng, lưu lại và hình ảnh trong game. Không suy diễn đồng thuận từ teammate.
+
+
+### N190 — Kết quả thực hiện
+- [x] Tạo khe sáng và hai mức nứt, giữ va chạm hai đòn đầu, mở B1.5 ở đòn thứ ba, giữ cờ đã mở của save cũ.
+- [x] Tách GridMap Floor/Wall, giữ 95 vị trí ô sàn và 26 vị trí ô tường. Trang trí KayKit và chuyển rương cũ về giữa. Dùng hình rương KayKit trên Basement 1–3 và Castle.
+- [x] Godot import 0, kiểm có render 15/15, kiểm rương scene tuyến chính 10/10, kiểm đường từ điểm xuất hiện 1/1. Lưu sáu ảnh trong docs/validation/b15-kaykit-2026-12-04.
+- [ ] Chưa có chơi thử độc lập để đo khả năng tự phát hiện khe sáng và chưa chơi toàn tuyến tự nhiên.
+
+## N191 — Cổng KayKit cho B1 (2026-12-04, kế hoạch)
+Lam/Quan. Mốc features/visualchanged d7cb5a4d cùng thay đổi B1.5 đang có. Room1 dùng khung cửa tĩnh và giữ lối đi mở. Chỉ lối vào Room2 đổi hình, dùng trigger thật của phòng, giữ thời điểm khóa va chạm và mở sau clear. RelicVault giữ vách kín trước khi Ossuary hoàn tất hai wave; sau clear đổi sang khung và song sắt trong 0,5 giây, F và save giữ hành vi cũ. Giữ Hallway, map, loot và AI. Kiểm bằng scene thật, trạng thái save cũ, va chạm, alpha đang chạy và 0,5 giây. Không đổi các cổng khác hoặc suy diễn đồng thuận teammate.
+
+
+### N191 — Kết quả
+- [x] Room1 dùng khung KayKit tĩnh. Room2 chỉ hiện song sắt ở lối vào khi trigger gốc trong phòng bắt đầu trận. Cổng lộ dần 0,5 giây và dùng trạng thái va chạm sẵn có.
+- [x] Ossuary hoàn tất hai wave mới lộ khung và song sắt Vault trong 0,5 giây. F, mở phòng và cờ lưu theo cơ chế cũ.
+- [x] Godot kiểm headless 24/24, render 26/26. Kiểm cả lối đi, va chạm, độ mờ trong thời gian chuyển cảnh và save. Chưa có lượt chơi thủ công xuyên map.
+
+## N192 — Audit respawn và Doorway B1 (2026-12-04, kế hoạch)
+Lam/Quan. Mốc features/visualchanged d7cb5a4d, working tree giữ thay đổi của editor và N190/N191. Tái hiện lỗi Room1/Room2 bằng bản sao, kiểm tra giữ tham chiếu khi lưu và mở lại. Đổi Room1 thành khung tĩnh không có gate, Room2 thành GridMap một ô và giữ collider, wave, fade song sắt. Vault chuyển vách sau đủ hai wave, giữ F mở và các cờ đã có. Không chỉnh GameManager, combat, AI hoặc save đang chơi. Xác nhận Godot save/reopen giữ tile và refs, Player chết qua luồng gameplay rồi hồi sinh ở f1_start, lối vào Room2 tắt khi đứng ở Hallway. Cập nhật handoff kèm giới hạn.
+
+
+### N192 — Đã kiểm tra
+- [x] Tái hiện hai lỗi mở gate null, khôi phục liên kết Entry1 đúng scope, bỏ gate động và mảng null Tutorial.
+- [x] Room1, Room2 và Vault có khung một ô KayKit dưới dạng GridMap. Giữ trigger/collider/wave cũ và ironwork fade 0,5 giây.
+- [x] Editor Save + Reload giữ refs và tile. Godot render 31/31 có New Game, Player Dead, respawn Room1/Room2, Vault và Continue. Onboarding rộng hơn 20/33, cùng 13 ca lỗi trên bản đối chứng chỉ phục hồi tham chiếu.
+- [ ] Chưa chạy toàn tuyến bằng tay, chưa thử save thật hoặc tái hiện thao tác từng làm hai tham chiếu thành null.
+
+## N193 — Mở rộng Doorway cho lối vào encounter Basement 1–3 (2026-12-04, kế hoạch)
+Lam/Quan. Mốc features/visualchanged d7cb5a4d với toàn bộ sửa đổi đang có. Kiểm từng RoomGate theo entry_gates của BasementRoom, Trigger, Enemies/SpawnPoints và WaveSpawner. B1 Room2 đã làm, bổ sung Room3, hai lối ở mỗi Ossuary và WardenStores, EastGate DemonSlime. B2 Room1–3, hai lối ở mỗi SealedArchive và RitualStudy, EastGate Warden. B3 BossRoom Entry1. Tái dùng script cổng N192, một scene đóng gói Doorway GridMap và giữ vị trí, rotation, collider, tham chiếu, trigger, wave. Cổng Exit, Tutorial, Hallway, B1.5, Vault và các gate ẩn không tham gia entry_gates giữ hành vi cũ. Kiểm editor Save/Reopen và runtime đóng, fade 0,5 giây, mở sau hết wave.
+
+
+### N193 — Kết quả
+- [x] 16 lối vào thuộc 12 encounter dùng Doorway KayKit, gồm 15 lối mới và Room2/B1 đã có. Giữ nguyên các tham chiếu cổng, vị trí, trigger, config wave và shape collision. Chỉ thêm một prefab dùng lại script N192.
+- [x] Editor Save/Reopen cả ba tầng, prefab dùng chung và template phòng phụ. Godot headless 184/184 trên đủ room, render 64/64 trên bốn room đại diện.
+- [ ] Chưa chơi xuyên ba tầng bằng tay hoặc dùng save thực của người chơi. Kiểm trong save cách ly và trạng thái điều khiển có kiểm soát.
+
+## N194 — Dọn dấu X ở lối ra Basement 1–3 (2026-12-04, kế hoạch)
+Lam/Quan. Mốc features/visualchanged d7cb5a4d cùng các thay đổi chưa commit. Rà sáu Exit1 dùng RoomGate cũ, hai ở B1, ba ở B2 và một ở B3. Đổi phần hiển thị sang cùng prefab Doorway KayKit để lối đi đồng nhất hai chiều. Giữ start_open=false của cổng ra và mọi transform/collider/NodePath; B1 Room2 sang Room3 và B1 Room3 sang Hallway ExitToB2 lấy khung ngay miệng hành lang. Không chỉnh trigger ExitToB2, script hoặc luồng wave/respawn. Kiểm sáu lối trước và sau clear, cả hai hướng, lưu/mở lại scene.
+
+
+### N194 — Kết quả
+- [x] Thay hình sáu Exit1 bằng Doorway KayKit, giữ vị trí, liên kết và trạng thái ban đầu đóng. Hai lối B1 có khung ở miệng Hallway sang Room3 và miệng Hallway dẫn đến ExitToB2.
+- [x] Godot Editor Save/Reopen giữ cả sáu lối. Headless 66/66; render B1 26/26 có thử phím di chuyển hai chiều và lưu/nạp trạng thái.
+- [ ] Không chạy xuyên tầng hoặc kiểm chuyển tầng tại trigger cuối hành lang. Trigger đó không đổi.
