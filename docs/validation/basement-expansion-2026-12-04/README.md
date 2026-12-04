@@ -1,0 +1,31 @@
+# N187–N189 — Expanded Basement B1/B2 and optional secret bosses
+
+User selected interconnected rooms/secrets with the dungeon style retained, added one secret boss chamber, then supplied Demon Slime for a separate B1 secret boss and explicitly requested two phases. Direct user integration scope; Lam/Quan map and local navigation, Duy/Bao new boss integration. No independent owner/reviewer agreement is claimed. Existing N179–N186 dirty work preserved.
+
+## Saved editable map expansion
+
+B1 adds Ossuary/WardenStores, B2 adds SealedArchive/RitualStudy. Each is an optional native BasementRoom with two finite waves, both entrances locking on entry, native wave HUD/Arcana and unique chest rewards. East/west corridors form a loop returning to the pre-existing main route. Each floor adds RelicVault/ForgottenCache with F discovery gated by the host room clear, real sealed collision, hidden scenery and no chest indicator. Crypt/prison decor in B1, archive/ritual decor in B2 reuse project KayKit assets. No cloud theme or long stairs added to Basement.
+
+Saved Floor/Wall cell data and native nodes are directly editable; no runtime layout constructor or overwrite of user paint edits. Local navigation reads hidden arena floors without mutating GridMaps or shared AI/pathfinder. FloorBoundary reads all aligned saved floor maps; original FallZone/checkpoint code remains. All913 original B1 floor cells and901 original B2 floor cells remain byte-identical in serialized coordinates/item/orientation. Original walls change only the declared branch openings: B1(7,14..16), B2(21,13..14). Other original gameplay nodes/flags/bosses remain, apart from declared floor-boundary/main-pathfinder wiring. Old B1.5 Pathfinder restored exactly after a broad temporary script-reference edit. See invariants-final.json, hashes.json and cell-edit-scope/boss-cell-scope.json.
+
+## Secret boss B2
+
+SealedArena west of the loop opens by F after RitualStudy. Native fight: three guards, then one existing Undead Executioner, with B2 native intro and an independent boss gate/reward. Discovery b2_secret_warden_open, completion b2_secret_warden_clear, chest b2_secret_warden_reward. No new enemy AI or changes to the old Executioner/Necromancer/B3 conditions.
+
+## Demon Slime B1 — two-phase request
+
+SlimeArena west of B1 loop opens after WardenStores. Three guards then one new Demon Slime from the user-supplied asset. Full five authored animations and60frames, phase1 single Cleave; at50percent HP phase2 becomes faster with two individually warned Cleaves and shorter recovery. Native Dark Fairy HP textures with centered name/phase bar. Separate B1 discovery/completion/reward. Full details and rendered screenshots in ../demon-slime-boss-2026-12-04/README.md.
+
+## Final rendered verification
+
+Godot4.7.2 Compatibility/ANGLE, disposable project C:/Users/BaoHo/AppData/Local/Temp/ArcanaVisualTrial-8b43ebc038cc4c6597d86c6588e3e784, isolated custom user dir ArcanaWaveN87BasementN187, distinct fixture save files; production saves/settings never used. Final assertions: expansion264/264; native scene edit/save and fall/boundary19/19; all native wave/boss regression597/597; narrative route15/15; Demon Slime mechanics/HUD71/71; total966/966. All final exits0 and zero final SCRIPT ERROR. Exact logs/results/diagnostics in results.json. Runtime/test/raw-sheet23/23 source/trial SHA256 equal. git diff --check passes with line-ending notices only. Actual final screenshots inspected.
+
+Expansion fixture uses actual native Player colliding movement along both loops, Area overlaps, F input, native gates/spawns/HurtArea lethal hits, all new secrets, actual deaths/checkpoints, disk save/read, scene reload and automatic B1->B2->B3 exits. Main boss flags are set only for the isolated exit-integration step; original bosses are separately covered by the existing wave fixture. That older wave fixture alternates health-zero/queue-free accounting and forcibly enters each room including concealed rooms; it is not a natural combat playthrough. Native story fixture covers New Game/possession/practice/main story beats/B3->Garden/Castle route. Editing fixture packs/reopens modified native scenes off-tree and tests original source scenes rendered for actual fall recovery preserving body/HP/stage and raised boundary sweeps.
+
+## Development history and limitations
+
+Historical logs are retained and not accepted as final. First secret wall referenced a missing vendor wall.gltf; replaced by three saved KKD wall GridMap cells and proper runtime clear. First movement fixture read the route after Player consumed its shared array; saved destination before movement. Checkpoint test originally ignored the authored Spawn offset; corrected. Waiting for grounded/idle arrival fixed premature movement attempts. First high-boundary sample crossed the newly opened boss passage; moved to a genuinely closed perimeter. Existing wave teardown exposed fixture-only Player startup/presentation issues: initialize the frozen FSM, let its bounded spawn coroutine finish, and clear the live-stage pointer on synthetic detachment. No shared Player fix is claimed.
+
+Existing vendor UID fallbacks/cheat-menu anchor warnings persist. Final shutdown ObjectDB/resource diagnostics: map22/1, editing5/1, waves12/1, story17/1, Slime12/1. Source editor PID6404 stayed open; normal imported .uid/.import companions retained. Managed uid_cache grew from199269 to206456bytes during Editor indexing; scene_groups_cache remains297bytes. Neither cache was hand-edited/discarded; no independent cache review acceptance claimed. Existing unrelated missing world_vfx_anchor_check preload may appear in full Editor scanning, outside this work. No Basement/library generators, production save edits, Web export, publication, commit or push.
+
+Natural full campaign/difficulty/performance, arbitrary map redesigns, real phones/controllers/touch/Safari/Web/export and independent reviewer acceptance remain unverified. Extra optional combat changes reward/XP availability; no natural pacing/balance claim. Source/test/evidence and every included file purpose are in manifest.json and the cumulative project change ledger. Editing guide: docs/basement-expansion-editing.txt.

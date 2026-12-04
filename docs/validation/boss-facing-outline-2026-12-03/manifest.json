@@ -1,0 +1,198 @@
+{
+  "task": "N182",
+  "files": [
+    {
+      "path": "scenes/enemies/castle/castle_boss.gd",
+      "purpose": "N182 separate NightBorne right-native facing; advance owned pulse; create hollow melee-sector/dash-lane/target-ring warning. Preserve hit/AI/state rules."
+    },
+    {
+      "path": "scenes/enemies/castle/boss_telegraph.gd",
+      "purpose": "New code-native stroke meshes for hollow sectors/rectangles/rings, owner-driven0.65s alpha/emission pulse."
+    },
+    {
+      "path": "scenes/enemies/castle/shadow_pillar.gd",
+      "purpose": "Replace filled warning disk with radius-matched pulsing ring; advance only while native warning clock runs."
+    },
+    {
+      "path": "tests/castle_new_bosses_check.gd",
+      "purpose": "N182 actual Castle facing/pulse/hollow geometry/freeze/pause/cancel screenshots; robust clear-lane/phase-driven dash fixture precondition in existing mechanics lane."
+    },
+    {
+      "path": "specs/001-integrate-basement-stage/tasks.md",
+      "purpose": "Cumulative N182 request, scope/AC/final status, preserving N179-N181."
+    },
+    {
+      "path": "specs/001-integrate-basement-stage/validation.md",
+      "purpose": "Cumulative N182 reproduced baseline, accepted checks, history and limitations."
+    },
+    {
+      "path": "docs/project-changes-2026-11-14.txt",
+      "purpose": "Required cumulative task/file/purpose/integration/verification/error/unfinished-work ledger."
+    },
+    {
+      "path": "scenes/enemies/castle/castle_boss.gd.uid",
+      "purpose": "Godot generated script identity, preserved."
+    },
+    {
+      "path": "scenes/enemies/castle/shadow_pillar.gd.uid",
+      "purpose": "Godot generated script identity, preserved."
+    },
+    {
+      "path": "tests/castle_new_bosses_check.gd.uid",
+      "purpose": "Godot generated script identity, preserved."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline-castle_boss.gd.txt",
+      "purpose": "Exact pre-N182 production script for reproducible baseline and incremental review."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline-shadow_pillar.gd.txt",
+      "purpose": "Exact pre-N182 production script for reproducible baseline and incremental review."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline-console.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline-stderr.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline-n181-bringer-outline-bright.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline-n181-bringer-outline-dim.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline-n181-nightborne-dash-outline.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline-n181-nightborne-outline-bright.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline-n181-nightborne-outline-dim.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/baseline-nightborne-face-right.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/presentation-first-console.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/presentation-first-stderr.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/presentation-first.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-bringer-attack-right.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-bringer-cast-ring.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-bringer-face-left.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-bringer-face-right.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-bringer-outline-bright.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-bringer-outline-dim.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-bringer-pillar-ring.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-nightborne-attack-right.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-nightborne-dash-outline.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-nightborne-face-left.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-nightborne-face-right.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-nightborne-outline-bright.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/final-n181-nightborne-outline-dim.png",
+      "purpose": "Rendered baseline/final presentation screenshot; revision indicated by filename and README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/mechanics-regression-console.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/mechanics-regression-stderr.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/mechanics-regression.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/mechanics-final-console.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/mechanics-final-stderr.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/mechanics-final.log",
+      "purpose": "Exact baseline/accepted/historical diagnostics; classification and limits in README."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/hashes.json",
+      "purpose": "Machine-readable source/trial hashes or static gameplay invariants."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/invariants.json",
+      "purpose": "Machine-readable source/trial hashes or static gameplay invariants."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/README.md",
+      "purpose": "Implementation, independent requested checks, accepted evidence/history/errors/limitations."
+    },
+    {
+      "path": "docs/validation/boss-facing-outline-2026-12-03/manifest.json",
+      "purpose": "Complete N182 included-file/purpose inventory."
+    }
+  ],
+  "observedPreservedCaches": [
+    ".godot/uid_cache.bin",
+    ".godot/scene_groups_cache.cfg"
+  ],
+  "authorization": "Direct user-requested Castle boss presentation fixes; no independent reviewer agreement claimed."
+}

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="RoomWaveConfig" format=3 uid="uid://c62jeerffcqpx"]
+
+[ext_resource type="PackedScene" uid="uid://cryhy4c1ghlco" path="res://scenes/enemies/arcane/evil_wizard_1.tscn" id="caster"]
+[ext_resource type="Script" uid="uid://cx68wya0afy4c" path="res://levels/objects/room/room_wave_config.gd" id="config"]
+[ext_resource type="PackedScene" uid="uid://cga3o0qpvxrwr" path="res://scenes/enemies/arcane/evil_wizard_2.tscn" id="duelist"]
+[ext_resource type="Script" uid="uid://ovkx0bl8sbky" path="res://levels/objects/room/wave_enemy_entry.gd" id="entry"]
+[ext_resource type="PackedScene" uid="uid://dfiplm8m4n26x" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="melee"]
+[ext_resource type="PackedScene" uid="uid://cuj64tj6us5wl" path="res://scenes/enemies/skeleton/skeleton_mage.tscn" id="ranged"]
+[ext_resource type="Script" uid="uid://ba28djart854y" path="res://levels/objects/room/wave_data.gd" id="wave"]
+
+[sub_resource type="Resource" id="w0e0"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("ranged")
+count = 2
+
+[sub_resource type="Resource" id="w0e1"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("melee")
+
+[sub_resource type="Resource" id="wave0"]
+script = ExtResource("wave")
+entries = Array[ExtResource("entry")]([SubResource("w0e0"), SubResource("w0e1")])
+
+[sub_resource type="Resource" id="w1e0"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("caster")
+
+[sub_resource type="Resource" id="w1e1"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("duelist")
+
+[sub_resource type="Resource" id="w1e2"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("melee")
+count = 2
+
+[sub_resource type="Resource" id="wave1"]
+script = ExtResource("wave")
+entries = Array[ExtResource("entry")]([SubResource("w1e0"), SubResource("w1e1"), SubResource("w1e2")])
+
+[resource]
+script = ExtResource("config")
+waves = Array[ExtResource("wave")]([SubResource("wave0"), SubResource("wave1")])

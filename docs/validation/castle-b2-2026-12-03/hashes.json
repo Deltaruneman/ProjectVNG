@@ -1,0 +1,105 @@
+[
+  {
+    "path": "levels/level_1/castle_b2.tscn",
+    "source": "5f6e2ee2670a166dadb956b3a36e7624e003974bb86b86578e9151d14cae9882",
+    "trial": "5f6e2ee2670a166dadb956b3a36e7624e003974bb86b86578e9151d14cae9882",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_summit.tscn",
+    "source": "60edbafcda657dd3205fee183c2c52afaf4a20e9163f81b3fb746787a0256956",
+    "trial": "60edbafcda657dd3205fee183c2c52afaf4a20e9163f81b3fb746787a0256956",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle.tscn",
+    "source": "b35d297aebc8b52177d6ce6dfaf36e7cf97d4c1fb5d64684136f5c3d7bec6b29",
+    "trial": "b35d297aebc8b52177d6ce6dfaf36e7cf97d4c1fb5d64684136f5c3d7bec6b29",
+    "equal": true
+  },
+  {
+    "path": "scenes/player/player.gd",
+    "source": "7de41ae3a869feeb6b3389c05fea3f45b90b3fc95ca285042d65b65e8751b633",
+    "trial": "7de41ae3a869feeb6b3389c05fea3f45b90b3fc95ca285042d65b65e8751b633",
+    "equal": true
+  },
+  {
+    "path": "ui/scene_loading.gd",
+    "source": "7f89583576a7133489a58168dea219bb052454ccaa46d5b76796eaff56c4d18d",
+    "trial": "7f89583576a7133489a58168dea219bb052454ccaa46d5b76796eaff56c4d18d",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/architecture.gd",
+    "source": "a381735d0d0347f87892edd65ac42059850f6507a2426417b81f93dbf23bedf9",
+    "trial": "a381735d0d0347f87892edd65ac42059850f6507a2426417b81f93dbf23bedf9",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/secret_passage.gd",
+    "source": "e5f92ee7a57c5397b9032151be7f93a89a945481ee671ae9f82645bcdebe7c3c",
+    "trial": "e5f92ee7a57c5397b9032151be7f93a89a945481ee671ae9f82645bcdebe7c3c",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/tower_ascent.gd",
+    "source": "1de481ead1091f20dae48b46783dc9828422e57d8fdc2b02f1ea381dd5b60590",
+    "trial": "1de481ead1091f20dae48b46783dc9828422e57d8fdc2b02f1ea381dd5b60590",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/tower_geometry.gd",
+    "source": "15c58b7f1202584b910c66356c98104726893d54838a92ff65dfe4bb48c56a40",
+    "trial": "15c58b7f1202584b910c66356c98104726893d54838a92ff65dfe4bb48c56a40",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/spawn_anchor.gd",
+    "source": "47e37c868b2db5eb865c79bc0b3165449ce572ecaf0abe8165f58fd3a7e1c834",
+    "trial": "47e37c868b2db5eb865c79bc0b3165449ce572ecaf0abe8165f58fd3a7e1c834",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/castle_b2.gd",
+    "source": "482df09018bbc7496139aa10167d7de81f95bb209297d79cadf470b4b3579e88",
+    "trial": "482df09018bbc7496139aa10167d7de81f95bb209297d79cadf470b4b3579e88",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/guard_waves.tres",
+    "source": "1b905c21e487ac3a7f88f7eb57e35c7752707ffa371c8d6d59f94a7b7944f0c9",
+    "trial": "1b905c21e487ac3a7f88f7eb57e35c7752707ffa371c8d6d59f94a7b7944f0c9",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/mystic_waves.tres",
+    "source": "2c1b2aca0aa9fa331ec00dba60415fa214bc7876332da741a266847f917e4d4b",
+    "trial": "2c1b2aca0aa9fa331ec00dba60415fa214bc7876332da741a266847f917e4d4b",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/summit_landing.gd",
+    "source": "eebff365e6eddca46630377197c0b37118f7d6c8c79d2c8e7b66f1dc96f0f5aa",
+    "trial": "eebff365e6eddca46630377197c0b37118f7d6c8c79d2c8e7b66f1dc96f0f5aa",
+    "equal": true
+  },
+  {
+    "path": "tests/castle_b2_check.gd",
+    "source": "301a31f51963286e072ab14d0619c89c2e89fe985a41b9268efb95357bb55c4e",
+    "trial": "301a31f51963286e072ab14d0619c89c2e89fe985a41b9268efb95357bb55c4e",
+    "equal": true
+  },
+  {
+    "path": "tests/castle_b2_rooms_check.gd",
+    "source": "29cc0073cb30770349ffdadbd22bc77300d1e56219a6f83129b7778eb371e869",
+    "trial": "29cc0073cb30770349ffdadbd22bc77300d1e56219a6f83129b7778eb371e869",
+    "equal": true
+  },
+  {
+    "path": "tests/castle_basement_gameplay_check.gd",
+    "source": "43a87a7899e64187c2656973350db53e3fa991bbdcc00e352d7fe84e87a66d68",
+    "trial": "43a87a7899e64187c2656973350db53e3fa991bbdcc00e352d7fe84e87a66d68",
+    "equal": true,
+    "role": "existing unchanged regression fixture"
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "levels/level_1/castle.tscn": {
+    "source": "c35a5793148de015f4b0fe76972f95a583b9f205135fe37f0f921d6d0815c999",
+    "trial": "c35a5793148de015f4b0fe76972f95a583b9f205135fe37f0f921d6d0815c999",
+    "equal": true
+  },
+  "levels/level_1/castle_boss_room.gd": {
+    "source": "807783672c6dafa4debeeed7472eec33f7df998aa9105a1c9f731cc5e5ce8672",
+    "trial": "807783672c6dafa4debeeed7472eec33f7df998aa9105a1c9f731cc5e5ce8672",
+    "equal": true
+  },
+  "levels/level_1/castle_boss_room.gd.uid": {
+    "source": "cfd8b399152ebee8cdc99da063426e642abef1f7b792f7b1f975f0c1f5cbf288",
+    "trial": "cfd8b399152ebee8cdc99da063426e642abef1f7b792f7b1f975f0c1f5cbf288",
+    "equal": true
+  },
+  "levels/level_1/castle_f2_progress.gd": {
+    "source": "9a81eecca7f092b696f9ec0581a9591ba67703a54320f278d03af4288d5689d1",
+    "trial": "9a81eecca7f092b696f9ec0581a9591ba67703a54320f278d03af4288d5689d1",
+    "equal": true
+  },
+  "levels/level_1/castle_floors.gd": {
+    "source": "056555fd001e869f0629e6fd515d570db5179cffbf58f7d89dac36f191ec1330",
+    "trial": "056555fd001e869f0629e6fd515d570db5179cffbf58f7d89dac36f191ec1330",
+    "equal": true
+  },
+  "levels/level_1/garden.tscn": {
+    "source": "573a1811336f5082651cd5aff33431dceb2b9a0e2d84e441715f066100739f3a",
+    "trial": "573a1811336f5082651cd5aff33431dceb2b9a0e2d84e441715f066100739f3a",
+    "equal": true
+  },
+  "scripts/autoload/game_manager.gd": {
+    "source": "554512bf740887b33f05bca59c72d2c85de3b5536a3a07f645f9290f1dd21f2c",
+    "trial": "554512bf740887b33f05bca59c72d2c85de3b5536a3a07f645f9290f1dd21f2c",
+    "equal": true
+  },
+  "tests/castle_basement_gameplay_check.gd": {
+    "source": "43a87a7899e64187c2656973350db53e3fa991bbdcc00e352d7fe84e87a66d68",
+    "trial": "43a87a7899e64187c2656973350db53e3fa991bbdcc00e352d7fe84e87a66d68",
+    "equal": true
+  },
+  "tests/castle_basement_gameplay_check.gd.uid": {
+    "source": "003c349d2be74de1a91b86ff93aa04addbcc36b2c81d345211e8e31bb859208e",
+    "trial": "003c349d2be74de1a91b86ff93aa04addbcc36b2c81d345211e8e31bb859208e",
+    "equal": true
+  },
+  "tests/basement_route_story_check.gd": {
+    "source": "472df6aa12d0a9799a9d59ec7690ca187ab2979e5887825b68a75e205052daf7",
+    "trial": "472df6aa12d0a9799a9d59ec7690ca187ab2979e5887825b68a75e205052daf7",
+    "equal": true
+  }
+}

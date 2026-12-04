@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="RoomWaveConfig" format=3 uid="uid://dvtql30qbr38m"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/demon_slime/demon_slime.tscn" id="boss"]
+[ext_resource type="Script" uid="uid://cx68wya0afy4c" path="res://levels/objects/room/room_wave_config.gd" id="config"]
+[ext_resource type="Script" uid="uid://ovkx0bl8sbky" path="res://levels/objects/room/wave_enemy_entry.gd" id="entry"]
+[ext_resource type="PackedScene" uid="uid://dfiplm8m4n26x" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="guards"]
+[ext_resource type="Script" uid="uid://ba28djart854y" path="res://levels/objects/room/wave_data.gd" id="wave"]
+
+[sub_resource type="Resource" id="guard_entry"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("guards")
+count = 3
+
+[sub_resource type="Resource" id="first"]
+script = ExtResource("wave")
+entries = Array[ExtResource("entry")]([SubResource("guard_entry")])
+
+[sub_resource type="Resource" id="boss_entry"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("boss")
+
+[sub_resource type="Resource" id="second"]
+script = ExtResource("wave")
+entries = Array[ExtResource("entry")]([SubResource("boss_entry")])
+
+[resource]
+script = ExtResource("config")
+waves = Array[ExtResource("wave")]([SubResource("first"), SubResource("second")])

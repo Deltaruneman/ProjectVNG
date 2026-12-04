@@ -1,0 +1,244 @@
+extends Stage
+## Authored, deterministic second Castle stage. Existing map/library generators are not used.
+const ARCH := preload("res://levels/level_1/castle_b2/architecture.gd")
+const SECRET := preload("res://levels/level_1/castle_b2/secret_passage.gd")
+const TOWER := preload("res://levels/level_1/castle_b2/tower_geometry.gd")
+const ASCENT := preload("res://levels/level_1/castle_b2/tower_ascent.gd")
+const ANCHOR := preload("res://levels/level_1/castle_b2/spawn_anchor.gd")
+const DOOR := preload("res://levels/objects/door/door.tscn")
+const CHECKPOINT := preload("res://levels/objects/checkpoint/checkpoint.tscn")
+const CHEST := preload("res://levels/objects/experience_point/floor_clear_chest.tscn")
+const ROOM := preload("res://levels/objects/room/basement_room.gd")
+const GATE := preload("res://levels/objects/room/room_gate.tscn")
+const WAVES := preload("res://levels/objects/room/room_wave_spawner.gd")
+const NAV := preload("res://scripts/grid_pathfinder.gd")
+const ROOMS := [
+	{"id":"hall","title":"Đại sảnh vương miện","rect":Rect2(8,32,24,24),"open":{"N":true,"S":true,"W":true,"E":true},"theme":"royal"},
+	{"id":"armory","title":"Kho binh khí","rect":Rect2(-24,32,24,24),"open":{"E":true,"W":true},"theme":"armory"},
+	{"id":"archives","title":"Thư viện nội điện","rect":Rect2(40,32,24,24),"open":{"W":true,"N":true,"E":true},"theme":"library"},
+	{"id":"observatory","title":"Điện sao","rect":Rect2(8,0,24,24),"open":{"S":true,"E":true,"W":true},"theme":"stars"},
+	{"id":"sanctum","title":"Điện canh tháp","rect":Rect2(40,0,24,24),"open":{"W":true,"S":true,"N":true,"E":true},"theme":"royal"},
+]
+const SECRETS := [
+	{"id":"reliquary","title":"Kho thánh vật","host":"armory","rect":Rect2(-44,36,12,16),"hall":Rect2(-32,40,8,8),"open":{"E":true},"wall":Vector3(-24,1,44),"yaw":PI*0.5,"theme":"relic"},
+	{"id":"scribe","title":"Phòng thư tịch","host":"archives","rect":Rect2(72,36,12,16),"hall":Rect2(64,40,8,8),"open":{"W":true},"wall":Vector3(64,1,44),"yaw":PI*0.5,"theme":"library"},
+	{"id":"alchemy","title":"Phòng giả kim cũ","host":"observatory","rect":Rect2(-12,4,12,16),"hall":Rect2(0,8,8,8),"open":{"E":true},"wall":Vector3(8,1,12),"yaw":PI*0.5,"theme":"alchemy"},
+	{"id":"treasury","title":"Kho báu hoàng gia","host":"sanctum","rect":Rect2(72,4,12,16),"hall":Rect2(64,8,8,8),"open":{"W":true},"wall":Vector3(64,1,12),"yaw":PI*0.5,"theme":"relic"},
+]
+var _tower_gate: RoomGate
+var _rooms: Node3D
+
+func _init() -> void:
+	_build_layout()
+
+func _build_layout() -> void:
+	var world := Node3D.new()
+	world.name = "World"
+	add_child(world)
+	var rects: Array = [Rect2(8,64,24,24),Rect2(16,56,8,8),Rect2(0,40,8,8),Rect2(32,40,8,8),Rect2(16,24,8,8),Rect2(48,24,8,8),Rect2(32,8,8,8),Rect2(48,-4,8,4),Rect2(34,-74,36,70)]
+	for data in ROOMS: rects.append(data.rect)
+	var floor := ARCH.floor_map(world,"Floor",rects)
+	var finder := Node.new()
+	finder.set_script(NAV)
+	finder.name = "Pathfinder"
+	finder.floor_map = floor
+	add_child(finder)
+	_rooms = Node3D.new()
+	_rooms.name = "Rooms"
+	add_child(_rooms)
+	for data in ROOMS: _build_room(data)
+	ARCH.walls(world,Rect2(8,64,24,24),{"N":true})
+	for hall in [Rect2(16,56,8,8),Rect2(16,24,8,8),Rect2(48,24,8,8),Rect2(48,-4,8,4)]: ARCH.walls(world,hall,{"N":true,"S":true})
+	for hall in [Rect2(0,40,8,8),Rect2(32,40,8,8),Rect2(32,8,8,8)]: ARCH.walls(world,hall,{"W":true,"E":true})
+	ARCH.walls(world,Rect2(34,-74,36,70),{"S":true})
+	ARCH.sign(world,Vector3(20,3.5,75),"CASTLE B2 · NỘI ĐIỆN",30)
+	ARCH.sign(world,Vector3(20,2.5,71),"Khám phá các nhánh · Tìm lối ẩn",22)
+	for x in [12,28]:
+		ARCH.prop(world,Vector3(x,1,80),"pillar_decorated",Vector3(1.4,2.8,1.4))
+		ARCH.torch(world,Vector3(x,2,68))
+	var secrets := Node3D.new()
+	secrets.name = "SecretRooms"
+	add_child(secrets)
+	var passages := Node3D.new()
+	passages.name = "SecretPassages"
+	add_child(passages)
+	for data in SECRETS: _build_secret(secrets,passages,data)
+	var transitions := Node3D.new()
+	transitions.name = "Transitions"
+	add_child(transitions)
+	var back := DOOR.instantiate()
+	back.name = "Door_from_castle"
+	back.position = Vector3(20,1,87)
+	back.rotation.y = PI
+	back.id = "castle_b2_entry"
+	back.target_stage = "res://levels/level_1/castle.tscn"
+	back.target_door = "castle_to_next"
+	transitions.add_child(back)
+	var checkpoint := CHECKPOINT.instantiate()
+	checkpoint.name = "Checkpoint_entry"
+	checkpoint.position = Vector3(23,1,80)
+	checkpoint.id = "castle_b2_start"
+	transitions.add_child(checkpoint)
+	var route := TOWER.build(self)
+	var ascent := Area3D.new()
+	ascent.set_script(ASCENT)
+	ascent.name = "TowerAscent"
+	ascent.route = route
+	var shape := CollisionShape3D.new()
+	var bounds := BoxShape3D.new()
+	bounds.size = Vector3(42,58,78)
+	shape.shape = bounds
+	shape.position = Vector3(52,26,-43)
+	ascent.add_child(shape)
+	add_child(ascent)
+	var anchor := Node3D.new()
+	anchor.set_script(ANCHOR)
+	anchor.name = "FromSummit"
+	anchor.id = "castle_b2_from_summit"
+	var spawn := Marker3D.new()
+	spawn.name = "Spawn"
+	spawn.position = route[-1]+Vector3.UP*0.2
+	anchor.add_child(spawn)
+	transitions.add_child(anchor)
+	_tower_gate = GATE.instantiate() as RoomGate
+	_tower_gate.name = "TowerGate"
+	_tower_gate.position = Vector3(52,1,-2)
+	_tower_gate.width = 8
+	add_child(_tower_gate)
+	ARCH.sign(world,Vector3(52,3.5,-1),"THÁP LÊN ĐỈNH",28)
+	ARCH.sign(world,Vector3(43,3,-20),"F: Leo tháp · Khoảng 30 giây",22)
+	var fall := Area3D.new()
+	fall.set_script(preload("res://levels/objects/room/fall_zone.gd"))
+	fall.name = "FallZone"
+	fall.default_spawn = "castle_b2_entry"
+	add_child(fall)
+
+func _build_room(data: Dictionary) -> void:
+	var room := Node3D.new()
+	room.set_script(ROOM)
+	room.name = data.id.capitalize()
+	room.clear_flag = "castle_b2_"+data.id
+	room.clear_reward_chest_id = "castle_b2_"+data.id
+	var rect: Rect2 = data.rect
+	var center := Vector3(rect.get_center().x,1,rect.get_center().y)
+	var trigger := Area3D.new()
+	trigger.name = "Trigger"
+	trigger.collision_layer = 0
+	trigger.collision_mask = 2
+	var shape := CollisionShape3D.new()
+	shape.name = "CollisionShape3D"
+	var box := BoxShape3D.new()
+	box.size = Vector3(22,3,22)
+	shape.shape = box
+	trigger.position = center+Vector3.UP
+	trigger.add_child(shape)
+	room.add_child(trigger)
+	var enemies := Node3D.new()
+	enemies.name = "Enemies"
+	room.enemies = enemies
+	room.add_child(enemies)
+	var points := Node3D.new()
+	points.name = "SpawnPoints"
+	for offset in [Vector3(-5,0,-5),Vector3(5,0,-5),Vector3(-5,0,5),Vector3(5,0,5)]:
+		var point := Marker3D.new()
+		point.position = center+offset
+		points.add_child(point)
+	room.add_child(points)
+	var provider := Node.new()
+	provider.set_script(WAVES)
+	provider.name = "WaveSpawner"
+	provider.config = load("res://levels/level_1/castle_b2/"+("mystic_waves.tres" if data.theme in ["library","stars"] else "guard_waves.tres"))
+	provider.spawn_points = points
+	provider.enemies_container = enemies
+	room.wave_spawner = provider
+	room.add_child(provider)
+	var reward := Marker3D.new()
+	reward.name = "ClearReward"
+	reward.position = center+Vector3(0,0,4)
+	room.clear_reward = reward
+	room.add_child(reward)
+	for side in data.open:
+		# Hidden openings stay physically sealed by their own secret wall.
+		if (data.id == "armory" and side == "W") or (data.id in ["archives","sanctum"] and side == "E") or (data.id == "observatory" and side == "W"): continue
+		var gate := GATE.instantiate() as RoomGate
+		gate.name = "Gate_"+side
+		gate.position = center+Vector3(-12 if side == "W" else (12 if side == "E" else 0),0,-12 if side == "N" else (12 if side == "S" else 0))
+		gate.width = 8
+		if side in ["W","E"]: gate.rotation.y = PI*0.5
+		room.entry_gates.append(gate)
+		room.add_child(gate)
+	ARCH.walls(room,rect,data.open)
+	ARCH.sign(room,center+Vector3(0,3,-8),data.title,26)
+	_decorate(room,center,data.theme)
+	_rooms.add_child(room)
+
+func _decorate(parent: Node3D,center: Vector3,theme: String) -> void:
+	for dx in [-8,8]: ARCH.torch(parent,center+Vector3(dx,2,-10))
+	match theme:
+		"library":
+			for dz in [-7,7]:
+				ARCH.prop(parent,center+Vector3(-7,0,dz),"shelves",Vector3(2.4,3,1.2),PI*0.5)
+				ARCH.prop(parent,center+Vector3(7,0,dz),"shelves",Vector3(2.4,3,1.2),-PI*0.5)
+		"armory":
+			for dx in [-7,7]:
+				ARCH.prop(parent,center+Vector3(dx,0,-7),"crates_stacked",Vector3(2.4,2,2.4))
+				ARCH.prop(parent,center+Vector3(dx,0,7),"barrel_small_stack",Vector3(2,1.8,2))
+			ARCH.prop(parent,center+Vector3(0,2,-11),"sword_shield")
+		"stars":
+			for dx in [-7,7]: ARCH.prop(parent,center+Vector3(dx,0,0),"pillar_decorated",Vector3(1.6,3,1.6))
+			ARCH.box(parent,center+Vector3(0,0.02,0),Vector3(5,0.025,5),Color(0.2,0.19,0.25))
+		_:
+			for dx in [-7,7]:
+				ARCH.prop(parent,center+Vector3(dx,0,-7),"pillar_decorated",Vector3(1.6,3,1.6))
+				ARCH.prop(parent,center+Vector3(dx,0,7),"pillar_decorated",Vector3(1.6,3,1.6))
+			ARCH.box(parent,center+Vector3(0,0.02,0),Vector3(4,0.025,14),Color(0.25,0.075,0.09))
+			ARCH.prop(parent,center+Vector3(0,1,-11),"banner_shield_red")
+
+func _build_secret(rooms: Node3D,doors: Node3D,data: Dictionary) -> void:
+	var root := Node3D.new()
+	root.name = data.id.capitalize()
+	root.visible = false
+	rooms.add_child(root)
+	ARCH.floor_map(root,"Floor",[data.rect,data.hall],24)
+	ARCH.walls(root,data.hall,{"W":true,"E":true})
+	ARCH.walls(root,data.rect,data.open)
+	var center := Vector3(data.rect.get_center().x,1,data.rect.get_center().y)
+	ARCH.torch(root,center+Vector3(-4,2,-5))
+	ARCH.sign(root,center+Vector3(0,2.8,-4),data.title,24)
+	ARCH.prop(root,center+Vector3(3,0,-4),"shelves" if data.theme == "library" else "chest_gold")
+	var chest := CHEST.instantiate()
+	chest.name = "Treasure"
+	chest.chest_id = "castle_b2_secret_"+data.id
+	chest.guaranteed_weapon = false
+	chest.offscreen_indicator_enabled = false
+	chest.position = center
+	root.add_child(chest)
+	var door := Area3D.new()
+	door.set_script(SECRET)
+	door.name = data.id.capitalize()
+	door.flag = "castle_b2_secret_"+data.id+"_opened"
+	door.required_clear_flag = "castle_b2_"+data.host
+	door.reveal_root = root
+	door.position = data.wall
+	door.rotation.y = data.yaw
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(8,3,4)
+	shape.shape = box
+	shape.position.y = 1.5
+	door.add_child(shape)
+	doors.add_child(door)
+
+func _ready() -> void:
+	super._ready()
+	player.set_collision_mask_value(9,true)
+	for room: BasementRoom in _rooms.get_children(): room.cleared.connect(_check_progress)
+	_check_progress()
+
+func _check_progress() -> void:
+	for room: BasementRoom in _rooms.get_children():
+		if not room.is_cleared: return
+	if not GameManager.is_door_unlocked("castle_b2_cleared"):
+		GameManager.unlock_door("castle_b2_cleared")
+	_tower_gate.open()
+

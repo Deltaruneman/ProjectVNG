@@ -34,10 +34,12 @@ InventoryMenu="*res://ui/inventory_menu.gd"
 directories/dch_directory={
 "b1_caretaker": "res://dialog/characters/b1_caretaker.dch",
 "b1_researcher": "res://dialog/characters/b1_researcher.dch",
+"bringer_of_death": "res://dialog/characters/bringer_of_death.dch",
 "dark_fairy": "res://dialog/characters/dark_fairy.dch",
 "foxy": "res://dialog/characters/foxy.dch",
 "mushroom": "res://dialog/characters/mushroom.dch",
 "necromancer": "res://dialog/characters/necromancer.dch",
+"nightborne": "res://dialog/characters/nightborne.dch",
 "prison_door": "res://dialog/characters/prison_door.dch",
 "undead_executioner": "res://dialog/characters/undead_executioner.dch"
 }
@@ -55,6 +57,7 @@ directories/dtl_directory={
 "basement_executioner_intro": "res://dialog/timelines/basement_executioner_intro.dtl",
 "basement_necromancer_intro": "res://dialog/timelines/basement_necromancer_intro.dtl",
 "basement_practice": "res://dialog/timelines/basement_practice.dtl",
+"bringer_of_death_intro": "res://dialog/timelines/bringer_of_death_intro.dtl",
 "castle_arrival": "res://dialog/timelines/castle_arrival.dtl",
 "dark_fairy_defeat": "res://dialog/timelines/dark_fairy_defeat.dtl",
 "dark_fairy_intro": "res://dialog/timelines/dark_fairy_intro.dtl",
@@ -66,6 +69,7 @@ directories/dtl_directory={
 "garden_before_castle": "res://dialog/timelines/garden_before_castle.dtl",
 "mushroom": "res://dialog/timelines/mushroom.dtl",
 "necromancer_intro": "res://dialog/timelines/necromancer_intro.dtl",
+"nightborne_intro": "res://dialog/timelines/nightborne_intro.dtl",
 "possession": "res://dialog/timelines/possession.dtl",
 "prison_notebook": "res://dialog/timelines/prison_notebook.dtl",
 "seed_merchant": "res://dialog/timelines/seed_merchant.dtl",

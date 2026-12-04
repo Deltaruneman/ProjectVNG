@@ -17,8 +17,22 @@ var _floors: Array[Node3D] = []
 var _level := 0
 
 
+func _enter_tree() -> void:
+	if GameManager.is_door_unlocked("castle_f2_cleared"):
+		for id in ["a", "b", "c"]:
+			GameManager.flags["castle_f2_room_" + id] = true
+
+
 func _ready() -> void:
 	super._ready()
+	var boss := get_node_or_null("UndeadExecutionerEncounter/UndeadExecutioner") as EnemyCharacter
+	if boss != null:
+		boss._combat_room = $UndeadExecutionerReward
+		boss._room_trigger = $UndeadExecutionerReward/Trigger/CollisionShape3D
+	var necromancer := get_node_or_null("NecromancerEncounter/Necromancer") as EnemyCharacter
+	if necromancer != null:
+		necromancer._combat_room = $F2/Rooms/RoomC
+		necromancer._room_trigger = $F2/Rooms/RoomC/Trigger/CollisionShape3D
 	for child: Node in get_children():
 		var node := child as Node3D
 		if node != null and node.has_meta("floor_level"):

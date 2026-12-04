@@ -142,6 +142,7 @@ func _build() -> void:
 	var shortcut_hint := HBoxContainer.new()
 	shortcut_hint.add_theme_constant_override("separation", 12)
 	shortcut_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shortcut_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	footer.add_child(shortcut_hint)
 	for shortcut in [["B", "Mở/đóng túi"], ["Q", "Dùng nhanh"], ["Esc", "Đóng"]]:
 		var group := HBoxContainer.new()
@@ -151,6 +152,10 @@ func _build() -> void:
 		group.add_child(_label(str(shortcut[1]), 13))
 	_status = _label("", 13)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Wrapped labels have no useful minimum width; share the footer's free space
+	# so action feedback cannot wrap one character per line and stretch the menu.
+	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	footer.add_child(_status)
 

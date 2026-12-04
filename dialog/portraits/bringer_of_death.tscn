@@ -1,0 +1,3 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://addons/dialogic/Modules/Character/default_portrait.tscn" id="base"]
+[node name="BossPortrait" instance=ExtResource("base")]

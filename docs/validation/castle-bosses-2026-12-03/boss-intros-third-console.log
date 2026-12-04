@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Warning: Trying to change to same state
+Player: changing from state Idle to Fall
+PASS bringer_of_death actual proximity starts new Castle-only intro
+PASS bringer_of_death new speaker name resolves
+PASS bringer_of_death intro suspends boss attack
+PASS bringer_of_death speaker portrait exists in textbox container
+PORTRAIT bringer_of_death rect=[P: (41.35714, 169.0), S: (70.28571, 82.0)] local=(-27.0, -63.0) scale=(1.301587, 1.301587)
+PASS bringer_of_death portrait bounds inside viewport
+PASS bringer_of_death dialogue completes and returns control
+PASS bringer_of_death compatible seen flag and boss processing restored
+Player: changing from state Fall to Idle
+Warning: Trying to change to same state
+Player: changing from state Idle to Fall
+PASS nightborne actual proximity starts new Castle-only intro
+PASS nightborne new speaker name resolves
+PASS nightborne intro suspends boss attack
+PASS nightborne speaker portrait exists in textbox container
+PORTRAIT nightborne rect=[P: (33.63636, 169.0), S: (85.72726, 82.0)] local=(-23.0, -44.0) scale=(1.863636, 1.863636)
+PASS nightborne portrait bounds inside viewport
+PASS nightborne dialogue completes and returns control
+PASS nightborne compatible seen flag and boss processing restored
+Player: changing from state Fall to Idle
+N181_STORY_CHECKS=14 FAILURES=0

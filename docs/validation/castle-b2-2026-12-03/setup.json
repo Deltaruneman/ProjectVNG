@@ -1,0 +1,31 @@
+{
+  "trial": "C:/Users/BaoHo/AppData/Local/Temp/ArcanaVisualTrial-8b43ebc038cc4c6597d86c6588e3e784",
+  "userDir": "ArcanaWaveN87CastleN183",
+  "files": [
+    "levels/level_1/castle_b2.tscn",
+    "levels/level_1/castle_summit.tscn",
+    "levels/level_1/castle.tscn",
+    "scenes/player/player.gd",
+    "ui/scene_loading.gd",
+    "levels/level_1/castle_b2/architecture.gd",
+    "levels/level_1/castle_b2/secret_passage.gd",
+    "levels/level_1/castle_b2/tower_ascent.gd",
+    "levels/level_1/castle_b2/tower_geometry.gd",
+    "levels/level_1/castle_b2/spawn_anchor.gd",
+    "levels/level_1/castle_b2/castle_b2.gd",
+    "levels/level_1/castle_b2/guard_waves.tres",
+    "levels/level_1/castle_b2/mystic_waves.tres",
+    "levels/level_1/castle_b2/summit_landing.gd"
+  ],
+  "fixtures": [
+    "tests/castle_b2_check.gd",
+    "tests/castle_b2_rooms_check.gd"
+  ],
+  "export_static": "Existing export presets include all_resources; no export was built.",
+  "regression": {
+    "fixture": "tests/castle_basement_gameplay_check.gd",
+    "userDir": "ArcanaWaveN87CastleN180",
+    "assertions": 132,
+    "exit": 0
+  }
+}

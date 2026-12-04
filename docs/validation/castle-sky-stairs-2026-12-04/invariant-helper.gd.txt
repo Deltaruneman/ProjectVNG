@@ -1,0 +1,32 @@
+extends SceneTree
+func _initialize() -> void:
+	check_scene.call_deferred()
+func check_scene() -> void:
+	var before: Node = load("res://levels/level_1/castle_before_sky.tscn").instantiate()
+	var after: Node = load("res://levels/level_1/castle_b2.tscn").instantiate()
+	var grids := true
+	var shapes := true
+	var count := 0
+	for old_map: GridMap in before.find_children("*","GridMap",true,false):
+		var map: GridMap = after.get_node(before.get_path_to(old_map))
+		grids = grids and old_map.transform.is_equal_approx(map.transform) and old_map.get_used_cells() == map.get_used_cells()
+		for cell in old_map.get_used_cells():
+			var id := old_map.get_cell_item(cell)
+			grids = grids and id == map.get_cell_item(cell) and old_map.get_cell_item_orientation(cell) == map.get_cell_item_orientation(cell)
+			var a := old_map.mesh_library.get_item_shapes(id)
+			var b := map.mesh_library.get_item_shapes(id)
+			shapes = shapes and a.size() == b.size()
+			for j in range(0,a.size(),2): shapes = shapes and a[j].size.is_equal_approx(b[j].size) and a[j+1].is_equal_approx(b[j+1])
+		count += 1
+	var old_route: Node = before.get_node("TowerAscent/RoutePoints")
+	var route: Node = after.get_node("TowerAscent/RoutePoints")
+	var route_equal := old_route.get_child_count() == route.get_child_count()
+	for i in old_route.get_child_count(): route_equal = route_equal and old_route.get_child(i).position.is_equal_approx(route.get_child(i).position)
+	var ids := true
+	for room in before.get_node("Rooms").get_children():
+		var current = after.get_node("Rooms/"+str(room.name))
+		ids = ids and room.clear_flag == current.clear_flag and room.clear_reward_chest_id == current.clear_reward_chest_id
+	print("N185_PRESERVED_GRIDMAPS=",count," CELLS_POSES=",grids," SHAPES=",shapes," ROUTE=",route_equal," ROOM_IDS=",ids)
+	before.free()
+	after.free()
+	quit(0 if grids and shapes and route_equal and ids else 1)

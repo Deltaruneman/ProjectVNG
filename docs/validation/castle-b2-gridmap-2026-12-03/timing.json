@@ -1,0 +1,20 @@
+[
+  {
+    "active_climb_seconds": 30.0166666666662,
+    "label": "default",
+    "physics_game_seconds": 30.0166666666667,
+    "wall_seconds": 30.602
+  },
+  {
+    "active_climb_seconds": 30.2499999999996,
+    "label": "descent",
+    "physics_game_seconds": 30.2666666666667,
+    "wall_seconds": 30.193
+  },
+  {
+    "active_climb_seconds": 30.033333333333,
+    "label": "upgraded-pause-cancel",
+    "physics_game_seconds": 31.25,
+    "wall_seconds": 31.497
+  }
+]

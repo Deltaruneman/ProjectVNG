@@ -1,0 +1,160 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B1 Slime arena sealed before WardenStores clear
+PASS early F cannot reveal boss
+PASS F discovery eligible after WardenStores
+PASS concealed wall physically blocks boss entrance
+PASS actual F persistently reveals B1 boss arena
+PASS B1 Slime entrance native movement starts
+PASS B1 Slime entrance physically arrives (-80.0, 1.010547, 57.0)
+PASS B1 Slime entrance grounded on authored tiles
+PASS actual overlap locks Slime arena
+PASS Slime arena entrance physical gate
+PASS secret Slime arena starts with three guards
+PASS exact supplied-asset boss spawned by native wave
+Warning: Trying to change to same state
+PASS phase1 boss native HP/group
+PASS B1 union navigation covers hidden boss arena inside locked combat gate
+PASS complete supplied frames idle
+PASS authored100ms timing idle
+PASS complete supplied frames walk
+PASS authored100ms timing walk
+PASS complete supplied frames attack
+PASS authored100ms timing attack
+PASS complete supplied frames hurt
+PASS authored100ms timing hurt
+PASS complete supplied frames death
+PASS authored100ms timing death
+PASS all60 supplied animation frames included
+PASS dedicated boss bar replaces generic overhead mob bar
+PASS Dark Fairy-style named phase1 boss bar visible
+PASS boss uses exact Dark Fairy HP textures
+PASS native boss HP values match
+PASS Cleave has hollow blinking committed warning
+PASS hollow Cleave warning visibly pulses
+PASS no damage in warning
+Nhan sat thuong
+PASS authored Cleave impact deals one real hit
+PASS Cleave has recovery
+Warning: Trying to change to same state
+Player: changing from state Idle to Hurt
+PASS dodge behind committed Cleave avoids damage
+Player: changing from state Hurt to Idle
+PASS out-of-range target is not hit
+Warning: Trying to change to same state
+PASS different floor cancels tell and avoids damage
+Warning: Trying to change to same state
+PASS Cleave cannot damage through a wall
+Warning: Trying to change to same state
+PASS ordinary hits damage without boss stun lock
+Player: changing from state Idle to Parry
+Nhan sat thuong
+PASS actual Player parry interrupts Cleave into supplied hurt animation
+PASS parry clears warning and combo
+Player: changing from state Parry to Idle
+Warning: Trying to change to same state
+PASS freeze holds warning/impact clock
+Nhan sat thuong
+Warning: Trying to change to same state
+Player: changing from state Idle to Hurt
+PASS stun suspends boss AI and animation
+Nhan sat thuong
+Warning: Trying to change to same state
+Player: changing from state Hurt to Idle
+PASS native slow applies
+PASS native slow restores speed
+PASS native burn damage reaches boss
+Warning: Trying to change to same state
+PASS natural native chase uses supplied walk animation
+Warning: Trying to change to same state
+PASS real damage at50percent enters phase2 without healing
+PASS phase transition does not shorten an active tell
+Nhan sat thuong
+PASS phase2 transition is one-way and non-stacking
+Warning: Trying to change to same state
+Player: changing from state Idle to Hurt
+PASS boss HP/name update to phase2
+Nhan sat thuong
+Warning: Trying to change to same state
+Nhan sat thuong
+Warning: Trying to change to same state
+PASS phase2 performs two separately warned Cleaves
+PASS phase2 has two distinct native impacts
+PASS phase2 has shorter finite recovery
+Player: changing from state Hurt to Idle
+PASS phase2 natural chase is faster
+PASS boss HUD hides outside arena
+Nhan sat thuong
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+PASS mid-boss death uses native B1 checkpoint
+PASS discovery persists while incomplete boss resets without rewards
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS Slime retry native movement starts
+PASS Slime retry physically arrives (-80.0, 1.010459, 57.0)
+PASS Slime retry grounded on authored tiles
+PASS secret Slime arena starts with three guards
+PASS exact supplied-asset boss spawned by native wave
+PASS retry starts a fresh phase1 boss
+Warning: Trying to change to same state
+PASS lethal hit cleans tell and waits for full death animation
+PASS HP bar hides during death before once-only defeat
+PASS final death frame emits defeat once and opens arena
+PASS secret Slime has exactly one reward chest
+PASS native disk load restores discovery/defeat/unique loot
+PASS secret Slime victory never bypasses main boss
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS completed Slime never respawns after reload
+N189_CHECKS=71 FAILURES=0

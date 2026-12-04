@@ -1,0 +1,52 @@
+{
+  "completed": "2026-12-04",
+  "assertions": {
+    "rooms": 203,
+    "stairs": 24,
+    "editing": 40,
+    "total": 267
+  },
+  "exits": {
+    "rooms-final": 0,
+    "stairs-final": 0,
+    "editing-final": 0,
+    "editor-rendered": 0
+  },
+  "diagnostics": {
+    "rooms-final": {
+      "objectdb": 12,
+      "resource_error": true,
+      "script_error": false
+    },
+    "stairs-final": {
+      "objectdb": 13,
+      "resource_error": true,
+      "script_error": false
+    },
+    "editing-final": {
+      "objectdb": 10,
+      "resource_error": true,
+      "script_error": false
+    }
+  },
+  "timing": [
+    {
+      "active_climb_seconds": 30.0166666666662,
+      "label": "default",
+      "physics_game_seconds": 30.0166666666667,
+      "wall_seconds": 30.597
+    },
+    {
+      "active_climb_seconds": 30.2499999999996,
+      "label": "descent",
+      "physics_game_seconds": 30.25,
+      "wall_seconds": 30.11
+    },
+    {
+      "active_climb_seconds": 30.033333333333,
+      "label": "upgraded-pause-cancel",
+      "physics_game_seconds": 31.1833333333333,
+      "wall_seconds": 31.157
+    }
+  ]
+}

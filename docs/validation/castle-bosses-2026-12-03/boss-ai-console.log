@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Warning: Trying to change to same state
+Player: changing from state Idle to Fall
+PASS Bringer native whole-room awareness acquires player
+PASS Bringer natural AI approaches along actual Castle floor
+Player: changing from state Fall to Idle
+PASS Bringer natural AI starts its own warned attack
+PASS Bringer stun suspends AI and animation
+PASS Bringer stun expires and AI resumes
+Warning: Trying to change to same state
+Player: changing from state Idle to Fall
+PASS Bringer pause freezes attack warning
+Player: changing from state Fall to Idle
+PASS NightBorne native whole-room awareness acquires player
+PASS NightBorne natural AI approaches along actual Castle floor
+Warning: Trying to change to same state
+Player: changing from state Idle to Fall
+PASS NightBorne natural AI starts its own warned attack
+PASS NightBorne stun suspends AI and animation
+PASS NightBorne stun expires and AI resumes
+Player: changing from state Fall to Idle
+PASS NightBorne pause freezes attack warning
+N181_AI_CHECKS=12 FAILURES=0

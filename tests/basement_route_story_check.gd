@@ -146,7 +146,7 @@ func _run() -> void:
 	check(garden != null, "B3 route reaches Garden")
 	if garden != null:
 		var garden_castle_door := garden.get_node("Transitions/Door_to_castle")
-		check(bool(garden_castle_door.get("coming_soon")), "Garden-to-Castle door carries the Coming Soon overlay")
+		check(not bool(garden_castle_door.get("coming_soon")), "Garden-to-Castle route is playable")
 		var castle := (load("res://levels/level_1/castle.tscn") as PackedScene).instantiate()
 		var future_floor_door := castle.get_node("F2/Transitions/Door_to_next")
 		check(not bool(future_floor_door.get("coming_soon")), "Castle future-floor door no longer carries the Coming Soon overlay")

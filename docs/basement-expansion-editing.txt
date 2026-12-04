@@ -1,0 +1,66 @@
+BASEMENT B1/B2 — NHÁNH HẦM NGỤC MỞ RỘNG (2026-12-04)
+
+Mở levels/level_1/basement_1.tscn hoặc basement_2.tscn trong Godot.
+Các ô được lưu trực tiếp bằng GridMap; không dựng lại bản đồ khi chạy.
+
+1. Sàn và tường
+   B1/World/Floor, Wall hoặc B2/World/Floor, Wall chứa cả tuyến chính và nhánh mới.
+   Ô 2x2m. Nhánh mới ở phía tây, giữa x=-58..-2, z=24..90.
+   B1 rẽ từ hành lang gần (17,31); B2 rẽ gần (45,29).
+   Có hai hành lang nối vòng ở x=-55 và x=-5. Mỗi phòng có cửa ở hai phía.
+   Sửa Floor và Wall tương ứng để mở rộng lối đi, đừng chỉ ẩn tường có va chạm.
+   Không chạy tool tạo Basement/mesh library để tránh ghi đè phần sửa tay.
+
+2. Phòng chiến đấu
+   B1/Expansion/Ossuary, WardenStores.
+   B2/Expansion/SealedArchive, RitualStudy.
+   Mỗi phòng dùng BasementRoom và RoomWaveSpawner có sẵn, hai đợt quái.
+   Các child EastGate/WestGate phải nằm đúng cửa; Trigger nằm hẳn bên trong.
+   SpawnPoints, ClearReward, Decor và đèn có thể kéo sửa trong scene.
+   b1_waves.tres: bộ xương cận chiến/pháp sư; b2_waves.tres: thêm pháp sư/kiếm sĩ.
+   Không đổi clear_flag/chest_id đã dùng trong bản lưu. Nhân đôi phòng thì đặt ID mới.
+   Các phòng phụ không thay đổi điều kiện boss/lối sang tầng của tuyến chính.
+
+3. Hai kho báu ẩn mỗi tầng
+   Expansion/RelicVault, ForgottenCache chứa Floor/Wall, Treasure, đèn và đồ trang trí.
+   Root các kho ở gốc tọa độ, ô GridMap dùng cùng lưới với World/Floor.
+   RelicVaultDoor/ForgottenCacheDoor là vách mở bằng F sau khi dọn phòng chủ.
+   Inspector: flag, required_clear_flag, reveal_root. Không đổi ID của bản lưu cũ.
+   ConcealedWall là GridMap vách; WallCollision chặn cửa; SideGuards chống nhảy qua mép.
+   Khi mở, vách và va chạm cửa được gỡ, kho hiện ra; rương không chỉ hướng qua HUD.
+   FloorBoundary.floor_maps phải gồm các Floor ẩn để vùng an toàn bao quanh đúng.
+
+4. Boss bí mật B2
+   B2/Expansion/SealedArena, SealedArenaDoor. Lối rẽ ở (-55,57), vách tại (-63,57).
+   Dọn RitualStudy rồi lại gần vách và bấm F. Đi vào đấu trường mới khóa cửa và đánh.
+   SealedArena/Warden: ba lính canh, sau đó một Undead Executioner có cơ chế sẵn có.
+   Boss dùng intro B2 sẵn có lần đầu, không đổi boss tuyến chính hoặc Castle.
+   boss_waves.tres điều chỉnh thành phần; boss_room.tscn chứa vùng đấu, cửa, đèn/trụ.
+   Cờ riêng: b2_secret_warden_open, b2_secret_warden_clear; rương b2_secret_warden_reward.
+   B2/Pathfinder dùng navigation.gd cục bộ để đọc cả Floor chính và Floor đấu trường.
+   additional_floor_maps và obstacle_maps phải trỏ đúng Floor/Wall đấu trường.
+   Các GridMap này cần cùng cell_size và global_transform; không kéo root kho/đấu trường
+   lệch khỏi gốc mà chưa cập nhật lưới. Sửa ô trực tiếp hoặc dời đồng bộ các ô/anchor.
+
+5. Tiến trình và kiểm tra lại sau khi chỉnh
+   Giữ f1_start, f2_start và các ID bsm1/bsm2 cũ. Checkpoint tự nhận khi sang tầng.
+   Phòng phụ, khám phá, boss và rương có trạng thái lưu riêng; chết không cho nhận lại.
+   Đang đánh dở thì chết: hồi sinh ở checkpoint tầng, trận chưa xong bắt đầu lại.
+   Sau đổi hình học, thử đi cả hai hướng, khóa cửa, vùng rơi, spawn quái, bí mật,
+   lưu/đọc lại và sang tầng trong bản thử có thư mục lưu riêng.
+   Bằng chứng và giới hạn kiểm tra: docs/validation/basement-expansion-2026-12-04/README.md.
+
+6. Demon Slime bí mật B1 — yêu cầu bổ sung
+   B1/Expansion/SlimeArena, SlimeArenaDoor; nhánh tại (-55,57), vách tại (-63,57).
+   Dọn WardenStores rồi F mở vách; vào arena mới khóa cửa và xuất hiện lính canh/boss.
+   SlimeArena/DemonSlime dùng slime_room.tscn và slime_waves.tres.
+   Cờ riêng: b1_secret_slime_open, b1_secret_slime_clear; rương b1_secret_slime_reward.
+   B1/Pathfinder đọc thêm SlimeArena/Floor qua navigation.gd; Wall arena nằm trong obstacle_maps.
+   Scene boss: scenes/enemies/demon_slime/demon_slime.tscn; script cùng thư mục.
+   Dùng đủ60frame của bộ asset người dùng cung cấp, mỗi frame100ms.
+   Phase1: Cleave đơn. Còn50% HP: phase2 một chiều, không hồi máu;
+   di chuyển nhanh hơn20%, cooldown còn70%, hai Cleave liên tiếp có báo trước từng nhát.
+   Thanh HP dùng cùng texture Dark Fairy, tên/phase ở giữa trên; chỉ hiện khi giao chiến.
+   Vùng báo trước là viền rỗng nhấp nháy, sát thương ở frame11 của Cleave.
+   Đỡ đòn ngắt combo và dùng animation trúng đòn; chết chạy hết22frame rồi mới hoàn tất.
+   Bằng chứng boss: docs/validation/demon-slime-boss-2026-12-04/README.md.

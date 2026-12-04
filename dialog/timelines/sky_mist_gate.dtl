@@ -1,0 +1,6 @@
+Bạn có muốn vượt qua màn sương ko
+- Có
+    [signal arg="sky_mist_confirm"]
+    [end_timeline]
+- Không
+    [end_timeline]

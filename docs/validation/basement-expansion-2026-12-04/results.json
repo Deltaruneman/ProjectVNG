@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-04",
+  "tasks": [
+    "N187",
+    "N188",
+    "N189"
+  ],
+  "lanes": [
+    {
+      "name": "expansion",
+      "path": "docs/validation/basement-expansion-2026-12-04/basement_expansion_check-accepted.log",
+      "assertions": 264,
+      "expected": 264,
+      "failures": 0,
+      "script_errors": 0,
+      "exit": 0,
+      "objectdb_leaks": 22,
+      "resources_in_use": 1
+    },
+    {
+      "name": "editing_safety",
+      "path": "docs/validation/basement-expansion-2026-12-04/basement_expansion_editing_check-accepted.log",
+      "assertions": 19,
+      "expected": 19,
+      "failures": 0,
+      "script_errors": 0,
+      "exit": 0,
+      "objectdb_leaks": 5,
+      "resources_in_use": 1
+    },
+    {
+      "name": "waves",
+      "path": "docs/validation/basement-expansion-2026-12-04/waves-clean.log",
+      "assertions": 597,
+      "expected": null,
+      "failures": 0,
+      "script_errors": 0,
+      "exit": 0,
+      "objectdb_leaks": 12,
+      "resources_in_use": 1
+    },
+    {
+      "name": "story",
+      "path": "docs/validation/basement-expansion-2026-12-04/basement_route_story_check-accepted.log",
+      "assertions": 15,
+      "expected": 15,
+      "failures": 0,
+      "script_errors": 0,
+      "exit": 0,
+      "objectdb_leaks": 17,
+      "resources_in_use": 1
+    },
+    {
+      "name": "demon_slime",
+      "path": "docs/validation/demon-slime-boss-2026-12-04/boss-final-hud.log",
+      "assertions": 71,
+      "expected": 71,
+      "failures": 0,
+      "script_errors": 0,
+      "exit": 0,
+      "objectdb_leaks": 12,
+      "resources_in_use": 1
+    }
+  ],
+  "total_assertions": 966,
+  "all_pass": true
+}

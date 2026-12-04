@@ -1,0 +1,54 @@
+extends SceneTree
+const TOWER = preload("res://levels/level_1/castle_b2/tower_geometry.gd")
+func append(source: Mesh,at: Transform3D,output: ArrayMesh) -> void:
+	for surface in source.get_surface_count():
+		var tool := SurfaceTool.new()
+		tool.append_from(source,surface,at)
+		tool.set_material(source.surface_get_material(surface))
+		tool.commit(output)
+func collect(node: Node,at: Transform3D,output: ArrayMesh) -> void:
+	if node is Node3D: at *= node.transform
+	if node is MeshInstance3D and node.mesh != null:
+		append(node.mesh,at,output)
+	elif node is MultiMeshInstance3D:
+		# Dummy RenderingServer does not retain MultiMesh instance transforms.
+		# Recreate the exact authored tread transforms from the CPU ramp geometry.
+		var ramp: StaticBody3D = node.get_parent().get_child(0)
+		var length: float = ramp.get_child(0).shape.size.z
+		var mid := ramp.position+ramp.basis.y*0.13
+		var a := mid-ramp.basis.z*length*0.5
+		var b := mid+ramp.basis.z*length*0.5
+		var heading := Basis(Vector3.UP,atan2((b-a).x,(b-a).z))
+		for j in node.multimesh.instance_count:
+			var point := a.lerp(b,(float(j)+0.5)/48.0)
+			point.y = lerpf(a.y,b.y,float(j+1)/48.0)-0.1
+			append(node.multimesh.mesh,at*Transform3D(heading,point),output)
+	elif node is DecorProp and node.model != null:
+		var visual: Node = node.model.instantiate()
+		collect(visual,at,output)
+		visual.free()
+	for child in node.get_children(): collect(child,at,output)
+func _initialize() -> void:
+	if not "N184" in OS.get_user_data_dir():
+		quit(3)
+		return
+	var root := Node3D.new()
+	TOWER.build(root)
+	var library: MeshLibrary = load("res://levels/level_1/castle_b2/stair_tiles.tres")
+	var passed := true
+	for original: Node3D in root.get_node("TowerFlights").get_children():
+		var id := -1
+		for candidate in library.get_item_list():
+			if library.get_item_name(candidate) == str(original.name): id = candidate
+		var origin: Vector3 = original.get_child(0).position
+		var mesh := ArrayMesh.new()
+		collect(original,Transform3D(Basis.IDENTITY,-origin),mesh)
+		library.set_item_mesh(id,mesh)
+		var bounds := mesh.get_aabb()
+		var okay: bool = bounds.size.x < 30 and bounds.size.y < 12 and bounds.size.z < 16
+		passed = passed and okay
+		print("MODULE ",original.name," aabb=",bounds," correct_local_bounds=",okay)
+	var result := ResourceSaver.save(library,"res://levels/level_1/castle_b2/stair_tiles.tres")
+	print("N184_STAIR_VISUAL_SAVE=",result," LOCAL_BOUNDS_PASS=",passed)
+	root.free()
+	quit(0 if result == OK and passed else 1)

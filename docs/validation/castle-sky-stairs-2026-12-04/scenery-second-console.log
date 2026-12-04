@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+PASS original stair physics preserved Flight1_tiles
+PASS underfoot cloud decoration adds no blocker Flight1_tiles
+PASS original stair physics preserved Landing0_tiles
+PASS underfoot cloud decoration adds no blocker Landing0_tiles
+PASS original stair physics preserved Flight2_tiles
+PASS underfoot cloud decoration adds no blocker Flight2_tiles
+PASS original stair physics preserved Landing1_tiles
+PASS underfoot cloud decoration adds no blocker Landing1_tiles
+PASS original stair physics preserved Flight3_tiles
+PASS underfoot cloud decoration adds no blocker Flight3_tiles
+PASS original stair physics preserved Landing2_tiles
+PASS underfoot cloud decoration adds no blocker Landing2_tiles
+PASS original stair physics preserved Flight4_tiles
+PASS underfoot cloud decoration adds no blocker Flight4_tiles
+PASS original stair physics preserved Landing3_tiles
+PASS underfoot cloud decoration adds no blocker Landing3_tiles
+PASS original stair physics preserved Flight5_tiles
+PASS underfoot cloud decoration adds no blocker Flight5_tiles
+PASS original stair physics preserved Landing4_tiles
+PASS underfoot cloud decoration adds no blocker Landing4_tiles
+PASS original stair physics preserved Flight6_tiles
+PASS underfoot cloud decoration adds no blocker Flight6_tiles
+PASS original stair physics preserved TopLanding_tiles
+PASS underfoot cloud decoration adds no blocker TopLanding_tiles
+PASS cloud banks noncolliding
+PASS native rooms/secret vaults retained
+Warning: Trying to change to same state
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS castle entry retains its original background
+Warning: Trying to change to same state
+PASS sky entrance remains grounded
+Warning: Trying to change to same state
+PASS middle grounded with local sky backdrop
+PASS global pause freezes cosmetic cloud drift
+Warning: Trying to change to same state
+PASS top cloud landing remains grounded
+Warning: Trying to change to same state
+PASS return from sky restores castle background
+N185_SCENERY_CHECKS=32 FAILURES=0

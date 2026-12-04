@@ -49,6 +49,7 @@ func _run() -> void:
 	manager.flags["story_possession"] = true
 	manager.flags["story_dark_fairy_intro"] = true
 	manager.flags["story_b1_executioner_intro"] = true
+	manager.flags["story_b2_executioner_intro"] = true
 	manager.flags["story_b2_necromancer_intro_seen"] = true
 	manager.flags["story_basement_practice"] = true
 	manager.flags["story_b2_arrival"] = true
@@ -61,10 +62,11 @@ func _run() -> void:
 		stage.get_node("BasementStory").set_process(false)
 		var player := stage.get_node("Player") as Node3D
 		player.set_physics_process(false)
+		player.fsm._update(0.0)
 		player.invincible = true
 		player.global_position = Vector3(-100, 1, -100)
 		var spawners := stage.find_children("WaveSpawner", "RoomWaveSpawner", true, false)
-		check(spawners.size() == (2 if stage_path.ends_with("basement_1.tscn") else (3 if stage_path.ends_with("basement_2.tscn") else 1)), stage_path + " spawner count")
+		check(spawners.size() == (5 if stage_path.ends_with("basement_1.tscn") else (6 if stage_path.ends_with("basement_2.tscn") else 1)), stage_path + " spawner count")
 		for spawner: RoomWaveSpawner in spawners:
 			spawner.enemies_container.child_entered_tree.connect(_record_spawn_frame)
 			spawner.wave_spawned.connect(_verify_batch.bind(spawner))
@@ -115,10 +117,10 @@ func _run() -> void:
 			check(room.clear_reward.get_child_count() == 1, "repeated clear cannot duplicate chest")
 			for gate in room.entry_gates + room.exit_gates:
 				check(gate.is_open, "gate opens after final death")
-			if room.name == "Room3" or room.name == "BossRoom":
+			if room.name in ["Room3", "BossRoom", "Warden", "DemonSlime"]:
 				var boss_count := 0
 				for path in seen.values():
-					if "executioner" in path or "necromancer.tscn" in path or "darkfairy.tscn" in path:
+					if "executioner" in path or "necromancer.tscn" in path or "darkfairy.tscn" in path or "demon_slime.tscn" in path:
 						boss_count += 1
 				check(boss_count == 1, "exactly one boss revealed")
 		stage.queue_free()
@@ -144,6 +146,7 @@ func _run() -> void:
 	var leaving_room := unloading.get_node("B1/Room2") as BasementRoom
 	var leaving_player := unloading.get_node("Player") as Player
 	leaving_player.set_physics_process(false)
+	leaving_player.fsm._update(0.0)
 	leaving_player.invincible = true
 	leaving_player.global_position = leaving_room.get_node("Trigger").global_position
 	var provider := leaving_room.wave_spawner
@@ -151,7 +154,13 @@ func _run() -> void:
 	while (not provider._started or provider._spawning_wave) and Time.get_ticks_msec() < end_time:
 		await get_tree().process_frame
 	check(provider._remaining.size() == 3, "teardown fixture starts with three tracked living enemies")
+	# Complete the Player's bounded spawn-presentation coroutine before synthetic detachment.
+	for frame in 35:
+		await get_tree().physics_frame
+		await get_tree().process_frame
 	get_tree().root.remove_child(unloading)
+	# The detached fixture still exists for assertions, but is no longer a live Stage.
+	manager.current_stage = null
 	await get_tree().process_frame
 	await get_tree().process_frame
 	check(provider._exiting and provider._active_wave == 0, "detached Stage cannot advance wave or create timer")

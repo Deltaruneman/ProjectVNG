@@ -1,0 +1,307 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:50)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS Castle exit points to B2 and preserves clear lock
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS animated Castle door carries fractional HP into B2
+PASS Castle door lands at authored B2 entrance
+PASS B2 arrival preserves contact/F checkpoint policy
+PASS physical checkpoint contact saves B2
+PASS tower locked before actual room clears
+PASS hidden wall refuses discovery before host combat clear
+PASS hidden wall refuses discovery before host combat clear
+PASS hidden wall refuses discovery before host combat clear
+PASS hidden wall refuses discovery before host combat clear
+PASS Hall connected native floor path
+PASS Hall real body trigger starts encounter
+PASS Hall gate locks
+PASS Hall physical barrier
+PASS Hall gate locks
+PASS Hall physical barrier
+PASS Hall gate locks
+PASS Hall physical barrier
+PASS Hall gate locks
+PASS Hall physical barrier
+PASS Hall wave1 actual enemies
+PASS Hall native AI room/navigation
+PASS Hall native AI room/navigation
+PASS Hall native AI room/navigation
+PASS Hall native wave HUD
+PASS Hall wave2 actual enemies
+PASS Hall native AI room/navigation
+PASS Hall native AI room/navigation
+PASS Hall native AI room/navigation
+PASS Hall native AI room/navigation
+PASS Hall native wave HUD
+PASS Hall both native waves cleared by damage
+PASS Hall gate reopens
+PASS Hall physical barrier
+PASS Hall gate reopens
+PASS Hall physical barrier
+PASS Hall gate reopens
+PASS Hall physical barrier
+PASS Hall gate reopens
+PASS Hall physical barrier
+PASS Hall single reward chest
+PASS Hall native Arcana reward
+PASS Hall persistent unique loot roll
+PASS tower stays locked until all five chambers
+PASS Armory connected native floor path
+PASS Armory real body trigger starts encounter
+PASS Armory gate locks
+PASS Armory physical barrier
+PASS Armory wave1 actual enemies
+PASS Armory native AI room/navigation
+PASS Armory native AI room/navigation
+PASS Armory native AI room/navigation
+PASS Armory native wave HUD
+PASS Armory wave2 actual enemies
+PASS Armory native AI room/navigation
+PASS Armory native AI room/navigation
+PASS Armory native AI room/navigation
+PASS Armory native AI room/navigation
+PASS Armory native wave HUD
+PASS Armory both native waves cleared by damage
+PASS Armory gate reopens
+PASS Armory physical barrier
+PASS Armory single reward chest
+PASS Armory native Arcana reward
+PASS Armory persistent unique loot roll
+PASS tower stays locked until all five chambers
+PASS Reliquary wall F eligible after host clear
+PASS Reliquary no secret chest HUD leak
+PASS Reliquary concealed wall physically blocks
+PASS Reliquary real F reveals persistent room
+PASS Reliquary passage physically opens
+PASS Reliquary double interaction cannot reroll
+PASS Archives connected native floor path
+PASS Archives real body trigger starts encounter
+PASS Archives gate locks
+PASS Archives physical barrier
+PASS Archives gate locks
+PASS Archives physical barrier
+PASS Archives wave1 actual enemies
+PASS Archives native AI room/navigation
+PASS Archives native AI room/navigation
+PASS Archives native AI room/navigation
+PASS Archives native wave HUD
+PASS Archives wave2 actual enemies
+PASS Archives native AI room/navigation
+PASS Archives native AI room/navigation
+PASS Archives native AI room/navigation
+PASS Archives native AI room/navigation
+PASS Archives native wave HUD
+PASS Archives both native waves cleared by damage
+PASS Archives gate reopens
+PASS Archives physical barrier
+PASS Archives gate reopens
+PASS Archives physical barrier
+PASS Archives single reward chest
+PASS Archives native Arcana reward
+PASS Archives persistent unique loot roll
+PASS tower stays locked until all five chambers
+PASS Scribe wall F eligible after host clear
+PASS Scribe no secret chest HUD leak
+PASS Scribe concealed wall physically blocks
+PASS Scribe real F reveals persistent room
+PASS Scribe passage physically opens
+PASS Scribe double interaction cannot reroll
+PASS Observatory connected native floor path
+PASS Observatory real body trigger starts encounter
+PASS Observatory gate locks
+PASS Observatory physical barrier
+PASS Observatory gate locks
+PASS Observatory physical barrier
+PASS Observatory wave1 actual enemies
+PASS Observatory native AI room/navigation
+PASS Observatory native AI room/navigation
+PASS Observatory native AI room/navigation
+PASS Observatory native wave HUD
+PASS Observatory wave2 actual enemies
+PASS Observatory native AI room/navigation
+PASS Observatory native AI room/navigation
+PASS Observatory native AI room/navigation
+PASS Observatory native AI room/navigation
+PASS Observatory native wave HUD
+PASS Observatory both native waves cleared by damage
+PASS Observatory gate reopens
+PASS Observatory physical barrier
+PASS Observatory gate reopens
+PASS Observatory physical barrier
+PASS Observatory single reward chest
+PASS Observatory native Arcana reward
+PASS Observatory persistent unique loot roll
+PASS tower stays locked until all five chambers
+PASS Alchemy wall F eligible after host clear
+PASS Alchemy no secret chest HUD leak
+PASS Alchemy concealed wall physically blocks
+PASS Alchemy real F reveals persistent room
+PASS Alchemy passage physically opens
+PASS Alchemy double interaction cannot reroll
+PASS Sanctum connected native floor path
+PASS Sanctum real body trigger starts encounter
+PASS Sanctum gate locks
+PASS Sanctum physical barrier
+PASS Sanctum gate locks
+PASS Sanctum physical barrier
+PASS Sanctum gate locks
+PASS Sanctum physical barrier
+PASS Sanctum wave1 actual enemies
+PASS Sanctum native AI room/navigation
+PASS Sanctum native AI room/navigation
+PASS Sanctum native AI room/navigation
+PASS Sanctum native wave HUD
+PASS Sanctum wave2 actual enemies
+PASS Sanctum native AI room/navigation
+PASS Sanctum native AI room/navigation
+PASS Sanctum native AI room/navigation
+PASS Sanctum native AI room/navigation
+PASS Sanctum native wave HUD
+PASS Sanctum both native waves cleared by damage
+PASS Sanctum gate reopens
+PASS Sanctum physical barrier
+PASS Sanctum gate reopens
+PASS Sanctum physical barrier
+PASS Sanctum gate reopens
+PASS Sanctum physical barrier
+PASS Sanctum single reward chest
+PASS Sanctum native Arcana reward
+PASS Sanctum persistent unique loot roll
+PASS Treasury wall F eligible after host clear
+PASS Treasury no secret chest HUD leak
+PASS Treasury concealed wall physically blocks
+PASS Treasury real F reveals persistent room
+PASS Treasury passage physically opens
+PASS Treasury double interaction cannot reroll
+PASS all actual room completions unlock tower
+Warning: Trying to change to same state
+PASS entry-hall-armory native grounded movement starts
+PASS entry-hall-armory physical connected route arrives at (-12.0, 1.010547, 44.0)
+Warning: Trying to change to same state
+PASS hall-archives-sanctum native grounded movement starts
+PASS hall-archives-sanctum physical connected route arrives at (52.0, 1.010547, 12.0)
+Warning: Trying to change to same state
+PASS branch-loop-and-tower native grounded movement starts
+FAIL branch-loop-and-tower physical connected route arrives at (41.02659, 1.010547, 16.0)
+PASS native disk save/load preserves new discovery and tower flags
+Nhan sat thuong
+PASS actual B2 lethal hit
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+PASS native death reloads B2
+PASS native death returns to B2 checkpoint
+PASS native death restores checkpoint inventory/gold snapshot
+PASS secret discovery persists across native death
+PASS secret discovery persists across native death
+PASS secret discovery persists across native death
+PASS secret discovery persists across native death
+PASS cleared combat does not respawn on death
+PASS cleared combat does not respawn on death
+PASS cleared combat does not respawn on death
+PASS cleared combat does not respawn on death
+PASS cleared combat does not respawn on death
+PASS tower clearance persists on death
+PASS unique B2 chest roll persists across native death
+PASS unique B2 chest roll persists across native death
+PASS unique B2 chest roll persists across native death
+PASS unique B2 chest roll persists across native death
+PASS unique B2 chest roll persists across native death
+PASS unique B2 chest roll persists across native death
+PASS unique B2 chest roll persists across native death
+PASS unique B2 chest roll persists across native death
+PASS unique B2 chest roll persists across native death
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B2 animated return door arrives at old Castle door
+N183_ROOM_CHECKS=203 FAILURES=1

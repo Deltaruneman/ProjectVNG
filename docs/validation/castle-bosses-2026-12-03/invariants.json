@@ -1,0 +1,46 @@
+{
+  "originalSystems": [
+    {
+      "path": "scripts/enemy.gd",
+      "unchanged": true
+    },
+    {
+      "path": "scenes/enemies/enemy_tactics.gd",
+      "unchanged": true
+    },
+    {
+      "path": "scenes/enemies/arcane/arcane_enemy.gd",
+      "unchanged": true
+    },
+    {
+      "path": "scenes/enemies/arcane/undead_executioner.tscn",
+      "unchanged": true
+    },
+    {
+      "path": "scenes/enemies/arcane/necromancer.tscn",
+      "unchanged": true
+    },
+    {
+      "path": "dialog/characters/undead_executioner.dch",
+      "unchanged": true
+    },
+    {
+      "path": "dialog/characters/necromancer.dch",
+      "unchanged": true
+    },
+    {
+      "path": "dialog/timelines/undead_executioner_intro.dtl",
+      "unchanged": true
+    },
+    {
+      "path": "dialog/timelines/necromancer_intro.dtl",
+      "unchanged": true
+    }
+  ],
+  "castleGridMaps": {
+    "count": 9,
+    "unchanged": true
+  },
+  "sourceUidCacheSha256": "b2967a8f6eb8a180222fd9c9f64fc43254750c58439b35b1866aa066a69f0c3d",
+  "assetRuntimeTextures": 3
+}

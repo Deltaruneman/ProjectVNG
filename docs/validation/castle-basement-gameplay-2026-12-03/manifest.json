@@ -1,0 +1,211 @@
+{
+  "task": "N180",
+  "files": [
+    {
+      "path": "levels/level_1/castle.tscn",
+      "purpose": "Native Castle room/gate/wave/navigation configuration; preserve terrain and boss instances."
+    },
+    {
+      "path": "levels/level_1/castle_boss_room.gd",
+      "purpose": "Castle-only final chamber waits for finite waves and authored boss defeat."
+    },
+    {
+      "path": "levels/level_1/castle_boss_room.gd.uid",
+      "purpose": "Godot identity for Castle boss room adapter."
+    },
+    {
+      "path": "levels/level_1/castle_f2_progress.gd",
+      "purpose": "Unlock existing exit flag after all three native rooms clear."
+    },
+    {
+      "path": "levels/level_1/castle_floors.gd",
+      "purpose": "Old whole-floor clear migration and existing bosses bound to room awareness."
+    },
+    {
+      "path": "levels/level_1/garden.tscn",
+      "purpose": "Enable Garden–Castle route, preserve transition story."
+    },
+    {
+      "path": "scripts/autoload/game_manager.gd",
+      "purpose": "Successful split-Basement arrival checkpoint; distinguish live return from death/Continue."
+    },
+    {
+      "path": "tests/castle_basement_gameplay_check.gd",
+      "purpose": "Isolated rendered real scene/player main and edge regressions."
+    },
+    {
+      "path": "tests/castle_basement_gameplay_check.gd.uid",
+      "purpose": "Godot identity for new regression script."
+    },
+    {
+      "path": "tests/basement_route_story_check.gd",
+      "purpose": "Update old Castle Coming Soon assertion to authorized playable route."
+    },
+    {
+      "path": "specs/001-integrate-basement-stage/tasks.md",
+      "purpose": "Cumulative N180 scope/AC/status/limits, preserving N179."
+    },
+    {
+      "path": "specs/001-integrate-basement-stage/validation.md",
+      "purpose": "Cumulative N180 evidence/limits, preserving N179."
+    },
+    {
+      "path": "docs/project-changes-2026-11-14.txt",
+      "purpose": "Cumulative file/purpose/integration/evidence/error/unfinished-work ledger."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/setup.json",
+      "purpose": "Machine-readable setup, static invariants or source/trial hashes."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/import.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-first.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-second-console.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-second-stderr.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-second.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-third-console.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-third-stderr.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-third.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/first-f1-boss-lock.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/first-f2-b-wave.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/invariants.json",
+      "purpose": "Machine-readable setup, static invariants or source/trial hashes."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/story-route-console.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/story-route-stderr.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/story-route.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/legacy-checkpoint-console.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/legacy-checkpoint-stderr.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/legacy-checkpoint.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-edge-console.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-edge-stderr.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-edge.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-edge-final-console.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-edge-final-stderr.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/native-edge-final.log",
+      "purpose": "Exact engine/console/stderr diagnostics; accepted/historical outcomes distinguished in README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/final-f1-boss-lock.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/n180-F2-A-clear.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/n180-F2-A-wave.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/n180-F2-B-clear.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/n180-F2-B-wave.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/n180-F2-C-clear.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/n180-F2-C-wave.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/n180-f2-reload.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/final-f2-reload.png",
+      "purpose": "Native screenshot; final/historical capture identified by filename and README."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/README.md",
+      "purpose": "Setup, behavior, native results, history, diagnostics and unverified work."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/hashes.json",
+      "purpose": "Machine-readable setup, static invariants or source/trial hashes."
+    },
+    {
+      "path": "docs/validation/castle-basement-gameplay-2026-12-03/manifest.json",
+      "purpose": "Complete included-file/purpose inventory; observed caches recorded separately."
+    }
+  ],
+  "observedPreservedCaches": [
+    {
+      "path": ".godot/uid_cache.bin",
+      "purpose": "Incoming tracked cache; SHA unchanged in recorded checks; never hand-edited/discarded."
+    },
+    {
+      "path": ".godot/scene_groups_cache.cfg",
+      "purpose": "Open editor reordered Castle/Garden sections; retained observed cache update, no hand edit or review acceptance."
+    }
+  ]
+}

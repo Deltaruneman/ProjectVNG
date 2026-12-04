@@ -1,0 +1,10 @@
+{
+  "no_runtime_layout_builder": true,
+  "serialized_floor": true,
+  "stair_module_count": true,
+  "route_markers_serialized": true,
+  "room_count": true,
+  "secret_room_count": true,
+  "serialized_export_references": true,
+  "all_source_trial_hashes_equal": true
+}

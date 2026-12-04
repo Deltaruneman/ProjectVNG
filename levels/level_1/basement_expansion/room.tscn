@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/objects/room/basement_room.gd" id="room"]
+[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="gate"]
+[ext_resource type="Script" path="res://levels/objects/room/room_wave_spawner.gd" id="waves"]
+[ext_resource type="Resource" path="res://levels/level_1/basement_expansion/b1_waves.tres" id="config"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="torch"]
+
+[sub_resource type="BoxShape3D" id="trigger"]
+size = Vector3(24, 3, 16)
+
+[node name="AnnexRoom" type="Node3D" node_paths=PackedStringArray("enemies", "entry_gates", "clear_reward", "wave_spawner")]
+script = ExtResource("room")
+enemies = NodePath("Enemies")
+entry_gates = [NodePath("EastGate"), NodePath("WestGate")]
+clear_reward = NodePath("ClearReward")
+wave_spawner = NodePath("WaveSpawner")
+
+[node name="Trigger" type="Area3D" parent="."]
+position = Vector3(0, 2, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger"]
+shape = SubResource("trigger")
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="EastGate" parent="." instance=ExtResource("gate")]
+position = Vector3(16, 1, 0)
+rotation_degrees = Vector3(0, 90, 0)
+width = 6.0
+
+[node name="WestGate" parent="." instance=ExtResource("gate")]
+position = Vector3(-16, 1, 0)
+rotation_degrees = Vector3(0, 90, 0)
+width = 6.0
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="NorthWest" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(-9, 1, -5)
+
+[node name="NorthEast" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(9, 1, -5)
+
+[node name="SouthWest" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(-9, 1, 5)
+
+[node name="SouthEast" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(9, 1, 5)
+
+[node name="WaveSpawner" type="Node" parent="." node_paths=PackedStringArray("spawn_points", "enemies_container")]
+script = ExtResource("waves")
+config = ExtResource("config")
+spawn_points = NodePath("../SpawnPoints")
+enemies_container = NodePath("../Enemies")
+
+[node name="ClearReward" type="Marker3D" parent="."]
+position = Vector3(0, 1, 0)
+
+[node name="NorthLight" type="OmniLight3D" parent="."]
+position = Vector3(-12, 3, -9)
+light_color = Color(1, 0.63, 0.28, 1)
+light_energy = 2.0
+omni_range = 15.0
+shadow_enabled = false
+
+[node name="Torch" parent="NorthLight" instance=ExtResource("torch")]
+position = Vector3(0, -1, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="SouthLight" type="OmniLight3D" parent="."]
+position = Vector3(12, 3, 9)
+light_color = Color(1, 0.63, 0.28, 1)
+light_energy = 2.0
+omni_range = 15.0
+shadow_enabled = false
+
+[node name="Torch" parent="SouthLight" instance=ExtResource("torch")]
+position = Vector3(0, -1, 0)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.4, 1.4, 1.4)

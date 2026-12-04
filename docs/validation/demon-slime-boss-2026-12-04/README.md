@@ -1,0 +1,23 @@
+# N189 — Demon Slime secret boss, B1
+
+Direct user supplied assets/monsters/boss_demon_slime_FREE_v1.0 and requested all asset skills, Dark Fairy-style boss HP and explicitly two phases. This adds a separate optional B1 boss while retaining the N188 B2 Executioner chamber and N187 map expansion. No independent reviewer/owner acceptance inferred.
+
+## Supplied animation coverage
+
+Aseprite metadata:288x160,60frames,100ms/frame. Tags d_idle0..5, d_walk6..17, d_cleave18..32, d_take_hit33..37, death38..59. PNG sheet6336x800 is22columns with one animation per row. Runtime includes6idle,12walk,15Cleave,5hurt and22death frames, nearest filtering. Positive vertical pixel offset anchors the bottom of the billboard at the physical feet, rather than raising a large sprite in world space. Native source poses/actual final screenshots inspected. Asset has one authored attack, Cleave; phase2 combo is a local gameplay variant, not additional supplied skill animation. User art is unchanged; asset-inventory.json records originals and normal Editor import companions separately. Missing ANIMATION_GUIDE.md reference was searched; parsed original Aseprite metadata provides actual timing/pivot evidence. No new external assets/license claims or pixel VFX authored. Existing player slash/ice-shield and shared BattleFX remain unchanged.
+
+## Two phases — requested check
+
+200HP. Phase1 single Cleave,0.55s hollow blinking warning plus authored1.5s animation, damage once at frame11/time1.0s. At100HP or below, one-way phase2 transition, no healing/stacking or shortened active tell: warm tint,1.2x native chase speed,0.7x cooldown, two Cleaves each with its own0.45s committed warning. Heading locks separately before each tell. Finite4.8m cone/dot0.45, correct floor/line-of-sight/living room target, source-attributed native damage. Normal hits do not stun-lock; actual Player parry interrupts into supplied hurt and cancels combo. Native slow, freeze, stun and burn preserved. Collision/floor-safe room-aware approach uses existing enemy helpers and map-local union navigation.
+
+## Dark Fairy-style boss health — requested check
+
+Exact ui/healthbar_full.tres and healthbar_empty.tres, centered native TextureProgressBar, name/phase label, current/max HP. Positioned below Player/cycle status and above encounter text; generic mob bar removed only on this boss. Visible only while alive and fighting in this room; hides outside, on lethal hit and unload. Final phase1, phase2 and captured native windup images inspected.
+
+## Secret encounter and verification
+
+B1/Expansion/SlimeArenaDoor at(-63,57), requires WardenStores clear. Actual F opens saved collision; actual walk/overlap locks combat gate. Three native guards then one Demon Slime. Full22-frame death completes before once-only defeated signal/room reward.10XP uses unique mini_boss:demon_slime_b1 pickup ID. Discovery b1_secret_slime_open, clear b1_secret_slime_clear, chest b1_secret_slime_reward; no main-boss bypass. Actual mid-boss death restores B1 checkpoint and discovered door but resets incomplete boss to full phase1, with no premature reward. Disk save/read and reload retain completed boss/unique loot and prevent respawn.
+
+Final rendered boss-final-hud.log71/71,0failures,exit0,zero SCRIPT ERROR; complete integrated final checks966/966 (results.json). Actual impacts/misses/wall/floor/dodge/parry/statuses/natural chase/phase transition/combo/speed/recovery, animation lengths/counts, HUD values, death and persistence. Controlled placement/fast-forward and lethal HurtArea hits isolate contracts; screenshot warning is held for a readable native-pose capture, and blink alpha is checked separately. This is not natural full-campaign balance testing. Source/trial hashes match.
+
+Initial locked-gate navigation assertion incorrectly demanded an outside-to-inside route after the gate closed; test now checks arena graph internally. An attack-completion fixture waited only for idle, allowing walking to continue into a later attack during a range-miss test; accepts idle/walk after the sequence. Initial oversized world-space sprite pivot and HUD/cycle overlap corrected and visually inspected; dedicated mob bar removed. Historical boss-first/boss-final/boss-accepted logs remain separate; boss-final-hud is final. Existing UID/anchor warnings and12 ObjectDB/1resource shutdown diagnostics remain. No shared Player/enemy base/old boss/HP HUD/save schema edits. No source cache hand edit/discard, map/library generator, production saves, Web export/publication/commit/push. Natural difficulty/performance/devices and independent review remain unverified. Exact included files/purposes in manifest.json and cumulative ledger.

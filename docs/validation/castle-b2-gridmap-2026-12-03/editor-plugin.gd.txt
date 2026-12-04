@@ -1,0 +1,34 @@
+@tool
+extends EditorPlugin
+func _enter_tree() -> void:
+	print("N184_EDITOR_PLUGIN_STARTED ",OS.get_user_data_dir())
+	verify.call_deferred()
+func verify() -> void:
+	if not "N184" in OS.get_user_data_dir(): return
+	await get_tree().create_timer(2.0).timeout
+	EditorInterface.open_scene_from_path("res://levels/level_1/castle_b2.tscn")
+	await get_tree().create_timer(3.0).timeout
+	var scene := EditorInterface.get_edited_scene_root()
+	if scene == null:
+		push_error("N184 editor failed to open scene")
+		get_tree().quit(2)
+		return
+	var floor: GridMap = scene.get_node("World/Floor")
+	var before := floor.get_used_cells().size()
+	floor.set_cell_item(Vector3i(100,0,100),26)
+	var walls: GridMap = scene.get_node("World/WallsNorthSouth")
+	walls.set_cell_item(Vector3i(100,0,100),0)
+	var points := scene.get_node("TowerAscent/RoutePoints")
+	var marker: Marker3D = points.get_child(1)
+	marker.position.x += 0.25
+	EditorInterface.save_scene_as("res://levels/level_1/castle_b2_editor_fixture.tscn")
+	await get_tree().process_frame
+	var saved := FileAccess.file_exists("res://levels/level_1/castle_b2_editor_fixture.tscn")
+	print("N184_EDITOR_SAVE=",saved," FLOOR_BEFORE=",before," FLOOR_AFTER=",floor.get_used_cells().size()," EDITOR_SECRET_VISIBLE=",scene.get_node("SecretRooms/Reliquary").visible," STAIR_GRIDS=",scene.get_node("TowerFlights").get_child_count())
+	await get_tree().process_frame
+	var packed: PackedScene = load("res://levels/level_1/castle_b2_editor_fixture.tscn")
+	var checked: Node = packed.instantiate()
+	var okay: bool = checked.get_node("World/Floor").get_cell_item(Vector3i(100,0,100)) == 26 and checked.get_node("World/WallsNorthSouth").get_cell_item(Vector3i(100,0,100)) == 0 and is_equal_approx(checked.get_node("TowerAscent/RoutePoints").get_child(1).position.x,marker.position.x)
+	print("N184_EDITOR_REOPEN=",okay)
+	checked.free()
+	get_tree().quit(0 if saved and okay else 1)

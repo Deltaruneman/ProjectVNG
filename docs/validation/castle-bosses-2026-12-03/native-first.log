@@ -1,0 +1,124 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:50)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS actual Castle replaces both boss instances at stable encounter paths
+PASS bringer real boss stats/group
+PASS bringer named HP HUD visible in actual chamber
+PASS bringer full animation idle
+PASS bringer full animation walk
+PASS bringer full animation attack
+PASS bringer full animation cast
+PASS bringer full animation hurt
+PASS bringer full animation death
+PASS bringer visible committed warning before damage
+PASS bringer warning has no damage
+Nhan sat thuong
+PASS bringer real animation impact damages in range
+PASS bringer attack has recovery
+PASS bringer dodge behind locked heading avoids damage
+PASS bringer another floor is not hit
+PASS bringer ordinary hit damages without cancelling boss tell
+Nhan sat thuong
+FAIL bringer actual Player parry interrupts boss into hurt
+PASS bringer parry removes tell
+PASS bringer freeze holds windup and damage timing
+Nhan sat thuong
+PASS bringer native slow changes approach speed
+PASS bringer slow recovers baseline
+PASS bringer native burn deals fractional damage
+PASS bringer below-half phase without healing
+PASS bringer phase remains one-way without stat stacking
+PASS Bringer enraged cast creates two bounded pillars
+PASS pillar warns before damaging
+Nhan sat thuong
+PASS pillar actual visible rise damages target
+PASS pillar finite animation cleanup
+PASS pillar locks original ground point and sideways escape avoids damage
+PASS parry cancels remaining owned pillar effects
+PASS bringer real lethal hit emits defeat once and animates death
+PASS bringer death clears owned hazards
+PASS bringer death releases body collision and hides HP HUD
+PASS bringer death animation completes and frees actor
+PASS Bringer keeps existing clear flag and exactly one boss chest
+PASS nightborne real boss stats/group
+PASS nightborne named HP HUD visible in actual chamber
+PASS nightborne full animation idle
+PASS nightborne full animation walk
+PASS nightborne full animation attack
+PASS nightborne full animation cast
+PASS nightborne full animation hurt
+PASS nightborne full animation death
+PASS nightborne visible committed warning before damage
+PASS nightborne warning has no damage
+Nhan sat thuong
+Nhan sat thuong
+PASS nightborne real animation impact damages in range
+PASS nightborne attack has recovery
+PASS nightborne dodge behind locked heading avoids damage
+PASS nightborne another floor is not hit
+PASS nightborne ordinary hit damages without cancelling boss tell
+Nhan sat thuong
+Nhan sat thuong
+FAIL nightborne actual Player parry interrupts boss into hurt
+PASS nightborne parry removes tell
+PASS nightborne freeze holds windup and damage timing
+Nhan sat thuong
+Nhan sat thuong
+PASS nightborne native slow changes approach speed
+PASS nightborne slow recovers baseline
+PASS nightborne native burn deals fractional damage
+PASS nightborne below-half phase without healing
+PASS nightborne phase remains one-way without stat stacking
+PASS NightBorne real dash commits original heading after dodge
+PASS NightBorne dash can be dodged
+Nhan sat thuong
+Nhan sat thuong
+Nhan sat thuong
+PASS NightBorne native animation dispatches three finite combo impacts
+PASS dash body collision and damage line-of-sight respect wall
+PASS nightborne real lethal hit emits defeat once and animates death
+PASS nightborne death clears owned hazards
+PASS nightborne death releases body collision and hides HP HUD
+PASS nightborne death animation completes and frees actor
+PASS NightBorne keeps existing clear flag and exactly one boss chest
+N181_CHECKS=67 FAILURES=2

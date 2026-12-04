@@ -1,0 +1,60 @@
+[
+  {
+    "floor": 1,
+    "map": "Floor",
+    "old_cells": 913,
+    "new_cells": 1562,
+    "changed_old": []
+  },
+  {
+    "floor": 1,
+    "map": "Wall",
+    "old_cells": 288,
+    "new_cells": 507,
+    "changed_old": [
+      [
+        "7,14",
+        1441974
+      ],
+      [
+        "7,15",
+        1441974
+      ],
+      [
+        "7,16",
+        1441974
+      ]
+    ]
+  },
+  {
+    "floor": 1,
+    "other_changed_existing_nodes": []
+  },
+  {
+    "floor": 2,
+    "map": "Floor",
+    "old_cells": 901,
+    "new_cells": 1588,
+    "changed_old": []
+  },
+  {
+    "floor": 2,
+    "map": "Wall",
+    "old_cells": 268,
+    "new_cells": 495,
+    "changed_old": [
+      [
+        "21,13",
+        1441974
+      ],
+      [
+        "21,14",
+        1441974
+      ]
+    ]
+  },
+  {
+    "floor": 2,
+    "other_changed_existing_nodes": []
+  }
+]

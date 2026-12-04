@@ -299,15 +299,24 @@ func _play_spawn_effect() -> void:
 
 
 var _stair_route := PackedVector3Array()
+var _stair_speed_override := -1.0
 var _stair_stuck_time := 0.0
 var _ladder_climb := false
 
 
-func start_automatic_stairs(route: PackedVector3Array, ladder: bool = false) -> bool:
+func start_automatic_stairs(route: PackedVector3Array, ladder: bool = false, duration_seconds: float = 0.0) -> bool:
 	if route.is_empty() or not can_interact() or not is_on_floor() \
 			or fsm.current_state.name.to_lower() not in ["idle", "run"]:
 		return false
 	_cancel_skill_aim()
+	_stair_speed_override = -1.0
+	if duration_seconds > 0.0 and not ladder:
+		var distance := 0.0
+		var previous := global_position
+		for point in route:
+			distance += previous.distance_to(point)
+			previous = point
+		_stair_speed_override = distance / duration_seconds
 	_stair_route = route
 	_ladder_climb = ladder
 	_stair_stuck_time = 0.0
@@ -325,6 +334,7 @@ func is_climbing_ladder() -> bool:
 
 func stop_automatic_stairs() -> void:
 	_stair_route.clear()
+	_stair_speed_override = -1.0
 	_ladder_climb = false
 	velocity.y = 0.0
 	stop_horizontal()
@@ -348,7 +358,8 @@ func _update_automatic_stairs(delta: float) -> void:
 		if _stair_route.is_empty():
 			stop_automatic_stairs()
 		return
-	var motion := horizontal.normalized() * minf(movement_speed, horizontal.length() / maxf(delta, 0.001))
+	var stair_speed := _stair_speed_override if _stair_speed_override > 0.0 else movement_speed
+	var motion := horizontal.normalized() * minf(stair_speed, horizontal.length() / maxf(delta, 0.001))
 	if _ladder_climb and absf(offset.y) > 0.06 and horizontal.length() < 0.12:
 		face_movement(Vector3.FORWARD) # B1 ladder is mounted on the north (-Z) shaft wall.
 	else:

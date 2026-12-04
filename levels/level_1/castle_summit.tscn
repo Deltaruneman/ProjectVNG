@@ -1,0 +1,22 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://levels/level_1/castle_b2/summit_landing.gd" id="stage"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.045,0.05,0.075,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7,0.72,0.8,1)
+ambient_light_energy = 0.75
+[node name="Stage" type="Node3D"]
+script = ExtResource("stage")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55,-30,0)
+light_energy = 0.8
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0,1.2,-3.8)
+[node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("camera")]
+target = NodePath("../Player")
+[node name="Bullets" type="Node3D" parent="."]

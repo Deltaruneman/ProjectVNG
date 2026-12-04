@@ -1,0 +1,32 @@
+[
+  {
+    "name": "cloud-soft",
+    "url": "https://static.poly.pizza/46e91434-8a45-4ed8-9ebc-239e1bc176f3.glb",
+    "source": "https://poly.pizza/m/P1cMV8qtN2",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "license_evidence": "Per-model page states Public Domain (CC0), uploaded2021",
+    "sha256": "682902c5c8fe3f922d0b65056234a611842cffc608c27383b73a18741d8a36b7",
+    "bytes": 12872
+  },
+  {
+    "name": "cloud-billow",
+    "url": "https://static.poly.pizza/d9268957-7e64-408f-8bb7-14125af33081.glb",
+    "source": "https://poly.pizza/m/KdFNOVn1Gf",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "license_evidence": "Per-model page states Public Domain (CC0), uploaded2021",
+    "sha256": "6e6d529a81c239f936f933f38ee3b529a418a3247deeaa122b9b313a5a8bc21d",
+    "bytes": 27608
+  },
+  {
+    "name": "cloud-wide",
+    "url": "https://static.poly.pizza/a5428a3e-de9a-4ff5-831f-8d07bc5db475.glb",
+    "source": "https://poly.pizza/m/pjiBiLJwAl",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "license_evidence": "Per-model page states Public Domain (CC0), uploaded2021",
+    "sha256": "08a8d12f1a55ac389db47fff76ec0a36fd66d66df71662d683335b1b2d3089ab",
+    "bytes": 27608
+  }
+]

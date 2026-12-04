@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://levels/level_1/castle_b2/mist_veil.gdshader" id="1_uajdx"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_uajdx")
+shader_parameter/phase = null
+shader_parameter/opacity = null

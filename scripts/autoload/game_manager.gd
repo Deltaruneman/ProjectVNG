@@ -173,6 +173,8 @@ var current_stage: Stage = null
 ## Where the next stage puts the fox: a door id or a checkpoint id. "" = the stage's default spot
 ## (wherever the Player node sits in the scene).
 var pending_spawn := ""
+## Source of a live door arrival; empty for death/Continue/new game.
+var _arrival_from_stage := ""
 ## The last checkpoint the fox touched. Both "" = none yet.
 var checkpoint_stage := ""
 var checkpoint_id := ""
@@ -252,6 +254,7 @@ func change_stage(stage_path: String, spawn_name: String = "", keep_health: bool
 		health = current_stage.player.health
 		if health <= 0:
 			return    # a dead fox goes nowhere: respawn() takes it from here, with full health
+	_arrival_from_stage = current_stage.scene_file_path if keep_health and is_instance_valid(current_stage) else ""
 	_end_dialogue()
 	_changing = true
 	pending_spawn = spawn_name
@@ -294,6 +297,7 @@ func _begin_scene_change(path: String) -> void:
 func _scene_load_finished(success: bool) -> void:
 	_changing = false
 	if not success:
+		_arrival_from_stage = ""
 		pending_spawn = ""
 		player_health = -1.0
 		scene_change_failed.emit()
@@ -340,11 +344,38 @@ func register_stage(stage: Stage) -> void:
 				pending_spawn = checkpoint_id
 	if player_health > 0:
 		stage.player.health = player_health
+	var arrival_valid := true
 	if pending_spawn != "":
-		stage.place_player_at(pending_spawn)
+		arrival_valid = stage.place_player_at(pending_spawn)
 		pending_spawn = ""
+	if arrival_valid:
+		_checkpoint_basement_arrival(stage)
+	_arrival_from_stage = ""
 	stage_changed.emit(stage)
 	_restore_thrown_weapon.call_deferred(stage)
+
+
+## Split-floor arrivals use the authored checkpoint without requiring contact.
+## Legacy integrated Basement and Castle retain their existing activation rules.
+func _checkpoint_basement_arrival(stage: Stage) -> void:
+	const FLOOR_CHECKPOINTS := {
+		"res://levels/level_1/basement_1.tscn": "f1_start",
+		"res://levels/level_1/basement_2.tscn": "f2_start",
+		"res://levels/level_1/basement_3.tscn": "f3_start",
+	}
+	var id: String = FLOOR_CHECKPOINTS.get(stage.scene_file_path, "")
+	if id.is_empty() or has_checkpoint_conflict() or stage.player.health <= 0.0:
+		return
+	if checkpoint_stage == stage.scene_file_path and checkpoint_id == id \
+			and (_arrival_from_stage.is_empty() or _arrival_from_stage == stage.scene_file_path):
+		return # Only a live arrival from another scene can refresh this snapshot.
+	var declared := 0
+	for point: Node in get_tree().get_nodes_in_group("spawn_points"):
+		if stage.is_ancestor_of(point) and point.get("id") == id \
+				and point.get_node_or_null("Spawn") is Marker3D:
+			declared += 1
+	if declared == 1:
+		set_checkpoint(stage.scene_file_path, id)
 
 
 ## A scene that isn't a Stage (the test yard, a menu) never calls register_stage(), so nothing else
@@ -850,6 +881,7 @@ func new_game() -> void:
 
 ## Forgets everything held in memory, as if the game had just started without a save file.
 func reset() -> void:
+	_arrival_from_stage = ""
 	_cycle_save_elapsed = 0.0
 	current_stage = null
 	pending_spawn = ""

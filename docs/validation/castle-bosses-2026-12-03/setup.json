@@ -1,0 +1,23 @@
+{
+  "trial": "C:/Users/BaoHo/AppData/Local/Temp/ArcanaVisualTrial-8b43ebc038cc4c6597d86c6588e3e784",
+  "customUserDir": "ArcanaWaveN87CastleN181",
+  "files": [
+    "scenes/enemies/castle/castle_boss.gd",
+    "scenes/enemies/castle/castle_boss_animations.gd",
+    "scenes/enemies/castle/shadow_pillar.gd",
+    "scenes/enemies/castle/castle_boss_hud.gd",
+    "scenes/enemies/castle/bringer_of_death.tscn",
+    "scenes/enemies/castle/nightborne.tscn",
+    "levels/level_1/castle.tscn",
+    "levels/level_1/castle_story.gd",
+    "dialog/characters/bringer_of_death.dch",
+    "dialog/characters/nightborne.dch",
+    "dialog/portraits/bringer_of_death.tres",
+    "dialog/portraits/nightborne.tres",
+    "dialog/timelines/bringer_of_death_intro.dtl",
+    "dialog/timelines/nightborne_intro.dtl",
+    "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_1.png",
+    "assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet.png",
+    "assets/monsters/NightBorne/NightBorne.png"
+  ]
+}

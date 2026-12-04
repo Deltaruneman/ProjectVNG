@@ -1,0 +1,344 @@
+{
+  "bringerTile": [
+    140,
+    93
+  ],
+  "sheet": [
+    1120,
+    744
+  ],
+  "bringerFrames": [
+    {
+      "animation": "Idle",
+      "frame": 1,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Idle",
+      "frame": 2,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Idle",
+      "frame": 3,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Idle",
+      "frame": 4,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Idle",
+      "frame": 5,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Idle",
+      "frame": 6,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Idle",
+      "frame": 7,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Idle",
+      "frame": 8,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Walk",
+      "frame": 1,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Walk",
+      "frame": 2,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Walk",
+      "frame": 3,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Walk",
+      "frame": 4,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Walk",
+      "frame": 5,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Walk",
+      "frame": 6,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Walk",
+      "frame": 7,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Walk",
+      "frame": 8,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Attack",
+      "frame": 1,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Attack",
+      "frame": 2,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Attack",
+      "frame": 3,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Attack",
+      "frame": 4,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Attack",
+      "frame": 5,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Attack",
+      "frame": 6,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Attack",
+      "frame": 7,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Attack",
+      "frame": 8,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Attack",
+      "frame": 9,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Attack",
+      "frame": 10,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Hurt",
+      "frame": 1,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Hurt",
+      "frame": 2,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Hurt",
+      "frame": 3,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Death",
+      "frame": 1,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Death",
+      "frame": 2,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Death",
+      "frame": 3,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Death",
+      "frame": 4,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Death",
+      "frame": 5,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Death",
+      "frame": 6,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Death",
+      "frame": 7,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Death",
+      "frame": 8,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Death",
+      "frame": 9,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Death",
+      "frame": 10,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Cast",
+      "frame": 1,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Cast",
+      "frame": 2,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Cast",
+      "frame": 3,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Cast",
+      "frame": 4,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Cast",
+      "frame": 5,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Cast",
+      "frame": 6,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Cast",
+      "frame": 7,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Cast",
+      "frame": 8,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Cast",
+      "frame": 9,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 1,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 2,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 3,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 4,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 5,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 6,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 7,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 8,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 9,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 10,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 11,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 12,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 13,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 14,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 15,
+      "matchesIndividual": true
+    },
+    {
+      "animation": "Spell",
+      "frame": 16,
+      "matchesIndividual": true
+    }
+  ],
+  "bringerMatches": 64,
+  "nightborneTile": [
+    80,
+    80
+  ],
+  "nightborneGifFrames": {
+    "NightBorne_attack.gif": 12,
+    "NightBorne_death..gif": 23,
+    "NightBorne_hurt.gif": 5,
+    "NightBorne_idle.gif": 9,
+    "NightBorne_run.gif": 6
+  }
+}

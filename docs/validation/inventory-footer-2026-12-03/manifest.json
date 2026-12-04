@@ -1,0 +1,90 @@
+[
+  {
+    "file": "ui/inventory_menu.gd",
+    "purpose": "N179 footer width sharing and centered shortcut/status sizing"
+  },
+  {
+    "file": "tests/inventory_footer_check.gd",
+    "purpose": "Isolated real Player/menu mouse input and feedback geometry regression"
+  },
+  {
+    "file": "tests/inventory_footer_check.tscn",
+    "purpose": "Regression entry scene"
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "N179 owner/scope/acceptance and final task state"
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "N179 actual verification and remaining limits"
+  },
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Cumulative task/file/integration/verification/error/review record"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-baseline-console.log",
+    "purpose": "Exact native baseline/final diagnostics; see README for fixture error and accepted runs"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-baseline-input-console.log",
+    "purpose": "Exact native baseline/final diagnostics; see README for fixture error and accepted runs"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-baseline-input-stderr.log",
+    "purpose": "Exact native baseline/final diagnostics; see README for fixture error and accepted runs"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-baseline-input.log",
+    "purpose": "Exact native baseline/final diagnostics; see README for fixture error and accepted runs"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-baseline-stderr.log",
+    "purpose": "Exact native baseline/final diagnostics; see README for fixture error and accepted runs"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-baseline.log",
+    "purpose": "Exact native baseline/final diagnostics; see README for fixture error and accepted runs"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-enchant-720x1280.png",
+    "purpose": "Final native menu rendering evidence"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-enchant-success.png",
+    "purpose": "Final native menu rendering evidence"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-final-console.log",
+    "purpose": "Exact native baseline/final diagnostics; see README for fixture error and accepted runs"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-final-stderr.log",
+    "purpose": "Exact native baseline/final diagnostics; see README for fixture error and accepted runs"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-final.log",
+    "purpose": "Exact native baseline/final diagnostics; see README for fixture error and accepted runs"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-potion-rejection.png",
+    "purpose": "Final native menu rendering evidence"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/footer-potion-success.png",
+    "purpose": "Final native menu rendering evidence"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/hashes.json",
+    "purpose": "Source/trial verification hashes"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/README.md",
+    "purpose": "Setup, root cause, actual results, history and limitations"
+  },
+  {
+    "file": "docs/validation/inventory-footer-2026-12-03/manifest.json",
+    "purpose": "Complete N179 included-file and purpose inventory"
+  }
+]

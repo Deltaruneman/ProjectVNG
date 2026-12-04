@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cjsjys8su473f"]
 
-[ext_resource type="PackedScene" uid="uid://bmu23n8gmjlu7" path="res://scenes/enemies/arcane/undead_executioner.tscn" id="41_a311w"]
-[ext_resource type="PackedScene" uid="uid://dswx33s57ghuo" path="res://scenes/enemies/arcane/necromancer.tscn" id="42_0saqi"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/castle/bringer_of_death.tscn" id="41_a311w"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/castle/nightborne.tscn" id="42_0saqi"]
 [ext_resource type="Script" uid="uid://dlhp1k1nbtcl2" path="res://levels/objects/automatic_stairs.gd" id="auto_stairs"]
 [ext_resource type="PackedScene" uid="uid://b88utee7jpgcg" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_patternA_red.gltf" id="banner_a"]
 [ext_resource type="PackedScene" uid="uid://cwgm1obmh0ell" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_shield_red.gltf" id="banner_shield"]
@@ -20,7 +20,6 @@
 [ext_resource type="PackedScene" uid="uid://bbci3j6okt6t4" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chest_gold.gltf" id="chest_gold"]
 [ext_resource type="PackedScene" uid="uid://bkaqy2gncf158" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="crates"]
 [ext_resource type="PackedScene" uid="uid://nqnelqjpbqm7" path="res://levels/objects/door/door.tscn" id="door"]
-[ext_resource type="PackedScene" path="res://levels/objects/enemy_zone/enemy_zone.tscn" id="enemy_zone"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/arcane/evil_wizard_1.tscn" id="evil_wizard"]
 [ext_resource type="Script" uid="uid://dkhatamvsdsgf" path="res://levels/level_1/castle_f2_progress.gd" id="f2_progress"]
 [ext_resource type="PackedScene" uid="uid://cduartu6sw4kx" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/keg_decorated.gltf" id="keg"]
@@ -44,6 +43,13 @@
 [ext_resource type="PackedScene" uid="uid://c6k78c6ugnnho" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/table_medium.gltf" id="table_medium"]
 [ext_resource type="PackedScene" uid="uid://bt1qk11hd5k2k" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/table_long_decorated_A.gltf" id="table_plain"]
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="torch"]
+
+[ext_resource type="Script" path="res://levels/objects/room/basement_room.gd" id="n180_room"]
+[ext_resource type="Script" path="res://levels/level_1/castle_boss_room.gd" id="n180_boss_room"]
+[ext_resource type="Script" path="res://levels/objects/room/room_wave_spawner.gd" id="n180_wave"]
+[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="n180_gate"]
+[ext_resource type="Resource" path="res://levels/level_1/room_1_waves.tres" id="n180_guard_waves"]
+[ext_resource type="Resource" path="res://levels/level_1/b2_regular_waves.tres" id="n180_mixed_waves"]
 
 [sub_resource type="Environment" id="Environment_castle"]
 background_mode = 1
@@ -112,7 +118,16 @@ size = Vector3(1.7, 1.2, 1.4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_18"]
 size = Vector3(108, 1, 64)
 
-[node name="Stage2" type="Node3D" unique_id=1631021381]
+[sub_resource type="BoxShape3D" id="n180_arena"]
+size = Vector3(26, 3, 26)
+[sub_resource type="BoxShape3D" id="n180_A"]
+size = Vector3(16, 3, 52)
+[sub_resource type="BoxShape3D" id="n180_B"]
+size = Vector3(32, 3, 52)
+[sub_resource type="BoxShape3D" id="n180_C"]
+size = Vector3(24, 3, 52)
+
+[node name="Stage" type="Node3D" unique_id=1631021381]
 script = ExtResource("stage")
 metadata/note = "Castle 2 tầng. F1 (sàn Y = 1): vào từ Garden, đấu Mini Boss, cầu thang lên ở góc tây. F2 (sàn Y = 9): 3 phòng có bãi quái, dọn hết thì mở cửa lên tầng sau. Ô sàn 2 m, ô tường 4 m, mỗi tầng cao 8 m."
 
@@ -990,26 +1005,6 @@ destination = Vector3(0, -8, 19)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("StairEntranceShape")
 
-[node name="EnemyZones" type="Node3D" parent="F2" unique_id=1834619985]
-
-[node name="EnemyZone_A" parent="F2/EnemyZones" unique_id=1211609818 instance=ExtResource("enemy_zone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 14)
-enemy_scene = ExtResource("skeleton_warrior")
-clear_kills = 3
-leash_radius = 10.0
-
-[node name="EnemyZone_B" parent="F2/EnemyZones" unique_id=402312992 instance=ExtResource("enemy_zone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 1, 32)
-enemy_scene = ExtResource("skeleton_mage")
-clear_kills = 3
-leash_radius = 10.0
-
-[node name="EnemyZone_C" parent="F2/EnemyZones" unique_id=1982560900 instance=ExtResource("enemy_zone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 1, 42)
-enemy_scene = ExtResource("evil_wizard")
-clear_kills = 3
-leash_radius = 10.0
-
 [node name="Pillars" type="Node3D" parent="F2" unique_id=888750836]
 metadata/note = "4 cột phòng giữa F2."
 
@@ -1355,9 +1350,11 @@ id = "castle_f2_start"
 [node name="Door_to_next" parent="F2/Transitions" unique_id=131267685 instance=ExtResource("door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 2.6943367)
 id = "castle_to_next"
+target_stage = "res://levels/level_1/castle_b2.tscn"
+target_door = "castle_b2_entry"
 locked = true
 unlock_flag = "castle_f2_cleared"
-metadata/note = "Cửa lên tầng sau (To 4). Khóa tới khi dọn hết bãi quái F2. Gán target_stage/target_door khi có scene tầng sau."
+metadata/note = "Cửa sang Castle B2. Mở sau khi hoàn thành các phòng và boss F2."
 
 [node name="Roof" type="Node3D" parent="." unique_id=1937085599]
 script = ExtResource("roof_script")
@@ -1419,10 +1416,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.96663, 1, 30.08551)
 [node name="NecromancerRewardSpawn" type="Marker3D" parent="." unique_id=695002487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.333824, 9, 14.906113)
 
-[node name="UndeadExecutionerReward" type="Node3D" parent="." unique_id=8275034 node_paths=PackedStringArray("encounters", "clear_reward")]
-script = ExtResource("boss_clear")
+[node name="UndeadExecutionerReward" type="Node3D" parent="." unique_id=8275034 node_paths=PackedStringArray("enemies", "entry_gates", "exit_gates", "clear_reward")]
+script = ExtResource("n180_room")
 clear_flag = "castle_executioner_defeated"
-encounters = NodePath("../UndeadExecutionerEncounter")
+enemies = NodePath("../UndeadExecutionerEncounter")
+entry_gates = [NodePath("../F1/ArenaGates/North"), NodePath("../F1/ArenaGates/South"), NodePath("../F1/ArenaGates/West"), NodePath("../F1/ArenaGates/East")]
+exit_gates = [NodePath("../F1/ArenaGates/Stairs")]
 clear_reward = NodePath("../UndeadExecutionerRewardSpawn")
 clear_reward_chest_id = "castle_undead_executioner"
 
@@ -1435,3 +1434,178 @@ clear_reward_chest_id = "castle_necromancer"
 
 [node name="CastleStory" type="Node" parent="." unique_id=614986181]
 script = ExtResource("castle_story")
+
+[node name="ArenaGates" type="Node3D" parent="F1"]
+
+[node name="North" parent="F1/ArenaGates" instance=ExtResource("n180_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 1, 18)
+width = 28.0
+height = 7.0
+
+[node name="South" parent="F1/ArenaGates" instance=ExtResource("n180_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 1, 46)
+width = 28.0
+height = 7.0
+
+[node name="West" parent="F1/ArenaGates" instance=ExtResource("n180_gate")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 40, 1, 32)
+width = 28.0
+height = 7.0
+
+[node name="East" parent="F1/ArenaGates" instance=ExtResource("n180_gate")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 68, 1, 32)
+width = 28.0
+height = 7.0
+
+[node name="Stairs" parent="F1/ArenaGates" instance=ExtResource("n180_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 45.5)
+width = 6.0
+height = 7.0
+
+[node name="Trigger" type="Area3D" parent="UndeadExecutionerReward"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 2, 32)
+collision_layer = 0
+collision_mask = 2
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UndeadExecutionerReward/Trigger"]
+shape = SubResource("n180_arena")
+[node name="Rooms" type="Node3D" parent="F2"]
+
+[node name="RoomA" type="Node3D" parent="F2/Rooms" node_paths=PackedStringArray("enemies", "entry_gates", "exit_gates", "clear_reward", "wave_spawner")]
+script = ExtResource("n180_room")
+clear_flag = "castle_f2_room_a"
+enemies = NodePath("Enemies")
+entry_gates = [NodePath("Gates/Entry")]
+exit_gates = [NodePath("Gates/Exit")]
+clear_reward = NodePath("ClearReward")
+clear_reward_chest_id = "castle_f2_room_a"
+wave_spawner = NodePath("WaveSpawner")
+[node name="Trigger" type="Area3D" parent="F2/Rooms/RoomA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2, 32)
+collision_layer = 0
+collision_mask = 2
+[node name="CollisionShape3D" type="CollisionShape3D" parent="F2/Rooms/RoomA/Trigger"]
+shape = SubResource("n180_A")
+[node name="Enemies" type="Node3D" parent="F2/Rooms/RoomA"]
+[node name="SpawnPoints" type="Node3D" parent="F2/Rooms/RoomA"]
+[node name="Point1" type="Marker3D" parent="F2/Rooms/RoomA/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1, 10)
+[node name="Point2" type="Marker3D" parent="F2/Rooms/RoomA/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 1, 14)
+[node name="Point3" type="Marker3D" parent="F2/Rooms/RoomA/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1, 50)
+[node name="Point4" type="Marker3D" parent="F2/Rooms/RoomA/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1, 52)
+[node name="WaveSpawner" type="Node" parent="F2/Rooms/RoomA" node_paths=PackedStringArray("spawn_points", "enemies_container")]
+script = ExtResource("n180_wave")
+config = ExtResource("n180_guard_waves")
+spawn_points = NodePath("../SpawnPoints")
+enemies_container = NodePath("../Enemies")
+fall_height = 5.0
+[node name="ClearReward" type="Marker3D" parent="F2/Rooms/RoomA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1, 38)
+[node name="Gates" type="Node3D" parent="F2/Rooms/RoomA"]
+
+[node name="Entry" parent="F2/Rooms/RoomA/Gates" instance=ExtResource("n180_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 26)
+width = 6.0
+height = 7.0
+
+[node name="Exit" parent="F2/Rooms/RoomA/Gates" instance=ExtResource("n180_gate")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 34, 1, 32)
+width = 8.0
+height = 7.0
+
+[node name="RoomB" type="Node3D" parent="F2/Rooms" node_paths=PackedStringArray("enemies", "entry_gates", "exit_gates", "clear_reward", "wave_spawner")]
+script = ExtResource("n180_room")
+clear_flag = "castle_f2_room_b"
+enemies = NodePath("Enemies")
+entry_gates = [NodePath("Gates/Entry")]
+exit_gates = [NodePath("Gates/Exit")]
+clear_reward = NodePath("ClearReward")
+clear_reward_chest_id = "castle_f2_room_b"
+wave_spawner = NodePath("WaveSpawner")
+[node name="Trigger" type="Area3D" parent="F2/Rooms/RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 2, 32)
+collision_layer = 0
+collision_mask = 2
+[node name="CollisionShape3D" type="CollisionShape3D" parent="F2/Rooms/RoomB/Trigger"]
+shape = SubResource("n180_B")
+[node name="Enemies" type="Node3D" parent="F2/Rooms/RoomB"]
+[node name="SpawnPoints" type="Node3D" parent="F2/Rooms/RoomB"]
+[node name="Point1" type="Marker3D" parent="F2/Rooms/RoomB/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 1, 10)
+[node name="Point2" type="Marker3D" parent="F2/Rooms/RoomB/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 1, 12)
+[node name="Point3" type="Marker3D" parent="F2/Rooms/RoomB/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 1, 50)
+[node name="Point4" type="Marker3D" parent="F2/Rooms/RoomB/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 48)
+[node name="WaveSpawner" type="Node" parent="F2/Rooms/RoomB" node_paths=PackedStringArray("spawn_points", "enemies_container")]
+script = ExtResource("n180_wave")
+config = ExtResource("n180_mixed_waves")
+spawn_points = NodePath("../SpawnPoints")
+enemies_container = NodePath("../Enemies")
+fall_height = 5.0
+[node name="ClearReward" type="Marker3D" parent="F2/Rooms/RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 1, 38)
+[node name="Gates" type="Node3D" parent="F2/Rooms/RoomB"]
+
+[node name="Entry" parent="F2/Rooms/RoomB/Gates" instance=ExtResource("n180_gate")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 36, 1, 32)
+width = 8.0
+height = 7.0
+
+[node name="Exit" parent="F2/Rooms/RoomB/Gates" instance=ExtResource("n180_gate")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 74, 1, 32)
+width = 8.0
+height = 7.0
+
+[node name="RoomC" type="Node3D" parent="F2/Rooms" node_paths=PackedStringArray("enemies", "entry_gates", "exit_gates", "clear_reward", "wave_spawner", "boss")]
+script = ExtResource("n180_boss_room")
+boss = NodePath("../../../NecromancerEncounter/Necromancer")
+clear_flag = "castle_f2_room_c"
+enemies = NodePath("Enemies")
+entry_gates = [NodePath("Gates/Entry")]
+exit_gates = []
+clear_reward = NodePath("ClearReward")
+clear_reward_chest_id = "castle_f2_room_c"
+wave_spawner = NodePath("WaveSpawner")
+[node name="Trigger" type="Area3D" parent="F2/Rooms/RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 2, 32)
+collision_layer = 0
+collision_mask = 2
+[node name="CollisionShape3D" type="CollisionShape3D" parent="F2/Rooms/RoomC/Trigger"]
+shape = SubResource("n180_C")
+[node name="Enemies" type="Node3D" parent="F2/Rooms/RoomC"]
+[node name="SpawnPoints" type="Node3D" parent="F2/Rooms/RoomC"]
+[node name="Point1" type="Marker3D" parent="F2/Rooms/RoomC/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 1, 12)
+[node name="Point2" type="Marker3D" parent="F2/Rooms/RoomC/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 20)
+[node name="Point3" type="Marker3D" parent="F2/Rooms/RoomC/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 1, 50)
+[node name="Point4" type="Marker3D" parent="F2/Rooms/RoomC/SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 52)
+[node name="WaveSpawner" type="Node" parent="F2/Rooms/RoomC" node_paths=PackedStringArray("spawn_points", "enemies_container")]
+script = ExtResource("n180_wave")
+config = ExtResource("n180_mixed_waves")
+spawn_points = NodePath("../SpawnPoints")
+enemies_container = NodePath("../Enemies")
+fall_height = 5.0
+[node name="ClearReward" type="Marker3D" parent="F2/Rooms/RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 38)
+[node name="Gates" type="Node3D" parent="F2/Rooms/RoomC"]
+
+[node name="Entry" parent="F2/Rooms/RoomC/Gates" instance=ExtResource("n180_gate")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 76, 1, 32)
+width = 8.0
+height = 7.0
+
+[node name="F1Pathfinder" type="Node" parent="." node_paths=PackedStringArray("floor_map")]
+script = ExtResource("pathfinder")
+floor_map = NodePath("../F1/World/Floor")
+
+[node name="Pathfinder" type="Node" parent="NecromancerEncounter" node_paths=PackedStringArray("floor_map", "obstacle_maps")]
+script = ExtResource("pathfinder")
+floor_map = NodePath("../../F2/World/Floor")
+obstacle_maps = [NodePath("../../F2/World/PathBlockers")]

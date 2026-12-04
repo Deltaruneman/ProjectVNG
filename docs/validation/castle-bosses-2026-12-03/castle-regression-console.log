@@ -1,0 +1,357 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B1 saves checkpoint before stage_changed/physics contact
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B2 saves checkpoint before contact/F
+PASS B2 arrival preserves fractional carried HP
+PASS B2 arrival captures carried inventory/gold
+Nhan sat thuong
+PASS basement_2 actual lethal hit
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+PASS basement_2 death reloads destination floor
+PASS basement_2 respawns at authored checkpoint
+PASS basement_2 checkpoint preserved on death
+PASS B2 death rolls back to arrival snapshot
+Player: changing from state Idle to Fall
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B3 saves checkpoint before contact/F
+Nhan sat thuong
+PASS basement_3 actual lethal hit
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+PASS basement_3 death reloads destination floor
+PASS basement_3 respawns at authored checkpoint
+PASS basement_3 checkpoint preserved on death
+Player: changing from state Idle to Fall
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS save/load Continue returns to B3
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS Garden arrival does not auto checkpoint
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS return from Garden refreshes same B3 checkpoint snapshot
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS Garden Castle door enabled
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS Castle registration leaves checkpoint rules unchanged
+PASS Castle uses factory-compatible Stage without duplicate zone spawns
+PASS Castle native navigation graphs nonempty
+PASS existing Necromancer retained
+PASS F1 physical entry locks existing boss arena
+PASS F1 North blocks physical Player
+PASS F1 South blocks physical Player
+PASS F1 West blocks physical Player
+PASS F1 East blocks physical Player
+PASS actual existing boss lethal defeat clears arena
+PASS existing F1 boss reward ID yields one chest
+PASS F1 boss clear opens North
+PASS F1 boss clear opens South
+PASS F1 boss clear opens West
+PASS F1 boss clear opens East
+PASS F1 boss clear opens Stairs
+PASS F1 stair gate releases its collision before real stair traversal
+Player: changing from state Fall to Idle
+PASS real automatic stairs reach F2 after boss gate opens
+PASS F2-A physical trigger starts finite encounter
+PASS F2-A gates close
+PASS F2-A Entry blocks physical Player
+PASS F2-A gates close
+PASS F2-A Exit blocks physical Player
+PASS F2-A wave 1 real enemies
+PASS F2-A native awareness/pathfinder
+PASS F2-A native awareness/pathfinder
+PASS F2-A native awareness/pathfinder
+PASS F2-A native wave HUD
+PASS F2-A wave 2 real enemies
+PASS F2-A native awareness/pathfinder
+PASS F2-A native awareness/pathfinder
+PASS F2-A native awareness/pathfinder
+PASS F2-A native awareness/pathfinder
+PASS F2-A wave 3 real enemies
+PASS F2-A native awareness/pathfinder
+PASS F2-A native awareness/pathfinder
+PASS F2-A native awareness/pathfinder
+PASS F2-A native awareness/pathfinder
+PASS F2-A native awareness/pathfinder
+PASS F2-A native awareness/pathfinder
+PASS F2-A all three waves complete through lethal damage
+PASS F2-A gates reopen
+PASS F2-A Entry allows physical Player
+PASS F2-A gates reopen
+PASS F2-A Exit allows physical Player
+PASS F2-A exactly one reward chest
+PASS F2-A native inscription reward queued
+PASS F2-A actual chest open saved once
+PASS F2-B physical trigger starts finite encounter
+PASS F2-B gates close
+PASS F2-B Entry blocks physical Player
+PASS F2-B gates close
+PASS F2-B Exit blocks physical Player
+PASS F2-B wave 1 real enemies
+PASS F2-B native awareness/pathfinder
+PASS F2-B native awareness/pathfinder
+PASS F2-B native awareness/pathfinder
+PASS F2-B native wave HUD
+PASS F2-B wave 2 real enemies
+PASS F2-B native awareness/pathfinder
+PASS F2-B native awareness/pathfinder
+PASS F2-B native awareness/pathfinder
+PASS F2-B native awareness/pathfinder
+PASS F2-B wave 3 real enemies
+PASS F2-B native awareness/pathfinder
+PASS F2-B native awareness/pathfinder
+PASS F2-B native awareness/pathfinder
+PASS F2-B native awareness/pathfinder
+PASS F2-B native awareness/pathfinder
+PASS F2-B native awareness/pathfinder
+PASS F2-B all three waves complete through lethal damage
+PASS F2-B gates reopen
+PASS F2-B Entry allows physical Player
+PASS F2-B gates reopen
+PASS F2-B Exit allows physical Player
+PASS F2-B exactly one reward chest
+PASS F2-B native inscription reward queued
+PASS F2-B actual chest open saved once
+PASS F2-C physical trigger starts finite encounter
+PASS F2-C gates close
+PASS F2-C Entry blocks physical Player
+PASS F2-C wave 1 real enemies
+PASS F2-C native awareness/pathfinder
+PASS F2-C native awareness/pathfinder
+PASS F2-C native awareness/pathfinder
+PASS F2-C native wave HUD
+Nhan sat thuong
+Nhan sat thuong
+PASS F2-C wave 2 real enemies
+PASS F2-C native awareness/pathfinder
+PASS F2-C native awareness/pathfinder
+PASS F2-C native awareness/pathfinder
+PASS F2-C native awareness/pathfinder
+Nhan sat thuong
+Nhan sat thuong
+PASS F2-C wave 3 real enemies
+PASS F2-C native awareness/pathfinder
+PASS F2-C native awareness/pathfinder
+PASS F2-C native awareness/pathfinder
+PASS F2-C native awareness/pathfinder
+PASS F2-C native awareness/pathfinder
+PASS F2-C native awareness/pathfinder
+PASS C stays locked after waves while its authored boss lives
+PASS existing Necromancer belongs to F2 chamber/navigation
+PASS actual Necromancer defeat preserves existing boss flag and one chest
+PASS F2-C all three waves complete through lethal damage
+PASS F2-C gates reopen
+PASS F2-C Entry allows physical Player
+PASS F2-C exactly one reward chest
+PASS F2-C native inscription reward queued
+PASS F2-C actual chest open saved once
+PASS all F2 rooms unlock existing future-floor door
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS existing Castle F2 checkpoint remains usable
+PASS F2 A reload does not repeat waves
+PASS F2 B reload does not repeat waves
+PASS F2 C reload does not repeat waves
+PASS boss clear persists without duplicate boss
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS invalid arrival does not overwrite good checkpoint
+N180_CHECKS=132 FAILURES=0

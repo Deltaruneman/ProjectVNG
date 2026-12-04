@@ -1,0 +1,29 @@
+{
+  "arena_floor_cells": 288,
+  "corridor_added_cells": 6,
+  "removed_prior_annex_walls": [
+    [
+      -29,
+      27
+    ],
+    [
+      -29,
+      28
+    ],
+    [
+      -29,
+      29
+    ]
+  ],
+  "native_main_floor_cells": 1588,
+  "main_existing_wall_exceptions": [
+    [
+      21,
+      13
+    ],
+    [
+      21,
+      14
+    ]
+  ]
+}

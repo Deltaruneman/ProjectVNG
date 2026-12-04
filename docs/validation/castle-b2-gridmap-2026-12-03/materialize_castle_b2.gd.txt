@@ -1,0 +1,177 @@
+extends SceneTree
+## One-time N184 conversion of the existing authored B2; writes only the isolated trial.
+const KKD = preload("res://assets/meshes/KKD_library.tres")
+const ARCH = preload("res://levels/level_1/castle_b2/architecture.gd")
+var modules := MeshLibrary.new()
+var walls := MeshLibrary.new()
+var next_id := 0
+var scene: Node3D
+var module_count := 0
+
+func _initialize() -> void:
+	if not "N184" in OS.get_user_data_dir():
+		quit(3)
+		return
+	convert.call_deferred()
+
+func relative(node: Node3D, base: Node3D) -> Transform3D:
+	var result := node.transform
+	var parent := node.get_parent()
+	while parent != base:
+		if parent is Node3D: result = parent.transform*result
+		parent = parent.get_parent()
+	return result
+
+func mesh_surfaces(source: Mesh, at: Transform3D, output: ArrayMesh) -> void:
+	for surface in source.get_surface_count():
+		var tool := SurfaceTool.new()
+		tool.append_from(source,surface,at)
+		tool.set_material(source.surface_get_material(surface))
+		tool.commit(output)
+
+func collect(node: Node, at: Transform3D, output: ArrayMesh) -> void:
+	if node is Node3D: at *= node.transform
+	if node is MeshInstance3D and node.mesh != null:
+		mesh_surfaces(node.mesh,at,output)
+	elif node is MultiMeshInstance3D:
+		for i in node.multimesh.instance_count:
+			mesh_surfaces(node.multimesh.mesh,at*node.multimesh.get_instance_transform(i),output)
+	elif node is DecorProp and node.model != null:
+		var visual: Node = node.model.instantiate()
+		collect(visual,at,output)
+		visual.free()
+	for child in node.get_children(): collect(child,at,output)
+
+func grid(label: String, library: MeshLibrary) -> GridMap:
+	var result := GridMap.new()
+	result.name = label
+	result.mesh_library = library
+	result.cell_size = Vector3.ONE
+	result.cell_center_x = false
+	result.cell_center_y = false
+	result.cell_center_z = false
+	return result
+
+func convert_walls(parent: Node3D) -> void:
+	var lines: Array[StaticBody3D] = []
+	var remove: Array[Node] = []
+	for child in parent.get_children():
+		if child is MeshInstance3D and child.mesh == KKD.get_item_mesh(182): remove.append(child)
+		if child is StaticBody3D:
+			var shape = child.get_child(0).shape
+			if shape is BoxShape3D and (is_equal_approx(shape.size.x,0.45) or is_equal_approx(shape.size.z,0.45)):
+				remove.append(child)
+				if is_equal_approx(shape.size.y,4.0): lines.append(child)
+	if lines.is_empty(): return
+	var ns := grid("WallsNorthSouth",walls)
+	var ew := grid("WallsEastWest",walls)
+	for map in [ns,ew]:
+		map.set_script(load("res://levels/level_1/castle_b2/wall_gridmap.gd"))
+		map.cell_size = Vector3(2,2,2)
+		parent.add_child(map)
+	ns.position = Vector3(1,1,0)
+	ew.position = Vector3(0,1,1)
+	var rotated := ew.get_orthogonal_index_from_basis(Basis(Vector3.UP,PI*0.5))
+	for line in lines:
+		var size: Vector3 = line.get_child(0).shape.size
+		var horizontal: bool = size.x > size.z
+		var length: float = size.x if horizontal else size.z
+		for i in roundi(length/2.0):
+			var center: Vector3 = line.position-Vector3.UP*2
+			var offset := -length*0.5+1.0+i*2.0
+			center += Vector3(offset,0,0) if horizontal else Vector3(0,0,offset)
+			var map := ns if horizontal else ew
+			map.set_cell_item(map.local_to_map(center-map.position),0,0 if horizontal else rotated)
+	for child in remove:
+		parent.remove_child(child)
+		child.free()
+
+func stairs() -> void:
+	var tower := scene.get_node("TowerFlights")
+	for original: Node3D in tower.get_children():
+		var origin := Vector3.ZERO
+		if original.name.begins_with("Flight"):
+			origin = original.get_child(0).position
+		else: origin = original.get_child(0).position
+		var mesh := ArrayMesh.new()
+		collect(original,Transform3D(Basis.IDENTITY,-origin),mesh)
+		var shapes: Array = []
+		for body in original.get_children():
+			if not body is StaticBody3D: continue
+			for shape in body.get_children():
+				shapes.append(shape.shape)
+				var at: Transform3D = body.transform*shape.transform
+				at.origin -= origin
+				shapes.append(at)
+		modules.create_item(next_id)
+		modules.set_item_name(next_id,str(original.name))
+		modules.set_item_mesh(next_id,mesh)
+		modules.set_item_shapes(next_id,shapes)
+		var map := grid(str(original.name)+"_tiles",modules)
+		map.position = origin
+		map.collision_layer = 256
+		map.set_cell_item(Vector3i.ZERO,next_id)
+		tower.remove_child(original)
+		original.free()
+		tower.add_child(map)
+		next_id += 1
+		module_count += 1
+
+func own(node: Node) -> void:
+	for child in node.get_children():
+		child.owner = scene
+		if child.scene_file_path.is_empty(): own(child)
+
+func convert() -> void:
+	scene = load("res://levels/level_1/castle_b2.tscn").instantiate()
+	walls.create_item(0)
+	walls.set_item_name(0,"Castle wall 2m")
+	walls.set_item_mesh(0,KKD.get_item_mesh(182))
+	walls.set_item_mesh_transform(0,Transform3D(Basis.from_scale(Vector3(0.5,1,1)),Vector3.ZERO))
+	var wall_shape := BoxShape3D.new()
+	wall_shape.size = Vector3(2,4,0.45)
+	walls.set_item_shapes(0,[wall_shape,Transform3D(Basis.IDENTITY,Vector3(0,2,0))])
+	convert_walls(scene.get_node("World"))
+	for room in scene.get_node("Rooms").get_children(): convert_walls(room)
+	for room in scene.get_node("SecretRooms").get_children():
+		convert_walls(room)
+		room.visible = true # Authoring view; the passage controller hides it at runtime.
+	for door in scene.get_node("SecretPassages").get_children():
+		var shelves := grid("ConcealedShelves",KKD)
+		shelves.cell_size = Vector3(4,4,4)
+		shelves.position.x = -2
+		shelves.set_cell_item(Vector3i.ZERO,208)
+		shelves.set_cell_item(Vector3i(1,0,0),208)
+		door.add_child(shelves)
+		var body = ARCH.body(door,Vector3(0,4,0),Vector3(8,8,0.6))
+		body.name = "WallCollision"
+		var hint := OmniLight3D.new()
+		hint.name = "LightLeak"
+		hint.position = Vector3(0,1.2,0.35)
+		hint.light_color = Color(0.5,0.72,1)
+		hint.light_energy = 0.8
+		hint.omni_range = 3
+		door.add_child(hint)
+	var ascent = scene.get_node("TowerAscent")
+	var points := Node3D.new()
+	points.name = "RoutePoints"
+	ascent.add_child(points)
+	for point in ascent.route:
+		var marker := Marker3D.new()
+		marker.name = "Step%02d"%points.get_child_count()
+		marker.position = point
+		points.add_child(marker)
+	ascent.route_points = points
+	stairs()
+	ResourceSaver.save(walls,"res://levels/level_1/castle_b2/wall_tiles.tres")
+	ResourceSaver.save(modules,"res://levels/level_1/castle_b2/stair_tiles.tres")
+	# Rebind saved paths so the scene references editable resources rather than copies.
+	for node in scene.find_children("Walls*","GridMap",true,false): node.mesh_library = load("res://levels/level_1/castle_b2/wall_tiles.tres")
+	for node in scene.get_node("TowerFlights").get_children(): node.mesh_library = load("res://levels/level_1/castle_b2/stair_tiles.tres")
+	own(scene)
+	var packed := PackedScene.new()
+	var packed_error := packed.pack(scene)
+	var saved := ResourceSaver.save(packed,"res://levels/level_1/castle_b2.tscn")
+	print("N184_PACK=",packed_error," SAVE=",saved," STAIR_MODULES=",module_count)
+	scene.free()
+	quit(0 if packed_error == OK and saved == OK and module_count == 12 else 1)

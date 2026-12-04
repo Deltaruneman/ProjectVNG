@@ -1,0 +1,106 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B1 larger editable main GridMap
+PASS B1 editable secret floor maps
+PASS B1 secret floors included in native safety boundary
+PASS B1 64 high boundary rays contained
+PASS B1 new room connected to native navigation
+PASS B1 art cover registered for enemy paths
+PASS B1 automatic arrival checkpoint retained
+PASS B1 secret refuses discovery before room clear
+PASS B1 early F cannot open secret
+PASS B1 secret side cannot be jumped over
+Warning: Trying to change to same state
+PASS B1 main-to-annex native movement starts
+PASS Ossuary actual overlap starts native encounter
+PASS Ossuary locks both entrances
+PASS Ossuary physical gate
+PASS Ossuary locks both entrances
+PASS Ossuary physical gate
+PASS Ossuary finite authored wave size
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native encounter HUD
+PASS Ossuary finite authored wave size
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native encounter HUD
+PASS Ossuary both waves clear through actual damage
+PASS Ossuary both entrances reopen
+PASS Ossuary physical gate
+PASS Ossuary both entrances reopen
+PASS Ossuary physical gate
+PASS Ossuary single native reward chest
+PASS Ossuary native Arcana reward pending
+PASS Ossuary unique reward state persisted
+PASS RelicVault F eligible only after host clear
+PASS RelicVault concealed with no chest indicator
+PASS RelicVault sealed wall physically blocks
+PASS RelicVault actual F reveals persistent secret
+PASS RelicVault passage physically opens
+Warning: Trying to change to same state
+PASS RelicVault entrance walk native movement starts
+PASS RelicVault reward cannot reroll
+Warning: Trying to change to same state
+PASS RelicVault return walk native movement starts
+Warning: Trying to change to same state
+PASS B1 west loop native movement starts
+PASS WardenStores partial fight before death
+Nhan sat thuong
+PASS WardenStores actual fatal damage
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+FAIL WardenStores native death restores correct floor checkpoint
+PASS WardenStores partial encounter resets without false clear
+PASS WardenStores reset keeps both entrances usable
+PASS WardenStores reset keeps both entrances usable
+PASS WardenStores prior discovered secret survives death
+PASS WardenStores prior completed room survives death
+PASS WardenStores prior secret loot survives death
+Warning: Trying to change to same state
+Player: changing from state Idle to Fall
+FAIL B1 retry after death native movement starts
+FAIL B1 retry after death physically arrives (-5.0, 1.010078, 77.0)
+PASS B1 retry after death grounded on authored tiles
+FAIL WardenStores actual overlap starts native encounter
+FAIL WardenStores locks both entrances
+FAIL WardenStores physical gate
+FAIL WardenStores locks both entrances
+FAIL WardenStores physical gate

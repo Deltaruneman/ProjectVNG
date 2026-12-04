@@ -1,0 +1,843 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:50)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS res://levels/level_1/basement_1.tscn spawner count
+PASS /root/Stage/B1/Room2/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage/B1/Room2 starts uncleared
+PASS gate closes on entry
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS B1 first-combat wave2 contains2 Warriors and2 Mages together
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 13/13
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS gate opens after final death
+PASS /root/Stage/B1/Room3/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage/B1/Room3 starts uncleared
+PASS gate closes on entry
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+SPAWN 3 res://scenes/enemies/arcane/undead_executioner.tscn health=150.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 11/11
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS gate opens after final death
+PASS exactly one boss revealed
+PASS /root/Stage/B1/Expansion/Ossuary/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage/B1/Expansion/Ossuary starts uncleared
+PASS gate closes on entry
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 7/7
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS gate opens after final death
+PASS /root/Stage/B1/Expansion/WardenStores/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage/B1/Expansion/WardenStores starts uncleared
+PASS gate closes on entry
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 7/7
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS gate opens after final death
+PASS /root/Stage/B1/Expansion/SlimeArena/DemonSlime/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage/B1/Expansion/SlimeArena/DemonSlime starts uncleared
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+SPAWN 2 res://scenes/enemies/demon_slime/demon_slime.tscn health=200.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 4/4
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS exactly one boss revealed
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS res://levels/level_1/basement_2.tscn spawner count
+PASS /root/Stage2/B2/Room1/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage2/B2/Room1 starts uncleared
+PASS gate closes on entry
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/arcane/evil_wizard_2.tscn health=40.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/arcane/evil_wizard_1.tscn health=20.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/arcane/evil_wizard_2.tscn health=40.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 13/13
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS gate opens after final death
+PASS /root/Stage2/B2/Room2/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage2/B2/Room2 starts uncleared
+PASS gate closes on entry
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/arcane/evil_wizard_2.tscn health=40.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/arcane/evil_wizard_1.tscn health=20.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 3 res://scenes/enemies/arcane/evil_wizard_2.tscn health=40.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 13/13
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS gate opens after final death
+PASS /root/Stage2/B2/Room3/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage2/B2/Room3 starts uncleared
+PASS gate closes on entry
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/arcane/evil_wizard_2.tscn health=40.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/arcane/evil_wizard_1.tscn health=20.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/arcane/evil_wizard_2.tscn health=40.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+SPAWN 3 res://scenes/enemies/arcane/necromancer.tscn health=150.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 11/11
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS gate opens after final death
+PASS exactly one boss revealed
+PASS /root/Stage2/B2/Expansion/SealedArchive/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage2/B2/Expansion/SealedArchive starts uncleared
+PASS gate closes on entry
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/arcane/evil_wizard_1.tscn health=20.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/arcane/evil_wizard_2.tscn health=40.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 7/7
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS gate opens after final death
+PASS /root/Stage2/B2/Expansion/RitualStudy/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage2/B2/Expansion/RitualStudy starts uncleared
+PASS gate closes on entry
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_mage.tscn health=10.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/arcane/evil_wizard_1.tscn health=20.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 2 res://scenes/enemies/arcane/evil_wizard_2.tscn health=40.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 7/7
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS gate opens after final death
+PASS /root/Stage2/B2/Expansion/SealedArena/Warden/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage2/B2/Expansion/SealedArena/Warden starts uncleared
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+PASS batch positions do not overlap
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+SPAWN 1 res://scenes/enemies/skeleton/skeleton_warrior.tscn health=15.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+SPAWN 2 res://scenes/enemies/arcane/undead_executioner.tscn health=150.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS all configured enemies revealed 4/4
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS exactly one boss revealed
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS res://levels/level_1/basement_3.tscn spawner count
+PASS /root/Stage2/B3/BossRoom/WaveSpawner Node references
+PASS no reward before room clear
+PASS physical player overlap starts wave
+PASS /root/Stage2/B3/BossRoom starts uncleared
+PASS gate closes on entry
+PASS gate closes on entry
+PASS complete wave batch is alive before combat
+PASS all actors enter in the same frame
+SPAWN 1 res://scenes/enemies/darkfairy/darkfairy.tscn health=200.0
+PASS revealed enemy has positive HP
+PASS spawn respects 5m player spacing
+PASS boss caches actual marker position in ready
+PASS all configured enemies revealed 1/1
+PASS all waves completed
+PASS exactly one chest after final enemy
+PASS repeated clear cannot duplicate chest
+PASS gate opens after final death
+PASS gate opens after final death
+PASS exactly one boss revealed
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS saved clear skips completed encounter
+PASS saved clear does not respawn boss or mobs
+PASS unopened reward restored exactly once
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+PASS teardown fixture starts with three tracked living enemies
+Nhan sat thuong
+Nhan sat thuong
+Nhan sat thuong
+PASS detached Stage cannot advance wave or create timer
+PASS unloading living enemies does not falsely clear/save room
+WAVE_FAILURES=0

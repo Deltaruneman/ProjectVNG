@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/demon_slime/demon_slime.gd" id="boss"]
+[ext_resource type="Texture2D" path="res://assets/monsters/boss_demon_slime_FREE_v1.0/spritesheets/demon_slime_FREE_v1.0_288x160_spritesheet.png" id="art"]
+[ext_resource type="Script" path="res://scripts/hurt_area_3d.gd" id="hurt"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.8
+height = 3.8
+
+[node name="DemonSlime" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 11
+script = ExtResource("boss")
+movement_speed = 2.6
+max_health = 200
+attack_damage = 1.0
+exp_point_drop = 0
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+position = Vector3(0, 0.03, 0)
+offset = Vector2(0, 80)
+pixel_size = 0.05
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("art")
+region_enabled = true
+region_rect = Rect2(0, 0, 288, 160)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Direction" type="Node3D" parent="."]
+
+[node name="HurtArea3D" type="Area3D" parent="Direction"]
+position = Vector3(0, 1.9, 0)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("hurt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D"]
+shape = SubResource("body")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("body")

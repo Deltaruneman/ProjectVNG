@@ -2,8 +2,8 @@ extends Node
 
 const Conversation := preload("res://scripts/conversation.gd")
 const CASTLE_ARRIVAL_TIMELINE := "res://dialog/timelines/castle_arrival.dtl"
-const EXECUTIONER_TIMELINE := "res://dialog/timelines/undead_executioner_intro.dtl"
-const NECROMANCER_TIMELINE := "res://dialog/timelines/necromancer_intro.dtl"
+const EXECUTIONER_TIMELINE := "res://dialog/timelines/bringer_of_death_intro.dtl"
+const NECROMANCER_TIMELINE := "res://dialog/timelines/nightborne_intro.dtl"
 const EXECUTIONER_CLEAR_FLAG := "castle_executioner_defeated"
 const NECROMANCER_CLEAR_FLAG := "castle_necromancer_defeated"
 const STORY_FLAGS := {
