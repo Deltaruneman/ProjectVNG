@@ -2763,3 +2763,66 @@ Planned files: scenes/enemies/evolved/{castle_elite.gd,elite_hazard.gd,castle_gr
 [x] Rendered isolated Godot4.7.2 selected combat95+edges24+waves216+CB2rooms198+current boss-showcase20+unchanged Basement-wizard126=679pass,6exits0,0failed asserts/SCRIPT ERROR/ERROR.17final source/trial pairs match. Actual waves/gates/native deaths/one Arcana/reload and actual AI in-room cast tested; screenshots inspected. Room/boss/Basement regressions preceded final projectile/camera/parent refinements, covered by final focused95/24/216lanes.
 [ ] Natural campaign difficulty/fun/pacing, performance, physical devices/controllers/Web/export and independent named owner/reviewer acceptance remain unverified. RoomC resource sharing statically/runtime checked; no separate full RoomC playthrough. Existing8BattleFX UID fallback/anchor/debug/same-state diagnostics retained. Historical typed-Player fixture compilation and short fan-wait corrected; stale N181immediate-dialogue-control12/14 excluded because existing N199showcase intervenes, current presentation20/20passes; no boss/story production changes.
 Evidence/every-file purposes/results/hashes/invariants/diagnostics/history: docs/validation/castle-evolved-combat-2026-12-04/{README.md,file-purposes.json,manifest.json,results.json,hashes.json,invariants.json}. Editing notes appended docs/castle-b2-editing.txt. User authorization covers Duy AI and Lam/Quan encounter integration; no teammate agreement invented. Preserved incoming dirty work; no source cache editing/discard, production data, generators, export/publication/commit/push.
+
+
+## Incoming features/visualchanged history (779964da; N190–N194 IDs are branch-local)
+
+## N190 — Mẫu B1.5 và rương KayKit tuyến chính (2026-12-04, kế hoạch)
+Lam/Quan, branch features/visualchanged, HEAD d7cb5a4d. Giữ các file cache và import đang thay đổi trước task. Mẫu B1.5 giữ ô sàn và lối vào hiện có, sàn đá cùng B1, tường và vật trang trí KayKit. Cửa cùng hitbox/cờ lưu, khe sáng ban đầu và hai cấp nứt trước khi mở bằng đòn thứ ba. Dịch rương bí mật hiện hữu vào giữa phòng, giữ ID và lựa chọn loot. Sau khi làm mẫu, áp dụng hình rương KayKit đóng/mở cho rương thưởng ở các Stage tuyến chính bằng cờ scene. Không đổi Player, AI, callback thưởng, schema save hoặc scene ngoài tuyến. Kiểm tra click chuột trái trong Godot, chuyển động qua cửa đã mở, F nhận thưởng, lưu lại và hình ảnh trong game. Không suy diễn đồng thuận từ teammate.
+
+
+### N190 — Kết quả thực hiện
+- [x] Tạo khe sáng và hai mức nứt, giữ va chạm hai đòn đầu, mở B1.5 ở đòn thứ ba, giữ cờ đã mở của save cũ.
+- [x] Tách GridMap Floor/Wall, giữ 95 vị trí ô sàn và 26 vị trí ô tường. Trang trí KayKit và chuyển rương cũ về giữa. Dùng hình rương KayKit trên Basement 1–3 và Castle.
+- [x] Godot import 0, kiểm có render 15/15, kiểm rương scene tuyến chính 10/10, kiểm đường từ điểm xuất hiện 1/1. Lưu sáu ảnh trong docs/validation/b15-kaykit-2026-12-04.
+- [ ] Chưa có chơi thử độc lập để đo khả năng tự phát hiện khe sáng và chưa chơi toàn tuyến tự nhiên.
+
+## N191 — Cổng KayKit cho B1 (2026-12-04, kế hoạch)
+Lam/Quan. Mốc features/visualchanged d7cb5a4d cùng thay đổi B1.5 đang có. Room1 dùng khung cửa tĩnh và giữ lối đi mở. Chỉ lối vào Room2 đổi hình, dùng trigger thật của phòng, giữ thời điểm khóa va chạm và mở sau clear. RelicVault giữ vách kín trước khi Ossuary hoàn tất hai wave; sau clear đổi sang khung và song sắt trong 0,5 giây, F và save giữ hành vi cũ. Giữ Hallway, map, loot và AI. Kiểm bằng scene thật, trạng thái save cũ, va chạm, alpha đang chạy và 0,5 giây. Không đổi các cổng khác hoặc suy diễn đồng thuận teammate.
+
+
+### N191 — Kết quả
+- [x] Room1 dùng khung KayKit tĩnh. Room2 chỉ hiện song sắt ở lối vào khi trigger gốc trong phòng bắt đầu trận. Cổng lộ dần 0,5 giây và dùng trạng thái va chạm sẵn có.
+- [x] Ossuary hoàn tất hai wave mới lộ khung và song sắt Vault trong 0,5 giây. F, mở phòng và cờ lưu theo cơ chế cũ.
+- [x] Godot kiểm headless 24/24, render 26/26. Kiểm cả lối đi, va chạm, độ mờ trong thời gian chuyển cảnh và save. Chưa có lượt chơi thủ công xuyên map.
+
+## N192 — Audit respawn và Doorway B1 (2026-12-04, kế hoạch)
+Lam/Quan. Mốc features/visualchanged d7cb5a4d, working tree giữ thay đổi của editor và N190/N191. Tái hiện lỗi Room1/Room2 bằng bản sao, kiểm tra giữ tham chiếu khi lưu và mở lại. Đổi Room1 thành khung tĩnh không có gate, Room2 thành GridMap một ô và giữ collider, wave, fade song sắt. Vault chuyển vách sau đủ hai wave, giữ F mở và các cờ đã có. Không chỉnh GameManager, combat, AI hoặc save đang chơi. Xác nhận Godot save/reopen giữ tile và refs, Player chết qua luồng gameplay rồi hồi sinh ở f1_start, lối vào Room2 tắt khi đứng ở Hallway. Cập nhật handoff kèm giới hạn.
+
+
+### N192 — Đã kiểm tra
+- [x] Tái hiện hai lỗi mở gate null, khôi phục liên kết Entry1 đúng scope, bỏ gate động và mảng null Tutorial.
+- [x] Room1, Room2 và Vault có khung một ô KayKit dưới dạng GridMap. Giữ trigger/collider/wave cũ và ironwork fade 0,5 giây.
+- [x] Editor Save + Reload giữ refs và tile. Godot render 31/31 có New Game, Player Dead, respawn Room1/Room2, Vault và Continue. Onboarding rộng hơn 20/33, cùng 13 ca lỗi trên bản đối chứng chỉ phục hồi tham chiếu.
+- [ ] Chưa chạy toàn tuyến bằng tay, chưa thử save thật hoặc tái hiện thao tác từng làm hai tham chiếu thành null.
+
+## N193 — Mở rộng Doorway cho lối vào encounter Basement 1–3 (2026-12-04, kế hoạch)
+Lam/Quan. Mốc features/visualchanged d7cb5a4d với toàn bộ sửa đổi đang có. Kiểm từng RoomGate theo entry_gates của BasementRoom, Trigger, Enemies/SpawnPoints và WaveSpawner. B1 Room2 đã làm, bổ sung Room3, hai lối ở mỗi Ossuary và WardenStores, EastGate DemonSlime. B2 Room1–3, hai lối ở mỗi SealedArchive và RitualStudy, EastGate Warden. B3 BossRoom Entry1. Tái dùng script cổng N192, một scene đóng gói Doorway GridMap và giữ vị trí, rotation, collider, tham chiếu, trigger, wave. Cổng Exit, Tutorial, Hallway, B1.5, Vault và các gate ẩn không tham gia entry_gates giữ hành vi cũ. Kiểm editor Save/Reopen và runtime đóng, fade 0,5 giây, mở sau hết wave.
+
+
+### N193 — Kết quả
+- [x] 16 lối vào thuộc 12 encounter dùng Doorway KayKit, gồm 15 lối mới và Room2/B1 đã có. Giữ nguyên các tham chiếu cổng, vị trí, trigger, config wave và shape collision. Chỉ thêm một prefab dùng lại script N192.
+- [x] Editor Save/Reopen cả ba tầng, prefab dùng chung và template phòng phụ. Godot headless 184/184 trên đủ room, render 64/64 trên bốn room đại diện.
+- [ ] Chưa chơi xuyên ba tầng bằng tay hoặc dùng save thực của người chơi. Kiểm trong save cách ly và trạng thái điều khiển có kiểm soát.
+
+## N194 — Dọn dấu X ở lối ra Basement 1–3 (2026-12-04, kế hoạch)
+Lam/Quan. Mốc features/visualchanged d7cb5a4d cùng các thay đổi chưa commit. Rà sáu Exit1 dùng RoomGate cũ, hai ở B1, ba ở B2 và một ở B3. Đổi phần hiển thị sang cùng prefab Doorway KayKit để lối đi đồng nhất hai chiều. Giữ start_open=false của cổng ra và mọi transform/collider/NodePath; B1 Room2 sang Room3 và B1 Room3 sang Hallway ExitToB2 lấy khung ngay miệng hành lang. Không chỉnh trigger ExitToB2, script hoặc luồng wave/respawn. Kiểm sáu lối trước và sau clear, cả hai hướng, lưu/mở lại scene.
+
+
+### N194 — Kết quả
+- [x] Thay hình sáu Exit1 bằng Doorway KayKit, giữ vị trí, liên kết và trạng thái ban đầu đóng. Hai lối B1 có khung ở miệng Hallway sang Room3 và miệng Hallway dẫn đến ExitToB2.
+- [x] Godot Editor Save/Reopen giữ cả sáu lối. Headless 66/66; render B1 26/26 có thử phím di chuyển hai chiều và lưu/nạp trạng thái.
+- [ ] Không chạy xuyên tầng hoặc kiểm chuyển tầng tại trigger cuối hành lang. Trigger đó không đổi.
+
+## N209 — Gateway/chest/HiddenRoom merge reconciliation — 2026-12-04 (in progress)
+User explicitly requests resolving the in-progress merge on features/visualchanged while retaining gateway lock/unlock across Basement 1–3 and KayKit chest/wall-break presentation for B1_5. HEAD 2c930795, incoming 779964da. Preserve current compact Expansion maps, mandatory practice, puzzle rooms, Fairy seals/passages and newer combat/HUD work. Review boundary is map/gate/chest presentation and integration only; no Player/enemy/GameManager/save-schema redesign or inferred owner sign-off.
+AC: no unmerged index entries/markers; three scenes and retained resource paths load; encounter gates close with collision on entry and open after all waves; practice Exit1 remains available to existing onboarding; B1_5 three hits, saved wall state and chest identity/reward behavior retained; KayKit hides alternate chest Visual; historical task/validation/change records from both branches retained. Check source invariants, Godot import/load and isolated native rendered targeted checks, plus existing wave/practice regressions where feasible. Production saves and source editor remain untouched. Cache variants backed up externally and will be reconciled only through Godot-generated output. No generator, commit or push. Runtime and reviewer acceptance pending.
+
+### N209 final — gateway/chest/HiddenRoom merge reconciled (2026-12-04)
+Implemented: merged incoming 779964da into current features/visualchanged HEAD 2c930795 without replacing newer compact Expansion geometry, puzzle rooms, required practice, Fairy seals/passages or combat/HUD. Retained KayKit encounter entrances/exits across B1/B2/B3, B1.5 three-hit fissures/reveal and chest assets. Restored required Room1/Gates/Exit1 and its NodePath for current onboarding; converted it, current B1/B2 extra N/S gates and B2 Room2 Branch to KayKit. Vault adapter now references the relocated current Ossuary; retained four-entry encounter. Restored r_gate resources needed by current FairySeal. Chest renderer hides the alternate Visual on tagged stages and preserves default lid animation elsewhere, boss-only combat rewards, loot IDs and save semantics. Both branch task/validation/cumulative histories retained; repeated N190–N194 IDs explicitly marked branch-local.
+Verified: Godot4.7.2 import exit0; three selected rendered native lanes exit0: focused131/131, actual-overlap multiwave/reload/teardown512/512, required practice67/67 =710 passing,0failed assertions,0SCRIPT ERROR/Parse Error in final lanes. Native collider blocked/open in both directions, native HurtArea3D damage opens B1.5 only on hit3, F animates secret chest, duplicate-open cannot reroll and disk reload keeps wall open/chest removed. Two final rendered chest images inspected.14source/trial SHA256 pairs match.18unrelated painted GridMap arrays retained byte-for-byte; only incoming B1.5 wall replacement and World split differ. No original node removed or missing/duplicate resource IDs/paths in three scenes.
+Cache handling: original conflicted bytes and all3index versions archived in local disposable backup (see results.json). Godot-generated UID cache contains2541entries, preserving every existing resource mapping from both2492-entry HEAD and2380-entry incoming caches with0UID changes. Scene-group cache uses native editor output, retaining6current mappings; incoming Mushroom grabbable remains in source scene but editor did not index this inherited group even after native save. This editor-index limitation is reported, not silently hand-repaired. Source editor/cache bytes checked unchanged before receiving generated output; native save touched only disposable copy.
+Known diagnostics/history: final runs retain BattleFX UID path fallback/anchor warnings and ObjectDB plus1resource-in-use shutdown error; passing assertions do not imply an error-free shutdown. Headless native editor save returnedOK despite dummy thumbnail t=null; early15-frame editor refresh aborted scan, excluded. First focused fixture preloaded chest before autoload, corrected to deferred load. Next interrupted run exposed unconverted current B2 Branch, now fixed. These historical interrupted runs excluded from710total and preserved in log archive.
+Unfinished/unverified: natural full campaign/manual traversal, physical mobile/controllers/Web/export/performance, subjective art acceptance and independent named owner/reviewer agreement. User directly authorized this conflict scope; no teammate sign-off invented. No map/library generator, production-save/settings access, commit or push. Git conflict/whitespace verification recorded below after staging. Every included file and purpose: docs/validation/gateway-merge-2026-12-04/file-purposes.json; raw native diagnostics: runtime-logs.zip; results and SHA/invariants alongside.
+
+N209 final Git verification: git ls-files -u empty (0unmerged entries); selected source/cache/docs conflict-marker scan0; staged and worktree git diff --check both exit0. All37staged files have a purpose record. Changes staged for the existing merge; no merge commit or push performed.

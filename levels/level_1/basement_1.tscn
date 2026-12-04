@@ -2,6 +2,8 @@
 
 [ext_resource type="MeshLibrary" uid="uid://bjds40g7j1j0o" path="res://assets/meshes/basement_library.meshlib" id="2_0i3fv"]
 [ext_resource type="Script" uid="uid://ddrqk72ngkeg7" path="res://scripts/grid_pathfinder.gd" id="3_0ceix"]
+[ext_resource type="Script" uid="uid://dpgldq1y7n3gf" path="res://levels/level_1/b1_room_gate.gd" id="b1_kaykit_gate"]
+[ext_resource type="Script" uid="uid://dutlgh7f6dj68" path="res://levels/level_1/b1_relic_vault_door.gd" id="b1_vault_gate"]
 [ext_resource type="PackedScene" uid="uid://bjk0q2n733msr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_large.gltf" id="dc_barrel"]
 [ext_resource type="Script" uid="uid://ba22qpqsy7om5" path="res://levels/objects/decor/decor_prop.gd" id="dc_prop"]
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="dc_torch"]
@@ -29,7 +31,6 @@
 [ext_resource type="Script" uid="uid://dmn6rhtdbdtnp" path="res://levels/objects/room/floor_exit.gd" id="r_exit"]
 [ext_resource type="Script" uid="uid://df5ktrj083yi6" path="res://levels/objects/room/floor_boundary.gd" id="r_fboundary"]
 [ext_resource type="Script" uid="uid://du4gu6x46tb3g" path="res://levels/objects/room/fall_zone.gd" id="r_fzone"]
-[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="r_gate"]
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="r_mvp"]
 [ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="r_player"]
 [ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="r_room"]
@@ -46,6 +47,9 @@
 
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
 [ext_resource type="Script" path="res://levels/level_1/basement_expansion/fairy_seal.gd" id="n203_seal"]
+[ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
+
+[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="r_gate"]
 
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
@@ -115,6 +119,7 @@ size = Vector3(0.25, 0.5, 0.25)
 
 [node name="Stage" type="Node3D" unique_id=556359450]
 script = ExtResource("r_stage")
+metadata/kaykit_reward_chest = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=390503178]
 environment = SubResource("Env_basement")
@@ -146,12 +151,12 @@ obstacle_maps = [NodePath("../World/Wall"), NodePath("../Expansion/SlimeArena/Wa
 
 [node name="HiddenGate_B1_5" type="Node3D" parent="B1" unique_id=1334025431]
 script = ExtResource("secret_wall")
-metadata/note = "Lối vào B1.5 (x = 18, z 6–7). Mở: queue_free() node này. Ẩn (visible) KHÔNG tắt va chạm."
+hits_required = 3
 
 [node name="B1_5Side" type="GridMap" parent="B1/HiddenGate_B1_5" unique_id=871275443]
 mesh_library = ExtResource("n187_kkd")
 data = {
-"cells": PackedInt32Array(19, 5, 1048612, 19, 7, 1048612, 19, 4, 1442215, 19, 6, 1442215, 19, 8, 1442215)
+"cells": PackedInt32Array(19, 4, 1441974, 19, 6, 1441974, 19, 8, 1441974)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
@@ -184,8 +189,9 @@ metadata/note = "Đặt quái của phòng vào đây. Giết hết thì rào đ
 
 [node name="Gates" type="Node3D" parent="B1/Room1" unique_id=1913407646]
 
-[node name="Exit1" parent="B1/Room1/Gates" unique_id=1520762630 instance=ExtResource("r_gate")]
+[node name="Exit1" parent="B1/Room1/Gates" unique_id=1520762630 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1, 25)
+start_open = false
 
 [node name="Torches" type="Node3D" parent="B1/Room1" unique_id=1556221555]
 
@@ -301,13 +307,28 @@ enemies_container = NodePath("../Enemies")
 [node name="ClearReward" type="Marker3D" parent="B1/Room2" unique_id=228653738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 44)
 
+[node name="Doorway" type="GridMap" parent="B1/Room2" unique_id=230180499]
+transform = Transform3D(-7.852344e-08, 0, 0.6, 0, 1, 0, -1.796407, 0, -2.6226834e-08, 51, 1, 41)
+mesh_library = ExtResource("n187_kkd")
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+collision_layer = 0
+collision_mask = 0
+data = {
+"cells": PackedInt32Array(0, 0, 198)
+}
+
 [node name="Gates" type="Node3D" parent="B1/Room2" unique_id=1889517352]
 
-[node name="Entry1" parent="B1/Room2/Gates" unique_id=1206242038 instance=ExtResource("r_gate")]
+[node name="Entry1" type="Node3D" parent="B1/Room2/Gates" unique_id=1206242038]
 transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 51, 1, 41)
+script = ExtResource("b1_kaykit_gate")
+start_open = true
 
-[node name="Exit1" parent="B1/Room2/Gates" unique_id=503475259 instance=ExtResource("r_gate")]
+[node name="Exit1" parent="B1/Room2/Gates" unique_id=503475259 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 1, 57)
+start_open = false
 
 [node name="Torches" type="Node3D" parent="B1/Room2" unique_id=2060655216]
 
@@ -422,11 +443,12 @@ enemies_container = NodePath("../Enemies")
 
 [node name="Gates" type="Node3D" parent="B1/Room3" unique_id=1090115775]
 
-[node name="Entry1" parent="B1/Room3/Gates" unique_id=1999386196 instance=ExtResource("r_gate")]
+[node name="Entry1" parent="B1/Room3/Gates" unique_id=1999386196 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 1, 77)
 
-[node name="Exit1" parent="B1/Room3/Gates" unique_id=402118016 instance=ExtResource("r_gate")]
+[node name="Exit1" parent="B1/Room3/Gates" unique_id=402118016 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 57, 1, 93)
+start_open = false
 
 [node name="Torches" type="Node3D" parent="B1/Room3" unique_id=273326216]
 
@@ -594,10 +616,10 @@ clear_reward_chest_id = "b1_annex_1_reward"
 [node name="Decor" parent="B1/Expansion/Ossuary" unique_id=1442324227 instance=ExtResource("n187_decor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="SouthGate" parent="B1/Expansion/Ossuary" unique_id=1502306195 instance=ExtResource("r_gate")]
+[node name="SouthGate" parent="B1/Expansion/Ossuary" unique_id=1502306195 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 12)
 
-[node name="NorthGate" parent="B1/Expansion/Ossuary" unique_id=1589346550 instance=ExtResource("r_gate")]
+[node name="NorthGate" parent="B1/Expansion/Ossuary" unique_id=1589346550 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -12)
 
 [node name="RelicVault" type="Node3D" parent="B1/Expansion" unique_id=1081430442]
@@ -638,11 +660,26 @@ script = ExtResource("dc_prop")
 model = ExtResource("n187_barrels")
 blocks_path = false
 
-[node name="RelicVaultDoor" parent="B1/Expansion" unique_id=1855877579 node_paths=PackedStringArray("reveal_root") instance=ExtResource("n187_secret")]
+[node name="RelicVaultDoor" parent="B1/Expansion" unique_id=1855877579 node_paths=PackedStringArray("ossuary", "reveal_root") instance=ExtResource("n187_secret")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1, 31)
+script = ExtResource("b1_vault_gate")
+ossuary = NodePath("../Ossuary")
 flag = "b1_annex_secret_1_open"
 required_clear_flag = "b1_annex_1"
 reveal_root = NodePath("../RelicVault")
+
+[node name="Doorway" type="GridMap" parent="B1/Expansion/RelicVaultDoor" unique_id=2024474777]
+transform = Transform3D(1.796407, 0, 0, 0, 1, 0, 0, 0, 0.6, 0, 0, 0)
+visible = false
+mesh_library = ExtResource("n187_kkd")
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+collision_layer = 0
+collision_mask = 0
+data = {
+"cells": PackedInt32Array(0, 0, 198)
+}
 
 [node name="WardenStores" parent="B1/Expansion" unique_id=749586459 instance=ExtResource("n190_puzzle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 65)
@@ -749,45 +786,91 @@ script = ExtResource("hidden_reveal")
 metadata/floor_level = 0
 metadata/secret = true
 
-[node name="World" type="GridMap" parent="B1_5" unique_id=1893944449]
-mesh_library = ExtResource("2_0i3fv")
-cell_center_y = false
+[node name="World" type="Node3D" parent="B1_5" unique_id=1893944449]
+
+[node name="Floor" type="GridMap" parent="B1_5/World" unique_id=2022835794]
+mesh_library = ExtResource("r_mvp")
 data = {
-"cells": PackedInt32Array(19, 2, 2, 19, 3, 2, 19, 9, 2, 19, 10, 1, 19, 11, 1, 20, 2, 1, 20, 3, 1, 20, 4, 0, 20, 5, 0, 20, 6, 0, 20, 7, 0, 20, 8, 2, 20, 9, 1, 20, 10, 1, 20, 11, 3, 21, 2, 3, 21, 3, 0, 21, 4, 0, 21, 5, 1, 21, 6, 2, 21, 7, 3, 21, 8, 0, 21, 9, 1, 21, 10, 2, 21, 11, 1, 22, 2, 3, 22, 3, 1, 22, 4, 3, 22, 5, 1, 22, 6, 1, 22, 7, 1, 22, 8, 3, 22, 9, 2, 22, 10, 3, 22, 11, 0, 23, 2, 0, 23, 3, 0, 23, 4, 2, 23, 5, 0, 23, 6, 3, 23, 7, 3, 23, 8, 1, 23, 9, 3, 23, 10, 3, 23, 11, 0, 24, 2, 1, 24, 3, 3, 24, 4, 0, 24, 5, 3, 24, 6, 3, 24, 7, 0, 24, 8, 3, 24, 9, 2, 24, 10, 3, 24, 11, 0, 25, 2, 1, 25, 3, 2, 25, 4, 3, 25, 5, 3, 25, 6, 0, 25, 7, 3, 25, 8, 3, 25, 9, 3, 25, 10, 2, 25, 11, 0, 26, 2, 2, 26, 3, 3, 26, 4, 2, 26, 5, 2, 26, 6, 3, 26, 7, 1, 26, 8, 2, 26, 9, 1, 26, 10, 2, 26, 11, 2, 27, 2, 1, 27, 3, 2, 27, 4, 0, 27, 5, 2, 27, 6, 1, 27, 7, 3, 27, 8, 0, 27, 9, 2, 27, 10, 1, 27, 11, 2, 28, 2, 3, 28, 3, 2, 28, 4, 0, 28, 5, 1, 28, 6, 3, 28, 7, 3, 28, 8, 0, 28, 9, 2, 28, 10, 2, 28, 11, 0, 65564, 3, 1441812, 131100, 3, 1441821, 65564, 4, 1441812, 131100, 4, 1441821, 65564, 5, 1441812, 131100, 5, 1441821, 65564, 6, 1441812, 131100, 6, 1441821, 65564, 7, 1441812, 131100, 7, 1441821, 65564, 8, 1441812, 131100, 8, 1441821, 65564, 9, 1441812, 131100, 9, 1441821, 65564, 10, 1441812, 131100, 10, 1441821, 65556, 2, 20, 131092, 2, 29, 65556, 11, 655386, 65557, 2, 20, 131093, 2, 29, 65557, 11, 655386, 65558, 2, 20, 131094, 2, 29, 65558, 11, 655386, 65559, 2, 20, 131095, 2, 29, 65559, 11, 655386, 65560, 2, 20, 131096, 2, 29, 65560, 11, 655386, 65561, 2, 20, 131097, 2, 29, 65561, 11, 655386, 65562, 2, 20, 131098, 2, 29, 65562, 11, 655386, 65563, 2, 20, 131099, 2, 29, 65563, 11, 655386, 65564, 2, 1441814, 131100, 2, 1441823, 65564, 11, 655388)
+"cells": PackedInt32Array(19, 2, 1048602, 19, 3, 1048602, 19, 9, 1048602, 19, 10, 655386, 19, 11, 655386, 20, 2, 655386, 20, 3, 655386, 20, 4, 26, 20, 5, 26, 20, 6, 26, 20, 7, 26, 20, 8, 1048602, 20, 9, 655386, 20, 10, 655386, 20, 11, 1441818, 21, 2, 1441818, 21, 3, 26, 21, 4, 26, 21, 5, 655386, 21, 6, 1048602, 21, 7, 1441818, 21, 8, 26, 21, 9, 655386, 21, 10, 1048602, 21, 11, 655386, 22, 2, 1441818, 22, 3, 655386, 22, 4, 1441818, 22, 5, 655386, 22, 6, 655386, 22, 7, 655386, 22, 8, 1441818, 22, 9, 1048602, 22, 10, 1441818, 22, 11, 26, 23, 2, 26, 23, 3, 26, 23, 4, 1048602, 23, 5, 26, 23, 6, 1441818, 23, 7, 1441818, 23, 8, 655386, 23, 9, 1441818, 23, 10, 1441818, 23, 11, 26, 24, 2, 655386, 24, 3, 1441818, 24, 4, 26, 24, 5, 1441818, 24, 6, 1441818, 24, 7, 26, 24, 8, 1441818, 24, 9, 1048602, 24, 10, 1441818, 24, 11, 26, 25, 2, 655386, 25, 3, 1048602, 25, 4, 1441818, 25, 5, 1441818, 25, 6, 26, 25, 7, 1441818, 25, 8, 1441818, 25, 9, 1441818, 25, 10, 1048602, 25, 11, 26, 26, 2, 1048602, 26, 3, 1441818, 26, 4, 1048602, 26, 5, 1048602, 26, 6, 1441818, 26, 7, 655386, 26, 8, 1048602, 26, 9, 655386, 26, 10, 1048602, 26, 11, 1048602, 27, 2, 655386, 27, 3, 1048602, 27, 4, 26, 27, 5, 1048602, 27, 6, 655386, 27, 7, 1441818, 27, 8, 26, 27, 9, 1048602, 27, 10, 655386, 27, 11, 1048602, 28, 2, 1441818, 28, 3, 1048602, 28, 4, 26, 28, 5, 655386, 28, 6, 1441818, 28, 7, 1441818, 28, 8, 26, 28, 9, 1048602, 28, 10, 1048602, 28, 11, 26)
 }
-metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Wall" type="GridMap" parent="B1_5/World" unique_id=849449878]
+mesh_library = ExtResource("n187_kkd")
+data = {
+"cells": PackedInt32Array(28, 3, 1441974, 28, 4, 1441974, 28, 5, 1441974, 28, 6, 1441974, 28, 7, 1441974, 28, 8, 1441974, 28, 9, 1441974, 28, 10, 1441974, 20, 2, 182, 20, 11, 655542, 21, 2, 182, 21, 11, 655542, 22, 2, 182, 22, 11, 655542, 23, 2, 182, 23, 11, 655542, 24, 2, 182, 24, 11, 655542, 25, 2, 182, 25, 11, 655542, 26, 2, 182, 26, 11, 655542, 27, 2, 182, 27, 11, 655542, 28, 2, 1441974, 28, 11, 655542)
+}
 
 [node name="Pathfinder" type="Node" parent="B1_5" unique_id=295748195 node_paths=PackedStringArray("floor_map", "obstacle_maps")]
 script = ExtResource("3_0ceix")
-floor_map = NodePath("../World")
-obstacle_maps = [NodePath("../../B1/HiddenGate_B1_5/B1_5Side")]
+floor_map = NodePath("../World/Floor")
+obstacle_maps = [NodePath("../World/Wall"), NodePath("../../B1/HiddenGate_B1_5/B1_5Side")]
 
 [node name="Torches" type="Node3D" parent="B1_5" unique_id=1683884423]
 
-[node name="Torch0" type="OmniLight3D" parent="B1_5/Torches" unique_id=133350924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 3.6, 5.4)
+[node name="Torch0" type="OmniLight3D" parent="B1_5/Torches" unique_id=803450490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 3.6, 5.6)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
 omni_attenuation = 1.2
 
-[node name="Flame" type="MeshInstance3D" parent="B1_5/Torches/Torch0" unique_id=1769900048]
+[node name="Flame" type="MeshInstance3D" parent="B1_5/Torches/Torch0" unique_id=1529936092]
 cast_shadow = 0
 mesh = SubResource("BoxMesh_jnqiw")
 
-[node name="Torch1" type="OmniLight3D" parent="B1_5/Torches" unique_id=1489846601]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.6, 3.6, 17)
+[node name="TorchModel" type="Node3D" parent="B1_5/Torches/Torch0" unique_id=560212679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_torch")
+
+[node name="Torch1" type="OmniLight3D" parent="B1_5/Torches" unique_id=709377674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 3.6, 5.6)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
 omni_attenuation = 1.2
 
-[node name="Flame" type="MeshInstance3D" parent="B1_5/Torches/Torch1" unique_id=5972853]
+[node name="Flame" type="MeshInstance3D" parent="B1_5/Torches/Torch1" unique_id=1219308584]
 cast_shadow = 0
 mesh = SubResource("BoxMesh_jnqiw")
+
+[node name="TorchModel" type="Node3D" parent="B1_5/Torches/Torch1" unique_id=1377467556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_torch")
+
+[node name="Torch2" type="OmniLight3D" parent="B1_5/Torches" unique_id=1210403240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 3.6, 22.4)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 2.2
+omni_range = 11.0
+omni_attenuation = 1.2
+
+[node name="Flame" type="MeshInstance3D" parent="B1_5/Torches/Torch2" unique_id=1861697630]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_jnqiw")
+
+[node name="TorchModel" type="Node3D" parent="B1_5/Torches/Torch2" unique_id=58250979]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.5, 0.1)
+script = ExtResource("dc_prop")
+model = ExtResource("dc_torch")
+
+[node name="Decor" type="Node3D" parent="B1_5" unique_id=611330005]
+
+[node name="NorthCrates" type="Node3D" parent="B1_5/Decor" unique_id=754659650]
+transform = Transform3D(0.6064515, 0, 0.12890525, 0, 0.62, 0, -0.12890525, 0, 0.6064515, 43, 1.02, 7)
+script = ExtResource("dc_prop")
+model = ExtResource("n187_crates")
+collision_size = Vector3(1.6, 1.9, 1.3)
+
+[node name="SouthBarrels" type="Node3D" parent="B1_5/Decor" unique_id=26313356]
+transform = Transform3D(0.59598225, 0, -0.17089516, 0, 0.62, 0, 0.17089516, 0, 0.59598225, 54, 1.02, 20)
+script = ExtResource("dc_prop")
+model = ExtResource("n187_barrels")
+collision_size = Vector3(1.84, 1.72, 0.99)
 
 [node name="SecretChest" parent="B1_5" unique_id=1197432655 instance=ExtResource("n187_chest")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 1, 15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 1, 14)
 chest_id = "basement_b1_secret"
 guaranteed_weapon = false
 offscreen_indicator_enabled = false
@@ -808,7 +891,7 @@ script = ExtResource("r_story")
 
 [node name="FloorBoundary" type="Node3D" parent="." unique_id=1469865996 node_paths=PackedStringArray("floor_maps")]
 script = ExtResource("r_fboundary")
-floor_maps = [NodePath("../B1/World/Floor"), NodePath("../B1_5/World"), NodePath("../B1/Expansion/RelicVault/Floor"), NodePath("../B1/Expansion/ForgottenCache/Floor"), NodePath("../B1/Expansion/SlimeArena/Floor")]
+floor_maps = [NodePath("../B1/World/Floor"), NodePath("../B1_5/World/Floor"), NodePath("../B1/Expansion/RelicVault/Floor"), NodePath("../B1/Expansion/ForgottenCache/Floor"), NodePath("../B1/Expansion/SlimeArena/Floor")]
 metadata/note = "Tường vô hình cao 10 m quanh mép sàn, dựng lúc chạy từ ô sàn (floor_boundary.gd)."
 
 [node name="FallZone" type="Area3D" parent="." unique_id=1477274044]

@@ -1,0 +1,29 @@
+{
+  "levels/level_1/basement_1.tscn": {
+    "duplicateResourceIds": [],
+    "missingResourceIds": [],
+    "retainedArrays": 8,
+    "changedArrays": [
+      "B1/HiddenGate_B1_5/B1_5Side",
+      "B1_5/World"
+    ],
+    "removedNodes": [],
+    "missingResourcePaths": []
+  },
+  "levels/level_1/basement_2.tscn": {
+    "duplicateResourceIds": [],
+    "missingResourceIds": [],
+    "retainedArrays": 8,
+    "changedArrays": [],
+    "removedNodes": [],
+    "missingResourcePaths": []
+  },
+  "levels/level_1/basement_3.tscn": {
+    "duplicateResourceIds": [],
+    "missingResourceIds": [],
+    "retainedArrays": 2,
+    "changedArrays": [],
+    "removedNodes": [],
+    "missingResourcePaths": []
+  }
+}

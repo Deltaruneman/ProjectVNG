@@ -1,0 +1,150 @@
+[
+  {
+    "file": ".godot/uid_cache.bin",
+    "purpose": "Godot-generated resource UID reconciliation; existing mappings from both branches preserved."
+  },
+  {
+    "file": "assets/ui/craftpix-net-809047-free-animated-magic-book-pixel-art-asset-pack/PNG/Icons/Icon5_big.png.import~RF118e10c6.TMP",
+    "purpose": "Pre-existing incoming temporary editor import artifact retained unchanged; not a runtime feature change."
+  },
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Cumulative histories from both branches plus N209 file scope, integration, evidence and limitations."
+  },
+  {
+    "file": "docs/validation/b15-kaykit-2026-12-04/01-khe-sang.png",
+    "purpose": "Incoming historical rendered B1.5/KayKit evidence retained; not counted as current-merge verification."
+  },
+  {
+    "file": "docs/validation/b15-kaykit-2026-12-04/02-nut-lan-1.png",
+    "purpose": "Incoming historical rendered B1.5/KayKit evidence retained; not counted as current-merge verification."
+  },
+  {
+    "file": "docs/validation/b15-kaykit-2026-12-04/03-nut-lan-2.png",
+    "purpose": "Incoming historical rendered B1.5/KayKit evidence retained; not counted as current-merge verification."
+  },
+  {
+    "file": "docs/validation/b15-kaykit-2026-12-04/04-phong-b15.png",
+    "purpose": "Incoming historical rendered B1.5/KayKit evidence retained; not counted as current-merge verification."
+  },
+  {
+    "file": "docs/validation/b15-kaykit-2026-12-04/05-ruong-dong.png",
+    "purpose": "Incoming historical rendered B1.5/KayKit evidence retained; not counted as current-merge verification."
+  },
+  {
+    "file": "docs/validation/b15-kaykit-2026-12-04/06-ruong-mo.png",
+    "purpose": "Incoming historical rendered B1.5/KayKit evidence retained; not counted as current-merge verification."
+  },
+  {
+    "file": "docs/validation/gateway-merge-2026-12-04/README.md",
+    "purpose": "N209 evidence: README.md. JSON records results/invariants/hashes/purposes; ZIP preserves raw logs; PNGs are inspected current rendered chest captures."
+  },
+  {
+    "file": "docs/validation/gateway-merge-2026-12-04/file-purposes.json",
+    "purpose": "N209 evidence: file-purposes.json. JSON records results/invariants/hashes/purposes; ZIP preserves raw logs; PNGs are inspected current rendered chest captures."
+  },
+  {
+    "file": "docs/validation/gateway-merge-2026-12-04/hiddenroom-chest-closed.png",
+    "purpose": "N209 evidence: hiddenroom-chest-closed.png. JSON records results/invariants/hashes/purposes; ZIP preserves raw logs; PNGs are inspected current rendered chest captures."
+  },
+  {
+    "file": "docs/validation/gateway-merge-2026-12-04/hiddenroom-chest-opening.png",
+    "purpose": "N209 evidence: hiddenroom-chest-opening.png. JSON records results/invariants/hashes/purposes; ZIP preserves raw logs; PNGs are inspected current rendered chest captures."
+  },
+  {
+    "file": "docs/validation/gateway-merge-2026-12-04/results.json",
+    "purpose": "N209 evidence: results.json. JSON records results/invariants/hashes/purposes; ZIP preserves raw logs; PNGs are inspected current rendered chest captures."
+  },
+  {
+    "file": "docs/validation/gateway-merge-2026-12-04/runtime-logs.zip",
+    "purpose": "N209 evidence: runtime-logs.zip. JSON records results/invariants/hashes/purposes; ZIP preserves raw logs; PNGs are inspected current rendered chest captures."
+  },
+  {
+    "file": "docs/validation/gateway-merge-2026-12-04/source-trial-hashes.json",
+    "purpose": "N209 evidence: source-trial-hashes.json. JSON records results/invariants/hashes/purposes; ZIP preserves raw logs; PNGs are inspected current rendered chest captures."
+  },
+  {
+    "file": "docs/validation/gateway-merge-2026-12-04/static-invariants.json",
+    "purpose": "N209 evidence: static-invariants.json. JSON records results/invariants/hashes/purposes; ZIP preserves raw logs; PNGs are inspected current rendered chest captures."
+  },
+  {
+    "file": "levels/level_1/b1_relic_vault_door.gd",
+    "purpose": "Incoming Vault reveal after Ossuary clear, F open and persistent state retained."
+  },
+  {
+    "file": "levels/level_1/b1_relic_vault_door.gd.uid",
+    "purpose": "Godot script UID identity; preserve resource references."
+  },
+  {
+    "file": "levels/level_1/b1_room_gate.gd",
+    "purpose": "Incoming RoomGate adapter for KayKit iron bars with shared collider and open state."
+  },
+  {
+    "file": "levels/level_1/b1_room_gate.gd.uid",
+    "purpose": "Godot script UID identity; preserve resource references."
+  },
+  {
+    "file": "levels/level_1/basement_1.tscn",
+    "purpose": "Retain gateway/chest/B1.5 visuals while preserving current map, required practice gate, annex puzzle and Fairy routes; repair Vault/gate resources."
+  },
+  {
+    "file": "levels/level_1/basement_2.tscn",
+    "purpose": "Keep incoming doorways/chest, convert current Branch and N/S encounter gates; preserve map/puzzle/Fairy seal."
+  },
+  {
+    "file": "levels/level_1/basement_3.tscn",
+    "purpose": "Keep incoming boss entrance/exit doorways and chest flag beside current HUD/Fairy return passage."
+  },
+  {
+    "file": "levels/level_1/basement_expansion/room.tscn",
+    "purpose": "Incoming shared annex-room gateway prefab retained."
+  },
+  {
+    "file": "levels/level_1/castle.tscn",
+    "purpose": "Incoming KayKit reward chest scene opt-in retained."
+  },
+  {
+    "file": "levels/level_1/encounter_doorway.tscn",
+    "purpose": "Incoming reusable KayKit stone-frame gateway scene retained."
+  },
+  {
+    "file": "levels/level_1/kaykit_gate_visual.gd",
+    "purpose": "Incoming KayKit ironwork extraction and 0.5second fade retained."
+  },
+  {
+    "file": "levels/level_1/kaykit_gate_visual.gd.uid",
+    "purpose": "Godot script UID identity; preserve resource references."
+  },
+  {
+    "file": "levels/level_1/secret_wall.gd",
+    "purpose": "Incoming progressive fissures/light presentation and wall clear retained with existing native damage/save interface."
+  },
+  {
+    "file": "levels/objects/experience_point/floor_clear_chest.gd",
+    "purpose": "Merge KayKit setup/lid animation with current renderer fallback and preserve loot/restoration rules; prevent overlapping visuals."
+  },
+  {
+    "file": "levels/objects/room/room_gate.gd",
+    "purpose": "Incoming shared open-state/collision helper retained for derived KayKit gate."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "Preserve both task histories and append N209 implementation/verification/unfinished state."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Preserve both validation histories and record actual N209 evidence and limitations."
+  },
+  {
+    "file": "tests/gateway_merge_check.gd",
+    "purpose": "Isolated-only focused native merge integration fixture for current nodes, gateways, wall damage and loot reload."
+  },
+  {
+    "file": "tests/gateway_merge_check.gd.uid",
+    "purpose": "Godot script UID identity; preserve resource references."
+  },
+  {
+    "file": "tests/opening_onboarding_check.gd",
+    "purpose": "Incoming legacy fixture changes retained; not run because current mandatory practice supersedes its original assumptions."
+  }
+]

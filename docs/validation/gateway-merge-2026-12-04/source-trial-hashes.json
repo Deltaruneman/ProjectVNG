@@ -1,0 +1,86 @@
+[
+  {
+    "path": "levels/level_1/basement_1.tscn",
+    "source": "cf86f09f4c6763869d46f8c808566bded318f55559bcd91deb4817a7c8b49b14",
+    "trial": "cf86f09f4c6763869d46f8c808566bded318f55559bcd91deb4817a7c8b49b14",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/basement_2.tscn",
+    "source": "e38f6adb7617adf129ad7b4049c6f816a4a706ad51ee359891ea409dd0d9e4da",
+    "trial": "e38f6adb7617adf129ad7b4049c6f816a4a706ad51ee359891ea409dd0d9e4da",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/basement_3.tscn",
+    "source": "e4d5978b6900de996487c42d35adb08680d3908d6374d7ddfb7d22806818ca74",
+    "trial": "e4d5978b6900de996487c42d35adb08680d3908d6374d7ddfb7d22806818ca74",
+    "match": true
+  },
+  {
+    "path": "levels/objects/experience_point/floor_clear_chest.gd",
+    "source": "219de4c919cf720c886ffa8089564e34f7be218c3f3397230289e378de8bbcef",
+    "trial": "219de4c919cf720c886ffa8089564e34f7be218c3f3397230289e378de8bbcef",
+    "match": true
+  },
+  {
+    "path": "levels/objects/room/room_gate.gd",
+    "source": "a13c54d756812f9f912f6b80d035fcce4d0dbadce7176eab313f517de0cda1e6",
+    "trial": "a13c54d756812f9f912f6b80d035fcce4d0dbadce7176eab313f517de0cda1e6",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/secret_wall.gd",
+    "source": "2643b1616363cb737371a5d425dd74b8485c5f40e3f20bd2bb45e635c969b956",
+    "trial": "2643b1616363cb737371a5d425dd74b8485c5f40e3f20bd2bb45e635c969b956",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/b1_room_gate.gd",
+    "source": "8916eabbe92af7202a1f5ad18de37c2f8892252a62bd8f21cd2a6a0e2848e2ef",
+    "trial": "8916eabbe92af7202a1f5ad18de37c2f8892252a62bd8f21cd2a6a0e2848e2ef",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/b1_relic_vault_door.gd",
+    "source": "55a8ecd9af7f204486a810e79d9eeb0adf2c80fdd228710bb2801c3fe9c885db",
+    "trial": "55a8ecd9af7f204486a810e79d9eeb0adf2c80fdd228710bb2801c3fe9c885db",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/kaykit_gate_visual.gd",
+    "source": "30399a7c7ddaec7d12c1bc00373616695cfa3385c1192cb567306ead72dde65b",
+    "trial": "30399a7c7ddaec7d12c1bc00373616695cfa3385c1192cb567306ead72dde65b",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/encounter_doorway.tscn",
+    "source": "ba8d94747aacded094b6fc5fd46f121e8ee6ba7dff956cd7c6f6c078f436ea31",
+    "trial": "ba8d94747aacded094b6fc5fd46f121e8ee6ba7dff956cd7c6f6c078f436ea31",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/basement_expansion/room.tscn",
+    "source": "4a0a8c3ad4deecd6dd2d68dde6edd811c4c7b4e66843fba4087954ba23185e4f",
+    "trial": "4a0a8c3ad4deecd6dd2d68dde6edd811c4c7b4e66843fba4087954ba23185e4f",
+    "match": true
+  },
+  {
+    "path": "tests/gateway_merge_check.gd",
+    "source": "86a5ffbfce427cb200ba3cfe030604cad934081a1374c102bb5980ffaff2eb14",
+    "trial": "86a5ffbfce427cb200ba3cfe030604cad934081a1374c102bb5980ffaff2eb14",
+    "match": true
+  },
+  {
+    "path": "tests/practice_wave_check.gd",
+    "source": "cfdbc45debda5daceaed3d43d12ebc147ca47fb3d720767401ff81456f37dcf9",
+    "trial": "cfdbc45debda5daceaed3d43d12ebc147ca47fb3d720767401ff81456f37dcf9",
+    "match": true
+  },
+  {
+    "path": "tests/basement_wave_check.gd",
+    "source": "7927c1960184b403417a78f104270b3cad75a5b10f97bdd3586543593cd7d214",
+    "trial": "7927c1960184b403417a78f104270b3cad75a5b10f97bdd3586543593cd7d214",
+    "match": true
+  }
+]

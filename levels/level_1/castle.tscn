@@ -131,6 +131,7 @@ size = Vector3(24, 3, 52)
 
 [node name="Stage" type="Node3D" unique_id=1631021381]
 script = ExtResource("stage")
+metadata/kaykit_reward_chest = true
 metadata/note = "Castle 2 tầng. F1 (sàn Y = 1): vào từ Garden, đấu Mini Boss, cầu thang lên ở góc tây. F2 (sàn Y = 9): 3 phòng có bãi quái, dọn hết thì mở cửa lên tầng sau. Ô sàn 2 m, ô tường 4 m, mỗi tầng cao 8 m."
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1246364590]
