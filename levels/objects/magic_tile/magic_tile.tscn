@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/objects/magic_tile/magic_tile.gd" id="1_tile"]
+[ext_resource type="Shader" path="res://levels/objects/magic_tile/magic_engraving.gdshader" id="2_engraving"]
+[ext_resource type="ArrayMesh" path="res://levels/objects/magic_tile/magic_flagstone.obj" id="3_flagstone"]
+[ext_resource type="Texture2D" path="res://assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_BaseColor.png" id="4_stone"]
+[ext_resource type="Texture2D" path="res://assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_Normal.png" id="5_normal"]
+[ext_resource type="Texture2D" path="res://assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_Roughness.png" id="6_roughness"]
+
+[sub_resource type="ShaderMaterial" id="EngravedStone"]
+resource_local_to_scene = true
+shader = ExtResource("2_engraving")
+shader_parameter/stone_albedo = ExtResource("4_stone")
+shader_parameter/stone_normal = ExtResource("5_normal")
+shader_parameter/stone_roughness = ExtResource("6_roughness")
+shader_parameter/rune_glow = 0.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_step"]
+radius = 0.78
+height = 0.74
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+bg_color = Color(0.025, 0.056, 0.075, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.37, 0.57, 0.73, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_charge"]
+bg_color = Color(0.15, 0.77, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[node name="MagicTile" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_tile")
+
+[node name="Flagstone" type="MeshInstance3D" parent="."]
+material_override = SubResource("EngravedStone")
+mesh = ExtResource("3_flagstone")
+
+[node name="StepArea" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.32, 0)
+shape = SubResource("CylinderShape3D_step")
+
+[node name="ChargeLayer" type="CanvasLayer" parent="."]
+layer = 29
+visible = false
+
+[node name="Progress" type="ProgressBar" parent="ChargeLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -5.0
+offset_right = 64.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_track")
+theme_override_styles/fill = SubResource("StyleBoxFlat_charge")
+max_value = 1.0
+step = 0.0
+show_percentage = false

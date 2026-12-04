@@ -2,3 +2,6 @@
 .godot/
 /android/
 /exported/
+
+# Disposable Godot copy for tile art verification.
+/.tile-art-trial/

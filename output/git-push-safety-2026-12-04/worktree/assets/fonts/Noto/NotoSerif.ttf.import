@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://8hj2jn1colig"
-path="res://.godot/imported/NotoSerif.ttf-7cbed5cc8bc4e0bba7342b2cdd615501.fontdata"
+path="res://.godot/imported/NotoSerif.ttf-2cc2de9808bc16b092d0916bb6e7b50c.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Noto/NotoSerif.ttf"
-dest_files=["res://.godot/imported/NotoSerif.ttf-7cbed5cc8bc4e0bba7342b2cdd615501.fontdata"]
+source_file="res://output/git-push-safety-2026-12-04/worktree/assets/fonts/Noto/NotoSerif.ttf"
+dest_files=["res://.godot/imported/NotoSerif.ttf-2cc2de9808bc16b092d0916bb6e7b50c.fontdata"]
 
 [params]
 

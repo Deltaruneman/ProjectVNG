@@ -35239,3 +35239,90 @@ Known diagnostics/history: final runs retain BattleFX UID path fallback/anchor w
 Unfinished/unverified: natural full campaign/manual traversal, physical mobile/controllers/Web/export/performance, subjective art acceptance and independent named owner/reviewer agreement. User directly authorized this conflict scope; no teammate sign-off invented. No map/library generator, production-save/settings access, commit or push. Git conflict/whitespace verification recorded below after staging. Every included file and purpose: docs/validation/gateway-merge-2026-12-04/file-purposes.json; raw native diagnostics: runtime-logs.zip; results and SHA/invariants alongside.
 
 N209 final Git verification: git ls-files -u empty (0unmerged entries); selected source/cache/docs conflict-marker scan0; staged and worktree git diff --check both exit0. All37staged files have a purpose record. Changes staged for the existing merge; no merge commit or push performed.
+
+## 2026-12-04 ICT — N195 Magic-Tile hai chiều, mẫu Room1/B1
+
+Mốc features/visualchanged 779964dae7e48c5a104e161a0ce0048be53f9604. Phạm vi Lam/Quan. MagicTile là Area3D độc lập ghép hai chiều cùng Room, vận chiêu 0,7 giây, đích sáng 0,4 giây và phải bước ra để kích lại. Kiểm sàn và khoảng trống trước khi dời Player, dùng CameraRig của Stage để cập nhật góc nhìn. Không đổi Player, encounter, save hoặc dữ liệu GridMap Floor/Wall.
+
+- levels/objects/magic_tile/magic_tile.tscn: sprite sát mặt sàn, hai AtlasTexture từ PNG người dùng cung cấp, vùng phát hiện Player và thanh vận chiêu ở giữa màn hình.
+- levels/objects/magic_tile/magic_tile.gd và magic_tile.gd.uid: nhận Player, giữ/hủy vận chiêu, khóa chống lặp, kiểm và thực hiện dịch chuyển, chuyển hình tile, UID do Godot sinh.
+- levels/level_1/basement_1.tscn: thêm đúng hai instance MagicTileA và MagicTileB ghép qua lại trong B1/Room1.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: phạm vi, xác nhận và giới hạn. PNG và .import có sẵn lúc bắt đầu giữ nguyên.
+
+Kết quả: import và Editor Save/Reopen trên bản sao thành công, giữ hai liên kết. Godot 4.7.2 headless 17/17, render Compatibility 17/17 với sự kiện A/D trong Room1; đã xem ảnh ba trạng thái và thử cản vị trí đích. Cảnh báo thumbnail dummy, UID BattleFX, anchor và chẩn đoán tài nguyên lúc thoát được ghi nhận. Chưa có lượt chơi qua New Game/Continue và toàn bộ Tutorial bằng tay. Không dùng save thật, commit hoặc push. Chưa ghi nhận nghiệm thu độc lập.
+
+## 2026-12-04 ICT — N196 Tile dung nham tái sử dụng và mẫu Room1/B1
+
+Mốc features/visualchanged 779964dae7e48c5a104e161a0ce0048be53f9604. Phạm vi Lam/Quan. Giữ working tree đầu phiên, gồm thay đổi MagicTile, Player trong scene B1 và các cache đã dirty. Tile dung nham dùng các API sẵn có của BattleFX và HurtArea3D, không sửa hệ Player/Enemy dùng chung.
+
+- levels/objects/lava_tile/lava_tile.tscn: chuẩn hóa hai vùng atlas khoảng một ô sàn 2 m, hiển thị Sprite3D và vùng phát hiện riêng. Hai ảnh lava_tile.png và full_lava.png do người dùng cung cấp giữ nguyên bytes, các sidecar .import xuất hiện khi Godot nhập asset.
+- levels/objects/lava_tile/lava_tile.gd và lava_tile.gd.uid: chỉ nhận Player, kích hoạt sau 0,4 giây, nguội sau 4 giây vắng Player, VFX Burn ngay khi chạm dung nham, 1 HP sau 1 giây rồi mỗi 2 giây. Bảo toàn nhịp khi Hurt nảy tại chỗ; rời tile dừng Burn.
+- levels/level_1/basement_1.tscn: thêm resource và một node mẫu ở Room1/B1. Giữ nguyên GridMap Floor/Wall, hai MagicTile và mọi phần đã chỉnh trước đó.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: phạm vi, kết quả và giới hạn.
+
+Import và Editor Save/Reopen thành công trên bản sao với user:// riêng. Headless 18/18, Compatibility 18/18. Đã xác nhận hai ảnh, Burn, Enemy không kích hoạt, đi ngang an toàn, nhịp trừ máu thực tế và quay lại trước khi nguội. Ghi nhận thumbnail dummy, UID/anchor và tài nguyên khi thoát. Chưa kiểm đứng đến chết/hồi sinh, khiên/parry, nhiều tile liền nhau hoặc chơi xuyên Tutorial bằng tay. Không dùng save thật, commit hoặc push. Chưa ghi nhận nghiệm thu độc lập.
+
+## 2026-12-04 ICT — N197 Hình cột Checkpoint tự kích hoạt
+
+Mốc features/visualchanged 779964dae7e48c5a104e161a0ce0048be53f9604. Phạm vi Lam/Quan. Cập nhật hình của 7 cột prefab chung ở Basement 1–3, Garden, Castle (2) và Castle B2. Giữ dữ liệu scene map, các thay đổi chưa commit, trigger tiếp xúc, hành vi phím F, GameManager, ID, collider và Spawn. Không ghi nhận nghiệm thu độc lập.
+
+- levels/objects/checkpoint/checkpoint.tscn: mesh và material riêng từng instance, dùng checkpoint_stone_pillar.png, nhãn Activated hiện khi là checkpoint hiện hành.
+- levels/objects/checkpoint/checkpoint_pillar.gdshader và checkpoint_pillar.gdshader.uid: căn hai mẫu trên PNG nguyên gốc, dựng hướng camera và pha từ đá sang rune xanh.
+- levels/objects/checkpoint/checkpoint.gd: cập nhật trạng thái visual và tween 0,35 giây, bố trí prompt và tránh thông báo lưu trùng với nhãn Activated.
+- levels/objects/checkpoint/basement_checkpoint.tscn: giữ sprite cũ trực tiếp trên biến thể bấm F sau khi prefab cha đổi visual. basement_checkpoint.gd giữ nguyên.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: phạm vi, kiểm chứng và giới hạn.
+
+Import và Editor Save/Reopen thành công trên bản sao. Headless 52/52 ở 7 cột và kiểm nạp biến thể bấm F; render Compatibility 7/7 ở B1 với thao tác A đi ngang, xác nhận hình trước/sau tiếp xúc. Có chẩn đoán thumbnail headless, UID/anchor và tài nguyên lúc thoát. Chưa chơi toàn tuyến bằng tay hoặc kiểm lại chết/hồi sinh. Không dùng save thật, commit hoặc push.
+
+## 2026-12-04 ICT — N198 Cột Checkpoint low-poly 3D
+
+Mốc features/visualchanged 779964dae7e48c5a104e161a0ce0048be53f9604, tiếp nối working tree N197. Lam/Quan. Cập nhật visual cho 7 cột tự kích hoạt, giữ vị trí, collider, Spawn, điểm lưu, logic overlap và hành vi F hiện có. Không chỉnh scene map hoặc biến thể bấm F. Chưa ghi nhận nghiệm thu độc lập.
+
+- levels/objects/checkpoint/checkpoint_stone.obj và checkpoint_runes.obj, cùng hai sidecar .obj.import: mesh 3D low-poly gồm đế, thân và vai đá vát, hốc rune hai mặt và inlay riêng. UV dùng mẫu màu trong atlas KayKit Dungeon. PNG checkpoint đã có chỉ là tham khảo, không còn là dependency của visual.
+- levels/objects/checkpoint/checkpoint.tscn: gắn mesh đá nhận sáng và đổ bóng, mesh rune có material riêng mỗi instance, giữ nhãn Activated. levels/objects/checkpoint/checkpoint_pillar.gdshader và checkpoint.gd: dùng tween 0,35 giây cho phát sáng rune trên cùng geometry; giữ đường lưu và cơ chế tiếp xúc.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: phạm vi, kết quả và giới hạn.
+
+Godot import và Editor Save/Reopen prefab thành công trên bản sao. Headless 52/52 cho 7 cột và kiểm nạp biến thể bấm F; render B1 7/7 với phím A, kiểm hình trong góc chơi và góc nghiêng. Chẩn đoán dummy thumbnail, UID/anchor và tài nguyên lúc thoát được ghi nhận. Chưa kiểm tra lại chết/hồi sinh, toàn tuyến hoặc renderer khác. Không dùng save thật, commit hoặc push.
+
+## 2026-12-04 ICT — N199 Hình 3D hai tile
+
+MagicTile và LavaTile: cập nhật .tscn và .gd trong hai thư mục prefab để chuyển sang mesh 3D. Magic dùng vật liệu UnevenBrick, vòng rune phát sáng; Lava dùng atlas KayKit, vỏ đá và lòng nham có emission. Giữ B1, GridMap, thư viện mesh, cơ chế teleport và Burn. Đã kiểm tĩnh tài nguyên và git diff --check. Kiểm runtime đang chạy trên bản sao khi dừng ở mức 2%, xem Session-Handoff. Không commit hoặc push.
+
+## 2026-12-05 ICT — N200 Sàn MVP và dung lượng asset
+
+Mốc features/visualchanged 779964dae7e48c5a104e161a0ce0048be53f9604. Lam/Quan. Xóa archive tái tạo trong thư mục thử (~745 MiB), xác nhận PAX đúng mốc, thêm rule .gitignore cho bản sao thử. Không có file khác vượt 100 MiB trong delta. Giữ PNG nguồn và cập nhật export_presets.cfg để loại đúng bốn PNG tham khảo. Không đổi tài nguyên chung hay gameplay.
+
+- levels/objects/magic_tile/magic_tile.tscn, magic_flagstone.obj và .obj.import: phiến flagstone vát thấp, giữ rune và vị trí các node chức năng.
+- levels/objects/lava_tile/lava_tile.tscn, lava_flagstone_frame.obj, lava_flagstone_crust.obj và hai .obj.import: khung và phiến đá nứt có độ dày, lòng dung nham tô bằng NoiseTexture2D nhẹ.
+- levels/objects/tile_art/uneven_flagstone.tres: dùng tài nguyên màu, normal và roughness của Floor_UnevenBrick từ MVP cho cả hai tile.
+- Session-Handoff, specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: trạng thái, kiểm chứng và giới hạn.
+
+Godot 4.7.2 headless 9/9, render 13/13 trong Room1 với input D, xác nhận teleport hai chiều, glow, Burn hai nhịp và hồi. Export Web release thành công; ZIP giảm 2.239.813 byte, kiểm không kèm PNG tham khảo. Chưa kiểm browser/itch. Không dùng save thật, commit hoặc push. Chưa ghi nhận nghiệm thu độc lập.
+
+## 2026-12-05 ICT — N201 Nét khắc Magic-Tile
+
+Lam/Quan, features/visualchanged 779964d. Phạm vi chỉ visual Magic-Tile. magic_engraving.gdshader và UID dùng vòng đồng tâm, nét hình học, bóng rãnh và mép vát trên texture UnevenBrick sẵn có. magic_tile.tscn gắn material riêng cho mỗi tile trên cùng mesh. magic_tile.gd chuyển cập nhật sáng sang uniform rune_glow tại đúng các điểm chuyển trạng thái hiện có. Giữ mesh, kích thước, collider, dịch chuyển hai chiều, GridMap và asset khác. Specs tasks/validation và nhật ký ghi kết quả.
+
+Import và runtime Godot 4.7.2 Compatibility trong bản sao, 8/8 với phím D ở hai đầu trong Room1. Đã xem hình nghỉ và đang sáng, có cảnh báo tài nguyên lúc thoát. Chưa kiểm renderer khác hay nghiệm thu độc lập.
+
+## 2026-12-05 ICT — Spike-Tile tái sử dụng và mẫu Room1/B1
+
+Lam/Quan. Branch features/visualchanged, mốc cf95dbedaf51fc5b871780bc7f9cb7412fbc6181. Giữ staged và unstaged hiện có, cache UID đang xung đột, không stage/commit/push. Chưa ghi nhận nghiệm thu độc lập.
+
+- levels/objects/spike_tile/spike_tile.tscn: Area3D riêng, dùng frame/crust MVP của Lava-Tile và mesh spike KKD 101, không gắn collider chặn đường.
+- levels/objects/spike_tile/spike_tile.gd và .gd.uid: mở theo chân Player, giữ 3,5 giây, thu 0,32 giây, nối HurtArea3D hiện có cho 0,5 HP mỗi giây tiếp xúc khi lộ. Đứng qua một chu kỳ thì bẫy mở lại, lượt bước nhanh không mất máu.
+- levels/level_1/basement_1.tscn: thêm SpikeTileA/B ở (19,1.02,18) và (23,1.02,18) trong B1/Room1. Giữ nguyên phần còn lại, kể cả GridMap.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: phạm vi và xác nhận.
+
+Godot 4.7.2 headless 11/11 và render Compatibility 11/11, thử hai vị trí bằng D, xem trạng thái đóng/mở. Kiểm sát thương phân số và thời gian sau khi rời. Cảnh báo UID/tài nguyên lúc thoát và lỗi thiếu Room1/Gates/Exit1 của working tree ban đầu vẫn xuất hiện. Không kiểm toàn tuyến hay save thật.
+
+## 2026-12-05 ICT — Gate khởi tạo và Spike/Lava trong Basement 1–3
+
+Lam/Quan. features/visualchanged, mốc cf95dbedaf51fc5b871780bc7f9cb7412fbc6181. Trước thay đổi B1 Room1 bị mất Gates/Exit1, exit_gates trống kiểu null và cả BasementRoom lẫn Tutorial lỗi. Khôi phục đúng đường dẫn với script cổng KayKit có sẵn, giữ GridMap khung cửa, không thêm bỏ qua null. Giữ staged/unstaged và xung đột cache UID có sẵn.
+
+- levels/level_1/basement_1.tscn: khôi phục Room1/Gates/Exit1, thêm 4 Spike theo cụm 2×2 và 1 Lava đơn trong Room3.
+- levels/level_1/basement_2.tscn: 4 Spike và 4 Lava theo viền 3×3 trong Room2, tâm trống.
+- levels/level_1/basement_3.tscn: 1 Spike và 1 Lava ở hai cánh BossRoom.
+- Specs task/validation và nhật ký ghi kiểm thử. Giữ logic wave, script tile, tài nguyên chung và mảng GridMap; không thêm MagicTile.
+
+Godot 4.7.2 headless 30/30, render Compatibility 30/30, xác nhận hết lỗi init, cửa Tutorial đóng/mở theo handler, kiểm khoảng trống của 15 vị trí và wave đầu thực tế trong ba room. Đã kiểm thao tác S và hình runtime. Còn cảnh báo UID/anchor và tài nguyên lúc thoát. Chưa kiểm nguyên tuyến, toàn bộ wave hay Tutorial đầy đủ; chưa ghi nhận nghiệm thu độc lập. Không dùng save thật, stage, commit hoặc push.

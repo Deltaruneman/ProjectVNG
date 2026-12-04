@@ -4,7 +4,10 @@ extends InteractiveArea3D
 ## this, not coordinates.
 @export var id := ""
 
-@onready var _sprite: AnimatedSprite3D = $AnimatedSprite3D
+@onready var _rune_material: ShaderMaterial = $PillarVisual/Runes.material_override
+@onready var _activated_label: Label3D = $ActivatedLabel
+var _shown_active := false
+var _rune_tween: Tween
 var _stage: Stage
 var _feedback: Label3D
 var _feedback_seconds := 0.0
@@ -17,15 +20,15 @@ func _ready() -> void:
 	_stage = ancestor as Stage
 	super._ready()
 	interacted.connect(_activate)
-	_prompt.text = "Chạm / F: Lưu"
+	_prompt.text = "Chạm / Nhấn F: Lưu"
 	_prompt.font_size = 32
-	_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_prompt.position.y += 0.95
 	_feedback = _create_prompt()
 	_feedback.name = "ActivationFeedback"
-	_feedback.position.y = 2.8
+	_feedback.position.y = 2.65
 	_feedback.font_size = 32
 	add_child(_feedback)
-	_refresh_marker()
+	_refresh_marker(false)
 
 func _on_body_entered(body: Node3D) -> void:
 	if not (body is Player) or _is_current():
@@ -82,14 +85,23 @@ func _process(delta: float) -> void:
 	set_process_unhandled_input(eligible)
 	_prompt.visible = eligible
 	_feedback_seconds = maxf(0.0, _feedback_seconds - delta)
-	_feedback.visible = _feedback_seconds > 0.0
+	_feedback.visible = _feedback_seconds > 0.0 and not _is_current()
 	_refresh_marker()
 
 
-func _refresh_marker() -> void:
+func _refresh_marker(animate := true) -> void:
 	var active := _is_current()
-	_sprite.modulate = Color(0.45, 1.0, 0.65) if active else Color.WHITE
-	_sprite.play("turn" if active else "idle")
+	if _shown_active == active:
+		return
+	_shown_active = active
+	_activated_label.visible = active
+	if _rune_tween != null:
+		_rune_tween.kill()
+	if active and animate:
+		_rune_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		_rune_tween.tween_property(_rune_material, "shader_parameter/active_mix", 1.0, 0.35)
+	else:
+		_rune_material.set_shader_parameter("active_mix", 1.0 if active else 0.0)
 
 ## `owner` is the root of the scene this checkpoint was saved in - the stage.
 func _is_current() -> bool:

@@ -2814,6 +2814,67 @@ Lam/Quan. Mốc features/visualchanged d7cb5a4d cùng các thay đổi chưa com
 - [x] Godot Editor Save/Reopen giữ cả sáu lối. Headless 66/66; render B1 26/26 có thử phím di chuyển hai chiều và lưu/nạp trạng thái.
 - [ ] Không chạy xuyên tầng hoặc kiểm chuyển tầng tại trigger cuối hành lang. Trigger đó không đổi.
 
+## N195 — Magic-Tile hai chiều, mẫu Room1/B1 (2026-12-04, kế hoạch)
+Lam/Quan. Mốc features/visualchanged 779964d, PNG và .import chưa track là đầu vào người dùng; giữ nguyên bytes. Tạo scene độc lập MagicTile (Area3D chỉ bắt Player) và hai AtlasTexture từ PNG RGBA 1123×1400. Đặt hình trên mặt sàn, khoảng một ô 2 m, và đặt 2 instance cùng cha B1/Room1. Cài cặp hai chiều, mặc định vận chiêu 0,7 giây và đích sáng 0,4 giây, thanh tiến trình giữa màn hình, hủy khi bước khỏi tâm và phải rời đích để kích lại. Kiểm mặt sàn và khoảng trống của collider trước khi dịch chuyển, không khóa điều khiển, dùng vòng đời Stage/CameraRig hiện có. Không đổi Player, wave, trigger của phòng, GridMap Floor/Wall, checkpoint hay hệ thống save. Kiểm GUI, vật lý, lưu mở scene, lặp, hai chiều, và vị trí tránh tuyến dẫn hướng/dummy. Theo dõi 5H và bàn giao trước khi thấp đến 5%.
+
+### N195 — Kết quả
+
+- [x] Tạo scene MagicTile riêng, hai trạng thái từ PNG gốc và cặp mẫu tại Room1/B1. So sánh với scene đầu phiên xác nhận chỉ thêm resource và hai node.
+- [x] Editor lưu/mở lại giữ hai liên kết. Godot headless và render Compatibility đều đạt 17/17 kiểm tra, dùng sự kiện phím A/D trên Player thật.
+- [ ] Chưa có lượt chơi qua New Game/Continue và toàn bộ Tutorial bằng tay. Phạm vi xác nhận là cặp mẫu Room1.
+
+## N196 — Tile dung nham, mẫu Room1/B1 (2026-12-04, kế hoạch)
+
+Lam/Quan. Mốc features/visualchanged 779964d, giữ diff và asset có sẵn. Cắt vùng ảnh mặc định và dung nham từ hai PNG bằng AtlasTexture. Tạo Area3D riêng, lắp một mẫu trong Room1/B1. Player đứng liên tục 0,4 giây sẽ kích hoạt; rời tile thì hồi sau 4 giây; quay lại dừng đếm hồi và bắt đầu lại thời gian tiếp xúc. Dùng BattleFX burning-aura và HurtArea3D hiện có. Diễn giải 1 tim sau 1 giây tiếp xúc dung nham, rồi 1 tim mỗi 2 giây, kết thúc Burn khi rời tile. Kiểm Enemy, đi ngang, nhịp damage, quay lại trong lúc hồi, hai ảnh ở runtime, lưu/mở lại và so sánh scene. Phạm vi không đổi hệ dùng chung hoặc GridMap.
+
+### N196 — Kết quả
+
+- [x] Tạo scene dung nham độc lập, dùng hai vùng ảnh gốc và một mẫu tại Room1/B1. Đối chiếu scene đầu phiên xác nhận chỉ thêm resource và node mẫu.
+- [x] Godot lưu/mở lại giữ instance và hai texture. Headless và Compatibility đạt 18/18. Kiểm Enemy, đường đi qua, hai ảnh, biểu hiện Burn, thời điểm mất máu, thoát sớm và hồi khi vắng Player.
+- [ ] Chưa thử đứng đến chết/hồi sinh, tương tác với các hiệu ứng phòng thủ hoặc rải nhiều tile liền kề. Xác nhận trên một mẫu Room1.
+
+## N197 — Hình cột Checkpoint tự kích hoạt (2026-12-04, kế hoạch)
+
+Lam/Quan. Mốc features/visualchanged 779964d. Dùng hai mẫu trong PNG do người dùng cung cấp tại prefab Checkpoint tự kích hoạt. Trạng thái dựa vào _is_current hiện có, chuyển sáng xanh ngắn khi nhận checkpoint và hiển thị Activated; kiểm giữ vị trí, collider, Spawn, ID, đường lưu và cơ chế đi ngang. Giữ hình và cách bấm F của biến thể basement_b3. Kiểm tra tất cả vị trí prefab, lưu/mở scene và thử di chuyển trong game trên bản sao cách ly.
+
+### N197 — Kết quả
+
+- [x] Đổi hình prefab tự kích hoạt cho 7 cột, có rune xanh và Activated khi checkpoint hiện hành. Biến thể bấm F giữ visual cũ.
+- [x] Headless 52/52, gồm vị trí theo scene, overlap, lưu ID, hai trạng thái ở 7 cột, hai cột Castle có trạng thái riêng và kiểm liên kết của biến thể bấm F. Render 7/7 tại B1 với phím A. Editor lưu và mở lại prefab và B1.
+- [ ] Chưa chạy bằng tay toàn tuyến hoặc kiểm lại luồng chết/hồi sinh. Phạm vi thay đổi là phần hiển thị.
+
+## N198 — Cột Checkpoint low-poly 3D (2026-12-04, kế hoạch)
+
+Lam/Quan. Mốc features/visualchanged 779964d cùng các thay đổi N197. Dùng ảnh cột đá làm tham khảo hình khối. Tạo mesh có chân đế, thân vát cạnh, hốc khắc và hai mặt có rune để phù hợp các góc quay. Lấy màu đá từ atlas KayKit gốc. Giữ prefab tự kích hoạt, collider, Spawn, ID và luồng lưu; chỉ tween vật liệu rune và giữ nhãn Activated. Kiểm thể tích, hình ở nhiều góc và overlap thật trong B1, rà cả 7 cột và biến thể bấm F.
+
+### N198 — Kết quả
+
+- [x] Thay visual PNG của prefab tự kích hoạt bằng hình khối 3D vát cạnh, có chân đế, mặt bên, hốc khắc và vật liệu lấy màu từ atlas KayKit. Cùng hình học ở hai trạng thái.
+- [x] Godot nhập được mesh và lưu/mở lại prefab. Headless 52/52 trên 7 cột và kiểm nạp biến thể bấm F; render B1 7/7 với phím A và xem hình góc chơi/góc nghiêng.
+- [ ] Chưa kiểm lại luồng chết/hồi sinh, lượt đi xuyên các map hoặc renderer ngoài Compatibility.
+
+## N199 — Art 3D cho Magic-Tile và Lava-Tile (2026-12-04)
+
+Đã đổi visual trong hai prefab và giữ các điểm cập nhật trạng thái. Kiểm runtime mới và duyệt hình trong B1 còn chờ. Xem Session-Handoff.
+
+## N200 — Sàn MVP cho Magic/Lava và dung lượng phát hành (2026-12-05)
+
+Lam/Quan. Từ mốc 779964d, loại riêng archive tái tạo của bản sao kiểm tra và chặn staging nhầm thư mục đó. Giữ PNG tham khảo và các thư viện chung. Kiểm dependency trước khi loại PNG khỏi export. Dùng vật liệu Floor_UnevenBrick của Room1 cho hai tile, giữ bước chân, trạng thái, thời gian và logic hiện có. Kiểm B1 bằng fixture có render và kiểm gói Web.
+
+### N200 — Kết quả
+
+- [x] Audit delta và loại archive thử duy nhất vượt giới hạn GitHub. Giữ PNG nguồn và loại khỏi preset phát hành.
+- [x] Cả hai tile theo vật liệu sàn MVP và giữ script. Room1 headless 9/9, render 13/13 với phím D. Web export thành công.
+- [ ] Chưa chạy bản Web trong trình duyệt hoặc upload itch.io.
+
+## N201 — Nét khắc Magic-Tile (2026-12-05)
+
+Lam/Quan. Đổi riêng vật liệu hiển thị, giữ nguyên mesh phiến đá, collision, GridMap và quy tắc dịch chuyển. Kiểm trạng thái tắt, vận chiêu, đến đích và hai chiều trong Room1/B1.
+
+### N201 — Kết quả
+
+- [x] Rãnh viền vát có bóng, nét tối rõ khi nghỉ và phát xanh khi kích hoạt. Mesh và vật lý giữ nguyên. Render B1 8/8 với phím D ở cả hai đầu.
+
 ## N209 — Gateway/chest/HiddenRoom merge reconciliation — 2026-12-04 (in progress)
 User explicitly requests resolving the in-progress merge on features/visualchanged while retaining gateway lock/unlock across Basement 1–3 and KayKit chest/wall-break presentation for B1_5. HEAD 2c930795, incoming 779964da. Preserve current compact Expansion maps, mandatory practice, puzzle rooms, Fairy seals/passages and newer combat/HUD work. Review boundary is map/gate/chest presentation and integration only; no Player/enemy/GameManager/save-schema redesign or inferred owner sign-off.
 AC: no unmerged index entries/markers; three scenes and retained resource paths load; encounter gates close with collision on entry and open after all waves; practice Exit1 remains available to existing onboarding; B1_5 three hits, saved wall state and chest identity/reward behavior retained; KayKit hides alternate chest Visual; historical task/validation/change records from both branches retained. Check source invariants, Godot import/load and isolated native rendered targeted checks, plus existing wave/practice regressions where feasible. Production saves and source editor remain untouched. Cache variants backed up externally and will be reconciled only through Godot-generated output. No generator, commit or push. Runtime and reviewer acceptance pending.
@@ -2826,3 +2887,17 @@ Known diagnostics/history: final runs retain BattleFX UID path fallback/anchor w
 Unfinished/unverified: natural full campaign/manual traversal, physical mobile/controllers/Web/export/performance, subjective art acceptance and independent named owner/reviewer agreement. User directly authorized this conflict scope; no teammate sign-off invented. No map/library generator, production-save/settings access, commit or push. Git conflict/whitespace verification recorded below after staging. Every included file and purpose: docs/validation/gateway-merge-2026-12-04/file-purposes.json; raw native diagnostics: runtime-logs.zip; results and SHA/invariants alongside.
 
 N209 final Git verification: git ls-files -u empty (0unmerged entries); selected source/cache/docs conflict-marker scan0; staged and worktree git diff --check both exit0. All37staged files have a purpose record. Changes staged for the existing merge; no merge commit or push performed.
+
+## Spike-Tile mẫu ở B1/Room1 (2026-12-05)
+
+Lam/Quan. Tạo prefab riêng với mesh spike 101 từ KKD và phiến nứt MVP. Chỉ thêm hai node mẫu ở B1. Dùng HurtArea3D hiện có. Kiểm vị trí, hai trạng thái, mất 0,5 HP mỗi giây, đi qua/rời tile và lặp chu kỳ.
+
+- [x] SpikeTileA tại (19, 1.02, 18), SpikeTileB tại (23, 1.02, 18) trong B1/Room1. Godot headless và Compatibility đều đạt 11/11 trên hai mẫu. Lỗi cổng Room1/Exit1 tồn tại trước và nằm ngoài phạm vi.
+
+## Gate khởi tạo và bẫy Basement 1–3 (2026-12-05)
+
+Lam/Quan. Khôi phục gate B1/Room1 ở khung hiện có, xác minh đóng/mở Tutorial. Áp dụng bẫy ở Room3/B1, Room2/B2 và BossRoom/B3, thử từng vị trí trên sàn và giữ lối đi, spawn, wave cũng như mọi GridMap hiện tại.
+
+- [x] Sửa Room1/B1 bằng khôi phục Gates/Exit1 và NodePath, giữ khung tĩnh cũ và script cổng/wave.
+- [x] Thêm 15 tile tại Room3/B1, Room2/B2 và BossRoom/B3. Godot headless 30/30, Compatibility 30/30.
+- [ ] Chưa chơi toàn tuyến hoặc dọn toàn bộ các wave.

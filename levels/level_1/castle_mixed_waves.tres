@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RoomWaveConfig" format=3]
+[gd_resource type="Resource" script_class="RoomWaveConfig" format=3 uid="uid://b58pnkjtfsind"]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/evolved/castle_solar.tscn" id="caster"]
 [ext_resource type="Script" uid="uid://cx68wya0afy4c" path="res://levels/objects/room/room_wave_config.gd" id="config"]

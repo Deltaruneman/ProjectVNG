@@ -1,12 +1,154 @@
-[gd_resource type="AnimationLibrary" format=3]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://beqd4dilvtoni"]
+
+[sub_resource type="Animation" id="attack"]
+resource_name = "attack"
+length = 0.888889
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.111111, 0.222222, 0.333333, 0.444445, 0.555556, 0.666667, 0.777778),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 362, 181, 181), Rect2(181, 362, 181, 181), Rect2(362, 362, 181, 181), Rect2(543, 362, 181, 181), Rect2(724, 362, 181, 181), Rect2(905, 362, 181, 181), Rect2(1086, 362, 181, 181), Rect2(1267, 362, 181, 181)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.111111, 0.222222, 0.333333, 0.444445, 0.555556, 0.666667, 0.777778),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 78.5), Vector2(0, 77.5), Vector2(0, 77.5), Vector2(0, 77.5), Vector2(0, 82.5), Vector2(0, 78.5), Vector2(0, 78.5), Vector2(0, 78.5)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.555556),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack"
+}]
+}
+
+[sub_resource type="Animation" id="attack2"]
+resource_name = "attack2"
+length = 0.888889
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.111111, 0.222222, 0.333333, 0.444445, 0.555556, 0.666667, 0.777778),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 543, 181, 181), Rect2(181, 543, 181, 181), Rect2(362, 543, 181, 181), Rect2(543, 543, 181, 181), Rect2(724, 543, 181, 181), Rect2(905, 543, 181, 181), Rect2(1086, 543, 181, 181), Rect2(1267, 543, 181, 181)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.111111, 0.222222, 0.333333, 0.444445, 0.555556, 0.666667, 0.777778),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 78.5), Vector2(0, 78.5), Vector2(0, 80.5), Vector2(0, 84.5), Vector2(0, 83.5), Vector2(0, 79.5)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.555556),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack"
+}]
+}
+
+[sub_resource type="Animation" id="death"]
+resource_name = "death"
+length = 0.875
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.109375, 0.21875, 0.328125, 0.4375, 0.546875, 0.65625, 0.765625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 905, 181, 181), Rect2(181, 905, 181, 181), Rect2(362, 905, 181, 181), Rect2(543, 905, 181, 181), Rect2(724, 905, 181, 181), Rect2(905, 905, 181, 181), Rect2(1086, 905, 181, 181), Rect2(1267, 905, 181, 181)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.109375, 0.21875, 0.328125, 0.4375, 0.546875, 0.65625, 0.765625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 80.5), Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 81.5), Vector2(0, 80.5), Vector2(0, 80.5), Vector2(0, 80.5)]
+}
+
+[sub_resource type="Animation" id="hurt"]
+resource_name = "hurt"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 724, 181, 181), Rect2(181, 724, 181, 181), Rect2(362, 724, 181, 181), Rect2(543, 724, 181, 181), Rect2(724, 724, 181, 181), Rect2(905, 724, 181, 181), Rect2(1086, 724, 181, 181), Rect2(1267, 724, 181, 181)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 80.5), Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 79.5)]
+}
 
 [sub_resource type="Animation" id="idle"]
 resource_name = "idle"
-length = 1
 loop_mode = 1
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Sprite3D:region_rect")
 tracks/0/interp = 0
+tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
@@ -14,8 +156,11 @@ tracks/0/keys = {
 "values": [Rect2(0, 0, 181, 181), Rect2(181, 0, 181, 181), Rect2(362, 0, 181, 181), Rect2(543, 0, 181, 181), Rect2(724, 0, 181, 181), Rect2(905, 0, 181, 181), Rect2(1086, 0, 181, 181), Rect2(1267, 0, 181, 181)]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Sprite3D:offset")
 tracks/1/interp = 0
+tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
@@ -28,8 +173,11 @@ resource_name = "walk"
 length = 0.8
 loop_mode = 1
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Sprite3D:region_rect")
 tracks/0/interp = 0
+tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
@@ -37,8 +185,11 @@ tracks/0/keys = {
 "values": [Rect2(0, 181, 181, 181), Rect2(181, 181, 181, 181), Rect2(362, 181, 181, 181), Rect2(543, 181, 181, 181), Rect2(724, 181, 181, 181), Rect2(905, 181, 181, 181), Rect2(1086, 181, 181, 181), Rect2(1267, 181, 181, 181)]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Sprite3D:offset")
 tracks/1/interp = 0
+tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
@@ -46,106 +197,12 @@ tracks/1/keys = {
 "values": [Vector2(0, 78.5), Vector2(0, 81.5), Vector2(0, 80.5), Vector2(0, 77.5), Vector2(0, 78.5), Vector2(0, 77.5), Vector2(0, 77.5), Vector2(0, 76.5)]
 }
 
-[sub_resource type="Animation" id="attack"]
-resource_name = "attack"
-length = 0.888889
-tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite3D:region_rect")
-tracks/0/interp = 0
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.111111, 0.222222, 0.333333, 0.444445, 0.555556, 0.666667, 0.777778),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Rect2(0, 362, 181, 181), Rect2(181, 362, 181, 181), Rect2(362, 362, 181, 181), Rect2(543, 362, 181, 181), Rect2(724, 362, 181, 181), Rect2(905, 362, 181, 181), Rect2(1086, 362, 181, 181), Rect2(1267, 362, 181, 181)]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Sprite3D:offset")
-tracks/1/interp = 0
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.111111, 0.222222, 0.333333, 0.444445, 0.555556, 0.666667, 0.777778),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Vector2(0, 78.5), Vector2(0, 77.5), Vector2(0, 77.5), Vector2(0, 77.5), Vector2(0, 82.5), Vector2(0, 78.5), Vector2(0, 78.5), Vector2(0, 78.5)]
-}
-tracks/2/type = "method"
-tracks/2/path = NodePath(".")
-tracks/2/keys = {
-"times": PackedFloat32Array(0.555556),
-"transitions": PackedFloat32Array(1),
-"values": [{"args": [], "method": &"attack"}]
-}
-
-[sub_resource type="Animation" id="attack2"]
-resource_name = "attack2"
-length = 0.888889
-tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite3D:region_rect")
-tracks/0/interp = 0
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.111111, 0.222222, 0.333333, 0.444445, 0.555556, 0.666667, 0.777778),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Rect2(0, 543, 181, 181), Rect2(181, 543, 181, 181), Rect2(362, 543, 181, 181), Rect2(543, 543, 181, 181), Rect2(724, 543, 181, 181), Rect2(905, 543, 181, 181), Rect2(1086, 543, 181, 181), Rect2(1267, 543, 181, 181)]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Sprite3D:offset")
-tracks/1/interp = 0
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.111111, 0.222222, 0.333333, 0.444445, 0.555556, 0.666667, 0.777778),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 78.5), Vector2(0, 78.5), Vector2(0, 80.5), Vector2(0, 84.5), Vector2(0, 83.5), Vector2(0, 79.5)]
-}
-tracks/2/type = "method"
-tracks/2/path = NodePath(".")
-tracks/2/keys = {
-"times": PackedFloat32Array(0.555556),
-"transitions": PackedFloat32Array(1),
-"values": [{"args": [], "method": &"attack"}]
-}
-
-[sub_resource type="Animation" id="hurt"]
-resource_name = "hurt"
-length = 0.25
-tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite3D:region_rect")
-tracks/0/interp = 0
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Rect2(0, 724, 181, 181), Rect2(181, 724, 181, 181), Rect2(362, 724, 181, 181), Rect2(543, 724, 181, 181), Rect2(724, 724, 181, 181), Rect2(905, 724, 181, 181), Rect2(1086, 724, 181, 181), Rect2(1267, 724, 181, 181)]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Sprite3D:offset")
-tracks/1/interp = 0
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 80.5), Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 79.5)]
-}
-
-[sub_resource type="Animation" id="death"]
-resource_name = "death"
-length = 0.875
-tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite3D:region_rect")
-tracks/0/interp = 0
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.109375, 0.21875, 0.328125, 0.4375, 0.546875, 0.65625, 0.765625),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Rect2(0, 905, 181, 181), Rect2(181, 905, 181, 181), Rect2(362, 905, 181, 181), Rect2(543, 905, 181, 181), Rect2(724, 905, 181, 181), Rect2(905, 905, 181, 181), Rect2(1086, 905, 181, 181), Rect2(1267, 905, 181, 181)]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Sprite3D:offset")
-tracks/1/interp = 0
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.109375, 0.21875, 0.328125, 0.4375, 0.546875, 0.65625, 0.765625),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Vector2(0, 80.5), Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 79.5), Vector2(0, 81.5), Vector2(0, 80.5), Vector2(0, 80.5), Vector2(0, 80.5)]
-}
 [resource]
-_data = {"idle": SubResource("idle"), "walk": SubResource("walk"), "attack": SubResource("attack"), "attack2": SubResource("attack2"), "hurt": SubResource("hurt"), "death": SubResource("death")}
+_data = {
+&"attack": SubResource("attack"),
+&"attack2": SubResource("attack2"),
+&"death": SubResource("death"),
+&"hurt": SubResource("hurt"),
+&"idle": SubResource("idle"),
+&"walk": SubResource("walk")
+}

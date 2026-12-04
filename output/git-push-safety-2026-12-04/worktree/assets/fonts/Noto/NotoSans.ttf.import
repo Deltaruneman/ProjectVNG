@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://8u3rrwgdpn1y"
-path="res://.godot/imported/NotoSans.ttf-e56c2ac5ed53b41091beec33e5b54e85.fontdata"
+path="res://.godot/imported/NotoSans.ttf-f6be8c4f8da4be250a1dc4fbca544710.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Noto/NotoSans.ttf"
-dest_files=["res://.godot/imported/NotoSans.ttf-e56c2ac5ed53b41091beec33e5b54e85.fontdata"]
+source_file="res://output/git-push-safety-2026-12-04/worktree/assets/fonts/Noto/NotoSans.ttf"
+dest_files=["res://.godot/imported/NotoSans.ttf-f6be8c4f8da4be250a1dc4fbca544710.fontdata"]
 
 [params]
 

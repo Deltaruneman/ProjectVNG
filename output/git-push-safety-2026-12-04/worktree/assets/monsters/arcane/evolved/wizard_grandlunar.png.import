@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xqolu8wersyj"
-path="res://.godot/imported/wizard_grandlunar.png-2b5e46726c667acd094df0bc1e4bcbb3.ctex"
+path="res://.godot/imported/wizard_grandlunar.png-9767b37537fcd6b50f967e227de63528.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/monsters/arcane/evolved/wizard_grandlunar.png"
-dest_files=["res://.godot/imported/wizard_grandlunar.png-2b5e46726c667acd094df0bc1e4bcbb3.ctex"]
+source_file="res://output/git-push-safety-2026-12-04/worktree/assets/monsters/arcane/evolved/wizard_grandlunar.png"
+dest_files=["res://.godot/imported/wizard_grandlunar.png-9767b37537fcd6b50f967e227de63528.ctex"]
 
 [params]
 

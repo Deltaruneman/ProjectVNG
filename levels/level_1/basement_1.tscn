@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://bxfoq44jps0ix"]
 
-[ext_resource type="MeshLibrary" uid="uid://bjds40g7j1j0o" path="res://assets/meshes/basement_library.meshlib" id="2_0i3fv"]
 [ext_resource type="Script" uid="uid://ddrqk72ngkeg7" path="res://scripts/grid_pathfinder.gd" id="3_0ceix"]
 [ext_resource type="Script" uid="uid://dpgldq1y7n3gf" path="res://levels/level_1/b1_room_gate.gd" id="b1_kaykit_gate"]
 [ext_resource type="Script" uid="uid://dutlgh7f6dj68" path="res://levels/level_1/b1_relic_vault_door.gd" id="b1_vault_gate"]
 [ext_resource type="PackedScene" uid="uid://bjk0q2n733msr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_large.gltf" id="dc_barrel"]
 [ext_resource type="Script" uid="uid://ba22qpqsy7om5" path="res://levels/objects/decor/decor_prop.gd" id="dc_prop"]
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="dc_torch"]
+[ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
 [ext_resource type="Script" uid="uid://bntrvbw6cejev" path="res://levels/level_1/hidden_room_reveal.gd" id="hidden_reveal"]
+[ext_resource type="PackedScene" path="res://levels/objects/lava_tile/lava_tile.tscn" id="lava_tile"]
+[ext_resource type="PackedScene" path="res://levels/objects/spike_tile/spike_tile.tscn" id="spike_tile"]
+[ext_resource type="PackedScene" path="res://levels/objects/magic_tile/magic_tile.tscn" id="magic_tile"]
 [ext_resource type="PackedScene" path="res://levels/objects/layouts/b1_crypt.tscn" id="n160_layout"]
 [ext_resource type="PackedScene" uid="uid://bvuea83ihdm3r" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="n187_barrels"]
 [ext_resource type="PackedScene" path="res://levels/objects/experience_point/floor_clear_chest.tscn" id="n187_chest"]
@@ -24,13 +27,16 @@
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/return_passage.tscn" id="n190_return"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
-[ext_resource type="Resource" path="res://levels/level_1/practice_wave.tres" id="n197_wave"]
+[ext_resource type="Resource" uid="uid://47apclig867j" path="res://levels/level_1/practice_wave.tres" id="n197_wave"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
+[ext_resource type="Script" uid="uid://dv4764plqsstb" path="res://levels/level_1/basement_expansion/fairy_seal.gd" id="n203_seal"]
 [ext_resource type="Script" uid="uid://71ugjf244aop" path="res://levels/level_1/basement_onboarding.gd" id="onboarding"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r_camera"]
 [ext_resource type="PackedScene" uid="uid://crb65yxteq68h" path="res://levels/objects/checkpoint/checkpoint.tscn" id="r_checkpoint"]
 [ext_resource type="Script" uid="uid://dmn6rhtdbdtnp" path="res://levels/objects/room/floor_exit.gd" id="r_exit"]
 [ext_resource type="Script" uid="uid://df5ktrj083yi6" path="res://levels/objects/room/floor_boundary.gd" id="r_fboundary"]
 [ext_resource type="Script" uid="uid://du4gu6x46tb3g" path="res://levels/objects/room/fall_zone.gd" id="r_fzone"]
+[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="r_gate"]
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="r_mvp"]
 [ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="r_player"]
 [ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="r_room"]
@@ -44,12 +50,6 @@
 [ext_resource type="PackedScene" path="res://levels/objects/npc/basement_side_npc.tscn" id="side_room_npc"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="training_dummy"]
 [ext_resource type="Texture2D" uid="uid://dq6g2oucijypw" path="res://assets/npc/Traveler.png" id="traveler_texture"]
-
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
-[ext_resource type="Script" path="res://levels/level_1/basement_expansion/fairy_seal.gd" id="n203_seal"]
-[ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
-
-[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="r_gate"]
 
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
@@ -117,7 +117,7 @@ emission_energy_multiplier = 3.0
 material = SubResource("StandardMaterial3D_8shw5")
 size = Vector3(0.25, 0.5, 0.25)
 
-[node name="Stage" type="Node3D" unique_id=556359450]
+[node name="Stage2" type="Node3D" unique_id=556359450]
 script = ExtResource("r_stage")
 metadata/kaykit_reward_chest = true
 
@@ -187,10 +187,43 @@ shape = SubResource("BoxShape3D_4")
 [node name="Enemies" type="Node3D" parent="B1/Room1" unique_id=773526222]
 metadata/note = "Đặt quái của phòng vào đây. Giết hết thì rào đỏ mở."
 
+[node name="MagicTileA" parent="B1/Room1" unique_id=1344248508 node_paths=PackedStringArray("paired_tile") instance=ExtResource("magic_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.236012, 1.02, 2.7850962)
+paired_tile = NodePath("../MagicTileB")
+
+[node name="MagicTileB" parent="B1/Room1" unique_id=235419308 node_paths=PackedStringArray("paired_tile") instance=ExtResource("magic_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.663593, 1.02, 13.805578)
+paired_tile = NodePath("../MagicTileA")
+
+[node name="LavaTile" parent="B1/Room1" unique_id=1619366003 instance=ExtResource("lava_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 1.02, 20)
+
+[node name="LavaTile2" parent="B1/Room1" unique_id=1218151404 instance=ExtResource("lava_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.049517, 1.02, 20)
+
+[node name="SpikeTileA" parent="B1/Room1" instance=ExtResource("spike_tile")]
+position = Vector3(19, 1.02, 18)
+
+[node name="SpikeTileB" parent="B1/Room1" instance=ExtResource("spike_tile")]
+position = Vector3(23, 1.02, 18)
+
+[node name="Doorway" type="GridMap" parent="B1/Room1" unique_id=1966812556]
+transform = Transform3D(1.796407, 0, 0, 0, 1, 0, 0, 0, 0.6, 17, 1, 25)
+mesh_library = ExtResource("n187_kkd")
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+collision_layer = 0
+collision_mask = 0
+data = {
+"cells": PackedInt32Array(0, 0, 198)
+}
+
 [node name="Gates" type="Node3D" parent="B1/Room1" unique_id=1913407646]
 
-[node name="Exit1" parent="B1/Room1/Gates" unique_id=1520762630 instance=ExtResource("encounter_doorway")]
+[node name="Exit1" type="Node3D" parent="B1/Room1/Gates" unique_id=1520762630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1, 25)
+script = ExtResource("b1_kaykit_gate")
 start_open = false
 
 [node name="Torches" type="Node3D" parent="B1/Room1" unique_id=1556221555]
@@ -449,6 +482,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 1, 77)
 [node name="Exit1" parent="B1/Room3/Gates" unique_id=402118016 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 57, 1, 93)
 start_open = false
+
+[node name="Hazards" type="Node3D" parent="B1/Room3"]
+
+[node name="LavaWest" parent="B1/Room3/Hazards" instance=ExtResource("lava_tile")]
+position = Vector3(65, 1.02, 89)
+
+[node name="SpikeEast1" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(83, 1.02, 89)
+
+[node name="SpikeEast2" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(85, 1.02, 89)
+
+[node name="SpikeEast3" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(83, 1.02, 91)
+
+[node name="SpikeEast4" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(85, 1.02, 91)
 
 [node name="Torches" type="Node3D" parent="B1/Room3" unique_id=273326216]
 
@@ -781,6 +831,25 @@ reveal_root = NodePath("../SlimeArena")
 [node name="ReturnAnchor" type="Marker3D" parent="B1/Expansion" unique_id=601672558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.2, 43)
 
+[node name="ReturnToAnnexB2" parent="B1/Expansion" unique_id=1617580536 instance=ExtResource("n203_passage")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 43)
+id = "b1_annex_from_b2"
+target_stage = "res://levels/level_1/basement_2.tscn"
+target_spawn = "b2_annex_from_b1"
+caption = "Trở về B2 · khu mở rộng"
+
+[node name="FairySeal" parent="B1" unique_id=1719812298 instance=ExtResource("r_gate")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13, 1, 42)
+script = ExtResource("n203_seal")
+width = 12.0
+
+[node name="SealLabel" type="Label3D" parent="B1/FairySeal" unique_id=1759849435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+pixel_size = 0.009
+billboard = 1
+text = "PHONG ẤN DARK FAIRY"
+font_size = 24
+
 [node name="B1_5" type="Node3D" parent="." unique_id=1596855732]
 script = ExtResource("hidden_reveal")
 metadata/floor_level = 0
@@ -879,7 +948,7 @@ offscreen_indicator_enabled = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 13)
 
 [node name="Player" parent="." unique_id=1926871054 instance=ExtResource("r_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.095318, 1, 8.805227)
 
 [node name="CameraRig" parent="." unique_id=2041098291 node_paths=PackedStringArray("target") instance=ExtResource("r_camera")]
 target = NodePath("../Player")
@@ -963,22 +1032,3 @@ visible_with = NodePath("../../B1/Expansion/ForgottenCache")
 script = ExtResource("n195_region")
 display_name = "Tế đàn Slime Quỷ"
 source_bounds = NodePath("../../B1/Expansion/SlimeArena/DemonSlime/Trigger/CollisionShape3D")
-
-[node name="FairySeal" parent="B1" instance=ExtResource("r_gate")]
-position = Vector3(13, 1, 42)
-rotation_degrees = Vector3(0, 90, 0)
-width = 12.0
-script = ExtResource("n203_seal")
-[node name="SealLabel" type="Label3D" parent="B1/FairySeal"]
-position = Vector3(0, 3.2, 0)
-text = "PHONG ẤN DARK FAIRY"
-font_size = 24
-pixel_size = 0.009
-billboard = 1
-
-[node name="ReturnToAnnexB2" parent="B1/Expansion" instance=ExtResource("n203_passage")]
-position = Vector3(7, 1, 43)
-id = "b1_annex_from_b2"
-target_stage = "res://levels/level_1/basement_2.tscn"
-target_spawn = "b2_annex_from_b1"
-caption = "Trở về B2 · khu mở rộng"

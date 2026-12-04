@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cubrn66v4sijj"
-path="res://.godot/imported/skeleton_grandmage.png-fd00f096e6281fa058458b6b6493b95f.ctex"
+path="res://.godot/imported/skeleton_grandmage.png-81bf3dd89ab26e8083bd7ce843757822.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/monsters/skeleton/evolved/skeleton_grandmage.png"
-dest_files=["res://.godot/imported/skeleton_grandmage.png-fd00f096e6281fa058458b6b6493b95f.ctex"]
+source_file="res://output/git-push-safety-2026-12-04/worktree/assets/monsters/skeleton/evolved/skeleton_grandmage.png"
+dest_files=["res://.godot/imported/skeleton_grandmage.png-81bf3dd89ab26e8083bd7ce843757822.ctex"]
 
 [params]
 
