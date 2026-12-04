@@ -1,6 +1,9 @@
 extends RefCounted
 ## Per-instance phase profiles. Existing telegraphs, impacts and boss patterns stay native.
 static func role(actor: EnemyCharacter) -> String:
+	if "evolved_phase_role" in actor:
+		var explicit_role:=str(actor.get("evolved_phase_role"))
+		if explicit_role in ["knight","mage","heavy"]:return explicit_role
 	var path := actor.scene_file_path
 	if path.ends_with("skeleton_warrior.tscn"):
 		return "knight"

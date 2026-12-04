@@ -20,6 +20,10 @@
 [ext_resource type="Script" uid="uid://ccsjcrmtbn32x" path="res://levels/level_1/basement_story.gd" id="r_story"]
 [ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="wave_spawner"]
 
+[ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
+[ext_resource type="Script" path="res://ui/area_name_region.gd" id="n195_region"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
+
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
 background_color = Color(0.012, 0.01, 0.016, 1)
@@ -281,3 +285,21 @@ default_spawn = "f3_start"
 [node name="FloorMerchant" parent="." unique_id=1676074192 instance=ExtResource("n164_merchant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, -7)
 merchant_title = "Thương nhân Garden"
+
+[node name="AreaNameHUD" parent="." instance=ExtResource("n195_hud")]
+stage_title = "BASEMENT · B3"
+fallback_name = "Hầm sâu"
+
+[node name="AreaNames" type="Node3D" parent="."]
+
+[node name="Boss" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+script = ExtResource("n195_region")
+display_name = "Điện Hắc Tiên"
+source_bounds = NodePath("../../B3/BossRoom/Trigger/CollisionShape3D")
+
+[node name="ToAnnexB2" parent="B3" instance=ExtResource("n203_passage")]
+position = Vector3(39, 1, 32)
+id = "b3_annex_return"
+target_stage = "res://levels/level_1/basement_2.tscn"
+target_spawn = "b2_annex_from_b3"
+caption = "Xuống B2 · khu mở rộng"

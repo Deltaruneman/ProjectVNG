@@ -1,0 +1,10 @@
+{
+	"after": {
+		"ossuary_waves": 2,
+		"puzzle_has_spawner": false
+	},
+	"before": {
+		"ossuary_waves": 2,
+		"puzzle_has_spawner": false
+	}
+}

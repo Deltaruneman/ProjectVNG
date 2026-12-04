@@ -1,0 +1,107 @@
+[
+  {
+    "path": "scripts/base_character.gd",
+    "source": "4880d55fc35ef03f31c1db0c97413138a62629e997170ef50ea062a1920e7caa",
+    "trial": "4880d55fc35ef03f31c1db0c97413138a62629e997170ef50ea062a1920e7caa"
+  },
+  {
+    "path": "scripts/hit_area_3d.gd",
+    "source": "75720dafa5ab238c8ed8f3ca0bf6f05e3486817d3adc9a3d0f1657e04d4bd6c2",
+    "trial": "75720dafa5ab238c8ed8f3ca0bf6f05e3486817d3adc9a3d0f1657e04d4bd6c2"
+  },
+  {
+    "path": "scripts/hurt_area_3d.gd",
+    "source": "eb1de9177e52509e31c50770f773a7d8ff37fae8d2dcc11bb1f317a79a779d6d",
+    "trial": "eb1de9177e52509e31c50770f773a7d8ff37fae8d2dcc11bb1f317a79a779d6d"
+  },
+  {
+    "path": "scenes/player/player.gd",
+    "source": "8d1feb3e427e858482287e39f816e64cdcebeb4cc12f577e3b1f853ff81254ce",
+    "trial": "8d1feb3e427e858482287e39f816e64cdcebeb4cc12f577e3b1f853ff81254ce"
+  },
+  {
+    "path": "scenes/player/states/weapon_attack.gd",
+    "source": "c94abbc81f1fd3754e391691a38768990778c50f3c7f76a8513ee8b3b26cecb8",
+    "trial": "c94abbc81f1fd3754e391691a38768990778c50f3c7f76a8513ee8b3b26cecb8"
+  },
+  {
+    "path": "scenes/player/parry.gd",
+    "source": "4e201a5d9854db2fe9858caf9c4cf7db9c6678257918d3f22512c697b09dcef5",
+    "trial": "4e201a5d9854db2fe9858caf9c4cf7db9c6678257918d3f22512c697b09dcef5"
+  },
+  {
+    "path": "scenes/player/states/skillstate.gd",
+    "source": "3f3994845dc18a5c9bf0d47f67b1012f8b0e0ad76857f9789cab4ac5e40d8c8f",
+    "trial": "3f3994845dc18a5c9bf0d47f67b1012f8b0e0ad76857f9789cab4ac5e40d8c8f"
+  },
+  {
+    "path": "scenes/enemies/skeleton/skeleton_warrior.tscn",
+    "source": "75decefbc2c9b687181a160af9c663fca47caeee415f79aba3ae21b9d1867516",
+    "trial": "75decefbc2c9b687181a160af9c663fca47caeee415f79aba3ae21b9d1867516"
+  },
+  {
+    "path": "scenes/enemies/skeleton/skeleton_mage.tscn",
+    "source": "e42f27fb7743f38004058973ef15abc03e40278d84f71c943b0f3a3a107232c3",
+    "trial": "e42f27fb7743f38004058973ef15abc03e40278d84f71c943b0f3a3a107232c3"
+  },
+  {
+    "path": "scenes/enemies/arcane/evil_wizard_1.tscn",
+    "source": "0c7bacd0f68ec82a62157fcc6f527a3c9d25a04bf1cf8ce816d0bde7ab210835",
+    "trial": "0c7bacd0f68ec82a62157fcc6f527a3c9d25a04bf1cf8ce816d0bde7ab210835"
+  },
+  {
+    "path": "scenes/enemies/crab/crab.tscn",
+    "source": "a715d471c0603c5ba16f4ec3fb20068433cb98b2b62867617bf5cd616d80d599",
+    "trial": "a715d471c0603c5ba16f4ec3fb20068433cb98b2b62867617bf5cd616d80d599"
+  },
+  {
+    "path": "scenes/enemies/training_dummy.tscn",
+    "source": "2db68435751be86b28b7a94bd19cc6efaf5fa11701519fe1910b9f983521c10a",
+    "trial": "2db68435751be86b28b7a94bd19cc6efaf5fa11701519fe1910b9f983521c10a"
+  },
+  {
+    "path": "scripts/autoload/game_manager.gd",
+    "source": "554512bf740887b33f05bca59c72d2c85de3b5536a3a07f645f9290f1dd21f2c",
+    "trial": "554512bf740887b33f05bca59c72d2c85de3b5536a3a07f645f9290f1dd21f2c"
+  },
+  {
+    "path": "levels/level_1/basement_1.tscn",
+    "source": "07ddd65a4db6b3730f0e6e96bb4f25aae8ce32485f05bdd42f4bc61fdb17c2a5",
+    "trial": "07ddd65a4db6b3730f0e6e96bb4f25aae8ce32485f05bdd42f4bc61fdb17c2a5"
+  },
+  {
+    "path": "levels/level_1/basement_onboarding.gd",
+    "source": "9a574fb46ceb032c464563e76be025b3b1651938eec87e6be6a041f37f7b1e48",
+    "trial": "9a574fb46ceb032c464563e76be025b3b1651938eec87e6be6a041f37f7b1e48"
+  },
+  {
+    "path": "ui/practice_hud.gd",
+    "source": "a0254b7cf488682100fb6a17720649f84320286ee211b6e74701eced99de4db0",
+    "trial": "a0254b7cf488682100fb6a17720649f84320286ee211b6e74701eced99de4db0"
+  },
+  {
+    "path": "levels/level_1/practice_wave.tres",
+    "source": "c7b6bf1d7ce0d1e27247644a161669179b82b7fd77c039a09ebac0ec2b0501cb",
+    "trial": "c7b6bf1d7ce0d1e27247644a161669179b82b7fd77c039a09ebac0ec2b0501cb"
+  },
+  {
+    "path": "tests/weapon_combo_check.gd",
+    "source": "5e1fa507a2fad69924f5dd64f532dc7ef3c2109c6419e56447b6b03c4081291a",
+    "trial": "5e1fa507a2fad69924f5dd64f532dc7ef3c2109c6419e56447b6b03c4081291a"
+  },
+  {
+    "path": "tests/enemy_tactics_check.gd",
+    "source": "36b892077775f3d73990720b8beda9cbbfc30c9b6c65725d4133c90bc3879bdd",
+    "trial": "36b892077775f3d73990720b8beda9cbbfc30c9b6c65725d4133c90bc3879bdd"
+  },
+  {
+    "path": "tests/review_combat_check.gd",
+    "source": "6a55b119564fe68a281ea7fee5b4ba7bbeb289d4cfff7ab5a7dac3ca7f4db34e",
+    "trial": "6a55b119564fe68a281ea7fee5b4ba7bbeb289d4cfff7ab5a7dac3ca7f4db34e"
+  },
+  {
+    "path": "tests/practice_wave_check.gd",
+    "source": "02141c973fad1ea3eb5d7d1fd4f089e11e327bb7e70605895f76b575e40877d2",
+    "trial": "02141c973fad1ea3eb5d7d1fd4f089e11e327bb7e70605895f76b575e40877d2"
+  }
+]

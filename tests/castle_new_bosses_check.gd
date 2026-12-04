@@ -55,12 +55,13 @@ func wait_done(boss: Node) -> void:
 		await ticks(1)
 	boss.set_physics_process(false)
 func test_boss(boss: Node,at: Vector3,label: String) -> void:
+	await finish_intro(boss,at)
 	var target := at+Vector3(3,0,0)
 	ready_boss(boss,at,target)
 	await ticks(5)
 	check(boss.max_health == 150 and boss.is_in_group("bosses"),label+" real boss stats/group")
-	check(boss.get_node("BossHUD").panel.visible and boss.get_node("BossHUD").title.text.begins_with(boss.boss_title),label+" named HP HUD visible in actual chamber")
-	check(boss.get_node("BossHUD").panel.size.y <= 30 and boss.get_node("BossHUD").panel.get_global_rect().end.x <= root.get_visible_rect().size.x,label+" boss HUD compact and inside viewport")
+	check(boss.get_node("BossHUD").panel.visible and boss.get_node("BossHUD").title.text.begins_with(boss.boss_title.to_upper()),label+" named HP HUD visible in actual chamber")
+	check(boss.get_node("BossHUD").panel.size.y <= 44 and boss.get_node("BossHUD").panel.get_global_rect().end.x <= root.get_visible_rect().size.x,label+" boss HUD compact and inside viewport")
 	for name in ["idle","walk","attack","cast","hurt","death"]:
 		check(boss.anim_player.has_animation(name),label+" full animation "+name)
 	await capture(label+"-idle")
@@ -204,7 +205,7 @@ func test_dash_combo(boss: Node,at: Vector3) -> void:
 	check(boss.global_position.x < wall.global_position.x and player.health == player.max_health,"dash body collision and damage line-of-sight respect wall")
 	wall.queue_free()
 func run() -> void:
-	if not "N181" in OS.get_user_data_dir():
+	if not ("N181" in OS.get_user_data_dir() or "BossN199" in OS.get_user_data_dir()):
 		quit(3)
 		return
 	manager = root.get_node("GameManager")
@@ -402,3 +403,13 @@ func test_presentation(bringer: Node,nightborne: Node) -> void:
 	bringer.on_parried(Vector3.LEFT)
 	await ticks(3)
 	check(bringer.hazards.is_empty(),"cancel cleans owned ring warning")
+
+func finish_intro(boss: Node,at: Vector3) -> void:
+	boss.global_position = at
+	prepare_player(at+Vector3(3,0,0))
+	stage.camera_rig.snap_to_target()
+	for frame in 900:
+		var intro = boss.get_node_or_null("BossPresentation")
+		if intro != null and intro.completed: return
+		await ticks(1)
+	check(false,"native Castle showcase finishes before mechanics probes")

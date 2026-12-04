@@ -88,15 +88,15 @@ func _run() -> void:
 	player._on_attack_hit(area)
 	check(dummy._skill_burn_running and dummy.is_skill_slowed(), "melee hook applies burn and slow")
 	check(is_equal_approx(player._active_skill_cooldowns["active_fire_1"], 4.5), "melee tempo reduces cooldown")
-	check(is_equal_approx(player.rage, 12.5), "unslotted fury does not augment hit rage")
+	check(is_equal_approx(player.rage, 10.0), "unslotted fury does not augment hit rage")
 	player._on_attack_hit(area)
-	check(is_equal_approx(player._active_skill_cooldowns["active_fire_1"], 4.5) and is_equal_approx(player.rage, 25.0), "multi-hit cannot bypass blessing cooldown")
+	check(is_equal_approx(player._active_skill_cooldowns["active_fire_1"], 4.5) and is_equal_approx(player.rage, 20.0), "multi-hit cannot bypass blessing cooldown")
 	rewards.slots.assign(["resolve", "reprise", "fury"])
 	player.stamina = 40.0
 	var parry: Node = player.fsm.states.parry
 	parry._enter()
 	check(parry.try_parry(), "actual parry state succeeds")
-	check(is_equal_approx(player.stamina, 60.0) and is_equal_approx(player.rage, 35.0), "successful parry restores stamina and rage")
+	check(is_equal_approx(player.stamina, 60.0) and is_equal_approx(player.rage, 30.0), "successful parry restores stamina and rage")
 	check(is_equal_approx(player._active_skill_cooldowns["active_fire_1"], 3.5), "parry reduces active cooldown")
 	check(not parry.try_parry() and is_equal_approx(player.stamina, 60.0), "same parry cannot grant twice")
 	parry._exit()

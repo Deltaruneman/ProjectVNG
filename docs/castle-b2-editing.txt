@@ -50,3 +50,37 @@ CẬP NHẬT CẦU THANG MÂY / CỔNG SƯƠNG — N185/N186
 - Nội dung/các lựa chọn: res://dialog/timelines/sky_mist_gate.dtl.
   Lên hết thang chỉ dừng trên chiếu nghỉ, không tự chuyển scene nữa.
 - Model mây gốc, tác giả và giấy phép CC0: assets/vendor/Quaternius_Clouds_CC0/SOURCES.json.
+
+N195 — Tên phòng ở góc dưới bên trái (2026-12-04)
+AreaNameHUD là HUD riêng của scene; AreaNames chứa các region có display_name/priority.
+source_bounds trỏ tới CollisionShape3D của Trigger hiện có: đổi kích thước phòng thì tên đi theo.
+Phòng ẩn dùng visible_with để không lộ tên trước khi khám phá. Có thể sửa tên ngay Inspector.
+Tên tầng/fallback sửa ở AreaNameHUD; climbing_name là Thiên lộ trong lúc tự leo.
+Các Sign tên phòng/khu vực đã bỏ khỏi cảnh; gợi ý F/cổng sương vẫn giữ.
+Không đổi logic giao chiến/cầu thang/checkpoint hay dữ liệu GridMap.
+
+N199 — Phân biệt cửa phòng và cổng lên tháp (2026-12-04)
+TowerGate ở(52,1,-10), cách Gate_N của Sanctum10m; đây là khóa toàn tầng, vẫn cần clear cả5 phòng. Cửa phòng vừa clear mở độc lập. CastleB2 script tạo TowerProgress: đếm phòng/ghi tên còn thiếu và báo đã mở. Không đổi GridMap/cầu thang/summit flags. Chỉ phòng boss có rương thưởng giao chiến; các Treasure trong SecretRooms giữ nguyên. Save đã roll đồ còn giữ drops chưa nhặt.
+
+N208 — Thay quái Castle / Castle B2 bằng bản tiến hóa (2026-12-04)
+Các đợt spawn thay đúng quái cũ tương ứng; giữ nguyên số lượng/đợt và boss hiện có.
+Castle dùng castle_guard_waves.tres (3/4/6) và castle_mixed_waves.tres (3/4/6).
+Castle B2 dùng castle_b2/guard_waves.tres và mystic_waves.tres (3/4 mỗi phòng).
+Bốn scene combat riêng nằm tại res://scenes/enemies/evolved/:
+- castle_grandwarrior.tscn: HP30, damage2, speed5, range3; combo chém hai lần và xung phong.
+- castle_grandmage.tscn: HP20, damage2, speed7, range11; quạt đạn xương, bẫy trễ, lùi/đi vòng.
+- castle_solar.tscn: HP32, damage2, speed3, range9; thương nắng, ba dấu mặt trời, nova cận chiến.
+- castle_lunar.tscn: HP45, damage2, speed3.6, range3.3; đâm lướt, quét trượng, quạt nguyệt, né ngang.
+Đây là chỉ số gốc authored trước hệ số phát hiện/stage/ngày-đêm hiện có.
+AI castle_elite.gd dùng animation impact của sprite đã tạo; cảnh báo khóa hướng/vị trí,
+có thời gian hồi; mỗi đòn có thể né/parry theo loại tiếp xúc hiện có. Hai quái gần nhau
+được tấn công đồng thời; kẻ còn lại di chuyển/đợi. Sát thương vẫn nhận khi chống giật
+ngắn sau hurt; parry/freeze/stun vẫn ngắt. Không sửa ảnh/animation gốc hoặc AI Basement.
+elite_hazard.gd quản vòng báo và pulse một lần; elite_projectile.gd giữ phản đạn gốc,
+giới hạn tầm bằng thời gian vật lý và cấp một lượt bay mới sau phản đạn thành công.
+Hiệu ứng thuộc Stage, không cho vào container Enemies; chủ thể chết/hủy sẽ dọn hiệu ứng
+trừ đạn đã phản thuộc Player. Giữ role ngày-đêm qua evolved_phase_role knight/mage/heavy.
+Muốn cân chỉnh Castle: sửa bốn scene combat hoặc controller trên; không sửa các scene
+art skeleton/arcane đã chia sẻ với Basement. Không chỉnh GridMap/cổng/reward/save ID.
+Kết quả và giới hạn: docs/validation/castle-evolved-combat-2026-12-04/README.md.
+679 assertions ở fixture native đã pass; chưa xác nhận độ khó/fun bằng chơi campaign tự nhiên.

@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://vjbmo2l40p81" path="res://ui/skill_tree.gd" id="4_skill_tree"]
 [ext_resource type="PackedScene" path="res://ui/mobile_controls.tscn" id="5_mobile_controls"]
 
-[ext_resource type="Script" path="res://ui/control_guide.gd" id="6_control_guide"]
 
 [ext_resource type="Script" path="res://ui/enemy_offscreen_indicators.gd" id="7_enemy_arrows"]
 
@@ -79,19 +78,6 @@ show_percentage = false
 layer = 20
 
 [node name="MobileControls" parent="MobileLayer" instance=ExtResource("5_mobile_controls")]
-
-[node name="GuideLayer" type="CanvasLayer" parent="."]
-layer = 21
-
-[node name="ControlGuide" type="Control" parent="GuideLayer"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("6_control_guide")
 
 [node name="EnemyIndicatorLayer" type="CanvasLayer" parent="."]
 layer = 19

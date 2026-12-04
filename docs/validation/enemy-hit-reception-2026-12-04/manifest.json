@@ -1,0 +1,130 @@
+[
+  {
+    "file": "scripts__enemy.gd.before.txt",
+    "purpose": "Exact incoming source snapshot before this repair"
+  },
+  {
+    "file": "scenes__enemies__skeleton__skeleton.gd.before.txt",
+    "purpose": "Exact incoming source snapshot before this repair"
+  },
+  {
+    "file": "scenes__enemies__arcane__arcane_enemy.gd.before.txt",
+    "purpose": "Exact incoming source snapshot before this repair"
+  },
+  {
+    "file": "scenes__enemies__crab__hurt.gd.before.txt",
+    "purpose": "Exact incoming source snapshot before this repair"
+  },
+  {
+    "file": "scenes__player__states__weapon_attack.gd.before.txt",
+    "purpose": "Exact incoming source snapshot before this repair"
+  },
+  {
+    "file": "scripts__hit_area_3d.gd.before.txt",
+    "purpose": "Exact incoming source snapshot before this repair"
+  },
+  {
+    "file": "scenes__enemies__crab__dead.gd.before.txt",
+    "purpose": "Exact incoming source snapshot before this repair"
+  },
+  {
+    "file": "reception-final.log",
+    "purpose": "Selected final native fixture raw log/exit code"
+  },
+  {
+    "file": "reception-final.exit.txt",
+    "purpose": "Selected final native fixture raw log/exit code"
+  },
+  {
+    "file": "tactics-final.log",
+    "purpose": "Selected final native fixture raw log/exit code"
+  },
+  {
+    "file": "tactics-final.exit.txt",
+    "purpose": "Selected final native fixture raw log/exit code"
+  },
+  {
+    "file": "combat-final.log",
+    "purpose": "Selected final native fixture raw log/exit code"
+  },
+  {
+    "file": "combat-final.exit.txt",
+    "purpose": "Selected final native fixture raw log/exit code"
+  },
+  {
+    "file": "practice-final.log",
+    "purpose": "Selected final native fixture raw log/exit code"
+  },
+  {
+    "file": "practice-final.exit.txt",
+    "purpose": "Selected final native fixture raw log/exit code"
+  },
+  {
+    "file": "n198-baseline.log",
+    "purpose": "Historical baseline/diagnostic fixture log or exit; excluded from final acceptance"
+  },
+  {
+    "file": "n198-baseline.exit.txt",
+    "purpose": "Historical baseline/diagnostic fixture log or exit; excluded from final acceptance"
+  },
+  {
+    "file": "n198-baseline-corrected.log",
+    "purpose": "Historical baseline/diagnostic fixture log or exit; excluded from final acceptance"
+  },
+  {
+    "file": "n198-baseline-corrected.exit.txt",
+    "purpose": "Historical baseline/diagnostic fixture log or exit; excluded from final acceptance"
+  },
+  {
+    "file": "n198-geometry-probe.log",
+    "purpose": "Historical baseline/diagnostic fixture log or exit; excluded from final acceptance"
+  },
+  {
+    "file": "n198-repaired-first.log",
+    "purpose": "Historical baseline/diagnostic fixture log or exit; excluded from final acceptance"
+  },
+  {
+    "file": "n198-expanded.log",
+    "purpose": "Historical baseline/diagnostic fixture log or exit; excluded from final acceptance"
+  },
+  {
+    "file": "n198-lethal-edges.log",
+    "purpose": "Historical baseline/diagnostic fixture log or exit; excluded from final acceptance"
+  },
+  {
+    "file": "n198-lethal-edges-fixed-fixture.log",
+    "purpose": "Historical baseline/diagnostic fixture log or exit; excluded from final acceptance"
+  },
+  {
+    "file": "first-hit-metrics.json",
+    "purpose": "40native first-click HP/contact/strike-index measurements"
+  },
+  {
+    "file": "stunned-melee-final.png",
+    "purpose": "Native rendered supplement to logged stunned-melee HP/contact evidence"
+  },
+  {
+    "file": "hashes.json",
+    "purpose": "Nine changed runtime/test source-trial SHA256 pairs"
+  },
+  {
+    "file": "dependency-hashes.json",
+    "purpose": "21unchanged dependency source-trial SHA256 pairs"
+  },
+  {
+    "file": "invariants.json",
+    "purpose": "Unchanged Player attack/contact source and first-hit test scope"
+  },
+  {
+    "file": "results.json",
+    "purpose": "Final lane assertion counts/exits/diagnostics and separate corrected baseline"
+  },
+  {
+    "file": "fixture-history.txt",
+    "purpose": "Setup assumptions and historical failures separated from final acceptance"
+  },
+  {
+    "file": "README.md",
+    "purpose": "Observed cause, behavior, exact tests, shared-system boundary and limits"
+  }
+]

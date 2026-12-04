@@ -18,12 +18,14 @@ func ticks(n := 2) -> void:
 		await process_frame
 
 func run() -> void:
-	if not "BasementN187" in OS.get_user_data_dir():
+	if not ("BasementN187" in OS.get_user_data_dir() or "CompactN190" in OS.get_user_data_dir()):
 		quit(3)
 		return
 	manager = root.get_node("GameManager")
 	root.get_node("SaveSystem").save_path = "user://n187-editing.json"
 	manager.reset()
+	manager.flags["bsm3_boss"] = true # Annex content is post-Dark-Fairy exploration.
+	manager.flags["story_basement_annex_opened"] = true
 	for key in ["story_possession", "story_basement_practice", "story_b1_clear", "story_b2_arrival", "story_b2_clear"]: manager.flags[key] = true
 	for f in [1, 2]:
 		var path := "res://levels/level_1/basement_" + str(f) + ".tscn"
@@ -46,7 +48,7 @@ func run() -> void:
 		check(map.get_cell_item(test_cell) == 26 and map.get_cell_item_orientation(test_cell) == 10, prefix + " painted floor/orientation survives reopen")
 		check(reopened.get_node(prefix + "/Expansion/RelicVault/Floor").get_cell_item_orientation(Vector3i(-15, 0, 5)) == 22, prefix + " painted secret floor survives reopen")
 		room = reopened.get_node(prefix + "/Expansion/" + ("Ossuary" if f == 1 else "SealedArchive"))
-		check(is_equal_approx(room.position.z, 37.25), prefix + " authored room anchor survives reopen")
+		check(is_equal_approx(room.position.z, (43.25 if f == 1 else 45.25)), prefix + " authored room anchor survives reopen")
 		if f == 2:
 			check(reopened.get_node("B2/Pathfinder").additional_floor_maps[0] == reopened.get_node("B2/Expansion/SealedArena/Floor"), "saved B2 union-navigation reference survives reopen")
 		reopened.free()
@@ -75,7 +77,7 @@ func run() -> void:
 		var spawn: Vector3 = stage.get_node(prefix + "/Checkpoint_start/Spawn").global_position
 		check(player.global_position.distance_to(spawn) < 0.1, prefix + " actual annex fall overlap returns to floor checkpoint")
 		check(player.get_instance_id() == identity and player.health == 2.5 and manager.current_stage == stage, prefix + " fall rescue preserves body/HP/current stage")
-		player.global_position = Vector3(-55, 6.2, 65)
+		player.global_position = Vector3(-25, 6.2, 53 if f == 1 else 55)
 		await ticks(3)
 		var hit = player.move_and_collide(Vector3.LEFT * 8)
 		check(hit != null and hit.get_collider().name == "Walls", prefix + " high Player sweep hits outer safety boundary")

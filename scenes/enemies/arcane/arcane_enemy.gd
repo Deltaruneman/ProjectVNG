@@ -34,7 +34,7 @@ func _ready() -> void:
 	anim_player.animation_finished.connect(_on_animation_finished)
 	fallback_hurt_finished.connect(_on_fallback_finished)
 	anim_player.play("idle")
-	if kind == "executioner":
+	if kind in ["executioner", "necromancer"]:
 		add_to_group("bosses")
 	if kind == "summon":
 		_play(&"appear")
@@ -192,12 +192,13 @@ func _spawn_summon() -> void:
 
 
 func _on_hurt_area_3d_hurt(_hit_direction: Vector3, damage: float) -> void:
-	if invincible or state in [&"death", &"appear"] or (state == &"hurt" and not _skill_burn_applying) or (_fallback_hurt_running and not _skill_burn_applying) or damage <= 0.0:
+	if invincible or state in [&"death", &"appear"] or damage <= 0.0:
 		return
-	if not _skill_burn_applying and damage_stagger_enabled:
+	var recovering := state == &"hurt" or _fallback_hurt_running
+	if not _skill_burn_applying and damage_stagger_enabled and not recovering:
 		tactics.cancel()
 	take_damage(damage)
-	if _skill_burn_applying or not damage_stagger_enabled:
+	if _skill_burn_applying or not damage_stagger_enabled or recovering:
 		if health <= 0:
 			_die()
 		elif kind == "executioner" and health * 2 <= max_health:

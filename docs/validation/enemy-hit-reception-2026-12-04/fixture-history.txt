@@ -1,0 +1,9 @@
+Historical tests are not final acceptance.
+- Initial baseline44/67 included fixture clicks before prior combo-end cooldown and uninitialized paused enemy FSM, plus current-animation-position getter diagnostics. Corrected fixture waits Idle+attack_input_cooldown0 and initializes actual FSM before pausing. Corrected baseline63/76 reproduces13product failures; all40first clicks pass. No geometry change justified.
+- Native contact into hurt+stunned Skeleton reaches hitbox but HP does not decrease before repair.
+- Quick diagnostic exact-one-contact-per-click assumption replaced with at-most-one-delivery-per-native-strike-index, preserving legitimate chained strikes. Final40direction/weapon cases verify first damage and per-strike uniqueness.
+- Initial cancel test called change_state(Idle) while Attack was merely pending/current Idle; FSM rejects same-current-state request. Final uses actual dash after native Attack entry, verifies zero stale contact. No source cancellation change.
+- WeakRef-inferred Variant warning was fixture compile error; final explicit WeakRef type.
+- Native lethal edge after initial reception fix exposed health0but pending FSM Dead never entered while stun held physics. Final lethal processing handoff restores original physics; corrected crab Dead collider paths and disabled property are narrow necessary cleanup. Final actual Dead entry/removal pass.
+- Trial weapon_combo_check helper had a historical broadened unused _ready guard. Source helper copied to trial and tactics39rerun; final21dependency hashes match. Full legacy weapon_combo suite was not run/claimed passed.
+- Fallback native actor case uses a local duplicate of the dummy animation library with hurt clips removed; no source resource edit. Two status orderings test no early resume/no permanently disabled physics.

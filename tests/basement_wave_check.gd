@@ -13,6 +13,9 @@ func _verify_batch(current: int, total: int, provider: RoomWaveSpawner) -> void:
 		if child is EnemyCharacter and child.health > 0:
 			actors.append(child)
 	check(actors.size() == total and provider._pending_spawns == 0, "complete wave batch is alive before combat")
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	for actor in actors:
+		check(player == null or provider._flat_distance(player.global_position, actor.global_position) >= provider.min_player_distance, "spawn respects 5m player spacing at the actual spawn signal")
 	var frames: Array = []
 	for actor in actors:
 		frames.append(_entry_frames.get(actor.get_instance_id(), -1))
@@ -65,8 +68,8 @@ func _run() -> void:
 		player.fsm._update(0.0)
 		player.invincible = true
 		player.global_position = Vector3(-100, 1, -100)
-		var spawners := stage.find_children("WaveSpawner", "RoomWaveSpawner", true, false)
-		check(spawners.size() == (5 if stage_path.ends_with("basement_1.tscn") else (6 if stage_path.ends_with("basement_2.tscn") else 1)), stage_path + " spawner count")
+		var spawners := stage.find_children("WaveSpawner", "RoomWaveSpawner", true, false).filter(func(provider: Node): return provider.get_parent() is BasementRoom)
+		check(spawners.size() == (4 if stage_path.ends_with("basement_1.tscn") else (5 if stage_path.ends_with("basement_2.tscn") else 1)), stage_path + " spawner count")
 		for spawner: RoomWaveSpawner in spawners:
 			spawner.enemies_container.child_entered_tree.connect(_record_spawn_frame)
 			spawner.wave_spawned.connect(_verify_batch.bind(spawner))
@@ -96,7 +99,6 @@ func _run() -> void:
 						seen[enemy.get_instance_id()] = key
 						print("SPAWN ", spawner._active_wave + 1, " ", key, " health=", enemy.health)
 						check(enemy.health > 0, "revealed enemy has positive HP")
-						check(spawner._flat_distance(player.global_position, enemy.global_position) >= spawner.min_player_distance, "spawn respects 5m player spacing")
 						if "darkfairy.tscn" in key:
 							check(enemy.spawn_position.is_equal_approx(enemy.global_position), "boss caches actual marker position in ready")
 						enemy.process_mode = Node.PROCESS_MODE_DISABLED
@@ -111,10 +113,11 @@ func _run() -> void:
 			check(seen.size() == expected, "all configured enemies revealed %d/%d" % [seen.size(), expected])
 			check(spawner._completed and room.is_cleared, "all waves completed")
 			await get_tree().process_frame
-			check(room.clear_reward.get_child_count() == 1, "exactly one chest after final enemy")
+			var chest_count := 1 if room._boss_encounter else 0
+			check(room.clear_reward.get_child_count() == chest_count, "boss-only combat chest after final enemy")
 			room._complete(true)
 			await get_tree().process_frame
-			check(room.clear_reward.get_child_count() == 1, "repeated clear cannot duplicate chest")
+			check(room.clear_reward.get_child_count() == chest_count, "repeated clear cannot duplicate chest")
 			for gate in room.entry_gates + room.exit_gates:
 				check(gate.is_open, "gate opens after final death")
 			if room.name in ["Room3", "BossRoom", "Warden", "DemonSlime"]:
@@ -130,10 +133,10 @@ func _run() -> void:
 		get_tree().current_scene = restored
 		await get_tree().process_frame
 		restored.get_node("BasementStory").set_process(false)
-		for provider: RoomWaveSpawner in restored.find_children("WaveSpawner", "RoomWaveSpawner", true, false):
+		for provider: RoomWaveSpawner in restored.find_children("WaveSpawner", "RoomWaveSpawner", true, false).filter(func(candidate: Node): return candidate.get_parent() is BasementRoom):
 			check(provider._completed and provider.get_parent().is_cleared, "saved clear skips completed encounter")
 			check(provider.enemies_container.get_child_count() == 0, "saved clear does not respawn boss or mobs")
-			check(provider.get_parent().clear_reward.get_child_count() == 1, "unopened reward restored exactly once")
+			check(provider.get_parent().clear_reward.get_child_count() == (1 if provider.get_parent()._boss_encounter else 0), "boss-only unopened reward restored exactly once")
 		restored.queue_free()
 		await get_tree().process_frame
 	# Reproduce Stage removal while a full living wave is still being tracked.

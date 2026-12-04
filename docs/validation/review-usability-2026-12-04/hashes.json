@@ -1,0 +1,340 @@
+{
+  "source_trial": [
+    {
+      "file": "levels/level_1/basement_1.tscn",
+      "source_sha256": "77f855497a828f0fadb3feb70238f8d126a4d96a5b0b54205658e89547b82be4",
+      "trial_sha256": "77f855497a828f0fadb3feb70238f8d126a4d96a5b0b54205658e89547b82be4",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_2.tscn",
+      "source_sha256": "f1b0c7c0375c87e98c93260bc192ee7f3a5b9b104e71dec7eb2067dbe5c5f813",
+      "trial_sha256": "f1b0c7c0375c87e98c93260bc192ee7f3a5b9b104e71dec7eb2067dbe5c5f813",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_3.tscn",
+      "source_sha256": "cc243624016d04bade9d965bde7bfebeb5ce19100f142637a5f12ac1099e1fe3",
+      "trial_sha256": "cc243624016d04bade9d965bde7bfebeb5ce19100f142637a5f12ac1099e1fe3",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/castle.tscn",
+      "source_sha256": "17722fd4fc1620d541abd48030cd85239c4a17f564adc0465cedb963a7772cdd",
+      "trial_sha256": "17722fd4fc1620d541abd48030cd85239c4a17f564adc0465cedb963a7772cdd",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/castle_b2.tscn",
+      "source_sha256": "b9684238d9a00310639f9da6326e120e55d2ebd42e2454cd3f9c667cd9c8d4c0",
+      "trial_sha256": "b9684238d9a00310639f9da6326e120e55d2ebd42e2454cd3f9c667cd9c8d4c0",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/castle_summit.tscn",
+      "source_sha256": "036054cef0288798f12fe6ec8af6493c8b6764f7605472316f39c87d05fdc603",
+      "trial_sha256": "036054cef0288798f12fe6ec8af6493c8b6764f7605472316f39c87d05fdc603",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_expansion/hidden_passage.gd",
+      "source_sha256": "e524461011d165d7c97ac560bb99800070e2d43d41fe0897bf41f829e532209d",
+      "trial_sha256": "e524461011d165d7c97ac560bb99800070e2d43d41fe0897bf41f829e532209d",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_expansion/boss_room.tscn",
+      "source_sha256": "f2593b3a57ee44216a84b97bb5d046a94d59a8f9490b1652f42f484e1ca3ca85",
+      "trial_sha256": "f2593b3a57ee44216a84b97bb5d046a94d59a8f9490b1652f42f484e1ca3ca85",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_expansion/slime_room.tscn",
+      "source_sha256": "beed460ec27fa7cd2f24c156c9c5a54378848fe01030a8a2051e534b69a01b77",
+      "trial_sha256": "beed460ec27fa7cd2f24c156c9c5a54378848fe01030a8a2051e534b69a01b77",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_compact/return_passage.gd",
+      "source_sha256": "6233cefd79d91f87d3a17ab927d2751b81237e7f48f35be32103fa27f0fbe170",
+      "trial_sha256": "6233cefd79d91f87d3a17ab927d2751b81237e7f48f35be32103fa27f0fbe170",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_compact/return_passage.tscn",
+      "source_sha256": "a839333aef4122ca21bd43ba3ac6a375a8f68f216ae6f20c3d27bc3d5678fda3",
+      "trial_sha256": "a839333aef4122ca21bd43ba3ac6a375a8f68f216ae6f20c3d27bc3d5678fda3",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_compact/route_guide.gd",
+      "source_sha256": "c33bfb2d2f039caaa72c4a8245550c184e619a3b5f8fe0c2310a2ae2228e67f2",
+      "trial_sha256": "c33bfb2d2f039caaa72c4a8245550c184e619a3b5f8fe0c2310a2ae2228e67f2",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_compact/b1_skirmish.tres",
+      "source_sha256": "2b3822fe56ce16784b85d4b67e86eaa1b2fdafadc503bd89475ba5516d418526",
+      "trial_sha256": "2b3822fe56ce16784b85d4b67e86eaa1b2fdafadc503bd89475ba5516d418526",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_compact/b2_skirmish.tres",
+      "source_sha256": "57f3adc8008195c1d83d6f827db3591eeab6af2ff30247ca50f078c2ddefbe46",
+      "trial_sha256": "57f3adc8008195c1d83d6f827db3591eeab6af2ff30247ca50f078c2ddefbe46",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_compact/box_puzzle.gd",
+      "source_sha256": "1ada19936b2f1c955fdafdb3843a8b9615a437391f33a9d7bef8f2576ee919da",
+      "trial_sha256": "1ada19936b2f1c955fdafdb3843a8b9615a437391f33a9d7bef8f2576ee919da",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_compact/box_interaction.gd",
+      "source_sha256": "f83dbed4070f90c530a6c473b57631a5d36605f7aed93a7aae33bbf3c1d71bc6",
+      "trial_sha256": "f83dbed4070f90c530a6c473b57631a5d36605f7aed93a7aae33bbf3c1d71bc6",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_compact/box_crate.tscn",
+      "source_sha256": "82866fd671d08a5e36934e60e08b23468764ab241c5648be09a1cfaaa2e9c2a7",
+      "trial_sha256": "82866fd671d08a5e36934e60e08b23468764ab241c5648be09a1cfaaa2e9c2a7",
+      "equal": true
+    },
+    {
+      "file": "levels/level_1/basement_compact/box_room.tscn",
+      "source_sha256": "c8fc43fe491b03b59998b05b5a65b234a6adc1a97e8e3b3240e36efb968f10bb",
+      "trial_sha256": "c8fc43fe491b03b59998b05b5a65b234a6adc1a97e8e3b3240e36efb968f10bb",
+      "equal": true
+    },
+    {
+      "file": "levels/objects/experience_point/floor_clear_chest.gd",
+      "source_sha256": "c63d42c0e329fa4edc2865be953683cf5b5923eed6a585e8cafd890d0bb60e3f",
+      "trial_sha256": "c63d42c0e329fa4edc2865be953683cf5b5923eed6a585e8cafd890d0bb60e3f",
+      "equal": true
+    },
+    {
+      "file": "levels/objects/experience_point/floor_clear_chest.tscn",
+      "source_sha256": "4919d9b90c32c9f8d2a08c5109af5c1312285316fbcd23f8e166394c8dd542a6",
+      "trial_sha256": "4919d9b90c32c9f8d2a08c5109af5c1312285316fbcd23f8e166394c8dd542a6",
+      "equal": true
+    },
+    {
+      "file": "levels/objects/experience_point/dungeon_chest.gd",
+      "source_sha256": "7430b40a981d03f3429e93eb75a1ae3f5e291cd87b19af5dacd8250ecd9302ee",
+      "trial_sha256": "7430b40a981d03f3429e93eb75a1ae3f5e291cd87b19af5dacd8250ecd9302ee",
+      "equal": true
+    },
+    {
+      "file": "levels/objects/experience_point/dungeon_chest.tscn",
+      "source_sha256": "36c20b10e53cffdff07aed3e8e4401ae309bb4e0ed9a4f5d4609bfed5280d2f0",
+      "trial_sha256": "36c20b10e53cffdff07aed3e8e4401ae309bb4e0ed9a4f5d4609bfed5280d2f0",
+      "equal": true
+    },
+    {
+      "file": "levels/objects/layouts/archive_chamber.tscn",
+      "source_sha256": "fb88585f22756ffb264b9ec5d1e0611af312c2d28cc87dd8ff75af02377bda6a",
+      "trial_sha256": "fb88585f22756ffb264b9ec5d1e0611af312c2d28cc87dd8ff75af02377bda6a",
+      "equal": true
+    },
+    {
+      "file": "levels/objects/layouts/crypt_chamber.tscn",
+      "source_sha256": "4d4b9f2516aa923dad160f5672152fe1397831c11b17e863ec28b974ebfa2af3",
+      "trial_sha256": "4d4b9f2516aa923dad160f5672152fe1397831c11b17e863ec28b974ebfa2af3",
+      "equal": true
+    },
+    {
+      "file": "scenes/player/player.gd",
+      "source_sha256": "8d1feb3e427e858482287e39f816e64cdcebeb4cc12f577e3b1f853ff81254ce",
+      "trial_sha256": "8d1feb3e427e858482287e39f816e64cdcebeb4cc12f577e3b1f853ff81254ce",
+      "equal": true
+    },
+    {
+      "file": "scenes/player/parry.gd",
+      "source_sha256": "4e201a5d9854db2fe9858caf9c4cf7db9c6678257918d3f22512c697b09dcef5",
+      "trial_sha256": "4e201a5d9854db2fe9858caf9c4cf7db9c6678257918d3f22512c697b09dcef5",
+      "equal": true
+    },
+    {
+      "file": "scenes/player/weapon/floating_blade.gd",
+      "source_sha256": "86bde530e9ef880644ccd27c0df98877eb012467b1632001c77faff3fecd2a99",
+      "trial_sha256": "86bde530e9ef880644ccd27c0df98877eb012467b1632001c77faff3fecd2a99",
+      "equal": true
+    },
+    {
+      "file": "ui/inventory_menu.gd",
+      "source_sha256": "1abcc98a6cf9ae976ae8bd1b674e0ddfd253c116b1180e61fe273c2f3cb8c8c6",
+      "trial_sha256": "1abcc98a6cf9ae976ae8bd1b674e0ddfd253c116b1180e61fe273c2f3cb8c8c6",
+      "equal": true
+    },
+    {
+      "file": "ui/control_guide.gd",
+      "source_sha256": "615a6c4180a2b52c05b1cdcf2317455c50089fb8d989e0ba8f40f53400cfc518",
+      "trial_sha256": "615a6c4180a2b52c05b1cdcf2317455c50089fb8d989e0ba8f40f53400cfc518",
+      "equal": true
+    },
+    {
+      "file": "ui/readable_theme.tres",
+      "source_sha256": "bd2f8537d3094402e661a4a00ff3fb240a520097ac6972d0d9639d3dfa60eace",
+      "trial_sha256": "bd2f8537d3094402e661a4a00ff3fb240a520097ac6972d0d9639d3dfa60eace",
+      "equal": true
+    },
+    {
+      "file": "ui/area_name_hud.gd",
+      "source_sha256": "9b4b36b342a48a0e21e66f28aae7cc010f69f226a9ea279075f1f041f88b9a97",
+      "trial_sha256": "9b4b36b342a48a0e21e66f28aae7cc010f69f226a9ea279075f1f041f88b9a97",
+      "equal": true
+    },
+    {
+      "file": "ui/area_name_hud.tscn",
+      "source_sha256": "f41df368c371a4c234dccf8a3a60fd0b4d09d49b2d21ab2bfd4f3cd2b23655b0",
+      "trial_sha256": "f41df368c371a4c234dccf8a3a60fd0b4d09d49b2d21ab2bfd4f3cd2b23655b0",
+      "equal": true
+    },
+    {
+      "file": "ui/area_name_region.gd",
+      "source_sha256": "73690a9d66d00bdb520dfec7e3c0a7ee06f7d74071e40f7340c206996fef96cf",
+      "trial_sha256": "73690a9d66d00bdb520dfec7e3c0a7ee06f7d74071e40f7340c206996fef96cf",
+      "equal": true
+    },
+    {
+      "file": "tests/basement_fixture_helpers.gd",
+      "source_sha256": "97f19e427f8141760572832e1b089a8095e3773d6270e94bdfbd133b97b4b36c",
+      "trial_sha256": "97f19e427f8141760572832e1b089a8095e3773d6270e94bdfbd133b97b4b36c",
+      "equal": true
+    },
+    {
+      "file": "tests/basement_compact_check.gd",
+      "source_sha256": "08b7000d067eab96dbd925c6d56bf33fb77bd679fffa257c96c92e832de9f861",
+      "trial_sha256": "08b7000d067eab96dbd925c6d56bf33fb77bd679fffa257c96c92e832de9f861",
+      "equal": true
+    },
+    {
+      "file": "tests/basement_expansion_check.gd",
+      "source_sha256": "a302b55ab08c1922b7350ac33dd6f3eb5e5b7223d6c23a216c4b6ec214bd6827",
+      "trial_sha256": "a302b55ab08c1922b7350ac33dd6f3eb5e5b7223d6c23a216c4b6ec214bd6827",
+      "equal": true
+    },
+    {
+      "file": "tests/basement_expansion_editing_check.gd",
+      "source_sha256": "e0009ca196be2f1a864f25c639d63b5386b9acc6503a89e4a19bf2dd4c73418a",
+      "trial_sha256": "e0009ca196be2f1a864f25c639d63b5386b9acc6503a89e4a19bf2dd4c73418a",
+      "equal": true
+    },
+    {
+      "file": "tests/basement_wave_check.gd",
+      "source_sha256": "48cdae7fc252d532dae4775a064dc4d3088c619e8019a53ed8f91284af1060bb",
+      "trial_sha256": "48cdae7fc252d532dae4775a064dc4d3088c619e8019a53ed8f91284af1060bb",
+      "equal": true
+    },
+    {
+      "file": "tests/basement_route_story_check.gd",
+      "source_sha256": "f27de2059bd2ccc0eb5e3cf2e241ea33dc86c59972a32188e1f9d4d0b63cfca1",
+      "trial_sha256": "f27de2059bd2ccc0eb5e3cf2e241ea33dc86c59972a32188e1f9d4d0b63cfca1",
+      "equal": true
+    },
+    {
+      "file": "tests/demon_slime_boss_check.gd",
+      "source_sha256": "64374493da1c25b68f75ab4bf245e3380356dc69631d1965dcb095d2c992d98e",
+      "trial_sha256": "64374493da1c25b68f75ab4bf245e3380356dc69631d1965dcb095d2c992d98e",
+      "equal": true
+    },
+    {
+      "file": "tests/review_inventory_check.gd",
+      "source_sha256": "8e990a3060bf3fd02cbf2cc391507e9cdaa5ebb8d2de068878f2a9c3d779d59a",
+      "trial_sha256": "8e990a3060bf3fd02cbf2cc391507e9cdaa5ebb8d2de068878f2a9c3d779d59a",
+      "equal": true
+    },
+    {
+      "file": "tests/inventory_footer_check.gd",
+      "source_sha256": "6c24e696a536dd78c2aa20453c08cd4a6d2eae40466a9a1c3ab46f8868b74b0f",
+      "trial_sha256": "6c24e696a536dd78c2aa20453c08cd4a6d2eae40466a9a1c3ab46f8868b74b0f",
+      "equal": true
+    },
+    {
+      "file": "tests/review_prop_audit.gd",
+      "source_sha256": "4357eb4d2331507a1c821041648e6ec3c5ac15db352259f7fa3a2b29d0129372",
+      "trial_sha256": "4357eb4d2331507a1c821041648e6ec3c5ac15db352259f7fa3a2b29d0129372",
+      "equal": true
+    },
+    {
+      "file": "tests/review_combat_check.gd",
+      "source_sha256": "6a55b119564fe68a281ea7fee5b4ba7bbeb289d4cfff7ab5a7dac3ca7f4db34e",
+      "trial_sha256": "6a55b119564fe68a281ea7fee5b4ba7bbeb289d4cfff7ab5a7dac3ca7f4db34e",
+      "equal": true
+    },
+    {
+      "file": "tests/box_puzzle_check.gd",
+      "source_sha256": "e9e313fb811b3a5ea813eeab20fe92811d82c7197303f22e822ec1b49d3a7a24",
+      "trial_sha256": "e9e313fb811b3a5ea813eeab20fe92811d82c7197303f22e822ec1b49d3a7a24",
+      "equal": true
+    },
+    {
+      "file": "tests/box_puzzle_reference.json",
+      "source_sha256": "19d679687c1e3a30f4c5ce00cfe62015177739a0ba17df23a706d57ffd7e8dde",
+      "trial_sha256": "19d679687c1e3a30f4c5ce00cfe62015177739a0ba17df23a706d57ffd7e8dde",
+      "equal": true
+    },
+    {
+      "file": "tests/chest_visual_check.gd",
+      "source_sha256": "3360a483970c6b236078c7e59e3697718687ddab9f38ef6743489104fd5db8d1",
+      "trial_sha256": "3360a483970c6b236078c7e59e3697718687ddab9f38ef6743489104fd5db8d1",
+      "equal": true
+    },
+    {
+      "file": "tests/area_name_hud_check.gd",
+      "source_sha256": "8f280f87e614d9ff0e0894c069f9794b72069126f4a8b93d934b9d27e476d4fd",
+      "trial_sha256": "8f280f87e614d9ff0e0894c069f9794b72069126f4a8b93d934b9d27e476d4fd",
+      "equal": true
+    },
+    {
+      "file": "tests/castle_b2_rooms_check.gd",
+      "source_sha256": "16b2eea58be2d6942a6d578e9bfc9ff3118d71b249e50822cf7d7e6c73a3678f",
+      "trial_sha256": "16b2eea58be2d6942a6d578e9bfc9ff3118d71b249e50822cf7d7e6c73a3678f",
+      "equal": true
+    },
+    {
+      "file": "tests/castle_b2_check.gd",
+      "source_sha256": "220ffed2f64cf0d7e8b618850cd4b9b725a79d5a14d5d530dfb1f964cea4a657",
+      "trial_sha256": "220ffed2f64cf0d7e8b618850cd4b9b725a79d5a14d5d530dfb1f964cea4a657",
+      "equal": true
+    },
+    {
+      "file": "assets/fonts/Noto/NotoSerif.ttf",
+      "source_sha256": "4d8e6761424656867019081a1a01336f3cb086982682698714054fc33f782713",
+      "trial_sha256": "4d8e6761424656867019081a1a01336f3cb086982682698714054fc33f782713",
+      "equal": true
+    },
+    {
+      "file": "assets/fonts/Noto/NotoSans.ttf",
+      "source_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+      "trial_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+      "equal": true
+    },
+    {
+      "file": "assets/fonts/Noto/OFL-Serif.txt",
+      "source_sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "trial_sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "equal": true
+    },
+    {
+      "file": "assets/fonts/Noto/OFL-Sans.txt",
+      "source_sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "trial_sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "equal": true
+    },
+    {
+      "file": "assets/fonts/Noto/SOURCES.json",
+      "source_sha256": "4f9f2b3ca84a9ccd6f5b1624e2a6a8a4de2b8b167223e85cb28ebb5de90bd06e",
+      "trial_sha256": "4f9f2b3ca84a9ccd6f5b1624e2a6a8a4de2b8b167223e85cb28ebb5de90bd06e",
+      "equal": true
+    }
+  ],
+  "project_godot": {
+    "source_sha256": "b13c05b675208a50d6630c0e24aefdaf6e738b8353a9c77d87251bda75a3c91c",
+    "trial_sha256": "27666db5a90e725c8ca3cedeaed2821694abf9ba084bb297057782e764b68d03",
+    "intentional_difference": "Distinct custom user directory in disposable trial; incoming source settings preserved except GUI theme."
+  },
+  "skipped_non_runtime_artifacts": "Documentation, CJS solver and late sidecar metadata need no Godot run."
+}

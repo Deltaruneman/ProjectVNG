@@ -3,11 +3,11 @@ extends "res://tests/basement_expansion_check.gd"
 var boss: Node
 var player: Node
 
-func prepare(target: Vector3 = Vector3(-77, 1.2, 57)) -> void:
+func prepare(target: Vector3 = Vector3(-46, 1.2, 43)) -> void:
 	boss._cancel_attack()
 	boss.state = &"idle"
 	boss.anim_player.play("idle")
-	boss.global_position = Vector3(-80, 1.2, 57)
+	boss.global_position = Vector3(-49, 1.2, 43)
 	boss.found_player = player
 	boss.velocity = Vector3.ZERO
 	boss.cooldown = 999
@@ -51,12 +51,14 @@ func spawn_boss(room: Node) -> Node:
 	return null
 
 func run() -> void:
-	if not "BasementN187" in OS.get_user_data_dir():
+	if not ("BasementN187" in OS.get_user_data_dir() or "CompactN190" in OS.get_user_data_dir()):
 		quit(3)
 		return
 	manager = root.get_node("GameManager")
 	root.get_node("SaveSystem").save_path = "user://n189-boss.json"
 	manager.reset()
+	manager.flags["bsm3_boss"] = true # Annex content is post-Dark-Fairy exploration.
+	manager.flags["story_basement_annex_opened"] = true
 	for key in ["story_possession", "story_basement_practice", "story_b1_clear"]: manager.flags[key] = true
 	Engine.time_scale = 3
 	manager.change_stage("res://levels/level_1/basement_1.tscn", "f1_start", false)
@@ -67,16 +69,17 @@ func run() -> void:
 	player.invincible = true
 	player.set_physics_process(false)
 	var door = annex().get_node("SlimeArenaDoor")
-	await place(Vector3(-61.8, 1.2, 57))
+	await place(Vector3(-30.8, 1.2, 43))
 	check(not door._someone_can_interact() and not door.reveal_root.visible, "B1 Slime arena sealed before WardenStores clear")
 	await press_f()
 	check(not door.opened, "early F cannot reveal boss")
+	manager.flags["b1_annex_1"] = true
 	manager.flags["b1_annex_2"] = true
 	check(door._someone_can_interact(), "F discovery eligible after WardenStores")
 	check(player.test_move(player.global_transform, Vector3.LEFT * 3), "concealed wall physically blocks boss entrance")
 	await press_f()
 	check(door.opened and door.reveal_root.visible and manager.flags.get("b1_secret_slime_open", false), "actual F persistently reveals B1 boss arena")
-	await walk(PackedVector3Array([player.global_position, Vector3(-80, 1.2, 57)]), "B1 Slime entrance")
+	await walk(PackedVector3Array([player.global_position, Vector3(-49, 1.2, 43)]), "B1 Slime entrance")
 	var room = annex().get_node("SlimeArena/DemonSlime")
 	check(room._locked_in, "actual overlap locks Slime arena")
 	await probe(room.entry_gates[0], true, "Slime arena entrance")
@@ -84,11 +87,12 @@ func run() -> void:
 	if boss == null:
 		quit(2)
 		return
+	await finish_intro()
 	prepare()
 	await ticks(4)
 	check(boss.max_health == 200 and boss.phase == 1 and boss.is_in_group("bosses"), "phase1 boss native HP/group")
 	var finder = stage.get_node("B1/Pathfinder")
-	check(GridPathfinder.find(boss) == finder and finder.find_path(Vector3(-88, 1, 57), Vector3(-80, 1, 57)).size() > 2, "B1 union navigation covers hidden boss arena inside locked combat gate")
+	check(GridPathfinder.find(boss) == finder and finder.find_path(Vector3(-57, 1, 43), Vector3(-49, 1, 43)).size() > 2, "B1 union navigation covers hidden boss arena inside locked combat gate")
 	var total := 0
 	for name in ["idle", "walk", "attack", "hurt", "death"]:
 		var animation: Animation = boss.anim_player.get_animation(name)
@@ -117,20 +121,23 @@ func run() -> void:
 	await done()
 	check(is_equal_approx(player.health, before - 1), "authored Cleave impact deals one real hit")
 	check(boss.cooldown > 0, "Cleave has recovery")
+	await finish_intro()
 	prepare()
 	start()
-	player.global_position = Vector3(-83, 1.2, 57)
+	player.global_position = Vector3(-52, 1.2, 43)
 	await done()
 	check(player.health == player.max_health, "dodge behind committed Cleave avoids damage")
-	prepare(Vector3(-72, 1.2, 57))
+	prepare(Vector3(-41, 1.2, 43))
 	start()
 	await done()
 	check(player.health == player.max_health, "out-of-range target is not hit")
+	await finish_intro()
 	prepare()
 	start()
 	player.global_position.y += 5
 	await done()
 	check(player.health == player.max_health and not is_instance_valid(boss._warning), "different floor cancels tell and avoids damage")
+	await finish_intro()
 	prepare()
 	var blocker := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
@@ -139,13 +146,14 @@ func run() -> void:
 	shape.shape = box
 	blocker.add_child(shape)
 	stage.add_child(blocker)
-	blocker.global_position = Vector3(-78.5, 2.5, 57)
+	blocker.global_position = Vector3(-47.5, 2.5, 43)
 	await ticks(3)
 	start()
 	await done()
 	check(player.health == player.max_health, "Cleave cannot damage through a wall")
 	blocker.queue_free()
 	await ticks(3)
+	await finish_intro()
 	prepare()
 	start()
 	boss.get_node("Direction/HurtArea3D").take_damage(Vector3.LEFT, 2.5, player)
@@ -165,6 +173,7 @@ func run() -> void:
 	check(player.health == before and boss.state == &"hurt", "actual Player parry interrupts Cleave into supplied hurt animation")
 	check(not is_instance_valid(boss._warning) and boss._combo_left == 0, "parry clears warning and combo")
 	await ticks(20)
+	await finish_intro()
 	prepare()
 	start()
 	boss.apply_skill_freeze(0.25)
@@ -172,13 +181,15 @@ func run() -> void:
 	await ticks(4)
 	check(is_equal_approx(boss._windup, tell), "freeze holds warning/impact clock")
 	await done()
+	await finish_intro()
 	prepare()
 	start()
-	boss.apply_skill_stun(0.3)
+	boss.apply_skill_stun(0.8) # Bound stays above multiple catch-up physics frames in rendered runs.
 	tell = boss._windup
 	await ticks(3)
 	check(is_equal_approx(boss._windup, tell), "stun suspends boss AI and animation")
 	await done()
+	await finish_intro()
 	prepare()
 	var speed: float = boss.movement_speed
 	boss.apply_skill_slow(0.5, 0.5)
@@ -189,13 +200,14 @@ func run() -> void:
 	boss.apply_skill_burn(player)
 	await ticks(25)
 	check(is_equal_approx(boss.health, before - 0.5), "native burn damage reaches boss")
-	prepare(Vector3(-70, 1.2, 57))
+	prepare(Vector3(-39, 1.2, 43))
 	boss.set_physics_process(true)
 	var initial: Vector3 = boss.global_position
 	await ticks(20)
 	var phase1_distance: float = boss.global_position.distance_to(initial)
 	check(boss.global_position.distance_to(initial) > 1 and boss.state == &"walk", "natural native chase uses supplied walk animation")
 	boss.set_physics_process(false)
+	await finish_intro()
 	prepare()
 	start()
 	tell = boss._windup
@@ -207,6 +219,7 @@ func run() -> void:
 	await done()
 	boss.get_node("Direction/HurtArea3D").take_damage(Vector3.LEFT, 1, player)
 	check(boss.phase == 2 and changes[0] == 1 and boss.health == 99, "phase2 transition is one-way and non-stacking")
+	await finish_intro()
 	prepare()
 	await ticks(3)
 	check(hud.title.text.ends_with("PHASE 2") and hud.bar.value == 99, "boss HP/name update to phase2")
@@ -217,13 +230,13 @@ func run() -> void:
 	check(boss.attack_count == count + 2, "phase2 performs two separately warned Cleaves")
 	check(is_equal_approx(player.health, player.max_health - 2), "phase2 has two distinct native impacts")
 	check(boss.cooldown > 0.5 and boss.cooldown <= boss.attack_cooldown * 0.7, "phase2 has shorter finite recovery")
-	prepare(Vector3(-70, 1.2, 57))
+	prepare(Vector3(-39, 1.2, 43))
 	boss.set_physics_process(true)
 	initial = boss.global_position
 	await ticks(20)
 	check(boss.global_position.distance_to(initial) > phase1_distance * 1.1, "phase2 natural chase is faster")
 	boss.set_physics_process(false)
-	await place(Vector3(-55, 1.2, 57))
+	await place(Vector3(-24, 1.2, 43))
 	await ticks(3)
 	check(not hud.bar.visible and not hud.title.visible, "boss HUD hides outside arena")
 	# Actual mid-boss death must not grant a false victory or lose the discovered passage.
@@ -243,10 +256,11 @@ func run() -> void:
 	room = annex().get_node("SlimeArena/DemonSlime")
 	check(manager.checkpoint_id == "f1_start" and player.get_instance_id() != old_id, "mid-boss death uses native B1 checkpoint")
 	check(annex().get_node("SlimeArenaDoor").opened and not room.is_cleared and not room.wave_spawner._started and room.clear_reward.get_child_count() == 0, "discovery persists while incomplete boss resets without rewards")
-	await place(Vector3(-61.8, 1.2, 57))
-	await walk(PackedVector3Array([player.global_position, Vector3(-80, 1.2, 57)]), "Slime retry")
+	await place(Vector3(-30.8, 1.2, 43))
+	await walk(PackedVector3Array([player.global_position, Vector3(-49, 1.2, 43)]), "Slime retry")
 	boss = await spawn_boss(room)
 	check(boss.phase == 1 and boss.health == 200, "retry starts a fresh phase1 boss")
+	await finish_intro()
 	prepare()
 	start()
 	var deaths := [0]
@@ -273,3 +287,10 @@ func run() -> void:
 	check(annex().get_node("SlimeArena/DemonSlime").is_cleared and annex().get_node("SlimeArena/DemonSlime/Enemies").get_child_count() == 0, "completed Slime never respawns after reload")
 	print("N189_CHECKS=", checks, " FAILURES=", failures)
 	quit(0 if failures == 0 else 1)
+
+func finish_intro() -> void:
+	for frame in 900:
+		var intro = boss.get_node_or_null("BossPresentation")
+		if intro != null and intro.completed: return
+		await ticks(1)
+	check(false,"native Slime showcase finishes before mechanics probes")

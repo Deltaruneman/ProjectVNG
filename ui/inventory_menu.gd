@@ -27,6 +27,8 @@ var _panel: PanelContainer
 var _loadout: VBoxContainer
 var _list: VBoxContainer
 var _detail: VBoxContainer
+var _detail_actions: VBoxContainer
+var _detail_name: Label
 var _balance: Label
 var _status: Label
 var _tabs: HBoxContainer
@@ -89,10 +91,12 @@ func _build() -> void:
 	_root.add_child(shade)
 	ART.add_background(_root)
 	_panel = PanelContainer.new()
-	_panel.add_theme_stylebox_override("panel", _skin("panel_stone", 18))
+	_panel.minimum_size_changed.connect(_layout.call_deferred)
+	_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 18))
 	_root.add_child(_panel)
 	var theme := Theme.new()
-	theme.default_font_size = 16
+	theme.default_font = preload("res://assets/fonts/Noto/NotoSans.ttf")
+	theme.default_font_size = 14
 	theme.set_color("font_color", "Label", Color("ece7dc"))
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var asset: String = "button_a_wood_" + ("hover" if state == "focus" else state)
@@ -113,8 +117,25 @@ func _build() -> void:
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 10)
 	_panel.add_child(body)
+	# Give the decorative title strip its own layout row.
+	var header_frame := PanelContainer.new()
+	header_frame.name = "InventoryHeader"
+	var header_style := StyleBoxTexture.new()
+	header_style.texture = ART.texture("panel")
+	header_style.region_rect = Rect2(30, 8, 420, 46)
+	header_style.texture_margin_left = 12
+	header_style.texture_margin_right = 12
+	header_style.texture_margin_top = 8
+	header_style.texture_margin_bottom = 8
+	header_style.content_margin_left = 14
+	header_style.content_margin_right = 14
+	header_style.content_margin_top = 6
+	header_style.content_margin_bottom = 6
+	header_frame.add_theme_stylebox_override("panel", header_style)
+	body.add_child(header_frame)
 	var header := HBoxContainer.new()
-	body.add_child(header)
+	header.add_theme_constant_override("separation", 10)
+	header_frame.add_child(header)
 	var header_icon := TextureRect.new()
 	header_icon.texture = ART.icon("inventory")
 	header_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -123,17 +144,23 @@ func _build() -> void:
 	header_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(header_icon)
 	_title = _label("TÚI ĐỒ", 26)
+	_title.add_theme_font_override("font", preload("res://assets/fonts/Noto/NotoSerif.ttf"))
 	_title.add_theme_color_override("font_color", GOLD)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	header.add_child(_title)
-	_balance = _label("", 17)
+	_balance = _label("", 15)
+	_balance.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	header.add_child(_balance)
-	_button(header, "Đóng · Esc", close_menu)
+	var close_button := _button(header, "Đóng túi đồ", close_menu)
+	close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	close_button.custom_minimum_size.x = 132
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", 12)
 	body.add_child(columns)
 	_loadout = _scroll_column(columns, 0.82)
+	_loadout.add_theme_constant_override("separation", 6)
 	_list = _scroll_column(columns, 1.35)
 	_detail = _scroll_column(columns, 1.08, true)
 	var footer := HBoxContainer.new()
@@ -144,7 +171,7 @@ func _build() -> void:
 	shortcut_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	shortcut_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	footer.add_child(shortcut_hint)
-	for shortcut in [["B", "Mở/đóng túi"], ["Q", "Dùng nhanh"], ["Esc", "Đóng"]]:
+	for shortcut in [["B", "Túi đồ"], ["Esc", "Đóng túi"]]:
 		var group := HBoxContainer.new()
 		group.add_theme_constant_override("separation", 4)
 		shortcut_hint.add_child(group)
@@ -165,11 +192,26 @@ func _scroll_column(parent: Control, ratio: float, parchment: bool = false) -> V
 	holder.size_flags_stretch_ratio = ratio
 	holder.add_theme_stylebox_override("panel", _skin("panel_parchment", 16) if parchment else StyleBoxEmpty.new())
 	parent.add_child(holder)
+	var content: Node = holder
+	if parchment:
+		var stack := VBoxContainer.new()
+		stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		stack.add_theme_constant_override("separation", 8)
+		holder.add_child(stack)
+		_detail_name = _label("", 18)
+		_detail_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_detail_name.add_theme_font_override("font", preload("res://assets/fonts/Noto/NotoSerif.ttf"))
+		stack.add_child(_detail_name)
+		_detail_actions = VBoxContainer.new()
+		_detail_actions.name = "PrimaryItemActions"
+		stack.add_child(_detail_actions)
+		content = stack
 	var scroll := ScrollContainer.new()
+	scroll.resized.connect(_reflow_grids.call_deferred)
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	holder.add_child(scroll)
+	content.add_child(scroll)
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 9)
@@ -183,7 +225,7 @@ func _label(value: String, font_size: int = 16) -> Label:
 	return label
 
 func _paragraph(parent: Control, value: String) -> void:
-	var label := _label(value)
+	var label := _label(value, 14)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if parent == _detail:
 		label.add_theme_color_override("font_color", ART.LIGHT)
@@ -193,16 +235,22 @@ func _button(parent: Control, value: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = value
 	ART.infer_icon(button, value)
-	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.clip_text = true
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.custom_minimum_size.y = 36
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button
 
 func _key_chip(parent: Control, value: String) -> void:
 	var chip := PanelContainer.new()
-	chip.add_theme_stylebox_override("panel", _skin("slot_normal", 3))
+	chip.add_theme_stylebox_override("panel", _skin("slot_normal", 6))
+	chip.custom_minimum_size = Vector2(26, 26)
 	parent.add_child(chip)
-	var key := _label(value, 10)
+	var key := _label(value, 11)
+	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	key.add_theme_color_override("font_color", GOLD)
 	chip.add_child(key)
 
@@ -218,6 +266,12 @@ func _layout() -> void:
 	_root.size = viewport_size / factor
 	_panel.position = Vector2(18, 16)
 	_panel.size = _root.size - Vector2(36, 32)
+	_reflow_grids.call_deferred()
+
+func _reflow_grids() -> void:
+	for node in _list.get_children():
+		if node is GridContainer:
+			node.columns = clampi(int((_list.get_parent().size.x + 8) / 96.0), 1, 6)
 
 func _input(event: InputEvent) -> void:
 	if event.is_echo():
@@ -291,6 +345,8 @@ func _refresh() -> void:
 	_clear(_loadout)
 	_clear(_list)
 	_clear(_detail)
+	_clear(_detail_actions)
+	_detail_name.text = ""
 	_title.text = "BÀN ENCHANT" if page == "enchant" else "TÚI ĐỒ"
 	_build_loadout()
 	_tabs = HBoxContainer.new()
@@ -312,7 +368,7 @@ func _refresh() -> void:
 	_paragraph(_list, "VẬT PHẨM TRONG TÚI" if page == "equipment" else "VẬT PHẨM TIÊU HAO")
 	var grid := GridContainer.new()
 	grid.name = "InventoryGrid"
-	grid.columns = 5
+	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	_list.add_child(grid)
@@ -366,7 +422,8 @@ func _farm_data() -> Dictionary:
 func _empty_grid_tile(parent: Control, number: int) -> void:
 	var tile := PanelContainer.new()
 	tile.name = "EmptySlot_%d" % number
-	tile.custom_minimum_size = Vector2(72, 72)
+	tile.custom_minimum_size = Vector2(88, 88)
+	tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	tile.add_theme_stylebox_override("panel", _empty_slot_style())
 	parent.add_child(tile)
 
@@ -385,6 +442,7 @@ func _build_loadout() -> void:
 			line.add_child(box)
 			var heading_row := HBoxContainer.new()
 			heading_row.alignment = BoxContainer.ALIGNMENT_CENTER
+			heading_row.custom_minimum_size.y = 28
 			box.add_child(heading_row)
 			heading_row.add_child(_label("Tiêu hao" if slot == "consumable" else str(CATALOG.SLOTS[slot]).replace(" · Q", ""), 12))
 			if slot == "consumable":
@@ -395,7 +453,7 @@ func _build_loadout() -> void:
 			else:
 				_empty_equipment_slot(box, slot)
 	var stats_panel := PanelContainer.new()
-	stats_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 8))
+	stats_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 14))
 	stats_panel.size_flags_vertical = Control.SIZE_SHRINK_END
 	_loadout.add_child(stats_panel)
 	var summary := VBoxContainer.new()
@@ -407,7 +465,7 @@ func _build_loadout() -> void:
 func _empty_equipment_slot(parent: Control, slot: String) -> void:
 	var tile := PanelContainer.new()
 	tile.name = "EmptyEquipment_%s" % slot
-	tile.custom_minimum_size = Vector2(100, 100)
+	tile.custom_minimum_size = Vector2(96, 96)
 	tile.add_theme_stylebox_override("panel", _empty_slot_style())
 	var icon := InventorySlotGlyph.new()
 	icon.kind = slot
@@ -426,7 +484,7 @@ func _build_farm_items() -> void:
 	_paragraph(_list, "HẠT GIỐNG & NÔNG SẢN")
 	var grid := GridContainer.new()
 	grid.name = "FarmItemsGrid"
-	grid.columns = 4
+	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	_list.add_child(grid)
@@ -463,11 +521,24 @@ func _farm_icon(kind: String, crop: String) -> Texture2D:
 	var path := FARM_ICONS + ("seeds/" + crop + "_seeds.png" if kind == "seeds" else "products/" + crop + ".png")
 	return load(path) as Texture2D
 
+# Anchor cell contents to their real bounds, including wider loadout slots.
+func _tile_region(control: Control, tile: Control, left: float, top: float, right: float, bottom: float, at_bottom: bool = false) -> void:
+	tile.add_child(control)
+	control.anchor_left = 0.0
+	control.anchor_right = 1.0
+	control.anchor_top = 1.0 if at_bottom else 0.0
+	control.anchor_bottom = 1.0 if at_bottom or control is TextureRect else 0.0
+	control.offset_left = left
+	control.offset_right = right
+	control.offset_top = top
+	control.offset_bottom = bottom
+
 func _farm_tile(parent: Control, kind: String, crop: String, count: int) -> void:
 	var id := "farm:%s:%s" % [kind, crop]
 	var tile := _button(parent, "", _select.bind(id))
 	tile.name = "Farm_%s_%s" % [kind, crop]
-	tile.custom_minimum_size = Vector2(72, 72)
+	tile.custom_minimum_size = Vector2(88, 88)
+	tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		if count == 0:
 			tile.add_theme_stylebox_override(state, _empty_slot_style())
@@ -478,23 +549,22 @@ func _farm_tile(parent: Control, kind: String, crop: String, count: int) -> void
 	icon.texture = _farm_icon(kind, crop)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.position = Vector2(12, 3)
-	icon.size = Vector2(48, 44)
+	_tile_region(icon, tile, 10, 18, -10, -28)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tile.add_child(icon)
 	var caption := _label(("Hạt · " if kind == "seeds" else "Nông · ") + str(FARM_CROPS[crop]), 11)
-	caption.position = Vector2(3, 49)
-	caption.size = Vector2(66, 18)
+	_tile_region(caption, tile, 6, -27, -6, -6, true)
 	caption.clip_text = true
+	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tile.add_child(caption)
-	var badge := _label(str(count), 14)
+	var badge := _label(str(count), 12)
 	badge.name = "Count"
-	badge.position = Vector2(52, 3)
+	_tile_region(badge, tile, 12, 10, -12, 30)
+	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	badge.add_theme_color_override("font_color", GOLD)
+	badge.add_theme_color_override("font_outline_color", INK)
+	badge.add_theme_constant_override("outline_size", 1)
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tile.add_child(badge)
 	if count == 0:
 		icon.material = _grayscale_material
 		icon.modulate = Color(0.66, 0.68, 0.72, 0.82)
@@ -506,7 +576,9 @@ func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 	var data := _equipment_data(entry.definition)
 	var is_equipped := GameManager.inventory.equipped.values().has(uid)
 	var tile := _button(parent, "", _select.bind(uid))
-	tile.custom_minimum_size = Vector2(100, 100) if equipment else Vector2(72, 72)
+	tile.custom_minimum_size = Vector2(96, 96) if equipment else Vector2(88, 88)
+	if not equipment:
+		tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	tile.tooltip_text = ""
 	var equipped_highlight := is_equipped
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
@@ -516,34 +588,29 @@ func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 	icon.texture = _equipment_texture(entry.definition)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.position = Vector2(10, 18) if equipment else Vector2(12, 3)
-	icon.size = Vector2(80, 76) if equipment else Vector2(48, 44)
+	_tile_region(icon, tile, 10, 24 if equipment else 18, -10, -10 if equipment else -28)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tile.add_child(icon)
 	if not equipment:
-		var caption := _label(str(data.get("short_name", str(data.name).split(" · ")[0])), 12)
-		caption.position = Vector2(3, 51)
-		caption.size = Vector2(66, 18)
+		var caption := _label(str(data.get("short_name", str(data.name).split(" · ")[0])), 10)
+		_tile_region(caption, tile, 6, -27, -6, -6, true)
 		caption.clip_text = true
+		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tile.add_child(caption)
 	if is_equipped or data.slot == "consumable":
-		var badge := _label(str(entry.count) if data.slot == "consumable" else "ĐANG DÙNG", 9 if data.slot != "consumable" else 14)
+		var badge := _label(str(entry.count) if data.slot == "consumable" else "ĐANG DÙNG", 9 if data.slot != "consumable" else 12)
 		badge.name = "EquippedBadge" if data.slot != "consumable" else "StackCount"
 		if data.slot != "consumable":
-			badge.position = Vector2(3, 2) if equipment else Vector2(2, 2)
-			badge.size = Vector2(94, 16) if equipment else Vector2(66, 16)
+			_tile_region(badge, tile, 8, 6, -8, 23)
 			badge.add_theme_font_size_override("font_size", 10 if equipment else 8)
 			badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		else:
-			badge.position = Vector2(52, 3)
+			_tile_region(badge, tile, 12, 10, -12, 30)
+			badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		badge.add_theme_color_override("font_color", GOLD)
-		if data.slot != "consumable":
-			badge.add_theme_color_override("font_outline_color", INK)
-			badge.add_theme_constant_override("outline_size", 1)
+		badge.add_theme_color_override("font_outline_color", INK)
+		badge.add_theme_constant_override("outline_size", 1)
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tile.add_child(badge)
 
 func _select(uid: String) -> void:
 	if uid.begins_with("farm:"):
@@ -562,7 +629,7 @@ func _item_details(uid: String) -> void:
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art.custom_minimum_size = Vector2(100, 90)
 	_detail.add_child(art)
-	_paragraph(_detail, str(data.name))
+	_detail_name.text = str(data.name)
 	_paragraph(_detail, "Loại · " + str(CATALOG.SLOTS.get(data.slot, "Vật phẩm")).replace(" · Q", ""))
 	if data.slot == "consumable":
 		_paragraph(_detail, "Số lượng · %d" % int(entry.get("count", 1)))
@@ -590,18 +657,20 @@ func _item_details(uid: String) -> void:
 		_paragraph(_detail, "%s %d · Được giữ lại, không hoạt động" % [CATALOG.ENCHANTS.get(enchant, {}).get("name", enchant), entry.inactive_enchants[enchant]])
 	if data.slot == "consumable":
 		if GameManager.inventory.equipped.get("consumable", "") == uid:
-			_button(_detail, "Bỏ khỏi ô Q", func() -> void: GameManager.unequip_item("consumable"))
+			_button(_detail_actions, "Bỏ khỏi ô dùng nhanh", func() -> void: GameManager.unequip_item("consumable"))
 		else:
-			_button(_detail, "Gán vào ô Q", func() -> void: GameManager.equip_item(uid))
+			_button(_detail_actions, "Gán vào ô dùng nhanh (Q)", func() -> void: GameManager.equip_item(uid))
 		if entry.definition != "venom_potion":
-			_button(_detail, "Sử dụng", func() -> void:
+			_button(_detail_actions, "Sử dụng", func() -> void:
 				if GameManager.use_inventory_item(uid):
 					_status.text = "Đã sử dụng.")
 	else:
 		if GameManager.inventory.equipped.values().has(uid):
-			_button(_detail, "Tháo trang bị", func() -> void: GameManager.unequip_item(str(data.slot)))
+			_button(_detail_actions, "Tháo trang bị", func() -> void: GameManager.unequip_item(str(data.slot)))
 		else:
-			_button(_detail, "Trang bị", func() -> void: GameManager.equip_item(uid))
+			_button(_detail_actions, "Trang bị", func() -> void: GameManager.equip_item(uid))
+	if data.slot == "consumable":
+		_paragraph(_detail_actions, "Khi đang chơi: nhấn Q để dùng vật phẩm đã gán. Trong túi: chọn Sử dụng.")
 
 func _show_potion_rejection(reason: String) -> void:
 	if is_open:

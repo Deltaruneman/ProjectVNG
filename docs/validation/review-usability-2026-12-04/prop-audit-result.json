@@ -1,0 +1,290 @@
+[
+	{
+		"collision_size": "(1.1, 0.7, 2.1)",
+		"floor": 1,
+		"path": "B1/Decor/Room1/PrisonBedWest",
+		"under_x": 0.399999976158142,
+		"under_z": 0.900000095367432,
+		"visual_position": "(-0.75, 0.0, -1.5)",
+		"visual_size": "(1.5, 1.062632, 3.0)"
+	},
+	{
+		"collision_size": "(1.1, 0.7, 2.1)",
+		"floor": 1,
+		"path": "B1/Decor/Room1/PrisonBedEast",
+		"under_x": 0.399999976158142,
+		"under_z": 0.900000095367432,
+		"visual_position": "(-0.75, 0.0, -1.5)",
+		"visual_size": "(1.5, 1.062632, 3.0)"
+	},
+	{
+		"collision_size": "(1.5, 1.6, 1.2)",
+		"floor": 1,
+		"path": "B1/Decor/Room1/SuppliesWest",
+		"under_x": 0.350140333175659,
+		"under_z": -0.200000047683716,
+		"visual_position": "(-0.925071, 0.000001, -0.5)",
+		"visual_size": "(1.85014, 1.770138, 1.0)"
+	},
+	{
+		"collision_size": "(1.6, 1.5, 1.4)",
+		"floor": 1,
+		"path": "B1/Decor/Room1/SuppliesEast",
+		"under_x": 0.48918354511261,
+		"under_z": 0.849401116371155,
+		"visual_position": "(-1.090004, -0.000004, -1.157248)",
+		"visual_size": "(2.089184, 2.142296, 2.249401)"
+	},
+	{
+		"collision_size": "(2.6, 1.5, 1.4)",
+		"floor": 1,
+		"path": "B1/Decor/Room1/PracticeTable",
+		"under_x": -0.59999942779541,
+		"under_z": 0.600000500679016,
+		"visual_position": "(-1.0, 0.0, -1.0)",
+		"visual_size": "(2.0, 1.0, 2.0)"
+	},
+	{
+		"collision_size": "(1.0, 1.6, 1.0)",
+		"floor": 1,
+		"path": "B1/Decor/Room1/PracticeChair",
+		"under_x": -0.249999940395355,
+		"under_z": -0.249986529350281,
+		"visual_position": "(-0.373707, 0.0, -0.375006)",
+		"visual_size": "(0.75, 1.226506, 0.750013)"
+	},
+	{
+		"collision_size": "(2.0, 2.1, 2.1)",
+		"floor": 1,
+		"path": "B1/Decor/Room1/PracticeCrates",
+		"under_x": 0.0891835689544678,
+		"under_z": 0.149401187896729,
+		"visual_position": "(-1.090004, -0.000004, -1.157248)",
+		"visual_size": "(2.089184, 2.142296, 2.249401)"
+	},
+	{
+		"collision_size": "(1.8, 1.77, 1.0)",
+		"floor": 1,
+		"path": "B1/Decor/Room1/PracticeBarrels",
+		"under_x": 0.050140380859375,
+		"under_z": 0.0,
+		"visual_position": "(-0.925071, 0.000001, -0.5)",
+		"visual_size": "(1.85014, 1.770138, 1.0)"
+	},
+	{
+		"collision_size": "(1.1, 0.7, 2.1)",
+		"floor": 1,
+		"path": "B1/Decor/Room2/PrisonBedWest",
+		"under_x": 0.399999976158142,
+		"under_z": 0.900000095367432,
+		"visual_position": "(-0.75, 0.0, -1.5)",
+		"visual_size": "(1.5, 1.062632, 3.0)"
+	},
+	{
+		"collision_size": "(1.1, 0.7, 2.1)",
+		"floor": 1,
+		"path": "B1/Decor/Room2/PrisonBedEast",
+		"under_x": 0.399999976158142,
+		"under_z": 0.900000095367432,
+		"visual_position": "(-0.75, 0.0, -1.5)",
+		"visual_size": "(1.5, 1.062632, 3.0)"
+	},
+	{
+		"collision_size": "(1.5, 1.6, 1.2)",
+		"floor": 1,
+		"path": "B1/Decor/Room2/SuppliesWest",
+		"under_x": 0.350140333175659,
+		"under_z": -0.200000047683716,
+		"visual_position": "(-0.925071, 0.000001, -0.5)",
+		"visual_size": "(1.85014, 1.770138, 1.0)"
+	},
+	{
+		"collision_size": "(1.6, 1.5, 1.4)",
+		"floor": 1,
+		"path": "B1/Decor/Room2/SuppliesEast",
+		"under_x": 0.489183306694031,
+		"under_z": 0.849400877952576,
+		"visual_position": "(-1.090004, -0.000004, -1.157248)",
+		"visual_size": "(2.089183, 2.142296, 2.249401)"
+	},
+	{
+		"collision_size": "(1.1, 0.7, 2.1)",
+		"floor": 1,
+		"path": "B1/Decor/Room3/PrisonBedWest",
+		"under_x": 0.399999976158142,
+		"under_z": 0.900000095367432,
+		"visual_position": "(-0.75, 0.0, -1.5)",
+		"visual_size": "(1.5, 1.062632, 3.0)"
+	},
+	{
+		"collision_size": "(1.1, 0.7, 2.1)",
+		"floor": 1,
+		"path": "B1/Decor/Room3/PrisonBedEast",
+		"under_x": 0.399999976158142,
+		"under_z": 0.900000095367432,
+		"visual_position": "(-0.75, 0.0, -1.5)",
+		"visual_size": "(1.5, 1.062632, 3.0)"
+	},
+	{
+		"collision_size": "(1.5, 1.6, 1.2)",
+		"floor": 1,
+		"path": "B1/Decor/Room3/SuppliesWest",
+		"under_x": 0.350140333175659,
+		"under_z": -0.200000047683716,
+		"visual_position": "(-0.925071, 0.000001, -0.5)",
+		"visual_size": "(1.85014, 1.770138, 1.0)"
+	},
+	{
+		"collision_size": "(1.6, 1.5, 1.4)",
+		"floor": 1,
+		"path": "B1/Decor/Room3/SuppliesEast",
+		"under_x": 0.48918354511261,
+		"under_z": 0.849401116371155,
+		"visual_position": "(-1.090004, -0.000004, -1.157248)",
+		"visual_size": "(2.089184, 2.142296, 2.249401)"
+	},
+	{
+		"collision_size": "(1.1, 0.7, 2.1)",
+		"floor": 1,
+		"path": "B1/Expansion/Ossuary/Decor/PrisonBedWest",
+		"under_x": 0.399999976158142,
+		"under_z": 0.900000095367432,
+		"visual_position": "(-0.75, 0.0, -1.5)",
+		"visual_size": "(1.5, 1.062632, 3.0)"
+	},
+	{
+		"collision_size": "(1.1, 0.7, 2.1)",
+		"floor": 1,
+		"path": "B1/Expansion/Ossuary/Decor/PrisonBedEast",
+		"under_x": 0.399999976158142,
+		"under_z": 0.900000095367432,
+		"visual_position": "(-0.75, 0.0, -1.5)",
+		"visual_size": "(1.5, 1.062632, 3.0)"
+	},
+	{
+		"collision_size": "(1.5, 1.6, 1.2)",
+		"floor": 1,
+		"path": "B1/Expansion/Ossuary/Decor/SuppliesWest",
+		"under_x": 0.350140333175659,
+		"under_z": -0.200000047683716,
+		"visual_position": "(-0.925071, 0.000001, -0.5)",
+		"visual_size": "(1.85014, 1.770138, 1.0)"
+	},
+	{
+		"collision_size": "(1.6, 1.5, 1.4)",
+		"floor": 1,
+		"path": "B1/Expansion/Ossuary/Decor/SuppliesEast",
+		"under_x": 0.48918354511261,
+		"under_z": 0.849401116371155,
+		"visual_position": "(-1.090004, -0.000004, -1.157248)",
+		"visual_size": "(2.089184, 2.142296, 2.249401)"
+	},
+	{
+		"collision_size": "(3.0, 1.1, 1.2)",
+		"floor": 2,
+		"path": "B2/Decor/Room1/ResearchDesk",
+		"under_x": -0.941357135772705,
+		"under_z": 2.80000042915344,
+		"visual_position": "(-1.030819, 0.0, -2.0)",
+		"visual_size": "(2.058643, 1.885714, 4.0)"
+	},
+	{
+		"collision_size": "(0.8, 1.2, 0.8)",
+		"floor": 2,
+		"path": "B2/Decor/Room1/ResearchChair",
+		"under_x": -0.0499999523162842,
+		"under_z": -0.0499865412712097,
+		"visual_position": "(-0.373707, 0.0, -0.375006)",
+		"visual_size": "(0.75, 1.226506, 0.750013)"
+	},
+	{
+		"collision_size": "(1.4, 1.4, 1.2)",
+		"floor": 2,
+		"path": "B2/Decor/Room1/ArchiveBoxes",
+		"under_x": 2.07527506351471,
+		"under_z": 2.43474745750427,
+		"visual_position": "(-1.750401, -0.0, -1.77348)",
+		"visual_size": "(3.475275, 3.308905, 3.634748)"
+	},
+	{
+		"collision_size": "(3.0, 1.1, 1.2)",
+		"floor": 2,
+		"path": "B2/Decor/Room2/ResearchDesk",
+		"under_x": -0.941357135772705,
+		"under_z": 2.80000042915344,
+		"visual_position": "(-1.030819, 0.0, -2.0)",
+		"visual_size": "(2.058643, 1.885714, 4.0)"
+	},
+	{
+		"collision_size": "(0.8, 1.2, 0.8)",
+		"floor": 2,
+		"path": "B2/Decor/Room2/ResearchChair",
+		"under_x": -0.0499999523162842,
+		"under_z": -0.0499865412712097,
+		"visual_position": "(-0.373707, 0.0, -0.375006)",
+		"visual_size": "(0.75, 1.226506, 0.750013)"
+	},
+	{
+		"collision_size": "(1.4, 1.4, 1.2)",
+		"floor": 2,
+		"path": "B2/Decor/Room2/ArchiveBoxes",
+		"under_x": 2.07527506351471,
+		"under_z": 2.43474745750427,
+		"visual_position": "(-1.750401, -0.0, -1.77348)",
+		"visual_size": "(3.475275, 3.308905, 3.634748)"
+	},
+	{
+		"collision_size": "(3.0, 1.1, 1.2)",
+		"floor": 2,
+		"path": "B2/Decor/Room3/ResearchDesk",
+		"under_x": -0.941357135772705,
+		"under_z": 2.80000042915344,
+		"visual_position": "(-1.030819, 0.0, -2.0)",
+		"visual_size": "(2.058643, 1.885714, 4.0)"
+	},
+	{
+		"collision_size": "(0.8, 1.2, 0.8)",
+		"floor": 2,
+		"path": "B2/Decor/Room3/ResearchChair",
+		"under_x": -0.0499999523162842,
+		"under_z": -0.0499865412712097,
+		"visual_position": "(-0.373707, 0.0, -0.375006)",
+		"visual_size": "(0.75, 1.226506, 0.750013)"
+	},
+	{
+		"collision_size": "(1.4, 1.4, 1.2)",
+		"floor": 2,
+		"path": "B2/Decor/Room3/ArchiveBoxes",
+		"under_x": 2.07527506351471,
+		"under_z": 2.43474745750427,
+		"visual_position": "(-1.750401, -0.0, -1.77348)",
+		"visual_size": "(3.475275, 3.308905, 3.634748)"
+	},
+	{
+		"collision_size": "(3.0, 1.1, 1.2)",
+		"floor": 2,
+		"path": "B2/Expansion/SealedArchive/Decor/ResearchDesk",
+		"under_x": -0.941357135772705,
+		"under_z": 2.80000042915344,
+		"visual_position": "(-1.030819, 0.0, -2.0)",
+		"visual_size": "(2.058643, 1.885714, 4.0)"
+	},
+	{
+		"collision_size": "(0.8, 1.2, 0.8)",
+		"floor": 2,
+		"path": "B2/Expansion/SealedArchive/Decor/ResearchChair",
+		"under_x": -0.0499999523162842,
+		"under_z": -0.0499865412712097,
+		"visual_position": "(-0.373707, 0.0, -0.375006)",
+		"visual_size": "(0.75, 1.226506, 0.750013)"
+	},
+	{
+		"collision_size": "(1.4, 1.4, 1.2)",
+		"floor": 2,
+		"path": "B2/Expansion/SealedArchive/Decor/ArchiveBoxes",
+		"under_x": 2.07527506351471,
+		"under_z": 2.43474745750427,
+		"visual_position": "(-1.750401, -0.0, -1.77348)",
+		"visual_size": "(3.475275, 3.308905, 3.634748)"
+	}
+]

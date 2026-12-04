@@ -40,11 +40,3 @@ scale = Vector3(1.5, 1.5, 1.5)
 [node name="SouthPillar" parent="." instance=ExtResource("pillar")]
 position = Vector3(13, 1, 12)
 scale = Vector3(1.5, 1.5, 1.5)
-
-[node name="Nameplate" type="Label3D" parent="."]
-position = Vector3(0, 3, -11)
-pixel_size = 0.01
-font_size = 34
-billboard = 1
-text = "ĐẤU TRƯỜNG NGỤC QUAN BỊ PHONG ẤN"
-modulate = Color(1, 0.55, 0.35, 1)

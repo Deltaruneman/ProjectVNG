@@ -4,6 +4,8 @@ extends BaseCharacter
 signal fallback_hurt_finished
 
 var _fallback_hurt_running := false
+var _fallback_previous_physics := true
+var _fallback_animation_playing := false
 ## Boss attacks continue through ordinary hits; parry still explicitly interrupts.
 var damage_stagger_enabled := true
 
@@ -89,6 +91,7 @@ func _ready() -> void:
 	_feedback_health = health
 	health_changed.connect(_on_feedback_health_changed)
 	add_child(HEALTH_BAR_SCENE.instantiate())
+	_setup_boss_presentation.call_deferred()
 	if exp_point_drop > 0:
 		health_changed.connect(_on_exp_point_health_changed)
 	if anim_player != null:
@@ -141,8 +144,8 @@ func apply_skill_stun(duration: float) -> void:
 	if duration <= 0.0 or health <= 0.0:
 		return
 	if not _skill_stun_running:
-		_stun_previous_physics = is_physics_processing()
-		_stun_animation_playing = anim_player != null and anim_player.is_playing()
+		_stun_previous_physics = _fallback_previous_physics if _fallback_hurt_running else is_physics_processing()
+		_stun_animation_playing = _fallback_animation_playing if _fallback_hurt_running else (anim_player != null and anim_player.is_playing())
 	_skill_stun_running = true
 	_skill_stun_remaining = maxf(_skill_stun_remaining, duration)
 	stop_horizontal()
@@ -160,9 +163,10 @@ func _update_skill_stun(delta: float) -> void:
 		return # Let the lethal hurt callback own death animation/removal.
 	if _skill_stun_remaining <= 0.0:
 		_skill_stun_running = false
-		set_physics_process(_stun_previous_physics)
-		if _stun_animation_playing and anim_player != null and not anim_player.is_playing():
-			anim_player.play()
+		if not _fallback_hurt_running:
+			set_physics_process(_stun_previous_physics)
+			if _stun_animation_playing and anim_player != null and not anim_player.is_playing():
+				anim_player.play()
 
 func apply_skill_freeze(duration: float) -> void:
 	if duration <= 0.0 or health <= 0:
@@ -361,9 +365,10 @@ func _on_body_exited(body: Node3D) -> void:
 
 ## The current state decides how to take the hit — the Dead state overrides this to skip it.
 func _on_hurt_area_3d_hurt(direction: Vector3, damage: float) -> void:
-	if health <= 0 or (_fallback_hurt_running and not _skill_burn_applying):
+	if health <= 0:
 		return
-	if _skill_burn_applying:
+	# Do not discard damage or restart a fallback flinch while it is playing.
+	if _skill_burn_applying or _fallback_hurt_running:
 		take_damage(damage)
 		if health <= 0:
 			if fsm != null and fsm.states.has("dead"):
@@ -389,6 +394,12 @@ func has_hurt_animation() -> bool:
 func take_damage(damage: float) -> void:
 	var previous_health := health
 	super.take_damage(damage)
+	if previous_health > 0 and health <= 0 and _skill_stun_running:
+		# A pending FSM Dead state still needs its physics ticks to enter/finish.
+		# Death replaces stun; never leave the corpse suspended in Hurt.
+		_skill_stun_running = false
+		_skill_stun_remaining = 0.0
+		set_physics_process(_stun_previous_physics)
 	if health < previous_health:
 		BattleFX.play_skill_sound(self, "enemy_hit")
 	if health > 0 and health < previous_health and damage_stagger_enabled and not _skill_burn_applying and not has_hurt_animation():
@@ -401,8 +412,12 @@ func _play_fallback_hurt() -> void:
 		return
 	_fallback_hurt_running = true
 	var previous_color := sprite.modulate
-	var physics_enabled := is_physics_processing()
-	var animation_was_playing := anim_player.is_playing()
+	# A flinch and a skill stun share the original resume state, not each
+	# other's temporarily disabled state. Neither may release the other early.
+	var physics_enabled := _stun_previous_physics if _skill_stun_running else is_physics_processing()
+	var animation_was_playing := _stun_animation_playing if _skill_stun_running else anim_player.is_playing()
+	_fallback_previous_physics = physics_enabled
+	_fallback_animation_playing = animation_was_playing
 	anim_player.pause()
 	set_physics_process(false)
 	stop_move()
@@ -410,9 +425,10 @@ func _play_fallback_hurt() -> void:
 	await get_tree().create_timer(0.2, false).timeout
 	sprite.modulate = previous_color
 	_fallback_hurt_running = false
-	set_physics_process(physics_enabled)
-	if health > 0 and animation_was_playing:
-		anim_player.play()
+	if health > 0 and not _skill_stun_running:
+		set_physics_process(physics_enabled)
+		if animation_was_playing:
+			anim_player.play()
 	fallback_hurt_finished.emit()
 
 
@@ -470,3 +486,19 @@ func combat_approach_direction(target_position: Vector3) -> Vector3:
 			if step.length() > 0.65:
 				return step.normalized()
 	return Vector3.ZERO
+
+
+func _setup_boss_presentation() -> void:
+	if not preload("res://scripts/boss_catalog.gd").is_boss(self): return
+	add_to_group("bosses")
+	if not has_node("BossHUD"):
+		var hud := preload("res://ui/boss_health_hud.gd").new()
+		hud.name = "BossHUD"
+		add_child(hud)
+	# Presentation needs a real stage camera/player. Standalone AI fixtures keep native behavior.
+	var stage := get_parent()
+	while stage != null and not stage is Stage: stage = stage.get_parent()
+	if stage == null: return
+	var presentation := preload("res://scripts/boss_presentation.gd").new()
+	presentation.name = "BossPresentation"
+	add_child(presentation)

@@ -52,7 +52,7 @@ func setup_progress() -> void:
 		manager.flags["castle_b2_"+id] = true
 		manager.flags["chest_loot:castle_b2_"+id] = {"items":[],"claimed":[]}
 func run() -> void:
-	if not ("N183" in OS.get_user_data_dir() or "N184" in OS.get_user_data_dir() or "N185" in OS.get_user_data_dir()):
+	if not ("N183" in OS.get_user_data_dir() or "N184" in OS.get_user_data_dir() or "N185" in OS.get_user_data_dir() or "CompactN190" in OS.get_user_data_dir()):
 		quit(3)
 		return
 	manager = root.get_node("GameManager")

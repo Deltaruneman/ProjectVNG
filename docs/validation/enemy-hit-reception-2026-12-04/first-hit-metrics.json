@@ -1,0 +1,362 @@
+[
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 0,
+		"strike_indices": [
+			0
+		],
+		"weapon": "starter_blade"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 1,
+		"strike_indices": [
+			0
+		],
+		"weapon": "starter_blade"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 2,
+		"strike_indices": [
+			0
+		],
+		"weapon": "starter_blade"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 3,
+		"strike_indices": [
+			0
+		],
+		"weapon": "starter_blade"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 4,
+		"strike_indices": [
+			0
+		],
+		"weapon": "starter_blade"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 5,
+		"strike_indices": [
+			0
+		],
+		"weapon": "starter_blade"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 6,
+		"strike_indices": [
+			0
+		],
+		"weapon": "starter_blade"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 7,
+		"strike_indices": [
+			0
+		],
+		"weapon": "starter_blade"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 0,
+		"strike_indices": [
+			0
+		],
+		"weapon": "sword"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 1,
+		"strike_indices": [
+			0
+		],
+		"weapon": "sword"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 2,
+		"strike_indices": [
+			0
+		],
+		"weapon": "sword"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 3,
+		"strike_indices": [
+			0
+		],
+		"weapon": "sword"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 4,
+		"strike_indices": [
+			0
+		],
+		"weapon": "sword"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 5,
+		"strike_indices": [
+			0
+		],
+		"weapon": "sword"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 6,
+		"strike_indices": [
+			0
+		],
+		"weapon": "sword"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 7,
+		"strike_indices": [
+			0
+		],
+		"weapon": "sword"
+	},
+	{
+		"contacts": 1,
+		"damage": 3.0,
+		"direction": 0,
+		"strike_indices": [
+			0
+		],
+		"weapon": "axe"
+	},
+	{
+		"contacts": 1,
+		"damage": 3.0,
+		"direction": 1,
+		"strike_indices": [
+			0
+		],
+		"weapon": "axe"
+	},
+	{
+		"contacts": 1,
+		"damage": 3.0,
+		"direction": 2,
+		"strike_indices": [
+			0
+		],
+		"weapon": "axe"
+	},
+	{
+		"contacts": 1,
+		"damage": 3.0,
+		"direction": 3,
+		"strike_indices": [
+			0
+		],
+		"weapon": "axe"
+	},
+	{
+		"contacts": 1,
+		"damage": 3.0,
+		"direction": 4,
+		"strike_indices": [
+			0
+		],
+		"weapon": "axe"
+	},
+	{
+		"contacts": 1,
+		"damage": 3.0,
+		"direction": 5,
+		"strike_indices": [
+			0
+		],
+		"weapon": "axe"
+	},
+	{
+		"contacts": 1,
+		"damage": 3.0,
+		"direction": 6,
+		"strike_indices": [
+			0
+		],
+		"weapon": "axe"
+	},
+	{
+		"contacts": 1,
+		"damage": 3.0,
+		"direction": 7,
+		"strike_indices": [
+			0
+		],
+		"weapon": "axe"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 0,
+		"strike_indices": [
+			0
+		],
+		"weapon": "spear"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 1,
+		"strike_indices": [
+			0
+		],
+		"weapon": "spear"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 2,
+		"strike_indices": [
+			0
+		],
+		"weapon": "spear"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 3,
+		"strike_indices": [
+			0
+		],
+		"weapon": "spear"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 4,
+		"strike_indices": [
+			0
+		],
+		"weapon": "spear"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 5,
+		"strike_indices": [
+			0
+		],
+		"weapon": "spear"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 6,
+		"strike_indices": [
+			0
+		],
+		"weapon": "spear"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 7,
+		"strike_indices": [
+			0
+		],
+		"weapon": "spear"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 0,
+		"strike_indices": [
+			0
+		],
+		"weapon": "dagger"
+	},
+	{
+		"contacts": 1,
+		"damage": 2.0,
+		"direction": 1,
+		"strike_indices": [
+			0
+		],
+		"weapon": "dagger"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 2,
+		"strike_indices": [
+			0
+		],
+		"weapon": "dagger"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 3,
+		"strike_indices": [
+			0
+		],
+		"weapon": "dagger"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 4,
+		"strike_indices": [
+			0
+		],
+		"weapon": "dagger"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 5,
+		"strike_indices": [
+			0
+		],
+		"weapon": "dagger"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 6,
+		"strike_indices": [
+			0
+		],
+		"weapon": "dagger"
+	},
+	{
+		"contacts": 1,
+		"damage": 1.0,
+		"direction": 7,
+		"strike_indices": [
+			0
+		],
+		"weapon": "dagger"
+	}
+]

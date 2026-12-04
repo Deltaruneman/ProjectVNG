@@ -1,0 +1,416 @@
+[
+  {
+    "file": "basement-wizard-regression.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "basement-wizard-regression.log",
+    "bytes": 8781,
+    "sha256": "EE8BD4710070E928B4AAF95E58FBAD438BD76BEE700185BE270607FE23ACC1A9",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "boss-showcase-current.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "boss-showcase-current.log",
+    "bytes": 5672,
+    "sha256": "458E25820980D753F555DF8A21710FCAAA528CD667E5E987B423EC8255F078FF",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "boss-story-regression.exit.txt",
+    "bytes": 3,
+    "sha256": "F1B2F662800122BED0FF255693DF89C4487FBDCF453D3524A42D4EC20C3D9C04",
+    "purpose": "EXCLUDED stale N181fixture history12/14: immediate-control expectation obsolete after N199showcase."
+  },
+  {
+    "file": "boss-story-regression.log",
+    "bytes": 5269,
+    "sha256": "69CCE48EFC5CD298C9EE68AA324597BA965D2C1BD8D7828814C77EA555C6EADB",
+    "purpose": "EXCLUDED stale N181fixture history12/14: immediate-control expectation obsolete after N199showcase."
+  },
+  {
+    "file": "castle-rooms-regression.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "castle-rooms-regression.log",
+    "bytes": 13389,
+    "sha256": "EA72ECE26B00E8C4D168FC50932ABB6D7DCFA0F557DAA8BF5DF13A3941F3E4B3",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "combat-final.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "combat-final.log",
+    "bytes": 11786,
+    "sha256": "2ED436D7DB93F0AFCCBAA9C2B021A6A1EA5F2C052AD28BC8FA7FF3D126528467",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "combat-first.exit.txt",
+    "bytes": 4,
+    "sha256": "186A919B8C7CB84AEBF4E53C70CD1CC028A93A1D183EE29DD6E10CD18A714577",
+    "purpose": "EXCLUDED first fixture compile failure history; typed Player/autoload timing corrected in fixture."
+  },
+  {
+    "file": "combat-first.log",
+    "bytes": 4304,
+    "sha256": "BCDE790C3EE7913766A1F70151A3F95838D6F3E9F5D218FA9DC24599D236D80A",
+    "purpose": "EXCLUDED first fixture compile failure history; typed Player/autoload timing corrected in fixture."
+  },
+  {
+    "file": "combat-second.exit.txt",
+    "bytes": 3,
+    "sha256": "F1B2F662800122BED0FF255693DF89C4487FBDCF453D3524A42D4EC20C3D9C04",
+    "purpose": "EXCLUDED79/80history; fan fixture wait shorter than native animation+flight, corrected to120ticks."
+  },
+  {
+    "file": "combat-second.log",
+    "bytes": 9925,
+    "sha256": "F9413A20D345437957EFFA23D90691E2884CCB186E876017DF000C97767B8D5A",
+    "purpose": "EXCLUDED79/80history; fan fixture wait shorter than native animation+flight, corrected to120ticks."
+  },
+  {
+    "file": "combat-selected.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "combat-selected.log",
+    "bytes": 11786,
+    "sha256": "2ED436D7DB93F0AFCCBAA9C2B021A6A1EA5F2C052AD28BC8FA7FF3D126528467",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "combat-third.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "combat-third.log",
+    "bytes": 11786,
+    "sha256": "2ED436D7DB93F0AFCCBAA9C2B021A6A1EA5F2C052AD28BC8FA7FF3D126528467",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "combat-verified.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "combat-verified.log",
+    "bytes": 11786,
+    "sha256": "2ED436D7DB93F0AFCCBAA9C2B021A6A1EA5F2C052AD28BC8FA7FF3D126528467",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "docs__castle-b2-editing.txt",
+    "bytes": 7842,
+    "sha256": "CB2F4B725A70BD12A55325D737096468DCF2F4311EC582D5F2D6882C3837E9A7",
+    "purpose": "Post-update CastleB2 editing guide snapshot; queued copy completed after documentation append."
+  },
+  {
+    "file": "edges-final.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "edges-final.log",
+    "bytes": 6213,
+    "sha256": "696E667FA84BDE1CB75946D45EF5A11EC8BF82CE0D0F38496A2F7866B054709C",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "edges-first.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "edges-first.log",
+    "bytes": 6015,
+    "sha256": "EB244FC58C4025A1C96A0C232E0EFCDA536B196DDAEB61E486B5429DEC84D445",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "edges-verified.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "edges-verified.log",
+    "bytes": 6348,
+    "sha256": "E7ABF9DDCB8DA29AA70D5B2B4100C0F1769DA9B6798BAB35C4B68CBB91A5434C",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "file-purposes.json",
+    "bytes": 5630,
+    "sha256": "0E45F9616C70EE5B55B770968A90703D64AC55402E7A97E7D3914C2683E5695F",
+    "purpose": "Exact included source/UID/record and evidence file-purpose inventory."
+  },
+  {
+    "file": "hashes.json",
+    "bytes": 4262,
+    "sha256": "BD237B002F1DA5C843966AF84FBDDB8D9F737E537A71DD4A3F122D152722E268",
+    "purpose": "17final verified runtime source/trial SHA256 pairs."
+  },
+  {
+    "file": "import-first.log",
+    "bytes": 3950,
+    "sha256": "AF91DC9B1AAEF53AD3FDEE0231E12FB4E8FB0A6448B0EF844F81CC59B5569FBC",
+    "purpose": "Native disposable-project import diagnostic/exit evidence."
+  },
+  {
+    "file": "invariants.json",
+    "bytes": 2200,
+    "sha256": "3F7C8635066B26E292A374AD6D91BC328DED6FACD9BBCD1E2A7ED28B2C3F0B61",
+    "purpose": "Unchanged Castle nodes/cells, replacement refs, Basement hashes and13N207hash comparisons."
+  },
+  {
+    "file": "load-first.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "Separate four-scene load smoke log/exit, not added to679assertions."
+  },
+  {
+    "file": "load-first.log",
+    "bytes": 3504,
+    "sha256": "0278D7359F0C5F29F259FF5E6E49208250AAB67E9FFC2E9CB695F5FAF4E040F9",
+    "purpose": "Separate four-scene load smoke log/exit, not added to679assertions."
+  },
+  {
+    "file": "n187-n208-castle-RoomA-wave1.png",
+    "bytes": 3289114,
+    "sha256": "93E0ADE8D6CBD9E9E1BA8EDE7B77BC8DE625996113263089CE068A7AD83EBD3F",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-castle-RoomA-wave2.png",
+    "bytes": 3292680,
+    "sha256": "819CE751D1A6C66C6C3161DC6656C3A79EE9B0D3F220914638A6F6E39641031C",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-castle-RoomA-wave3.png",
+    "bytes": 3292765,
+    "sha256": "CED0F6ACDE2494A95BDC617BA36C06C76F76D7CEEF479C295649B8CB6E677D78",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-castle-RoomB-wave1.png",
+    "bytes": 3540026,
+    "sha256": "F03596D398E49A490592CE3C62A07753F53CF0029478F8482BDB651308622261",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-castle-RoomB-wave2.png",
+    "bytes": 3538196,
+    "sha256": "C90A89EB393C1CF1526D0D5191D5053784FDDD4BB6C50753A7661B7461D3C463",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-castle-RoomB-wave3.png",
+    "bytes": 3535760,
+    "sha256": "600697AD397794A6F87F8C47DABAA9B8C89A83AC461425DE1B2F75B972B087F1",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-castle-roster.png",
+    "bytes": 220988,
+    "sha256": "DEA2892EBE5221736D10231DA515D3DDB1053CBA5388A75398275DA083B410F1",
+    "purpose": "Final rendered four-evolved-combat-profile roster comparison."
+  },
+  {
+    "file": "n187-n208-cb2-Archives-wave1.png",
+    "bytes": 3031761,
+    "sha256": "7C9A8C88060F0B30D010F7D082D6B205FFF2230726D2418C25D9253856E73216",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-cb2-Archives-wave2.png",
+    "bytes": 3014361,
+    "sha256": "C5B4A0027F8DD2750156DCF461EC985673EBB3459D41B1E13CC5F9937F3235C9",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-cb2-Armory-wave1.png",
+    "bytes": 3002640,
+    "sha256": "7A2923A2DC9978537011648E2B14B896281E15E044E8A8F02F55D4911C67F98D",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-cb2-Armory-wave2.png",
+    "bytes": 2962929,
+    "sha256": "A76B86F7083DA47314CBD6C1AB00E508A808E4DB82F51D862CBA07060AAB5CD7",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-cb2-Hall-wave1.png",
+    "bytes": 2699374,
+    "sha256": "5D6ECCFE6AB3EF2C008DD731703D3322996F7904791AEA9801A3F806A8CF1170",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-cb2-Hall-wave2.png",
+    "bytes": 2695040,
+    "sha256": "E11127821563DD80608B6AA649215EC4F0E600B61099C6F58EE1E0F687ADAC91",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-cb2-Observatory-wave1.png",
+    "bytes": 2799198,
+    "sha256": "B4BD00C438146927A74BFD24B235B877CEF74125BB403DFD3560E51693E7AF5A",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-cb2-Observatory-wave2.png",
+    "bytes": 2798170,
+    "sha256": "2054F726CB03BB733D46495EDB70E0E7A92BCACC719D12F001F1DA74B07F2179",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-cb2-Sanctum-wave1.png",
+    "bytes": 2692134,
+    "sha256": "612F9DDDB016A0EDC5B41C4806162B2531EB39B408FD677DBDEB8B267B78911F",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-cb2-Sanctum-wave2.png",
+    "bytes": 2646228,
+    "sha256": "2C3DC211C9CC72EE573F2FC93613E67A4DE1796FE351B5C1A224D1241A5D0475",
+    "purpose": "Final actual-scene ordinary replacement wave screenshot; timing/collision asserted in native logs."
+  },
+  {
+    "file": "n187-n208-warning-bone_fan.png",
+    "bytes": 119611,
+    "sha256": "529460A726BC6E83693A81C14955512C9394389CBA3D314737C4BABBA5D300EC",
+    "purpose": "Final rendered controlled-fixture locked attack warning screenshot, copied from final isolated N208N207user dir."
+  },
+  {
+    "file": "n187-n208-warning-bone_trap.png",
+    "bytes": 117789,
+    "sha256": "CBC35560FD514440F6E4EB06528C75487B15740F271C328B95DDDB56F5421775",
+    "purpose": "Final rendered controlled-fixture locked attack warning screenshot, copied from final isolated N208N207user dir."
+  },
+  {
+    "file": "n187-n208-warning-charge.png",
+    "bytes": 119644,
+    "sha256": "648D4718AC4DA51008843DE865D31B41CBB1496F90BEA283B7D328F28A872723",
+    "purpose": "Final rendered controlled-fixture locked attack warning screenshot, copied from final isolated N208N207user dir."
+  },
+  {
+    "file": "n187-n208-warning-cleave.png",
+    "bytes": 107339,
+    "sha256": "F91BB4B20B554507A8A5FD493DB040D76E6D776980B1BCD187871411578221D8",
+    "purpose": "Final rendered controlled-fixture locked attack warning screenshot, copied from final isolated N208N207user dir."
+  },
+  {
+    "file": "n187-n208-warning-crescent_wave.png",
+    "bytes": 124683,
+    "sha256": "761EFE1C4F0CF7F6EF736A80C60BE618861F3442CA3E1E011E913437C3D90374",
+    "purpose": "Final rendered controlled-fixture locked attack warning screenshot, copied from final isolated N208N207user dir."
+  },
+  {
+    "file": "n187-n208-warning-lunar_lunge.png",
+    "bytes": 119207,
+    "sha256": "9E6BCBD64D738CB459108FCC2C6A5B88AE16714930128FA1EBA29B169E37749F",
+    "purpose": "Final rendered controlled-fixture locked attack warning screenshot, copied from final isolated N208N207user dir."
+  },
+  {
+    "file": "n187-n208-warning-lunar_sweep.png",
+    "bytes": 117112,
+    "sha256": "C65488D1D3F3A768819922374A605C3308264FD62958EC854273E9A2325990E3",
+    "purpose": "Final rendered controlled-fixture locked attack warning screenshot, copied from final isolated N208N207user dir."
+  },
+  {
+    "file": "n187-n208-warning-nova.png",
+    "bytes": 108566,
+    "sha256": "28B75C4567027F81D3AA470CA11B51C577D03AB0602428478655BD36AF9D57F3",
+    "purpose": "Final rendered controlled-fixture locked attack warning screenshot, copied from final isolated N208N207user dir."
+  },
+  {
+    "file": "n187-n208-warning-solar_marks.png",
+    "bytes": 120531,
+    "sha256": "6C8F267C1E0D21D77E1EF2B8033505B76187EA32136400878CF7E04E82ED5399",
+    "purpose": "Final rendered controlled-fixture locked attack warning screenshot, copied from final isolated N208N207user dir."
+  },
+  {
+    "file": "n187-n208-warning-sun_lance.png",
+    "bytes": 117379,
+    "sha256": "AD561B063D312046924708B4D9BA2E367106B5751411A4422823F6DE466E85F1",
+    "purpose": "Final rendered controlled-fixture locked attack warning screenshot, copied from final isolated N208N207user dir."
+  },
+  {
+    "file": "README.md",
+    "bytes": 7900,
+    "sha256": "997E6B4C524DA6CA2D256881A01B18383496C1BB507141870E4D1BC0CDB0A372",
+    "purpose": "Selected behavior/evidence/integration/source references, history and explicit verification limits."
+  },
+  {
+    "file": "results.json",
+    "bytes": 18279,
+    "sha256": "6F911250FABADDDFACD5F96AA78009F7F184F0C00B8B82C5B29485F06312D738",
+    "purpose": "Six selected lane counts, diagnostics, exits,679total, final static/capture checks and limits."
+  },
+  {
+    "file": "trial-paths.json",
+    "bytes": 284,
+    "sha256": "6FCAA9225188BD3165AD9B3044025294F95CE580342BE09604469E7B26616CCA",
+    "purpose": "Owned disposable project/executable and initial custom user directory provenance."
+  },
+  {
+    "file": "waves-first.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "waves-first.log",
+    "bytes": 17691,
+    "sha256": "9682EAF4A8A2ED5D58A615D7AA154490E5C4F42003299E53441C724F22F924D5",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "waves-selected.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "waves-selected.log",
+    "bytes": 17691,
+    "sha256": "9682EAF4A8A2ED5D58A615D7AA154490E5C4F42003299E53441C724F22F924D5",
+    "purpose": "Historical/intermediate native log/exit retained for audit; superseded by selected final runs and excluded from679total."
+  },
+  {
+    "file": "waves-verified.exit.txt",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  },
+  {
+    "file": "waves-verified.log",
+    "bytes": 17855,
+    "sha256": "A9B4E0733BCA4781E7C7D81255C4E18C6F0B70F50B79EF5A5215123A0B31DA32",
+    "purpose": "SELECTED native runtime log/exit evidence;679total only from these six runs."
+  }
+]

@@ -1,0 +1,181 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:52)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+PASS grandwarrior stronger HP/damage/reach than original
+PASS grandmage stronger HP/damage/reach than original
+PASS solar stronger HP/damage/reach than original
+PASS lunar stronger HP/damage/reach than original
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS cleave explicit warning before attack
+PASS cleave committed direction does not home
+Nhan sat thuong
+PASS cleave native animation callback fires exactly once
+PASS cleave actual impact applies2damage exactly once
+PASS cleave duplicate callback cannot damage again
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+PASS charge explicit warning before attack
+PASS charge committed direction does not home
+Nhan sat thuong
+PASS charge native animation callback fires exactly once
+PASS charge duplicate callback cannot damage again
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+PASS bone_fan explicit warning before attack
+PASS bone_fan committed direction does not home
+PASS bone_fan native animation callback fires exactly once
+FAIL bone_fan actual impact applies2damage exactly once
+PASS bone_fan duplicate callback cannot damage again
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS bone_trap explicit warning before attack
+PASS bone_trap committed direction does not home
+Nhan sat thuong
+PASS bone_trap native animation callback fires exactly once
+PASS bone_trap actual impact applies2damage exactly once
+PASS bone_trap duplicate callback cannot damage again
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+PASS sun_lance explicit warning before attack
+PASS sun_lance committed direction does not home
+Nhan sat thuong
+PASS sun_lance native animation callback fires exactly once
+PASS sun_lance actual impact applies2damage exactly once
+PASS sun_lance duplicate callback cannot damage again
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+PASS solar_marks explicit warning before attack
+PASS solar_marks committed direction does not home
+Nhan sat thuong
+PASS solar_marks native animation callback fires exactly once
+PASS solar_marks actual impact applies2damage exactly once
+PASS solar_marks duplicate callback cannot damage again
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+PASS nova explicit warning before attack
+PASS nova committed direction does not home
+Nhan sat thuong
+PASS nova native animation callback fires exactly once
+PASS nova actual impact applies2damage exactly once
+PASS nova duplicate callback cannot damage again
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+PASS lunar_lunge explicit warning before attack
+PASS lunar_lunge committed direction does not home
+Nhan sat thuong
+PASS lunar_lunge native animation callback fires exactly once
+PASS lunar_lunge duplicate callback cannot damage again
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+PASS lunar_sweep explicit warning before attack
+PASS lunar_sweep committed direction does not home
+Nhan sat thuong
+PASS lunar_sweep native animation callback fires exactly once
+PASS lunar_sweep actual impact applies2damage exactly once
+PASS lunar_sweep duplicate callback cannot damage again
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+PASS crescent_wave explicit warning before attack
+PASS crescent_wave committed direction does not home
+Nhan sat thuong
+PASS crescent_wave native animation callback fires exactly once
+PASS crescent_wave actual impact applies2damage exactly once
+PASS crescent_wave duplicate callback cannot damage again
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+Nhan sat thuong
+PASS native charge moves through physics on floor
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+Nhan sat thuong
+PASS native charge moves through physics on floor
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+Nhan sat thuong
+Nhan sat thuong
+PASS Warrior actual separately warned two-cleave combo
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS pause holds warning/attack timeline
+PASS parry cancels warning and combo
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS freeze cancels queued warning
+PASS freeze leaves no queued combo
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS stun cancels queued warning
+PASS stun leaves no queued combo
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS hurt cancels queued warning
+PASS hurt leaves no queued combo
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS target_loss cancels queued warning
+PASS target_loss leaves no queued combo
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Parry
+Nhan sat thuong
+PASS native Player equipped parry protects HP and interrupts elite
+Player: changing from state Parry to Idle
+PASS safe motion refuses physical wall
+PASS melee cannot damage through actual wall
+PASS safe motion refuses floor edge
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS strike cannot hit another floor
+PASS evolved Castle role gets native night profile
+PASS phase return never heals
+PASS evolved Castle role gets native night profile
+PASS phase return never heals
+PASS evolved Castle role gets native night profile
+PASS phase return never heals
+PASS evolved Castle role gets native night profile
+PASS phase return never heals
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS caster owns bounded pending trap
+PASS lethal caster death cancels and frees owned hazard
+N208_COMBAT_CHECKS=80 FAILURES=1

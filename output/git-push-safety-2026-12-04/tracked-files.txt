@@ -1,0 +1,7 @@
+levels/level_1/b2_regular_waves.tres
+levels/level_1/castle_b2/guard_waves.tres
+levels/level_1/castle_b2/mystic_waves.tres
+scripts/day_night_enemy.gd
+tests/arcana_rewards_check.gd
+tests/parry_weapon_pose_check.gd
+ui/hud.tscn

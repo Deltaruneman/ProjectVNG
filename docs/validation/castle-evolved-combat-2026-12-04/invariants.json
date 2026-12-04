@@ -1,0 +1,81 @@
+{
+  "castleNodesAndCellsUnchanged": true,
+  "basementGuardHash": "31D86BF8DB1DFB7B262EB1DB2F3EAD5FAD47348F46422D69A86DE67A21B97399",
+  "basementMixedHash": "44359CCF66B5584DBCFADA4ECD72070626D00DF7F2D4C8AE26F73EA802C71CC1",
+  "waveReferences": [
+    {
+      "file": "levels/level_1/castle_guard_waves.tres",
+      "oldBasicRefs": 0,
+      "eliteRefs": 2
+    },
+    {
+      "file": "levels/level_1/castle_mixed_waves.tres",
+      "oldBasicRefs": 0,
+      "eliteRefs": 4
+    },
+    {
+      "file": "levels/level_1/castle_b2/guard_waves.tres",
+      "oldBasicRefs": 0,
+      "eliteRefs": 3
+    },
+    {
+      "file": "levels/level_1/castle_b2/mystic_waves.tres",
+      "oldBasicRefs": 0,
+      "eliteRefs": 4
+    }
+  ],
+  "priorWizardArtAndBasement": [
+    {
+      "file": "levels/level_1/b2_regular_waves.tres",
+      "matchesN207": true
+    },
+    {
+      "file": "levels/level_1/basement_compact/b2_skirmish.tres",
+      "matchesN207": true
+    },
+    {
+      "file": "tests/wizard_evolution_check.gd",
+      "matchesN207": true
+    },
+    {
+      "file": "tests/wizard_evolved_room_check.gd",
+      "matchesN207": true
+    },
+    {
+      "file": "tests/skeleton_evolved_room_check.gd",
+      "matchesN207": true
+    },
+    {
+      "file": "scenes\\enemies\\arcane\\wizard_grandlunar_anims.tres",
+      "matchesN207": true
+    },
+    {
+      "file": "scenes\\enemies\\arcane\\wizard_grandlunar.tscn",
+      "matchesN207": true
+    },
+    {
+      "file": "scenes\\enemies\\arcane\\wizard_grandsolar_anims.tres",
+      "matchesN207": true
+    },
+    {
+      "file": "scenes\\enemies\\arcane\\wizard_grandsolar.tscn",
+      "matchesN207": true
+    },
+    {
+      "file": "assets\\monsters\\arcane\\evolved\\wizard_grandlunar.png",
+      "matchesN207": true
+    },
+    {
+      "file": "assets\\monsters\\arcane\\evolved\\wizard_grandlunar.png.import",
+      "matchesN207": true
+    },
+    {
+      "file": "assets\\monsters\\arcane\\evolved\\wizard_grandsolar.png",
+      "matchesN207": true
+    },
+    {
+      "file": "assets\\monsters\\arcane\\evolved\\wizard_grandsolar.png.import",
+      "matchesN207": true
+    }
+  ]
+}

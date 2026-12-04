@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS automatic floor checkpoint retained
+PASS main objective without secret spoilers
+PASS one mixed fight plus mechanism replaces repeated wave rooms
+PASS B1-junction-to-entry native movement starts
+FAIL B1-junction-to-entry physically arrives (15.89058, 1.010941, 41.69925)
+PASS B1-junction-to-entry grounded on authored tiles
+PASS compact combat center native movement starts
+FAIL compact combat center physically arrives (15.89058, 1.010941, 41.69925)
+PASS compact combat center grounded on authored tiles
+FAIL Ossuary actual overlap starts fight
+FAIL Ossuary gate locks
+FAIL Ossuary physical gate
+FAIL Ossuary gate locks
+FAIL Ossuary physical gate
+FAIL Ossuary gate locks
+FAIL Ossuary physical gate
+FAIL Ossuary gate locks
+PASS Ossuary physical gate

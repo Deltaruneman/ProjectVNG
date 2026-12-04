@@ -103,13 +103,15 @@ func attack() -> void:
 
 
 func _on_hurt_area_3d_hurt(hit_direction: Vector3, damage: float) -> void:
-	if state == &"death" or (state == &"hurt" and not _skill_burn_applying):
+	if state == &"death":
 		return
+	# Hurt is a flinch, not invulnerability. Further hits keep its original duration.
+	var recovering := state == &"hurt" and not _skill_burn_applying
 	var resisting := retaliation > 0.0 and state in [&"windup", &"attack"] and not _skill_burn_applying
 	if not _skill_burn_applying and not resisting:
 		tactics.cancel()
 	take_damage(damage)
-	if resisting and health > 0:
+	if (resisting or recovering) and health > 0:
 		return
 	stop_horizontal()
 	if health <= 0:

@@ -1,0 +1,34 @@
+[
+  {
+    "log": "n203-final.log",
+    "passing": 52,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 9,
+    "exit": 0
+  },
+  {
+    "log": "n203-basement_expansion_editing_check.log",
+    "passing": 19,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 9,
+    "exit": 0
+  },
+  {
+    "log": "n203-box_puzzle_check.log",
+    "passing": 127,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 9,
+    "exit": 0
+  },
+  {
+    "log": "n203-wave-final.log",
+    "passing": 512,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 9,
+    "exit": 0
+  }
+]

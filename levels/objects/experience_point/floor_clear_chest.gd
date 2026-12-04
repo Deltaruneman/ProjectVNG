@@ -90,7 +90,9 @@ func _open() -> void:
 	GameManager.save_game()
 	_interaction.set_process_unhandled_input(false)
 	_interaction.get_node("Prompt").hide()
-	for frame in OPEN_FRAMES:
+	$Visual.play_open()
+	for index in OPEN_FRAMES.size():
+		var frame = OPEN_FRAMES[index]
 		$Sprite3D.texture = frame
 		await get_tree().create_timer(0.09, false).timeout
 	_show_open()
@@ -99,6 +101,7 @@ func _open() -> void:
 
 func _show_open() -> void:
 	$Sprite3D.texture = OPEN_TEXTURE
+	$Visual.set_open(1.0)
 	if is_instance_valid(_interaction):
 		_interaction.queue_free()
 

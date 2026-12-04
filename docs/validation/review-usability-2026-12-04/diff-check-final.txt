@@ -1,0 +1,7 @@
+warning: in the working copy of 'docs/project-changes-2026-11-14.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'levels/objects/layouts/crypt_chamber.tscn', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'scenes/player/weapon/floating_blade.gd', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'specs/001-integrate-basement-stage/tasks.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'specs/001-integrate-basement-stage/validation.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'tests/castle_b2_check.gd', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'ui/control_guide.gd', CRLF will be replaced by LF the next time Git touches it

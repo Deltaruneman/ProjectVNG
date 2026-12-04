@@ -1,0 +1,512 @@
+[
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/sheet.png",
+    "purpose": "Original generated 4x4 atlas for Tù nhân đào tẩu, copied byte-for-byte",
+    "sha256": "BC65E8F7223294589B0BE870265744D7F2798D3739D3D26DFF5DFF3CF2B1B859"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/sprites/front.png",
+    "purpose": "Tù nhân đào tẩu — Standing direction: sprites/front",
+    "sha256": "C2D7C59E820B0FC21B7F55D245B85D2ABBDEF1B1A52409AAD14D712EA1C230E1"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/sprites/right.png",
+    "purpose": "Tù nhân đào tẩu — Standing direction: sprites/right",
+    "sha256": "2B488C93065F7F2839744A5231BC94ABD42EC20446DC1BD1B2394E34BC587498"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/sprites/back.png",
+    "purpose": "Tù nhân đào tẩu — Standing direction: sprites/back",
+    "sha256": "04757B9478C11BDF2FAD32D01BCB8A428B361587B46EA1005869C828DDAF8541"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/sprites/left.png",
+    "purpose": "Tù nhân đào tẩu — Standing direction: sprites/left",
+    "sha256": "7639E22A7DAB030AD3A1DC42C493465B7895634E3938CDC5FD3A3ADDAD9083AD"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_01.png",
+    "purpose": "Tù nhân đào tẩu — Generated frontal idle frame 1, alignment/loop review pending",
+    "sha256": "D4079F80728984DB7847C4595D6B530C13F76372BF150EE0623F88AD45F6E554"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_02.png",
+    "purpose": "Tù nhân đào tẩu — Generated frontal idle frame 2, alignment/loop review pending",
+    "sha256": "4C405C960657FB00077423B1FBBFA785F59ABAF7B4821EC94B587FBE4A1696AE"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_03.png",
+    "purpose": "Tù nhân đào tẩu — Generated frontal idle frame 3, alignment/loop review pending",
+    "sha256": "67FFDACD32570944AA8E72D3313D24BA31EF11B98DD5546D1452F18FF1BD8D81"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_04.png",
+    "purpose": "Tù nhân đào tẩu — Generated frontal idle frame 4, alignment/loop review pending",
+    "sha256": "D6AED8FE0E3298B7544AD7D9932426EFC922202EEBA1C170A9965F142ED50CF7"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/portraits/neutral.png",
+    "purpose": "Tù nhân đào tẩu — Dialogue expression: portraits/neutral",
+    "sha256": "0E0A3E5BDF84BEA3C644F624A4BBDE8E93524EE9F125D60A7E385E319763C986"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/portraits/happy.png",
+    "purpose": "Tù nhân đào tẩu — Dialogue expression: portraits/happy",
+    "sha256": "9F131E35AE1F6C8CEC6DD6DDD1E5973C69255452B73768CC1AEEA80209112BC2"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/portraits/concerned.png",
+    "purpose": "Tù nhân đào tẩu — Dialogue expression: portraits/concerned",
+    "sha256": "304C0A515F4291656AF74573105FBBEAB1F21700064D206675EC9E3C4A0F6275"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/portraits/determined.png",
+    "purpose": "Tù nhân đào tẩu — Dialogue expression: portraits/determined",
+    "sha256": "36857F03804800697A690AAFF4D80A012AF34BFDBEF3E92C71BD3661304C1185"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/props/prison_key.png",
+    "purpose": "Tù nhân đào tẩu — Prop/icon: large old brass prison key",
+    "sha256": "CDBD6C6B499992E748AE40EF7C23189B68B0EA8982DC19B33F4F3833968D0541"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/props/broken_cuff.png",
+    "purpose": "Tù nhân đào tẩu — Prop/icon: open broken iron wrist cuff",
+    "sha256": "141239A5EC19F1C0CDA32B3E72467CBF8CCB0042CB06E73D3FC93A4B0FE78232"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/props/escape_map.png",
+    "purpose": "Tù nhân đào tẩu — Prop/icon: rolled parchment escape map tied with green string, only abstract marks no letters",
+    "sha256": "7C0ADC3645D2BB6337E4017969F55E12B4B6EFDB36AD3F53EAE2444DBF18D906"
+  },
+  {
+    "path": "assets/npc/expansion_v1/escaped_prisoner/props/supply_crate.png",
+    "purpose": "Tù nhân đào tẩu — Prop/icon: small wooden supply crate with moss-green cloth",
+    "sha256": "009AD63730F337896FDF2AA61E5F069A804ABEB8A813BB019FBE1616AED68715"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/sheet.png",
+    "purpose": "Original generated 4x4 atlas for Học giả mất trí nhớ, copied byte-for-byte",
+    "sha256": "EEB819521D0F21961FFB97CC82226C0359BF8F9DE888BD0BDFE42EC0330A7ADB"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/sprites/front.png",
+    "purpose": "Học giả mất trí nhớ — Standing direction: sprites/front",
+    "sha256": "C7ED1DB86028F790E9259C333EA953A91DB47A54F3410472BDF05B92D8C8C962"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/sprites/right.png",
+    "purpose": "Học giả mất trí nhớ — Standing direction: sprites/right",
+    "sha256": "2AB26B540CCAA9399B5518E5F2F75E96591F0A3CEDEA2518DBFEABE91EAD4031"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/sprites/back.png",
+    "purpose": "Học giả mất trí nhớ — Standing direction: sprites/back",
+    "sha256": "1050CD4BF4AEA57CA8DC3F07932487BF0566B562746728FBEB69E3E49C1E557A"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/sprites/left.png",
+    "purpose": "Học giả mất trí nhớ — Standing direction: sprites/left",
+    "sha256": "9039889A0886F68415E84121B99343E476239D7AE02A0FB83BDD45508F623DF1"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/idle/frame_01.png",
+    "purpose": "Học giả mất trí nhớ — Generated frontal idle frame 1, alignment/loop review pending",
+    "sha256": "4AF745414024844B40C2F07CE94DF7F8E36D0D1D0E309A17CBC1B7CD36467725"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/idle/frame_02.png",
+    "purpose": "Học giả mất trí nhớ — Generated frontal idle frame 2, alignment/loop review pending",
+    "sha256": "70901D5EEB6587BF82A37901A2131ED3404DAF6403912F583E6FC78567CA8D47"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/idle/frame_03.png",
+    "purpose": "Học giả mất trí nhớ — Generated frontal idle frame 3, alignment/loop review pending",
+    "sha256": "DBFF9838106819ABE4C5C219BF6A0E196955FEF60789FBB7FE1B016A4883DFD3"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/idle/frame_04.png",
+    "purpose": "Học giả mất trí nhớ — Generated frontal idle frame 4, alignment/loop review pending",
+    "sha256": "8EB355B9FDFBCC6E95217E6B84E5C5D592CAA2B52FE57695F5050C8D287799B9"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/portraits/neutral.png",
+    "purpose": "Học giả mất trí nhớ — Dialogue expression: portraits/neutral",
+    "sha256": "AA0AF8EF79B1127485B2AC427E5D9485938DA0D4328B02DCAA03E190E636782D"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/portraits/happy.png",
+    "purpose": "Học giả mất trí nhớ — Dialogue expression: portraits/happy",
+    "sha256": "37F4745FEBB95B162F7BA6CEC888080AAF61F3F3265C2E49526151760DE33523"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/portraits/concerned.png",
+    "purpose": "Học giả mất trí nhớ — Dialogue expression: portraits/concerned",
+    "sha256": "AA4DE01253004CEB244EB2352EA2D0ABC77D787918043DB5EAD3D6A6E061DE14"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/portraits/determined.png",
+    "purpose": "Học giả mất trí nhớ — Dialogue expression: portraits/determined",
+    "sha256": "FC73EB8B7DB69CA09A92AE3DACAB9B379015D08F351835892AEEB52518D6A810"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/props/research_journal.png",
+    "purpose": "Học giả mất trí nhớ — Prop/icon: weathered indigo research journal with a brass clasp",
+    "sha256": "9654585DE48519C63D2FAA67F2E220F67AAD21857264FCFE809D76BA7F99E655"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/props/torn_manuscript.png",
+    "purpose": "Học giả mất trí nhớ — Prop/icon: single torn parchment manuscript page with abstract unreadable marks",
+    "sha256": "EE8A09481478A8E232C2077B690208445511C90DE21EB7AC242C150CD35EE286"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/props/magnifying_glass.png",
+    "purpose": "Học giả mất trí nhớ — Prop/icon: small brass magnifying glass with teal grip",
+    "sha256": "FAA7178E6D16AA4FE9E23BFBA9413DD547F81A3AC616E1F3187372D6A28D0E38"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_scholar/props/archive_chest.png",
+    "purpose": "Học giả mất trí nhớ — Prop/icon: closed dark-teal archive chest with a keyhole and brass corners",
+    "sha256": "680885214C4BBF28F845AB1F326BF0267A494CD11868E4D824DE5594D19AAA04"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/sheet.png",
+    "purpose": "Original generated 4x4 atlas for Người giữ đèn, copied byte-for-byte",
+    "sha256": "C991C0394763DD97C15D771C620AC1EEC221B6B0B05AC109BE05D47FD255E588"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/sprites/front.png",
+    "purpose": "Người giữ đèn — Standing direction: sprites/front",
+    "sha256": "04A707B85A6E506C7C83CAA0CE1769457CEB9AD2812D6010E11187C333D18578"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/sprites/right.png",
+    "purpose": "Người giữ đèn — Standing direction: sprites/right",
+    "sha256": "2C402DD75AD59C8BAFD4603E575FC79CE18653949FB4C80F0100C5D1C4417048"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/sprites/back.png",
+    "purpose": "Người giữ đèn — Standing direction: sprites/back",
+    "sha256": "5AA78E02865F5CEC62C6092A0F81D1286FF5EBF39B5D45B2CC190F1F01CD8F5A"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/sprites/left.png",
+    "purpose": "Người giữ đèn — Standing direction: sprites/left",
+    "sha256": "1DB3E272E518E3331FA27D4FA1C250CD88CB1D765E00CA24D72339AFD2DF66F2"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/idle/frame_01.png",
+    "purpose": "Người giữ đèn — Generated frontal idle frame 1, alignment/loop review pending",
+    "sha256": "2D66382A5B0A55B3958E7E163EDC559A95099E7811E25F9CEF0E4C05BAFFE4E5"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/idle/frame_02.png",
+    "purpose": "Người giữ đèn — Generated frontal idle frame 2, alignment/loop review pending",
+    "sha256": "096948E0292E35326BB388067358111E14880F6A27666F3B77A4C25E68338107"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/idle/frame_03.png",
+    "purpose": "Người giữ đèn — Generated frontal idle frame 3, alignment/loop review pending",
+    "sha256": "97C96F3408C46AA93CF39674007952741DCF9D21CE2B43D1AF566A66BA46A05B"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/idle/frame_04.png",
+    "purpose": "Người giữ đèn — Generated frontal idle frame 4, alignment/loop review pending",
+    "sha256": "8E891BDCBD8454C07A5ACBE5B771B2E191FDB9E0F11CE51B25B9B5CCB43BDFA2"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/portraits/neutral.png",
+    "purpose": "Người giữ đèn — Dialogue expression: portraits/neutral",
+    "sha256": "C344EA64B2E9850CD59FF86C2CE074515CACCA107F6962591089B9B316D2CB14"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/portraits/happy.png",
+    "purpose": "Người giữ đèn — Dialogue expression: portraits/happy",
+    "sha256": "81EC04B7A5D756316CFF51ED397648A0D2B2348AA814626C09E3494BF6B4A838"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/portraits/concerned.png",
+    "purpose": "Người giữ đèn — Dialogue expression: portraits/concerned",
+    "sha256": "E90E306C660713FF0F78132CD1F635D448ADD3779EE08A86E4D03F30D71322B3"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/portraits/determined.png",
+    "purpose": "Người giữ đèn — Dialogue expression: portraits/determined",
+    "sha256": "8AE3823A47E5F26F8C231DD1579B95E3BBA41ACA0D37800CA7762384785CAF30"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/props/brass_lantern.png",
+    "purpose": "Người giữ đèn — Prop/icon: small hanging brass lantern with warm amber flame inside, no diffuse halo",
+    "sha256": "B6FE3E4F4EF75AD2CB60DAC58900211756230B28D63A9430ACFD7C3EC2A1D1D1"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/props/unlit_torch.png",
+    "purpose": "Người giữ đèn — Prop/icon: short unlit wall torch in a dark iron bracket",
+    "sha256": "ECF9AB432E433457C8C7B37E6399B2800013B88857668D1C6F17D9720CB5DB0D"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/props/rune_tablet.png",
+    "purpose": "Người giữ đèn — Prop/icon: small dark stone rune tablet with one simple cyan geometric symbol, not writing",
+    "sha256": "6137A9B61591E12A09A54EB53B5E8F0E72944BCEFD42051986ED0C128C5057DF"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lantern_keeper/props/lamp_oil.png",
+    "purpose": "Người giữ đèn — Prop/icon: three small brass lamp-oil flasks treated as a single grouped inventory icon",
+    "sha256": "DECB15700F918678510112D63E0C193D27A8F1719A45FD37686E3F5208294961"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/sheet.png",
+    "purpose": "Original generated 4x4 atlas for Kiếm sư lưu lạc, copied byte-for-byte",
+    "sha256": "360F00E02E0A0BD7CE4B9376BD7C2676E7E1236F3E2F845E9F475C5817477F38"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/sprites/front.png",
+    "purpose": "Kiếm sư lưu lạc — Standing direction: sprites/front",
+    "sha256": "B184FB386489B2ED61F146EC4F73380879D97BBC9E7F23977D9DE05953D1DE50"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/sprites/right.png",
+    "purpose": "Kiếm sư lưu lạc — Standing direction: sprites/right",
+    "sha256": "1FF46E3F350EB3F5CF0D98B7278DAA81E3A31D7DA2F529DAA886EC81252F5765"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/sprites/back.png",
+    "purpose": "Kiếm sư lưu lạc — Standing direction: sprites/back",
+    "sha256": "72C8B0C15EBDE40BFF934752EA9572E3F8E74FD8F4D1DE14988558622C70A484"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/sprites/left.png",
+    "purpose": "Kiếm sư lưu lạc — Standing direction: sprites/left",
+    "sha256": "9BA6947F23B938E224A53F95F779FF1BA5AE97724BE85ED3694515083F2DF122"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_01.png",
+    "purpose": "Kiếm sư lưu lạc — Generated frontal idle frame 1, alignment/loop review pending",
+    "sha256": "15DC1649EB22AFB3A1C4E675142928B292CE8CFB9819930D09AA981639691A79"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_02.png",
+    "purpose": "Kiếm sư lưu lạc — Generated frontal idle frame 2, alignment/loop review pending",
+    "sha256": "93FD1F40C0CC0ACB00791A673902CE67C9CFD132AE47550E4C86F5D9C059B842"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_03.png",
+    "purpose": "Kiếm sư lưu lạc — Generated frontal idle frame 3, alignment/loop review pending",
+    "sha256": "F84FCB5393FD76515B8BFC8F3AC8796B3706B4AC3CA350CEB54DB767C2892275"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_04.png",
+    "purpose": "Kiếm sư lưu lạc — Generated frontal idle frame 4, alignment/loop review pending",
+    "sha256": "B13F23E0B51C3CF8A47581CA528032732A0172E077D9F8F24A5CDD4DDF7B1629"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/portraits/neutral.png",
+    "purpose": "Kiếm sư lưu lạc — Dialogue expression: portraits/neutral",
+    "sha256": "5B4886BB49B1A1D0FDAC9CDD38D5D55D646F5E4CA79AC5AB41A2BF8CAA8B489E"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/portraits/happy.png",
+    "purpose": "Kiếm sư lưu lạc — Dialogue expression: portraits/happy",
+    "sha256": "1A0B48E1E84A1D88EF28EB144B5EB2008E2F52384A5E4B79460A6313D16B21C6"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/portraits/concerned.png",
+    "purpose": "Kiếm sư lưu lạc — Dialogue expression: portraits/concerned",
+    "sha256": "47971F64EBC3DD9646E799CB58FC612C5D9C526D789E31893242EA0CF80F1868"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/portraits/determined.png",
+    "purpose": "Kiếm sư lưu lạc — Dialogue expression: portraits/determined",
+    "sha256": "C3FA665BA0F930F823736ECA248D965543C7E4BC9EC9A1D3F129C24D77F1CFA7"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/props/practice_sword.png",
+    "purpose": "Kiếm sư lưu lạc — Prop/icon: single wooden practice sword",
+    "sha256": "E6857F50F4B9543BCCDEFE7DF91649230258965A3E522EE9CBE275E56CC5F98C"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/props/training_shield.png",
+    "purpose": "Kiếm sư lưu lạc — Prop/icon: small worn round wooden training shield",
+    "sha256": "B0D92021503E604706EF1F6D920E1CD76EB42BDF841FC4F96E2229EE7B33D2FD"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/props/training_dummy.png",
+    "purpose": "Kiếm sư lưu lạc — Prop/icon: straw training dummy on a short stable wooden base",
+    "sha256": "21B8E4D3482C527681461C087B0105D146A2440E154BF76C2D27C3D879BBC6F2"
+  },
+  {
+    "path": "assets/npc/expansion_v1/wandering_swordmaster/props/training_medal.png",
+    "purpose": "Kiếm sư lưu lạc — Prop/icon: round bronze training medal with a simple crossed-line emblem, no letters",
+    "sha256": "E8592F0674AA30D952B7A8692494B8F9F38CC8F0381A9C8CD05F028302ED4EC1"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/sheet.png",
+    "purpose": "Original generated 4x4 atlas for Dược sư làm vườn, copied byte-for-byte",
+    "sha256": "6A0E531F759BAD3EBDF91D6CC70AEC7A5AF985C73FEA3CA096EFD4DEC240116D"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/sprites/front.png",
+    "purpose": "Dược sư làm vườn — Standing direction: sprites/front",
+    "sha256": "2A49D69BC77D352EBA1F7212FCB6A3001A33F73792202730AC13DA5CA2B0D74F"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/sprites/right.png",
+    "purpose": "Dược sư làm vườn — Standing direction: sprites/right",
+    "sha256": "A82517152ECA6DC042EC12D4B9479B836DCA625CB8EB0BB7251CEB9A9CD72530"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/sprites/back.png",
+    "purpose": "Dược sư làm vườn — Standing direction: sprites/back",
+    "sha256": "D7868021C9187CEDE8BBA13E8FA58ED18EEEB90A6835A3324541C7616F61C205"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/sprites/left.png",
+    "purpose": "Dược sư làm vườn — Standing direction: sprites/left",
+    "sha256": "CE1A8CC6A697091097B36A443E075C2BC9701E4AD21170F61EF2F2072731731B"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/idle/frame_01.png",
+    "purpose": "Dược sư làm vườn — Generated frontal idle frame 1, alignment/loop review pending",
+    "sha256": "F861424500D3E2363473AFA1A2F8C86F6B895390DE029E16D4B5542E605E1D16"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/idle/frame_02.png",
+    "purpose": "Dược sư làm vườn — Generated frontal idle frame 2, alignment/loop review pending",
+    "sha256": "64AC65622AEDB6D2C9FFE378EA9CE60F22D4ED1AB70F80777DCEACD3CC5B0E2D"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/idle/frame_03.png",
+    "purpose": "Dược sư làm vườn — Generated frontal idle frame 3, alignment/loop review pending",
+    "sha256": "68080E4E202C360D8995746476282914A7A1549DCCEC5F7FA21F65E41C377A6F"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/idle/frame_04.png",
+    "purpose": "Dược sư làm vườn — Generated frontal idle frame 4, alignment/loop review pending",
+    "sha256": "7080489A57FA0CDEBBFEF122A65325CE2ACC11415F94C09AA807BAFFCE759AB7"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/portraits/neutral.png",
+    "purpose": "Dược sư làm vườn — Dialogue expression: portraits/neutral",
+    "sha256": "05AA254F5DFF20408E31B10BAE377E30A55566D12AEA822D57032EABAC972154"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/portraits/happy.png",
+    "purpose": "Dược sư làm vườn — Dialogue expression: portraits/happy",
+    "sha256": "AC1CEBB7F77BC1AD62EEEDA9C7D07FD8EEDE379F0D0B4454FD9D162D57520735"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/portraits/concerned.png",
+    "purpose": "Dược sư làm vườn — Dialogue expression: portraits/concerned",
+    "sha256": "8BA39681FDB3B0FA0F9B6F392175E0BF990C530ABB0D763FB246751A1A277FA9"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/portraits/determined.png",
+    "purpose": "Dược sư làm vườn — Dialogue expression: portraits/determined",
+    "sha256": "A302320B6A0B680EAE41FD9F6975BF07C32B7F4FDE818CBE881CFE89B0D2BE7F"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/props/healing_potion.png",
+    "purpose": "Dược sư làm vườn — Prop/icon: round glass healing potion bottle containing rose-pink liquid with cork stopper",
+    "sha256": "807CA75C51439C82A66B222129EFE55045DDF507E80A2E5A90BB2FFECA323455"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/props/medicinal_herbs.png",
+    "purpose": "Dược sư làm vườn — Prop/icon: bundle of sage-green medicinal herbs tied with lavender string",
+    "sha256": "E28A446F855C5BA6DBE08CAE9FD82839DD6950B2FB3DBC6F7060A5488DA34254"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/props/mortar_pestle.png",
+    "purpose": "Dược sư làm vườn — Prop/icon: small stone mortar and wooden pestle",
+    "sha256": "09CFD60A1517D508538AA1C3BDCF8C93B2FAD485B01FD7BF85F3AB093B888369"
+  },
+  {
+    "path": "assets/npc/expansion_v1/garden_alchemist/props/herb_planter.png",
+    "purpose": "Dược sư làm vườn — Prop/icon: low wooden herb planter containing three distinct leafy green seedlings",
+    "sha256": "9955F747DC5CD81E8E760654C3A3514125DD10F8139A77A56723CD5BD59496BA"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/sheet.png",
+    "purpose": "Original generated 4x4 atlas for Người đưa thư lạc đường, copied byte-for-byte",
+    "sha256": "D7FC49218BBFCC38F37DA7180424EF136BE7DD0EB689855A3E310CFBD5F2FEEC"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/sprites/front.png",
+    "purpose": "Người đưa thư lạc đường — Standing direction: sprites/front",
+    "sha256": "413CCF38074569DBC1C8D29DC8748E9277AC306B51ED88A2B90F0BC6A6BFF034"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/sprites/right.png",
+    "purpose": "Người đưa thư lạc đường — Standing direction: sprites/right",
+    "sha256": "6272CB93FEBF9DABC6D89EF8CBA023DF4CEAD01DCE713A1D782750AB2BBA95F7"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/sprites/back.png",
+    "purpose": "Người đưa thư lạc đường — Standing direction: sprites/back",
+    "sha256": "08C13FACCE56C044E818A697B59D2CEF67B48304A89BF2CA9A0A5846514A1203"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/sprites/left.png",
+    "purpose": "Người đưa thư lạc đường — Standing direction: sprites/left",
+    "sha256": "40DF1D38B16EB370BF8AC8A07B34BD9E75C0E9EB6E6B080C0287E2D6A557557B"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/idle/frame_01.png",
+    "purpose": "Người đưa thư lạc đường — Generated frontal idle frame 1, alignment/loop review pending",
+    "sha256": "C49ED10A60B5F6DFA5F433554BD912CA4015AF27A6FE892748F15B47C7897582"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/idle/frame_02.png",
+    "purpose": "Người đưa thư lạc đường — Generated frontal idle frame 2, alignment/loop review pending",
+    "sha256": "ACB44CB2226EB8D0BCB300F4B6B3311D670142436FE3370116844658528D995C"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/idle/frame_03.png",
+    "purpose": "Người đưa thư lạc đường — Generated frontal idle frame 3, alignment/loop review pending",
+    "sha256": "57168E6FE3CCA0D77647130E15074A5146278493DA252F4C6934D9D4E899DB36"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/idle/frame_04.png",
+    "purpose": "Người đưa thư lạc đường — Generated frontal idle frame 4, alignment/loop review pending",
+    "sha256": "556AF3E8A320A7ED347A623BE1ABCFF92B9A08E798EFDB5D52FD8E5C792A0314"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/portraits/neutral.png",
+    "purpose": "Người đưa thư lạc đường — Dialogue expression: portraits/neutral",
+    "sha256": "D8C493422AF32E09214375818B5C8443DDC30BB600277DFF6C9CB498E0464B23"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/portraits/happy.png",
+    "purpose": "Người đưa thư lạc đường — Dialogue expression: portraits/happy",
+    "sha256": "25AF751F54491AE86D315ECC9980DC80DF0B293F90584DBC091FF4D453BE1C92"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/portraits/concerned.png",
+    "purpose": "Người đưa thư lạc đường — Dialogue expression: portraits/concerned",
+    "sha256": "D13AD65D623FDBCF21AF7DFCF73B3CADBB6DC29C795198ED6393B8116FA26B4B"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/portraits/determined.png",
+    "purpose": "Người đưa thư lạc đường — Dialogue expression: portraits/determined",
+    "sha256": "5D17F91E5BD7D0068224856F5940E5153B471BCE650CAE34664092B7357F2231"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/props/sealed_letter.png",
+    "purpose": "Người đưa thư lạc đường — Prop/icon: sealed cream envelope with a red wax seal",
+    "sha256": "09689915758250FC1F0604B7481DB5663CC843E39F508379815F12DEED469353"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/props/delivery_scroll.png",
+    "purpose": "Người đưa thư lạc đường — Prop/icon: rolled delivery scroll tied with rust-orange ribbon, no readable writing",
+    "sha256": "23F25F4CAA25AFA3F3E4E825C3B7D3C38DC4C7A0D0C284D88B69D2F9FE7C5BBF"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/props/messenger_satchel.png",
+    "purpose": "Người đưa thư lạc đường — Prop/icon: small brown leather messenger satchel with brass buckle",
+    "sha256": "9CFAB26DC360E5FB53E0FA6CB28570CCA1A9C60EF6A41BACE5C4076983032E2F"
+  },
+  {
+    "path": "assets/npc/expansion_v1/lost_courier/props/blank_signpost.png",
+    "purpose": "Người đưa thư lạc đường — Prop/icon: small wooden two-direction signpost with blank arrow boards",
+    "sha256": "D4A4EFF22299D91987F986FFF4AC47C3A19BB3C1D62B154942118AC73F2CAC8B"
+  }
+]

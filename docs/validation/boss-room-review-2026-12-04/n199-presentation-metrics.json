@@ -1,0 +1,56 @@
+[
+  {
+    "boss": "res://scenes/enemies/castle/bringer_of_death.tscn",
+    "camera_distance": 18.63743019104,
+    "duration": 1.0,
+    "hp_after": 5.0,
+    "hp_before": 5.0,
+    "native_length": 1.0,
+    "poses": 10
+  },
+  {
+    "boss": "res://scenes/enemies/castle/nightborne.tscn",
+    "camera_distance": 17.7957077026367,
+    "duration": 1.08,
+    "hp_after": 5.0,
+    "hp_before": 5.0,
+    "native_length": 1.08,
+    "poses": 12
+  },
+  {
+    "boss": "res://scenes/enemies/demon_slime/demon_slime.tscn",
+    "camera_distance": 20.7679653167725,
+    "duration": 1.5,
+    "hp_after": 5.0,
+    "hp_before": 5.0,
+    "native_length": 1.5,
+    "poses": 15
+  },
+  {
+    "boss": "res://scenes/enemies/darkfairy/darkfairy.tscn",
+    "camera_distance": 13.6663570404053,
+    "duration": 0.9,
+    "hp_after": 5.0,
+    "hp_before": 5.0,
+    "native_length": 0.9,
+    "poses": 8
+  },
+  {
+    "boss": "res://scenes/enemies/arcane/undead_executioner.tscn",
+    "camera_distance": 16.4076957702637,
+    "duration": 1.3,
+    "hp_after": 5.0,
+    "hp_before": 5.0,
+    "native_length": 1.3,
+    "poses": 13
+  },
+  {
+    "boss": "res://scenes/enemies/arcane/necromancer.tscn",
+    "camera_distance": 25.0935306549072,
+    "duration": 1.3,
+    "hp_after": 5.0,
+    "hp_before": 5.0,
+    "native_length": 1.3,
+    "poses": 13
+  }
+]

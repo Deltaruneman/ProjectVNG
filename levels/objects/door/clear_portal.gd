@@ -14,6 +14,7 @@ extends Node3D
 const B1_CHEST := preload("res://levels/objects/experience_point/floor_clear_chest.tscn")
 var _remaining: Array[EnemyCharacter] = []
 var _opened := false
+var _boss_encounter := false
 var _locked_interaction: InteractiveArea3D
 @onready var _interaction := get_node_or_null("InteractiveArea3D") as InteractiveArea3D
 
@@ -26,6 +27,8 @@ func _ready() -> void:
 		return
 	if _interaction != null:
 		_interaction.interacted.connect(_travel)
+	for child in encounters.get_children():
+		if preload("res://scripts/boss_catalog.gd").is_boss(child): _boss_encounter = true
 	var restored_clear := GameManager.is_door_unlocked(clear_flag)
 	if clear_flag == "b2_split_cleared" and not restored_clear:
 		_setup_locked_interaction.call_deferred()
@@ -87,7 +90,7 @@ func _open() -> void:
 	_opened = true
 	if is_instance_valid(_locked_interaction):
 		_locked_interaction.queue_free()
-	if clear_reward != null:
+	if clear_reward != null and _boss_encounter:
 		var chest := B1_CHEST.instantiate()
 		if not clear_reward_chest_id.is_empty():
 			chest.set("chest_id", clear_reward_chest_id)

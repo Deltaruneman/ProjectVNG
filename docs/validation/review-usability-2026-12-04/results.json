@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-04",
+  "godot": "4.7.2 Compatibility / ANGLE AMD Radeon 780M",
+  "isolation": "ArcanaVisualTrial disposable project; ArcanaWaveN87CompactN190 custom user directory; per-fixture save files",
+  "total_passing_assertions": 1444,
+  "lanes": [
+    {
+      "scope": "Compact map, puzzles, secrets, bosses, return, checkpoint",
+      "log": "basement_compact_check-accepted.log",
+      "exit": 0,
+      "assertions_passed": 213,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "17",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Crate solving, greedy order, undo/reset, death/save, native chest F",
+      "log": "puzzle-accepted.log",
+      "exit": 0,
+      "assertions_passed": 127,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "17",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Scene editing and fall/boundary safety",
+      "log": "editing-final.log",
+      "exit": 0,
+      "assertions_passed": 19,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "5",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Two-phase Demon Slime mechanics/HUD",
+      "log": "slime-final.log",
+      "exit": 0,
+      "assertions_passed": 71,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "12",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Native finite waves and spawn accounting",
+      "log": "waves-final.log",
+      "exit": 0,
+      "assertions_passed": 501,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "12",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Story/main transitions",
+      "log": "story-accepted.log",
+      "exit": 0,
+      "assertions_passed": 15,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "17",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Inventory visible actions and Vietnamese glyphs",
+      "log": "ui-revised.log",
+      "exit": 0,
+      "assertions_passed": 14,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "8",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Equipped parry, held J, native furniture collision",
+      "log": "review_combat_check-final.log",
+      "exit": 0,
+      "assertions_passed": 65,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "12",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Inventory potion/enchant/footer/Esc regression",
+      "log": "inventory-footer-accepted.log",
+      "exit": 0,
+      "assertions_passed": 59,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "3",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Legacy weapon grip/parry pose",
+      "log": "parry-pose-final.log",
+      "exit": 0,
+      "assertions_passed": 80,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "3",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Hinged chest visual/reward check",
+      "log": "chest-accepted.log",
+      "exit": 0,
+      "assertions_passed": 4,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "8",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Lower-left area HUD and six-stage lifetime/floor checks",
+      "log": "area_name_hud_check-accepted.log",
+      "exit": 0,
+      "assertions_passed": 45,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "18",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Castle B2 rooms/secrets/return regression",
+      "log": "castle_b2_rooms_check-accepted.log",
+      "exit": 0,
+      "assertions_passed": 203,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "12",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    },
+    {
+      "scope": "Native 30-second stairs, pause/cancel/arrival regression",
+      "log": "castle_b2_check-accepted.log",
+      "exit": 0,
+      "assertions_passed": 28,
+      "assertions_failed": 0,
+      "script_errors": 0,
+      "shutdown_object_leaks": "13",
+      "shutdown_resources": "1",
+      "other_error_lines": []
+    }
+  ],
+  "excluded_historical_lane": {
+    "log": "weapon-combo-final.log",
+    "result": "131/157, 26 failed, removed _world_weapon_tip_direction API call",
+    "status": "Legacy fixture contradicts current hold-to-repeat/no-charge combat. Production weapon_attack.gd is byte-unchanged vs HEAD and already lacks that API. Not an acceptance lane. Temporary guard expansion reverted; file not part of final implementation. Focused native input/parry/contact and legacy grip checks passed; full legacy combo/aerial suite remains unsynchronized."
+  },
+  "final_static_checks": {
+    "diff_check_exit": 0,
+    "disposable_editor_import_exit": 0,
+    "import_script_or_parse_errors": 0,
+    "import_duplicate_uid_warnings": 0,
+    "source_editor_pid": 9212
+  }
+}

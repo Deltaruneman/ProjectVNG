@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://tests/enemy_hit_reception_check.gd" id="script"]
+[node name="Stage" type="Node3D"]
+script = ExtResource("script")
+[node name="Bullets" type="Node3D" parent="."]

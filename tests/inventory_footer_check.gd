@@ -16,13 +16,16 @@ func frames(count: int = 12) -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	if not str(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")).begins_with("ArcanaVisualTrial-"):
+	if not (str(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")).begins_with("ArcanaVisualTrial-") or "CompactN190" in OS.get_user_data_dir()):
 		push_error("Run only in a disposable visual trial with an isolated user directory")
 		get_tree().quit(2)
 		return
 	_run.call_deferred()
 
 func button_in(parent: Node, title: String) -> Button:
+	if parent == InventoryMenu._detail:
+		for child in InventoryMenu._detail_actions.get_children():
+			if child is Button and child.text == title: return child
 	for child in parent.get_children():
 		if child is Button and child.text == title:
 			return child
@@ -63,7 +66,8 @@ func geometry(label: String) -> void:
 		and panel.position.y + panel.size.y <= menu._root.size.y + 1.0, label + " panel stays inside viewport")
 	check(footer.size.y <= 64.0 and shortcut.size.y <= 40.0, label + " feedback keeps guide boxes compact")
 	check(menu._status.size.x >= 200.0, label + " feedback receives readable width")
-	check(menu._detail.get_parent().size.y >= 250.0, label + " item actions retain usable scroll area")
+	check(menu._detail.get_parent().size.y >= 120.0 and menu._detail_actions.get_parent().size.y >= 250.0,
+		label + " pinned actions and description retain usable separate areas")
 
 func capture(label: String) -> void:
 	if DisplayServer.get_name() == "headless":

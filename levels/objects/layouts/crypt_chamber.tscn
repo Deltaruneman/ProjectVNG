@@ -16,7 +16,7 @@ rotation_degrees = Vector3(0, 90, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 script = ExtResource("prop")
 model = ExtResource("bed")
-collision_size = Vector3(1.1, 0.7, 2.1)
+collision_size = Vector3(1.5, 1.06, 3.0)
 
 [node name="BeddingWest" type="Node3D" parent="."]
 position = Vector3(-10, 0.15, -5)
@@ -31,7 +31,7 @@ rotation_degrees = Vector3(0, -90, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 script = ExtResource("prop")
 model = ExtResource("bed")
-collision_size = Vector3(1.1, 0.7, 2.1)
+collision_size = Vector3(1.5, 1.06, 3.0)
 
 [node name="BeddingEast" type="Node3D" parent="."]
 position = Vector3(10, 0.15, -5)

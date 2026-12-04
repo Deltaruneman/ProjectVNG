@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://bbci3j6okt6t4" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chest_gold.gltf" id="chest_gold"]
 [ext_resource type="PackedScene" uid="uid://bkaqy2gncf158" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="crates"]
 [ext_resource type="PackedScene" uid="uid://nqnelqjpbqm7" path="res://levels/objects/door/door.tscn" id="door"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/arcane/evil_wizard_1.tscn" id="evil_wizard"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/evolved/castle_solar.tscn" id="evil_wizard"]
 [ext_resource type="Script" uid="uid://dkhatamvsdsgf" path="res://levels/level_1/castle_f2_progress.gd" id="f2_progress"]
 [ext_resource type="PackedScene" uid="uid://cduartu6sw4kx" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/keg_decorated.gltf" id="keg"]
 [ext_resource type="MeshLibrary" uid="uid://6qsq1khaqva3" path="res://assets/meshes/KKD_library.tres" id="kkd"]
@@ -33,8 +33,8 @@
 [ext_resource type="PackedScene" uid="uid://cdwvg6i4bnniw" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/rubble_large.gltf" id="rubble"]
 [ext_resource type="PackedScene" uid="uid://dlvkr70bk3b3u" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/rubble_half.gltf" id="rubble_half"]
 [ext_resource type="PackedScene" uid="uid://ctwsls5lcmswr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/shelves.gltf" id="shelves"]
-[ext_resource type="PackedScene" uid="uid://cuj64tj6us5wl" path="res://scenes/enemies/skeleton/skeleton_mage.tscn" id="skeleton_mage"]
-[ext_resource type="PackedScene" uid="uid://dfiplm8m4n26x" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="skeleton_warrior"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/evolved/castle_grandmage.tscn" id="skeleton_mage"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/evolved/castle_grandwarrior.tscn" id="skeleton_warrior"]
 [ext_resource type="Script" uid="uid://b4nyuxbjm1tl3" path="res://levels/level_1/castle_floors.gd" id="stage"]
 [ext_resource type="PackedScene" uid="uid://cmuqipu6xx4eb" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/stairs_long.gltf" id="stairs_long"]
 [ext_resource type="PackedScene" uid="uid://c0oulfu6sje6g" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/stool.gltf" id="stool"]
@@ -48,9 +48,11 @@
 [ext_resource type="Script" path="res://levels/level_1/castle_boss_room.gd" id="n180_boss_room"]
 [ext_resource type="Script" path="res://levels/objects/room/room_wave_spawner.gd" id="n180_wave"]
 [ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="n180_gate"]
-[ext_resource type="Resource" path="res://levels/level_1/room_1_waves.tres" id="n180_guard_waves"]
-[ext_resource type="Resource" path="res://levels/level_1/b2_regular_waves.tres" id="n180_mixed_waves"]
+[ext_resource type="Resource" path="res://levels/level_1/castle_guard_waves.tres" id="n180_guard_waves"]
+[ext_resource type="Resource" path="res://levels/level_1/castle_mixed_waves.tres" id="n180_mixed_waves"]
 
+[ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
+[ext_resource type="Script" path="res://ui/area_name_region.gd" id="n195_region"]
 [sub_resource type="Environment" id="Environment_castle"]
 background_mode = 1
 background_color = Color(0.015, 0.012, 0.02, 1)
@@ -1609,3 +1611,30 @@ floor_map = NodePath("../F1/World/Floor")
 script = ExtResource("pathfinder")
 floor_map = NodePath("../../F2/World/Floor")
 obstacle_maps = [NodePath("../../F2/World/PathBlockers")]
+
+[node name="AreaNameHUD" parent="." instance=ExtResource("n195_hud")]
+stage_title = "LÂU ĐÀI"
+fallback_name = "Sảnh lâu đài"
+floor_titles = PackedStringArray("LÂU ĐÀI · TẦNG TRỆT", "LÂU ĐÀI · LẦU TRÊN")
+
+[node name="AreaNames" type="Node3D" parent="."]
+
+[node name="Executioner" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+script = ExtResource("n195_region")
+display_name = "Đấu trường Tử Thần"
+source_bounds = NodePath("../../UndeadExecutionerReward/Trigger/CollisionShape3D")
+
+[node name="UpperA" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+script = ExtResource("n195_region")
+display_name = "Đại sảnh phía tây"
+source_bounds = NodePath("../../F2/Rooms/RoomA/Trigger/CollisionShape3D")
+
+[node name="UpperB" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+script = ExtResource("n195_region")
+display_name = "Đại sảnh phía đông"
+source_bounds = NodePath("../../F2/Rooms/RoomB/Trigger/CollisionShape3D")
+
+[node name="UpperC" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+script = ExtResource("n195_region")
+display_name = "Điện NightBorne"
+source_bounds = NodePath("../../F2/Rooms/RoomC/Trigger/CollisionShape3D")

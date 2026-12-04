@@ -1,0 +1,59 @@
+{
+  "lanes": [
+    {
+      "name": "compact",
+      "log": "basement_compact_check-resumed.log",
+      "passes": 182,
+      "failures": 0,
+      "script_errors": 0
+    },
+    {
+      "name": "edit_safety",
+      "log": "basement_expansion_editing_check-resumed.log",
+      "passes": 19,
+      "failures": 0,
+      "script_errors": 0
+    },
+    {
+      "name": "slime",
+      "log": "demon_slime_boss_check-resumed.log",
+      "passes": 71,
+      "failures": 0,
+      "script_errors": 0
+    },
+    {
+      "name": "waves",
+      "log": "waves-direct.log",
+      "passes": 501,
+      "failures": 0,
+      "script_errors": 0
+    },
+    {
+      "name": "story",
+      "log": "story-clean.log",
+      "passes": 15,
+      "failures": 0,
+      "script_errors": 0
+    }
+  ],
+  "total": 788,
+  "all_pass": true,
+  "metrics": [
+    {
+      "active_game_seconds": 2.2,
+      "label": "B1-junction-to-entry"
+    },
+    {
+      "active_game_seconds": 1,
+      "label": "B1-fight-to-mechanism-connector"
+    },
+    {
+      "active_game_seconds": 3.5,
+      "label": "B2-junction-to-entry"
+    },
+    {
+      "active_game_seconds": 1,
+      "label": "B2-fight-to-mechanism-connector"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:52)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS starter_blade native edge contact damages once at real far reach
+PASS starter_blade beyond reach/collider receives no damage
+Player: changing from state Idle to Parry
+PASS starter_blade native parry window raises equipped weapon
+PASS starter_blade recovery lowers visible weapon
+Player: changing from state Parry to Idle
+PASS starter_blade timeout restores original weapon without leaked suppression
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS sword native edge contact damages once at real far reach
+PASS sword beyond reach/collider receives no damage
+Player: changing from state Idle to Parry
+PASS sword native parry window raises equipped weapon
+Player: changing from state Parry to Idle
+FAIL sword recovery lowers visible weapon
+PASS sword timeout restores original weapon without leaked suppression
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS axe native edge contact damages once at real far reach
+PASS axe beyond reach/collider receives no damage
+Player: changing from state Idle to Parry
+PASS axe native parry window raises equipped weapon
+Player: changing from state Parry to Idle
+FAIL axe recovery lowers visible weapon
+PASS axe timeout restores original weapon without leaked suppression
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS spear native edge contact damages once at real far reach
+PASS spear beyond reach/collider receives no damage
+Player: changing from state Idle to Parry
+PASS spear native parry window raises equipped weapon
+Player: changing from state Parry to Idle
+FAIL spear recovery lowers visible weapon
+PASS spear timeout restores original weapon without leaked suppression
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS dagger native edge contact damages once at real far reach
+PASS dagger beyond reach/collider receives no damage
+Player: changing from state Idle to Parry
+PASS dagger native parry window raises equipped weapon
+PASS dagger recovery lowers visible weapon
+Player: changing from state Parry to Idle
+PASS dagger timeout restores original weapon without leaked suppression
+Player: changing from state Idle to Parry
+PASS pause holds the native parry window
+PASS pause holds the animated guard pose
+Player: changing from state Parry to Idle
+PASS interruption restores body and equipment pose
+Player: changing from state Idle to Parry
+PASS parry preserves existing suppression without adding a visibility lease
+Player: changing from state Parry to Idle
+PASS interrupted parry preserves another owner's hide
+PASS last owner releases visibility normally
+Player: changing from state Idle to Parry
+Nhan sat thuong
+PASS successful parry animates visible deflection
+Player: changing from state Parry to Attack
+PASS success-to-attack input restores equipped weapon
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Parry
+Nhan sat thuong
+Player: changing from state Parry to Dead
+PASS native lethal recovery exit restores body/equipment and visibility ownership
+N201_EDGE_CHECKS=34 FAILURES=3

@@ -1,0 +1,18 @@
+[
+	{
+		"active_game_seconds": 2.2,
+		"label": "B1-junction-to-entry"
+	},
+	{
+		"active_game_seconds": 1.0,
+		"label": "B1-fight-to-mechanism-connector"
+	},
+	{
+		"active_game_seconds": 3.5,
+		"label": "B2-junction-to-entry"
+	},
+	{
+		"active_game_seconds": 1.0,
+		"label": "B2-fight-to-mechanism-connector"
+	}
+]

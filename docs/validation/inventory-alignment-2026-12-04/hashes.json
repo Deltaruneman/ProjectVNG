@@ -1,0 +1,17 @@
+[
+  {
+    "path": "ui/inventory_menu.gd",
+    "source": "be76a11d89a6e4af3604302d351abb601eb72cea5bbf6a3e79672de2a81a5861",
+    "trial": "be76a11d89a6e4af3604302d351abb601eb72cea5bbf6a3e79672de2a81a5861"
+  },
+  {
+    "path": "tests/inventory_alignment_check.gd",
+    "source": "7491f0f0a3d1429c415c2cdb246e1f251452cc1d0c2f74a91013fbf11224b913",
+    "trial": "7491f0f0a3d1429c415c2cdb246e1f251452cc1d0c2f74a91013fbf11224b913"
+  },
+  {
+    "path": "tests/inventory_alignment_check.tscn",
+    "source": "eda4925c5ed130fadad3699a1b8191d01bad8b7e4fef09657abad96931c4a2d9",
+    "trial": "eda4925c5ed130fadad3699a1b8191d01bad8b7e4fef09657abad96931c4a2d9"
+  }
+]

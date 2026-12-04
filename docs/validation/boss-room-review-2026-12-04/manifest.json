@@ -1,0 +1,558 @@
+{
+  "date": "2026-12-04",
+  "purpose": "Per-artifact evidence manifest; this manifest itself is explanatory metadata",
+  "files": [
+    {
+      "file": "before/scripts/enemy.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 17751,
+      "sha256": "deb776baccf1c699946756c2a84c6816c521055f540cea885e6562434ce3050d"
+    },
+    {
+      "file": "before/levels/objects/room/basement_room.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 5176,
+      "sha256": "57a9c759957eb01192f4d1bd02bfb3f0fad2941524e4f34adb98b203cd361498"
+    },
+    {
+      "file": "before/levels/level_1/castle_b2/castle_b2.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 757,
+      "sha256": "71fe0f21efe11fcc67e721db94dce88a0e76056d14cf7da4cb1cdd312443c891"
+    },
+    {
+      "file": "before/levels/level_1/castle_b2.tscn",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 228829,
+      "sha256": "b9684238d9a00310639f9da6326e120e55d2ebd42e2454cd3f9c667cd9c8d4c0"
+    },
+    {
+      "file": "before/scenes/enemies/castle/castle_boss_hud.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 1770,
+      "sha256": "748e03561a3c9acbac4ab3051333dce60f9a57a3d58e7c2d14b11077183dffe3"
+    },
+    {
+      "file": "before/scenes/enemies/demon_slime/hud.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 1951,
+      "sha256": "201ec4564239d958ec06b766ff88889ce9916ed57860d02a3c4de01889aa1653"
+    },
+    {
+      "file": "before/scenes/enemies/darkfairy/darkfairy.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 10671,
+      "sha256": "b4b27b87bec73ca0578abe7316df23e9fb4b787a54c8397a9c9deb4d2272437c"
+    },
+    {
+      "file": "before/scenes/enemies/darkfairy/darkfairy.tscn",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 3663,
+      "sha256": "f046e18f78af2d410da8be55f6264f592fbc704fa22ad537e4a5edc6b0cd44d3"
+    },
+    {
+      "file": "before/scenes/enemies/arcane/arcane_enemy.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 8719,
+      "sha256": "7aa89f793db7cb23c27ab0bb4c014ea4e28dcc0dd652d8d1d859533baad186e0"
+    },
+    {
+      "file": "before/scenes/ui/enemy_health_bar.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 700,
+      "sha256": "1c0c4a00e4e4ae954907d420837b366286a8d717ce1649603d5b06eaddc7f664"
+    },
+    {
+      "file": "before/tests/castle_b2_rooms_check.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 11126,
+      "sha256": "16b2eea58be2d6942a6d578e9bfc9ff3118d71b249e50822cf7d7e6c73a3678f"
+    },
+    {
+      "file": "before/arcana_rewards.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 9030,
+      "sha256": "58370d0fe4834c4fb4970ecdc7d0f12797f95ecbbdc302d256f3d2446229a9b0"
+    },
+    {
+      "file": "before/basement_wave_check.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 9041,
+      "sha256": "c8f059b0ae1bc980a7e47c33835624de56bb389c248f69544f1af41150a529cf"
+    },
+    {
+      "file": "before/demon_slime_boss_check.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 12967,
+      "sha256": "64374493da1c25b68f75ab4bf245e3380356dc69631d1965dcb095d2c992d98e"
+    },
+    {
+      "file": "before/castle_new_bosses_check.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 19770,
+      "sha256": "6f6ed499386e58c18ead4d541e9b8892277ed86f36ace88ce49b827f8b500b2e"
+    },
+    {
+      "file": "before/clear_portal.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 4075,
+      "sha256": "709c8ec8eb72037458b33846ab9c8e31863e8a65c85b996abb96343d46ede763"
+    },
+    {
+      "file": "before/basement_floor_visibility.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 8784,
+      "sha256": "0c5a4b6917c11bf35c1537cbe2c3944d2ba2046d4b1f43ce86b4d342c6dfbae8"
+    },
+    {
+      "file": "baseline-sanctum.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 2145770,
+      "sha256": "affb5a9e84d6a209f3689e327a2d461fdaf85493daf874ec4137fc7308036624"
+    },
+    {
+      "file": "baseline-gates.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 4342,
+      "sha256": "7a43b30255a65c1093f8ca060d3accfddc59687abb83c8d2672b4f49fe2c12f5"
+    },
+    {
+      "file": "changed-files.json",
+      "purpose": "Evidence explanation, provenance, metadata or initial source list",
+      "bytes": 522,
+      "sha256": "42048a75e92870b9864ba34c89aff8b8f605bd447cc50365e390907b1ad49375"
+    },
+    {
+      "file": "file-purposes.json",
+      "purpose": "Every changed source/test/art/record file and purpose",
+      "bytes": 4620,
+      "sha256": "6c8bcc562da8c9fba9a29e2b90c0a980cd2d49959389231974373e44f0d345be"
+    },
+    {
+      "file": "hashes.json",
+      "purpose": "32source/trial file hashes/equality and purposes",
+      "bytes": 8515,
+      "sha256": "0a8fdcda06efacc9b9ac74231cae44ac9c5d2f99a0f74644c41693f715bdbe4a"
+    },
+    {
+      "file": "invariants.json",
+      "purpose": "Incoming painted map preservation and nonproduction isolation",
+      "bytes": 240,
+      "sha256": "063e11c501af4c424e38c36b70a7ef79bfc1e644ad4479a7706bbc1fc7f9e674"
+    },
+    {
+      "file": "n199-b2-rooms-final.exit.txt",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-b2-rooms-final.log",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 13389,
+      "sha256": "ea72ece26b00e8c4d168fc50932abb6d7dcfa0f557daa8bf5df13a3941f3e4b3"
+    },
+    {
+      "file": "n199-boss-final3.exit.txt",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-boss-final3.log",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 8902,
+      "sha256": "1c78a2f7b1e849b60cc92adef18423526e736dc773613c868c0c9f1be7db2f0f"
+    },
+    {
+      "file": "n199-boss-story-final.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "file": "n199-boss-story-final.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 5552,
+      "sha256": "18f7314ef27cc108aa4fc339e64795d270b900797bbe4aec0f9a4a40c34630c5"
+    },
+    {
+      "file": "n199-boss-story.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "file": "n199-boss-story.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 5398,
+      "sha256": "57ed8d97fb373163e3c62efd143d83df10ccf1c58677d5abbd22694c20c691f5"
+    },
+    {
+      "file": "n199-castle-boss-final.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-castle-boss-final.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 8902,
+      "sha256": "1c78a2f7b1e849b60cc92adef18423526e736dc773613c868c0c9f1be7db2f0f"
+    },
+    {
+      "file": "n199-castle-boss-final2.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-castle-boss-final2.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 8903,
+      "sha256": "c0c2fd4680b0f32301f89e3c9226c485e83883705f6c7e4dbdada96c5909394e"
+    },
+    {
+      "file": "n199-gate-baseline.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-gate-baseline.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 4342,
+      "sha256": "7a43b30255a65c1093f8ca060d3accfddc59687abb83c8d2672b4f49fe2c12f5"
+    },
+    {
+      "file": "n199-gate-final.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-gate-final.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 4588,
+      "sha256": "47f9f016853ad024727b0d30feccdde52aa6874e24667963b207f6d822560215"
+    },
+    {
+      "file": "n199-gate-final2.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-gate-final2.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 4588,
+      "sha256": "47f9f016853ad024727b0d30feccdde52aa6874e24667963b207f6d822560215"
+    },
+    {
+      "file": "n199-gate-loot-final.exit.txt",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-gate-loot-final.log",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 5309,
+      "sha256": "bec6bae3c3669542efae9a209a40d511d63894dc4bb3c17d7281acba0cfdf544"
+    },
+    {
+      "file": "n199-import.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-import.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 4915,
+      "sha256": "2e425d7dc830dc94a33a94011762e3e15c8a1f4aac20acc9483202bb5e1f73f9"
+    },
+    {
+      "file": "n199-presentation-delivery.exit.txt",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-presentation-delivery.log",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 9003,
+      "sha256": "b67e2252fb743a57376bd2e6211c2a16bd6510d8d50a07a705674ecefe6a79fc"
+    },
+    {
+      "file": "n199-presentation-final.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-presentation-final.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 9003,
+      "sha256": "b67e2252fb743a57376bd2e6211c2a16bd6510d8d50a07a705674ecefe6a79fc"
+    },
+    {
+      "file": "n199-presentation-final2.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-presentation-final2.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 9003,
+      "sha256": "b67e2252fb743a57376bd2e6211c2a16bd6510d8d50a07a705674ecefe6a79fc"
+    },
+    {
+      "file": "n199-presentation-fit.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-presentation-fit.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 9003,
+      "sha256": "b67e2252fb743a57376bd2e6211c2a16bd6510d8d50a07a705674ecefe6a79fc"
+    },
+    {
+      "file": "n199-presentation.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-presentation.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 9003,
+      "sha256": "b67e2252fb743a57376bd2e6211c2a16bd6510d8d50a07a705674ecefe6a79fc"
+    },
+    {
+      "file": "n199-puzzle.exit.txt",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-puzzle.log",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 12829,
+      "sha256": "434d5b474ba453c3cb06d54f491ac78316763305667f41ebd9f3d74492e1a3e4"
+    },
+    {
+      "file": "n199-slime-final.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-slime-final.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 9160,
+      "sha256": "d6cb73fc8c0c45e2c26b4c82a236d543da081234c21a1f6514303335b3ac9a33"
+    },
+    {
+      "file": "n199-slime-final2.exit.txt",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-slime-final2.log",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 9160,
+      "sha256": "ec5fdbfaf682e26708a99adea48a8eed35f4dc3f209690651b3ea58e178d482f"
+    },
+    {
+      "file": "n199-story-accepted.exit.txt",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-story-accepted.log",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 5672,
+      "sha256": "458e25820980d753f555df8a21710fcaaa528cd667e5e987b423ec8255f078ff"
+    },
+    {
+      "file": "n199-story-diag.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "file": "n199-story-diag.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 5732,
+      "sha256": "2b556398ff64be4fa9e2dc655b29b6e695e6560e341270368291d5252fafb68b"
+    },
+    {
+      "file": "n199-tactics-final.exit.txt",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-tactics-final.log",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 5870,
+      "sha256": "7e668005f3d974ea60878a210910ee8e87d5e202ad9823d7ef96701101ffbbd4"
+    },
+    {
+      "file": "n199-telegraph-final.exit.txt",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-telegraph-final.log",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 4515,
+      "sha256": "eb3f687d59e35124d66ac04cd3792c79ee3771e5386cf52201428a11d47f81f5"
+    },
+    {
+      "file": "n199-telegraph-visual.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-telegraph-visual.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 4515,
+      "sha256": "eb3f687d59e35124d66ac04cd3792c79ee3771e5386cf52201428a11d47f81f5"
+    },
+    {
+      "file": "n199-wave-final.exit.txt",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n199-wave-final.log",
+      "purpose": "Selected passing native validation lane and exit status",
+      "bytes": 33975,
+      "sha256": "516d5a6c764ef894edbfdcef04b5d49d373b6d64a29a4a68458946dd836625ea"
+    },
+    {
+      "file": "bringer_of_death-hud.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1067678,
+      "sha256": "88ecc2f4ab15b3f820399202ef8393235f21fc2d4ac35bd520e48f2a54c57707"
+    },
+    {
+      "file": "bringer_of_death-intro.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 2247023,
+      "sha256": "0368e3384aae0288dbf86c2c4512caed26eb09d1a5e9bcd47275116b398afe3d"
+    },
+    {
+      "file": "darkfairy-hud.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1098275,
+      "sha256": "bb2bfd16daea306af9b95902015e9d897042abf50e261104deb1f02088d44938"
+    },
+    {
+      "file": "darkfairy-intro.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1028384,
+      "sha256": "7fc6dc1915524df126a8813fb033af778459051004f6a6d5b213da9581de4be9"
+    },
+    {
+      "file": "demon_slime-hud.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1101975,
+      "sha256": "d9ba95c52eb6d3069e819813250b6f29fcb57c94bca1fdd1b112e2fb9699e24f"
+    },
+    {
+      "file": "demon_slime-intro.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1352001,
+      "sha256": "fc8b2503d9de07feccd1f1bda4d285890750646e43eba8989d08dd47ca706c56"
+    },
+    {
+      "file": "hud-1280x720.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1260943,
+      "sha256": "a52fe45d76fb3560cfd38604d98916c12a1dba5072362b49f1119c5216c6ff41"
+    },
+    {
+      "file": "hud-720x1280.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1103541,
+      "sha256": "440cb9ec9d5ed7841156b9a1faf762fbac6b7d9de324d46c2c91afbcf8354f76"
+    },
+    {
+      "file": "hud-720x720.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 814997,
+      "sha256": "6233de36821febf3425fd071d2b697b998851bd576411ff6285a8cf7765d3349"
+    },
+    {
+      "file": "necromancer-hud.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1091221,
+      "sha256": "eea9a1a27b56a0860aefdc4c1e48e188053d3beea7e410409074e182bae6d510"
+    },
+    {
+      "file": "necromancer-intro.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1366268,
+      "sha256": "1f6f2d3a925fd0730bdcdde085958db465ff226979bc77414dab5053b0fa8203"
+    },
+    {
+      "file": "nightborne-hud.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1099058,
+      "sha256": "e8795b9681b8ba886ee6fdf13fb182d5bdb7ab463fafde3b84dc1dcebe1d3214"
+    },
+    {
+      "file": "nightborne-intro.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1234904,
+      "sha256": "f06c2fe42c1947eea090dfb957992541d56f38f69212800769ce9df8dbabec0c"
+    },
+    {
+      "file": "sanctum-before-or-after.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 2189497,
+      "sha256": "38c6d909693c11130736f11ac105135ab4bf98f128f2be193be0707d86f0a115"
+    },
+    {
+      "file": "undead_executioner-hud.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1093613,
+      "sha256": "8f693a8fe3a6fb2ea0ba831802c80e154829ea04d3de1477c868fd7773476836"
+    },
+    {
+      "file": "undead_executioner-intro.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 1200545,
+      "sha256": "4dd9c0b168ba53e15cc79382cceb0099c329b0097bfaaa9d2b278e7349b7ae1a"
+    },
+    {
+      "file": "n199-presentation-metrics.json",
+      "purpose": "Native full attack frame/time/camera measurements",
+      "bytes": 1314,
+      "sha256": "ee9b120430de2d2c87393fbec9b72f86625d4c78c9301c8cc361d8946ce7db41"
+    },
+    {
+      "file": "results.json",
+      "purpose": "Selected passing counts, diagnostics, isolation and explicit limitations",
+      "bytes": 29289,
+      "sha256": "b8245cc917bc774396d5ea7714fdcc8f668470346a9650c890e04de2f9c93971"
+    },
+    {
+      "file": "README.md",
+      "purpose": "Evidence explanation, provenance, metadata or initial source list",
+      "bytes": 1876,
+      "sha256": "1bd1dc084e623b52ac3ba8bd49c47d83e59aac03daa4bd1722ac23051396cf46"
+    }
+  ]
+}

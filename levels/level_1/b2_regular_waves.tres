@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="RoomWaveConfig" format=3 uid="uid://cii7uxc2ox50k"]
 
-[ext_resource type="PackedScene" uid="uid://cryhy4c1ghlco" path="res://scenes/enemies/arcane/evil_wizard_1.tscn" id="caster"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/arcane/wizard_grandsolar.tscn" id="caster"]
 [ext_resource type="Script" uid="uid://cx68wya0afy4c" path="res://levels/objects/room/room_wave_config.gd" id="config"]
-[ext_resource type="PackedScene" uid="uid://cga3o0qpvxrwr" path="res://scenes/enemies/arcane/evil_wizard_2.tscn" id="duelist"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/arcane/wizard_grandlunar.tscn" id="duelist"]
 [ext_resource type="Script" uid="uid://ovkx0bl8sbky" path="res://levels/objects/room/wave_enemy_entry.gd" id="entry"]
 [ext_resource type="PackedScene" uid="uid://dfiplm8m4n26x" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="melee"]
 [ext_resource type="PackedScene" uid="uid://cuj64tj6us5wl" path="res://scenes/enemies/skeleton/skeleton_mage.tscn" id="ranged"]

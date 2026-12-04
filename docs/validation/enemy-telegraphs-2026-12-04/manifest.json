@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-04",
+  "purpose": "Per-artifact evidence manifest; this manifest itself is explanatory metadata",
+  "files": [
+    {
+      "file": "before/enemy_tactics.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 3197,
+      "sha256": "7bb2195ba21c95530a55bb89f340483d9163510fc20e267f34acfca5fda503bc"
+    },
+    {
+      "file": "before/boss_telegraph.gd",
+      "purpose": "Before-implementation source snapshot preserving prior changes",
+      "bytes": 3056,
+      "sha256": "78caac12cf073692e5e86ae83c038c62dc80ca572e678d765f6e4fdb5f55e38a"
+    },
+    {
+      "file": "warm-rune-preview.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 125450,
+      "sha256": "f9c083e7bf2a28285862bc03ca81e6afd41ea03727c373e3e6fff72e3b3167a1"
+    },
+    {
+      "file": "before-warrior.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 66210,
+      "sha256": "ce9de5790f7bcfbfe33ea0ef2a1ad0891b8146cff2b4faca3c98509f1b597c2c"
+    },
+    {
+      "file": "n200-import.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 5080,
+      "sha256": "f7cee83454979390bcd392c1a9042a30c706c7093e49fd563cd80a06c5630025"
+    },
+    {
+      "file": "n200-tactics-before.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n200-tactics-before.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 5870,
+      "sha256": "7e668005f3d974ea60878a210910ee8e87d5e202ad9823d7ef96701101ffbbd4"
+    },
+    {
+      "file": "n200-tactics-final.exit.txt",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n200-tactics-final.log",
+      "purpose": "Historical/baseline/import run, not selected acceptance",
+      "bytes": 5870,
+      "sha256": "7e668005f3d974ea60878a210910ee8e87d5e202ad9823d7ef96701101ffbbd4"
+    },
+    {
+      "file": "boss-cues.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 2630035,
+      "sha256": "7f00849eaf2574f20b37ba7537a125b0c7d50383d52054e01d1e719b27bdea16"
+    },
+    {
+      "file": "warrior-late.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 2565530,
+      "sha256": "38f47d261845fb0236017d73d4e1a997cd378688aa0ec4f4bc2af998d4eaed36"
+    },
+    {
+      "file": "warrior-middle.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 2532809,
+      "sha256": "a6c2a3838a9b61a0d9422a004c5bded19653c78dbd626c29972ab632c952f5d4"
+    },
+    {
+      "file": "warrior-start.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 2532803,
+      "sha256": "16800c379d8625fd7fc1cc247705898d8e5d382f9a7a8dd9b5f1ad8c6081033e"
+    },
+    {
+      "file": "after-warrior-tactics.png",
+      "purpose": "Rendered native scene or pixelfx preview; see filename/README for condition",
+      "bytes": 78070,
+      "sha256": "03a0c4a6f8004afae063b79c8a0fca38951248b8e51e057c58756b403a98c9ca"
+    },
+    {
+      "file": "README.md",
+      "purpose": "Evidence explanation, provenance, metadata or initial source list",
+      "bytes": 1162,
+      "sha256": "c19398da04f42cb25ca71b9b5094a06c93d311f4eec11006ff2c21123930f011"
+    }
+  ]
+}

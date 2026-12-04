@@ -1,0 +1,25 @@
+extends SceneTree
+var result := {}
+func _initialize() -> void:
+	run.call_deferred()
+func run() -> void:
+	if not "PracticeN197" in OS.get_user_data_dir():
+		quit(3)
+		return
+	root.get_node("SaveSystem").save_path = "user://n197-baseline-probe.json"
+	var manager = root.get_node("GameManager")
+	for variant in ["before", "after"]:
+		manager.reset()
+		for key in ["story_possession","story_basement_practice","story_b1_clear"]: manager.flags[key] = true
+		var path := "res://tests/n197_b1_before.tscn" if variant == "before" else "res://levels/level_1/basement_1.tscn"
+		var stage = load(path).instantiate()
+		root.add_child(stage)
+		current_scene = stage
+		for i in 20: await process_frame
+		result[variant] = {"ossuary_waves": stage.get_node("B1/Expansion/Ossuary").wave_spawner.config.waves.size(), "puzzle_has_spawner": stage.get_node("B1/Expansion/WardenStores").wave_spawner != null}
+		stage.queue_free()
+		for i in 5: await process_frame
+	var same: bool = result.before == result.after
+	print("COMPACT_BASELINE_INVARIANT ", JSON.stringify(result), " IDENTICAL=", same)
+	FileAccess.open("user://n197-baseline-invariant.json",FileAccess.WRITE).store_string(JSON.stringify(result,"\t"))
+	quit(0 if same and result.before.ossuary_waves == 2 else 1)

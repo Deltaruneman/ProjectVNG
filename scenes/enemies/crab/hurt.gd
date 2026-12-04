@@ -16,5 +16,10 @@ func _update(delta: float) -> void:
 			change_state(fsm.states.dead)
 		else:
 			change_state(fsm.default_state)
-func take_damage (damage_dir: Vector3, damage: float)-> void:
-	pass
+func take_damage (_damage_dir: Vector3, damage: float)-> void:
+	# Keep the current flinch timer; independent hits still remove HP.
+	if obj.health <= 0:
+		return
+	obj.take_damage(damage)
+	if obj.health <= 0:
+		change_state(fsm.states.dead)

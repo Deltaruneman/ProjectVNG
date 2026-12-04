@@ -92,13 +92,13 @@ func fight(room: Node) -> void:
 	for gate in room.entry_gates:
 		check(gate.is_open,name+" gate reopens")
 		await probe(gate,false,name)
-	check(room.clear_reward.get_child_count() == 1,name+" single reward chest")
+	check(room.clear_reward.get_child_count() == 0,name+" ordinary combat room has no chest")
 	stage.get_node("ArcanaRewards").scan_rooms()
 	check(room.clear_flag in stage.get_node("ArcanaRewards").pending,name+" native Arcana reward")
 	if room.clear_reward.get_child_count() > 0:
 		room.clear_reward.get_child(0)._open()
 		await ticks(45)
-	check(manager.flags.has("chest_loot:"+room.clear_reward_chest_id),name+" persistent unique loot roll")
+	check(not manager.flags.has("chest_loot:"+room.clear_reward_chest_id),name+" ordinary room rolls no chest loot")
 func hidden(name: String) -> void:
 	var door = stage.get_node("SecretPassages/"+name)
 	var root_room = stage.get_node("SecretRooms/"+name)
@@ -134,7 +134,7 @@ func walk(points: PackedVector3Array,label: String) -> void:
 	check(actor.global_position.distance_to(destination) < 0.5,label+" physical connected route arrives at "+str(actor.global_position))
 	actor.set_physics_process(false)
 func run() -> void:
-	if not ("N183" in OS.get_user_data_dir() or "N184" in OS.get_user_data_dir() or "N185" in OS.get_user_data_dir()):
+	if not ("N183" in OS.get_user_data_dir() or "N184" in OS.get_user_data_dir() or "N185" in OS.get_user_data_dir() or "CompactN190" in OS.get_user_data_dir()):
 		quit(3)
 		return
 	manager = root.get_node("GameManager")

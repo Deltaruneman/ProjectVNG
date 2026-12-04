@@ -226,7 +226,7 @@ func _layout() -> void:
 	var size := get_viewport().get_visible_rect().size
 	_badge.position = Vector2(maxf(4.0, size.x - 58.0), size.y - 82.0)
 	_badge.size = Vector2(54.0, 24.0)
-	_toast.position = Vector2(10.0, size.y * 0.16)
+	_toast.position = Vector2(10.0, maxf(94.0, size.y * 0.16))
 	_toast.size = Vector2(maxf(1.0, size.x - 20.0), 40.0)
 	_encounter.position = Vector2(4.0, 38.0)
 	_encounter.size = Vector2(maxf(1.0, size.x - 8.0), 20.0)

@@ -1,0 +1,106 @@
+[
+  {
+    "file": "inventory_menu.before.txt",
+    "purpose": "Pre-existing source snapshot preserving incoming N191 work"
+  },
+  {
+    "file": "alignment-final.log",
+    "purpose": "Final native fixture raw log or exit code"
+  },
+  {
+    "file": "alignment-final.exit.txt",
+    "purpose": "Final native fixture raw log or exit code"
+  },
+  {
+    "file": "footer-final.log",
+    "purpose": "Final native fixture raw log or exit code"
+  },
+  {
+    "file": "footer-final.exit.txt",
+    "purpose": "Final native fixture raw log or exit code"
+  },
+  {
+    "file": "review-final.log",
+    "purpose": "Final native fixture raw log or exit code"
+  },
+  {
+    "file": "review-final.exit.txt",
+    "purpose": "Final native fixture raw log or exit code"
+  },
+  {
+    "file": "n196-baseline.log",
+    "purpose": "Pre-fix reproduction image/log/exit; historical"
+  },
+  {
+    "file": "n196-baseline.exit.txt",
+    "purpose": "Pre-fix reproduction image/log/exit; historical"
+  },
+  {
+    "file": "n196-loadout-rounding-history.log",
+    "purpose": "Historical intermediate fixture failure; excluded from acceptance"
+  },
+  {
+    "file": "baseline-1836x935.png",
+    "purpose": "Pre-fix reproduction image/log/exit; historical"
+  },
+  {
+    "file": "consumables-1280x720.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "consumables-1836x935.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "consumables-720x1280.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "consumables-720x720.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "equipment-1280x720.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "equipment-1836x935.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "equipment-720x1280.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "equipment-720x720.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "farm_items-1280x720.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "farm_items-1836x935.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "farm_items-720x1280.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "farm_items-720x720.png",
+    "purpose": "Final native screenshot for named page and window size"
+  },
+  {
+    "file": "hashes.json",
+    "purpose": "Source/trial SHA256 equality"
+  },
+  {
+    "file": "results.json",
+    "purpose": "Measured final assertions/exits/diagnostics"
+  },
+  {
+    "file": "README.md",
+    "purpose": "Scope, verification conditions, artifact guide, diagnostics and limits"
+  }
+]

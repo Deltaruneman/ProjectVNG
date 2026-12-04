@@ -1,0 +1,72 @@
+[
+  {
+    "file": "levels/level_1/basement_1.tscn",
+    "source": "97e76a966a12b6191df121c6385c331ecd49f015f5789f7e601cb156d564d2b5",
+    "trial": "97e76a966a12b6191df121c6385c331ecd49f015f5789f7e601cb156d564d2b5"
+  },
+  {
+    "file": "levels/level_1/basement_2.tscn",
+    "source": "07b40c47fac96b0d7b91318ba6c89e4038f9f4c033679711fc75f4250ebd22be",
+    "trial": "07b40c47fac96b0d7b91318ba6c89e4038f9f4c033679711fc75f4250ebd22be"
+  },
+  {
+    "file": "levels/level_1/basement_3.tscn",
+    "source": "ff6007c44d7de3d337e438bbbe87e56f6066e4f8a18634ba554da7788ba37b06",
+    "trial": "ff6007c44d7de3d337e438bbbe87e56f6066e4f8a18634ba554da7788ba37b06"
+  },
+  {
+    "file": "levels/level_1/basement_story.gd",
+    "source": "a52e55f6be5356e42735575d75cee77ed5df5c2a9c0cbe3785a1b59f0cdb4696",
+    "trial": "a52e55f6be5356e42735575d75cee77ed5df5c2a9c0cbe3785a1b59f0cdb4696"
+  },
+  {
+    "file": "levels/level_1/basement_compact/route_guide.gd",
+    "source": "c59811c0abc3e1b57487a9adb3823197e7fc0a83cdf757a770bbed07d2c36685",
+    "trial": "c59811c0abc3e1b57487a9adb3823197e7fc0a83cdf757a770bbed07d2c36685"
+  },
+  {
+    "file": "levels/level_1/basement_expansion/fairy_seal.gd",
+    "source": "b4b03473ae4f389438566a34bf8d48568f03c06a9203f85bf33b3639d2f32fa6",
+    "trial": "b4b03473ae4f389438566a34bf8d48568f03c06a9203f85bf33b3639d2f32fa6"
+  },
+  {
+    "file": "levels/level_1/basement_expansion/fairy_passage.gd",
+    "source": "5fed81124e099aed8f4c9dcfa5dc05116f871a36394e32a184241376a7e4757f",
+    "trial": "5fed81124e099aed8f4c9dcfa5dc05116f871a36394e32a184241376a7e4757f"
+  },
+  {
+    "file": "levels/level_1/basement_expansion/fairy_passage.tscn",
+    "source": "9545f29d7d60a280c61d046489402d02917aaa643e043b3398f824b217f28021",
+    "trial": "9545f29d7d60a280c61d046489402d02917aaa643e043b3398f824b217f28021"
+  },
+  {
+    "file": "dialog/timelines/basement_annex_opened.dtl",
+    "source": "6f2843fecf02bc6fef9f3bf4249f333455223dad450643183d18fa1d100b9be0",
+    "trial": "6f2843fecf02bc6fef9f3bf4249f333455223dad450643183d18fa1d100b9be0"
+  },
+  {
+    "file": "tests/dark_fairy_annex_check.gd",
+    "source": "0bc9876fdb55a86a8ca4976fb215ae4e06ae4e89e3d9ec9a5432b58abf02a196",
+    "trial": "0bc9876fdb55a86a8ca4976fb215ae4e06ae4e89e3d9ec9a5432b58abf02a196"
+  },
+  {
+    "file": "tests/basement_compact_check.gd",
+    "source": "e6cc6f1f81a91970ad0c0078990139e07d55c9275efe55b40d895489ab39e316",
+    "trial": "e6cc6f1f81a91970ad0c0078990139e07d55c9275efe55b40d895489ab39e316"
+  },
+  {
+    "file": "tests/basement_expansion_editing_check.gd",
+    "source": "600ee34e582bb19313a4f540c15c92bfb975771aee09ce41a737d5eb44407781",
+    "trial": "600ee34e582bb19313a4f540c15c92bfb975771aee09ce41a737d5eb44407781"
+  },
+  {
+    "file": "tests/box_puzzle_check.gd",
+    "source": "cfe0f95955c840242aba11c88f1d1852ac42e2902095cb4e6b7f6f400df885d6",
+    "trial": "cfe0f95955c840242aba11c88f1d1852ac42e2902095cb4e6b7f6f400df885d6"
+  },
+  {
+    "file": "tests/demon_slime_boss_check.gd",
+    "source": "4454662400e8da0dc34b8aec5ae7efc313c424ae2b32266838b7c260441680bb",
+    "trial": "4454662400e8da0dc34b8aec5ae7efc313c424ae2b32266838b7c260441680bb"
+  }
+]

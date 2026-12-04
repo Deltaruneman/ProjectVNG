@@ -54,6 +54,7 @@ directories/dtl_directory={
 "basement_2_arrival": "res://dialog/timelines/basement_2_arrival.dtl",
 "basement_2_clear": "res://dialog/timelines/basement_2_clear.dtl",
 "basement_3_arrival": "res://dialog/timelines/basement_3_arrival.dtl",
+"basement_annex_opened": "res://dialog/timelines/basement_annex_opened.dtl",
 "basement_executioner_intro": "res://dialog/timelines/basement_executioner_intro.dtl",
 "basement_necromancer_intro": "res://dialog/timelines/basement_necromancer_intro.dtl",
 "basement_practice": "res://dialog/timelines/basement_practice.dtl",
@@ -73,6 +74,7 @@ directories/dtl_directory={
 "possession": "res://dialog/timelines/possession.dtl",
 "prison_notebook": "res://dialog/timelines/prison_notebook.dtl",
 "seed_merchant": "res://dialog/timelines/seed_merchant.dtl",
+"sky_mist_gate": "res://dialog/timelines/sky_mist_gate.dtl",
 "undead_executioner_intro": "res://dialog/timelines/undead_executioner_intro.dtl"
 }
 layout/style_directory={
@@ -102,6 +104,10 @@ import/blender/enabled=false
 [global_group]
 
 grabbable=""
+
+[gui]
+
+theme/custom="res://ui/readable_theme.tres"
 
 [importer_defaults]
 

@@ -1,0 +1,202 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:52)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS starter_blade direction0 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS starter_blade direction1 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS starter_blade direction2 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS starter_blade direction3 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS starter_blade direction4 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS starter_blade direction5 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS starter_blade direction6 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS starter_blade direction7 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS sword direction0 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS sword direction1 first native click deals exactly1 contact HP=100.0->98.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS sword direction2 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS sword direction3 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS sword direction4 first native click deals exactly1 contact HP=100.0->98.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS sword direction5 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS sword direction6 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS sword direction7 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+PASS axe direction0 first native click deals exactly1 contact HP=100.0->97.0
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+PASS axe direction1 first native click deals exactly1 contact HP=100.0->97.0
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+PASS axe direction2 first native click deals exactly1 contact HP=100.0->97.0
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+PASS axe direction3 first native click deals exactly1 contact HP=100.0->97.0
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+PASS axe direction4 first native click deals exactly1 contact HP=100.0->97.0
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+PASS axe direction5 first native click deals exactly1 contact HP=100.0->97.0
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+PASS axe direction6 first native click deals exactly1 contact HP=100.0->97.0
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+PASS axe direction7 first native click deals exactly1 contact HP=100.0->97.0
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS spear direction0 first native click deals exactly1 contact HP=100.0->98.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS spear direction1 first native click deals exactly1 contact HP=100.0->98.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS spear direction2 first native click deals exactly1 contact HP=100.0->98.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS spear direction3 first native click deals exactly1 contact HP=100.0->98.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS spear direction4 first native click deals exactly1 contact HP=100.0->98.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS spear direction5 first native click deals exactly1 contact HP=100.0->98.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS spear direction6 first native click deals exactly1 contact HP=100.0->98.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS spear direction7 first native click deals exactly1 contact HP=100.0->98.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS dagger direction0 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS dagger direction1 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS dagger direction2 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS dagger direction3 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS dagger direction4 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS dagger direction5 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS dagger direction6 first native click deals exactly1 contact HP=100.0->99.0
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS dagger direction7 first native click deals exactly1 contact HP=100.0->99.0
+PASS res://scenes/enemies/skeleton/skeleton_warrior.tscn first attributed hit accepted
+FAIL res://scenes/enemies/skeleton/skeleton_warrior.tscn next hit during hurt still deals damage
+PASS res://scenes/enemies/skeleton/skeleton_warrior.tscn second hurt hit does not restart animation
+FAIL res://scenes/enemies/skeleton/skeleton_warrior.tscn native attributed damage during hurt+stun accepted
+PASS res://scenes/enemies/skeleton/skeleton_warrior.tscn damage does not consume stun status
+PASS res://scenes/enemies/skeleton/skeleton_mage.tscn first attributed hit accepted
+FAIL res://scenes/enemies/skeleton/skeleton_mage.tscn next hit during hurt still deals damage
+PASS res://scenes/enemies/skeleton/skeleton_mage.tscn second hurt hit does not restart animation
+FAIL res://scenes/enemies/skeleton/skeleton_mage.tscn native attributed damage during hurt+stun accepted
+PASS res://scenes/enemies/skeleton/skeleton_mage.tscn damage does not consume stun status
+PASS res://scenes/enemies/arcane/evil_wizard_1.tscn first attributed hit accepted
+FAIL res://scenes/enemies/arcane/evil_wizard_1.tscn next hit during hurt still deals damage
+PASS res://scenes/enemies/arcane/evil_wizard_1.tscn second hurt hit does not restart animation
+FAIL res://scenes/enemies/arcane/evil_wizard_1.tscn native attributed damage during hurt+stun accepted
+PASS res://scenes/enemies/arcane/evil_wizard_1.tscn damage does not consume stun status
+PASS res://scenes/enemies/crab/crab.tscn first attributed hit accepted
+FAIL res://scenes/enemies/crab/crab.tscn next hit during hurt still deals damage
+PASS res://scenes/enemies/crab/crab.tscn second hurt hit does not restart animation
+FAIL res://scenes/enemies/crab/crab.tscn native attributed damage during hurt+stun accepted
+PASS res://scenes/enemies/crab/crab.tscn damage does not consume stun status
+PASS res://scenes/enemies/training_dummy.tscn first attributed hit accepted
+PASS res://scenes/enemies/training_dummy.tscn next hit during hurt still deals damage
+PASS res://scenes/enemies/training_dummy.tscn second hurt hit does not restart animation
+PASS res://scenes/enemies/training_dummy.tscn native attributed damage during hurt+stun accepted
+PASS res://scenes/enemies/training_dummy.tscn damage does not consume stun status
+PASS fallback first attributed hit accepted
+FAIL fallback next hit during hurt still deals damage
+PASS fallback second hurt hit does not restart animation
+FAIL fallback native attributed damage during hurt+stun accepted
+PASS fallback damage does not consume stun status
+FAIL fallback completion cannot end longer stun ordering=false
+FAIL stun restores original physics after fallback ordering=false
+PASS fallback completion cannot end longer stun ordering=true
+PASS stun restores original physics after fallback ordering=true
+Player: changing from state Idle to Attack
+PASS native first melee into stunned hurt enemy reaches hitbox
+FAIL native first melee into stunned hurt enemy reduces HP
+ENEMY_HIT_RECEPTION_RESULT 63/76 FAILURES=13

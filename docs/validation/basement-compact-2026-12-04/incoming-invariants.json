@@ -1,0 +1,7 @@
+{
+  "floor_delta": true,
+  "wall_delta": true,
+  "removed_wall_delta": true,
+  "intro_floor_footprint_before": 768,
+  "intro_floor_footprint_now": 384
+}

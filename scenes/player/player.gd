@@ -160,6 +160,7 @@ var _health_regen_elapsed := 0.0
 var _health_regen_rank := 0
 var stamina_exhausted := false
 const MAX_RAGE := 100.0
+const NORMAL_HIT_RAGE := 10.0
 const NORMAL_ICE_SLOW_DURATION := 1.0
 const NORMAL_LIGHTNING_STUN_DURATION := 0.2
 const NORMAL_WIND_SPEED_MULTIPLIER := 1.25
@@ -653,7 +654,9 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.25):
+	if event is InputEventKey and event.is_action_pressed("attack"):
+		_melee_pointer_input = false
+	elif event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.25):
 		_melee_pointer_input = false
 	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
 		_melee_pointer_input = false
@@ -1081,7 +1084,7 @@ func _on_attack_hit(_area: Area3D) -> void:
 	if rewards != null:
 		rewards.on_melee_hit(self, _area)
 	_try_blood_charm_heal()
-	_gain_rage(12.5)
+	_gain_rage(NORMAL_HIT_RAGE)
 
 
 func _on_skill_hit(area: Area3D, elemental_form: String = "") -> void:

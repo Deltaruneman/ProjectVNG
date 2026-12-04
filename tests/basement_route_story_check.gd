@@ -90,6 +90,10 @@ func _run() -> void:
 	var b2 := await await_stage("res://levels/level_1/basement_2.tscn")
 	await ticks(4)
 	if dialogue.current_timeline != null:
+		# Finish the current reveal callback before intentionally cancelling the timeline.
+		# The interruption still precedes story_done, without racing Dialogic's text task.
+		dialogue.Text.skip_text_reveal()
+		await ticks(1)
 		dialogue.end_timeline(true)
 	await ticks()
 	check(not manager.flags.get("story_b2_arrival", false), "interrupted arrival stays unseen")

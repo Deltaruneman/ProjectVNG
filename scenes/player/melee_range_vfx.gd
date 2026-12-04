@@ -8,6 +8,9 @@ const BLADE_REGION := Rect2(22.0, 16.0, 88.0, 78.0)
 # Per-frame visible blade rows (+2px breathing room). Texture Y maps to
 # world-space width, so transparent padding no longer shrinks the cut.
 const BLADE_ROWS := [Vector2(16, 78), Vector2(36, 40), Vector2(35, 52), Vector2(32, 60), Vector2(29, 65), Vector2(26, 67), Vector2(22, 58), Vector2(19, 60), Vector2(16, 62), Vector2(13, 65), Vector2(10, 68), Vector2(7, 57)]
+# The blade's opaque X span also changes. Texture X maps to world reach;
+# a fixed22..110 crop used to leave17–38% of the active damage depth invisible.
+const BLADE_COLUMNS := [Vector2(22,88),Vector2(22,70),Vector2(22,71),Vector2(22,74),Vector2(22,77),Vector2(24,78),Vector2(45,59),Vector2(45,62),Vector2(45,65),Vector2(45,67),Vector2(45,69),Vector2(45,72)]
 var _mesh: MeshInstance3D
 var _material: ShaderMaterial
 var _frames: SpriteFrames
@@ -74,6 +77,9 @@ func _set_frame(time: float) -> void:
 				return
 			var size := texture.atlas.get_size()
 			var crop := BLADE_REGION
+			if index < BLADE_COLUMNS.size():
+				crop.position.x = BLADE_COLUMNS[index].x
+				crop.size.x = BLADE_COLUMNS[index].y
 			if index < BLADE_ROWS.size():
 				crop.position.y = BLADE_ROWS[index].x
 				crop.size.y = BLADE_ROWS[index].y

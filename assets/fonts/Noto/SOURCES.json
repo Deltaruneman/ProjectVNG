@@ -1,0 +1,16 @@
+[
+  {
+    "name": "NotoSans",
+    "source": "https://github.com/google/fonts/tree/main/ofl/notosans",
+    "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/NotoSans%5Bwdth,wght%5D.ttf",
+    "license": "SIL Open Font License1.1",
+    "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+  },
+  {
+    "name": "NotoSerif",
+    "source": "https://github.com/google/fonts/tree/main/ofl/notoserif",
+    "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserif/NotoSerif%5Bwdth,wght%5D.ttf",
+    "license": "SIL Open Font License1.1",
+    "sha256": "4d8e6761424656867019081a1a01336f3cb086982682698714054fc33f782713"
+  }
+]

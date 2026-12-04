@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/arcane/evil_wizard_2.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/monsters/arcane/evolved/wizard_grandlunar.png" id="art"]
+[ext_resource type="AnimationLibrary" path="res://scenes/enemies/arcane/wizard_grandlunar_anims.tres" id="anims"]
+
+[node name="WizardGrandLunar" instance=ExtResource("base")]
+
+[node name="Sprite3D" parent="." index="0"]
+position = Vector3(0, 0, 0)
+pixel_size = 0.02375
+texture = ExtResource("art")
+hframes = 1
+vframes = 1
+frame = 0
+region_enabled = true
+region_rect = Rect2(0, 0, 181, 181)
+offset = Vector2(0, 78.5)
+alpha_scissor_threshold = 0.2
+
+[node name="AnimationPlayer" parent="." index="1"]
+libraries/ = ExtResource("anims")

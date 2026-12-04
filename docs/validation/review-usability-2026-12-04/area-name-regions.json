@@ -1,0 +1,305 @@
+{
+  "basement_1": {
+    "stage": "BASEMENT · B1",
+    "fallback": "Sảnh hầm ngục",
+    "regions": [
+      {
+        "id": "Main1",
+        "title": "Phòng tập",
+        "path": "B1/Room1/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "Main2",
+        "title": "Ngục đá",
+        "path": "B1/Room2/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "MainBoss",
+        "title": "Đại sảnh ngục quan",
+        "path": "B1/Room3/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "SideFight",
+        "title": "Hầm hài cốt",
+        "path": "B1/Expansion/Ossuary/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "Puzzle",
+        "title": "Kho niêm phong",
+        "path": null,
+        "position": [
+          -11,
+          2,
+          65
+        ],
+        "size": [
+          18,
+          4,
+          14
+        ]
+      },
+      {
+        "id": "RelicVault",
+        "title": "Hầm thánh vật",
+        "path": null,
+        "position": [
+          -11,
+          2,
+          25
+        ],
+        "size": [
+          8,
+          4,
+          8
+        ],
+        "visible": "B1/Expansion/RelicVault"
+      },
+      {
+        "id": "ForgottenCache",
+        "title": "Kho bị lãng quên",
+        "path": null,
+        "position": [
+          9,
+          2,
+          65
+        ],
+        "size": [
+          12,
+          4,
+          10
+        ],
+        "visible": "B1/Expansion/ForgottenCache"
+      },
+      {
+        "id": "SecretBoss",
+        "title": "Tế đàn Slime Quỷ",
+        "path": "B1/Expansion/SlimeArena/DemonSlime/Trigger/CollisionShape3D"
+      }
+    ]
+  },
+  "basement_2": {
+    "stage": "BASEMENT · B2",
+    "fallback": "Sảnh hầm ngục",
+    "regions": [
+      {
+        "id": "Main1",
+        "title": "Tiền sảnh",
+        "path": "B2/Room1/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "Main2",
+        "title": "Nhà giam",
+        "path": "B2/Room2/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "MainBoss",
+        "title": "Đại sảnh ngục quan",
+        "path": "B2/Room3/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "SideFight",
+        "title": "Thư khố niêm phong",
+        "path": "B2/Expansion/SealedArchive/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "Puzzle",
+        "title": "Phòng ấn cổ",
+        "path": null,
+        "position": [
+          -11,
+          2,
+          67
+        ],
+        "size": [
+          18,
+          4,
+          14
+        ]
+      },
+      {
+        "id": "RelicVault",
+        "title": "Hầm thánh vật",
+        "path": null,
+        "position": [
+          -11,
+          2,
+          27
+        ],
+        "size": [
+          8,
+          4,
+          8
+        ],
+        "visible": "B2/Expansion/RelicVault"
+      },
+      {
+        "id": "ForgottenCache",
+        "title": "Kho bị lãng quên",
+        "path": null,
+        "position": [
+          9,
+          2,
+          67
+        ],
+        "size": [
+          12,
+          4,
+          10
+        ],
+        "visible": "B2/Expansion/ForgottenCache"
+      },
+      {
+        "id": "SecretBoss",
+        "title": "Đấu trường ngục quan",
+        "path": "B2/Expansion/SealedArena/Warden/Trigger/CollisionShape3D"
+      }
+    ]
+  },
+  "basement_3": {
+    "stage": "BASEMENT · B3",
+    "fallback": "Hầm sâu",
+    "regions": [
+      {
+        "id": "Boss",
+        "title": "Điện Hắc Tiên",
+        "path": "B3/BossRoom/Trigger/CollisionShape3D"
+      }
+    ]
+  },
+  "castle": {
+    "stage": "LÂU ĐÀI",
+    "fallback": "Sảnh lâu đài",
+    "floors": [
+      "LÂU ĐÀI · TẦNG TRỆT",
+      "LÂU ĐÀI · LẦU TRÊN"
+    ],
+    "regions": [
+      {
+        "id": "Executioner",
+        "title": "Đấu trường Tử Thần",
+        "path": "UndeadExecutionerReward/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "UpperA",
+        "title": "Đại sảnh phía tây",
+        "path": "F2/Rooms/RoomA/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "UpperB",
+        "title": "Đại sảnh phía đông",
+        "path": "F2/Rooms/RoomB/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "UpperC",
+        "title": "Điện NightBorne",
+        "path": "F2/Rooms/RoomC/Trigger/CollisionShape3D"
+      }
+    ]
+  },
+  "castle_b2": {
+    "stage": "LÂU ĐÀI · B2",
+    "fallback": "Nội điện",
+    "climbing": "Thiên lộ",
+    "regions": [
+      {
+        "id": "Hall",
+        "title": "Đại sảnh vương miện",
+        "path": "Rooms/Hall/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "Armory",
+        "title": "Kho binh khí",
+        "path": "Rooms/Armory/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "Archives",
+        "title": "Thư viện nội điện",
+        "path": "Rooms/Archives/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "Observatory",
+        "title": "Điện sao",
+        "path": "Rooms/Observatory/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "Sanctum",
+        "title": "Điện canh tháp",
+        "path": "Rooms/Sanctum/Trigger/CollisionShape3D"
+      },
+      {
+        "id": "Reliquary",
+        "title": "Kho thánh vật",
+        "path": null,
+        "position": [
+          -38,
+          2,
+          44
+        ],
+        "size": [
+          16,
+          4,
+          20
+        ],
+        "visible": "SecretRooms/Reliquary"
+      },
+      {
+        "id": "Scribe",
+        "title": "Phòng thư tịch",
+        "path": null,
+        "position": [
+          78,
+          2,
+          44
+        ],
+        "size": [
+          16,
+          4,
+          20
+        ],
+        "visible": "SecretRooms/Scribe"
+      },
+      {
+        "id": "Alchemy",
+        "title": "Phòng giả kim cũ",
+        "path": null,
+        "position": [
+          -6,
+          2,
+          12
+        ],
+        "size": [
+          16,
+          4,
+          20
+        ],
+        "visible": "SecretRooms/Alchemy"
+      },
+      {
+        "id": "Treasury",
+        "title": "Kho báu hoàng gia",
+        "path": null,
+        "position": [
+          78,
+          2,
+          12
+        ],
+        "size": [
+          16,
+          4,
+          20
+        ],
+        "visible": "SecretRooms/Treasury"
+      },
+      {
+        "id": "CloudGate",
+        "title": "Cổng biển mây",
+        "path": "SkyAscent/SummitSunArch/MistGate/Trigger"
+      }
+    ]
+  },
+  "castle_summit": {
+    "stage": "LÂU ĐÀI",
+    "fallback": "Đỉnh tháp",
+    "regions": []
+  }
+}

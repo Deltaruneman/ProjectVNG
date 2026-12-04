@@ -1,66 +1,62 @@
-BASEMENT B1/B2 — NHÁNH HẦM NGỤC MỞ RỘNG (2026-12-04)
+BASEMENT COMPACT — N190/N193 (2026-12-04)
 
-Mở levels/level_1/basement_1.tscn hoặc basement_2.tscn trong Godot.
-Các ô được lưu trực tiếp bằng GridMap; không dựng lại bản đồ khi chạy.
+B1/B2 giữ tuyến chính, checkpoint f1_start/f2_start, boss và ID lưu cũ.
+Không còn vòng hành lang lớn phía tây. Sửa trực tiếp World/Floor, World/Wall trong scene.
+Các GridMap của kho/arena dùng cùng lưới gốc, không kéo lệch root nếu chưa dời toàn bộ ô/anchor.
+Không chạy generator Basement/mesh library.
 
-1. Sàn và tường
-   B1/World/Floor, Wall hoặc B2/World/Floor, Wall chứa cả tuyến chính và nhánh mới.
-   Ô 2x2m. Nhánh mới ở phía tây, giữa x=-58..-2, z=24..90.
-   B1 rẽ từ hành lang gần (17,31); B2 rẽ gần (45,29).
-   Có hai hành lang nối vòng ở x=-55 và x=-5. Mỗi phòng có cửa ở hai phía.
-   Sửa Floor và Wall tương ứng để mở rộng lối đi, đừng chỉ ẩn tường có va chạm.
-   Không chạy tool tạo Basement/mesh library để tránh ghi đè phần sửa tay.
+B1: Ossuary (-11,43), WardenStores cơ quan (-11,65), DemonSlime arena (-49,43).
+B2: SealedArchive (-11,45), RitualStudy cơ quan (-11,67), Executioner arena (-49,45).
+Phòng phụ chỉ một đợt quái hỗn hợp, config basement_compact/b1_skirmish hoặc b2_skirmish.tres.
+WardenStores: một thùng phải vòng qua vật cản để tới ấn (ít nhất4lần đẩy).
+RitualStudy: hai thùng dùng chung đường trên, cần phục vụ ấn xa trước (ít nhất9lần đẩy).
+box_room.tscn: puzzle_tier1/2; lưới cục bộ5x5, mỗi ô2m, gốc ô(2,2) ở tâm phòng.
+Đứng cạnh thùng và bấm F; giữa hai thùng thì chọn theo hướng nhìn. Không đẩy chéo/kéo thùng.
+Có các bục F: Lùi bước, Đặt lại màu xanh, Gợi ý2mức. Không mất HP/vật phẩm.
+Boxes/Goals/Obstacles/BoardInlay và các bục là node lưu trong prefab, sửa trực tiếp trong Godot.
+Cấu hình ô khởi đầu/ấn/vách theo tier ở box_puzzle.gd; dời vách phải khớp node Obstacles.
+Không dời riêng collider và hình thùng. Nghiệm BFS tái lập: tests/box_puzzle_reference.cjs.
+Giữ b1/b2_annex_2 và chest ID cũ; vị trí thùng lưu riêng để chết vẫn giữ tiến độ.
+Đã hoàn thành trong bản cũ thì cơ quan tự ở trạng thái xong; không nhận lại rương đã mở.
 
-2. Phòng chiến đấu
-   B1/Expansion/Ossuary, WardenStores.
-   B2/Expansion/SealedArchive, RitualStudy.
-   Mỗi phòng dùng BasementRoom và RoomWaveSpawner có sẵn, hai đợt quái.
-   Các child EastGate/WestGate phải nằm đúng cửa; Trigger nằm hẳn bên trong.
-   SpawnPoints, ClearReward, Decor và đèn có thể kéo sửa trong scene.
-   b1_waves.tres: bộ xương cận chiến/pháp sư; b2_waves.tres: thêm pháp sư/kiếm sĩ.
-   Không đổi clear_flag/chest_id đã dùng trong bản lưu. Nhân đôi phòng thì đặt ID mới.
-   Các phòng phụ không thay đổi điều kiện boss/lối sang tầng của tuyến chính.
+RelicVault phía bắc phòng đánh; ForgottenCache sát phía đông phòng cơ quan.
+Vách boss sát phía tây phòng đánh, mở điều kiện sau cơ quan; ánh sáng xanh và vết nứt báo hiệu.
+Vách/chest IDs giữ nguyên, boss Slime vẫn2phase; boss B2 giữ Executioner.
+ReturnToHall trong arena chỉ hoạt động sau chiến thắng: F đưa về ReturnAnchor cùng tầng,
+không đổi HP/gold/checkpoint; đây là lối tắt tường minh, không tự dịch chuyển sau trận.
 
-3. Hai kho báu ẩn mỗi tầng
-   Expansion/RelicVault, ForgottenCache chứa Floor/Wall, Treasure, đèn và đồ trang trí.
-   Root các kho ở gốc tọa độ, ô GridMap dùng cùng lưới với World/Floor.
-   RelicVaultDoor/ForgottenCacheDoor là vách mở bằng F sau khi dọn phòng chủ.
-   Inspector: flag, required_clear_flag, reveal_root. Không đổi ID của bản lưu cũ.
-   ConcealedWall là GridMap vách; WallCollision chặn cửa; SideGuards chống nhảy qua mép.
-   Khi mở, vách và va chạm cửa được gỡ, kho hiện ra; rương không chỉ hướng qua HUD.
-   FloorBoundary.floor_maps phải gồm các Floor ẩn để vùng an toàn bao quanh đúng.
+RouteGuide tại root Stage chứa Marker3D Main1/Main2/Boss/Exit.
+Mục tiêu chính và dấu vàng đổi theo cờ main-room, không đánh dấu bí mật chưa phát hiện.
+Đổi cửa/đường thì dời marker tương ứng và kiểm tra lại đường tìm/va chạm thực tế.
+B1 Room2 thu từ32x24 xuống24x16m, trigger20x12, spawn/crypt decor được dời theo.
+Đoạn vẽ tay bổ sung vào B1 được giữ nguyên dữ liệu ô, dùng làm đường nối trở lại tuyến chính.
 
-4. Boss bí mật B2
-   B2/Expansion/SealedArena, SealedArenaDoor. Lối rẽ ở (-55,57), vách tại (-63,57).
-   Dọn RitualStudy rồi lại gần vách và bấm F. Đi vào đấu trường mới khóa cửa và đánh.
-   SealedArena/Warden: ba lính canh, sau đó một Undead Executioner có cơ chế sẵn có.
-   Boss dùng intro B2 sẵn có lần đầu, không đổi boss tuyến chính hoặc Castle.
-   boss_waves.tres điều chỉnh thành phần; boss_room.tscn chứa vùng đấu, cửa, đèn/trụ.
-   Cờ riêng: b2_secret_warden_open, b2_secret_warden_clear; rương b2_secret_warden_reward.
-   B2/Pathfinder dùng navigation.gd cục bộ để đọc cả Floor chính và Floor đấu trường.
-   additional_floor_maps và obstacle_maps phải trỏ đúng Floor/Wall đấu trường.
-   Các GridMap này cần cùng cell_size và global_transform; không kéo root kho/đấu trường
-   lệch khỏi gốc mà chưa cập nhật lưới. Sửa ô trực tiếp hoặc dời đồng bộ các ô/anchor.
+Kiểm tra rendered: phòng/gates/cơ quan/F/bí mật/boss/lối tắt/lưu-đọc/chết/checkpoint,
+scene edit-save, waves và story. Kết quả/giới hạn: docs/validation/basement-compact-2026-12-04/README.md.
 
-5. Tiến trình và kiểm tra lại sau khi chỉnh
-   Giữ f1_start, f2_start và các ID bsm1/bsm2 cũ. Checkpoint tự nhận khi sang tầng.
-   Phòng phụ, khám phá, boss và rương có trạng thái lưu riêng; chết không cho nhận lại.
-   Đang đánh dở thì chết: hồi sinh ở checkpoint tầng, trận chưa xong bắt đầu lại.
-   Sau đổi hình học, thử đi cả hai hướng, khóa cửa, vùng rơi, spawn quái, bí mật,
-   lưu/đọc lại và sang tầng trong bản thử có thư mục lưu riêng.
-   Bằng chứng và giới hạn kiểm tra: docs/validation/basement-expansion-2026-12-04/README.md.
+Rương thưởng: floor_clear_chest.tscn dùng Visual → dungeon_chest.tscn, model KayKit CC0,
+nắp xoay riêng/ánh sáng/âm thanh mở. Sprite3D cũ ẩn để tương thích. Không đổi loot/save IDs.
+Ảnh trước/sau và kiểm tra UI/combat: docs/validation/review-usability-2026-12-04/README.md.
 
-6. Demon Slime bí mật B1 — yêu cầu bổ sung
-   B1/Expansion/SlimeArena, SlimeArenaDoor; nhánh tại (-55,57), vách tại (-63,57).
-   Dọn WardenStores rồi F mở vách; vào arena mới khóa cửa và xuất hiện lính canh/boss.
-   SlimeArena/DemonSlime dùng slime_room.tscn và slime_waves.tres.
-   Cờ riêng: b1_secret_slime_open, b1_secret_slime_clear; rương b1_secret_slime_reward.
-   B1/Pathfinder đọc thêm SlimeArena/Floor qua navigation.gd; Wall arena nằm trong obstacle_maps.
-   Scene boss: scenes/enemies/demon_slime/demon_slime.tscn; script cùng thư mục.
-   Dùng đủ60frame của bộ asset người dùng cung cấp, mỗi frame100ms.
-   Phase1: Cleave đơn. Còn50% HP: phase2 một chiều, không hồi máu;
-   di chuyển nhanh hơn20%, cooldown còn70%, hai Cleave liên tiếp có báo trước từng nhát.
-   Thanh HP dùng cùng texture Dark Fairy, tên/phase ở giữa trên; chỉ hiện khi giao chiến.
-   Vùng báo trước là viền rỗng nhấp nháy, sát thương ở frame11 của Cleave.
-   Đỡ đòn ngắt combo và dùng animation trúng đòn; chết chạy hết22frame rồi mới hoàn tất.
-   Bằng chứng boss: docs/validation/demon-slime-boss-2026-12-04/README.md.
+N195 — Tên phòng không còn là tag Label3D trong thế giới. AreaNameHUD hiển thị góc dưới trái.
+Sửa tên tại AreaNames/<region>/display_name ở scene B1/B2/B3. source_bounds tham chiếu
+Trigger thật của phòng; region_size/position dùng cho phòng puzzle/kho ẩn không có Trigger.
+visible_with phải trỏ đúng root kho ẩn để không lộ tên trước khi mở vách.
+Giữ hướng dẫn puzzle, chữ F và gợi ý vết nứt cạnh đối tượng; chúng không phải tên khu vực.
+
+N199/N200 — Boss và báo hiệu (2026-12-04)
+BossCatalog(scripts/boss_catalog.gd) liệt kê6 boss hiện có và native attack dùng để giới thiệu, đồng thời phân loại rương combat. BasementRoom/ClearPortal phân loại trước khi dọn actor từ save. BoxPuzzle và rương bí mật dùng đường thưởng riêng, giữ nguyên. BossPresentation tự gắn từ EnemyCharacter chỉ khi thuộc Stage thật: giữ AI, cho gravity native đặt chân xuống sàn, đợi phòng khóa + hội thoại, pause/zoom theo alpha-bounds toàn hoạt ảnh, diễn visual-only đầy đủ, trả camera/control/HUD rồi mới đánh. Không có method gây sát thương/projectile trong clone trình diễn; animation gốc giữ nguyên. Common HP HUD ui/boss_health_hud.gd dùng chung cho6 boss; Fairy giữ Bar/Name và đoạn defeat gốc. Thay boss mới phải khai báo profile/attack hợp lệ.
+EnemyTactics dùng BossTelegraph cho lane lướt:3 chevron tăng sáng theo windup, viền vát/ánh sáng nhẹ và charge pixelfx rune-circle. Ring/sector có đường khắc bên trong; đường ngoài vẫn báo phạm vi cũ. Đồng hồ hiệu ứng chỉ advance từ đòn sở hữu nên freeze/pause/parry/death không để VFX chạy riêng. N200 không đổi0.45/0.65s windup, tốc độ/độ dài lướt hay hitbox. Art MIT và metadata ở assets/effects/pixelfx/arcane/rune-circle/.
+
+N201/N202 — Kiểu boss, vùng chém và HUD góc trái (2026-12-04)
+BossIntroTitle dùng chữ lớn/dải nghiêng theo Dark Fairy gốc, BOSS ENCOUNTER và palette từ BossCatalog.accent; HUD boss giữ texture HP gốc và tên/phase chữ trắng, bỏ khung menu và số HP. boss_health_fill.gdshader chỉ đổi pixel đỏ của phần fill; frame vàng/empty đen giữ nguyên. Màu Fairy tím, Bringer tím trầm, Nightborne xanh tím, Slime cam, Executioner đỏ, Necromancer xanh lục. Giao chiến/đoạn camera/đòn mẫu không đổi.
+MeleeRangeFX có cả BLADE_ROWS và BLADE_COLUMNS theo core pixel từng frame của sheet hiện có. Khi thay sheet phải đo lại crop cả chiều ngang và chiều dài; không chỉnh hitbox để khớp vùng trong suốt. Đợt này không đổi shape/tầm/timing/damage hay bitmap slash. Parry dùng body idle không có kiếm vẽ sẵn và suppress_blade lease, nhả đúng khi timeout/cancel/success->attack/death.
+AreaNameHUD dùng panel tối đa96logical px, font6/8, inset trái4px; lấy MenuShortcuts của Player/Hud để căn đáy cùng hàng bên trái toàn bộ thanh kỹ năng. Resize defer và refresh nhẹ theo HUD; tên dài ellipsis. Region/secret/save/name selection giữ nguyên.
+
+
+N203 — Dark Fairy post-boss exploration (2026-12-04)
+The B1/B2 annex connector is sealed until the actual native B3 boss-room completion flag bsm3_boss. story_dark_fairy_defeat alone is deliberately insufficient because that dialogue precedes the defeat cinematic. FairySeal is independent of every combat room gate; do not add it to a room's entry_gates/exit_gates. B1 connector has a 12m seal to cover the preserved painted wider approach; B2 uses 6m. Its inherited10m physical barrier also blocks double jump. Existing main route remains separate.
+After victory BasementStory plays basement_annex_opened.dtl once (story_basement_annex_opened). Interrupted text retries under the established story_done contract. Existing completed bsm3_boss saves unlock automatically.
+Saved F stairs: B3/ToAnnexB2 (39,1,32) -> B2/Expansion/ReturnToB3 (arrival22,1.2,45); B2/Expansion/ToAnnexB1 (7,1,45) -> B1/Expansion/ReturnToAnnexB2 (arrival10,1.2,43). Both have reciprocal returns. Destination spawn is3m beside each doorway, outside its trigger; no automatic transition on arrival. Signs, arch, KayKit stairs and light are hidden until completion. F checks live Player overlap, health, pause/dialogue/loading and completion. Retain unique IDs b3_annex_return, b2_annex_from_b3, b2_annex_from_b1, b1_annex_from_b2. No original floor/wall arrays or mesh libraries changed.
+Focused test: tests/dark_fairy_annex_check.gd, custom user directory containing FairyN203 only. Evidence/status: docs/validation/dark-fairy-annex-2026-12-04. Native validation results recorded after running; natural campaign/newcomer acceptance remains separ     
+N203 final:710selected native assertions/4exits0/no script errors. Postboss RouteGuide describes annex/new stairs and hides obsolete main-exit gold cue, retaining combat/puzzle instructions. See evidence README.

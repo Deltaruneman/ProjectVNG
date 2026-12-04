@@ -30,11 +30,14 @@ const CHEST := preload("res://levels/objects/experience_point/floor_clear_chest.
 var is_cleared := false
 var _remaining: Array[EnemyCharacter] = []
 var _had_enemies := false
+var _boss_encounter := false
 var _locked_in := false
 var night_at_entry := false
 
 
 func _ready() -> void:
+	# Classify before restored enemies are removed; secret/puzzle chests use their own flow.
+	_boss_encounter = preload("res://scripts/boss_catalog.gd").room_has_boss(self)
 	if clear_flag.is_empty():
 		push_error("%s thiếu clear_flag." % get_path())
 	var trigger := get_node_or_null("Trigger") as Area3D
@@ -145,7 +148,7 @@ func _complete(animated: bool) -> void:
 	if animated and wave_spawner != null:
 		wave_spawner.play_gate_sound(false)
 	# Rương chỉ rơi ở phòng thật sự có quái; floor_clear_chest tự nhớ đã nhặt hay chưa.
-	if clear_reward != null and _had_enemies:
+	if clear_reward != null and _had_enemies and _boss_encounter:
 		var chest := CHEST.instantiate()
 		if not clear_reward_chest_id.is_empty():
 			chest.set("chest_id", clear_reward_chest_id)

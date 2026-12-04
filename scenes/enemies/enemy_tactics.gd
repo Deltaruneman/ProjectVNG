@@ -39,18 +39,15 @@ func begin(offset: Vector3, boss: bool = false) -> void:
 	actor.set("state", &"windup")
 	actor.stop_horizontal()
 	actor.anim_player.pause()
-	warning = MeshInstance3D.new()
-	var mesh := BoxMesh.new()
-	mesh.size = Vector3(1.25 if boss else 0.8, 0.025, 2.6 if boss else 1.5)
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.albedo_color = Color(1.0, 0.8, 0.1, 0.65) if boss or float(actor.get("retaliation") if "retaliation" in actor else 0.0) > 0.0 else Color(1.0, 0.35, 0.08, 0.55)
-	mesh.material = material
-	warning.mesh = mesh
+	warning = preload("res://scenes/enemies/castle/boss_telegraph.gd").new()
+	var depth := 2.6 if boss else 1.5
+	var tint := Color(1.0,0.78,0.28) if boss or float(actor.get("retaliation") if "retaliation" in actor else 0.0) > 0.0 else Color(1.0,0.48,0.16)
+	warning.setup_rectangle(1.25 if boss else 0.8,depth,tint)
+	warning.set_duration(windup)
+	warning.add_charge(depth,boss)
 	actor.add_child(warning)
-	warning.position = direction * mesh.size.z * 0.5 + Vector3.UP * 0.05
-	warning.rotation.y = atan2(direction.x, direction.z)
+	warning.position = direction*depth*0.5+Vector3.UP*0.05
+	warning.rotation.y = atan2(direction.x,direction.z)
 
 func update(delta: float) -> bool:
 	if actor.get("state") == &"windup" and (not is_instance_valid(actor.found_player) or actor.found_player.health <= 0):
@@ -58,6 +55,7 @@ func update(delta: float) -> bool:
 		actor.set("state", &"idle")
 		return false
 	if actor.get("state") == &"windup":
+		if is_instance_valid(warning): warning.advance(delta)
 		windup -= delta
 		actor.stop_horizontal()
 		if windup <= 0.0:

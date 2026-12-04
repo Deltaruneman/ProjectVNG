@@ -4,12 +4,22 @@ extends InteractiveArea3D
 @export var required_clear_flag := ""
 @export var reveal_root: Node3D
 var opened := false
+var _clue_ready := false
+var _clue: Label3D
 
 func _ready() -> void:
 	super._ready()
 	_prompt.text = "F: Kiểm tra vách tường"
 	_prompt.font_size = 26
 	interacted.connect(_discover)
+	_clue = Label3D.new()
+	_clue.font_size = 22
+	_clue.pixel_size = 0.01
+	_clue.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_clue.position.y = 2.4
+	_clue.text = "Vết nứt • có tiếng động phía sau"
+	_clue.hide()
+	add_child(_clue)
 	if bool(GameManager.flags.get(flag, false)):
 		_apply_open()
 	elif is_instance_valid(reveal_root):
@@ -24,9 +34,19 @@ func _someone_can_interact() -> bool:
 	return false
 
 func _process(_delta: float) -> void:
+	if not opened and not _clue_ready and GameManager.is_door_unlocked(required_clear_flag):
+		_clue_ready = true
+		$LightLeak.light_color = Color(0.3, 1, 0.65)
+		$LightLeak.light_energy = 2.0
 	var eligible := _someone_can_interact()
 	_prompt.visible = eligible
 	set_process_unhandled_input(eligible)
+	_clue.visible = not opened and _clue_ready and _player_near()
+
+func _player_near() -> bool:
+	var stage = GameManager.current_stage
+	if not is_instance_valid(stage): return false
+	return stage.player.global_position.distance_to(global_position) < 8 and stage.player.health > 0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_echo():
@@ -45,6 +65,7 @@ func _apply_open() -> void:
 	$ConcealedWall.clear()
 	$WallCollision.set_deferred("collision_layer", 0)
 	$LightLeak.hide()
+	if _clue != null: _clue.hide()
 	_prompt.hide()
 	set_process_unhandled_input(false)
 	if is_instance_valid(reveal_root):

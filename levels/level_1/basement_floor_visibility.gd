@@ -73,16 +73,18 @@ func _spawn_b1_chest() -> void:
 	if chest_spot == null or b1_zones == null:
 		return
 	var active_zone_count := 0
+	var has_boss := false
 	for child: Node in b1_zones.get_children():
 		if not child is EnemyZone:
 			continue
 		var zone := child as EnemyZone
 		if zone.enemy_scene == null or zone.clear_kills <= 0:
 			continue
+		if preload("res://scripts/boss_catalog.gd").PROFILES.has(zone.enemy_scene.resource_path): has_boss = true
 		active_zone_count += 1
 		if not zone.is_cleared():
 			return
-	if active_zone_count == 0:
+	if active_zone_count == 0 or not has_boss:
 		return
 	for child: Node in chest_spot.get_children():
 		if child.name == "FloorClearChest":

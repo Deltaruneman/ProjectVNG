@@ -8,6 +8,21 @@ var _has_temporary_position := false
 var _attack_position := Vector3.ZERO
 var _attack_rotation := Vector3.ZERO
 var _has_attack_pose := false
+var _guarding := false
+var _guard_amount := 0.0
+var _guard_deflection := 0.0
+
+func set_guarding(value: bool) -> void:
+	_guarding = value
+	if not value:
+		_guard_amount = 0.0
+		_guard_deflection = 0.0
+	update_held_pose()
+
+func set_guard_pose(amount: float, deflection: float) -> void:
+	_guard_amount = clampf(amount, 0.0, 1.0)
+	_guard_deflection = clampf(deflection, 0.0, 1.0)
+	update_held_pose()
 
 func set_temporary_position(local_position: Vector3) -> void:
 	_temporary_position = local_position
@@ -62,6 +77,9 @@ func update_held_pose() -> void:
 	# Use the billboard plane so the grip remains attached at the elevated angle.
 	var hand_x := 7.0 if facing in ["down", "right"] else -7.0
 	var hand_y := body.texture.get_height() / float(body.vframes) * 0.5 + body.offset.y - 48.0
+	if _guarding:
+		hand_x = lerpf(hand_x, signf(hand_x) * (3.0 + 5.0 * _guard_deflection), _guard_amount)
+		hand_y += (5.0 + 2.0 * _guard_deflection) * _guard_amount
 	global_position = body.global_position + (camera.global_basis.x * hand_x + camera.global_basis.y * hand_y) * body.pixel_size
 	var tip_angle := deg_to_rad(-signf(hand_x) * 30.0)
 	if facing == "right":
@@ -70,6 +88,10 @@ func update_held_pose() -> void:
 	elif facing == "left":
 		# Camera-plane -90° projects as a clockwise quarter-turn on screen.
 		tip_angle = deg_to_rad(30.0)
+	if _guarding:
+		# Raise across the chest, then sweep outward on a confirmed deflection.
+		var side := 1.0 if facing in ["left", "up"] else -1.0
+		tip_angle = lerp_angle(tip_angle, -side * 0.7 + side * 0.9 * _guard_deflection, _guard_amount)
 	var tip := Vector2.DOWN.rotated(tip_angle)
 	if sprite.texture != null:
 		var size := sprite.texture.get_size()

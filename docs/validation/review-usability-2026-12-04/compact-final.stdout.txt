@@ -1,0 +1,172 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS automatic floor checkpoint retained
+PASS main objective without secret spoilers
+PASS one mixed fight plus mechanism replaces repeated wave rooms
+PASS B1-junction-to-entry native movement starts
+PASS B1-junction-to-entry physically arrives (-0.0, 1.010898, 43.0)
+PASS B1-junction-to-entry grounded on authored tiles
+PASS compact combat center native movement starts
+PASS compact combat center physically arrives (-11.0, 1.010898, 43.0)
+PASS compact combat center grounded on authored tiles
+PASS Ossuary actual overlap starts fight
+PASS Ossuary gate locks
+PASS Ossuary physical gate
+PASS Ossuary gate locks
+PASS Ossuary physical gate
+PASS Ossuary gate locks
+PASS Ossuary physical gate
+PASS Ossuary gate locks
+PASS Ossuary physical gate
+PASS Ossuary native live wave
+PASS Ossuary AI/union navigation
+PASS Ossuary AI/union navigation
+PASS Ossuary AI/union navigation
+PASS Ossuary AI/union navigation
+PASS Ossuary finite authored waves cleared by native damage
+PASS Ossuary gate reopens
+PASS Ossuary physical gate
+PASS Ossuary gate reopens
+PASS Ossuary physical gate
+PASS Ossuary gate reopens
+PASS Ossuary physical gate
+PASS Ossuary gate reopens
+PASS north combat gate releases while concealed vault wall stays sealed
+PASS Ossuary single native reward
+PASS Ossuary unique loot
+PASS RelicVault clue immediately eligible with host completion
+PASS RelicVault no secret spoiler
+PASS RelicVault real F opens passage
+PASS RelicVault short treasure walk native movement starts
+PASS RelicVault short treasure walk physically arrives (-11.0, 1.010547, 25.0)
+PASS RelicVault short treasure walk grounded on authored tiles
+PASS RelicVault no reroll
+PASS B1-fight-to-mechanism-connector native movement starts
+PASS B1-fight-to-mechanism-connector physically arrives (-11.0, 1.010547, 59.0)
+PASS B1-fight-to-mechanism-connector grounded on authored tiles
+PASS mechanism chamber native movement starts
+FAIL mechanism chamber physically arrives (-11.7, 1.010547, 59.0)
+PASS mechanism chamber grounded on authored tiles
+PASS independent minimum push count
+PASS actual adjacent F crate prompt
+PASS F pushes intended crate one cell
+PASS real crate collider follows logical board
+PASS actual adjacent F crate prompt
+PASS F pushes intended crate one cell
+PASS real crate collider follows logical board
+PASS actual adjacent F crate prompt
+PASS F pushes intended crate one cell
+PASS real crate collider follows logical board
+PASS actual adjacent F crate prompt
+PASS F pushes intended crate one cell
+PASS real crate collider follows logical board
+PASS mechanism retains old completion ID
+PASS mechanism single existing reward
+PASS ForgottenCache clue immediately eligible with host completion
+PASS ForgottenCache no secret spoiler
+PASS ForgottenCache real F opens passage
+PASS ForgottenCache short treasure walk native movement starts
+PASS ForgottenCache short treasure walk physically arrives (9.0, 1.010547, 65.0)
+PASS ForgottenCache short treasure walk grounded on authored tiles
+PASS ForgottenCache no reroll
+PASS nearby secret boss clue native movement starts
+FAIL nearby secret boss clue physically arrives (-17.0, 1.010547, 60.29998)
+PASS nearby secret boss clue grounded on authored tiles
+FAIL boss clue responds to solved mechanism
+FAIL real F opens preserved secret boss
+PASS return unavailable before victory
+PASS secret boss entrance native movement starts
+FAIL secret boss entrance physically arrives (-17.69994, 1.010943, 60.30075)
+PASS secret boss entrance grounded on authored tiles
+FAIL DemonSlime actual overlap starts fight
+FAIL DemonSlime gate locks
+PASS DemonSlime physical gate
+FAIL DemonSlime finite authored waves cleared by native damage
+PASS DemonSlime gate reopens
+FAIL DemonSlime physical gate
+FAIL DemonSlime single native reward
+FAIL DemonSlime unique loot
+FAIL victory enables explicit F shortcut
+FAIL actual return shortcut keeps HP/gold and lands at main junction
+PASS optional content never bypasses main boss
+PASS disk read restores mechanism completion
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FAIL saved fight/mechanism/boss remain completed
+PASS main-clear objective and gold cue point to next floor
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS actual original transition preserves next-floor checkpoint
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS automatic floor checkpoint retained
+PASS main objective without secret spoilers
+PASS one mixed fight plus mechanism replaces repeated wave rooms
+PASS B2-junction-to-entry native movement starts

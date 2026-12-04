@@ -4,5 +4,3 @@
 [node name="DemonSlimeArena" instance=ExtResource("room")]
 [node name="WaveSpawner" parent="." index="5"]
 config = ExtResource("config")
-[node name="Nameplate" parent="." index="11"]
-text = "TẾ ĐÀN SLIME QUỶ"

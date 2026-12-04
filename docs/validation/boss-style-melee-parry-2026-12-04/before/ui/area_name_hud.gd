@@ -1,0 +1,82 @@
+extends CanvasLayer
+## Stage-local area identification; no discovery, progress or combat state is written.
+@export var stage_title := ""
+@export var fallback_name := "Sảnh chính"
+@export var floor_titles := PackedStringArray()
+@export var climbing_name := ""
+var current_name := ""
+var _stage: Node
+var _panel: PanelContainer
+var _title: Label
+var _section: Label
+var _regions: Array[Node] = []
+var _timer := 0.0
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	layer = 28
+	_stage = get_parent()
+	for node in _stage.find_children("*", "Node3D", true, false):
+		if node.has_method("contains_actor"): _regions.append(node)
+	_panel = PanelContainer.new()
+	_panel.resized.connect(_layout.call_deferred)
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.025, 0.035, 0.045, 0.82)
+	style.border_color = Color(0.78, 0.61, 0.3)
+	style.border_width_left = 2
+	style.content_margin_left = 7
+	style.content_margin_right = 7
+	style.content_margin_top = 3
+	style.content_margin_bottom = 3
+	_panel.add_theme_stylebox_override("panel", style)
+	add_child(_panel)
+	var stack := VBoxContainer.new()
+	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stack.add_theme_constant_override("separation", 0)
+	_panel.add_child(stack)
+	_section = Label.new()
+	_section.add_theme_font_override("font", preload("res://assets/fonts/Noto/NotoSans.ttf"))
+	_section.add_theme_font_size_override("font_size", 7)
+	_section.add_theme_color_override("font_color", Color(0.84, 0.71, 0.47))
+	_section.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stack.add_child(_section)
+	_title = Label.new()
+	_title.add_theme_font_override("font", preload("res://assets/fonts/Noto/NotoSerif.ttf"))
+	_title.add_theme_font_size_override("font_size", 10)
+	_title.add_theme_color_override("font_color", Color(0.96, 0.93, 0.85))
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stack.add_child(_title)
+	get_viewport().size_changed.connect(_layout)
+	_layout.call_deferred()
+
+func _layout() -> void:
+	var view := get_viewport().get_visible_rect().size
+	_panel.size = Vector2(minf(181, view.x - 18), 0)
+	_panel.position = Vector2(9, view.y - 46 - _panel.size.y)
+
+func _process(delta: float) -> void:
+	var actor = _stage.get("player")
+	if not is_instance_valid(actor):
+		_panel.hide()
+		return
+	_panel.visible = actor.health > 0 and not actor.is_talking and not get_tree().paused and not GameManager.is_changing() and Dialogic.current_timeline == null
+	_timer -= delta
+	if _timer > 0: return
+	_timer = 0.1
+	var selected := fallback_name
+	var highest := -2147483648
+	for region in _regions:
+		if region.priority > highest and region.contains_actor(actor):
+			highest = region.priority
+			selected = region.display_name
+	if not climbing_name.is_empty() and actor.is_climbing_stairs(): selected = climbing_name
+	var section := stage_title
+	if not floor_titles.is_empty() and _stage.has_method("current_level"):
+		section = floor_titles[clampi(_stage.current_level(), 0, floor_titles.size() - 1)]
+	if current_name != selected or _section.text != section:
+		current_name = selected
+		_title.text = selected
+		_section.text = section
+		_layout.call_deferred()

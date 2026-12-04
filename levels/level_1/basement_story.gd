@@ -75,6 +75,8 @@ func _next_route_event() -> PackedStringArray:
 				candidates.append(PackedStringArray(["basement_2_clear", "story_b2_clear"]))
 		"res://levels/level_1/basement_3.tscn":
 			candidates.append(PackedStringArray(["basement_3_arrival", "story_b3_arrival"]))
+	if GameManager.is_door_unlocked("bsm3_boss"):
+		candidates.append(PackedStringArray(["basement_annex_opened", "story_basement_annex_opened"]))
 	for event in candidates:
 		if not GameManager.flags.get(event[1], false):
 			return event

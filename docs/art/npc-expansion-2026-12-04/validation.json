@@ -1,0 +1,2685 @@
+{
+  "date": "2026-12-04",
+  "sheets": 6,
+  "standalonePngs": 96,
+  "copyAndCropValidation": "All source sheets copied byte-for-byte; all 96 decoded crops match their source rectangles including alpha; every crop has transparent and visible pixels; crop rectangles cover every original pixel exactly once. Horizontal row boundaries use nearest transparent gutters to avoid clipping generated feet and portrait bases.",
+  "checks": [
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/sprites/front.png",
+      "rect": [
+        0,
+        0,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 60574,
+        "Partial": 37327,
+        "Solid": 68,
+        "Visible": 30378,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 54,
+        "VisibleBounds": [
+          89,
+          16,
+          246,
+          302
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/sprites/right.png",
+      "rect": [
+        313,
+        0,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 66586,
+        "Partial": 31640,
+        "Solid": 56,
+        "Visible": 24782,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 15,
+        "VisibleBounds": [
+          83,
+          19,
+          229,
+          301
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/sprites/back.png",
+      "rect": [
+        627,
+        0,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 61275,
+        "Partial": 36628,
+        "Solid": 66,
+        "Visible": 29768,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 46,
+        "VisibleBounds": [
+          81,
+          16,
+          229,
+          302
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/sprites/left.png",
+      "rect": [
+        940,
+        0,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 66871,
+        "Partial": 31363,
+        "Solid": 48,
+        "Visible": 24859,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 25,
+        "VisibleBounds": [
+          84,
+          19,
+          231,
+          301
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_01.png",
+      "rect": [
+        0,
+        313,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 60971,
+        "Partial": 37251,
+        "Solid": 60,
+        "Visible": 29754,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 68,
+        "VisibleBounds": [
+          89,
+          19,
+          245,
+          302
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_02.png",
+      "rect": [
+        313,
+        313,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 61015,
+        "Partial": 37525,
+        "Solid": 56,
+        "Visible": 30117,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 45,
+        "VisibleBounds": [
+          89,
+          14,
+          245,
+          302
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_03.png",
+      "rect": [
+        627,
+        313,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 62012,
+        "Partial": 36230,
+        "Solid": 40,
+        "Visible": 29602,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 73,
+        "VisibleBounds": [
+          89,
+          21,
+          245,
+          302
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_04.png",
+      "rect": [
+        940,
+        313,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 62112,
+        "Partial": 36435,
+        "Solid": 49,
+        "Visible": 29706,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 89,
+        "VisibleBounds": [
+          90,
+          21,
+          246,
+          302
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/portraits/neutral.png",
+      "rect": [
+        0,
+        627,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 39328,
+        "Partial": 58484,
+        "Solid": 157,
+        "Visible": 49527,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 416,
+        "VisibleBounds": [
+          41,
+          19,
+          280,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/portraits/happy.png",
+      "rect": [
+        313,
+        627,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 36878,
+        "Partial": 61287,
+        "Solid": 117,
+        "Visible": 49097,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 1032,
+        "VisibleBounds": [
+          42,
+          17,
+          281,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/portraits/concerned.png",
+      "rect": [
+        627,
+        627,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 36581,
+        "Partial": 61261,
+        "Solid": 127,
+        "Visible": 48997,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 420,
+        "VisibleBounds": [
+          42,
+          19,
+          279,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/portraits/determined.png",
+      "rect": [
+        940,
+        627,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 38516,
+        "Partial": 59677,
+        "Solid": 89,
+        "Visible": 49357,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 491,
+        "VisibleBounds": [
+          42,
+          19,
+          278,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/props/prison_key.png",
+      "rect": [
+        0,
+        940,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 73125,
+        "Partial": 25106,
+        "Solid": 51,
+        "Visible": 16921,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 34,
+        "VisibleBounds": [
+          55,
+          53,
+          271,
+          268
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/props/broken_cuff.png",
+      "rect": [
+        313,
+        940,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 72231,
+        "Partial": 26324,
+        "Solid": 41,
+        "Visible": 19724,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 18,
+        "VisibleBounds": [
+          52,
+          85,
+          265,
+          234
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/props/escape_map.png",
+      "rect": [
+        627,
+        940,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 63594,
+        "Partial": 34672,
+        "Solid": 16,
+        "Visible": 27145,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 287,
+        "VisibleBounds": [
+          29,
+          60,
+          280,
+          241
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/props/supply_crate.png",
+      "rect": [
+        940,
+        940,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 56595,
+        "Partial": 41901,
+        "Solid": 100,
+        "Visible": 37473,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 33,
+        "VisibleBounds": [
+          46,
+          57,
+          268,
+          257
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/escaped_prisoner/sheet.png",
+      "sheet": true,
+      "stats": {
+        "Width": 1254,
+        "Height": 1254,
+        "Transparent": 918264,
+        "Partial": 653111,
+        "Solid": 1141,
+        "Visible": 527207,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 3146,
+        "VisibleBounds": [
+          41,
+          16,
+          1218,
+          1208
+        ]
+      },
+      "rowCuts": [
+        0,
+        313,
+        627,
+        940,
+        1254
+      ],
+      "gridCoverageExact": true,
+      "sourceCopyExact": true
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/sprites/front.png",
+      "rect": [
+        0,
+        0,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 53789,
+        "Partial": 44177,
+        "Solid": 3,
+        "Visible": 32853,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 22,
+        "VisibleBounds": [
+          77,
+          20,
+          242,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/sprites/right.png",
+      "rect": [
+        313,
+        0,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 53913,
+        "Partial": 44365,
+        "Solid": 4,
+        "Visible": 28389,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 16,
+        "VisibleBounds": [
+          78,
+          21,
+          227,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/sprites/back.png",
+      "rect": [
+        627,
+        0,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 50989,
+        "Partial": 46969,
+        "Solid": 11,
+        "Visible": 31524,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 33,
+        "VisibleBounds": [
+          76,
+          21,
+          238,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/sprites/left.png",
+      "rect": [
+        940,
+        0,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 55394,
+        "Partial": 42855,
+        "Solid": 33,
+        "Visible": 28440,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 27,
+        "VisibleBounds": [
+          86,
+          21,
+          234,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/idle/frame_01.png",
+      "rect": [
+        0,
+        313,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 52007,
+        "Partial": 46267,
+        "Solid": 8,
+        "Visible": 32179,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 6,
+        "VisibleBounds": [
+          77,
+          24,
+          242,
+          300
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/idle/frame_02.png",
+      "rect": [
+        313,
+        313,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 49108,
+        "Partial": 49478,
+        "Solid": 10,
+        "Visible": 32096,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 9,
+        "VisibleBounds": [
+          78,
+          22,
+          243,
+          300
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/idle/frame_03.png",
+      "rect": [
+        627,
+        313,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 49290,
+        "Partial": 48969,
+        "Solid": 23,
+        "Visible": 31995,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 7,
+        "VisibleBounds": [
+          77,
+          26,
+          242,
+          300
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/idle/frame_04.png",
+      "rect": [
+        940,
+        313,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 48475,
+        "Partial": 50112,
+        "Solid": 9,
+        "Visible": 31973,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 13,
+        "VisibleBounds": [
+          78,
+          26,
+          243,
+          300
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/portraits/neutral.png",
+      "rect": [
+        0,
+        627,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 23049,
+        "Partial": 74911,
+        "Solid": 9,
+        "Visible": 51282,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 231,
+        "VisibleBounds": [
+          32,
+          31,
+          279,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/portraits/happy.png",
+      "rect": [
+        313,
+        627,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 23952,
+        "Partial": 74303,
+        "Solid": 27,
+        "Visible": 51295,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 190,
+        "VisibleBounds": [
+          32,
+          31,
+          280,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/portraits/concerned.png",
+      "rect": [
+        627,
+        627,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 24716,
+        "Partial": 73228,
+        "Solid": 25,
+        "Visible": 51213,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 135,
+        "VisibleBounds": [
+          32,
+          31,
+          279,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/portraits/determined.png",
+      "rect": [
+        940,
+        627,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 24435,
+        "Partial": 73835,
+        "Solid": 12,
+        "Visible": 51318,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 129,
+        "VisibleBounds": [
+          33,
+          31,
+          280,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/props/research_journal.png",
+      "rect": [
+        0,
+        940,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 33975,
+        "Partial": 64267,
+        "Solid": 40,
+        "Visible": 38697,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 265,
+        "VisibleBounds": [
+          49,
+          54,
+          264,
+          283
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/props/torn_manuscript.png",
+      "rect": [
+        313,
+        940,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 29711,
+        "Partial": 68867,
+        "Solid": 18,
+        "Visible": 33875,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 11333,
+        "VisibleBounds": [
+          53,
+          54,
+          251,
+          263
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/props/magnifying_glass.png",
+      "rect": [
+        627,
+        940,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 47961,
+        "Partial": 50313,
+        "Solid": 8,
+        "Visible": 17873,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 8,
+        "VisibleBounds": [
+          51,
+          65,
+          247,
+          260
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/props/archive_chest.png",
+      "rect": [
+        940,
+        940,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 38407,
+        "Partial": 60059,
+        "Solid": 130,
+        "Visible": 40100,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 26,
+        "VisibleBounds": [
+          38,
+          64,
+          270,
+          260
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_scholar/sheet.png",
+      "sheet": true,
+      "stats": {
+        "Width": 1254,
+        "Height": 1254,
+        "Transparent": 659171,
+        "Partial": 912975,
+        "Solid": 370,
+        "Visible": 585102,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 12450,
+        "VisibleBounds": [
+          32,
+          20,
+          1220,
+          1223
+        ]
+      },
+      "rowCuts": [
+        0,
+        313,
+        627,
+        940,
+        1254
+      ],
+      "gridCoverageExact": true,
+      "sourceCopyExact": true
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/sprites/front.png",
+      "rect": [
+        0,
+        0,
+        313,
+        315
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 315,
+        "Transparent": 56672,
+        "Partial": 41841,
+        "Solid": 82,
+        "Visible": 36837,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 19,
+        "VisibleBounds": [
+          93,
+          33,
+          259,
+          312
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/sprites/right.png",
+      "rect": [
+        313,
+        0,
+        314,
+        315
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 315,
+        "Transparent": 59898,
+        "Partial": 38965,
+        "Solid": 47,
+        "Visible": 31378,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 24,
+        "VisibleBounds": [
+          81,
+          33,
+          239,
+          312
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/sprites/back.png",
+      "rect": [
+        627,
+        0,
+        313,
+        315
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 315,
+        "Transparent": 55028,
+        "Partial": 43535,
+        "Solid": 32,
+        "Visible": 36225,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 32,
+        "VisibleBounds": [
+          77,
+          34,
+          245,
+          312
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/sprites/left.png",
+      "rect": [
+        940,
+        0,
+        314,
+        315
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 315,
+        "Transparent": 62088,
+        "Partial": 36719,
+        "Solid": 103,
+        "Visible": 31042,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 34,
+        "VisibleBounds": [
+          73,
+          34,
+          232,
+          312
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/idle/frame_01.png",
+      "rect": [
+        0,
+        315,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 56591,
+        "Partial": 41602,
+        "Solid": 89,
+        "Visible": 36645,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 19,
+        "VisibleBounds": [
+          93,
+          32,
+          259,
+          311
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/idle/frame_02.png",
+      "rect": [
+        313,
+        315,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 55575,
+        "Partial": 42952,
+        "Solid": 69,
+        "Visible": 36491,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 26,
+        "VisibleBounds": [
+          80,
+          30,
+          243,
+          311
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/idle/frame_03.png",
+      "rect": [
+        627,
+        315,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 55933,
+        "Partial": 42263,
+        "Solid": 86,
+        "Visible": 36400,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 26,
+        "VisibleBounds": [
+          72,
+          33,
+          237,
+          311
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/idle/frame_04.png",
+      "rect": [
+        940,
+        315,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 56574,
+        "Partial": 41934,
+        "Solid": 88,
+        "Visible": 36478,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 11,
+        "VisibleBounds": [
+          73,
+          32,
+          237,
+          311
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/portraits/neutral.png",
+      "rect": [
+        0,
+        629,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 35708,
+        "Partial": 62188,
+        "Solid": 73,
+        "Visible": 57523,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 5,
+        "VisibleBounds": [
+          34,
+          37,
+          290,
+          310
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/portraits/happy.png",
+      "rect": [
+        313,
+        629,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 35842,
+        "Partial": 62379,
+        "Solid": 61,
+        "Visible": 57397,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 8,
+        "VisibleBounds": [
+          35,
+          36,
+          288,
+          310
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/portraits/concerned.png",
+      "rect": [
+        627,
+        629,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 34748,
+        "Partial": 63149,
+        "Solid": 72,
+        "Visible": 56908,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 7,
+        "VisibleBounds": [
+          32,
+          37,
+          284,
+          310
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/portraits/determined.png",
+      "rect": [
+        940,
+        629,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 36422,
+        "Partial": 61724,
+        "Solid": 136,
+        "Visible": 56581,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 5,
+        "VisibleBounds": [
+          29,
+          38,
+          282,
+          310
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/props/brass_lantern.png",
+      "rect": [
+        0,
+        942,
+        313,
+        312
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 312,
+        "Transparent": 68448,
+        "Partial": 29180,
+        "Solid": 28,
+        "Visible": 20080,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 93,
+        "VisibleBounds": [
+          96,
+          45,
+          231,
+          274
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/props/unlit_torch.png",
+      "rect": [
+        313,
+        942,
+        314,
+        312
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 312,
+        "Transparent": 73867,
+        "Partial": 23994,
+        "Solid": 107,
+        "Visible": 16729,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 74,
+        "VisibleBounds": [
+          70,
+          80,
+          226,
+          261
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/props/rune_tablet.png",
+      "rect": [
+        627,
+        942,
+        313,
+        312
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 312,
+        "Transparent": 55443,
+        "Partial": 42174,
+        "Solid": 39,
+        "Visible": 33814,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 70,
+        "VisibleBounds": [
+          53,
+          58,
+          247,
+          267
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/props/lamp_oil.png",
+      "rect": [
+        940,
+        942,
+        314,
+        312
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 312,
+        "Transparent": 60149,
+        "Partial": 37668,
+        "Solid": 151,
+        "Visible": 29627,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 87,
+        "VisibleBounds": [
+          38,
+          80,
+          267,
+          262
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lantern_keeper/sheet.png",
+      "sheet": true,
+      "stats": {
+        "Width": 1254,
+        "Height": 1254,
+        "Transparent": 858986,
+        "Partial": 712267,
+        "Solid": 1263,
+        "Visible": 610155,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 540,
+        "VisibleBounds": [
+          34,
+          33,
+          1222,
+          1216
+        ]
+      },
+      "rowCuts": [
+        0,
+        315,
+        629,
+        942,
+        1254
+      ],
+      "gridCoverageExact": true,
+      "sourceCopyExact": true
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/sprites/front.png",
+      "rect": [
+        0,
+        0,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 60215,
+        "Partial": 37694,
+        "Solid": 60,
+        "Visible": 28444,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 55,
+        "VisibleBounds": [
+          89,
+          22,
+          231,
+          300
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/sprites/right.png",
+      "rect": [
+        313,
+        0,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 58922,
+        "Partial": 39313,
+        "Solid": 47,
+        "Visible": 27379,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 35,
+        "VisibleBounds": [
+          68,
+          23,
+          232,
+          300
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/sprites/back.png",
+      "rect": [
+        627,
+        0,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 60376,
+        "Partial": 37545,
+        "Solid": 48,
+        "Visible": 27236,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 49,
+        "VisibleBounds": [
+          86,
+          23,
+          224,
+          300
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/sprites/left.png",
+      "rect": [
+        940,
+        0,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 61633,
+        "Partial": 36579,
+        "Solid": 70,
+        "Visible": 26404,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 39,
+        "VisibleBounds": [
+          78,
+          23,
+          243,
+          300
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_01.png",
+      "rect": [
+        0,
+        313,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 59270,
+        "Partial": 38958,
+        "Solid": 54,
+        "Visible": 28307,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 59,
+        "VisibleBounds": [
+          89,
+          23,
+          231,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_02.png",
+      "rect": [
+        313,
+        313,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 56789,
+        "Partial": 41755,
+        "Solid": 52,
+        "Visible": 28446,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 53,
+        "VisibleBounds": [
+          91,
+          23,
+          232,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_03.png",
+      "rect": [
+        627,
+        313,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 55700,
+        "Partial": 42517,
+        "Solid": 65,
+        "Visible": 28303,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 68,
+        "VisibleBounds": [
+          90,
+          23,
+          231,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_04.png",
+      "rect": [
+        940,
+        313,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 57669,
+        "Partial": 40901,
+        "Solid": 26,
+        "Visible": 28274,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 60,
+        "VisibleBounds": [
+          90,
+          23,
+          232,
+          299
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/portraits/neutral.png",
+      "rect": [
+        0,
+        627,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 28783,
+        "Partial": 69022,
+        "Solid": 164,
+        "Visible": 53300,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 66,
+        "VisibleBounds": [
+          30,
+          22,
+          285,
+          305
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/portraits/happy.png",
+      "rect": [
+        313,
+        627,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 29458,
+        "Partial": 68742,
+        "Solid": 82,
+        "Visible": 53195,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 57,
+        "VisibleBounds": [
+          30,
+          22,
+          285,
+          304
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/portraits/concerned.png",
+      "rect": [
+        627,
+        627,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 31464,
+        "Partial": 66333,
+        "Solid": 172,
+        "Visible": 53158,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 47,
+        "VisibleBounds": [
+          31,
+          22,
+          285,
+          305
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/portraits/determined.png",
+      "rect": [
+        940,
+        627,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 30881,
+        "Partial": 67255,
+        "Solid": 146,
+        "Visible": 53133,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 47,
+        "VisibleBounds": [
+          31,
+          22,
+          285,
+          305
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/props/practice_sword.png",
+      "rect": [
+        0,
+        940,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 67222,
+        "Partial": 31028,
+        "Solid": 32,
+        "Visible": 13699,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 73,
+        "VisibleBounds": [
+          64,
+          56,
+          263,
+          269
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/props/training_shield.png",
+      "rect": [
+        313,
+        940,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 53193,
+        "Partial": 45365,
+        "Solid": 38,
+        "Visible": 32819,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 37,
+        "VisibleBounds": [
+          57,
+          59,
+          256,
+          266
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/props/training_dummy.png",
+      "rect": [
+        627,
+        940,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 51712,
+        "Partial": 46546,
+        "Solid": 24,
+        "Visible": 25853,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 22,
+        "VisibleBounds": [
+          50,
+          32,
+          262,
+          290
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/props/training_medal.png",
+      "rect": [
+        940,
+        940,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 54503,
+        "Partial": 44014,
+        "Solid": 79,
+        "Visible": 28272,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 118,
+        "VisibleBounds": [
+          67,
+          54,
+          247,
+          272
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/wandering_swordmaster/sheet.png",
+      "sheet": true,
+      "stats": {
+        "Width": 1254,
+        "Height": 1254,
+        "Transparent": 817790,
+        "Partial": 753567,
+        "Solid": 1159,
+        "Visible": 536222,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 885,
+        "VisibleBounds": [
+          30,
+          22,
+          1225,
+          1230
+        ]
+      },
+      "rowCuts": [
+        0,
+        313,
+        627,
+        940,
+        1254
+      ],
+      "gridCoverageExact": true,
+      "sourceCopyExact": true
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/sprites/front.png",
+      "rect": [
+        0,
+        0,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 56047,
+        "Partial": 41885,
+        "Solid": 37,
+        "Visible": 32937,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 81,
+        "VisibleBounds": [
+          64,
+          25,
+          256,
+          294
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/sprites/right.png",
+      "rect": [
+        313,
+        0,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 58013,
+        "Partial": 40190,
+        "Solid": 79,
+        "Visible": 30312,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 206,
+        "VisibleBounds": [
+          64,
+          25,
+          250,
+          295
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/sprites/back.png",
+      "rect": [
+        627,
+        0,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 53817,
+        "Partial": 44082,
+        "Solid": 70,
+        "Visible": 33032,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 469,
+        "VisibleBounds": [
+          59,
+          25,
+          248,
+          295
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/sprites/left.png",
+      "rect": [
+        940,
+        0,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 58789,
+        "Partial": 39384,
+        "Solid": 109,
+        "Visible": 29956,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 271,
+        "VisibleBounds": [
+          64,
+          25,
+          250,
+          295
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/idle/frame_01.png",
+      "rect": [
+        0,
+        313,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 54791,
+        "Partial": 43420,
+        "Solid": 71,
+        "Visible": 32803,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 35,
+        "VisibleBounds": [
+          64,
+          27,
+          256,
+          294
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/idle/frame_02.png",
+      "rect": [
+        313,
+        313,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 55294,
+        "Partial": 43259,
+        "Solid": 43,
+        "Visible": 33075,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 22,
+        "VisibleBounds": [
+          64,
+          23,
+          257,
+          294
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/idle/frame_03.png",
+      "rect": [
+        627,
+        313,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 53809,
+        "Partial": 44438,
+        "Solid": 35,
+        "Visible": 32691,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 26,
+        "VisibleBounds": [
+          64,
+          28,
+          256,
+          294
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/idle/frame_04.png",
+      "rect": [
+        940,
+        313,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 53676,
+        "Partial": 44885,
+        "Solid": 35,
+        "Visible": 32807,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 34,
+        "VisibleBounds": [
+          64,
+          28,
+          257,
+          294
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/portraits/neutral.png",
+      "rect": [
+        0,
+        627,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 30322,
+        "Partial": 67517,
+        "Solid": 130,
+        "Visible": 55166,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 418,
+        "VisibleBounds": [
+          16,
+          24,
+          293,
+          290
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/portraits/happy.png",
+      "rect": [
+        313,
+        627,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 29999,
+        "Partial": 68148,
+        "Solid": 135,
+        "Visible": 55168,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 431,
+        "VisibleBounds": [
+          17,
+          24,
+          294,
+          290
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/portraits/concerned.png",
+      "rect": [
+        627,
+        627,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 27392,
+        "Partial": 70479,
+        "Solid": 98,
+        "Visible": 55148,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 328,
+        "VisibleBounds": [
+          16,
+          24,
+          293,
+          290
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/portraits/determined.png",
+      "rect": [
+        940,
+        627,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 29628,
+        "Partial": 68551,
+        "Solid": 103,
+        "Visible": 55163,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 437,
+        "VisibleBounds": [
+          17,
+          24,
+          294,
+          290
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/props/healing_potion.png",
+      "rect": [
+        0,
+        940,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 62930,
+        "Partial": 35326,
+        "Solid": 26,
+        "Visible": 25037,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 3,
+        "VisibleBounds": [
+          78,
+          48,
+          240,
+          266
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/props/medicinal_herbs.png",
+      "rect": [
+        313,
+        940,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 52338,
+        "Partial": 46236,
+        "Solid": 22,
+        "Visible": 26650,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 6,
+        "VisibleBounds": [
+          60,
+          37,
+          260,
+          273
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/props/mortar_pestle.png",
+      "rect": [
+        627,
+        940,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 58677,
+        "Partial": 39485,
+        "Solid": 120,
+        "Visible": 29152,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 14,
+        "VisibleBounds": [
+          49,
+          48,
+          250,
+          264
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/props/herb_planter.png",
+      "rect": [
+        940,
+        940,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 47843,
+        "Partial": 50582,
+        "Solid": 171,
+        "Visible": 36560,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 27,
+        "VisibleBounds": [
+          25,
+          76,
+          276,
+          265
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/garden_alchemist/sheet.png",
+      "sheet": true,
+      "stats": {
+        "Width": 1254,
+        "Height": 1254,
+        "Transparent": 783365,
+        "Partial": 787867,
+        "Solid": 1284,
+        "Visible": 595657,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 2808,
+        "VisibleBounds": [
+          16,
+          25,
+          1234,
+          1213
+        ]
+      },
+      "rowCuts": [
+        0,
+        313,
+        627,
+        940,
+        1254
+      ],
+      "gridCoverageExact": true,
+      "sourceCopyExact": true
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/sprites/front.png",
+      "rect": [
+        0,
+        0,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 56510,
+        "Partial": 41430,
+        "Solid": 29,
+        "Visible": 28585,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 51,
+        "VisibleBounds": [
+          95,
+          21,
+          234,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/sprites/right.png",
+      "rect": [
+        313,
+        0,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 55762,
+        "Partial": 42498,
+        "Solid": 22,
+        "Visible": 24849,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 41,
+        "VisibleBounds": [
+          82,
+          21,
+          226,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/sprites/back.png",
+      "rect": [
+        627,
+        0,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 53169,
+        "Partial": 44758,
+        "Solid": 42,
+        "Visible": 28063,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 66,
+        "VisibleBounds": [
+          82,
+          27,
+          224,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/sprites/left.png",
+      "rect": [
+        940,
+        0,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 59942,
+        "Partial": 38325,
+        "Solid": 15,
+        "Visible": 24566,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 50,
+        "VisibleBounds": [
+          87,
+          21,
+          228,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/idle/frame_01.png",
+      "rect": [
+        0,
+        313,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 57348,
+        "Partial": 40889,
+        "Solid": 45,
+        "Visible": 28378,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 62,
+        "VisibleBounds": [
+          95,
+          23,
+          232,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/idle/frame_02.png",
+      "rect": [
+        313,
+        313,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 54464,
+        "Partial": 44059,
+        "Solid": 73,
+        "Visible": 28509,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 46,
+        "VisibleBounds": [
+          91,
+          18,
+          233,
+          294
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/idle/frame_03.png",
+      "rect": [
+        627,
+        313,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 55464,
+        "Partial": 42765,
+        "Solid": 53,
+        "Visible": 28347,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 69,
+        "VisibleBounds": [
+          95,
+          23,
+          232,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/idle/frame_04.png",
+      "rect": [
+        940,
+        313,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 57768,
+        "Partial": 40752,
+        "Solid": 76,
+        "Visible": 28345,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 44,
+        "VisibleBounds": [
+          95,
+          23,
+          233,
+          297
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/portraits/neutral.png",
+      "rect": [
+        0,
+        627,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 33060,
+        "Partial": 64613,
+        "Solid": 296,
+        "Visible": 49746,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 82,
+        "VisibleBounds": [
+          41,
+          17,
+          270,
+          303
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/portraits/happy.png",
+      "rect": [
+        313,
+        627,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 30905,
+        "Partial": 67095,
+        "Solid": 282,
+        "Visible": 49719,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 91,
+        "VisibleBounds": [
+          42,
+          17,
+          271,
+          303
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/portraits/concerned.png",
+      "rect": [
+        627,
+        627,
+        313,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 313,
+        "Transparent": 27213,
+        "Partial": 70478,
+        "Solid": 278,
+        "Visible": 49691,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 279,
+        "VisibleBounds": [
+          41,
+          17,
+          270,
+          303
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/portraits/determined.png",
+      "rect": [
+        940,
+        627,
+        314,
+        313
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 313,
+        "Transparent": 32096,
+        "Partial": 65895,
+        "Solid": 291,
+        "Visible": 49733,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 341,
+        "VisibleBounds": [
+          42,
+          17,
+          271,
+          303
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/props/sealed_letter.png",
+      "rect": [
+        0,
+        940,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 50672,
+        "Partial": 47511,
+        "Solid": 99,
+        "Visible": 26709,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 6235,
+        "VisibleBounds": [
+          59,
+          98,
+          254,
+          235
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/props/delivery_scroll.png",
+      "rect": [
+        313,
+        940,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 50999,
+        "Partial": 47555,
+        "Solid": 42,
+        "Visible": 23145,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 5867,
+        "VisibleBounds": [
+          41,
+          82,
+          267,
+          254
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/props/messenger_satchel.png",
+      "rect": [
+        627,
+        940,
+        313,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 313,
+        "Height": 314,
+        "Transparent": 44597,
+        "Partial": 53582,
+        "Solid": 103,
+        "Visible": 33600,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 556,
+        "VisibleBounds": [
+          36,
+          56,
+          261,
+          257
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/props/blank_signpost.png",
+      "rect": [
+        940,
+        940,
+        314,
+        314
+      ],
+      "exactDecodedCrop": true,
+      "stats": {
+        "Width": 314,
+        "Height": 314,
+        "Transparent": 47584,
+        "Partial": 50870,
+        "Solid": 142,
+        "Visible": 27040,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 1942,
+        "VisibleBounds": [
+          48,
+          39,
+          263,
+          274
+        ]
+      }
+    },
+    {
+      "path": "assets/npc/expansion_v1/lost_courier/sheet.png",
+      "sheet": true,
+      "stats": {
+        "Width": 1254,
+        "Height": 1254,
+        "Transparent": 767553,
+        "Partial": 803075,
+        "Solid": 1888,
+        "Visible": 529025,
+        "EdgeVisible": 0,
+        "FaintSaturatedRed": 15822,
+        "VisibleBounds": [
+          41,
+          21,
+          1211,
+          1214
+        ]
+      },
+      "rowCuts": [
+        0,
+        313,
+        627,
+        940,
+        1254
+      ],
+      "gridCoverageExact": true,
+      "sourceCopyExact": true
+    }
+  ],
+  "limits": [
+    "Image-only assets; no NPC scene, dialogue, quest, economy, map, save, combat or shared code integration.",
+    "AI-generated pixel-art style is not guaranteed to be an exact native 64x64 pixel grid. Original sheets are 1254x1254; PNG crop dimensions vary and exact rectangles are recorded.",
+    "Idle frames are generated proposals; body proportions, costume details, anchor alignment and animation smoothness require review before runtime use. No walking, attack or death cycles.",
+    "Original low-alpha pixels are preserved, including some saturated RGB at alpha 1-2; no thresholding, recoloring, resizing or cleanup.",
+    "No Godot import/playtest, exported build/device check, user aesthetic acceptance or independent reviewer sign-off asserted."
+  ]
+}

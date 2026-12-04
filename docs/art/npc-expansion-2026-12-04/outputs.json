@@ -1,0 +1,44 @@
+[
+  {
+    "id": "escaped_prisoner",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23f0a-2028-7081-a82b-6e13ab2b5b62\\exec-d84b565b-f4da-4d67-96d4-3bf13605d054.png",
+    "destination": "assets/npc/expansion_v1/escaped_prisoner/sheet.png",
+    "sha256": "BC65E8F7223294589B0BE870265744D7F2798D3739D3D26DFF5DFF3CF2B1B859",
+    "copyExact": true
+  },
+  {
+    "id": "lost_scholar",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23f0a-2028-7081-a82b-6e13ab2b5b62\\exec-a3bc1022-8d03-4234-a8ed-60b8e2256632.png",
+    "destination": "assets/npc/expansion_v1/lost_scholar/sheet.png",
+    "sha256": "EEB819521D0F21961FFB97CC82226C0359BF8F9DE888BD0BDFE42EC0330A7ADB",
+    "copyExact": true
+  },
+  {
+    "id": "lantern_keeper",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23f0a-2028-7081-a82b-6e13ab2b5b62\\exec-dda0f9ed-4ef0-427b-8f4d-c4de5d8d882d.png",
+    "destination": "assets/npc/expansion_v1/lantern_keeper/sheet.png",
+    "sha256": "C991C0394763DD97C15D771C620AC1EEC221B6B0B05AC109BE05D47FD255E588",
+    "copyExact": true
+  },
+  {
+    "id": "wandering_swordmaster",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23f0a-2028-7081-a82b-6e13ab2b5b62\\exec-28c11140-5799-4d2b-9e47-a58fac8fa53d.png",
+    "destination": "assets/npc/expansion_v1/wandering_swordmaster/sheet.png",
+    "sha256": "360F00E02E0A0BD7CE4B9376BD7C2676E7E1236F3E2F845E9F475C5817477F38",
+    "copyExact": true
+  },
+  {
+    "id": "garden_alchemist",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23f0a-2028-7081-a82b-6e13ab2b5b62\\exec-e407f3c7-bf27-4e63-b073-b5fafac5a7ae.png",
+    "destination": "assets/npc/expansion_v1/garden_alchemist/sheet.png",
+    "sha256": "6A0E531F759BAD3EBDF91D6CC70AEC7A5AF985C73FEA3CA096EFD4DEC240116D",
+    "copyExact": true
+  },
+  {
+    "id": "lost_courier",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23f0a-2028-7081-a82b-6e13ab2b5b62\\exec-4a78984a-0b85-418d-9ec3-6b9020cf2021.png",
+    "destination": "assets/npc/expansion_v1/lost_courier/sheet.png",
+    "sha256": "D7FC49218BBFCC38F37DA7180424EF136BE7DD0EB689855A3E310CFBD5F2FEEC",
+    "copyExact": true
+  }
+]
