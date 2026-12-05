@@ -30,6 +30,22 @@ func grant(definition: String, count: int = 1) -> String:
 	items[uid] = {"definition": definition, "count": count if data.slot == "consumable" else 1, "enchants": {}, "inactive_enchants": {}}
 	return uid
 
+## Remove one unit from either live inventory or serialized checkpoint inventory.
+static func take_one(stock: Dictionary, slots: Dictionary, definition: String) -> bool:
+	for uid: String in stock:
+		var item: Dictionary = stock[uid]
+		if item.definition != definition or int(item.count) <= 0:
+			continue
+		item.count -= 1
+		if item.count == 0:
+			stock.erase(uid)
+			for slot: String in slots:
+				if slots[slot] == uid:
+					slots[slot] = ""
+		return true
+	return false
+
+
 func equip(uid: String) -> bool:
 	if not items.has(uid):
 		return false

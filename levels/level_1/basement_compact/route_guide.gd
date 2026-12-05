@@ -147,7 +147,12 @@ func _update_garden_route() -> void:
 	var actor = _stage.player
 	var active: bool = GameManager.is_door_unlocked("bsm3_boss") and actor.health > 0 and not actor.is_talking and Dialogic.current_timeline == null and not GameManager.is_changing() and not get_tree().paused
 	_label.text = "Mục tiêu: Theo dấu vàng tới lối lên Garden"
-	_label.visible = active
+	var quest := preload("res://scripts/b3_rescue_quest.gd").progress_text()
+	if not quest.is_empty():
+		_label.text = (_label.text + "\n" if active else "") + "Giải cứu tù nhân · " + quest
+	var quest_visible: bool = not quest.is_empty() and actor.health > 0 and not actor.is_talking \
+		and Dialogic.current_timeline == null and not GameManager.is_changing() and not get_tree().paused
+	_label.visible = active or quest_visible
 	_door.visible = active
 	_arrow.hide()
 	_door.global_position = current_target.global_position + Vector3.UP * 0.08

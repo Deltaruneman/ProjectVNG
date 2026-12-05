@@ -384,7 +384,7 @@ func _build_item_trade() -> void:
 			if uid in GameManager.inventory.equipped.values():
 				continue
 			var item: Dictionary = GameManager.inventory.items[uid]
-			if str(item.definition) == "starter_blade":
+			if str(item.definition) == "starter_blade" or not ITEM_CATALOG.item(item.definition).get("sellable", true):
 				continue
 			var price := maxi(1, int(GameManager.TRADE_PRICES.get(str(item.definition), 40)) / 4)
 			var definition := _equipment_data(item.definition)

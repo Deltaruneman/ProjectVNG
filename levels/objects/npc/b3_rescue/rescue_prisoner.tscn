@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/objects/npc/b3_rescue/rescue_prisoner.gd" id="prisoner"]
+[ext_resource type="PackedScene" path="res://levels/objects/npc/b3_rescue/rescue_cage.tscn" id="cage"]
+[ext_resource type="Texture2D" path="res://assets/npc/b3_prisoner/prisoner.png" id="sprite"]
+[ext_resource type="Script" path="res://scripts/interactive_area_3d.gd" id="interact"]
+
+[sub_resource type="BoxShape3D" id="Reach"]
+size = Vector3(3.4, 3.0, 2.6)
+
+[node name="PrisonerRescue" type="Node3D"]
+script = ExtResource("prisoner")
+
+[node name="Cage" parent="." instance=ExtResource("cage")]
+
+[node name="Prisoner" type="Sprite3D" parent="."]
+position = Vector3(0, 1.375, 0.1)
+billboard = 2
+texture_filter = 0
+pixel_size = 0.00165
+texture = ExtResource("sprite")
+
+[node name="FreedPosition" type="Marker3D" parent="."]
+position = Vector3(1.95, 1.175, 1.92)
+
+[node name="Interact" type="Area3D" parent="."]
+position = Vector3(0, 0, 1.7)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("interact")
+prompt_height = 2.9
+
+[node name="Shape" type="CollisionShape3D" parent="Interact"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("Reach")
+
+[node name="Name" type="Label3D" parent="."]
+position = Vector3(0, 3.26, 0)
+billboard = 1
+font_size = 38
+outline_size = 9
+pixel_size = 0.008
+text = "Tù nhân"

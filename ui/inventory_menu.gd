@@ -3,6 +3,7 @@ extends CanvasLayer
 const ART := preload("res://ui/arcana_theme.gd")
 const CATALOG := preload("res://scripts/item_catalog.gd")
 const CHEAT_MENU_SCRIPT := preload("res://ui/cheat_menu.gd")
+const RESCUE_QUEST := preload("res://scripts/b3_rescue_quest.gd")
 const FARM_CROPS := {"broccoli": "Bông cải", "cucumber": "Dưa leo", "spinach": "Rau bina", "pineapple": "Dứa"}
 const FARM_ICONS := "res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/"
 const GOLD := Color("f1e2b6")
@@ -362,6 +363,9 @@ func _refresh() -> void:
 	if page == "enchant":
 		_build_enchant()
 		return
+	var rescue := RESCUE_QUEST.progress_text()
+	if not rescue.is_empty():
+		_paragraph(_list, "Giải cứu tù nhân · " + rescue)
 	if page == "farm_items":
 		_build_farm_items()
 		return
@@ -398,7 +402,7 @@ func _tab_count(target: String) -> int:
 		var equipment_total := 0
 		for uid: String in GameManager.inventory.items:
 			var slot := str(_equipment_data(GameManager.inventory.items[uid].definition).slot)
-			if slot in ["main", "armor", "charm"]:
+			if slot in ["main", "armor", "charm", "quest"]:
 				equipment_total += 1
 		return equipment_total
 	if target == "consumables":
@@ -646,6 +650,8 @@ func _item_details(uid: String) -> void:
 	if data.has("skill_damage_bonus"):
 		_paragraph(_detail, "Sát thương kỹ năng · +%d" % int(data.skill_damage_bonus))
 	_paragraph(_detail, str(data.description))
+	if data.slot == "quest":
+		return
 	if data.slot == "material":
 		_paragraph(_detail, "Dùng tại bàn chế thuốc Garden hoặc bán cho thương nhân.")
 		return

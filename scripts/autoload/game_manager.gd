@@ -42,7 +42,8 @@ func sell_trade_item(uid: String) -> bool:
 	if has_checkpoint_conflict() or not inventory.items.has(uid) or uid in inventory.equipped.values():
 		return false
 	var item: Dictionary = inventory.items[uid]
-	if str(item.definition) == "starter_blade" or not flags.get("thrown_main_weapon", {}).is_empty():
+	if str(item.definition) == "starter_blade" or not INVENTORY_STATE.CATALOG.item(item.definition).get("sellable", true) \
+			or not flags.get("thrown_main_weapon", {}).is_empty():
 		return false
 	gold += maxi(1, int(TRADE_PRICES.get(str(item.definition), 40)) / 4)
 	if int(item.get("count", 1)) > 1:
@@ -946,6 +947,26 @@ func notify_inventory_changed() -> void:
 	inventory_changed.emit()
 	_publish_skill_progress()
 	save_game()
+
+## Rescue transactions persist only their inventory/farm changes across death.
+## Preserve the checkpoint location and its unrelated rollback data.
+func commit_rescue_inventory(added_uid: String, spent_item: String, harvest_cost: Dictionary) -> void:
+	var snapshot: Dictionary = _checkpoint_progress["inventory"]
+	var stock: Dictionary = snapshot["items"]
+	if not spent_item.is_empty():
+		INVENTORY_STATE.take_one(stock, snapshot["equipped"], spent_item)
+	if not added_uid.is_empty():
+		stock[added_uid] = inventory.items[added_uid].duplicate(true)
+		snapshot["next_id"] = maxi(int(snapshot["next_id"]), inventory.next_id)
+	var farm: Dictionary = _checkpoint_progress.get("garden_farm_v1", {})
+	var produce: Dictionary = farm.get("produce", {})
+	if not harvest_cost.is_empty():
+		for crop: String in harvest_cost:
+			produce[crop] = maxi(0, int(produce.get(crop, 0)) - int(harvest_cost[crop]))
+		farm["produce"] = produce
+		_checkpoint_progress["garden_farm_v1"] = farm
+	notify_inventory_changed()
+
 
 func grant_item(definition: String, count: int = 1) -> String:
 	var uid := inventory.grant(definition, count)

@@ -3089,3 +3089,25 @@ User requests previous wall height and explicitly selects original B1 lever/B2 t
 [x] B3 scene-local route uses actual bsm3_boss victory flag and existing yellow arrow/ring/objective to ExitToGarden(68,1,19); absent before clear, resumes after completed disk load, suppresses talk/dead/paused state when updated. B3 finder now uses existing B1/B2 doorway-aware adapter: open doorway frames navigable, live closed RoomGate still blocks. Shared integration effects: B3 native enemy path queries use same adapted finder; no shared navigation script, AI tuning, mesh library, generator, floor/collision or save-schema edit.
 Verified native rendered47/47,0failed/0SCRIPT ERROR/Parse Error/ERROR, engine exit0; final isolated import0 and main-menu startup0. Real F and light/lever states, single/partial/two seals and disk reload, completed/opened chest no respawn, actual Fairy intro/full showcase and native terminal-phase lethal damage/cinematic completion, arrow before/after/reload, closed/open native navigation, actual grounded movement through exit gate and real Garden scene transition. Inspected B2 mechanism/3m walls and B3 victory/corridor arrows.15runtime/test/config source files hash-match trial;24painted GridMaps unchanged. Full included-file purposes, hashes, images and logs: docs/validation/restore-walls-mechanisms-garden-2026-12-05/file-purposes.json,source-trial-hashes.json,results.json. Fixture guard uses only disposable ArcanaVisualTrial user://. Source caches/production saves/settings not edited/reset.
 Known errors/history: first fixture43/46 had no B3 navigation through doorway frames and a null Garden quiet callback; corrected/rejected, not acceptance. First import saw not-yet-imported incoming symbol fonts and copied output/Git sample files; trial-only .gdignore excludes development directories before final import. Pre-existing main_menu.gd:553 confirmation copy had missing indent, fixed only that tab while preserving dirty symbol UI edits; final startup passes. Existing vendor UID fallback/cheat-menu anchors and final-import2ObjectDB shutdown warnings retained; no warning-free claim. Existing1.2m low-wall and active crate-only fixture expectations superseded, complete old suite not claimed passing. Controlled terminal boss probe, not natural full fight/campaign; no Web/device/export/deployed verification, prior exported Web package unchanged. Current user authorizes scope; no independent owner/mentor/reviewer agreement. No staging/commit/push/publication.
+
+## Decor và collision Basement 3 (2026-12-05)
+
+Lam/Quan. Giữ GridMap và layout, khớp torch/biểu ngữ với mặt tường và kiểm hình trong game. Bổ sung va chạm cục bộ cho các item thiếu shape và tinh chỉnh prop B3. Kiểm ray và di chuyển Player thật.
+
+- [x] Chỉnh 6 torch, 2 banner và cụm bàn thờ/prop. Bổ sung collider cục bộ cho 18 ô wall_cracked và 3 prop GridMap. Godot 28/28 đầu cuối ở hai chế độ; chưa chơi boss/toàn tuyến.
+
+## Decor và hành lang chính Basement 1–2 (2026-12-05)
+
+Lam/Quan. Theo gateway 8 m của Castle B2, mở sáu tuyến chính bằng chỉnh ô có chọn lọc, đồng bộ khung/collider và giữ logic gate. Chỉnh đuốc nguyên mẫu, decor tường và collider prop cục bộ. Kiểm hành lang, gate đóng/mở và giao diện gameplay trên bản sao. Giữ nguyên B3 và nhánh bí mật.
+
+- [x] Đã mở rộng sáu tuyến chính và hai hành lang ngang Annex, chỉnh 10 cổng encounter cùng chiều rộng Fairy Seal B2. B1 giữ Fairy Seal 12 m ở vị trí hiện có.
+- [x] Đã chỉnh 27 torch và decor B1/B2, khớp collision prop và bổ sung collider cho bảy ô prop B2. Kiểm headless 76/76 và Compatibility 73/73 cho hành lang, cổng và các mẫu visual. Chưa chơi lại toàn bộ encounter hoặc tự chuyển tầng.
+
+## Giải cứu tù nhân Basement 3 (2026-12-05)
+
+Lam/Quan, quest cục bộ B3. Dùng signal defeated của Dark Fairy và cờ clear hiện có, giữ nguyên logic boss của Duy. Dùng InteractiveArea3D, Conversation/Dialogic, objective HUD và Túi đồ hiện có. Chìa lấy từ MeshLibrary và không bán được. Giao dịch quest chỉ bổ sung/thanh toán item và nông sản liên quan trong checkpoint của GameManager; giữ nguyên thứ tự respawn và cơ chế của Bao. Dùng cửa Garden hai chiều hiện có, Bình hồi phục và Bùa xích huyết trong catalog. Không có xác nhận độc lập từ đồng đội.
+
+AC: NPC trong phòng spawn trước boss; hội thoại đúng thứ tự; BossRoom đã clear thì rơi đúng một chìa, F nhặt; Cage khóa → mở → đã mở, có chìa mới mở; thiếu thuốc hoặc nông sản không trừ gì; nhận đúng một bùa khi đủ. Trạng thái và giao dịch nhất quán qua đổi scene, lưu/tải và checkpoint rollback. Kiểm Godot trên bản sao dùng save riêng, input F và ảnh gameplay; đối chiếu nguồn và ghi giới hạn.
+
+- [x] Thêm NPC, lồng 3D, chìa rơi sau Dark Fairy, thoại Dialogic và thông tin nhiệm vụ trong HUD/Túi đồ. Trao 1 Bình hồi phục + 2 nông sản để nhận đúng Bùa xích huyết hiện có.
+- [x] Godot 4.7.2 kiểm 34/34 bằng Compatibility, 37/37 headless. Đã thử đổi cảnh hai chiều, hồi sinh và tải save bản thử. Còn chưa chơi toàn trận boss bằng tay hoặc kiểm bản Web.

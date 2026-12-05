@@ -35535,3 +35535,50 @@ Runtime investigation: first focused run43/46; restored puzzles/save/reward/wall
 [x] B3 scene-local route uses actual bsm3_boss victory flag and existing yellow arrow/ring/objective to ExitToGarden(68,1,19); absent before clear, resumes after completed disk load, suppresses talk/dead/paused state when updated. B3 finder now uses existing B1/B2 doorway-aware adapter: open doorway frames navigable, live closed RoomGate still blocks. Shared integration effects: B3 native enemy path queries use same adapted finder; no shared navigation script, AI tuning, mesh library, generator, floor/collision or save-schema edit.
 Verified native rendered47/47,0failed/0SCRIPT ERROR/Parse Error/ERROR, engine exit0; final isolated import0 and main-menu startup0. Real F and light/lever states, single/partial/two seals and disk reload, completed/opened chest no respawn, actual Fairy intro/full showcase and native terminal-phase lethal damage/cinematic completion, arrow before/after/reload, closed/open native navigation, actual grounded movement through exit gate and real Garden scene transition. Inspected B2 mechanism/3m walls and B3 victory/corridor arrows.15runtime/test/config source files hash-match trial;24painted GridMaps unchanged. Full included-file purposes, hashes, images and logs: docs/validation/restore-walls-mechanisms-garden-2026-12-05/file-purposes.json,source-trial-hashes.json,results.json. Fixture guard uses only disposable ArcanaVisualTrial user://. Source caches/production saves/settings not edited/reset.
 Known errors/history: first fixture43/46 had no B3 navigation through doorway frames and a null Garden quiet callback; corrected/rejected, not acceptance. First import saw not-yet-imported incoming symbol fonts and copied output/Git sample files; trial-only .gdignore excludes development directories before final import. Pre-existing main_menu.gd:553 confirmation copy had missing indent, fixed only that tab while preserving dirty symbol UI edits; final startup passes. Existing vendor UID fallback/cheat-menu anchors and final-import2ObjectDB shutdown warnings retained; no warning-free claim. Existing1.2m low-wall and active crate-only fixture expectations superseded, complete old suite not claimed passing. Controlled terminal boss probe, not natural full fight/campaign; no Web/device/export/deployed verification, prior exported Web package unchanged. Current user authorizes scope; no independent owner/mentor/reviewer agreement. No staging/commit/push/publication.
+
+## 2026-12-05 ICT — Decor và collision Basement 3
+
+Lam/Quan. features/visualchanged ac9d36e4, giữ diff authored của B3 từ đầu phiên và xung đột cache UID. Không sửa B1/B2, bố cục GridMap, route, encounter, tài nguyên KayKit hay script decor dùng chung. Chưa ghi nhận nghiệm thu độc lập.
+
+- levels/level_1/basement_3.tscn: sáu torch dùng instance model nguyên tỉ lệ đặt ở tường bắc/đông/tây, ánh ở đầu đuốc. Gắn WallCollision riêng cạnh GridMap Wall.
+- levels/level_1/b3_wall_collision.gd và .gd.uid: bổ sung collider cho 18 tường nứt, hai cột và một cụm thùng đang dùng item không có shape trong KKD; collider chạy theo transform cell, không sửa thư viện.
+- levels/objects/layouts/b3_ritual.tscn: treo hai banner lên mặt trong tường bắc, cân tỉ lệ relic trên bàn và khớp collider cột, bàn, hai ghế.
+- Specs tasks/validation và nhật ký ghi kiểm thử.
+
+Tái hiện trước sửa bằng ray; Godot 4.7.2 headless 28/28, Compatibility 28/28, input Player và ảnh gameplay. Kiểm bề mặt chặn, các prop và cửa thông, xác nhận GridMap nguyên vẹn. Lượt thử đầu bị menu thưởng sau boss pause, sau đó dùng save thử đã nhận ấn để kiểm vị trí. Chưa kiểm toàn trận boss, toàn tuyến hoặc Web. Chẩn đoán RID/ObjectDB lúc thoát được ghi nhận. Không dùng save thật, stage, commit hoặc push.
+
+
+## 2026-12-05 ICT — Decor và mở rộng hành lang Basement 1–2
+
+Lam/Quan. Triển khai trên features/visualchanged, HEAD ac9d36e43ff8b6dec2a1246a9e9c5e1dffc531ad. Đã chỉnh sáu tuyến chính và hai hành lang ngang Annex theo gateway 8 m của Castle B2, giữ nguyên cơ chế cổng encounter, cờ tiến độ và điều kiện Fairy Seal. Chưa ghi nhận nghiệm thu độc lập.
+
+- levels/level_1/basement_1.tscn: cập nhật ô sàn/tường và miệng Room1 → Room2 → Room3 → ExitToB2 cùng hành lang ngang Annex, khớp bề ngang vùng chuyển tầng; 15 torch KayKit gồm ba ở B1.5, ánh đặt tại bấc và bỏ mesh lửa rời.
+- levels/level_1/basement_2.tscn: nối Room1 → Room2 → Room3 → ExitToB3 và hành lang ngang Annex, khớp vùng chuyển tầng và chiều rộng Fairy Seal B2; 12 torch KayKit, gắn PropCollision cục bộ cạnh GridMap Wall.
+- levels/level_1/b12_wide_doorway.tscn: khung doorway 8 m dùng mesh KayKit, tái sử dụng script RoomGate hiện có; instance chỉ ở hai scene.
+- levels/level_1/b2_prop_collision.gd và .gd.uid: bổ sung collider theo hình mesh cho bảy ô prop thiếu shape, theo transform đã đặt trong GridMap B2.
+- levels/objects/layouts/b1_crypt.tscn và b2_archive.tscn: đặt lại banner, giá vũ khí và collider prop thuộc phòng chính của mỗi tầng.
+- levels/objects/layouts/crypt_chamber.tscn và archive_chamber.tscn: kê prop trong biên phòng, khớp hộp collision và decor treo; các layout này cũng dùng ở Ossuary B1 và SealedArchive B2.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: truy vết phạm vi, kết quả và giới hạn.
+
+Bản sao Godot 4.7.2 headless 76/76, Compatibility 73/73 trên các tuyến và camera gameplay. Đo thông thủy 7 m, quét sàn/lối đi, kiểm mười cổng encounter, đi Player qua sáu cổng bằng A/D/S, kiểm hai Fairy Seal bằng cờ gốc, 33 ray prop, bảy collider bổ sung và 27 torch. Hai cạnh tường B2 và một mép sàn B1 ban đầu cấn miệng cổng, đã xử lý và xác minh lại. Chưa chạy hết wave, tự chuyển tầng hoặc Web. Có cảnh báo tài nguyên vendor/UI và dọn bộ nhớ lúc thoát; không ghi nhận lỗi script trong lượt xác minh. Các scene/source B3 và xung đột cache UID có từ đầu vẫn được bảo toàn. Không stage, commit, push hoặc sửa save thật.
+
+Godot --headless --editor --quit import trên bản sao cuối thoát mã 0; còn cảnh báo UID vendor và ObjectDB khi đóng editor.
+
+
+## 2026-12-05 ICT — Giải cứu tù nhân Basement 3
+
+Lam/Quan. features/visualchanged, HEAD ac9d36e43ff8b6dec2a1246a9e9c5e1dffc531ad. Quest phụ ở phòng spawn B3; ánh, decor và va chạm đang sửa từ trước được bảo toàn. Tận dụng signal defeated và cờ clear của Duy, giữ nguyên boss script, wave, cổng, phòng, GridMap và tuyến chính. Tích hợp đúng mục đích qua các API dùng chung đã được người dùng yêu cầu; chưa ghi nhận phê duyệt/kiểm thử độc lập của đồng đội.
+
+- levels/level_1/basement_3.tscn: đặt PrisonerRescue ở đầu phòng spawn và RescueDrop bên BossRoom.
+- levels/objects/npc/b3_rescue/rescue_prisoner.tscn, rescue_prisoner.gd và .gd.uid: sprite NPC, vùng F, bước ra khỏi lồng, trao vật phẩm qua Dialogic.
+- levels/objects/npc/b3_rescue/rescue_cage.tscn, rescue_cage.gd và .gd.uid: KayKit-style đá và sắt low-poly, collider sát lồng và cửa, animation locked → opening → opened.
+- levels/objects/npc/b3_rescue/rescue_key.tscn, rescue_key.gd và .gd.uid: mesh chìa KayKit item 121, quỹ đạo văng và vùng nhặt F sau khi đáp.
+- levels/objects/npc/b3_rescue/rescue_drop.gd và .gd.uid: lắng nghe Dark Fairy defeated và cờ BossRoom clear, chọn vị trí đáp an toàn, tái hiện chìa chưa nhặt khi nạp lại. Save cũ đã clear boss dùng điểm dự phòng.
+- assets/npc/b3_prisoner/prisoner.png và .png.import: sprite/ảnh thoại ImageGen theo ảnh mẫu. dialog/characters/b3_prisoner.dch và .dch.uid: nhân vật Dialogic. dialog/timelines/b3_rescue_captive.dtl, b3_rescue_offer.dtl, b3_rescue_missing.dtl, b3_rescue_thanks.dtl và các .dtl.uid: thoại giam, lựa chọn, báo thiếu và cảm ơn. project.godot đăng ký các resource Dialogic.
+- scripts/b3_rescue_quest.gd và .gd.uid: cờ tiến độ, kiểm vật phẩm, chi phí và phần thưởng. Chỉ nhận healing_potion và nông sản Garden, dùng đúng blood_rune trong catalog.
+- scripts/autoload/game_manager.gd: đồng bộ riêng các khoản của quest với inventory/nông sản trong snapshot checkpoint và lưu cùng cờ quest. scripts/inventory_state.gd: thao tác trừ một đơn vị và xóa quick slot nếu đã hết.
+- scripts/item_catalog.gd: chỉ thêm định nghĩa chìa khóa nhiệm vụ; scripts/autoload/game_manager.gd và levels/sketch/farm_controller.gd ngăn bán chìa ở bước hiển thị và khi giao dịch.
+- ui/inventory_menu.gd và levels/level_1/basement_compact/route_guide.gd: trạng thái quest trong Túi đồ và mục tiêu B3. Tái sử dụng cửa B3/Garden và đường trồng/thu hoạch/chế thuốc hiện có.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: tiêu chí, kết quả, giới hạn.
+
+Godot 4.7.2 import bản sao mã 0, Compatibility 34/34, headless 37/37. Xác nhận hai pha và tín hiệu kết thúc boss qua hàm nhận sát thương, phím F nhặt/mở, nông sản hai loại, trao đúng một bùa, khóa nhận/trừ lặp. Compatibility đổi cảnh thật hai chiều, hồi sinh thật qua GameManager và đọc snapshot từ đĩa. Kiểm tra bằng vị trí/đòn đánh có kiểm soát và dùng luống đã chín. Chưa kiểm toàn trận bằng tay, chờ cây lớn theo thời gian thực hoặc Web. Còn cảnh báo UID vendor/UI và dọn RID/texture/ObjectDB khi thoát. Không dùng save thật, không stage, commit hoặc push.

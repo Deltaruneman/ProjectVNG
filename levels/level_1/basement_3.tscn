@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://bvupeas8rliw8"]
 
-[ext_resource type="PackedScene" path="res://levels/objects/spike_tile/spike_tile.tscn" id="spike_tile"]
-[ext_resource type="PackedScene" path="res://levels/objects/lava_tile/lava_tile.tscn" id="lava_tile"]
+[ext_resource type="Script" uid="uid://d2rmpy4xpok0" path="res://levels/level_1/b3_wall_collision.gd" id="b3_collision"]
 [ext_resource type="Resource" uid="uid://djfqe1y08a1dr" path="res://levels/level_1/b3_boss_waves.tres" id="boss_config"]
-[ext_resource type="Script" uid="uid://ba22qpqsy7om5" path="res://levels/objects/decor/decor_prop.gd" id="dc_prop"]
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="dc_torch"]
+[ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
+[ext_resource type="Script" uid="uid://bu14ahiytxobr" path="res://levels/level_1/basement_compact/route_guide.gd" id="garden_route"]
+[ext_resource type="PackedScene" path="res://levels/objects/lava_tile/lava_tile.tscn" id="lava_tile"]
 [ext_resource type="PackedScene" path="res://levels/objects/layouts/b3_ritual.tscn" id="n160_layout"]
 [ext_resource type="PackedScene" path="res://levels/objects/floor_merchant.tscn" id="n164_merchant"]
+[ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
+[ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
+[ext_resource type="Script" uid="uid://dp4aboey0iap3" path="res://levels/objects/npc/b3_rescue/rescue_drop.gd" id="rescue_drop"]
+[ext_resource type="PackedScene" path="res://levels/objects/npc/b3_rescue/rescue_prisoner.tscn" id="rescue_prisoner"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r_camera"]
 [ext_resource type="PackedScene" uid="uid://crb65yxteq68h" path="res://levels/objects/checkpoint/checkpoint.tscn" id="r_checkpoint"]
 [ext_resource type="Script" uid="uid://dmn6rhtdbdtnp" path="res://levels/objects/room/floor_exit.gd" id="r_exit"]
@@ -14,19 +20,13 @@
 [ext_resource type="Script" uid="uid://du4gu6x46tb3g" path="res://levels/objects/room/fall_zone.gd" id="r_fzone"]
 [ext_resource type="MeshLibrary" uid="uid://6qsq1khaqva3" path="res://assets/meshes/KKD_library.tres" id="r_kkd"]
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="r_mvp"]
-[ext_resource type="Script" path="res://levels/level_1/basement_expansion/navigation.gd" id="r_pathfinder"]
+[ext_resource type="Script" uid="uid://bx8kvngdcg8yb" path="res://levels/level_1/basement_expansion/navigation.gd" id="r_pathfinder"]
 [ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="r_player"]
 [ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="r_room"]
 [ext_resource type="Script" uid="uid://d2g47jkbtln4" path="res://levels/stage.gd" id="r_stage"]
 [ext_resource type="Script" uid="uid://ccsjcrmtbn32x" path="res://levels/level_1/basement_story.gd" id="r_story"]
+[ext_resource type="PackedScene" path="res://levels/objects/spike_tile/spike_tile.tscn" id="spike_tile"]
 [ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="wave_spawner"]
-
-[ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
-[ext_resource type="Script" path="res://ui/area_name_region.gd" id="n195_region"]
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
-[ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
-
-[ext_resource type="Script" path="res://levels/level_1/basement_compact/route_guide.gd" id="garden_route"]
 
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
@@ -37,16 +37,6 @@ ambient_light_energy = 0.3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4"]
 size = Vector3(44, 3, 36)
-
-[sub_resource type="StandardMaterial3D" id="Mat_flame"]
-albedo_color = Color(1, 0.55, 0.2, 1)
-emission_enabled = true
-emission = Color(1, 0.5, 0.15, 1)
-emission_energy_multiplier = 3.0
-
-[sub_resource type="BoxMesh" id="Mesh_flame"]
-material = SubResource("Mat_flame")
-size = Vector3(0.25, 0.5, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5"]
 size = Vector3(4, 3, 6)
@@ -73,8 +63,12 @@ data = {
 [node name="Wall" type="GridMap" parent="B3/World" unique_id=1290214035]
 mesh_library = ExtResource("r_kkd")
 data = {
-"cells": PackedInt32Array(0, 0, 182, 0, 1, 1441974, 0, 2, 1441974, 0, 3, 1441974, 0, 4, 1441974, 0, 5, 1441974, 0, 6, 1441974, 0, 7, 1441974, 0, 8, 1441974, 0, 9, 1441974, 0, 10, 1441974, 0, 11, 1441974, 0, 12, 1441974, 0, 13, 1441974, 0, 14, 1441974, 0, 15, 1441974, 0, 16, 1441974, 0, 17, 1441974, 0, 18, 1441974, 0, 19, 655542, 1, 0, 182, 1, 19, 655542, 2, 0, 182, 2, 19, 655542, 3, 0, 182, 3, 19, 655542, 4, 0, 182, 4, 19, 655542, 5, 0, 182, 5, 19, 655542, 6, 0, 182, 6, 19, 655542, 7, 0, 182, 7, 19, 655542, 8, 0, 182, 8, 19, 655542, 9, 0, 182, 9, 19, 655542, 10, 65527, 182, 10, 19, 655542, 11, 65527, 182, 11, 19, 655542, 12, 65527, 182, 12, 19, 655542, 13, 0, 182, 13, 19, 655542, 14, 0, 182, 14, 19, 655542, 15, 0, 182, 15, 19, 655542, 16, 0, 182, 16, 19, 655542, 17, 0, 182, 17, 19, 655542, 18, 0, 182, 18, 19, 655542, 19, 0, 182, 19, 19, 655542, 20, 0, 182, 20, 19, 655542, 21, 0, 182, 21, 19, 655542, 22, 0, 182, 22, 19, 655542, 23, 0, 182, 23, 1, 1048758, 23, 2, 1048758, 23, 3, 1048758, 23, 4, 1048758, 23, 5, 1048758, 23, 6, 1048758, 23, 7, 1048758, 23, 11, 1048758, 23, 12, 1048758, 23, 13, 1048758, 23, 14, 1048758, 23, 15, 1048758, 23, 16, 1048758, 23, 17, 1048758, 23, 18, 1048758, 23, 19, 655542, 24, 8, 182, 24, 10, 655542, 25, 8, 182, 25, 10, 655542, 26, 8, 182, 26, 10, 655542, 27, 8, 182, 27, 10, 655542, 28, 8, 182, 28, 10, 655542, 29, 8, 182, 29, 10, 655542, 30, 8, 182, 30, 10, 655542, 31, 8, 182, 31, 10, 655542, 32, 8, 182, 32, 10, 655542, 33, 8, 182, 33, 10, 655542, 34, 8, 182, 34, 10, 655542, 35, 8, 182, 35, 9, 1048758, 35, 10, 655542, 11, 0, 198, 8, 65527, 192, 14, 65527, 192, 15, 65528, 1441984, 15, 65529, 1441984, 15, 65530, 1441984, 15, 65531, 1441984, 15, 65532, 1441984, 15, 65533, 1441984, 15, 65534, 1441984, 15, 65535, 1441984, 7, 65528, 1441984, 7, 65529, 1441984, 7, 65530, 1441984, 7, 65531, 1441984, 7, 65532, 1441984, 7, 65533, 1441984, 7, 65534, 1441984, 7, 65535, 1441984, 8, 65535, 655535, 13, 65535, 655485, 9, 65535, 655485, 13, 65529, 655857, 23, 9, 1442207)
+"cells": PackedInt32Array(0, 0, 182, 0, 1, 1441974, 0, 2, 1441974, 0, 3, 1441974, 0, 4, 1441974, 0, 5, 1441974, 0, 6, 1441974, 0, 7, 1441974, 0, 8, 1441974, 0, 9, 1441974, 0, 10, 1441974, 0, 11, 1441974, 0, 12, 1441974, 0, 13, 1441974, 0, 14, 1441974, 0, 15, 1441974, 0, 16, 1441974, 0, 17, 1441974, 0, 18, 1441974, 0, 19, 655542, 1, 0, 182, 1, 19, 655542, 2, 0, 182, 2, 19, 655542, 3, 0, 182, 3, 19, 655542, 4, 0, 182, 4, 19, 655542, 5, 0, 182, 5, 19, 655542, 6, 0, 182, 6, 19, 655542, 7, 0, 182, 7, 19, 655542, 8, 19, 655542, 9, 19, 655542, 10, 65527, 182, 10, 19, 655542, 11, 65527, 182, 11, 19, 655542, 12, 65527, 182, 12, 19, 655542, 13, 19, 655542, 14, 19, 655542, 15, 0, 182, 16, 0, 182, 16, 19, 655542, 17, 0, 182, 17, 19, 655542, 18, 0, 182, 18, 19, 655542, 19, 0, 182, 19, 19, 655542, 20, 0, 182, 20, 19, 655542, 21, 0, 182, 21, 19, 655542, 22, 0, 182, 22, 19, 655542, 23, 0, 182, 23, 1, 1048758, 23, 2, 1048758, 23, 3, 1048758, 23, 4, 1048758, 23, 5, 1048758, 23, 13, 1048758, 23, 14, 1048758, 23, 15, 1048758, 23, 16, 1048758, 23, 17, 1048758, 23, 18, 1048758, 23, 19, 655542, 24, 8, 182, 24, 10, 655542, 25, 8, 182, 25, 10, 655542, 26, 8, 182, 26, 10, 655542, 27, 8, 182, 27, 10, 655542, 28, 8, 182, 28, 10, 655542, 29, 8, 182, 29, 10, 655542, 30, 8, 182, 30, 10, 655542, 31, 8, 182, 31, 10, 655542, 32, 8, 182, 32, 10, 655542, 33, 8, 182, 33, 10, 655542, 34, 8, 182, 34, 10, 655542, 35, 8, 182, 35, 9, 1048758, 35, 10, 655542, 8, 65527, 192, 14, 65527, 192, 15, 65528, 1441984, 15, 65529, 1441984, 15, 65530, 1441984, 15, 65531, 1441984, 15, 65532, 1441984, 15, 65533, 1441984, 15, 65534, 1441984, 15, 65535, 1441984, 7, 65528, 1441984, 7, 65529, 1441984, 7, 65530, 1441984, 7, 65531, 1441984, 7, 65532, 1441984, 7, 65533, 1441984, 7, 65534, 1441984, 7, 65535, 1441984, 13, 65535, 655485, 13, 65529, 655857, 9, 65535, 655485, 14, 0, 398, 8, 0, 398, 23, 6, 1442190, 23, 12, 1442190)
 }
+
+[node name="WallCollision" type="Node3D" parent="B3/World" unique_id=1112137780 node_paths=PackedStringArray("wall")]
+script = ExtResource("b3_collision")
+wall = NodePath("../Wall")
 
 [node name="Pathfinder" type="Node" parent="B3" unique_id=298960679 node_paths=PackedStringArray("floor_map", "obstacle_maps")]
 script = ExtResource("r_pathfinder")
@@ -135,114 +129,89 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, 1)
 transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 47, 1, 19)
 start_open = false
 
-[node name="Hazards" type="Node3D" parent="B3/BossRoom"]
+[node name="Hazards" type="Node3D" parent="B3/BossRoom" unique_id=1000927787]
 
-[node name="SpikeWest" parent="B3/BossRoom/Hazards" instance=ExtResource("spike_tile")]
-position = Vector3(13, 1.02, 19)
+[node name="SpikeWest" parent="B3/BossRoom/Hazards" unique_id=2046278976 instance=ExtResource("spike_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.02, 19)
 
-[node name="LavaEast" parent="B3/BossRoom/Hazards" instance=ExtResource("lava_tile")]
-position = Vector3(35, 1.02, 19)
+[node name="LavaEast" parent="B3/BossRoom/Hazards" unique_id=2136351312 instance=ExtResource("lava_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 1.02, 19)
 
 [node name="Torches" type="Node3D" parent="B3/BossRoom" unique_id=2113441228]
 
-[node name="Torch0" type="OmniLight3D" parent="B3/BossRoom/Torches" unique_id=1721674373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.9999999, 1.9200001)
+[node name="Torch0" parent="B3/BossRoom/Torches" unique_id=1721674373 instance=ExtResource("dc_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 2.95, 1.52)
+
+[node name="Light" type="OmniLight3D" parent="B3/BossRoom/Torches/Torch0" unique_id=2029356923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.43)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
 omni_attenuation = 1.2
 
-[node name="Flame" type="MeshInstance3D" parent="B3/BossRoom/Torches/Torch0" unique_id=1070432144]
-cast_shadow = 0
-mesh = SubResource("Mesh_flame")
+[node name="Torch1" parent="B3/BossRoom/Torches" unique_id=431349636 instance=ExtResource("dc_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 2.95, 1.52)
 
-[node name="TorchModel" type="Node3D" parent="B3/BossRoom/Torches/Torch0" unique_id=441146060]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.42)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_torch")
-
-[node name="Torch1" type="OmniLight3D" parent="B3/BossRoom/Torches" unique_id=431349636]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 1.9999999, 1.9200001)
+[node name="Light" type="OmniLight3D" parent="B3/BossRoom/Torches/Torch1" unique_id=1240832485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.43)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
 omni_attenuation = 1.2
 
-[node name="Flame" type="MeshInstance3D" parent="B3/BossRoom/Torches/Torch1" unique_id=623419099]
-cast_shadow = 0
-mesh = SubResource("Mesh_flame")
+[node name="Torch2" parent="B3/BossRoom/Torches" unique_id=196615068 instance=ExtResource("dc_torch")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 1.52, 2.95, 33)
 
-[node name="TorchModel" type="Node3D" parent="B3/BossRoom/Torches/Torch1" unique_id=2043745232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.42)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_torch")
-
-[node name="Torch2" type="OmniLight3D" parent="B3/BossRoom/Torches" unique_id=196615068]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.9999999, 38.08)
+[node name="Light" type="OmniLight3D" parent="B3/BossRoom/Torches/Torch2" unique_id=1466571809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.43)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
 omni_attenuation = 1.2
 
-[node name="Flame" type="MeshInstance3D" parent="B3/BossRoom/Torches/Torch2" unique_id=992305507]
-cast_shadow = 0
-mesh = SubResource("Mesh_flame")
+[node name="Torch3" parent="B3/BossRoom/Torches" unique_id=1632028089 instance=ExtResource("dc_torch")]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 46.48, 2.95, 34)
 
-[node name="TorchModel" type="Node3D" parent="B3/BossRoom/Torches/Torch2" unique_id=1087649649]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.5, 0.42)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_torch")
-
-[node name="Torch3" type="OmniLight3D" parent="B3/BossRoom/Torches" unique_id=1632028089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 1.9999999, 38.08)
+[node name="Light" type="OmniLight3D" parent="B3/BossRoom/Torches/Torch3" unique_id=148605507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.43)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
 omni_attenuation = 1.2
 
-[node name="Flame" type="MeshInstance3D" parent="B3/BossRoom/Torches/Torch3" unique_id=1278353374]
-cast_shadow = 0
-mesh = SubResource("Mesh_flame")
+[node name="DecorTorchW" parent="B3/BossRoom/Torches" unique_id=2145648428 instance=ExtResource("dc_torch")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 1.52, 2.95, 20)
 
-[node name="TorchModel" type="Node3D" parent="B3/BossRoom/Torches/Torch3" unique_id=929570751]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.5, 0.42)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_torch")
-
-[node name="DecorTorchW" type="OmniLight3D" parent="B3/BossRoom/Torches" unique_id=2145648428]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9200005, 1.9999999, 20)
+[node name="Light" type="OmniLight3D" parent="B3/BossRoom/Torches/DecorTorchW" unique_id=1996699955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.43)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
 omni_attenuation = 1.2
 
-[node name="Flame" type="MeshInstance3D" parent="B3/BossRoom/Torches/DecorTorchW" unique_id=607308901]
-cast_shadow = 0
-mesh = SubResource("Mesh_flame")
+[node name="DecorTorchE" parent="B3/BossRoom/Torches" unique_id=1691857462 instance=ExtResource("dc_torch")]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 46.48, 2.95, 28)
 
-[node name="TorchModel" type="Node3D" parent="B3/BossRoom/Torches/DecorTorchW" unique_id=1244125786]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.42, -0.5, 0)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_torch")
-
-[node name="DecorTorchE" type="OmniLight3D" parent="B3/BossRoom/Torches" unique_id=1691857462]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.08, 1.9999999, 28)
+[node name="Light" type="OmniLight3D" parent="B3/BossRoom/Torches/DecorTorchE" unique_id=1521065358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.43)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
 omni_attenuation = 1.2
-
-[node name="Flame" type="MeshInstance3D" parent="B3/BossRoom/Torches/DecorTorchE" unique_id=1289422335]
-cast_shadow = 0
-mesh = SubResource("Mesh_flame")
-
-[node name="TorchModel" type="Node3D" parent="B3/BossRoom/Torches/DecorTorchE" unique_id=351134022]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.42, -0.5, 0)
-script = ExtResource("dc_prop")
-model = ExtResource("dc_torch")
 
 [node name="ClearReward" type="Marker3D" parent="B3/BossRoom" unique_id=1730042330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1, 28)
+
+[node name="PrisonerRescue" parent="B3" unique_id=232375136 instance=ExtResource("rescue_prisoner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1, -12.5)
+
+[node name="RescueDrop" type="Node3D" parent="B3" unique_id=1329235343 node_paths=PackedStringArray("room", "fallback")]
+script = ExtResource("rescue_drop")
+room = NodePath("../BossRoom")
+fallback = NodePath("KeyFallback")
+
+[node name="KeyFallback" type="Marker3D" parent="B3/RescueDrop" unique_id=1709143272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1, 24)
 
 [node name="MiniBossSpot_B3" type="Marker3D" parent="B3" unique_id=1827309609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1, 20)
@@ -273,6 +242,12 @@ id = "f3_start"
 [node name="Decor" parent="B3" unique_id=103761197 instance=ExtResource("n160_layout")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24, 1, 20)
 
+[node name="ToAnnexB2" parent="B3" unique_id=2028084604 instance=ExtResource("n203_passage")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 1, 32)
+id = "b3_annex_return"
+target_stage = "res://levels/level_1/basement_2.tscn"
+target_spawn = "b2_annex_from_b3"
+
 [node name="Spawn" type="Marker3D" parent="." unique_id=207308856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, -15)
 
@@ -280,10 +255,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, -15)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, -15)
 
 [node name="CameraRig" parent="." unique_id=1564024749 node_paths=PackedStringArray("target") instance=ExtResource("r_camera")]
+target = NodePath("../Player")
 waist_high_dungeon_walls = true
 dungeon_wall_visual_height = 3.0
 wall_occlusion_fade_enabled = false
-target = NodePath("../Player")
 
 [node name="Bullets" type="Node3D" parent="." unique_id=740782416]
 
@@ -303,27 +278,20 @@ default_spawn = "f3_start"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, -7)
 merchant_title = "Thương nhân Garden"
 
-[node name="AreaNameHUD" parent="." instance=ExtResource("n195_hud")]
+[node name="AreaNameHUD" parent="." unique_id=1032139706 instance=ExtResource("n195_hud")]
 stage_title = "BASEMENT · B3"
 fallback_name = "Hầm sâu"
 
-[node name="AreaNames" type="Node3D" parent="."]
+[node name="AreaNames" type="Node3D" parent="." unique_id=579160491]
 
-[node name="Boss" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+[node name="Boss" type="Node3D" parent="AreaNames" unique_id=1300761727 node_paths=PackedStringArray("source_bounds")]
 script = ExtResource("n195_region")
 display_name = "Điện Hắc Tiên"
 source_bounds = NodePath("../../B3/BossRoom/Trigger/CollisionShape3D")
 
-[node name="ToAnnexB2" parent="B3" instance=ExtResource("n203_passage")]
-position = Vector3(39, 1, 32)
-id = "b3_annex_return"
-target_stage = "res://levels/level_1/basement_2.tscn"
-target_spawn = "b2_annex_from_b3"
-caption = "Xuống B2 · khu mở rộng"
-
-[node name="RouteGuide" type="Node3D" parent="."]
+[node name="RouteGuide" type="Node3D" parent="." unique_id=1180710567]
 script = ExtResource("garden_route")
 floor_number = 3
 
-[node name="Exit" type="Marker3D" parent="RouteGuide"]
-position = Vector3(68, 1, 19)
+[node name="Exit" type="Marker3D" parent="RouteGuide" unique_id=1610429813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 1, 19)

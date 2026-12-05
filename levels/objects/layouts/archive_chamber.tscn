@@ -35,29 +35,29 @@ mesh = SubResource("Runner")
 cast_shadow = 0
 
 [node name="ResearchDesk" type="Node3D" parent="."]
-position = Vector3(-5, 0, -9)
+position = Vector3(-5, 0, -7.75)
 scale = Vector3(1.4, 1.2, 1.2)
 script = ExtResource("prop")
 model = ExtResource("table")
 collision_size = Vector3(2.06, 1.89, 4.0)
 
 [node name="ResearchChair" type="Node3D" parent="."]
-position = Vector3(-5, 0, -7)
+position = Vector3(-5, 0, -4.65)
 rotation_degrees = Vector3(0, 180, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 script = ExtResource("prop")
 model = ExtResource("chair")
-collision_size = Vector3(0.8, 1.2, 0.8)
+collision_size = Vector3(0.75, 1.23, 0.75)
 
 [node name="ArchiveBoxes" type="Node3D" parent="."]
-position = Vector3(10, 0, 8)
-scale = Vector3(1.6, 1.6, 1.6)
+position = Vector3(9, 0, 7)
+scale = Vector3(1.3, 1.3, 1.3)
 script = ExtResource("prop")
 model = ExtResource("boxes")
 collision_size = Vector3(3.5, 3.31, 3.65)
 
 [node name="ArchiveBanner" type="Node3D" parent="."]
-position = Vector3(7, 0.8, -10)
-scale = Vector3(1.4, 1.4, 1.4)
+position = Vector3(7, 0.08, -11.28)
+scale = Vector3(0.75, 0.75, 0.75)
 script = ExtResource("prop")
 model = ExtResource("banner")

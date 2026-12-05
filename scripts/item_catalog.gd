@@ -21,7 +21,7 @@ const ENCHANTS := {
 	"resonance": {"name": "Cường hóa cộng hưởng", "text": "+1 sát thương skill cùng hệ mỗi cấp", "max": 3, "elemental": true},
 	"affliction": {"name": "Dư âm nguyên tố", "text": "+1 giây hiệu ứng nguyên tố mỗi cấp", "max": 3, "elemental": true},
 }
-const SLOTS := {"main": "Vũ khí", "consumable": "Tiêu hao", "armor": "Giáp", "charm": "Bùa", "material": "Nguyên liệu"}
+const SLOTS := {"main": "Vũ khí", "consumable": "Tiêu hao", "armor": "Giáp", "charm": "Bùa", "material": "Nguyên liệu", "quest": "Nhiệm vụ"}
 const WEAPON_ELEMENTS := {"sword": "lightning", "axe": "ice", "spear": "fire", "dagger": "wind"}
 const ELEMENTS := {"wind": "Phong", "fire": "Hỏa", "ice": "Băng", "lightning": "Lôi"}
 
@@ -31,6 +31,8 @@ static func definitions() -> Dictionary:
 	if not _definitions.is_empty():
 		return _definitions
 	var items := {
+		"dark_fairy_cell_key": {"name": "Chìa khóa phòng giam", "slot": "quest", "sellable": false,
+			"texture_path": "res://assets/npc/expansion_v1/escaped_prisoner/props/prison_key.png", "description": "Mở lồng tù nhân ở phòng spawn Basement 3."},
 		"moon_herb": {"name": "Nguyệt thảo", "slot": "material", "night_only": true, "texture_path": "res://assets/vendor/free_pixel_farm_crops/crops/x1/spinach/spinach_stage4_harvest.png", "description": "Nguyên liệu trong rương của phòng vào lần đầu ban đêm. Kết hợp 1 Dứa tại bàn chế thuốc để nhận 2 Bình hồi phục; có thể bán cho thương nhân."},
 		"starter_blade": {"name": "Kiếm cũ", "slot": "main", "legacy": true, "unlimited_enchants": true, "texture_path": "res://assets/models/objects/item4.png", "description": "Kiếm khởi đầu với hình gốc. Không có hệ riêng. Không giới hạn số dòng hay cấp enchant; vẫn tiêu SP theo cấp."},
 		"bow": {"name": "Cung săn", "slot": "offhand", "icon": "BowT1", "projectile_icon": "SpearT1", "description": "Bắn một mũi tên theo tâm ngắm. Không có hệ riêng; nâng cấp skill 1 truyền nguyên tố đang dùng."},

@@ -24,20 +24,44 @@ position = Vector3(-6, 0.15, -8)
 position = Vector3(-11, 0, -6)
 script = ExtResource("practice_prop")
 model = ExtResource("practice_table")
-collision_size = Vector3(2.6, 1.5, 1.4)
+collision_size = Vector3(2, 1, 2)
 [node name="PracticeChair" type="Node3D" parent="Room1"]
 position = Vector3(-11, 0, -4)
 rotation_degrees = Vector3(0, 180, 0)
 script = ExtResource("practice_prop")
 model = ExtResource("practice_chair")
-collision_size = Vector3(1, 1.6, 1)
+collision_size = Vector3(0.75, 1.23, 0.75)
 [node name="PracticeCrates" type="Node3D" parent="Room1"]
 position = Vector3(3, 0, -2)
 script = ExtResource("practice_prop")
 model = ExtResource("practice_crates")
-collision_size = Vector3(2, 2.1, 2.1)
+collision_size = Vector3(2.09, 2.14, 2.24)
+collision_offset = Vector3(-0.045, 0, -0.03)
 [node name="PracticeBarrels" type="Node3D" parent="Room1"]
 position = Vector3(3, 0, 2)
 script = ExtResource("practice_prop")
 model = ExtResource("practice_barrels")
-collision_size = Vector3(1.8, 1.77, 1)
+collision_size = Vector3(1.85, 1.77, 1)
+[node name="PrisonBanner" parent="Room1" index="6"]
+position = Vector3(0, 0.08, -11.78)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="PrisonBanner" parent="Room2" index="6"]
+position = Vector3(0, 0.08, 6.78)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="PrisonBanner" parent="Room3" index="6"]
+position = Vector3(13, 0.08, -12.78)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Weapons" parent="Room1" index="7"]
+position = Vector3(-5, 1.63, -11.470)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Weapons" parent="Room2" index="7"]
+position = Vector3(-9, 1.63, 6.470)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Weapons" parent="Room3" index="7"]
+position = Vector3(-12, 1.63, -12.470)
+rotation_degrees = Vector3(0, 0, 0)

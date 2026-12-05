@@ -1,0 +1,23 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(0.94, 0.75, 0.44, 1),
+&"custom_info": {"prefix": "", "sound_mood_default": "", "sound_moods": {}, "style": "", "suffix": ""},
+&"default_portrait": "normal",
+&"description": "Người bị Dark Fairy giam trong Basement 3.",
+&"display_name": "Tù nhân",
+&"mirror": false,
+&"nicknames": [""],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"normal": {
+"export_overrides": {"image": "\"res://assets/npc/b3_prisoner/prisoner.png\""},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

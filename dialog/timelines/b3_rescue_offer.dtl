@@ -1,0 +1,6 @@
+b3_prisoner: Cảm ơn.. đã cứu tôi. Hiện giờ tôi đói quá.. và cũng đang bị thương nặng. Nếu có thể bạn hãy chia sẻ cho tôi 1 ít thức ăn và thuốc sinh lực được không..? Tôi sẽ đền đáp bạn xứng đáng.
+- Trao 1 Bình hồi phục + 2 nông sản bất kỳ
+	[signal arg="b3_rescue_donate"]
+	[end_timeline]
+- Quay lại sau
+	[end_timeline]

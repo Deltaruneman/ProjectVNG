@@ -10,3 +10,15 @@ position = Vector3(46, 1, 44)
 [node name="Room3" parent="." instance=ExtResource("room")]
 position = Vector3(78, 1, 82)
 rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ArchiveBanner" parent="Room1" index="5"]
+position = Vector3(0, 0.08, -11.78)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ArchiveBanner" parent="Room2" index="5"]
+position = Vector3(11, 0.08, -12.78)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ArchiveBanner" parent="Room3" index="5"]
+position = Vector3(-12, 0.08, 12.78)
+rotation_degrees = Vector3(0, 180, 0)

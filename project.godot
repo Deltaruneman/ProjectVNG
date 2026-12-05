@@ -34,6 +34,7 @@ InventoryMenu="*res://ui/inventory_menu.gd"
 directories/dch_directory={
 "b1_caretaker": "res://dialog/characters/b1_caretaker.dch",
 "b1_researcher": "res://dialog/characters/b1_researcher.dch",
+"b3_prisoner": "res://dialog/characters/b3_prisoner.dch",
 "bringer_of_death": "res://dialog/characters/bringer_of_death.dch",
 "dark_fairy": "res://dialog/characters/dark_fairy.dch",
 "foxy": "res://dialog/characters/foxy.dch",
@@ -51,6 +52,10 @@ directories/dtl_directory={
 "b1_researcher_npc": "res://dialog/timelines/b1_researcher_npc.dtl",
 "b1_researcher_npc_repeat": "res://dialog/timelines/b1_researcher_npc_repeat.dtl",
 "b2_locked": "res://dialog/timelines/b2_locked.dtl",
+"b3_rescue_captive": "res://dialog/timelines/b3_rescue_captive.dtl",
+"b3_rescue_missing": "res://dialog/timelines/b3_rescue_missing.dtl",
+"b3_rescue_offer": "res://dialog/timelines/b3_rescue_offer.dtl",
+"b3_rescue_thanks": "res://dialog/timelines/b3_rescue_thanks.dtl",
 "basement_1_clear": "res://dialog/timelines/basement_1_clear.dtl",
 "basement_2_arrival": "res://dialog/timelines/basement_2_arrival.dtl",
 "basement_2_clear": "res://dialog/timelines/basement_2_clear.dtl",
