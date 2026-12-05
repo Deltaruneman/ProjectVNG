@@ -673,7 +673,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		GameManager.use_quick_item()
 		get_viewport().set_input_as_handled()
 		return
-	for slot in 4:
+	for slot in 2:
 		var action := "active_skill_%d" % (slot + 1)
 		if event.is_action_pressed(action):
 			if event.is_echo():
@@ -878,10 +878,9 @@ func get_selected_active_skill_id() -> String:
 func get_active_skill_id_for_slot(slot: int) -> String:
 	if uses_offhand(slot):
 		return "offhand_" + GameManager.inventory.id_for_slot("offhand")
-	if GameManager.weapon_form == "" or slot < 1 or slot > 4:
+	if GameManager.weapon_form == "" or slot < 1 or slot > 2:
 		return ""
-	var skill_id := "active_%s_%d" % [GameManager.weapon_form, slot]
-	return skill_id if GameManager.unlocked_skills.has(skill_id) else ""
+	return GameManager.active_skill_loadout()[slot - 1]
 
 
 func get_active_skill_cooldown_key_for_slot(slot: int) -> String:
@@ -1659,7 +1658,7 @@ func _apply_lightning_storm_pulse() -> void:
 	var damage := float(_lightning_storm_total_damage) / float(LIGHTNING_STORM_TICKS)
 	for candidate: Node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := candidate as EnemyCharacter
-		if enemy == null or enemy.is_queued_for_deletion() or enemy.health <= 0.0 or not enemy.is_visible_in_tree():
+		if enemy == null or enemy.is_queued_for_deletion() or enemy.health <= 0.0 or not enemy.is_visible_in_tree() or bool(enemy.get_meta("mentor_fog_hidden", false)):
 			continue
 		var offset := enemy.global_position - global_position
 		if absf(offset.y) > 2.5 or Vector2(offset.x, offset.z).length() > LIGHTNING_STORM_RADIUS:
@@ -2151,7 +2150,7 @@ func _find_auto_aim_target(radius: float, aim: Vector3 = Vector3.ZERO, pointer: 
 	var best_score := INF
 	for node: Node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as EnemyCharacter
-		if enemy == null or enemy.is_queued_for_deletion() or enemy.health <= 0 or not enemy.is_visible_in_tree():
+		if enemy == null or enemy.is_queued_for_deletion() or enemy.health <= 0 or not enemy.is_visible_in_tree() or bool(enemy.get_meta("mentor_fog_hidden", false)):
 			continue
 		if enemy.process_mode == Node.PROCESS_MODE_DISABLED or enemy.get_node_or_null("Direction/HurtArea3D") == null:
 			continue
@@ -2204,11 +2203,8 @@ func get_mouse_throw_target() -> Vector3:
 
 
 func can_start_ground_jump() -> bool:
-	return not _ground_jump_consumed
+	return false # Grounded combat; gravity and forced falling remain.
 
 
 func jump() -> void:
-	if _ground_jump_consumed:
-		return
-	_ground_jump_consumed = true
-	super.jump()
+	pass # Retired Player action; BaseCharacter/enemies are unchanged.

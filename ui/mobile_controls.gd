@@ -14,17 +14,13 @@ const ACTION_BUTTONS := [
 	{"action": "inventory", "label": "TÚI", "size": 34.0, "group": "utility", "column": 1},
 	{"action": "skill_tree", "label": "SÁCH", "size": 34.0, "group": "utility", "column": 2},
 	{"action": "quick_item", "label": "ĐỒ", "size": 34.0, "group": "utility", "column": 3},
-	{"action": "active_skill_1", "label": "1", "size": 38.0, "group": "skills", "column": 0},
-	{"action": "active_skill_2", "label": "2", "size": 38.0, "group": "skills", "column": 1},
-	{"action": "active_skill_3", "label": "3", "size": 38.0, "group": "skills", "column": 2},
-	{"action": "active_skill_4", "label": "4", "size": 38.0, "group": "skills", "column": 3},
-	{"action": "ultimate", "label": "ULT", "size": 38.0, "group": "skills", "column": 4},
-	{"action": "skill", "label": "PHÉP", "size": 38.0, "group": "skills", "column": 5},
-	{"action": "weapon_throw", "label": "NÉM", "size": 38.0, "group": "skills", "column": 6},
+	{"action": "active_skill_1", "label": "Z", "size": 38.0, "group": "skills", "column": 0},
+	{"action": "active_skill_2", "label": "X", "size": 38.0, "group": "skills", "column": 1},
+	{"action": "ultimate", "label": "C", "size": 38.0, "group": "skills", "column": 2},
+	{"action": "weapon_throw", "label": "NÉM", "size": 38.0, "group": "skills", "column": 3},
 	{"action": "interact", "label": "DÙNG", "size": 40.0, "group": "context", "column": 0},
 	{"action": "carry", "label": "MANG", "size": 40.0, "group": "context", "column": 1},
 	{"action": "attack", "label": "ĐÁNH", "size": 62.0, "group": "combat", "column": 0},
-	{"action": "jump", "label": "NHẢY", "size": 44.0, "group": "combat", "column": 1},
 	{"action": "dash", "label": "LƯỚT", "size": 42.0, "group": "combat", "column": 2},
 	{"action": "parry", "label": "ĐỠ", "size": 42.0, "group": "combat", "column": 3},
 ]
@@ -271,9 +267,9 @@ func _toggle_more_controls() -> void:
 
 
 func _is_primary_action(action: String) -> bool:
-	if action in ["ui_cancel", "inventory", "skill_tree", "attack", "jump", "dash", "interact", "active_skill_1"]:
+	if action in ["ui_cancel", "inventory", "skill_tree", "attack", "dash", "interact", "active_skill_1"]:
 		return true
-	if action in ["active_skill_2", "active_skill_3", "active_skill_4", "ultimate"] and is_instance_valid(_presentation_hud):
+	if action in ["active_skill_2", "ultimate"] and is_instance_valid(_presentation_hud):
 		var data: Dictionary = _presentation_hud.call("get_mobile_action_presentation", action)
 		return data.get("icon") != null
 	return false

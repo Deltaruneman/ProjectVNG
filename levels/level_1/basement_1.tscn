@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bxfoq44jps0ix"]
 
-[ext_resource type="MeshLibrary" uid="uid://bjds40g7j1j0o" path="res://assets/meshes/basement_library.meshlib" id="2_0i3fv"]
 [ext_resource type="Script" uid="uid://ddrqk72ngkeg7" path="res://scripts/grid_pathfinder.gd" id="3_0ceix"]
 [ext_resource type="Script" uid="uid://dpgldq1y7n3gf" path="res://levels/level_1/b1_room_gate.gd" id="b1_kaykit_gate"]
 [ext_resource type="Script" uid="uid://dutlgh7f6dj68" path="res://levels/level_1/b1_relic_vault_door.gd" id="b1_vault_gate"]
 [ext_resource type="PackedScene" uid="uid://bjk0q2n733msr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_large.gltf" id="dc_barrel"]
 [ext_resource type="Script" uid="uid://ba22qpqsy7om5" path="res://levels/objects/decor/decor_prop.gd" id="dc_prop"]
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="dc_torch"]
+[ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
 [ext_resource type="Script" uid="uid://bntrvbw6cejev" path="res://levels/level_1/hidden_room_reveal.gd" id="hidden_reveal"]
 [ext_resource type="PackedScene" path="res://levels/objects/layouts/b1_crypt.tscn" id="n160_layout"]
 [ext_resource type="PackedScene" uid="uid://bvuea83ihdm3r" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="n187_barrels"]
@@ -24,13 +24,16 @@
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/return_passage.tscn" id="n190_return"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
-[ext_resource type="Resource" path="res://levels/level_1/practice_wave.tres" id="n197_wave"]
+[ext_resource type="Resource" uid="uid://47apclig867j" path="res://levels/level_1/practice_wave.tres" id="n197_wave"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
+[ext_resource type="Script" uid="uid://dv4764plqsstb" path="res://levels/level_1/basement_expansion/fairy_seal.gd" id="n203_seal"]
 [ext_resource type="Script" uid="uid://71ugjf244aop" path="res://levels/level_1/basement_onboarding.gd" id="onboarding"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r_camera"]
 [ext_resource type="PackedScene" uid="uid://crb65yxteq68h" path="res://levels/objects/checkpoint/checkpoint.tscn" id="r_checkpoint"]
 [ext_resource type="Script" uid="uid://dmn6rhtdbdtnp" path="res://levels/objects/room/floor_exit.gd" id="r_exit"]
 [ext_resource type="Script" uid="uid://df5ktrj083yi6" path="res://levels/objects/room/floor_boundary.gd" id="r_fboundary"]
 [ext_resource type="Script" uid="uid://du4gu6x46tb3g" path="res://levels/objects/room/fall_zone.gd" id="r_fzone"]
+[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="r_gate"]
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="r_mvp"]
 [ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="r_player"]
 [ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="r_room"]
@@ -44,12 +47,6 @@
 [ext_resource type="PackedScene" path="res://levels/objects/npc/basement_side_npc.tscn" id="side_room_npc"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="training_dummy"]
 [ext_resource type="Texture2D" uid="uid://dq6g2oucijypw" path="res://assets/npc/Traveler.png" id="traveler_texture"]
-
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
-[ext_resource type="Script" path="res://levels/level_1/basement_expansion/fairy_seal.gd" id="n203_seal"]
-[ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
-
-[ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="r_gate"]
 
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
@@ -139,7 +136,7 @@ data = {
 [node name="Wall" type="GridMap" parent="B1/World" unique_id=698018912]
 mesh_library = ExtResource("n187_kkd")
 data = {
-"cells": PackedInt32Array(4, 1, 1441974, 4, 2, 1441974, 4, 3, 1441974, 4, 4, 1441974, 4, 5, 1441974, 4, 6, 1441974, 4, 7, 1441974, 4, 8, 1441974, 4, 9, 1441974, 4, 10, 1441974, 4, 11, 1441974, 5, 0, 182, 5, 12, 655542, 6, 0, 182, 6, 12, 655542, 7, 0, 182, 7, 13, 1441974, 7, 14, 1441974, 7, 15, 1441974, 7, 16, 1441974, 7, 17, 1441974, 7, 18, 1441974, 8, 0, 182, 9, 0, 182, 9, 13, 1048758, 9, 14, 1048758, 9, 15, 1048758, 9, 16, 1048758, 9, 17, 1048758, 9, 18, 1048758, 10, 0, 182, 10, 12, 655542, 10, 19, 182, 11, 0, 182, 11, 12, 655542, 11, 19, 182, 12, 0, 182, 12, 12, 655542, 12, 19, 182, 13, 0, 182, 13, 12, 655542, 13, 19, 182, 14, 0, 182, 14, 12, 655542, 14, 19, 182, 14, 46, 1441974, 15, 0, 182, 15, 12, 655542, 15, 19, 182, 15, 45, 182, 15, 47, 655542, 16, 0, 182, 16, 12, 655542, 16, 19, 182, 16, 45, 182, 16, 47, 655542, 17, 0, 182, 17, 12, 655542, 17, 19, 182, 17, 45, 182, 17, 47, 655542, 18, 0, 182, 18, 12, 655542, 18, 19, 182, 18, 45, 182, 18, 47, 655542, 19, 1, 1048758, 19, 2, 1048758, 19, 3, 1048758, 19, 9, 1048758, 19, 10, 1048758, 19, 11, 1048758, 19, 19, 182, 19, 45, 182, 19, 47, 655542, 20, 19, 182, 20, 45, 182, 20, 47, 655542, 21, 19, 182, 21, 45, 182, 21, 47, 655542, 22, 19, 182, 22, 45, 182, 22, 47, 655542, 23, 19, 182, 23, 45, 182, 23, 47, 655542, 24, 19, 182, 24, 45, 182, 24, 47, 655542, 25, 45, 182, 25, 47, 655542, 26, 45, 182, 26, 47, 655542, 27, 45, 182, 27, 47, 655542, 28, 39, 1441974, 28, 40, 1441974, 28, 41, 1441974, 28, 42, 1441974, 28, 43, 1441974, 28, 44, 1441974, 28, 48, 1441974, 28, 49, 1441974, 28, 50, 1441974, 29, 38, 182, 29, 51, 655542, 30, 38, 182, 30, 51, 655542, 31, 38, 182, 31, 51, 655542, 32, 38, 182, 32, 51, 655542, 33, 38, 182, 33, 51, 655542, 34, 38, 182, 34, 51, 655542, 35, 29, 1441974, 35, 30, 1441974, 35, 31, 1441974, 35, 32, 1441974, 35, 33, 1441974, 35, 51, 655542, 36, 51, 655542, 37, 31, 1048758, 37, 32, 1048758, 37, 35, 1048758, 37, 36, 1048758, 37, 37, 1048758, 37, 51, 655542, 38, 38, 182, 38, 51, 655542, 39, 30, 182, 39, 38, 182, 39, 51, 655542, 40, 30, 182, 40, 38, 182, 40, 51, 655542, 41, 30, 182, 41, 38, 182, 41, 51, 655542, 42, 28, 182, 42, 30, 182, 42, 38, 182, 42, 51, 655542, 43, 28, 182, 43, 30, 182, 43, 38, 182, 43, 51, 655542, 44, 28, 182, 44, 30, 182, 44, 38, 182, 44, 51, 655542, 45, 28, 182, 45, 30, 182, 45, 39, 1048758, 45, 40, 1048758, 45, 41, 1048758, 45, 42, 1048758, 45, 43, 1048758, 45, 44, 1048758, 45, 45, 1048758, 45, 46, 1048758, 45, 47, 1048758, 45, 48, 1048758, 45, 49, 1048758, 45, 50, 1048758, 46, 28, 182, 46, 30, 182, 47, 28, 182, 47, 30, 182, 48, 28, 182, 48, 30, 182, 49, 28, 182, 49, 30, 182, 50, 28, 182, 50, 30, 182, 51, 28, 182, 51, 30, 182, 52, 25, 1441974, 52, 26, 1441974, 52, 27, 1441974, 52, 30, 182, 53, 24, 182, 53, 30, 182, 54, 24, 182, 54, 30, 182, 55, 24, 182, 55, 30, 182, 56, 24, 182, 56, 30, 182, 57, 24, 182, 57, 30, 182, 58, 25, 1048758, 58, 26, 1048758, 58, 27, 1048758, 58, 28, 1048758, 58, 29, 1048758, 37, 33, 1048758, 38, 30, 182, 5, 34, 398, 4, 34, 398, 3, 34, 398, 2, 34, 398, 1, 34, 398, 0, 34, 398, 65535, 34, 398, 65522, 16, 1441974, 65522, 17, 1441974, 65522, 18, 1441974, 65522, 19, 1441974, 65522, 23, 1441974, 65522, 24, 1441974, 65522, 25, 1441974, 65522, 26, 1441974, 65522, 27, 1441974, 65523, 27, 182, 65524, 15, 182, 65524, 27, 182, 65525, 15, 182, 65525, 27, 182, 65526, 27, 182, 65527, 27, 182, 65528, 27, 182, 65532, 27, 182, 65533, 27, 182, 65534, 27, 182, 65535, 15, 182, 65535, 27, 182, 0, 15, 182, 0, 27, 182, 1, 15, 182, 1, 27, 182, 2, 16, 1441974, 2, 17, 1441974, 2, 18, 1441974, 2, 23, 1441974, 2, 24, 1441974, 2, 25, 1441974, 2, 26, 1441974, 65526, 30, 1441974, 65527, 29, 182, 65527, 36, 182, 65528, 29, 182, 65528, 36, 182, 65529, 36, 182, 65530, 36, 182, 65531, 36, 182, 65532, 29, 182, 65533, 29, 182, 65534, 30, 1441974, 65534, 34, 1441974, 65529, 28, 1441974, 65531, 28, 1441974, 3, 22, 182, 4, 22, 182, 5, 22, 182, 6, 22, 182, 27, 23, 1441974, 27, 24, 1441974, 28, 18, 182, 29, 18, 182, 29, 25, 182, 30, 18, 182, 30, 25, 182, 31, 18, 182, 31, 25, 182, 32, 18, 182, 32, 25, 182, 33, 18, 182, 33, 25, 182, 34, 18, 182, 34, 25, 182, 35, 18, 182, 36, 18, 182, 37, 18, 182, 38, 19, 1441974, 38, 20, 1441974, 38, 21, 1441974, 38, 22, 1441974, 38, 23, 1441974, 38, 24, 1441974, 38, 25, 1441974, 26, 19, 182, 35, 26, 1441974, 35, 27, 1441974, 35, 35, 1441974, 35, 37, 1441974, 38, 27, 1441974, 39, 28, 655542, 40, 28, 655542, 6, 19, 655542, 5, 19, 655542, 4, 19, 655542, 3, 19, 655542, 8, 22, 655542, 9, 22, 655542, 10, 22, 655542, 11, 22, 655542, 12, 22, 655542, 13, 22, 655542, 14, 22, 655542, 15, 22, 655542, 16, 22, 655542, 17, 22, 655542, 19, 22, 655542, 20, 22, 655542, 21, 22, 655542, 22, 22, 655542, 23, 22, 655542, 24, 22, 655542, 25, 22, 655542, 26, 22, 655542, 65527, 15, 182, 65526, 15, 182, 65528, 15, 182, 65532, 15, 182, 65533, 15, 182, 65534, 15, 182, 65523, 15, 182, 65532, 36, 182, 65533, 36, 182, 65534, 35, 1442190, 65526, 31, 1441974, 65526, 32, 1441974, 65526, 34, 1441974, 65526, 33, 1441974, 65526, 35, 1441974, 65535, 30, 655758, 28, 25, 182, 27, 18, 1441974)
+"cells": PackedInt32Array(4, 1, 1441974, 4, 2, 1441974, 4, 3, 1441974, 4, 4, 1441974, 4, 5, 1441974, 4, 6, 1441974, 4, 7, 1441974, 4, 8, 1441974, 4, 9, 1441974, 4, 10, 1441974, 4, 11, 1441974, 5, 0, 182, 5, 12, 655542, 6, 0, 182, 6, 12, 655542, 7, 0, 182, 7, 13, 1441974, 7, 14, 1441974, 7, 15, 1441974, 7, 16, 1441974, 7, 17, 1441974, 7, 18, 1441974, 8, 0, 182, 9, 0, 182, 9, 13, 1048758, 9, 14, 1048758, 9, 15, 1048758, 9, 16, 1048758, 9, 17, 1048758, 9, 18, 1048758, 10, 0, 182, 10, 12, 655542, 10, 19, 182, 11, 0, 182, 11, 12, 655542, 11, 19, 182, 12, 0, 182, 12, 12, 655542, 12, 19, 182, 13, 0, 182, 13, 12, 655542, 13, 19, 182, 14, 0, 182, 14, 12, 655542, 14, 19, 182, 14, 46, 1441974, 15, 0, 182, 15, 12, 655542, 15, 19, 182, 15, 45, 182, 15, 47, 655542, 16, 0, 182, 16, 12, 655542, 16, 19, 182, 16, 45, 182, 16, 47, 655542, 17, 0, 182, 17, 12, 655542, 17, 19, 182, 17, 45, 182, 17, 47, 655542, 18, 0, 182, 18, 12, 655542, 18, 19, 182, 18, 45, 182, 18, 47, 655542, 19, 1, 1048758, 19, 2, 1048758, 19, 3, 1048758, 19, 9, 1048758, 19, 10, 1048758, 19, 11, 1048758, 19, 19, 182, 19, 45, 182, 19, 47, 655542, 20, 19, 182, 20, 45, 182, 20, 47, 655542, 21, 19, 182, 21, 45, 182, 21, 47, 655542, 22, 19, 182, 22, 45, 182, 22, 47, 655542, 23, 19, 182, 23, 45, 182, 23, 47, 655542, 24, 19, 182, 24, 45, 182, 24, 47, 655542, 25, 45, 182, 25, 47, 655542, 26, 45, 182, 26, 47, 655542, 27, 45, 182, 27, 47, 655542, 28, 39, 1441974, 28, 40, 1441974, 28, 41, 1441974, 28, 42, 1441974, 28, 43, 1441974, 28, 44, 1441974, 28, 48, 1441974, 28, 49, 1441974, 28, 50, 1441974, 29, 38, 182, 29, 51, 655542, 30, 38, 182, 30, 51, 655542, 31, 38, 182, 31, 51, 655542, 32, 38, 182, 32, 51, 655542, 33, 38, 182, 33, 51, 655542, 34, 38, 182, 34, 51, 655542, 35, 29, 1441974, 35, 30, 1441974, 35, 31, 1441974, 35, 32, 1441974, 35, 33, 1441974, 35, 51, 655542, 36, 51, 655542, 37, 31, 1048758, 37, 32, 1048758, 37, 35, 1048758, 37, 36, 1048758, 37, 37, 1048758, 37, 51, 655542, 38, 38, 182, 38, 51, 655542, 39, 30, 182, 39, 38, 182, 39, 51, 655542, 40, 30, 182, 40, 38, 182, 40, 51, 655542, 41, 30, 182, 41, 38, 182, 41, 51, 655542, 42, 28, 182, 42, 30, 182, 42, 38, 182, 42, 51, 655542, 43, 28, 182, 43, 30, 182, 43, 38, 182, 43, 51, 655542, 44, 28, 182, 44, 30, 182, 44, 38, 182, 44, 51, 655542, 45, 28, 182, 45, 30, 182, 45, 39, 1048758, 45, 40, 1048758, 45, 41, 1048758, 45, 42, 1048758, 45, 43, 1048758, 45, 44, 1048758, 45, 45, 1048758, 45, 46, 1048758, 45, 47, 1048758, 45, 48, 1048758, 45, 49, 1048758, 45, 50, 1048758, 46, 28, 182, 46, 30, 182, 47, 28, 182, 47, 30, 182, 48, 28, 182, 48, 30, 182, 49, 28, 182, 49, 30, 182, 50, 28, 182, 50, 30, 182, 51, 28, 182, 51, 30, 182, 52, 25, 1441974, 52, 26, 1441974, 52, 27, 1441974, 52, 30, 182, 53, 24, 182, 53, 30, 182, 54, 24, 182, 54, 30, 182, 55, 24, 182, 55, 30, 182, 56, 24, 182, 56, 30, 182, 57, 24, 182, 57, 30, 182, 58, 25, 1048758, 58, 26, 1048758, 58, 27, 1048758, 58, 28, 1048758, 58, 29, 1048758, 37, 33, 1048758, 38, 30, 182, 5, 34, 398, 4, 34, 398, 3, 34, 398, 2, 34, 398, 1, 34, 398, 0, 34, 398, 65535, 34, 398, 65522, 16, 1441974, 65522, 17, 1441974, 65522, 18, 1441974, 65522, 19, 1441974, 65522, 23, 1441974, 65522, 24, 1441974, 65522, 25, 1441974, 65522, 26, 1441974, 65522, 27, 1441974, 65523, 27, 182, 65524, 15, 182, 65524, 27, 182, 65525, 15, 182, 65525, 27, 182, 65526, 27, 182, 65527, 27, 182, 65528, 27, 182, 65532, 27, 182, 65533, 27, 182, 65534, 27, 182, 65535, 15, 182, 65535, 27, 182, 0, 15, 182, 0, 27, 182, 1, 15, 182, 1, 27, 182, 2, 16, 1441974, 2, 17, 1441974, 2, 18, 1441974, 2, 23, 1441974, 2, 24, 1441974, 2, 25, 1441974, 2, 26, 1441974, 65526, 30, 1441974, 65527, 29, 182, 65527, 36, 182, 65528, 29, 182, 65528, 36, 182, 65529, 36, 182, 65530, 36, 182, 65531, 36, 182, 65532, 29, 182, 65533, 29, 182, 65534, 30, 1441974, 65534, 34, 1441974, 65529, 28, 1441974, 65531, 28, 1441974, 3, 22, 182, 4, 22, 182, 5, 22, 182, 6, 22, 182, 27, 23, 1441974, 27, 24, 1441974, 28, 18, 182, 29, 18, 182, 29, 25, 182, 30, 18, 182, 30, 25, 182, 31, 18, 182, 31, 25, 182, 32, 18, 182, 32, 25, 182, 33, 18, 182, 33, 25, 182, 34, 18, 182, 34, 25, 182, 35, 18, 182, 36, 18, 182, 37, 18, 182, 38, 19, 1441974, 38, 20, 1441974, 38, 21, 1441974, 38, 22, 1441974, 38, 23, 1441974, 38, 24, 1441974, 38, 25, 1441974, 26, 19, 182, 35, 26, 1441974, 35, 27, 1441974, 35, 35, 1441974, 35, 37, 1441974, 38, 27, 1441974, 39, 28, 655542, 40, 28, 655542, 6, 19, 655542, 5, 19, 655542, 4, 19, 655542, 3, 19, 655542, 8, 22, 655542, 9, 22, 655542, 10, 22, 655542, 11, 22, 655542, 12, 22, 655542, 13, 22, 655542, 14, 22, 655542, 15, 22, 655542, 16, 22, 655542, 17, 22, 655542, 19, 22, 655542, 24, 22, 655542, 25, 22, 655542, 26, 22, 655542, 65527, 15, 182, 65526, 15, 182, 65528, 15, 182, 65532, 15, 182, 65533, 15, 182, 65534, 15, 182, 65523, 15, 182, 65532, 36, 182, 65533, 36, 182, 65534, 35, 1442190, 65526, 31, 1441974, 65526, 32, 1441974, 65526, 34, 1441974, 65526, 33, 1441974, 65526, 35, 1441974, 65535, 30, 655758, 28, 25, 182, 27, 18, 1441974, 22, 22, 398, 21, 22, 398)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
@@ -196,7 +193,7 @@ start_open = false
 [node name="Torches" type="Node3D" parent="B1/Room1" unique_id=1556221555]
 
 [node name="Torch0" type="OmniLight3D" parent="B1/Room1/Torches" unique_id=998535717]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 3.6, 2.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 1.9999999, 1.9200001)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -207,12 +204,12 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room1/Torches/Torch0" unique_id=1700764658]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch1" type="OmniLight3D" parent="B1/Room1/Torches" unique_id=1707493316]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 3.6, 2.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 1.9999999, 1.9200001)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -223,12 +220,12 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room1/Torches/Torch1" unique_id=785770767]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch2" type="OmniLight3D" parent="B1/Room1/Torches" unique_id=1372236462]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.553194, 3.6, 24.633074)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.553194, 1.9999999, 24.08)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -239,12 +236,12 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room1/Torches/Torch2" unique_id=2067757847]
-transform = Transform3D(-0.99999994, 0, -0.00040730633, 0, 1, 0, 0.00040730633, 0, -0.99999994, 0, -0.5, 0.1)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.5, 0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch3" type="OmniLight3D" parent="B1/Room1/Torches" unique_id=1084808029]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 3.6, 23.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 1.9999999, 24.08)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -255,7 +252,7 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room1/Torches/Torch3" unique_id=1453261318]
-transform = Transform3D(-0.99999994, 0, -0.00040730633, 0, 1, 0, 0.00040730633, 0, -0.99999994, 0, -0.5, 0.1)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.5, 0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
@@ -333,7 +330,7 @@ start_open = false
 [node name="Torches" type="Node3D" parent="B1/Room2" unique_id=2060655216]
 
 [node name="Torch0" type="OmniLight3D" parent="B1/Room2/Torches" unique_id=882598651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.125, 3.6, 36.265)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.125, 1.9999999, 37.92)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -344,12 +341,12 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room2/Torches/Torch0" unique_id=338674310]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch1" type="OmniLight3D" parent="B1/Room2/Torches" unique_id=919984588]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.875, 3.6, 36.265)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.875, 1.9999999, 37.92)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -360,12 +357,12 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room2/Torches/Torch1" unique_id=924371550]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch2" type="OmniLight3D" parent="B1/Room2/Torches" unique_id=874971115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.125, 3.6, 51.735)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.125, 1.9999999, 50.08)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -376,12 +373,12 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room2/Torches/Torch2" unique_id=751315127]
-transform = Transform3D(-0.99999994, 0, -0.00040730633, 0, 1, 0, 0.00040730633, 0, -0.99999994, 0, -0.5, 0.1)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.5, 0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch3" type="OmniLight3D" parent="B1/Room2/Torches" unique_id=1701670676]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.904274, 3.6, 52.170017)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.92, 1.9999999, 52.270016)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -392,7 +389,7 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room2/Torches/Torch3" unique_id=749464139]
-transform = Transform3D(-0.99999994, 0, -0.00040730633, 0, 1, 0, 0.00040730633, 0, -0.99999994, 0, -0.5, 0.1)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.42, -0.5, 0)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
@@ -453,7 +450,7 @@ start_open = false
 [node name="Torches" type="Node3D" parent="B1/Room3" unique_id=273326216]
 
 [node name="Torch0" type="OmniLight3D" parent="B1/Room3/Torches" unique_id=386397508]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.5, 3.6, 78.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.5, 1.9999999, 77.92)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -464,12 +461,12 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room3/Torches/Torch0" unique_id=2077027224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch1" type="OmniLight3D" parent="B1/Room3/Torches" unique_id=1699449164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.5, 3.6, 78.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.5, 1.9999999, 77.92)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -480,12 +477,12 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room3/Torches/Torch1" unique_id=550778112]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch2" type="OmniLight3D" parent="B1/Room3/Torches" unique_id=1098332041]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.5, 3.6, 101.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.5, 1.9999999, 102.08)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -496,12 +493,12 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room3/Torches/Torch2" unique_id=1650460352]
-transform = Transform3D(-0.99999994, 0, -0.00040730633, 0, 1, 0, 0.00040730633, 0, -0.99999994, 0, -0.5, 0.1)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.5, 0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch3" type="OmniLight3D" parent="B1/Room3/Torches" unique_id=1136090750]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.5, 3.6, 101.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.5, 1.9999999, 102.08)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -512,7 +509,7 @@ cast_shadow = 0
 mesh = SubResource("Mesh_flame")
 
 [node name="TorchModel" type="Node3D" parent="B1/Room3/Torches/Torch3" unique_id=24783244]
-transform = Transform3D(-0.99999994, 0, -0.00040730633, 0, 1, 0, 0.00040730633, 0, -0.99999994, 0, -0.5, 0.1)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.5, 0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
@@ -781,6 +778,25 @@ reveal_root = NodePath("../SlimeArena")
 [node name="ReturnAnchor" type="Marker3D" parent="B1/Expansion" unique_id=601672558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.2, 43)
 
+[node name="ReturnToAnnexB2" parent="B1/Expansion" unique_id=563184149 instance=ExtResource("n203_passage")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 43)
+id = "b1_annex_from_b2"
+target_stage = "res://levels/level_1/basement_2.tscn"
+target_spawn = "b2_annex_from_b1"
+caption = "Trở về B2 · khu mở rộng"
+
+[node name="FairySeal" parent="B1" unique_id=815472991 instance=ExtResource("r_gate")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13, 1, 42)
+script = ExtResource("n203_seal")
+width = 12.0
+
+[node name="SealLabel" type="Label3D" parent="B1/FairySeal" unique_id=1037440900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+pixel_size = 0.009
+billboard = 1
+text = "PHONG ẤN DARK FAIRY"
+font_size = 24
+
 [node name="B1_5" type="Node3D" parent="." unique_id=1596855732]
 script = ExtResource("hidden_reveal")
 metadata/floor_level = 0
@@ -808,7 +824,7 @@ obstacle_maps = [NodePath("../World/Wall"), NodePath("../../B1/HiddenGate_B1_5/B
 [node name="Torches" type="Node3D" parent="B1_5" unique_id=1683884423]
 
 [node name="Torch0" type="OmniLight3D" parent="B1_5/Torches" unique_id=803450490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 3.6, 5.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 1.9999999, 5.92)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -819,12 +835,12 @@ cast_shadow = 0
 mesh = SubResource("BoxMesh_jnqiw")
 
 [node name="TorchModel" type="Node3D" parent="B1_5/Torches/Torch0" unique_id=560212679]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch1" type="OmniLight3D" parent="B1_5/Torches" unique_id=709377674]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 3.6, 5.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 1.9999999, 5.92)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -835,12 +851,12 @@ cast_shadow = 0
 mesh = SubResource("BoxMesh_jnqiw")
 
 [node name="TorchModel" type="Node3D" parent="B1_5/Torches/Torch1" unique_id=1377467556]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Torch2" type="OmniLight3D" parent="B1_5/Torches" unique_id=1210403240]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 3.6, 22.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 1.9999999, 22.08)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 2.2
 omni_range = 11.0
@@ -851,17 +867,11 @@ cast_shadow = 0
 mesh = SubResource("BoxMesh_jnqiw")
 
 [node name="TorchModel" type="Node3D" parent="B1_5/Torches/Torch2" unique_id=58250979]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.5, 0.1)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.5, 0.42)
 script = ExtResource("dc_prop")
 model = ExtResource("dc_torch")
 
 [node name="Decor" type="Node3D" parent="B1_5" unique_id=611330005]
-
-[node name="NorthCrates" type="Node3D" parent="B1_5/Decor" unique_id=754659650]
-transform = Transform3D(0.6064515, 0, 0.12890525, 0, 0.62, 0, -0.12890525, 0, 0.6064515, 43, 1.02, 7)
-script = ExtResource("dc_prop")
-model = ExtResource("n187_crates")
-collision_size = Vector3(1.6, 1.9, 1.3)
 
 [node name="SouthBarrels" type="Node3D" parent="B1_5/Decor" unique_id=26313356]
 transform = Transform3D(0.59598225, 0, -0.17089516, 0, 0.62, 0, 0.17089516, 0, 0.59598225, 54, 1.02, 20)
@@ -883,6 +893,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 13)
 
 [node name="CameraRig" parent="." unique_id=2041098291 node_paths=PackedStringArray("target") instance=ExtResource("r_camera")]
 target = NodePath("../Player")
+waist_high_dungeon_walls = true
+wall_occlusion_fade_enabled = false
 
 [node name="Bullets" type="Node3D" parent="." unique_id=973841581]
 
@@ -963,22 +975,3 @@ visible_with = NodePath("../../B1/Expansion/ForgottenCache")
 script = ExtResource("n195_region")
 display_name = "Tế đàn Slime Quỷ"
 source_bounds = NodePath("../../B1/Expansion/SlimeArena/DemonSlime/Trigger/CollisionShape3D")
-
-[node name="FairySeal" parent="B1" instance=ExtResource("r_gate")]
-position = Vector3(13, 1, 42)
-rotation_degrees = Vector3(0, 90, 0)
-width = 12.0
-script = ExtResource("n203_seal")
-[node name="SealLabel" type="Label3D" parent="B1/FairySeal"]
-position = Vector3(0, 3.2, 0)
-text = "PHONG ẤN DARK FAIRY"
-font_size = 24
-pixel_size = 0.009
-billboard = 1
-
-[node name="ReturnToAnnexB2" parent="B1/Expansion" instance=ExtResource("n203_passage")]
-position = Vector3(7, 1, 43)
-id = "b1_annex_from_b2"
-target_stage = "res://levels/level_1/basement_2.tscn"
-target_spawn = "b2_annex_from_b1"
-caption = "Trở về B2 · khu mở rộng"

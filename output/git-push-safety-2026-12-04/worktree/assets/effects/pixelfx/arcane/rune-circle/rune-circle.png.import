@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://du0b8rrpwmore"
-path="res://.godot/imported/rune-circle.png-f4ebdf4c2744b053b6187b7b78d1f857.ctex"
+path="res://.godot/imported/rune-circle.png-67bab5a1ebaf4d9f5f33888e4deacfa4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/effects/pixelfx/arcane/rune-circle/rune-circle.png"
-dest_files=["res://.godot/imported/rune-circle.png-f4ebdf4c2744b053b6187b7b78d1f857.ctex"]
+source_file="res://output/git-push-safety-2026-12-04/worktree/assets/effects/pixelfx/arcane/rune-circle/rune-circle.png"
+dest_files=["res://.godot/imported/rune-circle.png-67bab5a1ebaf4d9f5f33888e4deacfa4.ctex"]
 
 [params]
 

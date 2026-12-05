@@ -26,6 +26,12 @@ func _process(_delta: float) -> void:
 	if enemy_marker and (not target is EnemyCharacter or target.health <= 0.0 or not target.is_visible_in_tree() or target.process_mode == Node.PROCESS_MODE_DISABLED):
 		visible = false
 		return
+	var stage := GameManager.current_stage
+	if is_instance_valid(stage) and stage.is_ancestor_of(target):
+		var fog := stage.get_node_or_null("ExplorationFog")
+		if fog != null and not fog.is_content_visible_at(target.global_position):
+			visible = false
+			return
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera == null:
 		visible = false

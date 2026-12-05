@@ -1,0 +1,15 @@
+{
+  "camera_change_only": "source-cell world-center metadata assignment",
+  "rest_of_camera_before_after_identical": true,
+  "no_scene_or_gridmap_file_edited_in_N230": true,
+  "native_baseline_unknown_wall_arms": [
+    6,
+    7,
+    7
+  ],
+  "native_final_unknown_only_wall_arms": [
+    0,
+    0,
+    0
+  ]
+}

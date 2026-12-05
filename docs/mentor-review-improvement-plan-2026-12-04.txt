@@ -1,0 +1,177 @@
+CẬP NHẬT TRIỂN KHAI — phiên04–05/12/2026
+User đã chốt hai skill trang bị +một ultimate trên Z/X/C và thực hiện đến fog of war. N210–N214 đã triển khai;870assertions ở7lane native đạt, còn kiểm người chơi mới/thiết bị thật. Hành lang mở rộng là một đoạn mẫu B1; tường thấp và fog áp dụng B1–B3. Art AI áp dụng chọn lọc cho portrait trợ lý. Xem docs/validation/mentor-improvements/README.txt để biết bằng chứng/giới hạn. Nội dung kế hoạch ban đầu dưới đây được giữ làm lịch sử, không thay thế kết quả mới.
+
+KẾ HOẠCH CẢI THIỆN THEO REVIEW MENTOR — 04/12/2026
+Tower of Arcana: Day & Night
+
+TRẠNG THÁI VÀ PHẠM VI
+- Yêu cầu hiện tại: xem xét feedback và lập kế hoạch; chưa triển khai gameplay.
+- Tài liệu này là đề xuất để xem xét, không phải quyết định thiết kế đã được duyệt.
+- Đã đọc AGENTS.md, constitution 1.0.0, mentor-gameplay/SKILL.md, task/validation của specs/001-integrate-basement-stage và hồ sơ mobile specs/002-mobile-controls.
+- Không có .specify/feature.json tại thời điểm kiểm tra. Dùng 001 làm hồ sơ tích hợp hiện hữu và 002 làm hồ sơ phụ thuộc mobile; không tự tạo/chuyển feature hoặc nhánh.
+- Nhánh quan sát: features/visualchanged. Working tree đã có thay đổi .godot/uid_cache.bin, bốn enemy animation resources và import artifacts trong output/git-push-safety-2026-12-04/worktree. Giữ nguyên các thay đổi này.
+- Bằng chứng trong lượt này chỉ là đọc source và hồ sơ kiểm chứng cũ. Chưa mở/chơi Godot, chưa có kết quả runtime mới, chưa có reviewer/owner sign-off.
+
+1. ĐỐI CHIẾU FEEDBACK VỚI GAME HIỆN TẠI
+
+A. Bỏ nhảy — cần một nhóm thay đổi có migration.
+Source: scenes/player/states/player_state.gd, fall.gd, dash.gd, jump.gd; scenes/player/player.gd và player.tscn; project.godot.
+UI: ui/mobile_controls.gd còn nút NHẢY; scripts/autoload/game_settings.gd và ui/pause_menu.gd còn action nhảy.
+Tutorial: levels/level_1/basement_onboarding.gd có Lesson.JUMP, lưu step dạng số trong b1_practice_v2. Chỉ xóa enum hoặc tắt phím có thể làm sai bước save cũ hoặc kẹt cửa thực hành.
+
+B. Ít skill và có hướng dẫn — đã có nền, cần giảm tải.
+N197 và source onboarding có thực hành bắt buộc: di chuyển, nhảy, chém, lướt, đỡ, mở sách/học phép, dùng phép, checkpoint, rồi một wave mẫu (2 Warriors + 1 Mage).
+Hệ thống vẫn có 4 active-skill actions và nhiều thao tác combat. Giả thuyết cần playtest: quá nhiều lựa chọn ngay đầu game và việc mở sách/tiêu SP làm gián đoạn học điều khiển.
+Không coi việc giảm số nút HUD là đã giảm số kỹ năng. Cần chốt riêng số phép trang bị, số phép bắt buộc học, và lượng lựa chọn trong sách.
+
+C. Quái đa dạng, chết đẹp hơn — có triển khai trước đó, cần audit trước khi làm thêm.
+scripts/enemy.gd gọi BattleFX.enemy_death khi HP từ dương về 0; task/validation mobile N130 có ghi hiệu ứng chết poof. N204/N207 có art skeleton/wizard evolved; N208 có các biến thể Castle với vai trò/tấn công khác nhau.
+Chưa xác nhận bằng lượt chơi mới rằng mọi loại quái đều có death anim rõ hoặc encounter đủ khác biệt. Kiểm tra những quái đang spawn thực tế và callback chết trước khi thêm AI/asset mới.
+
+D. Progress nhiệm vụ và biết đi đâu — có chỉ dẫn tuyến nhưng có thể cần cụ thể hơn.
+levels/level_1/basement_compact/route_guide.gd đã có mục tiêu, dấu cửa và mũi hướng theo path; nhường HUD cho thực hành B1, đổi nhắc khi trong trận và khi mở annex sau Fairy.
+N206 có ghi chỉnh vị trí objective. Cần phân biệt: lời nhắc hiện tại, tiến độ nhiệm vụ, điều kiện khóa cửa và mục tiêu tùy chọn. Không xây thêm quest manager nếu flags/room state hiện hữu đáp ứng được.
+
+E. Fog of war — đề xuất mới, chưa kết luận thiếu trên toàn dự án.
+Trong các điểm tích hợp đã đọc chưa thấy hệ thống khám phá theo phòng dùng chung. route_guide chủ ý không đánh dấu bí mật chưa khám phá. Cần kiểm tra thêm toàn bộ hệ thống visibility/minimap trước khi viết mới.
+
+F. Tutorial/NPC và gợi ý boss — tái dùng tutorial và story hiện hữu.
+levels/level_1/basement_story.gd đã có các story beats theo tầng, flag một lần và luồng thoại; scripts/boss_catalog.gd nhận diện sáu boss hiện hữu. N199/N201 ghi boss intro trình diễn đủ hoạt ảnh tấn công và HUD chung.
+Intro đẹp không chứng minh người mới hiểu cách né hay thời điểm phản công. Gợi ý phải khớp hành vi AI thật; không tự thêm điểm yếu/nguyên tố khắc chế chưa tồn tại.
+
+G. Hành lang và tường — cần khảo sát runtime theo vị trí cụ thể.
+scenes/camera/wall_occlusion.gd hiện làm mờ tường che Player; camera_rig.gd gắn helper này. Chưa đo được hành lang nào chật trong lượt rà soát này.
+Collider cao giúp chặn vượt tường, không trực tiếp làm tường bớt che hình. Cần thử hình tường thấp ở phía camera, khoảng lùi collision và framing camera; giữ collider đủ kín theo thiết kế.
+Không tắt fade toàn cục trước khi chứng minh đường đi và camera đọc rõ ở scene đại diện.
+
+H. Art AI và cốt truyện — nâng có chọn lọc.
+Art quái và boss vừa có nhiều thay đổi, một số animation resources đang có sửa đổi chưa commit. Không thay hàng loạt trước khi xem trong camera chơi thật.
+Cốt truyện đã có adapter/timelines. Ưu tiên làm rõ động cơ đi tiếp và chuyển đoạn bằng nội dung ngắn, tránh thêm nhánh truyện/quest mới sát deadline.
+
+2. THỨ TỰ THỰC HIỆN ĐỀ XUẤT
+
+ĐỢT 0 — BASELINE VÀ CHỐT THIẾT KẾ (P0)
+Owner: Bao cho thao tác/học skill; Lam/Quan cho tuyến/map; Duy cho encounter/boss.
+Phạm vi: chơi fresh save cách ly qua phần mở đầu B1, một hành lang gây che, một trận thường và một boss. Ghi video, điểm đứng khó đọc, số lần cần người ngoài nhắc và nguyên nhân dừng tiến trình.
+Đầu ra: danh sách lỗi/ma sát có vị trí scene; bộ thao tác mở đầu; quyết định số active skills; một corridor và một boss làm mẫu.
+Tiêu chí: mỗi feedback được gắn vào một điểm quan sát được hoặc đánh dấu chưa tái hiện; không lấy tổng số assertions cũ làm bằng chứng dễ chơi.
+Phụ thuộc: không có. Không cần họp dài; dùng build ngắn + ghi chú và ảnh/video tại đúng chỗ vướng.
+
+ĐỢT 1 — BỎ NHẢY VÀ TINH GỌN HỌC ĐIỀU KHIỂN (P0)
+M01. Bỏ hành động nhảy của Player.
+Owner: Bao; review giao diện map/tutorial với Lam/Quan và mobile HUD với phần việc Bao.
+Scope dự kiến: player input/state transitions ở player_state.gd/fall.gd/dash.gd/player.gd; player.tscn nếu cần; InputMap, game_settings, pause_menu, mobile_controls và hướng dẫn liên quan.
+Giữ gravity/fall, đáp đất, cầu thang, dash và những quái có cơ chế nhảy; không sửa BaseCharacter dùng chung chỉ để cấm Player nhảy.
+Kiểm tra những chỗ đang dùng jump state cho chuyển động trên không trước khi xóa node/state.
+AC: mọi input PC/mobile/rebind cũ không gây nhảy; HUD không còn nút/nhắc nhảy; đi cầu thang, rơi/đáp đất, lướt, bị đẩy và respawn vẫn hoạt động; không còn lối bắt buộc phải nhảy trên tuyến được kiểm.
+Checks: actual rendered physics ở B1, Garden/Castle nếu có cao độ, cầu thang B1–B3; input PC và mobile; đối chiếu save/settings cũ. Toàn tuyến cần kiểm trước phát hành.
+
+M02. Bỏ bước nhảy khỏi thực hành và chuyển save an toàn.
+Owner: Bao + Lam/Quan cho gate/checkpoint adapter.
+Scope: basement_onboarding.gd, ui/practice_hud.gd nếu phụ thuộc chỉ số bước; tests/practice_wave_check.gd, practice_edges_check.gd và hồ sơ 001/002.
+Thiết kế migration: giữ ý nghĩa step cũ bằng mapping/version rõ ràng; save đang ở JUMP đi tiếp bước hợp lệ; save sau JUMP giữ đúng bài; DONE/downstream tiếp tục bypass; không reset học phép/nhân SP/thưởng.
+AC: fresh save hoàn tất tutorial không cần nhảy, cửa chỉ mở sau wave; resume ở mọi bước cũ và chết/load không kẹt, không tạo wave/thưởng trùng; tiến độ HUD đúng số bước mới.
+Checks: fixture thực hành hiện hữu được cập nhật theo yêu cầu mới, native checkpoint/death/disk reload và rendered qua cửa. Không dùng fixture opening_onboarding_check cũ làm chuẩn nếu còn giả định đã bị N197 thay thế.
+Dependencies: M01 và bảng mapping tutorial được review cùng nhóm.
+
+M03. Giảm tải skill theo từng giai đoạn.
+Owner: Bao. Scope: UI sách/skill selection, HUD Player và mobile; adapter cấp/học skill hiện hữu chỉ khi cần.
+Đề xuất để chốt: mở đầu một phép chủ động được hướng dẫn; loadout tối đa hai phép chủ động là phương án thử nghiệm, chưa phải quyết định. Dạy đỡ đòn/ném vũ khí/ultimate sau khi người chơi đã hiểu chém–lướt–phép, nếu nhóm đồng ý.
+Không tự xóa cây kỹ năng hoặc thay unlock/level/SP của save cũ. Nếu giới hạn loadout được chọn, phải có cách đổi phép và migration giữ nguyên quyền sở hữu/SP.
+AC: chỉ yêu cầu thao tác đã được giới thiệu; người mới học và dùng được phép đầu; PC/mobile thống nhất trạng thái chọn/cooldown; save nhiều phép không mất quyền đã mở khóa hoặc bị kẹt.
+Checks: fresh/advanced saves, menu pause/resume, đủ/thiếu SP, học/reset, skill cast/cooldown, touch không chồng nút. Kiểm usability riêng với người chưa biết game.
+Dependencies: chốt số phép, cách mở khóa và tutorial bắt buộc trước implementation.
+
+ĐỢT 2 — MỤC TIÊU VÀ NGƯỜI DẪN ĐƯỜNG (P0)
+M04. Hoàn thiện progress dựa trên state thật.
+Owner: Lam/Quan cho progression; Bao cho HUD.
+Scope: route_guide.gd, practice HUD; room/wave progress read-only và Castle gate/status hiện hữu khi có nhu cầu.
+Hiển thị một việc chính: hành động + nơi tới + điều kiện hoàn tất. Trong trận có wave hoặc số địch còn lại nếu provider cung cấp tin cậy; cửa khóa ghi điều kiện còn thiếu. Tách mục tiêu tùy chọn, không chỉ hướng vào vùng chưa mở.
+AC: sau clear/load/death/đổi tầng, objective khớp cổng thật; tutorial không có hai chỉ dẫn mâu thuẫn; không báo hoàn thành sớm hoặc lộ secret; vùng annex hậu Fairy có lời dẫn đúng.
+Checks: từng trạng thái tuyến B1/B2/B3, Castle gate còn thiếu/đủ phòng, đang wave/pause, save trước/sau clear và Fairy unlock. UI landscape/square/portrait không đè boss HP hoặc skill HUD.
+Dependencies: M02; hợp đồng đọc tiến độ phải review trước khi sửa shared RoomWaveSpawner/GameManager.
+
+M05. Trợ lý và gợi ý boss ngắn theo tình huống.
+Owner: Lam/Quan cho vị trí/story; Bao cho hiển thị; Duy xác nhận nội dung chiến thuật.
+Tái dùng Dialogic và NPC/portrait phù hợp có sẵn nếu xác định được; NPC đi theo người chơi là phạm vi tùy chọn, không bắt buộc làm AI companion.
+Trước boss: 1–2 câu chỉ ra tín hiệu đòn và cơ hội né/phản công từ AI thực tế. Sau chết có thể cho xem lại gợi ý, không ép xem cinematic dài mỗi lần. Giữ presentation/dialogue lifecycle hiện hữu.
+AC: người chơi được nhắc trước khi bị khóa vào trận; gợi ý đúng, không gọi tên điểm yếu giả; không gây mất input/pause hoặc lặp thoại vô hạn; xem lại được theo thiết kế được chọn.
+Checks: lần đầu, retry sau chết, load, skip/teardown, chuyển tầng và intro camera restore; Duy review từng câu theo attack pattern thật.
+Dependencies: chọn một boss mẫu, xác nhận nơi kích gợi ý và cách xem lại.
+
+ĐỢT 3 — KHẢ NĂNG ĐỌC MAP (P0/P1)
+M06. Hành lang rộng hơn và tường không che thân Player.
+Owner: Lam/Quan; Bao review camera/traversal; Duy review enemy navigation/spawn liên quan.
+Làm một hành lang mẫu trước. Đo cả bề rộng đi được, vật cản, cửa và góc camera; chọn kích thước qua chơi thử thay vì áp số mét tùy ý cho toàn map.
+Thử tường thấp/mesh phần trước ở camera + collision kín, hoặc khoảng lùi collider theo phương ngang. Collider cần kín theo chiều cao để tránh vượt nhưng không tạo tường vô hình bất ngờ.
+AC: đi/lướt hai chiều và né quái không mắc góc; phần thân từ ngang bụng trở lên đọc rõ tại các góc camera được hỗ trợ; gate/trigger/pathfinding/checkpoint/chest/spawn không lệch; không thấy khe hở qua tường.
+Chỉ giảm/tắt wall fade tại phạm vi đã đạt tiêu chí; mở rộng sau khi review mẫu.
+Checks: Godot rendered physics có video di chuyển và va chạm; pathfinding quái, camera orbit/chế độ đang hỗ trợ, cửa đóng/mở và respawn. Static/headless đơn thuần không đủ.
+Dependencies: M01; xác định scene/cells cụ thể và approval phạm vi của owner trước sửa. Không chạy map/library generator.
+
+ĐỢT 4 — ENCOUNTER VÀ CẢM GIÁC HẠ QUÁI (P1)
+M07. Đa dạng vai trò và hoàn thiện death feedback.
+Owner: Duy; Lam/Quan review bố trí wave; Bao review khả năng đọc đòn.
+Audit các biến thể đang có; ưu tiên phối cận chiến, caster, giữ khoảng cách/charge khác nhau ở encounter hiện hữu. Không mặc định tăng số lượng hoặc HP vì mentor muốn đa dạng.
+Kiểm từng loại thực spawn: có phản ứng trúng đòn, chết rõ, dấu/âm thanh phù hợp và cleanup. Chỉ bổ sung death anim/VFX tại chỗ thiếu; giữ slash và ice shield hiện hữu.
+AC: người chơi nhận ra vai trò từ silhouette/tín hiệu; encounter liên tiếp có cách xử lý khác; quái chết không tiếp tục gây damage/hazard ngoài thiết kế, không trùng EXP/loot, không làm wave/gate chờ mãi; boss cinematic vẫn hoàn tất.
+Checks: lethal hit/DOT/sát thương lặp, pause/freeze/cancel, projectile sau caster chết, wave clear/reload và boss death; xem render ở camera gameplay, PC/mobile và đo hiệu năng trong encounter đông nhất được chọn.
+Dependencies: baseline; không ghi đè bốn animation resources đang dirty. Chốt encounter pilot trước khi đổi composition toàn tuyến.
+
+ĐỢT 5 — ART, FOG VÀ STORY CÓ ĐIỀU KIỆN (P1/P2)
+M08. Art AI có định hướng và mẫu trong game.
+Owner đề xuất: người phụ trách art cần được chỉ định; Bao/Duy/Lam-Quan review đúng nhóm asset.
+Đầu tiên lập style guide từ art hiện tại: palette, pixel scale, silhouette, hướng sáng, camera và kích thước hiển thị. Chọn 1 chân dung/trợ lý hoặc 1 mob mẫu; tạo concept bằng AI rồi chuẩn hóa alpha, frame, pivot, kích thước và animation trước khi tích hợp.
+Không xem một concept đẹp là sprite sheet dùng được. Với prop/tường 3D, ảnh concept chỉ là đầu vào; cần mô hình/material/collision phù hợp. So sánh trước/sau trong cảnh thật và chọn giữ mẫu nào.
+AC: asset mới đồng nhất art đang giữ, đọc được khi thu nhỏ, không lệch animation/hurtbox, không làm nặng build ngoài budget được đo. Ghi provenance/license/công cụ; kiểm chuỗi import/đóng gói.
+Dependencies: review mẫu và ngân sách asset/thời gian. Chưa gen ảnh trong giai đoạn lập kế hoạch này.
+
+M09. Fog of war thử nghiệm một tầng (P2).
+Owner: Lam/Quan; Bao camera/HUD; Duy kiểm awareness/combat.
+Đề xuất prototype che phần hình của phòng chưa khám phá, mở khi qua ngưỡng hợp lệ; không áp radius/line-of-sight phức tạp ngay. Giữ lối đi trước mắt đọc được, không lộ marker quái/rương/boss xuyên lớp che.
+Không dùng tắt cả Node.process để che, vì có thể ngừng wave/gate/AI. Cần tách presentation khỏi gameplay; hợp đồng save khám phá phải được review nếu thêm dữ liệu.
+AC: chưa khám phá không lộ object từ xa; bước vào mở ổn định; không có đòn đánh vô hình từ vùng che; death/load/đổi tầng không sai trạng thái; guide không mâu thuẫn hoặc lộ secret; hiệu năng đạt budget được chọn.
+Checks: camera các góc, projectile/enemy ở ranh phòng, gate đang đóng, room restore, secret/annex, shadow/particles/UI marker và full-game Web/mobile nếu nằm trong build giao.
+Dependencies: M04/M06 ổn định; chốt khám phá theo phòng hay theo tầm nhìn, persistence và luật enemy ngoài tầm thấy. Hoãn nếu làm giảm khả năng định hướng hoặc vượt thời gian còn lại.
+
+M10. Bổ sung mạch truyện ngắn (P2).
+Owner: Lam/Quan cho nội dung/timeline; Duy review thông tin boss; người viết nội dung cần được chỉ định.
+Dựa trên possession/story beats hiện có: lý do tiến vào hầm, mục tiêu trước boss, thay đổi sau Fairy. Nội dung ngắn, gắn objective/assistant, dùng asset và flow thoại sẵn có.
+AC: người mới nói được nhân vật đang muốn làm gì và vì sao đi tiếp; skip/replay/reload không khóa tiến trình; không thêm điều kiện main-route chỉ để phục vụ thoại.
+Dependencies: M04/M05; không mở chiến dịch/lore/branch quest mới trước khi đủ thời gian kiểm.
+
+3. NHỊP LÀM VIỆC VÀ LỊCH DỰ KIẾN
+Mốc constitution: build cuối 15/12/2026. Lịch sau là phương án, chưa phải cam kết năng lực/đồng thuận của các thành viên.
+- 04–05/12: baseline, chốt số skill, một boss/corridor mẫu và phân công.
+- 05–08/12: M01–M04; bỏ nhảy, migration tutorial, tinh gọn và progress.
+- 08–10/12: M05–M07; assistant/boss hints, corridor/tường pilot, encounter/death audit. Mở rộng khi mẫu đạt.
+- 10–11/12: chỉ nhận art M08 đã chứng minh dùng được; quyết định có đủ chỗ cho M09/M10.
+- 12–14/12: tích hợp, playthrough fresh + resume + death, chỉnh lỗi và kiểm build đích; không nhận hệ thống lớn mới.
+- 15/12: kiểm startup/save/route của release candidate và bàn giao giới hạn còn lại.
+Nếu trễ: cắt fog nâng cao, NPC đi theo, art thay hàng loạt và story mới trước; giữ bỏ nhảy, tutorial không kẹt, objective rõ, traversal an toàn và boss hint mẫu.
+Mỗi ý tưởng: một giả thuyết -> một thay đổi nhỏ -> chơi thử -> giữ hoặc bỏ. Dùng clip/kết quả ngắn để review; họp khi cần quyết định cross-owner cụ thể.
+
+4. CÁCH ĐÁNH GIÁ ĐỢT CẢI THIỆN
+Đề xuất mời 3 người chưa biết game chơi từ fresh save; không coi số lượng nhỏ này là thống kê đại diện. Ghi thời điểm và chỗ cần trợ giúp, không chỉ hỏi 'có hay không'.
+Các mục tiêu pilot đề xuất: tự xác định được việc tiếp theo; dùng được chém/lướt/phép đầu; tutorial không cần thao tác đã bỏ; giải thích được ít nhất một tín hiệu boss; không mắc tường/hành lang; nhận ra lúc quái chết.
+Thời gian hoàn thành tutorial, số lần dừng >10 giây vì không biết đi đâu, số lần mở sai menu và số lần chết do không hiểu tín hiệu được so sánh trước/sau trên cùng tuyến. Chưa áp ngưỡng thời gian cứng trước baseline.
+Tách ba loại kết quả: source đã sửa; native/runtime đã kiểm trong điều kiện nào; người review/người chơi nào thực sự đồng ý. Không ghi 'mentor accepted' từ việc tự chạy test.
+
+5. QUY TẮC THỰC THI VÀ GHI NHẬN
+- Mỗi nhóm trước implementation phải có task, owner, AC, file scope, phụ thuộc và câu hỏi còn mở. Theo constitution, thay hệ thống owner khác cần phối hợp/approval đúng phạm vi; lập kế hoạch hiện tại không tự coi là sign-off đó.
+- Đồng bộ tasks.md/validation.md của 001; ghi thêm 002 nếu thay touch/input. Khi bắt đầu implementation mới, lấy trạng thái Git và task mới nhất; không dùng ảnh chụp trạng thái này thay thế kiểm tra lúc đó.
+- Mỗi nhóm cập nhật docs/project-changes-2026-11-14.txt với mọi file/mục đích, integration effects, checks/kết quả, lỗi cũ/mới, giới hạn và việc còn lại trước commit/push.
+- Test trên bản sao và user:// riêng; giữ production save/settings và cache nguồn; không chạy generator hoặc sửa/discard tracked .godot.
+- Chọn lại fixture phù hợp: practice_wave_check hiện tại có giá trị; opening_onboarding_check có giả định lịch sử cũ. Task N197 từng ghi compact suite 216/217 do kỳ vọng wave Ossuary cũ; N209 ghi gate merge pass nhưng không chứng minh mọi lỗi/suite đã sạch.
+- Diagnostics cũ đã ghi UID fallbacks, anchor warnings và ObjectDB/resource shutdown. Chỉ ghi đã khắc phục khi có ca kiểm phù hợp, không xóa khỏi record vì nhóm khác pass.
+
+6. CÁC QUYẾT ĐỊNH CẦN CHỐT TRƯỚC PHẦN VIỆC PHỤ THUỘC
+1) Skill: tối đa bao nhiêu phép trang bị? Đề xuất thử hai; mở đầu dạy một. Có giữ parry bắt buộc ở tutorial hay chuyển sang gợi ý sau?
+2) Map: chọn hành lang/góc tường mẫu nào; giữ mức camera nào là phạm vi hỗ trợ bắt buộc?
+3) Assistant: dùng nhân vật/portrait sẵn có nào; ai duyệt nội dung? Trigger trước boss và cách nhắc lại sau chết?
+4) Fog: theo phòng hay tầm nhìn, nhớ khám phá qua save/respawn thế nào, enemy ngoài vùng thấy xử lý ra sao?
+5) Art: người duyệt style, nhóm asset ưu tiên, budget/frame/platform mục tiêu là gì?
+Các câu này không cản việc hoàn tất bản kế hoạch. Không triển khai luật chơi phụ thuộc câu trả lời khi chưa chốt.
+
+KẾT QUẢ CỦA LƯỢT NÀY
+Đã hoàn tất rà soát tĩnh và kế hoạch đề xuất. Chưa sửa gameplay, art, scene, InputMap, save format hoặc task implementation. Không chạy Godot/test/export, commit hoặc push; chưa có reviewer agreement mới.

@@ -435,8 +435,8 @@ func _group_heading(text: String) -> void:
 
 func _binding_groups() -> Array:
 	return [
-		["Di chuyển", ["up", "down", "left", "right", "jump", "dash"]],
-		["Chiến đấu", ["attack", "parry", "carry", "weapon_throw", "skill", "quick_item", "ultimate", "active_skill_1", "active_skill_2", "active_skill_3", "active_skill_4"]],
+		["Di chuyển", ["up", "down", "left", "right", "dash"]],
+		["Chiến đấu", ["attack", "parry", "carry", "weapon_throw", "skill", "quick_item", "ultimate", "active_skill_1", "active_skill_2"]],
 		["Giao diện", ["interact", "inventory", "cheat_menu", "skill_tree"]],
 	]
 

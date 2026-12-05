@@ -1,13 +1,22 @@
 extends CanvasLayer
-## One nonstacking reward per wave room. Choices remain scoped to this stage.
+## One reward per final boss floor. Legacy earned inscriptions remain scoped to their stage.
 const FX = preload("res://scenes/player/battle_vfx.gd")
 const BLESSINGS := {
-	"ember": ["Tàn lửa", "Đòn thường gây Thiêu đốt. Hồi hiệu ứng: 2 giây."],
-	"frost": ["Sương lạnh", "Đòn thường làm chậm mục tiêu 1,5 giây. Hồi: 2 giây."],
-	"tempo": ["Nhịp phép", "Đánh thường trúng giảm 0,5 giây hồi kỹ năng. Hồi: 1 giây."],
-	"fury": ["Chiến ý", "Đánh thường trúng nhận thêm 5 Nộ. Hồi: 1 giây."],
-	"resolve": ["Định tâm", "Parry thành công hồi 20 Thể lực. Hồi: 1 giây."],
-	"reprise": ["Phản kích", "Parry thành công giảm 1 giây hồi kỹ năng và thêm 10 Nộ. Hồi: 2 giây."],
+	"ember": ["Tàn lửa", "Đánh thường gây Thiêu đốt. Hồi: 2s."],
+	"frost": ["Sương lạnh", "Đánh thường làm chậm 1,5s. Hồi: 2s."],
+	"tempo": ["Nhịp phép", "Đánh trúng: −0,5s hồi phép. Hồi: 1s."],
+	"fury": ["Chiến ý", "Đánh trúng: +5 Nộ. Hồi: 1s."],
+	"resolve": ["Định tâm", "Đỡ thành công: +20 Thể lực. Hồi: 1s."],
+	"reprise": ["Phản kích", "Đỡ thành công: −1s hồi phép, +10 Nộ. Hồi: 2s."],
+}
+const FLOOR_REWARDS := {
+	"basement_1.tscn": [{"id":"bsm1_room3", "requires":["bsm1_room2","bsm1_room3"]}],
+	"basement_2.tscn": [{"id":"bsm2_room3", "requires":["bsm2_room1","bsm2_room2","bsm2_room3"]}],
+	"basement_3.tscn": [{"id":"bsm3_boss", "requires":["bsm3_boss"]}],
+	"castle.tscn": [
+		{"id":"castle_executioner_defeated", "requires":["castle_executioner_defeated"]},
+		{"id":"castle_f2_room_c", "requires":["castle_f2_room_a","castle_f2_room_b","castle_f2_room_c","castle_necromancer_defeated"]}
+	],
 }
 signal inscriptions_changed
 var slots: Array[String] = []
@@ -26,6 +35,9 @@ var _badge: Button
 var _toast: Label
 var _encounter: Label
 var _toast_time := 0.0
+var _auto_shown: Dictionary = {}
+var _effect_room := ""
+var _effect_remaining := 0.0
 
 func _ready() -> void:
 	layer = 45
@@ -55,6 +67,7 @@ func _process(delta: float) -> void:
 	if _scan_time <= 0.0:
 		_scan_time = 0.5
 		scan_rooms()
+	_try_automatic_open(delta)
 
 func scan_rooms() -> void:
 	_encounter.hide()
@@ -66,12 +79,40 @@ func scan_rooms() -> void:
 			var wave := room.wave_spawner
 			_encounter.text = "Đợt %d/%d · Còn %d đối thủ" % [wave._active_wave + 1, wave.config.waves.size(), wave._remaining.size() + wave._pending_spawns]
 			_encounter.show()
-		if room.is_cleared and not room.clear_flag.is_empty() and not _seen.has(room.clear_flag):
-			_seen[room.clear_flag] = true
-			if not choices.has(room.clear_flag) and not available_ids().is_empty():
-				pending.append(room.clear_flag)
-				_notify("Có ấn mới · mở trang ◈ trong cổ thư.")
+	for id: String in completed_floor_rewards():
+		if _seen.has(id): continue
+		_seen[id] = true
+		if not choices.has(id) and not pending.has(id) and not available_ids().is_empty():
+			pending.append(id)
 	_refresh_badge()
+
+func completed_floor_rewards() -> Array[String]:
+	var result: Array[String] = []
+	var file := get_parent().scene_file_path.get_file()
+	for reward: Dictionary in FLOOR_REWARDS.get(file, []):
+		var complete := true
+		for flag: String in reward.requires:
+			complete = complete and GameManager.is_door_unlocked(flag)
+		if complete: result.append(str(reward.id))
+	return result
+
+func _try_automatic_open(delta: float) -> void:
+	if pending.is_empty() or _auto_shown.has(pending[0]) or not _safe_to_open(): return
+	var id := pending[0]
+	if _effect_room != id:
+		_effect_room = id
+		_effect_remaining = 0.75
+		var effect := FX.arcana_reward(_player())
+		if effect != null:
+			effect.name = "FloorInscriptionAwakening"
+			effect.set_meta("floor_reward", id)
+		_notify("Boss cuối tầng đã hạ · Cổ thư thức tỉnh")
+		return
+	_effect_remaining = maxf(0.0, _effect_remaining - delta)
+	if _effect_remaining > 0.0: return
+	var book := get_parent().find_child("SkillTree", true, false)
+	if book != null and book.open_arcana():
+		_auto_shown[id] = true
 
 func available_ids() -> Array[String]:
 	var result: Array[String] = []
@@ -103,7 +144,7 @@ func _safe_to_open() -> bool:
 	return true
 
 func open_choice() -> void:
-	if not _safe_to_open():
+	if pending.is_empty() or not _safe_to_open():
 		return
 	var tree := get_parent().find_child("SkillTree", true, false)
 	if tree != null:

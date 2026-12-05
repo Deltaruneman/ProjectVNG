@@ -1,0 +1,230 @@
+[
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Cumulative scope/design/task/verification and diagnostic/ownership/unfinished acceptance record."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/README.txt",
+    "purpose": "Audit/placement/crop/invariants/results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/basement-grand-refs-before.json",
+    "purpose": "Audit/placement/crop/invariants/results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/file-purposes.json",
+    "purpose": "Included-file purpose index."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/grand-attack-crop-changes.json",
+    "purpose": "Audit/placement/crop/invariants/results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/grand-frame-analysis.json",
+    "purpose": "Audit/placement/crop/invariants/results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/hashes.json",
+    "purpose": "Audit/placement/crop/invariants/results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/results.json",
+    "purpose": "Audit/placement/crop/invariants/results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/runtime-logs.zip",
+    "purpose": "Audit/placement/crop/invariants/results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/scene-audit-before.json",
+    "purpose": "Audit/placement/crop/invariants/results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/screenshots/n187-n224-low-wall-decor-basement_1.png",
+    "purpose": "Native rendered final pose/decoration/torch screenshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/screenshots/n187-n224-low-wall-decor-basement_2.png",
+    "purpose": "Native rendered final pose/decoration/torch screenshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/screenshots/n187-n224-low-wall-decor-basement_3.png",
+    "purpose": "Native rendered final pose/decoration/torch screenshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/screenshots/n187-n226-grand-lunar-attack-3.0.png",
+    "purpose": "Native rendered final pose/decoration/torch screenshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/screenshots/n187-n226-grand-lunar-attack-5.0-mirrored.png",
+    "purpose": "Native rendered final pose/decoration/torch screenshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/screenshots/n187-n226-grand-lunar-attack2-3.0.png",
+    "purpose": "Native rendered final pose/decoration/torch screenshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/screenshots/n187-n226-grand-lunar-attack2-5.0-mirrored.png",
+    "purpose": "Native rendered final pose/decoration/torch screenshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/screenshots/n187-n226-grand-solar-attack-3.0.png",
+    "purpose": "Native rendered final pose/decoration/torch screenshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/screenshots/n187-n226-grand-solar-attack-5.0-mirrored.png",
+    "purpose": "Native rendered final pose/decoration/torch screenshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/levels__level_1__b2_regular_waves.tres.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/levels__level_1__basement_1.tscn.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/levels__level_1__basement_2.tscn.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/levels__level_1__basement_3.tscn.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/levels__level_1__exploration_fog.gd.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/scenes__camera__camera_rig.gd.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/scenes__camera__wall_occlusion.gd.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/scenes__enemies__arcane__wizard_grandlunar_anims.tres.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/scenes__enemies__arcane__wizard_grandsolar_anims.tres.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/scenes__enemies__skeleton__skeleton_grandmage_anims.tres.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-before/scenes__enemies__skeleton__skeleton_grandwarrior_anims.tres.txt",
+    "purpose": "Exact non-executable before snapshot."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/source-invariants.json",
+    "purpose": "Audit/placement/crop/invariants/results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/low-walls-decor-grand-torches-2026-12-05/torch-placement-changes.json",
+    "purpose": "Audit/placement/crop/invariants/results/hash/log archive or evidence description."
+  },
+  {
+    "file": "levels/level_1/b2_regular_waves.tres",
+    "purpose": "Only replace GrandSolar/Lunar references with ordinary native EvilWizard1/2, same counts/IDs/timing."
+  },
+  {
+    "file": "levels/level_1/basement_1.tscn",
+    "purpose": "Disable wall fade, align15torch mounts/height/facing to actual walls."
+  },
+  {
+    "file": "levels/level_1/basement_2.tscn",
+    "purpose": "Disable wall fade, align12torch mounts/height/facing; retain prior null-gate fix."
+  },
+  {
+    "file": "levels/level_1/basement_3.tscn",
+    "purpose": "Disable wall fade, align6torch mounts/height/facing."
+  },
+  {
+    "file": "levels/level_1/exploration_fog.gd",
+    "purpose": "Scan internal DecorProp meshes; wall-torch visibility anchor uses walkable side, preserving hidden-parent/floor-mask policy."
+  },
+  {
+    "file": "scenes/camera/camera_rig.gd",
+    "purpose": "1.2m visual wall cap and exported fade opt-out, other-stage defaults retained."
+  },
+  {
+    "file": "scenes/camera/wall_occlusion.gd",
+    "purpose": "Skip camera opacity fading/material allocation on opted-out stages, retain original collision/source-grid geometry."
+  },
+  {
+    "file": "scenes/enemies/arcane/wizard_grandlunar_anims.tres",
+    "purpose": "16attack/attack2crop/grounded mirrored-center offsets, original image and method/time keys retained."
+  },
+  {
+    "file": "scenes/enemies/arcane/wizard_grandsolar_anims.tres",
+    "purpose": "8cast frame crop/grounded centered offsets, original image and all method/time keys retained."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/plan.md",
+    "purpose": "Cumulative scope/design/task/verification and diagnostic/ownership/unfinished acceptance record."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/spec.md",
+    "purpose": "Cumulative scope/design/task/verification and diagnostic/ownership/unfinished acceptance record."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "Cumulative scope/design/task/verification and diagnostic/ownership/unfinished acceptance record."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Cumulative scope/design/task/verification and diagnostic/ownership/unfinished acceptance record."
+  },
+  {
+    "file": "tests/basement_wave_check.gd",
+    "purpose": "Retain native waves/gates/teardown; assert no Grand skin/combat for every actual actor batch."
+  },
+  {
+    "file": "tests/castle_elite_combat_check.gd",
+    "purpose": "Allow current isolated directory; retain existing95native combat assertions."
+  },
+  {
+    "file": "tests/flying_book_guide_check.gd",
+    "purpose": "Update visual wall height expectation; same20NPC/Dialogic assertions."
+  },
+  {
+    "file": "tests/fog_wall_hint_check.gd",
+    "purpose": "Supersede fade with1.2m/opaque assertions; retain corridor/collision/3scontext hints."
+  },
+  {
+    "file": "tests/grand_frame_check.gd",
+    "purpose": "Native24cast crops/textures/bounds/anchors in both flip directions in Castle."
+  },
+  {
+    "file": "tests/grand_frame_check.gd.uid",
+    "purpose": "Native Godot-generated identity for tests/grand_frame_check.gd"
+  },
+  {
+    "file": "tests/low_wall_decor_check.gd",
+    "purpose": "Native3stage low/opaque walls, real internal decor hide/reveal/parent and33actual torch alignment/bounds."
+  },
+  {
+    "file": "tests/low_wall_decor_check.gd.uid",
+    "purpose": "Native Godot-generated identity for tests/low_wall_decor_check.gd"
+  },
+  {
+    "file": "tests/mentor_improvements_check.gd",
+    "purpose": "Current authored corridor floor/nav/physics selection replaces obsolete pilot coordinates; new low-height expectation;57retained."
+  },
+  {
+    "file": "tests/visual_followup_audit.gd",
+    "purpose": "Read-only actual-scene torch/wall/floor and inherited Grand animation audit to isolated JSON."
+  },
+  {
+    "file": "tests/visual_followup_audit.gd.uid",
+    "purpose": "Native Godot-generated identity for tests/visual_followup_audit.gd"
+  },
+  {
+    "file": "tests/wall_floor_gate_check.gd",
+    "purpose": "Supersede fade expectation with opaque low walls; retain56support/collision/gate assertions."
+  }
+]

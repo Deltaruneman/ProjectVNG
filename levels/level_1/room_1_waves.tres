@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ovkx0bl8sbky" path="res://levels/objects/room/wave_enemy_entry.gd" id="entry"]
 [ext_resource type="PackedScene" uid="uid://dfiplm8m4n26x" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="melee"]
 [ext_resource type="PackedScene" uid="uid://cuj64tj6us5wl" path="res://scenes/enemies/skeleton/skeleton_mage.tscn" id="ranged"]
+[ext_resource type="PackedScene" uid="uid://cryhy4c1ghlco" path="res://scenes/enemies/arcane/evil_wizard_1.tscn" id="solar"]
 [ext_resource type="Script" uid="uid://ba28djart854y" path="res://levels/objects/room/wave_data.gd" id="wave"]
 
 [sub_resource type="Resource" id="w1_melee"]
@@ -37,11 +38,14 @@ count = 4
 [sub_resource type="Resource" id="w3_ranged"]
 script = ExtResource("entry")
 enemy_scene = ExtResource("ranged")
-count = 2
+
+[sub_resource type="Resource" id="w3_solar"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("solar")
 
 [sub_resource type="Resource" id="w3"]
 script = ExtResource("wave")
-entries = Array[ExtResource("entry")]([SubResource("w3_melee"), SubResource("w3_ranged")])
+entries = Array[ExtResource("entry")]([SubResource("w3_melee"), SubResource("w3_ranged"), SubResource("w3_solar")])
 
 [resource]
 script = ExtResource("config")

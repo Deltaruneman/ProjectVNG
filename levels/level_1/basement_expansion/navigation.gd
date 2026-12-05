@@ -1,11 +1,16 @@
 extends GridPathfinder
-## Read the authored hidden arena as part of B2's graph; never rewrite painted cells.
+## Read authored Basement floors and gated doorways; never rewrite painted cells.
 @export var additional_floor_maps: Array[GridMap] = []
+var _doorway_cells: Dictionary[Vector3i, bool] = {}
 
 func _build_once() -> void:
 	if _built or floor_map == null:
 		return
 	_built = true
+	_doorway_cells.clear()
+	for node in get_parent().find_children("*", "Node3D", true, false):
+		if node is RoomGate:
+			_doorway_cells[floor_map.local_to_map(floor_map.to_local(node.global_position))] = true
 	var blocked := _blocked_cells()
 	var maps: Array[GridMap] = [floor_map]
 	maps.append_array(additional_floor_maps)
@@ -33,7 +38,20 @@ func _item_name(cell: Vector3i) -> String:
 	return ""
 
 func _is_walkable(cell: Vector3i) -> bool:
-	if not super._is_walkable(cell): return false
+	if not _has_prefix(_item_name(cell), walkable_prefixes): return false
+	for up in [1, 2]:
+		if floor_map.get_cell_item(cell + Vector3i(0, up, 0)) != GridMap.INVALID_CELL_ITEM:
+			return false
+	for map in obstacle_maps:
+		for up in [0, 1, 2]:
+			var item := map.get_cell_item(cell + Vector3i(0, up, 0))
+			if item == GridMap.INVALID_CELL_ITEM: continue
+			# A frame surrounds the passage; the live RoomGate still blocks its
+			# cell via path_blockers while closed. Solid/ungated art stays blocked.
+			if up == 0 and _doorway_cells.has(cell) and map.mesh_library != null \
+					and map.mesh_library.get_item_name(item).begins_with("wall_doorway_"):
+				continue
+			return false
 	for map in additional_floor_maps:
 		if map == null: continue
 		for up in [1, 2]:

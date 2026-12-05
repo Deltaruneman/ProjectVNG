@@ -110,6 +110,8 @@ func _process(delta: float) -> void:
 		camera.size = lerpf(_camera_size*0.6,_camera_size,weight)
 		if _elapsed >= 0.45: _restore(true)
 func _begin() -> void:
+	var fog := stage.get_node_or_null("ExplorationFog")
+	if fog != null: fog.reveal_encounter(actor)
 	camera = get_viewport().get_camera_3d()
 	if camera == null: return
 	var profile := CATALOG.profile(actor)
@@ -145,6 +147,10 @@ func _begin() -> void:
 	distance = maxf(distance,6.5)
 	center -= camera.global_basis.y*distance*tan(half_fov)*0.14
 	_focus = Transform3D(camera.global_basis,center+camera.global_basis.z.normalized()*distance)
+	var guide := stage.get_node_or_null("MentorGuide")
+	if guide != null:
+		_hidden_huds[guide] = guide.visible
+		guide.visible = false
 	# Keep the actual stage HUDs out of the boss showcase, restoring their own visibility after it.
 	for hud in stage.find_children("*","CanvasLayer",true,false):
 		_hidden_huds[hud] = hud.visible

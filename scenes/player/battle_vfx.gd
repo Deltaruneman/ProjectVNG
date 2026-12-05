@@ -81,11 +81,13 @@ static func melee_contact(player: Node3D, position: Vector3, form: String, direc
 
 static func enemy_death(enemy: Node3D) -> Node2D:
 	# Overlay owns this world anchor, so an enemy's queue_free never cuts it off.
-	var effect := _spawn_pixelfx(enemy, "spawn/poof", enemy.global_position + Vector3.UP * 0.15, "", Vector3.ZERO, 1.15)
+	var magical := "arcane/" in enemy.scene_file_path or "mage" in enemy.scene_file_path
+	var effect_id := "spawn/soul-rise" if magical else "spawn/poof"
+	var effect := _spawn_pixelfx(enemy, effect_id, enemy.global_position + Vector3.UP * 0.15, "", Vector3.ZERO, 1.35 if magical else 1.15)
 	if effect != null:
 		effect.name = "EnemyDeathPoof"
 		effect.set_meta("enemy_death_feedback", true)
-		(effect.get_child(0) as AnimatedSprite2D).speed_scale = 2.2
+		(effect.get_child(0) as AnimatedSprite2D).speed_scale = 1.8 if magical else 2.2
 	camera_impulse(enemy, 0.055, 0.14)
 	return effect
 

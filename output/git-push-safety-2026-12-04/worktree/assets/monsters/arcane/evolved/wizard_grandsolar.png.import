@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ceib1vak7y27b"
-path="res://.godot/imported/wizard_grandsolar.png-19ead37d7a42f2ce602a0c55f31ed571.ctex"
+path="res://.godot/imported/wizard_grandsolar.png-02ee91d9348b8d11d617bf3f88a4431d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/monsters/arcane/evolved/wizard_grandsolar.png"
-dest_files=["res://.godot/imported/wizard_grandsolar.png-19ead37d7a42f2ce602a0c55f31ed571.ctex"]
+source_file="res://output/git-push-safety-2026-12-04/worktree/assets/monsters/arcane/evolved/wizard_grandsolar.png"
+dest_files=["res://.godot/imported/wizard_grandsolar.png-02ee91d9348b8d11d617bf3f88a4431d.ctex"]
 
 [params]
 

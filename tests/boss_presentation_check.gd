@@ -2,8 +2,9 @@ extends "res://tests/basement_fixture_helpers.gd"
 const CATALOG := preload("res://scripts/boss_catalog.gd")
 var observations: Array = []
 func run() -> void:
-	if not "BossN199" in OS.get_user_data_dir(): quit(3); return
+	if not "BossN199" in OS.get_user_data_dir() and not "ArcanaMentorN210" in OS.get_user_data_dir(): quit(3); return
 	manager = root.get_node("GameManager")
+	manager.stage_changed.connect(_quiet_mentor)
 	root.get_node("SaveSystem").save_path = "user://n199-presentation.json"
 	manager.reset()
 	manager.flags["castle_b2_sanctum"] = true
@@ -128,3 +129,12 @@ func rendered_fill_matches(bar: Control,tint: Color) -> bool:
 			hue_gap = minf(hue_gap,1-hue_gap)
 			if hue_gap < 0.06 and pixel.s > 0.2 and pixel.v > 0.2: matches += 1
 	return matches > 5
+
+
+func _quiet_mentor(scene: Node) -> void:
+	var guide := scene.get_node_or_null("MentorGuide")
+	if guide != null: _configure_fixture_mentor(guide)
+	else: scene.child_entered_tree.connect(_configure_fixture_mentor)
+
+func _configure_fixture_mentor(child: Node) -> void:
+	if child.name == "MentorGuide": child._automatic_dialogue = false

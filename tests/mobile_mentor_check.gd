@@ -1,7 +1,7 @@
 extends "res://tests/weapon_combo_check.gd"
 
 func _ready() -> void:
-	if ProjectSettings.get_setting("application/config/custom_user_dir_name", "") not in ["ArcanaMeleeN124", "ArcanaMobileN173"]:
+	if ProjectSettings.get_setting("application/config/custom_user_dir_name", "") not in ["ArcanaMeleeN124", "ArcanaMobileN173", "ArcanaMentorN210CompactN190"]:
 		get_tree().quit(2)
 		return
 	mobile_checks.call_deferred()

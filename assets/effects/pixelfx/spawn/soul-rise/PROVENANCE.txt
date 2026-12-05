@@ -1,0 +1,1 @@
+pixelfx spawn/soul-rise, existing MIT library; default render with native tools/render.mjs --sheet. Contact candidate inspected before selection. Original97frames/30fps/pivot retained. Playback1.8x; reserved for magical enemy deaths; ordinary poof/slash/ice shield unchanged.

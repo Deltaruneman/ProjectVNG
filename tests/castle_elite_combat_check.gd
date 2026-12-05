@@ -14,7 +14,7 @@ var player
 var actors:Array=[]
 var hurt_contacts:=0
 func run() -> void:
-	if not "N208" in OS.get_user_data_dir(): quit(3); return
+	if not "N208" in OS.get_user_data_dir() and not "N215FogHint" in OS.get_user_data_dir(): quit(3); return
 	manager = root.get_node("GameManager")
 	root.get_node("SaveSystem").save_path = "user://n208-combat.json"
 	manager.reset()

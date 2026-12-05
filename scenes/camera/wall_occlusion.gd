@@ -43,8 +43,8 @@ func _physics_process(delta: float) -> void:
 			_meshes.erase(mesh)
 			continue
 		var entry: Dictionary = _meshes[mesh]
-		var wanted: bool = mesh.is_visible_in_tree() and _blocks(mesh.global_transform, mesh.get_aabb(), camera.global_position, anchors)
-		entry.blend = move_toward(float(entry.blend), 1.0 if wanted else 0.0, delta * (FADE_SPEED if wanted else RESTORE_SPEED))
+		var wanted: bool = rig.wall_occlusion_fade_enabled and mesh.is_visible_in_tree() and _blocks(mesh.global_transform, mesh.get_aabb(), camera.global_position, anchors)
+		entry.blend = 0.0 if not rig.wall_occlusion_fade_enabled else move_toward(float(entry.blend), 1.0 if wanted else 0.0, delta * (FADE_SPEED if wanted else RESTORE_SPEED))
 		_apply_alpha(mesh, entry, entry.blend)
 
 func _scan() -> void:
@@ -62,6 +62,7 @@ func _scan() -> void:
 			continue
 		if not _grids.has(map):
 			_grids[map] = {"signature":0, "records":[], "visuals":null, "active":false, "visible":map.visible, "poll":0.0}
+	if not rig.wall_occlusion_fade_enabled: return
 	for mesh: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
 		if _meshes.has(mesh) or mesh.has_meta("camera_wall_visual") or mesh.mesh == null:
 			continue
@@ -135,12 +136,29 @@ func _update_grid(map: GridMap, origin: Vector3, anchors: Array[Vector3], delta:
 					continue
 				var local := Transform3D(map.get_cell_item_basis(cell).scaled(Vector3.ONE * map.cell_scale), map.map_to_local(cell)) * map.mesh_library.get_item_mesh_transform(item)
 				state.records.append({"cell":cell,"mesh":mesh,"local":local,"blend":0.0,"node":null,"material":{}})
+	if rig.waist_high_dungeon_walls and str(map.name) == "Wall":
+		if not is_instance_valid(state.visuals): _build_visuals(map, state)
+		if not state.active:
+			state.visible = map.visible
+			map.visible = false
+			state.active = true
+		state.visuals.transform = map.transform
+		state.visuals.visible = bool(state.visible)
+		# Persistent low wall copies retain native opaque materials when fade is disabled.
+		# Fog still controls render layers and supporting-floor visibility.
+		for record: Dictionary in state.records:
+			var wanted: bool = rig.wall_occlusion_fade_enabled and state.visuals.is_visible_in_tree() and record.node.layers != 0 and _blocks(map.global_transform * record.local, record.mesh.get_aabb(), origin, anchors)
+			record.blend = 0.0 if not rig.wall_occlusion_fade_enabled else move_toward(float(record.blend), 1.0 if wanted else 0.0, delta * (FADE_SPEED if wanted else RESTORE_SPEED))
+			if record.blend > 0.0 or not record.material.is_empty():
+				if record.material.is_empty(): record.material = _material_entry(record.node)
+				_apply_alpha(record.node, record.material, record.blend)
+		return
 	var parent_visible := map.get_parent() is Node3D and (map.get_parent() as Node3D).is_visible_in_tree()
 	var visible: bool = (bool(state.visible) and parent_visible) if state.active else map.is_visible_in_tree()
 	var active := false
 	for record: Dictionary in state.records:
-		var wanted := visible and _blocks(map.global_transform * record.local, record.mesh.get_aabb(), origin, anchors)
-		record.blend = move_toward(float(record.blend), 1.0 if wanted else 0.0, delta * (FADE_SPEED if wanted else RESTORE_SPEED))
+		var wanted: bool = rig.wall_occlusion_fade_enabled and visible and _blocks(map.global_transform * record.local, record.mesh.get_aabb(), origin, anchors)
+		record.blend = 0.0 if not rig.wall_occlusion_fade_enabled else move_toward(float(record.blend), 1.0 if wanted else 0.0, delta * (FADE_SPEED if wanted else RESTORE_SPEED))
 		active = active or record.blend > 0.0
 	if active:
 		if not is_instance_valid(state.visuals):
@@ -168,8 +186,14 @@ func _build_visuals(map: GridMap, state: Dictionary) -> void:
 	for record: Dictionary in state.records:
 		var node := MeshInstance3D.new()
 		node.set_meta("camera_wall_visual", true)
+		node.set_meta("camera_wall_cell_center", map.to_global(map.map_to_local(record.cell)))
 		node.mesh = record.mesh
 		node.transform = record.local
+		if rig.waist_high_dungeon_walls and str(map.name) == "Wall":
+			var bounds: AABB = node.transform * node.mesh.get_aabb()
+			var height_scale := minf(1.0, rig.dungeon_wall_visual_height / maxf(0.001, bounds.size.y))
+			var squash := Transform3D(Basis.from_scale(Vector3(1, height_scale, 1)), Vector3(0, bounds.position.y * (1 - height_scale), 0))
+			node.transform = squash * node.transform
 		visuals.add_child(node)
 		record.node = node
 

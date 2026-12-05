@@ -5,12 +5,11 @@ const PATH := "user://settings.cfg"
 const ACTIONS := {
 	"inventory": "Túi đồ", "cheat_menu": "Menu thử nghiệm",
 	"up": "Di chuyển lên", "down": "Di chuyển xuống", "left": "Di chuyển trái",
-	"right": "Di chuyển phải", "jump": "Nhảy", "dash": "Lướt", "attack": "Tấn công",
+	"right": "Di chuyển phải", "dash": "Lướt", "attack": "Tấn công",
 	"parry": "Đỡ đòn", "carry": "Nhấc vật / ném vật", "skill": "Thi triển ô đang chọn (phím phụ)",
 	"weapon_throw": "Ném vũ khí",
 	"quick_item": "Vật phẩm nhanh", "ultimate": "Tuyệt kỹ", "interact": "Tương tác", "skill_tree": "Cây kỹ năng",
 	"active_skill_1": "Kỹ năng 1", "active_skill_2": "Kỹ năng 2",
-	"active_skill_3": "Kỹ năng 3", "active_skill_4": "Kỹ năng 4",
 }
 const SIZES := [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440)]
 const LIMITS := [0, 30, 60, 90, 120, 144, 165, 240]
@@ -94,12 +93,11 @@ func load_settings() -> void:
 	# Remap only the exact previous defaults; preserve user-customized bindings.
 	var legacy_defaults := {
 		"active_skill_1": [{"key": 49}, {}], "active_skill_2": [{"key": 50}, {}],
-		"active_skill_3": [{"key": 51}, {}], "active_skill_4": [{"key": 52}, {}],
 		"carry": [{"key": 88}, {"key": 75}], "skill": [{"key": 85}, {"key": 69}],
 		"ultimate": [{"key": 82}, {"key": 73}],
 	}
 	for action: String in legacy_defaults:
-		if candidate[action] == legacy_defaults[action]:
+		if candidate[action] == legacy_defaults[action] or (action == "ultimate" and candidate[action] == [{"key": KEY_R}, {}]):
 			candidate[action] = default_bindings[action].duplicate(true)
 	# X is now skill 2, so move any custom carry binding on X to its spare key.
 	var skill_two_binding: Dictionary = default_bindings["active_skill_2"][0]

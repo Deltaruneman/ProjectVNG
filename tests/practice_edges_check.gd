@@ -1,10 +1,11 @@
 extends "res://tests/basement_fixture_helpers.gd"
 const PATH := "res://levels/level_1/basement_1.tscn"
 func run() -> void:
-	if not "PracticeN197" in OS.get_user_data_dir():
+	if not "PracticeN197" in OS.get_user_data_dir() and not "ArcanaMentorN210" in OS.get_user_data_dir():
 		quit(3)
 		return
 	manager = root.get_node("GameManager")
+	manager.stage_changed.connect(_quiet_mentor)
 	root.get_node("SaveSystem").save_path = "user://n197-edges.json"
 	manager.reset()
 	manager.skill_points = 3
@@ -12,6 +13,7 @@ func run() -> void:
 	manager.flags["story_basement_practice"] = true
 	manager.change_stage(PATH,"f1_start",false)
 	stage = await loaded(PATH)
+	stage.get_node("ArcanaRewards").set_process(false)
 	var actor = stage.player
 	actor.invincible = true
 	var lesson = stage.get_node("B1/Onboarding")
@@ -31,8 +33,8 @@ func run() -> void:
 		furthest = maxf(furthest, actor.global_position.z)
 	Input.action_release("down")
 	Input.action_release("jump")
-	check(peak > 2.0 and furthest < 25.0 and not lesson._gate.is_open, "real jump and movement cannot cross locked tutorial gate")
-	await capture("practice-gate-blocks-jump")
+	check(peak < 2.0 and furthest < 25.0 and not lesson._gate.is_open, "retired jump stays grounded and movement cannot cross locked tutorial gate")
+	await capture("practice-grounded-gate")
 	actor.global_position = origin
 	actor.velocity = Vector3.ZERO
 	await ticks(10)
@@ -50,19 +52,21 @@ func run() -> void:
 	manager.flags["b1_practice_v2"] = {"step":6}
 	manager.change_stage(PATH,"f1_start",false)
 	stage = await loaded(PATH)
+	stage.get_node("ArcanaRewards").set_process(false)
 	lesson = stage.get_node("B1/Onboarding")
 	check(lesson.step == 5, "rolled-back missing skill sends pending cast back to learning")
 	# Verify instructions and cast use the user's live binding, without changing production preferences.
-	InputMap.action_erase_events("skill")
+	InputMap.action_erase_events("active_skill_1")
 	InputMap.action_erase_events("weapon_throw") # E belongs to throw by default; avoid an invalid duplicate binding.
 	var binding := InputEventKey.new()
 	binding.physical_keycode = KEY_E
-	InputMap.action_add_event("skill",binding)
+	InputMap.action_add_event("active_skill_1",binding)
 	manager.spend_skill_point("form_fire","fire")
 	manager.spend_skill_point("active_fire_1")
 	manager.flags["b1_practice_v2"] = {"step":6}
 	manager.change_stage(PATH,"f1_start",false)
 	stage = await loaded(PATH)
+	stage.get_node("ArcanaRewards").set_process(false)
 	lesson = stage.get_node("B1/Onboarding")
 	check(lesson.step == 6 and lesson._hud._hint.text.contains("E"), "practice instruction follows live E remap")
 	for i in 90:
@@ -79,3 +83,12 @@ func run() -> void:
 	check(not lesson._spawner._started, "remapped skill still cannot skip checkpoint F")
 	print("PRACTICE_EDGES_RESULT ", checks-failures,"/",checks," FAILURES=",failures)
 	quit(0 if failures == 0 else 1)
+
+
+func _quiet_mentor(scene: Node) -> void:
+	var guide := scene.get_node_or_null("MentorGuide")
+	if guide != null: _configure_fixture_mentor(guide)
+	else: scene.child_entered_tree.connect(_configure_fixture_mentor)
+
+func _configure_fixture_mentor(child: Node) -> void:
+	if child.name == "MentorGuide": child._automatic_dialogue = false

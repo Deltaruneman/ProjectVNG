@@ -1,0 +1,334 @@
+[
+  {
+    "file": "assets/ui/inscriptions/inscription-card-v1.png",
+    "purpose": "Unchanged generated RGB1086x1448 nine-slice pixel card frame."
+  },
+  {
+    "file": "assets/ui/inscriptions/inscription-card-v1.png.import",
+    "purpose": "Native Godot resource identity/import metadata for assets/ui/inscriptions/inscription-card-v1.png"
+  },
+  {
+    "file": "assets/ui/inscriptions/inscription-emblems-v1.png",
+    "purpose": "Unchanged generated RGBA1254x1254 transparent2x3 six-emblem atlas."
+  },
+  {
+    "file": "assets/ui/inscriptions/inscription-emblems-v1.png.import",
+    "purpose": "Native Godot resource identity/import metadata for assets/ui/inscriptions/inscription-emblems-v1.png"
+  },
+  {
+    "file": "assets/ui/inscriptions/provenance.json",
+    "purpose": "Full imagegen prompts/tool/origin and acceptance boundaries."
+  },
+  {
+    "file": "dialog/characters/mentor_book.dch",
+    "purpose": "Named book character using existing speaker portrait convention."
+  },
+  {
+    "file": "dialog/portraits/mentor_book.tres",
+    "purpose": "Atlas crop from existing book sheet for standard boss/NPC dialogue portrait."
+  },
+  {
+    "file": "dialog/timelines/basement_practice.dtl",
+    "purpose": "Existing intro conversation spoken by book with updated two-active/ultimate guidance."
+  },
+  {
+    "file": "dialog/timelines/basement_practice.dtl.uid",
+    "purpose": "Native Godot resource identity/import metadata for dialog/timelines/basement_practice.dtl"
+  },
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Cumulative scope/task/design/validation record, superseding directions, integration/diagnostics/limits and acceptance boundaries."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/README.txt",
+    "purpose": "Evidence result/provenance/hash record or raw log archive."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/file-purposes.json",
+    "purpose": "Included-file purpose index for this follow-up."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/hashes.json",
+    "purpose": "Evidence result/provenance/hash record or raw log archive."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/results.json",
+    "purpose": "Evidence result/provenance/hash record or raw log archive."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/runtime-logs.zip",
+    "purpose": "Evidence result/provenance/hash record or raw log archive."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/screenshots/book-dialogue-landscape.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/screenshots/book-dialogue-portrait.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/screenshots/book-shared-dialogue.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/screenshots/boss-awakening.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/screenshots/menu-landscape.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/screenshots/menu-portrait.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/screenshots/menu-replacement.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/screenshots/menu-square.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/source-before/scenes/camera/camera_rig.gd.txt",
+    "purpose": "Exact before-change source snapshot; non-executable .txt."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/source-before/ui/arcana_rewards.gd.txt",
+    "purpose": "Exact before-change source snapshot; non-executable .txt."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/source-before/ui/mentor_guide.gd.txt",
+    "purpose": "Exact before-change source snapshot; non-executable .txt."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/source-before/ui/practice_hud.gd.txt",
+    "purpose": "Exact before-change source snapshot; non-executable .txt."
+  },
+  {
+    "file": "docs/validation/book-guide-2026-12-05/source-before/ui/skill_tree_layout.gd.txt",
+    "purpose": "Exact before-change source snapshot; non-executable .txt."
+  },
+  {
+    "file": "docs/validation/fog-wall-hints-2026-12-05/README.txt",
+    "purpose": "Evidence result/provenance/hash record or raw log archive."
+  },
+  {
+    "file": "docs/validation/fog-wall-hints-2026-12-05/screenshots/n187-mentor-fog-boss-showcase.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/fog-wall-hints-2026-12-05/screenshots/n215-after-corridor-wall-border.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/fog-wall-hints-2026-12-05/screenshots/n215-after-foreground-faded.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/fog-wall-hints-2026-12-05/screenshots/n215-after-hint-expired.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/fog-wall-hints-2026-12-05/screenshots/n215-after-new-boss-hint.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/fog-wall-hints-2026-12-05/screenshots/n215-after-wall-restored.png",
+    "purpose": "Rendered native evidence screenshot."
+  },
+  {
+    "file": "docs/validation/fog-wall-hints-2026-12-05/source-before/levels/level_1/exploration_fog.gd.txt",
+    "purpose": "Exact before-change source snapshot; non-executable .txt."
+  },
+  {
+    "file": "docs/validation/fog-wall-hints-2026-12-05/source-before/scenes/camera/wall_occlusion.gd.txt",
+    "purpose": "Exact before-change source snapshot; non-executable .txt."
+  },
+  {
+    "file": "docs/validation/fog-wall-hints-2026-12-05/source-before/ui/mentor_guide.gd.txt",
+    "purpose": "Exact before-change source snapshot; non-executable .txt."
+  },
+  {
+    "file": "levels/level_1/basement_onboarding.gd",
+    "purpose": "Expose replay eligibility outside checkpoint interaction lesson."
+  },
+  {
+    "file": "levels/level_1/basement_onboarding.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for levels/level_1/basement_onboarding.gd"
+  },
+  {
+    "file": "levels/level_1/basement_story.gd",
+    "purpose": "Optional prepared timeline delegates book speech to existing boss/story Dialogic ownership/manual advance/restoration."
+  },
+  {
+    "file": "levels/level_1/basement_story.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for levels/level_1/basement_story.gd"
+  },
+  {
+    "file": "levels/level_1/exploration_fog.gd",
+    "purpose": "Reveal structural wall borders beside discovered floor; exclude book visuals, retain hidden unknown floor/content."
+  },
+  {
+    "file": "levels/level_1/exploration_fog.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for levels/level_1/exploration_fog.gd"
+  },
+  {
+    "file": "project.godot",
+    "purpose": "Register mentor_book Dialogic character; retain prior input work."
+  },
+  {
+    "file": "scenes/camera/camera_rig.gd",
+    "purpose": "Export3m visual wall height while retaining legacy opt-in."
+  },
+  {
+    "file": "scenes/camera/camera_rig.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for scenes/camera/camera_rig.gd"
+  },
+  {
+    "file": "scenes/camera/wall_occlusion.gd",
+    "purpose": "Existing native camera fade/restore on wall copies; configurable height and unchanged solid collision."
+  },
+  {
+    "file": "scenes/camera/wall_occlusion.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for scenes/camera/wall_occlusion.gd"
+  },
+  {
+    "file": "scripts/boss_presentation.gd",
+    "purpose": "Synchronous hide/restore of world-space book guide during cinematic."
+  },
+  {
+    "file": "scripts/boss_presentation.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for scripts/boss_presentation.gd"
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/plan.md",
+    "purpose": "Cumulative scope/task/design/validation record, superseding directions, integration/diagnostics/limits and acceptance boundaries."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/spec.md",
+    "purpose": "Cumulative scope/task/design/validation record, superseding directions, integration/diagnostics/limits and acceptance boundaries."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "Cumulative scope/task/design/validation record, superseding directions, integration/diagnostics/limits and acceptance boundaries."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Cumulative scope/task/design/validation record, superseding directions, integration/diagnostics/limits and acceptance boundaries."
+  },
+  {
+    "file": "specs/002-mobile-controls/tasks.md",
+    "purpose": "Cumulative scope/task/design/validation record, superseding directions, integration/diagnostics/limits and acceptance boundaries."
+  },
+  {
+    "file": "specs/002-mobile-controls/validation.md",
+    "purpose": "Cumulative scope/task/design/validation record, superseding directions, integration/diagnostics/limits and acceptance boundaries."
+  },
+  {
+    "file": "tests/basement_wave_check.gd",
+    "purpose": "Existing512 wave/gate/reload/unload assertions; isolate menu/guide presentation before helper mounts."
+  },
+  {
+    "file": "tests/basement_wave_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/basement_wave_check.gd"
+  },
+  {
+    "file": "tests/boss_presentation_check.gd",
+    "purpose": "Retain129 native boss showcase assertions; isolate unrelated helper conversations."
+  },
+  {
+    "file": "tests/boss_presentation_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/boss_presentation_check.gd"
+  },
+  {
+    "file": "tests/final_boss_inscription_check.gd",
+    "purpose": "Live final boss/native deaths, awakening/book animation, pointer confirm/defer/replacement/save/reload/layout."
+  },
+  {
+    "file": "tests/final_boss_inscription_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/final_boss_inscription_check.gd"
+  },
+  {
+    "file": "tests/final_floor_reward_routes_check.gd",
+    "purpose": "Native B2/B3/Castle/CastleB2 room flag contracts."
+  },
+  {
+    "file": "tests/final_floor_reward_routes_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/final_floor_reward_routes_check.gd"
+  },
+  {
+    "file": "tests/flying_book_guide_check.gd",
+    "purpose": "Shared boss Dialogic/manual advance/replay/progress/foreign-dialogue plus flying and tall walls."
+  },
+  {
+    "file": "tests/flying_book_guide_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/flying_book_guide_check.gd"
+  },
+  {
+    "file": "tests/fog_wall_hint_check.gd",
+    "purpose": "Rendered native wall/fog/fade/collision and3s hint timing before/after."
+  },
+  {
+    "file": "tests/fog_wall_hint_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/fog_wall_hint_check.gd"
+  },
+  {
+    "file": "tests/mentor_improvements_check.gd",
+    "purpose": "Update tall/fading wall and context label expectations, retain57integration assertions."
+  },
+  {
+    "file": "tests/mentor_improvements_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/mentor_improvements_check.gd"
+  },
+  {
+    "file": "tests/practice_edges_check.gd",
+    "purpose": "Existing legacy edge assertions; isolate unrelated new presentation."
+  },
+  {
+    "file": "tests/practice_edges_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/practice_edges_check.gd"
+  },
+  {
+    "file": "tests/practice_wave_check.gd",
+    "purpose": "Full practice with optional native manual guide-dialogue advance, existing assertions retained."
+  },
+  {
+    "file": "tests/practice_wave_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/practice_wave_check.gd"
+  },
+  {
+    "file": "ui/arcana_rewards.gd",
+    "purpose": "Final-floor boss contracts, safe one-shot awakening/auto-open, legacy claim/effect preservation."
+  },
+  {
+    "file": "ui/arcana_rewards.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for ui/arcana_rewards.gd"
+  },
+  {
+    "file": "ui/mentor_guide.gd",
+    "purpose": "Flying animated book, stable3s context hints, existing shared story conversation and F replay."
+  },
+  {
+    "file": "ui/mentor_guide.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for ui/mentor_guide.gd"
+  },
+  {
+    "file": "ui/practice_hud.gd",
+    "purpose": "Compact persistent task/progress, instruction body consumed by guide."
+  },
+  {
+    "file": "ui/practice_hud.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for ui/practice_hud.gd"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "purpose": "Remove manual inscription tab, animated auto-open, responsive generated cards, explicit confirm/replacement and restore ordinary book."
+  },
+  {
+    "file": "ui/skill_tree_layout.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for ui/skill_tree_layout.gd"
+  }
+]

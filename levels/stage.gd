@@ -20,6 +20,13 @@ func _ready() -> void:
 	arcana.name = "ArcanaRewards"
 	add_child(arcana)
 	GameManager.register_stage(self)
+	var mentor := preload("res://ui/mentor_guide.gd").new()
+	mentor.name = "MentorGuide"
+	add_child(mentor)
+	if scene_file_path.get_file() in ["basement_1.tscn", "basement_2.tscn", "basement_3.tscn"]:
+		var fog := preload("res://levels/level_1/exploration_fog.gd").new()
+		fog.name = "ExplorationFog"
+		add_child(fog)
 	var cycle := preload("res://scripts/world_cycle_stage.gd").new()
 	cycle.name = "WorldCycle"
 	add_child(cycle)

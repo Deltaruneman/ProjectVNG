@@ -1,0 +1,37 @@
+[
+  {
+    "path": "levels/level_1/exploration_fog.gd",
+    "source": "b7407c57533f2f10a55d73b0f9f7c99f2bd0024a9918fb3fa9787a0ff442b4c4",
+    "trial": "b7407c57533f2f10a55d73b0f9f7c99f2bd0024a9918fb3fa9787a0ff442b4c4"
+  },
+  {
+    "path": "levels/level_1/visibility_regions.gd",
+    "source": "d91fc6a88d55c74870be8ca5b945fcf96fd178063e551141d53074eee6921d1f",
+    "trial": "d91fc6a88d55c74870be8ca5b945fcf96fd178063e551141d53074eee6921d1f"
+  },
+  {
+    "path": "levels/level_1/visibility_regions.gd.uid",
+    "source": "afcf9cd622c30070342ddc3168491346c8ec6ab09eafdc0bedfb9542a3895d53",
+    "trial": "afcf9cd622c30070342ddc3168491346c8ec6ab09eafdc0bedfb9542a3895d53"
+  },
+  {
+    "path": "levels/level_1/basement_compact/route_guide.gd",
+    "source": "26b6f21cca623fde3e924b164b0d4cc6d88b6a65e2f1c061422406d7d263c991",
+    "trial": "26b6f21cca623fde3e924b164b0d4cc6d88b6a65e2f1c061422406d7d263c991"
+  },
+  {
+    "path": "ui/chest_offscreen_indicator.gd",
+    "source": "ed78c72c6ab5828582bd990d8251eb42b53238dcaa21084f242f7e18099ddd24",
+    "trial": "ed78c72c6ab5828582bd990d8251eb42b53238dcaa21084f242f7e18099ddd24"
+  },
+  {
+    "path": "tests/room_visibility_check.gd",
+    "source": "c6d7b42cdd643a61da3341ce4574535a1947c5eec3c5c2b4077b44faa24cd81a",
+    "trial": "c6d7b42cdd643a61da3341ce4574535a1947c5eec3c5c2b4077b44faa24cd81a"
+  },
+  {
+    "path": "tests/room_visibility_check.gd.uid",
+    "source": "011c04f02b3c44cfbdca3d2ff145165c88b6377324737618d4dd544920f235f1",
+    "trial": "011c04f02b3c44cfbdca3d2ff145165c88b6377324737618d4dd544920f235f1"
+  }
+]

@@ -60,7 +60,11 @@ func _marker(ring: bool) -> MeshInstance3D:
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.albedo_color = Color(1, 0.78, 0.2)
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# Keep the nearby direction readable through doorway lintels/cover.
+	# The distant goal ring retains normal world occlusion.
+	material.no_depth_test = not ring
 	result.material_override = material
+	result.set_meta("mentor_route_direction", not ring)
 	add_child(result)
 	return result
 
@@ -81,6 +85,11 @@ func _update_goal() -> void:
 		_door.hide()
 		return
 	var prefix := "bsm%d_room" % floor_number
+	var completed := 0
+	var required_rooms := [2, 3] if floor_number == 1 else [1, 2, 3]
+	for number in required_rooms:
+		if GameManager.is_door_unlocked(prefix + str(number)): completed += 1
+	var progress := "Tuyến chính · %d/%d phòng\n" % [completed, required_rooms.size()]
 	var target := "Main1"
 	var text := "Mục tiêu: Theo dấu vàng tới phòng chiến đấu"
 	if floor_number == 2 and not GameManager.is_door_unlocked(prefix + "1"):
@@ -99,13 +108,16 @@ func _update_goal() -> void:
 	var near: Vector3 = mechanism.global_position - _stage.player.global_position
 	if GameManager.is_door_unlocked("bsm3_boss") and Vector2(near.x, near.z).length() < 10 and not mechanism.is_cleared:
 		optional = "\nTùy chọn: " + ("Đẩy thùng lên ô ấn" if floor_number == 1 else "Đưa hai thùng lên hai ô ấn")
-	_label.text = text + optional
+	_label.text = progress + text + optional
 	var actor = _stage.player
 	var engaged := false
 	for room in _stage.find_children("*", "Node3D", true, false):
 		if room is BasementRoom and room._locked_in and not room.is_cleared and room.wave_spawner != null:
 			engaged = true
-			_label.text = "Mục tiêu: Hạ quái để mở cửa phòng\n" + ("Phòng phụ — quay lại dấu vàng khi xong" if "Expansion" in str(_stage.get_path_to(room)) else "Tuyến chính — lối đi tiếp sáng sau trận")
+			var provider: RoomWaveSpawner = room.wave_spawner
+			var remaining: int = provider._remaining.size() + provider._pending_spawns
+			var wave_count: int = provider.config.waves.size() if provider.config != null else 0
+			_label.text = "Wave %d/%d · Còn %d quái\n" % [provider._active_wave + 1, wave_count, remaining] + ("Phòng phụ — quay lại dấu vàng khi xong" if "Expansion" in str(_stage.get_path_to(room)) else "Tuyến chính — lối đi tiếp sáng sau trận")
 			break
 	var active: bool = actor.health > 0 and not actor.is_talking and Dialogic.current_timeline == null
 	var exploring := GameManager.is_door_unlocked("bsm3_boss")

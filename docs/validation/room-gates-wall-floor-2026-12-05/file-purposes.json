@@ -1,0 +1,114 @@
+[
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Cumulative scope/design/AC/task/verification, diagnostic/history/limitations and acceptance record."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/README.txt",
+    "purpose": "Results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/file-purposes.json",
+    "purpose": "Included-file purpose inventory."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/hashes.json",
+    "purpose": "Results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/results.json",
+    "purpose": "Results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/runtime-logs.zip",
+    "purpose": "Results/hash/log archive or evidence description."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/screenshots/after-n187-n223-faded-wall-floor-basement_1.png",
+    "purpose": "Native before/after floor/fading-wall screenshot."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/screenshots/after-n187-n223-faded-wall-floor-basement_2.png",
+    "purpose": "Native before/after floor/fading-wall screenshot."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/screenshots/after-n187-n223-faded-wall-floor-basement_3.png",
+    "purpose": "Native before/after floor/fading-wall screenshot."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/screenshots/after-n187-n223-under-wall-basement_1.png",
+    "purpose": "Native before/after floor/fading-wall screenshot."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/screenshots/after-n187-n223-under-wall-basement_2.png",
+    "purpose": "Native before/after floor/fading-wall screenshot."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/screenshots/after-n187-n223-under-wall-basement_3.png",
+    "purpose": "Native before/after floor/fading-wall screenshot."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/screenshots/before-n187-n223-under-wall-basement_1.png",
+    "purpose": "Native before/after floor/fading-wall screenshot."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/screenshots/before-n187-n223-under-wall-basement_2.png",
+    "purpose": "Native before/after floor/fading-wall screenshot."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/screenshots/before-n187-n223-under-wall-basement_3.png",
+    "purpose": "Native before/after floor/fading-wall screenshot."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/source-before/basement_2.tscn.txt",
+    "purpose": "Non-executable exact before source."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/source-before/basement_room.gd.txt",
+    "purpose": "Non-executable exact before source."
+  },
+  {
+    "file": "docs/validation/room-gates-wall-floor-2026-12-05/source-before/exploration_fog.gd.txt",
+    "purpose": "Non-executable exact before source."
+  },
+  {
+    "file": "levels/level_1/basement_2.tscn",
+    "purpose": "Remove one empty Room2 gate NodePath; do not recreate deleted Branch or change painted geometry."
+  },
+  {
+    "file": "levels/level_1/exploration_fog.gd",
+    "purpose": "Derived shown-wall footprint clears supporting floor shroud without discovery propagation/actor reveal."
+  },
+  {
+    "file": "levels/objects/room/basement_room.gd",
+    "purpose": "Remove stray parse character; valid-instance gate transitions at initialization/entry/complete; original saves/clear/chests retained."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/plan.md",
+    "purpose": "Cumulative scope/design/AC/task/verification, diagnostic/history/limitations and acceptance record."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/spec.md",
+    "purpose": "Cumulative scope/design/AC/task/verification, diagnostic/history/limitations and acceptance record."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "Cumulative scope/design/AC/task/verification, diagnostic/history/limitations and acceptance record."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Cumulative scope/design/AC/task/verification, diagnostic/history/limitations and acceptance record."
+  },
+  {
+    "file": "tests/fog_wall_hint_check.gd",
+    "purpose": "Use current painted corridor geometry, retain15fog/fade/collision/3s-hint assertions."
+  },
+  {
+    "file": "tests/wall_floor_gate_check.gd",
+    "purpose": "Actual3stage gates/floor/no flood/concealed content/fade/collision/restore and null/freed gate regression."
+  },
+  {
+    "file": "tests/wall_floor_gate_check.gd.uid",
+    "purpose": "Native Godot-generated fixture identity."
+  }
+]

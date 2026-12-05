@@ -131,3 +131,13 @@ Owner Bao; direct current user report: normal attack does not auto aim on mobile
 [x] Off-center ATK press/hold uses auto aim; small jitter retained; manual drag uses touch origin and return restores auto; release/cancel clears origin.
 [x] Baseline54/91 with37new expected failures; final actual touch-held native91/91,0fail. Actual exported Player/HUD/weapon browser5/5 profiles PASS;8off-center attack landings per mobile profile each damage target, two-touch movement/manual/auto/cancel covered.
 [ ] Physical phones/Safari and natural campaign remain separate. Exact evidence docs/validation/mobile-auto-aim-2026-12-03/. No publication or independent sign-off.
+
+## N210 mentor controls (2026-12-04; before implementation)
+Two equipped actives+one ultimate Z/X/C; remove jump/skill3/skill4 touch controls and tutorial dependency. Preserve joystick/attack/manual aim/multitouch/cooldown contracts. Native Player/touch/responsive checks planned; physical phone/Safari/full Web export unverified. Main001 N210-N214 records scope/AC. No independent review claimed.
+
+
+### N210 final touch/shared gameplay verification
+[x] Two actives+ultimate matching Z/X/C; jump/skill3/skill4 and duplicate generic spell touch button removed. Book equips/switches owned spells; canonical HUD supplies icons/cooldowns. Preserved joystick/held ATK/manual drag/cancel/pause/focus/multitouch behavior. Native actual-touch lane91/91; shared focused57, practice67+edges8, waves512, boss129 and Castle traversal6 all pass. No physical phone/Safari/Web export/performance or independent owner/mentor acceptance inferred. Exact source/trial hashes, diagnostics and870total selected assertions in main001 and docs/validation/mentor-improvements. Retained known shutdown diagnostics; no source caches/production data/export/commit/push.
+
+## N218–N220 menu/dialogue follow-up — 2026-12-05
+Three reward cards stack vertically in portrait and remain native buttons; explicit confirm/occupied-slot replacement and close/defer are retained. Flying-book tutorial conversations reuse the existing boss/NPC Dialogic layout and manual advance, not a separate touch input router. Existing joystick/held attack/touch spell controls are unchanged by these groups. Native resized viewport/pointer and shared tutorial dialogue checked in main001; physical touch devices, Safari/Web export/performance remain unverified for this follow-up. No new mobile-specific acceptance or owner sign-off claimed.

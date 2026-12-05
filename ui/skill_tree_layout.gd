@@ -9,7 +9,13 @@ const BOOK_OPEN_SHEET := MAGIC_BOOK_ROOT + "Open_book.png"
 const BOOK_CLOSE_SHEET := MAGIC_BOOK_ROOT + "Close_book.png"
 const BOOK_TURN_LEFT_SHEET := MAGIC_BOOK_ROOT + "Turning_pages_left.png"
 const BOOK_TURN_RIGHT_SHEET := MAGIC_BOOK_ROOT + "Turning_pages_right.png"
-const ARCANA_PAGE_TURNS := 5
+const INSCRIPTION_ART := "res://assets/ui/inscriptions/"
+const INSCRIPTION_IDS := ["ember","frost","tempo","fury","resolve","reprise"]
+const INSCRIPTION_FALLBACK_ICONS := {
+	"ember":"fire_orb", "frost":"ice_orb", "tempo":"wind_orb",
+	"fury":"fire_star", "resolve":"holy_orb", "reprise":"lightning_star",
+}
+const ARCANA_PAGE_TURNS := 2
 const BOOK_FRAME_SECONDS := 0.012
 const BOOK_EDGE_FRAME_SECONDS := 0.018
 const BOOK_OPEN_FRAME := Rect2(816.0, 544.0, 272.0, 272.0)
@@ -134,10 +140,11 @@ var _book_offset := Vector2.ZERO
 var _graph_zoom := 1.15
 var _tab := "weapon"
 var _arcana_selection := ""
+var _arcana_destination := -1
 var _book_serif: Font
 var _book_title: Label
 var _folio_hint: Label
-var _arcana_lines: VBoxContainer
+var _arcana_lines: HBoxContainer
 var _is_open := false
 var _book_animation: Tween
 var _book_body: Control
@@ -161,6 +168,15 @@ var _owns_pause := false
 var _mouse_mode_before_open := Input.MOUSE_MODE_VISIBLE
 var _presentation := 1.0
 var _frame_bounds := Rect2(Vector2(52.0, 336.0), BOOK_ART_SIZE)
+var _reward_panel: PanelContainer
+var _reward_stack: VBoxContainer
+var _reward_detail: Label
+var _reward_grid: GridContainer
+var _inscription_frame: Texture2D
+var _inscription_atlas: Texture2D
+var _content_home: Node
+var _confirm_home: Node
+var _confirm_home_index := 0
 var _sheet_cache: Dictionary = {}
 var _sheet_bounds: Dictionary = {}
 
@@ -250,6 +266,11 @@ func set_open(open: bool) -> void:
 		return
 	if open == _is_open:
 		return
+	if open and not _is_open:
+		var rewards := _arcana_controller()
+		if rewards != null:
+			rewards.scan_rooms()
+			if not rewards.pending.is_empty() and rewards.can_inscribe(): _tab = "arcana"
 	_is_open = open
 	_book_dragging = false
 	# Finish the current leaf before reversing. Rapid T/Escape changes only
@@ -292,6 +313,7 @@ func _begin_open() -> void:
 
 
 func _begin_close() -> void:
+	_reward_panel.hide()
 	_transitioning = true
 	_page_content.process_mode = Node.PROCESS_MODE_DISABLED
 	_new_sequence()
@@ -352,6 +374,11 @@ func _finish_open() -> void:
 	_transitioning = false
 	_page_turning = false
 	_page_content.process_mode = Node.PROCESS_MODE_INHERIT
+	if _tab == "arcana":
+		_book_art.hide()
+		_page_content.hide()
+		_reward_panel.show()
+		_layout_reward()
 	if not _is_open:
 		_begin_close()
 
@@ -368,6 +395,8 @@ func _finish_close() -> void:
 		return
 	_notify_hud(false)
 	_restore_pause()
+	_tab = "weapon" # The inscription page has no manual tab after closing.
+	_route_reward_controls(false)
 
 
 func _restore_pause() -> void:
@@ -498,7 +527,6 @@ func _build() -> void:
 	left.add_child(tabs)
 	_add_tab(tabs, "weapon", "I · VŨ KHÍ")
 	_add_tab(tabs, "character", "II · NHÂN VẬT")
-	_add_tab(tabs, "arcana", "◈ ẤN")
 	_description_title = _label("", 22, INK)
 	_description_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	left.add_child(_description_title)
@@ -514,7 +542,7 @@ func _build() -> void:
 	description_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(description_column)
 	description_column.add_child(_description_body)
-	_arcana_lines = VBoxContainer.new()
+	_arcana_lines = HBoxContainer.new()
 	_arcana_lines.add_theme_constant_override("separation", 10)
 	description_column.add_child(_arcana_lines)
 	_confirm_button = Button.new()
@@ -581,6 +609,7 @@ func _build() -> void:
 	_input_shield.mouse_filter = Control.MOUSE_FILTER_STOP
 	_input_shield.visible = false
 	add_child(_input_shield)
+	_build_reward_panel()
 	_build_reset_confirmation()
 	_layout_book()
 
@@ -643,6 +672,7 @@ func _layout_book() -> void:
 	_book_offset.x = clampf(_book_offset.x, 8.0 - handle_bounds.position.x, viewport_size.x - 8.0 - handle_bounds.end.x)
 	_book_offset.y = clampf(_book_offset.y, 8.0 - handle_bounds.position.y, viewport_size.y - 16.0 - handle_bounds.end.y)
 	_book_body.position = centered + _book_offset
+	_layout_reward()
 
 
 func _refresh() -> void:
@@ -661,8 +691,8 @@ func _refresh() -> void:
 	_progress.value = 0.0 if total_points == 0 else 100.0 * float(spent_points) / float(total_points)
 	_chapter_title.text = "I · Vũ khí và nguyên tố" if _tab == "weapon" else "II · Nhân vật"
 	_page_number.text = "—  TRANG 1–2 · PHẦN I  —" if _tab == "weapon" else "—  TRANG 3–4 · PHẦN II  —"
-	_tabs["arcana"].text = "◈ ẤN +" if _arcana_controller() != null and not _arcana_controller().pending.is_empty() else "◈ ẤN"
 	for tab_id: String in _tabs:
+		(_tabs[tab_id] as Button).visible = _tab != "arcana"
 		(_tabs[tab_id] as Button).set_pressed_no_signal(tab_id == _tab)
 		ART.style_tab(_tabs[tab_id], tab_id == _tab, 6)
 	_reset_skill_description()
@@ -676,6 +706,7 @@ func _refresh() -> void:
 		_arcana_lines.remove_child(line)
 		line.queue_free()
 	var violet := _tab == "arcana"
+	_route_reward_controls(violet)
 	_arcana_lines.visible = violet
 	_book_art.modulate = Color("b9a2ef") if violet else Color.WHITE
 	_transition.modulate = _book_art.modulate
@@ -703,7 +734,7 @@ func _build_weapon_tree() -> void:
 		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP.\n\nCuộn để thu/phóng; chuột trái hoặc giữa để kéo cây."
 	else:
 		_description_title.text = "DAO GĂM · %s" % str(_form_data(current_form).short).to_upper()
-		_description_body.text = "Mở chiêu ở Lv1 / Lv3 / Lv5 / Lv8; tuyệt kỹ ở Lv5 / Lv10. Chiêu tốn 1 / 1 / 2 / 2 SP, tuyệt kỹ tốn 3 / 4 SP. Rê chuột hoặc chọn nút để xem hiệu ứng và điều kiện."
+		_description_body.text = "Chỉ trang bị hai phép vào Z / X; chọn phép đã học để đổi ô. Tuyệt kỹ đang chọn dùng C. Mở chiêu ở Lv1 / Lv3 / Lv5 / Lv8; tuyệt kỹ ở Lv5 / Lv10. Chiêu tốn 1 / 1 / 2 / 2 SP, tuyệt kỹ tốn 3 / 4 SP. Rê chuột hoặc chọn nút để xem hiệu ứng và điều kiện."
 	var graph: SkillTreeGraph = TREE_GRAPH.new()
 	_prepare_graph(graph)
 	var root_color := Color("e5d08d")
@@ -759,8 +790,38 @@ func _build_weapon_tree() -> void:
 	for index in ultimate_names.size():
 		var skill_id := "ultimate_%s_%d" % [current_form, index + 1]
 		var required: int = [5, 10][index]
-		_add_skill_node(graph, ultimate_positions[index], skill_id, str(ultimate_names[index]), str(ultimate_short[index]), "R", required, str(SKILL_DESCRIPTIONS.get(ultimate_names[index], "Tuyệt kỹ.")), true, form_color)
+		_add_skill_node(graph, ultimate_positions[index], skill_id, str(ultimate_names[index]), str(ultimate_short[index]), "C", required, str(SKILL_DESCRIPTIONS.get(ultimate_names[index], "Tuyệt kỹ.")), true, form_color)
 
+
+func _choose_active_slot(skill_id: String) -> void:
+	var picker := AcceptDialog.new()
+	picker.title = "Trang bị kỹ năng · hai ô Z / X"
+	picker.dialog_text = ""
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 16)
+	var explanation := Label.new()
+	explanation.text = "Chọn ô để thay phép. Các phép đã học vẫn giữ trong sách."
+	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	explanation.custom_minimum_size = Vector2(260, 40)
+	explanation.add_theme_font_size_override("font_size", 14)
+	body.add_child(explanation)
+	picker.process_mode = Node.PROCESS_MODE_ALWAYS
+	var row := HBoxContainer.new()
+	for slot in 2:
+		var button := Button.new()
+		button.text = "Gắn Z" if slot == 0 else "Gắn X"
+		button.custom_minimum_size = Vector2(110, 36)
+		button.pressed.connect(func() -> void:
+			GameManager.equip_active_skill(skill_id, slot)
+			picker.queue_free())
+		row.add_child(button)
+	body.add_child(row)
+	picker.add_child(body)
+	picker.get_ok_button().text = "Đóng"
+	picker.confirmed.connect(picker.queue_free)
+	picker.canceled.connect(picker.queue_free)
+	add_child(picker)
+	picker.popup_centered(Vector2i(310, 150))
 
 func _add_evolution_node(graph: SkillTreeGraph, position: Vector2, data: Dictionary, color: Color) -> void:
 	var rank := int(GameManager.skill_allocations.get(data.id, 0))
@@ -777,11 +838,12 @@ func _add_evolution_node(graph: SkillTreeGraph, position: Vector2, data: Diction
 func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String, skill_name: String, short_name: String, icon: String, requirement: int, description: String, ultimate: bool, color: Color) -> void:
 	var unlocked: bool = GameManager.unlocked_skills.has(skill_id)
 	var cost := GameManager.skill_point_cost(skill_id)
-	var can_buy := (unlocked and ultimate) or GameManager.can_purchase_skill(skill_id)
+	var can_buy := unlocked or GameManager.can_purchase_skill(skill_id)
 	var rank_text := "1/1" if unlocked else "%d SP" % cost
-	var is_selected := ultimate and skill_id == GameManager.selected_ultimate_skill
+	var equipped := GameManager.active_skill_loadout().find(skill_id) if not ultimate else -1
+	var is_selected := (ultimate and skill_id == GameManager.selected_ultimate_skill) or equipped >= 0
 	if is_selected:
-		rank_text = "ĐANG DÙNG"
+		rank_text = "C" if ultimate else ("Z" if equipped == 0 else "X")
 	var definition := GameManager.PROGRESSION.definition(skill_id)
 	requirement = int(definition.get("gate", requirement))
 	description += "\n\n" + GameManager.PROGRESSION.combo_description(skill_id)
@@ -794,13 +856,14 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 		description += "\nCần học: " + prerequisite_name
 	var tooltip := "%s\n%s\n%s" % [skill_name, description, "Đã mở khóa" if unlocked else "Yêu cầu Lv%d · Tốn %d SP" % [requirement, cost]]
 	var skill_callback := func() -> void:
-		if unlocked and ultimate:
-			GameManager.select_ultimate_skill(skill_id)
-		elif GameManager.spend_skill_point(skill_id) and ultimate:
-			GameManager.select_ultimate_skill(skill_id)
+		if unlocked:
+			if ultimate: GameManager.select_ultimate_skill(skill_id)
+			else: _choose_active_slot(skill_id)
+		elif GameManager.spend_skill_point(skill_id):
+			if ultimate: GameManager.select_ultimate_skill(skill_id)
 	var action_label := "HỌC TUYỆT KỸ" if ultimate else "HỌC CHIÊU"
-	if unlocked and ultimate:
-		action_label = "CHỌN TUYỆT KỸ"
+	if unlocked:
+		action_label = "CHỌN TUYỆT KỸ · C" if ultimate else "TRANG BỊ · Z / X"
 	var prerequisite_missing := definition.has("requires") and not GameManager.skill_allocations.has(str(definition.requires)) and not GameManager.unlocked_skills.has(str(definition.requires))
 	_make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label, not unlocked and (GameManager.player_level < requirement or prerequisite_missing))
 
@@ -1070,7 +1133,7 @@ func _reset_skill_description() -> void:
 		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP."
 	else:
 		_description_title.text = "DAO GĂM · %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
-		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nMở chiêu ở Lv1 / Lv3 / Lv5 / Lv8; tuyệt kỹ ở Lv5 / Lv10. Rê chuột hoặc chọn nút để xem hiệu ứng, điều kiện và giá."
+		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nChỉ trang bị hai phép vào Z / X; chọn phép đã học để đổi ô. Tuyệt kỹ đang chọn dùng C. Mở chiêu ở Lv1 / Lv3 / Lv5 / Lv8; tuyệt kỹ ở Lv5 / Lv10. Rê chuột hoặc chọn nút để xem hiệu ứng, điều kiện và giá."
 
 
 func _show_skill_description(source: Control, title: String, description: String, color: Color) -> void:
@@ -1136,12 +1199,14 @@ func _show_selected_node() -> void:
 
 
 func _confirm_selected_node_action() -> void:
+	if _transitioning or not _is_open: return
 	if _tab == "arcana":
 		var arcana := _arcana_controller()
 		var id := str(_confirm_button.get_meta("arcana_id", ""))
 		var index := int(_confirm_button.get_meta("arcana_index", -1))
 		if arcana != null and arcana.inscribe(id, index):
 			_arcana_selection = ""
+			_arcana_destination = -1
 			_refresh()
 			var line := _arcana_lines.get_child(index) as Control
 			line.modulate = Color("e6c5ff")
@@ -1205,94 +1270,278 @@ func _arcana_controller() -> Node:
 	var stage := GameManager.current_stage
 	return stage.get_node_or_null("ArcanaRewards") if is_instance_valid(stage) else null
 
-func open_arcana() -> void:
-	if _transitioning:
-		return
+func open_arcana() -> bool:
+	var rewards := _arcana_controller()
+	if _transitioning or rewards == null or rewards.pending.is_empty() or not rewards.can_inscribe():
+		return false
 	if _is_open:
 		_turn_to_tab("arcana")
 	else:
 		_tab = "arcana"
 		set_open(true)
+	return _is_open
 
-func _arcana_card(parent: Control, title: String, text: String, action: Callable, accent: Color, compact: bool = false) -> Button:
+func _arcana_card(parent: Control, title: String, text: String, action: Callable, accent: Color, compact: bool = false, selected: bool = false) -> Button:
 	var button := Button.new()
 	button.text = title + "\n" + text
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.custom_minimum_size.y = 60 if compact else 72
-	button.add_theme_font_size_override("font_size", 14 if compact else 16)
-	ART.style_button(button,8)
-	ART.button_icon(button,"celestial")
+	button.custom_minimum_size.y = 66 if compact else 96
+	button.add_theme_font_size_override("font_size", 18 if compact else 20)
+	button.add_theme_color_override("font_color", Color("f5edf9"))
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color("49335a") if selected else Color("292137")
+	normal.border_color = Color("ffe19a") if selected else accent.darkened(0.25)
+	normal.set_border_width_all(2 if selected else 1)
+	normal.set_corner_radius_all(0)
+	normal.shadow_color = Color("100e19")
+	normal.shadow_size = 4
+	normal.shadow_offset = Vector2(0,4)
+	for side in [SIDE_LEFT,SIDE_RIGHT]: normal.set_content_margin(side, 12)
+	for side in [SIDE_TOP,SIDE_BOTTOM]: normal.set_content_margin(side, 9)
+	button.add_theme_stylebox_override("normal", normal)
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = normal.bg_color.lightened(0.14)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", hover)
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button
 
+func _select_arcana_offer(id: String) -> void:
+	var arcana := _arcana_controller()
+	if _transitioning or arcana == null or not arcana.can_inscribe() or id not in arcana.offers: return
+	_arcana_selection = id
+	_arcana_destination = arcana.slots.size() if arcana.slots.size() < 3 else -1
+	_refresh()
+
 func _build_arcana_page() -> void:
 	var arcana := _arcana_controller()
 	_confirm_button.hide()
-	_chapter_title.text = "◈ ẤN CHÚ ARCANA ◈"
-	_page_number.text = "—  ẤN CHÚ · TỐI ĐA BA DÒNG  —"
-	_balance_label.text = "CỔ THƯ TỬ TINH · ARCANA"
-	_description_title.text = "Ba dòng định mệnh"
-	_description_title.add_theme_color_override("font_color", Color("52306a"))
-	_description_body.text = "Chọn ấn → chọn dòng → xác nhận. Ba dòng có hiệu lực trong màn này."
-	if arcana == null:
-		return
+	_reward_detail.text = "Chọn một ấn để xem trước, rồi xác nhận."
+	if arcana == null: return
 	arcana.prepare_offers()
 	if _arcana_selection not in arcana.offers:
 		_arcana_selection = ""
-	if not arcana.inscriptions_changed.is_connected(_refresh):
-		arcana.inscriptions_changed.connect(_refresh)
-	_progress.value = float(arcana.slots.size()) / 3.0 * 100.0
-	# The right folio holds both the permanent inscriptions and the pending choice list.
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_content.add_child(scroll)
-	var column := VBoxContainer.new()
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override("separation", 10)
-	scroll.add_child(column)
+		_arcana_destination = -1
+	if not arcana.inscriptions_changed.is_connected(_refresh): arcana.inscriptions_changed.connect(_refresh)
 	for index in 3:
 		var id: String = arcana.slots[index] if index < arcana.slots.size() else ""
-		var title := "%s · %s" % [["I", "II", "III"][index], str(arcana.BLESSINGS[id][0]) if id != "" else "Dòng chưa khắc"]
-		var text := str(arcana.BLESSINGS[id][1]) if id != "" else "Một khoảng trống chờ dấu ấn."
-		_arcana_card(_arcana_lines, title, text, _choose_arcana_line.bind(index), Color("c497e8") if id != "" else Color("806993"), true)
-	if _arcana_selection != "":
-		_description_title.text = "◈ " + str(arcana.BLESSINGS[_arcana_selection][0])
-		_description_body.text = str(arcana.BLESSINGS[_arcana_selection][1]) + "\n\nChọn một dòng ở trang bên trái. Dòng đã có sẽ được thay sau khi xác nhận."
+		var title := "Ô %d · %s" % [index + 1, str(arcana.BLESSINGS[id][0]) if id != "" else "Trống"]
+		var card := _arcana_card(_arcana_lines, title, "Đang dùng" if id != "" else "Chưa khắc", _choose_arcana_line.bind(index), Color("9d8fd1"), true, index == _arcana_destination)
+		card.name = "ArcanaSlot_" + str(index)
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.custom_minimum_size = Vector2(0, 68)
+		card.add_theme_font_size_override("font_size", 17)
+		card.disabled = index > arcana.slots.size()
+	_reward_grid = GridContainer.new()
+	_reward_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_reward_grid.add_theme_constant_override("h_separation",16)
+	_reward_grid.add_theme_constant_override("v_separation",12)
+	_content.add_child(_reward_grid)
 	if not arcana.can_inscribe():
-		column.add_child(_label("Ấn chú đang niêm phong trong chiến đấu.", 17, Color("52306a")))
+		_reward_grid.add_child(_label("Chờ giao chiến và hội thoại kết thúc.",22,Color("e0d9ed")))
 	elif arcana.offers.is_empty():
-		var summary := _label("◈\n\nNhững dòng đã khắc đang có hiệu lực.\n\nDọn phòng mới để tìm thêm ấn chú.", 24, Color("52306a"))
-		summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		column.add_child(summary)
+		_reward_grid.add_child(_label("ĐÃ KHẮC ẤN\nĐóng sách để tiếp tục hành trình.",24,Color("f4d584")))
+		_reward_detail.text = "Ấn đã có hiệu lực. Chúc bạn may mắn ở tầng tiếp theo!"
 	else:
-		column.add_child(_label("◈ Ấn mới · chọn rồi khắc vào một dòng", 18, Color("52306a")))
 		for id: String in arcana.offers:
-			_arcana_card(column, str(arcana.BLESSINGS[id][0]), str(arcana.BLESSINGS[id][1]), func() -> void:
-				_arcana_selection = id
-				_refresh(), Color("e0bb74"))
+			_offer_card(id,arcana)
+		_reward_detail.text = "Chọn 1 trong 3 ấn. Đủ ba ô: chọn ô muốn thay." if arcana.slots.size() == 3 else "Chọn 1 trong 3 ấn. Ô trống sẽ được chọn tự động."
+	if _arcana_selection != "":
+		if _arcana_destination >= 0:
+			_set_arcana_confirmation(_arcana_destination)
+			_reward_detail.text = _description_body.text.replace("\n\n"," · ")
+		else:
+			_reward_detail.text = "Đã chọn " + str(arcana.BLESSINGS[_arcana_selection][0]) + ". Chọn ô đang dùng bên dưới để thay."
+	_layout_reward()
+
+func _ensure_inscription_art() -> void:
+	# A live script reload or an earlier failed load can leave these fields empty
+	# after the UI has already been built. Acquire them again at point of use.
+	if _inscription_frame == null and ResourceLoader.exists(INSCRIPTION_ART + "inscription-card-v1.png"):
+		_inscription_frame = load(INSCRIPTION_ART + "inscription-card-v1.png") as Texture2D
+	if _inscription_atlas == null and ResourceLoader.exists(INSCRIPTION_ART + "inscription-emblems-v1.png"):
+		_inscription_atlas = load(INSCRIPTION_ART + "inscription-emblems-v1.png") as Texture2D
+
+func _inscription_icon(id: String) -> Texture2D:
+	var index := INSCRIPTION_IDS.find(id)
+	if _inscription_atlas != null and index >= 0:
+		var cell := Vector2(_inscription_atlas.get_width()/2.0,_inscription_atlas.get_height()/3.0)
+		if cell.x > 0.0 and cell.y > 0.0:
+			var emblem := AtlasTexture.new()
+			emblem.atlas = _inscription_atlas
+			emblem.region = Rect2(Vector2(index%2,index/2)*cell,cell)
+			emblem.filter_clip = true
+			return emblem
+	# Imported generated art is optional for choosing a reward. Keep the real
+	# card/description/confirm controls usable with the existing packaged icons.
+	return load(_skill_icon_path(str(INSCRIPTION_FALLBACK_ICONS.get(id,"holy_orb")))) as Texture2D
+
+func _offer_card(id: String, arcana: Node) -> void:
+	_ensure_inscription_art()
+	var card := _arcana_card(_reward_grid,"","",_select_arcana_offer.bind(id),Color("9d8fd1"),false,id == _arcana_selection)
+	card.text = ""
+	card.name = "ArcanaOffer_" + id
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	card.tooltip_text = str(arcana.BLESSINGS[id][0]) + ": " + str(arcana.BLESSINGS[id][1])
+	var frame := NinePatchRect.new()
+	frame.name = "GeneratedFrame"
+	frame.texture = _inscription_frame
+	frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.scale = Vector2.ONE * 0.18
+	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]: frame.set_patch_margin(side,144)
+	frame.modulate = Color(1.25,1.18,1.3) if id == _arcana_selection else Color.WHITE
+	card.add_child(frame)
+	var icon := TextureRect.new()
+	icon.name = "Icon"
+	icon.texture = _inscription_icon(id)
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(icon)
+	for data in [["Title",str(arcana.BLESSINGS[id][0]),24,Color("ffe2a1")],["Description",str(arcana.BLESSINGS[id][1]),20,Color("eee9f5")],["Selected","✓ ĐANG CHỌN" if id == _arcana_selection else "CHỌN ẤN NÀY",15,Color("b4d6b2")]]:
+		var label := _label(data[1],data[2],data[3])
+		label.name = data[0]
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		card.add_child(label)
+	card.resized.connect(_layout_offer.bind(card))
+	_layout_offer(card)
+
+func _layout_offer(card: Button) -> void:
+	var portrait := get_viewport_rect().size.y > get_viewport_rect().size.x
+	var w := card.size.x
+	var frame := card.get_node("GeneratedFrame") as NinePatchRect
+	frame.position = Vector2(3,3)
+	frame.size = (card.size-Vector2(6,6))/0.18
+	if portrait:
+		card.get_node("Icon").position = Vector2(8,32)
+		card.get_node("Icon").size = Vector2(88,88)
+		card.get_node("Title").position = Vector2(104,14)
+		card.get_node("Title").size = Vector2(w-126,36)
+		card.get_node("Description").position = Vector2(104,54)
+		card.get_node("Description").size = Vector2(w-126,68)
+		card.get_node("Selected").position = Vector2(104,128)
+		card.get_node("Selected").size = Vector2(w-126,24)
+	else:
+		card.get_node("Icon").position = Vector2(w*0.5-64,8)
+		card.get_node("Icon").size = Vector2(128,108)
+		card.get_node("Title").position = Vector2(14,118)
+		card.get_node("Title").size = Vector2(w-28,40)
+		card.get_node("Description").position = Vector2(18,164)
+		card.get_node("Description").size = Vector2(w-36,98)
+		card.get_node("Selected").position = Vector2(18,280)
+		card.get_node("Selected").size = Vector2(w-36,28)
+	for title in ["Title","Description","Selected"]:
+		card.get_node(title).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if portrait else HORIZONTAL_ALIGNMENT_CENTER
+
+func _set_arcana_confirmation(index: int) -> void:
+	var arcana := _arcana_controller()
+	if arcana == null or _arcana_selection == "" or index < 0 or index > arcana.slots.size(): return
+	var old: String = str(arcana.BLESSINGS[arcana.slots[index]][0]) if index < arcana.slots.size() else "Ô trống"
+	_description_body.text = old + " → " + str(arcana.BLESSINGS[_arcana_selection][0]) + "\n\n" + str(arcana.BLESSINGS[_arcana_selection][1])
+	_confirm_button.visible = true
+	_confirm_button.disabled = false
+	_confirm_button.text = "THAY ẤN Ở Ô %d" % (index + 1) if index < arcana.slots.size() else "KHẮC ẤN · Ô %d" % (index + 1)
+	_confirm_button.set_meta("arcana_id", _arcana_selection)
+	_confirm_button.set_meta("arcana_index", index)
 
 func _choose_arcana_line(index: int) -> void:
 	var arcana := _arcana_controller()
-	if arcana == null:
-		return
+	if _transitioning or arcana == null or index < 0 or index >= 3: return
 	if _arcana_selection == "":
 		if index < arcana.slots.size():
 			var id: String = arcana.slots[index]
-			_description_title.text = "Dòng %d · %s" % [index + 1, arcana.BLESSINGS[id][0]]
+			_description_title.text = "Ô %d · %s" % [index + 1, arcana.BLESSINGS[id][0]]
 			_description_body.text = str(arcana.BLESSINGS[id][1])
 		return
-	if index > arcana.slots.size():
-		_description_body.text = "Hãy khắc vào dòng trống đầu tiên."
-		return
-	var id := _arcana_selection
-	var old := str(arcana.BLESSINGS[arcana.slots[index]][0]) if index < arcana.slots.size() else "Dòng trống"
-	_description_title.text = "Xác nhận dòng %d" % (index + 1)
-	_description_body.text = old + " → " + str(arcana.BLESSINGS[id][0]) + "\n\n" + str(arcana.BLESSINGS[id][1])
-	_confirm_button.visible = true
-	_confirm_button.disabled = false
-	_confirm_button.text = "GHI ĐÈ DÒNG %d" % (index + 1) if index < arcana.slots.size() else "KHẮC DÒNG %d" % (index + 1)
-	_confirm_button.set_meta("arcana_id", id)
-	_confirm_button.set_meta("arcana_index", index)
+	if index > arcana.slots.size(): return
+	_arcana_destination = index
+	_refresh()
+
+
+func _build_reward_panel() -> void:
+	_ensure_inscription_art()
+	_content_home = _content.get_parent()
+	_confirm_home = _confirm_button.get_parent()
+	_confirm_home_index = _confirm_button.get_index()
+	_reward_panel = PanelContainer.new()
+	_reward_panel.name = "FloorRewardPanel"
+	# Text wrapping settles after containers receive their width. Refit after
+	# that minimum changes so a fallback card cannot leave the actions offscreen.
+	_reward_panel.minimum_size_changed.connect(func() -> void:
+		if _tab == "arcana": _layout_reward.call_deferred())
+	var skin := StyleBoxFlat.new()
+	skin.bg_color = Color("171625")
+	skin.border_color = Color("c4a361")
+	skin.set_border_width_all(4)
+	for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]: skin.set_content_margin(side,24)
+	_reward_panel.add_theme_stylebox_override("panel",skin)
+	add_child(_reward_panel)
+	move_child(_reward_panel,_input_shield.get_index())
+	_reward_stack = VBoxContainer.new()
+	_reward_stack.add_theme_constant_override("separation",12)
+	_reward_panel.add_child(_reward_stack)
+	var heading := _label("CHỌN MỘT ẤN",32,Color("ffe2a1"))
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_reward_stack.add_child(heading)
+	var subtitle := _label("PHẦN THƯỞNG BOSS · NGƯỜI GIỮ SÁCH",16,Color("b9accd"))
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_reward_stack.add_child(subtitle)
+	_reward_detail = _label("",18,Color("ded2e9"))
+	_reward_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_reward_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var bottom := HBoxContainer.new()
+	bottom.name = "RewardActions"
+	bottom.add_theme_constant_override("separation",14)
+	_reward_stack.add_child(bottom)
+	var close := Button.new()
+	close.text = "ĐỂ SAU · ĐÓNG SÁCH"
+	close.custom_minimum_size.y = 48
+	close.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_style_book_button(close)
+	close.add_theme_font_size_override("font_size",18)
+	close.pressed.connect(func() -> void: set_open(false))
+	bottom.add_child(close)
+	_reward_panel.hide()
+
+func _route_reward_controls(reward: bool) -> void:
+	if reward:
+		if _content.get_parent() != _reward_stack:
+			_content.reparent(_reward_stack,false)
+			_reward_stack.move_child(_content,2)
+			if _arcana_lines.get_parent() != _reward_stack: _arcana_lines.reparent(_reward_stack,false)
+			_reward_stack.move_child(_arcana_lines,3)
+			if _reward_detail.get_parent() == null: _reward_stack.add_child(_reward_detail)
+			_reward_stack.move_child(_reward_detail,4)
+			_confirm_button.reparent(_reward_stack.get_node("RewardActions"),false)
+			_confirm_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_confirm_button.custom_minimum_size.y = 48
+			_confirm_button.add_theme_font_size_override("font_size",18)
+	else:
+		_reward_panel.hide()
+		if _content.get_parent() != _content_home:
+			_content.reparent(_content_home,false)
+			_content_home.move_child(_content,1)
+			_confirm_button.reparent(_confirm_home,false)
+			_confirm_home.move_child(_confirm_button,_confirm_home_index)
+			_confirm_button.custom_minimum_size.y = 40
+			_confirm_button.add_theme_font_size_override("font_size",15)
+
+func _layout_reward() -> void:
+	if not is_instance_valid(_reward_panel): return
+	var view := get_viewport_rect().size
+	var portrait := view.y > view.x
+	var design := Vector2(600,930) if portrait else Vector2(1000,650)
+	_reward_panel.size = design
+	_reward_panel.scale = Vector2.ONE * minf(view.x*0.92/design.x,view.y*0.92/design.y)
+	_reward_panel.position = (view - design*_reward_panel.scale)*0.5
+	if is_instance_valid(_reward_grid):
+		_reward_grid.columns = 1 if portrait else 3
+		for card in _reward_grid.get_children():
+			if card is Button:
+				card.custom_minimum_size = Vector2(0,164 if portrait else 320)
+				_layout_offer(card)

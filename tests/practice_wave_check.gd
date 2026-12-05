@@ -8,6 +8,7 @@ func run() -> void:
 		quit(3)
 		return
 	manager = root.get_node("GameManager")
+	manager.stage_changed.connect(_quiet_mentor)
 	root.get_node("SaveSystem").save_path = "user://n197-practice.json"
 	manager.reset()
 	manager.skill_points = 3
@@ -33,15 +34,13 @@ func run() -> void:
 	Input.action_press("right")
 	for i in 180:
 		await ticks(1)
-		if lesson.step == 1: break
+		if lesson.step == 2: break
 	Input.action_release("right")
 	await ticks(4)
-	check(lesson.step == 1 and lesson._walked >= 3, "actual movement distance completes step1")
+	check(lesson.step == 2 and lesson._walked >= 3, "movement advances directly to melee without obsolete jump lesson")
 	await key(KEY_SPACE)
-	for i in 150:
-		await ticks(1)
-		if lesson.step == 2: break
-	check(lesson.step == 2 and player.is_on_floor(), "native jump and landing complete step2")
+	await ticks(8)
+	check(lesson.step == 2 and player.is_on_floor(), "retired jump input cannot block or advance tutorial")
 	Input.action_press("right")
 	for i in 150:
 		await ticks(1)
@@ -93,7 +92,7 @@ func run() -> void:
 		if lesson.step == 6 and not paused: break
 	check(lesson.step == 6 and not paused, "learn then close book completes step6")
 	await idle()
-	await action_key("skill")
+	await action_key("active_skill_1")
 	for i in 120:
 		await ticks(1)
 		if lesson.step == 7: break
@@ -118,7 +117,7 @@ func run() -> void:
 	await idle()
 	check(lesson._checkpoint.overlaps_body(player), "native walk arrives inside real checkpoint interaction")
 	await press_f()
-	check(lesson.step == 8 and lesson._spawner._started, "actual F at checkpoint begins exactly one sample wave after all8steps")
+	check(lesson.step == 8 and lesson._spawner._started, "actual F at checkpoint begins exactly one sample wave after all7steps")
 	check(manager._checkpoint_progress.unlocked_skills.has("active_wind_1"), "checkpoint snapshots learned spell before combat retry")
 	check(not lesson._dummy.visible and not lesson._dummy.is_in_group("enemies"), "dummy removed from combat autoaim during wave")
 	var pending: int = lesson._spawner._pending_spawns
@@ -201,6 +200,7 @@ func run() -> void:
 func boot(change := true) -> void:
 	if change: manager.change_stage(PATH,"f1_start",false)
 	stage = await loaded(PATH)
+	stage.get_node("ArcanaRewards").set_process(false)
 	player = stage.player
 	player.invincible = true
 	player.set_physics_process(true)
@@ -276,3 +276,26 @@ func _spawn_verified(_current: int, total: int) -> void:
 	check(total == 3 and lesson._spawner._pending_spawns == 0, "single sample batch contains all3enemies at spawn signal")
 	check(actors.all(func(actor): return actor._combat_room == stage.get_node("B1/Room1")), "sample enemies inherit native whole-room aggro")
 	check(actors.all(func(actor): return lesson._spawner._flat_distance(actor.global_position,player.global_position) >= 5.0), "sample spawn respects actual5m player clearance")
+
+
+func _quiet_mentor(scene: Node) -> void:
+	var guide := scene.get_node_or_null("MentorGuide")
+	if guide != null: _configure_fixture_mentor(guide)
+	else: scene.child_entered_tree.connect(_configure_fixture_mentor)
+
+func _configure_fixture_mentor(child: Node) -> void:
+	if child.name == "MentorGuide": child._automatic_dialogue = OS.get_cmdline_user_args().has("--with-mentor-dialogue")
+
+
+func ticks(n := 2) -> void:
+	for i in n:
+		await physics_frame
+		await process_frame
+		if not OS.get_cmdline_user_args().has("--with-mentor-dialogue") or not is_instance_valid(stage): continue
+		var story := stage.get_node_or_null("BasementStory")
+		while is_instance_valid(story) and story.busy and story._active == "mentor_hint":
+			root.get_node("Dialogic").Text.skip_text_reveal()
+			for frame in 10:
+				await physics_frame
+				await process_frame
+			root.get_node("Dialogic").Inputs.handle_input()

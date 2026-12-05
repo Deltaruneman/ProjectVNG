@@ -42,7 +42,7 @@ func _update(delta: float) -> void:
 		if obj.is_on_floor():
 			change_state(fsm.states.idle)
 		else:
-			change_state(fsm.states.jump)
+			change_state(fsm.states.fall)
 
 func _exit() -> void:
 	obj.invincible = false

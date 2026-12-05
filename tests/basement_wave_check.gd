@@ -15,6 +15,7 @@ func _verify_batch(current: int, total: int, provider: RoomWaveSpawner) -> void:
 	check(actors.size() == total and provider._pending_spawns == 0, "complete wave batch is alive before combat")
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	for actor in actors:
+		check(not actor.scene_file_path.contains("grand") and not actor.get_node("Sprite3D").texture.resource_path.contains("/evolved/") and not actor.is_in_group("castle_elites"), "Basement native batch uses only ordinary enemies or authored boss")
 		check(player == null or provider._flat_distance(player.global_position, actor.global_position) >= provider.min_player_distance, "spawn respects 5m player spacing at the actual spawn signal")
 	var frames: Array = []
 	for actor in actors:
@@ -34,6 +35,7 @@ func _verify_batch(current: int, total: int, provider: RoomWaveSpawner) -> void:
 		check(warriors == 2 and mages == 2, "B1 first-combat wave2 contains2 Warriors and2 Mages together")
 
 func _ready() -> void:
+	get_tree().root.unfocusable = true
 	_run.call_deferred()
 
 func check(ok: bool, message: String) -> void:
@@ -42,12 +44,13 @@ func check(ok: bool, message: String) -> void:
 		failures += 1
 
 func _run() -> void:
-	if not ProjectSettings.get_setting("application/config/custom_user_dir_name", "").begins_with("ArcanaWaveN87"):
+	if not ProjectSettings.get_setting("application/config/custom_user_dir_name", "").begins_with("ArcanaWaveN87") and not ProjectSettings.get_setting("application/config/custom_user_dir_name", "").begins_with("ArcanaMentorN210CompactN190"):
 		push_error("Run only in the isolated ArcanaWaveN87 project.")
 		get_tree().quit(2)
 		return
 	Engine.time_scale = 10.0
 	var manager := get_tree().root.get_node("GameManager")
+	manager.stage_changed.connect(_suppress_reward_presentation)
 	manager.flags.clear()
 	manager.flags["story_possession"] = true
 	manager.flags["story_dark_fairy_intro"] = true
@@ -172,3 +175,15 @@ func _run() -> void:
 	await get_tree().process_frame
 	print("WAVE_FAILURES=", failures)
 	get_tree().quit(0 if failures == 0 else 1)
+
+
+func _suppress_reward_presentation(stage: Node) -> void:
+	var guide := stage.get_node_or_null("MentorGuide")
+	if guide != null: _configure_fixture_mentor(guide)
+	else: stage.child_entered_tree.connect(_configure_fixture_mentor)
+	var rewards := stage.get_node_or_null("ArcanaRewards")
+	if rewards != null: rewards.set_process(false) # Auto book flow has its own live reward fixture.
+
+
+func _configure_fixture_mentor(child: Node) -> void:
+	if child.name == "MentorGuide": child._automatic_dialogue = false

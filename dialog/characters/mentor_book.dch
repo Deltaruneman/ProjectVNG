@@ -1,0 +1,11 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"display_name": "Người Giữ Sách",
+&"description": "Flying tutorial guide using the existing boss and NPC dialogue flow.",
+&"color": Color(1, 0.88, 0.63, 1),
+&"default_portrait": "normal",
+&"custom_info": {"prefix":"","suffix":"","style":""},
+&"portraits": {"normal":{"export_overrides":{"image":"\"res://dialog/portraits/mentor_book.tres\""},"mirror":false,"offset":Vector2(0,0),"scale":1,"scene":""}},
+&"scale": 1.0
+}

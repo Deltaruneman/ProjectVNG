@@ -1,0 +1,312 @@
+extends Node3D
+## Room discovery: entering an area reveals it permanently; unknown areas stay concealed.
+const REGIONS := preload("res://levels/level_1/visibility_regions.gd")
+var _regions = REGIONS.new()
+var _active_region := -1
+var _visible_regions: Dictionary = {}
+var _visited_seeds: Dictionary = {}
+var _visited_key := ""
+var _lights: Dictionary = {}
+var _cinematic_actor: WeakRef
+var discovered: Dictionary = {}
+var _stage: Stage
+var _key := ""
+var _floors: Array[Dictionary] = []
+var _visuals: Dictionary = {}
+var _timer := 0.0
+var _scan_timer := 0.0
+var _save_timer := 0.0
+var _dirty := false
+var _rooms: Array[BasementRoom] = []
+var _visibility_due := true
+# Derived render mask only; never saved as exploration or used to reveal actors.
+var _visible_wall_floor: Dictionary = {}
+
+func _ready() -> void:
+	_stage = get_parent() as Stage
+	_key = "exploration_v1:" + _stage.scene_file_path
+	_visited_key = "room_vision_v1:" + _stage.scene_file_path
+	var visited: Variant = GameManager.flags.get(_visited_key,{})
+	_visited_seeds = visited.duplicate(true) if visited is Dictionary else {}
+	var saved: Variant = GameManager.flags.get(_key, {})
+	discovered = saved.duplicate(true) if saved is Dictionary else {}
+	GameManager.flags[_key] = discovered
+	get_tree().node_added.connect(_on_visual_added)
+	setup.call_deferred()
+
+func _cell_key(point: Vector3) -> String:
+	return "%d:%d:%d" % [floori(point.x / 2), floori(point.y / 4), floori(point.z / 2)]
+
+func is_discovered(point: Vector3) -> bool:
+	return bool(discovered.get(_cell_key(point), false))
+
+func _discover(point: Vector3) -> void:
+	var key := _cell_key(point)
+	if not discovered.has(key):
+		discovered[key] = true
+		_dirty = true
+
+func setup() -> void:
+	for candidate in _stage.find_children("*", "GridMap", true, false):
+		var grid := candidate as GridMap
+		if not "floor" in str(grid.name).to_lower() or grid.mesh_library == null: continue
+		var centers: Array[Vector3] = []
+		var transforms: Array[Transform3D] = []
+		for cell in grid.get_used_cells():
+			var item := grid.get_cell_item(cell)
+			if not grid.mesh_library.get_item_list().has(item): continue
+			var mesh := grid.mesh_library.get_item_mesh(item)
+			if mesh == null: continue
+			var local := Transform3D(grid.get_cell_item_basis(cell), grid.map_to_local(cell)) * grid.mesh_library.get_item_mesh_transform(item)
+			var bounds: AABB = grid.global_transform * local * mesh.get_aabb()
+			var point := Vector3(bounds.get_center().x, bounds.end.y + 0.045, bounds.get_center().z)
+			centers.append(point)
+			transforms.append(Transform3D(Basis.IDENTITY, point))
+		if centers.is_empty(): continue
+		var fog := MultiMeshInstance3D.new()
+		fog.name = "UnexploredFloor"
+		fog.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(grid.cell_size.x + 0.02, grid.cell_size.z + 0.02)
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		material.vertex_color_use_as_albedo = true
+		material.albedo_color = Color(0.012, 0.015, 0.025, 1)
+		plane.material = material
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.use_colors = true
+		multi.mesh = plane
+		multi.instance_count = centers.size()
+		for i in centers.size():
+			multi.set_instance_transform(i, transforms[i])
+			# MultiMesh colors start transparent; masks must start fully covered
+			# before alpha bookkeeping skips unchanged hidden tiles.
+			multi.set_instance_color(i,Color.WHITE)
+		fog.multimesh = multi
+		add_child(fog)
+		_floors.append({"grid":grid, "fog":fog, "points":centers, "alpha":[]})
+	for candidate in _stage.find_children("*", "Node3D", true, false):
+		if candidate is BasementRoom:
+			_rooms.append(candidate)
+			candidate.entered.connect(reveal_room.bind(candidate))
+	_regions.build(_stage, _floors)
+	_update_discovery()
+	_scan_visuals()
+	_update_visuals(1.0)
+
+func reveal_room(_room: BasementRoom) -> void:
+	# Encounter triggers must not reveal an adjacent room before the threshold.
+	_update_discovery()
+	_visibility_due = true
+	_scan_visuals()
+	_update_visuals(1.0)
+
+func reveal_region(bounds: AABB) -> void:
+	# Preserve this history API for existing callers; it cannot bypass region visibility.
+	for floor: Dictionary in _floors:
+		if not floor.grid.is_visible_in_tree(): continue
+		for point: Vector3 in floor.points:
+			if bounds.has_point(Vector3(point.x,bounds.get_center().y,point.z)): _discover(point)
+
+func is_visible_at(point: Vector3) -> bool:
+	var key: Vector3i = _regions.cell(point)
+	if _regions.regions.has(key): return _visible_regions.has(_regions.regions[key])
+	if _regions.seams.has(key):
+		for step: Vector3i in _regions.STEPS:
+			if _regions.regions.has(key+step) and _visible_regions.has(_regions.regions[key+step]): return true
+	return false
+
+func _select_region() -> bool:
+	var next: int = _regions.region_at(_stage.player.global_position, _active_region)
+	# Separate entered-area seeds from old radial/reveal/cinematic history.
+	var stored: Variant = GameManager.flags.get(_visited_key,{})
+	if stored is Dictionary: _visited_seeds.merge(stored,false)
+	if next >= 0:
+		var seed: String = _regions.seed_key(next)
+		if not _visited_seeds.has(seed):
+			_visited_seeds[seed] = true
+			_dirty = true
+	GameManager.flags[_visited_key] = _visited_seeds
+	var visible: Dictionary = {}
+	for region in _regions.seeds.size():
+		if bool(_visited_seeds.get(_regions.seed_key(region),false)): visible[region] = true
+	if _cinematic_actor != null:
+		var actor: Node3D = _cinematic_actor.get_ref() as Node3D
+		if is_instance_valid(actor) and actor.is_inside_tree():
+			var focus: int = _regions.region_at(actor.global_position)
+			if focus >= 0: visible[focus] = true
+		else: _cinematic_actor = null
+	var changed := next != _active_region or visible != _visible_regions
+	_active_region = next
+	_visible_regions = visible
+	return changed
+
+## The showcase focuses only its boss region and releases it on the existing finished signal.
+func reveal_encounter(actor: Node3D) -> void:
+	var presenter := actor.get_node_or_null("BossPresentation")
+	if presenter != null and not presenter.finished.is_connected(_end_encounter):
+		_cinematic_actor = weakref(actor)
+		presenter.finished.connect(_end_encounter, CONNECT_ONE_SHOT)
+	_select_region()
+	_scan_visuals()
+	_visibility_due = true
+	_update_visuals(1.0)
+
+func _end_encounter() -> void:
+	_cinematic_actor = null
+	if not is_inside_tree() or not is_instance_valid(_stage.player): return
+	_select_region()
+	_visibility_due = true
+	_update_visuals(1.0)
+
+func _clear_sight(point: Vector3) -> bool:
+	var origin := _stage.player.global_position + Vector3.UP * 0.65
+	var target := Vector3(point.x, origin.y, point.z)
+	var query := PhysicsRayQueryParameters3D.create(origin, target, 1)
+	query.collide_with_areas = false
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+func _update_discovery() -> void:
+	if not is_instance_valid(_stage.player) or GameManager.current_stage != _stage: return
+	_select_region()
+	# Retain old cell history separately; only entered-area seeds grant permanent vision.
+	var stored: Variant = GameManager.flags.get(_key, {})
+	if stored is Dictionary: discovered.merge(stored, false)
+	GameManager.flags[_key] = discovered
+	for floor: Dictionary in _floors:
+		if not floor.grid.is_visible_in_tree(): continue
+		for point: Vector3 in floor.points:
+			if is_visible_at(point): _discover(point)
+
+func _stage_visuals() -> Array[VisualInstance3D]:
+	# DecorProp places imported art under internal _Built nodes. Native
+	# find_children omits those, so traverse internal children explicitly.
+	var visuals: Array[VisualInstance3D] = []
+	var pending: Array[Node] = [_stage]
+	while not pending.is_empty():
+		var node: Node = pending.pop_back()
+		for child in node.get_children(true):
+			pending.append(child)
+		if node is VisualInstance3D: visuals.append(node)
+	return visuals
+
+func _on_visual_added(node: Node) -> void:
+	if not node is VisualInstance3D or not _stage.is_ancestor_of(node): return
+	# Do not display a newly spawned enemy/projectile for a scan interval in a hidden room.
+	# Transform/metadata setup completes before this deferred registration.
+	_register_visual.call_deferred(node.get_instance_id())
+
+func _register_visual(instance_id: int) -> void:
+	var visual := instance_from_id(instance_id) as VisualInstance3D
+	if not is_instance_valid(visual) or not visual.is_inside_tree(): return
+	if is_ancestor_of(visual) or _stage.player.is_ancestor_of(visual) or bool(visual.get_meta("mentor_guide_visual",false)) or bool(visual.get_meta("mentor_route_direction",false)): return
+	if not _visuals.has(visual): _visuals[visual] = visual.layers
+	if visual is Light3D and not _lights.has(visual): _lights[visual] = visual.light_cull_mask
+	var shown := _visual_is_shown(visual)
+	visual.layers = int(_visuals[visual]) if shown else 0
+	if visual is Light3D: visual.light_cull_mask = int(_lights[visual]) if shown else 0
+	_visibility_due = true
+
+func is_content_visible_at(point: Vector3) -> bool:
+	return _visible_regions.has(_regions.region_at(point))
+
+func _scan_visuals() -> void:
+	for visual in _stage_visuals():
+		if is_ancestor_of(visual) or _stage.player.is_ancestor_of(visual) or bool(visual.get_meta("mentor_guide_visual", false)): continue
+		if bool(visual.get_meta("mentor_route_direction",false)): continue
+		if not _visuals.has(visual): _visuals[visual] = visual.layers
+		if visual is Light3D and not _lights.has(visual): _lights[visual] = visual.light_cull_mask
+
+func _visual_is_shown(visual: VisualInstance3D) -> bool:
+	if bool(visual.get_meta("camera_wall_visual",false)):
+		return _wall_borders_visible_floor(visual)
+	return is_content_visible_at(_visibility_point(visual))
+
+## Wall visibility uses its authored cell faces, never a nearest-room fallback.
+func _wall_borders_visible_floor(visual: VisualInstance3D) -> bool:
+	var center: Vector3 = visual.get_meta("camera_wall_cell_center",visual.global_position)
+	for owner: int in _regions.wall_owners(_regions.cell(center)):
+		if _visible_regions.has(owner): return true
+	return false
+
+## Keep only the floor tile beneath this revealed wall, not its mesh overhang.
+func _reveal_wall_support(visual: VisualInstance3D) -> void:
+	if not bool(visual.get_meta("camera_wall_visual",false)): return
+	var center: Vector3 = visual.get_meta("camera_wall_cell_center",visual.global_position)
+	var key: Vector3i = _regions.cell(center)
+	if _regions.regions.has(key) and not _visible_regions.has(_regions.regions[key]): return
+	_visible_wall_floor[_cell_key(center)] = true
+
+func _visibility_point(visual: VisualInstance3D) -> Vector3:
+	# A wall torch is mounted in an occupied cell. Read visibility from the
+	# walkable side of its bracket so a seen wall does not hide its own torch.
+	var ancestor: Node = visual
+	while ancestor != null and ancestor != _stage:
+		var prop: Node3D = ancestor as Node3D
+		if ancestor is EnemyCharacter: return ancestor.global_position
+		if not ancestor is DecorProp: prop = ancestor.get_node_or_null("TorchModel") as Node3D
+		if prop is DecorProp and prop.model != null and prop.model.resource_path.contains("torch_mounted"):
+			return prop.global_position + prop.global_basis.z*0.85
+		if ancestor is DecorProp: return ancestor.global_position
+		ancestor = ancestor.get_parent()
+	# Tall attached sprites/labels share their floor region, not their elevated pivot.
+	return Vector3(visual.global_position.x,_stage.player.global_position.y,visual.global_position.z)
+
+func _update_visuals(_delta: float) -> void:
+	if _visibility_due:
+		_visibility_due = false
+		_visible_wall_floor.clear()
+		for visual in _visuals.keys():
+			if not is_instance_valid(visual):
+				_visuals.erase(visual)
+				_lights.erase(visual)
+				continue
+			var shown := _visual_is_shown(visual)
+			var wanted: int = int(_visuals[visual]) if shown else 0
+			if visual.layers != wanted: visual.layers = wanted
+			if visual is Light3D: visual.light_cull_mask = int(_lights.get(visual,1)) if shown else 0
+			if shown and visual.is_visible_in_tree(): _reveal_wall_support(visual)
+		# Target assistance uses the same visibility policy as the rendered content.
+		for enemy in get_tree().get_nodes_in_group("enemies"):
+			if not _stage.is_ancestor_of(enemy) or not enemy is EnemyCharacter: continue
+			enemy.set_meta("mentor_fog_hidden", not _visible_regions.has(_regions.region_at(enemy.global_position)))
+	for floor: Dictionary in _floors:
+		floor.fog.visible = floor.grid.is_visible_in_tree()
+		if floor.alpha.is_empty(): floor.alpha.resize(floor.points.size()); floor.alpha.fill(1.0)
+		for i in floor.points.size():
+			# Only entered areas and their exact wall footprint may clear the floor mask.
+			var next_alpha := 0.0 if is_visible_at(floor.points[i]) or _visible_wall_floor.has(_cell_key(floor.points[i])) else 1.0
+			if next_alpha == floor.alpha[i]: continue
+			floor.alpha[i] = next_alpha
+			floor.fog.multimesh.set_instance_color(i, Color(1,1,1,floor.alpha[i]))
+
+func _process(delta: float) -> void:
+	if _floors.is_empty() or not is_instance_valid(_stage.player) or GameManager.current_stage != _stage: return
+	if _stage.player.health <= 0 or get_tree().paused: return
+	if _select_region():
+		_visibility_due = true
+		_update_discovery()
+	_timer -= delta
+	_scan_timer -= delta
+	_save_timer += delta
+	if _timer <= 0:
+		_timer = 0.2
+		_visibility_due = true
+		_update_discovery()
+	if _scan_timer <= 0:
+		_scan_timer = 0.5
+		_scan_visuals()
+	_visibility_due = true
+	_update_visuals(delta)
+	if _dirty and _save_timer >= 4.0:
+		_save_timer = 0.0
+		_dirty = false
+		GameManager.save_game()
+
+func _exit_tree() -> void:
+	for visual in _visuals.keys():
+		if is_instance_valid(visual): visual.layers = int(_visuals[visual])
+	for light in _lights:
+		if is_instance_valid(light): light.light_cull_mask = int(_lights[light])

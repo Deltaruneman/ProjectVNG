@@ -20,11 +20,11 @@ const SLOT_H := 36.0
 const SLOT_GAP := 2
 const BAR_PAD := 2
 const BAR_BOTTOM := 28.0
-const DASH_SLOT := 4
-const PARRY_SLOT := 5
-const ULTIMATE_SLOT := 6
-const SKILL_TREE_SLOT := 7
-const SLOT_COUNT := 8
+const DASH_SLOT := 3
+const PARRY_SLOT := 4
+const ULTIMATE_SLOT := 2
+const SKILL_TREE_SLOT := 5
+const SLOT_COUNT := 6
 const DEFENSE_SLOT_W := SLOT_W
 const DEFENSE_GROUP_GAP := 6.0
 const SKILL_SLOT_HIGHLIGHT_SECONDS := 0.45
@@ -232,7 +232,7 @@ func _refresh_skill_points() -> void:
 
 
 func _on_active_skill_slot_changed(slot: int, _skill_id: String) -> void:
-	if slot >= 1 and slot <= 4:
+	if slot >= 1 and slot <= 2:
 		_skill_slot_highlight_slot = slot
 		_skill_slot_highlight_remaining = SKILL_SLOT_HIGHLIGHT_SECONDS
 	_refresh_skill_bar()
@@ -661,25 +661,19 @@ func _refresh_skill_bar() -> void:
 		return
 	for index in _input_key_labels.size():
 		var slot_action := _slot_input_action(index)
-		if index == 0 and GameManager.weapon_form == "" and not GameManager.inventory.id_for_slot("main").is_empty():
-			slot_action = "weapon_throw"
 		_input_key_labels[index].text = _input_hint(slot_action, true)
 		if index == SKILL_TREE_SLOT:
 			_skill_slot_placeholders[index].text = _input_hint("skill_tree", true)
-	for index in 4:
+	for index in 2:
 		var slot_number := index + 1
 		var press_action := _slot_input_action(index)
-		if index == 0 and GameManager.weapon_form == "" and not GameManager.inventory.id_for_slot("main").is_empty():
-			press_action = "weapon_throw"
 		var skill_id := player.get_active_skill_id_for_slot(slot_number)
 		var icon_name := _skill_icon_name(skill_id)
-		var icon_texture: Texture2D = _load_skill_icon(icon_name) if icon_name != "" else _load_basic_projectile_icon(GameManager.weapon_form if slot_number == 1 else "")
+		var icon_texture: Texture2D = _load_skill_icon(icon_name) if icon_name != "" else null
 		if skill_id.begins_with("offhand_"):
 			icon_texture = preload("res://scripts/item_catalog.gd").texture(GameManager.inventory.id_for_slot("offhand"))
-		if skill_id == "" and slot_number != 1:
+		if skill_id == "":
 			icon_texture = null
-		elif GameManager.weapon_form == "":
-			icon_texture = GameManager.inventory.texture_for_slot("main") if slot_number == 1 else null
 		_skill_slot_icons[index].texture = icon_texture
 		_skill_slot_icons[index].modulate = Color.WHITE
 		_skill_slot_placeholders[index].visible = icon_texture == null
@@ -699,15 +693,10 @@ func _refresh_skill_bar() -> void:
 		var title := _skill_display_name(skill_id)
 		if skill_id.begins_with("offhand_"):
 			title = str(GameManager.inventory.definition_for_slot("offhand").get("name", "Vũ khí phụ")) + (" · " + GameManager.weapon_form if GameManager.weapon_form != "" else "")
-		if skill_id == "" and GameManager.weapon_form == "":
-			title = "Ném vũ khí" if slot_number == 1 and not GameManager.inventory.id_for_slot("main").is_empty() else "Chưa có kỹ năng"
-		if skill_id == "" and slot_number == 1:
-			title = str({"wind": "Phi Dao Gió", "fire": "Hỏa Cầu", "ice": "Băng Cầu", "lightning": "Lôi Cầu"}.get(GameManager.weapon_form, title))
-		var key_hint := _input_hint("weapon_throw") if title == "Ném vũ khí" else _input_hint(_slot_input_action(index))
+		if skill_id == "": title = "Chưa trang bị kỹ năng · mở sách để học"
+		var key_hint := _input_hint(_slot_input_action(index))
 		_skill_slot_panels[index].tooltip_text = "%s · %s" % [key_hint, title]
-		if title == "Ném vũ khí":
-			_skill_slot_panels[index].tooltip_text += "\nNém thẳng theo chuột tối đa 7 m; chạm vật cản thì rơi. F để nhặt lại."
-		elif skill_id != "":
+		if skill_id != "":
 			_skill_slot_panels[index].tooltip_text += " · Giữ để ngắm, thả để thi triển"
 	_refresh_action_slot(DASH_SLOT, "dash", _input_hint("dash") + " · Lướt", maxf(0.0, player.dash_cooldown_timer))
 	_refresh_action_slot(PARRY_SLOT, "parry", _input_hint("parry") + " · Đỡ đòn", maxf(0.0, player.parry_cooldown_timer))
@@ -742,17 +731,17 @@ func _refresh_skill_bar() -> void:
 
 
 func _slot_input_action(index: int) -> String:
-	return ["active_skill_1", "active_skill_2", "active_skill_3", "active_skill_4", "dash", "parry", "ultimate", "skill_tree"][index]
+	return ["active_skill_1", "active_skill_2", "ultimate", "dash", "parry", "skill_tree"][index]
 
 
 ## Share the PC HUD's resolved art and cooldowns; mobile never duplicates skill rules.
 func get_mobile_action_presentation(action: String) -> Dictionary:
-	var index := ["active_skill_1", "active_skill_2", "active_skill_3", "active_skill_4", "dash", "parry", "ultimate"].find(action)
+	var index := ["active_skill_1", "active_skill_2", "ultimate", "dash", "parry"].find(action)
 	if index >= 0 and _skill_slot_icons.size() > index:
 		return {"icon": _skill_slot_icons[index].texture,
 			"cooldown": _skill_slot_cooldown_labels[index].text,
 			"dim": _skill_slot_cooldown_overlays[index].visible,
-			"badge": str(index + 1) if index < 4 else ""}
+			"badge": str(index + 1) if index < 2 else ""}
 	match action:
 		"inventory": return {"icon": MOBILE_ART.icon("inventory")}
 		"skill_tree": return {"icon": MOBILE_ART.icon("book"), "badge": str(GameManager.skill_points) if GameManager.skill_points > 0 else ""}

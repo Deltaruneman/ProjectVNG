@@ -29,10 +29,10 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", 8)
 	_card.add_child(column)
 	_heading = _label(column, 13, ART.GOLD)
-	_task = _label(column, 21, Color.WHITE)
+	_task = _label(column, 17, Color.WHITE)
 	_hint = _label(column, 15, ART.LIGHT)
 	_progress = ProgressBar.new()
-	_progress.max_value = 9
+	_progress.max_value = 8
 	_progress.show_percentage = false
 	_progress.custom_minimum_size.y = 6
 	_progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -51,12 +51,14 @@ func _label(parent: Control, font_size: int, color: Color) -> Label:
 	return label
 
 func present(index: int, title: String, hint: String, feedback: String) -> void:
-	_heading.text = "THỰC HÀNH · %d/8" % (index + 1) if index < 8 else ("THỬ SỨC · WAVE MẪU 1/1" if index == 8 else "HOÀN THÀNH PHÒNG TẬP")
+	var visible_index := index - 1 if index > 1 else index
+	_heading.text = "THỰC HÀNH · %d/7" % (visible_index + 1) if index < 8 else ("THỬ SỨC · WAVE MẪU 1/1" if index == 8 else "HOÀN THÀNH PHÒNG TẬP")
 	_task.text = title
 	_hint.text = hint
+	_hint.visible = false # The flying book speaks this; objective/progress stay on screen.
 	_feedback.text = feedback
 	_feedback.visible = not feedback.is_empty()
-	_progress.value = index
+	_progress.value = visible_index
 	_layout()
 
 func _layout() -> void:
@@ -65,5 +67,5 @@ func _layout() -> void:
 	var factor := maxf(0.1, minf(view.x / 960.0, view.y / 540.0))
 	_root.scale = Vector2.ONE * factor
 	_root.size = view / factor
-	_card.size = Vector2(316, 0)
-	_card.position = Vector2(_root.size.x - 336, 22)
+	_card.size = Vector2(280, 0)
+	_card.position = Vector2(_root.size.x - 300, 22)

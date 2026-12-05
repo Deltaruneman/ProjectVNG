@@ -1,0 +1,256 @@
+[
+  {
+    "file": "project.godot",
+    "source": "8b62ef0625de55fa51b7af0ee09d1bc535f49d038cffa05b7f94e18262d36adc",
+    "trial": "3ea2ee3e76e868a93ad7b8db5eab37713024fdf349d4aa0867586d84f9409dd0",
+    "equal": false,
+    "expectedDifference": "Disposable application name/custom user-dir values; native editor reordered these application properties. All other config including InputMap is byte-identical after removing just those values.",
+    "expectedTrialConfigMatches": true
+  },
+  {
+    "file": "levels/stage.gd",
+    "source": "99482b7e8259c3446ce081441d95b864138e2309cd1fdb7baf0fd3c05a4899d1",
+    "trial": "99482b7e8259c3446ce081441d95b864138e2309cd1fdb7baf0fd3c05a4899d1",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/basement_1.tscn",
+    "source": "c19fd9caae6ee153c9a34d3782324ef83f338a8cba27fb175b3f5b5c495df739",
+    "trial": "c19fd9caae6ee153c9a34d3782324ef83f338a8cba27fb175b3f5b5c495df739",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/basement_2.tscn",
+    "source": "129a8d6f3ae52253d0f0d429652082648b608664c3be78aeea6ce2e9178bef4a",
+    "trial": "129a8d6f3ae52253d0f0d429652082648b608664c3be78aeea6ce2e9178bef4a",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/basement_3.tscn",
+    "source": "3cddca4594640f2da90861df7f88eabf5309bdf3e91dbcc77923b9bb7c8c61c9",
+    "trial": "3cddca4594640f2da90861df7f88eabf5309bdf3e91dbcc77923b9bb7c8c61c9",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/basement_onboarding.gd",
+    "source": "bb1b42ef522233419ed9dc2bc1800b8556f755556dcbd1f476609877009b983c",
+    "trial": "bb1b42ef522233419ed9dc2bc1800b8556f755556dcbd1f476609877009b983c",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/route_guide.gd",
+    "source": "1c9642c2c19cf00b181dee57144ea1ba2bf886980184fd3e26518d2fbfbd70a1",
+    "trial": "1c9642c2c19cf00b181dee57144ea1ba2bf886980184fd3e26518d2fbfbd70a1",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/room_1_waves.tres",
+    "source": "9ab898c2f4e72eec5890aef1e41d53da8af6805a99a0b4df1bf329ab9e46554c",
+    "trial": "9ab898c2f4e72eec5890aef1e41d53da8af6805a99a0b4df1bf329ab9e46554c",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/exploration_fog.gd",
+    "source": "bf2109ff4a8d466c18a7241fcf7ab846ba9e29fbdd269bb72fd99830ef952a81",
+    "trial": "bf2109ff4a8d466c18a7241fcf7ab846ba9e29fbdd269bb72fd99830ef952a81",
+    "equal": true
+  },
+  {
+    "file": "scenes/camera/camera_rig.gd",
+    "source": "de1cd6318b6860bf6bcea1fdf31d4fffb2c753b2f65f9d5d33ed702e8995c560",
+    "trial": "de1cd6318b6860bf6bcea1fdf31d4fffb2c753b2f65f9d5d33ed702e8995c560",
+    "equal": true
+  },
+  {
+    "file": "scenes/camera/wall_occlusion.gd",
+    "source": "c4d648778e38a560dd70ffbd6d33b2cb62f59d46964acc50c871991285862139",
+    "trial": "c4d648778e38a560dd70ffbd6d33b2cb62f59d46964acc50c871991285862139",
+    "equal": true
+  },
+  {
+    "file": "scenes/player/player.gd",
+    "source": "520e4c82c07adaf985c6fdad33fe4e790b99eb60c1430d773d303331b5b8de08",
+    "trial": "520e4c82c07adaf985c6fdad33fe4e790b99eb60c1430d773d303331b5b8de08",
+    "equal": true
+  },
+  {
+    "file": "scenes/player/states/dash.gd",
+    "source": "22dabbd4c6b75ccaef6de0480a7f15c08aa3f8c7c4b9d66d4545d4d1cbd7a371",
+    "trial": "22dabbd4c6b75ccaef6de0480a7f15c08aa3f8c7c4b9d66d4545d4d1cbd7a371",
+    "equal": true
+  },
+  {
+    "file": "scenes/player/battle_vfx.gd",
+    "source": "6960276907439b336c0fec28338216275751c2a0892ff69e6fdcd2c47caef3ee",
+    "trial": "6960276907439b336c0fec28338216275751c2a0892ff69e6fdcd2c47caef3ee",
+    "equal": true
+  },
+  {
+    "file": "scripts/autoload/game_manager.gd",
+    "source": "bb55498d1fbef80741a0e82b1357ff0b08c6a4837bdbaad7277fce9cf1984c42",
+    "trial": "bb55498d1fbef80741a0e82b1357ff0b08c6a4837bdbaad7277fce9cf1984c42",
+    "equal": true
+  },
+  {
+    "file": "scripts/autoload/game_settings.gd",
+    "source": "58ae4fcc2821719d4673942e19d0f418d08c24cecb6266a750c141f78afb9866",
+    "trial": "58ae4fcc2821719d4673942e19d0f418d08c24cecb6266a750c141f78afb9866",
+    "equal": true
+  },
+  {
+    "file": "scripts/boss_presentation.gd",
+    "source": "814be0419600f2b5d2ee8e2537e80bc7ee0734f7809ff271e2a46b06b678648e",
+    "trial": "814be0419600f2b5d2ee8e2537e80bc7ee0734f7809ff271e2a46b06b678648e",
+    "equal": true
+  },
+  {
+    "file": "ui/mentor_guide.gd",
+    "source": "6cbfd3706f6602ada3d2a3803db58c6bfe6513b8ef3fff50c77ad92da8a00aeb",
+    "trial": "6cbfd3706f6602ada3d2a3803db58c6bfe6513b8ef3fff50c77ad92da8a00aeb",
+    "equal": true
+  },
+  {
+    "file": "ui/mobile_controls.gd",
+    "source": "a1fe0a6b071bc02fd9ec7f720541e24d67febd6b6dd9587afe3854acd73bacea",
+    "trial": "a1fe0a6b071bc02fd9ec7f720541e24d67febd6b6dd9587afe3854acd73bacea",
+    "equal": true
+  },
+  {
+    "file": "ui/pause_menu.gd",
+    "source": "3417f9366c0c2c20dbed78a9fd5b7de10f36d769f9dd0e32307576988b6b250b",
+    "trial": "3417f9366c0c2c20dbed78a9fd5b7de10f36d769f9dd0e32307576988b6b250b",
+    "equal": true
+  },
+  {
+    "file": "ui/player_hud.gd",
+    "source": "a357431961557f986a8d65c2d90a7dd57d9c6b45e95db6ae5251220af0f7eff9",
+    "trial": "a357431961557f986a8d65c2d90a7dd57d9c6b45e95db6ae5251220af0f7eff9",
+    "equal": true
+  },
+  {
+    "file": "ui/practice_hud.gd",
+    "source": "f3ef5ab7b4ba2d424974af2ce18d08061ca8340ccac334e82068a524e0a88094",
+    "trial": "f3ef5ab7b4ba2d424974af2ce18d08061ca8340ccac334e82068a524e0a88094",
+    "equal": true
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "source": "f62619f2708ef718e778acd4fd1d89af21dff12831134db2d3b219ef0c92ada8",
+    "trial": "f62619f2708ef718e778acd4fd1d89af21dff12831134db2d3b219ef0c92ada8",
+    "equal": true
+  },
+  {
+    "file": "tests/mentor_improvements_check.gd",
+    "source": "16733caff4b20d47f50018602a82468795346ace1abe9e2200c44790f213c91a",
+    "trial": "16733caff4b20d47f50018602a82468795346ace1abe9e2200c44790f213c91a",
+    "equal": true
+  },
+  {
+    "file": "tests/mentor_traversal_check.gd",
+    "source": "c13435aca0540cf107ec9dfd0d5a73d172d3a95617a6719774a0ba79eed3f248",
+    "trial": "c13435aca0540cf107ec9dfd0d5a73d172d3a95617a6719774a0ba79eed3f248",
+    "equal": true
+  },
+  {
+    "file": "tests/practice_wave_check.gd",
+    "source": "ca914f802ef859d8564a4b0fc6b0a3e5ecc54e96198889ac0b37588d9f5c85e0",
+    "trial": "ca914f802ef859d8564a4b0fc6b0a3e5ecc54e96198889ac0b37588d9f5c85e0",
+    "equal": true
+  },
+  {
+    "file": "tests/practice_edges_check.gd",
+    "source": "63e188cfa3488649e70d2d351e03eb9704037c0029e8929f262614ed45268c3a",
+    "trial": "63e188cfa3488649e70d2d351e03eb9704037c0029e8929f262614ed45268c3a",
+    "equal": true
+  },
+  {
+    "file": "tests/mobile_mentor_check.gd",
+    "source": "e1f986d6ac15e7a89688333ada3a2cfedd7c02551bea770c19384072ba3fad71",
+    "trial": "e1f986d6ac15e7a89688333ada3a2cfedd7c02551bea770c19384072ba3fad71",
+    "equal": true
+  },
+  {
+    "file": "tests/basement_wave_check.gd",
+    "source": "094f91514d65dea1890574136777cab40d37111b2b4922c7d4664bd8481c4d7c",
+    "trial": "094f91514d65dea1890574136777cab40d37111b2b4922c7d4664bd8481c4d7c",
+    "equal": true
+  },
+  {
+    "file": "tests/boss_presentation_check.gd",
+    "source": "c188efe1b6eaf78cb3f5b82af80af6930041ade4ceee12006135e9673a4ad4fc",
+    "trial": "c188efe1b6eaf78cb3f5b82af80af6930041ade4ceee12006135e9673a4ad4fc",
+    "equal": true
+  },
+  {
+    "file": "ui/mentor_guide.gd.uid",
+    "source": "9924c12e2c78341824cfdc72897b8fa82ceb7907c52da4c10e342c993ec9a3ce",
+    "trial": "9924c12e2c78341824cfdc72897b8fa82ceb7907c52da4c10e342c993ec9a3ce",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/exploration_fog.gd.uid",
+    "source": "ce1fc1d6bded60e0f2485da2f00834ab5b27729785ab87debb682d2f4d9dc4af",
+    "trial": "ce1fc1d6bded60e0f2485da2f00834ab5b27729785ab87debb682d2f4d9dc4af",
+    "equal": true
+  },
+  {
+    "file": "tests/mentor_improvements_check.gd.uid",
+    "source": "1a9dca6a66474ea03d9c4a26bf7757c5fbd0801ff67c029d5f09c686eeffbbac",
+    "trial": "1a9dca6a66474ea03d9c4a26bf7757c5fbd0801ff67c029d5f09c686eeffbbac",
+    "equal": true
+  },
+  {
+    "file": "tests/mentor_traversal_check.gd.uid",
+    "source": "13a9d2b6e409cb0eddb007d48fe821aceb44689b3ec28d46b64664088ea2fa0f",
+    "trial": "13a9d2b6e409cb0eddb007d48fe821aceb44689b3ec28d46b64664088ea2fa0f",
+    "equal": true
+  },
+  {
+    "file": "assets/ui/mentor/fox-archivist.png.import",
+    "source": "b140fabd874736b8937a71f4ac8d04822ec13b656cd79d610c4f98ca1a650aee",
+    "trial": "b140fabd874736b8937a71f4ac8d04822ec13b656cd79d610c4f98ca1a650aee",
+    "equal": true
+  },
+  {
+    "file": "assets/effects/pixelfx/spawn/soul-rise/soul-rise.png.import",
+    "source": "1cf7eac20adfee997f486b5df2fea7cfda40a60611004654e4c0ae2c43528557",
+    "trial": "1cf7eac20adfee997f486b5df2fea7cfda40a60611004654e4c0ae2c43528557",
+    "equal": true
+  },
+  {
+    "file": "assets/ui/mentor/fox-archivist.png",
+    "source": "099eb6cc1073290d75e04e96366b6a395897a4c5dadd58c318b7a6aa51b57478",
+    "trial": "099eb6cc1073290d75e04e96366b6a395897a4c5dadd58c318b7a6aa51b57478",
+    "equal": true
+  },
+  {
+    "file": "assets/ui/mentor/PROVENANCE.txt",
+    "source": "5eb2b81f925d5e68617b99d538aeffc7ee58a22ca2f427e242e036060bd3882f",
+    "trial": "5eb2b81f925d5e68617b99d538aeffc7ee58a22ca2f427e242e036060bd3882f",
+    "equal": true
+  },
+  {
+    "file": "assets/effects/pixelfx/spawn/soul-rise/soul-rise.png",
+    "source": "cc8fc4c3c6f7cda09373d13a95257a43cd6edd33dd011819342126db7b61bfb0",
+    "trial": "cc8fc4c3c6f7cda09373d13a95257a43cd6edd33dd011819342126db7b61bfb0",
+    "equal": true
+  },
+  {
+    "file": "assets/effects/pixelfx/spawn/soul-rise/soul-rise.json",
+    "source": "a3e3292a3282a6e44fb399c30f70269728a8104e617e05e7287427975b2c53ae",
+    "trial": "a3e3292a3282a6e44fb399c30f70269728a8104e617e05e7287427975b2c53ae",
+    "equal": true
+  },
+  {
+    "file": "assets/effects/pixelfx/spawn/soul-rise/LICENSE",
+    "source": "0a77565a50c3462831244452f129c38d2adc4fd07897cbeba8adc943f958604e",
+    "trial": "0a77565a50c3462831244452f129c38d2adc4fd07897cbeba8adc943f958604e",
+    "equal": true
+  },
+  {
+    "file": "assets/effects/pixelfx/spawn/soul-rise/PROVENANCE.txt",
+    "source": "3f1ddbbacb6a748bb8d3efd46f12b6ada897234c69daf01cf0cac2b33974044e",
+    "trial": "3f1ddbbacb6a748bb8d3efd46f12b6ada897234c69daf01cf0cac2b33974044e",
+    "equal": true
+  }
+]

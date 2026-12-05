@@ -1,0 +1,48 @@
+extends "res://tests/basement_fixture_helpers.gd"
+func run() -> void:
+	if not "N215FogHint" in OS.get_user_data_dir(): quit(3); return
+	root.unfocusable = true
+	manager = root.get_node("GameManager")
+	manager.stage_changed.connect(_quiet)
+	root.get_node("SaveSystem").save_path = "user://n229-audit.json"
+	manager.reset()
+	for flag in ["story_possession","story_basement_practice","story_b1_clear","story_b2_arrival","story_b2_clear","story_b3_arrival","story_basement_annex_opened","bsm1_room1","bsm1_room2","bsm1_room3","bsm2_room1","bsm2_room2","bsm2_room3","bsm3_boss"]: manager.flags[flag] = true
+	manager.flags["b1_practice_v2"] = {"step":9}
+	var report: Array = []
+	for f in [1,2,3]:
+		var path := "res://levels/level_1/basement_%d.tscn" % f
+		manager.change_stage(path,"f%d_start" % f,false)
+		stage = await loaded(path)
+		stage.player.invincible = true
+		await ticks(30)
+		stage.player.set_physics_process(false)
+		var fog: Node = stage.get_node("ExplorationFog")
+		var data := {"floor":f,"counts":fog._regions.counts,"gates":[],"rooms":[],"cells":[]}
+		print("ZONES B",f," counts=",fog._regions.counts," start=",fog._active_region)
+		for node in stage.find_children("*","Node3D",true,false):
+			if node.has_method("open") and node.has_method("close") and "width" in node:
+				var normal: Vector3 = node.global_basis.z.normalized()
+				var a: Vector3 = node.global_position-normal*2.1
+				var b: Vector3 = node.global_position+normal*2.1
+				var sides := [fog._regions.region_at(a),fog._regions.region_at(b)]
+				print("GATE B",f," ",stage.get_path_to(node)," at=",node.global_position," sides=",sides)
+				data.gates.append({"path":str(stage.get_path_to(node)),"position":[node.global_position.x,node.global_position.y,node.global_position.z],"sides":sides})
+			if "clear_flag" in node and "wave_spawner" in node:
+				var shape: Node3D = node.get_node_or_null("Trigger/CollisionShape3D")
+				if shape == null: continue
+				var center: Vector3 = shape.global_position
+				var id: int = fog._regions.region_at(center)
+				print("ROOM B",f," ",stage.get_path_to(node)," center=",center," zone=",id)
+				data.rooms.append({"path":str(stage.get_path_to(node)),"center":[center.x,center.y,center.z],"zone":id})
+		for key: Vector3i in fog._regions.points:
+			data.cells.append([key.x,key.y,key.z,int(fog._regions.regions.get(key,-1)),fog._regions.seams.has(key),fog._regions.walls.has(key)])
+		report.append(data)
+		await capture("n229-initial-B%d" % f)
+	FileAccess.open("user://n229-zone-audit.json",FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
+	quit()
+func _quiet(scene: Node) -> void:
+	scene.get_node("ArcanaRewards").set_process(false)
+	scene.get_node("BasementStory").set_process(false)
+	scene.child_entered_tree.connect(func(child: Node) -> void:
+		if child.name == "MentorGuide": child._automatic_dialogue = false)
+

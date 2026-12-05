@@ -138,7 +138,16 @@ func prepare_necromancer_intro() -> bool:
 			return false
 	return is_inside_tree()
 
-func play_event(event: String, seen_flag: String = "") -> void:
+func play_mentor_hint(text: String) -> void:
+	var timeline := DialogicTimeline.new()
+	var line := DialogicTextEvent.new()
+	line.character = load("res://dialog/characters/mentor_book.dch")
+	line.text = text.replace("\n"," ")
+	timeline.events = [line]
+	timeline.events_processed = true
+	await play_event("mentor_hint","",timeline)
+
+func play_event(event: String, seen_flag: String = "", timeline: DialogicTimeline = null) -> void:
 	if busy or Dialogic.current_timeline != null or not is_instance_valid(_stage.player) or _stage.player.health <= 0:
 		return
 	busy = true
@@ -158,7 +167,7 @@ func play_event(event: String, seen_flag: String = "") -> void:
 		_camera_near = _camera.near
 	Dialogic.Choices.use_input_action = true
 	_owns_dialogue = true
-	Dialogic.start(TIMELINES + event + ".dtl")
+	Dialogic.start(timeline if timeline != null else load(TIMELINES + event + ".dtl"))
 	await Dialogic.timeline_ended
 	_owns_dialogue = false
 	_restore()

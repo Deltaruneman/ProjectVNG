@@ -1,0 +1,1718 @@
+[
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room1/Torches/Torch0/TorchModel",
+    "root_path": "B1/Room1/Torches/Torch0",
+    "old_mount": [
+      16.5,
+      3.09999990463257,
+      1.99999988079071
+    ],
+    "new_mount": [
+      16.5,
+      1.499999940395355,
+      1.500000059604647
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(7, 0, 0)",
+    "wall_bounds": [
+      13.0,
+      0.999999940395355,
+      0.499999582767487,
+      4.0,
+      3.99999952316284,
+      1.00000047683716
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      16.5,
+      1.999999940395355,
+      1.920000059604647
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room1/Torches/Torch1/TorchModel",
+    "root_path": "B1/Room1/Torches/Torch1",
+    "old_mount": [
+      31.5,
+      3.09999990463257,
+      1.99999988079071
+    ],
+    "new_mount": [
+      31.5,
+      1.499999940395355,
+      1.500000059604647
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(15, 0, 0)",
+    "wall_bounds": [
+      29.0,
+      0.999999940395355,
+      0.499999582767487,
+      4.0,
+      3.99999952316284,
+      1.00000047683716
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      31.5,
+      1.999999940395355,
+      1.920000059604647
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room1/Torches/Torch2/TorchModel",
+    "root_path": "B1/Room1/Torches/Torch2",
+    "old_mount": [
+      13.5531940460205,
+      3.09999990463257,
+      24.7330741882324
+    ],
+    "new_mount": [
+      13.5531940460205,
+      1.499999940395355,
+      24.5
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(6, 0, 12)",
+    "wall_bounds": [
+      11.0,
+      0.999999940395355,
+      24.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.233,
+    "root_position": [
+      13.5531940460205,
+      1.999999940395355,
+      24.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room1/Torches/Torch3/TorchModel",
+    "root_path": "B1/Room1/Torches/Torch3",
+    "old_mount": [
+      31.5,
+      3.09999990463257,
+      24.0
+    ],
+    "new_mount": [
+      31.5,
+      1.499999940395355,
+      24.5
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(15, 0, 12)",
+    "wall_bounds": [
+      29.0,
+      0.999999940395355,
+      24.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      31.5,
+      1.999999940395355,
+      24.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room2/Torches/Torch0/TorchModel",
+    "root_path": "B1/Room2/Torches/Torch0",
+    "old_mount": [
+      61.125,
+      3.09999990463257,
+      36.1650009155273
+    ],
+    "new_mount": [
+      61.125,
+      1.499999940395355,
+      37.5
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(30, 0, 18)",
+    "wall_bounds": [
+      59.0,
+      0.999999940395355,
+      36.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 1.335,
+    "root_position": [
+      61.125,
+      1.999999940395355,
+      37.92
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room2/Torches/Torch1/TorchModel",
+    "root_path": "B1/Room2/Torches/Torch1",
+    "old_mount": [
+      70.875,
+      3.09999990463257,
+      36.1650009155273
+    ],
+    "new_mount": [
+      70.875,
+      1.499999940395355,
+      37.5
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(35, 0, 18)",
+    "wall_bounds": [
+      69.0,
+      0.999999940395355,
+      36.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 1.335,
+    "root_position": [
+      70.875,
+      1.999999940395355,
+      37.92
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room2/Torches/Torch2/TorchModel",
+    "root_path": "B1/Room2/Torches/Torch2",
+    "old_mount": [
+      61.125,
+      3.09999990463257,
+      51.8349990844727
+    ],
+    "new_mount": [
+      61.125,
+      1.499999940395355,
+      50.5
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(30, 0, 25)",
+    "wall_bounds": [
+      59.0,
+      0.999999940395355,
+      50.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 1.335,
+    "root_position": [
+      61.125,
+      1.999999940395355,
+      50.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room2/Torches/Torch3/TorchModel",
+    "root_path": "B1/Room2/Torches/Torch3",
+    "old_mount": [
+      72.9042739868164,
+      3.09999990463257,
+      52.2700157165527
+    ],
+    "new_mount": [
+      71.5,
+      1.499999940395355,
+      52.2700157165527
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(35, 0, 26)",
+    "wall_bounds": [
+      70.5,
+      0.999999940395355,
+      51.0,
+      1.0,
+      3.99999952316284,
+      4.0
+    ],
+    "normal": [
+      1,
+      0,
+      0
+    ],
+    "distance_moved_xz": 1.404,
+    "root_position": [
+      71.92,
+      1.999999940395355,
+      52.2700157165527
+    ],
+    "model_basis": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "model_origin": [
+      -0.42,
+      -0.5,
+      0.0
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room3/Torches/Torch0/TorchModel",
+    "root_path": "B1/Room3/Torches/Torch0",
+    "old_mount": [
+      65.5,
+      3.09999990463257,
+      78.0
+    ],
+    "new_mount": [
+      65.5,
+      1.499999940395355,
+      77.5
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(32, 0, 38)",
+    "wall_bounds": [
+      63.0,
+      0.999999940395355,
+      76.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      65.5,
+      1.999999940395355,
+      77.92
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room3/Torches/Torch1/TorchModel",
+    "root_path": "B1/Room3/Torches/Torch1",
+    "old_mount": [
+      82.5,
+      3.09999990463257,
+      78.0
+    ],
+    "new_mount": [
+      82.5,
+      1.499999940395355,
+      77.5
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(40, 0, 38)",
+    "wall_bounds": [
+      79.0,
+      0.999999940395355,
+      76.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      82.5,
+      1.999999940395355,
+      77.92
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room3/Torches/Torch2/TorchModel",
+    "root_path": "B1/Room3/Torches/Torch2",
+    "old_mount": [
+      65.5,
+      3.09999990463257,
+      102.0
+    ],
+    "new_mount": [
+      65.5,
+      1.499999940395355,
+      102.5
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(32, 0, 51)",
+    "wall_bounds": [
+      63.0,
+      0.999999940395355,
+      102.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      65.5,
+      1.999999940395355,
+      102.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1/Room3/Torches/Torch3/TorchModel",
+    "root_path": "B1/Room3/Torches/Torch3",
+    "old_mount": [
+      82.5,
+      3.09999990463257,
+      102.0
+    ],
+    "new_mount": [
+      82.5,
+      1.499999940395355,
+      102.5
+    ],
+    "wall_grid": "B1/World/Wall",
+    "wall_cell": "(40, 0, 51)",
+    "wall_bounds": [
+      79.0,
+      0.999999940395355,
+      102.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      82.5,
+      1.999999940395355,
+      102.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1_5/Torches/Torch0/TorchModel",
+    "root_path": "B1_5/Torches/Torch0",
+    "old_mount": [
+      45.0,
+      3.09999990463257,
+      5.5
+    ],
+    "new_mount": [
+      45.0,
+      1.499999940395355,
+      5.5
+    ],
+    "wall_grid": "B1_5/World/Wall",
+    "wall_cell": "(22, 0, 2)",
+    "wall_bounds": [
+      43.0,
+      0.999999940395355,
+      4.49999952316284,
+      4.0,
+      3.99999952316284,
+      1.00000047683716
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.0,
+    "root_position": [
+      45.0,
+      1.999999940395355,
+      5.92
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1_5/Torches/Torch1/TorchModel",
+    "root_path": "B1_5/Torches/Torch1",
+    "old_mount": [
+      53.0,
+      3.09999990463257,
+      5.5
+    ],
+    "new_mount": [
+      53.0,
+      1.499999940395355,
+      5.5
+    ],
+    "wall_grid": "B1_5/World/Wall",
+    "wall_cell": "(26, 0, 2)",
+    "wall_bounds": [
+      51.0,
+      0.999999940395355,
+      4.49999952316284,
+      4.0,
+      3.99999952316284,
+      1.00000047683716
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.0,
+    "root_position": [
+      53.0,
+      1.999999940395355,
+      5.92
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "model_path": "B1_5/Torches/Torch2/TorchModel",
+    "root_path": "B1_5/Torches/Torch2",
+    "old_mount": [
+      50.0,
+      3.09999990463257,
+      22.5
+    ],
+    "new_mount": [
+      50.0,
+      1.499999940395355,
+      22.5
+    ],
+    "wall_grid": "B1_5/World/Wall",
+    "wall_cell": "(24, 0, 11)",
+    "wall_bounds": [
+      47.0,
+      0.999999940395355,
+      22.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.0,
+    "root_position": [
+      50.0,
+      1.999999940395355,
+      22.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room1/Torches/Torch0/TorchModel",
+    "root_path": "B2/Room1/Torches/Torch0",
+    "old_mount": [
+      8.5,
+      3.09999990463257,
+      1.99999988079071
+    ],
+    "new_mount": [
+      8.5,
+      1.499999940395355,
+      1.500000059604647
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(3, 0, 0)",
+    "wall_bounds": [
+      5.0,
+      0.999999940395355,
+      0.499999582767487,
+      4.0,
+      3.99999952316284,
+      1.00000047683716
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      8.5,
+      1.999999940395355,
+      1.920000059604647
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room1/Torches/Torch1/TorchModel",
+    "root_path": "B2/Room1/Torches/Torch1",
+    "old_mount": [
+      23.5,
+      3.09999990463257,
+      1.99999988079071
+    ],
+    "new_mount": [
+      23.5,
+      1.499999940395355,
+      1.500000059604647
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(11, 0, 0)",
+    "wall_bounds": [
+      21.0,
+      0.999999940395355,
+      0.499999582767487,
+      4.0,
+      3.99999952316284,
+      1.00000047683716
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      23.5,
+      1.999999940395355,
+      1.920000059604647
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room1/Torches/Torch2/TorchModel",
+    "root_path": "B2/Room1/Torches/Torch2",
+    "old_mount": [
+      8.5,
+      3.09999990463257,
+      24.0
+    ],
+    "new_mount": [
+      8.5,
+      1.499999940395355,
+      24.5
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(3, 0, 12)",
+    "wall_bounds": [
+      5.0,
+      0.999999940395355,
+      24.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      8.5,
+      1.999999940395355,
+      24.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room1/Torches/Torch3/TorchModel",
+    "root_path": "B2/Room1/Torches/Torch3",
+    "old_mount": [
+      23.5,
+      3.09999990463257,
+      24.0
+    ],
+    "new_mount": [
+      23.5,
+      1.499999940395355,
+      24.5
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(11, 0, 12)",
+    "wall_bounds": [
+      21.0,
+      0.999999940395355,
+      24.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      23.5,
+      1.999999940395355,
+      24.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room2/Torches/Torch0/TorchModel",
+    "root_path": "B2/Room2/Torches/Torch0",
+    "old_mount": [
+      37.5,
+      3.09999990463257,
+      31.9999980926514
+    ],
+    "new_mount": [
+      37.5,
+      1.499999940395355,
+      31.5
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(18, 0, 15)",
+    "wall_bounds": [
+      35.0,
+      0.999999940395355,
+      30.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      37.5,
+      1.999999940395355,
+      31.92
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room2/Torches/Torch1/TorchModel",
+    "root_path": "B2/Room2/Torches/Torch1",
+    "old_mount": [
+      54.5,
+      3.09999990463257,
+      31.9999980926514
+    ],
+    "new_mount": [
+      54.5,
+      1.499999940395355,
+      31.5
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(26, 0, 15)",
+    "wall_bounds": [
+      51.0,
+      0.999999940395355,
+      30.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      54.5,
+      1.999999940395355,
+      31.92
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room2/Torches/Torch2/TorchModel",
+    "root_path": "B2/Room2/Torches/Torch2",
+    "old_mount": [
+      37.5,
+      3.09999990463257,
+      56.0
+    ],
+    "new_mount": [
+      37.5,
+      1.499999940395355,
+      56.5
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(18, 0, 28)",
+    "wall_bounds": [
+      35.0,
+      0.999999940395355,
+      56.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      37.5,
+      1.999999940395355,
+      56.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room2/Torches/Torch3/TorchModel",
+    "root_path": "B2/Room2/Torches/Torch3",
+    "old_mount": [
+      54.5,
+      3.09999990463257,
+      56.0
+    ],
+    "new_mount": [
+      54.5,
+      1.499999940395355,
+      56.5
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(26, 0, 28)",
+    "wall_bounds": [
+      51.0,
+      0.999999940395355,
+      56.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      54.5,
+      1.999999940395355,
+      56.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room3/Torches/Torch0/TorchModel",
+    "root_path": "B2/Room3/Torches/Torch0",
+    "old_mount": [
+      69.5,
+      3.09999990463257,
+      70.0
+    ],
+    "new_mount": [
+      69.5,
+      1.499999940395355,
+      69.5
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(34, 0, 34)",
+    "wall_bounds": [
+      67.0,
+      0.999999940395355,
+      68.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      69.5,
+      1.999999940395355,
+      69.92
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room3/Torches/Torch1/TorchModel",
+    "root_path": "B2/Room3/Torches/Torch1",
+    "old_mount": [
+      86.5,
+      3.09999990463257,
+      70.0
+    ],
+    "new_mount": [
+      86.5,
+      1.499999940395355,
+      69.5
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(42, 0, 34)",
+    "wall_bounds": [
+      83.0,
+      0.999999940395355,
+      68.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      86.5,
+      1.999999940395355,
+      69.92
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room3/Torches/Torch2/TorchModel",
+    "root_path": "B2/Room3/Torches/Torch2",
+    "old_mount": [
+      69.5,
+      3.09999990463257,
+      94.0
+    ],
+    "new_mount": [
+      69.5,
+      1.499999940395355,
+      94.5
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(34, 0, 47)",
+    "wall_bounds": [
+      67.0,
+      0.999999940395355,
+      94.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      69.5,
+      1.999999940395355,
+      94.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "model_path": "B2/Room3/Torches/Torch3/TorchModel",
+    "root_path": "B2/Room3/Torches/Torch3",
+    "old_mount": [
+      86.5,
+      3.09999990463257,
+      94.0
+    ],
+    "new_mount": [
+      86.5,
+      1.499999940395355,
+      94.5
+    ],
+    "wall_grid": "B2/World/Wall",
+    "wall_cell": "(42, 0, 47)",
+    "wall_bounds": [
+      83.0,
+      0.999999940395355,
+      94.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      86.5,
+      1.999999940395355,
+      94.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_3.tscn",
+    "model_path": "B3/BossRoom/Torches/Torch0/TorchModel",
+    "root_path": "B3/BossRoom/Torches/Torch0",
+    "old_mount": [
+      12.5,
+      3.09999990463257,
+      1.99999988079071
+    ],
+    "new_mount": [
+      12.5,
+      1.499999940395355,
+      1.500000059604647
+    ],
+    "wall_grid": "B3/World/Wall",
+    "wall_cell": "(5, 0, 0)",
+    "wall_bounds": [
+      9.0,
+      0.999999940395355,
+      0.499999582767487,
+      4.0,
+      3.99999952316284,
+      1.00000047683716
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      12.5,
+      1.999999940395355,
+      1.920000059604647
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_3.tscn",
+    "model_path": "B3/BossRoom/Torches/Torch1/TorchModel",
+    "root_path": "B3/BossRoom/Torches/Torch1",
+    "old_mount": [
+      35.5,
+      3.09999990463257,
+      1.99999988079071
+    ],
+    "new_mount": [
+      35.5,
+      1.499999940395355,
+      1.500000059604647
+    ],
+    "wall_grid": "B3/World/Wall",
+    "wall_cell": "(17, 0, 0)",
+    "wall_bounds": [
+      33.0,
+      0.999999940395355,
+      0.499999582767487,
+      4.0,
+      3.99999952316284,
+      1.00000047683716
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      35.5,
+      1.999999940395355,
+      1.920000059604647
+    ],
+    "model_basis": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      -0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_3.tscn",
+    "model_path": "B3/BossRoom/Torches/Torch2/TorchModel",
+    "root_path": "B3/BossRoom/Torches/Torch2",
+    "old_mount": [
+      12.5,
+      3.09999990463257,
+      38.0
+    ],
+    "new_mount": [
+      12.5,
+      1.499999940395355,
+      38.5
+    ],
+    "wall_grid": "B3/World/Wall",
+    "wall_cell": "(5, 0, 19)",
+    "wall_bounds": [
+      9.0,
+      0.999999940395355,
+      38.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      12.5,
+      1.999999940395355,
+      38.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_3.tscn",
+    "model_path": "B3/BossRoom/Torches/Torch3/TorchModel",
+    "root_path": "B3/BossRoom/Torches/Torch3",
+    "old_mount": [
+      35.5,
+      3.09999990463257,
+      38.0
+    ],
+    "new_mount": [
+      35.5,
+      1.499999940395355,
+      38.5
+    ],
+    "wall_grid": "B3/World/Wall",
+    "wall_cell": "(17, 0, 19)",
+    "wall_bounds": [
+      33.0,
+      0.999999940395355,
+      38.5,
+      4.0,
+      3.99999952316284,
+      1.0
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      35.5,
+      1.999999940395355,
+      38.08
+    ],
+    "model_basis": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "model_origin": [
+      0.0,
+      -0.5,
+      0.42
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_3.tscn",
+    "model_path": "B3/BossRoom/Torches/DecorTorchW/TorchModel",
+    "root_path": "B3/BossRoom/Torches/DecorTorchW",
+    "old_mount": [
+      1.99999988079071,
+      3.09999990463257,
+      20.0
+    ],
+    "new_mount": [
+      1.500000536441805,
+      1.499999940395355,
+      20.0
+    ],
+    "wall_grid": "B3/World/Wall",
+    "wall_cell": "(0, 0, 9)",
+    "wall_bounds": [
+      0.500000059604645,
+      0.999999940395355,
+      17.0,
+      1.00000047683716,
+      3.99999952316284,
+      4.0
+    ],
+    "normal": [
+      1,
+      0,
+      0
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      1.920000536441805,
+      1.999999940395355,
+      20.0
+    ],
+    "model_basis": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "model_origin": [
+      -0.42,
+      -0.5,
+      0.0
+    ]
+  },
+  {
+    "scene": "levels/level_1/basement_3.tscn",
+    "model_path": "B3/BossRoom/Torches/DecorTorchE/TorchModel",
+    "root_path": "B3/BossRoom/Torches/DecorTorchE",
+    "old_mount": [
+      46.0,
+      3.09999990463257,
+      28.0
+    ],
+    "new_mount": [
+      46.5,
+      1.499999940395355,
+      28.0
+    ],
+    "wall_grid": "B3/World/Wall",
+    "wall_cell": "(23, 0, 13)",
+    "wall_bounds": [
+      46.5,
+      0.999999940395355,
+      25.0,
+      1.0,
+      3.99999952316284,
+      4.0
+    ],
+    "normal": [
+      -1,
+      0,
+      0
+    ],
+    "distance_moved_xz": 0.5,
+    "root_position": [
+      46.08,
+      1.999999940395355,
+      28.0
+    ],
+    "model_basis": [
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "model_origin": [
+      0.42,
+      -0.5,
+      0.0
+    ]
+  }
+]

@@ -52,10 +52,8 @@ func _ready() -> void:
 			wave_spawner.mark_completed()
 			_complete(false)
 			return
-		for gate in entry_gates:
-			gate.open(false)
-		for gate in exit_gates:
-			gate.close(false)
+		_set_gates_open(entry_gates,true,false)
+		_set_gates_open(exit_gates,false,false)
 		return
 	if enemies != null:
 		for child in enemies.get_children():
@@ -76,10 +74,8 @@ func _ready() -> void:
 	if restored or _remaining.is_empty():
 		_complete(false)
 		return
-	for gate in entry_gates:
-		gate.open(false)
-	for gate in exit_gates:
-		gate.close(false)
+	_set_gates_open(entry_gates,true,false)
+	_set_gates_open(exit_gates,false,false)
 
 
 func _on_body_entered(body: Node3D) -> void:
@@ -90,11 +86,9 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 	night_at_entry = GameManager.capture_room_phase(clear_reward_chest_id)
 	_locked_in = true
-	for gate in entry_gates:
-		gate.close()
+	_set_gates_open(entry_gates,false)
 	if wave_spawner != null:
-		for gate in exit_gates:
-			gate.close()
+		_set_gates_open(exit_gates,false)
 		wave_spawner.play_gate_sound(true)
 		wave_spawner.start_waves()
 
@@ -143,8 +137,8 @@ func _complete(animated: bool) -> void:
 			GameManager.flags[flag] = true
 		GameManager.record_cycle_room_clear(clear_flag)
 		GameManager.save_game()
-	for gate in entry_gates + exit_gates:
-		gate.open(animated)
+	_set_gates_open(entry_gates,true,animated)
+	_set_gates_open(exit_gates,true,animated)
 	if animated and wave_spawner != null:
 		wave_spawner.play_gate_sound(false)
 	# Rương chỉ rơi ở phòng thật sự có quái; floor_clear_chest tự nhớ đã nhặt hay chưa.
@@ -154,3 +148,12 @@ func _complete(animated: bool) -> void:
 			chest.set("chest_id", clear_reward_chest_id)
 		clear_reward.add_child.call_deferred(chest)
 	cleared.emit()
+
+
+func _set_gates_open(gates: Array[RoomGate], opened: bool, animated: bool = true) -> void:
+	# Optional Inspector slots or gates removed with a scene can be null/freed.
+	# Update every remaining gate without interrupting room completion/save.
+	for gate in gates:
+		if not is_instance_valid(gate): continue
+		if opened: gate.open(animated)
+		else: gate.close(animated)

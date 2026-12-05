@@ -767,6 +767,35 @@ func _publish_skill_progress() -> void:
 		inventory_changed.emit()
 	skill_progress_changed.emit()
 
+## Two equipped spells per form; ownership/SP remain separate.
+func active_skill_loadout() -> Array[String]:
+	var result: Array[String] = ["", ""]
+	var saved: Variant = flags.get("combat_loadout:" + weapon_form, [])
+	if saved is Array:
+		for index in mini(2, saved.size()):
+			var id := str(saved[index])
+			if id.begins_with("active_" + weapon_form + "_") and unlocked_skills.has(id) and not result.has(id):
+				result[index] = id
+	for index in 4:
+		var id := "active_%s_%d" % [weapon_form, index + 1]
+		if unlocked_skills.has(id) and not result.has(id) and result.has(""):
+			result[result.find("")] = id
+	return result
+
+func equip_active_skill(skill_id: String, slot: int) -> bool:
+	if slot < 0 or slot > 1 or not unlocked_skills.has(skill_id) or not skill_id.begins_with("active_" + weapon_form + "_"):
+		return false
+	var loadout := active_skill_loadout()
+	var previous := loadout[slot]
+	var other := loadout.find(skill_id)
+	loadout[slot] = skill_id
+	if other >= 0 and other != slot:
+		loadout[other] = previous
+	flags["combat_loadout:" + weapon_form] = loadout
+	_publish_skill_progress()
+	save_game()
+	return true
+
 func select_ultimate_skill(skill_id: String) -> bool:
 	if not skill_id.begins_with("ultimate_") or not unlocked_skills.has(skill_id):
 		return false
@@ -781,6 +810,8 @@ func reset_skill_tree() -> void:
 	skill_allocations.clear()
 	inventory.resonance_upgrades.clear()
 	skill_spending.clear()
+	for form in PROGRESSION.FORMS:
+		flags.erase("combat_loadout:" + str(form))
 	weapon_form = ""
 	unlocked_skills.clear()
 	selected_ultimate_skill = ""

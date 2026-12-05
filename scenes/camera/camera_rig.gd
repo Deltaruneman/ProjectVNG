@@ -2,7 +2,7 @@ class_name CameraRig
 extends Node3D
 ## Single fixed action camera. Legacy API data/signatures are inert compatibility only.
 ## Stage retains the target / Camera3D / snap_to_target contract.
-## Walls retain normal depth; only walls covering Player fade locally.
+## Stage opt-ins control wall height and whether camera occlusion may fade walls.
 
 enum ViewMode { TOP_DOWN, TPS, FPS }
 var view_mode: ViewMode = ViewMode.TOP_DOWN
@@ -12,6 +12,9 @@ var top_down_distance := 22.0
 var eye_height := 1.35
 
 @export var target: Node3D
+@export var waist_high_dungeon_walls := false # Legacy opt-in name: persistent dungeon-wall visuals.
+@export_range(1.0, 8.0, 0.05) var dungeon_wall_visual_height := 1.2
+@export var wall_occlusion_fade_enabled := true
 ## Cosmetic translation only; zero disables shake without changing gameplay aim.
 @export_range(0.0, 1.0, 0.05) var screen_shake_intensity := 1.0
 var _shake_strength := 0.0

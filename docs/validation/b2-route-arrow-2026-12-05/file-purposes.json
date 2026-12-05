@@ -1,0 +1,23 @@
+{
+  "levels/level_1/basement_expansion/navigation.gd": "Basement-only gated-doorframe graph correction, preserves ordinary/overhead/cover/closed gate blocking; shared B1/B2 enemy and guide use.",
+  "levels/level_1/basement_compact/route_guide.gd": "Only near-Player direction triangle ignores depth to remain visible through local lintels; preserves prior dirty progress HUD changes.",
+  "tests/b2_route_arrow_check.gd": "Native48assertions: B2 main progress/reload, B1post-tutorial, real opened doorway walk, closed collision/graph, fog/secret/dialogue/death guards.",
+  "tests/b2_route_arrow_check.gd.uid": "Native disposable editor-generated script identity.",
+  "specs/001-integrate-basement-stage/tasks.md": "N228 scope/AC/implementation/task results.",
+  "specs/001-integrate-basement-stage/validation.md": "N228 actual baseline/final results/diagnostics/history and limits.",
+  "docs/project-changes-2026-11-14.txt": "Cumulative N228 handoff and exact file purposes/verification/integration effects.",
+  "docs/validation/b2-route-arrow-2026-12-05/commit-message.txt": "N228 provenance/results/logs/source snapshot/commit text as named",
+  "docs/validation/b2-route-arrow-2026-12-05/hashes.json": "N228 provenance/results/logs/source snapshot/commit text as named",
+  "docs/validation/b2-route-arrow-2026-12-05/navigation-before.gd.txt": "N228 provenance/results/logs/source snapshot/commit text as named",
+  "docs/validation/b2-route-arrow-2026-12-05/README.txt": "N228 provenance/results/logs/source snapshot/commit text as named",
+  "docs/validation/b2-route-arrow-2026-12-05/results.json": "N228 provenance/results/logs/source snapshot/commit text as named",
+  "docs/validation/b2-route-arrow-2026-12-05/route-guide-before.gd.txt": "N228 provenance/results/logs/source snapshot/commit text as named",
+  "docs/validation/b2-route-arrow-2026-12-05/runtime-logs.zip": "N228 provenance/results/logs/source snapshot/commit text as named",
+  "docs/validation/b2-route-arrow-2026-12-05/screenshots/after-boss.png": "Controlled native rendered evidence",
+  "docs/validation/b2-route-arrow-2026-12-05/screenshots/after-room1.png": "Controlled native rendered evidence",
+  "docs/validation/b2-route-arrow-2026-12-05/screenshots/after-room2.png": "Controlled native rendered evidence",
+  "docs/validation/b2-route-arrow-2026-12-05/screenshots/b1-post-tutorial.png": "Controlled native rendered evidence",
+  "docs/validation/b2-route-arrow-2026-12-05/screenshots/entry.png": "Controlled native rendered evidence",
+  "docs/validation/b2-route-arrow-2026-12-05/screenshots/restored-exit.png": "Controlled native rendered evidence",
+  "docs/validation/b2-route-arrow-2026-12-05/file-purposes.json": "Complete included-file inventory and purpose."
+}

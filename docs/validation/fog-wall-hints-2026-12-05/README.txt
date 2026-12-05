@@ -1,0 +1,1 @@
+N215 wall/fog evidence. Baseline8/14; final15/15. Current3m wall/fade,3s context hints and cumulative final evidence in ../book-guide-2026-12-05/results.json and runtime-logs.zip. Source snapshots are non-executable .gd.txt.

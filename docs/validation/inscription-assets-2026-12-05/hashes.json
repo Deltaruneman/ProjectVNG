@@ -1,0 +1,20 @@
+[
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "source_sha256": "ec1ee23aa5ef51fba06ae74fd3f1d56e9f45ad4fb035dcefea17f6deb3829f73",
+    "trial_sha256": "ec1ee23aa5ef51fba06ae74fd3f1d56e9f45ad4fb035dcefea17f6deb3829f73",
+    "matches": true
+  },
+  {
+    "file": "tests/inscription_asset_recovery_check.gd",
+    "source_sha256": "35b7e5a62eb0e54a152e21d157ee6c21e7bc805c664da9d971ba838cde78ac74",
+    "trial_sha256": "35b7e5a62eb0e54a152e21d157ee6c21e7bc805c664da9d971ba838cde78ac74",
+    "matches": true
+  },
+  {
+    "file": "tests/inscription_asset_recovery_check.gd.uid",
+    "source_sha256": "8f45225a0f38e4e19dde5ab9869ed1fa0f26671bae8a044455cf911152d8f3b9",
+    "trial_sha256": "8f45225a0f38e4e19dde5ab9869ed1fa0f26671bae8a044455cf911152d8f3b9",
+    "matches": true
+  }
+]

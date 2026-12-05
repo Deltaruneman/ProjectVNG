@@ -15,7 +15,6 @@ var _hud: CanvasLayer
 var _goal: MeshInstance3D
 var _hits := 0
 var _walked := 0.0
-var _jump_seen := false
 var _book_seen := false
 var _dash_seen := false
 var _dash_origin := Vector3.ZERO
@@ -56,6 +55,7 @@ func setup() -> void:
 		_hits = clampi(int(saved.get("hits", 0)), 0, 3)
 	_bypassed = GameManager.is_door_unlocked("bsm1_room2") or GameManager.is_door_unlocked("bsm1_room3") or bool(GameManager.flags.get("story_b1_clear", false))
 	if _bypassed: step = Lesson.DONE
+	if step == Lesson.JUMP: step = Lesson.MELEE # Preserve legacy numeric steps.
 	# A death before checkpoint F can roll back skill spending; return to learning.
 	if step in [Lesson.CAST, Lesson.INTERACT] and _first_skill().is_empty(): step = Lesson.BOOK
 	_hud = HUD.new()
@@ -79,6 +79,9 @@ func setup() -> void:
 		_gate.close(false)
 	_update_hud()
 
+func mentor_replay_allowed() -> bool:
+	return step < Lesson.DONE and step != Lesson.INTERACT and _playable()
+
 func is_practice_active() -> bool:
 	return step < Lesson.DONE
 
@@ -87,7 +90,7 @@ func _playable() -> bool:
 		and not get_tree().paused and not GameManager.is_changing() and Dialogic.current_timeline == null
 
 func _first_skill() -> String:
-	var id := "active_%s_1" % GameManager.weapon_form
+	var id := GameManager.active_skill_loadout()[0]
 	return id if GameManager.unlocked_skills.has(id) else ""
 
 func _book_open() -> bool:
@@ -102,6 +105,7 @@ func _advance() -> void:
 	_feedback = "✓ " + ["Đã di chuyển", "Đã nhảy và tiếp đất", "Đã chém trúng 3 lần", "Đã lướt né", "Đã vào thế đỡ", "Đã học phép", "Đã dùng phép", "Đã lưu tại trạm"][step]
 	_feedback_left = 2.0
 	step += 1
+	if step == Lesson.JUMP: step = Lesson.MELEE
 	_dash_seen = false
 	_save_state()
 	_update_hud()
@@ -170,9 +174,6 @@ func _update_hud() -> void:
 		Lesson.MOVE:
 			title = "Di chuyển trong phòng"
 			hint = "Dùng %s / %s / %s / %s hoặc cần trái. Đi thêm %.1f m để làm quen." % [_key("up"), _key("left"), _key("down"), _key("right"), maxf(0, 3 - _walked)]
-		Lesson.JUMP:
-			title = "Nhảy rồi tiếp đất"
-			hint = "Nhấn %s để nhảy một lần. Chờ nhân vật chạm sàn." % _key("jump")
 		Lesson.MELEE:
 			title = "Chém hình nộm · %d/3" % _hits
 			hint = "Đến vòng vàng. Giữ %s để chém liên tục; bàn phím tự nhắm mục tiêu gần." % _key("attack")
@@ -187,7 +188,7 @@ func _update_hud() -> void:
 			hint = "Mở sách %s → chọn nguyên tố (1 SP) → học chiêu 1 (1 SP), rồi đóng sách. Nếu đã tiêu SP: Hoàn điểm trong sách." % _key("skill_tree")
 		Lesson.CAST:
 			title = "Dùng phép vừa học"
-			hint = "Chọn chiêu 1 bằng %s. Nhấn rồi thả %s để dùng phép. Chạm để tự nhắm, giữ để nhắm riêng." % [_key("active_skill_1"), _key("skill")]
+			hint = "Nhấn rồi thả %s để dùng phép đầu. Hai ô phép: Z / X; tuyệt kỹ: C khi đủ nộ. Giữ %s để ngắm riêng." % [_key("active_skill_1"), _key("active_skill_1")]
 		Lesson.INTERACT:
 			title = "Lưu và bắt đầu thử sức"
 			hint = "Quay lại trạm lưu ở vòng vàng đầu phòng. Nhấn %s tại trạm để lưu và gọi 1 wave mẫu gồm 3 quái." % _key("interact")
@@ -223,9 +224,6 @@ func _process(delta: float) -> void:
 				if travel < 1.0 and _player._get_movement_vector().length() > 0.1 and not _player.is_climbing_stairs():
 					_walked += travel
 				if _walked >= 3.0: _advance()
-			Lesson.JUMP:
-				if _player.curjump > 0 and _player.velocity.y > 0.5: _jump_seen = true
-				if _jump_seen and _player.is_on_floor(): _advance()
 			Lesson.DASH:
 				if _player.fsm.current_state == _player.fsm.states.dash:
 					if not _dash_seen:
