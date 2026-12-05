@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="dc_torch"]
 [ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
 [ext_resource type="Script" uid="uid://bntrvbw6cejev" path="res://levels/level_1/hidden_room_reveal.gd" id="hidden_reveal"]
+[ext_resource type="PackedScene" path="res://levels/objects/lava_tile/lava_tile.tscn" id="lava_tile"]
+[ext_resource type="PackedScene" path="res://levels/objects/spike_tile/spike_tile.tscn" id="spike_tile"]
+[ext_resource type="PackedScene" path="res://levels/objects/magic_tile/magic_tile.tscn" id="magic_tile"]
 [ext_resource type="PackedScene" path="res://levels/objects/layouts/b1_crypt.tscn" id="n160_layout"]
 [ext_resource type="PackedScene" uid="uid://bvuea83ihdm3r" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="n187_barrels"]
 [ext_resource type="PackedScene" path="res://levels/objects/experience_point/floor_clear_chest.tscn" id="n187_chest"]
@@ -184,10 +187,43 @@ shape = SubResource("BoxShape3D_4")
 [node name="Enemies" type="Node3D" parent="B1/Room1" unique_id=773526222]
 metadata/note = "Đặt quái của phòng vào đây. Giết hết thì rào đỏ mở."
 
+[node name="MagicTileA" parent="B1/Room1" unique_id=1344248508 node_paths=PackedStringArray("paired_tile") instance=ExtResource("magic_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.236012, 1.02, 2.7850962)
+paired_tile = NodePath("../MagicTileB")
+
+[node name="MagicTileB" parent="B1/Room1" unique_id=235419308 node_paths=PackedStringArray("paired_tile") instance=ExtResource("magic_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.663593, 1.02, 13.805578)
+paired_tile = NodePath("../MagicTileA")
+
+[node name="LavaTile" parent="B1/Room1" unique_id=1619366003 instance=ExtResource("lava_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 1.02, 20)
+
+[node name="LavaTile2" parent="B1/Room1" unique_id=1218151404 instance=ExtResource("lava_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.049517, 1.02, 20)
+
+[node name="SpikeTileA" parent="B1/Room1" instance=ExtResource("spike_tile")]
+position = Vector3(19, 1.02, 18)
+
+[node name="SpikeTileB" parent="B1/Room1" instance=ExtResource("spike_tile")]
+position = Vector3(23, 1.02, 18)
+
+[node name="Doorway" type="GridMap" parent="B1/Room1" unique_id=1966812556]
+transform = Transform3D(1.796407, 0, 0, 0, 1, 0, 0, 0, 0.6, 17, 1, 25)
+mesh_library = ExtResource("n187_kkd")
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+collision_layer = 0
+collision_mask = 0
+data = {
+"cells": PackedInt32Array(0, 0, 198)
+}
+
 [node name="Gates" type="Node3D" parent="B1/Room1" unique_id=1913407646]
 
-[node name="Exit1" parent="B1/Room1/Gates" unique_id=1520762630 instance=ExtResource("encounter_doorway")]
+[node name="Exit1" type="Node3D" parent="B1/Room1/Gates" unique_id=1520762630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1, 25)
+script = ExtResource("b1_kaykit_gate")
 start_open = false
 
 [node name="Torches" type="Node3D" parent="B1/Room1" unique_id=1556221555]
@@ -446,6 +482,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 1, 77)
 [node name="Exit1" parent="B1/Room3/Gates" unique_id=402118016 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 57, 1, 93)
 start_open = false
+
+[node name="Hazards" type="Node3D" parent="B1/Room3"]
+
+[node name="LavaWest" parent="B1/Room3/Hazards" instance=ExtResource("lava_tile")]
+position = Vector3(65, 1.02, 89)
+
+[node name="SpikeEast1" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(83, 1.02, 89)
+
+[node name="SpikeEast2" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(85, 1.02, 89)
+
+[node name="SpikeEast3" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(83, 1.02, 91)
+
+[node name="SpikeEast4" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(85, 1.02, 91)
 
 [node name="Torches" type="Node3D" parent="B1/Room3" unique_id=273326216]
 

@@ -2814,6 +2814,67 @@ Lam/Quan. Mốc features/visualchanged d7cb5a4d cùng các thay đổi chưa com
 - [x] Godot Editor Save/Reopen giữ cả sáu lối. Headless 66/66; render B1 26/26 có thử phím di chuyển hai chiều và lưu/nạp trạng thái.
 - [ ] Không chạy xuyên tầng hoặc kiểm chuyển tầng tại trigger cuối hành lang. Trigger đó không đổi.
 
+## N195 — Magic-Tile hai chiều, mẫu Room1/B1 (2026-12-04, kế hoạch)
+Lam/Quan. Mốc features/visualchanged 779964d, PNG và .import chưa track là đầu vào người dùng; giữ nguyên bytes. Tạo scene độc lập MagicTile (Area3D chỉ bắt Player) và hai AtlasTexture từ PNG RGBA 1123×1400. Đặt hình trên mặt sàn, khoảng một ô 2 m, và đặt 2 instance cùng cha B1/Room1. Cài cặp hai chiều, mặc định vận chiêu 0,7 giây và đích sáng 0,4 giây, thanh tiến trình giữa màn hình, hủy khi bước khỏi tâm và phải rời đích để kích lại. Kiểm mặt sàn và khoảng trống của collider trước khi dịch chuyển, không khóa điều khiển, dùng vòng đời Stage/CameraRig hiện có. Không đổi Player, wave, trigger của phòng, GridMap Floor/Wall, checkpoint hay hệ thống save. Kiểm GUI, vật lý, lưu mở scene, lặp, hai chiều, và vị trí tránh tuyến dẫn hướng/dummy. Theo dõi 5H và bàn giao trước khi thấp đến 5%.
+
+### N195 — Kết quả
+
+- [x] Tạo scene MagicTile riêng, hai trạng thái từ PNG gốc và cặp mẫu tại Room1/B1. So sánh với scene đầu phiên xác nhận chỉ thêm resource và hai node.
+- [x] Editor lưu/mở lại giữ hai liên kết. Godot headless và render Compatibility đều đạt 17/17 kiểm tra, dùng sự kiện phím A/D trên Player thật.
+- [ ] Chưa có lượt chơi qua New Game/Continue và toàn bộ Tutorial bằng tay. Phạm vi xác nhận là cặp mẫu Room1.
+
+## N196 — Tile dung nham, mẫu Room1/B1 (2026-12-04, kế hoạch)
+
+Lam/Quan. Mốc features/visualchanged 779964d, giữ diff và asset có sẵn. Cắt vùng ảnh mặc định và dung nham từ hai PNG bằng AtlasTexture. Tạo Area3D riêng, lắp một mẫu trong Room1/B1. Player đứng liên tục 0,4 giây sẽ kích hoạt; rời tile thì hồi sau 4 giây; quay lại dừng đếm hồi và bắt đầu lại thời gian tiếp xúc. Dùng BattleFX burning-aura và HurtArea3D hiện có. Diễn giải 1 tim sau 1 giây tiếp xúc dung nham, rồi 1 tim mỗi 2 giây, kết thúc Burn khi rời tile. Kiểm Enemy, đi ngang, nhịp damage, quay lại trong lúc hồi, hai ảnh ở runtime, lưu/mở lại và so sánh scene. Phạm vi không đổi hệ dùng chung hoặc GridMap.
+
+### N196 — Kết quả
+
+- [x] Tạo scene dung nham độc lập, dùng hai vùng ảnh gốc và một mẫu tại Room1/B1. Đối chiếu scene đầu phiên xác nhận chỉ thêm resource và node mẫu.
+- [x] Godot lưu/mở lại giữ instance và hai texture. Headless và Compatibility đạt 18/18. Kiểm Enemy, đường đi qua, hai ảnh, biểu hiện Burn, thời điểm mất máu, thoát sớm và hồi khi vắng Player.
+- [ ] Chưa thử đứng đến chết/hồi sinh, tương tác với các hiệu ứng phòng thủ hoặc rải nhiều tile liền kề. Xác nhận trên một mẫu Room1.
+
+## N197 — Hình cột Checkpoint tự kích hoạt (2026-12-04, kế hoạch)
+
+Lam/Quan. Mốc features/visualchanged 779964d. Dùng hai mẫu trong PNG do người dùng cung cấp tại prefab Checkpoint tự kích hoạt. Trạng thái dựa vào _is_current hiện có, chuyển sáng xanh ngắn khi nhận checkpoint và hiển thị Activated; kiểm giữ vị trí, collider, Spawn, ID, đường lưu và cơ chế đi ngang. Giữ hình và cách bấm F của biến thể basement_b3. Kiểm tra tất cả vị trí prefab, lưu/mở scene và thử di chuyển trong game trên bản sao cách ly.
+
+### N197 — Kết quả
+
+- [x] Đổi hình prefab tự kích hoạt cho 7 cột, có rune xanh và Activated khi checkpoint hiện hành. Biến thể bấm F giữ visual cũ.
+- [x] Headless 52/52, gồm vị trí theo scene, overlap, lưu ID, hai trạng thái ở 7 cột, hai cột Castle có trạng thái riêng và kiểm liên kết của biến thể bấm F. Render 7/7 tại B1 với phím A. Editor lưu và mở lại prefab và B1.
+- [ ] Chưa chạy bằng tay toàn tuyến hoặc kiểm lại luồng chết/hồi sinh. Phạm vi thay đổi là phần hiển thị.
+
+## N198 — Cột Checkpoint low-poly 3D (2026-12-04, kế hoạch)
+
+Lam/Quan. Mốc features/visualchanged 779964d cùng các thay đổi N197. Dùng ảnh cột đá làm tham khảo hình khối. Tạo mesh có chân đế, thân vát cạnh, hốc khắc và hai mặt có rune để phù hợp các góc quay. Lấy màu đá từ atlas KayKit gốc. Giữ prefab tự kích hoạt, collider, Spawn, ID và luồng lưu; chỉ tween vật liệu rune và giữ nhãn Activated. Kiểm thể tích, hình ở nhiều góc và overlap thật trong B1, rà cả 7 cột và biến thể bấm F.
+
+### N198 — Kết quả
+
+- [x] Thay visual PNG của prefab tự kích hoạt bằng hình khối 3D vát cạnh, có chân đế, mặt bên, hốc khắc và vật liệu lấy màu từ atlas KayKit. Cùng hình học ở hai trạng thái.
+- [x] Godot nhập được mesh và lưu/mở lại prefab. Headless 52/52 trên 7 cột và kiểm nạp biến thể bấm F; render B1 7/7 với phím A và xem hình góc chơi/góc nghiêng.
+- [ ] Chưa kiểm lại luồng chết/hồi sinh, lượt đi xuyên các map hoặc renderer ngoài Compatibility.
+
+## N199 — Art 3D cho Magic-Tile và Lava-Tile (2026-12-04)
+
+Đã đổi visual trong hai prefab và giữ các điểm cập nhật trạng thái. Kiểm runtime mới và duyệt hình trong B1 còn chờ. Xem Session-Handoff.
+
+## N200 — Sàn MVP cho Magic/Lava và dung lượng phát hành (2026-12-05)
+
+Lam/Quan. Từ mốc 779964d, loại riêng archive tái tạo của bản sao kiểm tra và chặn staging nhầm thư mục đó. Giữ PNG tham khảo và các thư viện chung. Kiểm dependency trước khi loại PNG khỏi export. Dùng vật liệu Floor_UnevenBrick của Room1 cho hai tile, giữ bước chân, trạng thái, thời gian và logic hiện có. Kiểm B1 bằng fixture có render và kiểm gói Web.
+
+### N200 — Kết quả
+
+- [x] Audit delta và loại archive thử duy nhất vượt giới hạn GitHub. Giữ PNG nguồn và loại khỏi preset phát hành.
+- [x] Cả hai tile theo vật liệu sàn MVP và giữ script. Room1 headless 9/9, render 13/13 với phím D. Web export thành công.
+- [ ] Chưa chạy bản Web trong trình duyệt hoặc upload itch.io.
+
+## N201 — Nét khắc Magic-Tile (2026-12-05)
+
+Lam/Quan. Đổi riêng vật liệu hiển thị, giữ nguyên mesh phiến đá, collision, GridMap và quy tắc dịch chuyển. Kiểm trạng thái tắt, vận chiêu, đến đích và hai chiều trong Room1/B1.
+
+### N201 — Kết quả
+
+- [x] Rãnh viền vát có bóng, nét tối rõ khi nghỉ và phát xanh khi kích hoạt. Mesh và vật lý giữ nguyên. Render B1 8/8 với phím D ở cả hai đầu.
+
 ## N209 — Gateway/chest/HiddenRoom merge reconciliation — 2026-12-04 (in progress)
 User explicitly requests resolving the in-progress merge on features/visualchanged while retaining gateway lock/unlock across Basement 1–3 and KayKit chest/wall-break presentation for B1_5. HEAD 2c930795, incoming 779964da. Preserve current compact Expansion maps, mandatory practice, puzzle rooms, Fairy seals/passages and newer combat/HUD work. Review boundary is map/gate/chest presentation and integration only; no Player/enemy/GameManager/save-schema redesign or inferred owner sign-off.
 AC: no unmerged index entries/markers; three scenes and retained resource paths load; encounter gates close with collision on entry and open after all waves; practice Exit1 remains available to existing onboarding; B1_5 three hits, saved wall state and chest identity/reward behavior retained; KayKit hides alternate chest Visual; historical task/validation/change records from both branches retained. Check source invariants, Godot import/load and isolated native rendered targeted checks, plus existing wave/practice regressions where feasible. Production saves and source editor remain untouched. Cache variants backed up externally and will be reconciled only through Godot-generated output. No generator, commit or push. Runtime and reviewer acceptance pending.
@@ -2967,3 +3028,38 @@ N230 native baseline: before correction B1Room2 entrance reproduces6visible unkn
 Baseline native report-like B1Room2 entrance reproduced6unknown wall arms, B2/B3each7, border0/3. Final border3/3with0unknown-only arms per floor, final images inspected. Updated focused121/121covers permanent room+hall visibility,13main thresholds,6actual Player doorway traversals/grounding, internal props/torches, unknown targets/projectile probe, airborne ownership, B1.5open/entry, pause, true disk recovery after BOTH in-memory seed references cleared and new scene restoration, actual boss-camera focus/release/abort without permanent visit. Existing B2route48/48, Basement waves/gates/reload605/605, full tutorial with shared book dialogue67/67;5final lanes844passing,0failed,0SCRIPT ERROR/Parse Error and all observed exits0. Isolated editor import0. Six source/trial runtime-file hashes match. Camera normalized-before equality confirms only one metadata line changed, not height/fade/collider code.
 Files/purposes: levels/level_1/exploration_fog.gd (entered-seed persistence, visible union, exact wall owner/support reveal); levels/level_1/visibility_regions.gd (stable seed keys and cached wall owners); scenes/camera/wall_occlusion.gd (authored-cell render metadata); tests/room_visibility_check.gd (updated permanent-policy121checks); new tests/room_border_check.gd + native .uid (3floor report-specific regression); main spec/plan/tasks/validation (clarified policy/scope/results/limits); docs/project-changes-2026-11-14.txt (cumulative handoff). All evidence/report image/source-before/screenshots/logs/results/hash purposes indexed at docs/validation/visited-room-borders-2026-12-05/file-purposes.json.
 Historical exclusions: N229115/115describes superseded re-conceal semantics; intermediate N230118/118preceded3stronger disk-recovery checks. Raw before/intermediate/final logs preserved. Existing BattleFX UID fallback/cheat-menu anchors and RID/GL texture/ObjectDB/resource-in-use shutdown diagnostics remain; no error-free shutdown claim. Controlled native fixtures, not natural full campaign or independent visual/newcomer/teammate/mentor sign-off. Physical devices/Safari/Web/export/performance benchmark unverified. No production-save/settings, map/library generator, source cache cleanup/hand edit, authored scene/GridMap/nav/collision edits, commit or push. Preserve all unrelated dirty state. Direct user authorization; restart running source game to load scripts.
+
+## Spike-Tile mẫu ở B1/Room1 (2026-12-05)
+
+Lam/Quan. Tạo prefab riêng với mesh spike 101 từ KKD và phiến nứt MVP. Chỉ thêm hai node mẫu ở B1. Dùng HurtArea3D hiện có. Kiểm vị trí, hai trạng thái, mất 0,5 HP mỗi giây, đi qua/rời tile và lặp chu kỳ.
+
+- [x] SpikeTileA tại (19, 1.02, 18), SpikeTileB tại (23, 1.02, 18) trong B1/Room1. Godot headless và Compatibility đều đạt 11/11 trên hai mẫu. Lỗi cổng Room1/Exit1 tồn tại trước và nằm ngoài phạm vi.
+
+## Gate khởi tạo và bẫy Basement 1–3 (2026-12-05)
+
+Lam/Quan. Khôi phục gate B1/Room1 ở khung hiện có, xác minh đóng/mở Tutorial. Áp dụng bẫy ở Room3/B1, Room2/B2 và BossRoom/B3, thử từng vị trí trên sàn và giữ lối đi, spawn, wave cũng như mọi GridMap hiện tại.
+
+- [x] Sửa Room1/B1 bằng khôi phục Gates/Exit1 và NodePath, giữ khung tĩnh cũ và script cổng/wave.
+- [x] Thêm 15 tile tại Room3/B1, Room2/B2 và BossRoom/B3. Godot headless 30/30, Compatibility 30/30.
+- [ ] Chưa chơi toàn tuyến hoặc dọn toàn bộ các wave.
+
+
+## N231 — Resolve Special-Tiles merge (2026-12-05; before verification)
+User authorizes active features/visualchanged merge HEADf5c55905 with incomingf6166009 and actual Room1/B1 Magic/Lava/Spike checks, including subtle crack visuals. Lam/Quan tile/map/checkpoint, Bao fog/tutorial, Duy Grand integration directly authorized, no independent sign-off. Six unmerged paths snapshotted stage1/2/3. B1three scene conflicts keep HEADnode IDs, preserving automatic tile/gate additions. Solar/Lunar libraries resolve exactly to corrected HEADcrop/offset resources; incoming differs only at those cast visual keys, timings/method tracks preserved. Union both docs/task/validation histories, verified all ordered lines retained. Preserve staged source caches, existing auto-merged Castle waves/export exclusions/pillar assets. First resolver guard stopped before writing because it confused existing72-character journal separators with7-character Git marker; corrected exact marker validation. Old trial import after that stop is not merged-source acceptance. Existing B1has authored MagicA/B sample despite copied note no map uses teleport; preserve/test. AC no6unmerged entries/markers, isolated merged import and actual tile charge/cancel/bidirectional/arrival lock/safe landing, Lava/Spike damage/burn/cooldown/contact and visual states, checkpoint pillar/save, relevant fog/Grand/tutorial/encounter regression. No generator/production-save/cache cleanup/commit/push. Every staged file/purpose and evidence/diagnostic/limit to inventory. Runtime pending.
+
+N231 integration review: incoming editor save also renamed B1rootStage->Stage2 and moved editor Player pose11,1,13->21.095318,1,8.805227. Restore HEADStage name (Stage.gd/Node3DFactory name contract) and original Player spawn pose; preserve actual checkpoint IDs/Spawn and all tile coordinates. Incoming Room1gate swaps equivalent encounter_doorway prefab to same script+separate non-colliding Doorway GridMap; keep that authored arrangement, validate actual collider/tutorial. No existing GridMap cells changed by resolution. Native merged import0, no parse/script errors; resource shutdown warning remains. Runtime tile checks pending.
+N231 tile runtime: first native fixture verified all three tile paths through78assertions but checkpoint subroutine assumed nonexistent PillarVisual/Stone child; engine emitted SCRIPT ERROR while parent still printed78/78/exit0. This run is explicitly not final acceptance. Correct fixture to actual PillarVisual MeshInstance3D and rerun full lane; no checkpoint production fix needed. Python static GridMap audit first used Windows default cp1252, rerun UTF-8: every existing B1GridMap body exact HEAD-match; only new non-colliding Doorway grid added. Native images inspected: crust/cracks visible but thin/low contrast against stone floor; exposed spikes and lava/burn obvious. This merge preserves art without claiming HD readability improvement or human approval. Actual telemetry: Lava first damage60physics frames after activation, next120frames; Spike0.5HP at60frame intervals; continue final checks.
+
+
+### N231 final — Special-Tiles merge resolution and native verification (2026-12-05)
+[x] Resolve6unmerged paths between HEADf5c55905 and incomingf6166009 on features/visualchanged. B1keeps HEADconflicted node IDs, Stage name and original Player pose; preserves incoming6Room1sample tiles (2Magic/2Lava/2Spike), sparse5Room3/B1+8Room2/B2+2BossRoom/B3hazards, equivalent restored gate script+separate non-colliding Doorway. All existing Basement1–3GridMap bodies exact HEAD. No generators/scene native resave.
+[x] GrandSolar/Lunar resolved exactly to HEAD's corrected cast crop/offset libraries; timing/method/other animation shared edits retained, no frame-bleed regression. Cumulative docs/tasks/validation union retains all ordered lines of both sides, historical incoming claims kept separate from current validation. Existing staged generated cache configs byte-for-byte preserved; no source cache edits/cleanup/import. Automatic merged new pillar/mesh/shader/scripts, Castle UID-only additions, .gitignore and reference-PNG export exclusions retained.
+Verified actual Room1/B1native84/84: Magic charge/pause/cancel/full A->B/B->A/receiving-exit lock/invalid pair/blocked landing; Lava opens crust, independent material/second instance unaffected, native1HP first at60physics frames then120interval, owned burn removed on exit and4scooldown; Spike native three0.5HP ticks at60frame intervals, exposure/retract/repeat, fast contact without full tick; real authored f1_start pillar stone/runes/contact saves original stage/id and activates blue shader. Runtime closed/open trap/magic/pillar images inspected. B1actual sample Magic pair exists despite incoming copied summary saying no map uses teleport, preserved/tested without spreading it elsewhere.
+Final relevant regressions: Grandnative98/98, current permanent-region fog121/121, full tutorial with book Dialogic/checkpoint67/67, actual3Basementwave/gate/spawn/reload605/605. Five final lanes975passing/0failed/0SCRIPT ERROR/Parse Error, all observed native exits0. Final isolated editor import0. 46source/trial resource/fixture hashes match. Godot Compatibility, private user:// only.
+Historical exclusions: initial resolver guard confused long journal separator and stopped before write, old-trial import excluded; first fixture78/78/exit0contained SCRIPT ERROR at nonexistent PillarVisual/Stone, rejected; intermediate82/84custom checkpoint at(7,13)had blocked/uneven approach, actual activation/rune passed; final uses authored f1_start and84/84. Static audit cp1252read error corrected withUTF-8. All logs preserved, not relabeled acceptance.
+Files/purposes: exact inventory of every initial staged incoming file,6conflict resolutions, new tests/special_tiles_merge_check.gd+native .uid, snapshots/logs/images/results/metrics/hashes at docs/validation/merge-special-tiles-2026-12-05/file-purposes.json. B1scene node/gate/tile reconciliation;2Grand libraries corrected HEAD retained;3shared cumulative/planning records union+N231results; all incoming tile/checkpoint assets/import/settings/resource UID/export changes preserved with individual purposes there. No unrelated change discarded.
+Known limitations: closed Spike/Lava cracks are thin/low contrast against stone at gameplay zoom, especially under Player; no HD/readability improvement or human aesthetic approval claimed. Vendor UID fallback, cheat-menu anchors and RID/GL texture/ObjectDB/resource-in-use shutdown diagnostics remain; not error-free shutdown. Controlled fixtures, not natural full campaign, physical devices/Safari/Web export/performance or independent teammate/mentor sign-off. User directly authorizes integration. No production-save/settings, source cache cleanup, generators, commit or push. Final Git index/marker/whitespace audit and staging recorded below.
+
+N231 Git housekeeping:6conflicts now stage0/no unmerged entries. First staged diff --check reported historical markers in newly archived loose before-snapshots, not resolved gameplay files; pack24before/conflict/stage1/2/3texts into source-before.zip, verify each member byte-for-byte, remove only those new loose task files. Inventory/results updated. No gameplay change or source cache edit. Final marker/whitespace/index checks next; no commit/push.
+
+N231 final audit: removed one extra EOF blank line in new fixture only, refreshed matching source/trial hash (no behavior change). Git ls-files -u empty, active staged text exact-marker scan0, every staged path individually covered by file-purposes inventory. Before-snapshots24members remain verbatim in zip. All6reported conflicts resolved/staged; merge remains ready for user commit, no commit/push by agent. Final staged/worktree diff --check rerun below.

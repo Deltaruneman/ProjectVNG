@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/objects/lava_tile/lava_tile.gd" id="1_tile"]
+[ext_resource type="Material" path="res://levels/objects/tile_art/uneven_flagstone.tres" id="2_stone"]
+[ext_resource type="ArrayMesh" path="res://levels/objects/lava_tile/lava_flagstone_frame.obj" id="3_frame"]
+[ext_resource type="ArrayMesh" path="res://levels/objects/lava_tile/lava_flagstone_crust.obj" id="4_crust"]
+
+[sub_resource type="Gradient" id="LavaShades"]
+offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
+colors = PackedColorArray(0.48, 0.10, 0.025, 1, 0.79, 0.4, 0.115, 1, 0.98, 0.8, 0.29, 1, 1, 0.97, 0.79, 1)
+
+[sub_resource type="FastNoiseLite" id="LavaNoise"]
+frequency = 0.052
+fractal_octaves = 2
+domain_warp_enabled = true
+domain_warp_amplitude = 25.0
+
+[sub_resource type="NoiseTexture2D" id="LavaTexture"]
+width = 128
+height = 128
+color_ramp = SubResource("LavaShades")
+noise = SubResource("LavaNoise")
+
+[sub_resource type="StandardMaterial3D" id="Molten"]
+resource_local_to_scene = true
+albedo_color = Color(0.39, 0.15, 0.07, 1)
+albedo_texture = SubResource("LavaTexture")
+emission_enabled = true
+emission = Color(1, 0.30, 0.03, 1)
+emission_texture = SubResource("LavaTexture")
+emission_energy_multiplier = 0.12
+
+[sub_resource type="BoxMesh" id="Pool"]
+size = Vector3(1.76, 0.06, 1.71)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step"]
+size = Vector3(2, 0.68, 1.95)
+
+[node name="LavaTile" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_tile")
+
+[node name="Basin" type="MeshInstance3D" parent="."]
+material_override = ExtResource("2_stone")
+mesh = ExtResource("3_frame")
+
+[node name="Pool" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 0)
+material_override = SubResource("Molten")
+mesh = SubResource("Pool")
+
+[node name="Crust" type="MeshInstance3D" parent="."]
+material_override = ExtResource("2_stone")
+mesh = ExtResource("4_crust")
+
+[node name="StepArea" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.28, 0)
+shape = SubResource("BoxShape3D_step")

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://x7p7uag0siuh"]
 
+[ext_resource type="PackedScene" path="res://levels/objects/spike_tile/spike_tile.tscn" id="spike_tile"]
+[ext_resource type="PackedScene" path="res://levels/objects/lava_tile/lava_tile.tscn" id="lava_tile"]
 [ext_resource type="Script" uid="uid://ba22qpqsy7om5" path="res://levels/objects/decor/decor_prop.gd" id="dc_prop"]
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="dc_torch"]
 [ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
@@ -271,6 +273,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 1, 31)
 [node name="Exit1" parent="B2/Room2/Gates" unique_id=234969784 instance=ExtResource("encounter_doorway")]
 transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 63, 1, 51)
 start_open = false
+
+[node name="Hazards" type="Node3D" parent="B2/Room2"]
+
+[node name="LavaNorthWest" parent="B2/Room2/Hazards" instance=ExtResource("lava_tile")]
+position = Vector3(51, 1.02, 41)
+
+[node name="SpikeNorth" parent="B2/Room2/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(53, 1.02, 41)
+
+[node name="LavaNorthEast" parent="B2/Room2/Hazards" instance=ExtResource("lava_tile")]
+position = Vector3(55, 1.02, 41)
+
+[node name="SpikeWest" parent="B2/Room2/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(51, 1.02, 43)
+
+[node name="SpikeEast" parent="B2/Room2/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(55, 1.02, 43)
+
+[node name="LavaSouthWest" parent="B2/Room2/Hazards" instance=ExtResource("lava_tile")]
+position = Vector3(51, 1.02, 45)
+
+[node name="SpikeSouth" parent="B2/Room2/Hazards" instance=ExtResource("spike_tile")]
+position = Vector3(53, 1.02, 45)
+
+[node name="LavaSouthEast" parent="B2/Room2/Hazards" instance=ExtResource("lava_tile")]
+position = Vector3(55, 1.02, 45)
 
 [node name="Torches" type="Node3D" parent="B2/Room2" unique_id=1551792581]
 
