@@ -84,6 +84,9 @@ func _update_goal() -> void:
 		_arrow.hide()
 		_door.hide()
 		return
+	if floor_number == 3:
+		_update_garden_route()
+		return
 	var prefix := "bsm%d_room" % floor_number
 	var completed := 0
 	var required_rooms := [2, 3] if floor_number == 1 else [1, 2, 3]
@@ -107,7 +110,7 @@ func _update_goal() -> void:
 	var mechanism = _stage.get_node("B%d/Expansion/%s" % [floor_number, "WardenStores" if floor_number == 1 else "RitualStudy"])
 	var near: Vector3 = mechanism.global_position - _stage.player.global_position
 	if GameManager.is_door_unlocked("bsm3_boss") and Vector2(near.x, near.z).length() < 10 and not mechanism.is_cleared:
-		optional = "\nTùy chọn: " + ("Đẩy thùng lên ô ấn" if floor_number == 1 else "Đưa hai thùng lên hai ô ấn")
+		optional = "\nTùy chọn: " + ("Kéo cần mở kho" if floor_number == 1 else "Kích hoạt hai ấn")
 	_label.text = progress + text + optional
 	var actor = _stage.player
 	var engaged := false
@@ -137,6 +140,27 @@ func _update_goal() -> void:
 			_arrow.global_position = actor.global_position + offset.normalized() * 2 + Vector3.UP * 0.05
 			_arrow.rotation.y = atan2(offset.x, offset.z)
 			_arrow.visible = true
+			break
+
+func _update_garden_route() -> void:
+	current_target = $Exit
+	var actor = _stage.player
+	var active: bool = GameManager.is_door_unlocked("bsm3_boss") and actor.health > 0 and not actor.is_talking and Dialogic.current_timeline == null and not GameManager.is_changing() and not get_tree().paused
+	_label.text = "Mục tiêu: Theo dấu vàng tới lối lên Garden"
+	_label.visible = active
+	_door.visible = active
+	_arrow.hide()
+	_door.global_position = current_target.global_position + Vector3.UP * 0.08
+	if not active: return
+	var finder = _stage.get_node("B3/Pathfinder")
+	var path: PackedVector3Array = finder.find_path(actor.global_position, current_target.global_position)
+	for point in path:
+		var offset: Vector3 = point - actor.global_position
+		offset.y = 0
+		if offset.length() >= 3:
+			_arrow.global_position = actor.global_position + offset.normalized() * 2 + Vector3.UP * 0.05
+			_arrow.rotation.y = atan2(offset.x, offset.z)
+			_arrow.show()
 			break
 
 func _process(delta: float) -> void:

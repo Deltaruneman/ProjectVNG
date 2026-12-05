@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/mechanism_room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/mechanism.tscn" id="control"]
+
+[node name="TwoSealRoom" instance=ExtResource("room")]
+seal_count = 2
+
+[node name="Control1" parent="." index="3"]
+lever = false
+
+[node name="Control2" parent="." node_paths=PackedStringArray("room") instance=ExtResource("control")]
+position = Vector3(3, 1, 0)
+seal_index = 1
+lever = false
+room = NodePath("..")

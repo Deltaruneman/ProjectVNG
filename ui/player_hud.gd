@@ -4,6 +4,9 @@ extends CanvasLayer
 const STATUS_ICONS := preload("res://scripts/status_icons.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
 const MOBILE_ART := preload("res://ui/arcana_theme.gd")
+const HEALTH_ICON := preload("res://assets/ui/hud_symbols/health-heart-v1.png")
+const EMPTY_ACTIVE_ICON := preload("res://assets/ui/hud_symbols/empty-active-v1.png")
+const EMPTY_ULTIMATE_ICON := preload("res://assets/ui/hud_symbols/empty-ultimate-v1.png")
 
 const SKILL_ICON_ROOT := "res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/"
 const BASIC_DAGGER_ICON := "res://assets/sprites/object/blade/blade_throw_1.png"
@@ -78,7 +81,7 @@ var _potion_seconds: Dictionary[String, Label] = {}
 var _potion_shield_bar: ProgressBar
 var _stamina_bar: ProgressBar
 var _label: Label
-var _health_icon: Label
+var _health_icon: TextureRect
 var _fill: StyleBoxFlat ## chỉ có ở chế độ fallback
 var _tween: Tween
 var _player: BaseCharacter
@@ -122,6 +125,7 @@ var _menu_shortcuts: Control
 var _potion_hud: Control
 var _viewport_ui_scale := 1.0
 var _using_mobile_hud := false
+var _rage_ready_state := -1
 
 
 func _ready() -> void:
@@ -674,10 +678,9 @@ func _refresh_skill_bar() -> void:
 			icon_texture = preload("res://scripts/item_catalog.gd").texture(GameManager.inventory.id_for_slot("offhand"))
 		if skill_id == "":
 			icon_texture = null
-		_skill_slot_icons[index].texture = icon_texture
-		_skill_slot_icons[index].modulate = Color.WHITE
-		_skill_slot_placeholders[index].visible = icon_texture == null
-		_skill_slot_placeholders[index].text = "◇" if skill_id == "" else "✧"
+		_skill_slot_icons[index].texture = icon_texture if icon_texture != null else EMPTY_ACTIVE_ICON
+		_skill_slot_icons[index].modulate = Color.WHITE if skill_id != "" else Color(0.65, 0.70, 0.75, 0.85)
+		_skill_slot_placeholders[index].hide()
 		var remaining := player.get_active_skill_cooldown_for_slot(slot_number)
 		_skill_slot_cooldown_overlays[index].visible = remaining > 0.0
 		_skill_slot_cooldown_labels[index].visible = remaining > 0.0
@@ -687,9 +690,9 @@ func _refresh_skill_bar() -> void:
 		var fade_start := SKILL_SLOT_HIGHLIGHT_SECONDS * 0.55
 		var fade_progress := clampf((fade_start - highlight_remaining) / maxf(SKILL_SLOT_HIGHLIGHT_SECONDS - fade_start, 0.001), 0.0, 1.0)
 		var pressed := Input.is_action_pressed(press_action)
-		_skill_slot_styles[index].bg_color = Color("2a4246") if pressed else Color("17232c")
-		_skill_slot_styles[index].border_color = Color("f5f0d9") if pressed else (Color("52f19a").lerp(neutral_border, fade_progress) if highlight_remaining > 0.0 else neutral_border)
-		_skill_slot_styles[index].set_border_width_all(2 if pressed or highlight_remaining > fade_start else 1)
+		_update_slot_style(index, Color("2a4246") if pressed else Color("17232c"),
+			Color("f5f0d9") if pressed else (Color("52f19a").lerp(neutral_border, fade_progress) if highlight_remaining > 0.0 else neutral_border),
+			2 if pressed or highlight_remaining > fade_start else 1)
 		var title := _skill_display_name(skill_id)
 		if skill_id.begins_with("offhand_"):
 			title = str(GameManager.inventory.definition_for_slot("offhand").get("name", "Vũ khí phụ")) + (" · " + GameManager.weapon_form if GameManager.weapon_form != "" else "")
@@ -705,19 +708,18 @@ func _refresh_skill_bar() -> void:
 	var ultimate_icon := _skill_icon_name(ultimate_id)
 	var ultimate_texture: Texture2D = _load_skill_icon(ultimate_icon)
 	var ultimate_slot := ULTIMATE_SLOT
-	_skill_slot_icons[ultimate_slot].texture = ultimate_texture
-	_skill_slot_icons[ultimate_slot].modulate = Color.WHITE if ultimate_id != "" else Color("65717b")
-	_skill_slot_placeholders[ultimate_slot].visible = ultimate_texture == null
-	_skill_slot_placeholders[ultimate_slot].text = "☆" if ultimate_id == "" or ultimate_texture == null else "✧"
+	_skill_slot_icons[ultimate_slot].texture = ultimate_texture if ultimate_texture != null else EMPTY_ULTIMATE_ICON
+	_skill_slot_icons[ultimate_slot].modulate = Color.WHITE if ultimate_id != "" else Color(0.65, 0.70, 0.75, 0.85)
+	_skill_slot_placeholders[ultimate_slot].hide()
 	var ultimate_remaining := player.get_ultimate_cooldown_remaining()
 	_skill_slot_cooldown_overlays[ultimate_slot].visible = ultimate_remaining > 0.0
 	_skill_slot_cooldown_labels[ultimate_slot].visible = ultimate_remaining > 0.0
 	_skill_slot_cooldown_labels[ultimate_slot].text = str(ceili(ultimate_remaining)) if ultimate_remaining > 0.0 else ""
 	var ultimate_ready := ultimate_id != "" and player.rage >= Player.MAX_RAGE and ultimate_remaining <= 0.0
 	var ultimate_pressed := Input.is_action_pressed("ultimate")
-	_skill_slot_styles[ultimate_slot].bg_color = Color("2a4246") if ultimate_pressed else Color("17232c")
-	_skill_slot_styles[ultimate_slot].border_color = Color("f5f0d9") if ultimate_pressed else (Color("f3d36a") if ultimate_ready else Color("687780"))
-	_skill_slot_styles[ultimate_slot].set_border_width_all(2 if ultimate_ready or ultimate_pressed else 1)
+	_update_slot_style(ultimate_slot, Color("2a4246") if ultimate_pressed else Color("17232c"),
+		Color("f5f0d9") if ultimate_pressed else (Color("f3d36a") if ultimate_ready else Color("687780")),
+		2 if ultimate_ready or ultimate_pressed else 1)
 	var ultimate_status := "Chưa chọn tuyệt kỹ"
 	if ultimate_id != "":
 		if ultimate_ready:
@@ -738,7 +740,11 @@ func _slot_input_action(index: int) -> String:
 func get_mobile_action_presentation(action: String) -> Dictionary:
 	var index := ["active_skill_1", "active_skill_2", "ultimate", "dash", "parry"].find(action)
 	if index >= 0 and _skill_slot_icons.size() > index:
-		return {"icon": _skill_slot_icons[index].texture,
+		# Touch availability uses null for empty slots; desktop artwork is decorative.
+		var presentation_icon := _skill_slot_icons[index].texture
+		if presentation_icon == EMPTY_ACTIVE_ICON or presentation_icon == EMPTY_ULTIMATE_ICON:
+			presentation_icon = null
+		return {"icon": presentation_icon,
 			"cooldown": _skill_slot_cooldown_labels[index].text,
 			"dim": _skill_slot_cooldown_overlays[index].visible,
 			"badge": str(index + 1) if index < 2 else ""}
@@ -798,10 +804,20 @@ func _refresh_action_slot(slot_index: int, action_id: String, action_name: Strin
 	_skill_slot_cooldown_labels[slot_index].visible = remaining > 0.0
 	_skill_slot_cooldown_labels[slot_index].text = "%.1f" % remaining if remaining > 0.0 else ""
 	var pressed := Input.is_action_pressed(action_id)
-	_skill_slot_styles[slot_index].bg_color = Color("2a4246") if pressed else Color("17232c")
-	_skill_slot_styles[slot_index].border_color = Color("f5f0d9") if pressed else Color("687780")
-	_skill_slot_styles[slot_index].set_border_width_all(2 if pressed else 1)
+	_update_slot_style(slot_index, Color("2a4246") if pressed else Color("17232c"),
+		Color("f5f0d9") if pressed else Color("687780"), 2 if pressed else 1)
 	_skill_slot_panels[slot_index].tooltip_text = "%s · %s" % [action_name, "Sẵn sàng" if remaining <= 0.0 else "%.1fs" % remaining]
+
+
+func _update_slot_style(index: int, background: Color, border: Color, width: int) -> void:
+	# StyleBox setters emit changed even for equal values, invalidating UI each frame.
+	var style := _skill_slot_styles[index]
+	if style.bg_color != background:
+		style.bg_color = background
+	if style.border_color != border:
+		style.border_color = border
+	if style.border_width_left != width:
+		style.set_border_width_all(width)
 
 
 func _load_action_icon(action_id: String) -> Texture2D:
@@ -1076,6 +1092,9 @@ func _refresh_rage_label() -> void:
 	if _rage_label == null or player == null:
 		return
 	var ready := GameManager.selected_ultimate_skill != "" and player.rage >= Player.MAX_RAGE and player.get_ultimate_cooldown_remaining() <= 0.0
+	if _rage_ready_state == int(ready):
+		return
+	_rage_ready_state = int(ready)
 	_rage_label.text = "TUYỆT KỸ SẴN SÀNG" if ready else "NỘ KHÍ"
 	_rage_label.add_theme_color_override("font_color", Color("ffe173") if ready else Color("d1c7ff"))
 	var fill_style := _rage_bar.get_theme_stylebox("fill") as StyleBoxFlat
@@ -1262,21 +1281,18 @@ func _build_label() -> void:
 	_label.add_theme_color_override("font_outline_color", Color("1b1012"))
 	_label.add_theme_constant_override("outline_size", 2)
 	_bar.add_child(_label)
-	_health_icon = Label.new()
+	_health_icon = TextureRect.new()
 	_health_icon.name = "HealthIcon"
-	_health_icon.text = "♡"
+	_health_icon.texture = HEALTH_ICON
+	_health_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_health_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_health_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_health_icon.anchor_top = 0.0
 	_health_icon.anchor_bottom = 1.0
 	_health_icon.offset_left = 3.0
 	_health_icon.offset_right = 17.0
 	_health_icon.offset_top = 0.0
 	_health_icon.offset_bottom = 0.0
-	_health_icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_health_icon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_health_icon.add_theme_font_size_override("font_size", 10)
-	_health_icon.add_theme_color_override("font_color", Color.WHITE)
-	_health_icon.add_theme_color_override("font_outline_color", Color("1b1012"))
-	_health_icon.add_theme_constant_override("outline_size", 1)
 	_health_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bar.add_child(_health_icon)
 

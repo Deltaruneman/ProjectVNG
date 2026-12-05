@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS health uses image texture instead of Unicode glyph
+PASS health decoration does not intercept input
+PASS imported HUD icon fits 64px budget
+PASS icon preserves transparent background
+PASS imported HUD icon fits 64px budget
+PASS icon preserves transparent background
+PASS imported HUD icon fits 64px budget
+PASS icon preserves transparent background
+PASS empty slot uses generated artwork: 0
+PASS empty slot has no symbol text: 0
+PASS empty slot uses generated artwork: 1
+PASS empty slot has no symbol text: 1
+PASS empty slot uses generated artwork: 2
+PASS empty slot has no symbol text: 2
+PASS empty artwork preserves touch availability null contract
+PASS Z X C hints retained
+PASS equipped active retains existing skill art
+PASS equipped ultimate retains existing skill art
+PASS cooldown digits and overlay retained
+PASS equipped ultimate retains mobile icon
+HUD_ICON_RESULT 20/20
+ERROR: 10 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

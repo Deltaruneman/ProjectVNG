@@ -19,7 +19,7 @@
 [ext_resource type="Script" uid="uid://bx8kvngdcg8yb" path="res://levels/level_1/basement_expansion/navigation.gd" id="n188_navigation"]
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/boss_room.tscn" id="n188_room"]
 [ext_resource type="Script" uid="uid://bu14ahiytxobr" path="res://levels/level_1/basement_compact/route_guide.gd" id="n190_guide"]
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/box_room.tscn" id="n190_puzzle"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/two_seal_room.tscn" id="n190_puzzle"]
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/return_passage.tscn" id="n190_return"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
@@ -574,7 +574,6 @@ reveal_root = NodePath("../RelicVault")
 
 [node name="RitualStudy" parent="B2/Expansion" unique_id=1573637411 instance=ExtResource("n190_puzzle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 67)
-puzzle_tier = 2
 clear_flag = "b2_annex_2"
 clear_reward_chest_id = "b2_annex_2_reward"
 
@@ -707,6 +706,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, 13)
 [node name="CameraRig" parent="." unique_id=27710535 node_paths=PackedStringArray("target") instance=ExtResource("r_camera")]
 target = NodePath("../Player")
 waist_high_dungeon_walls = true
+dungeon_wall_visual_height = 3.0
 wall_occlusion_fade_enabled = false
 
 [node name="Bullets" type="Node3D" parent="." unique_id=651819993]

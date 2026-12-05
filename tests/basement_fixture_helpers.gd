@@ -63,6 +63,15 @@ func press_f() -> void:
 	await ticks(2)
 
 func solve_box_room(room: Node, physically_walk := false) -> void:
+	if room.has_method("activate"):
+		for index in room.seal_count:
+			var control = room.get_node("Control%d" % (index + 1))
+			await place(control.global_position + Vector3(0, 0.2, 1.2))
+			check(control._someone_can_interact(), "native lever/seal F prompt")
+			await press_f()
+			await ticks(5)
+			check(room.activated.has(index), "F activates restored lever/seal")
+		return
 	var reference = JSON.parse_string(FileAccess.get_file_as_string("res://tests/box_puzzle_reference.json"))[room.puzzle_tier - 1]
 	check(reference.min_pushes == (4 if room.puzzle_tier == 1 else 9), "independent minimum push count")
 	await place(room.to_global(room.cell_position(Vector2i(reference.start[0], reference.start[1]))) + Vector3.UP * 0.2)

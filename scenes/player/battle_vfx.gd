@@ -13,6 +13,24 @@ const SKILL_VFX_SPEED_SCALE := 1.2
 const SOUND_ROOT := "res://assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/"
 static var _pixel_frames_cache: Dictionary = {}
 static var _pvfx_frames_cache: Dictionary = {}
+static var _sound_cache: Dictionary = {}
+
+
+## Loading uses the same caches as live combat; no temporary gameplay actors.
+static func prepare_frames(source: String, effect_id: String) -> SpriteFrames:
+	return _load_status_frames(source, effect_id)
+
+
+static func prepare_sound(relative_path: String) -> AudioStream:
+	if _sound_cache.has(relative_path):
+		return _sound_cache[relative_path] as AudioStream
+	var path := SOUND_ROOT + relative_path
+	if not ResourceLoader.exists(path, "AudioStream"):
+		return null
+	var stream := load(path) as AudioStream
+	if stream != null:
+		_sound_cache[relative_path] = stream
+	return stream
 
 
 static func slash(parent: Node3D, position: Vector3, form: String, direction: Vector3, scale: float = 0.42) -> Node3D:
@@ -342,11 +360,8 @@ static func play_skill_sound(parent: Node3D, skill_id: String) -> void:
 			volume_db = -8.0
 		"wind_hit": relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 1.ogg"
 		_: return
-	var sound_path := SOUND_ROOT + relative_path
 	# Exported audio uses imported-resource remaps; the original OGG may be absent.
-	if not ResourceLoader.exists(sound_path, "AudioStream"):
-		return
-	var stream: AudioStream = load(sound_path) as AudioStream
+	var stream := prepare_sound(relative_path)
 	if stream == null:
 		return
 	var audio := AudioStreamPlayer.new()

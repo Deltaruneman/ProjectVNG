@@ -3,6 +3,7 @@ extends CanvasLayer
 signal finished(success: bool)
 signal processing_frame
 const ART := preload("res://ui/arcana_theme.gd")
+const COMBAT_WARMUP := preload("res://ui/combat_warmup.gd")
 const MIN_DISPLAY_SECONDS := 0.45
 var busy := false
 var _error := false
@@ -20,10 +21,15 @@ var _elapsed := 0.0
 var _started_at := 0
 var _restore_pause := false
 var _previous_mouse := Input.MOUSE_MODE_VISIBLE
+var _combat_warmup: Node
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 180
+	_combat_warmup = COMBAT_WARMUP.new()
+	add_child(_combat_warmup)
+	_combat_warmup.progressed.connect(func(completed: int, total: int) -> void:
+		_progress.value = 85.0 + 14.0 * float(completed) / float(total))
 	_root = Control.new()
 	_root.name = "SceneLoading"
 	_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -182,7 +188,7 @@ func _load(path: String) -> void:
 	while true:
 		var progress: Array = []
 		var status := ResourceLoader.load_threaded_get_status(path,progress)
-		if not progress.is_empty(): _progress.value = maxf(_progress.value,float(progress[0])*90.0)
+		if not progress.is_empty(): _progress.value = maxf(_progress.value,float(progress[0])*80.0)
 		if status == ResourceLoader.THREAD_LOAD_LOADED: break
 		if status in [ResourceLoader.THREAD_LOAD_FAILED,ResourceLoader.THREAD_LOAD_INVALID_RESOURCE]:
 			_fail(path)
@@ -193,7 +199,7 @@ func _load(path: String) -> void:
 	if packed == null:
 		_fail(path)
 		return
-	_progress.value = 95
+	_progress.value = 85
 	_status.text = "Đang mở hành trình…"
 	var remaining := MIN_DISPLAY_SECONDS-float(Time.get_ticks_msec()-_started_at)/1000.0
 	if remaining>0: await get_tree().create_timer(remaining).timeout
@@ -205,6 +211,9 @@ func _load(path: String) -> void:
 		return
 	await get_tree().scene_changed
 	await RenderingServer.frame_post_draw
+	if get_tree().current_scene is Stage and not _combat_warmup.prepared:
+		_status.text = "Đang chuẩn bị hiệu ứng chiến đấu…"
+		await _combat_warmup.prepare()
 	_progress.value = 100
 	_status.text = "Đã sẵn sàng"
 	await get_tree().create_timer(0.1).timeout

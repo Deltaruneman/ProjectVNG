@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://du4gu6x46tb3g" path="res://levels/objects/room/fall_zone.gd" id="r_fzone"]
 [ext_resource type="MeshLibrary" uid="uid://6qsq1khaqva3" path="res://assets/meshes/KKD_library.tres" id="r_kkd"]
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="r_mvp"]
-[ext_resource type="Script" uid="uid://ddrqk72ngkeg7" path="res://scripts/grid_pathfinder.gd" id="r_pathfinder"]
+[ext_resource type="Script" path="res://levels/level_1/basement_expansion/navigation.gd" id="r_pathfinder"]
 [ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="r_player"]
 [ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="r_room"]
 [ext_resource type="Script" uid="uid://d2g47jkbtln4" path="res://levels/stage.gd" id="r_stage"]
@@ -25,6 +25,8 @@
 [ext_resource type="Script" path="res://ui/area_name_region.gd" id="n195_region"]
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
 [ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
+
+[ext_resource type="Script" path="res://levels/level_1/basement_compact/route_guide.gd" id="garden_route"]
 
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
@@ -279,6 +281,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, -15)
 
 [node name="CameraRig" parent="." unique_id=1564024749 node_paths=PackedStringArray("target") instance=ExtResource("r_camera")]
 waist_high_dungeon_walls = true
+dungeon_wall_visual_height = 3.0
 wall_occlusion_fade_enabled = false
 target = NodePath("../Player")
 
@@ -317,3 +320,10 @@ id = "b3_annex_return"
 target_stage = "res://levels/level_1/basement_2.tscn"
 target_spawn = "b2_annex_from_b3"
 caption = "Xuống B2 · khu mở rộng"
+
+[node name="RouteGuide" type="Node3D" parent="."]
+script = ExtResource("garden_route")
+floor_number = 3
+
+[node name="Exit" type="Marker3D" parent="RouteGuide"]
+position = Vector3(68, 1, 19)

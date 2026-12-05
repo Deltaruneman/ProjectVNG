@@ -1,0 +1,92 @@
+[
+  {
+    "file": "levels/level_1/basement_1.tscn",
+    "source": "7ff4e5d08419e89740a2acd889f8c1966d6397f8655512727512c24cc0cb02f4",
+    "trial": "7ff4e5d08419e89740a2acd889f8c1966d6397f8655512727512c24cc0cb02f4",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_2.tscn",
+    "source": "692491df678257c91f8cad41cdbe777c287c0c84ea2258570dcac0edc6e4815c",
+    "trial": "692491df678257c91f8cad41cdbe777c287c0c84ea2258570dcac0edc6e4815c",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_3.tscn",
+    "source": "bb0a4f4374c001a9d04966aca22c49bbeee340e2a7abf46280c9c9fd9f99fdd8",
+    "trial": "bb0a4f4374c001a9d04966aca22c49bbeee340e2a7abf46280c9c9fd9f99fdd8",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/mechanism.gd",
+    "source": "d0115c410043a97c1c68ee0a0feda49618ec3bb5b5666ef6ddc2d8ed28642905",
+    "trial": "d0115c410043a97c1c68ee0a0feda49618ec3bb5b5666ef6ddc2d8ed28642905",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/mechanism.gd.uid",
+    "source": "e8489a255626b1a5bed48857353ae3d94e7bf4618fdb67161056249f08aa7c0f",
+    "trial": "e8489a255626b1a5bed48857353ae3d94e7bf4618fdb67161056249f08aa7c0f",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/mechanism.tscn",
+    "source": "0a912b3cdcb400c1cd52b24837a97e162adfbf029a2192affdc6f58465d90124",
+    "trial": "0a912b3cdcb400c1cd52b24837a97e162adfbf029a2192affdc6f58465d90124",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/mechanism_room.gd",
+    "source": "af684be42a4454756db12ed14b991618657969d3a9c05771d0fccc076954dc37",
+    "trial": "af684be42a4454756db12ed14b991618657969d3a9c05771d0fccc076954dc37",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/mechanism_room.gd.uid",
+    "source": "9d34ed1f331ed34335736fae60d2c1eae46d7b778770dd6ea892a798ed4eb90b",
+    "trial": "9d34ed1f331ed34335736fae60d2c1eae46d7b778770dd6ea892a798ed4eb90b",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/mechanism_room.tscn",
+    "source": "3fe806815d6077403a57d58186cb2f03ddf8825410b7f726a53ad926fd89bd35",
+    "trial": "3fe806815d6077403a57d58186cb2f03ddf8825410b7f726a53ad926fd89bd35",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/two_seal_room.tscn",
+    "source": "a9df227be6179cc4780ffa02176d22ce781d496b02947731bd6021ddbe74b154",
+    "trial": "a9df227be6179cc4780ffa02176d22ce781d496b02947731bd6021ddbe74b154",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/route_guide.gd",
+    "source": "f2d70409c5c1037ef1f5e866a324e1bbf392c38d3c3b0c01228d71a3be09d29b",
+    "trial": "f2d70409c5c1037ef1f5e866a324e1bbf392c38d3c3b0c01228d71a3be09d29b",
+    "matches": true
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "source": "8f1adbde8773833ad4fde2d62de32e1d737798d08e64b53e36f8d1d4b1d1ee03",
+    "trial": "8f1adbde8773833ad4fde2d62de32e1d737798d08e64b53e36f8d1d4b1d1ee03",
+    "matches": true
+  },
+  {
+    "file": "tests/basement_fixture_helpers.gd",
+    "source": "6db9eb295be20e15a50b8ddbe6ba783387844885575135f19a62deacc46ce24f",
+    "trial": "6db9eb295be20e15a50b8ddbe6ba783387844885575135f19a62deacc46ce24f",
+    "matches": true
+  },
+  {
+    "file": "tests/restore_walls_mechanisms_garden_check.gd",
+    "source": "09963803cff5a3ccbda3b088f78b6040a592832cb30a24c3ac16c0f3abdeb489",
+    "trial": "09963803cff5a3ccbda3b088f78b6040a592832cb30a24c3ac16c0f3abdeb489",
+    "matches": true
+  },
+  {
+    "file": "tests/restore_walls_mechanisms_garden_check.gd.uid",
+    "source": "0206cac64fcfd0c2a2d21c4d71138a715aee7f57c3116c0a5ba7daaef50b8854",
+    "trial": "0206cac64fcfd0c2a2d21c4d71138a715aee7f57c3116c0a5ba7daaef50b8854",
+    "matches": true
+  }
+]

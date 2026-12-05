@@ -28,6 +28,7 @@ var load_notice := ""
 var _focused := true
 
 func _ready() -> void:
+	preload("res://ui/ui_fonts.gd").install()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	defaults = BASE.duplicate(true)
 	for action: String in ACTIONS:

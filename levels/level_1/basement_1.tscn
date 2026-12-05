@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" path="res://levels/level_1/encounter_doorway.tscn" id="encounter_doorway"]
 [ext_resource type="Script" uid="uid://bntrvbw6cejev" path="res://levels/level_1/hidden_room_reveal.gd" id="hidden_reveal"]
 [ext_resource type="PackedScene" path="res://levels/objects/lava_tile/lava_tile.tscn" id="lava_tile"]
-[ext_resource type="PackedScene" path="res://levels/objects/spike_tile/spike_tile.tscn" id="spike_tile"]
 [ext_resource type="PackedScene" path="res://levels/objects/magic_tile/magic_tile.tscn" id="magic_tile"]
 [ext_resource type="PackedScene" path="res://levels/objects/layouts/b1_crypt.tscn" id="n160_layout"]
 [ext_resource type="PackedScene" uid="uid://bvuea83ihdm3r" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="n187_barrels"]
@@ -23,7 +22,7 @@
 [ext_resource type="Script" uid="uid://bx8kvngdcg8yb" path="res://levels/level_1/basement_expansion/navigation.gd" id="n189_navigation"]
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/slime_room.tscn" id="n189_room"]
 [ext_resource type="Script" uid="uid://bu14ahiytxobr" path="res://levels/level_1/basement_compact/route_guide.gd" id="n190_guide"]
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/box_room.tscn" id="n190_puzzle"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/mechanism_room.tscn" id="n190_puzzle"]
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/return_passage.tscn" id="n190_return"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
@@ -48,6 +47,7 @@
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="secret_hurt"]
 [ext_resource type="Script" uid="uid://bnrpc1cgos3cn" path="res://levels/level_1/secret_wall.gd" id="secret_wall"]
 [ext_resource type="PackedScene" path="res://levels/objects/npc/basement_side_npc.tscn" id="side_room_npc"]
+[ext_resource type="PackedScene" path="res://levels/objects/spike_tile/spike_tile.tscn" id="spike_tile"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="training_dummy"]
 [ext_resource type="Texture2D" uid="uid://dq6g2oucijypw" path="res://assets/npc/Traveler.png" id="traveler_texture"]
 
@@ -201,11 +201,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 1.02, 20)
 [node name="LavaTile2" parent="B1/Room1" unique_id=1218151404 instance=ExtResource("lava_tile")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.049517, 1.02, 20)
 
-[node name="SpikeTileA" parent="B1/Room1" instance=ExtResource("spike_tile")]
-position = Vector3(19, 1.02, 18)
+[node name="SpikeTileA" parent="B1/Room1" unique_id=1804719106 instance=ExtResource("spike_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1.02, 18)
 
-[node name="SpikeTileB" parent="B1/Room1" instance=ExtResource("spike_tile")]
-position = Vector3(23, 1.02, 18)
+[node name="SpikeTileB" parent="B1/Room1" unique_id=1811304139 instance=ExtResource("spike_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1.02, 18)
 
 [node name="Doorway" type="GridMap" parent="B1/Room1" unique_id=1966812556]
 transform = Transform3D(1.796407, 0, 0, 0, 1, 0, 0, 0, 0.6, 17, 1, 25)
@@ -224,7 +224,6 @@ data = {
 [node name="Exit1" type="Node3D" parent="B1/Room1/Gates" unique_id=1520762630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1, 25)
 script = ExtResource("b1_kaykit_gate")
-start_open = false
 
 [node name="Torches" type="Node3D" parent="B1/Room1" unique_id=1556221555]
 
@@ -483,22 +482,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 1, 77)
 transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 57, 1, 93)
 start_open = false
 
-[node name="Hazards" type="Node3D" parent="B1/Room3"]
+[node name="Hazards" type="Node3D" parent="B1/Room3" unique_id=1518654301]
 
-[node name="LavaWest" parent="B1/Room3/Hazards" instance=ExtResource("lava_tile")]
-position = Vector3(65, 1.02, 89)
+[node name="LavaWest" parent="B1/Room3/Hazards" unique_id=1349842646 instance=ExtResource("lava_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 1.02, 89)
 
-[node name="SpikeEast1" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
-position = Vector3(83, 1.02, 89)
+[node name="SpikeEast1" parent="B1/Room3/Hazards" unique_id=1944330915 instance=ExtResource("spike_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 1.02, 89)
 
-[node name="SpikeEast2" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
-position = Vector3(85, 1.02, 89)
+[node name="SpikeEast2" parent="B1/Room3/Hazards" unique_id=1243559918 instance=ExtResource("spike_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 1.02, 89)
 
-[node name="SpikeEast3" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
-position = Vector3(83, 1.02, 91)
+[node name="SpikeEast3" parent="B1/Room3/Hazards" unique_id=653411683 instance=ExtResource("spike_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 1.02, 91)
 
-[node name="SpikeEast4" parent="B1/Room3/Hazards" instance=ExtResource("spike_tile")]
-position = Vector3(85, 1.02, 91)
+[node name="SpikeEast4" parent="B1/Room3/Hazards" unique_id=1707178726 instance=ExtResource("spike_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 1.02, 91)
 
 [node name="Torches" type="Node3D" parent="B1/Room3" unique_id=273326216]
 
@@ -947,6 +946,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 13)
 [node name="CameraRig" parent="." unique_id=2041098291 node_paths=PackedStringArray("target") instance=ExtResource("r_camera")]
 target = NodePath("../Player")
 waist_high_dungeon_walls = true
+dungeon_wall_visual_height = 3.0
 wall_occlusion_fade_enabled = false
 
 [node name="Bullets" type="Node3D" parent="." unique_id=973841581]

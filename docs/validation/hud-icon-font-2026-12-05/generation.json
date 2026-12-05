@@ -1,0 +1,23 @@
+{
+  "tool": "Built-in image_gen",
+  "transparent_background": true,
+  "prompts": [
+    {
+      "asset": "assets/ui/hud_symbols/health-heart-v1.png",
+      "prompt": "A single health heart icon for a dark fantasy pixel art game HUD, clearly recognizable broad red heart silhouette, ruby red fill, tiny ivory highlight upper left, dark burgundy outline and a subtle antique gold outer edge. Crisp chunky pixel clusters on an intentional 32 by 32 logical pixel grid, nearest-neighbor appearance. Centered isolated icon occupies 80 percent of square canvas, generous transparent padding. Must read clearly displayed at 16 pixels. No letters, no numbers, no text, no frame, no panel, no cast shadow, no background. True transparent alpha background."
+    },
+    {
+      "asset": "assets/ui/hud_symbols/empty-active-v1.png",
+      "prompt": "A single unassigned magic ability slot icon for a dark fantasy pixel art game HUD. An elegant hollow diamond rune in muted desaturated teal gray stone and antique gold, dark slate outline, small cyan glint at top left. Clearly hollow center and subdued idle appearance; not a filled gemstone, not a button. Crisp chunky pixel clusters on an intentional 32 by 32 logical pixel grid, nearest-neighbor appearance. Centered isolated icon occupies 70 percent of square canvas, generous transparent padding. Must read clearly displayed at 24 pixels. No letters, numbers, text, labels, surrounding frame, panel, cast shadow or background. True transparent alpha background."
+    },
+    {
+      "asset": "assets/ui/hud_symbols/empty-ultimate-v1.png",
+      "prompt": "A single unassigned ultimate ability slot icon for a dark fantasy pixel art game HUD. Hollow five pointed celestial star rune, muted antique gold and desaturated lavender gray, dark slate pixel outline, a tiny ivory glint at the upper tip. Clearly hollow center and subdued idle appearance; not bright ready or equipped. Crisp chunky pixel clusters on an intentional 32 by 32 logical pixel grid, nearest-neighbor appearance. Centered isolated icon occupies 75 percent of square canvas, generous transparent padding. Must read clearly displayed at 24 pixels. No letters, numbers, text, labels, surrounding frame, panel, cast shadow or background. True transparent alpha background."
+    }
+  ],
+  "import": {
+    "size_limit": 64,
+    "filter": "nearest",
+    "preserve_generated_source": true
+  }
+}

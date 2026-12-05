@@ -1,6 +1,7 @@
 extends Control
 
 const ART := preload("res://ui/arcana_theme.gd")
+const SYMBOLS := preload("res://ui/bitmap_symbols.gd")
 
 var continue_button: Button
 var new_button: Button
@@ -12,6 +13,7 @@ var confirmation_panel: PanelContainer
 var confirmation_back: Button
 var confirmation_start: Button
 var _confirmation_title: Label
+var _confirmation_icon: TextureRect
 var _confirmation_message: Label
 var _confirmation_scroll: ScrollContainer
 var _achievement_scroll_frame: Control
@@ -233,11 +235,13 @@ func _build_confirmation() -> void:
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 6)
 	confirmation_panel.add_child(body)
-	_confirmation_title = _label("⚠  Bắt đầu hành trình mới?", 20, Color("f6bf55"))
+	_confirmation_title = _label("Bắt đầu hành trình mới?", 20, Color("f6bf55"))
 	_confirmation_title.name = "DialogTitle"
 	_confirmation_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_confirmation_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_child(_confirmation_title)
+	var heading := SYMBOLS.heading(_confirmation_title, "warning")
+	_confirmation_icon = heading.get_child(0)
+	body.add_child(heading)
 	body.add_child(HSeparator.new())
 	var achievement_progress_margin := MarginContainer.new()
 	achievement_progress_margin.add_theme_constant_override("margin_left", 4)
@@ -547,7 +551,7 @@ func _ask_new_game() -> void:
 	if _starting: return
 	_return_focus = get_viewport().gui_get_focus_owner()
 	if SaveSystem.has_save():
-		_set_confirmation_copy("⚠  Bắt đầu hành trình mới?", "Tiến trình hiện tại của Foxy sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới", false)
+		_set_confirmation_copy("Bắt đầu hành trình mới?", "Tiến trình hiện tại của Foxy sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới", false)
 		confirmation_shade.show()
 		confirmation_panel.show()
 		(confirmation_back as Button).grab_focus()
@@ -588,6 +592,7 @@ func _set_confirmation_copy(title: String, message: String, action_text: String,
 	_confirmation_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if tall else ScrollContainer.SCROLL_MODE_DISABLED
 	_confirmation_scroll.scroll_vertical = 0
 	_confirmation_title.text = title
+	_confirmation_icon.texture = SYMBOLS.texture("trophy" if tall else "warning")
 	_confirmation_message.text = message
 	_confirmation_message.custom_minimum_size.y = 44.0
 	_confirmation_message.add_theme_font_size_override("font_size", 16)
@@ -665,13 +670,9 @@ func _add_achievement_card(achievement: Dictionary) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	margin.add_child(row)
-	var icon := Label.new()
-	icon.text = str(achievement.get("icon", "◇"))
-	icon.add_theme_font_size_override("font_size", 18)
-	icon.add_theme_color_override("font_color", Color("e4b75f") if unlocked else Color("656a78"))
-	icon.custom_minimum_size.x = 24
-	icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	icon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var icon := SYMBOLS.view(str(achievement.get("icon", "trophy")), Vector2(30, 30))
+	icon.name = "AchievementIcon"
+	icon.modulate = Color.WHITE if unlocked else Color(0.52, 0.55, 0.64, 0.8)
 	row.add_child(icon)
 	var detail := RichTextLabel.new()
 	detail.bbcode_enabled = true
@@ -706,11 +707,14 @@ func _add_achievement_card(achievement: Dictionary) -> void:
 		badge_label.text = "ĐÃ MỞ"
 		badge_label.add_theme_font_size_override("font_size", 9)
 		badge_label.add_theme_color_override("font_color", Color("f2d28e"))
-		badge.add_child(badge_label)
+		var badge_row := HBoxContainer.new()
+		badge_row.add_child(SYMBOLS.view("check", Vector2(14, 14)))
+		badge_row.add_child(badge_label)
+		badge.add_child(badge_row)
 
 func _show_achievements() -> void:
 	_return_focus = get_viewport().gui_get_focus_owner()
-	_set_confirmation_copy("✦  Thành tựu", "", "Đóng", false, true)
+	_set_confirmation_copy("Thành tựu", "", "Đóng", false, true)
 	confirmation_panel.set_meta("action", "info")
 	var achievements := _achievement_entries()
 	_clear_achievement_cards()
