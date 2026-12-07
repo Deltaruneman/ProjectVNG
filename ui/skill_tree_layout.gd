@@ -179,6 +179,13 @@ var _confirm_home: Node
 var _confirm_home_index := 0
 var _sheet_cache: Dictionary = {}
 var _sheet_bounds: Dictionary = {}
+var _guided_tutorial_active := false
+var _guided_tutorial_step := ""
+var _guided_skill_id := ""
+var _tutorial_overlay: Control
+var _tutorial_hint: Label
+var _tutorial_frame: Panel
+var _tutorial_panels: Array[ColorRect] = []
 
 
 func _ready() -> void:
@@ -192,6 +199,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	_build()
+	_build_tutorial_spotlight()
 	call_deferred("_layout_book")
 	GameManager.skill_progress_changed.connect(_refresh)
 	_refresh()
@@ -206,6 +214,149 @@ func _notification(what: int) -> void:
 func _process(_delta: float) -> void:
 	if visible:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if _guided_tutorial_active:
+		_advance_guided_tutorial()
+		_update_tutorial_spotlight()
+
+
+func begin_guided_upgrade_tutorial() -> bool:
+	if not _is_open or _transitioning:
+		return false
+	if _tab != "weapon":
+		_turn_to_tab("weapon")
+		return false
+	var required_points := 2 if GameManager.weapon_form.is_empty() else 1
+	if GameManager.skill_points < required_points:
+		return false
+	_guided_tutorial_active = true
+	_guided_tutorial_step = "choose_form" if GameManager.weapon_form.is_empty() else "choose_skill"
+	if _guided_target() == null:
+		_guided_tutorial_active = false
+		_guided_tutorial_step = ""
+		return false
+	_tutorial_overlay.show()
+	_update_tutorial_spotlight()
+	return true
+
+
+func is_guided_upgrade_tutorial_complete() -> bool:
+	return not _guided_tutorial_active and _guided_tutorial_step == "complete"
+
+
+func _build_tutorial_spotlight() -> void:
+	_tutorial_overlay = Control.new()
+	_tutorial_overlay.name = "GuidedUpgradeSpotlight"
+	_tutorial_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_tutorial_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tutorial_overlay.z_index = 1000
+	_tutorial_overlay.z_as_relative = false
+	_tutorial_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	_tutorial_overlay.hide()
+	add_child(_tutorial_overlay)
+	for panel_name in ["Top", "Bottom", "Left", "Right"]:
+		var panel := ColorRect.new()
+		panel.name = panel_name
+		panel.color = Color(0.015, 0.012, 0.025, 0.84)
+		panel.mouse_filter = Control.MOUSE_FILTER_STOP
+		_tutorial_overlay.add_child(panel)
+		_tutorial_panels.append(panel)
+	_tutorial_frame = Panel.new()
+	_tutorial_frame.name = "FocusFrame"
+	_tutorial_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var frame_style := StyleBoxFlat.new()
+	frame_style.bg_color = Color(0, 0, 0, 0)
+	frame_style.border_color = Color("ffe18a")
+	frame_style.set_border_width_all(3)
+	frame_style.set_corner_radius_all(7)
+	_tutorial_frame.add_theme_stylebox_override("panel", frame_style)
+	_tutorial_overlay.add_child(_tutorial_frame)
+	_tutorial_hint = Label.new()
+	_tutorial_hint.name = "Instruction"
+	_tutorial_hint.anchor_left = 0.5
+	_tutorial_hint.anchor_right = 0.5
+	_tutorial_hint.anchor_top = 0.04
+	_tutorial_hint.anchor_bottom = 0.04
+	_tutorial_hint.offset_left = -350
+	_tutorial_hint.offset_right = 350
+	_tutorial_hint.offset_bottom = 74
+	_tutorial_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tutorial_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_tutorial_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tutorial_hint.add_theme_font_size_override("font_size", 21)
+	_tutorial_hint.add_theme_color_override("font_color", Color("fff2cf"))
+	_tutorial_hint.add_theme_color_override("font_outline_color", Color("17111c"))
+	_tutorial_hint.add_theme_constant_override("outline_size", 5)
+	_tutorial_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tutorial_overlay.add_child(_tutorial_hint)
+
+
+func _guided_target() -> Control:
+	if not is_instance_valid(_active_graph):
+		return null
+	var nodes := _active_graph.find_children("*", "Control", true, false)
+	if _guided_tutorial_step == "choose_form":
+		for candidate in nodes:
+			if candidate is SkillTreeNode and candidate.action_label == "CHỌN NGUYÊN TỐ" and candidate.action_available:
+				return candidate as Control
+	elif _guided_tutorial_step == "confirm_form" or _guided_tutorial_step == "confirm_skill":
+		return _confirm_button if is_instance_valid(_confirm_button) and _confirm_button.visible and not _confirm_button.disabled else null
+	elif _guided_tutorial_step == "choose_skill":
+		for candidate in nodes:
+			if candidate is SkillTreeNode and str(candidate.get_meta("guided_skill_id", "")).begins_with("active_") and candidate.action_available and not candidate.purchased:
+				return candidate as Control
+	return null
+
+
+func _advance_guided_tutorial() -> void:
+	if _guided_tutorial_step == "confirm_form" and not GameManager.weapon_form.is_empty():
+		_guided_tutorial_step = "choose_skill"
+	elif _guided_tutorial_step == "confirm_skill" and GameManager.unlocked_skills.has(_guided_skill_id):
+		_guided_tutorial_step = "complete"
+		_guided_tutorial_active = false
+		_tutorial_overlay.hide()
+	elif _guided_tutorial_step == "choose_form" and is_instance_valid(_selected_node) and _selected_node.action_label == "CHỌN NGUYÊN TỐ":
+		_guided_tutorial_step = "confirm_form"
+	elif _guided_tutorial_step == "choose_skill" and is_instance_valid(_selected_node):
+		var selected_id := str(_selected_node.get_meta("guided_skill_id", ""))
+		if selected_id.begins_with("active_") and _selected_node.action_available:
+			_guided_skill_id = selected_id
+			_guided_tutorial_step = "confirm_skill"
+
+
+func _update_tutorial_spotlight() -> void:
+	if not is_instance_valid(_tutorial_overlay) or not _guided_tutorial_active:
+		return
+	var instructions := {
+		"choose_form": "BƯỚC 1 · Bấm nguyên tố đang sáng.",
+		"confirm_form": "BƯỚC 2 · Bấm xác nhận để chọn nguyên tố.",
+		"choose_skill": "BƯỚC 3 · Bấm kỹ năng đầu tiên đang sáng.",
+		"confirm_skill": "BƯỚC 4 · Bấm xác nhận để học kỹ năng bằng SP.",
+	}
+	_tutorial_hint.text = str(instructions.get(_guided_tutorial_step, ""))
+	var target := _guided_target()
+	if target == null or not target.is_visible_in_tree():
+		for panel in _tutorial_panels:
+			panel.position = Vector2.ZERO
+			panel.size = _tutorial_overlay.size
+		_tutorial_frame.hide()
+		return
+	var overlay_inverse := _tutorial_overlay.get_global_transform_with_canvas().affine_inverse()
+	var target_transform := overlay_inverse * target.get_global_transform_with_canvas()
+	var focus_rect: Rect2 = (target_transform * Rect2(Vector2.ZERO, target.size)).grow(10.0)
+	var bounds := Rect2(Vector2.ZERO, _tutorial_overlay.size)
+	focus_rect = focus_rect.intersection(bounds)
+	var regions: Array[Rect2] = [
+		Rect2(0, 0, bounds.size.x, focus_rect.position.y),
+		Rect2(0, focus_rect.end.y, bounds.size.x, bounds.end.y - focus_rect.end.y),
+		Rect2(0, focus_rect.position.y, focus_rect.position.x, focus_rect.size.y),
+		Rect2(focus_rect.end.x, focus_rect.position.y, bounds.end.x - focus_rect.end.x, focus_rect.size.y),
+	]
+	for index in _tutorial_panels.size():
+		_tutorial_panels[index].position = regions[index].position
+		_tutorial_panels[index].size = regions[index].size
+	_tutorial_frame.position = focus_rect.position
+	_tutorial_frame.size = focus_rect.size
+	_tutorial_frame.show()
 
 
 func _match_parent_canvas_scale() -> void:
@@ -220,6 +371,9 @@ func _match_parent_canvas_scale() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _guided_tutorial_active and (event.is_action_pressed("skill_tree") or event.is_action_pressed("ui_cancel") or (event is InputEventMouseButton and event.button_index >= MOUSE_BUTTON_WHEEL_UP and event.button_index <= MOUSE_BUTTON_WHEEL_DOWN)):
+		get_viewport().set_input_as_handled()
+		return
 	if is_instance_valid(_reset_shade) and _reset_shade.visible:
 		if event.is_action_pressed("ui_cancel"):
 			_close_skill_tree_reset()
@@ -258,6 +412,8 @@ func _notify_hud(open: bool) -> void:
 
 
 func set_open(open: bool) -> void:
+	if _guided_tutorial_active and not open:
+		return
 	# Never capture a pause owned by a cinematic or another gameplay system.
 	# Our own opening/closing transitions may still reverse while paused.
 	if open and GameManager.is_dialogue_active():
@@ -734,7 +890,7 @@ func _build_weapon_tree() -> void:
 		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP.\n\nCuộn để thu/phóng; chuột trái hoặc giữa để kéo cây."
 	else:
 		_description_title.text = "DAO GĂM · %s" % str(_form_data(current_form).short).to_upper()
-		_description_body.text = "Chỉ trang bị hai phép vào Z / X; chọn phép đã học để đổi ô. Tuyệt kỹ đang chọn dùng C. Mở chiêu ở Lv1 / Lv3 / Lv5 / Lv8; tuyệt kỹ ở Lv5 / Lv10. Chiêu tốn 1 / 1 / 2 / 2 SP, tuyệt kỹ tốn 3 / 4 SP. Rê chuột hoặc chọn nút để xem hiệu ứng và điều kiện."
+		_description_body.text = "Chỉ trang bị hai phép vào Z / X; chọn phép đã học để đổi ô. Tuyệt kỹ đang chọn dùng C. Học chiêu theo thứ tự nhánh và điều kiện tiên quyết; chiêu tốn 1 / 1 / 2 / 2 SP, tuyệt kỹ tốn 3 / 4 SP. Không yêu cầu cấp nhân vật. Rê chuột hoặc chọn nút để xem hiệu ứng."
 	var graph: SkillTreeGraph = TREE_GRAPH.new()
 	_prepare_graph(graph)
 	var root_color := Color("e5d08d")
@@ -766,10 +922,9 @@ func _build_weapon_tree() -> void:
 	var active_positions: Array[Vector2] = [Vector2(0.18, 0.50), Vector2(0.39, 0.50), Vector2(0.61, 0.50), Vector2(0.82, 0.50)]
 	for index in active_names.size():
 		var skill_id := "active_%s_%d" % [current_form, index + 1]
-		var required: int = [1, 3, 5, 8][index]
 		var position: Vector2 = active_positions[index]
 		graph.add_link(form_position if index == 0 else active_positions[index - 1], position, form_color.darkened(0.3), GameManager.unlocked_skills.has(skill_id))
-		_add_skill_node(graph, position, skill_id, str(active_names[index]), str(short_names[index]), str(index + 1), required, str(SKILL_DESCRIPTIONS.get(active_names[index], "Kỹ năng vũ khí.")), false, form_color)
+		_add_skill_node(graph, position, skill_id, str(active_names[index]), str(short_names[index]), str(index + 1), str(SKILL_DESCRIPTIONS.get(active_names[index], "Kỹ năng vũ khí.")), false, form_color)
 
 	var ultimate_names: Array = ULTIMATE_SKILLS[current_form]
 	var ultimate_short: Array = ULTIMATE_SHORT_NAMES[current_form]
@@ -789,8 +944,7 @@ func _build_weapon_tree() -> void:
 	graph.add_link(active_positions[3], ultimate_positions[1], form_color.darkened(0.45), GameManager.unlocked_skills.has("active_%s_4" % current_form))
 	for index in ultimate_names.size():
 		var skill_id := "ultimate_%s_%d" % [current_form, index + 1]
-		var required: int = [5, 10][index]
-		_add_skill_node(graph, ultimate_positions[index], skill_id, str(ultimate_names[index]), str(ultimate_short[index]), "C", required, str(SKILL_DESCRIPTIONS.get(ultimate_names[index], "Tuyệt kỹ.")), true, form_color)
+		_add_skill_node(graph, ultimate_positions[index], skill_id, str(ultimate_names[index]), str(ultimate_short[index]), "C", str(SKILL_DESCRIPTIONS.get(ultimate_names[index], "Tuyệt kỹ.")), true, form_color)
 
 
 func _choose_active_slot(skill_id: String) -> void:
@@ -827,15 +981,15 @@ func _add_evolution_node(graph: SkillTreeGraph, position: Vector2, data: Diction
 	var rank := int(GameManager.skill_allocations.get(data.id, 0))
 	var cost := GameManager.skill_point_cost(str(data.id))
 	var can_buy := GameManager.can_purchase_skill(str(data.id))
-	var tooltip := "%s\n%s\nCần mở kỹ năng nhánh · Yêu cầu Lv%d · Tốn %d SP" % [data.name, data.desc, data.req, cost]
+	var tooltip := "%s\n%s\nCần mở kỹ năng nhánh · Tốn %d SP" % [data.name, data.desc, cost]
 	if rank > 0:
 		tooltip = "%s\n%s\nĐã tiến hóa" % [data.name, data.desc]
 	var purchase_callback := func() -> void:
 		GameManager.spend_skill_point(str(data.id))
-	_make_node(graph, position, str(data.icon), str(data.short), "1/1" if rank > 0 else "%d SP" % cost, color.lightened(0.12), can_buy, rank > 0, false, tooltip, purchase_callback, _skill_icon_path(str(data.icon_asset)), false, "TIẾN HÓA", not GameManager.unlocked_skills.has(str(data.requires)) or GameManager.player_level < int(data.req))
+	_make_node(graph, position, str(data.icon), str(data.short), "1/1" if rank > 0 else "%d SP" % cost, color.lightened(0.12), can_buy, rank > 0, false, tooltip, purchase_callback, _skill_icon_path(str(data.icon_asset)), false, "TIẾN HÓA", not GameManager.unlocked_skills.has(str(data.requires)))
 
 
-func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String, skill_name: String, short_name: String, icon: String, requirement: int, description: String, ultimate: bool, color: Color) -> void:
+func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String, skill_name: String, short_name: String, icon: String, description: String, ultimate: bool, color: Color) -> void:
 	var unlocked: bool = GameManager.unlocked_skills.has(skill_id)
 	var cost := GameManager.skill_point_cost(skill_id)
 	var can_buy := unlocked or GameManager.can_purchase_skill(skill_id)
@@ -845,7 +999,6 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 	if is_selected:
 		rank_text = "C" if ultimate else ("Z" if equipped == 0 else "X")
 	var definition := GameManager.PROGRESSION.definition(skill_id)
-	requirement = int(definition.get("gate", requirement))
 	description += "\n\n" + GameManager.PROGRESSION.combo_description(skill_id)
 	if ultimate:
 		description += "\n\nMỗi tuyệt kỹ đã học tăng 1 bậc tiến hóa cho kiếm, rìu, thương và dao: +1/+2 sát thương cùng hình mới. Kiếm cũ giữ nguyên. Hoàn SP đổi về bậc tương ứng; đổi chiêu đang dùng không đổi bậc."
@@ -854,7 +1007,7 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 		var form := prerequisite.get_slice("_", 1)
 		var prerequisite_name := str(ACTIVE_SKILLS[form][int(prerequisite.get_slice("_", 2)) - 1]) if prerequisite.begins_with("active_") else str({"wind": "Kiếm Gió", "fire": "Kiếm Lửa", "ice": "Kiếm Băng", "lightning": "Kiếm Sấm Sét"}.get(form, form))
 		description += "\nCần học: " + prerequisite_name
-	var tooltip := "%s\n%s\n%s" % [skill_name, description, "Đã mở khóa" if unlocked else "Yêu cầu Lv%d · Tốn %d SP" % [requirement, cost]]
+	var tooltip := "%s\n%s\n%s" % [skill_name, description, "Đã mở khóa" if unlocked else "Tốn %d SP" % cost]
 	var skill_callback := func() -> void:
 		if unlocked:
 			if ultimate: GameManager.select_ultimate_skill(skill_id)
@@ -865,7 +1018,8 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 	if unlocked:
 		action_label = "CHỌN TUYỆT KỸ · C" if ultimate else "TRANG BỊ · Z / X"
 	var prerequisite_missing := definition.has("requires") and not GameManager.skill_allocations.has(str(definition.requires)) and not GameManager.unlocked_skills.has(str(definition.requires))
-	_make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label, not unlocked and (GameManager.player_level < requirement or prerequisite_missing))
+	var skill_node := _make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label, not unlocked and prerequisite_missing)
+	skill_node.set_meta("guided_skill_id", skill_id)
 
 
 func _build_character_tree() -> void:
@@ -903,13 +1057,12 @@ func _build_character_tree() -> void:
 				var previous_id := str(branch_nodes[row - 1].id)
 				graph.add_link(Vector2(columns[column], float(row_positions[row - 1])), position, node_data.color.darkened(0.3), int(GameManager.skill_allocations.get(previous_id, 0)) > 0)
 			var rank := int(GameManager.skill_allocations.get(node_data.id, 0))
-			var required := int(GameManager.PROGRESSION.definition(str(node_data.id)).gate)
 			var cost := GameManager.skill_point_cost(str(node_data.id))
 			var can_buy := GameManager.can_purchase_skill(str(node_data.id))
-			var tooltip := "%s\n%s\nNhánh %s · Yêu cầu Lv%d · %s" % [node_data.name, node_data.desc, node_data.branch, required, "Đã tối đa" if rank >= int(node_data.max) else "Tốn %d SP" % cost]
+			var tooltip := "%s\n%s\nNhánh %s · %s" % [node_data.name, node_data.desc, node_data.branch, "Đã tối đa" if rank >= int(node_data.max) else "Tốn %d SP" % cost]
 			var upgrade_callback := func() -> void:
 				GameManager.spend_skill_point(str(node_data.id))
-			_make_node(graph, position, str(node_data.icon), str(node_data.short), ("%d/%d" % [rank, node_data.max]) + (" · %d SP" % cost if rank < int(node_data.max) else ""), node_data.color, can_buy, rank > 0, false, tooltip, upgrade_callback, "", false, "NÂNG CẤP", GameManager.player_level < required)
+			_make_node(graph, position, str(node_data.icon), str(node_data.short), ("%d/%d" % [rank, node_data.max]) + (" · %d SP" % cost if rank < int(node_data.max) else ""), node_data.color, can_buy, rank > 0, false, tooltip, upgrade_callback, "", false, "NÂNG CẤP")
 
 
 func _make_node(graph: SkillTreeGraph, position: Vector2, icon: String, title: String, rank: String, accent: Color, available: bool, purchased: bool, selected: bool, tooltip: String, callback: Callable = Callable(), icon_path: String = "", prominent_icon: bool = false, action_label: String = "HỌC KỸ NĂNG", locked: bool = false) -> SkillTreeNode:
@@ -1133,7 +1286,7 @@ func _reset_skill_description() -> void:
 		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP."
 	else:
 		_description_title.text = "DAO GĂM · %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
-		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nChỉ trang bị hai phép vào Z / X; chọn phép đã học để đổi ô. Tuyệt kỹ đang chọn dùng C. Mở chiêu ở Lv1 / Lv3 / Lv5 / Lv8; tuyệt kỹ ở Lv5 / Lv10. Rê chuột hoặc chọn nút để xem hiệu ứng, điều kiện và giá."
+		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nChỉ trang bị hai phép vào Z / X; chọn phép đã học để đổi ô. Tuyệt kỹ đang chọn dùng C. Học chiêu theo thứ tự nhánh và điều kiện tiên quyết; không yêu cầu cấp nhân vật. Rê chuột hoặc chọn nút để xem hiệu ứng và giá."
 
 
 func _show_skill_description(source: Control, title: String, description: String, color: Color) -> void:

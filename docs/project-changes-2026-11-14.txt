@@ -35582,3 +35582,17 @@ Lam/Quan. features/visualchanged, HEAD ac9d36e43ff8b6dec2a1246a9e9c5e1dffc531ad.
 - specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: tiêu chí, kết quả, giới hạn.
 
 Godot 4.7.2 import bản sao mã 0, Compatibility 34/34, headless 37/37. Xác nhận hai pha và tín hiệu kết thúc boss qua hàm nhận sát thương, phím F nhặt/mở, nông sản hai loại, trao đúng một bùa, khóa nhận/trừ lặp. Compatibility đổi cảnh thật hai chiều, hồi sinh thật qua GameManager và đọc snapshot từ đĩa. Kiểm tra bằng vị trí/đòn đánh có kiểm soát và dùng luống đã chín. Chưa kiểm toàn trận bằng tay, chờ cây lớn theo thời gian thực hoặc Web. Còn cảnh báo UID vendor/UI và dọn RID/texture/ObjectDB khi thoát. Không dùng save thật, không stage, commit hoặc push.
+========================================================================
+2026-12-07 — TUTORIAL SKILL SPOTLIGHT + LEVEL-FREE SKILL PURCHASES
+User request and clarification: dim the screen, spotlight one real skill-book control at a time and require clicks through first skill purchase; remove character-level requirements from skill upgrades. Owner Bao. Implemented, runtime behavior unverified; no reviewer agreement claimed.
+Included files and purposes:
+- scripts/skill_progression.gd: remove level-gate fields from stat/active/ultimate/evolution definitions, retain existing costs, max ranks, element and prerequisite data.
+- scripts/autoload/game_manager.gd: remove player-level purchase check; retain SP, max-rank, element and prerequisite checks. This commit stages only the purchase-check hunk; nearest-arrival checkpoint edits remain unstaged.
+- ui/skill_tree_layout.gd: level-free node eligibility/text plus pause-safe dark spotlight with one exposed real node/confirm button; blocks other clicks, close, book hotkey and zoom during onboarding. Existing font/book-burst/Arcana edits remain unstaged.
+- levels/level_1/basement_onboarding.gd: start guided purchase during Lesson.BOOK after page open; do not advance to CAST until the spotlight purchase is complete.
+- tests/skill_tree_level_check.gd: update existing level-gate fixture to expect purchases at level 1 and preserve cost/prerequisite checks; not run.
+- specs/001-integrate-basement-stage/tasks.md and validation.md: acceptance/task state, implementation and runtime limitations.
+- docs/project-changes-2026-11-14.txt: cumulative file purposes, integration effects, verification boundary and known limitations.
+Integration: practice book lesson controls the existing SkillTreeLayout overlay. Fresh players follow available form → confirm → available active skill → confirm. Level affects SP earning only; existing transaction/save/equip/combat rules remain. No map/collision/checkpoint behavior changed by this group.
+Verification: source and target state transitions reviewed statically; no Godot tests/runtime run per session instruction. Git diff whitespace check is a pre-commit step. Git index is staged by selected hunks to preserve unrelated pre-existing work.
+Known limitations: coordinate conversion/hole click pass-through and visual legibility across devices not runtime verified; tutorial samples the first listed available element/active skill. Existing unrelated checkpoint/UI/font/backdrop/FX work remains outside this commit. No production saves, source caches/generators, publication or push.

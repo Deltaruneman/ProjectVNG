@@ -16,6 +16,7 @@ var _goal: MeshInstance3D
 var _hits := 0
 var _walked := 0.0
 var _book_seen := false
+var _guided_book_tutorial_started := false
 var _dash_seen := false
 var _dash_origin := Vector3.ZERO
 var _previous_position := Vector3.ZERO
@@ -207,7 +208,12 @@ func _process(delta: float) -> void:
 	var travel := Vector2(position_now.x - _previous_position.x, position_now.z - _previous_position.z).length()
 	_previous_position = position_now
 	if step == Lesson.BOOK and _player.health > 0 and not _player.is_talking and not GameManager.is_changing():
-		if _book_open(): _book_seen = true
+		if _book_open():
+			_book_seen = true
+			if _first_skill().is_empty() and not _guided_book_tutorial_started:
+				var skill_tree := _player.get_node("Hud/SkillTreeLayer/SkillTree")
+				if skill_tree.has_method("begin_guided_upgrade_tutorial"):
+					_guided_book_tutorial_started = skill_tree.call("begin_guided_upgrade_tutorial")
 		# Preserve the existing starting budget; repair only old unprogressed saves
 		# missing the minimum two total points required for form + first spell.
 		var missing := maxi(0, 2 - GameManager.total_skill_points())
@@ -215,7 +221,11 @@ func _process(delta: float) -> void:
 			GameManager.skill_points += missing
 			GameManager.skill_progress_changed.emit()
 			_save_state()
-		if playable and _book_seen and not _book_open() and not _first_skill().is_empty(): _advance()
+		var tutorial_complete := not _guided_book_tutorial_started
+		if _guided_book_tutorial_started:
+			var skill_tree := _player.get_node("Hud/SkillTreeLayer/SkillTree")
+			tutorial_complete = skill_tree.has_method("is_guided_upgrade_tutorial_complete") and skill_tree.call("is_guided_upgrade_tutorial_complete")
+		if playable and _book_seen and tutorial_complete and not _book_open() and not _first_skill().is_empty(): _advance()
 	if playable:
 		_feedback_left = maxf(0, _feedback_left - delta)
 		if _feedback_left == 0 and step < Lesson.DONE: _feedback = ""

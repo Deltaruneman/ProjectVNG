@@ -22,15 +22,13 @@ func _run() -> void:
 	GameManager.set_process(false)
 	for form in ["wind", "fire", "ice", "lightning"]:
 		for prefix in ["active", "ultimate"]:
-			var gates := [1, 3, 5, 8] if prefix == "active" else [5, 10]
-			for i in gates.size():
+			var count := 4 if prefix == "active" else 2
+			for i in count:
 				var id := "%s_%s_%d" % [prefix, form, i + 1]
 				var data := GameManager.PROGRESSION.definition(id)
-				prepare_progress(form, gates[i] - 1)
+				prepare_progress(form, 1)
 				GameManager.skill_allocations[str(data.requires)] = 1
-				check(not GameManager.can_purchase_skill(id) and not GameManager.spend_skill_point(id) and GameManager.skill_points == 100, id + " below level rejects excess SP without spending")
-				GameManager.player_level = gates[i]
-				check(GameManager.can_purchase_skill(id), id + " exact level allows purchase")
+				check(GameManager.can_purchase_skill(id), id + " can be learned at level1 with prerequisite and SP")
 				GameManager.skill_points = 0
 				check(not GameManager.can_purchase_skill(id), id + " still needs SP")
 				GameManager.skill_points = 100
@@ -46,12 +44,11 @@ func _run() -> void:
 	GameManager.skill_points = 0
 	check(not GameManager.can_purchase_skill("char_element"), "character level does not waive SP cost")
 	GameManager.skill_points = 1
-	check(GameManager.can_purchase_skill("char_element"), "character level2 uses level rather than total SP")
-	prepare_progress("wind", 2)
+	GameManager.player_level = 1
+	check(GameManager.can_purchase_skill("char_element"), "character stat can be purchased at level1 with SP")
+	prepare_progress("wind", 1)
 	GameManager.skill_allocations["active_wind_1"] = 1
-	check(not GameManager.can_purchase_skill("evo_wind_return"), "evolution level gate blocks excess SP")
-	GameManager.player_level = 3
-	check(GameManager.can_purchase_skill("evo_wind_return"), "evolution opens at retained numeric level3")
+	check(GameManager.can_purchase_skill("evo_wind_return"), "evolution can be purchased at level1 when branch prerequisite and SP are met")
 	prepare_progress("wind", 10)
 	GameManager.skill_allocations["active_wind_4"] = 1
 	check(GameManager.spend_skill_point("ultimate_wind_2"), "buy ultimate at level10")
@@ -69,15 +66,15 @@ func _run() -> void:
 	var menu := SkillTreeUI.new()
 	add_child(menu)
 	menu._refresh()
-	check(menu._description_body.text.contains("Lv1 / Lv3 / Lv5 / Lv8") and menu._description_body.text.contains("Lv5 / Lv10"), "actual UI overview uses requested levels")
-	for level in [2, 3]:
+	check(not menu._description_body.text.contains("Lv1 / Lv3 / Lv5 / Lv8") and not menu._description_body.text.contains("Lv5 / Lv10"), "actual UI overview omits character-level gates")
+	for level in [1, 10]:
 		GameManager.player_level = level
 		menu._refresh()
 		for node in menu._active_graph.find_children("*", "Control", true, false):
 			if node is SkillTreeNode and node.title_text == "Phong Bộc":
-				check(node.locked == (level < 3) and node.action_available == (level >= 3) and node.description_text.contains("Yêu cầu Lv3"), "actual second active lock/affordance/tooltip at level" + str(level))
+				check(not node.locked and node.action_available and not node.description_text.contains("Yêu cầu Lv"), "actual second active has no character-level gate at level" + str(level))
 	menu._reset_skill_description()
-	check(menu._description_body.text.contains("Lv5 / Lv10"), "deselected UI overview retains ultimate levels")
+	check(not menu._description_body.text.contains("Lv5 / Lv10"), "deselected UI overview omits ultimate levels")
 	menu.queue_free()
 	for kind in ["sword", "axe", "spear", "dagger"]:
 		var base := CATALOG.item(kind)

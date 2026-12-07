@@ -3111,3 +3111,12 @@ AC: NPC trong phòng spawn trước boss; hội thoại đúng thứ tự; BossR
 
 - [x] Thêm NPC, lồng 3D, chìa rơi sau Dark Fairy, thoại Dialogic và thông tin nhiệm vụ trong HUD/Túi đồ. Trao 1 Bình hồi phục + 2 nông sản để nhận đúng Bùa xích huyết hiện có.
 - [x] Godot 4.7.2 kiểm 34/34 bằng Compatibility, 37/37 headless. Đã thử đổi cảnh hai chiều, hồi sinh và tải save bản thử. Còn chưa chơi toàn trận boss bằng tay hoặc kiểm bản Web.
+## Tutorial spotlight nâng kỹ năng — 2026-12-07 (trước implementation)
+Owner Bao. User clarification: khi người chơi học skill trong B1, phủ tối toàn màn hình, chỉ để sáng nút thật hiện tại và buộc bấm lần lượt. Acceptance: mở sách → chọn nguyên tố → xác nhận → chọn chiêu khả dụng → xác nhận học; chỉ mở một mục tiêu ở mỗi bước; click nơi khác, đổi tab/zoom/đóng sách/phím đóng bị chặn đến khi hoàn tất. Skill/ultimate/evolution/stat purchases không đòi cấp nhân vật; giữ nguyên SP, thứ tự nhánh, nguyên tố, prerequisite, max rank, save, equip và combat. B1 chỉ rời Lesson.BOOK sau khi guided purchase xong. Giữ các chỉnh sửa sẵn có trong GameManager/UI/task ledger. Cập nhật fixture skill level hiện tại; không chạy automated tests trong phiên này.
+
+## Tutorial spotlight nâng kỹ năng — trạng thái implementation — 2026-12-07
+
+- [x] Đã nối Lesson.BOOK với skill tree thật; hướng dẫn bắt đầu sau animation mở sách và bắt buộc hoàn tất chọn nguyên tố, xác nhận, chọn chiêu đầu, xác nhận học.
+- [x] Overlay chỉ chừa mục tiêu hiện tại; chặn bấm ngoài, đổi tab/zoom/đóng sách/phím đóng trong khi guided flow chạy.
+- [x] Xóa level gate ở progression, giao dịch, stat/evolution/skill tooltip và affordance; giữ SP/prerequisite/nguyên tố/max-rank.
+- [x] Cập nhật fixture `skill_tree_level_check.gd`; chưa chạy theo yêu cầu phiên làm việc. Runtime/render/hit-test chưa xác minh; không có reviewer agreement được ghi nhận.
