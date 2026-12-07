@@ -26,6 +26,7 @@ SaveSystem="*uid://dhrnq3cxmbs3y"
 GameManager="*uid://but3duylrbgtw"
 Dialogic="*uid://ds2q0uclmolvu"
 GameSettings="*res://scripts/autoload/game_settings.gd"
+BackgroundMusic="*res://scripts/autoload/background_music.tscn"
 PauseMenu="*res://ui/pause_menu.gd"
 InventoryMenu="*res://ui/inventory_menu.gd"
 
