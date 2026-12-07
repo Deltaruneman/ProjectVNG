@@ -14,6 +14,7 @@ var _feedback_seconds := 0.0
 
 func _ready() -> void:
 	add_to_group("spawn_points")
+	add_to_group("checkpoints")
 	var ancestor := get_parent()
 	while ancestor != null and not ancestor is Stage:
 		ancestor = ancestor.get_parent()

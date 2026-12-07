@@ -35,14 +35,14 @@ func _process(delta: float) -> void:
 	environment.background_color = _base_color.lerp(sky_color,_blend)
 	if _blend > 0.15 and reflection_sky != null:
 		environment.sky = reflection_sky
-		environment.background_mode = Environment.BG_SKY
+		environment.background_mode = Environment.BG_CANVAS if _stage.has_node("GameplayBackdrop") else Environment.BG_SKY
 		environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	if _blend > 0.85 and not _reflection_active and is_instance_valid(reflection_probe):
 		_reflection_active = true
 		_capture_reflection()
 	elif _blend < 0.1:
 		environment.sky = _base_sky
-		environment.background_mode = _base_background_mode
+		environment.background_mode = Environment.BG_CANVAS if _stage.has_node("GameplayBackdrop") else _base_background_mode
 		environment.reflected_light_source = _base_reflection_source
 		if is_instance_valid(reflection_probe): reflection_probe.hide()
 		_reflection_active = false

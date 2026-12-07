@@ -1,0 +1,7 @@
+Project export: purple plasma burst before book opening.
+Source: pixelfx src/fx/explosions/plasma-explosion.js (MIT), original effect by patch-gg/pixelfx.
+Energy release/arcs adaptation: MIT License, Copyright (c) 2026 Hugo Duprez, https://www.spritefusion.com/pixel-art-vfx/energy
+Root license: assets/effects/pixelfx/LICENSE-pixelfx.txt. Retain this attribution with exports.
+Rendered 2026-12-07 through tools/render.mjs explosions/plasma-explosion --sheet --no-actor.
+Options: palette #160a28,#38116b,#6d28b5,#a64ff5,#cc88ff,#efd2ff,#ffffff; accent #24093d,#55108b,#9636d9,#c783ff,#f4ddff; seed7.
+52 frames,224x200,30fps,pivot112,100. Runtime2x playback; main burst precedes book animation by0.45seconds.

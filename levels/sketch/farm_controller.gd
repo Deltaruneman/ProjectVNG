@@ -14,6 +14,8 @@ const RECIPES := {
 	"strength_potion": ["broccoli", "pineapple"],
 	"venom_potion": ["cucumber", "spinach"],
 }
+const ART := preload("res://ui/arcana_theme.gd")
+const MERCHANT_CARD := preload("res://ui/merchant_card.gd")
 const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
 @export var plots_path: NodePath = NodePath("../Markers")
 @export var plot_key_prefix := ""
@@ -33,7 +35,7 @@ var sprites: Dictionary = {}
 var panel: PanelContainer
 var ui_root: Control
 var title: Label
-var choices: VBoxContainer
+var choices: GridContainer
 var hint: Label3D
 var target_plot: Node3D
 var opened := false
@@ -41,6 +43,18 @@ var old_mouse := Input.MOUSE_MODE_VISIBLE
 var refresh_timer := 0.0
 var timing: Control
 var timing_status: Label
+var shop_backdrop: Control
+var shop_body: BoxContainer
+var shop_detail: PanelContainer
+var shop_wallet: Label
+var shop_notice: Label
+var shop_item_icon: TextureRect
+var shop_item_name: Label
+var shop_item_type: Label
+var shop_item_description: Label
+var shop_item_price: Label
+var shop_item_count: Label
+var shop_selection := ""
 @onready var player: Player = get_parent().get_node("Player")
 
 func _ready() -> void:
@@ -94,6 +108,13 @@ func _make_ui() -> void:
 	ui_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	ui_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(ui_root)
+	ui_root.theme = InventoryMenu._panel.theme
+	shop_backdrop = Control.new()
+	shop_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_root.add_child(shop_backdrop)
+	shop_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ART.add_background(shop_backdrop)
+	shop_backdrop.hide()
 	hint = Label3D.new()
 	hint.name = "PlotHint"
 	hint.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -104,6 +125,7 @@ func _make_ui() -> void:
 	add_child(hint)
 	panel = PanelContainer.new()
 	panel.name = "FarmPanel"
+	panel.visibility_changed.connect(func(): shop_backdrop.visible = panel.visible)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.add_theme_stylebox_override("panel", InventoryMenu._skin("panel_stone", 18))
 	panel.theme = InventoryMenu._panel.theme
@@ -115,13 +137,20 @@ func _make_ui() -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.follow_focus = true
-	box.add_child(scroll)
+	shop_body = BoxContainer.new()
+	shop_body.name = "ShopBody"
+	shop_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	shop_body.add_theme_constant_override("separation", 16)
+	box.add_child(shop_body)
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shop_body.add_child(scroll)
 	var content := VBoxContainer.new()
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 10)
 	scroll.add_child(content)
 	title = Label.new()
-	title.add_theme_font_size_override("font_size", 20)
+	title.add_theme_font_size_override("font_size", 26)
+	title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	title.add_theme_color_override("font_color", InventoryMenu.GOLD)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(title)
@@ -140,9 +169,32 @@ func _make_ui() -> void:
 		tab.pressed.connect(_select_trade_tab.bind(mode))
 		trade_tabs.add_child(tab)
 		preload("res://ui/arcana_theme.gd").button_icon(tab,"gold" if mode == "sell" else "inventory")
-	choices = VBoxContainer.new()
-	choices.add_theme_constant_override("separation", 6)
+	choices = GridContainer.new()
+	choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	choices.columns = 1
+	choices.add_theme_constant_override("h_separation", 10)
+	choices.add_theme_constant_override("v_separation", 10)
 	content.add_child(choices)
+	_build_shop_detail()
+	shop_wallet = Label.new()
+	shop_wallet.name = "ShopWallet"
+	shop_wallet.add_theme_font_size_override("font_size", 20)
+	shop_wallet.add_theme_color_override("font_color", ART.GOLD)
+	var shop_header := HBoxContainer.new()
+	shop_header.name = "ShopHeader"
+	shop_header.add_theme_constant_override("separation", 12)
+	box.add_child(shop_header)
+	box.move_child(shop_header, 0)
+	title.reparent(shop_header)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	shop_wallet.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	shop_header.add_child(shop_wallet)
+	shop_notice = Label.new()
+	shop_notice.name = "ShopNotice"
+	shop_notice.add_theme_font_size_override("font_size", 14)
+	shop_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(shop_notice)
 	close_button = Button.new()
 	close_button.text = "Rời đi · Esc"
 	close_button.pressed.connect(_back)
@@ -153,11 +205,96 @@ func _make_ui() -> void:
 
 func _layout_ui() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
-	var factor := maxf(0.1, minf(viewport_size.x / 960.0, viewport_size.y / 540.0))
+	var portrait := viewport_size.x < viewport_size.y
+	var design := Vector2(540, 960) if portrait else Vector2(960, 540)
+	var factor := maxf(0.1, minf(viewport_size.x / design.x, viewport_size.y / design.y))
 	ui_root.scale = Vector2.ONE * factor
 	ui_root.size = viewport_size / factor
-	panel.size = Vector2(minf(560, ui_root.size.x - 32), minf(480, ui_root.size.y - 32))
+	var trading := menu_page == "trade"
+	panel.size = ui_root.size - Vector2(32, 32) if trading else Vector2(minf(560, ui_root.size.x - 32), minf(480, ui_root.size.y - 32))
 	panel.position = (ui_root.size - panel.size) * 0.5
+	shop_body.vertical = portrait and trading
+	choices.columns = (2 if portrait else 3) if trading else 1
+	shop_detail.visible = trading
+	shop_detail.custom_minimum_size = Vector2(0, 210) if portrait else Vector2(232, 0)
+	shop_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL if portrait else Control.SIZE_FILL
+	shop_detail.size_flags_vertical = Control.SIZE_FILL if portrait else Control.SIZE_EXPAND_FILL
+	shop_wallet.visible = trading
+	shop_notice.visible = trading
+	panel.add_theme_stylebox_override("panel", ART.skin("panel-body" if trading else "panel", 18))
+
+func _build_shop_detail() -> void:
+	shop_detail = PanelContainer.new()
+	shop_detail.name = "ShopItemDetail"
+	shop_detail.add_theme_stylebox_override("panel", ART.skin("panel-body", 14))
+	shop_body.add_child(shop_detail)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 8)
+	shop_detail.add_child(stack)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 10)
+	stack.add_child(header)
+	shop_item_icon = TextureRect.new()
+	shop_item_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shop_item_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	shop_item_icon.custom_minimum_size = Vector2(48, 48)
+	header.add_child(shop_item_icon)
+	var names := VBoxContainer.new()
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(names)
+	shop_item_type = _shop_label(names, "VẬT PHẨM", 12, Color("8db8bc"))
+	shop_item_name = _shop_label(names, "", 18, ART.GOLD)
+	shop_item_price = _shop_label(stack, "", 18, ART.GOLD)
+	shop_item_count = _shop_label(stack, "", 14, Color("a9b6c4"))
+	stack.add_child(HSeparator.new())
+	var detail_scroll := ScrollContainer.new()
+	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	detail_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stack.add_child(detail_scroll)
+	shop_item_description = _shop_label(detail_scroll, "", 16, ART.LIGHT)
+	shop_item_description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shop_detail.hide()
+
+func _shop_label(parent: Node, caption: String, font_size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.text = caption
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	parent.add_child(label)
+	return label
+
+func _preview_shop_item(id: String, price: int, selling: bool, count: int) -> void:
+	shop_selection = id
+	var definition := str(GameManager.inventory.items[id].definition) if selling else id
+	var info := _equipment_data(definition)
+	shop_item_icon.texture = _equipment_texture(definition)
+	shop_item_name.text = str(info.name)
+	shop_item_type.text = str(ITEM_CATALOG.SLOTS.get(str(info.get("slot", "")), "Vật phẩm")).to_upper()
+	shop_item_description.text = str(info.get("description", ""))
+	shop_item_price.text = ("Bán: +%d Vàng / món" if selling else "Mua: %d Vàng") % price
+	shop_item_price.add_theme_color_override("font_color", ART.GOLD if selling or GameManager.gold >= price else Color("f49186"))
+	var owned := 0
+	for item: Dictionary in GameManager.inventory.items.values():
+		if str(item.definition) == definition: owned += int(item.get("count", 1))
+	shop_item_count.text = "Trong túi: %d" % owned
+	if selling: shop_item_count.text += " · Bán từng món"
+
+func _shop_card(id: String, definition: String, price: int, selling: bool, count: int, available: bool) -> Button:
+	var info := _equipment_data(definition)
+	var card := MERCHANT_CARD.new()
+	card.name = ("Sell_" if selling else "Buy_") + id
+	var category := str(ITEM_CATALOG.SLOTS.get(str(info.get("slot", "")), "Vật phẩm"))
+	var stats := str(info.get("short_stats", info.get("effect", "")))
+	if str(info.get("slot", "")) == "consumable": stats = str(info.get("description", "")).get_slice(".", 0)
+	card.configure(str(info.name), _equipment_texture(definition), category, stats, price, selling, available, count)
+	card.disabled = not available
+	choices.add_child(card)
+	card.mouse_entered.connect(_preview_shop_item.bind(id, price, selling, count))
+	card.focus_entered.connect(_preview_shop_item.bind(id, price, selling, count))
+	card.pressed.connect(_trade_item.bind("sell" if selling else "buy", id))
+	if shop_selection == id or shop_item_name.text.is_empty(): _preview_shop_item(id, price, selling, count)
+	return card
 
 func _process(delta: float) -> void:
 	refresh_timer += delta
@@ -333,6 +470,7 @@ func _exit_tree() -> void:
 	_close()
 
 func _refresh_menu() -> void:
+	_layout_ui()
 	if is_instance_valid(timing):
 		timing.running = false
 	timing = null
@@ -358,46 +496,33 @@ func _refresh_menu() -> void:
 	_focus_first.call_deferred()
 
 func _build_item_trade() -> void:
-	title.text = merchant_title + " · %d Vàng" % GameManager.gold
-	if trade_notice != "":
-		title.text += "\n" + trade_notice
+	title.text = merchant_title.to_upper()
+	shop_wallet.text = "VÍ VÀNG   %d" % GameManager.gold
+	shop_notice.text = trade_notice if not trade_notice.is_empty() else ("Chọn thẻ để mua 1 món · Rê chuột / phím hướng để xem" if trade_mode == "buy" else "Chọn thẻ để bán 1 món · Đồ đang trang bị được giữ lại")
+	shop_notice.add_theme_color_override("font_color", Color("b5d6b5") if not trade_notice.is_empty() else Color("a9b6c4"))
+	shop_item_name.text = ""
 	if trade_mode == "buy":
-		var buy_label := Label.new()
-		buy_label.text = "MUA VẬT PHẨM"
-		choices.add_child(buy_label)
 		for id: String in GameManager.TRADE_PRICES:
 			var cost := int(GameManager.TRADE_PRICES[id])
-			var item := _equipment_data(id)
-			var caption := "Mua %s · %d Vàng" % [item.name, cost]
-			if item.has("short_stats"):
-				caption += "\n" + str(item.short_stats)
-			var button := _panel_button(caption, _equipment_texture(id))
-			button.name = "Buy_" + id
-			button.disabled = GameManager.has_checkpoint_conflict() or GameManager.gold < cost
-			button.pressed.connect(_trade_item.bind("buy", id))
+			_shop_card(id, id, cost, false, 1, not GameManager.has_checkpoint_conflict() and GameManager.gold >= cost)
 	else:
-		var sell_label := Label.new()
-		sell_label.text = "BÁN ĐỒ DƯ · mỗi lần bán 1 món"
-		choices.add_child(sell_label)
 		var count := 0
 		for uid: String in GameManager.inventory.items:
-			if uid in GameManager.inventory.equipped.values():
-				continue
+			if uid in GameManager.inventory.equipped.values(): continue
 			var item: Dictionary = GameManager.inventory.items[uid]
-			if str(item.definition) == "starter_blade" or not ITEM_CATALOG.item(item.definition).get("sellable", true):
-				continue
+			if str(item.definition) == "starter_blade" or not ITEM_CATALOG.item(item.definition).get("sellable", true): continue
 			var price := maxi(1, int(GameManager.TRADE_PRICES.get(str(item.definition), 40)) / 4)
-			var definition := _equipment_data(item.definition)
-			var button := _panel_button("Bán 1 %s (đang có %d) · %d Vàng" % [definition.name, int(item.get("count", 1)), price], _equipment_texture(item.definition))
-			button.name = "Sell_" + uid
-			button.disabled = GameManager.has_checkpoint_conflict() or not GameManager.flags.get("thrown_main_weapon", {}).is_empty()
-			button.pressed.connect(_trade_item.bind("sell", uid))
+			_shop_card(uid, str(item.definition), price, true, int(item.get("count", 1)), not GameManager.has_checkpoint_conflict() and GameManager.flags.get("thrown_main_weapon", {}).is_empty())
 			count += 1
 		if count == 0:
-			var empty := Label.new()
-			empty.text = "Không có đồ dư để bán. Đồ đang trang bị được giữ lại."
-			empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			choices.add_child(empty)
+			choices.columns = 1
+			_shop_label(choices, "TÚI ĐÃ GỌN GÀNG\nKhông có đồ dư để bán.\nĐồ đang trang bị được giữ lại.", 24, Color("a9b6c4"))
+			shop_item_icon.texture = ART.icon("inventory")
+			shop_item_name.text = "Không có đồ dư"
+			shop_item_type.text = "HÀNH TRANG"
+			shop_item_description.text = "Vật phẩm nhiệm vụ và đồ đang trang bị không xuất hiện trong danh sách bán."
+			shop_item_price.text = ""
+			shop_item_count.text = ""
 
 func _select_trade_tab(mode: String) -> void:
 	if not opened or menu_page != "trade" or mode not in ["buy", "sell"]:

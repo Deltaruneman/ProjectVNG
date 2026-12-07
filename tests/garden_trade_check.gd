@@ -62,7 +62,7 @@ func run() -> void:
 	Dialogic.Choices.select_choice(4)
 	await frames(20)
 	check(farm.opened and farm.menu_page == "trade" and player.is_talking and Dialogic.current_timeline == null, "real dialogue hands interaction directly to merchant item shop")
-	check(farm.title.text.contains("200 Vàng") and farm.choices.has_node("Buy_healing_potion"), "merchant displays current Gold and priced items")
+	check(farm.shop_wallet.text.contains("200") and farm.choices.has_node("Buy_healing_potion"), "merchant displays current Gold and priced items")
 	farm.scroll.scroll_vertical = 10000
 	await frames(2)
 	check(farm.panel.get_global_rect().encloses(farm.title.get_global_rect()), "merchant title and Gold stay visible while trading list scrolls")
@@ -70,7 +70,7 @@ func run() -> void:
 	var buy := farm.choices.get_node("Buy_healing_potion") as Button
 	buy.pressed.emit()
 	await frames(2)
-	check(GameManager.gold == 160 and farm.title.text.contains("160 Vàng"), "actual buy button charges existing40 Gold and refreshes balance")
+	check(GameManager.gold == 160 and farm.shop_wallet.text.contains("160"), "actual buy button charges existing40 Gold and refreshes balance")
 	(farm.choices.get_node("Buy_healing_potion") as Button).pressed.emit()
 	await frames(2)
 	var uid := ""

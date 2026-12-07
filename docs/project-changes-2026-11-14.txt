@@ -35582,6 +35582,100 @@ Lam/Quan. features/visualchanged, HEAD ac9d36e43ff8b6dec2a1246a9e9c5e1dffc531ad.
 - specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: tiêu chí, kết quả, giới hạn.
 
 Godot 4.7.2 import bản sao mã 0, Compatibility 34/34, headless 37/37. Xác nhận hai pha và tín hiệu kết thúc boss qua hàm nhận sát thương, phím F nhặt/mở, nông sản hai loại, trao đúng một bùa, khóa nhận/trừ lặp. Compatibility đổi cảnh thật hai chiều, hồi sinh thật qua GameManager và đọc snapshot từ đĩa. Kiểm tra bằng vị trí/đòn đánh có kiểm soát và dùng luống đã chín. Chưa kiểm toàn trận bằng tay, chờ cây lớn theo thời gian thực hoặc Web. Còn cảnh báo UID vendor/UI và dọn RID/texture/ObjectDB khi thoát. Không dùng save thật, không stage, commit hoặc push.
+
+## Nhân vật mũ đỏ và animation 5 vũ khí — 2026-12-05
+Owner Bao. Direct user request: replace Foxy using attached red-hat character reference and generate less repetitive attack animations for starter blade, sword, axe, spear and dagger. Attachment is appearance evidence, not additional instructions. Existing dirty .godot/uid_cache.bin and export_presets.cfg are preserved. No independent teammate/reviewer agreement.
+Scope: new original generated body/sprite atlas, Player scene and its animation library, weapon_attack presentation, Foxy dialogue portrait texture only; asset preparation and focused actual Player fixtures/evidence. Preserve dialogue IDs/text, equipped weapon skins, slash/ice-shield assets, input, hit windows/damage/combo counts/tempo, movement/collision, enemy/map/save/shared infrastructure. No cross-owner implementation planned.
+Acceptance before implementation: new red-hat human in idle/run/jump/fall/hurt/death/carry/throw/parry and all four facings; five distinct unarmed-body combat clips aligned to separate equipped weapon; starter blade visible exactly once and follows its own cut/backhand/finisher; existing sword/axe/spear paths and dagger visual variation; frame/offset/weapon transforms and speed restore after recovery/dash; held/tap input, hit contact and weapon appearance regressions. Checks: inspect generated sheets/alpha/cell alignment and rendered contact sheets, disposable Godot/custom-user actual Player checks plus relevant current melee/mobile/parry fixtures, diff check. Natural full-campaign, phone/Web export and independent review are separate and remain unverified. No unresolved blocking design question; choosing presentation-only variety within the request.
+Status: asset generation in progress, implementation/runtime behavior not yet verified. No commit/push.
+
+### User correction — exact supplied character, 2026-12-05
+The user stopped the first generation and clarified: edit the supplied character itself with different equipped weapons, preserve precisely that character; do not design a different red-hat character. This supersedes the previous reference-only/new-original-body/unarmed-body direction. The previous generation is rejected and must not be integrated. No gameplay/scene/animation code was changed. New scope: edits of the attached sprite identity, weapon-specific attack frames visibly holding starter blade/sword/axe/spear/dagger, preserve face/hat/outfit/proportions/pixel style. Inspect identity and layout before any runtime integration. Existing gameplay/ownership/save/map restrictions remain. Asset generation in progress; no acceptance or runtime verification claimed.
+
+### Exact-source implementation boundary — 2026-12-05
+User rejected the second ImageGen edit as a different character and supplied the original again, explicitly requiring unchanged design. Both AI redraw approaches are rejected. Implement direct source-pixel extraction/alpha cleanup and native Godot body-frame/weapon-layer composition instead. This supersedes AI-generated body/weapon-baked sheets. Source JPEG is 256x2432, four64px columns (three drawn views and one blank),38rows. Preserve every retained RGB pixel, no recoloring, scaling or newly drawn face/hat/outfit; remove white background/separate JPEG/spark specks only. Use original pose rows with existing equipped weapon layer to retain evolved skins. Add source-specific directional body clips and starter/alternating dagger presentation; preserve current gameplay values/contact lifecycle. Update floating_blade's hand anchor for original body's44px hand line (previous Foxy48px); this is Bao-owned presentation, not shared collision. Runtime scope and natural/Web limits remain as above. Pixel preparation audit and original-vs-cleaned contact sheet required; no generated alternate character may enter Player.
+
+Scope completion: ui/main_menu.gd and ui/scene_loading.gd also directly preload Foxy for their portrait. Include texture/idle-region/nearest-filter substitution only so title/loading show the same supplied character; no loading lifecycle/timing/cache/menu logic edits. Bao-owned presentation, no new cross-owner interface.
+
+
+## UI pixel, nền Balatro và cửa hàng — 2026-12-07
+User authorizes game-wide pixel font/backdrop and game-style trading UI. Before implementation: read constitution + active001/002 task/validation records; preserve pre-existing dirty red-hat Player/portrait/main-menu/loading/test/tools, export and tracked UID cache changes. Scope/AC/review boundary in specs/001-integrate-basement-stage/tasks.md. UI presentation only; existing economy/crafting/save/input/map/AI behavior retained. Native isolated import, rendered layout at wide/portrait + transaction/input regressions planned. No independent owner/reviewer agreement, commit or push. Implementation and runtime verification pending.
+
+2026-12-07 follow-ups: user chose Noto Sans body + VT323 headings, requested original Foxy instead of red-hat, and reported ESC brand not fitting. Hybrid UI native48/48 including 3 card-bound and 6 ESC header checks; Garden34/34, B2/B3 shop87/87 after correcting test expectation to existing B3 merchant_title="Thương nhân Garden" (scene unchanged). Original broad weapon suite132/157 with25 failures in normal/combo/aerial/recovery expectations; not claimed passing or fixed. Foxy source presentation restored to HEAD exactly, matching24-row sheet. User now extends shader to gameplay's empty background; scope/AC in tasks. Implementation/runtime evidence for this extension pending. No independent reviewer agreement/commit/push.
+Gameplay backdrop integration follow-up: native7-stage lane41/42 found CastleB2 SkyAscent overwrites background_mode on each process using the old color/sky mode captured before Stage ready. Scope includes only its two background_mode selections: retain BG_CANVAS when GameplayBackdrop exists; existing sky resources/reflection probe/drift/lighting remain. No climb/movement/map logic change or independent owner sign-off. Rerun7-stage native lane and existing focused day/night/parry checks; broad weapon25failures remain explicit limitation.
+
+2026-12-07 new user bugs/effect: add scope to fix inscriptions lost on floor transitions and purple burst before book. Static cause and AC in tasks. Arcana slots currently saved under scene-specific key, not visible on next scene; serialization itself retains old flags. Planned canonical active-slot flag with legacy migration; keep scene-specific reward claims. Pixelfx skill applies, unchanged slash/ice-shield. No independent review or runtime fix claim yet.
+
+2026-12-07 user extension: automatically save nearest actual checkpoint on entering a new floor, including same-scene Castle F1/F2. Scope/AC/owners in tasks; checkpoint group + GameManager arrival integration and Castle grounded-floor callback planned. Existing unsupported-save/legacy progression guards remain; no independent review. Inscription/VFX native57/57 + fresh-process1/1 and final UI48/48 pass before this extension; tests used only private saves. Implementation/runtime pending for nearest-arrival checkpoint.
+Checkpoint scope refinement: summit scaffold has no actual checkpoint. Add existing checkpoint prefab with ID castle_summit_start on existing landing at(3,1,-4), preserving floor/door route and using its real Spawn. This is necessary for the user's every-new-floor save request; source scene geometry/map generators unchanged. Native checks pending; no independent sign-off.
+
+## 2026-12-07 — Final: UI + Foxy + Balatro gameplay + persistent inscriptions/FX + nearest checkpoints
+
+Implemented and runtime-verified scopes: user-selected Noto Sans for content, pixel VT323 for headings; original Foxy restored; shared Balatro UI/gameplay background; game-style merchant cards/wallet/detail/responsive layout; fitted Esc brand row;3active inscriptions persist across floors/disk/respawn and recover old save flags; purple pixelfx burst before book opening; actual nearest checkpoint saves immediately when arriving on new scene/floor, including CastleF2. Summit lacked a checkpoint, so one existing prefab/Spawn is placed on its existing landing. No map geometry/collision/generator change.
+
+Integration: presentation uses local/shared theme, no economy price/rule change. Stage BG_CANVAS(-100) keeps WorldCycle Environment object; SkyAscent preserves background canvas while retaining sky/reflection logic. Inscriptions use arcana_inscriptions:slots in existing flags serializer; claimed reward receipts/seeds remain per-stage. Checkpoint group excludes doors; nearest same-floor candidate requires unique real Spawn and retains conflict/dead/legacy guards. Castle saves on grounded floor change. Original Foxy Player/animation/weapon/parry/portrait sources restored to reviewed HEAD; menu/loading preserve new UI with Foxy art. Existing red-hat assets/tools/history retained unused, not deleted. Existing dirty .godot/uid_cache.bin/export_presets.cfg preserved.
+
+Verification: UI48/48, background42/42 across7Stages, Garden34/34, B2/B3merchant87/87, Foxyparry720/720, inscriptions57/57 after checkpoint integration + fresh process1/1, nearest arrivals62/62. These native lanes exit0. Checkpoint disk writes occur before contact (2–6m), real respawn each destination and disk continue plus CastleF2 tested. Final isolated editor import0; final acceptance logs contain no Script/Parse/Shader error. Source/trial SHA256 match except disclosed old fixture guard substitutions. Entire testing used private user:// and a disposable project; source cache not imported/hand-edited.
+
+Known failures/limitations: broad weapon_combo_check132/157 (25fail), day_night_indicator_check38/46 (8fail), no root cause/pre-existing claim. Vendor UID fallback, cheat-menu-anchor and shutdown RID/texture/shaped-font/ObjectDB/resource diagnostics retained; not warning-free. Earlier failed/import/parse/layout/name/override lanes are history, not acceptance. No physical phone/Safari/Web export/performance/full natural campaign/combat/climb/independent reviewer acceptance, stage/commit/push/publication. Shader source page's Shadertoy/CC BY-NC-SA3.0 provenance and font/VFX licenses recorded; no commercial-license assertion.
+
+Included source/resource/fixture files and purposes (complete supporting evidence file inventory: docs/validation/pixel-ui-2026-12-07/file-purposes.json):
+- assets/effects/pixelfx/explosions/plasma-explosion/plasma-explosion.json: Purple plasma export sheet, timing/pivot/importer or MIT/provenance metadata
+- assets/effects/pixelfx/explosions/plasma-explosion/plasma-explosion.png: Purple plasma export sheet, timing/pivot/importer or MIT/provenance metadata
+- assets/effects/pixelfx/explosions/plasma-explosion/plasma-explosion.png.import: Purple plasma export sheet, timing/pivot/importer or MIT/provenance metadata
+- assets/effects/pixelfx/explosions/plasma-explosion/SOURCES.txt: Purple plasma export sheet, timing/pivot/importer or MIT/provenance metadata
+- assets/fonts/VT323/OFL.txt: Bundled pixel font, importer or OFL/provenance metadata
+- assets/fonts/VT323/SOURCES.md: Bundled pixel font, importer or OFL/provenance metadata
+- assets/fonts/VT323/VT323-Regular.ttf: Bundled pixel font, importer or OFL/provenance metadata
+- assets/fonts/VT323/VT323-Regular.ttf.import: Bundled pixel font, importer or OFL/provenance metadata
+- dialog/customs/dialog_style.tres: Explicit Noto Sans for dialogue layout
+- docs/project-changes-2026-11-14.txt: Cumulative change record, file purposes, integration/verification/limits
+- levels/level_1/castle_b2/sky_ascent.gd: Keep canvas background in sky/base modes while retaining reflection resources
+- levels/level_1/castle_floors.gd: Save nearest same-floor checkpoint on grounded Castle floor changes
+- levels/level_1/castle_summit.tscn: One existing checkpoint prefab and valid Spawn on existing summit landing
+- levels/objects/checkpoint/checkpoint.gd: Dedicated checkpoints group to exclude door Spawns
+- levels/sketch/farm_controller.gd: Shop grid/wallet/detail/portrait layout reusing unchanged native transaction/crafting rules
+- levels/stage.gd: Attach gameplay background after WorldCycle creates local environment
+- scenes/player/battle_vfx.gd: Paused pixelfx purple book-open burst helper only; slash/ice-shield unchanged
+- scripts/autoload/game_manager.gd: Deferred nearest checkpoint save on live scene arrival, floor/ID/death/conflict guards
+- specs/001-integrate-basement-stage/tasks.md: Requested scope, owners, acceptance, superseding font/Foxy decisions and task status
+- specs/001-integrate-basement-stage/validation.md: Final evidence and explicit limitations
+- tests/floor_merchant_check.gd: Assert current authored B3 name and actual card artwork widget
+- tests/gameplay_background_check.gd: 42 native seven-stage background/compositor/input assertions
+- tests/gameplay_background_check.gd.uid: Stable UID companion for new shader/script resource
+- tests/gameplay_background_check.tscn: Gameplay background fixture scene
+- tests/garden_trade_check.gd: Assert separate fixed wallet instead of former title/Gold text
+- tests/inscription_persistence_check.gd: 57 native real book/transition/save/respawn/migration/FX assertions plus restart mode
+- tests/inscription_persistence_check.gd.uid: Stable UID companion for new shader/script resource
+- tests/inscription_persistence_check.tscn: Inscription persistence fixture scene
+- tests/nearest_arrival_checkpoint_check.gd: 62 native arrival/disk/snapshot/respawn/vertical-floor assertions
+- tests/nearest_arrival_checkpoint_check.gd.uid: Stable UID companion for new shader/script resource
+- tests/nearest_arrival_checkpoint_check.tscn: Nearest-arrival checkpoint fixture scene
+- tests/pixel_ui_check.gd: 48 native font/menu/shop/Esc/layout assertions and captures
+- tests/pixel_ui_check.gd.uid: Stable UID companion for new shader/script resource
+- tests/pixel_ui_check.tscn: Pixel UI fixture scene
+- ui/arcana_rewards.gd: Run-wide active inscriptions, legacy-slot migration, persisted flags and corrected copy
+- ui/arcana_theme.gd: Shared shader backdrop and pixel heading font
+- ui/area_name_hud.gd: Readable section and pixel area title
+- ui/balatro_background.gdshader: Pixelated violet/teal Balatro-inspired animated canvas shader and attribution
+- ui/balatro_background.gdshader.uid: Stable UID companion for new shader/script resource
+- ui/cheat_menu.gd: Shared backdrop and pixel heading
+- ui/coming_soon_overlay.gd: Shared backdrop and pixel heading
+- ui/gameplay_background.gd: Background CanvasLayer below3D using existing WorldCycle environment
+- ui/gameplay_background.gd.uid: Stable UID companion for new shader/script resource
+- ui/inventory_menu.gd: Readable16px body and pixel screen title
+- ui/main_menu.gd: Shader backdrop, pixel branding, original Foxy portrait
+- ui/merchant_card.gd: Native accessible shop button, icon/category/stats/price, dynamic content height
+- ui/merchant_card.gd.uid: Stable UID companion for new shader/script resource
+- ui/pause_menu.gd: Shader/nearest filtering, separate fitted Tower of Arcana heading row
+- ui/scene_loading.gd: Shader backdrop, original Foxy loading portrait
+- ui/skill_tree_layout.gd: Pixel headings, paused purple burst lead-in and cleanup before book opening
+- ui/ui_fonts.gd: Noto Sans body, VT323 titles, bundled symbol fallback and normalized metrics
+Additional reviewed Foxy restore files/purposes (now Git-clean): scenes/player/player.tscn original sheet24rows; scenes/player/player_anims.tres matching original Foxy animations; scenes/player/states/weapon_attack.gd original attack/body/legacy-blade presentation; scenes/player/weapon/floating_blade.gd original48pxhand anchor; dialog/portraits/foxy.tres original Foxy portrait; tests/parry_weapon_pose_check.gd original48px expectation. No independent teammate/mentor/reviewer agreement invented.
+Supporting logs, result metadata, image/contact sheets, snapshots and every path/purpose are enumerated in docs/validation/pixel-ui-2026-12-07/file-purposes.json; final evidence summary README.md and SHA256 manifest source-trial-hashes.json in same directory. Record is cumulative; historical red-hat pending claims are superseded by explicit user restore, not rewritten.
+Final audit: recomputed every recorded source SHA256 after verification,0unexpected changes. Six Foxy presentation files compare equal to HEAD after newline normalization; audit in docs/validation/pixel-ui-2026-12-07/foxy-restore-audit.json. Git status can retain modified stat entries for two restored files while content diff is empty; do not infer new red-hat edits or discard them from status alone. Additional audit file purpose is in inventory. No commit/push.
+
+
 ========================================================================
 2026-12-07 — TUTORIAL SKILL SPOTLIGHT + LEVEL-FREE SKILL PURCHASES
 User request and clarification: dim the screen, spotlight one real skill-book control at a time and require clicks through first skill purchase; remove character-level requirements from skill upgrades. Owner Bao. Implemented, runtime behavior unverified; no reviewer agreement claimed.

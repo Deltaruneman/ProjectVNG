@@ -139,6 +139,13 @@ static func _player_respawn_beam(player: Node3D, effect_name: String, tag: Strin
 	return effect
 
 
+static func book_open(player: Node3D) -> Node2D:
+	var effect := _spawn_pixelfx(player, "explosions/plasma-explosion", player.global_position + Vector3.UP * 1.1, "", Vector3.ZERO, 3.0, 0.0, true)
+	if effect != null:
+		effect.name = "BookOpeningBurst"
+		(effect.get_child(0) as AnimatedSprite2D).speed_scale = 2.0
+	return effect
+
 static func arcana_reward(player: Node3D) -> Node2D:
 	return _spawn_pixelfx(player, "pickups/collect-burst", player.global_position + Vector3.UP, "", Vector3.ZERO, 1.4)
 

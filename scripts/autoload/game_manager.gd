@@ -350,11 +350,48 @@ func register_stage(stage: Stage) -> void:
 		arrival_valid = stage.place_player_at(pending_spawn)
 		pending_spawn = ""
 	if arrival_valid:
-		_checkpoint_basement_arrival(stage)
+		if not _arrival_from_stage.is_empty() and _arrival_from_stage != stage.scene_file_path:
+			# Wait until the derived Stage has initialized its authored floor metadata.
+			save_nearest_checkpoint.call_deferred(stage)
+		else:
+			_checkpoint_basement_arrival(stage)
 	_arrival_from_stage = ""
 	stage_changed.emit(stage)
 	_restore_thrown_weapon.call_deferred(stage)
 
+
+## New-floor arrivals save the nearest real checkpoint, never a doorway Spawn.
+## Called after placement/Stage ready, and by Castle after a grounded floor change.
+func save_nearest_checkpoint(stage: Stage) -> bool:
+	if not is_instance_valid(stage) or stage != current_stage or _changing or has_checkpoint_conflict() or stage.player.health <= 0.0:
+		return false
+	var floor_level := int(stage.call("current_level")) if stage.has_method("current_level") else -1
+	var nearest: Node3D
+	var nearest_distance := INF
+	for point: Node in get_tree().get_nodes_in_group("checkpoints"):
+		if not point is Node3D or not stage.is_ancestor_of(point) or str(point.get("id")).is_empty(): continue
+		var spawn := point.get_node_or_null("Spawn") as Marker3D
+		if spawn == null: continue
+		var ancestor := point.get_parent()
+		var point_floor := -1
+		while ancestor != null and ancestor != stage:
+			if ancestor.has_meta("floor_level"):
+				point_floor = int(ancestor.get_meta("floor_level"))
+				break
+			ancestor = ancestor.get_parent()
+		if floor_level >= 0 and point_floor >= 0 and point_floor != floor_level: continue
+		var distance := spawn.global_position.distance_squared_to(stage.player.global_position)
+		if distance < nearest_distance:
+			nearest = point as Node3D
+			nearest_distance = distance
+	if nearest == null: return false
+	var declared := 0
+	for point: Node in get_tree().get_nodes_in_group("spawn_points"):
+		if stage.is_ancestor_of(point) and point.get("id") == nearest.get("id") and point.get_node_or_null("Spawn") is Marker3D:
+			declared += 1
+	if declared != 1: return false
+	nearest.call("_save_checkpoint")
+	return bool(nearest.call("_is_current"))
 
 ## Split-floor arrivals use the authored checkpoint without requiring contact.
 ## Legacy integrated Basement and Castle retain their existing activation rules.

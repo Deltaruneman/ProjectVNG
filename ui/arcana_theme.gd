@@ -76,13 +76,14 @@ static func infer_icon(button: Button, label: String) -> void:
 			button_icon(button,entry[1])
 			return
 static func add_background(parent: Control, opacity: float = 1.0) -> void:
-	var backdrop := TextureRect.new()
+	var backdrop := ColorRect.new()
 	backdrop.name = "ArcanaMenuBackdrop"
-	backdrop.texture = texture("source/background")
-	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	backdrop.color = Color.WHITE
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	backdrop.modulate.a = opacity
+	var paint := ShaderMaterial.new()
+	paint.shader = preload("res://ui/balatro_background.gdshader")
+	backdrop.material = paint
 	parent.add_child(backdrop)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
@@ -105,6 +106,7 @@ static func heading(label: Label, minimum_height: float = 40.0) -> PanelContaine
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.custom_minimum_size.y = minimum_height
 	frame.add_theme_stylebox_override("panel",style)
+	label.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	frame.add_child(label)
 	return frame

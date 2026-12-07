@@ -56,6 +56,7 @@ func _build() -> void:
 	shade.color = Color(0.02, 0.03, 0.055, 0.92)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(shade)
+	preload("res://ui/arcana_theme.gd").add_background(_root)
 	_panel = PanelContainer.new()
 	_panel.add_theme_stylebox_override("panel", _skin("panel_stone", 18))
 	_root.add_child(_panel)
@@ -76,6 +77,7 @@ func _build() -> void:
 	body.add_child(header)
 	var title := Label.new()
 	title.text = "MENU THỬ NGHIỆM"
+	title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	title.add_theme_font_size_override("font_size", 26)
 	title.add_theme_color_override("font_color", GOLD)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -49,6 +49,7 @@ func _physics_process(_delta: float) -> void:
 	if level != _level:
 		_level = level
 		_apply()
+		GameManager.save_nearest_checkpoint(self)
 
 
 ## Tầng player đang đứng (0 = F1).

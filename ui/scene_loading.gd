@@ -39,6 +39,7 @@ func _ready() -> void:
 	shade.color = Color("101421")
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(shade)
+	ART.add_background(_root)
 	_design = Control.new()
 	_design.size = Vector2(960,540)
 	_root.add_child(_design)
@@ -68,6 +69,7 @@ func _ready() -> void:
 	var atlas := AtlasTexture.new()
 	atlas.atlas = preload("res://assets/foxy/fox_hat/foxy_hat_full_sheet.png")
 	atlas.region = Rect2(0,256,64,64)
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_portrait.texture = atlas
 	row.add_child(_portrait)
 	var details := VBoxContainer.new()

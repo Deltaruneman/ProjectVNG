@@ -15,7 +15,8 @@
 script = ExtResource("2_x1hkb")
 scene = ExtResource("1_4cx8l")
 overrides = {
-"canvas_layer": "105"
+"canvas_layer": "105",
+"global_font": "res://assets/fonts/Noto/NotoSans.ttf"
 }
 
 [sub_resource type="Resource" id="Resource_da4gy"]

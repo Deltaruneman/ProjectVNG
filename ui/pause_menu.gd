@@ -53,7 +53,7 @@ func _finish_ready() -> void:
 func _build_shell() -> void:
 	_root = Control.new()
 	_root.name = "PauseOverlay"
-	_root.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_root)
 	var shade := ColorRect.new()
 	shade.color = Color("101421")
@@ -61,17 +61,22 @@ func _build_shell() -> void:
 	_root.add_child(shade)
 	ART.add_background(_root)
 	_panel = PanelContainer.new()
-	_panel.add_theme_stylebox_override("panel", InventoryMenu._skin("panel_stone", 24))
+	_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 24))
 	_root.add_child(_panel)
 	var theme: Theme = InventoryMenu._panel.theme
 	_panel.theme = theme
 	_body = VBoxContainer.new()
 	_body.add_theme_constant_override("separation", 16)
 	_panel.add_child(_body)
-	var eyebrow := _label("T O W E R   O F   A R C A N A", 14)
+	var eyebrow := _label("TOWER OF ARCANA", 26)
 	eyebrow.modulate = GOLD
-	_body.add_child(eyebrow)
+	eyebrow.name = "PauseBrand"
+	eyebrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var brand_frame := ART.heading(eyebrow, 42)
+	brand_frame.name = "PauseBrandFrame"
+	_body.add_child(brand_frame)
 	_title = _label("Tạm dừng", 34)
+	_title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	_body.add_child(_title)
 	_body.add_child(HSeparator.new())
 	_tabs = HBoxContainer.new()

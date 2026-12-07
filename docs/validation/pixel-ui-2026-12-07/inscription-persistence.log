@@ -1,0 +1,185 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS purple burst exists while book owns pause
+PASS pixel burst animates during pause
+PASS burst appears before book animation and content
+PASS manual book opens after burst
+PASS book closes and completes pause lifecycle
+PASS burst cleans itself after opening/closing
+PASS B1 queues exactly one floor reward
+PASS B1 real book opens to inscriptions
+PASS B1 reward animation completes
+PASS B1 explicit confirm available
+PASS B1 confirmation writes active slots once
+PASS B1 actual serializer persists global slots
+PASS B1 repeat reward rejected
+PASS book closes and completes pause lifecycle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS real GameManager transition reaches basement_2
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS basement_2 keeps exact active inscriptions and order
+PASS B2 queues exactly one floor reward
+PASS B2 real book opens to inscriptions
+PASS B2 reward animation completes
+PASS B2 explicit confirm available
+PASS B2 confirmation writes active slots once
+PASS B2 actual serializer persists global slots
+PASS B2 repeat reward rejected
+PASS book closes and completes pause lifecycle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS real GameManager transition reaches basement_3
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS basement_3 keeps exact active inscriptions and order
+PASS B3 queues exactly one floor reward
+PASS B3 real book opens to inscriptions
+PASS B3 reward animation completes
+PASS B3 explicit confirm available
+PASS B3 confirmation writes active slots once
+PASS B3 actual serializer persists global slots
+PASS B3 repeat reward rejected
+PASS book closes and completes pause lifecycle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS real GameManager transition reaches garden
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS garden keeps exact active inscriptions and order
+PASS all three earned inscriptions stay active in Garden
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS real GameManager transition reaches castle
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS castle keeps exact active inscriptions and order
+PASS Castle-replace queues exactly one floor reward
+PASS Castle-replace real book opens to inscriptions
+PASS Castle-replace reward animation completes
+PASS full slots require explicit replacement destination
+PASS Castle-replace explicit confirm available
+PASS Castle-replace confirmation writes active slots once
+PASS Castle-replace actual serializer persists global slots
+PASS Castle-replace repeat reward rejected
+PASS book closes and completes pause lifecycle
+PASS actual disk reload restores global inscriptions
+PASS recreated controller reads disk-restored active slots
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS actual checkpoint respawn retains active inscriptions
+PASS claimed floor reward does not reappear after respawn
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS legacy other-floor slots migrate, deduplicate and respect three-slot cap
+PASS legacy migration is saved to disk
+PASS migrated cross-floor inscriptions still apply actual parry effects
+PASS explicit empty global loadout does not resurrect old floor slots
+PASS new-game reset clears inscription ownership
+INSCRIPTION_PERSISTENCE_RESULT 57/57 failed=0
+ERROR: 48 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 7 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

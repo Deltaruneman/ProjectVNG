@@ -1,0 +1,73 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS actual Garden NPC offers item trade plus existing brewing
+PASS backpack cannot open the removed trade page
+PASS actual near-NPC interact reaches merchant dialogue choices
+PASS existing seed/brew choice order retained
+PASS Garden dialogue exposes item trade choice
+PASS real dialogue hands interaction directly to merchant item shop
+PASS merchant displays current Gold and priced items
+PASS merchant title and Gold stay visible while trading list scrolls
+PASS actual buy button charges existing40 Gold and refreshes balance
+PASS repeat buy uses existing stack and prices
+PASS trade defaults to fixed Buy subtab
+PASS Sell subtab hides purchase list
+PASS stale hidden Buy callback cannot trade on Sell subtab
+PASS equipped starter never appears as a sale
+PASS actual sell button sells exactly one stack item at existing quarter price
+PASS last item sale removes stack exactly once
+PASS stale sale cannot pay twice
+PASS merchant trade persists Gold and inventory together
+PASS insufficient Gold disables purchase
+PASS purchase handler rechecks affordability
+PASS checkpoint conflict disables shop
+PASS checkpoint guard prevents merchant mutation
+PASS back from trade returns to the merchant conversation
+PASS seed shop remains available from the same NPC
+PASS seed shop retains10 Gold purchase
+PASS back from seeds returns to merchant
+PASS existing brewing choice still opens recipes
+PASS close releases movement and stale closed-shop callbacks cannot trade
+PASS ordinary backpack still opens
+PASS backpack has only equipment/consumables/farm tabs
+PASS backpack close releases pause
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS non-Garden seed NPC does not offer item trading
+PASS non-Garden merchant signal cannot request item shop
+PASS non-Garden trade panel is rejected
+GARDEN_TRADE_RESULT 34/34 FAILURES=0
+ERROR: 30 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

@@ -18,6 +18,7 @@ func _build_overlay() -> void:
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(shade)
+	preload("res://ui/arcana_theme.gd").add_background(shade)
 
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -44,6 +45,7 @@ func _build_overlay() -> void:
 
 	var heading := Label.new()
 	heading.text = "COMING SOON"
+	heading.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size", 38)
 	heading.add_theme_color_override("font_color", Color("ffe7ac"))

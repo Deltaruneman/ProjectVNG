@@ -36,13 +36,13 @@ func _ready() -> void:
 	stack.add_theme_constant_override("separation", 0)
 	_panel.add_child(stack)
 	_section = Label.new()
-	_section.add_theme_font_override("font", preload("res://assets/fonts/Noto/NotoSans.ttf"))
+	_section.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
 	_section.add_theme_font_size_override("font_size", 6)
 	_section.add_theme_color_override("font_color", Color(0.84, 0.71, 0.47))
 	_section.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stack.add_child(_section)
 	_title = Label.new()
-	_title.add_theme_font_override("font", preload("res://assets/fonts/Noto/NotoSerif.ttf"))
+	_title.add_theme_font_override("font", preload("res://assets/fonts/VT323/VT323-Regular.ttf"))
 	_title.add_theme_font_size_override("font_size", 8)
 	_title.add_theme_color_override("font_color", Color(0.96, 0.93, 0.85))
 	_title.autowrap_mode = TextServer.AUTOWRAP_OFF

@@ -1,5 +1,6 @@
 extends CanvasLayer
-## One reward per final boss floor. Legacy earned inscriptions remain scoped to their stage.
+## Rewards are claimed once per floor; three active inscriptions follow the run across stages.
+const RUN_SLOTS_KEY := "arcana_inscriptions:slots"
 const FX = preload("res://scenes/player/battle_vfx.gd")
 const BLESSINGS := {
 	"ember": ["Tàn lửa", "Đánh thường gây Thiêu đốt. Hồi: 2s."],
@@ -48,13 +49,38 @@ func _ready() -> void:
 		for room: Variant in saved:
 			if str(saved[room]) in BLESSINGS:
 				choices[str(room)] = str(saved[room])
-	var saved_slots: Variant = GameManager.flags.get(_key + ":slots", [])
-	var source: Array = saved_slots if saved_slots is Array and GameManager.flags.has(_key + ":slots") else choices.values()
-	for value: Variant in source:
-		if str(value) in BLESSINGS and str(value) not in slots and slots.size() < 3:
-			slots.append(str(value))
+	_restore_run_slots()
 	_build_ui()
 	_refresh_badge()
+
+func _restore_run_slots() -> void:
+	var saved: Variant = GameManager.flags.get(RUN_SLOTS_KEY)
+	var source: Array = []
+	if saved is Array:
+		# The canonical list, including an explicit empty list, is authoritative.
+		source = saved
+	else:
+		# Recover existing saves. Prefer the current floor's active configuration,
+		# then fill remaining slots from older floors in deterministic key order.
+		var local: Variant = GameManager.flags.get(_key + ":slots")
+		source = local.duplicate() if local is Array else choices.values()
+		var legacy_keys := GameManager.flags.keys()
+		legacy_keys.sort()
+		for raw_key: Variant in legacy_keys:
+			var key := str(raw_key)
+			if not key.begins_with("arcana_rewards:") or key.ends_with(":slots") or key == _key: continue
+			var legacy: Variant = GameManager.flags.get(key + ":slots")
+			if legacy is Array:
+				source.append_array(legacy)
+			else:
+				var claimed: Variant = GameManager.flags[key]
+				if claimed is Dictionary: source.append_array(claimed.values())
+	for value: Variant in source:
+		var id := str(value)
+		if id in BLESSINGS and id not in slots and slots.size() < 3: slots.append(id)
+	GameManager.flags[RUN_SLOTS_KEY] = slots.duplicate()
+	if not slots.is_empty() and (not saved is Array or saved != slots):
+		GameManager.save_game.call_deferred()
 
 func _process(delta: float) -> void:
 	if get_tree().paused:
@@ -166,6 +192,7 @@ func inscribe(id: String, index: int) -> bool:
 	choices[_room] = id
 	GameManager.flags[_key] = choices.duplicate()
 	GameManager.flags[_key + ":slots"] = slots.duplicate()
+	GameManager.flags[RUN_SLOTS_KEY] = slots.duplicate()
 	GameManager.save_game()
 	pending.erase(_room)
 	cooldowns.clear()
@@ -234,7 +261,7 @@ func _refresh_badge() -> void:
 	var descriptions: PackedStringArray = []
 	for id: Variant in slots:
 		descriptions.append(str(BLESSINGS[id][0]) + ": " + str(BLESSINGS[id][1]))
-	_badge.tooltip_text = "Có hiệu lực trong màn này; giữ khi tải lại.\n" + "\n".join(descriptions)
+	_badge.tooltip_text = "Ấn đi theo nhân vật qua các tầng và được lưu cùng tiến trình.\n" + "\n".join(descriptions)
 
 func _build_ui() -> void:
 	_badge = Button.new()

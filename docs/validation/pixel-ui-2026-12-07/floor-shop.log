@@ -1,0 +1,182 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B1 has no floor merchant after user removal
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B2 has one trade-only production merchant
+PASS B2 merchant is identified and introduces no solid route obstacle
+PASS B2 merchant stands on real floor at authored entry position
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS B2 actual Player walks across the merchant area without getting blocked
+Player: changing from state Run to Idle
+PASS B2 quiet entry exposes native interact hint
+PASS B2 actual F action opens Buy/Sell directly
+PASS B2 day/night clock freezes during shopping
+PASS B2 real shop lists all new armor and main weapons
+PASS B2 native buy button grants generated armor and charges60Gold
+PASS B2 new armor is immediately usable with accepted stats
+PASS B2 potion purchase preserves native stack and prices
+PASS B2 purchase is persisted atomically in real save
+PASS B2 equipped armor and Kiếm cũ stay protected from sale
+PASS B2 stale Buy callback cannot transact on Sell tab
+PASS B2 native Sell callback sells exactly one potion at existing10Gold
+PASS B2 Escape closes once without reopening dialogue or pause menu
+PASS B2 clock resumes after shop closes
+PASS B2 closed shop callback cannot spend Gold
+PASS B2 saved purchase/sale roundtrip keeps same armor UID and Gold
+PASS B2 trading never mutates Garden crop stock
+PASS B2 merchant refuses an active encounter
+PASS B2 safe merchant can reopen
+PASS B2 encounter activation automatically closes open shop
+PASS B2 merchant cannot steal another interaction
+PASS B2 real nearby enemy acquires player for combat guard
+PASS B2 engaged non-room enemy blocks shopping
+PASS B2 death blocks transactions and closes shop
+PASS B2 external pause closes shop without releasing pause ownership
+PASS B2 NPC cannot be used from another elevation
+PASS B2 leaving range closes and releases player
+PASS B2 loading guard closes shop
+PASS B2 merchant cannot open farming/brewing services
+PASS B2 progression purchases form_wind
+PASS B2 progression purchases active_wind_1
+PASS B2 progression purchases active_wind_2
+PASS B2 progression purchases ultimate_wind_1
+PASS B2 progression purchases active_wind_3
+PASS B2 progression purchases active_wind_4
+PASS B2 progression purchases ultimate_wind_2
+PASS B2 shop displays ultimate-derived evolved weapon name and art
+PASS B2 new merchant weapon equips as evolved form in actual gameplay
+PASS B2 native shop fits viewport (844, 390)
+PASS B2 native shop fits viewport (540, 960)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B3 has one trade-only production merchant
+FAIL B3 merchant is identified and introduces no solid route obstacle
+PASS B3 merchant stands on real floor at authored entry position
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS B3 actual Player walks across the merchant area without getting blocked
+Player: changing from state Run to Idle
+PASS B3 quiet entry exposes native interact hint
+PASS B3 actual F action opens Buy/Sell directly
+PASS B3 day/night clock freezes during shopping
+PASS B3 real shop lists all new armor and main weapons
+PASS B3 native buy button grants generated armor and charges60Gold
+PASS B3 new armor is immediately usable with accepted stats
+PASS B3 potion purchase preserves native stack and prices
+PASS B3 purchase is persisted atomically in real save
+PASS B3 equipped armor and Kiếm cũ stay protected from sale
+PASS B3 stale Buy callback cannot transact on Sell tab
+PASS B3 native Sell callback sells exactly one potion at existing10Gold
+PASS B3 Escape closes once without reopening dialogue or pause menu
+PASS B3 clock resumes after shop closes
+PASS B3 closed shop callback cannot spend Gold
+PASS B3 saved purchase/sale roundtrip keeps same armor UID and Gold
+PASS B3 trading never mutates Garden crop stock
+PASS B3 merchant refuses an active encounter
+PASS B3 safe merchant can reopen
+PASS B3 encounter activation automatically closes open shop
+PASS B3 merchant cannot steal another interaction
+PASS B3 real nearby enemy acquires player for combat guard
+PASS B3 engaged non-room enemy blocks shopping
+PASS B3 death blocks transactions and closes shop
+PASS B3 external pause closes shop without releasing pause ownership
+PASS B3 NPC cannot be used from another elevation
+PASS B3 leaving range closes and releases player
+PASS B3 loading guard closes shop
+PASS B3 merchant cannot open farming/brewing services
+PASS B3 progression purchases form_wind
+PASS B3 progression purchases active_wind_1
+PASS B3 progression purchases active_wind_2
+PASS B3 progression purchases ultimate_wind_1
+PASS B3 progression purchases active_wind_3
+PASS B3 progression purchases active_wind_4
+PASS B3 progression purchases ultimate_wind_2
+PASS B3 shop displays ultimate-derived evolved weapon name and art
+PASS B3 new merchant weapon equips as evolved form in actual gameplay
+PASS B3 native shop fits viewport (844, 390)
+PASS B3 native shop fits viewport (540, 960)
+N164_FLOOR_MERCHANT_RESULT 86/87 FAILURES=1
+ERROR: 41 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

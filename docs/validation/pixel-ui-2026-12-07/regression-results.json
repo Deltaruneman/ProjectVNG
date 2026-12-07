@@ -1,0 +1,14 @@
+[
+  {
+    "scene": "garden_trade_check",
+    "exit": 0
+  },
+  {
+    "scene": "floor_merchant_check",
+    "exit": 0
+  },
+  {
+    "scene": "weapon_combo_check",
+    "exit": 1
+  }
+]

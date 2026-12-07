@@ -1,0 +1,339 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS first split-floor checkpoint behavior retained
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches basement_2.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS basement_2 automatically selects actual nearest checkpoint
+PASS basement_2 writes destination checkpoint to disk immediately
+PASS basement_2 snapshots current progress at arrival
+PASS basement_2 keeps inherited inscriptions
+PASS basement_2 saved ID resolves to active authored pillar
+ARRIVAL_CONTACT basement_2 overlaps=false distance=2.00002264976501
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches basement_2.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS basement_2 actual respawn restores new-floor snapshot
+PASS basement_2 actual respawn uses nearest saved Spawn
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches basement_3.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS basement_3 automatically selects actual nearest checkpoint
+PASS basement_3 writes destination checkpoint to disk immediately
+PASS basement_3 snapshots current progress at arrival
+PASS basement_3 keeps inherited inscriptions
+PASS basement_3 saved ID resolves to active authored pillar
+ARRIVAL_CONTACT basement_3 overlaps=false distance=2.82468104362488
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches basement_3.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS basement_3 actual respawn restores new-floor snapshot
+PASS basement_3 actual respawn uses nearest saved Spawn
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches garden.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS garden automatically selects actual nearest checkpoint
+PASS garden writes destination checkpoint to disk immediately
+PASS garden snapshots current progress at arrival
+PASS garden keeps inherited inscriptions
+PASS garden saved ID resolves to active authored pillar
+ARRIVAL_CONTACT garden overlaps=false distance=6.0007004737854
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches garden.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS garden actual respawn restores new-floor snapshot
+PASS garden actual respawn uses nearest saved Spawn
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches castle.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS castle automatically selects actual nearest checkpoint
+PASS castle writes destination checkpoint to disk immediately
+PASS castle snapshots current progress at arrival
+PASS castle keeps inherited inscriptions
+PASS castle saved ID resolves to active authored pillar
+ARRIVAL_CONTACT castle overlaps=false distance=3.50001454353333
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches castle.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS castle actual respawn restores new-floor snapshot
+PASS castle actual respawn uses nearest saved Spawn
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches castle_b2.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS castle_b2 automatically selects actual nearest checkpoint
+PASS castle_b2 writes destination checkpoint to disk immediately
+PASS castle_b2 snapshots current progress at arrival
+PASS castle_b2 keeps inherited inscriptions
+PASS castle_b2 saved ID resolves to active authored pillar
+ARRIVAL_CONTACT castle_b2 overlaps=false distance=4.84235763549805
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches castle_b2.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS castle_b2 actual respawn restores new-floor snapshot
+PASS castle_b2 actual respawn uses nearest saved Spawn
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches castle_summit.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS castle_summit automatically selects actual nearest checkpoint
+PASS castle_summit writes destination checkpoint to disk immediately
+PASS castle_summit snapshots current progress at arrival
+PASS castle_summit keeps inherited inscriptions
+PASS castle_summit saved ID resolves to active authored pillar
+ARRIVAL_CONTACT castle_summit overlaps=false distance=3.00725793838501
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches castle_summit.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS castle_summit actual respawn restores new-floor snapshot
+PASS castle_summit actual respawn uses nearest saved Spawn
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches castle.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS grounded Castle F2 arrival saves same-floor checkpoint without contact
+PASS stacked-floor checkpoint/snapshot reach disk
+PASS dead Player cannot overwrite arrival checkpoint
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS native transition reaches castle.tscn
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS disk continue reloads new Castle floor at saved checkpoint
+PASS continue retains arrival snapshot and inscriptions
+NEAREST_ARRIVAL_RESULT 62/62 failed=0
+ERROR: 47 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

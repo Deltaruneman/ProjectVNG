@@ -39,7 +39,7 @@ var _language_en: Button
 var _return_focus: Control
 var _logo_title: Label
 
-const MENU_BACKGROUND := preload("res://assets/ui/main_menu/day-night-tower.png")
+
 
 const ELEMENT_PATHS := [
 	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/fire/fire_orb.png",
@@ -55,6 +55,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = InventoryMenu._panel.theme
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ART.add_background(self)
 	_ensure_menu_navigation()
 	_content_root = Control.new()
 	_content_root.size = Vector2(960, 540)
@@ -85,10 +86,12 @@ func _ready() -> void:
 	_select_language("VI")
 
 	var eyebrow := _label("T O W E R   O F", 28, InventoryMenu.GOLD)
+	eyebrow.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	eyebrow.position = Vector2(0, 58)
 	eyebrow.size.x = 470
 	_content_root.add_child(eyebrow)
 	_logo_title = _label("ARCANA", 66, Color("fff0c9"))
+	_logo_title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	_logo_title.position = Vector2(0, 92)
 	_logo_title.size.x = 470
 	var logo_shader := Shader.new()
@@ -110,6 +113,7 @@ func _ready() -> void:
 	var atlas := AtlasTexture.new()
 	atlas.atlas = preload("res://assets/foxy/fox_hat/foxy_hat_full_sheet.png")
 	atlas.region = Rect2(0, 256, 64, 64)
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_portrait.texture = atlas
 	_content_root.add_child(_portrait)
 
@@ -398,21 +402,6 @@ func _layout_for_viewport(viewport: Vector2) -> void:
 	confirmation_panel.size = modal_size
 	confirmation_panel.position = (viewport - modal_size) * 0.5
 	queue_redraw()
-
-func _draw() -> void:
-	var viewport := get_viewport().get_visible_rect().size
-	# Cover the viewport without stretching the approved illustration. Crop equally
-	# on opposite edges for narrow/tall windows; no background Control takes input.
-	var image_size := MENU_BACKGROUND.get_size()
-	var cover_scale := maxf(viewport.x / image_size.x, viewport.y / image_size.y)
-	var source_size := viewport / cover_scale
-	var source_rect := Rect2((image_size - source_size) * 0.5, source_size)
-	draw_texture_rect_region(MENU_BACKGROUND, Rect2(Vector2.ZERO, viewport), source_rect)
-	draw_rect(Rect2(Vector2.ZERO, viewport), Color(0.025, 0.02, 0.06, 0.28))
-	for i in 50:
-		var at := Vector2(fposmod(float(i) * 173.3, viewport.x), fposmod(float(i) * 97.7, viewport.y))
-		var twinkle := 0.5 + 0.5 * sin(_elapsed * (0.7 + float(i % 4) * 0.15) + float(i))
-		draw_circle(at + Vector2(sin(_elapsed * 0.12 + i) * 10.0, -fposmod(_elapsed * (3.0 + float(i % 5)), viewport.y)), 0.6 + twinkle * 0.8, Color(1.0, 0.78, 0.45, 0.1 + twinkle * 0.35))
 
 func _process(delta: float) -> void:
 	_elapsed += delta

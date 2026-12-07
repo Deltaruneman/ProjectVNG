@@ -96,8 +96,8 @@ func _build() -> void:
 	_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 18))
 	_root.add_child(_panel)
 	var theme := Theme.new()
-	theme.default_font = preload("res://assets/fonts/Noto/NotoSans.ttf")
-	theme.default_font_size = 14
+	theme.default_font = preload("res://ui/ui_fonts.gd").BODY
+	theme.default_font_size = 16
 	theme.set_color("font_color", "Label", Color("ece7dc"))
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var asset: String = "button_a_wood_" + ("hover" if state == "focus" else state)
@@ -145,7 +145,7 @@ func _build() -> void:
 	header_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(header_icon)
 	_title = _label("TÚI ĐỒ", 26)
-	_title.add_theme_font_override("font", preload("res://assets/fonts/Noto/NotoSerif.ttf"))
+	_title.add_theme_font_override("font", preload("res://assets/fonts/VT323/VT323-Regular.ttf"))
 	_title.add_theme_color_override("font_color", GOLD)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -201,7 +201,7 @@ func _scroll_column(parent: Control, ratio: float, parchment: bool = false) -> V
 		holder.add_child(stack)
 		_detail_name = _label("", 18)
 		_detail_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_detail_name.add_theme_font_override("font", preload("res://assets/fonts/Noto/NotoSerif.ttf"))
+		_detail_name.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
 		stack.add_child(_detail_name)
 		_detail_actions = VBoxContainer.new()
 		_detail_actions.name = "PrimaryItemActions"

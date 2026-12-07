@@ -65,7 +65,7 @@ func _run() -> void:
 		var merchant := stage.get_node("FloorMerchant")
 		var npc := merchant.get_node("SeedMerchant") as Node3D
 		check(stage.find_children("FloorMerchant", "Node3D", true, false).size() == 1 and merchant.offers_trading() and not merchant.offers_brewing(), "B%d has one trade-only production merchant" % index)
-		check(merchant.merchant_title == "Thương nhân B%d" % index and merchant.find_children("*", "StaticBody3D", true, false).is_empty(), "B%d merchant is identified and introduces no solid route obstacle" % index)
+		check(merchant.merchant_title == ("Thương nhân Garden" if index == 3 else "Thương nhân B%d" % index) and merchant.find_children("*", "StaticBody3D", true, false).is_empty(), "B%d merchant is identified and introduces no solid route obstacle" % index)
 		check(floor_near(npc.global_position), "B%d merchant stands on real floor at authored entry position" % index)
 		player.global_position = npc.global_position + Vector3(-1, 0, 0)
 		stage.camera_rig.snap_to_target()
@@ -183,7 +183,7 @@ func _run() -> void:
 		for skill in ["form_wind", "active_wind_1", "active_wind_2", "ultimate_wind_1", "active_wind_3", "active_wind_4", "ultimate_wind_2"]:
 			check(GameManager.spend_skill_point(skill), "B%d progression purchases " % index + skill)
 		merchant._talk()
-		check((merchant.choices.get_node("Buy_sword") as Button).text.contains(str(CATALOG.item("sword", 2).name)) and (merchant.choices.get_node("Buy_sword") as Button).icon == CATALOG.texture("sword", false, 2), "B%d shop displays ultimate-derived evolved weapon name and art" % index)
+		check((merchant.choices.get_node("Buy_sword") as Button).text.contains(str(CATALOG.item("sword", 2).name)) and (merchant.choices.get_node("Buy_sword").find_child("ItemArtwork", true, false) as TextureRect).texture == CATALOG.texture("sword", false, 2), "B%d shop displays ultimate-derived evolved weapon name and art" % index)
 		(merchant.choices.get_node("Buy_sword") as Button).pressed.emit()
 		var sword := item_uid("sword")
 		GameManager.equip_item(sword)

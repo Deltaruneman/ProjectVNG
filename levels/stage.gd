@@ -30,6 +30,9 @@ func _ready() -> void:
 	var cycle := preload("res://scripts/world_cycle_stage.gd").new()
 	cycle.name = "WorldCycle"
 	add_child(cycle)
+	var backdrop := preload("res://ui/gameplay_background.gd").new()
+	backdrop.name = "GameplayBackdrop"
+	add_child(backdrop)
 	load("res://levels/objects/experience_point/floor_clear_chest.gd").restore_pending.call_deferred(self)
 
 

@@ -1,0 +1,12 @@
+{
+	"altered_retained_rgb": 0,
+	"frames": 114,
+	"operation": "Original pixel copy; alpha-only background/separate-speck removal. No recoloring, redrawing, generated body or resampling.",
+	"output": "D:/VNG/ProjectVNG/assets/player/red_hat/red_hat_original.png",
+	"retained_pixels": 56725,
+	"size": [
+		256,
+		2432
+	],
+	"source": "D:/VNG/ProjectVNG/docs/art/red-hat-combat-2026-12-05/user-original.jpg"
+}

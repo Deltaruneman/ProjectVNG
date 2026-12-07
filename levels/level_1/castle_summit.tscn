@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" path="res://ui/area_name_region.gd" id="n195_region"]
+[ext_resource type="PackedScene" path="res://levels/objects/checkpoint/checkpoint.tscn" id="arrival_checkpoint"]
 [sub_resource type="Environment" id="environment"]
 background_mode = 1
 background_color = Color(0.045,0.05,0.075,1)
@@ -28,3 +29,7 @@ stage_title = "LÂU ĐÀI"
 fallback_name = "Đỉnh tháp"
 
 [node name="AreaNames" type="Node3D" parent="."]
+
+[node name="ArrivalCheckpoint" parent="." instance=ExtResource("arrival_checkpoint")]
+position = Vector3(3, 1, -4)
+id = "castle_summit_start"

@@ -147,6 +147,7 @@ var _folio_hint: Label
 var _arcana_lines: HBoxContainer
 var _is_open := false
 var _book_animation: Tween
+var _opening_burst: Node2D
 var _book_body: Control
 var _book_art: TextureRect
 var _page_content: Control
@@ -458,6 +459,11 @@ func _begin_open() -> void:
 	_layout_book()
 	_refresh()
 	_new_sequence()
+	_transition.hide()
+	var actor := get_tree().get_first_node_in_group("player") as Player
+	if actor != null:
+		_opening_burst = preload("res://scenes/player/battle_vfx.gd").book_open(actor)
+		_book_animation.tween_interval(0.45)
 	_book_animation.tween_property(_shade, "modulate:a", 1.0, 0.14)
 	_append_sheet(BOOK_OPEN_SHEET, 4, 3)
 	if _tab == "arcana":
@@ -469,6 +475,7 @@ func _begin_open() -> void:
 
 
 func _begin_close() -> void:
+	if is_instance_valid(_opening_burst): _opening_burst.queue_free()
 	_reward_panel.hide()
 	_transitioning = true
 	_page_content.process_mode = Node.PROCESS_MODE_DISABLED
@@ -563,6 +570,7 @@ func _restore_pause() -> void:
 
 
 func _exit_tree() -> void:
+	if is_instance_valid(_opening_burst): _opening_burst.queue_free()
 	if _book_animation != null and _book_animation.is_valid():
 		_book_animation.kill()
 	if _owns_pause:
@@ -661,8 +669,7 @@ func _build() -> void:
 	left.add_child(imprint)
 	var title := _label("Cổ thư kỹ năng", 34, INK)
 	_book_title = title
-	var serif := SystemFont.new()
-	serif.font_names = PackedStringArray(["Georgia", "Noto Serif", "Times New Roman"])
+	var serif := preload("res://assets/fonts/VT323/VT323-Regular.ttf")
 	title.add_theme_font_override("font", serif)
 	_book_serif = serif
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -869,8 +876,8 @@ func _refresh() -> void:
 	_shade.color = Color(0.055, 0.025, 0.12, 0.92) if violet else Color(0.055, 0.038, 0.028, 0.9)
 	_book_title.text = "Cổ thư ấn chú" if violet else "Cổ thư kỹ năng"
 	if violet:
-		_book_title.remove_theme_font_override("font")
-		_chapter_title.remove_theme_font_override("font")
+		_book_title.add_theme_font_override("font", _book_serif)
+		_chapter_title.add_theme_font_override("font", _book_serif)
 	else:
 		_book_title.add_theme_font_override("font", _book_serif)
 		_chapter_title.add_theme_font_override("font", _book_serif)
@@ -1639,6 +1646,7 @@ func _build_reward_panel() -> void:
 	_reward_stack.add_theme_constant_override("separation",12)
 	_reward_panel.add_child(_reward_stack)
 	var heading := _label("CHỌN MỘT ẤN",32,Color("ffe2a1"))
+	heading.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_reward_stack.add_child(heading)
 	var subtitle := _label("PHẦN THƯỞNG BOSS · NGƯỜI GIỮ SÁCH",16,Color("b9accd"))
