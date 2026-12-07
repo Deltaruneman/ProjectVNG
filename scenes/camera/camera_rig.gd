@@ -14,7 +14,7 @@ var eye_height := 1.35
 @export var target: Node3D
 @export var waist_high_dungeon_walls := false # Legacy opt-in name: persistent dungeon-wall visuals.
 @export_range(1.0, 8.0, 0.05) var dungeon_wall_visual_height := 1.2
-@export var wall_occlusion_fade_enabled := true
+@export var wall_occlusion_fade_enabled := false
 ## Cosmetic translation only; zero disables shake without changing gameplay aim.
 @export_range(0.0, 1.0, 0.05) var screen_shake_intensity := 1.0
 var _shake_strength := 0.0

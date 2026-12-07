@@ -35677,6 +35677,29 @@ Final audit: recomputed every recorded source SHA256 after verification,0unexpec
 
 
 ========================================================================
+2026-12-07 — OPAQUE WALLS + PLAYER CLEARANCE (IMPLEMENTED; RUNTIME PENDING)
+User clarifies they do not want wall fading; Player should stop before appearing to enter walls. Bao-owned Player collision and CameraRig setting; no independent reviewer agreement.
+Included files and purpose:
+- scenes/player/player.tscn: set Player CharacterBody3D safe_margin to0.25m so movement resolves at the approach boundary shown in the user screenshot.
+- scenes/camera/camera_rig.gd: disable wall-occlusion fading by default for stages without explicit overrides. Basement1–3 were already explicitly false.
+- specs/001-integrate-basement-stage/tasks.md: observable acceptance, ownership and scope.
+- specs/001-integrate-basement-stage/validation.md: implementation state and pending runtime checks.
+- docs/project-changes-2026-11-14.txt: cumulative change record.
+Integration effects: only Player collision recovery margin and shared CameraRig wall presentation default change. Existing opaque low-wall visuals, source collision, fog, camera framing, wall fade implementation code, maps, movement speed, damage, input and saves remain unchanged. Other stages with default camera now keep opaque walls.
+Verification: static source/diff inspection and `git diff --check` passed (Git reports CRLF-to-LF normalization notices on edited text files); no Godot runtime or rendered traversal check yet. Required wall-approach clearance, opaque-wall view, doorway/stair/dash usability and relevant passage regression remain unfinished; do not report runtime behavior as verified.
+Known errors/limitations: render clipping hypothesis is not reproduced in this turn;0.25m margin is a reversible tuning value and its feel/clearance is unverified. The user's screenshot identifies the desired boundary but does not prove runtime collision there. No reviewer agreement, commit or push.
+
+Follow-up implementation: user explicitly prefers enlarging the wall collision itself. User reports Lam/Quan approval of the Basement-local scope; the individual approver was not directly observed. The Player-wide0.25m safe_margin experiment was removed. `levels/level_1/basement_wall_collision_buffer.gd` makes a shallow runtime MeshLibrary duplicate for Basement `Wall` GridMaps and expands existing BoxShape colliders for `wall*` items by0.25m on both horizontal axes. `levels/level_1/basement_1.tscn`, `basement_2.tscn` and `basement_3.tscn` mount the helper. The shared KKD library, map cells, visible wall meshes and non-Basement users are not edited. Wall variants without an existing BoxShape are unchanged. A separate Player root-collider/transform diff is present in `scenes/player/player.tscn`; it was preserved and is not attributed to this implementation. Godot rendered validation is pending; wall clearance/doorway behavior remain unverified.
+
+User extension: fixed Top-down pitch in `scenes/camera/camera_rig.gd` raised50°→55°; `levels/level_1/basement_wall_collision_buffer.gd` horizontal padding raised0.25m→0.35m per side. `levels/level_1/basement_wall_collision_buffer.gd.uid` is the stable Godot UID companion for the new script. This affects fixed-camera framing globally and wall BoxShape standoff only in Basement1–3. No mesh/map/source cache change. `git diff --check` is the only check; rendered framing, wall clearance, doorway and traversal playtest remains pending.
+Clarification: user says1.2m is the wall BoxShape total depth, not padding per side. The local copy now enforces BoxShape depth Z>=1.2m, retaining X padding0.35m per side and camera pitch55°. Runtime behavior remains unverified.
+User adds large invisible objects under wall feet. `basement_wall_collision_buffer.gd` now builds non-rendered StaticBody foot blockers for solid `wall` cells only: per-cell tile width+0.7m,1.2m high,2.0m deep, aligned so the blocker sits at the source wall collider's bottom. Door/arch variants are excluded. This adds physical collision only in Basement1–3 and does not change rendered meshes. No Godot runtime check yet; spacing, doorway clearance and wall/floor transform alignment remain unverified.
+User asks to enlarge those invisible blockers by25%. `FOOT_BLOCKER_SCALE=1.25` now scales each base BoxShape dimension uniformly; nominal dimensions become5.875×1.5×2.5m. Anchor and eligible wall tiles stay unchanged. No Godot runtime validation; passage clearance remains unknown.
+Latest user revision: fixed camera pitch returns55°→50°; invisible blocker uniform scale changes1.25→1.35, nominal dimensions6.345×1.62×2.7m. Bottom anchor/filtering remain the same. No Godot runtime validation; passage clearance remains unknown.
+User-provided screenshot shows Foxy still partly hidden at the wall edge. Follow-up extends only base blocker depth2.0→2.3m (scaled depth2.7→3.105m), retaining width6.345m, height1.62m, bottom anchor and camera50°. Goal is to stop Player slightly earlier so the full sprite remains visible when moving down. No runtime confirmation yet.
+
+
+========================================================================
 2026-12-07 — TUTORIAL SKILL SPOTLIGHT + LEVEL-FREE SKILL PURCHASES
 User request and clarification: dim the screen, spotlight one real skill-book control at a time and require clicks through first skill purchase; remove character-level requirements from skill upgrades. Owner Bao. Implemented, runtime behavior unverified; no reviewer agreement claimed.
 Included files and purposes:

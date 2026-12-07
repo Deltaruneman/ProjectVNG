@@ -34,9 +34,8 @@ size = Vector3(1.6, 1.6, 1.6)
 [sub_resource type="BoxShape3D" id="BoxShape3D_oket5"]
 size = Vector3(3.1784363, 1.4545898, 2.6381836)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
-radius = 0.7998047
-height = 1.6977539
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kthxi"]
+height = 1.7456055
 
 [node name="Player" unique_id=765146418 instance=ExtResource("1_base")]
 collision_layer = 2
@@ -98,8 +97,8 @@ shape = SubResource("BoxShape3D_oket5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.9, 0.18)
 
 [node name="CollisionShape3D" parent="." index="3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84887695, 0)
-shape = SubResource("CapsuleShape3D_body")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92993164, 0.24235535)
+shape = SubResource("CapsuleShape3D_kthxi")
 
 [node name="Idle" type="Node" parent="States" index="0" unique_id=876550526]
 script = ExtResource("5_idle")

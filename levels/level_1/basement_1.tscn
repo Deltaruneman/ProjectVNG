@@ -42,6 +42,7 @@
 [ext_resource type="Resource" uid="uid://b34pfhdibuin4" path="res://levels/level_1/room_1_waves.tres" id="r_room1_waves"]
 [ext_resource type="Resource" uid="uid://du51jurne5ajg" path="res://levels/level_1/room_2_waves.tres" id="r_room2_waves"]
 [ext_resource type="Script" uid="uid://d2g47jkbtln4" path="res://levels/stage.gd" id="r_stage"]
+[ext_resource type="Script" path="res://levels/level_1/basement_wall_collision_buffer.gd" id="wall_collision_buffer"]
 [ext_resource type="Script" uid="uid://ccsjcrmtbn32x" path="res://levels/level_1/basement_story.gd" id="r_story"]
 [ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="r_wave_spawner"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="secret_hurt"]
@@ -101,6 +102,9 @@ height = 0.12
 [node name="Stage" type="Node3D" unique_id=556359450]
 script = ExtResource("r_stage")
 metadata/kaykit_reward_chest = true
+
+[node name="WallCollisionBuffer" type="Node" parent="."]
+script = ExtResource("wall_collision_buffer")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=390503178]
 environment = SubResource("Env_basement")

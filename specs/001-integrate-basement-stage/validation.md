@@ -4401,3 +4401,19 @@ Non-passing checks retained: weapon_combo_check132/157,25fail; day_night_indicat
 Implemented: B1 Lesson.BOOK now starts the book's guided tutorial after the opening transition. The dim overlay exposes only the active form/skill node or confirmation button; clicking outside, Escape/book toggle and zoom are blocked. The lesson advances after the guided active skill purchase. Skill-tree level gates are removed from definitions, purchase eligibility and tooltips; other purchase rules remain.
 
 Verification not run: no Godot fixture/render/runtime in this turn. Spotlight hit-testing/CanvasLayer scaling, narrow layouts, step progression and sample-wave sequencing remain runtime-unverified. No independent review agreement claimed.
+
+## Player giữ khoảng cách, tường luôn đục — 2026-12-07
+
+Implemented: CameraRig wall-occlusion fade default changed to false. After the user clarified that the wall collision itself should be larger and reported Lam/Quan approval, the global Player `safe_margin=0.25` experiment was superseded/removed. A new Basement-only helper duplicates the shared MeshLibrary locally at runtime and expands existing BoxShape collision by0.25m on each horizontal side for all `wall*` items in Basement1–3; source library and non-Basement users are unchanged. Approval is user-reported; the specific approver is not independently observed. Wall variants without an existing BoxShape are not altered.
+
+Verification not run yet: required rendered wall approach, visible clearance, opaque-wall view, doorway/stair/dash traversal and existing passage regression remain pending. Do not claim runtime behavior fixed. No independent reviewer agreement. See cumulative project-change record.
+Working-tree note: `scenes/player/player.tscn` also has a distinct root-collider/transform diff preserved outside this implementation. Its origin and effect are not established by this wall-buffer scope.
+
+User extension implemented: fixed camera pitch increased50°→55°; Basement local wall BoxShape padding increased0.25m→0.35m per horizontal side. Rendered camera framing, wall clearance, doors and traversal remain runtime-unverified.
+
+Clarified1.2m setting implemented: local wall BoxShape depth (Z) is now at least1.2m total; X padding remains0.35m per side and the camera pitch remains55°. `git diff --check` only; no Godot rendered validation.
+
+Large invisible foot blockers implemented in the Basement helper for solid `wall` tiles: non-rendered StaticBody with BoxShape sized from tile width+0.7m,1.2m high and2.0m deep, positioned from the original wall collider's bottom edge. Door/arch item names are excluded. Not runtime-verified: actual standoff, map cell transforms, doorway clearance and physics rebuild remain to be checked in Godot.
+User requested25% larger blockers. New dimensions are base per-tile BoxShape dimensions multiplied by1.25, nominally5.875×1.5×2.5m. No rendered scene/physics validation run; corridor/door blockage remains unknown.
+Latest user steering restores fixed camera pitch to50° and raises blocker scale to1.35, nominal dimensions6.345×1.62×2.7m. Static values updated; Godot framing/collision/traversal are not runtime-verified.
+Latest image-driven tuning: blocker depth base increased2.0→2.3m, final scaled depth3.105m; width6.345m, height1.62m, camera50° and bottom anchor retained. User screenshot reports/illustrates Foxy still partly occluded; this incremental adjustment is not yet runtime-verified.
