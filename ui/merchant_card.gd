@@ -56,8 +56,8 @@ func configure(item_name: String, artwork: Texture2D, category: String, stats: S
 	effect.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	line(column, cost_caption if not cost_caption.is_empty() else (("+%d Vàng" if selling else "%d Vàng") % price), 20, Color("f2d28b") if affordable else Color("f49186"))
 	var action := "BÁN 1 · Có %d" % count if selling else ("MUA" if affordable else "THIẾU VÀNG")
-	line(column, action_caption if not action_caption.is_empty() else action, 12, Color("a4c5a8") if affordable else Color("d59692"))
-	tooltip_text = item_name + "\n" + stats + "\n" + (action_caption if not action_caption.is_empty() else ("Bán 1 món" if selling else "Mua 1 món"))
+	line(column, action, 12, Color("a4c5a8") if affordable else Color("d59692"))
+	tooltip_text = "" # Details are already shown on the card and shop detail panel.
 
 func line(parent: Node, value: String, font_size: int, color: Color) -> Label:
 	var label := Label.new()

@@ -3255,3 +3255,15 @@ The user confirms Duy's approval for enemy timing and Lam/Quan approval for inte
 - [x] Existing Skeleton/arcane/Dark Fairy, Starfish, Castle/Slime caster and spell-hazard warnings or cast animations are about 20% faster; warning shapes, damage callbacks, recovery and rewards remain the same. Updated two timing-sensitive existing fixtures.
 - [x] Isolated rendered B1 room/death/menu/checkpoint/Main Menu/Continue plus old-snapshot fallback fixture 19/19, inspected screenshot; actual enemy-scene cast fixture 10/10; Castle elite regression 95/95; Castle boss regression 70/70; shared enemy tactics regression 39/39. Brimstone regression 64/65 twice: all in-place charm/manual-menu checks passed, but the initial Garden spawn-beam position assertion failed both times. The same isolated beam check also fails with committed GameManager; see validation.md and docs/validation/room-revive-cast-2026-12-08.
 - [ ] Natural campaign combat balance, physical touch/Web, actual pointer/keyboard button clicks, and independent review remain unverified. Existing defeated-enemy/world flags still persist across death while character data rolls back to room entry; this may make post-entry EXP/loot unavailable after revival in some rooms and needs a design decision before changing encounter persistence.
+## Alpha UI — tooltip, bán vật phẩm, header map (2026-12-08)
+
+- [x] Bỏ tooltip dư trên thẻ tầng Expanded Map và thẻ item Thương nhân; giữ panel chi tiết, card và hành vi hover/focus.
+- [x] Bán mở modal Có/Không với UID được chốt lúc chọn; nút Không focus mặc định, Escape/hủy không bán; xác nhận dùng API bán hiện có để kiểm lại và bán một món. Mua không đổi.
+- [x] Header Expanded dùng HBoxContainer, hai cụm chữ cỡ 9 cùng hàng; nút thu gọn không viền. Đã render ở 1280×720 và 1920×1080 trên bản sao Garden.
+- [ ] Cần thử bằng chuột/controller trong game ở Garden và FloorMerchant B2/B3, gồm hover lâu và click ngoài modal. Runtime fixture đã chạy các nhánh giao dịch, nhưng chưa thao tác toàn bộ bằng người chơi.
+
+## Mini Map — vòng đời marker sau Tutorial (2026-12-08)
+
+- [x] Tái hiện lỗi `previously freed` khi `B1_5/SecretChest` được giải phóng, cửa phòng ẩn đã mở, và Tutorial chuyển sang DONE rồi Mini Map refresh.
+- [x] Dọn marker có node/parent hết vòng đời hoặc đang `queue_free` trước khi `refresh()` dùng cache. Giữ marker còn sống, layout và điều kiện Annex.
+- [x] Godot headless trên bản sao cô lập: trước sửa có Script Error, sau sửa không còn; map ẩn trước DONE, hiện sau DONE, Annex ẩn, Compact/Expanded mở được. Chưa chơi trọn Tutorial bằng input thật hoặc đổi scene trong ca này.

@@ -55,6 +55,12 @@ var shop_item_description: Label
 var shop_item_price: Label
 var shop_item_count: Label
 var shop_selection := ""
+var sell_modal: Control
+var sell_dialog: PanelContainer
+var sell_question: Label
+var sell_no: Button
+var _sell_pending_uid := ""
+var _sell_busy := false
 @onready var player: Player = get_parent().get_node("Player")
 
 func _ready() -> void:
@@ -130,6 +136,7 @@ func _make_ui() -> void:
 	panel.add_theme_stylebox_override("panel", InventoryMenu._skin("panel_stone", 18))
 	panel.theme = InventoryMenu._panel.theme
 	ui_root.add_child(panel)
+	_build_sell_modal()
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	panel.add_child(box)
@@ -213,6 +220,10 @@ func _layout_ui() -> void:
 	var trading := menu_page in ["trade", "shop", "brew"]
 	panel.size = ui_root.size - Vector2(32, 32) if trading else Vector2(minf(560, ui_root.size.x - 32), minf(480, ui_root.size.y - 32))
 	panel.position = (ui_root.size - panel.size) * 0.5
+	if is_instance_valid(sell_modal):
+		sell_modal.size = ui_root.size
+		sell_dialog.size = Vector2(minf(480, ui_root.size.x - 48), 156)
+		sell_dialog.position = (ui_root.size - sell_dialog.size) * 0.5
 	shop_body.vertical = portrait and trading
 	choices.columns = (2 if portrait else 3) if trading else 1
 	shop_detail.visible = trading
@@ -296,6 +307,78 @@ func _shop_card(id: String, definition: String, price: int, selling: bool, count
 	if shop_selection == id or shop_item_name.text.is_empty(): _preview_shop_item(id, price, selling, count)
 	return card
 
+func _build_sell_modal() -> void:
+	sell_modal = ColorRect.new()
+	sell_modal.name = "SellConfirmation"
+	sell_modal.color = Color(0, 0, 0, 0.72)
+	sell_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	sell_modal.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_cancel_sell()
+			get_viewport().set_input_as_handled()
+	)
+	ui_root.add_child(sell_modal)
+	sell_dialog = PanelContainer.new()
+	sell_dialog.name = "Dialog"
+	sell_dialog.add_theme_stylebox_override("panel", ART.skin("panel", 18))
+	sell_modal.add_child(sell_dialog)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+	sell_dialog.add_child(body)
+	sell_question = Label.new()
+	sell_question.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sell_question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sell_question.add_theme_font_size_override("font_size", 20)
+	body.add_child(sell_question)
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_theme_constant_override("separation", 16)
+	body.add_child(buttons)
+	var yes := Button.new()
+	yes.text = "Có"
+	yes.custom_minimum_size = Vector2(100, 38)
+	yes.pressed.connect(_accept_sell)
+	ART.style_button(yes)
+	buttons.add_child(yes)
+	sell_no = Button.new()
+	sell_no.text = "Không"
+	sell_no.custom_minimum_size = Vector2(100, 38)
+	sell_no.pressed.connect(_cancel_sell)
+	ART.style_button(sell_no)
+	buttons.add_child(sell_no)
+	sell_modal.hide()
+
+func _request_sell(uid: String) -> void:
+	if sell_modal.visible or not GameManager.inventory.items.has(uid):
+		return
+	var item: Dictionary = GameManager.inventory.items[uid]
+	_sell_pending_uid = uid
+	sell_question.text = "Bạn có xác nhận bán vật phẩm ‘%s’ không?" % str(_equipment_data(str(item.definition)).name)
+	sell_modal.show()
+	sell_no.grab_focus.call_deferred()
+
+func _cancel_sell() -> void:
+	_sell_pending_uid = ""
+	sell_modal.hide()
+	if opened and is_instance_valid(close_button):
+		close_button.grab_focus.call_deferred()
+
+func _accept_sell() -> void:
+	if _sell_busy or not sell_modal.visible:
+		return
+	_sell_busy = true
+	var uid := _sell_pending_uid
+	_sell_pending_uid = ""
+	sell_modal.hide()
+	# The transaction API rechecks existence, equipment, sellability and checkpoint state.
+	var safe := not has_method("_shop_is_safe") or bool(call("_shop_is_safe"))
+	var accepted := opened and menu_page == "trade" and trade_mode == "sell" and offers_trading() \
+			and safe and not GameManager.is_changing() and GameManager.sell_trade_item(uid)
+	trade_notice = "Đã bán." if accepted else "Không thể bán vật phẩm này."
+	_sell_busy = false
+	if opened:
+		_refresh_menu()
+
 func _process(delta: float) -> void:
 	refresh_timer += delta
 	if refresh_timer >= 0.5:
@@ -338,7 +421,10 @@ func _input(event: InputEvent) -> void:
 	# Close the modal before the pause menu sees Escape.
 	if opened and event.is_action_pressed("ui_cancel") and not event.is_echo():
 		get_viewport().set_input_as_handled()
-		_back()
+		if sell_modal.visible:
+			_cancel_sell()
+		else:
+			_back()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if talking:
@@ -356,6 +442,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if opened:
+		if sell_modal.visible:
+			if event.is_action_pressed("interact") and not event.is_echo():
+				var modal_focus := get_viewport().gui_get_focus_owner() as Button
+				if modal_focus != null and sell_modal.is_ancestor_of(modal_focus):
+					modal_focus.pressed.emit()
+				get_viewport().set_input_as_handled()
+			return
 		if event.is_action_pressed("interact") and not event.is_echo():
 			var focused := get_viewport().gui_get_focus_owner() as Button
 			if focused != null and not focused.disabled and panel.is_ancestor_of(focused):
@@ -460,6 +553,7 @@ func _back() -> void:
 func _close() -> void:
 	if not opened:
 		return
+	_cancel_sell()
 	opened = false
 	if is_instance_valid(timing):
 		timing.running = false
@@ -540,8 +634,13 @@ func _select_trade_tab(mode: String) -> void:
 func _trade_item(action: String, id: String) -> void:
 	if not opened or menu_page != "trade" or action != trade_mode or not offers_trading() or GameManager.is_changing():
 		return
-	var accepted := GameManager.buy_trade_item(id) if action == "buy" else GameManager.sell_trade_item(id)
-	trade_notice = ("Đã mua." if action == "buy" else "Đã bán.") if accepted else "Không thể giao dịch. Kiểm tra Vàng hoặc vật phẩm."
+	if sell_modal.visible:
+		return
+	if action == "sell":
+		_request_sell(id)
+		return
+	var accepted := GameManager.buy_trade_item(id)
+	trade_notice = "Đã mua." if accepted else "Không thể giao dịch. Kiểm tra Vàng hoặc vật phẩm."
 	_refresh_menu()
 
 func _build_seed_choices() -> void:

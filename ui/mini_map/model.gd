@@ -366,6 +366,14 @@ func refresh(delta: float) -> void:
 	current_markers.clear()
 	current_rooms.clear()
 	active_room = {}
+	# Chests can queue_free after setup (including restored/opened chests). Their
+	# parent remains alive, so checking only marker.parent is insufficient.
+	for index in range(markers.size() - 1, -1, -1):
+		var marker: Dictionary = markers[index]
+		if not is_instance_valid(marker.node) or not is_instance_valid(marker.parent):
+			markers.remove_at(index)
+		elif marker.node.is_queued_for_deletion() or marker.parent.is_queued_for_deletion():
+			markers.remove_at(index)
 	var room_seen := {}
 	bounds = fixed_bounds.get(level, Rect2())
 	for item: Dictionary in rooms:

@@ -14,6 +14,8 @@ var live_map = MODEL.new()
 var map = live_map
 var expanded := false
 var toggle := Button.new()
+var header := HBoxContainer.new()
+var header_label := Label.new()
 var cards := HBoxContainer.new()
 var card_scroll := ScrollContainer.new()
 var _view := ""
@@ -46,10 +48,16 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = MODEL.tutorial_complete()
+	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	header.add_child(header_label)
+	header_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	header_label.add_theme_color_override("font_color", _theme()[0])
+	add_child(header)
 	toggle.name = "ToggleMap"
 	toggle.focus_mode = Control.FOCUS_NONE
 	toggle.pressed.connect(_toggle_map)
-	add_child(toggle)
+	header.add_child(toggle)
 	cards.name = "VisitedFloors"
 	cards.add_theme_constant_override("separation", 3)
 	add_child(card_scroll)
@@ -149,7 +157,7 @@ func _update_cards() -> void:
 		var unlocked: bool = MODEL.view_unlocked(key, live_map.map_id, live_map.deck())
 		button.disabled = not unlocked
 		button.text = ("◆ " if key == _live_view else "🔒 " if not unlocked else "") + str(CARD_NAMES[key])
-		button.tooltip_text = "Foxy đang ở đây" if key == _live_view else "Xem " + str(CARD_NAMES[key])
+		button.tooltip_text = ""
 		var edge := GOLD if key == _view else GREY.darkened(0.5)
 		for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 			var style := _frame(edge)
@@ -164,10 +172,12 @@ func _layout() -> void:
 	if expanded:
 		size = Vector2(minf(viewport.x - 16, 428), minf(viewport.y - 12, 322))
 		position = (viewport - size) * 0.5
+		header_label.text = "Đang xem · " + map.title()
+		header.position = Vector2(7, 1)
+		header.size = Vector2(size.x - 14, 15)
 		toggle.text = "⌄  Thu gọn · M"
-		toggle.tooltip_text = "Thu gọn bản đồ (M)"
-		toggle.add_theme_font_size_override("font_size", 7)
-		toggle.size = Vector2(54, 12)
+		toggle.add_theme_font_size_override("font_size", 9)
+		header_label.add_theme_font_size_override("font_size", 9)
 		card_scroll.position = Vector2(8, size.y - 26)
 		card_scroll.size = Vector2(size.x - 16, 21)
 	else:
@@ -178,18 +188,21 @@ func _layout() -> void:
 			top = 72.0
 		position = Vector2(viewport.x - size.x - 6, top)
 		toggle.text = "⌃"
-		toggle.tooltip_text = "Mở rộng bản đồ (M)"
-		toggle.add_theme_font_size_override("font_size", 8)
-		toggle.size = Vector2(12, 10)
+		header_label.text = str(CARD_NAMES[_live_view])
+		header.position = Vector2(3, 0)
+		header.size = Vector2(size.x - 6, 11)
+		toggle.text = "⌃"
+		toggle.add_theme_font_size_override("font_size", 7)
+		header_label.add_theme_font_size_override("font_size", 7)
+	toggle.tooltip_text = ""
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 		toggle.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	toggle.add_theme_color_override("font_color", _theme()[0])
 	toggle.add_theme_color_override("font_hover_color", GOLD)
 	toggle.add_theme_color_override("font_pressed_color", TEXT)
 	toggle.add_theme_color_override("font_focus_color", GOLD)
-	toggle.custom_minimum_size = Vector2(54, 12) if expanded else Vector2(12, 10)
-	toggle.reset_size()
-	toggle.position = Vector2(size.x - toggle.size.x - 2, 1)
+	toggle.custom_minimum_size = Vector2(74, 14) if expanded else Vector2(12, 10)
+	header.queue_sort()
 	_update_cards()
 
 
@@ -244,10 +257,7 @@ func _draw() -> void:
 	var body := Rect2(Vector2.ZERO, size)
 	_draw_frame(body, edge)
 	if expanded:
-		_text(Vector2(7, 12), "Đang xem · " + map.title(), 9, edge)
 		_text(Vector2(7, size.y - 27), "◆ Foxy · " + str(CARD_NAMES[_live_view]), 8, GOLD)
-	else:
-		_text(Vector2(3, 8), CARD_NAMES[_live_view], 7, edge)
 	var top := 18 if expanded else 12
 	draw_line(Vector2(2, top), Vector2(size.x - 2, top), edge.darkened(0.45), 0.8)
 	var margin := 6 if expanded else 2

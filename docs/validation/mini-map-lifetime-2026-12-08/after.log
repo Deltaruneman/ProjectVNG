@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+CHECK before step 0 visible false
+CHECK marker reward_chest b1_room2_clear path B1/Room2/ClearReward
+CHECK marker reward_chest basement_1_clear path B1/Room3/ClearReward
+CHECK marker checkpoint f1_start path B1/Checkpoint_start
+CHECK marker reward_chest b1_annex_1_reward path B1/Expansion/Ossuary/ClearReward
+CHECK marker chest b1_annex_secret_1 path B1/Expansion/RelicVault/Treasure
+CHECK marker reward_chest b1_annex_2_reward path B1/Expansion/WardenStores/ClearReward
+CHECK marker chest b1_annex_secret_2 path B1/Expansion/ForgottenCache/Treasure
+CHECK marker reward_chest b1_secret_slime_reward path B1/Expansion/SlimeArena/DemonSlime/ClearReward
+CHECK marker chest basement_b1_secret path B1_5/SecretChest
+CHECK marker stairs B2 path B1/ExitToB2
+CHECK marker stairs Annex B2 path B1/Expansion/ReturnToAnnexB2
+CHECK marker seal  path B1/FairySeal
+CHECK marker traveler  path B1/Traveler
+CHECK marker annex_task Kéo cần path B1/Expansion/WardenStores
+CHECK marker crack  path B1/HiddenGate_B1_5/HurtArea3D
+CHECK completion step 9 flag true visible false
+CHECK annex hidden 0
+CHECK invalid after 0 chest basement_b1_secret parent-valid true
+CHECK frame 0 bad 1 visible true
+CHECK frame 5 bad 0 visible true
+CHECK frame 10 bad 0 visible true
+CHECK frame 15 bad 0 visible true
+CHECK frame 20 bad 0 visible true
+CHECK expanded true marker cache 14
+CHECK compact true
+ERROR: 31 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
