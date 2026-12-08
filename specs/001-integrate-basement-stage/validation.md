@@ -4416,4 +4416,40 @@ Clarified1.2m setting implemented: local wall BoxShape depth (Z) is now at least
 Large invisible foot blockers implemented in the Basement helper for solid `wall` tiles: non-rendered StaticBody with BoxShape sized from tile width+0.7m,1.2m high and2.0m deep, positioned from the original wall collider's bottom edge. Door/arch item names are excluded. Not runtime-verified: actual standoff, map cell transforms, doorway clearance and physics rebuild remain to be checked in Godot.
 User requested25% larger blockers. New dimensions are base per-tile BoxShape dimensions multiplied by1.25, nominally5.875×1.5×2.5m. No rendered scene/physics validation run; corridor/door blockage remains unknown.
 Latest user steering restores fixed camera pitch to50° and raises blocker scale to1.35, nominal dimensions6.345×1.62×2.7m. Static values updated; Godot framing/collision/traversal are not runtime-verified.
-Latest image-driven tuning: blocker depth base increased2.0→2.3m, final scaled depth3.105m; width6.345m, height1.62m, camera50° and bottom anchor retained. User screenshot reports/illustrates Foxy still partly occluded; this incremental adjustment is not yet runtime-verified.
+Latest image-driven tuning: blocker depth base increased2.0→2.3m, final depth3.105m; width narrowed6.345→6.11m, height1.62m, camera50° and bottom anchor retained. User screenshot reports/illustrates Foxy still partly occluded; this incremental adjustment is not yet runtime-verified.
+
+Bed-decoration removal request received2026-12-08. Static locations: B1 Ossuary's reusable CryptChamber (two bed frames/two bedding props), Garden RestPoint (visual bed frame/bedding plus functional day-night rest interaction), and Castle F2 Barracks (four beds/three bedding mats and bed collision). No bed-map source edits made; waiting for Lam/Quan approval under the ownership rule. Planned scope preserves the Garden rest interaction and excludes Castle B2 CloudBed platform tiles.
+
+
+## Mini Map gameplay (2026-12-06)
+
+Mốc `features/visualchanged@51f37f86`. Bản sao Godot 4.7.2 với cache và user:// riêng, script/input thử dùng đúng file nguồn (InputEventKey serialize theo định dạng project). Headless 30/30, Compatibility 33/33, đều thoát 0. Xác minh Room2 qua chuyển vị trí và trigger thật, trạng thái khóa qua RoomGate gốc, lưu khám phá qua ExplorationFog, checkpoint qua API gốc, rương B1.5 qua hàm mở rương và save gốc, M qua InputEventKey, Continue/New Game/respawn qua GameManager và chuyển cảnh thật. Kiểm B2/B3, Garden gồm farm/path từ scene, hai mặt bằng Castle và cổng tháp Castle B2. Kiểm menu bản đồ lớn B1 và HUD gọn Garden qua góc nhìn gameplay.
+
+Các ca B1.5/Annex, Dark Fairy, Traveler và Prisoner dùng cờ có kiểm soát để thử Mini Map đọc đúng dữ liệu. Chưa chơi lại trận boss, đập tường B1.5, hội thoại/trao vật phẩm đầy đủ bằng tay, tự đi cầu thang Castle hoặc chạy Web/mobile. Nhánh Traveler lấy tọa độ NPC/hình học có sẵn, chưa kiểm toàn bộ đường vào. Trục thông tin Annex trước Garden là tuyến quay lại gợi ý, không phải khóa mới. Tiếp tục từ save cũ dùng dữ liệu hiện có; Garden/Castle chỉ ghi các vùng được khám phá từ lần dùng tính năng trở đi. Nhãn checkpoint theo checkpoint đang hoạt động của gameplay. Chẩn đoán UID vendor/UI và RID/texture/ObjectDB lúc đóng engine còn xuất hiện; không phát sinh lỗi script trong hai lượt cuối.
+
+## Mini Map sau góp ý (2026-12-06)
+
+Giữ mốc features/visualchanged@51f37f86. Kiểm bản sao Godot 4.7.2 với APPDATA và save thử riêng. Headless 36/36, Compatibility 36/36, cả hai thoát mã 0 và không có lỗi script trong lượt cuối. Kiểm layout không đổi khi Foxy đi giữa phòng, mũi tên quay hướng đông/bắc và giữ hướng khi đứng yên, HUD gọn bằng 40% kích thước cũ, phím M, click thẻ B2/B3/Garden/Castle F1/F2/Castle B2, nút thu gọn/mở rộng, vị trí Foxy không đổi khi xem map khác. Đối chiếu Merchant B2/B3/Garden, Prisoner trước/sau quest, Traveler trước/sau quà, boss trước/sau clear, rương chưa nhận/đã nhận. Save/load của bản thử phục hồi thẻ đã thăm, New Game xóa danh sách cũ. Đã xem ảnh render HUD gọn và expanded trong bản thử.
+
+Lượt Compatibility đầu bị thoại cốt truyện B1 che HUD và nhận click, nên kịch bản cuối đánh dấu các thoại đã qua trong save thử và chạy lại thành công. Chưa chơi trọn tuyến bằng tay, chưa đối chiếu Web/mobile, chưa có reviewer acceptance. Rương boss dùng cờ chest_loot để hiển thị mở khi đã nhận, đóng sau boss clear nhưng trước khi nhận. Cảnh báo UID vendor/UI và giải phóng tài nguyên khi thoát còn xuất hiện.
+
+## Mini Map sửa lỗi và hoàn thiện (2026-12-08)
+
+Godot 4.7.2 trên bản sao project cô lập, APPDATA/user:// riêng. Đã chạy headless và Compatibility render 1280 × 720, 1920 × 1080, các tiến trình thử cuối thoát mã 0, không có Script Error/Parse Error trong lượt đạt cuối. Log và ảnh compact/expanded tại docs/validation/mini-map-polish-2026-12-08. Ảnh ở cùng vị trí sau sửa; không có ảnh trước sửa cùng vị trí.
+Fixture chỉ tắt thoại mở đầu sau khi đã kiểm trạng thái Tutorial mới; trước khi click thẻ tầng ở trạng thái boss clear, đánh dấu thoại Annex đã xem để Dialogic không che HUD. Các cờ này chỉ nằm trong save thử.
+
+- Dùng tọa độ có kiểm soát qua hành lang B1 Room1 → Room2 và hướng về Traveler, hai chiều: marker Expanded luôn scale 9, fit 2.23656 trong headless, bounds B1 giữ `(-68,0;186,104)`. Đây là thử vị trí, chưa phải đi bằng phím qua từng đoạn.
+- Tutorial mới chưa xong: map ẩn, M không mở. Đặt đúng `b1_practice_v2.step=9`: map hiện, M mở. Save cũ chỉ được xem là xong nếu các cờ tiến trình B1 có sẵn chứng minh đã qua Tutorial; không tự hoàn thành mọi save cũ.
+- Trước mở FairySeal, B1/B2 có 0 ô Annex hiện; sau cờ boss và đồng bộ seal, B1 có 280 ô, B2 288 ô Annex; bounds không đổi. Dùng cờ và API seal có kiểm soát, chưa đánh Dark Fairy thật trong lượt này.
+- Gọi `_complete(false)` của boss room B1 đã tạo rương thật: marker rương 1; trạng thái loot chưa nhận giữ 1; sau khi đánh dấu đủ reward index còn 0. Rương Vault B1.5 vẫn có marker riêng (1). Save/load và Continue bản thử giữ Tutorial, Annex và rương đã nhận; New Game reset làm map ẩn. Không kiểm toàn bộ trận boss, nhặt từng drop bằng tay hoặc respawn trong lượt này.
+- Nút compact nhận click mở Expanded; thẻ B2 khóa nhận click nhưng không đổi tầng; sau cờ mở B2, click thẻ xem B2 không đổi vị trí Foxy và ẩn marker; quay lại B1 hiện marker. Footer nằm trong khung ở hai viewport. Mở/đóng nhiều lần và xem ảnh render compact/expanded.
+
+Còn cảnh báo UID của vendor/UI, RID/Font/ObjectDB khi Godot thoát. Không xác nhận hết gameplay flow, thiết bị Web/mobile hoặc nghiệm thu độc lập.
+
+## Mini Map icon/Annex/Castle B2 (2026-12-08)
+
+Đọc scene GridMap: các mảng B1 thuộc `B1/World/Floor` gồm 42 ô tại cell x=-14..-1, z=16..18 và một ô (7,35); còn cụm 9 ô x=1..3,z=16..18. B2 có 12 ô x=1..3,z=17..20. Chúng là floor hợp lệ cùng GridMap tuyến chính, nhưng bị cắt khỏi tuyến khi các ô Annex kề cận được lọc. Scanner cũ dựa trên khoảng tọa độ gần FairySeal nên bỏ sót chúng. Scanner mới gán Annex cho thành phần rời có cạnh kề vùng Annex; giữ thành phần tuyến chính, cũng như đảo B2 60 ô x=-8..-1,z=3..10 không kề Annex. Không sửa scene, cell, mesh, orientation hay collision.
+
+Godot 4.7.2 chạy trên bản sao cô lập: headless B1, B2, Castle B2; Compatibility B1 tại 1920×1080, B2/Castle B2 tại 1280×720. Các lượt cuối thoát 0, không có Script Error/Parse Error. B1 trước unlock còn một thành phần tuyến chính 927 ô; sau unlock hiện 332 ô Annex. B2 trước unlock giữ tuyến chính 937 ô cùng một đảo không liên quan 60 ô; sau unlock hiện 356 ô Annex. Bounds hai tầng không đổi. Castle B2 compact đặt `(406,6)` trong viewport logic 480×270; Expanded đặt `(26,6)`, đóng trở lại `(406,6)`. Mũi tên dùng scale 2.8/4 theo chế độ. Ảnh trước/sau và log ở docs/validation/mini-map-followup-2026-12-08. B2 lượt render đầu bị thoại cốt truyện che map; lượt sau dùng cờ thoại đã xem trong save thử để xem UI.
+
+Chưa đi hai hành lang bằng điều khiển thật, chưa vào Castle B2 bằng flow chuyển cảnh, chưa thử chết/respawn/Continue sau sửa. Việc giữ B1.5/Vault chưa có playtest mới; lọc thành phần chỉ chạy trên `B1/World/Floor` và `B2/World/Floor`. Không có nghiệm thu độc lập.

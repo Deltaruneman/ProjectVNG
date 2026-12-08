@@ -35696,7 +35696,7 @@ Clarification: user says1.2m is the wall BoxShape total depth, not padding per s
 User adds large invisible objects under wall feet. `basement_wall_collision_buffer.gd` now builds non-rendered StaticBody foot blockers for solid `wall` cells only: per-cell tile width+0.7m,1.2m high,2.0m deep, aligned so the blocker sits at the source wall collider's bottom. Door/arch variants are excluded. This adds physical collision only in Basement1–3 and does not change rendered meshes. No Godot runtime check yet; spacing, doorway clearance and wall/floor transform alignment remain unverified.
 User asks to enlarge those invisible blockers by25%. `FOOT_BLOCKER_SCALE=1.25` now scales each base BoxShape dimension uniformly; nominal dimensions become5.875×1.5×2.5m. Anchor and eligible wall tiles stay unchanged. No Godot runtime validation; passage clearance remains unknown.
 Latest user revision: fixed camera pitch returns55°→50°; invisible blocker uniform scale changes1.25→1.35, nominal dimensions6.345×1.62×2.7m. Bottom anchor/filtering remain the same. No Godot runtime validation; passage clearance remains unknown.
-User-provided screenshot shows Foxy still partly hidden at the wall edge. Follow-up extends only base blocker depth2.0→2.3m (scaled depth2.7→3.105m), retaining width6.345m, height1.62m, bottom anchor and camera50°. Goal is to stop Player slightly earlier so the full sprite remains visible when moving down. No runtime confirmation yet.
+User-provided screenshot shows Foxy still partly hidden at the wall edge. Follow-up extends base blocker depth2.0→2.3m (scaled depth2.7→3.105m), then narrows width6.345→6.11m; height1.62m, bottom anchor and camera50° stay fixed. Goal is to stop Player slightly earlier so the full sprite remains visible when moving down without an excessively wide corridor blocker. No runtime confirmation yet.
 
 
 ========================================================================
@@ -35722,3 +35722,55 @@ Files: assets/music/keys_to_the_keep.mp3 is the byte-identical user-provided tra
 Verification: SHA-256 matched the supplied audio and the isolated QA copy. Default game entry point exited cleanly. Real title Settings controls and live audio mixer passed 16/16 checks, including autoplay, playback while paused, actual end-of-stream loop, scene-change persistence, isolated Music mute and volume, and Apply. A fresh process passed 11/11 including saved mute and volume plus unmute. Fresh editor import reported intermediate resource/compiler diagnostics and vendor/anchor warnings appeared during runtime startup. Both final runtime probes completed without script errors. Manual listening, Web/mobile exports and independent review remain unverified.
 
 Delivery scope (2026-12-07): features/addmusic was created from features/visualchanged at 1252794c. The delivery commit includes only the five files listed above. Godot runtime verification and platform limitations are recorded above. Git staged whitespace and scope checks apply before the requested push to origin.
+
+## 2026-12-06 ICT — Mini Map gameplay
+
+Lam/Quan. features/visualchanged, HEAD 51f37f86781a569ed4dd7ac4fc395e92906f5052. Nguồn design review đã duyệt tại docs/design-review/mini-map-2026-12-06. Thay đổi UI và tích hợp Stage/InputMap, không có thay đổi Player/combat/Boss/Wave/quest logic, scene runtime, thuật toán lưu/respawn hoặc cache đã có diff. Không có nghiệm thu độc lập.
+
+- ui/mini_map/mini_map.gd và .gd.uid: HUD góc phải, M phóng to, chủ đề theo khu vực, trạng thái phòng/cổng, checkpoint/chest/boss/NPC, Garden farm và tuyến Stair-way-to-heaven. Dưới mục tiêu Cổng lên tháp ở Castle B2. Heaven/Giant Boss là chú thích tương lai.
+- ui/mini_map/model.gd và .gd.uid: chiếu sàn/GridMap, vùng phòng, checkpoint, chốt và rương từ node/runtime; đọc cờ đã có và dữ liệu rương khi node không còn. Tái dùng history exploration_v1 của Basement. Garden/Castle bổ sung ô khám phá còn thiếu qua cùng định dạng cờ, lưu bằng GameManager và reset/tải cùng save gốc. Không tạo cờ phụ cho trạng thái gameplay.
+- levels/stage.gd: gắn HUD trên danh sách scene đã duyệt. project.godot: input M còn trống, giữ nguyên binding khác.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: phạm vi, kết quả, giới hạn.
+
+Bản sao Godot 4.7.2 headless 30/30, Compatibility 33/33. Kiểm chuyển phòng, RoomGate, checkpoint, rương, khám phá, M, Continue/New Game/respawn thật; dùng trạng thái kiểm soát cho boss và NPC quest. Garden lấy luống từ FarmZone và đường từ item trong GridMap, Castle đọc floor level và tuyến tháp. Lượt thử đầu phát hiện kiểm prop khóa chưa tồn tại và lọc nhánh Annex sai cấp node, đã sửa. Lượt render đầu có timeline cũ giữ guard New Game trong fixture; lượt cuối kết thúc timeline trước kiểm. Chưa kiểm hoàn chỉnh tuyến/boss hoặc thiết bị/Web; còn chẩn đoán vendor/UI, dọn tài nguyên khi thoát. Không sử dụng save thật, không commit/push.
+
+## 2026-12-06 ICT — Mini Map sau góp ý
+
+Lam/Quan. features/visualchanged, HEAD 51f37f86781a569ed4dd7ac4fc395e92906f5052. Góp ý của người dùng là phạm vi review, chưa có nghiệm thu đồng đội. Giữ mọi diff/cache đã có; chỉ sửa UI Mini Map và nhật ký task/validation. Không đổi logic battle, scene, save schema hoặc dữ liệu gameplay.
+
+- ui/mini_map/model.gd: dùng hình học sàn/tường và vùng trigger làm bố cục cố định; đọc cờ clear, checkpoint, chest, boss, Traveler, Prisoner, B2/B3 Merchant và lịch sử khám phá đã lưu. Xem map khác qua scene instance chưa vào tree, không kích hoạt gameplay. Castle F2 nhận dạng qua transform tầng đã đặt trong scene.
+- ui/mini_map/mini_map.gd: HUD còn 40% kích thước trước, tiêu đề ngắn, mũi tên xoay theo vận tốc và giữ hướng cuối, tick giữa phòng clear, portal ở lối liên tầng, icon nhỏ theo bề rộng phòng, boss biến mất sau clear và chest theo cờ loot. Expanded Map có nút, phím M và thẻ map/tầng đã thăm. Chuột hiện khi Expanded, trở lại mode cũ khi đóng. HUD B1 nằm dưới bảng Tutorial khi bảng hiện.
+- specs/001-integrate-basement-stage/tasks.md, validation.md và nhật ký này: kết quả, giới hạn, tác động tích hợp.
+
+Bản sao Godot 4.7.2 headless 36/36 và Compatibility 36/36, cả hai thoát mã 0. Kiểm New Game, tải dữ liệu save thử, chuyển thẻ bằng click, không chuyển Foxy, NPC/boss/rương, nút và M. Lượt render đầu bị thoại B1 che HUD và chặn click trong kịch bản thử; lượt cuối dùng cờ thoại đã xem trong save thử và đạt. Rương boss giữ đúng trạng thái claim: đóng khi mới hạ boss, mở sau khi nhận vật phẩm. Chưa chơi lại toàn tuyến bằng tay, chưa chạy Web/mobile hoặc có xác nhận reviewer. Còn cảnh báo UID vendor/UI và dọn tài nguyên khi thoát. Không commit/push.
+
+## 2026-12-08 ICT — Mini Map sửa lỗi và hoàn thiện theo feedback
+
+Trên `features/visualchanged`, HEAD `51f37f86781a569ed4dd7ac4fc395e92906f5052`. Giữ nguyên mọi diff có sẵn ở cache, Stage, project.godot, design review và tài liệu; không reset, commit hoặc push. Không tìm thấy Session-Handoff hiện hành ở root lúc bắt đầu. Quota 5 giờ không có số phần trăm qua công cụ nên không suy đoán. Chưa có nghiệm thu độc lập.
+
+File có thay đổi trong nhóm này:
+- ui/mini_map/model.gd: bounds cố định theo hình học mỗi tầng; điều kiện Tutorial dựa trên `b1_practice_v2.step` hoặc cờ B1 cũ đã vượt Tutorial; Annex B1/B2 theo FairySeal/cờ `bsm3_boss`, giấu ô/room/marker nội bộ trước unlock; rương boss đọc toàn bộ index `chest_loot` đã claim, không ảnh hưởng rương Vault; thẻ tầng đọc cờ tiến trình có sẵn. Sửa đọc Dictionary thiếu `items` ở rương chưa tạo loot.
+- ui/mini_map/mini_map.gd: mũi tên có cỡ cố định từng chế độ và giữ hướng vận tốc cuối; ẩn toàn map/nút/M trong Tutorial; compact 65 × 54 UI tại B1, nút nhỏ; thẻ khóa/đã mở trong footer, marker ẩn khi xem tầng khác; viền vát, theme card, chữ và caption bớt chồng nhau. Không chỉnh combat, wave, loot, save schema, scene hay điều kiện unlock.
+- specs/001-integrate-basement-stage/tasks.md: ghi trạng thái nhóm A/B/C và giới hạn.
+- specs/001-integrate-basement-stage/validation.md: ghi kiểm tra thật, ca chỉ dùng cờ/tọa độ kiểm soát và việc chưa thử.
+- docs/project-changes-2026-11-14.txt: nhật ký tích hợp, file và kết quả nhóm này.
+- docs/validation/mini-map-polish-2026-12-08/compact-1280x720.png, expanded-1280x720.png, compact-1920x1080.png, expanded-1920x1080.png: ảnh render sau sửa tại cùng vị trí B1 ở hai viewport; không có ảnh trước sửa tương ứng.
+- docs/validation/mini-map-polish-2026-12-08/godot-1280x720.log, godot-1920x1080.log: stdout của hai lượt Compatibility cuối.
+
+Kiểm Godot 4.7.2 trên bản sao project cô lập với APPDATA/user:// riêng. Headless và Compatibility ở 1280 × 720, 1920 × 1080 thoát mã 0, không có Script Error/Parse Error ở lượt cuối. Hai tuyến hành lang B1 được mô phỏng bằng vị trí Player có kiểm soát và đảo chiều: cỡ marker, fit và bounds ổn định. B1/B2 Annex có 0 ô trước và lần lượt 280/288 ô sau cờ boss + đồng bộ seal, bounds không đổi. Tutorial chặn M trước hoàn thành và mở sau step 9; nút compact nhận click, thẻ B2 khóa không đổi view, thẻ B2 mở đổi view mà không đổi vị trí Foxy/không vẽ marker trên B2. Boss Room3 B1 `_complete(false)` tạo rương thật; marker rương còn khi loot chưa claim, biến mất sau tất cả claim; rương B1.5 vẫn có marker. Save/load, Continue bản thử khôi phục Tutorial/Annex/rương đã nhận; New Game reset map ẩn. Xem ảnh compact/expanded ở hai viewport, footer trong viền.
+
+Giới hạn: chưa đi thật hai hành lang bằng phím, chưa chơi trọn trận boss hoặc nhặt từng drop, chưa tự đi tuyến Annex B1/B2, chưa thử chết/respawn trong nhóm này, chưa kiểm Web/mobile hay nhận reviewer sign-off. Cảnh báo UID vendor/UI và dọn RID/Font/ObjectDB khi Godot thoát vẫn còn; lượt headless chờ scene_changed của Continue không hoàn tất, nên Continue được kiểm bằng Compatibility render. Không thay đổi gameplay, phần thưởng hoặc save ngoài việc UI đọc dữ liệu đã có.
+
+## 2026-12-08 ICT — Mini Map icon, Annex và Castle B2
+
+Tiếp tục trên `features/visualchanged` HEAD `51f37f86781a569ed4dd7ac4fc395e92906f5052`; giữ nguyên mọi diff chưa commit. Không thấy Session-Handoff hiện hành ở root; công cụ không có quota 5 giờ. Chưa có nghiệm thu độc lập. Phạm vi chỉ Mini Map và hồ sơ kiểm tra; không commit/push.
+
+File nhóm này: `ui/mini_map/mini_map.gd` giảm mũi tên và toàn bộ boss icon theo chế độ, bỏ viền/nền nút mở/thu gọn, dùng top margin chung cho Castle B2; `ui/mini_map/model.gd` lưu cell gốc khi quét Floor và nhận diện các cụm `World/Floor` kề Annex nhưng tách khỏi tuyến chính trước unlock, đồng thời dùng ownership `Expansion` cho floor thuộc Annex. `specs/001-integrate-basement-stage/tasks.md` ghi trạng thái và việc còn lại; `specs/001-integrate-basement-stage/validation.md` ghi nguồn geometry, kết quả thật và giới hạn; nhật ký này ghi tích hợp. `docs/validation/mini-map-followup-2026-12-08/` chứa ảnh B1/B2 trước/sau, Castle B2 và log render làm bằng chứng. Không sửa scene/GridMap, collision, Player, boss, quest, loot, điều kiện unlock, save hoặc cache có sẵn.
+
+Nguồn mảng rời: B1 `B1/World/Floor` có 42 ô x=-14..-1,z=16..18, 9 ô x=1..3,z=16..18 và một ô (7,35); B2 `B2/World/Floor` có 12 ô x=1..3,z=17..20. Scanner cũ chỉ dùng vị trí gần FairySeal, nên các cụm nằm ngoài khoảng đó hiện trước unlock dù nối với sàn Annex. Scanner mới dùng thành phần liên thông cell và cạnh kề vùng Annex; giữ thành phần tuyến chính, giữ đảo 60 ô B2 không kề Annex. Các ô vẫn ở nguyên GridMap; collision/mesh/orientation không thay đổi. Không dùng ảnh nền che hoặc điều kiện khóa mới.
+
+Bản sao Godot 4.7.2 với APPDATA/user:// riêng: headless B1/B2/Castle B2 và Compatibility B1 1920×1080, B2/Castle B2 1280×720; các lượt cuối exit 0, không Script Error/Parse Error. B1 trước unlock còn một cụm tuyến chính 927 ô, sau unlock hiện 332 ô Annex; B2 trước unlock còn tuyến chính 937 ô và đảo không liên quan 60 ô, sau unlock hiện 356 ô Annex. Bounds không đổi. Castle B2 compact góc phải `(406,6)` trong viewport logic 480×270, Expanded `(26,6)`, đóng trở lại `(406,6)`. Đã nhìn ảnh render icon, nút không viền và Castle B2. Render B2 lượt đầu bị thoại che map; lượt sau đánh dấu thoại đã xem trong save thử và nhìn thấy map.
+
+Từng file bằng chứng trong `docs/validation/mini-map-followup-2026-12-08`: `b1-before-1920.png`, `b1-after-1920.png`, `b1-expanded-1920.png` đối chiếu map B1 compact trước/sau Annex và Expanded; `b2-before-1280.png`, `b2-after-1280.png` đối chiếu B2; `castle-b2-compact-1280.png` xác nhận vị trí HUD; `b1-render.log`, `b2-render.log`, `castle-b2-render.log` ghi stdout từng lượt render.
+
+Chưa đi thật hai hành lang, chưa vào/rời Castle B2 qua flow game, resize cửa sổ, chết/respawn/Continue sau sửa, chưa xác minh B1.5/Vault bằng một playtest mới hoặc kiểm Web. Còn cảnh báo vendor UID và dọn tài nguyên lúc thoát như các lượt trước. Kết quả đọc source và chạy scene trực tiếp không được coi là nghiệm thu toàn tuyến.
