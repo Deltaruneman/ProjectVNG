@@ -1,5 +1,5 @@
 label Greeting
-mushroom: Chào bạn! Bạn muốn trò chuyện hay chọn hạt cho khu vườn?
+mushroom: Chào bạn! Bạn cần trợ giúp gì cho khu vườn?
 - Bắt chuyện
     foxy: Tôi muốn trồng cây. Bạn chỉ tôi cách chăm vườn nhé!
     mushroom: Mỗi ô đất nhỏ trồng được một cây. Đến gần ô đất rồi nhấn F để gieo hạt.

@@ -35782,3 +35782,31 @@ Nguyên nhân static: ký tự `â` thừa đứng trước `if` ở `ui/mini_ma
 File nhóm này: `ui/mini_map/model.gd` sửa cú pháp; `specs/001-integrate-basement-stage/tasks.md` ghi trạng thái công việc; `specs/001-integrate-basement-stage/validation.md` ghi lệnh kiểm và giới hạn; nhật ký này ghi file, tác động tích hợp và bằng chứng. Tác động shared-system chỉ là khôi phục khả năng phân tích/preload script UI Mini Map hiện có; không đổi scene, save, input, unlock hoặc gameplay. Không ghi nhận nghiệm thu độc lập.
 
 Godot 4.7.2 `--headless --path D:\VNG\ProjectVNG --check-only --script res://ui/mini_map/mini_map.gd` thoát mã 0, không có chẩn đoán. Đây là kiểm parse/preload; chưa chạy scene hoặc playtest. Diff có sẵn trước task ở `.godot/uid_cache.bin` và `project.godot` được giữ nguyên. Chưa có lỗi còn mở từ bước parse; hành vi gameplay, Web/mobile và reviewer acceptance vẫn chưa được kiểm cho thay đổi này.
+
+## 2026-12-08 — Garden seed and potion menus removed
+
+Lam ownership boundary: the user confirmed Lam's approval for this Garden farming/Potion Crafting interface change. Implemented only the removal of player-facing access. Included files and purpose:
+- `dialog/timelines/seed_merchant.dtl`: removes the “Mua hạt giống” and “Điều chế Thuốc” dialogue choices; updates greeting copy.
+- `levels/level_1/garden.tscn`: removes the Garden `BrewingTable` interaction node.
+- `levels/sketch/farm_controller.gd`: rejects stale `shop`/`brew` requests, removes their Dialogic routing, defaults to planting, and changes seed-seller text to gardener.
+- `specs/001-integrate-basement-stage/tasks.md`: records approval provenance, scope, acceptance and implementation status.
+- `specs/001-integrate-basement-stage/validation.md`: records static inspection and verification limits.
+- `docs/project-changes-2026-11-14.txt`: cumulative handoff record.
+
+Integration effect: removes two Garden menu entry points and the brewing-table access. Crop planting/harvest, Garden item trade, enchant service, RestPoint/day-night behavior, inventory potion use, recipes/data, save schema and shared inventory/economy interfaces were not changed. Static dialogue/scene/source inspection confirmed the two choices and table node are absent and legacy requests are rejected. `git diff --check` passed; its only output was Git's CRLF-to-LF normalization notice for the task file. No Godot runtime or automated tests were run, so in-game presentation/input is not runtime-verified. Existing fixtures that assert the old menu flows remain unupdated and should be revised before those suites are relied on. Lam approval is user-reported; no independent reviewer acceptance is claimed. No commit or push.
+
+## 2026-12-08 — New Garden seed-purchase and potion-crafting menus
+
+This user request supersedes the preceding removal. Lam ownership authorization remains user-confirmed in this chat; no independent reviewer acceptance claimed. Implemented and runtime-checked with bounded evidence.
+Files in this implementation group:
+- levels/sketch/farm_controller.gd: four seed cards and five recipe cards using existing full shop layout, wallet/detail/availability and transaction refresh; NPC signal paths restored, stale/transition guards, focus/selection behavior. Retains original prices/recipes and existing save hooks.
+- ui/merchant_card.gd: optional cost/action presentation captions for recipe yield and craft action; existing item buy/sell defaults preserved.
+- dialog/timelines/seed_merchant.dtl: restores seed and brew dialogue choices following the prior removal (greeting remains updated).
+- levels/level_1/garden.tscn: restores the exact prior BrewingTable scene block. Consequently this file is equal to HEAD after this group; no new transform/geometry edits.
+- specs/001-integrate-basement-stage/tasks.md: scoped acceptance, implementation state and remaining validation.
+- specs/001-integrate-basement-stage/validation.md: actual runtime results, superseded fixture runs and limitations.
+- docs/project-changes-2026-11-14.txt: cumulative group record.
+- docs/validation/garden-service-menus-2026-12-08/seeds-1280x720.png, seeds-720x1280.png, brew-1280x720.png, brew-720x1280.png: inspected rendered menu appearances, grid/detail and scroll presentation.
+- Same evidence directory: garden_menus_qa.gd and garden_menus_qa.tscn reproduce the temporary isolated fixture; menus-runtime.log and menus-runtime-final.log retain the two superseded timing-related fixture failures; menus-runtime-final2.log is the final19/19 passing run.
+Shared integration: reuses MerchantCard and FarmController UI; NPC and direct table both reach new brewing view. Item trade remains available with original callbacks/default captions, planting/harvest retained, no economy/save-schema/Player/enemy change. Godot4.7.2 Compatibility in copied project/custom user://:19/19, exit0; exact seed costs/stock/no-money guard/save Gold, recipe yields/ingredients/no duplicate, dialogue/back/table/control release and original item purchase. Both viewport renders visually inspected. Source/trial hashes checked for FarmController/MerchantCard/dialogue/Garden; git diff --check clean apart from line-ending notices.
+Known errors/limitations: first two fixture runs did not wait long enough for Dialogic handoff; final waits resolved fixture timing. Initial standalone check-only could not resolve GameManager singleton; normal scene runtime resolved scripts. Vendor UID/CheatMenu anchor and shutdown RID/texture/Font/ObjectDB/resource diagnostics persist in final log. No manual input, full campaign, Web/physical-device checks, independent reviewer approval or commit/push. Historical fixtures expecting ingredient Label children need adaptation before reuse; not counted as passing here.

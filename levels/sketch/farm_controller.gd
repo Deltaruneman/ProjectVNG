@@ -21,7 +21,7 @@ const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
 @export var plot_key_prefix := ""
 @export var merchant_position := Vector3(10, 1, 14)
 @export var merchant_title := "Thương nhân Garden"
-var menu_page := "shop"
+var menu_page := "plant"
 var talking := false
 var requested_merchant_page := ""
 var trade_notice := ""
@@ -93,7 +93,7 @@ func _make_merchant() -> void:
 	body.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	merchant.add_child(body)
 	var label := Label3D.new()
-	label.text = merchant_title if offers_trading() else "Người bán hạt giống"
+	label.text = merchant_title if offers_trading() else "Người làm vườn"
 	label.position.y = 1.65
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 40
@@ -210,7 +210,7 @@ func _layout_ui() -> void:
 	var factor := maxf(0.1, minf(viewport_size.x / design.x, viewport_size.y / design.y))
 	ui_root.scale = Vector2.ONE * factor
 	ui_root.size = viewport_size / factor
-	var trading := menu_page == "trade"
+	var trading := menu_page in ["trade", "shop", "brew"]
 	panel.size = ui_root.size - Vector2(32, 32) if trading else Vector2(minf(560, ui_root.size.x - 32), minf(480, ui_root.size.y - 32))
 	panel.position = (ui_root.size - panel.size) * 0.5
 	shop_body.vertical = portrait and trading
@@ -310,7 +310,7 @@ func _process(delta: float) -> void:
 	if near == null:
 		hint.text = ""
 	elif near == $SeedMerchant:
-		hint.text = "F: Nói chuyện với thương nhân" if offers_trading() else "F: Nói chuyện với người bán hạt giống"
+		hint.text = "F: Nói chuyện với thương nhân" if offers_trading() else "F: Nói chuyện với người làm vườn"
 	else:
 		var planted: Dictionary = data.plots.get(_plot_key(near), {})
 		if planted.is_empty():
@@ -401,10 +401,10 @@ func _talk() -> void:
 func _on_merchant_signal(argument: Variant) -> void:
 	if not talking:
 		return
-	if argument == "seed_shop":
-		requested_merchant_page = "shop"
-	elif argument == "item_trade" and offers_trading():
+	if argument == "item_trade" and offers_trading():
 		requested_merchant_page = "trade"
+	elif argument == "seed_shop":
+		requested_merchant_page = "shop"
 	elif argument == "brew" and offers_brewing():
 		requested_merchant_page = "brew"
 
@@ -422,10 +422,14 @@ func _open(plot: Node3D) -> void:
 		_show_panel(plot, "plant")
 
 func _show_panel(plot: Node3D, page: String) -> void:
+	if page == "brew" and not offers_brewing():
+		_finish_interaction()
+		return
 	if page == "trade" and not offers_trading():
 		_finish_interaction()
 		return
 	trade_notice = ""
+	shop_selection = ""
 	if page == "trade":
 		trade_mode = "buy"
 	target_plot = plot
@@ -448,7 +452,7 @@ func _plot_key(plot: Node3D) -> String:
 	return plot_key_prefix + str(plot.name)
 
 func _back() -> void:
-	var return_to_merchant := menu_page in ["shop", "trade"]
+	var return_to_merchant := menu_page in ["shop", "trade", "brew"]
 	_close()
 	if return_to_merchant:
 		_talk.call_deferred()
@@ -477,7 +481,7 @@ func _refresh_menu() -> void:
 	for child in choices.get_children():
 		choices.remove_child(child)
 		child.queue_free()
-	close_button.text = "Quay lại · Esc" if menu_page in ["shop", "trade"] else "Đóng · Esc"
+	close_button.text = "Quay lại · Esc" if menu_page in ["shop", "trade", "brew"] else "Đóng · Esc"
 	close_button.focus_neighbor_top = NodePath()
 	close_button.focus_neighbor_bottom = NodePath()
 	scroll.scroll_vertical = 0
@@ -491,6 +495,8 @@ func _refresh_menu() -> void:
 		_build_brew_recipes()
 	elif menu_page == "trade":
 		_build_item_trade()
+	elif menu_page == "shop":
+		_build_seed_shop()
 	else:
 		_build_seed_choices()
 	_focus_first.call_deferred()
@@ -564,67 +570,96 @@ func _panel_button(text: String, icon: Texture2D) -> Button:
 	choices.add_child(button)
 	return button
 
+func _service_header(caption: String, instructions: String) -> void:
+	title.text = caption
+	shop_wallet.text = "VÍ VÀNG   %d" % GameManager.gold
+	shop_notice.text = trade_notice if not trade_notice.is_empty() else instructions
+	shop_notice.add_theme_color_override("font_color", Color("b5d6b5") if not trade_notice.is_empty() else Color("a9b6c4"))
+	shop_item_name.text = ""
+
+func _build_seed_shop() -> void:
+	_service_header("MUA HẠT GIỐNG", "Chọn thẻ để mua 1 hạt · Rê chuột / phím hướng để xem")
+	for index in CROPS.size():
+		var crop: String = CROPS[index]
+		var available := not GameManager.has_checkpoint_conflict() and not GameManager.is_changing() and GameManager.gold >= 10
+		var card := _service_card(crop, "Hạt " + NAMES[index], InventoryMenu._farm_icon("seeds", crop), "Hạt giống", "Có %d hạt · Lớn sau 90 giây" % int(data.seeds.get(crop, 0)), available, "10 Vàng", "MUA 1 HẠT" if available else ("THIẾU VÀNG" if GameManager.gold < 10 else "TẠM KHÓA"))
+		card.name = "Seed_" + crop
+		card.pressed.connect(_choose.bind(index))
+
+func _service_card(id: String, caption: String, icon: Texture2D, category: String, summary: String, available: bool, cost: String, action: String) -> Button:
+	var card := MERCHANT_CARD.new()
+	card.configure(caption, icon, category, summary, 0, false, available, 1, cost, action)
+	card.set_meta("service_id", id)
+	card.disabled = not available
+	card.focus_mode = Control.FOCUS_ALL if available else Control.FOCUS_NONE
+	choices.add_child(card)
+	card.mouse_entered.connect(_preview_service.bind(id))
+	card.focus_entered.connect(_preview_service.bind(id))
+	if shop_selection == id or (shop_selection.is_empty() and shop_item_name.text.is_empty()):
+		_preview_service(id)
+	return card
+
+func _recipe_ingredients(id: String) -> String:
+	if id == "moon_brew":
+		return "Nguyệt thảo · %d / 1\nDứa · %d / 1" % [_inventory_count("moon_herb"), _produce_count("pineapple")]
+	var lines := PackedStringArray()
+	for crop: String in RECIPES[id]:
+		lines.append("%s · %d / 1" % [NAMES[CROPS.find(crop)], _produce_count(crop)])
+	return "\n".join(lines)
+
+func _inventory_count(definition: String) -> int:
+	var count := 0
+	for item: Dictionary in GameManager.inventory.items.values():
+		if str(item.definition) == definition:
+			count += int(item.get("count", 1))
+	return count
+
+func _preview_service(id: String) -> void:
+	shop_selection = id
+	if menu_page == "shop":
+		var index := CROPS.find(id)
+		if index < 0:
+			return
+		shop_item_icon.texture = InventoryMenu._farm_icon("seeds", id)
+		shop_item_type.text = "HẠT GIỐNG"
+		shop_item_name.text = "Hạt " + NAMES[index]
+		shop_item_price.text = "Mua: 10 Vàng / hạt"
+		shop_item_price.add_theme_color_override("font_color", ART.GOLD if GameManager.gold >= 10 else Color("f49186"))
+		shop_item_count.text = "Trong túi: %d hạt\nĐã thu hoạch: %d" % [int(data.seeds.get(id, 0)), _produce_count(id)]
+		shop_item_description.text = "Gieo trên một ô đất trống. Cây lớn sau 90 giây. Thu hoạch nhận 1 nông sản; đúng cả 3 nhịp nhận 2."
+	elif menu_page == "brew":
+		var definition := "healing_potion" if id == "moon_brew" else id
+		var info := _equipment_data(definition)
+		var amount := 2 if id == "moon_brew" else 1
+		var available := _can_brew_moon() if id == "moon_brew" else _can_brew(id)
+		shop_item_icon.texture = _equipment_texture(definition)
+		shop_item_type.text = "CÔNG THỨC ÁNH TRĂNG" if id == "moon_brew" else "CÔNG THỨC THUỐC"
+		shop_item_name.text = str(info.name)
+		shop_item_price.text = "Điều chế: nhận %d bình" % amount
+		shop_item_price.add_theme_color_override("font_color", ART.GOLD if available else Color("f49186"))
+		shop_item_count.text = "Trong túi: %d bình" % _inventory_count(definition)
+		shop_item_description.text = "Nguyên liệu (đang có / cần)\n%s\n\n%s" % [_recipe_ingredients(id), str(info.get("description", ""))]
+
 func _build_brew_recipes() -> void:
-	title.text = "Điều chế Thuốc"
+	_service_header("ĐIỀU CHẾ THUỐC", "Chọn thẻ để điều chế · Nguyên liệu đang có / cần trong khung chi tiết")
 	for potion: String in RECIPES:
-		var ingredients := Label.new()
-		ingredients.name = potion + "_ingredients"
-		ingredients.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		choices.add_child(ingredients)
-		var reward := _equipment_data(potion)
-		var button := _panel_button("Điều chế · Nhận 1 %s" % reward.name, _equipment_texture(potion))
-		button.name = potion
-		button.pressed.connect(_brew.bind(potion))
-	var moon_ingredients := Label.new()
-	moon_ingredients.name = "moon_brew_ingredients"
-	moon_ingredients.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	choices.add_child(moon_ingredients)
-	var moon_button := _panel_button("Điều chế ánh trăng · Nhận 2 Bình hồi phục", _equipment_texture("moon_herb"))
-	moon_button.name = "moon_brew"
-	moon_button.pressed.connect(_brew_moon)
-	_refresh_brew_recipes()
+		var available := _can_brew(potion)
+		var card := _service_card(potion, str(_equipment_data(potion).name), _equipment_texture(potion), "Thuốc", _recipe_ingredients(potion), available, "Nhận 1 bình", "ĐIỀU CHẾ" if available else ("TẠM KHÓA" if GameManager.has_checkpoint_conflict() else "THIẾU NGUYÊN LIỆU"))
+		card.name = potion
+		card.pressed.connect(_brew.bind(potion))
+	var available := _can_brew_moon()
+	var moon_card := _service_card("moon_brew", "Bình hồi phục ×2", _equipment_texture("healing_potion"), "Ánh trăng", _recipe_ingredients("moon_brew"), available, "Nhận 2 bình", "ĐIỀU CHẾ" if available else ("TẠM KHÓA" if GameManager.has_checkpoint_conflict() else "THIẾU NGUYÊN LIỆU"))
+	moon_card.name = "moon_brew"
+	moon_card.pressed.connect(_brew_moon)
 
 func _refresh_brew_recipes() -> void:
-	var focused := get_viewport().gui_get_focus_owner() as Button
-	var focus_order: Array[Button] = []
-	for potion: String in RECIPES:
-		var ingredients := choices.get_node(potion + "_ingredients") as Label
-		var counts := PackedStringArray()
-		for crop: String in RECIPES[potion]:
-			counts.append("%s · %d / 1" % [NAMES[CROPS.find(crop)], _produce_count(crop)])
-		ingredients.text = "    +    ".join(counts)
-		if potion == "healing_potion":
-			ingredients.text = "Nguyên liệu đã thu hoạch (đang có / cần)\n" + ingredients.text
-		var button := choices.get_node(potion) as Button
-		button.disabled = not _can_brew(potion)
-		button.focus_mode = Control.FOCUS_NONE if button.disabled else Control.FOCUS_ALL
-		if not button.disabled:
-			focus_order.append(button)
-	var moon_button := choices.get_node_or_null("moon_brew") as Button
-	if moon_button != null:
-		var herb_count := 0
-		for item: Dictionary in GameManager.inventory.items.values():
-			if str(item.definition) == "moon_herb":
-				herb_count += int(item.get("count", 1))
-		(choices.get_node("moon_brew_ingredients") as Label).text = "Nguyệt thảo · %d / 1    +    Dứa · %d / 1" % [herb_count, _produce_count("pineapple")]
-		moon_button.disabled = not _can_brew_moon()
-		moon_button.focus_mode = Control.FOCUS_NONE if moon_button.disabled else Control.FOCUS_ALL
-		if not moon_button.disabled:
-			focus_order.append(moon_button)
-	focus_order.append(close_button)
-	var focus_count := focus_order.size()
-	for index in focus_count:
-		var button := focus_order[index]
-		button.focus_neighbor_top = button.get_path_to(focus_order[(index + focus_count - 1) % focus_count])
-		button.focus_neighbor_bottom = button.get_path_to(focus_order[(index + 1) % focus_count])
-	if focused != null and focused.disabled and choices.is_ancestor_of(focused):
-		_focus_first.call_deferred()
+	_refresh_menu()
 
 func _produce_count(crop: String) -> int:
 	return maxi(0, int(data.produce.get(crop, 0)))
 
 func _can_brew(potion: String) -> bool:
-	if GameManager.has_checkpoint_conflict():
+	if GameManager.has_checkpoint_conflict() or GameManager.is_changing() or not RECIPES.has(potion):
 		return false
 	for crop: String in RECIPES[potion]:
 		if _produce_count(crop) < 1:
@@ -639,6 +674,8 @@ func _brew(potion: String) -> void:
 		return
 	for crop: String in RECIPES[potion]:
 		data.produce[crop] = _produce_count(crop) - 1
+	shop_selection = potion
+	trade_notice = "Đã điều chế 1 %s." % str(_equipment_data(potion).name)
 	_save(true)
 	_refresh_brew_recipes()
 
@@ -649,7 +686,7 @@ func _moon_herb_uid() -> String:
 	return ""
 
 func _can_brew_moon() -> bool:
-	return not GameManager.has_checkpoint_conflict() and _produce_count("pineapple") > 0 and not _moon_herb_uid().is_empty()
+	return not GameManager.has_checkpoint_conflict() and not GameManager.is_changing() and _produce_count("pineapple") > 0 and not _moon_herb_uid().is_empty()
 
 func _brew_moon() -> void:
 	if not opened or menu_page != "brew" or not _can_brew_moon():
@@ -659,6 +696,8 @@ func _brew_moon() -> void:
 		return
 	GameManager.inventory.items.erase(herb)
 	data.produce["pineapple"] = _produce_count("pineapple") - 1
+	shop_selection = "moon_brew"
+	trade_notice = "Đã điều chế 2 Bình hồi phục."
 	_save(true) # Farm and inventory commit in the same existing save transaction.
 	_refresh_brew_recipes()
 
@@ -666,18 +705,24 @@ func _focus_first() -> void:
 	if not opened:
 		return
 	for button in choices.get_children():
+		if button is Button and not button.disabled and button.get_meta("service_id", "") == shop_selection and not shop_selection.is_empty():
+			button.grab_focus()
+			return
+	for button in choices.get_children():
 		if button is Button and not button.disabled:
 			button.grab_focus()
 			return
 	close_button.grab_focus()
 
 func _choose(index: int) -> void:
-	if not opened or GameManager.has_checkpoint_conflict() or index < 0 or index >= CROPS.size():
+	if not opened or GameManager.has_checkpoint_conflict() or GameManager.is_changing() or index < 0 or index >= CROPS.size():
 		return
 	var crop: String = CROPS[index]
 	if menu_page == "shop":
 		if GameManager.gold < 10:
 			return
+		shop_selection = crop
+		trade_notice = "Đã mua 1 hạt %s." % NAMES[index]
 		GameManager.gold -= 10
 		data.seeds[crop] = int(data.seeds.get(crop, 0)) + 1
 		_save()
