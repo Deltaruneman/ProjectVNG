@@ -3217,3 +3217,9 @@ Phạm vi là bản đồ HUD và phép đọc dữ liệu trình bày. Kiểm t
 - [x] Scanner gán các ô của GridMap `Expansion` và các cụm `World/Floor` nối vào Annex nhưng rời tuyến chính khi khóa đúng trạng thái Annex. Không sửa GridMap hay collision; B1.5 và đảo không nối Annex được giữ.
 - [x] Bỏ offset riêng 103 UI của Castle B2; compact dùng cùng top margin với các tầng khác.
 - [ ] Cần playtest bằng đường đi thật: B1/B2 Annex, marker qua hai hallway, Castle B2 theo flow chuyển scene/respawn/Continue. Đã thử scene trực tiếp trên bản sao Godot; ảnh và log tại docs/validation/mini-map-followup-2026-12-08.
+
+## Mini Map — khôi phục phân tích script (2026-12-08)
+
+- [x] Xóa ký tự `â` lạc trước câu lệnh `if` trong `ui/mini_map/model.gd`; đây là lỗi cú pháp khiến `mini_map.gd` không nạp được model.
+- [x] Godot 4.7.2 `--headless --check-only --script res://ui/mini_map/mini_map.gd` thoát mã 0, không báo lỗi phân tích hoặc preload.
+- [ ] Chưa chạy scene hay playtest gameplay; chưa có xác nhận độc lập.

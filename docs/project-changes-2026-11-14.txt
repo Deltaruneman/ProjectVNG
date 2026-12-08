@@ -35774,3 +35774,11 @@ Bản sao Godot 4.7.2 với APPDATA/user:// riêng: headless B1/B2/Castle B2 và
 Từng file bằng chứng trong `docs/validation/mini-map-followup-2026-12-08`: `b1-before-1920.png`, `b1-after-1920.png`, `b1-expanded-1920.png` đối chiếu map B1 compact trước/sau Annex và Expanded; `b2-before-1280.png`, `b2-after-1280.png` đối chiếu B2; `castle-b2-compact-1280.png` xác nhận vị trí HUD; `b1-render.log`, `b2-render.log`, `castle-b2-render.log` ghi stdout từng lượt render.
 
 Chưa đi thật hai hành lang, chưa vào/rời Castle B2 qua flow game, resize cửa sổ, chết/respawn/Continue sau sửa, chưa xác minh B1.5/Vault bằng một playtest mới hoặc kiểm Web. Còn cảnh báo vendor UID và dọn tài nguyên lúc thoát như các lượt trước. Kết quả đọc source và chạy scene trực tiếp không được coi là nghiệm thu toàn tuyến.
+
+## 2026-12-08 ICT — Sửa lỗi nạp Mini Map
+
+Nguyên nhân static: ký tự `â` thừa đứng trước `if` ở `ui/mini_map/model.gd`, làm model không phải GDScript hợp lệ nên preload từ `ui/mini_map/mini_map.gd` thất bại. Đã xóa đúng ký tự thừa; không đổi điều kiện lọc marker hay hành vi bản đồ.
+
+File nhóm này: `ui/mini_map/model.gd` sửa cú pháp; `specs/001-integrate-basement-stage/tasks.md` ghi trạng thái công việc; `specs/001-integrate-basement-stage/validation.md` ghi lệnh kiểm và giới hạn; nhật ký này ghi file, tác động tích hợp và bằng chứng. Tác động shared-system chỉ là khôi phục khả năng phân tích/preload script UI Mini Map hiện có; không đổi scene, save, input, unlock hoặc gameplay. Không ghi nhận nghiệm thu độc lập.
+
+Godot 4.7.2 `--headless --path D:\VNG\ProjectVNG --check-only --script res://ui/mini_map/mini_map.gd` thoát mã 0, không có chẩn đoán. Đây là kiểm parse/preload; chưa chạy scene hoặc playtest. Diff có sẵn trước task ở `.godot/uid_cache.bin` và `project.godot` được giữ nguyên. Chưa có lỗi còn mở từ bước parse; hành vi gameplay, Web/mobile và reviewer acceptance vẫn chưa được kiểm cho thay đổi này.
