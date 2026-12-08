@@ -27,6 +27,7 @@ func _ready() -> void:
 		var fog := preload("res://levels/level_1/exploration_fog.gd").new()
 		fog.name = "ExplorationFog"
 		add_child(fog)
+	preload("res://ui/mini_map/mini_map.gd").attach(self)
 	var cycle := preload("res://scripts/world_cycle_stage.gd").new()
 	cycle.name = "WorldCycle"
 	add_child(cycle)

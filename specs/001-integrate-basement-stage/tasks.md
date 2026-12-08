@@ -3183,3 +3183,34 @@ Owner Bao. User clarification: khi người chơi học skill trong B1, phủ t�
 - [x] Overlay chỉ chừa mục tiêu hiện tại; chặn bấm ngoài, đổi tab/zoom/đóng sách/phím đóng trong khi guided flow chạy.
 - [x] Xóa level gate ở progression, giao dịch, stat/evolution/skill tooltip và affordance; giữ SP/prerequisite/nguyên tố/max-rank.
 - [x] Cập nhật fixture `skill_tree_level_check.gd`; chưa chạy theo yêu cầu phiên làm việc. Runtime/render/hit-test chưa xác minh; không có reviewer agreement được ghi nhận.
+
+## Mini Map gameplay (2026-12-06)
+
+Lam/Quan. Dùng thiết kế đã duyệt trong docs/design-review/mini-map-2026-12-06. Mini Map đọc GridMap, phòng/cổng hiện tại, checkpoint, rương đã lưu và cờ NPC/quest. Tái dùng exploration_v1 của Basement; Garden/Castle ghi dữ liệu khám phá hình học cùng kiểu vì chưa có nguồn đó. Chỉ thêm UI, điểm gắn vào Stage và input M còn trống; dùng luồng lưu hiện có. Bao/Duy giữ nguyên Player/combat, boss/wave và giao dịch quest. Tuyến Annex trước Garden là hướng dẫn, giữ nguyên các đường chuyển cảnh hiện có. Chưa ghi nhận xác nhận độc lập.
+
+AC: sáu scene split-route, Castle đổi mặt bằng theo tầng, khóa/mở và marker đọc tiến độ gốc, F tiếp tục tương tác, M mở map lớn, New Game reset và Continue/respawn giữ trạng thái. Kiểm bằng bản sao Godot cùng dữ liệu lưu riêng và so diff trước/sau; Heaven/Giant Boss chỉ là ghi chú tương lai.
+
+- [x] HUD tự hiện ở sáu scene; Castle đổi giữa F1 và F2. M phóng to/thu gọn. Thành phần hiển thị đọc tiến trình có sẵn, đồng bộ khám phá qua save và respawn.
+- [x] Headless 30/30 và Compatibility 33/33 trên Godot 4.7.2. Lượt có hình dùng New Game, Continue và respawn thật; đã kiểm đối chiếu dữ liệu boss/NPC bằng trạng thái có kiểm soát. Chưa chơi qua toàn bộ tuyến hoặc kiểm bản Web.
+
+## Mini Map – tinh chỉnh sau playtest (Lam/Quan, 06/12/2026)
+
+Phạm vi là bản đồ HUD và phép đọc dữ liệu trình bày. Kiểm tra bố cục sàn cố định, hướng Foxy, HUD 40%, nút và phím M, thẻ tầng đã khám phá, dấu hoàn thành wave/boss và Merchant ở B2/B3. Dùng bản thử với save riêng để kiểm cả hai chế độ và xem lại tầng mà không chuyển scene. Không cần đổi dữ liệu chiến đấu hoặc format save. Chưa có nghiệm thu sau tinh chỉnh.
+
+- [x] Hình học sàn/tường và kích thước phòng được vẽ ổn định, Foxy di chuyển và xoay trên bản đồ. HUD thu gọn còn 40% chiều rộng/cao cũ, dời xuống dưới hướng dẫn Tutorial khi cần.
+- [x] Dấu tích ở phòng clear, biểu tượng portal, boss và rương đọc cờ gameplay/rương thật. Marker Merchant ở B2/B3 và Garden; Traveler và Prisoner đọc cờ reward/quest.
+- [x] M và nút UI mở/thu gọn. Thẻ các map/tầng đã thăm dùng lịch sử khám phá có sẵn; xem map khác không đổi scene hoặc vị trí Foxy. Kiểm bản sao Godot 4.7.2 headless và Compatibility 36/36. Chưa có nghiệm thu thủ công từ người chơi hoặc kiểm trên Web/mobile.
+
+## Mini Map – sửa lỗi và hoàn thiện theo feedback (2026-12-08)
+
+- [x] A: Cố định bounds theo hình học từng tầng, cỡ marker theo chế độ compact/expanded, giữ hướng gần nhất khi dừng. Compact 65 × 54 đơn vị UI, tương ứng 260 × 216 px tại 1920 × 1080; nút mở nhỏ hơn.
+- [x] B: Đọc trạng thái Tutorial thật, khóa M/nút/map trước khi hoàn thành; ẩn hình học và marker Annex B1/B2 trước khi FairySeal mở; rương thưởng boss biến mất sau khi toàn bộ loot đã nhận, rương Vault vẫn độc lập. Không thêm cờ save hoặc đổi điều kiện gameplay.
+- [x] C: Bảy thẻ tầng trong footer Expanded, thẻ khóa disabled, tầng xem và tầng Foxy đứng phân biệt; xem tầng khác không vẽ marker Foxy. Viền vát, màu theo khu vực, cỡ chữ/icon và nhãn được chỉnh.
+- [x] Đã chạy Godot 4.7.2 trên bản sao cô lập ở 1280 × 720 và 1920 × 1080; ảnh và log trong docs/validation/mini-map-polish-2026-12-08. Xác minh bằng tọa độ và cờ tiến trình có kiểm soát, click UI, Continue và New Game. Chưa chơi tự nhiên hai hành lang, toàn trận boss, cả tuyến Annex hay respawn trong lượt này; cần playtest thủ công.
+
+## Mini Map – icon, Annex, Castle B2 (2026-12-08)
+
+- [x] Giảm cả mũi tên Foxy và nền/icon boss theo cỡ riêng compact/expanded; nút mở/thu gọn không còn nền/viền riêng và giữ vùng click.
+- [x] Scanner gán các ô của GridMap `Expansion` và các cụm `World/Floor` nối vào Annex nhưng rời tuyến chính khi khóa đúng trạng thái Annex. Không sửa GridMap hay collision; B1.5 và đảo không nối Annex được giữ.
+- [x] Bỏ offset riêng 103 UI của Castle B2; compact dùng cùng top margin với các tầng khác.
+- [ ] Cần playtest bằng đường đi thật: B1/B2 Annex, marker qua hai hallway, Castle B2 theo flow chuyển scene/respawn/Continue. Đã thử scene trực tiếp trên bản sao Godot; ảnh và log tại docs/validation/mini-map-followup-2026-12-08.

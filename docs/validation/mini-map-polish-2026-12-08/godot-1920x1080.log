@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.22024.3004)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+CHECK tutorial start false key {  }
+CHECK tutorial expanded before false
+CHECK tutorial done true compact (65.0, 54.0) map [P: (-68.0, 0.0), S: (186.0, 104.0)]
+CHECK M expanded after true
+CHECK hover ToggleMap ToggleMap:<Button#289021106265>
+CHECK toggle click expanded true
+CHECK B2 locked true footer [P: (34.0, 238.0), S: (412.0, 21.0)] frame [P: (26.0, 6.0), S: (428.0, 258.0)]
+CHECK hover basement_2 basement_2:<Button#322575538150>
+CHECK locked click view basement_1
+CHECK blocked view basement_1
+CHECK traverse (48.0, 1.0, 39.0) scale (9.0, 9.0) fit 1.91346153846154 bounds [P: (-68.0, 0.0), S: (186.0, 104.0)]
+CHECK traverse (56.0, 1.0, 44.0) scale (9.0, 9.0) fit 1.91346153846154 bounds [P: (-68.0, 0.0), S: (186.0, 104.0)]
+Player: changing from state Idle to Fall
+CHECK traverse (80.0, 1.0, 44.0) scale (9.0, 9.0) fit 1.91346153846154 bounds [P: (-68.0, 0.0), S: (186.0, 104.0)]
+CHECK traverse (100.0, 1.0, 54.0) scale (9.0, 9.0) fit 1.91346153846154 bounds [P: (-68.0, 0.0), S: (186.0, 104.0)]
+Player: changing from state Fall to Idle
+CHECK traverse (48.0, 1.0, 39.0) scale (9.0, 9.0) fit 1.91346153846154 bounds [P: (-68.0, 0.0), S: (186.0, 104.0)]
+CHECK stable truetruetrue
+CHECK annex before 979 5 classified 0 seal false
+CHECK annex after 1259 classified 280 fit 1.91346153846154 bounds [P: (-68.0, 0.0), S: (186.0, 104.0)]
+CHECK annex stable truetrue
+CHECK B2 annex 0 -> 288 stable true
+CHECK cards 7 B2disabled true
+CHECK B2 enabled true button rect [P: (85.0, 238.0), S: (48.0, 18.0)] scroll [P: (34.0, 238.0), S: (412.0, 21.0)]
+CHECK hover basement_2 basement_2:<Button#322575538150>
+CHECK preview basement_2 arrow false player still true
+CHECK return basement_1 arrow true
+CHECK boss chest pending 1 child 1
+CHECK boss chest open 1
+CHECK boss chest claimed 0
+CHECK vault independent 1
+CHECK load true chest 0 vault true
+CHECK compact again (65.0, 54.0) view basement_1
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+CHECK Continue true chest 0 annex true tutorial true changing false paused false health 5.0 dialogue false
+CHECK New Game hidden true
+ERROR: 42 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
