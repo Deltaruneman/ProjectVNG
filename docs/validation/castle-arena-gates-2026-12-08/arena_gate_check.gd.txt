@@ -1,0 +1,128 @@
+extends Node
+
+var errors := 0
+func check(ok: bool, label: String) -> void:
+    print(("PASS " if ok else "FAIL ") + label)
+    if not ok: errors += 1
+
+func _ready() -> void:
+    GameManager.flags["story_castle_first_arrival_seen"] = true
+    GameManager.flags["story_castle_executioner_intro_seen"] = true
+    call_deferred("run_check")
+
+func run_check() -> void:
+    GameManager.flags.erase("castle_executioner_defeated")
+    var packed: PackedScene = load("res://levels/level_1/castle.tscn")
+    check(packed != null, "castle scene loads")
+    if packed == null: get_tree().quit(2); return
+    await get_tree().process_frame
+    var stage := get_tree().current_scene
+    check(stage != null and stage.name == "Stage", "Castle launched as current scene")
+    await get_tree().physics_frame
+    await get_tree().physics_frame
+    var room = stage.get_node("UndeadExecutionerReward")
+    var player = stage.get_node("Player")
+    var gates := [stage.get_node("F1/ArenaGates/North"), stage.get_node("F1/ArenaGates/South"), stage.get_node("F1/ArenaGates/West"), stage.get_node("F1/ArenaGates/East")]
+    check(not room.is_cleared and not room._locked_in, "encounter awaits player")
+    for gate in gates:
+        check(gate.is_open and gate._shape.disabled and gate._sections.size() == 3 and gate._built.get_child_count() == 4, gate.name + " open with three KayKit rows")
+    check(stage.get_node("F1/ArenaGates/Stairs").get_script().resource_path.ends_with("room_gate.gd"), "stairs gate unchanged")
+    player.global_position = Vector3(54, 1.2, 32)
+    await get_tree().physics_frame
+    await get_tree().physics_frame
+    check(room._locked_in, "native Area3D contact locks once")
+    if not room._locked_in: room._on_body_entered(player)
+    await get_tree().physics_frame
+    for gate in gates:
+        check(not gate.is_open and not gate._shape.disabled, gate.name + " collision closes")
+    await get_tree().create_timer(0.25).timeout
+    check(gates[0]._sections[0].position.y > 0.0 and gates[0]._sections[0].position.y < 5.2, "bars descend through animation")
+    await get_tree().create_timer(0.45).timeout
+    print("DIAG closed paused=", get_tree().paused, " y=", gates[0]._sections[0].position.y, " tween=", gates[0]._motion.is_running())
+    for gate in gates:
+        var ok := true
+        for row in 3:
+            ok = ok and is_equal_approx(gate._sections[row].position.y, row * 2.6)
+            ok = ok and gate._sections[row].visible
+        check(ok, gate.name + " fully floor-to-ceiling")
+        check(gate._shape.shape.size.is_equal_approx(Vector3(28, 7.8, 0.6)), gate.name + " full collision size")
+    var samples := [Vector3(54, 2, 32), Vector3(54, 8.5, 32)]
+    for y_start in samples:
+        for direction in [Vector3(0, 0, -1), Vector3(0, 0, 1), Vector3(-1, 0, 0), Vector3(1, 0, 0)]:
+            var query := PhysicsRayQueryParameters3D.create(y_start, y_start + direction * 15.0, 1)
+            var hit: Dictionary = stage.get_world_3d().direct_space_state.intersect_ray(query)
+            check(not hit.is_empty() and str(hit.collider.get_path()).contains("ArenaGates"), "cage ray at y=" + str(y_start.y) + " dir=" + str(direction))
+    player.global_position = Vector3(42, 1.2, 30)
+    await get_tree().physics_frame
+    var blocked: KinematicCollision3D = player.move_and_collide(Vector3(-4, 0, 0))
+    check(blocked != null and player.global_position.x > 40.2, "player cannot cross west gate")
+    await get_tree().process_frame
+    await snapshot(stage, "res://arena-closed.png")
+    var retry := packed.instantiate()
+    get_tree().root.add_child(retry)
+    await get_tree().physics_frame
+    check(not retry.get_node("UndeadExecutionerReward").is_cleared, "retry before boss clear remains uncleared")
+    for name in ["North", "South", "West", "East"]:
+        var fresh_gate = retry.get_node("F1/ArenaGates/" + name)
+        print("DIAG retry ", name, " open=", fresh_gate.is_open, " disabled=", fresh_gate._shape.disabled)
+        check(fresh_gate.is_open and fresh_gate._shape.disabled, name + " retry reopens cage")
+    retry.queue_free()
+    await get_tree().process_frame
+    var child_count: int = gates[0]._built.get_child_count()
+    room._on_body_entered(player)
+    check(gates[0]._built.get_child_count() == child_count, "repeat trigger creates no gates")
+    room._complete(true)
+    await get_tree().create_timer(1.0).timeout
+    print("DIAG open paused=", get_tree().paused, " y=", gates[0]._sections[0].position.y, " tween=", gates[0]._motion.is_running())
+    for gate in gates:
+        print("DIAG clear ", gate.name, " open=", gate.is_open, " disabled=", gate._shape.disabled, " visible=", gate._sections[0].visible, " y=", gate._sections[0].position.y, " running=", gate._motion.is_running())
+        check(gate.is_open and gate._shape.disabled and not gate._sections[0].visible, gate.name + " opens after clear")
+    await get_tree().process_frame
+    await snapshot(stage, "res://arena-open.png")
+    player.global_position = Vector3(42, 1.2, 30)
+    await get_tree().physics_frame
+    var passage: KinematicCollision3D = player.move_and_collide(Vector3(-4, 0, 0))
+    check(passage == null and player.global_position.x < 40.0, "player crosses west after cage opens")
+    check(GameManager.is_door_unlocked("castle_executioner_defeated"), "existing clear flag saved")
+    stage.queue_free()
+    await get_tree().process_frame
+    var restored := packed.instantiate()
+    get_tree().root.add_child(restored)
+    await get_tree().physics_frame
+    var restored_room = restored.get_node("UndeadExecutionerReward")
+    check(restored_room.is_cleared, "saved clear restores room")
+    for name in ["North", "South", "West", "East"]:
+        var gate = restored.get_node("F1/ArenaGates/" + name)
+        check(gate.is_open and gate._shape.disabled, name + " restored open")
+    print("RESULT failures=", errors)
+    get_tree().quit(1 if errors else 0)
+
+
+
+
+
+
+
+func snapshot(stage: Node3D, path: String) -> void:
+    var viewport := SubViewport.new()
+    viewport.size = Vector2i(1280, 720)
+    viewport.world_3d = stage.get_world_3d()
+    viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    get_tree().root.add_child(viewport)
+    var camera := Camera3D.new()
+    viewport.add_child(camera)
+    camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+    camera.size = 40.0
+    camera.position = Vector3(54, 35, 60)
+    camera.look_at(Vector3(54, 1, 32), Vector3.UP)
+    camera.current = true
+    await RenderingServer.frame_post_draw
+    await RenderingServer.frame_post_draw
+    viewport.get_texture().get_image().save_png(path)
+    viewport.queue_free()
+
+
+
+
+
+

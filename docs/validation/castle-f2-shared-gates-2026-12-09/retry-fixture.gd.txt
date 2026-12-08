@@ -1,0 +1,45 @@
+extends "res://tests/basement_fixture_helpers.gd"
+const CASTLE := "res://levels/level_1/castle.tscn"
+
+func run() -> void:
+	manager=root.get_node("GameManager")
+	root.get_node("SaveSystem").save_path="user://f2-shared-retry.json"
+	manager.reset()
+	manager.flags["castle_executioner_defeated"]=true
+	manager.flags["castle_f2_room_a"]=true
+	for key in ["story_castle_first_arrival_seen","story_castle_executioner_intro_seen","story_castle_necromancer_intro_seen"]: manager.flags[key]=true
+	manager.change_stage(CASTLE,"",false)
+	stage=await loaded(CASTLE)
+	var a=stage.get_node("F2/Rooms/RoomA")
+	var b=stage.get_node("F2/Rooms/RoomB")
+	var ab=a.get_node("Gates/Exit")
+	var bc=b.get_node("Gates/Exit")
+	check(a.is_cleared and not b.is_cleared and ab.is_open and not bc.is_open,"saved A clear opens only A-B on load")
+	stage.player.invincible=true
+	stage.player.set_physics_process(false)
+	stage.player.global_position=Vector3(40,9.2,32)
+	await ticks(5)
+	check(b._locked_in and not ab.is_open and not bc.is_open,"B partial encounter locks shared gates")
+	var old=stage.player
+	old.set_physics_process(true)
+	old.is_invulnerable=false
+	old._brimstone_grace_remaining=0.0
+	lethal(old)
+	for i in 1000:
+		if is_instance_valid(manager.current_stage) and manager.current_stage.player!=old and not manager.is_changing(): break
+		await ticks(1)
+	stage=manager.current_stage
+	a=stage.get_node("F2/Rooms/RoomA")
+	b=stage.get_node("F2/Rooms/RoomB")
+	ab=a.get_node("Gates/Exit")
+	bc=b.get_node("Gates/Exit")
+	check(stage.player!=old,"native death loads new Player")
+	check(a.is_cleared and not b.is_cleared and not b._locked_in,"death retains A clear but resets B encounter")
+	check(ab.is_open and ab._shape.disabled and not bc.is_open,"shared A-B opens on retry; B-C stays locked")
+	stage.player.invincible=true
+	stage.player.set_physics_process(false)
+	stage.player.global_position=Vector3(40,9.2,32)
+	await ticks(5)
+	check(b._locked_in and not ab.is_open and not bc.is_open,"retry B relocks same shared gates")
+	print("F2_SHARED_RETRY_RESULT checks=",checks," failures=",failures)
+	quit(1 if failures else 0)

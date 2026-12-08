@@ -24,6 +24,8 @@ signal cleared
 @export var clear_reward_chest_id := ""
 ## Optional finite waves. Rooms without a provider keep the existing static-enemy flow.
 @export var wave_spawner: RoomWaveSpawner
+## Optional local gate-drop lead-in; zero keeps the established Basement timing.
+@export_range(0.0, 2.0, 0.05) var wave_gate_drop_delay := 0.0
 
 const CHEST := preload("res://levels/objects/experience_point/floor_clear_chest.tscn")
 
@@ -90,6 +92,10 @@ func _on_body_entered(body: Node3D) -> void:
 	if wave_spawner != null:
 		_set_gates_open(exit_gates,false)
 		wave_spawner.play_gate_sound(true)
+		if wave_gate_drop_delay > 0.0:
+			await get_tree().create_timer(wave_gate_drop_delay).timeout
+			if not is_inside_tree() or is_cleared:
+				return
 		wave_spawner.start_waves()
 
 

@@ -1,0 +1,38 @@
+extends "res://tests/basement_fixture_helpers.gd"
+const CASTLE := "res://levels/level_1/castle.tscn"
+func run() -> void:
+	manager=root.get_node("GameManager")
+	root.get_node("SaveSystem").save_path="user://f2-death-retry.json"
+	manager.reset()
+	manager.flags["castle_executioner_defeated"]=true
+	for key in ["story_castle_first_arrival_seen","story_castle_executioner_intro_seen","story_castle_necromancer_intro_seen"]: manager.flags[key]=true
+	manager.change_stage(CASTLE,"",false)
+	stage=await loaded(CASTLE)
+	var room=stage.get_node("F2/Rooms/RoomA")
+	var entry=room.get_node("Gates/Entry")
+	stage.player.invincible=true
+	stage.player.set_physics_process(false)
+	stage.player.global_position=Vector3(19,9.2,26)
+	await ticks(5)
+	check(room._locked_in and not entry.is_open,"RoomA locks on actual entry")
+	var old=stage.player
+	old.set_physics_process(true)
+	old.is_invulnerable=false
+	old._brimstone_grace_remaining=0.0
+	lethal(old)
+	for i in 1000:
+		if is_instance_valid(manager.current_stage) and manager.current_stage.player!=old and not manager.is_changing(): break
+		await ticks(1)
+	stage=manager.current_stage
+	room=stage.get_node("F2/Rooms/RoomA")
+	entry=room.get_node("Gates/Entry")
+	check(stage.player!=old,"native death reloads Castle")
+	check(not room.is_cleared and not room._locked_in and not room.wave_spawner._started,"partial RoomA encounter resets")
+	check(entry.is_open and entry._shape.disabled,"RoomA entry gate opens on retry")
+	stage.player.invincible=true
+	stage.player.set_physics_process(false)
+	stage.player.global_position=Vector3(19,9.2,26)
+	await ticks(5)
+	check(room._locked_in and not entry.is_open,"RoomA retrigger closes gate exactly once")
+	print("F2_RETRY_RESULT checks=",checks," failures=",failures)
+	quit(1 if failures else 0)
