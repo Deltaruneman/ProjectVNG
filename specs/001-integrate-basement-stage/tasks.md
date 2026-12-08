@@ -3238,3 +3238,16 @@ Owner Lam, with user-reported Lam authorization already confirmed in this chat; 
 - [x] Restore NPC dialogue paths and the same Garden BrewingTable node removed in the preceding group. Preserve four seed types/10 Gold price, existing recipes/transactions/save and planting/harvest flow. New stock/result copy and selection/focus refresh after purchase/craft.
 - [x] Godot 4.7.2 Compatibility isolated runtime final: 19/19 assertions, exit 0; actual dialogue, seed spend/stock/no-Gold rejection, saved Gold, one-potion and moon-potion ingredient consumption, repeat rejection, table, control release and existing item buy. Rendered 1280x720 and 720x1280 screenshots inspected. Evidence under docs/validation/garden-service-menus-2026-12-08.
 - [ ] No physical-device/Web/full-campaign or independent owner/reviewer acceptance. Legacy fixtures expecting old ingredient Label nodes need adaptation if reused. Shutdown/vendor warnings remain recorded.
+
+## Alpha UI — tooltip, bán vật phẩm, header map (2026-12-08)
+
+- [x] Bỏ tooltip dư trên thẻ tầng Expanded Map và thẻ item Thương nhân; giữ panel chi tiết, card và hành vi hover/focus.
+- [x] Bán mở modal Có/Không với UID được chốt lúc chọn; nút Không focus mặc định, Escape/hủy không bán; xác nhận dùng API bán hiện có để kiểm lại và bán một món. Mua không đổi.
+- [x] Header Expanded dùng HBoxContainer, hai cụm chữ cỡ 9 cùng hàng; nút thu gọn không viền. Đã render ở 1280×720 và 1920×1080 trên bản sao Garden.
+- [ ] Cần thử bằng chuột/controller trong game ở Garden và FloorMerchant B2/B3, gồm hover lâu và click ngoài modal. Runtime fixture đã chạy các nhánh giao dịch, nhưng chưa thao tác toàn bộ bằng người chơi.
+
+## Mini Map — vòng đời marker sau Tutorial (2026-12-08)
+
+- [x] Tái hiện lỗi `previously freed` khi `B1_5/SecretChest` được giải phóng, cửa phòng ẩn đã mở, và Tutorial chuyển sang DONE rồi Mini Map refresh.
+- [x] Dọn marker có node/parent hết vòng đời hoặc đang `queue_free` trước khi `refresh()` dùng cache. Giữ marker còn sống, layout và điều kiện Annex.
+- [x] Godot headless trên bản sao cô lập: trước sửa có Script Error, sau sửa không còn; map ẩn trước DONE, hiện sau DONE, Annex ẩn, Compact/Expanded mở được. Chưa chơi trọn Tutorial bằng input thật hoặc đổi scene trong ca này.
