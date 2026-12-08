@@ -264,7 +264,7 @@ func _play(next: StringName) -> void:
 	if state == next:
 		return
 	state = next
-	anim_player.play(state)
+	anim_player.play(state, -1.0, 1.2 if state in [&"attack", &"attack2", &"skill", &"summon"] else 1.0)
 
 
 func _on_animation_finished(animation: StringName) -> void:

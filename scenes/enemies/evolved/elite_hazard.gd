@@ -4,7 +4,7 @@ const TELEGRAPH = preload("res://scenes/enemies/castle/boss_telegraph.gd")
 var source: EnemyCharacter
 var radius := 1.6
 var damage := 2.0
-var warning_time := 0.75
+var warning_time := 0.60
 var delay := 0.0
 var tint := Color("8bdfed")
 var elapsed := 0.0

@@ -49,6 +49,14 @@ func die_and_reload() -> void:
 	old._brimstone_grace_remaining = 0.0
 	old.get_node("Direction/HurtArea3D").take_damage(Vector3.RIGHT,99)
 	check(old.health == 0, "actual lethal hit reaches zero HP without rune")
+	var menu: Node = null
+	for i in 360:
+		menu = manager.current_stage.get_node_or_null("ReviveMenu")
+		if menu != null: break
+		await process_frame
+	check(menu != null, "ordinary death shows manual revival menu")
+	if menu == null: quit(2); return
+	(menu.get("_revive") as Button).pressed.emit()
 	await scene_changed
 	await settled()
 	check(manager.current_stage.player != old and manager.current_stage.scene_file_path.ends_with("garden.tscn"), "ordinary death still reloads checkpoint Stage")

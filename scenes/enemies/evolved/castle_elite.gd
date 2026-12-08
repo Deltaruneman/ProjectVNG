@@ -157,7 +157,7 @@ func begin_action(next_action: String) -> void:
 	locked_target=found_player.global_position
 	locked_direction=Vector3(locked_target.x-global_position.x,0,locked_target.z-global_position.z).normalized()
 	if locked_direction.is_zero_approx():locked_direction=Vector3.FORWARD
-	windup_remaining=0.75 if action in ["sun_lance","solar_marks","bone_trap","nova"] else (0.65 if action in ["charge","lunar_lunge","crescent_wave"] else 0.45)
+	windup_remaining=0.60 if action in ["sun_lance","solar_marks","bone_trap","nova"] else (0.52 if action in ["charge","lunar_lunge","crescent_wave"] else 0.36)
 	_impact_fired=true
 	stop_horizontal()
 	anim_player.speed_scale=1.0

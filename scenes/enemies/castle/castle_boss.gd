@@ -108,7 +108,7 @@ func begin_attack(forced_action: String = "") -> void:
 	if attack_direction.is_zero_approx(): attack_direction = Vector3.FORWARD
 	_face(attack_direction)
 	_impacts.clear()
-	_windup = 0.7 if action in ["pillar","dash"] else 0.4
+	_windup = 0.56 if action in ["pillar","dash"] else 0.32
 	state = &"windup"
 	stop_horizontal()
 	anim_player.pause()

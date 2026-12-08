@@ -1,7 +1,7 @@
 extends EnemyState
 
 @export var charge_multiplier: float = 3.0
-@export var wind_up: float = 0.3
+@export var wind_up: float = 0.24
 @export var charge_time: float = 0.9
 
 var _charging: bool = false

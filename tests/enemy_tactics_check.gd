@@ -51,8 +51,8 @@ func run_tactics() -> void:
 	check(is_instance_valid(warrior.tactics.warning), "warning mesh exists before dash")
 	var start: Vector3 = warrior.position
 	await capture("enemy-warning")
-	await frames(10)
-	check(Vector2(warrior.position.x - start.x, warrior.position.z - start.z).length() < 0.1, "windup does not slide")
+	await frames(3)
+	check(warrior.state == &"windup" and Vector2(warrior.position.x - start.x, warrior.position.z - start.z).length() < 0.1, "shorter windup does not slide")
 	var saved: float = warrior.tactics.windup
 	get_tree().paused = true
 	await get_tree().create_timer(0.1, true).timeout

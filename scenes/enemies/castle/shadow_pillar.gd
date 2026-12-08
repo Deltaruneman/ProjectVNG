@@ -3,7 +3,7 @@ extends Node3D
 var source: EnemyCharacter
 var damage := 1.0
 var radius := 1.8
-var warning_seconds := 0.8
+var warning_seconds := 0.64
 var elapsed := 0.0
 var impacted := false
 const TELEGRAPH := preload("res://scenes/enemies/castle/boss_telegraph.gd")

@@ -3,7 +3,8 @@ extends Node
 ## Reads and writes the save file — JSON, for example:
 ##   {"version": 1, "stage": "res://levels/level_1/stage_2.tscn", "checkpoint": "dock",
 ##    "flags": {"gate": true}}
-## It stores IDs, never coordinates, and never the current health (respawning always heals).
+## It stores checkpoint IDs, never coordinates. GameManager may include room-entry health in
+## checkpoint_progress so revival restores the character state captured at room entry.
 
 const VERSION := 1
 const DEFAULT_SAVE_PATH := "user://save.json"

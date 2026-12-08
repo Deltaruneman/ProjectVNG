@@ -84,7 +84,7 @@ func run() -> void:
 		var actor=actors[entry[0]]
 		await reset(actor,float(entry[2]))
 		actor.begin_action(entry[1])
-		check(actor.state==&"windup" and actor.windup_remaining>=0.45 and is_instance_valid(actor._warning),entry[1]+" explicit warning before attack")
+		check(actor.state==&"windup" and actor.windup_remaining>=0.30 and actor.windup_remaining<=0.60 and is_instance_valid(actor._warning),entry[1]+" shorter explicit warning before attack")
 		var locked:Vector3=actor.locked_direction
 		player.position.x+=0.2
 		check(actor.locked_direction==locked,entry[1]+" committed direction does not home")

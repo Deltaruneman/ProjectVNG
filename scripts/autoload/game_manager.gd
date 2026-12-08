@@ -320,6 +320,8 @@ func continue_game() -> void:
 	_booted = true
 	var path := checkpoint_stage if checkpoint_id != "" else NEW_GAME_STAGE
 	change_stage(path, checkpoint_id, false)
+	if is_changing():
+		player_health = float(_checkpoint_progress.get("health", -1.0))
 
 
 ## Called by Stage._ready(). The Player is ready by then: Godot runs _ready() on children before
@@ -327,7 +329,11 @@ func continue_game() -> void:
 func register_stage(stage: Stage) -> void:
 	current_stage = stage
 	_changing = false
-	stage.player.died.connect(respawn)
+	stage.player.died.connect(_show_revive_menu)
+	for node in stage.find_children("*", "", true, false):
+		if node is BasementRoom:
+			var room := node as BasementRoom
+			room.entered.connect(_save_room_entry.bind(stage, room))
 	if not _booted:
 		_booted = true
 		# F6 supplies --scene even when the selected scene is also the configured main scene.
@@ -358,6 +364,30 @@ func register_stage(stage: Stage) -> void:
 	_arrival_from_stage = ""
 	stage_changed.emit(stage)
 	_restore_thrown_weapon.call_deferred(stage)
+
+
+func _save_room_entry(stage: Stage, room: BasementRoom) -> void:
+	if stage != current_stage or not is_instance_valid(stage.player) or stage.player.health <= 0.0 \
+			or is_changing() or has_checkpoint_conflict() or room.clear_flag.is_empty():
+		return
+	_checkpoint_progress = _capture_checkpoint_progress()
+	_checkpoint_progress["source"] = "room_entry"
+	save_game()
+
+
+func has_room_entry_snapshot() -> bool:
+	return _checkpoint_progress.get("source", "") == "room_entry"
+
+
+func _show_revive_menu() -> void:
+	if is_changing() or not is_instance_valid(current_stage) or current_stage.player.health > 0.0:
+		return
+	if current_stage.get_node_or_null("ReviveMenu") != null:
+		return
+	save_death_menu_progress()
+	var menu := preload("res://ui/revive_menu.gd").new()
+	menu.name = "ReviveMenu"
+	current_stage.add_child(menu)
 
 
 ## New-floor arrivals save the nearest real checkpoint, never a doorway Spawn.
@@ -459,10 +489,19 @@ func respawn() -> void:
 		return
 	_restore_checkpoint_progress()
 	save_game()
+	var restored_health := float(_checkpoint_progress.get("health", -1.0))
 	if checkpoint_id != "":
 		change_stage(checkpoint_stage, checkpoint_id, false)
 	else:
 		change_stage(NEW_GAME_STAGE, "", false)
+	if is_changing():
+		player_health = restored_health
+
+
+func save_death_menu_progress() -> void:
+	if has_checkpoint_conflict(): return
+	_restore_checkpoint_progress()
+	save_game()
 
 
 ## A checkpoint was touched: remember it and save the game right away.
@@ -663,6 +702,7 @@ func _capture_checkpoint_progress() -> Dictionary:
 		if key.begins_with("chest_loot:") and state is Dictionary:
 			chest_loot[key] = state.duplicate(true)
 	return {
+		"health": current_stage.player.health if is_instance_valid(current_stage) and is_instance_valid(current_stage.player) else -1.0,
 		"player_level": player_level,
 		"experience": experience,
 		"gold": gold,

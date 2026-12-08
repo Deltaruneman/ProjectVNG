@@ -94,7 +94,7 @@ func _start_cleave(remaining: int) -> void:
 	if attack_direction.is_zero_approx(): attack_direction = Vector3.LEFT
 	_face(attack_direction)
 	state = &"windup"
-	_windup = 0.45 if phase == 2 else 0.55
+	_windup = 0.36 if phase == 2 else 0.44
 	stop_horizontal()
 	anim_player.pause()
 	_clear_warning()

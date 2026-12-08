@@ -174,7 +174,8 @@ func _choose_attack() -> void:
 func _play(next: StringName) -> void:
 	state = next
 	var prefix := "phase%d_" % phase
-	anim_player.play("transformation" if next == &"transformation" else prefix + String(next))
+	var cast_speed := 1.2 if next in [&"castspell", &"summonspirits", &"explosion", &"createshield"] else 1.0
+	anim_player.play("transformation" if next == &"transformation" else prefix + String(next), -1.0, cast_speed)
 
 
 # These callbacks run on the impact frames of the supplied sprite animations.
