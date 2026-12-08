@@ -4416,7 +4416,9 @@ Clarified1.2m setting implemented: local wall BoxShape depth (Z) is now at least
 Large invisible foot blockers implemented in the Basement helper for solid `wall` tiles: non-rendered StaticBody with BoxShape sized from tile width+0.7m,1.2m high and2.0m deep, positioned from the original wall collider's bottom edge. Door/arch item names are excluded. Not runtime-verified: actual standoff, map cell transforms, doorway clearance and physics rebuild remain to be checked in Godot.
 User requested25% larger blockers. New dimensions are base per-tile BoxShape dimensions multiplied by1.25, nominally5.875×1.5×2.5m. No rendered scene/physics validation run; corridor/door blockage remains unknown.
 Latest user steering restores fixed camera pitch to50° and raises blocker scale to1.35, nominal dimensions6.345×1.62×2.7m. Static values updated; Godot framing/collision/traversal are not runtime-verified.
-Latest image-driven tuning: blocker depth base increased2.0→2.3m, final scaled depth3.105m; width6.345m, height1.62m, camera50° and bottom anchor retained. User screenshot reports/illustrates Foxy still partly occluded; this incremental adjustment is not yet runtime-verified.
+Latest image-driven tuning: blocker depth base increased2.0→2.3m, final depth3.105m; width narrowed6.345→6.11m, height1.62m, camera50° and bottom anchor retained. User screenshot reports/illustrates Foxy still partly occluded; this incremental adjustment is not yet runtime-verified.
+
+Bed-decoration removal request received2026-12-08. Static locations: B1 Ossuary's reusable CryptChamber (two bed frames/two bedding props), Garden RestPoint (visual bed frame/bedding plus functional day-night rest interaction), and Castle F2 Barracks (four beds/three bedding mats and bed collision). No bed-map source edits made; waiting for Lam/Quan approval under the ownership rule. Planned scope preserves the Garden rest interaction and excludes Castle B2 CloudBed platform tiles.
 
 
 ## Mini Map gameplay (2026-12-06)

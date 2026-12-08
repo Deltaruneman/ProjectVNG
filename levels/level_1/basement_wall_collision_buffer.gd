@@ -6,6 +6,7 @@ const HORIZONTAL_PADDING := 0.35
 const MIN_WALL_BOX_DEPTH := 1.2
 const FOOT_BLOCKER_HEIGHT := 1.2
 const FOOT_BLOCKER_DEPTH := 2.3
+const FOOT_BLOCKER_WIDTH_SCALE := 1.3
 const FOOT_BLOCKER_SCALE := 1.35
 
 
@@ -78,7 +79,7 @@ func _add_wall_foot_blockers(grid: GridMap, library: MeshLibrary) -> void:
 				get_parent().add_child(blocker_body)
 			var collision := CollisionShape3D.new()
 			var foot_box := BoxShape3D.new()
-			foot_box.size = Vector3(box.size.x + HORIZONTAL_PADDING * 2.0, FOOT_BLOCKER_HEIGHT, FOOT_BLOCKER_DEPTH) * FOOT_BLOCKER_SCALE
+			foot_box.size = Vector3((box.size.x + HORIZONTAL_PADDING * 2.0) * FOOT_BLOCKER_WIDTH_SCALE, FOOT_BLOCKER_HEIGHT * FOOT_BLOCKER_SCALE, FOOT_BLOCKER_DEPTH * FOOT_BLOCKER_SCALE)
 			collision.shape = foot_box
 			blocker_body.add_child(collision)
 			collision.transform = blocker_body.global_transform.affine_inverse() * grid.global_transform * item_transform * blocker_transform
