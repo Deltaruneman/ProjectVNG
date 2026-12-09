@@ -2,6 +2,7 @@ extends PlayerState
 
 const BattleFX := preload("res://scenes/player/battle_vfx.gd")
 const RANGE_VFX := preload("res://scenes/player/melee_range_vfx.gd")
+const BODY_ROWS_WITH_SWORD := 24 # Original Foxy body sheet: its attack rows already contain the sword.
 const COMBO_END_RECOVERY := 0.5
 const STRIKE_RECOVERY := 0.2
 const COMBO_COUNTS := {"sword": 3, "axe": 3, "spear": 4, "dagger": 1}
@@ -70,7 +71,10 @@ func _enter() -> void:
 	_reset_swing_contacts()
 	obj.stop_horizontal()
 	var equipment: Dictionary = GameManager.inventory.definition_for_slot("main")
-	_legacy_blade = bool(equipment.get("legacy", false))
+	# Blade cũ only uses the body's own sword motion when the body sheet still draws a sword (original 24-row Foxy sheet).
+	# Newer sheets (27+ rows) have no sword, so the floating blade must stay visible and follow the combo.
+	var body_sprite := obj.get_node("Sprite3D") as Sprite3D
+	_legacy_blade = bool(equipment.get("legacy", false)) and body_sprite.vframes <= BODY_ROWS_WITH_SWORD
 	if _legacy_blade:
 		obj.suppress_blade(true)
 		_legacy_blade_suppressed = true
