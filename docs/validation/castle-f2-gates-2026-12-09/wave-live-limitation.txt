@@ -1,0 +1,8 @@
+SCRIPT ERROR: Invalid call. Nonexistent function 'is_skill_frozen' in base 'CharacterBody3D (castle_boss.gd)'.
+SCRIPT ERROR: Invalid call. Nonexistent function 'is_skill_frozen' in base 'CharacterBody3D (castle_boss.gd)'.
+SCRIPT ERROR: Invalid call. Nonexistent function 'is_skill_frozen' in base 'CharacterBody3D (castle_boss.gd)'.
+SCRIPT ERROR: Invalid call. Nonexistent function 'is_skill_frozen' in base 'CharacterBody3D (castle_boss.gd)'.
+SCRIPT ERROR: Invalid call. Nonexistent function 'is_skill_frozen' in base 'CharacterBody3D (castle_boss.gd)'.
+SCRIPT ERROR: Invalid call. Nonexistent function 'is_skill_frozen' in base 'CharacterBody3D (castle_boss.gd)'.
+SCRIPT ERROR: Invalid call. Nonexistent function 'is_skill_frozen' in base 'CharacterBody3D (castle_boss.gd)'.
+SCRIPT ERROR: Invalid call. Nonexistent function 'is_skill_frozen' in base 'CharacterBody3D (castle_boss.gd)'.

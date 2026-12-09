@@ -1,0 +1,30 @@
+extends "res://tests/basement_fixture_helpers.gd"
+const CASTLE := "res://levels/level_1/castle.tscn"
+func run() -> void:
+	manager=root.get_node("GameManager")
+	root.get_node("SaveSystem").save_path="user://f2-visual-final.json"
+	manager.reset()
+	manager.flags["castle_executioner_defeated"]=true
+	for key in ["story_castle_first_arrival_seen","story_castle_executioner_intro_seen","story_castle_necromancer_intro_seen"]: manager.flags[key]=true
+	manager.change_stage(CASTLE,"",false)
+	stage=await loaded(CASTLE)
+	stage.player.invincible=true
+	stage.player.set_physics_process(false)
+	stage.player.global_position=Vector3(8,9.2,24)
+	stage._level=1
+	stage._apply()
+	await ticks(8)
+	var entry=stage.get_node("F2/Rooms/RoomA/Gates/Entry")
+	entry.close(false)
+	await ticks(2)
+	var camera:=Camera3D.new()
+	camera.fov=55.0
+	stage.add_child(camera)
+	camera.current=true
+	camera.global_position=Vector3(7,14,30)
+	camera.look_at(Vector3(14,11,24))
+	await ticks(3)
+	camera.current=true
+	await capture("f2-rooma-real-doorway")
+	print("VISUAL_F2_DONE")
+	quit()
