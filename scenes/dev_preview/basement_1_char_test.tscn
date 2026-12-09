@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b201ejppl3gb7"]
+
+[ext_resource type="PackedScene" uid="uid://mjb8sv4t2f20" path="res://levels/level_1/basement_full.tscn" id="1_level"]
+[ext_resource type="Script" uid="uid://cda2qamgbst56" path="res://scenes/dev_preview/char_swap.gd" id="2_swap"]
+
+[node name="Stage" unique_id=1585664814 instance=ExtResource("1_level")]
+
+[node name="CharSwap" type="Node" parent="." index="9" unique_id=1692328300]
+script = ExtResource("2_swap")
+
+[editable path="B1/Torches/Torch1"]
+[editable path="B1/Torches/Torch"]
+[editable path="B1/Torches/Torch2"]

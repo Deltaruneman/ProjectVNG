@@ -1,0 +1,514 @@
+class_name EnemyCharacter
+extends BaseCharacter
+
+signal fallback_hurt_finished
+
+var _fallback_hurt_running := false
+var _fallback_previous_physics := true
+var _fallback_animation_playing := false
+## Boss attacks continue through ordinary hits; parry still explicitly interrupts.
+var damage_stagger_enabled := true
+## Opt-in; all other enemies keep their existing status behavior.
+var status_effects_immune := false
+
+const HEALTH_BAR_SCENE := preload("res://scenes/ui/enemy_health_bar.tscn")
+const SKILL_POINT_SCENE := preload("res://levels/objects/experience_point/exp_point.tscn")
+const BattleFX := preload("res://scenes/player/battle_vfx.gd")
+
+@export var exp_point_drop := 1
+var _exp_point_dropped := false
+var _feedback_health := 0.0
+var _death_feedback_played := false
+var projectile_speed_scale := 1.4
+const DAY_NIGHT_PROFILE := preload("res://scripts/day_night_enemy.gd")
+
+## Common framework for every enemy. Every child node below is OPTIONAL — attach whichever an
+## enemy needs: a stationary barrel doesn't need a RayCast, a crab doesn't need a detection area.
+##
+##   <Enemy> (EnemyCharacter)
+##   └── Direction (Node3D)
+##       ├── FrontRayCast3D      hit a wall yet?
+##       ├── DownRayCast3D       still floor ahead?
+##       ├── DetectPlayerArea3D  is the fox in range yet?
+##       └── HurtArea3D          takes hits from the fox
+
+# Two rays that check for walls and floor edges. They sit under Direction so they ROTATE
+# automatically with the facing direction — the 2D version had to flip them by hand with scale.x,
+# here that's not needed.
+var front_ray_cast: RayCast3D
+var down_ray_cast: RayCast3D
+
+# Area that detects the fox
+var detect_player_area: Area3D
+var found_player: Node3D = null
+var _combat_room: BasementRoom
+var _room_trigger: CollisionShape3D
+var _room_awareness_remaining := 0.0
+var _skill_slow_base_speed := -1.0
+var _skill_slow_factor := 1.0
+var _skill_slow_remaining := 0.0
+var _skill_freeze_until_msec := 0
+var _skill_freeze_running := false
+var _skill_stun_remaining := 0.0
+var _skill_stun_running := false
+var _stun_previous_physics := true
+var _stun_animation_playing := false
+const BURN_DAMAGE := 0.5
+const BURN_DURATION := 1.0
+var _skill_burn_remaining := 0.0
+var _skill_burn_elapsed := 0.0
+var _skill_burn_applying := false
+var _skill_burn_damage := 0.0
+var _skill_burn_source: Node3D = null
+var _skill_burn_running := false
+
+
+func _ready() -> void:
+	var ancestor := get_parent()
+	while ancestor != null and not ancestor is Stage:
+		if ancestor is BasementRoom:
+			var trigger := ancestor.get_node_or_null("Trigger/CollisionShape3D") as CollisionShape3D
+			if trigger != null and trigger.shape is BoxShape3D:
+				_combat_room = ancestor
+				_room_trigger = trigger
+			break
+		ancestor = ancestor.get_parent()
+	var stage := get_parent()
+	while stage != null and not stage is Stage:
+		stage = stage.get_parent()
+	if stage is Stage:
+		projectile_speed_scale = stage.enemy_projectile_speed_scale * 1.4
+		# Instance values only: never mutate shared scenes/resources or Castle defaults.
+		for property in ["attack_cooldown", "cooldown"]:
+			if property in self:
+				set(property, float(get(property)) * stage.enemy_attack_interval_scale)
+	GameManager.world_cycle_changed.connect(_refresh_world_phase)
+	_refresh_world_phase.call_deferred()
+	add_to_group("enemies")
+	_init_ray_cast()
+	_init_detect_player_area()
+	_init_hurt_area()
+	super._ready()
+	health = max_health
+	_feedback_health = health
+	health_changed.connect(_on_feedback_health_changed)
+	add_child(HEALTH_BAR_SCENE.instantiate())
+	_setup_boss_presentation.call_deferred()
+	if exp_point_drop > 0:
+		health_changed.connect(_on_exp_point_health_changed)
+	if anim_player != null:
+		anim_player.animation_started.connect(_on_enemy_animation_started)
+
+
+func _refresh_world_phase() -> void:
+	DAY_NIGHT_PROFILE.apply(self, GameManager.is_night())
+
+
+func _on_feedback_health_changed(current: float, _maximum: int) -> void:
+	var previous := _feedback_health
+	_feedback_health = current
+	if current <= 0.0 and previous > 0.0 and not _death_feedback_played:
+		_death_feedback_played = true
+		BattleFX.enemy_death(self)
+
+
+func _on_enemy_animation_started(animation_name: StringName) -> void:
+	var animation := str(animation_name).to_lower()
+	if animation.contains("attack") or animation.contains("shoot") or animation.contains("castspell") \
+			or animation.contains("closeattack") or animation.contains("explosion") \
+			or animation.contains("skill") or animation.ends_with("_atk") or animation == "atk":
+		BattleFX.play_skill_sound(self, "enemy_attack")
+
+
+func _on_exp_point_health_changed(current: float, _maximum: int) -> void:
+	if current == 0:
+		_drop_exp_points_on_death.call_deferred()
+
+
+func _drop_exp_points_on_death() -> void:
+	if health == 0:
+		_drop_exp_points(exp_point_drop)
+
+
+func _drop_exp_points(points: int, pickup_id: String = "") -> void:
+	if _exp_point_dropped or not is_inside_tree():
+		return
+	_exp_point_dropped = true
+	var pickup := SKILL_POINT_SCENE.instantiate() as ExpPointPickup
+	pickup.points = points
+	pickup.pickup_id = pickup_id
+	get_parent().add_child(pickup)
+	pickup.global_position = global_position
+
+
+## Unlike movement-only freeze on legacy mobs, stun also suspends AI/cast frames.
+func apply_skill_stun(duration: float) -> void:
+	if status_effects_immune:
+		return
+	if duration <= 0.0 or health <= 0.0:
+		return
+	if not _skill_stun_running:
+		_stun_previous_physics = _fallback_previous_physics if _fallback_hurt_running else is_physics_processing()
+		_stun_animation_playing = _fallback_animation_playing if _fallback_hurt_running else (anim_player != null and anim_player.is_playing())
+	_skill_stun_running = true
+	_skill_stun_remaining = maxf(_skill_stun_remaining, duration)
+	stop_horizontal()
+	set_physics_process(false)
+	if anim_player != null:
+		anim_player.pause()
+
+func _update_skill_stun(delta: float) -> void:
+	if not _skill_stun_running:
+		return
+	_skill_stun_remaining = maxf(0.0, _skill_stun_remaining - delta)
+	if health <= 0.0:
+		_skill_stun_running = false
+		_skill_stun_remaining = 0.0
+		return # Let the lethal hurt callback own death animation/removal.
+	if _skill_stun_remaining <= 0.0:
+		_skill_stun_running = false
+		if not _fallback_hurt_running:
+			set_physics_process(_stun_previous_physics)
+			if _stun_animation_playing and anim_player != null and not anim_player.is_playing():
+				anim_player.play()
+
+func apply_skill_freeze(duration: float) -> void:
+	if status_effects_immune:
+		return
+	if duration <= 0.0 or health <= 0:
+		return
+	movement_enabled = false
+	_skill_freeze_until_msec = maxi(_skill_freeze_until_msec, Time.get_ticks_msec() + int(duration * 1000.0))
+	if not _skill_freeze_running:
+		_skill_freeze_running = true
+		_finish_skill_freeze.call_deferred()
+
+
+func _finish_skill_freeze() -> void:
+	while is_inside_tree() and health > 0 and Time.get_ticks_msec() < _skill_freeze_until_msec:
+		var remaining := maxf(0.01, float(_skill_freeze_until_msec - Time.get_ticks_msec()) / 1000.0)
+		await get_tree().create_timer(remaining).timeout
+	if is_inside_tree() and health > 0:
+		movement_enabled = true
+	_skill_freeze_running = false
+
+
+func is_skill_frozen() -> bool:
+	return Time.get_ticks_msec() < _skill_freeze_until_msec
+
+
+func is_skill_slowed() -> bool:
+	return _skill_slow_base_speed >= 0.0 and _skill_slow_remaining > 0.0
+
+func apply_skill_slow(duration: float, speed_factor: float = 0.5) -> void:
+	if status_effects_immune:
+		return
+	if duration <= 0.0 or health <= 0:
+		return
+	if _skill_slow_base_speed < 0.0:
+		_skill_slow_base_speed = movement_speed
+	_skill_slow_factor = minf(_skill_slow_factor, clampf(speed_factor, 0.1, 1.0))
+	movement_speed = _skill_slow_base_speed * _skill_slow_factor
+	_skill_slow_remaining = maxf(_skill_slow_remaining, duration)
+
+func _update_skill_slow(delta: float) -> void:
+	if _skill_slow_base_speed < 0.0:
+		return
+	_skill_slow_remaining = maxf(0.0, _skill_slow_remaining - delta)
+	if _skill_slow_remaining <= 0.00001 or health <= 0.0:
+		movement_speed = _skill_slow_base_speed
+		_skill_slow_base_speed = -1.0
+		_skill_slow_factor = 1.0
+		_skill_slow_remaining = 0.0
+
+
+## Burning has fixed balance: 0.5 HP each second, refreshed for one second.
+## Process elapsed game time so timer overshoot cannot discard the final tick.
+## Periodic skill damage must survive ordinary hurt frames without re-staggering.
+## Reuse the existing synchronous DOT guard; lethal hits still use real hurt/death callbacks.
+func apply_periodic_skill_hit(source: Node3D, direction: Vector3, damage: float) -> bool:
+	if health <= 0.0 or damage <= 0.0 or is_queued_for_deletion():
+		return false
+	var hurt := get_node_or_null("Direction/HurtArea3D") as HurtArea3D
+	if hurt == null:
+		return false
+	var before := health
+	var previous := _skill_burn_applying
+	_skill_burn_applying = true
+	hurt.take_damage(direction, damage, source)
+	_skill_burn_applying = previous
+	return health < before
+
+func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _duration: float = BURN_DURATION, _tick_interval: float = 1.0) -> void:
+	if status_effects_immune:
+		return
+	if health <= 0:
+		return
+	_skill_burn_damage = BURN_DAMAGE
+	_skill_burn_source = source
+	_skill_burn_remaining = BURN_DURATION
+	_skill_burn_running = true
+
+
+func _process(delta: float) -> void:
+	_update_room_awareness(delta)
+	_update_skill_slow(delta)
+	_update_skill_stun(delta)
+	if not _skill_burn_running:
+		return
+	if health > 0:
+		_skill_burn_elapsed += minf(delta, _skill_burn_remaining)
+		_skill_burn_remaining = maxf(0.0, _skill_burn_remaining - delta)
+		if _skill_burn_elapsed >= 1.0 - 0.00001:
+			_skill_burn_elapsed = maxf(0.0, _skill_burn_elapsed - 1.0)
+			var hurt_area := get_node_or_null("Direction/HurtArea3D") as HurtArea3D
+			if hurt_area != null:
+				var source: Node3D = _skill_burn_source if is_instance_valid(_skill_burn_source) else null
+				_skill_burn_applying = true
+				hurt_area.take_damage(Vector3.ZERO, _skill_burn_damage, source)
+				_skill_burn_applying = false
+	if health <= 0 or _skill_burn_remaining <= 0.0:
+		_skill_burn_running = false
+		_skill_burn_elapsed = 0.0
+		_skill_burn_source = null
+
+
+## Whole-room awareness uses authored encounter bounds, never an unbounded map radius.
+func is_player_in_combat_room(candidate: Node3D) -> bool:
+	if not is_instance_valid(_combat_room) or not is_instance_valid(_room_trigger) or not _room_trigger.shape is BoxShape3D:
+		return false
+	if not is_instance_valid(candidate) or not candidate is Player or candidate.health <= 0 or candidate.is_queued_for_deletion():
+		return false
+	var local := _room_trigger.global_transform.affine_inverse() * candidate.global_position
+	# Include the player's body at the edge and ordinary jump height on this floor.
+	var half_size := (_room_trigger.shape as BoxShape3D).size * 0.5 + Vector3(0.8, 1.5, 0.8)
+	return absf(local.x) <= half_size.x and absf(local.y) <= half_size.y and absf(local.z) <= half_size.z
+
+
+func _update_room_awareness(delta: float) -> void:
+	if not is_instance_valid(_combat_room) or health <= 0 or not is_visible_in_tree():
+		return
+	_room_awareness_remaining -= delta
+	if _room_awareness_remaining > 0.0:
+		return
+	_room_awareness_remaining = 0.15
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if is_player_in_combat_room(player):
+		if found_player != player:
+			found_player = player
+			_on_player_in_sight(player.global_position)
+	elif found_player != null:
+		found_player = null
+		_on_player_not_in_sight()
+
+
+func _init_ray_cast() -> void:
+	if has_node("Direction/FrontRayCast3D"):
+		front_ray_cast = $Direction/FrontRayCast3D
+	if has_node("Direction/DownRayCast3D"):
+		down_ray_cast = $Direction/DownRayCast3D
+
+
+func _init_detect_player_area() -> void:
+	if not has_node("Direction/DetectPlayerArea3D"):
+		return
+	detect_player_area = $Direction/DetectPlayerArea3D
+	# Instance-only tuning; authored/shared shape resources stay unchanged.
+	var collider := detect_player_area.get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if collider != null and collider.shape != null:
+		collider.shape = collider.shape.duplicate()
+		if collider.shape is SphereShape3D:
+			collider.shape.radius *= 1.75
+		elif collider.shape is BoxShape3D:
+			collider.shape.size *= Vector3(1.75, 1.0, 1.75)
+		elif collider.shape is CapsuleShape3D:
+			collider.shape.radius *= 1.75
+			collider.shape.height = maxf(collider.shape.height, collider.shape.radius * 2.0)
+	movement_speed *= 1.1
+	for property in ["attack_cooldown", "cooldown"]:
+		if property in self:
+			set(property, float(get(property)) * 0.8)
+	detect_player_area.body_entered.connect(_on_body_entered)
+	detect_player_area.body_exited.connect(_on_body_exited)
+
+
+func _init_hurt_area() -> void:
+	if has_node("Direction/HurtArea3D"):
+		$Direction/HurtArea3D.hurt.connect(_on_hurt_area_3d_hurt)
+
+
+func is_touch_wall() -> bool:
+	return front_ray_cast != null and front_ray_cast.is_colliding()
+
+
+func is_can_fall() -> bool:
+	return down_ray_cast != null and not down_ray_cast.is_colliding()
+
+
+func enable_check_player_in_sight() -> void:
+	if detect_player_area != null:
+		detect_player_area.get_node("CollisionShape3D").disabled = false
+
+
+func disable_check_player_in_sight() -> void:
+	if detect_player_area != null:
+		detect_player_area.get_node("CollisionShape3D").disabled = true
+
+
+func _on_body_entered(body: Node3D) -> void:
+	if not body is Player or body.health <= 0:
+		return
+	if is_instance_valid(_combat_room) and not is_player_in_combat_room(body):
+		return
+	found_player = body
+	_on_player_in_sight(body.global_position)
+
+
+func _on_body_exited(body: Node3D) -> void:
+	if body != found_player:
+		return
+	if is_player_in_combat_room(body):
+		return
+	found_player = null
+	_on_player_not_in_sight()
+
+
+## The current state decides how to take the hit — the Dead state overrides this to skip it.
+func _on_hurt_area_3d_hurt(direction: Vector3, damage: float) -> void:
+	if health <= 0:
+		return
+	# Do not discard damage or restart a fallback flinch while it is playing.
+	if _skill_burn_applying or _fallback_hurt_running:
+		take_damage(damage)
+		if health <= 0:
+			if fsm != null and fsm.states.has("dead"):
+				fsm.change_state(fsm.states.dead)
+			else:
+				queue_free()
+		return
+	if fsm != null and fsm.states.has("hurt") and fsm.current_state != null:
+		fsm.current_state.take_damage(direction, damage)
+	else:
+		take_damage(damage)
+		if health <= 0:
+			queue_free()
+
+
+func has_hurt_animation() -> bool:
+	for animation in anim_player.get_animation_list():
+		if "hurt" in animation.to_lower():
+			return true
+	return false
+
+
+func take_damage(damage: float) -> void:
+	var previous_health := health
+	super.take_damage(damage)
+	if previous_health > 0 and health <= 0 and _skill_stun_running:
+		# A pending FSM Dead state still needs its physics ticks to enter/finish.
+		# Death replaces stun; never leave the corpse suspended in Hurt.
+		_skill_stun_running = false
+		_skill_stun_remaining = 0.0
+		set_physics_process(_stun_previous_physics)
+	if health < previous_health:
+		BattleFX.play_skill_sound(self, "enemy_hit")
+	if health > 0 and health < previous_health and damage_stagger_enabled and not _skill_burn_applying and not has_hurt_animation():
+		_play_fallback_hurt()
+
+
+## Pause the current pose and AI without changing the enemy's existing state.
+func _play_fallback_hurt() -> void:
+	if _fallback_hurt_running:
+		return
+	_fallback_hurt_running = true
+	var previous_color := sprite.modulate
+	# A flinch and a skill stun share the original resume state, not each
+	# other's temporarily disabled state. Neither may release the other early.
+	var physics_enabled := _stun_previous_physics if _skill_stun_running else is_physics_processing()
+	var animation_was_playing := _stun_animation_playing if _skill_stun_running else anim_player.is_playing()
+	_fallback_previous_physics = physics_enabled
+	_fallback_animation_playing = animation_was_playing
+	anim_player.pause()
+	set_physics_process(false)
+	stop_move()
+	sprite.modulate = Color(1.0, 0.15, 0.15, previous_color.a)
+	await get_tree().create_timer(0.2, false).timeout
+	sprite.modulate = previous_color
+	_fallback_hurt_running = false
+	if health > 0 and not _skill_stun_running:
+		set_physics_process(physics_enabled)
+		if animation_was_playing:
+			anim_player.play()
+	fallback_hurt_finished.emit()
+
+
+## Interrupt an existing hurt state without applying damage.
+func on_parried(direction: Vector3) -> void:
+	if health <= 0:
+		return
+	if fsm != null:
+		if not fsm.states.has("hurt"):
+			return
+		velocity.x = direction.x * EnemyState.KNOCKBACK_SPEED
+		velocity.z = direction.z * EnemyState.KNOCKBACK_SPEED
+		fsm.change_state(fsm.states.hurt)
+	else:
+		_enter_parry_hurt(direction)
+
+
+## Only enemies with an existing hurt state override this.
+func _enter_parry_hurt(_direction: Vector3) -> void:
+	pass
+
+
+func register_projectile(projectile: Node) -> void:
+	for area in projectile.find_children("*", "HitArea3D", true, false):
+		area.attacker = self
+
+
+## Called when the fox comes into range. Override this in whichever enemy needs it.
+func _on_player_in_sight(_player_pos: Vector3) -> void:
+	pass
+
+
+## Called when the fox leaves range.
+func _on_player_not_in_sight() -> void:
+	pass
+
+
+func combat_line_clear(target_position: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.7, target_position + Vector3.UP * 0.7, 1)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+func combat_approach_direction(target_position: Vector3) -> Vector3:
+	var offset := target_position - global_position
+	offset.y = 0.0
+	if combat_line_clear(target_position):
+		return offset.normalized()
+	var finder := GridPathfinder.find(self)
+	if finder != null:
+		var route := finder.find_path(global_position, target_position)
+		for index in range(1, route.size()):
+			# The first point is the nearest cell, often behind us; following it
+			# afresh every frame makes the actor oscillate across cell boundaries.
+			var step: Vector3 = route[index] - global_position
+			step.y = 0.0
+			if step.length() > 0.65:
+				return step.normalized()
+	return Vector3.ZERO
+
+
+func _setup_boss_presentation() -> void:
+	if not preload("res://scripts/boss_catalog.gd").is_boss(self): return
+	add_to_group("bosses")
+	if not has_node("BossHUD"):
+		var hud := preload("res://ui/boss_health_hud.gd").new()
+		hud.name = "BossHUD"
+		add_child(hud)
+	# Presentation needs a real stage camera/player. Standalone AI fixtures keep native behavior.
+	var stage := get_parent()
+	while stage != null and not stage is Stage: stage = stage.get_parent()
+	if stage == null: return
+	var presentation := preload("res://scripts/boss_presentation.gd").new()
+	presentation.name = "BossPresentation"
+	add_child(presentation)

@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:50)
+PASS packed current map basement_1
+PASS packed current map basement_2
+PASS packed current map basement_3
+PASS packed current map castle
+PASS packed current map garden
+PASS packed dynamic res://ui/main_menu.tscn
+PASS packed dynamic res://ui/mobile_controls.tscn
+PASS packed dynamic res://assets/vendor/Joystick Pack/Background/Background 3 Medium.png
+PASS packed dynamic res://assets/vendor/Joystick Pack/Handles/Handle 3 Medium.png
+PASS packed dynamic res://assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/64/Backpack.png
+PASS packed dynamic res://assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Chopping and Mining/chop 1.ogg
+PASS packed dynamic res://assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Spells/Fireball 1.ogg
+PASS packed dynamic res://assets/effects/pixelfx/arcane/venom-zone.tres
+PASS packed dynamic res://assets/effects/pixelfx/projectiles/orb-fire/orb-fire.png
+PASS packed metadata/dialogue res://assets/effects/pixelfx/projectiles/orb-fire/orb-fire.json
+PASS packed metadata/dialogue res://assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/fire/meteor-strike/lit/grid/manifest.json
+PASS packed metadata/dialogue res://dialog/timelines/basement_practice.dtl
+PASS test script absent
+PACK_RESOURCE_RESULT 18/18

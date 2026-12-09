@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-05",
+  "engine": "Godot4.7.2 native GL Compatibility",
+  "trial": "C:/Users/BaoHo/AppData/Local/Temp/ArcanaVisualTrial-b85dc2da80534a80baa3e38a24a3d094",
+  "passed": 47,
+  "failed": 0,
+  "observedNativeExit": 0,
+  "finalImportExit": 0,
+  "startupExit": 0,
+  "scriptErrors": 0,
+  "runtimeErrors": 0,
+  "sourceTrialMatches": 15,
+  "paintedGridMapsPreserved": 24,
+  "visualReview": [
+    "restored B2 seals and3m wall",
+    "post-victory Garden arrow and objective",
+    "corridor arrow points east through actual exit"
+  ],
+  "historicalRejected": "First focused43/46, three route navigation failures plus null Garden callback error; fixed and rerun. First import pending font imports/development snapshot scan and pre-existing menu indent error, superseded by final clean-script import.",
+  "limitations": [
+    "Native controlled terminal boss phase, not full boss/campaign playthrough",
+    "Web/export/physical devices not rerun; old exported Web package unchanged",
+    "No independent teammate/reviewer acceptance",
+    "Existing vendor UID fallback, cheat-menu anchor and final import2ObjectDB exit warnings remain",
+    "Low_wall_decor_check1.2m and box_puzzle_check active-crate expectations superseded; new fixture covers requested restored configuration; full legacy suite not claimed passing"
+  ]
+}

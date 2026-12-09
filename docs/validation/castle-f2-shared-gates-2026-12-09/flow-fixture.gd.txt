@@ -1,0 +1,153 @@
+extends "res://tests/basement_fixture_helpers.gd"
+const CASTLE := "res://levels/level_1/castle.tscn"
+var observer: Camera3D
+
+func run() -> void:
+	manager=root.get_node("GameManager")
+	root.get_node("SaveSystem").save_path="user://f2-shared-flow.json"
+	manager.reset()
+	manager.flags["castle_executioner_defeated"]=true
+	for key in ["story_castle_first_arrival_seen","story_castle_executioner_intro_seen","story_castle_necromancer_intro_seen"]: manager.flags[key]=true
+	manager.change_stage(CASTLE,"",false)
+	stage=await loaded(CASTLE)
+	var a=stage.get_node("F2/Rooms/RoomA")
+	var b=stage.get_node("F2/Rooms/RoomB")
+	var c=stage.get_node("F2/Rooms/RoomC")
+	var stair=a.get_node("Gates/Entry")
+	var ab=a.get_node("Gates/Exit")
+	var bc=b.get_node("Gates/Exit")
+	check(stage.get_node("F2/World/Stair-Wall").get_cell_item(Vector3i(7,0,12))==182,"original stair wall restored")
+	check(b.entry_gates[0]==ab and c.entry_gates[0]==bc,"A-B and B-C each share one instance")
+	check(b.get_node_or_null("Gates/Entry")==null and c.get_node_or_null("Gates")==null,"duplicate Gate nodes removed")
+	check(stair.is_open and not ab.is_open and not bc.is_open,"initial gates: stair open, shared exits locked")
+	check(stair.position.is_equal_approx(Vector3(14.5,1,8.25)),"stair gate centered in existing north opening")
+	check(ray_gate(stair,8.25).is_empty(),"stair opening clear before A")
+	stage.player.invincible=true
+	stage.player.set_physics_process(false)
+	stage.player.global_position=Vector3(12.5,9.2,8.25)
+	await ticks(3)
+	check(not a._locked_in and stair.is_open,"A threshold outside trigger does not trap Foxy")
+	await capture_gate("stair-a-open",Vector3(7,16,16),Vector3(14.5,12,8.25))
+	await create_timer(4.0,true,false,true).timeout
+	await close_reward_book()
+	check(not paused,"F1 boss reward UI closed before F2 crossing")
+	var a_blocked:=false
+	for i in 24:
+		var stair_hit=stage.player.move_and_collide(Vector3(0.25,0,0))
+		if stair_hit!=null:
+			print("STAIR_HIT collider=",stair_hit.get_collider()," pos=",stage.player.global_position)
+			a_blocked=true
+			break
+		await ticks(1)
+		if a._locked_in: break
+	check(not a_blocked and a._locked_in and stage.player.global_position.x>stair.global_position.x+1.0,"slow crossing Stair-A triggers only after Foxy is inside")
+	check(a._locked_in and not stair.is_open and not ab.is_open,"A trigger closes stair and A-B")
+	check(ray_gate(stair,8.25).get("collider")==stair._body,"stair Gate blocks actual gap")
+	check(ray_gate(stair,3.0).get("collider")==stair._body and ray_gate(stair,13.5).get("collider")==stair._body and ray_gate(stair,8.25,16.5).get("collider")==stair._body,"stair Gate seals both sides and upper height")
+	check(not a.wave_spawner._started,"A wave waits while gates descend")
+	await capture_gate("stair-a-closed",Vector3(7,16,16),Vector3(14.5,12,8.25))
+	await create_timer(.7,true,false,true).timeout
+	check(a.wave_spawner._started and not ab.is_open,"A wave starts with A-B still closed")
+	a.wave_spawner._finish_encounter()
+	await ticks(1)
+	check(stair.is_open and not stair._shape.disabled and ab.is_open and not ab._shape.disabled,"A Gate collision remains until raising completes")
+	await ticks(45)
+	check(a.is_cleared and stair.is_open and ab.is_open and not bc.is_open,"clear A opens stair and same A-B only")
+	await close_reward_book()
+	check(not paused,"A reward book closed before walking to B")
+	check(ray_gate(ab,32).is_empty(),"A-B doorway has no invisible collision when open")
+	await capture_gate("a-b-open",Vector3(27,16,38),Vector3(34,12,32))
+	stage.player.global_position=Vector3(37.0,9.2,32)
+	await ticks(3)
+	check(not b._locked_in and ab.is_open,"B near-side threshold leaves A-B open")
+	var b_blocked:=false
+	for i in 16:
+		if stage.player.move_and_collide(Vector3(0.25,0,0))!=null:
+			b_blocked=true
+			break
+		await ticks(1)
+		if b._locked_in: break
+	check(not b_blocked and b._locked_in and stage.player.global_position.x>ab.global_position.x+1.0,"slow crossing A-B triggers B only after Foxy is inside")
+	print("B_DIAG locked=",b._locked_in," player=",stage.player.global_position," player_layer=",stage.player.collision_layer," player_in_tree=",stage.player.is_inside_tree()," paused=",paused," area_overlap=",b.get_node("Trigger").overlaps_body(stage.player)," trigger_pos=",b.get_node("Trigger/CollisionShape3D").global_position," trigger_size=",b.get_node("Trigger/CollisionShape3D").shape.size," monitor=",b.get_node("Trigger").monitoring," entry_open=",ab.is_open," exit_open=",bc.is_open)
+	check(b._locked_in and not ab.is_open and not bc.is_open,"B trigger relocks same A-B and B-C")
+	check(ray_gate(ab,32).get("collider")==ab._body,"A-B closed collision belongs to shared Gate")
+	check(ray_gate(ab,28.5).get("collider")==ab._body and ray_gate(ab,35.5).get("collider")==ab._body and ray_gate(ab,32,16.5).get("collider")==ab._body,"A-B Gate seals sides and upper height")
+	check(not b.wave_spawner._started,"B wave waits for gate descent")
+	await capture_gate("a-b-closed",Vector3(27,16,38),Vector3(34,12,32))
+	await capture_gate("b-c-closed",Vector3(67,16,38),Vector3(74,12,32))
+	await create_timer(.7,true,false,true).timeout
+	check(b.wave_spawner._started and not bc.is_open,"B wave starts with B-C closed")
+	b.wave_spawner._finish_encounter()
+	await ticks(1)
+	check(ab.is_open and not ab._shape.disabled and bc.is_open and not bc._shape.disabled,"B shared Gate collision remains during raise")
+	await ticks(45)
+	check(b.is_cleared and ab.is_open and bc.is_open,"clear B opens both shared gates")
+	await close_reward_book()
+	check(not paused,"B reward book closed before walking to C")
+	check(ray_gate(ab,32).is_empty() and ray_gate(bc,32).is_empty(),"both openings physically clear after B")
+	await capture_gate("b-c-open",Vector3(67,16,38),Vector3(74,12,32))
+	stage.player.global_position=Vector3(77,9.2,32)
+	await ticks(3)
+	check(not c._locked_in and bc.is_open,"C near-side threshold leaves B-C open")
+	var c_blocked:=false
+	for i in 16:
+		if stage.player.move_and_collide(Vector3(0.25,0,0))!=null:
+			c_blocked=true
+			break
+		await ticks(1)
+		if c._locked_in: break
+	check(not c_blocked and c._locked_in and stage.player.global_position.x>bc.global_position.x+1.0,"slow crossing B-C triggers C only after Foxy is inside")
+	print("C_DIAG locked=",c._locked_in," player=",stage.player.global_position," area_overlap=",c.get_node("Trigger").overlaps_body(stage.player)," trigger_pos=",c.get_node("Trigger/CollisionShape3D").global_position," trigger_size=",c.get_node("Trigger/CollisionShape3D").shape.size," monitor=",c.get_node("Trigger").monitoring," entry_open=",bc.is_open)
+	check(c._locked_in and not bc.is_open and ab.is_open,"C trigger relocks same B-C without changing A-B")
+	check(ray_gate(bc,32).get("collider")==bc._body,"B-C closed collision belongs to shared Gate")
+	check(ray_gate(bc,28.5).get("collider")==bc._body and ray_gate(bc,35.5).get("collider")==bc._body and ray_gate(bc,32,16.5).get("collider")==bc._body,"B-C Gate seals sides and upper height")
+	await create_timer(.7,true,false,true).timeout
+	check(c.wave_spawner._started,"C wave begins after gate descent")
+	lethal(c.boss)
+	await ticks(3)
+	c.wave_spawner._finish_encounter()
+	await ticks(1)
+	check(bc.is_open and not bc._shape.disabled,"C shared Gate collision remains during raise")
+	await ticks(45)
+	check(c.is_cleared and bc.is_open,"clear C reopens same B-C")
+	manager.change_stage(CASTLE,"castle_start",false)
+	stage=await loaded(CASTLE)
+	a=stage.get_node("F2/Rooms/RoomA")
+	b=stage.get_node("F2/Rooms/RoomB")
+	c=stage.get_node("F2/Rooms/RoomC")
+	check(a.is_cleared and b.is_cleared and c.is_cleared,"revisit restores all clear flags")
+	check(a.get_node("Gates/Entry").is_open and a.get_node("Gates/Exit").is_open and b.get_node("Gates/Exit").is_open,"revisit initializes all gates open without reset flash")
+	print("F2_SHARED_RESULT checks=",checks," failures=",failures)
+	quit(1 if failures else 0)
+
+func ray_gate(gate: Node3D,z: float,y := 10.5) -> Dictionary:
+	var x=gate.global_position.x
+	var q=PhysicsRayQueryParameters3D.create(Vector3(x-1.3,y,z),Vector3(x+1.3,y,z))
+	q.collision_mask=1
+	return stage.get_world_3d().direct_space_state.intersect_ray(q)
+
+func close_reward_book() -> void:
+	var book=stage.find_child("SkillTree",true,false)
+	if book==null or not book.is_open(): return
+	var event=InputEventKey.new()
+	event.keycode=KEY_ESCAPE
+	event.pressed=true
+	Input.parse_input_event(event)
+	await ticks(1)
+	event.pressed=false
+	Input.parse_input_event(event)
+	for i in 250:
+		if not book.is_open() and not paused: break
+		await ticks(1)
+
+func capture_gate(label: String,eye: Vector3,target: Vector3) -> void:
+	if observer==null:
+		observer=Camera3D.new()
+		observer.fov=55
+		stage.add_child(observer)
+	observer.global_position=eye
+	observer.look_at(target)
+	observer.current=true
+	await ticks(2)
+	observer.current=true
+	await capture(label)

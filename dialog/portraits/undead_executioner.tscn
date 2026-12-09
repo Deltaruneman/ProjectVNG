@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://addons/dialogic/Modules/Character/default_portrait.tscn" id="1"]
+
+[node name="ExecutionerPortrait" instance=ExtResource("1")]
+
+[node name="Portrait" parent="." index="0"]
+self_modulate = Color(2.8, 2.8, 2.8, 1)

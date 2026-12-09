@@ -1,0 +1,23 @@
+{
+  "assets/monsters/arcane/evolved/wizard_grandsolar.png": "Final unchanged built-in ImageGen transparent40frame Solar evolved wizard sheet, red caster reference, sun-ray equipment.",
+  "assets/monsters/arcane/evolved/wizard_grandlunar.png": "Final unchanged built-in ImageGen transparent48frame Lunar evolved staff wizard sheet, violet duelist reference, silver crescent/night equipment.",
+  "assets/monsters/arcane/evolved/wizard_grandsolar.png.import": "Normal Godot-generated Solar texture import metadata, copied from tested trial only when absent.",
+  "assets/monsters/arcane/evolved/wizard_grandlunar.png.import": "Normal Godot-generated Lunar texture import metadata, copied from tested trial only when absent.",
+  "scenes/enemies/arcane/wizard_grandsolar.tscn": "Separate EvilWizard1 inherited art variant with enlarged foot-anchored alpha-cut sprite; native AI/kind/stats/colliders retained.",
+  "scenes/enemies/arcane/wizard_grandlunar.tscn": "Separate EvilWizard2 inherited art variant with enlarged foot-anchored alpha-cut sprite; native AI/kind/stats/colliders retained.",
+  "scenes/enemies/arcane/wizard_grandsolar_anims.tres": "Five8frame native-duration states, integer region/foot offset tracks, one0.625s cast callback.",
+  "scenes/enemies/arcane/wizard_grandlunar_anims.tres": "Six8frame native-duration states including both staff attacks, integer region/foot offset tracks, one0.555556s callback per attack.",
+  "levels/level_1/b2_regular_waves.tres": "Replace only caster/duelist refs with Solar/Lunar; preserve native skeletons and three3/4/6actor waves.",
+  "levels/level_1/basement_compact/b2_skirmish.tres": "Replace old duelist ref with Lunar; retain N204two Grand Warriors/Grand Mage/four actors/one wave.",
+  "tests/wizard_evolution_check.gd": "126native art/alpha/88frame/state/timing/size/projectile/zone/freeze/parry/two staff attacks/day-night/death checks with screenshots/metrics.",
+  "tests/wizard_evolved_room_check.gd": "26actual B2Room1 trigger/three-wave13actor composition/native room binding/gates/deaths/Arcana/reload checks.",
+  "tests/skeleton_evolved_room_check.gd": "Adapt only duelist path/text/capture label to Lunar, retain24N204native optional-room integration checks.",
+  "docs/art/wizard-evolution-2026-12-04/README.md": "Asset origins, shapes/palette, native consuming scenes and raw-alpha/runtime limits.",
+  "docs/art/wizard-evolution-2026-12-04/prompts.md": "Full exact Solar/Lunar generation and Solar alpha-cleanup prompts, built-in transparent mode.",
+  "docs/art/wizard-evolution-2026-12-04/author-resources.ps1": "Read-only PNG alpha/native-height analysis and Godot text scene/library authoring; no bitmap/map/cache editing.",
+  "docs/art/wizard-evolution-2026-12-04/grid-analysis.json": "88nonempty integer cell regions/alpha bounds, native/evolved height/pixel scale inventory.",
+  "specs/001-integrate-basement-stage/tasks.md": "Cumulative N207 before-edit scope/AC/ownership and final implemented/verified/unverified state.",
+  "specs/001-integrate-basement-stage/validation.md": "Cumulative N207 selected runtime results/history/diagnostics/limits.",
+  "docs/project-changes-2026-11-14.txt": "Required cumulative every-file purpose/integration/task/verification/known-limit and actual review boundary ledger.",
+  "tests/wizard_evolution_check.gd.uid": "Normal Godot-generated GDScript UID sidecar, retained/copied from trial only when absent."
+}

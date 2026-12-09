@@ -1,0 +1,47 @@
+[
+  {
+    "path": "scripts/enemy.gd",
+    "source": "deb776baccf1c699946756c2a84c6816c521055f540cea885e6562434ce3050d",
+    "trial": "deb776baccf1c699946756c2a84c6816c521055f540cea885e6562434ce3050d"
+  },
+  {
+    "path": "scenes/enemies/skeleton/skeleton.gd",
+    "source": "8c1542a42465b4b70ed854a3b165aaa21d35a69b1b24c834d8645b500d578184",
+    "trial": "8c1542a42465b4b70ed854a3b165aaa21d35a69b1b24c834d8645b500d578184"
+  },
+  {
+    "path": "scenes/enemies/arcane/arcane_enemy.gd",
+    "source": "7aa89f793db7cb23c27ab0bb4c014ea4e28dcc0dd652d8d1d859533baad186e0",
+    "trial": "7aa89f793db7cb23c27ab0bb4c014ea4e28dcc0dd652d8d1d859533baad186e0"
+  },
+  {
+    "path": "scenes/enemies/crab/hurt.gd",
+    "source": "240292fe83f7df2986395eccba70363708fb24243287b679acd4ef83bf96c5f8",
+    "trial": "240292fe83f7df2986395eccba70363708fb24243287b679acd4ef83bf96c5f8"
+  },
+  {
+    "path": "scenes/enemies/crab/dead.gd",
+    "source": "b371dfad055c73237f7d79015831b9e5f827f83bc4f1cd426cb98a9e460eafef",
+    "trial": "b371dfad055c73237f7d79015831b9e5f827f83bc4f1cd426cb98a9e460eafef"
+  },
+  {
+    "path": "tests/enemy_hit_reception_check.gd",
+    "source": "b47c1dbdcb493e125289e9101d639ac5b8f81662feebbf666de3cbaff3401353",
+    "trial": "b47c1dbdcb493e125289e9101d639ac5b8f81662feebbf666de3cbaff3401353"
+  },
+  {
+    "path": "tests/enemy_hit_reception_check.tscn",
+    "source": "f52ebc5fd3b3333c910a4371a956e8bb071ff2545259f2b78afedf3d95b22388",
+    "trial": "f52ebc5fd3b3333c910a4371a956e8bb071ff2545259f2b78afedf3d95b22388"
+  },
+  {
+    "path": "tests/enemy_hit_tactics_check.gd",
+    "source": "fa608f9b20acbb2d65b94ce9d31de441f577c2938b1d074780b92650e372b5f3",
+    "trial": "fa608f9b20acbb2d65b94ce9d31de441f577c2938b1d074780b92650e372b5f3"
+  },
+  {
+    "path": "tests/enemy_hit_tactics_check.tscn",
+    "source": "d72a6ef980713b3a39d8ad661af37fa1f8805707c45381b2b3196d2079e85260",
+    "trial": "d72a6ef980713b3a39d8ad661af37fa1f8805707c45381b2b3196d2079e85260"
+  }
+]

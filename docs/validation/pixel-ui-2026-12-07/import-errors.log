@@ -1,0 +1,69 @@
+ERROR: No loader found for resource: res://assets/fonts/VT323/VT323-Regular.ttf (expected type: FontFile)
+   at: _load (core/io/resource_loader.cpp:332)
+ERROR: res://ui/readable_theme.tres:4 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/fonts/VT323/VT323-Regular.ttf.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+ERROR: res://ui/readable_theme.tres:4 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/fonts/VT323/VT323-Regular.ttf.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+ERROR: Failed loading resource: res://ui/readable_theme.tres.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Error loading custom project theme 'res://ui/readable_theme.tres'
+   at: initialize_theme (scene/theme/theme_db.cpp:74)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+SCRIPT ERROR: Parse Error: Preload file "res://assets/fonts/VT323/VT323-Regular.ttf" has no resource loaders (unrecognized file extension).
+   at: GDScript::reload (res://ui/ui_fonts.gd:5)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "BODY" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/ui_fonts.gd:5)
+SCRIPT ERROR: Parse Error: Preload file "res://assets/fonts/VT323/VT323-Regular.ttf" has no resource loaders (unrecognized file extension).
+   at: GDScript::reload (res://ui/ui_fonts.gd:6)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "TITLE" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/ui_fonts.gd:6)
+SCRIPT ERROR: Parse Error: Cannot assign a new value to a constant.
+   at: GDScript::reload (res://ui/ui_fonts.gd:10)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/autoload/game_settings.gd:0)
+SCRIPT ERROR: Parse Error: Preload file "res://assets/fonts/VT323/VT323-Regular.ttf" has no resource loaders (unrecognized file extension).
+   at: GDScript::reload (res://ui/inventory_menu.gd:99)
+SCRIPT ERROR: Parse Error: Preload file "res://assets/fonts/VT323/VT323-Regular.ttf" has no resource loaders (unrecognized file extension).
+   at: GDScript::reload (res://ui/inventory_menu.gd:148)
+SCRIPT ERROR: Parse Error: Preload file "res://assets/fonts/VT323/VT323-Regular.ttf" has no resource loaders (unrecognized file extension).
+   at: GDScript::reload (res://ui/inventory_menu.gd:204)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://ui/player_hud.gd:0)
+ERROR: Failed to load script "res://ui/player_hud.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://ui/skill_tree_layout.gd".
+   at: GDScript::reload (res://ui/skill_tree.gd:1)
+ERROR: Failed to load script "res://ui/skill_tree.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://ui/inventory_menu.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+ERROR: Failed to create an autoload, script 'uid://dwy25l8wa0ekl' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Condition "!info->node" is true. Continuing.
+   at: update_autoload (editor/settings/editor_autoload_settings.cpp:566)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+Timeline contains varying indentation. Found 	 instead of expected 		.
+SCRIPT ERROR: Compile Error: Identifier not found: InventoryMenu
+   at: GDScript::reload (res://ui/main_menu.gd:56)
+ERROR: Failed to load script "res://ui/main_menu.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,342 @@
+{
+  "task": "N181",
+  "files": [
+    {
+      "path": "scenes/enemies/castle/castle_boss.gd",
+      "purpose": "New Castle-only Bringer/NightBorne AI, committed attacks, collision-safe approach/dash, native status/parry/enrage/death and owned-effect cleanup."
+    },
+    {
+      "path": "scenes/enemies/castle/castle_boss_animations.gd",
+      "purpose": "Runtime AnimationLibrary using exact supplied sheet cells; visible-frame impact method tracks."
+    },
+    {
+      "path": "scenes/enemies/castle/shadow_pillar.gd",
+      "purpose": "Finite, world-anchored warned Bringer spell using supplied16 spell frames and native source-attributed damage."
+    },
+    {
+      "path": "scenes/enemies/castle/castle_boss_hud.gd",
+      "purpose": "Compact named HP/enrage UI at the logical480x270 viewport scale; hides outside encounter/death."
+    },
+    {
+      "path": "scenes/enemies/castle/bringer_of_death.tscn",
+      "purpose": "Reusable Bringer scene,150HP, collision/hurt/detection and supplied sheet."
+    },
+    {
+      "path": "scenes/enemies/castle/nightborne.tscn",
+      "purpose": "Reusable NightBorne scene,150HP, collision/hurt/detection and supplied sheet."
+    },
+    {
+      "path": "levels/level_1/castle.tscn",
+      "purpose": "N181 changes only two boss PackedScene references; preserve incoming N180 rooms, paths, transforms and reward/checkpoint IDs."
+    },
+    {
+      "path": "levels/level_1/castle_story.gd",
+      "purpose": "Route the two existing Castle proximity intros to new Castle-only timelines."
+    },
+    {
+      "path": "project.godot",
+      "purpose": "Register two new Dialogic characters/timelines; no source window/autoload setting changes."
+    },
+    {
+      "path": "dialog/characters/bringer_of_death.dch",
+      "purpose": "Bringer display name/color/portrait without replacing old Basement speaker."
+    },
+    {
+      "path": "dialog/characters/nightborne.dch",
+      "purpose": "NightBorne display name/color/portrait without replacing old Basement speaker."
+    },
+    {
+      "path": "dialog/portraits/bringer_of_death.tres",
+      "purpose": "Native AtlasTexture crop from supplied Bringer idle frame."
+    },
+    {
+      "path": "dialog/portraits/nightborne.tres",
+      "purpose": "Native AtlasTexture crop from supplied NightBorne sheet."
+    },
+    {
+      "path": "dialog/portraits/bringer_of_death.tscn",
+      "purpose": "Dedicated native Dialogic default portrait scene for Bringer."
+    },
+    {
+      "path": "dialog/portraits/nightborne.tscn",
+      "purpose": "Dedicated native Dialogic default portrait scene for NightBorne."
+    },
+    {
+      "path": "dialog/timelines/bringer_of_death_intro.dtl",
+      "purpose": "New Castle boss introduction; stable legacy seen flag retained by controller."
+    },
+    {
+      "path": "dialog/timelines/nightborne_intro.dtl",
+      "purpose": "New Castle boss introduction; stable legacy seen flag retained by controller."
+    },
+    {
+      "path": "tests/castle_new_bosses_check.gd",
+      "purpose": "Rendered actual Castle/Player boss mechanics, natural AI, status/parry, story/portrait and defeat/reward regression lanes."
+    },
+    {
+      "path": "specs/001-integrate-basement-stage/tasks.md",
+      "purpose": "Cumulative N181 acceptance/owner/scope/final task state; preserve N179/N180."
+    },
+    {
+      "path": "specs/001-integrate-basement-stage/validation.md",
+      "purpose": "Cumulative accepted results, historical failures and limits; preserve prior work."
+    },
+    {
+      "path": "docs/project-changes-2026-11-14.txt",
+      "purpose": "Cumulative required file/purpose/integration/verification/error/unfinished-work record."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet.png",
+      "purpose": "User-supplied original runtime texture, referenced without bitmap modification."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet.png.import",
+      "purpose": "Existing Godot import settings/identity for supplied runtime texture; managed by editor, not hand-edited."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_1.png",
+      "purpose": "User-supplied original runtime texture, referenced without bitmap modification."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_1.png.import",
+      "purpose": "Existing Godot import settings/identity for supplied runtime texture; managed by editor, not hand-edited."
+    },
+    {
+      "path": "assets/monsters/NightBorne/NightBorne.png",
+      "purpose": "User-supplied original runtime texture, referenced without bitmap modification."
+    },
+    {
+      "path": "assets/monsters/NightBorne/NightBorne.png.import",
+      "purpose": "Existing Godot import settings/identity for supplied runtime texture; managed by editor, not hand-edited."
+    },
+    {
+      "path": "levels/level_1/castle_story.gd.uid",
+      "purpose": "Godot script identity; retain generated metadata."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/setup.json",
+      "purpose": "Machine-readable setup, asset inventory/audit, invariants or source/trial hashes."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/import-first-console.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/import-first-stderr.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/import-first.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/native-first-console.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/native-first-stderr.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/native-first.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/first-bringer-idle.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/first-nightborne-idle.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/first-bringer-pillar-impact.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/native-second-console.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/native-second-stderr.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/native-second.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/second-bringer-idle.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/castle-regression-console.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/castle-regression-stderr.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/castle-regression.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/audit-assets.cjs",
+      "purpose": "Independent PNG/GIF frame mapping verification against supplied original art."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/asset-audit.json",
+      "purpose": "Machine-readable setup, asset inventory/audit, invariants or source/trial hashes."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-intros-console.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-intros-stderr.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-intros.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/bringer-intro.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/nightborne-intro.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/second-nightborne-idle.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-intros-second-console.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-intros-second-stderr.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-intros-second.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/nightborne-intro-final.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/bringer-intro-final.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-intros-third-console.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-intros-third-stderr.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-intros-third.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-ai-console.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-ai-stderr.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/boss-ai.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/native-final-console.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/native-final-stderr.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/native-final.log",
+      "purpose": "Exact native/import/console/stderr diagnostics, historical and accepted results separated in README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/invariants.json",
+      "purpose": "Machine-readable setup, asset inventory/audit, invariants or source/trial hashes."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-bringer_of_death-intro.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-bringer-death.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-bringer-enraged.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-bringer-idle.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-bringer-pillar-impact.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-bringer-pillar-warning.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-nightborne-dash.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-nightborne-death.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-nightborne-enraged.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-nightborne-idle.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/final-n181-nightborne-intro.png",
+      "purpose": "Native rendered screenshot; historical/final distinction in filename and README."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/hashes.json",
+      "purpose": "Machine-readable setup, asset inventory/audit, invariants or source/trial hashes."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/supplied-assets.json",
+      "purpose": "Machine-readable setup, asset inventory/audit, invariants or source/trial hashes."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/README.md",
+      "purpose": "Implementation, test conditions/results, history, remaining diagnostics and limitations."
+    },
+    {
+      "path": "docs/validation/castle-bosses-2026-12-03/manifest.json",
+      "purpose": "Exact included-file/purpose inventory and observed preserved cache state."
+    }
+  ],
+  "observedPreserved": [
+    ".godot/uid_cache.bin",
+    ".godot/scene_groups_cache.cfg"
+  ],
+  "priorUnrelated": "Incoming N179/N180 working-tree changes retained; N181 only extends recorded Castle integration."
+}

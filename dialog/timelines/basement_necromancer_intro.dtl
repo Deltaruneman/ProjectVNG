@@ -1,0 +1,5 @@
+necromancer: Đã lâu rồi không có ai vượt qua được đội quân của ta.
+necromancer: Chừng nào ta còn đứng đây, ngươi sẽ không bước qua cánh cửa kia.
+foxy: Vậy thì ta sẽ tự mình hạ ngươi và mở nó.
+[signal arg="story_done"]
+[end_timeline]

@@ -1,0 +1,277 @@
+[
+  {
+    "id": "mark_wind",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1186691,
+    "opaquePixels": 3789,
+    "partialAlphaPixels": 382036,
+    "nontransparentEdgePixels": 7,
+    "bounds": [
+      25,
+      77,
+      1028,
+      1253
+    ],
+    "sha256": "0eaea6c0dc92b84a89fcda82e41762c6ae8d25d805df5447961e0d5cd76722cc",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 1,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      242,
+      109,
+      987,
+      1185
+    ]
+  },
+  {
+    "id": "mark_fire",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1210596,
+    "opaquePixels": 2885,
+    "partialAlphaPixels": 359035,
+    "nontransparentEdgePixels": 0,
+    "bounds": [
+      41,
+      37,
+      1217,
+      1228
+    ],
+    "sha256": "0da825aaf7ab9863f170f794f8aa0107f4f00f90434e8e6a8e6992f93bfd1ec1",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 0,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      301,
+      128,
+      952,
+      1127
+    ]
+  },
+  {
+    "id": "mark_ice",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1146937,
+    "opaquePixels": 2324,
+    "partialAlphaPixels": 423255,
+    "nontransparentEdgePixels": 15,
+    "bounds": [
+      25,
+      25,
+      1223,
+      1253
+    ],
+    "sha256": "2f9d946e5dbe7c80065f1e56d4c63ffcaa8409a0dc13c69000f8c6a126eae0e5",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 1,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      204,
+      121,
+      1049,
+      1135
+    ]
+  },
+  {
+    "id": "mark_lightning",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1243031,
+    "opaquePixels": 2723,
+    "partialAlphaPixels": 326762,
+    "nontransparentEdgePixels": 0,
+    "bounds": [
+      73,
+      73,
+      1223,
+      1227
+    ],
+    "sha256": "ab7d1357cce24e981f167aa4f8dd9dcd4b3f04c0fae09becf36978c74649fa81",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 0,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      156,
+      76,
+      1096,
+      1183
+    ]
+  },
+  {
+    "id": "buff_attack",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1300586,
+    "opaquePixels": 2183,
+    "partialAlphaPixels": 269747,
+    "nontransparentEdgePixels": 0,
+    "bounds": [
+      91,
+      52,
+      1207,
+      1160
+    ],
+    "sha256": "8517287a05644b30fa2b4aefe64bc98f89846121d7802c2b0be0970028b0d7bc",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 0,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      358,
+      112,
+      889,
+      1157
+    ]
+  },
+  {
+    "id": "buff_speed",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1172870,
+    "opaquePixels": 849,
+    "partialAlphaPixels": 398797,
+    "nontransparentEdgePixels": 23,
+    "bounds": [
+      0,
+      39,
+      1233,
+      1221
+    ],
+    "sha256": "d60eb8e51af6ffd8b87719fb219f70e62a884bf5aaf1e0764a4cc61d872261f9",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 1,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      147,
+      245,
+      1079,
+      1016
+    ]
+  },
+  {
+    "id": "buff_ice_shield",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1033486,
+    "opaquePixels": 1063,
+    "partialAlphaPixels": 537967,
+    "nontransparentEdgePixels": 1,
+    "bounds": [
+      0,
+      32,
+      1217,
+      1235
+    ],
+    "sha256": "00940bbf9936391093f2a338a4dc5a2227f119904538760e0918fab9adfe7ccb",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 1,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      233,
+      140,
+      1021,
+      1139
+    ]
+  },
+  {
+    "id": "buff_protection",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 983432,
+    "opaquePixels": 813,
+    "partialAlphaPixels": 588271,
+    "nontransparentEdgePixels": 42,
+    "bounds": [
+      0,
+      33,
+      1235,
+      1253
+    ],
+    "sha256": "637341ef99bd7897a356b3da6b62b815a32d3283e5298fb1bd2c73ef5281bdd1",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 1,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      211,
+      148,
+      1042,
+      1141
+    ]
+  },
+  {
+    "id": "buff_strength",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1110639,
+    "opaquePixels": 1467,
+    "partialAlphaPixels": 460410,
+    "nontransparentEdgePixels": 22,
+    "bounds": [
+      27,
+      44,
+      1225,
+      1253
+    ],
+    "sha256": "194b2b1fce97ebc7b159e5075460fe2fb3b3850db1bbfa117e433dd9f7f6725f",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 1,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      171,
+      180,
+      1084,
+      1120
+    ]
+  },
+  {
+    "id": "effect_healing",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1067771,
+    "opaquePixels": 1756,
+    "partialAlphaPixels": 502989,
+    "nontransparentEdgePixels": 66,
+    "bounds": [
+      0,
+      55,
+      1245,
+      1221
+    ],
+    "sha256": "47256564bc5e11c52f06d17d0c9944b4bfc01c3bcc4739940f555623f4202ee8",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 1,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      155,
+      203,
+      1103,
+      1082
+    ]
+  },
+  {
+    "id": "debuff_poison",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1141177,
+    "opaquePixels": 1934,
+    "partialAlphaPixels": 429405,
+    "nontransparentEdgePixels": 14,
+    "bounds": [
+      65,
+      149,
+      1102,
+      1253
+    ],
+    "sha256": "eb117f325ba5920725036196aac4714a00f83b89a88d84191e97b425d45c3680",
+    "matchesGenerated": true,
+    "maxEdgeAlpha": 1,
+    "edgePixelsAlphaAtLeast128": 0,
+    "visibleBoundsAlphaAtLeast128": [
+      290,
+      153,
+      963,
+      1139
+    ]
+  }
+]

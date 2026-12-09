@@ -1,0 +1,31 @@
+2026-12-08 ICT — Alpha UI D/E/F và Mini Map marker lifetime
+Branch: build3
+HEAD: c1001e65cf1c95aed09d9bdc1b7d8c71e5268052
+Quota: người dùng báo còn 26% lúc bắt đầu; công cụ không hiển thị phần trăm trực tiếp.
+
+Mục tiêu và trạng thái
+- D1: bỏ tooltip ở button tầng Expanded Map. Đã sửa ui/mini_map/mini_map.gd.
+- D2: bỏ tooltip lặp trên item card Merchant. Đã sửa ui/merchant_card.gd; panel chi tiết và giá giữ nguyên.
+- E: thêm modal xác nhận bán trong levels/sketch/farm_controller.gd. UID item được chốt khi mở; Không/Escape/click nền hủy; Có gọi API bán hiện có để kiểm lại và bán một item. Không đổi mua, giá hay save.
+- F: header Expanded Map gom Label và nút vào HBoxContainer, cùng font 9 và cùng hàng; nút không viền.
+- Mini Map sau Tutorial: đã tái hiện `previously freed` từ `B1_5/SecretChest` bị dọn nhưng còn trong `model.markers`; `ui/mini_map/model.gd::refresh` nay dọn marker invalid/queued trước khi dùng. Không đổi Tutorial hoặc chest logic.
+- Cập nhật specs/001-integrate-basement-stage/tasks.md, validation.md, docs/project-changes-2026-11-14.txt. Ảnh/log nằm trong docs/validation/alpha-ui-2026-12-08.
+
+Kiểm tra thực sự chạy
+- Godot 4.7.2 trên bản sao project, APPDATA/user:// riêng: headless Garden và Compatibility Garden 1280×720, 1920×1080; exit 0, không Script Error/Parse Error ở lượt cuối.
+- Fixture: tooltip_text hai loại thẻ rỗng; header font 9, Label và nút ở cùng y=7 khi hiện; modal focus Không; Không/Escape không đổi vàng/item; Có bán đúng một potion +10 vàng; nhấn xác nhận lặp không bán thêm; đổi selection không đổi UID; item mất trước xác nhận không cộng vàng.
+- Ảnh header và modal được lưu ở cả hai viewport. Lượt thử có lời thoại Garden che phần dưới map, nên chỉ dùng ảnh để xác nhận header.
+- Mini Map Godot headless bản sao: trước sửa stderr có đúng lỗi `_is_annex`/`previously freed` trong fixture Tutorial DONE + SecretChest freed + B1.5 reveal; sau sửa exit 0, không Script Error qua 20 frame, cache bad 1 → 0; map ẩn trước DONE, hiện sau DONE, Annex ẩn, Compact/Expanded chuyển được. Log tại docs/validation/mini-map-lifetime-2026-12-08.
+
+Chưa xác minh / bước tiếp theo
+1. Trong game, hover lâu từng thẻ map và card mua/bán: xác nhận không có tooltip đen; panel detail vẫn cập nhật.
+2. Dùng chuột/controller để bán tại Garden và FloorMerchant B2/B3: Có, Không, Escape, click nền, nhấn nhanh; đối chiếu vàng/tồn kho và thử item cùng loại khác UID.
+3. Kiểm header B3 Expanded ở 1280×720 và 1920×1080 khi không có thoại; resize để xem container có tràn không.
+4. Nếu lỗi, chỉ sửa Mini Map/Merchant UI và kết nối cần thiết; không đổi luật bán trong GameManager.
+5. Chơi Tutorial B1 bằng phím thật đến DONE; với save đã mở B1.5/chest, đứng qua nhiều frame, mở/đóng map, rồi rời B1 và Continue. Fixture chưa kiểm luồng này bằng input thật.
+
+Lưu ý working tree
+- Trước phiên đã có xung đột `UU .godot/uid_cache.bin` và sửa `M project.godot`; không đụng, reset, checkout, commit hoặc push.
+- Bản sao thử `.alpha-ui-trial` đã được xóa sau khi đối chiếu hash ba file source trùng bản chạy; ảnh/log cần giữ đã chép sang docs/validation.
+- Bản sao thử `.mini-map-lifetime-trial` đã được xóa sau đối chiếu hash source trùng bản chạy; không sửa save thật.
+- Chưa có xác nhận độc lập của mentor/đồng đội. Quota không thể đọc từ công cụ; khi người dùng báo dưới 10% thì dừng và bàn giao.

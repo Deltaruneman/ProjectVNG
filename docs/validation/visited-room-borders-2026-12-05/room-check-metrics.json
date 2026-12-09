@@ -1,0 +1,23 @@
+[
+  {
+    "corridor_cells": 49,
+    "corridor_region": 3,
+    "floor": 1,
+    "room_cells": 154,
+    "room_region": 2
+  },
+  {
+    "corridor_cells": 17,
+    "corridor_region": 3,
+    "floor": 2,
+    "room_cells": 152,
+    "room_region": 1
+  },
+  {
+    "corridor_cells": 11,
+    "corridor_region": 2,
+    "floor": 3,
+    "room_cells": 396,
+    "room_region": 0
+  }
+]

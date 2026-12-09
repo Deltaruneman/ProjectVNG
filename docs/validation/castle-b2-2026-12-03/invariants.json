@@ -1,0 +1,9 @@
+{
+  "existing_castle_only_exit_target_and_note": true,
+  "existing_player_only_optional_timed_stair_override": true,
+  "all_synced_runtime_files": true,
+  "height_visibility_toggle_removed": true,
+  "six_physical_flights": true,
+  "northward_spaced_open_landings": true,
+  "old_castle_clear_lock_retained": true
+}

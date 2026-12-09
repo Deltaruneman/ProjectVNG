@@ -1,0 +1,122 @@
+[
+  {
+    "path": "levels/objects/layouts/archive_chamber.tscn",
+    "sourceSha256": "52b47a84052256ca28885d23618323879dc284ba664711863b1bb3cb5299e519",
+    "snapshotSha256": "52b47a84052256ca28885d23618323879dc284ba664711863b1bb3cb5299e519",
+    "match": true
+  },
+  {
+    "path": "scripts/status_icons.gd",
+    "sourceSha256": "75a8be6fbde45ef82856854b2d977d8579438427b2059b87b835191687d2a87e",
+    "snapshotSha256": "75a8be6fbde45ef82856854b2d977d8579438427b2059b87b835191687d2a87e",
+    "match": true
+  },
+  {
+    "path": "scripts/status_icons.gd.uid",
+    "sourceSha256": "c95085c108e4bddaa5efdd508d6c66752e81a68dc3cbdf4b619c666ae56041e6",
+    "snapshotSha256": "c95085c108e4bddaa5efdd508d6c66752e81a68dc3cbdf4b619c666ae56041e6",
+    "match": true
+  },
+  {
+    "path": "scenes/player/player.gd",
+    "sourceSha256": "cb58d3699fc80eb9c51a9f0c0526197f2affd16869a7ab562ac71e7018d1982c",
+    "snapshotSha256": "cb58d3699fc80eb9c51a9f0c0526197f2affd16869a7ab562ac71e7018d1982c",
+    "match": true
+  },
+  {
+    "path": "ui/player_hud.gd",
+    "sourceSha256": "e5bc01a0329bc33d95f173f16c90bc28d7aa33ea04b63e47aae0e687e443406e",
+    "snapshotSha256": "e5bc01a0329bc33d95f173f16c90bc28d7aa33ea04b63e47aae0e687e443406e",
+    "match": true
+  },
+  {
+    "path": "tests/status_icons_check.gd",
+    "sourceSha256": "55587e8e8f58c93f8d5e6112af288ae60552ea7b02eec37c514e4af3b603f988",
+    "snapshotSha256": "55587e8e8f58c93f8d5e6112af288ae60552ea7b02eec37c514e4af3b603f988",
+    "match": true
+  },
+  {
+    "path": "tests/status_icons_check.gd.uid",
+    "sourceSha256": "e988969354fcc2a83e4041d50172842ea9dbc9a86c575e495eafe98dfc3f9fb2",
+    "snapshotSha256": "e988969354fcc2a83e4041d50172842ea9dbc9a86c575e495eafe98dfc3f9fb2",
+    "match": true
+  },
+  {
+    "path": "tests/status_icons_check.tscn",
+    "sourceSha256": "afafd627d81561413051af3b38e9662651a9865e252701684390d7128395a13f",
+    "snapshotSha256": "afafd627d81561413051af3b38e9662651a9865e252701684390d7128395a13f",
+    "match": true
+  },
+  {
+    "path": "tests/layout_combat_respawn_check.gd",
+    "sourceSha256": "a11f444c494822b09e5a028967227ad89763d619b512d3626ec6c7c5018aff2e",
+    "snapshotSha256": "a11f444c494822b09e5a028967227ad89763d619b512d3626ec6c7c5018aff2e",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/mark_fire.png.import",
+    "sourceSha256": "c39b4d87c4955baaef0f19767d59ca8e505e10975365acb69b5bbf59481200ba",
+    "snapshotSha256": "c39b4d87c4955baaef0f19767d59ca8e505e10975365acb69b5bbf59481200ba",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/buff_attack.png.import",
+    "sourceSha256": "331f45078ae120030802616d693f8c85e234072380ef9edc7bf91451dd43baa0",
+    "snapshotSha256": "331f45078ae120030802616d693f8c85e234072380ef9edc7bf91451dd43baa0",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/mark_wind.png.import",
+    "sourceSha256": "9826bccc1a45821fb8a7f25470a3dcb67fa5df28ce6e6d47a3adb23eb8c74276",
+    "snapshotSha256": "9826bccc1a45821fb8a7f25470a3dcb67fa5df28ce6e6d47a3adb23eb8c74276",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/buff_strength.png.import",
+    "sourceSha256": "1d8ded09ac1c8d4ca6a25295e3bec1db3333bc01d77e12e7948e31e97bab7eb0",
+    "snapshotSha256": "1d8ded09ac1c8d4ca6a25295e3bec1db3333bc01d77e12e7948e31e97bab7eb0",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/buff_ice_shield.png.import",
+    "sourceSha256": "2a8940e4277c4d30065fc8f299dd449242161d3747df2f5c95b7001e5be0025f",
+    "snapshotSha256": "2a8940e4277c4d30065fc8f299dd449242161d3747df2f5c95b7001e5be0025f",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/mark_ice.png.import",
+    "sourceSha256": "eccadaae9f4821ab532e0f1d031ff05d9465b1b5efa0f6678da3731254982408",
+    "snapshotSha256": "eccadaae9f4821ab532e0f1d031ff05d9465b1b5efa0f6678da3731254982408",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/buff_protection.png.import",
+    "sourceSha256": "aae3234c5a8ea8e87b48bbf22f99b5a8cf97c543204ff6093f3d38408c5c2bbd",
+    "snapshotSha256": "aae3234c5a8ea8e87b48bbf22f99b5a8cf97c543204ff6093f3d38408c5c2bbd",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/mark_lightning.png.import",
+    "sourceSha256": "c75e6edb17feb74a5f516d34811b03c910873795a99706c1d15f5ab3f754ab5b",
+    "snapshotSha256": "c75e6edb17feb74a5f516d34811b03c910873795a99706c1d15f5ab3f754ab5b",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/buff_speed.png.import",
+    "sourceSha256": "c5a7218f1b0e11c8f40a38fcca0f1fc9874f95f11568ff7ca76b2107942b6a91",
+    "snapshotSha256": "c5a7218f1b0e11c8f40a38fcca0f1fc9874f95f11568ff7ca76b2107942b6a91",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/effect_healing.png.import",
+    "sourceSha256": "48948227d597bca2e27db3b50932d64d9ff0929595d841ef758decc836b77b34",
+    "snapshotSha256": "48948227d597bca2e27db3b50932d64d9ff0929595d841ef758decc836b77b34",
+    "match": true
+  },
+  {
+    "path": "assets/ui/element_status_v1/debuff_poison.png.import",
+    "sourceSha256": "14d88eb85075c3fe94a65131abc481c46534db13d837997d294fa9d584089593",
+    "snapshotSha256": "14d88eb85075c3fe94a65131abc481c46534db13d837997d294fa9d584089593",
+    "match": true
+  }
+]

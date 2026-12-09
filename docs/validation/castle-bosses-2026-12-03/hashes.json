@@ -1,0 +1,102 @@
+{
+  "scenes/enemies/castle/castle_boss.gd": {
+    "source": "98dcaf5709d9fc7dc263c1c94561e5788ca75d274c7ae6cd507a36590d6183c1",
+    "trial": "98dcaf5709d9fc7dc263c1c94561e5788ca75d274c7ae6cd507a36590d6183c1",
+    "equal": true
+  },
+  "scenes/enemies/castle/castle_boss_animations.gd": {
+    "source": "b55ab845c3c39f76757c99059d25271d7f1f3779ae87ce54dcbfef5c3a9bff09",
+    "trial": "b55ab845c3c39f76757c99059d25271d7f1f3779ae87ce54dcbfef5c3a9bff09",
+    "equal": true
+  },
+  "scenes/enemies/castle/shadow_pillar.gd": {
+    "source": "f96d494561b80561ca1f2c4f0f2b8bdfcc074e357e37588997b5040fb919647f",
+    "trial": "f96d494561b80561ca1f2c4f0f2b8bdfcc074e357e37588997b5040fb919647f",
+    "equal": true
+  },
+  "scenes/enemies/castle/castle_boss_hud.gd": {
+    "source": "748e03561a3c9acbac4ab3051333dce60f9a57a3d58e7c2d14b11077183dffe3",
+    "trial": "748e03561a3c9acbac4ab3051333dce60f9a57a3d58e7c2d14b11077183dffe3",
+    "equal": true
+  },
+  "scenes/enemies/castle/bringer_of_death.tscn": {
+    "source": "ea8978304898de48a4cccb960de1ddf67d07e129a64efdc7afb134186d4da7d2",
+    "trial": "ea8978304898de48a4cccb960de1ddf67d07e129a64efdc7afb134186d4da7d2",
+    "equal": true
+  },
+  "scenes/enemies/castle/nightborne.tscn": {
+    "source": "e27ce8f98c1d462f28e10257aebe0ad72a27e5433684f874ff51ebd38f789874",
+    "trial": "e27ce8f98c1d462f28e10257aebe0ad72a27e5433684f874ff51ebd38f789874",
+    "equal": true
+  },
+  "levels/level_1/castle.tscn": {
+    "source": "dcbf12c6914493300734ae7604b15f1855e155b6eed1588282aaa1509d0b7452",
+    "trial": "dcbf12c6914493300734ae7604b15f1855e155b6eed1588282aaa1509d0b7452",
+    "equal": true
+  },
+  "levels/level_1/castle_story.gd": {
+    "source": "758d9fb50904382d100b7823ab14bb8753eeb055f0f0203402be6f345c783cfa",
+    "trial": "758d9fb50904382d100b7823ab14bb8753eeb055f0f0203402be6f345c783cfa",
+    "equal": true
+  },
+  "dialog/characters/bringer_of_death.dch": {
+    "source": "727e439ded446f90b29e5d14dadd9559bb06ce45d7b0d90bc34eccbd3ff582a3",
+    "trial": "727e439ded446f90b29e5d14dadd9559bb06ce45d7b0d90bc34eccbd3ff582a3",
+    "equal": true
+  },
+  "dialog/characters/nightborne.dch": {
+    "source": "a38386e4a3526756675d1be099005099f21ba24b268767d3c525a7d5711053bb",
+    "trial": "a38386e4a3526756675d1be099005099f21ba24b268767d3c525a7d5711053bb",
+    "equal": true
+  },
+  "dialog/portraits/bringer_of_death.tres": {
+    "source": "97697689e1a1459cf2a1d52f07d9c6bb4cd829a65ab4b1557e6572fa7fe62abb",
+    "trial": "97697689e1a1459cf2a1d52f07d9c6bb4cd829a65ab4b1557e6572fa7fe62abb",
+    "equal": true
+  },
+  "dialog/portraits/nightborne.tres": {
+    "source": "0854bb9b4d7e0e434b8fb1911d9c854b76be7271ef6b5401b50bb1e3a1e9ff33",
+    "trial": "0854bb9b4d7e0e434b8fb1911d9c854b76be7271ef6b5401b50bb1e3a1e9ff33",
+    "equal": true
+  },
+  "dialog/portraits/bringer_of_death.tscn": {
+    "source": "b572f6aa1939a301993dbfd771104e90f128795c73fa64ec16803baaa7508d10",
+    "trial": "b572f6aa1939a301993dbfd771104e90f128795c73fa64ec16803baaa7508d10",
+    "equal": true
+  },
+  "dialog/portraits/nightborne.tscn": {
+    "source": "b572f6aa1939a301993dbfd771104e90f128795c73fa64ec16803baaa7508d10",
+    "trial": "b572f6aa1939a301993dbfd771104e90f128795c73fa64ec16803baaa7508d10",
+    "equal": true
+  },
+  "dialog/timelines/bringer_of_death_intro.dtl": {
+    "source": "fc80414b0f53a3cd94e4062a703dbd106f2a4183030f5cea9e27c1bc6791eb59",
+    "trial": "fc80414b0f53a3cd94e4062a703dbd106f2a4183030f5cea9e27c1bc6791eb59",
+    "equal": true
+  },
+  "dialog/timelines/nightborne_intro.dtl": {
+    "source": "763b11cc5deff7c5adccb339b3f78be34b1b763c49dccec2caf263b0cfbb5a13",
+    "trial": "763b11cc5deff7c5adccb339b3f78be34b1b763c49dccec2caf263b0cfbb5a13",
+    "equal": true
+  },
+  "tests/castle_new_bosses_check.gd": {
+    "source": "7382e3d81f91ad89342be30007044fe4f153efe6c555037a5ff5c7e1aa4361df",
+    "trial": "7382e3d81f91ad89342be30007044fe4f153efe6c555037a5ff5c7e1aa4361df",
+    "equal": true
+  },
+  "assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet.png": {
+    "source": "126c755e384332bf4868bb09e06cc187d3b04466e08595c4676926064a239ed8",
+    "trial": "126c755e384332bf4868bb09e06cc187d3b04466e08595c4676926064a239ed8",
+    "equal": true
+  },
+  "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_1.png": {
+    "source": "efc69143deb1d13001e1f1ca4a03e8985ca576e37b37db46ea9b1132b7dadf05",
+    "trial": "efc69143deb1d13001e1f1ca4a03e8985ca576e37b37db46ea9b1132b7dadf05",
+    "equal": true
+  },
+  "assets/monsters/NightBorne/NightBorne.png": {
+    "source": "ed65a2f186a1f963de99720d8cd5bf4317c4c3c54f69524dd6be0f5157876467",
+    "trial": "ed65a2f186a1f963de99720d8cd5bf4317c4c3c54f69524dd6be0f5157876467",
+    "equal": true
+  }
+}

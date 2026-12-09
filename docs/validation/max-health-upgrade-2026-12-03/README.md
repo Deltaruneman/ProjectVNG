@@ -1,0 +1,7 @@
+# N174 maximum HP upgrade — 2026-12-03
+
+Owner Bao; direct user instruction. Player skill/stat refresh no longer adds newly gained maximum capacity to current HP. Sinh Lực description explicitly says maximum HP increases and current HP stays unchanged. Initial Player spawn still starts full; reduced capacity still clamps current HP and emits health_changed for HUD refresh.
+
+Actual rendered Godot4.7.2 Compatibility/ANGLE fixture: MAX_HEALTH_UPGRADE_RESULT10/10 FAILURES=0, exit0. tests/max_health_upgrade_check.gd/.tscn runs only in isolated ArcanaMobileN173, with user://n174-max-hp-fixture.json. It buys char_health through GameManager.spend_skill_point: fractional damaged HP2.5 remains2.5, previously full HP remains at the old amount, zero HP is not revived, max rises exactly1 per rank, actual HUD numerator/maximum reflect the change, respec clamps excess HP, and ordinary equipment/stat refresh does not heal. Spawn-full behavior is checked. rendered.log/rendered-console.log are the actual result.
+
+No regeneration, potion, rank/cost, save schema or enemy changes. Vendor/anchor warnings and3 ObjectDB/1 resource at shutdown persist; no assertion or script exception in final run. Physical device and independent acceptance not claimed. Included in the local Web package together with N173/N175; not uploaded or committed.

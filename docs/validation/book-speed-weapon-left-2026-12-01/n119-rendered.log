@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS seal opens animated book with pause
+PASS Arcana flips multiple pages before revealing folio
+PASS five fast turns finish opening within 1.9 seconds
+PASS violet folio replaces floating Arcana badge
+PASS three offers and three inscription lines
+PASS choosing destination does not silently write
+PASS confirmed inscription activates line 1
+PASS choosing destination does not silently write
+PASS confirmed inscription activates line 2
+PASS choosing destination does not silently write
+PASS confirmed inscription activates line 3
+PASS occupied destination asks explicit overwrite
+PASS overwrite replaces effect and keeps max three
+PASS room claims separate from active three slots
+PASS stale double inscription rejected
+PASS three lines persisted in save
+PASS three inscribed lines visible without scrolling
+PASS Arcana book fits (270, 480)
+PASS Arcana book fits (360, 270)
+PASS closing restores pause ownership
+PASS revisit works without pending reward
+PASS inscribed line can be read again
+PASS leaving Arcana also plays repeated turns
+PASS five fast exit turns restore normal tab within 1.7 seconds
+PASS encounter blocks external Arcana opening
+PASS stage reload restores slots and reward claims
+PASS old reward saves migrate to three active slots without deleting claims
+PASS combo mark is above target health bar
+PASS slow icon is above target health bar
+PASS combo damage no longer produces large toast
+N118 RESULT: 30 checks / 0 failures

@@ -1,0 +1,79 @@
+extends Node3D
+const TARGET := "res://assets/vendor/KayKit_Dungeon/Assets/gltf/shelves.gltf"
+var checks := 0
+var failures := 0
+func check(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok: failures += 1
+	print("PASS " if ok else "FAIL ", label)
+func frames(count: int = 1) -> void:
+	for i in count:
+		await get_tree().physics_frame
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+func targets(root: Node) -> int:
+	var count := 0
+	for node in root.find_children("*", "Node3D", true, false):
+		if node is DecorProp and node.model != null and node.model.resource_path == TARGET: count += 1
+	return count
+func _ready() -> void:
+	if not str(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")).begins_with("ArcanaVisualTrial-N166-"):
+		get_tree().quit(2)
+		return
+	run.call_deferred()
+func run() -> void:
+	var before := "--before" in OS.get_cmdline_user_args()
+	SaveSystem.save_path = "user://n166-bench-fixture.json"
+	GameManager.reset()
+	GameManager._booted = true
+	GameManager.set_process(false)
+	for flag in ["story_possession", "story_basement_practice", "story_b1_executioner_intro", "story_b2_arrival", "story_b2_necromancer_intro_seen"]: GameManager.flags[flag] = true
+	var stage := preload("res://levels/level_1/basement_2.tscn").instantiate() as Stage
+	get_tree().root.add_child(stage)
+	get_tree().current_scene = stage
+	stage.get_node("BasementStory").set_process(false)
+	var old := stage.get_node("B2/Decor")
+	old.queue_free()
+	await frames(3)
+	var decor := (load("res://scenes/previews/floor_layouts/b2_archive.tscn") as PackedScene).instantiate() as Node3D
+	decor.name = "Decor"
+	stage.get_node("B2").add_child(decor)
+	stage.player.invincible = true
+	stage.player.global_position = Vector3(46, 1, 44)
+	stage.camera_rig.snap_to_target()
+	await frames(100)
+	for guide in get_tree().get_nodes_in_group("control_guide"): guide._close.pressed.emit()
+	await frames(4)
+	if before:
+		check(targets(decor) == 6, "before: preview B2 reproduces six remaining shelf/bench assemblies")
+		get_viewport().get_texture().get_image().save_png("user://n166-before.png")
+	else:
+		check(targets(decor) == 0 and decor.find_children("Shelf*", "Node3D", true, false).is_empty(), "after: all three preview B2 rooms contain no target assembly")
+		for index in [1, 2, 3]:
+			var path := "res://levels/level_1/basement_%d.tscn" % index
+			var root := (load(path) as PackedScene).instantiate()
+			check(targets(root) == 0, "production B%d contains no pictured assembly" % index)
+			root.free()
+		for path in ["res://levels/level_1/basement_b3.tscn", "res://scenes/previews/floor_layouts/b1_crypt.tscn", "res://scenes/previews/floor_layouts/b3_ritual.tscn"]:
+			var root := (load(path) as PackedScene).instantiate()
+			check(targets(root) == 0, "legacy/other basement dependency has no target: " + path)
+			root.free()
+		for offset in [-6.0, 6.0]:
+			var origin := Vector3(46 + offset, 1.2, 44)
+			var ray := PhysicsRayQueryParameters3D.create(origin, origin + Vector3.UP * 3, 1)
+			check(stage.get_world_3d().direct_space_state.intersect_ray(ray).is_empty(), "former bench center has no surviving solid collider " + str(offset))
+		stage.player.global_position = Vector3(38, 1, 44)
+		await frames(8)
+		Input.action_press("right")
+		for i in 260:
+			await frames(1)
+			if stage.player.global_position.x > 54.0: break
+		Input.action_release("right")
+		check(stage.player.global_position.x > 54.0 and stage.player.is_on_floor(), "real Player crosses both former bench positions without a collision")
+		stage.player.global_position = Vector3(46, 1, 44)
+		stage.player.stop_move()
+		stage.camera_rig.snap_to_target()
+		await frames(8)
+		get_viewport().get_texture().get_image().save_png("user://n166-after.png")
+	print("N166_BENCH_RESULT ", checks - failures, "/", checks, " FAILURES=", failures)
+	get_tree().quit(0 if failures == 0 else 1)

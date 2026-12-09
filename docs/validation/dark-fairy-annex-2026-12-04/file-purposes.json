@@ -1,0 +1,20 @@
+{
+  "levels/level_1/basement_1.tscn": "Independent12m connector seal; reciprocal B2 stairs and named arrival. Painted arrays preserved.",
+  "levels/level_1/basement_2.tscn": "Independent6m seal; B1 descent and B3 return with safe arrivals. Painted arrays preserved.",
+  "levels/level_1/basement_3.tscn": "Post-victory B2 annex descent and reciprocal arrival. Painted arrays preserved.",
+  "levels/level_1/basement_story.gd": "Queue persistent dungeon-change dialogue after bsm3_boss; interrupted text retries.",
+  "levels/level_1/basement_compact/route_guide.gd": "Suppress early puzzle hint and obsolete postboss main-exit cue; explain annex/stairs; retain active combat/puzzle hints.",
+  "levels/level_1/basement_expansion/fairy_seal.gd": "Independent physical completion lock and navigation invalidation.",
+  "levels/level_1/basement_expansion/fairy_passage.gd": "Victory-only F links, live overlap/health/pause/dialogue/loading guards and named native stage arrivals.",
+  "levels/level_1/basement_expansion/fairy_passage.tscn": "Authored arch/sign/light/trigger, offset safe spawn, existing KayKit stairs scaled2x0.612x1.76m.",
+  "dialog/timelines/basement_annex_opened.dtl": "Vietnamese dungeon-change announcement and B3/B2/B1 route explanation.",
+  "tests/dark_fairy_annex_check.gd": "52native checks for locks, terminal Fairy damage/cinematic, announcement retry/save, four F links, HP/checkpoints/no-bounce/disk reload and guide.",
+  "tests/basement_compact_check.gd": "Add explicit postboss/seen-announcement prerequisites to annex fixture; full legacy compact suite not rerun.",
+  "tests/basement_expansion_editing_check.gd": "Same postboss prerequisite for edit/reopen/fall/safety suite;19pass.",
+  "tests/box_puzzle_check.gd": "Same postboss prerequisite for native puzzle/loot/death/reload suite;127pass.",
+  "tests/demon_slime_boss_check.gd": "Same postboss prerequisite for Slime fixture; full boss suite not rerun.",
+  "docs/basement-expansion-editing.txt": "Explain seal, four F links/spawn IDs, story contract and evidence.",
+  "specs/001-integrate-basement-stage/tasks.md": "Before-implementation criteria/ownership and final task state.",
+  "specs/001-integrate-basement-stage/validation.md": "Selected native results, historical failures, diagnostics and limits.",
+  "docs/project-changes-2026-11-14.txt": "Required cumulative file purposes/integration/evidence/limitations/review boundary."
+}

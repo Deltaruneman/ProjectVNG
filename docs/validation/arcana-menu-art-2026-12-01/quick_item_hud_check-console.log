@@ -1,0 +1,224 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS level-up notice appears on its own visible canvas
+PASS rage readout formats fractional values safely
+PASS @TextureProgressBar@294 fits HUD viewport (480, 270)
+PASS RageMeter fits HUD viewport (480, 270)
+PASS ExperienceBar fits HUD viewport (480, 270)
+PASS LevelLabel fits HUD viewport (480, 270)
+PASS ExperienceLabel fits HUD viewport (480, 270)
+PASS SkillBar fits HUD viewport (480, 270)
+PASS StaminaBar fits HUD viewport (480, 270)
+PASS MenuShortcuts fits HUD viewport (480, 270)
+PASS QuickItemSlot fits HUD viewport (480, 270)
+PASS LevelUpNotice fits HUD viewport (480, 270)
+PASS PotionHUD fits HUD viewport (480, 270)
+PASS @PanelContainer@308 fits HUD viewport (480, 270)
+PASS @PanelContainer@315 fits HUD viewport (480, 270)
+PASS @PanelContainer@322 fits HUD viewport (480, 270)
+PASS @PanelContainer@329 fits HUD viewport (480, 270)
+PASS @PanelContainer@336 fits HUD viewport (480, 270)
+PASS @PanelContainer@343 fits HUD viewport (480, 270)
+PASS @PanelContainer@350 fits HUD viewport (480, 270)
+PASS @PanelContainer@357 fits HUD viewport (480, 270)
+PASS BackpackShortcut fits HUD viewport (480, 270)
+PASS HP bar matches reference scale (480, 270)
+PASS HP bar matches reference top-left inset (480, 270)
+PASS rage bar matches reference scale (480, 270)
+PASS rage bar matches reference top-left inset (480, 270)
+PASS EXP track matches reference scale (480, 270)
+PASS EXP track matches reference position and bottom inset (480, 270)
+PASS EXP labels sit beside their track ends (480, 270)
+PASS bottom HUD group matches reference width (480, 270)
+PASS bottom HUD group matches reference edge inset (480, 270)
+PASS level-up notice stays clear of rage bar (480, 270)
+PASS level-up notice remains centered after HUD scaling (480, 270)
+PASS level-up notice canvas stays above gameplay HUD (480, 270)
+PASS @TextureProgressBar@294 fits HUD viewport (360, 360)
+PASS RageMeter fits HUD viewport (360, 360)
+PASS ExperienceBar fits HUD viewport (360, 360)
+PASS LevelLabel fits HUD viewport (360, 360)
+PASS ExperienceLabel fits HUD viewport (360, 360)
+PASS SkillBar fits HUD viewport (360, 360)
+PASS StaminaBar fits HUD viewport (360, 360)
+PASS MenuShortcuts fits HUD viewport (360, 360)
+PASS QuickItemSlot fits HUD viewport (360, 360)
+PASS LevelUpNotice fits HUD viewport (360, 360)
+PASS PotionHUD fits HUD viewport (360, 360)
+PASS @PanelContainer@308 fits HUD viewport (360, 360)
+PASS @PanelContainer@315 fits HUD viewport (360, 360)
+PASS @PanelContainer@322 fits HUD viewport (360, 360)
+PASS @PanelContainer@329 fits HUD viewport (360, 360)
+PASS @PanelContainer@336 fits HUD viewport (360, 360)
+PASS @PanelContainer@343 fits HUD viewport (360, 360)
+PASS @PanelContainer@350 fits HUD viewport (360, 360)
+PASS @PanelContainer@357 fits HUD viewport (360, 360)
+PASS BackpackShortcut fits HUD viewport (360, 360)
+PASS HP bar matches reference scale (360, 360)
+PASS HP bar matches reference top-left inset (360, 360)
+PASS rage bar matches reference scale (360, 360)
+PASS rage bar matches reference top-left inset (360, 360)
+PASS EXP track matches reference scale (360, 360)
+PASS EXP track matches reference position and bottom inset (360, 360)
+PASS EXP labels sit beside their track ends (360, 360)
+PASS bottom HUD group matches reference width (360, 360)
+PASS bottom HUD group matches reference edge inset (360, 360)
+PASS level-up notice stays clear of rage bar (360, 360)
+PASS level-up notice remains centered after HUD scaling (360, 360)
+PASS level-up notice canvas stays above gameplay HUD (360, 360)
+PASS @TextureProgressBar@294 fits HUD viewport (360, 270)
+PASS RageMeter fits HUD viewport (360, 270)
+PASS ExperienceBar fits HUD viewport (360, 270)
+PASS LevelLabel fits HUD viewport (360, 270)
+PASS ExperienceLabel fits HUD viewport (360, 270)
+PASS SkillBar fits HUD viewport (360, 270)
+PASS StaminaBar fits HUD viewport (360, 270)
+PASS MenuShortcuts fits HUD viewport (360, 270)
+PASS QuickItemSlot fits HUD viewport (360, 270)
+PASS LevelUpNotice fits HUD viewport (360, 270)
+PASS PotionHUD fits HUD viewport (360, 270)
+PASS @PanelContainer@308 fits HUD viewport (360, 270)
+PASS @PanelContainer@315 fits HUD viewport (360, 270)
+PASS @PanelContainer@322 fits HUD viewport (360, 270)
+PASS @PanelContainer@329 fits HUD viewport (360, 270)
+PASS @PanelContainer@336 fits HUD viewport (360, 270)
+PASS @PanelContainer@343 fits HUD viewport (360, 270)
+PASS @PanelContainer@350 fits HUD viewport (360, 270)
+PASS @PanelContainer@357 fits HUD viewport (360, 270)
+PASS BackpackShortcut fits HUD viewport (360, 270)
+PASS HP bar matches reference scale (360, 270)
+PASS HP bar matches reference top-left inset (360, 270)
+PASS rage bar matches reference scale (360, 270)
+PASS rage bar matches reference top-left inset (360, 270)
+PASS EXP track matches reference scale (360, 270)
+PASS EXP track matches reference position and bottom inset (360, 270)
+PASS EXP labels sit beside their track ends (360, 270)
+PASS bottom HUD group matches reference width (360, 270)
+PASS bottom HUD group matches reference edge inset (360, 270)
+PASS level-up notice stays clear of rage bar (360, 270)
+PASS level-up notice remains centered after HUD scaling (360, 270)
+PASS level-up notice canvas stays above gameplay HUD (360, 270)
+PASS @TextureProgressBar@294 fits HUD viewport (800, 270)
+PASS RageMeter fits HUD viewport (800, 270)
+PASS ExperienceBar fits HUD viewport (800, 270)
+PASS LevelLabel fits HUD viewport (800, 270)
+PASS ExperienceLabel fits HUD viewport (800, 270)
+PASS SkillBar fits HUD viewport (800, 270)
+PASS StaminaBar fits HUD viewport (800, 270)
+PASS MenuShortcuts fits HUD viewport (800, 270)
+PASS QuickItemSlot fits HUD viewport (800, 270)
+PASS LevelUpNotice fits HUD viewport (800, 270)
+PASS PotionHUD fits HUD viewport (800, 270)
+PASS @PanelContainer@308 fits HUD viewport (800, 270)
+PASS @PanelContainer@315 fits HUD viewport (800, 270)
+PASS @PanelContainer@322 fits HUD viewport (800, 270)
+PASS @PanelContainer@329 fits HUD viewport (800, 270)
+PASS @PanelContainer@336 fits HUD viewport (800, 270)
+PASS @PanelContainer@343 fits HUD viewport (800, 270)
+PASS @PanelContainer@350 fits HUD viewport (800, 270)
+PASS @PanelContainer@357 fits HUD viewport (800, 270)
+PASS BackpackShortcut fits HUD viewport (800, 270)
+PASS HP bar matches reference scale (800, 270)
+PASS HP bar matches reference top-left inset (800, 270)
+PASS rage bar matches reference scale (800, 270)
+PASS rage bar matches reference top-left inset (800, 270)
+PASS EXP track matches reference scale (800, 270)
+PASS EXP track matches reference position and bottom inset (800, 270)
+PASS EXP labels sit beside their track ends (800, 270)
+PASS bottom HUD group matches reference width (800, 270)
+PASS bottom HUD group matches reference edge inset (800, 270)
+PASS level-up notice stays clear of rage bar (800, 270)
+PASS level-up notice remains centered after HUD scaling (800, 270)
+PASS level-up notice canvas stays above gameplay HUD (800, 270)
+PASS @TextureProgressBar@294 fits HUD viewport (270, 480)
+PASS RageMeter fits HUD viewport (270, 480)
+PASS ExperienceBar fits HUD viewport (270, 480)
+PASS LevelLabel fits HUD viewport (270, 480)
+PASS ExperienceLabel fits HUD viewport (270, 480)
+PASS SkillBar fits HUD viewport (270, 480)
+PASS StaminaBar fits HUD viewport (270, 480)
+PASS MenuShortcuts fits HUD viewport (270, 480)
+PASS QuickItemSlot fits HUD viewport (270, 480)
+PASS LevelUpNotice fits HUD viewport (270, 480)
+PASS PotionHUD fits HUD viewport (270, 480)
+PASS @PanelContainer@308 fits HUD viewport (270, 480)
+PASS @PanelContainer@315 fits HUD viewport (270, 480)
+PASS @PanelContainer@322 fits HUD viewport (270, 480)
+PASS @PanelContainer@329 fits HUD viewport (270, 480)
+PASS @PanelContainer@336 fits HUD viewport (270, 480)
+PASS @PanelContainer@343 fits HUD viewport (270, 480)
+PASS @PanelContainer@350 fits HUD viewport (270, 480)
+PASS @PanelContainer@357 fits HUD viewport (270, 480)
+PASS BackpackShortcut fits HUD viewport (270, 480)
+PASS HP bar matches reference scale (270, 480)
+PASS HP bar matches reference top-left inset (270, 480)
+PASS rage bar matches reference scale (270, 480)
+PASS rage bar matches reference top-left inset (270, 480)
+PASS EXP track matches reference scale (270, 480)
+PASS EXP track matches reference position and bottom inset (270, 480)
+PASS EXP labels sit beside their track ends (270, 480)
+PASS bottom HUD group matches reference width (270, 480)
+PASS bottom HUD group matches reference edge inset (270, 480)
+PASS level-up notice stays clear of rage bar (270, 480)
+PASS level-up notice remains centered after HUD scaling (270, 480)
+PASS level-up notice canvas stays above gameplay HUD (270, 480)
+PASS assign owned potion into quick slot
+PASS quick selection stored
+PASS default physical Q bound
+PASS quick item supports settings rebinding
+PASS retired offhand cannot be equipped
+PASS actual save file retains quick selection and stack
+PASS actual save retains paid retired skill ranks and spending
+PASS quick slot survives JSON save roundtrip
+PASS legacy offhand and spending retained
+PASS legacy offhand stats inactive
+PASS retired offhand cannot buy enchants
+PASS old save without quick slot remains valid
+PASS restore rejects non-consumable quick reference
+PASS old equipped bow never overrides skill 1
+PASS legacy offhand cast sprite stays absent
+PASS retired resonance purchases unavailable
+PASS original skill-1 route wind
+PASS original skill-1 route fire
+PASS original skill-1 route ice
+PASS original skill-1 route lightning
+PASS neutral uses original basic-dagger fallback
+PASS real Q input heals and spends exactly one
+PASS full health does not spend
+PASS repeat key event does not spend
+PASS talking blocks Q
+PASS exhaustion blocks quick item
+PASS pause blocks Q and direct quick API
+PASS dead player cannot use potion
+PASS last potion removes stack and clears quick reference
+PASS empty slot safely rejected
+PASS HUD displays assigned art and count
+PASS quick item visually separated left of skills
+PASS stamina remains above skill bar
+PASS consumables menu opens
+PASS assigned potion offers remove-Q action
+PASS equipment quick tile opens consumable detail
+PASS consumables menu reopens
+PASS unassigned potion offers assign-Q action
+PASS square viewport keeps quick slot onscreen
+QUICK_HUD_RESULT 201/201
+EVIDENCE_DIR C:/Users/BaoHo/AppData/Roaming/ArcanaN83MenuArt

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "armor_light",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-ec18e51b-8fa6-47fd-a471-248ce1f86528.png",
+    "destination": "assets/items/equipment_evolution_v1/armor_light.png"
+  },
+  {
+    "id": "armor_guard",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-eb3f8b6d-d851-4a49-9bac-beb15bced281.png",
+    "destination": "assets/items/equipment_evolution_v1/armor_guard.png"
+  },
+  {
+    "id": "armor_heavy",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-b6daa40d-b1f1-4053-9e27-f0bea312e10a.png",
+    "destination": "assets/items/equipment_evolution_v1/armor_heavy.png"
+  },
+  {
+    "id": "sword_evolution_1",
+    "kind": "sword",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-82a8f9b3-2a52-4e77-bb61-9af3a69bb1cb.png",
+    "destination": "assets/items/equipment_evolution_v1/sword_evolution_1.png"
+  },
+  {
+    "id": "axe_evolution_1",
+    "kind": "axe",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-99d2dbf3-6077-480e-b0ae-193c97a382cd.png",
+    "destination": "assets/items/equipment_evolution_v1/axe_evolution_1.png"
+  },
+  {
+    "id": "spear_evolution_1",
+    "kind": "spear",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-d7fec07d-0185-4a65-83d2-1c3e36ed4a34.png",
+    "destination": "assets/items/equipment_evolution_v1/spear_evolution_1.png"
+  },
+  {
+    "id": "dagger_evolution_1",
+    "kind": "dagger",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-7fe27d4d-8e89-444a-a36e-1911bfe0d4c7.png",
+    "destination": "assets/items/equipment_evolution_v1/dagger_evolution_1.png"
+  },
+  {
+    "id": "sword_evolution_2",
+    "kind": "sword",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-c6573857-4aea-4cd4-b505-ffff297fdffb.png",
+    "destination": "assets/items/equipment_evolution_v1/sword_evolution_2.png"
+  },
+  {
+    "id": "axe_evolution_2",
+    "kind": "axe",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-d6a6c624-b177-47c6-8097-f7fd554f5062.png",
+    "destination": "assets/items/equipment_evolution_v1/axe_evolution_2.png"
+  },
+  {
+    "id": "spear_evolution_2",
+    "kind": "spear",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-f7c6b586-ffaa-4b79-8153-0c38e41ce9d8.png",
+    "destination": "assets/items/equipment_evolution_v1/spear_evolution_2.png"
+  },
+  {
+    "id": "dagger_evolution_2",
+    "kind": "dagger",
+    "source": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-3f6227f6-50d2-44e3-abeb-bec359a650f5.png",
+    "destination": "assets/items/equipment_evolution_v1/dagger_evolution_2.png"
+  }
+]

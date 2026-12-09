@@ -1,0 +1,3 @@
+Command: node tools/check.mjs arcane/rune-circle
+Observed output: ok arcane/rune-circle
+1 effects:1pass,0fail,0with warnings. Upstream code unchanged by export.

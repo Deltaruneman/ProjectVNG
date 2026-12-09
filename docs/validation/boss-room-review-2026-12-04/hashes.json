@@ -1,0 +1,194 @@
+[
+  {
+    "file": "scripts/boss_catalog.gd",
+    "purpose": "Six existing boss identities, names and attack selection; combat chest classification",
+    "sha256": "ccc2685cad2817448662b492fbca58b47ed3b59cb4aa34732f1a8863212fcb79",
+    "trial_equal": true
+  },
+  {
+    "file": "scripts/boss_presentation.gd",
+    "purpose": "Stage-local AI hold/native gravity landing, dialogue-aware full visual attack showcase, adaptive opaque-frame camera fit and reversible control/pause/visibility leases",
+    "sha256": "4e3c6ba9f380de84a4d91eb10a4fe805ee50d1d28536bf1f5aeb94b0b249b683",
+    "trial_equal": true
+  },
+  {
+    "file": "scripts/enemy.gd",
+    "purpose": "Deferred boss presentation/HUD setup in real Stage; preserve incoming N198 hit/status fixes",
+    "sha256": "c0cd585c67d7bb67abbb6de2fb0e6e58ab1e80fbcd65eb62a1331ab3e9d80f64",
+    "trial_equal": true
+  },
+  {
+    "file": "ui/boss_health_hud.gd",
+    "purpose": "Shared padded gold/purple centered boss HP/name/phase/numeric health frame",
+    "sha256": "10a8a92b5742e1640b96fbb9217aa78ab85d4d97eb3ff284a1394bb4d652f1a1",
+    "trial_equal": true
+  },
+  {
+    "file": "ui/arcana_rewards.gd",
+    "purpose": "Keep existing Arcana toast below boss HP frame; no reward rule change",
+    "sha256": "2f0ddb19c7d6aa43bf853012bf18b4b98d6c02af0bf63433c6c76b7bb2935de0",
+    "trial_equal": true
+  },
+  {
+    "file": "levels/objects/room/basement_room.gd",
+    "purpose": "Classify boss before restoration removes actors; suppress ordinary combat-clear chests",
+    "sha256": "11581e7b58b8d05c74189baae435110a31f06222713d59e924e2e5bb68179ea9",
+    "trial_equal": true
+  },
+  {
+    "file": "levels/objects/door/clear_portal.gd",
+    "purpose": "Same policy for legacy/static combat reward adapter",
+    "sha256": "75302b0ab7afeb3f916880de6e8f33f23834dcb6cae2243f45c35c3f69865d0f",
+    "trial_equal": true
+  },
+  {
+    "file": "levels/level_1/basement_floor_visibility.gd",
+    "purpose": "Same policy for legacy integrated normal EnemyZone floor reward",
+    "sha256": "8df0d28010243d147c7f1bff0f1e08fbf0d5a5e2c9002951baa730b4963e97fe",
+    "trial_equal": true
+  },
+  {
+    "file": "levels/level_1/castle_b2/castle_b2.gd",
+    "purpose": "Visible5-room tower count/remaining names, all-clear feedback, original summit rule retained",
+    "sha256": "5dd8e99e4aa16ce6a2bb0eff22d14a8994e378a58e85a7bd057b438d003ff775",
+    "trial_equal": true
+  },
+  {
+    "file": "levels/level_1/castle_b2.tscn",
+    "purpose": "Move independent TowerGate from z=-2 to-10; all painted GridMap arrays preserved",
+    "sha256": "ec4453c3358a486eeed246ddaaded92132e2c526615d0d444cf2eee24bd7c07b",
+    "trial_equal": true
+  },
+  {
+    "file": "scenes/enemies/castle/castle_boss_hud.gd",
+    "purpose": "Existing Castle HUD entry point delegates common frame",
+    "sha256": "77ca4c281272f7a10cae83986436a0df54176c10f592df54c6e174989a7b9581",
+    "trial_equal": true
+  },
+  {
+    "file": "scenes/enemies/demon_slime/hud.gd",
+    "purpose": "Existing Slime HUD entry point delegates common frame",
+    "sha256": "77ca4c281272f7a10cae83986436a0df54176c10f592df54c6e174989a7b9581",
+    "trial_equal": true
+  },
+  {
+    "file": "scenes/enemies/darkfairy/darkfairy.gd",
+    "purpose": "Common HUD refresh while preserving legacy defeat cinematic",
+    "sha256": "b4b27b87bec73ca0578abe7316df23e9fb4b787a54c8397a9c9deb4d2272437c",
+    "trial_equal": true
+  },
+  {
+    "file": "scenes/enemies/darkfairy/darkfairy.tscn",
+    "purpose": "Attach common HUD to existing Bar/Name paths",
+    "sha256": "f8dcf3f3de42cf5f05fc6a3a88525450236ebd3a18f031c3fca0cf02abd7251b",
+    "trial_equal": true
+  },
+  {
+    "file": "scenes/enemies/arcane/arcane_enemy.gd",
+    "purpose": "Necromancer shares native boss group; preserve N198 receiver changes",
+    "sha256": "8bec0022732438a8f943f5af5fc10b81120bee4e6b015cca4ac49efc9f43ccc3",
+    "trial_equal": true
+  },
+  {
+    "file": "scenes/ui/enemy_health_bar.gd",
+    "purpose": "Hide generic overhead bar for boss group to prevent duplicate HP UI",
+    "sha256": "0bcc4cdfdcfc2437f5c85032285c3573249391ff721c0bd186522d8db8a22d0b",
+    "trial_equal": true
+  },
+  {
+    "file": "scenes/enemies/enemy_tactics.gd",
+    "purpose": "Replace solid dash box with styled shared lane and child pixelfx charge; unchanged timing/physics/damage",
+    "sha256": "95e13c16bf504eca643c97637cb7e4b95c9b645d152d4389d2de5ad3979b94ac",
+    "trial_equal": true
+  },
+  {
+    "file": "scenes/enemies/castle/boss_telegraph.gd",
+    "purpose": "Beveled lane, progressing direction chevrons, restrained fill/glow, etched ring/sector, owner-driven pixel charge",
+    "sha256": "43536d2d549b16f974c2367a754e8e9ddc1dea587b4684fce499776ed796e342",
+    "trial_equal": true
+  },
+  {
+    "file": "assets/effects/pixelfx/arcane/rune-circle/rune-circle.png",
+    "purpose": "Existing MIT pixelfx effect exported in warm palette; nearest Godot visual only",
+    "sha256": "f580245f388eb4c6a28f0429a923c70ad124fab9291163289fddab9193dc713f",
+    "trial_equal": true
+  },
+  {
+    "file": "assets/effects/pixelfx/arcane/rune-circle/rune-circle.json",
+    "purpose": "Unmodified engine export frame timing/grid/pivot metadata",
+    "sha256": "048ba19dccb8e5d0e590e343e20f63e8a0d75762a5e104b007d217097a93eb9b",
+    "trial_equal": true
+  },
+  {
+    "file": "assets/effects/pixelfx/arcane/rune-circle/LICENSE.txt",
+    "purpose": "Preserved Patch/Hugo Duprez MIT attribution/license",
+    "sha256": "0a77565a50c3462831244452f129c38d2adc4fd07897cbeba8adc943f958604e",
+    "trial_equal": true
+  },
+  {
+    "file": "assets/effects/pixelfx/arcane/rune-circle/provenance.txt",
+    "purpose": "Local export command/palette/seed/runtime metadata",
+    "sha256": "4d2c40745dbc8130b45333b08f3dbccaee7d35fa54c572f8c899d1400cf81527",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/boss_gate_review_check.gd",
+    "purpose": "Reproduce adjacent B2 locks, actual collision, global5-room count, reload/pending old loot/static normal reward checks",
+    "sha256": "70439e110f22145f104ffc85b0c5607c814f4be34fa91f0eab5a3643c6ee291c",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/boss_presentation_check.gd",
+    "purpose": "Six native boss actors in actual Stage; full attack frames/visual-only callbacks/zoom/control/HUD sizes/teardown checks",
+    "sha256": "72c4258bf543a1291bd11f2ba71cf44339bbe9454812fb268f864b73a890118b",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/boss_story_presentation_check.gd",
+    "purpose": "Actual authored Castle/B3 dialogue to showcase ordering and Fairy defeat/native boss chests",
+    "sha256": "6fa534f4380d9cb27c2be27a53dd10cb6b05f430b9f937627592501b21a57f9c",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/castle_b2_rooms_check.gd",
+    "purpose": "Update obsolete ordinary chest expectation; preserve native room waves/secrets/collision/checkpoint/death/route checks",
+    "sha256": "1115f1d54ac1e3080f1aa7cfdb2ccf2db40e1c1a8c3833263fbc126848008b52",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/castle_new_bosses_check.gd",
+    "purpose": "Await actual intro before existing mechanics tests; shared HUD name/size expectations and isolated directory guard",
+    "sha256": "7627aa814135ef3fe9dabe85a2a0d5e46ba85861d6a77fb7979f348ceebe5c52",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/demon_slime_boss_check.gd",
+    "purpose": "Await intro on initial/retry boss; shared Vietnamese phase title expectation; original mechanics/save/death checks retained",
+    "sha256": "2c96b2de6eb32fa25e0e355644401805194a7e6bbcc5544de8157c3e11bdb164",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/basement_wave_check.gd",
+    "purpose": "Boss-only chest expectation on clear/reload; original wave semantics retained",
+    "sha256": "7927c1960184b403417a78f104270b3cad75a5b10f97bdd3586543593cd7d214",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/telegraph_visual_check.gd",
+    "purpose": "Native room captures and owner-clock/pause/cancel/metadata checks",
+    "sha256": "d0382640da09974604c26a28526b755e21af77629e40ca38bc7c1c5990a3d4ef",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/telegraph_tactics_check.gd",
+    "purpose": "Guarded wrapper reusing unchanged native tactics/contact fixture",
+    "sha256": "278112e9b83e836d157f26781a610282303e6ba11ba0118b4fa18844ed52e912",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/telegraph_tactics_check.tscn",
+    "purpose": "Native wrapper scene with existing Bullets contract",
+    "sha256": "d7014d91066c90da3885676fff8f542ab3feda2ba3f93e4265f75ddcffaf499f",
+    "trial_equal": true
+  }
+]

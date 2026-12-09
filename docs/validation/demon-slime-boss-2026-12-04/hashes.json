@@ -1,0 +1,56 @@
+[
+  {
+    "path": "levels/level_1/basement_1.tscn",
+    "source": "4359fe55ce7da2387261628a78bccbf8c992e6b488e2b64d821dd121f13dadb1",
+    "trial": "4359fe55ce7da2387261628a78bccbf8c992e6b488e2b64d821dd121f13dadb1",
+    "equal": true
+  },
+  {
+    "path": "tests/demon_slime_boss_check.gd",
+    "source": "78dce1bbcca5487ea3bd7da84181e9dd42bb8e30607c9690a707a3e35aa85034",
+    "trial": "78dce1bbcca5487ea3bd7da84181e9dd42bb8e30607c9690a707a3e35aa85034",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/basement_expansion/slime_room.tscn",
+    "source": "1475a6f7b4a49aad570a0fd4b389d0ce2b2efbf42f5272c688e39922c3fc0243",
+    "trial": "1475a6f7b4a49aad570a0fd4b389d0ce2b2efbf42f5272c688e39922c3fc0243",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/basement_expansion/slime_waves.tres",
+    "source": "6faf9e21a26c6d6cbc3830fc09d140856cf91b8842b624947e62a7025bf755f4",
+    "trial": "6faf9e21a26c6d6cbc3830fc09d140856cf91b8842b624947e62a7025bf755f4",
+    "equal": true
+  },
+  {
+    "path": "scenes/enemies/demon_slime/animations.gd",
+    "source": "adba69926ea0b7ca4bb36ac6b32b9301e8dcd8119c014e652251c7d7458d2304",
+    "trial": "adba69926ea0b7ca4bb36ac6b32b9301e8dcd8119c014e652251c7d7458d2304",
+    "equal": true
+  },
+  {
+    "path": "scenes/enemies/demon_slime/hud.gd",
+    "source": "201ec4564239d958ec06b766ff88889ce9916ed57860d02a3c4de01889aa1653",
+    "trial": "201ec4564239d958ec06b766ff88889ce9916ed57860d02a3c4de01889aa1653",
+    "equal": true
+  },
+  {
+    "path": "scenes/enemies/demon_slime/demon_slime.gd",
+    "source": "69653321fdcc9f231bd9a6a4d98d047ca80f738e9db51b9e8c88857e66f1ae19",
+    "trial": "69653321fdcc9f231bd9a6a4d98d047ca80f738e9db51b9e8c88857e66f1ae19",
+    "equal": true
+  },
+  {
+    "path": "scenes/enemies/demon_slime/demon_slime.tscn",
+    "source": "789b39860c3bdb5afd394fec15e88ea70055eb3ec3e79620e42cf171609eb365",
+    "trial": "789b39860c3bdb5afd394fec15e88ea70055eb3ec3e79620e42cf171609eb365",
+    "equal": true
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/spritesheets/demon_slime_FREE_v1.0_288x160_spritesheet.png",
+    "source": "272110dbc97c487fe8574bd7c883d3a876113ea8f3d0128f0d0be943ed022392",
+    "trial": "272110dbc97c487fe8574bd7c883d3a876113ea8f3d0128f0d0be943ed022392",
+    "equal": true
+  }
+]

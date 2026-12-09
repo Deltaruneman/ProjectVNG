@@ -1,0 +1,338 @@
+[
+  {
+    "file": "ui/ui_fonts.gd",
+    "source": "4F15B819A1E6FCE20CA3D843F4F1FBE4C7DCD21E77137486B182F6B574C134AA",
+    "trial": "4F15B819A1E6FCE20CA3D843F4F1FBE4C7DCD21E77137486B182F6B574C134AA",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/arcana_theme.gd",
+    "source": "91A27C711523ABBA64F6BD8EBD7DBE4D48A99293EDF8438AE6CB3E13FFE78875",
+    "trial": "91A27C711523ABBA64F6BD8EBD7DBE4D48A99293EDF8438AE6CB3E13FFE78875",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/balatro_background.gdshader",
+    "source": "B370E86829D8F28D4659A8CC8C967207752F3D2373E6D48E016EE2AF5B5AC833",
+    "trial": "B370E86829D8F28D4659A8CC8C967207752F3D2373E6D48E016EE2AF5B5AC833",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/gameplay_background.gd",
+    "source": "6907E967D7D33E6E99C8149FD008845BB73ACC7F1C2BF8BE84DDBE0085D3F974",
+    "trial": "6907E967D7D33E6E99C8149FD008845BB73ACC7F1C2BF8BE84DDBE0085D3F974",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/merchant_card.gd",
+    "source": "8ECE5F138CC9CB61DA46BB22E86773C373AB94E9CEF72C786958A61187B22D69",
+    "trial": "8ECE5F138CC9CB61DA46BB22E86773C373AB94E9CEF72C786958A61187B22D69",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/inventory_menu.gd",
+    "source": "DD67A4B9B1A14B5A14A25DD74E2C4B70DB2BA8551A86F268EB22ABA77309E441",
+    "trial": "DD67A4B9B1A14B5A14A25DD74E2C4B70DB2BA8551A86F268EB22ABA77309E441",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/area_name_hud.gd",
+    "source": "72C853733BDD4E02EA90D8D00D966E53DE087A9469057F86BE0FD720D1CE4CD0",
+    "trial": "72C853733BDD4E02EA90D8D00D966E53DE087A9469057F86BE0FD720D1CE4CD0",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "source": "8FF45F369FBC01AE8C0B1A952FE0DA862F9996A7633DBEF089C7F3CDE37AB77B",
+    "trial": "8FF45F369FBC01AE8C0B1A952FE0DA862F9996A7633DBEF089C7F3CDE37AB77B",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/pause_menu.gd",
+    "source": "3D62C9B746B55279DFFC046573C34CB14E525C7C6078A3D563AC41CA5B5C8E04",
+    "trial": "3D62C9B746B55279DFFC046573C34CB14E525C7C6078A3D563AC41CA5B5C8E04",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/scene_loading.gd",
+    "source": "C17354829AFFF6C92F038AE0F00412838601011214B30992AB9F6D257612C413",
+    "trial": "C17354829AFFF6C92F038AE0F00412838601011214B30992AB9F6D257612C413",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/cheat_menu.gd",
+    "source": "173B2D3335E8F1E4F88BF3AF6440F559C3AB25762C035EDAFED88D948FD572F5",
+    "trial": "173B2D3335E8F1E4F88BF3AF6440F559C3AB25762C035EDAFED88D948FD572F5",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/coming_soon_overlay.gd",
+    "source": "B5B787572824201BD51D16DDE6D6C1B1790CFA5E278C8980E413114EAB4BF0D9",
+    "trial": "B5B787572824201BD51D16DDE6D6C1B1790CFA5E278C8980E413114EAB4BF0D9",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "source": "04CA4023ED8A7E7D08A2042DA54E3EA7683325518AF225BB4098BF44DB7A2603",
+    "trial": "04CA4023ED8A7E7D08A2042DA54E3EA7683325518AF225BB4098BF44DB7A2603",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/arcana_rewards.gd",
+    "source": "86188F6F063D9F5A5B5DA8597780AB3B8AC485E9265180103E08474552CEB038",
+    "trial": "86188F6F063D9F5A5B5DA8597780AB3B8AC485E9265180103E08474552CEB038",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "dialog/customs/dialog_style.tres",
+    "source": "144BBE4147CC24EE959DE20837243466FE725AF6E4CA60150024DB9BFA14F52F",
+    "trial": "144BBE4147CC24EE959DE20837243466FE725AF6E4CA60150024DB9BFA14F52F",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "levels/sketch/farm_controller.gd",
+    "source": "403FF95A2DC482FCBB1F322419D3C025C8F30646A0D7E6E66DA6A026171113C7",
+    "trial": "403FF95A2DC482FCBB1F322419D3C025C8F30646A0D7E6E66DA6A026171113C7",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "levels/stage.gd",
+    "source": "955DBD48DD6A886BCA605F4F137BA5731EC7CCCAA8653903107715BDA00DE9EB",
+    "trial": "955DBD48DD6A886BCA605F4F137BA5731EC7CCCAA8653903107715BDA00DE9EB",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "levels/level_1/castle_b2/sky_ascent.gd",
+    "source": "A9B415286E8977510362CBD965096562BC8228D483F466A5E22F72416213FE32",
+    "trial": "A9B415286E8977510362CBD965096562BC8228D483F466A5E22F72416213FE32",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "levels/level_1/castle_floors.gd",
+    "source": "D0C1E35A9C997644289636AD4D1501355E7F4E6605193377F2136D9301938DD6",
+    "trial": "D0C1E35A9C997644289636AD4D1501355E7F4E6605193377F2136D9301938DD6",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "levels/level_1/castle_summit.tscn",
+    "source": "427B9B22E4B54464EC6D1FEACD9B098729F442713B10C1D5229DB94ADEFD87AA",
+    "trial": "427B9B22E4B54464EC6D1FEACD9B098729F442713B10C1D5229DB94ADEFD87AA",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "levels/objects/checkpoint/checkpoint.gd",
+    "source": "00FA97F44E2CB0DAB2E7D988B2A21809E3D927266C70C4A179A03826469A07C4",
+    "trial": "00FA97F44E2CB0DAB2E7D988B2A21809E3D927266C70C4A179A03826469A07C4",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "scripts/autoload/game_manager.gd",
+    "source": "34E06F4CDE7517BC6FD832AA4787C93FDDBD1289604FA51590F84894A924D78A",
+    "trial": "34E06F4CDE7517BC6FD832AA4787C93FDDBD1289604FA51590F84894A924D78A",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "scenes/player/battle_vfx.gd",
+    "source": "F8180A59E36435DACC4EF8F47CD1896C5C23AD169B060647F98B375351BA993F",
+    "trial": "F8180A59E36435DACC4EF8F47CD1896C5C23AD169B060647F98B375351BA993F",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/garden_trade_check.gd",
+    "source": "E7C9501C0736548992879999CE3B9E4781E51D6881C7B30D586B7FBF6D43FC79",
+    "trial": "726D8DFA63A738EFF91AB92A40ED34AAB48C0CB2FEE96A02F571B29C32F221F3",
+    "match": false,
+    "difference": "Only private-user-dir fixture guard substitution in trial"
+  },
+  {
+    "file": "tests/floor_merchant_check.gd",
+    "source": "A2142132C3E760634BA29C5ACB4AF42B632B160A549EFFF3EF4BE5C9A0A8F64C",
+    "trial": "3E796F8D6A0006B65A593F00460990DD3F75F7ADBE8D4CEDD0EB50B51B9FBF93",
+    "match": false,
+    "difference": "Only private-user-dir fixture guard substitution in trial"
+  },
+  {
+    "file": "tests/pixel_ui_check.gd",
+    "source": "938E5B1468E83BCC0638AC94C605627DD5800F5C491CEBF9AEB069659BB23737",
+    "trial": "938E5B1468E83BCC0638AC94C605627DD5800F5C491CEBF9AEB069659BB23737",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/pixel_ui_check.tscn",
+    "source": "B772533236F24B6802C9A9B03C8F6CB40451B3C857C9900B192C22E1A8462522",
+    "trial": "B772533236F24B6802C9A9B03C8F6CB40451B3C857C9900B192C22E1A8462522",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/gameplay_background_check.gd",
+    "source": "EF614BD3AE36C2C95DDEE780BD3F7ACF4300738F7AD998CBC119EF790E38EFB9",
+    "trial": "EF614BD3AE36C2C95DDEE780BD3F7ACF4300738F7AD998CBC119EF790E38EFB9",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/gameplay_background_check.tscn",
+    "source": "C662CA0D7926361787E48C4B6F4B9773543401F27FEE781D04A3AD83017EFDE3",
+    "trial": "C662CA0D7926361787E48C4B6F4B9773543401F27FEE781D04A3AD83017EFDE3",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/inscription_persistence_check.gd",
+    "source": "4AF9C4DC67BC35D0DFE94D71DB2BE1A8C0CA4E163E6844F7395C28D1B503CC5E",
+    "trial": "4AF9C4DC67BC35D0DFE94D71DB2BE1A8C0CA4E163E6844F7395C28D1B503CC5E",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/inscription_persistence_check.tscn",
+    "source": "CB044AAE847B884BAB5DE08ADB55CA4A2A30F8F1D66C3011A11E8340F68CA0AA",
+    "trial": "CB044AAE847B884BAB5DE08ADB55CA4A2A30F8F1D66C3011A11E8340F68CA0AA",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/nearest_arrival_checkpoint_check.gd",
+    "source": "599C96D9D9FF939FF1C39FA66D744A0321AB7E7180A54C7CEDD4ADBA83E97A44",
+    "trial": "599C96D9D9FF939FF1C39FA66D744A0321AB7E7180A54C7CEDD4ADBA83E97A44",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/nearest_arrival_checkpoint_check.tscn",
+    "source": "CB722298AD6C6708DDA41911613CBF4F77A7914CDA2C5D42008AC8ABA0BB3DC5",
+    "trial": "CB722298AD6C6708DDA41911613CBF4F77A7914CDA2C5D42008AC8ABA0BB3DC5",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "assets/fonts/VT323/OFL.txt",
+    "source": "27D9AF34210253E7CA1251FBACE86C6F65B40031D6CE1A75493A1B2093631298",
+    "trial": "27D9AF34210253E7CA1251FBACE86C6F65B40031D6CE1A75493A1B2093631298",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "assets/fonts/VT323/SOURCES.md",
+    "source": "0CC1130666FC14F4F4FEA56A598DED6A68807372EF57335A22332487EC166D18",
+    "trial": "0CC1130666FC14F4F4FEA56A598DED6A68807372EF57335A22332487EC166D18",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "assets/fonts/VT323/VT323-Regular.ttf",
+    "source": "CF4DE751ADA78CEAC033DBE16A687742939995B77BC2A052AE17A4957958594D",
+    "trial": "CF4DE751ADA78CEAC033DBE16A687742939995B77BC2A052AE17A4957958594D",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "assets/fonts/VT323/VT323-Regular.ttf.import",
+    "source": "2D15A52F0B150A7BCFACEDBC9940BD70FD0056585B6A20A098B03C006F17B437",
+    "trial": "2D15A52F0B150A7BCFACEDBC9940BD70FD0056585B6A20A098B03C006F17B437",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "assets/effects/pixelfx/explosions/plasma-explosion/plasma-explosion.json",
+    "source": "D92E54CB304963B6311A72CE5F8A7F825DE3B0D7332CAEDD246394CF7F6C14AE",
+    "trial": "D92E54CB304963B6311A72CE5F8A7F825DE3B0D7332CAEDD246394CF7F6C14AE",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "assets/effects/pixelfx/explosions/plasma-explosion/plasma-explosion.png",
+    "source": "F9C8BA18385D86E401BADFF314504A4416BF3A110F0B43ED15EB900CD5F6D102",
+    "trial": "F9C8BA18385D86E401BADFF314504A4416BF3A110F0B43ED15EB900CD5F6D102",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "assets/effects/pixelfx/explosions/plasma-explosion/plasma-explosion.png.import",
+    "source": "1D5511CC5A2B797B92080BA238D376F97A4AED1E2F442D7E3BE9485B55A61A5C",
+    "trial": "1D5511CC5A2B797B92080BA238D376F97A4AED1E2F442D7E3BE9485B55A61A5C",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "assets/effects/pixelfx/explosions/plasma-explosion/SOURCES.txt",
+    "source": "D4833741C5E386AEB3A26E81ACF0A26FDF627AF7A7F89078E6E3C1F3370FD33B",
+    "trial": "D4833741C5E386AEB3A26E81ACF0A26FDF627AF7A7F89078E6E3C1F3370FD33B",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/balatro_background.gdshader.uid",
+    "source": "1F19BC24CD554DB2314CE858D2ED8AAFE14FCC844EE0FEAB329EBE129DA6D3C1",
+    "trial": "1F19BC24CD554DB2314CE858D2ED8AAFE14FCC844EE0FEAB329EBE129DA6D3C1",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/gameplay_background.gd.uid",
+    "source": "21C33EA9F9B371C5A7F04E9F33491C3A1ED396EC14F10257DD8348DE90F46350",
+    "trial": "21C33EA9F9B371C5A7F04E9F33491C3A1ED396EC14F10257DD8348DE90F46350",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "ui/merchant_card.gd.uid",
+    "source": "15978A37BDCA080092C1A562F67E1370A19AEDF6797AA5160FA24A61E8ED7850",
+    "trial": "15978A37BDCA080092C1A562F67E1370A19AEDF6797AA5160FA24A61E8ED7850",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/pixel_ui_check.gd.uid",
+    "source": "BCAF1F4FEE538272BE6E753A9ED86A6E92BE670E726ADB7361392DD262EFCEFD",
+    "trial": "BCAF1F4FEE538272BE6E753A9ED86A6E92BE670E726ADB7361392DD262EFCEFD",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/gameplay_background_check.gd.uid",
+    "source": "DE3BD4CDEB05DD9207EA17E1DD44C56854D408A585E834E8A6A3C23B1EDF3741",
+    "trial": "DE3BD4CDEB05DD9207EA17E1DD44C56854D408A585E834E8A6A3C23B1EDF3741",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/inscription_persistence_check.gd.uid",
+    "source": "A7A78329A84E185647723BD3051E3907FA12DCBA320F70E7C76316079F0AF53B",
+    "trial": "A7A78329A84E185647723BD3051E3907FA12DCBA320F70E7C76316079F0AF53B",
+    "match": true,
+    "difference": ""
+  },
+  {
+    "file": "tests/nearest_arrival_checkpoint_check.gd.uid",
+    "source": "509EB3D7138AF6C59A9716D8DB873CAC1E2F9AA31F2FF5911C07B5D2D18F9199",
+    "trial": "509EB3D7138AF6C59A9716D8DB873CAC1E2F9AA31F2FF5911C07B5D2D18F9199",
+    "match": true,
+    "difference": ""
+  }
+]

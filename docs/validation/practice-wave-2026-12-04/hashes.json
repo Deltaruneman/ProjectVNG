@@ -1,0 +1,42 @@
+[
+  {
+    "path": "levels/level_1/basement_1.tscn",
+    "source": "07ddd65a4db6b3730f0e6e96bb4f25aae8ce32485f05bdd42f4bc61fdb17c2a5",
+    "trial": "07ddd65a4db6b3730f0e6e96bb4f25aae8ce32485f05bdd42f4bc61fdb17c2a5"
+  },
+  {
+    "path": "levels/level_1/basement_onboarding.gd",
+    "source": "9a574fb46ceb032c464563e76be025b3b1651938eec87e6be6a041f37f7b1e48",
+    "trial": "9a574fb46ceb032c464563e76be025b3b1651938eec87e6be6a041f37f7b1e48"
+  },
+  {
+    "path": "levels/level_1/practice_wave.tres",
+    "source": "c7b6bf1d7ce0d1e27247644a161669179b82b7fd77c039a09ebac0ec2b0501cb",
+    "trial": "c7b6bf1d7ce0d1e27247644a161669179b82b7fd77c039a09ebac0ec2b0501cb"
+  },
+  {
+    "path": "levels/level_1/basement_compact/route_guide.gd",
+    "source": "e788b1b2010d3984115efcb727b3436aaa43d0193873a6ec07c4b39fde9b8378",
+    "trial": "e788b1b2010d3984115efcb727b3436aaa43d0193873a6ec07c4b39fde9b8378"
+  },
+  {
+    "path": "ui/practice_hud.gd",
+    "source": "a0254b7cf488682100fb6a17720649f84320286ee211b6e74701eced99de4db0",
+    "trial": "a0254b7cf488682100fb6a17720649f84320286ee211b6e74701eced99de4db0"
+  },
+  {
+    "path": "tests/practice_wave_check.gd",
+    "source": "02141c973fad1ea3eb5d7d1fd4f089e11e327bb7e70605895f76b575e40877d2",
+    "trial": "02141c973fad1ea3eb5d7d1fd4f089e11e327bb7e70605895f76b575e40877d2"
+  },
+  {
+    "path": "tests/practice_edges_check.gd",
+    "source": "985c57832fe7430dbc23b22160293aa54968a43e50076cdc979299420e2d0d66",
+    "trial": "985c57832fe7430dbc23b22160293aa54968a43e50076cdc979299420e2d0d66"
+  },
+  {
+    "path": "tests/basement_wave_check.gd",
+    "source": "c8f059b0ae1bc980a7e47c33835624de56bb389c248f69544f1af41150a529cf",
+    "trial": "c8f059b0ae1bc980a7e47c33835624de56bb389c248f69544f1af41150a529cf"
+  }
+]

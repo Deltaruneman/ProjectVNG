@@ -1,0 +1,4 @@
+Cloud models by Quaternius, distributed on Poly Pizza under Public Domain (CC0 1.0).
+License: https://creativecommons.org/publicdomain/zero/1.0/
+See SOURCES.json for each model page, download URL, SHA256 and original upload/license evidence.
+Retrieved2026-12-04. Cloud mesh/material adaptations and scene layout are local to ProjectVNG.

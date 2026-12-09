@@ -1,0 +1,17 @@
+extends SceneTree
+func _initialize() -> void:
+	var packed := ProjectSettings.load_resource_pack(OS.get_cmdline_user_args()[0])
+	var metadata_path := "res://assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.json"
+	var has_metadata := FileAccess.file_exists(metadata_path)
+	var metadata: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(metadata_path)) if has_metadata else {}
+	var pixels := load("res://assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.png") as Texture2D
+	var fixture_absent := not ResourceLoader.exists("res://n176_web.tscn") and not FileAccess.file_exists("res://n176_web.gd.remap")
+	print("PACKED_BEAM_METADATA ",JSON.stringify(metadata.get("meta",{}).get("pixelfx",{})))
+	var frame_size: Array = metadata.get("meta",{}).get("pixelfx",{}).get("frameSize",[0,0])
+	var pivot: Array = metadata.get("meta",{}).get("pixelfx",{}).get("pivot",[0,0])
+	var checks := {"pack_loaded":packed,"metadata_present":has_metadata,"final_frame_size":int(frame_size[0]) == 128 and int(frame_size[1]) == 450,"final_pivot":int(pivot[0]) == 64 and int(pivot[1]) == 436,"sheet_loads":pixels != null,"fixture_absent":fixture_absent,"tests_excluded":not ResourceLoader.exists("res://tests/brimstone_respawn_check.gd")}
+	print(JSON.stringify(checks))
+	var ok := true
+	for result in checks.values(): ok = ok and result
+	print("RELEASE_PACK_AUDIT ","PASS" if ok else "FAIL")
+	quit(0 if ok else 1)

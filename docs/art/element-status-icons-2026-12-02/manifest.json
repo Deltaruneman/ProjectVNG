@@ -1,0 +1,39 @@
+{
+  "task": "N161",
+  "files": {
+    "assets/ui/element_status_v1/mark_wind.png": "Ấn Phong — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/mark_fire.png": "Ấn Hỏa — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/mark_ice.png": "Ấn Băng — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/mark_lightning.png": "Ấn Lôi — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/buff_attack.png": "Tăng công — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/buff_speed.png": "Tăng tốc — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/buff_ice_shield.png": "Khiên băng — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/buff_protection.png": "Hộ mệnh — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/buff_strength.png": "Cường lực — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/effect_healing.png": "Hồi phục — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/debuff_poison.png": "Nhiễm độc — standalone generated transparent PNG proposal; not runtime-bound.",
+    "assets/ui/element_status_v1/mark_fire.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "assets/ui/element_status_v1/buff_attack.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "assets/ui/element_status_v1/mark_wind.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "assets/ui/element_status_v1/buff_strength.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "assets/ui/element_status_v1/buff_ice_shield.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "assets/ui/element_status_v1/mark_ice.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "assets/ui/element_status_v1/buff_protection.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "assets/ui/element_status_v1/mark_lightning.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "assets/ui/element_status_v1/buff_speed.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "assets/ui/element_status_v1/effect_healing.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "assets/ui/element_status_v1/debuff_poison.png.import": "Godot-generated import metadata for corresponding newPNG; preserved engine sidecar.",
+    "docs/art/element-status-icons-2026-12-02/prompts.json": "Exact eleven built-in imagegen prompts.",
+    "docs/art/element-status-icons-2026-12-02/outputs.json": "Generated-source to workspace-destination mapping.",
+    "docs/art/element-status-icons-2026-12-02/validation.json": "RGBA alpha/visible bounds/hash equality audit for all eleven files.",
+    "docs/art/element-status-icons-2026-12-02/preview.html": "Local gallery referencing original images with CSS display sizes, no raster edit.",
+    "docs/art/element-status-icons-2026-12-02/README.md": "Source effect mapping, generation mode, checks and unverified integration limits.",
+    "docs/art/element-status-icons-2026-12-02/manifest.json": "Full N161 task file-purpose inventory.",
+    "specs/001-integrate-basement-stage/tasks.md": "N161 preimplementation acceptance and final complete/pending state.",
+    "specs/001-integrate-basement-stage/validation.md": "Image-only validation and initial diagnostic history.",
+    "docs/project-changes-2026-11-14.txt": "Cumulative per-file purpose, status, integration/results/limitations."
+  },
+  "preservedObservation": {
+    ".godot/uid_cache.bin": "Incoming tracked cache modification preserved; engine import may update cache, not hand-edited/discarded."
+  }
+}

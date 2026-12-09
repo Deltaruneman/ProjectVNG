@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/monsters/skeleton/evolved/skeleton_grandwarrior.png" id="art"]
+[ext_resource type="AnimationLibrary" path="res://scenes/enemies/skeleton/skeleton_grandwarrior_anims.tres" id="anims"]
+
+[node name="SkeletonGrandWarrior" instance=ExtResource("base")]
+
+[node name="Sprite3D" parent="." index="0"]
+position = Vector3(0, 0, 0)
+pixel_size = 0.014
+texture = ExtResource("art")
+hframes = 1
+vframes = 1
+frame = 0
+region_enabled = true
+region_rect = Rect2(0, 0, 198, 198)
+offset = Vector2(0, 87.0)
+alpha_cut = 1
+alpha_scissor_threshold = 0.2
+
+[node name="AnimationPlayer" parent="." index="1"]
+libraries/ = ExtResource("anims")

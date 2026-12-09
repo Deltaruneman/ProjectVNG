@@ -1,0 +1,92 @@
+[
+  {
+    "check": "N164-merchants",
+    "log": "docs/validation/floor-merchants-2026-12-02/n164-merchants-current-final.log",
+    "expectedPassingAssertions": 129,
+    "passLines": 129,
+    "errorLines": 0,
+    "result": [
+      "N164_FLOOR_MERCHANT_RESULT 129/129 FAILURES=0"
+    ]
+  },
+  {
+    "check": "N164-entry",
+    "log": "docs/validation/floor-merchants-2026-12-02/n164-main-entry.log",
+    "expectedPassingAssertions": 5,
+    "passLines": 5,
+    "errorLines": 0,
+    "result": [
+      "N160_MAIN_ENTRY_RESULT 5/5 FAILURES=0"
+    ]
+  },
+  {
+    "check": "N164-Garden",
+    "log": "docs/validation/floor-merchants-2026-12-02/n164-garden-regression.log",
+    "expectedPassingAssertions": 34,
+    "passLines": 34,
+    "errorLines": 0,
+    "result": [
+      "GARDEN_TRADE_RESULT 34/34 FAILURES=0"
+    ]
+  },
+  {
+    "check": "N164-equipment",
+    "log": "docs/validation/floor-merchants-2026-12-02/n164-equipment-regression.log",
+    "expectedPassingAssertions": 109,
+    "passLines": 109,
+    "errorLines": 0,
+    "result": [
+      "N163_EQUIPMENT_RESULT 109/109 FAILURES=0"
+    ]
+  },
+  {
+    "check": "N164-waves",
+    "log": "docs/validation/floor-merchants-2026-12-02/n164-waves-regression.log",
+    "expectedPassingAssertions": 371,
+    "passLines": 371,
+    "errorLines": 0,
+    "result": [
+      "WAVE_FAILURES=0"
+    ]
+  },
+  {
+    "check": "N165-portrait",
+    "log": "docs/validation/dialogue-portraits-2026-12-02/n165-portrait-final.log",
+    "expectedPassingAssertions": 18,
+    "passLines": 18,
+    "errorLines": 0,
+    "result": [
+      "N165_PORTRAIT_RESULT 18/18 FAILURES=0"
+    ]
+  },
+  {
+    "check": "N165-merchants",
+    "log": "docs/validation/dialogue-portraits-2026-12-02/n165-merchants-regression.log",
+    "expectedPassingAssertions": 129,
+    "passLines": 129,
+    "errorLines": 0,
+    "result": [
+      "N164_FLOOR_MERCHANT_RESULT 129/129 FAILURES=0"
+    ]
+  },
+  {
+    "check": "N165-Garden",
+    "log": "docs/validation/dialogue-portraits-2026-12-02/n165-garden-regression.log",
+    "expectedPassingAssertions": 34,
+    "passLines": 34,
+    "errorLines": 0,
+    "result": [
+      "GARDEN_TRADE_RESULT 34/34 FAILURES=0"
+    ]
+  },
+  {
+    "check": "N165-boss-dialogue",
+    "log": "docs/validation/dialogue-portraits-2026-12-02/n165-boss-regression.log",
+    "expectedPassingAssertions": 15,
+    "passLines": 15,
+    "errorLines": 0,
+    "result": [
+      "BOSS_DIALOGUE_CHECKS=15 FAILURES=0"
+    ]
+  }
+]

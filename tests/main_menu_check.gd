@@ -1,0 +1,146 @@
+extends Node3D
+var checks := 0
+var failures := 0
+func check(ok: bool, label: String):
+	checks+=1
+	if not ok: failures+=1
+	print("PASS " if ok else "FAIL ",label)
+func frames(n: int):
+	for i in n:
+		await get_tree().physics_frame
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+
+func process_frames(n: int):
+	for i in n:
+		await get_tree().process_frame
+
+func check_control_fits(viewport_size: Vector2i, control: Control, label: String) -> void:
+	var viewport_rect := Rect2(Vector2.ZERO, Vector2(viewport_size))
+	var control_rect := control.get_global_rect()
+	var fits := viewport_rect.encloses(control_rect)
+	if not fits:
+		print("BOUNDS ", label, " viewport=", viewport_size, " rect=", control_rect)
+	check(fits, label + " fits " + str(viewport_size))
+
+func run_layout_only() -> void:
+	get_viewport().size = Vector2i(480, 270)
+	SaveSystem.save_path = "user://menu-layout-fixture.json"
+	var save_file := FileAccess.open(SaveSystem.save_path, FileAccess.WRITE)
+	save_file.store_string("{}")
+	save_file.close()
+	var menu: Control = load("res://ui/main_menu.tscn").instantiate()
+	get_tree().root.add_child(menu)
+	get_tree().current_scene = menu
+	await process_frames(2)
+	menu._ask_new_game()
+	await process_frames(1)
+	check(menu.confirmation_panel.visible, "New Game opens confirmation")
+	check(menu.confirmation_back.is_visible_in_tree() and menu.confirmation_start.is_visible_in_tree(), "New Game confirmation actions are visible")
+	var confirm_view := Vector2i(get_viewport().size)
+	var shade_rect: Rect2 = menu.confirmation_shade.get_global_rect()
+	check(shade_rect.position.is_equal_approx(Vector2.ZERO) and shade_rect.size.is_equal_approx(Vector2(confirm_view)), "confirmation shade covers the game viewport")
+	check(menu.confirmation_panel.get_global_rect().encloses(menu.confirmation_back.get_global_rect()) and menu.confirmation_panel.get_global_rect().encloses(menu.confirmation_start.get_global_rect()), "confirmation actions stay inside the dialog")
+	check_control_fits(confirm_view, menu.confirmation_panel, "initial New Game confirmation panel")
+	check_control_fits(confirm_view, menu.confirmation_back, "initial confirmation Back button")
+	check_control_fits(confirm_view, menu.confirmation_start, "initial confirmation New Game button")
+	if "--capture-layout" in OS.get_cmdline_user_args() and DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("user://n84-confirmation.png")
+	var original_viewport_size := Vector2i(get_viewport().size)
+	for size: Vector2i in [Vector2i(480, 270), Vector2i(360, 360), Vector2i(360, 270), Vector2i(800, 270), Vector2i(270, 480)]:
+		get_viewport().size = size
+		await process_frames(1)
+		var visible_size := Vector2i(get_viewport().get_visible_rect().size)
+		menu._layout_for_viewport(get_viewport().get_visible_rect().size)
+		check_control_fits(visible_size, menu, "menu root")
+		check_control_fits(visible_size, menu.new_button, "main New Game button")
+		check_control_fits(visible_size, menu._title_panel, "title panel")
+		var resized_shade: Rect2 = menu.confirmation_shade.get_global_rect()
+		check(resized_shade.position.is_equal_approx(Vector2.ZERO) and resized_shade.size.is_equal_approx(Vector2(visible_size)), "confirmation shade covers viewport %s (logical %s)" % [size, visible_size])
+		check_control_fits(visible_size, menu.confirmation_panel, "New Game confirmation panel")
+		check_control_fits(visible_size, menu.confirmation_back, "confirmation Back button")
+		check_control_fits(visible_size, menu.confirmation_start, "confirmation New Game button")
+	get_viewport().size = original_viewport_size
+	print("MENU_LAYOUT_RESULT ", checks-failures, "/", checks)
+	get_tree().quit(0 if failures == 0 else 1)
+
+func _ready():
+	if not "ArcanaN83" in OS.get_user_data_dir():
+		get_tree().quit(2)
+		return
+	run.call_deferred()
+func run():
+	if "--layout-only" in OS.get_cmdline_user_args():
+		await run_layout_only()
+		return
+	SaveSystem.save_path="user://menu-fixture.json"
+	GameManager.reset()
+	SaveSystem.delete_save()
+	var menu=load("res://ui/main_menu.tscn").instantiate()
+	add_child(menu)
+	await frames(5)
+	check(menu.continue_button.disabled,"no-save Continue disabled")
+	check(menu.new_button.has_focus(),"New Game gets initial keyboard focus")
+	get_viewport().get_texture().get_image().save_png("user://main-menu.png")
+	menu._settings()
+	await frames(4)
+	check(PauseMenu.is_open and get_tree().paused and PauseMenu._page=="settings","title opens existing settings")
+	for tab in 3:
+		PauseMenu._show_tab(tab)
+		await frames(2)
+		check(PauseMenu._content.get_child_count()>0,"title settings builds tab "+str(tab))
+	PauseMenu._cancel_settings()
+	await frames(5)
+	check(not PauseMenu.is_open and not get_tree().paused and menu.is_visible_in_tree(),"cancel settings returns to title without starting game")
+	GameManager.flags["story_possession"]=true
+	GameManager.checkpoint_stage=GameManager.FIRST_STAGE
+	GameManager.checkpoint_id="b2_start"
+	GameManager.save_game()
+	var saved=FileAccess.get_file_as_string(SaveSystem.save_path)
+	menu._refresh_continue()
+	check(not menu.continue_button.disabled,"compatible save enables Continue")
+	menu._ask_new_game()
+	await frames(3)
+	check(menu.confirmation_panel.visible and FileAccess.get_file_as_string(SaveSystem.save_path)==saved,"New Game confirms before replacing saved progress")
+	var original_viewport_size := Vector2i(get_viewport().size)
+	for size: Vector2i in [Vector2i(480, 270), Vector2i(360, 360), Vector2i(360, 270), Vector2i(800, 270), Vector2i(270, 480)]:
+		get_viewport().size = size
+		menu._layout_for_viewport(Vector2(size))
+		await frames(5)
+		check_control_fits(size, menu.new_button, "main New Game button")
+		check_control_fits(size, menu._title_panel, "title panel")
+		check_control_fits(size, menu.confirmation_panel, "New Game confirmation panel")
+		check_control_fits(size, menu.confirmation_back, "confirmation Back button")
+		check_control_fits(size, menu.confirmation_start, "confirmation New Game button")
+	get_viewport().size = original_viewport_size
+	await frames(4)
+	menu.confirmation_panel.hide()
+	menu.queue_free()
+	await frames(3)
+	# Real main scene has to be root-owned for GameManager scene changes.
+	menu=load("res://ui/main_menu.tscn").instantiate()
+	get_tree().root.add_child(menu)
+	get_tree().current_scene=menu
+	await frames(3)
+	menu._continue_game()
+	await frames(90)
+	var stage=GameManager.current_stage
+	check(is_instance_valid(stage) and stage.scene_file_path==GameManager.FIRST_STAGE,"Continue enters actual retained stage")
+	if is_instance_valid(stage):
+		var spawn:Vector3=stage.get_node("B2/Checkpoint_b2/Spawn").global_position
+		check(stage.player.global_position.distance_to(spawn)<0.6 and stage.player.is_on_floor(),"Continue restores B2 checkpoint spawn")
+	check(FileAccess.get_file_as_string(SaveSystem.save_path)==saved,"Continue preserves checkpoint save file")
+	if is_instance_valid(stage):
+		stage.queue_free()
+		await frames(3)
+	menu=load("res://ui/main_menu.tscn").instantiate()
+	get_tree().root.add_child(menu)
+	get_tree().current_scene=menu
+	await frames(3)
+	menu._new_game()
+	await frames(90)
+	stage=GameManager.current_stage
+	check(is_instance_valid(stage) and stage.scene_file_path==GameManager.NEW_GAME_STAGE and GameManager.checkpoint_id=="","confirmed New Game starts Basement1")
+	print("MAIN_MENU_RESULT ",checks-failures,"/",checks)
+	get_tree().quit(0 if failures==0 else 1)

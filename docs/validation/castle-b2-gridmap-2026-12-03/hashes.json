@@ -1,0 +1,68 @@
+[
+  {
+    "path": "levels/level_1/castle_b2.tscn",
+    "source": "9f0caecd402eb07ce5e03151d260239ff8be643a40e6080acb4cb8f29fa2115a",
+    "trial": "9f0caecd402eb07ce5e03151d260239ff8be643a40e6080acb4cb8f29fa2115a",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/castle_b2.gd",
+    "source": "71fe0f21efe11fcc67e721db94dce88a0e76056d14cf7da4cb1cdd312443c891",
+    "trial": "71fe0f21efe11fcc67e721db94dce88a0e76056d14cf7da4cb1cdd312443c891",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/secret_passage.gd",
+    "source": "13ca9a18410276572732dbf087bf6e5afb24929910f6099ac1eccdacf49203a6",
+    "trial": "13ca9a18410276572732dbf087bf6e5afb24929910f6099ac1eccdacf49203a6",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/tower_ascent.gd",
+    "source": "6d8d3f0a59a8e1812ba13f73127608db8fe9c5295d1051199739f29d60558103",
+    "trial": "6d8d3f0a59a8e1812ba13f73127608db8fe9c5295d1051199739f29d60558103",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/painted_pathfinder.gd",
+    "source": "fdea51d55dcbbcbea30d9878a23dbd5be9f6afd0f72fa080e47e96ce956e47aa",
+    "trial": "fdea51d55dcbbcbea30d9878a23dbd5be9f6afd0f72fa080e47e96ce956e47aa",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/wall_gridmap.gd",
+    "source": "ab84e89a33f5e97cebdb0e2ca6056e75e1ea3638ee910815d0c5c91da79a4b1d",
+    "trial": "ab84e89a33f5e97cebdb0e2ca6056e75e1ea3638ee910815d0c5c91da79a4b1d",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/wall_tiles.tres",
+    "source": "89b51399409738df15c6ed3fea01ddab640aa17578934af369f48c942c80aaef",
+    "trial": "89b51399409738df15c6ed3fea01ddab640aa17578934af369f48c942c80aaef",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/stair_tiles.tres",
+    "source": "199888ed4b074b754a6adbde4510a63da4407dc2e8a50d4d66a3b0d8e5fb6bc5",
+    "trial": "199888ed4b074b754a6adbde4510a63da4407dc2e8a50d4d66a3b0d8e5fb6bc5",
+    "equal": true
+  },
+  {
+    "path": "tests/castle_b2_check.gd",
+    "source": "4a847526e69a9cec95d8b7674693db4f429f0be1ee3264fda9f46b7bfc4e5106",
+    "trial": "4a847526e69a9cec95d8b7674693db4f429f0be1ee3264fda9f46b7bfc4e5106",
+    "equal": true
+  },
+  {
+    "path": "tests/castle_b2_rooms_check.gd",
+    "source": "801e20bbb17d737fcd1df8904d1df041d62a471dcfa8276944b6005c625bfb74",
+    "trial": "801e20bbb17d737fcd1df8904d1df041d62a471dcfa8276944b6005c625bfb74",
+    "equal": true
+  },
+  {
+    "path": "tests/castle_b2_editing_check.gd",
+    "source": "925641eed515914974e9dc427a09d4be90765dc2892170f14ce1c921ba49b9f6",
+    "trial": "925641eed515914974e9dc427a09d4be90765dc2892170f14ce1c921ba49b9f6",
+    "equal": true
+  }
+]

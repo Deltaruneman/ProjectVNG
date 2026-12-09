@@ -1,0 +1,30 @@
+{
+  "wizard_grandsolar": {
+    "timing_methods_other_animations_unchanged": true
+  },
+  "wizard_grandlunar": {
+    "timing_methods_other_animations_unchanged": true
+  },
+  "skeleton_grandwarrior": {
+    "pre_existing_dirty_resource_preserved": true
+  },
+  "skeleton_grandmage": {
+    "pre_existing_dirty_resource_preserved": true
+  },
+  "basement_waves": {
+    "only_two_scene_references_changed": true,
+    "counts_timing_bosses_unchanged": true
+  },
+  "basement_1": {
+    "only_authored_torch_transforms_and_camera_flag_changed": true,
+    "gridmap_cells_collision_gates_unchanged": true
+  },
+  "basement_2": {
+    "only_authored_torch_transforms_and_camera_flag_changed": true,
+    "gridmap_cells_collision_gates_unchanged": true
+  },
+  "basement_3": {
+    "only_authored_torch_transforms_and_camera_flag_changed": true,
+    "gridmap_cells_collision_gates_unchanged": true
+  }
+}

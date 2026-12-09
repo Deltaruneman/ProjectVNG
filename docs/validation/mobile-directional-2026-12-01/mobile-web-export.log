@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Background 3 Medium.png-b8dfc43860eac478a93ee2c3aefde47a.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://assets/vendor/Joystick Pack/Background/Background 3 Medium.png.import[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Handle 3 Medium.png-88b94aaa34b3389aef8429d352494190.ctex[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://assets/vendor/Joystick Pack/Handles/Handle 3 Medium.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/index.apple-touch-icon.png-dcd2c094bfa3f769157f6f2ba930cc56.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://build/index.apple-touch-icon.png.import[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/index.icon.png-96098a584bb713a61c1e8aa1df56a1bb.ctex[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://build/index.icon.png.import[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/index.png-659c11691fe5279cf81f33eb936290a4.ctex[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://build/index.png.import[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://ui/mobile_controls.gdc[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-9f65c7e2fb8b36b686abdbdbc1f4b92e-mobile_controls.scn[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://camera.gdc[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://main.gdc[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://player.gdc[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://ui/mobile_controls.gd.remap[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://ui/mobile_controls.tscn.remap[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://camera.gd.remap[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://main.gd.remap[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://main.tscn.remap[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://player.gd.remap[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m

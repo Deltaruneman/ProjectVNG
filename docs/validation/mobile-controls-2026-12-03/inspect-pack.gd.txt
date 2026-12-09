@@ -1,0 +1,48 @@
+extends SceneTree
+# Read token identifiers only; never runs scripts/autoloads from the downloaded pack.
+# Format: official gdscript_tokenizer_buffer.cpp (GDSC header, ZSTD, XOR UTF32 table).
+func _initialize() -> void:
+	var pack := OS.get_cmdline_user_args()[0]
+	if not ProjectSettings.load_resource_pack(pack):
+		quit(2)
+		return
+	var report := {}
+	for file in ["res://scenes/player/player.gd", "res://ui/mobile_controls.gd", "res://scenes/player/states/player_state.gd"]:
+		var remap := ConfigFile.new()
+		if remap.load(file + ".remap") != OK:
+			report[file] = {"source": FileAccess.get_file_as_string(file)}
+			continue
+		var binary := FileAccess.get_file_as_bytes(str(remap.get_value("remap", "path")))
+		var data := binary.slice(12)
+		if binary.decode_u32(8) > 0:
+			data = data.decompress(binary.decode_u32(8), FileAccess.COMPRESSION_ZSTD)
+		var count := data.decode_u32(0)
+		var cursor := 16
+		var identifiers: Array[String] = []
+		for i in count:
+			var length := data.decode_u32(cursor)
+			cursor += 4
+			var identifier := ""
+			for j in length:
+				identifier += String.chr(data.decode_u32(cursor) ^ 0xb6b6b6b6)
+				cursor += 4
+			identifiers.append(identifier)
+		var constants: Array = []
+		for i in data.decode_u32(4):
+			var value: Variant = bytes_to_var(data.slice(cursor))
+			constants.append(value)
+			cursor += var_to_bytes(value).size()
+		cursor += data.decode_u32(8) * 16
+		var selected_tokens: Array = []
+		for i in data.decode_u32(12):
+			var wide := (data[cursor] & 0x80) != 0
+			var token := data.decode_u32(cursor) if wide else int(data[cursor])
+			var line := data.decode_u32(cursor + (4 if wide else 1))
+			cursor += 8 if wide else 5
+			if line >= 900 and line <= 950:
+				selected_tokens.append({"type":token & 0x7f,"index":token >> 8,"line":line})
+		report[file] = {"identifiers": identifiers,"constants":constants,"tokens_900_950": selected_tokens, "version": binary.decode_u32(4)}
+	var output := FileAccess.open(OS.get_cmdline_user_args()[1], FileAccess.WRITE)
+	output.store_string(JSON.stringify(report, "  "))
+	print("PACK_INSPECT_COMPLETE ", pack)
+	quit()

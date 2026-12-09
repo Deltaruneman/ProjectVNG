@@ -1,0 +1,20 @@
+@tool
+extends EditorPlugin
+func _enter_tree() -> void:
+	_run.call_deferred()
+func _run() -> void:
+	var filesystem := EditorInterface.get_resource_filesystem()
+	await get_tree().process_frame
+	while filesystem.is_scanning(): await get_tree().process_frame
+	var files := PackedStringArray()
+	for file in DirAccess.get_files_at("res://assets/ui/day_night_morph_v1"):
+		if file.ends_with(".png"):
+			var path := "res://assets/ui/day_night_morph_v1/" + file
+			var config := ConfigFile.new()
+			if config.load(path + ".import") == OK:
+				config.set_value("params", "process/size_limit", 128)
+				config.save(path + ".import")
+			files.append(path)
+	filesystem.reimport_files(files)
+	print("N168_REIMPORT_COMPLETE ", files.size())
+	get_tree().quit()

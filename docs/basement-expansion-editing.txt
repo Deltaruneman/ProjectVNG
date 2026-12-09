@@ -1,0 +1,62 @@
+BASEMENT COMPACT — N190/N193 (2026-12-04)
+
+B1/B2 giữ tuyến chính, checkpoint f1_start/f2_start, boss và ID lưu cũ.
+Không còn vòng hành lang lớn phía tây. Sửa trực tiếp World/Floor, World/Wall trong scene.
+Các GridMap của kho/arena dùng cùng lưới gốc, không kéo lệch root nếu chưa dời toàn bộ ô/anchor.
+Không chạy generator Basement/mesh library.
+
+B1: Ossuary (-11,43), WardenStores cơ quan (-11,65), DemonSlime arena (-49,43).
+B2: SealedArchive (-11,45), RitualStudy cơ quan (-11,67), Executioner arena (-49,45).
+Phòng phụ chỉ một đợt quái hỗn hợp, config basement_compact/b1_skirmish hoặc b2_skirmish.tres.
+WardenStores: một thùng phải vòng qua vật cản để tới ấn (ít nhất4lần đẩy).
+RitualStudy: hai thùng dùng chung đường trên, cần phục vụ ấn xa trước (ít nhất9lần đẩy).
+box_room.tscn: puzzle_tier1/2; lưới cục bộ5x5, mỗi ô2m, gốc ô(2,2) ở tâm phòng.
+Đứng cạnh thùng và bấm F; giữa hai thùng thì chọn theo hướng nhìn. Không đẩy chéo/kéo thùng.
+Có các bục F: Lùi bước, Đặt lại màu xanh, Gợi ý2mức. Không mất HP/vật phẩm.
+Boxes/Goals/Obstacles/BoardInlay và các bục là node lưu trong prefab, sửa trực tiếp trong Godot.
+Cấu hình ô khởi đầu/ấn/vách theo tier ở box_puzzle.gd; dời vách phải khớp node Obstacles.
+Không dời riêng collider và hình thùng. Nghiệm BFS tái lập: tests/box_puzzle_reference.cjs.
+Giữ b1/b2_annex_2 và chest ID cũ; vị trí thùng lưu riêng để chết vẫn giữ tiến độ.
+Đã hoàn thành trong bản cũ thì cơ quan tự ở trạng thái xong; không nhận lại rương đã mở.
+
+RelicVault phía bắc phòng đánh; ForgottenCache sát phía đông phòng cơ quan.
+Vách boss sát phía tây phòng đánh, mở điều kiện sau cơ quan; ánh sáng xanh và vết nứt báo hiệu.
+Vách/chest IDs giữ nguyên, boss Slime vẫn2phase; boss B2 giữ Executioner.
+ReturnToHall trong arena chỉ hoạt động sau chiến thắng: F đưa về ReturnAnchor cùng tầng,
+không đổi HP/gold/checkpoint; đây là lối tắt tường minh, không tự dịch chuyển sau trận.
+
+RouteGuide tại root Stage chứa Marker3D Main1/Main2/Boss/Exit.
+Mục tiêu chính và dấu vàng đổi theo cờ main-room, không đánh dấu bí mật chưa phát hiện.
+Đổi cửa/đường thì dời marker tương ứng và kiểm tra lại đường tìm/va chạm thực tế.
+B1 Room2 thu từ32x24 xuống24x16m, trigger20x12, spawn/crypt decor được dời theo.
+Đoạn vẽ tay bổ sung vào B1 được giữ nguyên dữ liệu ô, dùng làm đường nối trở lại tuyến chính.
+
+Kiểm tra rendered: phòng/gates/cơ quan/F/bí mật/boss/lối tắt/lưu-đọc/chết/checkpoint,
+scene edit-save, waves và story. Kết quả/giới hạn: docs/validation/basement-compact-2026-12-04/README.md.
+
+Rương thưởng: floor_clear_chest.tscn dùng Visual → dungeon_chest.tscn, model KayKit CC0,
+nắp xoay riêng/ánh sáng/âm thanh mở. Sprite3D cũ ẩn để tương thích. Không đổi loot/save IDs.
+Ảnh trước/sau và kiểm tra UI/combat: docs/validation/review-usability-2026-12-04/README.md.
+
+N195 — Tên phòng không còn là tag Label3D trong thế giới. AreaNameHUD hiển thị góc dưới trái.
+Sửa tên tại AreaNames/<region>/display_name ở scene B1/B2/B3. source_bounds tham chiếu
+Trigger thật của phòng; region_size/position dùng cho phòng puzzle/kho ẩn không có Trigger.
+visible_with phải trỏ đúng root kho ẩn để không lộ tên trước khi mở vách.
+Giữ hướng dẫn puzzle, chữ F và gợi ý vết nứt cạnh đối tượng; chúng không phải tên khu vực.
+
+N199/N200 — Boss và báo hiệu (2026-12-04)
+BossCatalog(scripts/boss_catalog.gd) liệt kê6 boss hiện có và native attack dùng để giới thiệu, đồng thời phân loại rương combat. BasementRoom/ClearPortal phân loại trước khi dọn actor từ save. BoxPuzzle và rương bí mật dùng đường thưởng riêng, giữ nguyên. BossPresentation tự gắn từ EnemyCharacter chỉ khi thuộc Stage thật: giữ AI, cho gravity native đặt chân xuống sàn, đợi phòng khóa + hội thoại, pause/zoom theo alpha-bounds toàn hoạt ảnh, diễn visual-only đầy đủ, trả camera/control/HUD rồi mới đánh. Không có method gây sát thương/projectile trong clone trình diễn; animation gốc giữ nguyên. Common HP HUD ui/boss_health_hud.gd dùng chung cho6 boss; Fairy giữ Bar/Name và đoạn defeat gốc. Thay boss mới phải khai báo profile/attack hợp lệ.
+EnemyTactics dùng BossTelegraph cho lane lướt:3 chevron tăng sáng theo windup, viền vát/ánh sáng nhẹ và charge pixelfx rune-circle. Ring/sector có đường khắc bên trong; đường ngoài vẫn báo phạm vi cũ. Đồng hồ hiệu ứng chỉ advance từ đòn sở hữu nên freeze/pause/parry/death không để VFX chạy riêng. N200 không đổi0.45/0.65s windup, tốc độ/độ dài lướt hay hitbox. Art MIT và metadata ở assets/effects/pixelfx/arcane/rune-circle/.
+
+N201/N202 — Kiểu boss, vùng chém và HUD góc trái (2026-12-04)
+BossIntroTitle dùng chữ lớn/dải nghiêng theo Dark Fairy gốc, BOSS ENCOUNTER và palette từ BossCatalog.accent; HUD boss giữ texture HP gốc và tên/phase chữ trắng, bỏ khung menu và số HP. boss_health_fill.gdshader chỉ đổi pixel đỏ của phần fill; frame vàng/empty đen giữ nguyên. Màu Fairy tím, Bringer tím trầm, Nightborne xanh tím, Slime cam, Executioner đỏ, Necromancer xanh lục. Giao chiến/đoạn camera/đòn mẫu không đổi.
+MeleeRangeFX có cả BLADE_ROWS và BLADE_COLUMNS theo core pixel từng frame của sheet hiện có. Khi thay sheet phải đo lại crop cả chiều ngang và chiều dài; không chỉnh hitbox để khớp vùng trong suốt. Đợt này không đổi shape/tầm/timing/damage hay bitmap slash. Parry dùng body idle không có kiếm vẽ sẵn và suppress_blade lease, nhả đúng khi timeout/cancel/success->attack/death.
+AreaNameHUD dùng panel tối đa96logical px, font6/8, inset trái4px; lấy MenuShortcuts của Player/Hud để căn đáy cùng hàng bên trái toàn bộ thanh kỹ năng. Resize defer và refresh nhẹ theo HUD; tên dài ellipsis. Region/secret/save/name selection giữ nguyên.
+
+
+N203 — Dark Fairy post-boss exploration (2026-12-04)
+The B1/B2 annex connector is sealed until the actual native B3 boss-room completion flag bsm3_boss. story_dark_fairy_defeat alone is deliberately insufficient because that dialogue precedes the defeat cinematic. FairySeal is independent of every combat room gate; do not add it to a room's entry_gates/exit_gates. B1 connector has a 12m seal to cover the preserved painted wider approach; B2 uses 6m. Its inherited10m physical barrier also blocks double jump. Existing main route remains separate.
+After victory BasementStory plays basement_annex_opened.dtl once (story_basement_annex_opened). Interrupted text retries under the established story_done contract. Existing completed bsm3_boss saves unlock automatically.
+Saved F stairs: B3/ToAnnexB2 (39,1,32) -> B2/Expansion/ReturnToB3 (arrival22,1.2,45); B2/Expansion/ToAnnexB1 (7,1,45) -> B1/Expansion/ReturnToAnnexB2 (arrival10,1.2,43). Both have reciprocal returns. Destination spawn is3m beside each doorway, outside its trigger; no automatic transition on arrival. Signs, arch, KayKit stairs and light are hidden until completion. F checks live Player overlap, health, pause/dialogue/loading and completion. Retain unique IDs b3_annex_return, b2_annex_from_b3, b2_annex_from_b1, b1_annex_from_b2. No original floor/wall arrays or mesh libraries changed.
+Focused test: tests/dark_fairy_annex_check.gd, custom user directory containing FairyN203 only. Evidence/status: docs/validation/dark-fairy-annex-2026-12-04. Native validation results recorded after running; natural campaign/newcomer acceptance remains separ     
+N203 final:710selected native assertions/4exits0/no script errors. Postboss RouteGuide describes annex/new stairs and hides obsolete main-exit gold cue, retaining combat/puzzle instructions. See evidence README.

@@ -1,0 +1,46 @@
+[
+  {
+    "floor": 1,
+    "new_main_cells": 643,
+    "total_main_cells": 1556,
+    "old_wall_openings": [
+      [
+        7,
+        14
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        7,
+        16
+      ]
+    ],
+    "rooms": [
+      "Ossuary",
+      "WardenStores"
+    ],
+    "secret_cells": 198
+  },
+  {
+    "floor": 2,
+    "new_main_cells": 681,
+    "total_main_cells": 1582,
+    "old_wall_openings": [
+      [
+        21,
+        13
+      ],
+      [
+        21,
+        14
+      ]
+    ],
+    "rooms": [
+      "SealedArchive",
+      "RitualStudy"
+    ],
+    "secret_cells": 198
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "task": "N167",
+  "files": {
+    "levels/level_1/basement_1.tscn": "Remove only FloorMerchant instance at(18,1,10) and unused packed-scene reference; preserve all other content.",
+    "tests/main_entry_day_night_check.gd": "Assert actual NewGame B1 has no removed merchant; retain normal layout/clock/encounter entry checks.",
+    "tests/floor_merchant_check.gd": "Assert B1 absence then continue; preserve full B2/B3 native trade checks,87total.",
+    "specs/001-integrate-basement-stage/spec.md": "Record user supersession of B1 merchant placement while B2/B3/Garden remain.",
+    "specs/001-integrate-basement-stage/tasks.md": "Preimplementation scope/authority/AC and actual final task/verification limits.",
+    "specs/001-integrate-basement-stage/validation.md": "Native92assertion results, unchanged-scene boundary and remaining limits.",
+    "docs/project-changes-2026-11-14.txt": "Required cumulative task status, allincludedfiles/purposes, shared effects, checks/errors/unfinished boundaries.",
+    "docs/validation/remove-b1-merchant-2026-12-02/b1-before.tscn.txt": "Incoming complete B1scene text to verify only NPC/resource removed.",
+    "docs/validation/remove-b1-merchant-2026-12-02/b1-new-game.png": "Actual native normal-menu NewGame B1capture after removal.",
+    "docs/validation/remove-b1-merchant-2026-12-02/n167-main-entry.log": "Actual native mainentry or remaining-floor trade runtime output.",
+    "docs/validation/remove-b1-merchant-2026-12-02/n167-merchants.log": "Actual native mainentry or remaining-floor trade runtime output.",
+    "docs/validation/remove-b1-merchant-2026-12-02/README.md": "Exact scope/conditions/results/authority and unverified boundaries.",
+    "docs/validation/remove-b1-merchant-2026-12-02/results.json": "8source/snapshotSHA256 comparisons,92native assertion/error counts and static scene boundary.",
+    "docs/validation/remove-b1-merchant-2026-12-02/trial-paths.json": "Isolated snapshot and fresh custom settings/save-directory locations.",
+    "docs/validation/remove-b1-merchant-2026-12-02/manifest.json": "Complete exact task file-purpose inventory, no unrelated preserved dirtywork claimed."
+  },
+  "authority": "Prior user-reported allrequired authority; no independently obtained named-peer signoff"
+}

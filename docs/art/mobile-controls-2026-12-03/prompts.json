@@ -1,0 +1,26 @@
+{
+  "mode": "built-in image_gen",
+  "use_case": "stylized-concept",
+  "assets": [
+    {
+      "name": "joystick-base",
+      "prompt": "Use case: stylized-concept. Asset type: production mobile game movement joystick base, one isolated circular UI asset. Primary request: match Tower of Arcana's existing fantasy RPG menu art: dark plum purple stone, restrained aged antique-gold beveled double rim, tiny amethyst diamond accents at four compass points, subtle cracked stone texture, warm pale gold highlights, low-resolution pixel-art-like clean stepped edges. Perfect straight-on orthographic circular medallion, centered on a square canvas; occupies 92 percent canvas width with equal transparent margins. Low shallow rim and very quiet dark plum center: joystick handle will be a separate asset. Four tiny gold inward-pointing compass notches. No handle or thumb, no arrows in center, no text, no letters, no scene, no shadow outside silhouette, no excessive filigree, no neon. Genuine transparent background. Designed readable downscaled to 100 game pixels. Reference role: supplied menu button and panel show palette/materials only; generate an original circular control base, do not reproduce the rectangular layout.",
+      "source": "exec-206ccd56-4117-45b1-88b1-8c3afe508b89.png"
+    },
+    {
+      "name": "joystick-handle",
+      "prompt": "Use case: stylized-concept. Asset type: single production mobile joystick thumb handle. Match supplied Tower of Arcana UI reference materials and palette: dark plum stone, aged antique gold bevels, tiny purple amethyst accent. One centered perfectly round raised thumb medallion viewed straight-on orthographic, on square transparent canvas, equal 5 percent margins. A thin double gold rim encloses a quiet plum domed thumb pad, with one small lavender diamond gem precisely centered; restrained 2D pixel-art-like stepped edges, simple readable geometry for 42-pixel game display. No surrounding joystick base, no text or letters, no arrows, no scene, no external shadow, no large protrusions, no neon. Genuine transparent background. Reference images provide style only, create original circular handle.",
+      "source": "exec-03d9ca51-13dd-4de5-93a5-8a1707d6748e.png"
+    },
+    {
+      "name": "button-normal",
+      "prompt": "Use case: stylized-concept. Asset type: one reusable normal-state circular mobile action-button skin for fantasy pixel RPG, transparent PNG. Match supplied Tower of Arcana menu reference: dark plum-purple stone, antique gold beveled double border, quiet subtle stone cracks, restrained tiny amethyst diamond at top only. Perfect circle centered straight-on orthographic, centered in square canvas at 92 percent width with equal margins. Outer rim thin enough for live text in the large empty dark center; center must be blank and uncluttered. Pixel-art-like clean stepped edge and warm upper-left highlight. Must remain legible at 34 to 62 game pixels. No symbol, no text, no letters, no icon, no central gem, no joystick, no scenery, no exterior drop shadow, no neon. Genuine transparent outside circle. Style references only; create original circular button, not rectangular.",
+      "source": "exec-0c7775b0-7d64-4f5d-bef3-2862f0b4eda9.png"
+    },
+    {
+      "name": "button-pressed",
+      "prompt": "Use case: precise-object-edit. Asset type: pressed state of supplied circular mobile game action button. Edit target: supplied normal circular button PNG. Change ONLY pressed feedback: retain exact canvas dimensions, outer silhouette, center, circle size, gold rim thickness, quiet plum stone material, single small amethyst gem at top, same cracks and empty center. Make the inner plum stone visibly recessed and slightly brighter lavender; brighten inner antique gold ring to warm pale gold to indicate held touch. Keep readability at 34 to 62 game pixels. No text, no icon, no new objects, no exterior glow/shadow. Preserve genuine alpha transparency outside same circular silhouette.",
+      "source": "exec-33a50fe8-d5c1-45fb-a552-6ac2309e1488.png"
+    }
+  ]
+}

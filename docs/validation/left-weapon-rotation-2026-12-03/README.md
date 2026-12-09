@@ -1,0 +1,11 @@
+# N172 — Left-facing weapon clockwise90 degrees (2026-12-03)
+
+Direct user request within Bao combat/presentation ownership. Left held camera-plane angle120->30degrees, a clockwise90 screen-space turn (camera-local positiveY projects upward). Only left-facing branch and comment changed. Grip/flip/scale, other facings and combat trajectories unchanged by production diff. Existing parry fixture expected angle updated120->30.
+
+Actual Godot4.7.2 Compatibility/ANGLE AMD780M rendered final presentation45/45 and parry80/80, both exit0. Final logs zero SCRIPT ERROR/ERROR/FAIL. Camera-projected tip checks across starter_blade/sword/axe/spear/dagger and all4facings confirm left old-screen-vector rotatedclockwise90 and other directions retained; grip/fixed-view checks pass. Parry checks cover4camera yaws,4facings, grip/flip/scale/orientation and no pose movement on parry. Tested production source SHA256 matches current source. git diff --check passes with newline-conversion warnings only.
+
+Before/after sword images inspected: sword silhouette points lower-left before and upper-left after. These are controlled fixture images (gray unlit background/guide overlay, physics-frozen logical facing; body animation not a natural gameplay capture). They verify the weapon quarter-turn, not full-campaign presentation acceptance. Temporary instrumented fixtures retained as txt, installed only into disposable project/fresh N172 custom save/settings directory. Parry prefix guard adapted only in copy; source fixture guard retained.
+
+Initial existing full presentation baseline had old throw assertion failures: FAIL starter_blade launches; FAIL sword launches; FAIL axe launches; FAIL spear launches. It was intentionally stopped (exit-1) after reproducing these before source rotation was synced; not accepted as passing regression. Final temporary presentation check excludes that throw segment; no throw-flight acceptance claimed. Existing vendor UID/anchor warnings remain; natural campaign, mobile/Web and independent review unverified. No generators, source-cache edits, production-save tests, Web rebuild, commit/push.
+
+Concurrent external scenes/enemies/arcane/necromancer.tscn summon_limit/cooldown changes observed and preserved; not part of N172 implementation or acceptance. Exact included file purposes in manifest.json.

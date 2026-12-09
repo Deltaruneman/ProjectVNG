@@ -1,0 +1,10 @@
+[
+  {
+    "file": "levels/level_1/b2_regular_waves.tres",
+    "castle_shared": false,
+    "grand_refs": [
+      "res://scenes/enemies/arcane/wizard_grandsolar.tscn",
+      "res://scenes/enemies/arcane/wizard_grandlunar.tscn"
+    ]
+  }
+]

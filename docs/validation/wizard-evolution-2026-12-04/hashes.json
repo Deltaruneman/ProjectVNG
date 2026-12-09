@@ -1,0 +1,80 @@
+[
+  {
+    "file": "levels/level_1/b2_regular_waves.tres",
+    "source": "44359CCF66B5584DBCFADA4ECD72070626D00DF7F2D4C8AE26F73EA802C71CC1",
+    "trial": "44359CCF66B5584DBCFADA4ECD72070626D00DF7F2D4C8AE26F73EA802C71CC1",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/b2_skirmish.tres",
+    "source": "4698F9079CAC3258CF7F43B8C35AECA1C0ECF4A314151C3BCC32D02C860968F9",
+    "trial": "4698F9079CAC3258CF7F43B8C35AECA1C0ECF4A314151C3BCC32D02C860968F9",
+    "equal": true
+  },
+  {
+    "file": "tests/wizard_evolution_check.gd",
+    "source": "1A324D3802493AA3347F0DEC59456D3665B956A287E13B13E344A32CD2591465",
+    "trial": "1A324D3802493AA3347F0DEC59456D3665B956A287E13B13E344A32CD2591465",
+    "equal": true
+  },
+  {
+    "file": "tests/wizard_evolved_room_check.gd",
+    "source": "302DAA6547EAC6B9EF27FF8A49A3489A40CBD8934784B2E3E6EE168EE0548A87",
+    "trial": "302DAA6547EAC6B9EF27FF8A49A3489A40CBD8934784B2E3E6EE168EE0548A87",
+    "equal": true
+  },
+  {
+    "file": "tests/skeleton_evolved_room_check.gd",
+    "source": "5F100F10A456FDD428E0948867681FF307E5DF2C681D1965677054B404D9406C",
+    "trial": "5F100F10A456FDD428E0948867681FF307E5DF2C681D1965677054B404D9406C",
+    "equal": true
+  },
+  {
+    "file": "scenes\\enemies\\arcane\\wizard_grandlunar_anims.tres",
+    "source": "05B102A71E06E967A5FD9CC36909670D5557F6145E3007D8A854A2863CD9A41B",
+    "trial": "05B102A71E06E967A5FD9CC36909670D5557F6145E3007D8A854A2863CD9A41B",
+    "equal": true
+  },
+  {
+    "file": "scenes\\enemies\\arcane\\wizard_grandlunar.tscn",
+    "source": "96C2E7C26758FCF5786C5247585BE2AD25105C1F8F2379AA38365005560B61E5",
+    "trial": "96C2E7C26758FCF5786C5247585BE2AD25105C1F8F2379AA38365005560B61E5",
+    "equal": true
+  },
+  {
+    "file": "scenes\\enemies\\arcane\\wizard_grandsolar_anims.tres",
+    "source": "0BDEF8B9DB803EFB31F5E9A9739CFB0FAF0394A7C4706AFB9A00D5FAB357C5BA",
+    "trial": "0BDEF8B9DB803EFB31F5E9A9739CFB0FAF0394A7C4706AFB9A00D5FAB357C5BA",
+    "equal": true
+  },
+  {
+    "file": "scenes\\enemies\\arcane\\wizard_grandsolar.tscn",
+    "source": "49B3F1DA936081F1F651345F581BDFAF3DC954F8729DE36FCB852B88BB49367D",
+    "trial": "49B3F1DA936081F1F651345F581BDFAF3DC954F8729DE36FCB852B88BB49367D",
+    "equal": true
+  },
+  {
+    "file": "assets\\monsters\\arcane\\evolved\\wizard_grandlunar.png",
+    "source": "096D2B0BBB0A6E537774E597EF8635B3C56F9CAD0BFA49D5672F61DE2BF02B00",
+    "trial": "096D2B0BBB0A6E537774E597EF8635B3C56F9CAD0BFA49D5672F61DE2BF02B00",
+    "equal": true
+  },
+  {
+    "file": "assets\\monsters\\arcane\\evolved\\wizard_grandlunar.png.import",
+    "source": "303AFC62F3B92A22FBC07BDDB6B04A8A60DE2A5B525A7F802800AB445EDA48D7",
+    "trial": "303AFC62F3B92A22FBC07BDDB6B04A8A60DE2A5B525A7F802800AB445EDA48D7",
+    "equal": true
+  },
+  {
+    "file": "assets\\monsters\\arcane\\evolved\\wizard_grandsolar.png",
+    "source": "33F83A60D30FC7A9A916ECAA937347F74141ADF7162649AB4AAD62D753D6AEFF",
+    "trial": "33F83A60D30FC7A9A916ECAA937347F74141ADF7162649AB4AAD62D753D6AEFF",
+    "equal": true
+  },
+  {
+    "file": "assets\\monsters\\arcane\\evolved\\wizard_grandsolar.png.import",
+    "source": "94263520D932068DD0C346FE684147D1883B219D42D2290D1047BBB2CE1C5499",
+    "trial": "94263520D932068DD0C346FE684147D1883B219D42D2290D1047BBB2CE1C5499",
+    "equal": true
+  }
+]

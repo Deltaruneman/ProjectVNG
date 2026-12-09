@@ -1,0 +1,400 @@
+[
+  {
+    "scene": "levels/level_1/basement_1.tscn",
+    "protectedBlocks": [
+      {
+        "header": "name=\"Spawn\" type=\"Marker3D\" parent=\".\" unique_id=659636734",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point3\" type=\"Marker3D\" parent=\"B1/Room2/SpawnPoints\" unique_id=1396330736",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"ClearReward\" type=\"Marker3D\" parent=\"B1/Room3\" unique_id=403198223",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Checkpoint_start\" parent=\"B1\" unique_id=1289772626 instance=ExtResource(\"r_checkpoint\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Entry1\" parent=\"B1/Room2/Gates\" unique_id=1206242038 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Trigger\" type=\"Area3D\" parent=\"B1/Room3\" unique_id=1730634709",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CameraRig\" parent=\".\" unique_id=2041098291 node_paths=PackedStringArray(\"target\") instance=ExtResource(\"r_camera\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Wall\" type=\"GridMap\" parent=\"B1/World\" unique_id=698018912",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Spawn\" type=\"Marker3D\" parent=\"B1/ExitToB2\" unique_id=217509961",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B1/HiddenGate_B1_5/HurtArea3D\" unique_id=270659146",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point1\" type=\"Marker3D\" parent=\"B1/Room2/SpawnPoints\" unique_id=148662130",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point4\" type=\"Marker3D\" parent=\"B1/Room2/SpawnPoints\" unique_id=237457111",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"ClearReward\" type=\"Marker3D\" parent=\"B1/Room2\" unique_id=228653738",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Entry1\" parent=\"B1/Room3/Gates\" unique_id=1999386196 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"WaveSpawner\" type=\"Node\" parent=\"B1/Room3\" unique_id=682601126 node_paths=PackedStringArray(\"spawn_points\", \"enemies_container\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B1/Room3/Trigger\" unique_id=1208023631",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B1/ExitToB2\" unique_id=1222015223",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Exit1\" parent=\"B1/Room2/Gates\" unique_id=503475259 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B1/Room2/Trigger\" unique_id=1059431441",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"WaveSpawner\" type=\"Node\" parent=\"B1/Room2\" unique_id=562490786 node_paths=PackedStringArray(\"spawn_points\", \"enemies_container\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point1\" type=\"Marker3D\" parent=\"B1/Room3/SpawnPoints\" unique_id=1577047660",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B1/Room1/Trigger\" unique_id=23832889",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Trigger\" type=\"Area3D\" parent=\"B1/Room1\" unique_id=580623357",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point2\" type=\"Marker3D\" parent=\"B1/Room3/SpawnPoints\" unique_id=971283183",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point5\" type=\"Marker3D\" parent=\"B1/Room3/SpawnPoints\" unique_id=378839797",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Trigger\" type=\"Area3D\" parent=\"B1/Room2\" unique_id=222135342",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"ExitToB2\" type=\"Area3D\" parent=\"B1\" unique_id=585950912",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Exit1\" parent=\"B1/Room3/Gates\" unique_id=402118016 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Floor\" type=\"GridMap\" parent=\"B1/World\" unique_id=725215549",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point5\" type=\"Marker3D\" parent=\"B1/Room2/SpawnPoints\" unique_id=105423163",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"LadderSpot_B1_B2\" type=\"Marker3D\" parent=\"B1\" unique_id=720178812",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Exit1\" parent=\"B1/Room1/Gates\" unique_id=1520762630 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Player\" parent=\".\" unique_id=1926871054 instance=ExtResource(\"r_player\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point4\" type=\"Marker3D\" parent=\"B1/Room3/SpawnPoints\" unique_id=809155530",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point3\" type=\"Marker3D\" parent=\"B1/Room3/SpawnPoints\" unique_id=1171196329",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point2\" type=\"Marker3D\" parent=\"B1/Room2/SpawnPoints\" unique_id=612607466",
+        "unchanged": true
+      }
+    ],
+    "unchanged": true
+  },
+  {
+    "scene": "levels/level_1/basement_2.tscn",
+    "protectedBlocks": [
+      {
+        "header": "name=\"Trigger\" type=\"Area3D\" parent=\"B2/Room3\" unique_id=420528533",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Spawn\" type=\"Marker3D\" parent=\".\" unique_id=667119979",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"WaveSpawner\" type=\"Node\" parent=\"B2/Room3\" unique_id=597623055 node_paths=PackedStringArray(\"spawn_points\", \"enemies_container\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"ClearReward\" type=\"Marker3D\" parent=\"B2/Room1\" unique_id=1294533421",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Entry1\" parent=\"B2/Room3/Gates\" unique_id=967577312 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point4\" type=\"Marker3D\" parent=\"B2/Room2/SpawnPoints\" unique_id=372701729",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Wall\" type=\"GridMap\" parent=\"B2/World\" unique_id=1380580358",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point1\" type=\"Marker3D\" parent=\"B2/Room3/SpawnPoints\" unique_id=1654754852",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point1\" type=\"Marker3D\" parent=\"B2/Room2/SpawnPoints\" unique_id=1985957771",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"ExitToB3\" type=\"Area3D\" parent=\"B2\" unique_id=1826385978",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Exit1\" parent=\"B2/Room1/Gates\" unique_id=452033768 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B2/Room2/Trigger\" unique_id=1330119544",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CameraRig\" parent=\".\" unique_id=27710535 node_paths=PackedStringArray(\"target\") instance=ExtResource(\"r_camera\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Entry1\" parent=\"B2/Room2/Gates\" unique_id=1664418741 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point3\" type=\"Marker3D\" parent=\"B2/Room1/SpawnPoints\" unique_id=1150633576",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point4\" type=\"Marker3D\" parent=\"B2/Room1/SpawnPoints\" unique_id=1050297090",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Entry1\" parent=\"B2/Room1/Gates\" unique_id=90741786 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Trigger\" type=\"Area3D\" parent=\"B2/Room2\" unique_id=1136267900",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point2\" type=\"Marker3D\" parent=\"B2/Room1/SpawnPoints\" unique_id=909763844",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"ClearReward\" type=\"Marker3D\" parent=\"B2/Room3\" unique_id=1584440770",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point3\" type=\"Marker3D\" parent=\"B2/Room2/SpawnPoints\" unique_id=1907846125",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"WaveSpawner\" type=\"Node\" parent=\"B2/Room2\" unique_id=1970252696 node_paths=PackedStringArray(\"spawn_points\", \"enemies_container\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point1\" type=\"Marker3D\" parent=\"B2/Room1/SpawnPoints\" unique_id=741752426",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Spawn\" type=\"Marker3D\" parent=\"B2/ExitToB3\" unique_id=938533193",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B2/Room1/Trigger\" unique_id=1420666419",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B2/Room3/Trigger\" unique_id=825966658",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Floor\" type=\"GridMap\" parent=\"B2/World\" unique_id=2005445363",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"ClearReward\" type=\"Marker3D\" parent=\"B2/Room2\" unique_id=1775262888",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Trigger\" type=\"Area3D\" parent=\"B2/Room1\" unique_id=2086391213",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point4\" type=\"Marker3D\" parent=\"B2/Room3/SpawnPoints\" unique_id=1369003606",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point2\" type=\"Marker3D\" parent=\"B2/Room2/SpawnPoints\" unique_id=1745725274",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point3\" type=\"Marker3D\" parent=\"B2/Room3/SpawnPoints\" unique_id=2000824212",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Player\" parent=\".\" unique_id=366650630 instance=ExtResource(\"r_player\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Exit1\" parent=\"B2/Room2/Gates\" unique_id=234969784 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point2\" type=\"Marker3D\" parent=\"B2/Room3/SpawnPoints\" unique_id=1880988957",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Checkpoint_start\" parent=\"B2\" unique_id=1312189548 instance=ExtResource(\"r_checkpoint\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"WaveSpawner\" type=\"Node\" parent=\"B2/Room1\" unique_id=1084260609 node_paths=PackedStringArray(\"spawn_points\", \"enemies_container\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B2/ExitToB3\" unique_id=1609954089",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Exit1\" parent=\"B2/Room3/Gates\" unique_id=481152901 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      }
+    ],
+    "unchanged": true
+  },
+  {
+    "scene": "levels/level_1/basement_3.tscn",
+    "protectedBlocks": [
+      {
+        "header": "name=\"Checkpoint_start\" parent=\"B3\" unique_id=1924369999 instance=ExtResource(\"r_checkpoint\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Trigger\" type=\"Area3D\" parent=\"B3/BossRoom\" unique_id=1760829452",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point1\" type=\"Marker3D\" parent=\"B3/BossRoom/SpawnPoints\" unique_id=1479196479",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"WaveSpawner\" type=\"Node\" parent=\"B3/BossRoom\" unique_id=182227010 node_paths=PackedStringArray(\"spawn_points\", \"enemies_container\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B3/BossRoom/Trigger\" unique_id=1143345328",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Floor\" type=\"GridMap\" parent=\"B3/World\" unique_id=252944368",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Spawn\" type=\"Marker3D\" parent=\"B3/ExitToGarden\" unique_id=1395240161",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Wall\" type=\"GridMap\" parent=\"B3/World\" unique_id=1290214035",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Entry1\" parent=\"B3/BossRoom/Gates\" unique_id=1519381852 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point3\" type=\"Marker3D\" parent=\"B3/BossRoom/SpawnPoints\" unique_id=1294172914",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point2\" type=\"Marker3D\" parent=\"B3/BossRoom/SpawnPoints\" unique_id=620476956",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point5\" type=\"Marker3D\" parent=\"B3/BossRoom/SpawnPoints\" unique_id=1328570662",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"ExitToGarden\" type=\"Area3D\" parent=\"B3\" unique_id=1866458088",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CollisionShape3D\" type=\"CollisionShape3D\" parent=\"B3/ExitToGarden\" unique_id=1503546602",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"CameraRig\" parent=\".\" unique_id=1564024749 node_paths=PackedStringArray(\"target\") instance=ExtResource(\"r_camera\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Point4\" type=\"Marker3D\" parent=\"B3/BossRoom/SpawnPoints\" unique_id=3582980",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Exit1\" parent=\"B3/BossRoom/Gates\" unique_id=1066168136 instance=ExtResource(\"r_gate\")",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Spawn\" type=\"Marker3D\" parent=\".\" unique_id=207308856",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"ClearReward\" type=\"Marker3D\" parent=\"B3/BossRoom\" unique_id=1730042330",
+        "unchanged": true
+      },
+      {
+        "header": "name=\"Player\" parent=\".\" unique_id=1608907321 instance=ExtResource(\"r_player\")",
+        "unchanged": true
+      }
+    ],
+    "unchanged": true
+  }
+]

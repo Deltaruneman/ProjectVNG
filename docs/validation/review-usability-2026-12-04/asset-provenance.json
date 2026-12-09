@@ -1,0 +1,33 @@
+{
+  "fonts": [
+    {
+      "name": "NotoSans",
+      "source": "https://github.com/google/fonts/tree/main/ofl/notosans",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/NotoSans%5Bwdth,wght%5D.ttf",
+      "license": "SIL Open Font License1.1",
+      "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+    },
+    {
+      "name": "NotoSerif",
+      "source": "https://github.com/google/fonts/tree/main/ofl/notoserif",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserif/NotoSerif%5Bwdth,wght%5D.ttf",
+      "license": "SIL Open Font License1.1",
+      "sha256": "4d8e6761424656867019081a1a01336f3cb086982682698714054fc33f782713"
+    }
+  ],
+  "chest": {
+    "path": "assets/vendor/KayKit_Dungeon/Assets/gltf/chest_gold.gltf",
+    "author": "Kay Lousberg",
+    "license_file": "assets/vendor/KayKit_Dungeon/License.txt",
+    "license": "CC0",
+    "note": "Existing project asset; no model/texture edit or new asset download. Authored separate lid used."
+  },
+  "sound": {
+    "path": "assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Doors Gates and Chests/Chest Open 1.ogg",
+    "author": "TomMusic",
+    "source": "https://tommusic.itch.io/free-fantasy-sfx-and-music-bundle",
+    "terms_checked": "2026-12-04",
+    "terms_summary": "Royalty-free game/project use, including commercial projects; credit optional. Pack cannot be resold or redistributed as assets.",
+    "note": "Existing project sound reused, no download or external publication."
+  }
+}

@@ -1,0 +1,552 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:50)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=1 candidate=false
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=1 candidate=true
+PASS B1 authored room/gate/spawn/reward transforms preserved
+PASS B1 floor and wall cell layout preserved
+PASS B1 original material/environment resources preserved
+PASS B1 full-floor torch palette and grounded shadow active
+PASS B1/Room1 real player-width capsule sweep clears central lane
+PASS B1/Room2 real player-width capsule sweep clears central lane
+PASS B1/Room3 real player-width capsule sweep clears central lane
+PASS B1 native pathfinder connects room centers to every authored spawn/reward/gate
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS B1 real Player crosses intended layout aisle
+Player: changing from state Run to Idle
+PASS B1 native HUD remains inside landscape viewport
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=2 candidate=false
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=2 candidate=true
+PASS B2 authored room/gate/spawn/reward transforms preserved
+PASS B2 floor and wall cell layout preserved
+PASS B2 original material/environment resources preserved
+PASS B2 full-floor torch palette and grounded shadow active
+ROUTE_MISSING B2/Room1/Point1 from=(16.0, 0.0, 13.0) to=(7.0, 1.0, 6.0)
+ROUTE_MISSING B2/Room1/Point2 from=(16.0, 0.0, 13.0) to=(24.0, 1.0, 6.0)
+ROUTE_MISSING B2/Room1/Point3 from=(16.0, 0.0, 13.0) to=(7.0, 1.0, 20.0)
+ROUTE_MISSING B2/Room1/Point4 from=(16.0, 0.0, 13.0) to=(24.0, 1.0, 20.0)
+ROUTE_MISSING B2/Room1/ClearReward from=(16.0, 0.0, 13.0) to=(16.0, 1.0, 13.0)
+ROUTE_MISSING B2/Room1/Entry1 from=(16.0, 0.0, 13.0) to=(1.0, 1.0, 13.0)
+ROUTE_MISSING B2/Room1/Exit1 from=(16.0, 0.0, 13.0) to=(31.0, 1.0, 11.0)
+PASS B2/Room1 real player-width capsule sweep clears central lane
+ROUTE_MISSING B2/Room2/Point1 from=(46.0, 0.0, 44.0) to=(35.0, 1.0, 36.0)
+ROUTE_MISSING B2/Room2/Point2 from=(46.0, 0.0, 44.0) to=(56.0, 1.0, 36.0)
+ROUTE_MISSING B2/Room2/Point3 from=(46.0, 0.0, 44.0) to=(35.0, 1.0, 51.0)
+ROUTE_MISSING B2/Room2/Point4 from=(46.0, 0.0, 44.0) to=(56.0, 1.0, 51.0)
+ROUTE_MISSING B2/Room2/ClearReward from=(46.0, 0.0, 44.0) to=(46.0, 1.0, 44.0)
+ROUTE_MISSING B2/Room2/Entry1 from=(46.0, 0.0, 44.0) to=(45.0, 1.0, 31.0)
+ROUTE_MISSING B2/Room2/Exit1 from=(46.0, 0.0, 44.0) to=(63.0, 1.0, 51.0)
+PASS B2/Room2 real player-width capsule sweep clears central lane
+ROUTE_MISSING B2/Room3/Point1 from=(78.0, 0.0, 82.0) to=(68.0, 1.0, 74.0)
+ROUTE_MISSING B2/Room3/Point2 from=(78.0, 0.0, 82.0) to=(88.0, 1.0, 74.0)
+ROUTE_MISSING B2/Room3/Point3 from=(78.0, 0.0, 82.0) to=(68.0, 1.0, 89.0)
+ROUTE_MISSING B2/Room3/Point4 from=(78.0, 0.0, 82.0) to=(88.0, 1.0, 89.0)
+ROUTE_MISSING B2/Room3/ClearReward from=(78.0, 0.0, 82.0) to=(78.0, 1.0, 82.0)
+ROUTE_MISSING B2/Room3/Entry1 from=(78.0, 0.0, 82.0) to=(79.0, 1.0, 69.0)
+ROUTE_MISSING B2/Room3/Exit1 from=(78.0, 0.0, 82.0) to=(75.0, 1.0, 95.0)
+PASS B2/Room3 real player-width capsule sweep clears central lane
+FAIL B2 native pathfinder connects room centers to every authored spawn/reward/gate
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS B2 real Player crosses intended layout aisle
+Player: changing from state Run to Idle
+PASS B2 native HUD remains inside landscape viewport
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=3 candidate=false
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=3 candidate=true
+PASS B3 authored room/gate/spawn/reward transforms preserved
+PASS B3 floor and wall cell layout preserved
+PASS B3 original material/environment resources preserved
+PASS B3 full-floor torch palette and grounded shadow active
+ROUTE_MISSING B3/BossRoom/Point1 from=(24.0, 0.0, 20.0) to=(14.0, 1.0, 13.0)
+ROUTE_MISSING B3/BossRoom/Point2 from=(24.0, 0.0, 20.0) to=(34.0, 1.0, 13.0)
+ROUTE_MISSING B3/BossRoom/Point3 from=(24.0, 0.0, 20.0) to=(14.0, 1.0, 27.0)
+ROUTE_MISSING B3/BossRoom/Point4 from=(24.0, 0.0, 20.0) to=(34.0, 1.0, 27.0)
+ROUTE_MISSING B3/BossRoom/Point5 from=(24.0, 0.0, 20.0) to=(24.0, 1.0, 20.0)
+ROUTE_MISSING B3/BossRoom/ClearReward from=(24.0, 0.0, 20.0) to=(24.0, 1.0, 28.0)
+ROUTE_MISSING B3/BossRoom/Entry1 from=(24.0, 0.0, 20.0) to=(23.0, 1.0, 1.0)
+ROUTE_MISSING B3/BossRoom/Exit1 from=(24.0, 0.0, 20.0) to=(47.0, 1.0, 19.0)
+PASS B3/BossRoom real player-width capsule sweep clears central lane
+FAIL B3 native pathfinder connects room centers to every authored spawn/reward/gate
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS B3 real Player crosses intended layout aisle
+Player: changing from state Run to Idle
+PASS B3 native HUD remains inside landscape viewport
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=1 candidate=true
+Player: changing from state Idle to Fall
+PASS actual gallery key loads expected floor 4194332
+PASS reload keeps exactly one actual Player
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=2 candidate=true
+PASS actual gallery key loads expected floor 4194333
+PASS reload keeps exactly one actual Player
+Player: changing from state Idle to Fall
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=3 candidate=true
+Player: changing from state Idle to Fall
+PASS actual gallery key loads expected floor 4194334
+PASS reload keeps exactly one actual Player
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=3 candidate=false
+PASS actual gallery key loads expected floor 4194337
+PASS reload keeps exactly one actual Player
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+FLOOR_GALLERY_READY floor=3 candidate=true
+Player: changing from state Idle to Fall
+PASS actual gallery key loads expected floor 4194337
+PASS reload keeps exactly one actual Player
+FLOOR_GALLERY_RESULT 36/38 FAILURES=2
+FLOOR_GALLERY_OUTPUT C:/Users/BaoHo/AppData/Roaming/ArcanaVisualTrial-57809e73507141909c6d90c8ccc160ea
+Player: changing from state Fall to Idle

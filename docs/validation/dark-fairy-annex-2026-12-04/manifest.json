@@ -1,0 +1,150 @@
+[
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/levels/level_1/basement_1.tscn",
+    "purpose": "Exact incoming source snapshot."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/levels/level_1/basement_2.tscn",
+    "purpose": "Exact incoming source snapshot."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/levels/level_1/basement_3.tscn",
+    "purpose": "Exact incoming source snapshot."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/levels/level_1/basement_story.gd",
+    "purpose": "Exact incoming source snapshot."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/levels/level_1/basement_compact/route_guide.gd",
+    "purpose": "Exact incoming source snapshot."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/tests/basement_compact_check.gd",
+    "purpose": "Exact incoming source snapshot."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/tests/basement_expansion_editing_check.gd",
+    "purpose": "Exact incoming source snapshot."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/tests/box_puzzle_check.gd",
+    "purpose": "Exact incoming source snapshot."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/tests/demon_slime_boss_check.gd",
+    "purpose": "Exact incoming source snapshot."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/invariants.json",
+    "purpose": "Source/test purposes, hashes, invariants or result metrics."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-basement_expansion_editing_check.log",
+    "purpose": "Native output; accepted only if selected in results.json."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-basement_wave_check.log",
+    "purpose": "Native output; accepted only if selected in results.json."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-box_puzzle_check.log",
+    "purpose": "Native output; accepted only if selected in results.json."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-final.log",
+    "purpose": "Native output; accepted only if selected in results.json."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-first.log",
+    "purpose": "Native output; accepted only if selected in results.json."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-import.log",
+    "purpose": "Native output; accepted only if selected in results.json."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-wave-final.log",
+    "purpose": "Native output; accepted only if selected in results.json."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-basement_expansion_editing_check-exit.txt",
+    "purpose": "Observed process exit."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-basement_wave_check-exit.txt",
+    "purpose": "Observed process exit."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-box_puzzle_check-exit.txt",
+    "purpose": "Observed process exit."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-final-exit.txt",
+    "purpose": "Observed process exit."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-wave-final-exit.txt",
+    "purpose": "Observed process exit."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-announcement.png",
+    "purpose": "Native rendered lock, announcement or F-stair visual evidence."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-b1-locked.png",
+    "purpose": "Native rendered lock, announcement or F-stair visual evidence."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-b1-stairs.png",
+    "purpose": "Native rendered lock, announcement or F-stair visual evidence."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-b2-locked.png",
+    "purpose": "Native rendered lock, announcement or F-stair visual evidence."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-b2-stairs.png",
+    "purpose": "Native rendered lock, announcement or F-stair visual evidence."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-b3-stairs.png",
+    "purpose": "Native rendered lock, announcement or F-stair visual evidence."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/hashes.json",
+    "purpose": "Source/test purposes, hashes, invariants or result metrics."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/results.json",
+    "purpose": "Source/test purposes, hashes, invariants or result metrics."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-before-guide.log",
+    "purpose": "Native output; accepted only if selected in results.json."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-use-ReturnToAnnexB2.png",
+    "purpose": "Native rendered lock, announcement or F-stair visual evidence."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-use-ReturnToB3.png",
+    "purpose": "Native rendered lock, announcement or F-stair visual evidence."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-use-ToAnnexB1.png",
+    "purpose": "Native rendered lock, announcement or F-stair visual evidence."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-use-ToAnnexB2.png",
+    "purpose": "Native rendered lock, announcement or F-stair visual evidence."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/file-purposes.json",
+    "purpose": "Source/test purposes, hashes, invariants or result metrics."
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/README.md",
+    "purpose": "Evidence method, history and limits."
+  }
+]

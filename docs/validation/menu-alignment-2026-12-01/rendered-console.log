@@ -1,0 +1,82 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+PASS no-save Continue disabled and New Game focused
+PASS real saved checkpoint enables and focuses Continue
+PASS focused Continue has high-luminance text on dark button
+PASS focused label stays unpadded and centered
+PASS (1920, 1080) main panel fits viewport
+PASS (1920, 1080) Continue stays inside panel
+PASS (1920, 1080) NewGame stays inside panel
+PASS (1920, 1080) Settings stays inside panel
+PASS (1920, 1080) SaveDetails stays inside panel
+PASS (1920, 1080) MenuStatus stays inside panel
+PASS (1920, 1080) save and status do not overlap
+PASS (1920, 1080) status clears footer hint
+PASS main (1920, 1080) label fits explicit header frame
+PASS main (1920, 1080) text is centered in header
+PASS (960, 540) main panel fits viewport
+PASS (960, 540) Continue stays inside panel
+PASS (960, 540) NewGame stays inside panel
+PASS (960, 540) Settings stays inside panel
+PASS (960, 540) SaveDetails stays inside panel
+PASS (960, 540) MenuStatus stays inside panel
+PASS (960, 540) save and status do not overlap
+PASS (960, 540) status clears footer hint
+PASS main (960, 540) label fits explicit header frame
+PASS main (960, 540) text is centered in header
+PASS (720, 720) main panel fits viewport
+PASS (720, 720) Continue stays inside panel
+PASS (720, 720) NewGame stays inside panel
+PASS (720, 720) Settings stays inside panel
+PASS (720, 720) SaveDetails stays inside panel
+PASS (720, 720) MenuStatus stays inside panel
+PASS (720, 720) save and status do not overlap
+PASS (720, 720) status clears footer hint
+PASS main (720, 720) label fits explicit header frame
+PASS main (720, 720) text is centered in header
+PASS (540, 960) main panel fits viewport
+PASS (540, 960) Continue stays inside panel
+PASS (540, 960) NewGame stays inside panel
+PASS (540, 960) Settings stays inside panel
+PASS (540, 960) SaveDetails stays inside panel
+PASS (540, 960) MenuStatus stays inside panel
+PASS (540, 960) save and status do not overlap
+PASS (540, 960) status clears footer hint
+PASS main (540, 960) label fits explicit header frame
+PASS main (540, 960) text is centered in header
+PASS rotated icon centers remain on portrait-centered ellipse across full orbit
+PASS four elements remain evenly spaced and opposite through full orbit
+PASS hover does not translate frame or text
+PASS Back gets safe initial confirmation focus
+PASS Back keeps purple normal background
+PASS Back focused skin draws only its border
+PASS focused Back text remains light
+PASS Back closes confirmation without changing saved checkpoint
+PASS confirmation cancel preserves save
+PASS loading (1920, 1080) label fits explicit header frame
+PASS loading (1920, 1080) text is centered in header
+PASS loading text stays inside card (1920, 1080)
+PASS loading details share left alignment (1920, 1080)
+PASS loading header clears details (1920, 1080)
+PASS loading (960, 540) label fits explicit header frame
+PASS loading (960, 540) text is centered in header
+PASS loading text stays inside card (960, 540)
+PASS loading details share left alignment (960, 540)
+PASS loading header clears details (960, 540)
+PASS loading (540, 960) label fits explicit header frame
+PASS loading (540, 960) text is centered in header
+PASS loading text stays inside card (540, 960)
+PASS loading details share left alignment (540, 960)
+PASS loading header clears details (540, 960)
+PASS real loading immediately covers previous menu
+PASS real scene transition finishes
+PASS real scene swap restores input and pause
+PASS invalid scene shows focused error Back
+PASS loading error label fits explicit header frame
+PASS loading error text is centered in header
+PASS loading error Back also uses border-only focus
+PASS error Back releases loading and pause
+PASS retry to real main menu finishes
+PASS real menu can load after failure
+MENU_ALIGNMENT_RESULT 78/78

@@ -1,0 +1,67 @@
+[gd_scene load_steps=8 format=3]
+[ext_resource type="Script" path="res://levels/objects/layouts/layout_navigation.gd" id="layout_navigation"]
+[ext_resource type="PackedScene" path="res://levels/objects/layouts/crypt_chamber.tscn" id="room"]
+[ext_resource type="Script" path="res://levels/objects/decor/decor_prop.gd" id="practice_prop"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/table_medium.gltf" id="practice_table"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chair.gltf" id="practice_chair"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="practice_crates"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="practice_barrels"]
+[node name="Decor" type="Node3D"]
+script = ExtResource("layout_navigation")
+[node name="Room1" parent="." instance=ExtResource("room")]
+position = Vector3(24, 1, 13)
+[node name="Room2" parent="." instance=ExtResource("room")]
+position = Vector3(66, 1, 44)
+rotation_degrees = Vector3(0, 180, 0)
+[node name="Room3" parent="." instance=ExtResource("room")]
+position = Vector3(74, 1, 90)
+
+[node name="PrisonBedWest" parent="Room1" index="0"]
+position = Vector3(-6, 0, -8)
+[node name="BeddingWest" parent="Room1" index="1"]
+position = Vector3(-6, 0.15, -8)
+[node name="PracticeTable" type="Node3D" parent="Room1"]
+position = Vector3(-11, 0, -6)
+script = ExtResource("practice_prop")
+model = ExtResource("practice_table")
+collision_size = Vector3(2, 1, 2)
+[node name="PracticeChair" type="Node3D" parent="Room1"]
+position = Vector3(-11, 0, -4)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("practice_prop")
+model = ExtResource("practice_chair")
+collision_size = Vector3(0.75, 1.23, 0.75)
+[node name="PracticeCrates" type="Node3D" parent="Room1"]
+position = Vector3(3, 0, -2)
+script = ExtResource("practice_prop")
+model = ExtResource("practice_crates")
+collision_size = Vector3(2.09, 2.14, 2.24)
+collision_offset = Vector3(-0.045, 0, -0.03)
+[node name="PracticeBarrels" type="Node3D" parent="Room1"]
+position = Vector3(3, 0, 2)
+script = ExtResource("practice_prop")
+model = ExtResource("practice_barrels")
+collision_size = Vector3(1.85, 1.77, 1)
+[node name="PrisonBanner" parent="Room1" index="6"]
+position = Vector3(0, 0.08, -11.78)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="PrisonBanner" parent="Room2" index="6"]
+position = Vector3(0, 0.08, 6.78)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="PrisonBanner" parent="Room3" index="6"]
+position = Vector3(13, 0.08, -12.78)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Weapons" parent="Room1" index="7"]
+position = Vector3(-5, 1.63, -11.470)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Weapons" parent="Room2" index="7"]
+position = Vector3(-9, 1.63, 6.470)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Weapons" parent="Room3" index="7"]
+position = Vector3(-12, 1.63, -12.470)
+rotation_degrees = Vector3(0, 0, 0)

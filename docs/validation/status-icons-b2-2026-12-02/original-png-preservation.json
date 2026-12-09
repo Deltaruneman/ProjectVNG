@@ -1,0 +1,46 @@
+[
+  {
+    "id": "mark_wind",
+    "unchanged": true
+  },
+  {
+    "id": "mark_fire",
+    "unchanged": true
+  },
+  {
+    "id": "mark_ice",
+    "unchanged": true
+  },
+  {
+    "id": "mark_lightning",
+    "unchanged": true
+  },
+  {
+    "id": "buff_attack",
+    "unchanged": true
+  },
+  {
+    "id": "buff_speed",
+    "unchanged": true
+  },
+  {
+    "id": "buff_ice_shield",
+    "unchanged": true
+  },
+  {
+    "id": "buff_protection",
+    "unchanged": true
+  },
+  {
+    "id": "buff_strength",
+    "unchanged": true
+  },
+  {
+    "id": "effect_healing",
+    "unchanged": true
+  },
+  {
+    "id": "debuff_poison",
+    "unchanged": true
+  }
+]

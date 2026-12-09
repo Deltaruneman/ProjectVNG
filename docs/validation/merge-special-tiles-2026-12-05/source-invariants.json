@@ -1,0 +1,15 @@
+{
+  "cache_preserved": {
+    ".godot/global_script_class_cache.cfg": true,
+    ".godot/scene_groups_cache.cfg": true
+  },
+  "Grand_corrected_HEAD_preserved": {
+    "scenes/enemies/arcane/wizard_grandsolar_anims.tres": true,
+    "scenes/enemies/arcane/wizard_grandlunar_anims.tres": true
+  },
+  "existing_gridmaps_preserved": {
+    "levels/level_1/basement_1.tscn": true,
+    "levels/level_1/basement_2.tscn": true,
+    "levels/level_1/basement_3.tscn": true
+  }
+}

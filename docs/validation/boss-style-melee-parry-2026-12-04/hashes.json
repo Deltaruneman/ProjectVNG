@@ -1,0 +1,92 @@
+[
+  {
+    "file": "ui/boss_intro_title.gd",
+    "purpose": "Dark Fairy-inspired large dark typography, BOSS ENCOUNTER subtitle and animated angled accent banner with per-boss palette",
+    "sha256": "31b18a6e92b4d18d124814f3520c3abf3cc56f8441e0918d8a845f58f85bcfdc",
+    "trial_equal": true
+  },
+  {
+    "file": "ui/boss_health_fill.gdshader",
+    "purpose": "Recolor native red fill to boss palette while preserving original gold rim/black empty; use vertex modulation before sampling",
+    "sha256": "27123d5c99eb00b67478b6f5999588b6ac67d5ae7588abb3f2cfedbe3f8f0d57",
+    "trial_equal": true
+  },
+  {
+    "file": "ui/boss_health_hud.gd",
+    "purpose": "Original Fairy native HP textures/plain name treatment, no menu frame or numeric clutter, per-boss fill",
+    "sha256": "9cc37be571e3dc79af584bbc46dc110f86608bd21d81bb2307ec138a6c820a87",
+    "trial_equal": true
+  },
+  {
+    "file": "scripts/boss_catalog.gd",
+    "purpose": "Six existing boss accent colors shared by entrance and HP; encounter/reward identities unchanged",
+    "sha256": "dff05cd7e0f0c4b7788b20b9802f170af3711e233b4d529f5ec7f0aeb3bc4f22",
+    "trial_equal": true
+  },
+  {
+    "file": "scripts/boss_presentation.gd",
+    "purpose": "Use new entrance title/fade with original N199 native attack showcase/camera/pause/control lifecycle",
+    "sha256": "025ee1e98dcaaea78f051b225c238963cac7cd66feb84f9520de1ec0c23d28c0",
+    "trial_equal": true
+  },
+  {
+    "file": "scenes/player/melee_range_vfx.gd",
+    "purpose": "Tight per-frame opaque blade columns in existing UV crop so bright length matches physical footprint; original art/shape/timing unchanged",
+    "sha256": "d4ff6c2f892be1ff0ef8777715020dba37c4601d770dda6e8ce33e4a657747a6",
+    "trial_equal": true
+  },
+  {
+    "file": "scenes/player/parry.gd",
+    "purpose": "Neutral unarmed body and balanced shared suppression lease throughout window/recovery/success and every exit",
+    "sha256": "2540921dd480d11d0ede666ebd6261d9450948d15447815e6c2ad056ee19640a",
+    "trial_equal": true
+  },
+  {
+    "file": "ui/area_name_hud.gd",
+    "purpose": "Compact96px max plaque with6/8fonts, tight padding/ellipsis,4px left inset and bottom aligned to actual Player/Hud toolbar",
+    "sha256": "f2c9ebdbf838e71fd651f9f882f84aa8ac01e11ac7bc855ac6c8bbeb3f149aa5",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/melee_alignment_check.gd",
+    "purpose": "Guarded native8direction×5weapon visible width/depth and reach/pause/cancel/effect reuse plus all11bright blade frame measurements",
+    "sha256": "29f27361332e9b5e1e21a38d54ac4895c29d825d7f6b5cf64e3e107e16b5c145",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/melee_alignment_check.tscn",
+    "purpose": "Native alignment fixture scene retaining Bullets contract",
+    "sha256": "d95d02d36346a5d327e8dd5775c7014087168124da6900d606e51960a5dd7c68",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/melee_parry_edges_check.gd",
+    "purpose": "Actual B1 far-edge/outside native damage and once-per-strike checks for5weapons; real input parry window/recovery/timeout/independent hide owner/success attack cancel/lethal exit",
+    "sha256": "600854f0a8881572de4097f63f85a0720917923eeac48b6bdbd9974e8cbe0968",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/review_combat_check.gd",
+    "purpose": "Update intentional neutral parry/hidden blade expectations; preserve native success, keyboard contacts and furniture regression",
+    "sha256": "6245b631180622334069e27aa5298a7ced1ec12d31c94eb02dba9ab2be0b7b56",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/boss_presentation_check.gd",
+    "purpose": "Original-style and per-boss title/HP checks, actual GPU pixel hue validation; capture exact restoration in finished callback before ordinary follow resumes",
+    "sha256": "937aef79a4ead8936905fab2e2c23ef32cc96bd5d3d8b62ff127503f58c6ed5f",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/demon_slime_boss_check.gd",
+    "purpose": "Return shared phase title expectation to original PHASE1/2 style; mechanics/story/death/save checks retained",
+    "sha256": "d98e55e99258ce09decd25e6b2687df3ef7854098a43ad4344dc58448b38add3",
+    "trial_equal": true
+  },
+  {
+    "file": "tests/area_name_hud_check.gd",
+    "purpose": "Retain six-stage name/secret/lifetime coverage; test compact size/left inset/toolbar nonoverlap and bottom alignment in3window sizes",
+    "sha256": "103dd80537c665d7e9481731deedfe405e2f5511a4f172dea2e28506cc9c8469",
+    "trial_equal": true
+  }
+]

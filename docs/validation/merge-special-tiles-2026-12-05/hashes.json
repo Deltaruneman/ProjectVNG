@@ -1,0 +1,232 @@
+[
+  {
+    "path": ".gitignore",
+    "source": "a653db5926038ebd27c974741e67edf364a3cc7de9ddd8c0935501d9aacc66ab",
+    "trial": "a653db5926038ebd27c974741e67edf364a3cc7de9ddd8c0935501d9aacc66ab"
+  },
+  {
+    "path": "assets/grid_map/basement/checkpoint_stone_pillar.png",
+    "source": "0ea8e2bb672548fbd75fe7f63fa3cfd55cb71c63e2b8c7a6caf826956bd4ac8e",
+    "trial": "0ea8e2bb672548fbd75fe7f63fa3cfd55cb71c63e2b8c7a6caf826956bd4ac8e"
+  },
+  {
+    "path": "assets/grid_map/basement/checkpoint_stone_pillar.png.import",
+    "source": "3ba867c4ab45810e374beb98357b6b5bcbce59cc7aaddf363c27c042730c89d6",
+    "trial": "3ba867c4ab45810e374beb98357b6b5bcbce59cc7aaddf363c27c042730c89d6"
+  },
+  {
+    "path": "assets/grid_map/basement/full_lava.png",
+    "source": "5d9eac15bd3877632c09e6cb695aa8fe4a1c627ac79d75c60262a678b00c63e9",
+    "trial": "5d9eac15bd3877632c09e6cb695aa8fe4a1c627ac79d75c60262a678b00c63e9"
+  },
+  {
+    "path": "assets/grid_map/basement/full_lava.png.import",
+    "source": "7a944ab4bf14ef56e020c2421dc68c4417f57c27a9d21972557665351bd0746a",
+    "trial": "7a944ab4bf14ef56e020c2421dc68c4417f57c27a9d21972557665351bd0746a"
+  },
+  {
+    "path": "assets/grid_map/basement/lava_tile.png",
+    "source": "4c72e5fb1cc7493f44e05aa65870fd8262c1af96adc145df239dbb5275906114",
+    "trial": "4c72e5fb1cc7493f44e05aa65870fd8262c1af96adc145df239dbb5275906114"
+  },
+  {
+    "path": "assets/grid_map/basement/lava_tile.png.import",
+    "source": "d67f7608fde44ae0875b8520de03ca11dded7460455929f4895eade2b49be5e3",
+    "trial": "d67f7608fde44ae0875b8520de03ca11dded7460455929f4895eade2b49be5e3"
+  },
+  {
+    "path": "assets/grid_map/basement/magic-tile.png",
+    "source": "6ef6a48f19f3b9dbca870c93d13cb48b47278330d6de829a31c2bf8ffb7dfc0a",
+    "trial": "6ef6a48f19f3b9dbca870c93d13cb48b47278330d6de829a31c2bf8ffb7dfc0a"
+  },
+  {
+    "path": "assets/grid_map/basement/magic-tile.png.import",
+    "source": "c38e64d3b7bfd99ab5ba17129ebbe49c0c3e1a3f9cfa4795f599eb8a9e435c5e",
+    "trial": "c38e64d3b7bfd99ab5ba17129ebbe49c0c3e1a3f9cfa4795f599eb8a9e435c5e"
+  },
+  {
+    "path": "export_presets.cfg",
+    "source": "81f22073502bfeeddeb6366a34ecd7bbd9c46b689a332920614523b7941b4cbd",
+    "trial": "81f22073502bfeeddeb6366a34ecd7bbd9c46b689a332920614523b7941b4cbd"
+  },
+  {
+    "path": "levels/level_1/basement_1.tscn",
+    "source": "f2a2df3157d78b014a05633988bad72bc69a998e3151728d9a6bd24b7765a553",
+    "trial": "f2a2df3157d78b014a05633988bad72bc69a998e3151728d9a6bd24b7765a553"
+  },
+  {
+    "path": "levels/level_1/basement_2.tscn",
+    "source": "fe9d853b974ce8ae12ca8da173551f0e00f0419cff462aa45171b4ada12a8e00",
+    "trial": "fe9d853b974ce8ae12ca8da173551f0e00f0419cff462aa45171b4ada12a8e00"
+  },
+  {
+    "path": "levels/level_1/basement_3.tscn",
+    "source": "7e92e777bc11b575b660624ffa791bed07ce5396deb1e9b3c2c725c1e44c0c5e",
+    "trial": "7e92e777bc11b575b660624ffa791bed07ce5396deb1e9b3c2c725c1e44c0c5e"
+  },
+  {
+    "path": "levels/level_1/castle_guard_waves.tres",
+    "source": "ac964fe245ca7ae8848ea49006bc16fe1025ada78ea522c49fd8905e96d69f20",
+    "trial": "ac964fe245ca7ae8848ea49006bc16fe1025ada78ea522c49fd8905e96d69f20"
+  },
+  {
+    "path": "levels/level_1/castle_mixed_waves.tres",
+    "source": "14fbafbc0cfd2d396e6b0d1bb4c726e08d4e5959614b9e11ae7ed4ac8fad632d",
+    "trial": "14fbafbc0cfd2d396e6b0d1bb4c726e08d4e5959614b9e11ae7ed4ac8fad632d"
+  },
+  {
+    "path": "levels/objects/checkpoint/basement_checkpoint.tscn",
+    "source": "3d6968ac92c40f9f9e3b822c94391b8e852ba8e777e87550333c68b2e864f025",
+    "trial": "3d6968ac92c40f9f9e3b822c94391b8e852ba8e777e87550333c68b2e864f025"
+  },
+  {
+    "path": "levels/objects/checkpoint/checkpoint.gd",
+    "source": "0828ddc4601e349f881980e9de975a87f3b237c63144cd79f3cecbfd986fd084",
+    "trial": "0828ddc4601e349f881980e9de975a87f3b237c63144cd79f3cecbfd986fd084"
+  },
+  {
+    "path": "levels/objects/checkpoint/checkpoint.tscn",
+    "source": "4121c4a57c34ab29be91cb067aedc2069f9e617ca3f813f9e33e92387f32a806",
+    "trial": "4121c4a57c34ab29be91cb067aedc2069f9e617ca3f813f9e33e92387f32a806"
+  },
+  {
+    "path": "levels/objects/checkpoint/checkpoint_pillar.gdshader",
+    "source": "485d6a5466eb4e01bd21b328498ad86cc9d0f3567f409696a202e110cdd67bf9",
+    "trial": "485d6a5466eb4e01bd21b328498ad86cc9d0f3567f409696a202e110cdd67bf9"
+  },
+  {
+    "path": "levels/objects/checkpoint/checkpoint_pillar.gdshader.uid",
+    "source": "ba7babbb433642720a986ae32b55864f45f8d43b65cf432c5637149fb6923c2a",
+    "trial": "ba7babbb433642720a986ae32b55864f45f8d43b65cf432c5637149fb6923c2a"
+  },
+  {
+    "path": "levels/objects/checkpoint/checkpoint_runes.obj",
+    "source": "c61745891e486b28c9206cf17d3814c7175a8430084278e426a95303d4ca6cba",
+    "trial": "c61745891e486b28c9206cf17d3814c7175a8430084278e426a95303d4ca6cba"
+  },
+  {
+    "path": "levels/objects/checkpoint/checkpoint_runes.obj.import",
+    "source": "2ecd1f89209488ce1280c6640fc4e387985b1561ec6ff301d0a38c9bfd10320d",
+    "trial": "2ecd1f89209488ce1280c6640fc4e387985b1561ec6ff301d0a38c9bfd10320d"
+  },
+  {
+    "path": "levels/objects/checkpoint/checkpoint_stone.obj",
+    "source": "4415eb309554a8446f723f06a15c93c2f7af2d4032100f01e1c6d0998bddeddb",
+    "trial": "4415eb309554a8446f723f06a15c93c2f7af2d4032100f01e1c6d0998bddeddb"
+  },
+  {
+    "path": "levels/objects/checkpoint/checkpoint_stone.obj.import",
+    "source": "8bb5d336ab98827d837bfa630175a2f9da280c50547c773e768b61691fbf7ba3",
+    "trial": "8bb5d336ab98827d837bfa630175a2f9da280c50547c773e768b61691fbf7ba3"
+  },
+  {
+    "path": "levels/objects/lava_tile/lava_flagstone_crust.obj",
+    "source": "2e96a18e9e2ab167739ee92df040cd419d6f2d544ca8479333375b92f275207a",
+    "trial": "2e96a18e9e2ab167739ee92df040cd419d6f2d544ca8479333375b92f275207a"
+  },
+  {
+    "path": "levels/objects/lava_tile/lava_flagstone_crust.obj.import",
+    "source": "b9816cac32559f1aebda3a76d794a5091473d0ebcb46366d16896ac8cdcc64bc",
+    "trial": "b9816cac32559f1aebda3a76d794a5091473d0ebcb46366d16896ac8cdcc64bc"
+  },
+  {
+    "path": "levels/objects/lava_tile/lava_flagstone_frame.obj",
+    "source": "47256ee7749d1b4b51e3a59669eff6063b0002e94840b266edf9cd8f88a9288c",
+    "trial": "47256ee7749d1b4b51e3a59669eff6063b0002e94840b266edf9cd8f88a9288c"
+  },
+  {
+    "path": "levels/objects/lava_tile/lava_flagstone_frame.obj.import",
+    "source": "eb6a932d7844412c5c26834854da82fbdd61dad239bb94943cd1899bb56d8257",
+    "trial": "eb6a932d7844412c5c26834854da82fbdd61dad239bb94943cd1899bb56d8257"
+  },
+  {
+    "path": "levels/objects/lava_tile/lava_tile.gd",
+    "source": "31f93589b5c644167efe043f9ccd91395517a6e254643d1e0ad8afb8e8b76e8c",
+    "trial": "31f93589b5c644167efe043f9ccd91395517a6e254643d1e0ad8afb8e8b76e8c"
+  },
+  {
+    "path": "levels/objects/lava_tile/lava_tile.gd.uid",
+    "source": "e6002a9ff18ee649420ce5a30a8b1ccb8e3d82594f76c9f80a1ed30a77e7676d",
+    "trial": "e6002a9ff18ee649420ce5a30a8b1ccb8e3d82594f76c9f80a1ed30a77e7676d"
+  },
+  {
+    "path": "levels/objects/lava_tile/lava_tile.tscn",
+    "source": "abe9b7e3730201ac52f776e6160dfcf818fc233fba8b17555514886345d48dbf",
+    "trial": "abe9b7e3730201ac52f776e6160dfcf818fc233fba8b17555514886345d48dbf"
+  },
+  {
+    "path": "levels/objects/magic_tile/magic_engraving.gdshader",
+    "source": "bfc289f1cedfee32eba7ebdd2a72cbccf41b697f382d2418eb2217fcc85dcf35",
+    "trial": "bfc289f1cedfee32eba7ebdd2a72cbccf41b697f382d2418eb2217fcc85dcf35"
+  },
+  {
+    "path": "levels/objects/magic_tile/magic_engraving.gdshader.uid",
+    "source": "053df9d26d5518a4e1f46e7362cb62ef8476bbc77025ce3f2034a4baf06f6d30",
+    "trial": "053df9d26d5518a4e1f46e7362cb62ef8476bbc77025ce3f2034a4baf06f6d30"
+  },
+  {
+    "path": "levels/objects/magic_tile/magic_flagstone.obj",
+    "source": "6f57f3af6f0b800bc0c462afd283b8bdacc2734f2a96ad33c64414697c2201ee",
+    "trial": "6f57f3af6f0b800bc0c462afd283b8bdacc2734f2a96ad33c64414697c2201ee"
+  },
+  {
+    "path": "levels/objects/magic_tile/magic_flagstone.obj.import",
+    "source": "ad671c0688e1dfb37af2c6115b8e2f5a2b3f4164c84b5334040afc273b6c870e",
+    "trial": "ad671c0688e1dfb37af2c6115b8e2f5a2b3f4164c84b5334040afc273b6c870e"
+  },
+  {
+    "path": "levels/objects/magic_tile/magic_tile.gd",
+    "source": "f02c0fdd017e7ebe21eed4ef0aade3167669dd36ca0ef0bfae585c4349b699be",
+    "trial": "f02c0fdd017e7ebe21eed4ef0aade3167669dd36ca0ef0bfae585c4349b699be"
+  },
+  {
+    "path": "levels/objects/magic_tile/magic_tile.gd.uid",
+    "source": "ba36b41f9e27aed5f803353e0edfbe461cda1b5296c59fc8b838147071a994f8",
+    "trial": "ba36b41f9e27aed5f803353e0edfbe461cda1b5296c59fc8b838147071a994f8"
+  },
+  {
+    "path": "levels/objects/magic_tile/magic_tile.tscn",
+    "source": "7ab83b2d60089845f38e0ba6e3847ad8738aea960dbe5e2944865f46d5cae8a2",
+    "trial": "7ab83b2d60089845f38e0ba6e3847ad8738aea960dbe5e2944865f46d5cae8a2"
+  },
+  {
+    "path": "levels/objects/spike_tile/spike_tile.gd",
+    "source": "3f92d77ba4b283e3e08fc1dff064171114c26ac276e3f8d54ba21e7fedfdddec",
+    "trial": "3f92d77ba4b283e3e08fc1dff064171114c26ac276e3f8d54ba21e7fedfdddec"
+  },
+  {
+    "path": "levels/objects/spike_tile/spike_tile.gd.uid",
+    "source": "cffa185211287b52e764045be3c1d591cb00dde2c7343d2d215476f6ea388dc0",
+    "trial": "cffa185211287b52e764045be3c1d591cb00dde2c7343d2d215476f6ea388dc0"
+  },
+  {
+    "path": "levels/objects/spike_tile/spike_tile.tscn",
+    "source": "2f5d59b6b20bda1308a9bcc205b7cd01047003f6eed53697be30dc093ba00b75",
+    "trial": "2f5d59b6b20bda1308a9bcc205b7cd01047003f6eed53697be30dc093ba00b75"
+  },
+  {
+    "path": "levels/objects/tile_art/uneven_flagstone.tres",
+    "source": "384b881f92df9518f5cb6f6dffeb5ac6415ee17b75156d19fd80f1d742761873",
+    "trial": "384b881f92df9518f5cb6f6dffeb5ac6415ee17b75156d19fd80f1d742761873"
+  },
+  {
+    "path": "scenes/enemies/arcane/wizard_grandlunar_anims.tres",
+    "source": "d6091b938f4947220e2032c9a8336f4cb42773ac2e6de840ca38c5760e2b0bb9",
+    "trial": "d6091b938f4947220e2032c9a8336f4cb42773ac2e6de840ca38c5760e2b0bb9"
+  },
+  {
+    "path": "scenes/enemies/arcane/wizard_grandsolar_anims.tres",
+    "source": "59fd0687f208a2e4156c50f7b6c547b1d8e823cd58308c9cdb0c5d26aba0b021",
+    "trial": "59fd0687f208a2e4156c50f7b6c547b1d8e823cd58308c9cdb0c5d26aba0b021"
+  },
+  {
+    "path": "tests/special_tiles_merge_check.gd",
+    "source": "6c28e3b6dd1f3d22bc3366e8eeea6d34683f4653ba8e732d6f4414769a9e5bf1",
+    "trial": "6c28e3b6dd1f3d22bc3366e8eeea6d34683f4653ba8e732d6f4414769a9e5bf1"
+  },
+  {
+    "path": "tests/special_tiles_merge_check.gd.uid",
+    "source": "263fa7fcf52a42417b614c934766044b2a50d82f58eb0eafd55530eb6586f5b8",
+    "trial": "263fa7fcf52a42417b614c934766044b2a50d82f58eb0eafd55530eb6586f5b8"
+  }
+]

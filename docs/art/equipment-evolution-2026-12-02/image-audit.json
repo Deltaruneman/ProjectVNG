@@ -1,0 +1,167 @@
+[
+  {
+    "file": "armor_light.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 979996,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 1,
+    "visibleBounds": [
+      188,
+      151,
+      1065,
+      1126
+    ],
+    "sha256": "9467c6b054b326aa337fbff6d387981c93f29c2ed6f9090cbbf79d3df0c3c870"
+  },
+  {
+    "file": "armor_guard.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 921514,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 1,
+    "visibleBounds": [
+      135,
+      154,
+      1119,
+      1133
+    ],
+    "sha256": "bdd7ac566d61b5adff981306f47dbafa07cfab2587102bd3f97d4ca6ea5fe252"
+  },
+  {
+    "file": "armor_heavy.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 712536,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 1,
+    "visibleBounds": [
+      43,
+      104,
+      1210,
+      1187
+    ],
+    "sha256": "27c4f671cba64e9c523f9efc9c2ff50ba8ca6a0b92f94f1d8bca91776ff53c9d"
+  },
+  {
+    "file": "sword_evolution_1.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1193591,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 0,
+    "visibleBounds": [
+      72,
+      30,
+      1110,
+      1168
+    ],
+    "sha256": "901dfc3c88ee1e54a88ee81eb4faa73a7c59eee547e90495e8202b4c48ec4477"
+  },
+  {
+    "file": "axe_evolution_1.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1166279,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 1,
+    "visibleBounds": [
+      36,
+      38,
+      1191,
+      1205
+    ],
+    "sha256": "daa02eac9ebe37cb5cfd996910c77c05f112cf42c2d12e0cc21b50ceec8346ea"
+  },
+  {
+    "file": "spear_evolution_1.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1398051,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 1,
+    "visibleBounds": [
+      33,
+      28,
+      1209,
+      1237
+    ],
+    "sha256": "48bd216018b941a737ffe247b18295199fa42190036db21d05cb9d24201bd9fb"
+  },
+  {
+    "file": "dagger_evolution_1.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1149634,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 0,
+    "visibleBounds": [
+      140,
+      99,
+      1064,
+      1112
+    ],
+    "sha256": "6535eaf7073b66546c676d5d8b9b6ade2a978aa204d73be602b143be4de3e575"
+  },
+  {
+    "file": "sword_evolution_2.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1102417,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 1,
+    "visibleBounds": [
+      45,
+      16,
+      1114,
+      1169
+    ],
+    "sha256": "12c6e86254cd16335bb7db5f175a1fd66a440b98b1303b65a3c0e16fa3f75f5f"
+  },
+  {
+    "file": "axe_evolution_2.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1112714,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 1,
+    "visibleBounds": [
+      12,
+      12,
+      1190,
+      1198
+    ],
+    "sha256": "35d4182cf7efd0c5ab27e632db4507d1ace7a70fb2db4e3b8fba48d7f6756b04"
+  },
+  {
+    "file": "spear_evolution_2.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1353422,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 2,
+    "visibleBounds": [
+      17,
+      10,
+      1210,
+      1240
+    ],
+    "sha256": "2a67974a06d99e9efe94664a2f127af204bc2a2d9588fd30757a469fdc7cc556"
+  },
+  {
+    "file": "dagger_evolution_2.png",
+    "width": 1254,
+    "height": 1254,
+    "transparentPixels": 1053605,
+    "visibleEdgePixels": 0,
+    "maxEdgeAlpha": 1,
+    "visibleBounds": [
+      83,
+      45,
+      1070,
+      1124
+    ],
+    "sha256": "edb533528667fd63f8187f4eebcdf44f47f38a98fb0d74b5f34271ba8071ab58"
+  }
+]

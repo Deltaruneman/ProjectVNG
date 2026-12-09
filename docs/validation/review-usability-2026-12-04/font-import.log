@@ -1,0 +1,387 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Cannot open file 'res://.godot/imported/NotoSans.ttf-e56c2ac5ed53b41091beec33e5b54e85.fontdata'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+ERROR: Failed loading resource: res://.godot/imported/NotoSans.ttf-e56c2ac5ed53b41091beec33e5b54e85.fontdata.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://assets/fonts/Noto/NotoSans.ttf.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: res://ui/readable_theme.tres:4 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/fonts/Noto/NotoSans.ttf.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+ERROR: res://ui/readable_theme.tres:4 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/fonts/Noto/NotoSans.ttf.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+ERROR: Failed loading resource: res://ui/readable_theme.tres.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Error loading custom project theme 'res://ui/readable_theme.tres'
+   at: initialize_theme (scene/theme/theme_db.cpp:74)
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+[  66% ] first_scan_filesystem | Initializing plugins...
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+WARNING: UID duplicate detected between res://levels/level_1/basement_expansion/b1_waves.tres and res://levels/level_1/basement_compact/b1_skirmish.tres.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://levels/level_1/basement_expansion/b2_waves.tres and res://levels/level_1/basement_compact/b2_skirmish.tres.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+[   0% ] update_scripts_classes | Started Registering global classes... (10 steps)
+[   0% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started Scanning actions... (104 steps)
+[   0% ] _update_scan_actions | NotoSans.ttf
+[   0% ] _update_scan_actions | NotoSerif.ttf
+[   1% ] _update_scan_actions | frame_01.png
+[   2% ] _update_scan_actions | frame_02.png
+[   3% ] _update_scan_actions | frame_03.png
+[   4% ] _update_scan_actions | frame_04.png
+[   5% ] _update_scan_actions | concerned.png
+[   6% ] _update_scan_actions | determined.png
+[   7% ] _update_scan_actions | happy.png
+[   8% ] _update_scan_actions | neutral.png
+[   9% ] _update_scan_actions | broken_cuff.png
+[  10% ] _update_scan_actions | escape_map.png
+[  11% ] _update_scan_actions | prison_key.png
+[  12% ] _update_scan_actions | supply_crate.png
+[  13% ] _update_scan_actions | back.png
+[  14% ] _update_scan_actions | front.png
+[  15% ] _update_scan_actions | left.png
+[  16% ] _update_scan_actions | right.png
+[  17% ] _update_scan_actions | sheet.png
+[  18% ] _update_scan_actions | frame_01.png
+[  19% ] _update_scan_actions | frame_02.png
+[  20% ] _update_scan_actions | frame_03.png
+[  20% ] _update_scan_actions | frame_04.png
+[  21% ] _update_scan_actions | concerned.png
+[  22% ] _update_scan_actions | determined.png
+[  23% ] _update_scan_actions | happy.png
+[  24% ] _update_scan_actions | neutral.png
+[  25% ] _update_scan_actions | healing_potion.png
+[  26% ] _update_scan_actions | herb_planter.png
+[  27% ] _update_scan_actions | medicinal_herbs.png
+[  28% ] _update_scan_actions | mortar_pestle.png
+[  29% ] _update_scan_actions | back.png
+[  30% ] _update_scan_actions | front.png
+[  31% ] _update_scan_actions | left.png
+[  32% ] _update_scan_actions | right.png
+[  33% ] _update_scan_actions | sheet.png
+[  34% ] _update_scan_actions | frame_01.png
+[  35% ] _update_scan_actions | frame_02.png
+[  36% ] _update_scan_actions | frame_03.png
+[  37% ] _update_scan_actions | frame_04.png
+[  38% ] _update_scan_actions | concerned.png
+[  39% ] _update_scan_actions | determined.png
+[  40% ] _update_scan_actions | happy.png
+[  40% ] _update_scan_actions | neutral.png
+[  41% ] _update_scan_actions | brass_lantern.png
+[  42% ] _update_scan_actions | lamp_oil.png
+[  43% ] _update_scan_actions | rune_tablet.png
+[  44% ] _update_scan_actions | unlit_torch.png
+[  45% ] _update_scan_actions | back.png
+[  46% ] _update_scan_actions | front.png
+[  47% ] _update_scan_actions | left.png
+[  48% ] _update_scan_actions | right.png
+[  49% ] _update_scan_actions | sheet.png
+[  50% ] _update_scan_actions | frame_01.png
+[  51% ] _update_scan_actions | frame_02.png
+[  52% ] _update_scan_actions | frame_03.png
+[  53% ] _update_scan_actions | frame_04.png
+[  54% ] _update_scan_actions | concerned.png
+[  55% ] _update_scan_actions | determined.png
+[  56% ] _update_scan_actions | happy.png
+[  57% ] _update_scan_actions | neutral.png
+[  58% ] _update_scan_actions | blank_signpost.png
+[  59% ] _update_scan_actions | delivery_scroll.png
+[  60% ] _update_scan_actions | messenger_satchel.png
+[  60% ] _update_scan_actions | sealed_letter.png
+[  61% ] _update_scan_actions | back.png
+[  62% ] _update_scan_actions | front.png
+[  63% ] _update_scan_actions | left.png
+[  64% ] _update_scan_actions | right.png
+[  65% ] _update_scan_actions | sheet.png
+[  66% ] _update_scan_actions | frame_01.png
+[  67% ] _update_scan_actions | frame_02.png
+[  68% ] _update_scan_actions | frame_03.png
+[  69% ] _update_scan_actions | frame_04.png
+[  70% ] _update_scan_actions | concerned.png
+[  71% ] _update_scan_actions | determined.png
+[  72% ] _update_scan_actions | happy.png
+[  73% ] _update_scan_actions | neutral.png
+[  74% ] _update_scan_actions | archive_chest.png
+[  75% ] _update_scan_actions | magnifying_glass.png
+[  76% ] _update_scan_actions | research_journal.png
+[  77% ] _update_scan_actions | torn_manuscript.png
+[  78% ] _update_scan_actions | back.png
+[  79% ] _update_scan_actions | front.png
+[  80% ] _update_scan_actions | left.png
+[  80% ] _update_scan_actions | right.png
+[  81% ] _update_scan_actions | sheet.png
+[  82% ] _update_scan_actions | frame_01.png
+[  83% ] _update_scan_actions | frame_02.png
+[  84% ] _update_scan_actions | frame_03.png
+[  85% ] _update_scan_actions | frame_04.png
+[  86% ] _update_scan_actions | concerned.png
+[  87% ] _update_scan_actions | determined.png
+[  88% ] _update_scan_actions | happy.png
+[  89% ] _update_scan_actions | neutral.png
+[  90% ] _update_scan_actions | practice_sword.png
+[  91% ] _update_scan_actions | training_dummy.png
+[  92% ] _update_scan_actions | training_medal.png
+[  93% ] _update_scan_actions | training_shield.png
+[  94% ] _update_scan_actions | back.png
+[  95% ] _update_scan_actions | front.png
+[  96% ] _update_scan_actions | left.png
+[  97% ] _update_scan_actions | right.png
+[  98% ] _update_scan_actions | sheet.png
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started (Re)Importing Assets (102 steps)
+[   0% ] reimport | Preparing files to reimport...
+[   0% ] reimport | Preparing files to reimport...
+[   1% ] reimport | Preparing files to reimport...
+[   2% ] reimport | Preparing files to reimport...
+[   3% ] reimport | Preparing files to reimport...
+[   4% ] reimport | Preparing files to reimport...
+[   5% ] reimport | Preparing files to reimport...
+[   6% ] reimport | Preparing files to reimport...
+[   7% ] reimport | Preparing files to reimport...
+[   8% ] reimport | Preparing files to reimport...
+[   9% ] reimport | Preparing files to reimport...
+[  10% ] reimport | Preparing files to reimport...
+[  11% ] reimport | Preparing files to reimport...
+[  12% ] reimport | Preparing files to reimport...
+[  13% ] reimport | Preparing files to reimport...
+[  14% ] reimport | Preparing files to reimport...
+[  15% ] reimport | Preparing files to reimport...
+[  16% ] reimport | Preparing files to reimport...
+[  17% ] reimport | Preparing files to reimport...
+[  18% ] reimport | Preparing files to reimport...
+[  19% ] reimport | Preparing files to reimport...
+[  20% ] reimport | Preparing files to reimport...
+[  21% ] reimport | Preparing files to reimport...
+[  22% ] reimport | Preparing files to reimport...
+[  23% ] reimport | Preparing files to reimport...
+[  24% ] reimport | Preparing files to reimport...
+[  25% ] reimport | Preparing files to reimport...
+[  26% ] reimport | Preparing files to reimport...
+[  27% ] reimport | Preparing files to reimport...
+[  28% ] reimport | Preparing files to reimport...
+[  29% ] reimport | Preparing files to reimport...
+[  30% ] reimport | Preparing files to reimport...
+[  31% ] reimport | Preparing files to reimport...
+[  32% ] reimport | Preparing files to reimport...
+[  33% ] reimport | Preparing files to reimport...
+[  33% ] reimport | Preparing files to reimport...
+[  34% ] reimport | Preparing files to reimport...
+[  35% ] reimport | Preparing files to reimport...
+[  36% ] reimport | Preparing files to reimport...
+[  37% ] reimport | Preparing files to reimport...
+[  38% ] reimport | Preparing files to reimport...
+[  39% ] reimport | Preparing files to reimport...
+[  40% ] reimport | Preparing files to reimport...
+[  41% ] reimport | Preparing files to reimport...
+[  42% ] reimport | Preparing files to reimport...
+[  43% ] reimport | Preparing files to reimport...
+[  44% ] reimport | Preparing files to reimport...
+[  45% ] reimport | Preparing files to reimport...
+[  46% ] reimport | Preparing files to reimport...
+[  47% ] reimport | Preparing files to reimport...
+[  48% ] reimport | Preparing files to reimport...
+[  49% ] reimport | Preparing files to reimport...
+[  50% ] reimport | Preparing files to reimport...
+[  51% ] reimport | Preparing files to reimport...
+[  52% ] reimport | Preparing files to reimport...
+[  53% ] reimport | Preparing files to reimport...
+[  54% ] reimport | Preparing files to reimport...
+[  55% ] reimport | Preparing files to reimport...
+[  56% ] reimport | Preparing files to reimport...
+[  57% ] reimport | Preparing files to reimport...
+[  58% ] reimport | Preparing files to reimport...
+[  59% ] reimport | Preparing files to reimport...
+[  60% ] reimport | Preparing files to reimport...
+[  61% ] reimport | Preparing files to reimport...
+[  62% ] reimport | Preparing files to reimport...
+[  63% ] reimport | Preparing files to reimport...
+[  64% ] reimport | Preparing files to reimport...
+[  65% ] reimport | Preparing files to reimport...
+[  66% ] reimport | Preparing files to reimport...
+[  66% ] reimport | Preparing files to reimport...
+[  67% ] reimport | Preparing files to reimport...
+[  68% ] reimport | Preparing files to reimport...
+[  69% ] reimport | Preparing files to reimport...
+[  70% ] reimport | Preparing files to reimport...
+[  71% ] reimport | Preparing files to reimport...
+[  72% ] reimport | Preparing files to reimport...
+[  73% ] reimport | Preparing files to reimport...
+[  74% ] reimport | Preparing files to reimport...
+[  75% ] reimport | Preparing files to reimport...
+[  76% ] reimport | Preparing files to reimport...
+[  77% ] reimport | Preparing files to reimport...
+[  78% ] reimport | Preparing files to reimport...
+[  79% ] reimport | Preparing files to reimport...
+[  80% ] reimport | Preparing files to reimport...
+[  81% ] reimport | Preparing files to reimport...
+[  82% ] reimport | Preparing files to reimport...
+[  83% ] reimport | Preparing files to reimport...
+[  84% ] reimport | Preparing files to reimport...
+[  85% ] reimport | Preparing files to reimport...
+[  86% ] reimport | Preparing files to reimport...
+[  87% ] reimport | Preparing files to reimport...
+[  88% ] reimport | Preparing files to reimport...
+[  89% ] reimport | Preparing files to reimport...
+[  90% ] reimport | Preparing files to reimport...
+[  91% ] reimport | Preparing files to reimport...
+[  92% ] reimport | Preparing files to reimport...
+[  93% ] reimport | Preparing files to reimport...
+[  94% ] reimport | Preparing files to reimport...
+[  95% ] reimport | Preparing files to reimport...
+[  96% ] reimport | Preparing files to reimport...
+[  97% ] reimport | Preparing files to reimport...
+[  98% ] reimport | Preparing files to reimport...
+[   0% ] reimport | Executing pre-reimport operations...
+[   0% ] reimport | neutral.png
+[   0% ] reimport | happy.png
+[   1% ] reimport | determined.png
+[   2% ] reimport | concerned.png
+[   3% ] reimport | frame_04.png
+[   4% ] reimport | frame_03.png
+[   5% ] reimport | frame_02.png
+[   6% ] reimport | frame_01.png
+[   7% ] reimport | sheet.png
+[   8% ] reimport | right.png
+[   9% ] reimport | left.png
+[  10% ] reimport | front.png
+[  11% ] reimport | back.png
+[  12% ] reimport | sealed_letter.png
+[  13% ] reimport | messenger_satchel.png
+[  14% ] reimport | delivery_scroll.png
+[  15% ] reimport | blank_signpost.png
+[  16% ] reimport | neutral.png
+[  17% ] reimport | happy.png
+[  18% ] reimport | determined.png
+[  19% ] reimport | concerned.png
+[  20% ] reimport | frame_04.png
+[  21% ] reimport | frame_03.png
+[  22% ] reimport | frame_02.png
+[  23% ] reimport | frame_01.png
+[  24% ] reimport | sheet.png
+[  25% ] reimport | right.png
+[  26% ] reimport | left.png
+[  27% ] reimport | front.png
+[  28% ] reimport | back.png
+[  29% ] reimport | training_shield.png
+[  30% ] reimport | training_medal.png
+[  31% ] reimport | training_dummy.png
+[  32% ] reimport | practice_sword.png
+[  33% ] reimport | neutral.png
+[  33% ] reimport | happy.png
+[  34% ] reimport | determined.png
+[  35% ] reimport | concerned.png
+[  36% ] reimport | frame_04.png
+[  37% ] reimport | frame_03.png
+[  38% ] reimport | frame_02.png
+[  39% ] reimport | frame_01.png
+[  40% ] reimport | sheet.png
+[  41% ] reimport | right.png
+[  42% ] reimport | left.png
+[  43% ] reimport | front.png
+[  44% ] reimport | back.png
+[  45% ] reimport | torn_manuscript.png
+[  46% ] reimport | research_journal.png
+[  47% ] reimport | magnifying_glass.png
+[  48% ] reimport | archive_chest.png
+[  49% ] reimport | neutral.png
+[  50% ] reimport | happy.png
+[  51% ] reimport | determined.png
+[  52% ] reimport | concerned.png
+[  53% ] reimport | frame_04.png
+[  54% ] reimport | frame_03.png
+[  55% ] reimport | frame_02.png
+[  56% ] reimport | frame_01.png
+[  57% ] reimport | sheet.png
+[  58% ] reimport | right.png
+[  59% ] reimport | left.png
+[  60% ] reimport | front.png
+[  61% ] reimport | back.png
+[  62% ] reimport | supply_crate.png
+[  63% ] reimport | prison_key.png
+[  64% ] reimport | escape_map.png
+[  65% ] reimport | broken_cuff.png
+[  66% ] reimport | neutral.png
+[  66% ] reimport | happy.png
+[  67% ] reimport | determined.png
+[  68% ] reimport | concerned.png
+[  69% ] reimport | frame_04.png
+[  70% ] reimport | frame_03.png
+[  71% ] reimport | frame_02.png
+[  72% ] reimport | frame_01.png
+[  73% ] reimport | sheet.png
+[  74% ] reimport | right.png
+[  75% ] reimport | left.png
+[  76% ] reimport | front.png
+[  77% ] reimport | back.png
+[  78% ] reimport | unlit_torch.png
+[  79% ] reimport | rune_tablet.png
+[  80% ] reimport | lamp_oil.png
+[  81% ] reimport | brass_lantern.png
+[  82% ] reimport | neutral.png
+[  83% ] reimport | happy.png
+[  84% ] reimport | determined.png
+[  85% ] reimport | concerned.png
+[  86% ] reimport | frame_04.png
+[  87% ] reimport | frame_03.png
+[  88% ] reimport | frame_02.png
+[  89% ] reimport | frame_01.png
+[  90% ] reimport | sheet.png
+[  91% ] reimport | right.png
+[  92% ] reimport | left.png
+[  93% ] reimport | front.png
+[  94% ] reimport | back.png
+[  95% ] reimport | mortar_pestle.png
+[  96% ] reimport | medicinal_herbs.png
+[  97% ] reimport | herb_planter.png
+[  98% ] reimport | healing_potion.png
+[  99% ] reimport | Finalizing Asset Import...
+[ DONE ] reimport
+
+[   0% ] reimport | Started (Re)Importing Assets (102 steps)
+[   0% ] reimport | Executing post-reimport operations...
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[  33% ] loading_editor_layout | Reopening scenes...
+[  50% ] loading_editor_layout | Loading central editor layout...
+[  66% ] loading_editor_layout | Loading plugin window layout...
+[  83% ] loading_editor_layout | Editor layout ready.
+[ DONE ] loading_editor_layout
+

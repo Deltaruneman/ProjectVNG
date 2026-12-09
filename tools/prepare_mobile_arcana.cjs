@@ -1,0 +1,11 @@
+// Deterministic alpha-bound crop and nearest-neighbor export; never regenerates art.
+const fs=require('fs'),path=require('path');
+const sharp=require(process.env.ARCANA_SHARP || 'sharp');
+const {PNG}=require(process.env.ARCANA_PNGJS || 'pngjs');
+const root=path.resolve(__dirname,'..');
+const source=path.join(root,'docs/art/mobile-controls-2026-12-03/source');
+const out=path.join(root,'assets/ui/mobile_arcana_v1');
+function bounds(name){const p=PNG.sync.read(fs.readFileSync(path.join(source,name+'.png')));let l=p.width,t=p.height,r=0,b=0,clear=0;for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++){if(p.data[(y*p.width+x)*4+3]>8){l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x);b=Math.max(b,y)}else clear++}if(!clear)throw Error(name+' has no transparent pixels');return {name,width:p.width,height:p.height,l,t,r,b,clear}}
+(async()=>{const all=['joystick-base','joystick-handle','button-normal','button-pressed'].map(bounds);const a=all[2],b=all[3];const union={l:Math.min(a.l,b.l),t:Math.min(a.t,b.t),r:Math.max(a.r,b.r),b:Math.max(a.b,b.b)};for(const item of all){const v=item.name.startsWith('button')?union:item;const span=Math.max(v.r-v.l+1,v.b-v.t+1);const cx=(v.l+v.r+1)/2,cy=(v.t+v.b+1)/2;const left=Math.max(0,Math.floor(cx-span/2)-4),top=Math.max(0,Math.floor(cy-span/2)-4);const side=Math.min(span+8,item.width-left,item.height-top);const target=item.name==='joystick-handle'?64:128;await sharp(path.join(source,item.name+'.png')).extract({left,top,width:side,height:side}).resize(target,target,{kernel:'nearest'}).png().toFile(path.join(out,item.name+'.png'));item.crop={left,top,side};item.target=target;}
+await sharp({create:{width:640,height:180,channels:4,background:'#211829'}}).composite(await Promise.all(all.map(async(v,i)=>({input:await sharp(path.join(out,v.name+'.png')).resize(128,128,{kernel:'nearest'}).toBuffer(),left:16+i*160,top:24})))).png().toFile(path.join(root,'docs/art/mobile-controls-2026-12-03/contact-sheet.png'));
+fs.writeFileSync(path.join(root,'docs/art/mobile-controls-2026-12-03/preparation.json'),JSON.stringify(all,null,2));console.log('Prepared 4 transparent assets; matched crop for both button states.');})().catch(e=>{console.error(e);process.exitCode=1});

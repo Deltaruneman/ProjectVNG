@@ -1,0 +1,11 @@
+extends SceneTree
+func _initialize() -> void:
+	_run.call_deferred()
+func _run() -> void:
+	var catalog := load("res://scripts/item_catalog.gd")
+	for kind in ["sword", "axe", "spear", "dagger"]:
+		var atlas: AtlasTexture = catalog.texture(kind, true)
+		var original: Image = atlas.atlas.get_image().get_region(Rect2i(atlas.region))
+		original.save_png("user://n163-reference-" + kind + ".png")
+		print("ORIGINAL_REFERENCE ", kind, " region=", atlas.region)
+	quit()

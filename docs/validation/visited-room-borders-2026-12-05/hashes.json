@@ -1,0 +1,32 @@
+[
+  {
+    "path": "levels/level_1/exploration_fog.gd",
+    "source": "830fa4fd64db5621d49470358ed4f691400b012582bffe68ca4e2c1ea874cca8",
+    "trial": "830fa4fd64db5621d49470358ed4f691400b012582bffe68ca4e2c1ea874cca8"
+  },
+  {
+    "path": "levels/level_1/visibility_regions.gd",
+    "source": "2dcac2bc5e95802b16de4905610042a20c0bcd88290e9bbce0288d47e7f6ca58",
+    "trial": "2dcac2bc5e95802b16de4905610042a20c0bcd88290e9bbce0288d47e7f6ca58"
+  },
+  {
+    "path": "scenes/camera/wall_occlusion.gd",
+    "source": "19097a35b0f7064c678a07d338bf0cc98346919df3e06d090fa1c6826c9f3e9a",
+    "trial": "19097a35b0f7064c678a07d338bf0cc98346919df3e06d090fa1c6826c9f3e9a"
+  },
+  {
+    "path": "tests/room_visibility_check.gd",
+    "source": "b4c294f2cdf3ac77e1f9361893c8110dd5bcd9852732afaf5a7b8fb5650bf53f",
+    "trial": "b4c294f2cdf3ac77e1f9361893c8110dd5bcd9852732afaf5a7b8fb5650bf53f"
+  },
+  {
+    "path": "tests/room_border_check.gd",
+    "source": "3dcf658b295dcea4cb11b88095e9c5c5af854af4752d3c8f92a7518952d42a7c",
+    "trial": "3dcf658b295dcea4cb11b88095e9c5c5af854af4752d3c8f92a7518952d42a7c"
+  },
+  {
+    "path": "tests/room_border_check.gd.uid",
+    "source": "00d988a6f0b8aa9e96a320922d2c29c6fcb2c8163103d19e4600802b86587294",
+    "trial": "00d988a6f0b8aa9e96a320922d2c29c6fcb2c8163103d19e4600802b86587294"
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "path": "levels/stage.gd",
+    "source": "ce19fb1c1c4b64f4abb872050679daa431a75e00033e08c7dbf130531241bfed",
+    "trial": "ce19fb1c1c4b64f4abb872050679daa431a75e00033e08c7dbf130531241bfed"
+  },
+  {
+    "path": "scenes/player/player.gd",
+    "source": "8d1feb3e427e858482287e39f816e64cdcebeb4cc12f577e3b1f853ff81254ce",
+    "trial": "8d1feb3e427e858482287e39f816e64cdcebeb4cc12f577e3b1f853ff81254ce"
+  },
+  {
+    "path": "scenes/player/parry.gd",
+    "source": "4e201a5d9854db2fe9858caf9c4cf7db9c6678257918d3f22512c697b09dcef5",
+    "trial": "4e201a5d9854db2fe9858caf9c4cf7db9c6678257918d3f22512c697b09dcef5"
+  },
+  {
+    "path": "scenes/player/states/weapon_attack.gd",
+    "source": "c94abbc81f1fd3754e391691a38768990778c50f3c7f76a8513ee8b3b26cecb8",
+    "trial": "c94abbc81f1fd3754e391691a38768990778c50f3c7f76a8513ee8b3b26cecb8"
+  },
+  {
+    "path": "scenes/player/states/skillstate.gd",
+    "source": "3f3994845dc18a5c9bf0d47f67b1012f8b0e0ad76857f9789cab4ac5e40d8c8f",
+    "trial": "3f3994845dc18a5c9bf0d47f67b1012f8b0e0ad76857f9789cab4ac5e40d8c8f"
+  },
+  {
+    "path": "scenes/player/weapon/floating_blade.gd",
+    "source": "86bde530e9ef880644ccd27c0df98877eb012467b1632001c77faff3fecd2a99",
+    "trial": "86bde530e9ef880644ccd27c0df98877eb012467b1632001c77faff3fecd2a99"
+  },
+  {
+    "path": "ui/player_hud.gd",
+    "source": "0b22fb53b93f181915c76fe94d242eb512ece94856ae00031bfbcdcb7e513f98",
+    "trial": "0b22fb53b93f181915c76fe94d242eb512ece94856ae00031bfbcdcb7e513f98"
+  },
+  {
+    "path": "ui/skill_tree_layout.gd",
+    "source": "77222ff1e011dd103c3a0b069a5803ecb5d6cc7e44a7255a76099c8c2aae5dd9",
+    "trial": "77222ff1e011dd103c3a0b069a5803ecb5d6cc7e44a7255a76099c8c2aae5dd9"
+  },
+  {
+    "path": "ui/skill_tree_node.gd",
+    "source": "884e2957b84289c438b2342b84320107bc05ae77424e45104a24c4db094b6331",
+    "trial": "884e2957b84289c438b2342b84320107bc05ae77424e45104a24c4db094b6331"
+  },
+  {
+    "path": "scripts/autoload/game_manager.gd",
+    "source": "554512bf740887b33f05bca59c72d2c85de3b5536a3a07f645f9290f1dd21f2c",
+    "trial": "554512bf740887b33f05bca59c72d2c85de3b5536a3a07f645f9290f1dd21f2c"
+  },
+  {
+    "path": "scripts/autoload/save_system.gd",
+    "source": "e2b609bc561f0f657cd865947aa0ebb5bf2569b3658dc974471824bc4eda07fa",
+    "trial": "e2b609bc561f0f657cd865947aa0ebb5bf2569b3658dc974471824bc4eda07fa"
+  },
+  {
+    "path": "scripts/autoload/game_settings.gd",
+    "source": "04e868166dcd324eb4c0379ba45c5976199f5535a454005145eb54220b6592b8",
+    "trial": "04e868166dcd324eb4c0379ba45c5976199f5535a454005145eb54220b6592b8"
+  },
+  {
+    "path": "levels/objects/checkpoint/checkpoint.gd",
+    "source": "5fa0b5b772ddde72ad1aa8925776520ef3b0ddfa962459475f28c5808e0f265a",
+    "trial": "5fa0b5b772ddde72ad1aa8925776520ef3b0ddfa962459475f28c5808e0f265a"
+  },
+  {
+    "path": "levels/objects/room/room_wave_spawner.gd",
+    "source": "b223bd532ca80758d88ea5e2fd83698c6817ba81f1db90092c5bc83406c5225a",
+    "trial": "b223bd532ca80758d88ea5e2fd83698c6817ba81f1db90092c5bc83406c5225a"
+  },
+  {
+    "path": "levels/objects/room/basement_room.gd",
+    "source": "57a9c759957eb01192f4d1bd02bfb3f0fad2941524e4f34adb98b203cd361498",
+    "trial": "57a9c759957eb01192f4d1bd02bfb3f0fad2941524e4f34adb98b203cd361498"
+  },
+  {
+    "path": "levels/objects/room/room_gate.gd",
+    "source": "98c17bd85bddafc5cc5457d2ada985184b435634c85fc20788b845d61331e8ef",
+    "trial": "98c17bd85bddafc5cc5457d2ada985184b435634c85fc20788b845d61331e8ef"
+  },
+  {
+    "path": "scenes/enemies/skeleton/skeleton.gd",
+    "source": "61a0c55b176c8cf9dee14ea3cfb0b500692952c4ef599ab9b9430e0cd9117206",
+    "trial": "61a0c55b176c8cf9dee14ea3cfb0b500692952c4ef599ab9b9430e0cd9117206"
+  },
+  {
+    "path": "scenes/enemies/skeleton/skeleton_warrior.tscn",
+    "source": "75decefbc2c9b687181a160af9c663fca47caeee415f79aba3ae21b9d1867516",
+    "trial": "75decefbc2c9b687181a160af9c663fca47caeee415f79aba3ae21b9d1867516"
+  },
+  {
+    "path": "scenes/enemies/skeleton/skeleton_mage.tscn",
+    "source": "e42f27fb7743f38004058973ef15abc03e40278d84f71c943b0f3a3a107232c3",
+    "trial": "e42f27fb7743f38004058973ef15abc03e40278d84f71c943b0f3a3a107232c3"
+  },
+  {
+    "path": "levels/level_1/basement_2.tscn",
+    "source": "f1b0c7c0375c87e98c93260bc192ee7f3a5b9b104e71dec7eb2067dbe5c5f813",
+    "trial": "f1b0c7c0375c87e98c93260bc192ee7f3a5b9b104e71dec7eb2067dbe5c5f813"
+  },
+  {
+    "path": "levels/level_1/basement_3.tscn",
+    "source": "cc243624016d04bade9d965bde7bfebeb5ce19100f142637a5f12ac1099e1fe3",
+    "trial": "cc243624016d04bade9d965bde7bfebeb5ce19100f142637a5f12ac1099e1fe3"
+  },
+  {
+    "path": "levels/level_1/basement_expansion/navigation.gd",
+    "source": "38e4798c0bb19f5341a4e11eef468fa4d60fd9bf3a911d61802b55ca690cca6d",
+    "trial": "38e4798c0bb19f5341a4e11eef468fa4d60fd9bf3a911d61802b55ca690cca6d"
+  },
+  {
+    "path": "tests/basement_compact_check.gd",
+    "source": "08b7000d067eab96dbd925c6d56bf33fb77bd679fffa257c96c92e832de9f861",
+    "trial": "08b7000d067eab96dbd925c6d56bf33fb77bd679fffa257c96c92e832de9f861"
+  },
+  {
+    "path": "tests/basement_route_story_check.gd",
+    "source": "f27de2059bd2ccc0eb5e3cf2e241ea33dc86c59972a32188e1f9d4d0b63cfca1",
+    "trial": "f27de2059bd2ccc0eb5e3cf2e241ea33dc86c59972a32188e1f9d4d0b63cfca1"
+  },
+  {
+    "path": "tests/basement_fixture_helpers.gd",
+    "source": "97f19e427f8141760572832e1b089a8095e3773d6270e94bdfbd133b97b4b36c",
+    "trial": "97f19e427f8141760572832e1b089a8095e3773d6270e94bdfbd133b97b4b36c"
+  }
+]

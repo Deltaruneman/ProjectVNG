@@ -1,0 +1,27 @@
+{
+  "tool": "Built-in image_gen",
+  "transparent_background": true,
+  "prompts": [
+    {
+      "asset": "assets/ui/hud_symbols/warning-v1.png",
+      "prompt": "One isolated fantasy pixel-art UI control icon on true transparent alpha background, matching ruby/gold/teal Arcana RPG interface. Designed on a chunky 32 by 32 logical pixel grid, bold readable silhouette at 20px, sparse antique-gold highlights, dark slate outline, no panel or button background, no letters, no words, no numbers, no watermark, generous transparent padding. A warm amber triangular caution emblem containing one simple dark exclamation mark, clearly a warning before a destructive action."
+    },
+    {
+      "asset": "assets/ui/hud_symbols/check-v1.png",
+      "prompt": "One isolated fantasy pixel-art UI control icon on true transparent alpha background, matching ruby/gold/teal Arcana RPG interface. Designed on a chunky 32 by 32 logical pixel grid, bold readable silhouette at 20px, sparse antique-gold highlights, dark slate outline, no panel or button background, no letters, no words, no numbers, no watermark, generous transparent padding. A single mint-green confirmation checkmark with a restrained antique-gold bevel, rising diagonally from lower left toward upper right. A clear tick silhouette."
+    },
+    {
+      "asset": "assets/ui/hud_symbols/back-v1.png",
+      "prompt": "One isolated fantasy pixel-art UI control icon on true transparent alpha background, matching ruby/gold/teal Arcana RPG interface. Designed on a chunky 32 by 32 logical pixel grid, bold readable silhouette at 20px, sparse antique-gold highlights, dark slate outline, no panel or button background, no letters, no words, no numbers, no watermark, generous transparent padding. A single broad left-pointing return arrow, pale ivory teal with antique-gold edge. Points LEFT, a simple bold arrowhead and short shaft, centered."
+    },
+    {
+      "asset": "assets/ui/hud_symbols/reset-v1.png",
+      "prompt": "One isolated fantasy pixel-art UI control icon on true transparent alpha background, matching ruby/gold/teal Arcana RPG interface. Designed on a chunky 32 by 32 logical pixel grid, bold readable silhouette at 20px, sparse antique-gold highlights, dark slate outline, no panel or button background, no letters, no words, no numbers, no watermark, generous transparent padding. A circular counterclockwise reset arrow in pale teal and antique gold. A nearly complete ring with one bold arrowhead. Clear restart/restore-zoom icon."
+    },
+    {
+      "asset": "assets/ui/hud_symbols/close-v1.png",
+      "prompt": "One isolated fantasy pixel-art UI control icon on true transparent alpha background, matching ruby/gold/teal Arcana RPG interface. Designed on a chunky 32 by 32 logical pixel grid, bold readable silhouette at 20px, sparse antique-gold highlights, dark slate outline, no panel or button background, no letters, no words, no numbers, no watermark, generous transparent padding. A single bold diagonal X close icon made from two ivory gold beveled bars, dark plum outline, restrained soft red inner accents. Only this X mark, centered."
+    }
+  ],
+  "import_size_limit": 64
+}

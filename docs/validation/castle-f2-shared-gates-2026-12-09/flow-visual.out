@@ -1,0 +1,84 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.22024.3004)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS original stair wall restored
+PASS A-B and B-C each share one instance
+PASS duplicate Gate nodes removed
+PASS initial gates: stair open, shared exits locked
+PASS stair gate centered in existing north opening
+PASS stair opening clear before A
+PASS A threshold outside trigger does not trap Foxy
+PASS F1 boss reward UI closed before F2 crossing
+PASS slow crossing Stair-A triggers only after Foxy is inside
+PASS A trigger closes stair and A-B
+PASS stair Gate blocks actual gap
+PASS stair Gate seals both sides and upper height
+PASS A wave waits while gates descend
+PASS A wave starts with A-B still closed
+PASS A Gate collision remains until raising completes
+PASS clear A opens stair and same A-B only
+PASS A reward book closed before walking to B
+PASS A-B doorway has no invisible collision when open
+PASS B near-side threshold leaves A-B open
+PASS slow crossing A-B triggers B only after Foxy is inside
+B_DIAG locked=true player=(37.75, 9.2, 32.0) player_layer=2 player_in_tree=true paused=false area_overlap=true trigger_pos=(54.0, 10.0, 32.0) trigger_size=(32.0, 3.0, 52.0) monitor=true entry_open=false exit_open=false
+PASS B trigger relocks same A-B and B-C
+PASS A-B closed collision belongs to shared Gate
+PASS A-B Gate seals sides and upper height
+PASS B wave waits for gate descent
+PASS B wave starts with B-C closed
+PASS B shared Gate collision remains during raise
+PASS clear B opens both shared gates
+PASS B reward book closed before walking to C
+PASS both openings physically clear after B
+PASS C near-side threshold leaves B-C open
+PASS slow crossing B-C triggers C only after Foxy is inside
+C_DIAG locked=true player=(77.5, 9.2, 32.0) area_overlap=true trigger_pos=(90.0, 10.0, 32.0) trigger_size=(24.0, 3.0, 52.0) monitor=true entry_open=false
+PASS C trigger relocks same B-C without changing A-B
+PASS B-C closed collision belongs to shared Gate
+PASS B-C Gate seals sides and upper height
+PASS C wave begins after gate descent
+PASS C shared Gate collision remains during raise
+PASS clear C reopens same B-C
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS revisit restores all clear flags
+PASS revisit initializes all gates open without reset flash
+F2_SHARED_RESULT checks=39 failures=0
+ERROR: 34 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

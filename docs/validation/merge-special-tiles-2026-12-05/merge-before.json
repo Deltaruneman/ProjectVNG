@@ -1,0 +1,93 @@
+{
+  "head": "f5c559057a9bef632ac8d2436320b3776e00fc61",
+  "merge_head": "f6166009c45e7203602f8a5b661392480e9fbf22",
+  "branch": "features/visualchanged",
+  "unmerged_before": [
+    "docs/project-changes-2026-11-14.txt",
+    "levels/level_1/basement_1.tscn",
+    "scenes/enemies/arcane/wizard_grandlunar_anims.tres",
+    "scenes/enemies/arcane/wizard_grandsolar_anims.tres",
+    "specs/001-integrate-basement-stage/tasks.md",
+    "specs/001-integrate-basement-stage/validation.md"
+  ],
+  "staged_before": [
+    ".gitignore",
+    ".godot/global_script_class_cache.cfg",
+    ".godot/scene_groups_cache.cfg",
+    "assets/grid_map/basement/checkpoint_stone_pillar.png",
+    "assets/grid_map/basement/checkpoint_stone_pillar.png.import",
+    "assets/grid_map/basement/full_lava.png",
+    "assets/grid_map/basement/full_lava.png.import",
+    "assets/grid_map/basement/lava_tile.png",
+    "assets/grid_map/basement/lava_tile.png.import",
+    "assets/grid_map/basement/magic-tile.png",
+    "assets/grid_map/basement/magic-tile.png.import",
+    "docs/project-changes-2026-11-14.txt",
+    "export_presets.cfg",
+    "levels/level_1/basement_1.tscn",
+    "levels/level_1/basement_2.tscn",
+    "levels/level_1/basement_3.tscn",
+    "levels/level_1/castle_guard_waves.tres",
+    "levels/level_1/castle_mixed_waves.tres",
+    "levels/objects/checkpoint/basement_checkpoint.tscn",
+    "levels/objects/checkpoint/checkpoint.gd",
+    "levels/objects/checkpoint/checkpoint.tscn",
+    "levels/objects/checkpoint/checkpoint_pillar.gdshader",
+    "levels/objects/checkpoint/checkpoint_pillar.gdshader.uid",
+    "levels/objects/checkpoint/checkpoint_runes.obj",
+    "levels/objects/checkpoint/checkpoint_runes.obj.import",
+    "levels/objects/checkpoint/checkpoint_stone.obj",
+    "levels/objects/checkpoint/checkpoint_stone.obj.import",
+    "levels/objects/lava_tile/lava_flagstone_crust.obj",
+    "levels/objects/lava_tile/lava_flagstone_crust.obj.import",
+    "levels/objects/lava_tile/lava_flagstone_frame.obj",
+    "levels/objects/lava_tile/lava_flagstone_frame.obj.import",
+    "levels/objects/lava_tile/lava_tile.gd",
+    "levels/objects/lava_tile/lava_tile.gd.uid",
+    "levels/objects/lava_tile/lava_tile.tscn",
+    "levels/objects/magic_tile/magic_engraving.gdshader",
+    "levels/objects/magic_tile/magic_engraving.gdshader.uid",
+    "levels/objects/magic_tile/magic_flagstone.obj",
+    "levels/objects/magic_tile/magic_flagstone.obj.import",
+    "levels/objects/magic_tile/magic_tile.gd",
+    "levels/objects/magic_tile/magic_tile.gd.uid",
+    "levels/objects/magic_tile/magic_tile.tscn",
+    "levels/objects/spike_tile/spike_tile.gd",
+    "levels/objects/spike_tile/spike_tile.gd.uid",
+    "levels/objects/spike_tile/spike_tile.tscn",
+    "levels/objects/tile_art/uneven_flagstone.tres",
+    "scenes/enemies/arcane/wizard_grandlunar_anims.tres",
+    "scenes/enemies/arcane/wizard_grandsolar_anims.tres",
+    "specs/001-integrate-basement-stage/tasks.md",
+    "specs/001-integrate-basement-stage/validation.md"
+  ],
+  "cache_before": {
+    ".godot/global_script_class_cache.cfg": "f75bba2af9f8605e76cbaa4c82bcde7adab657e40c6f79a0e80201dd3d04402a",
+    ".godot/scene_groups_cache.cfg": "16c6c0ad93882ec1cd749a7818616d48b1c45fd2d539eddc0d6e29759aa771ae"
+  },
+  "b1_scene_node_changes_vs_head": {
+    "added": [
+      "B1/Room1/Doorway",
+      "B1/Room1/LavaTile",
+      "B1/Room1/LavaTile2",
+      "B1/Room1/MagicTileA",
+      "B1/Room1/MagicTileB",
+      "B1/Room1/SpikeTileA",
+      "B1/Room1/SpikeTileB",
+      "B1/Room3/Hazards",
+      "B1/Room3/Hazards/LavaWest",
+      "B1/Room3/Hazards/SpikeEast1",
+      "B1/Room3/Hazards/SpikeEast2",
+      "B1/Room3/Hazards/SpikeEast3",
+      "B1/Room3/Hazards/SpikeEast4",
+      "Stage2"
+    ],
+    "removed": [
+      "Stage"
+    ],
+    "modified": [
+      "Player",
+      "B1/Room1/Gates/Exit1"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+Source: assets/vendor/pixelfx-main/pixelfx-main/src/fx/arcane/rune-circle.js (MIT).
+Authored upstream by pixelfx; floor glow/specks adapted from Sprite Fusion mana heal, MIT, Copyright(c)2026 Hugo Duprez.
+Existing upstream effect reused without editing vendor source. Original purple arcane palette, seed8.
+Export: node tools/render.mjs arcane/rune-circle --sheet --no-actor --fps 24 --out <validation>/purple-export
+96frames,24fps,4s loop; frame136x100; pivot68,80; nearest filtering. PNG/JSON renamed for Godot environment/fairy-seal-runes loader.
+Original project arcane/rune-circle export has warm palette; preserved unchanged. Candidate force-field rejected for sci-fi/bullet motif.
+Local candidate --gif request produced contact PNG only (ffmpeg not available); native Godot animation/pause/render check covers motion.
+Licenses: this directory LICENSE, global assets/effects/pixelfx/LICENSE-pixelfx.txt and upstream notices retained.

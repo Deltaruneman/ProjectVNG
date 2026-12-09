@@ -1,0 +1,10 @@
+[
+  {
+    "scene": "day_night_indicator_check",
+    "exit": 1
+  },
+  {
+    "scene": "parry_weapon_pose_check",
+    "exit": 0
+  }
+]

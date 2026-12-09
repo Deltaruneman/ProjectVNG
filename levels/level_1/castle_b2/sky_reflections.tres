@@ -1,0 +1,9 @@
+[gd_resource type="Sky" format=3 uid="uid://dpergsjvlvk8a"]
+
+[ext_resource type="Shader" uid="uid://mnoeckoxt3pp" path="res://levels/level_1/castle_b2/sky_radiance.gdshader" id="1_k48cv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e0sag"]
+shader = ExtResource("1_k48cv")
+
+[resource]
+sky_material = SubResource("ShaderMaterial_e0sag")

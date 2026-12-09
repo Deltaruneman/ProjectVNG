@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/arcane/wizard_grandlunar.tscn" id="visual"]
+[ext_resource type="Script" path="res://scenes/enemies/evolved/castle_elite.gd" id="combat"]
+
+[node name="Castle_lunar" instance=ExtResource("visual")]
+script = ExtResource("combat")
+archetype = "lunar"
+evolved_phase_role = "heavy"
+max_health = 45
+attack_damage = 2.0
+movement_speed = 3.6
+attack_range = 3.3
+attack_cooldown = 0.9

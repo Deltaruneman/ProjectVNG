@@ -1,0 +1,129 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+PASS actual Castle replaces both boss instances at stable encounter paths
+Warning: Trying to change to same state
+Player: changing from state Idle to Fall
+PASS bringer real boss stats/group
+PASS bringer named HP HUD visible in actual chamber
+PASS bringer boss HUD compact and inside viewport
+PASS bringer full animation idle
+PASS bringer full animation walk
+PASS bringer full animation attack
+PASS bringer full animation cast
+PASS bringer full animation hurt
+PASS bringer full animation death
+PASS bringer visible committed warning before damage
+PASS bringer warning has no damage
+Nhan sat thuong
+PASS bringer real animation impact damages in range
+PASS bringer attack has recovery
+Player: changing from state Fall to Idle
+PASS bringer dodge behind locked heading avoids damage
+Warning: Trying to change to same state
+Player: changing from state Idle to Fall
+PASS bringer another floor is not hit
+Player: changing from state Fall to Idle
+PASS bringer ordinary hit damages without cancelling boss tell
+Player: changing from state Idle to Parry
+Nhan sat thuong
+PASS bringer actual Player parry interrupts boss into hurt
+PASS bringer parry removes tell
+Player: changing from state Parry to Idle
+Warning: Trying to change to same state
+PASS bringer freeze holds windup and damage timing
+Nhan sat thuong
+Warning: Trying to change to same state
+Player: changing from state Idle to Hurt
+PASS bringer native slow changes approach speed
+PASS bringer slow recovers baseline
+PASS bringer native burn deals fractional damage
+PASS bringer below-half phase without healing
+PASS bringer phase remains one-way without stat stacking
+Player: changing from state Hurt to Idle
+PASS Bringer enraged cast creates two bounded pillars
+PASS pillar warns before damaging
+Nhan sat thuong
+PASS pillar actual visible rise damages target
+PASS pillar finite animation cleanup
+Warning: Trying to change to same state
+Player: changing from state Idle to Hurt
+PASS pillar locks original ground point and sideways escape avoids damage
+PASS parry cancels remaining owned pillar effects
+Player: changing from state Hurt to Idle
+PASS bringer real lethal hit emits defeat once and animates death
+PASS bringer death clears owned hazards
+PASS bringer death releases body collision and hides HP HUD
+PASS bringer death animation completes and frees actor
+PASS Bringer keeps existing clear flag and exactly one boss chest
+Warning: Trying to change to same state
+PASS nightborne real boss stats/group
+PASS nightborne named HP HUD visible in actual chamber
+PASS nightborne boss HUD compact and inside viewport
+PASS nightborne full animation idle
+PASS nightborne full animation walk
+PASS nightborne full animation attack
+PASS nightborne full animation cast
+PASS nightborne full animation hurt
+PASS nightborne full animation death
+PASS nightborne visible committed warning before damage
+PASS nightborne warning has no damage
+Nhan sat thuong
+PASS nightborne real animation impact damages in range
+PASS nightborne attack has recovery
+Warning: Trying to change to same state
+Player: changing from state Idle to Hurt
+PASS nightborne dodge behind locked heading avoids damage
+Player: changing from state Hurt to Idle
+PASS nightborne another floor is not hit
+Warning: Trying to change to same state
+PASS nightborne ordinary hit damages without cancelling boss tell
+Player: changing from state Idle to Parry
+Nhan sat thuong
+PASS nightborne actual Player parry interrupts boss into hurt
+PASS nightborne parry removes tell
+Player: changing from state Parry to Idle
+Warning: Trying to change to same state
+PASS nightborne freeze holds windup and damage timing
+Nhan sat thuong
+Warning: Trying to change to same state
+Player: changing from state Idle to Hurt
+PASS nightborne native slow changes approach speed
+PASS nightborne slow recovers baseline
+PASS nightborne native burn deals fractional damage
+PASS nightborne below-half phase without healing
+PASS nightborne phase remains one-way without stat stacking
+Player: changing from state Hurt to Idle
+PASS NightBorne real dash commits original heading after dodge
+PASS NightBorne dash can be dodged
+Warning: Trying to change to same state
+Nhan sat thuong
+Nhan sat thuong
+Nhan sat thuong
+PASS NightBorne native animation dispatches three finite combo impacts
+Warning: Trying to change to same state
+Player: changing from state Idle to Hurt
+PASS dash body collision and damage line-of-sight respect wall
+Player: changing from state Hurt to Idle
+PASS nightborne real lethal hit emits defeat once and animates death
+PASS nightborne death clears owned hazards
+PASS nightborne death releases body collision and hides HP HUD
+PASS nightborne death animation completes and frees actor
+PASS NightBorne keeps existing clear flag and exactly one boss chest
+N181_CHECKS=69 FAILURES=0

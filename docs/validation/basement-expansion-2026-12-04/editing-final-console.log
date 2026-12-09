@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+PASS B1 edited scene packs natively
+PASS B1 native scene saves
+PASS B1 painted floor/orientation survives reopen
+PASS B1 painted secret floor survives reopen
+PASS B1 authored room anchor survives reopen
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS B1 actual source scene loads for safety probe
+Player: changing from state Fall to Idle
+PASS B1 actual annex fall overlap returns to floor checkpoint
+PASS B1 fall rescue preserves body/HP/current stage
+PASS B1 high Player sweep hits outer safety boundary
+PASS B2 edited scene packs natively
+PASS B2 native scene saves
+PASS B2 painted floor/orientation survives reopen
+PASS B2 painted secret floor survives reopen
+PASS B2 authored room anchor survives reopen
+PASS saved B2 union-navigation reference survives reopen
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+PASS B2 actual source scene loads for safety probe
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B2 actual annex fall overlap returns to floor checkpoint
+PASS B2 fall rescue preserves body/HP/current stage
+FAIL B2 high Player sweep hits outer safety boundary
+N187_EDITING_CHECKS=19 FAILURES=1

@@ -1,0 +1,5 @@
+fix: restore Basement 2 yellow route arrows
+
+- Allow navigation through authored gate doorway frames.
+- Preserve closed-gate blocking and keep nearby arrows visible through lintels.
+- Verify room-to-boss-to-exit progress, reload, B1 tutorial and Basement waves.

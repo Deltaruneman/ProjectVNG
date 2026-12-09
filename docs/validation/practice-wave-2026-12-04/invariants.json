@@ -1,0 +1,7 @@
+{
+  "b1_painted_gridmap_cells_identical": true,
+  "shared_dependency_files_match_trial": 25,
+  "changed_runtime_test_files_match_trial": 8,
+  "source_mage_hp5_preserved": true,
+  "no_shared_Player_AI_RoomWaveSpawner_checkpoint_save_art_edits": true
+}

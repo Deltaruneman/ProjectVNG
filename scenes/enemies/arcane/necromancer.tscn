@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dswx33s57ghuo"]
+
+[ext_resource type="Script" uid="uid://cgeu57iq36y5b" path="res://scenes/enemies/arcane/arcane_enemy.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bsitj6iuyivrn" path="res://assets/monsters/necromancer/Necromancer_creativekind-Sheet.png" id="2"]
+[ext_resource type="AnimationLibrary" uid="uid://k7u3dtgxsn3t" path="res://scenes/enemies/arcane/necromancer_anims.tres" id="3"]
+[ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="4"]
+
+[sub_resource type="CapsuleShape3D" id="hurt"]
+radius = 0.75
+height = 3.0
+
+[sub_resource type="SphereShape3D" id="sight"]
+radius = 9.0
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.35
+height = 1.2
+
+[node name="Necromancer" type="CharacterBody3D" unique_id=577599392]
+collision_layer = 8
+script = ExtResource("1")
+kind = "necromancer"
+attack_cooldown = 1.0
+summon_limit = 12
+summon_cooldown = 1.0
+summon_batch_size = 3
+exp_point_drop = 10
+movement_speed = 2.2
+max_health = 150
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1308769044]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.734, 0)
+pixel_size = 0.034
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2")
+hframes = 17
+vframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2086538473]
+libraries/ = ExtResource("3")
+autoplay = &"idle"
+
+[node name="Direction" type="Node3D" parent="." unique_id=530472635]
+
+[node name="HurtArea3D" type="Area3D" parent="Direction" unique_id=890974321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=683062304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3251384, 0)
+shape = SubResource("hurt")
+
+[node name="DetectPlayerArea3D" type="Area3D" parent="Direction" unique_id=1077576755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/DetectPlayerArea3D" unique_id=61566238]
+shape = SubResource("sight")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1592874764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("body")

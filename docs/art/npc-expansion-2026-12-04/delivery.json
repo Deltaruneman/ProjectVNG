@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-04",
+  "archive": "output/npc-expansion-six-pack-2026-12-04.zip",
+  "bytes": 18900794,
+  "sha256": "E5CCCC8669BE737B88533447048A57A67B7424EB820FC73165A4692B3A672701",
+  "archiveEntries": 109,
+  "archiveEntriesMatchProjectBytes": true,
+  "sheets": 6,
+  "cutoutPngs": 96,
+  "visibleCropEdgeContacts": 0,
+  "galleryImageLinks": 96,
+  "godotRuntimeTested": false
+}

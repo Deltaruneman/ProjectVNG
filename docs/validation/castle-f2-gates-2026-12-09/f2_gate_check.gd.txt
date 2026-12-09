@@ -1,0 +1,67 @@
+extends "res://tests/basement_fixture_helpers.gd"
+const CASTLE := "res://levels/level_1/castle.tscn"
+
+func run() -> void:
+	manager = root.get_node("GameManager")
+	root.get_node("SaveSystem").save_path = "user://f2-gates-check.json"
+	for id in ["A", "B", "C"]:
+		await verify_room(id)
+	print("F2_RESULT checks=",checks," failures=",failures)
+	quit(1 if failures else 0)
+
+func verify_room(id: String) -> void:
+	manager.reset()
+	manager.flags["castle_executioner_defeated"] = true
+	for key in ["story_castle_first_arrival_seen", "story_castle_executioner_intro_seen", "story_castle_necromancer_intro_seen"]: manager.flags[key] = true
+	for prior in ["A", "B"]:
+		if prior == id: break
+		manager.flags["castle_f2_room_"+prior.to_lower()] = true
+	manager.change_stage(CASTLE,"",false)
+	stage = await loaded(CASTLE)
+	var room = stage.get_node("F2/Rooms/Room"+id)
+	var entry = room.get_node("Gates/Entry")
+	var spawner = room.get_node("WaveSpawner")
+	check(entry.get_script().resource_path.ends_with("castle_arena_gate.gd") and entry._mark == null, id+" uses KayKit bars without X marker")
+	check(entry.is_open and entry._shape.disabled and not spawner._started, id+" entry open before trigger")
+	if id!="A": check(entry_hit(entry).is_empty(),id+" open entry is physically passable")
+	if id=="A":
+		check(stage.get_node("F2/World/Stair-Wall").get_cell_item(Vector3i(7,0,12))==198,"A KayKit doorway replaces solid wall module")
+		check(door_hit().is_empty() and door_hit(26.5).is_empty(),"A open doorway has no invisible wall")
+	var pos := Vector3(19,9.2,26) if id=="A" else (Vector3(54,9.2,32) if id=="B" else Vector3(90,9.2,32))
+	stage.player.invincible = true
+	stage.player.set_physics_process(false)
+	stage.player.global_position = pos
+	await ticks(5)
+	check(room._locked_in and not entry.is_open and not entry._shape.disabled, id+" actual Area contact closes entry")
+	if id!="A": check(entry_hit(entry).get("collider")==entry._body,id+" closed entry physically blocks wall opening")
+	if id=="A": check(door_hit().get("collider")==entry._body and door_hit(23.4).get("collider")==entry._body and door_hit(26.5).get("collider")==entry._body,"A closed bars physically block full doorway")
+	check(not spawner._started, id+" waves wait for gate drop")
+	await create_timer(.7,true,false,true).timeout
+	check(spawner._started, id+" waves begin after gate lead-in")
+	check(not entry.is_open and not entry._shape.disabled, id+" gate stays closed during waves")
+	if id=="C":
+		var boss=room.boss
+		lethal(boss)
+		await ticks(3)
+	spawner._finish_encounter()
+	await ticks(60)
+	check(room.is_cleared and entry.is_open and entry._shape.disabled, id+" existing completion opens entry")
+	if id=="A": check(door_hit().is_empty() and door_hit(26.5).is_empty(),"A cleared doorway physically open")
+	check(manager.is_door_unlocked(room.clear_flag), id+" clear flag persisted in isolated save")
+	manager.change_stage(CASTLE,"castle_start",false)
+	stage=await loaded(CASTLE)
+	room=stage.get_node("F2/Rooms/Room"+id)
+	entry=room.get_node("Gates/Entry")
+	check(room.is_cleared and entry.is_open and entry._shape.disabled, id+" revisit restores open state")
+
+func door_hit(z := 25.0) -> Dictionary:
+	var q=PhysicsRayQueryParameters3D.create(Vector3(11,10.5,z),Vector3(17,10.5,z))
+	q.collision_mask=1
+	return stage.get_world_3d().direct_space_state.intersect_ray(q)
+
+func entry_hit(gate: Node3D) -> Dictionary:
+	var x=gate.global_position.x
+	var z=gate.global_position.z
+	var q=PhysicsRayQueryParameters3D.create(Vector3(x-1.3,10.5,z),Vector3(x+1.3,10.5,z))
+	q.collision_mask=1
+	return stage.get_world_3d().direct_space_state.intersect_ray(q)

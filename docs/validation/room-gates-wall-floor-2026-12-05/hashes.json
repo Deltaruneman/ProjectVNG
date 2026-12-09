@@ -1,0 +1,38 @@
+[
+  {
+    "file": "levels/objects/room/basement_room.gd",
+    "source_sha256": "407a0807277005aa739edb1199b1b3cf999f4d470e437a9e8f8635b992401882",
+    "trial_sha256": "407a0807277005aa739edb1199b1b3cf999f4d470e437a9e8f8635b992401882",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_2.tscn",
+    "source_sha256": "6bbf507f1ffaacb003a4aad106040d0fd3c4c1ff05dd41a89d4afb481ec837bb",
+    "trial_sha256": "6bbf507f1ffaacb003a4aad106040d0fd3c4c1ff05dd41a89d4afb481ec837bb",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/exploration_fog.gd",
+    "source_sha256": "26073e44a4c27e38d096911a7f1cf7b6195835d2dcfcbe012b4e448b7bb610ea",
+    "trial_sha256": "26073e44a4c27e38d096911a7f1cf7b6195835d2dcfcbe012b4e448b7bb610ea",
+    "matches": true
+  },
+  {
+    "file": "tests/wall_floor_gate_check.gd",
+    "source_sha256": "8918eee650c5e7a4842800436cdfed9ea4572aad1d58e9165a6b8bd998ab7a97",
+    "trial_sha256": "8918eee650c5e7a4842800436cdfed9ea4572aad1d58e9165a6b8bd998ab7a97",
+    "matches": true
+  },
+  {
+    "file": "tests/wall_floor_gate_check.gd.uid",
+    "source_sha256": "d79f376d34fda893917eb7dc2ea9ffd63f3a390e0997143cc1b361d0700958bf",
+    "trial_sha256": "d79f376d34fda893917eb7dc2ea9ffd63f3a390e0997143cc1b361d0700958bf",
+    "matches": true
+  },
+  {
+    "file": "tests/fog_wall_hint_check.gd",
+    "source_sha256": "606219a983a9f5937aa85ce214b1e1d9b40e9e467e1c903a3e6fbb5d0d6aa902",
+    "trial_sha256": "606219a983a9f5937aa85ce214b1e1d9b40e9e467e1c903a3e6fbb5d0d6aa902",
+    "matches": true
+  }
+]

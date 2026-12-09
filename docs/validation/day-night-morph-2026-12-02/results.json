@@ -1,0 +1,44 @@
+{
+  "finalRuntime": [
+    {
+      "log": "n168-indicator-alpha-final.log",
+      "passes": 52,
+      "errors": 0,
+      "result": [
+        "N168_INDICATOR_RESULT 52/52 FAILURES=0"
+      ]
+    },
+    {
+      "log": "n168-cycle-current-final.log",
+      "passes": 61,
+      "errors": 0,
+      "result": [
+        "N160_GAMEPLAY_RESULT 61/61 FAILURES=0"
+      ]
+    },
+    {
+      "log": "n168-layout-current-final.log",
+      "passes": 11,
+      "errors": 0,
+      "result": [
+        "N160_LAYOUT_COMBAT_RESULT 11/11 FAILURES=0"
+      ]
+    },
+    {
+      "log": "n168-main-entry.log",
+      "passes": 5,
+      "errors": 0,
+      "result": [
+        "N160_MAIN_ENTRY_RESULT 5/5 FAILURES=0"
+      ]
+    }
+  ],
+  "assertions": 129,
+  "errors": 0,
+  "hashMatches": 29,
+  "hashCount": 29,
+  "newOrEditedCodeWhitespaceFindings": [],
+  "preservedExternalB3": true,
+  "note": "B1/B2 map bytes unchanged; B3 external reserialization preserved byte-identically. Shared pathfinder default now accepts uppercase Floor_ without altering user scene edits.",
+  "auditHistory": "First report aggregation returned null via Measure-Object on ordered dictionaries; corrected by explicit numeric summation. Native gameplay logs unchanged."
+}

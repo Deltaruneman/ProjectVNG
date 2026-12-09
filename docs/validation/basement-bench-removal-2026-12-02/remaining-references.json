@@ -1,0 +1,4 @@
+{
+  "path": "levels/level_1/castle.tscn",
+  "line": "[ext_resource type=\"PackedScene\" uid=\"uid://ctwsls5lcmswr\" path=\"res://assets/vendor/KayKit_Dungeon/Assets/gltf/shelves.gltf\" id=\"shelves\"]"
+}

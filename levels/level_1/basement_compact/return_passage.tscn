@@ -1,0 +1,35 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://levels/level_1/basement_compact/return_passage.gd" id="script"]
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.22, 0.3, 0.32, 1)
+[sub_resource type="BoxMesh" id="post"]
+size = Vector3(0.3, 3, 0.3)
+material = SubResource("iron")
+[sub_resource type="BoxMesh" id="lintel"]
+size = Vector3(2.4, 0.3, 0.3)
+material = SubResource("iron")
+[sub_resource type="BoxShape3D" id="trigger"]
+size = Vector3(3, 3, 3)
+[node name="ReturnPassage" type="Area3D"]
+script = ExtResource("script")
+collision_layer = 0
+collision_mask = 2
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("trigger")
+[node name="Door" type="Node3D" parent="."]
+[node name="West" type="MeshInstance3D" parent="Door"]
+position = Vector3(-1.1, 1.5, 0)
+mesh = SubResource("post")
+[node name="East" type="MeshInstance3D" parent="Door"]
+position = Vector3(1.1, 1.5, 0)
+mesh = SubResource("post")
+[node name="Lintel" type="MeshInstance3D" parent="Door"]
+position = Vector3(0, 3, 0)
+mesh = SubResource("lintel")
+[node name="Sign" type="Label3D" parent="Door"]
+position = Vector3(0, 3.5, 0)
+font_size = 24
+pixel_size = 0.01
+billboard = 1
+text = "LỐI TẮT VỀ SẢNH"

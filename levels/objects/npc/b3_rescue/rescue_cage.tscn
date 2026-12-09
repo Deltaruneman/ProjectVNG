@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/objects/npc/b3_rescue/rescue_cage.gd" id="cage"]
+
+[sub_resource type="StandardMaterial3D" id="Stone"]
+albedo_color = Color(0.30, 0.33, 0.37, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.32, 0.37, 0.40, 1)
+metallic = 0.47
+roughness = 0.64
+
+[sub_resource type="StandardMaterial3D" id="Lock"]
+albedo_color = Color(0.62, 0.43, 0.24, 1)
+metallic = 0.42
+roughness = 0.66
+
+[sub_resource type="BoxMesh" id="StoneMesh"]
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="IronMesh"]
+material = SubResource("Iron")
+
+[sub_resource type="BoxMesh" id="LockMesh"]
+material = SubResource("Lock")
+
+[sub_resource type="BoxShape3D" id="Side"]
+size = Vector3(0.15, 3.2, 1.92)
+
+[sub_resource type="BoxShape3D" id="Across"]
+size = Vector3(2.6, 3.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="Roof"]
+size = Vector3(2.5, 0.12, 1.8)
+
+[node name="Cage" type="Node3D"]
+script = ExtResource("cage")
+
+[node name="Plinth" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.1, 0)
+scale = Vector3(2.87, 0.2, 2.14)
+mesh = SubResource("StoneMesh")
+
+[node name="LeftBackPost" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 1.55, -0.9)
+scale = Vector3(0.2, 2.9, 0.2)
+mesh = SubResource("IronMesh")
+
+[node name="LeftBackCap" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 3.02, -0.9)
+scale = Vector3(0.29, 0.2, 0.29)
+mesh = SubResource("StoneMesh")
+
+[node name="LeftFrontPost" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 1.55, 0.9)
+scale = Vector3(0.2, 2.9, 0.2)
+mesh = SubResource("IronMesh")
+
+[node name="LeftFrontCap" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 3.02, 0.9)
+scale = Vector3(0.29, 0.2, 0.29)
+mesh = SubResource("StoneMesh")
+
+[node name="LeftBar1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 1.59, -0.59)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="LeftBar2" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 1.59, -0.29)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="LeftBar3" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 1.59, 0)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="LeftBar4" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 1.59, 0.29)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="LeftBar5" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 1.59, 0.59)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="LeftLowerRail" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 0.23, 0)
+scale = Vector3(0.16, 0.17, 1.8)
+mesh = SubResource("IronMesh")
+
+[node name="LeftUpperRail" type="MeshInstance3D" parent="."]
+position = Vector3(-1.25, 2.94, 0)
+scale = Vector3(0.16, 0.17, 1.8)
+mesh = SubResource("IronMesh")
+
+[node name="RightBackPost" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 1.55, -0.9)
+scale = Vector3(0.2, 2.9, 0.2)
+mesh = SubResource("IronMesh")
+
+[node name="RightBackCap" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 3.02, -0.9)
+scale = Vector3(0.29, 0.2, 0.29)
+mesh = SubResource("StoneMesh")
+
+[node name="RightFrontPost" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 1.55, 0.9)
+scale = Vector3(0.2, 2.9, 0.2)
+mesh = SubResource("IronMesh")
+
+[node name="RightFrontCap" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 3.02, 0.9)
+scale = Vector3(0.29, 0.2, 0.29)
+mesh = SubResource("StoneMesh")
+
+[node name="RightBar1" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 1.59, -0.59)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="RightBar2" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 1.59, -0.29)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="RightBar3" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 1.59, 0)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="RightBar4" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 1.59, 0.29)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="RightBar5" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 1.59, 0.59)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="RightLowerRail" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 0.23, 0)
+scale = Vector3(0.16, 0.17, 1.8)
+mesh = SubResource("IronMesh")
+
+[node name="RightUpperRail" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 2.94, 0)
+scale = Vector3(0.16, 0.17, 1.8)
+mesh = SubResource("IronMesh")
+
+[node name="BackBar1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.9, 1.59, -0.9)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="BackBar2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.6, 1.59, -0.9)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="BackBar3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.3, 1.59, -0.9)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="BackBar4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.59, -0.9)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="BackBar5" type="MeshInstance3D" parent="."]
+position = Vector3(0.3, 1.59, -0.9)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="BackBar6" type="MeshInstance3D" parent="."]
+position = Vector3(0.6, 1.59, -0.9)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="BackBar7" type="MeshInstance3D" parent="."]
+position = Vector3(0.9, 1.59, -0.9)
+scale = Vector3(0.11, 2.74, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="RoofBar1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.96, -0.63)
+scale = Vector3(2.5, 0.12, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="RoofBar2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.96, -0.3)
+scale = Vector3(2.5, 0.12, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="RoofBar3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.96, 0)
+scale = Vector3(2.5, 0.12, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="RoofBar4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.96, 0.3)
+scale = Vector3(2.5, 0.12, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="RoofBar5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.96, 0.63)
+scale = Vector3(2.5, 0.12, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="BackTopRail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.94, -0.9)
+scale = Vector3(2.6, 0.17, 0.18)
+mesh = SubResource("IronMesh")
+
+[node name="FrontTopRail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.94, 0.9)
+scale = Vector3(2.6, 0.17, 0.18)
+mesh = SubResource("IronMesh")
+
+[node name="LeftBarrier" type="StaticBody3D" parent="."]
+position = Vector3(-1.25, 1.6, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="LeftBarrier"]
+shape = SubResource("Side")
+
+[node name="RightBarrier" type="StaticBody3D" parent="."]
+position = Vector3(1.25, 1.6, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="RightBarrier"]
+shape = SubResource("Side")
+
+[node name="BackBarrier" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.6, -0.9)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BackBarrier"]
+shape = SubResource("Across")
+
+[node name="DoorBarrier" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.6, 0.9)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="DoorBarrier"]
+shape = SubResource("Across")
+
+[node name="RoofBarrier" type="StaticBody3D" parent="."]
+position = Vector3(0, 2.96, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="RoofBarrier"]
+shape = SubResource("Roof")
+
+[node name="DoorHinge" type="Node3D" parent="."]
+position = Vector3(-1.12, 0, 0.94)
+
+[node name="DoorBar1" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(0.05, 1.59, 0)
+scale = Vector3(0.11, 2.62, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="DoorBar2" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(0.34, 1.59, 0)
+scale = Vector3(0.11, 2.62, 0.11)
+mesh = SubResource("IronMesh")
+
+
+[node name="DoorBar4" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(0.95, 1.59, 0)
+scale = Vector3(0.11, 2.62, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="DoorBar5" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(1.25, 1.59, 0)
+scale = Vector3(0.11, 2.62, 0.11)
+mesh = SubResource("IronMesh")
+
+
+[node name="DoorBar7" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(1.86, 1.59, 0)
+scale = Vector3(0.11, 2.62, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="DoorBar8" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(2.16, 1.59, 0)
+scale = Vector3(0.11, 2.62, 0.11)
+mesh = SubResource("IronMesh")
+
+[node name="DoorBase" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(1.1, 0.25, 0)
+scale = Vector3(2.3, 0.15, 0.16)
+mesh = SubResource("IronMesh")
+
+[node name="DoorBrace" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(1.1, 1.38, 0)
+scale = Vector3(2.3, 0.15, 0.16)
+mesh = SubResource("IronMesh")
+
+[node name="DoorCap" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(1.1, 2.86, 0)
+scale = Vector3(2.3, 0.15, 0.16)
+mesh = SubResource("IronMesh")
+
+[node name="Latch" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(1.92, 1.48, 0.114)
+scale = Vector3(0.28, 0.32, 0.17)
+mesh = SubResource("LockMesh")
+
+[node name="Keyhole" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(1.92, 1.47, 0.208)
+scale = Vector3(0.066, 0.13, 0.035)
+mesh = SubResource("IronMesh")

@@ -1,0 +1,78 @@
+ M .godot/scene_groups_cache.cfg
+ M .godot/uid_cache.bin
+ M docs/project-changes-2026-11-14.txt
+ M levels/level_1/basement_1.tscn
+ M levels/level_1/basement_2.tscn
+ M levels/level_1/castle.tscn
+ M levels/level_1/castle_f2_progress.gd
+ M levels/level_1/castle_floors.gd
+ M levels/level_1/castle_story.gd
+ M levels/level_1/garden.tscn
+ M project.godot
+ M scenes/player/player.gd
+ M scripts/autoload/game_manager.gd
+ M specs/001-integrate-basement-stage/tasks.md
+ M specs/001-integrate-basement-stage/validation.md
+ M tests/basement_route_story_check.gd
+ M tests/basement_wave_check.gd
+ M ui/inventory_menu.gd
+ M ui/scene_loading.gd
+?? assets/monsters/Bringer-Of-Death/
+?? assets/monsters/NightBorne/
+?? assets/monsters/boss_demon_slime_FREE_v1.0/
+?? assets/vendor/Quaternius_Clouds_CC0/
+?? dialog/characters/bringer_of_death.dch
+?? dialog/characters/bringer_of_death.dch.uid
+?? dialog/characters/nightborne.dch
+?? dialog/characters/nightborne.dch.uid
+?? dialog/portraits/bringer_of_death.tres
+?? dialog/portraits/bringer_of_death.tscn
+?? dialog/portraits/nightborne.tres
+?? dialog/portraits/nightborne.tscn
+?? dialog/timelines/bringer_of_death_intro.dtl
+?? dialog/timelines/bringer_of_death_intro.dtl.uid
+?? dialog/timelines/nightborne_intro.dtl
+?? dialog/timelines/nightborne_intro.dtl.uid
+?? dialog/timelines/sky_mist_gate.dtl
+?? dialog/timelines/sky_mist_gate.dtl.uid
+?? docs/basement-expansion-editing.txt
+?? docs/castle-b2-editing.txt
+?? docs/validation/basement-expansion-2026-12-04/
+?? docs/validation/boss-facing-outline-2026-12-03/
+?? docs/validation/castle-b2-2026-12-03/
+?? docs/validation/castle-b2-gridmap-2026-12-03/
+?? docs/validation/castle-basement-gameplay-2026-12-03/
+?? docs/validation/castle-bosses-2026-12-03/
+?? docs/validation/castle-sky-stairs-2026-12-04/
+?? docs/validation/demon-slime-boss-2026-12-04/
+?? docs/validation/inventory-footer-2026-12-03/
+?? levels/level_1/basement_expansion/
+?? levels/level_1/castle_b2.tscn
+?? levels/level_1/castle_b2/
+?? levels/level_1/castle_boss_room.gd
+?? levels/level_1/castle_boss_room.gd.uid
+?? levels/level_1/castle_summit.tscn
+?? scenes/enemies/castle/
+?? scenes/enemies/demon_slime/
+?? tests/basement_expansion_check.gd
+?? tests/basement_expansion_check.gd.uid
+?? tests/basement_expansion_editing_check.gd
+?? tests/basement_expansion_editing_check.gd.uid
+?? tests/castle_b2_check.gd
+?? tests/castle_b2_check.gd.uid
+?? tests/castle_b2_editing_check.gd
+?? tests/castle_b2_editing_check.gd.uid
+?? tests/castle_b2_rooms_check.gd
+?? tests/castle_b2_rooms_check.gd.uid
+?? tests/castle_basement_gameplay_check.gd
+?? tests/castle_basement_gameplay_check.gd.uid
+?? tests/castle_mist_gate_check.gd
+?? tests/castle_mist_gate_check.gd.uid
+?? tests/castle_new_bosses_check.gd
+?? tests/castle_new_bosses_check.gd.uid
+?? tests/castle_sky_stairs_check.gd
+?? tests/castle_sky_stairs_check.gd.uid
+?? tests/demon_slime_boss_check.gd
+?? tests/inventory_footer_check.gd
+?? tests/inventory_footer_check.gd.uid
+?? tests/inventory_footer_check.tscn

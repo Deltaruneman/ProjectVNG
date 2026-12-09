@@ -1,0 +1,19 @@
+{
+  "attack_sources": [
+    {
+      "path": "scenes/player/states/weapon_attack.gd",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/hit_area_3d.gd",
+      "unchanged": true
+    }
+  ],
+  "baseline_ready_first_clicks_passed": 40,
+  "final_ready_first_clicks_passed": 40,
+  "weapons": 5,
+  "directions": 8,
+  "changed_runtime_test_files_match": 9,
+  "dependencies_match": 21,
+  "no_source_enemy_prefab_map_asset_input_save_edits": true
+}

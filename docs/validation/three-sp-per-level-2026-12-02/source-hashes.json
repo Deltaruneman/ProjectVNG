@@ -1,0 +1,14 @@
+[
+  {
+    "path": "scripts/skill_progression.gd",
+    "source": "4a6e58524168f722c9576fae40af96b929522bef67ec6b8ddf13e0d60889c219",
+    "trial": "4a6e58524168f722c9576fae40af96b929522bef67ec6b8ddf13e0d60889c219",
+    "equal": true
+  },
+  {
+    "path": "ui/skill_tree_layout.gd",
+    "source": "86bbe369d222d0952abb0488347b7278c5cfea1f79d16c16242ac90bc5ebdb7a",
+    "trial": "86bbe369d222d0952abb0488347b7278c5cfea1f79d16c16242ac90bc5ebdb7a",
+    "equal": true
+  }
+]

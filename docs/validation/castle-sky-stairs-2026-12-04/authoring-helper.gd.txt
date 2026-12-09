@@ -1,0 +1,290 @@
+extends SceneTree
+## N185 scoped one-time authoring in isolated trial; never rebuild a player's edited scene.
+const CLOUD_DIR := "res://assets/vendor/Quaternius_Clouds_CC0/"
+const OUT := "res://levels/level_1/castle_b2/"
+var scene: Node3D
+var pearl: StandardMaterial3D
+var gold: StandardMaterial3D
+var cloud_tiles := MeshLibrary.new()
+
+func mat(color: Color,metal := 0.0) -> StandardMaterial3D:
+	var value := StandardMaterial3D.new()
+	value.albedo_color = color
+	value.roughness = 0.68
+	value.metallic = metal
+	value.emission_enabled = true
+	value.emission = color*0.08
+	return value
+
+func mesh(node: Node3D,label: String,at: Vector3,shape: Mesh,material: Material) -> MeshInstance3D:
+	var visual := MeshInstance3D.new()
+	visual.name = label
+	visual.mesh = shape
+	visual.material_override = material
+	visual.position = at
+	visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.add_child(visual)
+	return visual
+
+func append(source: Mesh,at: Transform3D,result: ArrayMesh) -> void:
+	for surface in source.get_surface_count():
+		var tool := SurfaceTool.new()
+		tool.append_from(source,surface,at)
+		tool.commit(result)
+
+func collect(node: Node,at: Transform3D,result: ArrayMesh) -> void:
+	if node is Node3D: at *= node.transform
+	if node is MeshInstance3D: append(node.mesh,at,result)
+	for child in node.get_children(): collect(child,at,result)
+
+func cloud_library() -> void:
+	var names := ["cloud-soft","cloud-billow","cloud-wide"]
+	for i in names.size():
+		var model: Node = load(CLOUD_DIR+names[i]+".glb").instantiate()
+		var raw := ArrayMesh.new()
+		collect(model,Transform3D.IDENTITY,raw)
+		model.free()
+		var bounds := raw.get_aabb()
+		var size := Vector3(8.0,1.35,5.4) if i == 0 else (Vector3(9.5,1.7,6.8) if i == 1 else Vector3(11,1.4,5.6))
+		var scale := size/bounds.size
+		var offset := -Vector3(bounds.get_center().x,bounds.end.y,bounds.get_center().z)*scale
+		var normalized := ArrayMesh.new()
+		append(raw,Transform3D(Basis.from_scale(scale),offset),normalized)
+		var material := ShaderMaterial.new()
+		material.shader = load(OUT+"cloud_material.gdshader")
+		for surface in normalized.get_surface_count(): normalized.surface_set_material(surface,material)
+		cloud_tiles.create_item(i)
+		cloud_tiles.set_item_name(i,names[i])
+		cloud_tiles.set_item_mesh(i,normalized)
+		cloud_tiles.set_item_mesh_cast_shadow(i,RenderingServer.SHADOW_CASTING_SETTING_OFF)
+		print("CLOUD ",names[i]," normalized=",normalized.get_aabb())
+	ResourceSaver.save(cloud_tiles,OUT+"cloud_tiles.tres")
+	cloud_tiles = load(OUT+"cloud_tiles.tres")
+
+func grid(parent: Node3D,label: String) -> GridMap:
+	var value := GridMap.new()
+	value.name = label
+	value.mesh_library = cloud_tiles
+	value.cell_size = Vector3(0.5,0.25,0.5)
+	value.cell_center_x = false
+	value.cell_center_y = false
+	value.cell_center_z = false
+	value.collision_layer = 0
+	parent.add_child(value)
+	return value
+
+func place(map: GridMap,at: Vector3,id: int) -> void:
+	var cell := Vector3i(roundi(at.x/map.cell_size.x),roundi(at.y/map.cell_size.y),roundi(at.z/map.cell_size.z))
+	map.set_cell_item(cell,id)
+
+func color_stairs() -> void:
+	var original: MeshLibrary = load(OUT+"stair_tiles.tres")
+	var heavenly := original.duplicate(true) as MeshLibrary
+	for id in heavenly.get_item_list():
+		var source := original.get_item_mesh(id)
+		var result := ArrayMesh.new()
+		var is_flight := original.get_item_name(id).begins_with("Flight")
+		for surface in range(5 if is_flight else 0,source.get_surface_count()):
+			var tool := SurfaceTool.new()
+			tool.append_from(source,surface,Transform3D.IDENTITY)
+			tool.set_material(pearl)
+			tool.commit(result)
+		heavenly.set_item_mesh(id,result)
+		heavenly.set_item_mesh_cast_shadow(id,RenderingServer.SHADOW_CASTING_SETTING_OFF)
+	ResourceSaver.save(heavenly,OUT+"heaven_stair_tiles.tres")
+	heavenly = load(OUT+"heaven_stair_tiles.tres")
+	for map: GridMap in scene.get_node("TowerFlights").get_children():
+		map.mesh_library = heavenly
+		var item := map.get_cell_item(Vector3i.ZERO)
+		var shapes := original.get_item_shapes(item)
+		var bed := grid(map,"CloudBed")
+		if original.get_item_name(item).begins_with("Flight"):
+			var ramp: Transform3D = shapes[1]
+			var length: float = shapes[0].size.z
+			var middle := ramp.origin+ramp.basis.y*0.13
+			var a := middle-ramp.basis.z*length*0.5
+			var b := middle+ramp.basis.z*length*0.5
+			bed.basis = ramp.basis
+			bed.position = middle-ramp.basis.y*0.3
+			for j in 7: place(bed,Vector3(0,0,lerpf(-length*0.5,length*0.5,float(j)/6)),j%3)
+		else:
+			place(bed,Vector3(0,-0.15,0),1)
+			var inlay := TorusMesh.new()
+			inlay.inner_radius = 0.86
+			inlay.outer_radius = 0.93
+			inlay.rings = 32
+			inlay.ring_segments = 6
+			mesh(map,"GoldenInlay",Vector3(0,0.18,0),inlay,gold)
+
+func gate(parent: Node3D,label: String,at: Vector3,size := 1.0) -> void:
+	var root := Node3D.new()
+	root.name = label
+	root.position = at
+	root.scale = Vector3.ONE*size
+	parent.add_child(root)
+	var ring := TorusMesh.new()
+	ring.inner_radius = 3.45
+	ring.outer_radius = 3.7
+	ring.rings = 48
+	ring.ring_segments = 8
+	mesh(root,"SunArch",Vector3(0,3.1,0),ring,gold).rotation.x = PI*0.5
+	for side in [-1.0,1.0]:
+		var model: Node = load("res://assets/vendor/KayKit_Dungeon/Assets/gltf/pillar.gltf").instantiate()
+		var column_mesh := ArrayMesh.new()
+		collect(model,Transform3D.IDENTITY,column_mesh)
+		model.free()
+		mesh(root,"ColumnLeft" if side < 0 else "ColumnRight",Vector3(side*3.5,0,0),column_mesh,pearl)
+		var cap := TorusMesh.new()
+		cap.inner_radius = 0.55
+		cap.outer_radius = 0.7
+		cap.rings = 24
+		cap.ring_segments = 6
+		mesh(root,"GoldCrownLeft" if side < 0 else "GoldCrownRight",Vector3(side*3.5,2.6,0),cap,gold)
+
+func sky_ground() -> void:
+	for path in ["World/Floor","World/WallsNorthSouth","World/WallsEastWest"]:
+		var map: GridMap = scene.get_node(path)
+		var source := map.mesh_library
+		var local_library := MeshLibrary.new()
+		var items := {}
+		for cell in map.get_used_cells(): items[map.get_cell_item(cell)] = true
+		for id in items:
+			local_library.create_item(id)
+			local_library.set_item_name(id,source.get_item_name(id))
+			local_library.set_item_mesh_transform(id,source.get_item_mesh_transform(id))
+			local_library.set_item_shapes(id,source.get_item_shapes(id))
+			var surface_mesh := source.get_item_mesh(id).duplicate() as ArrayMesh
+			for surface in surface_mesh.get_surface_count():
+				var old_material = surface_mesh.surface_get_material(surface)
+				var masked := ShaderMaterial.new()
+				masked.shader = load(OUT+"sky_ground_mask.gdshader")
+				if old_material is StandardMaterial3D:
+					masked.set_shader_parameter("base_tint",old_material.albedo_color)
+					masked.set_shader_parameter("surface_texture",old_material.albedo_texture)
+					masked.set_shader_parameter("has_texture",old_material.albedo_texture != null)
+				surface_mesh.surface_set_material(surface,masked)
+			local_library.set_item_mesh(id,surface_mesh)
+		var output := "sky_floor_tiles.tres" if path.ends_with("Floor") else "sky_wall_tiles.tres"
+		if path.ends_with("WallsEastWest"):
+			map.mesh_library = load(OUT+output)
+		else:
+			ResourceSaver.save(local_library,OUT+output)
+			map.mesh_library = load(OUT+output)
+
+func own(node: Node) -> void:
+	for child in node.get_children():
+		child.owner = scene
+		if child.scene_file_path.is_empty(): own(child)
+
+func _initialize() -> void:
+	if not "N185" in OS.get_user_data_dir():
+		quit(3)
+		return
+	build.call_deferred()
+	_timeout.call_deferred()
+
+func build() -> void:
+	scene = load("res://levels/level_1/castle_b2.tscn").instantiate()
+	if scene.has_node("SkyAscent"):
+		push_error("Do not rebuild saved scenery; edit its nodes/GridMaps instead.")
+		quit(2)
+		return
+	pearl = mat(Color(0.94,0.96,0.98),0.16)
+	pearl.resource_name = "Polished sky pearl"
+	pearl.roughness = 0.16
+	pearl.clearcoat_enabled = true
+	pearl.clearcoat = 0.65
+	pearl.clearcoat_roughness = 0.12
+	pearl.emission = Color(0,0,0)
+	gold = mat(Color(0.92,0.65,0.22),0.45)
+	cloud_library()
+	color_stairs()
+	sky_ground()
+	var sky := Node3D.new()
+	sky.name = "SkyAscent"
+	sky.set_script(load(OUT+"sky_ascent.gd"))
+	scene.add_child(sky)
+	var sea := grid(sky,"CloudSea")
+	sea.scale = Vector3(2.6,1,2.6)
+	for x in [30,48,66,84]:
+		for z in [-34,-49,-64,-79]: place(sea,Vector3(x/2.6,2,z/2.6),(int(x)+abs(z))%3)
+	var horizon := grid(sky,"CloudHorizon")
+	horizon.scale = Vector3(3.4,2.0,3.0)
+	for x in [24,80]:
+		for z in [-42,-64,-88]: place(horizon,Vector3(x/3.4,2.8,z/3),1)
+	for x in [24,48,72]: place(horizon,Vector3(x/3.4,1,-100/3.0),2)
+	sky.drift_layers.assign([sea,horizon])
+	var lighting := ShaderMaterial.new()
+	lighting.shader = load(OUT+"sky_radiance.gdshader")
+	var radiance := Sky.new()
+	radiance.sky_material = lighting
+	ResourceSaver.save(radiance,OUT+"sky_reflections.tres")
+	sky.reflection_sky = load(OUT+"sky_reflections.tres")
+	var probe := ReflectionProbe.new()
+	probe.name = "SkyReflection"
+	probe.position = Vector3(52,27,-48)
+	probe.size = Vector3(42,60,90)
+	probe.origin_offset = Vector3(0,22,0)
+	probe.intensity = 0.8
+	probe.max_distance = 140
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	probe.visible = false
+	sky.add_child(probe)
+	sky.reflection_probe = probe
+	gate(sky,"CloudThreshold",Vector3(40,1,-21),0.85)
+	gate(sky,"SummitSunArch",Vector3(36,49,-71.5),1.0)
+	var portal := sky.get_node("SummitSunArch") as Node3D
+	for i in 8:
+		var angle := float(i)*PI/7.0
+		var puff := MeshInstance3D.new()
+		puff.name = "RimCloud%02d"%i
+		puff.mesh = cloud_tiles.get_item_mesh(i%3)
+		puff.position = Vector3(cos(angle)*3.5,3.2+sin(angle)*3.5,0.15)
+		puff.scale = Vector3(0.28,0.4,0.30)
+		puff.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		portal.add_child(puff)
+	var curtain := PlaneMesh.new()
+	curtain.size = Vector2(6.6,6.2)
+	var fog := ShaderMaterial.new()
+	fog.shader = load(OUT+"mist_veil.gdshader")
+	ResourceSaver.save(fog,OUT+"mist_veil.tres")
+	var veil := mesh(portal,"MistVeil",Vector3(0,3.1,0.08),curtain,load(OUT+"mist_veil.tres"))
+	veil.rotation.x = PI*0.5
+	var gate_area := Area3D.new()
+	gate_area.name = "MistGate"
+	gate_area.set_script(load(OUT+"mist_gate.gd"))
+	gate_area.veil = veil
+	gate_area.target_stage = scene.get_node("TowerAscent").summit_scene
+	var trigger := CollisionShape3D.new()
+	trigger.name = "Trigger"
+	var bounds := BoxShape3D.new()
+	bounds.size = Vector3(6.1,4.5,2.4)
+	trigger.shape = bounds
+	trigger.position.y = 1.7
+	gate_area.add_child(trigger)
+	portal.add_child(gate_area)
+	var hint := Label3D.new()
+	hint.name = "MistHint"
+	hint.text = "Tiến vào màn sương"
+	hint.position = Vector3(0,2.5,1.25)
+	hint.font_size = 26
+	hint.outline_size = 5
+	hint.pixel_size = 0.012
+	hint.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	portal.add_child(hint)
+
+	for sign_node: Label3D in scene.get_node("World").find_children("*","Label3D",false,false):
+		if "THÁP LÊN ĐỈNH" in sign_node.text: sign_node.text = "THIÊN LỘ"
+		elif "F: Leo tháp" in sign_node.text: sign_node.text = "Lối lên biển mây · F"
+	own(scene)
+	var packed := PackedScene.new()
+	var error := packed.pack(scene)
+	var saved := ResourceSaver.save(packed,"res://levels/level_1/castle_b2.tscn")
+	print("N185_SKY_PACK=",error," SAVE=",saved)
+	scene.free()
+	quit(0 if error == OK and saved == OK else 1)
+
+func _timeout() -> void:
+	await create_timer(30,true,false,true).timeout
+	push_error("N185 authoring timeout")
+	quit(2)

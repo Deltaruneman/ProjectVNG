@@ -1,0 +1,337 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:50)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS automatic floor checkpoint retained
+PASS main objective without secret spoilers
+PASS one mixed fight plus mechanism replaces repeated wave rooms
+PASS B1-junction-to-entry native movement starts
+PASS B1-junction-to-entry physically arrives (-0.0, 1.010898, 43.0)
+PASS B1-junction-to-entry grounded on authored tiles
+PASS compact combat center native movement starts
+PASS compact combat center physically arrives (-11.0, 1.010898, 43.0)
+PASS compact combat center grounded on authored tiles
+PASS Ossuary actual overlap starts fight
+PASS Ossuary gate locks
+PASS Ossuary physical gate
+PASS Ossuary gate locks
+PASS Ossuary physical gate
+PASS Ossuary gate locks
+PASS Ossuary physical gate
+PASS Ossuary gate locks
+PASS Ossuary physical gate
+PASS Ossuary native live wave
+PASS Ossuary AI/union navigation
+PASS Ossuary AI/union navigation
+PASS Ossuary AI/union navigation
+PASS Ossuary AI/union navigation
+PASS Ossuary finite authored waves cleared by native damage
+PASS Ossuary gate reopens
+PASS Ossuary physical gate
+PASS Ossuary gate reopens
+PASS Ossuary physical gate
+PASS Ossuary gate reopens
+PASS Ossuary physical gate
+PASS Ossuary gate reopens
+FAIL Ossuary physical gate
+PASS Ossuary single native reward
+PASS Ossuary unique loot
+PASS RelicVault clue immediately eligible with host completion
+PASS RelicVault no secret spoiler
+PASS RelicVault real F opens passage
+PASS RelicVault short treasure walk native movement starts
+PASS RelicVault short treasure walk physically arrives (-11.0, 1.010547, 25.0)
+PASS RelicVault short treasure walk grounded on authored tiles
+PASS RelicVault no reroll
+PASS B1-fight-to-mechanism-connector native movement starts
+PASS B1-fight-to-mechanism-connector physically arrives (-11.0, 1.010547, 59.0)
+PASS B1-fight-to-mechanism-connector grounded on authored tiles
+PASS mechanism chamber native movement starts
+PASS mechanism chamber physically arrives (-11.0, 1.010547, 65.0)
+PASS mechanism chamber grounded on authored tiles
+PASS invalid mechanism cannot complete room
+PASS real nearby mechanism F eligible
+PASS actual F activates lever or first seal
+PASS repeated F cannot duplicate activation
+PASS mechanism retains old completion ID
+PASS mechanism single existing reward
+PASS ForgottenCache clue immediately eligible with host completion
+PASS ForgottenCache no secret spoiler
+PASS ForgottenCache real F opens passage
+PASS ForgottenCache short treasure walk native movement starts
+PASS ForgottenCache short treasure walk physically arrives (9.0, 1.010547, 65.0)
+PASS ForgottenCache short treasure walk grounded on authored tiles
+PASS ForgottenCache no reroll
+PASS nearby secret boss clue native movement starts
+PASS nearby secret boss clue physically arrives (-30.69999, 1.010547, 43.0)
+PASS nearby secret boss clue grounded on authored tiles
+PASS boss clue responds to solved mechanism
+PASS real F opens preserved secret boss
+PASS return unavailable before victory
+PASS secret boss entrance native movement starts
+PASS secret boss entrance physically arrives (-49.0, 1.010547, 43.0)
+PASS secret boss entrance grounded on authored tiles
+PASS DemonSlime actual overlap starts fight
+PASS DemonSlime gate locks
+PASS DemonSlime physical gate
+PASS DemonSlime native live wave
+PASS DemonSlime AI/union navigation
+PASS DemonSlime AI/union navigation
+PASS DemonSlime AI/union navigation
+PASS DemonSlime native live wave
+PASS DemonSlime AI/union navigation
+PASS DemonSlime finite authored waves cleared by native damage
+PASS DemonSlime gate reopens
+PASS DemonSlime physical gate
+PASS DemonSlime single native reward
+PASS DemonSlime unique loot
+PASS victory enables explicit F shortcut
+PASS actual return shortcut keeps HP/gold and lands at main junction
+PASS optional content never bypasses main boss
+PASS disk read restores mechanism completion
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS saved fight/mechanism/boss remain completed
+PASS main-clear objective and gold cue point to next floor
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS actual original transition preserves next-floor checkpoint
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS automatic floor checkpoint retained
+PASS main objective without secret spoilers
+PASS one mixed fight plus mechanism replaces repeated wave rooms
+PASS B2-junction-to-entry native movement starts
+PASS B2-junction-to-entry physically arrives (-0.0, 1.010547, 45.0)
+PASS B2-junction-to-entry grounded on authored tiles
+PASS compact combat center native movement starts
+PASS compact combat center physically arrives (-11.0, 1.010547, 45.0)
+PASS compact combat center grounded on authored tiles
+PASS SealedArchive actual overlap starts fight
+PASS SealedArchive gate locks
+PASS SealedArchive physical gate
+PASS SealedArchive gate locks
+PASS SealedArchive physical gate
+PASS SealedArchive gate locks
+PASS SealedArchive physical gate
+PASS SealedArchive gate locks
+PASS SealedArchive physical gate
+PASS SealedArchive native live wave
+PASS SealedArchive AI/union navigation
+PASS SealedArchive AI/union navigation
+PASS SealedArchive AI/union navigation
+PASS SealedArchive AI/union navigation
+PASS SealedArchive finite authored waves cleared by native damage
+PASS SealedArchive gate reopens
+PASS SealedArchive physical gate
+PASS SealedArchive gate reopens
+PASS SealedArchive physical gate
+PASS SealedArchive gate reopens
+PASS SealedArchive physical gate
+PASS SealedArchive gate reopens
+FAIL SealedArchive physical gate
+PASS SealedArchive single native reward
+PASS SealedArchive unique loot
+PASS RelicVault clue immediately eligible with host completion
+PASS RelicVault no secret spoiler
+PASS RelicVault real F opens passage
+PASS RelicVault short treasure walk native movement starts
+PASS RelicVault short treasure walk physically arrives (-11.0, 1.010547, 27.0)
+PASS RelicVault short treasure walk grounded on authored tiles
+PASS RelicVault no reroll
+PASS B2-fight-to-mechanism-connector native movement starts
+PASS B2-fight-to-mechanism-connector physically arrives (-11.0, 1.010547, 61.0)
+PASS B2-fight-to-mechanism-connector grounded on authored tiles
+PASS mechanism chamber native movement starts
+PASS mechanism chamber physically arrives (-11.0, 1.010547, 67.0)
+PASS mechanism chamber grounded on authored tiles
+PASS invalid mechanism cannot complete room
+PASS real nearby mechanism F eligible
+PASS actual F activates lever or first seal
+PASS repeated F cannot duplicate activation
+PASS first of two seals gives no premature reward
+Nhan sat thuong
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+PASS partial puzzle survives native death at correct checkpoint
+PASS mechanism retains old completion ID
+PASS mechanism single existing reward
+PASS ForgottenCache clue immediately eligible with host completion
+PASS ForgottenCache no secret spoiler
+PASS ForgottenCache real F opens passage
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS ForgottenCache short treasure walk native movement starts
+PASS ForgottenCache short treasure walk physically arrives (9.0, 1.010459, 67.0)
+PASS ForgottenCache short treasure walk grounded on authored tiles
+PASS ForgottenCache no reroll
+PASS nearby secret boss clue native movement starts
+PASS nearby secret boss clue physically arrives (-30.69999, 1.010547, 45.0)
+PASS nearby secret boss clue grounded on authored tiles
+PASS boss clue responds to solved mechanism
+PASS real F opens preserved secret boss
+PASS return unavailable before victory
+PASS secret boss entrance native movement starts
+PASS secret boss entrance physically arrives (-49.0, 1.010547, 45.0)
+PASS secret boss entrance grounded on authored tiles
+PASS Warden actual overlap starts fight
+PASS Warden gate locks
+PASS Warden physical gate
+PASS Warden native live wave
+PASS Warden AI/union navigation
+PASS Warden AI/union navigation
+PASS Warden AI/union navigation
+PASS Warden native live wave
+PASS Warden AI/union navigation
+PASS Warden finite authored waves cleared by native damage
+PASS Warden gate reopens
+PASS Warden physical gate
+PASS Warden single native reward
+PASS Warden unique loot
+PASS victory enables explicit F shortcut
+PASS actual return shortcut keeps HP/gold and lands at main junction
+PASS optional content never bypasses main boss
+PASS disk read restores mechanism completion
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS saved fight/mechanism/boss remain completed
+PASS main-clear objective and gold cue point to next floor
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS actual original transition preserves next-floor checkpoint
+N190_CHECKS=182 FAILURES=2

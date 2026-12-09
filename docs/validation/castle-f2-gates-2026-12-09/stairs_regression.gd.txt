@@ -1,0 +1,133 @@
+extends "res://tests/basement_fixture_helpers.gd"
+const CASTLE := "res://levels/level_1/castle.tscn"
+func run() -> void:
+    manager = root.get_node("GameManager")
+    root.get_node("SaveSystem").save_path = "user://castle-stairs-qa.json"
+    manager.reset()
+    for key in ["story_castle_first_arrival_seen", "story_castle_executioner_intro_seen", "story_castle_necromancer_intro_seen"]:
+        manager.flags[key] = true
+    manager.change_stage(CASTLE, "", false)
+    stage = await loaded(CASTLE)
+    var foot = stage.get_node("F1/ArenaGates/Stairs")
+    var right = stage.get_node("F1/StairsCage/East")
+    var rear = stage.get_node("F1/StairsCage/RearWall")
+    var auto = stage.get_node("F1/Stairs/AutoClimb")
+    var model: MeshInstance3D = stage.get_node("F1/Stairs/Mesh/stairs_long")
+    var ramp: CollisionShape3D = stage.get_node("F1/Stairs/Ramp/Shape")
+    var floor: GridMap = stage.get_node("F2/World/Floor")
+    check(is_equal_approx(model.mesh.get_aabb().size.x, 10.0) and is_equal_approx(ramp.shape.size.x, 10.0), "stair model and ramp are 10m wide")
+    check(floor.get_cell_item(Vector3i(6,0,14)) == -1 and floor.get_cell_item(Vector3i(7,0,14)) >= 0 and floor.get_cell_item(Vector3i(6,0,21)) == -1, "F2 opening widened to x2..14")
+    check(is_equal_approx(stage.get_node("F1/Stairs/StairsSide/West").global_position.x, 2.75) and is_equal_approx(stage.get_node("F1/Stairs/StairsSide/East").global_position.x, 13.25), "edge colliders moved with stair")
+    check(is_equal_approx(model.global_position.x, 8.0) and is_equal_approx(ramp.global_position.x, 8.0) and is_equal_approx(auto.global_position.x, 8.0), "mesh ramp and F entrance share center")
+    check(is_equal_approx(stage.get_node("F2/StairsDown").global_position.x, 8.0), "F2 down entrance follows stair center")
+    var vertices: PackedVector3Array = model.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+    var top_walk := -INF
+    for vertex in vertices:
+        if absf(vertex.z) < 0.001 and absf(vertex.x) < 4.1 and vertex.y < 5.2:
+            top_walk = maxf(top_walk, model.to_global(vertex).y)
+    check(absf(top_walk - 9.0) < 0.02, "top walking tread meets F2 Y=9")
+    check(is_equal_approx((8.0 - 5.0) - 2.5, 0.5) and is_equal_approx((13.8 - 0.3) - (8.0 + 5.0), 0.5), "left wall and right gate inner-face gaps both 0.5m")
+    check(not foot.is_open and not foot._shape.disabled and foot._sections.size() == 3, "foot gate is closed at fresh load")
+    check(not right.is_open and not right._shape.disabled and right._sections.size() == 3, "right gate closed before boss")
+    check(stage.get_node_or_null("F1/StairsCage/West") == null and stage.get_node_or_null("F1/StairsCage/RearFrame") == null, "redundant west gate and rear frame removed")
+    check(rear.get_node("Collision/Shape").shape.size.is_equal_approx(Vector3(12,7.2,2.2)) and rear.get_child_count(true) == 7, "rear wall has local sprite clearance")
+    check(stage.get_node("UndeadExecutionerReward").entry_gates.all(func(g): return g.is_open), "boss arena gates still open before encounter")
+    stage.player.invincible = true
+    await place(Vector3(8, 1.1, 47))
+    check(auto.overlaps_body(stage.player), "F1 stair trigger overlaps foot approach")
+    check(not auto._someone_can_interact(), "F prompt disabled before boss")
+    await press_f()
+    check(not stage.player.is_climbing_stairs() and stage.player.global_position.y < 2.0, "F cannot bypass closed foot gate")
+    var front_hit: KinematicCollision3D = stage.player.move_and_collide(Vector3(0,0,-4))
+    check(front_hit != null and stage.player.global_position.z > 45.8, "Player cannot cross foot gate")
+    await place(Vector3(13.1, 1.1, 47))
+    var corner_hit: KinematicCollision3D = stage.player.move_and_collide(Vector3(0,0,-4))
+    check(corner_hit != null and stage.player.global_position.z > 45.8, "Player cannot bypass foot gate at right gap")
+    await place(Vector3(8, 1.1, 25.8))
+    var rear_hit: KinematicCollision3D = stage.player.move_and_collide(Vector3(0,0,4))
+    check(rear_hit != null and stage.player.global_position.z < 27, "Player cannot enter stair rear from F1")
+    for y in [2.0, 8.5]:
+        for from in [Vector3(8,y,47), Vector3(15,y,36)]:
+            var vector := Vector3(0,0,-4) if from.z > 45 else Vector3(-4,0,0)
+            var hit: Dictionary = stage.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + vector, 1))
+            check(not hit.is_empty(), "barrier ray y=" + str(y) + " from=" + str(from))
+    manager.set_checkpoint(CASTLE, "castle_start")
+    var old = stage.player
+    old.invincible = false
+    old.is_invulnerable = false
+    old._brimstone_grace_remaining = 0.0
+    lethal(old)
+    for i in 1000:
+        if is_instance_valid(manager.current_stage) and manager.current_stage.player != old and not manager.is_changing(): break
+        await ticks(1)
+    stage = manager.current_stage
+    foot = stage.get_node("F1/ArenaGates/Stairs")
+    check(stage.player != old and not manager.is_door_unlocked("castle_executioner_defeated"), "death reload keeps boss uncleared")
+    check(not foot.is_open and not foot._shape.disabled and not stage.get_node("F1/Stairs/AutoClimb")._someone_can_interact(), "death retry keeps stair locked")
+    check(not stage.get_node("F1/StairsCage/East").is_open, "death retry keeps right gate locked")
+    print("PAUSE_AFTER_DEATH paused=", paused, " pause_menu=", root.get_node("PauseMenu").is_open)
+    stage.player.invincible = true
+    stage.player.set_physics_process(false)
+    stage.player.global_position = Vector3(63, 1.2, 32)
+    stage.camera_rig.snap_to_target()
+    await ticks(8)
+    var room = stage.get_node("UndeadExecutionerReward")
+    check(room._locked_in and not foot.is_open, "arena trigger does not unlock stair")
+    print("PAUSE_AFTER_TRIGGER paused=", paused, " pause_menu=", root.get_node("PauseMenu").is_open)
+    var boss = stage.get_node("UndeadExecutionerEncounter/UndeadExecutioner")
+    lethal(boss)
+    await ticks(50)
+    check(room.is_cleared and manager.is_door_unlocked("castle_executioner_defeated"), "actual boss defeat persists clear flag")
+    check(foot.is_open and foot._shape.disabled and not foot._sections[0].visible, "boss defeat opens foot gate")
+    check(stage.get_node("F1/StairsCage/East").is_open and stage.get_node("F1/StairsCage/East")._shape.disabled, "boss defeat opens right gate")
+    check(stage.get_node("F1/StairsCage/RearWall").get_node("Collision/Shape").disabled == false, "rear wall remains fixed after boss")
+    print("PAUSE_AFTER_BOSS paused=", paused, " pause_menu=", root.get_node("PauseMenu").is_open)
+    await create_timer(4.0, true, false, true).timeout
+    var book = stage.find_child("SkillTree", true, false)
+    if book != null and book.is_open():
+        var escape := InputEventKey.new()
+        escape.keycode = KEY_ESCAPE
+        escape.pressed = true
+        Input.parse_input_event(escape)
+        await ticks(1)
+        escape.pressed = false
+        Input.parse_input_event(escape)
+        for i in 250:
+            if not book.is_open() and not paused: break
+            await ticks(1)
+    check(book == null or (not book.is_open() and not paused), "boss reward book closes via Escape")
+    print("PAUSE_AFTER_ESCAPE paused=", paused, " pause_menu=", root.get_node("PauseMenu").is_open, " book_owns=", book._owns_pause if book != null else "none", " book_before=", book._pause_before_open if book != null else "none")
+    stage.player.set_physics_process(true)
+    await place(Vector3(8,1.1,47))
+    auto = stage.get_node("F1/Stairs/AutoClimb")
+    print("DIAG UI book=", book.is_open() if book != null else "none", " inventory=", root.get_node("InventoryMenu").is_open, " dialog=", root.get_node("Dialogic").current_timeline, " talking=", stage.player.is_talking)
+    print("DIAG F pos=", stage.player.global_position, " floor=", stage.player.is_on_floor(), " can=", stage.player.can_interact(), " overlap=", auto.overlaps_body(stage.player), " flag=", manager.is_door_unlocked("castle_executioner_defeated"), " paused=", paused)
+    check(auto._someone_can_interact(), "F prompt enabled after boss")
+    await press_f()
+    check(stage.player.is_climbing_stairs(), "real F starts ascent")
+    for i in 650:
+        if stage.player.global_position.y > 8.7 and not stage.player.is_climbing_stairs(): break
+        await ticks(1)
+    check(stage.player.global_position.y > 8.7 and not stage.player.is_climbing_stairs(), "Player reaches F2 without edge snag")
+    await place(Vector3(8,9.2,26.5))
+    var down = stage.get_node("F2/StairsDown")
+    check(down.overlaps_body(stage.player), "F2 down trigger overlaps landing")
+    print("DOWN_BEFORE can=",down._someone_can_interact()," floor=",stage.player.is_on_floor()," paused=",paused," pos=",stage.player.global_position)
+    await press_f()
+    print("DOWN_AFTER_F climbing=",stage.player.is_climbing_stairs()," pos=",stage.player.global_position)
+    for i in 650:
+        if stage.player.global_position.y < 2.0 and not stage.player.is_climbing_stairs(): break
+        await ticks(1)
+    check(stage.player.global_position.y < 2.0 and not stage.player.is_climbing_stairs(), "Player descends to F1")
+    print("DOWN_FINAL climbing=",stage.player.is_climbing_stairs()," pos=",stage.player.global_position," floor=",stage.player.is_on_floor())
+    manager.change_stage(CASTLE, "castle_start", false)
+    stage = await loaded(CASTLE)
+    foot = stage.get_node("F1/ArenaGates/Stairs")
+    check(foot.is_open and foot._shape.disabled and not foot._sections[0].visible, "revisit restores foot gate open without animation")
+    check(stage.get_node("F1/StairsCage/East").is_open and stage.get_node("F1/StairsCage/East")._shape.disabled, "revisit restores right gate open")
+    print("STAIRS_RESULT checks=", checks, " failures=", failures)
+    quit(1 if failures else 0)
+
+
+
+

@@ -1,0 +1,146 @@
+[
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/b2-annex-final.exit.txt",
+    "purpose": "Native selected import/run log or captured exit; results.json identifies lanes.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/b2-annex-final.log",
+    "purpose": "Native selected import/run log or captured exit; results.json identifies lanes.",
+    "bytes": 5648,
+    "sha256": "483DEB5FE7C4E777F726457EB5D418E6FF61601228BE7FBA0C8FD0BB02231154"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/b2-main-first.exit.txt",
+    "purpose": "Native selected import/run log or captured exit; results.json identifies lanes.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/b2-main-first.log",
+    "purpose": "Native selected import/run log or captured exit; results.json identifies lanes.",
+    "bytes": 5939,
+    "sha256": "AC4962512AB43FDA4B7D6EA419EDE8FA7BA13B6AF01D2FA7BE9B007171C7615D"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/file-purposes.json",
+    "purpose": "Every included source/art/task/record file and purpose.",
+    "bytes": 3439,
+    "sha256": "EC27FC88CB00EE0F017BBCA4176D14D23DDA3840F6D4345FF9147B183DC95853"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/hashes.json",
+    "purpose": "Source/trial SHA256 matching.",
+    "bytes": 3384,
+    "sha256": "9B518BAE4A98FB08E214C6F8EDDDE6AD98ACB89144B82AE34179B1D437D21CF2"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/import.log",
+    "purpose": "Native selected import/run log or captured exit; results.json identifies lanes.",
+    "bytes": 4915,
+    "sha256": "2AEAEF5301D8BD3A3409E41E75F2B3482DFAB9E315C003B9D506069397FE6CBF"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/metrics.json",
+    "purpose": "Runtime native/evolved opaque height measurements.",
+    "bytes": 208,
+    "sha256": "23C14FDE706647AA5A5450583E060A0DC2B1392C5EE608449489C2F3EEDDA0DF"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-b2-main-wave1.png",
+    "purpose": "Selected native rendered comparison/impact/dungeon screenshot.",
+    "bytes": 2611044,
+    "sha256": "39FC0ADFEEFBAD81AA4EFFC5DB8B653A4BD49AD90A6B9D8B07931386DCD63542"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-b2-main-wave2.png",
+    "purpose": "Selected native rendered comparison/impact/dungeon screenshot.",
+    "bytes": 2596802,
+    "sha256": "CC235D7FF0A7A108A4575C77A23226D43B7FCC8987410F1D300CA077D3B2ED12"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-b2-main-wave3.png",
+    "purpose": "Selected native rendered comparison/impact/dungeon screenshot.",
+    "bytes": 2593519,
+    "sha256": "E83E50F9AEA064A6FE6DC9EB3D46394FD68B89256FC4BAA75A06E95753E48749"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-b2-native-wave.png",
+    "purpose": "Selected native rendered comparison/impact/dungeon screenshot.",
+    "bytes": 2690767,
+    "sha256": "B6B5F6D5F0DBE7A88B5D0E72BE1FA9F2D48641188359B0984EF7F91CEFC4E670"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-day-solar-lunar-comparison.png",
+    "purpose": "Selected native rendered comparison/impact/dungeon screenshot.",
+    "bytes": 166292,
+    "sha256": "E8B2B3E2878833E92EE42216F0F352BA3BB42A38ACE2F4ABE49F361D92142688"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-wizard_grandlunar-attack.png",
+    "purpose": "Selected native rendered comparison/impact/dungeon screenshot.",
+    "bytes": 162793,
+    "sha256": "0E13F96E8A58EEA70761C733508F7360935B3CB3206168342FF63E61F52137D1"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-wizard_grandlunar-attack2.png",
+    "purpose": "Selected native rendered comparison/impact/dungeon screenshot.",
+    "bytes": 161058,
+    "sha256": "34359389EE8DAF1E9FFF04119BCB6C7BC65881CD013B01B32D617F31354783AF"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-wizard_grandsolar-attack.png",
+    "purpose": "Selected native rendered comparison/impact/dungeon screenshot.",
+    "bytes": 165110,
+    "sha256": "66A9059B3C910920FA935C6B103FBF65ABF6B4786BA819D8680888B83BA6F006"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/README.md",
+    "purpose": "Verification summary/provenance/results/limitations.",
+    "bytes": 4866,
+    "sha256": "F2AC18881E32512F5161C8F66CB742820268AE58BEFE32C0663D35212C50DC1C"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/results.json",
+    "purpose": "Verification summary/provenance/results/limitations.",
+    "bytes": 9325,
+    "sha256": "64BAFE16F20293B9D5E96A6220E515888197E35A2B3D0142DA243634CAA3A8B8"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/trial-paths.json",
+    "purpose": "Verification summary/provenance/results/limitations.",
+    "bytes": 396,
+    "sha256": "AD5BEA2C9BE34FD46B098A41498754B27EE772087CF441A2EE4A72D82FE4B1C3"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/wizard-first.exit.txt",
+    "purpose": "Native selected import/run log or captured exit; results.json identifies lanes.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/wizard-first.log",
+    "purpose": "Native selected import/run log or captured exit; results.json identifies lanes.",
+    "bytes": 8781,
+    "sha256": "3E58EA543DD2B3ADC195E3E74ADE7CFB28EA8E22454A7BF37EBECF33F0781E2C"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/before/b2_regular_waves.tres",
+    "purpose": "Exact incoming affected source snapshot.",
+    "bytes": 2708,
+    "sha256": "70F51C162BADA331DB3AAC67205F8884B9B6F35B6268DF88AB57424FA0B0C12A"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/before/b2_skirmish.tres",
+    "purpose": "Exact incoming affected source snapshot.",
+    "bytes": 1419,
+    "sha256": "4233F59D73E470E7D99CDAD9E80110D528DF6F9E5E94CDF1854F0A9846D1203A"
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/before/skeleton_evolved_room_check.gd",
+    "purpose": "Exact incoming affected source snapshot.",
+    "bytes": 3532,
+    "sha256": "A68132D6A94FEF77DE93FF539EFB99FFACEC6DB2D0AB485C4DC6FC5DE1FF2A9A"
+  }
+]

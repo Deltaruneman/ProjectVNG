@@ -1,0 +1,116 @@
+[
+  {
+    "path": "levels/level_1/castle_b2.tscn",
+    "source": "37df2d9d78f8fd095ba5171c02cda98165c7acd48c97605dcc6f088ed3b2ad34",
+    "trial": "37df2d9d78f8fd095ba5171c02cda98165c7acd48c97605dcc6f088ed3b2ad34",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/tower_ascent.gd",
+    "source": "8ca85f75e259deef48d89d0b73f245a96a9f077646b9149cf771b02ecb9a5a2c",
+    "trial": "8ca85f75e259deef48d89d0b73f245a96a9f077646b9149cf771b02ecb9a5a2c",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/sky_ascent.gd",
+    "source": "20cbd0694839452f728e5aafc57ca31a600eb3414485f7559344d9d21fe3e628",
+    "trial": "20cbd0694839452f728e5aafc57ca31a600eb3414485f7559344d9d21fe3e628",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/mist_gate.gd",
+    "source": "40f1fc7f512b52a66b430c6487c7f72cbeaa7cb25b72c41c31a195d415859ecc",
+    "trial": "40f1fc7f512b52a66b430c6487c7f72cbeaa7cb25b72c41c31a195d415859ecc",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/cloud_material.gdshader",
+    "source": "8494cdfe666266dbdea779b24b95dd38845583d33877a1c28eee115518ed39d4",
+    "trial": "8494cdfe666266dbdea779b24b95dd38845583d33877a1c28eee115518ed39d4",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/sky_ground_mask.gdshader",
+    "source": "f174232f5dce5d1117400f512a63d5df45660754e8153354d9c60eb09b1b0403",
+    "trial": "f174232f5dce5d1117400f512a63d5df45660754e8153354d9c60eb09b1b0403",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/sky_radiance.gdshader",
+    "source": "267af0ce21d448ece09fddece74163d49c8255e1056b0583763a0396580015d9",
+    "trial": "267af0ce21d448ece09fddece74163d49c8255e1056b0583763a0396580015d9",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/mist_veil.gdshader",
+    "source": "6f6c1a60c2ba03ed6f16bc17a1267a95bd55a4f1fa7d01d2a280b33aca6c9f79",
+    "trial": "6f6c1a60c2ba03ed6f16bc17a1267a95bd55a4f1fa7d01d2a280b33aca6c9f79",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/cloud_tiles.tres",
+    "source": "8171a4b06eb26a11c5f3e1ca231daeb28bb2fbf463057019bfe61dfb615a0a10",
+    "trial": "8171a4b06eb26a11c5f3e1ca231daeb28bb2fbf463057019bfe61dfb615a0a10",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/heaven_stair_tiles.tres",
+    "source": "f9487acd287eec9065cf2e162f2d243b4c4f7de0cce62791602c211c95c3cf9d",
+    "trial": "f9487acd287eec9065cf2e162f2d243b4c4f7de0cce62791602c211c95c3cf9d",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/sky_floor_tiles.tres",
+    "source": "ebba1a9bd9d5558fada83c43cfa6b4663fc2430659c4da13138f774099ea9009",
+    "trial": "ebba1a9bd9d5558fada83c43cfa6b4663fc2430659c4da13138f774099ea9009",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/sky_wall_tiles.tres",
+    "source": "6f46660bf157a2685ae8daea06ed736b18db6065d1c98089bb163b51ca64142c",
+    "trial": "6f46660bf157a2685ae8daea06ed736b18db6065d1c98089bb163b51ca64142c",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/sky_reflections.tres",
+    "source": "1a2478834089819ea9e414cc46a02a7509bbc7b03dac49cf9c4c75480d358648",
+    "trial": "1a2478834089819ea9e414cc46a02a7509bbc7b03dac49cf9c4c75480d358648",
+    "equal": true
+  },
+  {
+    "path": "levels/level_1/castle_b2/mist_veil.tres",
+    "source": "32d99e37ee9e388c650e6a1973c6fea0da8c678dc3125c257bd976e3112172c6",
+    "trial": "32d99e37ee9e388c650e6a1973c6fea0da8c678dc3125c257bd976e3112172c6",
+    "equal": true
+  },
+  {
+    "path": "dialog/timelines/sky_mist_gate.dtl",
+    "source": "38a360789aa8990c0595d4e51f360584bc38a839148927d3e922a4e05e7c96d7",
+    "trial": "38a360789aa8990c0595d4e51f360584bc38a839148927d3e922a4e05e7c96d7",
+    "equal": true
+  },
+  {
+    "path": "tests/castle_sky_stairs_check.gd",
+    "source": "01dc3faf357dc6495f44320d758816590840e383f7b5e766a486d9acfd33f662",
+    "trial": "01dc3faf357dc6495f44320d758816590840e383f7b5e766a486d9acfd33f662",
+    "equal": true
+  },
+  {
+    "path": "tests/castle_mist_gate_check.gd",
+    "source": "fd90c273fba7ba11059a8192822020b9e95ec1d34fbd429dae2c5051be86bf09",
+    "trial": "fd90c273fba7ba11059a8192822020b9e95ec1d34fbd429dae2c5051be86bf09",
+    "equal": true
+  },
+  {
+    "path": "tests/castle_b2_check.gd",
+    "source": "7f1175c72b820e63b93101c36e70f15e11156becfb43689c90ef3360a4506696",
+    "trial": "7f1175c72b820e63b93101c36e70f15e11156becfb43689c90ef3360a4506696",
+    "equal": true
+  },
+  {
+    "path": "tests/castle_b2_rooms_check.gd",
+    "source": "edfb96b49c1967bb0f2bace967b33778a88364be3406912ca4fd3790d0d008e2",
+    "trial": "edfb96b49c1967bb0f2bace967b33778a88364be3406912ca4fd3790d0d008e2",
+    "equal": true
+  }
+]

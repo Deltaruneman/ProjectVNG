@@ -1,0 +1,459 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:50)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B1 larger editable main GridMap
+PASS B1 editable secret floor maps
+PASS B1 secret floors included in native safety boundary
+PASS B1 64 high boundary rays contained
+PASS B1 new room connected to native navigation
+PASS B1 art cover registered for enemy paths
+PASS B1 automatic arrival checkpoint retained
+PASS B1 secret refuses discovery before room clear
+PASS B1 early F cannot open secret
+PASS B1 secret side cannot be jumped over
+PASS B1 main-to-annex native movement starts
+PASS B1 main-to-annex physically arrives (-29.0, 1.010547, 37.0)
+PASS B1 main-to-annex grounded on authored tiles
+PASS Ossuary actual overlap starts native encounter
+PASS Ossuary locks both entrances
+PASS Ossuary physical gate
+PASS Ossuary locks both entrances
+PASS Ossuary physical gate
+PASS Ossuary finite authored wave size
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native encounter HUD
+PASS Ossuary finite authored wave size
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native AI room/pathfinder
+PASS Ossuary native encounter HUD
+PASS Ossuary both waves clear through actual damage
+PASS Ossuary both entrances reopen
+PASS Ossuary physical gate
+PASS Ossuary both entrances reopen
+PASS Ossuary physical gate
+PASS Ossuary single native reward chest
+PASS Ossuary native Arcana reward pending
+PASS Ossuary unique reward state persisted
+PASS RelicVault F eligible only after host clear
+PASS RelicVault concealed with no chest indicator
+PASS RelicVault sealed wall physically blocks
+PASS RelicVault actual F reveals persistent secret
+PASS RelicVault passage physically opens
+PASS RelicVault entrance walk native movement starts
+PASS RelicVault entrance walk physically arrives (-29.0, 1.010547, 13.0)
+PASS RelicVault entrance walk grounded on authored tiles
+PASS RelicVault reward cannot reroll
+PASS RelicVault return walk native movement starts
+PASS RelicVault return walk physically arrives (-29.0, 1.010547, 37.0)
+PASS RelicVault return walk grounded on authored tiles
+PASS B1 west loop native movement starts
+PASS B1 west loop physically arrives (-29.0, 1.010547, 77.0)
+PASS B1 west loop grounded on authored tiles
+PASS WardenStores partial fight before death
+Nhan sat thuong
+PASS WardenStores actual fatal damage
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS WardenStores native death restores correct floor checkpoint (13.0, 1.010078, 15.0)
+PASS WardenStores partial encounter resets without false clear
+PASS WardenStores reset keeps both entrances usable
+PASS WardenStores reset keeps both entrances usable
+PASS WardenStores prior discovered secret survives death
+PASS WardenStores prior completed room survives death
+PASS WardenStores prior secret loot survives death
+Player: changing from state Fall to Idle
+PASS B1 retry after death native movement starts
+PASS B1 retry after death physically arrives (-29.0, 1.010547, 77.0)
+PASS B1 retry after death grounded on authored tiles
+PASS WardenStores actual overlap starts native encounter
+PASS WardenStores locks both entrances
+PASS WardenStores physical gate
+PASS WardenStores locks both entrances
+PASS WardenStores physical gate
+PASS WardenStores finite authored wave size
+PASS WardenStores native AI room/pathfinder
+PASS WardenStores native AI room/pathfinder
+PASS WardenStores native AI room/pathfinder
+PASS WardenStores native encounter HUD
+PASS WardenStores finite authored wave size
+PASS WardenStores native AI room/pathfinder
+PASS WardenStores native AI room/pathfinder
+PASS WardenStores native AI room/pathfinder
+PASS WardenStores native AI room/pathfinder
+PASS WardenStores native encounter HUD
+PASS WardenStores both waves clear through actual damage
+PASS WardenStores both entrances reopen
+PASS WardenStores physical gate
+PASS WardenStores both entrances reopen
+PASS WardenStores physical gate
+PASS WardenStores single native reward chest
+PASS WardenStores native Arcana reward pending
+PASS WardenStores unique reward state persisted
+PASS ForgottenCache F eligible only after host clear
+PASS ForgottenCache concealed with no chest indicator
+PASS ForgottenCache sealed wall physically blocks
+PASS ForgottenCache actual F reveals persistent secret
+PASS ForgottenCache passage physically opens
+PASS ForgottenCache entrance walk native movement starts
+PASS ForgottenCache entrance walk physically arrives (-29.0, 1.010547, 101.0)
+PASS ForgottenCache entrance walk grounded on authored tiles
+PASS ForgottenCache reward cannot reroll
+PASS ForgottenCache return walk native movement starts
+PASS ForgottenCache return walk physically arrives (-29.0, 1.010547, 77.00003)
+PASS ForgottenCache return walk grounded on authored tiles
+PASS B1 east loop returns to main native movement starts
+PASS B1 east loop returns to main physically arrives (17.0, 1.010547, 31.0)
+PASS B1 east loop returns to main grounded on authored tiles
+PASS B1 annex clears do not bypass original boss condition
+PASS B1 disk save/load restores discovery and room progress
+PASS B1 disk save/load preserves exact treasure roll
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B1 completed rooms reload without new enemies
+PASS B1 reload preserves secret discovery and loot roll
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B1 actual exit updates next-floor checkpoint
+PASS B2 larger editable main GridMap
+PASS B2 editable secret floor maps
+PASS B2 secret floors included in native safety boundary
+PASS B2 64 high boundary rays contained
+PASS B2 new room connected to native navigation
+PASS B2 art cover registered for enemy paths
+PASS B2 automatic arrival checkpoint retained
+PASS B2 secret refuses discovery before room clear
+PASS B2 early F cannot open secret
+PASS B2 secret side cannot be jumped over
+PASS secret boss stays sealed before RitualStudy clear
+PASS concealed arena never starts combat before arrival
+PASS B2 main-to-annex native movement starts
+PASS B2 main-to-annex physically arrives (-29.0, 1.010547, 37.0)
+PASS B2 main-to-annex grounded on authored tiles
+PASS SealedArchive actual overlap starts native encounter
+PASS SealedArchive locks both entrances
+PASS SealedArchive physical gate
+PASS SealedArchive locks both entrances
+PASS SealedArchive physical gate
+PASS SealedArchive finite authored wave size
+PASS SealedArchive native AI room/pathfinder
+PASS SealedArchive native AI room/pathfinder
+PASS SealedArchive native AI room/pathfinder
+PASS SealedArchive native encounter HUD
+PASS SealedArchive finite authored wave size
+PASS SealedArchive native AI room/pathfinder
+PASS SealedArchive native AI room/pathfinder
+PASS SealedArchive native AI room/pathfinder
+PASS SealedArchive native AI room/pathfinder
+PASS SealedArchive native encounter HUD
+PASS SealedArchive both waves clear through actual damage
+PASS SealedArchive both entrances reopen
+PASS SealedArchive physical gate
+PASS SealedArchive both entrances reopen
+PASS SealedArchive physical gate
+PASS SealedArchive single native reward chest
+PASS SealedArchive native Arcana reward pending
+PASS SealedArchive unique reward state persisted
+PASS RelicVault F eligible only after host clear
+PASS RelicVault concealed with no chest indicator
+PASS RelicVault sealed wall physically blocks
+PASS RelicVault actual F reveals persistent secret
+PASS RelicVault passage physically opens
+PASS RelicVault entrance walk native movement starts
+PASS RelicVault entrance walk physically arrives (-29.0, 1.010547, 13.0)
+PASS RelicVault entrance walk grounded on authored tiles
+PASS RelicVault reward cannot reroll
+PASS RelicVault return walk native movement starts
+PASS RelicVault return walk physically arrives (-29.0, 1.010547, 37.0)
+PASS RelicVault return walk grounded on authored tiles
+PASS B2 west loop native movement starts
+PASS B2 west loop physically arrives (-29.0, 1.010547, 77.0)
+PASS B2 west loop grounded on authored tiles
+PASS RitualStudy partial fight before death
+Nhan sat thuong
+PASS RitualStudy actual fatal damage
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS RitualStudy native death restores correct floor checkpoint (-11.0, 1.010078, 15.0)
+PASS RitualStudy partial encounter resets without false clear
+PASS RitualStudy reset keeps both entrances usable
+PASS RitualStudy reset keeps both entrances usable
+PASS RitualStudy prior discovered secret survives death
+PASS RitualStudy prior completed room survives death
+PASS RitualStudy prior secret loot survives death
+Player: changing from state Fall to Idle
+PASS B2 retry after death native movement starts
+PASS B2 retry after death physically arrives (-29.0, 1.010547, 77.0)
+PASS B2 retry after death grounded on authored tiles
+PASS RitualStudy actual overlap starts native encounter
+PASS RitualStudy locks both entrances
+PASS RitualStudy physical gate
+PASS RitualStudy locks both entrances
+PASS RitualStudy physical gate
+PASS RitualStudy finite authored wave size
+PASS RitualStudy native AI room/pathfinder
+PASS RitualStudy native AI room/pathfinder
+PASS RitualStudy native AI room/pathfinder
+PASS RitualStudy native encounter HUD
+PASS RitualStudy finite authored wave size
+PASS RitualStudy native AI room/pathfinder
+PASS RitualStudy native AI room/pathfinder
+PASS RitualStudy native AI room/pathfinder
+PASS RitualStudy native AI room/pathfinder
+PASS RitualStudy native encounter HUD
+PASS RitualStudy both waves clear through actual damage
+PASS RitualStudy both entrances reopen
+PASS RitualStudy physical gate
+PASS RitualStudy both entrances reopen
+PASS RitualStudy physical gate
+PASS RitualStudy single native reward chest
+PASS RitualStudy native Arcana reward pending
+PASS RitualStudy unique reward state persisted
+PASS ForgottenCache F eligible only after host clear
+PASS ForgottenCache concealed with no chest indicator
+PASS ForgottenCache sealed wall physically blocks
+PASS ForgottenCache actual F reveals persistent secret
+PASS ForgottenCache passage physically opens
+PASS ForgottenCache entrance walk native movement starts
+PASS ForgottenCache entrance walk physically arrives (-29.0, 1.010547, 101.0)
+PASS ForgottenCache entrance walk grounded on authored tiles
+PASS ForgottenCache reward cannot reroll
+PASS ForgottenCache return walk native movement starts
+PASS ForgottenCache return walk physically arrives (-29.0, 1.010547, 77.00003)
+PASS ForgottenCache return walk grounded on authored tiles
+PASS secret boss F eligible after RitualStudy
+PASS secret boss concealed wall blocks entry
+PASS real F reveals optional boss arena
+PASS secret boss physical passage opens
+PASS native B2 union navigation includes hidden arena
+PASS secret boss entrance native movement starts
+PASS secret boss entrance physically arrives (-80.0, 1.010547, 57.0)
+PASS secret boss entrance grounded on authored tiles
+PASS actual hidden arena overlap starts fight
+PASS secret boss combat gate physical gate
+PASS secret arena reaches living boss before death test
+PASS secret boss uses native B2 Executioner introduction
+PASS SealedArena/Warden partial fight before death
+Nhan sat thuong
+PASS SealedArena/Warden actual fatal damage
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS SealedArena/Warden native death restores correct floor checkpoint (-11.0, 1.010078, 15.0)
+PASS SealedArena/Warden partial encounter resets without false clear
+PASS SealedArena/Warden reset keeps both entrances usable
+PASS SealedArena/Warden prior discovered secret survives death
+PASS SealedArena/Warden prior completed room survives death
+PASS SealedArena/Warden prior secret loot survives death
+PASS death keeps secret discovered without granting boss reward
+Player: changing from state Fall to Idle
+PASS secret boss retry native movement starts
+PASS secret boss retry physically arrives (-80.0, 1.010547, 57.0)
+PASS secret boss retry grounded on authored tiles
+PASS secret boss retry locks gate physical gate
+PASS secret boss finite guard/boss wave
+PASS secret boss native AI uses authored arena
+PASS secret boss native AI uses authored arena
+PASS secret boss native AI uses authored arena
+PASS secret boss finite guard/boss wave
+PASS secret boss native AI uses authored arena
+PASS three guards then exactly one real Executioner defeated
+PASS secret boss defeat opens combat gate
+PASS secret boss unlocked combat gate physical gate
+PASS secret boss single independent reward chest
+PASS secret boss native Arcana reward
+PASS secret boss reward cannot reroll
+PASS secret boss returns to loop native movement starts
+PASS secret boss returns to loop physically arrives (-29.0, 1.010547, 77.0)
+PASS secret boss returns to loop grounded on authored tiles
+PASS B2 east loop returns to main native movement starts
+PASS B2 east loop returns to main physically arrives (45.0, 1.010547, 29.0)
+PASS B2 east loop returns to main grounded on authored tiles
+PASS B2 annex clears do not bypass original boss condition
+PASS B2 disk save/load restores discovery and room progress
+PASS B2 disk save/load preserves exact treasure roll
+PASS secret boss disk save/load keeps defeat and unique loot
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B2 completed rooms reload without new enemies
+PASS B2 reload preserves secret discovery and loot roll
+PASS defeated secret boss never respawns on reload
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B2 actual exit updates next-floor checkpoint
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS old completed save preserves main progress
+PASS old completed save can explore fresh optional rooms
+N187_CHECKS=264 FAILURES=0

@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/room.tscn" id="room"]
+[ext_resource type="Resource" path="res://levels/level_1/basement_expansion/boss_waves.tres" id="config"]
+[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/pillar_decorated.gltf" id="pillar"]
+
+[sub_resource type="BoxShape3D" id="trigger"]
+size = Vector3(24, 3, 22)
+
+[node name="SealedWarden" node_paths=PackedStringArray("entry_gates") instance=ExtResource("room")]
+entry_gates = [NodePath("EastGate")]
+
+[node name="CollisionShape3D" parent="Trigger" index="0"]
+shape = SubResource("trigger")
+
+[node name="EastGate" parent="." index="2"]
+position = Vector3(17, 1, 0)
+
+[node name="WestGate" parent="." index="3"]
+visible = false
+start_open = true
+
+[node name="WaveSpawner" parent="." index="5"]
+config = ExtResource("config")
+
+[node name="NorthLight" parent="." index="7"]
+position = Vector3(-12, 3, -11)
+light_color = Color(1, 0.25, 0.15, 1)
+omni_range = 19.0
+
+[node name="SouthLight" parent="." index="8"]
+position = Vector3(12, 3, 11)
+light_color = Color(0.55, 0.3, 1, 1)
+omni_range = 19.0
+
+[node name="NorthPillar" parent="." instance=ExtResource("pillar")]
+position = Vector3(-13, 1, -12)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="SouthPillar" parent="." instance=ExtResource("pillar")]
+position = Vector3(13, 1, 12)
+scale = Vector3(1.5, 1.5, 1.5)

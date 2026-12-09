@@ -1,0 +1,7 @@
+Stair cinematic variants, 2026-12-08
+Source: assets/vendor/pixelfx-main/pixelfx-main/ (MIT; see ../LICENSE-pixelfx.txt).
+Upstream nature/leaf-storm -> ascent-wind; arcane/rune-circle -> ascent-runes.
+Export: node tools/render.mjs <id> --sheet --no-actor --opts <palette>.
+Palette dark to light: #061e1b #0f4b3b #1c8058 #48be72 #8ce991 #d2ffb9 #f1ffe2.
+Only palette differs; original source unchanged. Original fps, frame durations and pivots retained in JSON.
+No stock preview character included. Runtime uses nearest filtering and depth-tested billboards.

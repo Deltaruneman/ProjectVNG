@@ -1,0 +1,4 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://docs/validation/room-revive-cast-2026-12-08/room-revive-check.gd" id="1"]
+[node name="RoomReviveCheck" type="Node3D"]
+script = ExtResource("1")

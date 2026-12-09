@@ -1,0 +1,659 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+PASS attack VFX frames load melee/sword-slash
+PASS attack VFX frames load melee/thrust
+PASS attack VFX frames load melee/spear-sweep
+PASS attack VFX frames load melee/dagger-flurry
+PASS attack VFX frames load impacts/ground-slam
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS sword first click completes one strike
+PASS sword one click stays at strike 1
+PASS sword never auto advances
+PASS sword click finishes next strike
+PASS sword click sequence 2
+Player: changing from state Attack to Idle
+FAIL sword click finishes next strike
+PASS sword click sequence 3
+PASS sword restores idle animation immediately in recovery
+PASS sword restores body offset in recovery
+PASS sword combo recovery ends
+PASS sword animation speed restored
+Player: changing from state Idle to Attack
+PASS sword new combo after recovery
+PASS sword timeout resets index
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS axe first click completes one strike
+PASS axe one click stays at strike 1
+PASS axe never auto advances
+PASS axe click finishes next strike
+PASS axe click sequence 2
+Player: changing from state Attack to Idle
+FAIL axe click finishes next strike
+PASS axe click sequence 3
+PASS axe restores idle animation immediately in recovery
+PASS axe restores body offset in recovery
+PASS axe combo recovery ends
+PASS axe animation speed restored
+Player: changing from state Idle to Attack
+PASS axe new combo after recovery
+PASS axe timeout resets index
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS spear first click completes one strike
+PASS spear one click stays at strike 1
+PASS spear never auto advances
+PASS spear click finishes next strike
+PASS spear click sequence 2
+PASS spear click finishes next strike
+PASS spear click sequence 3
+Player: changing from state Attack to Idle
+FAIL spear click finishes next strike
+PASS spear click sequence 4
+PASS spear restores idle animation immediately in recovery
+PASS spear restores body offset in recovery
+PASS spear combo recovery ends
+PASS spear animation speed restored
+Player: changing from state Idle to Attack
+PASS spear new combo after recovery
+PASS spear timeout resets index
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+FAIL dagger first click completes one strike
+PASS dagger one click stays at strike 1
+FAIL dagger single-strike chain enters recovery
+PASS dagger restores idle animation immediately in recovery
+PASS dagger restores body offset in recovery
+PASS dagger combo recovery ends
+PASS dagger animation speed restored
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+FAIL dagger new combo after recovery
+PASS dagger timeout resets index
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS one early buffered click is consumed
+PASS buffer advances exactly once
+Player: changing from state Attack to Idle
+PASS buffer does not auto chain third strike
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS light combo stops when no direction is held
+PASS light combo permits restrained movement
+PASS light combo steering keeps committed attack direction
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS actual hit window completes
+PASS one click damages overlapping target exactly once
+PASS second actual hit completes
+PASS second click rearms target once
+Player: changing from state Attack to Idle
+PASS no automatic third hit
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS non-Blade uses compact attack-like weapon pose instead of raised-arm attack clip
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS legacy Blade keeps the original attack animation
+PASS legacy Blade stays hidden during the Player attack animation
+PASS legacy Blade does not fly into the attack pose
+PASS legacy Blade restores idle during recovery
+PASS legacy Blade visible during recovery
+Player: changing from state Attack to Idle
+PASS legacy Blade returns after its Player attack animation
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+FAIL hold-release chooses charge rather than normal combo
+Player: changing from state Attack to Idle
+FAIL interrupt restores sprite grip offset
+PASS interrupt restores floating process
+PASS interrupt disables hitbox
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS sword correct tip up camera 0.0
+PASS sword correct tip down camera 0.0
+PASS sword correct tip left camera 0.0
+PASS sword correct tip right camera 0.0
+PASS sword correct tip up camera 1.5707963267949
+PASS sword correct tip down camera 1.5707963267949
+PASS sword correct tip left camera 1.5707963267949
+PASS sword correct tip right camera 1.5707963267949
+PASS sword correct tip up camera 3.14159265358979
+PASS sword correct tip down camera 3.14159265358979
+PASS sword correct tip left camera 3.14159265358979
+PASS sword correct tip right camera 3.14159265358979
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS spear correct tip up camera 0.0
+PASS spear correct tip down camera 0.0
+PASS spear correct tip left camera 0.0
+PASS spear correct tip right camera 0.0
+PASS spear correct tip up camera 1.5707963267949
+PASS spear correct tip down camera 1.5707963267949
+PASS spear correct tip left camera 1.5707963267949
+PASS spear correct tip right camera 1.5707963267949
+PASS spear correct tip up camera 3.14159265358979
+PASS spear correct tip down camera 3.14159265358979
+PASS spear correct tip left camera 3.14159265358979
+PASS spear correct tip right camera 3.14159265358979
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS starter_blade correct tip up camera 0.0
+PASS starter_blade correct tip down camera 0.0
+PASS starter_blade correct tip left camera 0.0
+PASS starter_blade correct tip right camera 0.0
+PASS starter_blade correct tip up camera 1.5707963267949
+PASS starter_blade correct tip down camera 1.5707963267949
+PASS starter_blade correct tip left camera 1.5707963267949
+PASS starter_blade correct tip right camera 1.5707963267949
+PASS starter_blade correct tip up camera 3.14159265358979
+PASS starter_blade correct tip down camera 3.14159265358979
+PASS starter_blade correct tip left camera 3.14159265358979
+PASS starter_blade correct tip right camera 3.14159265358979
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+FAIL dagger physically airborne
+FAIL dagger has impact window
+FAIL dagger impact uses its assigned Player body motion
+PASS dagger charge terminates
+PASS dagger charge damages actual crab
+DAGGER_AIR peak=0.0 outward=0.0 return=0.0 saw=false end=(0.0, -0.019918, 0.0)
+FAIL dagger has separate outward and return airborne arcs
+PASS dagger returns near starting point
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+FAIL axe physically airborne
+FAIL axe has impact window
+FAIL axe impact uses its assigned Player body motion
+PASS axe charge terminates
+PASS axe charge damages actual crab
+PASS axe damage opens only on ground after jump
+FAIL axe streak points down at impact
+FAIL axe ground shock stays upright at impact
+FAIL weapon attack effects depth-test behind Player
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS dagger obstruction recovers
+PASS dagger respects physical blocker
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS axe obstruction recovers
+PASS axe respects physical blocker
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS interrupted flight falls to ground
+PASS flight interruption restores floating weapon
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS active main depth follows up facing 1
+PASS active main depth follows down facing 1
+PASS active main depth follows left facing 1
+PASS active main depth follows right facing 1
+PASS retired offhand remains invisible 1
+PASS active main depth follows up facing 0
+PASS active main depth follows down facing 0
+PASS active main depth follows left facing 0
+PASS active main depth follows right facing 0
+PASS retired offhand remains invisible 0
+PASS rendered Player silhouette occludes overlapping active weapon pixels
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+PASS combo link setup strike 1
+PASS combo link setup strike 2
+Player: changing from state Attack to Idle
+FAIL completed combo enters recovery after final strike
+FAIL completed combo enters recovery
+FAIL completed three-click combo recovery is half a second
+PASS fourth spam click is discarded at combo end
+Player: changing from state Idle to Attack
+FAIL spam click cannot bypass combo recovery 1
+FAIL spam click cannot bypass combo recovery 2
+FAIL spam click cannot bypass combo recovery 3
+FAIL player returns to control after combo recovery
+PASS fresh click after recovery starts a new combo
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Attack
+WEAPON_COMBO_RESULT 132/157 failures=25
+ERROR: 8 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

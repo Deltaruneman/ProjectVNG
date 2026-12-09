@@ -1,0 +1,80 @@
+[
+  {
+    "file": "levels/level_1/basement_expansion/fairy_seal.gd",
+    "source": "DAF5E7B78DF537C0B89A784E7453A4168FAF063F2B6A32248E7BB438E85D5847",
+    "trial": "DAF5E7B78DF537C0B89A784E7453A4168FAF063F2B6A32248E7BB438E85D5847",
+    "match": true
+  },
+  {
+    "file": "levels/level_1/exploration_fog.gd",
+    "source": "D571C925116D41AD02799D78C2DDAD9729DDF32237F1D03D5F230528BC74EDCB",
+    "trial": "D571C925116D41AD02799D78C2DDAD9729DDF32237F1D03D5F230528BC74EDCB",
+    "match": true
+  },
+  {
+    "file": "levels/level_1/floor_visibility.gdshader",
+    "source": "922E18EDC275002EBDAC4F6D2DD0232D2E269BED96301A2F4D5EA7DFAF29C8AD",
+    "trial": "922E18EDC275002EBDAC4F6D2DD0232D2E269BED96301A2F4D5EA7DFAF29C8AD",
+    "match": true
+  },
+  {
+    "file": "levels/objects/checkpoint/checkpoint.tscn",
+    "source": "3282F8A0FBF60AE4D722CF09C6DAACAFCBB510B4696D5FB4C049A506B02A76C3",
+    "trial": "3282F8A0FBF60AE4D722CF09C6DAACAFCBB510B4696D5FB4C049A506B02A76C3",
+    "match": true
+  },
+  {
+    "file": "levels/objects/checkpoint/basement_checkpoint.tscn",
+    "source": "765A4CC7821C9192DDB2BC497EDDF8A3EBC812366E31143CE2F8D3FFDA04B5D6",
+    "trial": "765A4CC7821C9192DDB2BC497EDDF8A3EBC812366E31143CE2F8D3FFDA04B5D6",
+    "match": true
+  },
+  {
+    "file": "tests/seal_vfx_solid_checkpoint_check.gd",
+    "source": "A6C4A8BE647C43C06610E49142F6AF5C2E5DD343165A91F3D7B9C92B1ADC6E35",
+    "trial": "A6C4A8BE647C43C06610E49142F6AF5C2E5DD343165A91F3D7B9C92B1ADC6E35",
+    "match": true
+  },
+  {
+    "file": "tests/seal_vfx_solid_checkpoint_check.gd.uid",
+    "source": "A9EBF8D3A56A45925A521B8310FE0752F7CC87014C7BC981F439ACE3337AA3C4",
+    "trial": "A9EBF8D3A56A45925A521B8310FE0752F7CC87014C7BC981F439ACE3337AA3C4",
+    "match": true
+  },
+  {
+    "file": "tests/practice_wave_check.gd",
+    "source": "19F75544824E89D5DED301EC09BA78984B53CF5308A280AFA8F88EFECDDFA249",
+    "trial": "19F75544824E89D5DED301EC09BA78984B53CF5308A280AFA8F88EFECDDFA249",
+    "match": true
+  },
+  {
+    "file": "assets/effects/pixelfx/environment/fairy-seal-runes/fairy-seal-runes.png",
+    "source": "7355C06B2CBF880C656C576DE6B2ACFA328D7D6A9770A54C42D35E829A93EA98",
+    "trial": "7355C06B2CBF880C656C576DE6B2ACFA328D7D6A9770A54C42D35E829A93EA98",
+    "match": true
+  },
+  {
+    "file": "assets/effects/pixelfx/environment/fairy-seal-runes/fairy-seal-runes.json",
+    "source": "6046D283223CEE1E2823DE3798E98445296089898484D6A62A662B37EBA1362E",
+    "trial": "6046D283223CEE1E2823DE3798E98445296089898484D6A62A662B37EBA1362E",
+    "match": true
+  },
+  {
+    "file": "assets/effects/pixelfx/environment/fairy-seal-runes/fairy-seal-runes.png.import",
+    "source": "240D09EBAEC0A15EFB7AFBA9B53D4BD7313480FC935B557B0DE17F5D9EE032A1",
+    "trial": "240D09EBAEC0A15EFB7AFBA9B53D4BD7313480FC935B557B0DE17F5D9EE032A1",
+    "match": true
+  },
+  {
+    "file": "assets/effects/pixelfx/environment/fairy-seal-runes/LICENSE",
+    "source": "0A77565A50C3462831244452F129C38D2ADC4FD07897CBEBA8ADC943F958604E",
+    "trial": "0A77565A50C3462831244452F129C38D2ADC4FD07897CBEBA8ADC943F958604E",
+    "match": true
+  },
+  {
+    "file": "assets/effects/pixelfx/environment/fairy-seal-runes/PROVENANCE.txt",
+    "source": "72B1752189C8C23F0F925D7190324D4B401A58EFD2780DBC1F8ED285AC76FA63",
+    "trial": "72B1752189C8C23F0F925D7190324D4B401A58EFD2780DBC1F8ED285AC76FA63",
+    "match": true
+  }
+]

@@ -1,0 +1,11 @@
+Bạn tỉnh dậy ở một nơi sâu thẳm. Cơ thể rã rời, bạn chỉ nhớ bản thân đang tìm kiếm thứ kho báu của hiền giả mà quyển sách ma thuật dẫn lối.
+label Offer
+Bạn có muốn tiếp tục hành trình không.
+- Có
+    [signal arg="story_accept"]
+    Lấy lại sự bình tĩnh, bạn bắt đầu khám phá tòa tháp này.
+    [signal arg="story_done"]
+    [end_timeline]
+- Không
+    [signal arg="story_decline"]
+    [end_timeline]

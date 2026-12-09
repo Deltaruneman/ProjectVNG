@@ -1,0 +1,22 @@
+{
+  "scenes/enemies/castle/castle_boss.gd": {
+    "source": "1a1861964df298537f3ba7e8b0a4f218ec116a6bc0d478018bcc6c80746dfb89",
+    "trial": "1a1861964df298537f3ba7e8b0a4f218ec116a6bc0d478018bcc6c80746dfb89",
+    "equal": true
+  },
+  "scenes/enemies/castle/boss_telegraph.gd": {
+    "source": "78caac12cf073692e5e86ae83c038c62dc80ca572e678d765f6e4fdb5f55e38a",
+    "trial": "78caac12cf073692e5e86ae83c038c62dc80ca572e678d765f6e4fdb5f55e38a",
+    "equal": true
+  },
+  "scenes/enemies/castle/shadow_pillar.gd": {
+    "source": "5038159fc79a4c95b26dfa29284df48b4cf2ba35ec02e146fab22434476ed8e4",
+    "trial": "5038159fc79a4c95b26dfa29284df48b4cf2ba35ec02e146fab22434476ed8e4",
+    "equal": true
+  },
+  "tests/castle_new_bosses_check.gd": {
+    "source": "6f6ed499386e58c18ead4d541e9b8892277ed86f36ace88ce49b827f8b500b2e",
+    "trial": "6f6ed499386e58c18ead4d541e9b8892277ed86f36ace88ce49b827f8b500b2e",
+    "equal": true
+  }
+}

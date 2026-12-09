@@ -1,0 +1,1194 @@
+{
+  "runtimeTextures": [
+    "assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet.png",
+    "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_1.png",
+    "assets/monsters/NightBorne/NightBorne.png"
+  ],
+  "inputs": [
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Contact.txt",
+      "sha256": "071c3e4efba2c86f13806ceb3ee899d3dc95783c5ffe8b048b01fed692495e84",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/License.txt",
+      "sha256": "fe17ba9f2e13877d0bbefb9274cc4a32bd1deff647df10ca64e1e8dc8e1178e3",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_1.png",
+      "sha256": "eaf3ecc9ea5a173e60e5f4717bbb52064a455692ec1dad1d46edffc0172ff50a",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_10.png",
+      "sha256": "6d3f8ffc2965960c5153c39339e058f461d16656f1e6cec810f33ab31d9f38dd",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_2.png",
+      "sha256": "78c99c7a11adf560ec3119935c35a74f93af20223e7929ee4af7dda7df1ac9bf",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_3.png",
+      "sha256": "1a43079e1965baae91032313df2bdbf7677a4db23e3cf8c3fe614c512b5f6bc3",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_4.png",
+      "sha256": "ad29ea61feaf0c9c414cd855ae8ec9053a70617afc60e1d1194168faed444de3",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_5.png",
+      "sha256": "b90151562362d2bacf43e20250e9b39d3527d5a78dc68efd1fa1b7e48c1108d4",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_6.png",
+      "sha256": "e76098515eba9c484614d7619f64ad042f36d4abe405d6e17835058891db7bf3",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_7.png",
+      "sha256": "44f7932d8eb032e5bbad28339a4e7e2c342d9774905f247f68c7aeee75bd08bb",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_8.png",
+      "sha256": "6efe9b54c2e0205f19f49367f8eb93e8e1116b260293f1263ad77b468baf4272",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_9.png",
+      "sha256": "ba962d37ad00c0df21f9e1665e65b8cf5558e96abe66eb3f83c9bc6e84ecc7e1",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_10.png.import",
+      "sha256": "d69bba5332777e7a1ddf31062ec10b41c75bc9739ccc40ba821c4d2c3b322606",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_9.png.import",
+      "sha256": "0a37d3c866d5b2b8f6acf243f996097f963b07fdffd617aa317b974cc3464710",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_8.png.import",
+      "sha256": "93046603a958a08ea1603119a3cfeb2fdf8bae437b67331cf6a3a5bdd56dea85",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_7.png.import",
+      "sha256": "ca84c8310dc121d598384ba2eef4337d23ecc0e5fcb614bb8f3144c68e43ad95",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_6.png.import",
+      "sha256": "f0822a20be5ce16df2c8502ede6db3bb300780cb1a604b3f5c93d8a320460a7f",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_5.png.import",
+      "sha256": "a192ae7d170b79f43f44f6c5a9dbcc2f50750b82d49ed1b2cf34fed6e76bcec6",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_4.png.import",
+      "sha256": "9cfe73a25fa0299ac5d7e2530e3c4c746efb99a5d23c60a299cfa92f609d6547",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_3.png.import",
+      "sha256": "41ba6e53b66406e93e917c0443ea8920dece56e55223a4aa9117b441cd791302",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_2.png.import",
+      "sha256": "8bb06a82884c5cd254b90da37243c31193c0d7c7b9bca5b9598d6678740efb45",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Attack/Bringer-of-Death_Attack_1.png.import",
+      "sha256": "13ecc397363b51aa8980a1f42c9c311aa3dc97093112bf35b943310878e0219e",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_1.png",
+      "sha256": "7edd5f24e97398c253fd330ed594c18bcecdb4dca4471642fdd43ea2538de2e3",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_2.png",
+      "sha256": "f92cdfd943511ac4af97ad7e8d467cda2c5e16e3a8280b2820203fe60dff3ca6",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_3.png",
+      "sha256": "5fc1269bc99b9e5255099afd8906275ca824f7f11608859ba048b705bb8a4acb",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_4.png",
+      "sha256": "338c4a5fbacdcc3556e8c9a96ffe3a25aba496bf48434aa458bb15c7baa48596",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_5.png",
+      "sha256": "5bc6eabf41887dbb79f457e7e5e411ba65068b03eca6068372331102caab80d2",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_6.png",
+      "sha256": "2c15e265743f3977ecf6d9ed9efebde4305dcadef4724ba5f5fc7e66a731a3c6",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_7.png",
+      "sha256": "4348b14e672cbecd6f192cd381c13bf7886ca29b88a14c9d3f539c090d3dd431",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_8.png",
+      "sha256": "d1a7d24f8b6a37044a48237172cf1f14502ea9462843c51014efd0755b190ec1",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_9.png",
+      "sha256": "a0317d70161d8339e7210e27b9dc85be3d5715de23125f1c850e223736f762b0",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_9.png.import",
+      "sha256": "e6024815efa8a0bbb2e32af4a6c0ed04ad956b1bb11e584abaa3ba261d941d4c",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_8.png.import",
+      "sha256": "237305d1ac445a36bd4b1932cf94a5cb3c7fe102747b1d2199da31219c579d3b",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_7.png.import",
+      "sha256": "399099512f42c676971d47d07dbd4d84ccd0b6c4147a3957b30a7e080f8bf2ea",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_6.png.import",
+      "sha256": "8f01f98bbd54e1d0b5485aa074ca9feb216d822d2840a2b67d940e159ef04c32",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_5.png.import",
+      "sha256": "78ecbfb40e79afbac9127c934da449c8aeb251681da00dddaaf2159c0f9ed07c",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_4.png.import",
+      "sha256": "93a908cca529d6a443f6f96466ff375886f1a9e6ce018075d3e8722e87ce0dd4",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_2.png.import",
+      "sha256": "b4cbe9273511fa441b3f6fecf6b6e7dc28e6d41079d071ee5072665e1d15b7ab",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_3.png.import",
+      "sha256": "bfd7716b719dbe245b331c3de6f726228244d59ae90bb2ac06644dbe8c0c9839",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Cast/Bringer-of-Death_Cast_1.png.import",
+      "sha256": "934befe7610d4ccd504ead83f00b0ae6203849aa17ac3f75dd4d4ee87e249ff9",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_1.png",
+      "sha256": "b6187df3bf442f10c0d5bcc3734dafb3f7540f68a3aeff1fc2db215966eae961",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_10.png",
+      "sha256": "0f6e6b3c0d07fe401a7873d11082015ff15bdbfd24f682c2cd46790df60fb0a7",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_2.png",
+      "sha256": "a61c741c8ea124342d8cf3c4a3e42e726e21fab1f4e0bc404adaf1ec8eec38dd",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_3.png",
+      "sha256": "6e13fcc4a2cc09326acdfd16ea9de70302833e9310780119100f53d4a3617e65",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_4.png",
+      "sha256": "6890766951a6d617ab605d4119266119dab5a88caec5c34c3e6046dda61a1876",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_5.png",
+      "sha256": "0ef75d69295a609b64ceba83a18f625ba79a97e75005066b022d14edac7a6da0",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_6.png",
+      "sha256": "3f1e6a1cb87f27ef993e988e37dbc12a9524b87cbcbb7dc269c9a1e378b6d5b6",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_7.png",
+      "sha256": "c915af25af027de14315132e0a58189105714b13de2da2c13aaf5dbe3c27e798",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_8.png",
+      "sha256": "8c0ab778bd81bc2c35ca249fa9dc6b53271d62b8226868b9a1ebb55c04219bf9",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_9.png",
+      "sha256": "3fd83d75cc9aab7c22333a4ab54cf294ba2322322e0e902b9bf0500c76472d8e",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_9.png.import",
+      "sha256": "560cad583e8305f0800e8d04d6738c4ee299057a736c8056452446b0050b1b04",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_8.png.import",
+      "sha256": "049db8b7ba97303f1b5a2b6b9bdc9e4a83b7dd474234f389f62d5d54067269b1",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_7.png.import",
+      "sha256": "80a0203ca32cff154497c9468750dbb2a339b8e3a452aef0623d126cb49ccdd3",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_6.png.import",
+      "sha256": "76f4f109d0fb553eb905745cfc55af1e6d1fc4764ed4738ba12b69e936e3089d",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_5.png.import",
+      "sha256": "a5e336e4809a13063c9ce745f887788f5817f7825c253c995ba39880ca43f848",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_3.png.import",
+      "sha256": "9256dea5983248d645c82f6d028322abb7a04ba4c2c373f46de6573b5d6414e2",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_4.png.import",
+      "sha256": "c0994255e33967b1a037e87f57dc0d02c5bdf04a4f5c42fb1141cff1d2d3cec0",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_2.png.import",
+      "sha256": "15fdb60258fb82a478c8039af4fc55a174d3f8569fae99627cb3a0ac5757a63a",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_1.png.import",
+      "sha256": "fdc5d4a5d8748cca07729a0f1384383908d2ade82eb89ae45daf4f63091029c7",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Death/Bringer-of-Death_Death_10.png.import",
+      "sha256": "30ef58395a86134d7b3ef51efdb26e3879e64e6e7083b828c1c25a1e7cb66b34",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Hurt/Bringer-of-Death_Hurt_1.png",
+      "sha256": "56335d9b79e65915ee42243552f1055a6f67ca08db284f5202151d3d8137dae5",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Hurt/Bringer-of-Death_Hurt_2.png",
+      "sha256": "875e128f33e841d03cce099ce7d220bff34654e458e685d10bac6611b8e9e206",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Hurt/Bringer-of-Death_Hurt_3.png",
+      "sha256": "90ffc45d50148ee4cad915d230b09beb679a32dd15ae8dddebdfae7b5f9c828c",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Hurt/Bringer-of-Death_Hurt_3.png.import",
+      "sha256": "a3f2fc2eeb7a3d2f16e6b24a156153117ba3df011c7c63e0ccf59c74499bb4b3",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Hurt/Bringer-of-Death_Hurt_1.png.import",
+      "sha256": "9a2ffa2c4cb5fede20fecb01426d093e1f0fcb6e38ce07f02d14905a67b5758f",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Hurt/Bringer-of-Death_Hurt_2.png.import",
+      "sha256": "7c1d4e2f65ee0d4ee8358e68e166c981a87c25d1fcb259b3e7d4dff694ccedfc",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_1.png",
+      "sha256": "efc69143deb1d13001e1f1ca4a03e8985ca576e37b37db46ea9b1132b7dadf05",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_2.png",
+      "sha256": "d732680119f53c5a05aec5dfbfb8b2659ca0237626063a3d3fa12f6a31092a66",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_3.png",
+      "sha256": "c07a59c9f855cdd9cb519930329d5c15a71dd9ff42c7f0f66b04432242cc8ff3",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_4.png",
+      "sha256": "2dc1b251259b7a1abdc116ba968a796172efabf8c0f766608728e0e89bab42a9",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_5.png",
+      "sha256": "12e2d2060fc31c09357b0a09b192037873b958372d13d8770065d98936568da4",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_6.png",
+      "sha256": "9edeba126f3b80ea098fb31bb6076a0b4dae4c0733e2927551a499e953e153fe",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_7.png",
+      "sha256": "fc090c7fd06e416b1ea6c3687e193d52621fe343de90eda82c0de4a9a6b4974f",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_8.png",
+      "sha256": "481bf2674c3984edd4667956ff50fc415ed2796fc09f593548c451520ddf9556",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_8.png.import",
+      "sha256": "873de898c7df892a856a401448d5875d937dfb429e42cc30fb446f1268e4e90c",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_7.png.import",
+      "sha256": "980b7ec498fb3ad2a449b3665c2014124d854be15cdb91b992de6e2d3aa26411",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_6.png.import",
+      "sha256": "44424cab395d49dc6fffff1fb653bfd565a7c157fb3bc6158006723de96987d6",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_5.png.import",
+      "sha256": "045885c3f6121a98b63344397b0d44c619a4b5b9097a4cc811b5a0d4203d49c6",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_4.png.import",
+      "sha256": "7c8f94a5dc0618d25649af66875788a51db01311668dd5bd2684fc7b108fb2be",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_3.png.import",
+      "sha256": "0ab37013e85d9771f80167b07ab1c41f0119115d2ea38f2e6b8816b44d9e54aa",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_2.png.import",
+      "sha256": "3e366770212415ba0a5dc357fc5bdf848f4e56cc0ed5027e96bb16d6a62d255f",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Idle/Bringer-of-Death_Idle_1.png.import",
+      "sha256": "5e6ed29bb924ee3da5c14b3a2ec1c833b64ef818bb77e475deff0eb7259806cb",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_1.png",
+      "sha256": "eaf3ecc9ea5a173e60e5f4717bbb52064a455692ec1dad1d46edffc0172ff50a",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_10.png",
+      "sha256": "6d3f8ffc2965960c5153c39339e058f461d16656f1e6cec810f33ab31d9f38dd",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_2.png",
+      "sha256": "78c99c7a11adf560ec3119935c35a74f93af20223e7929ee4af7dda7df1ac9bf",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_3.png",
+      "sha256": "1a43079e1965baae91032313df2bdbf7677a4db23e3cf8c3fe614c512b5f6bc3",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_4.png",
+      "sha256": "ad29ea61feaf0c9c414cd855ae8ec9053a70617afc60e1d1194168faed444de3",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_5.png",
+      "sha256": "2f8288c6a337ee42ae0e1c5fb8ed2ee12f09a02855aaa798318154fdf794fced",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_6.png",
+      "sha256": "de6481dd2451e72dbd537babf0ce861dfa5d884738bcbbab232a912f5d12dd7d",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_7.png",
+      "sha256": "e93e3fe0e51d5afe7218d9b54605fb6fdb1fcd3f2c8871a83bc5785994abb21c",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_8.png",
+      "sha256": "58da4689ba447c27bf161f54f47265b6ccd7ae836966f253f9f507eb58b8af97",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_9.png",
+      "sha256": "499a320917ddbc39c4dc5c5fba40d9feb378c59d4cca62aba94874597733598f",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_9.png.import",
+      "sha256": "a941137f08c5730aa2b2022b71899c5b89395053e59368f740ceb5ad77a9c846",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_10.png.import",
+      "sha256": "7d80c3f4339c5292fe65d42d64021924279b6fe9c4ead0185acfcf76fc37ebd7",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_8.png.import",
+      "sha256": "6d864ecf3f6690735fdaa7e011c1c8f87cb2ef35697b9d3fc51e128480db6765",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_7.png.import",
+      "sha256": "1afc9dbaeda6da56d425b2c8f1270aaab1302c2d05dfc28b82a0566711cb3026",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_3.png.import",
+      "sha256": "64c2fd1a656fb57f766e3a9f2050e1d5311e0f99da8771f193f9dd6f654ecf56",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_4.png.import",
+      "sha256": "4639fdddd73e47e38c84e13c0f09377925203ddf56a8d4f6fc9e91c7d9f2a6f1",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_6.png.import",
+      "sha256": "e2b66620e72fa57c78e7f42eb89b726c876a8cd9fb99d3b5b42111cf99969e66",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_5.png.import",
+      "sha256": "75106af6785c241827a4a605ff4a352bc32c9d23d6cba7f9becbd654e1377a06",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_2.png.import",
+      "sha256": "35d9a4cd558452170bc753a5ad52189787d29d37cb86c5a6dc8658a0847dfd8c",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Attack/Bringer-of-Death_Attack_1.png.import",
+      "sha256": "94d76c2c86ca3d34342e375c332940f04a629412c2035774b9c4eb5fbf4e93bc",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_1.png",
+      "sha256": "d2c55d2a2d8e88ad35268460f1fffd5340d181f63b4345695cdb645070e40f8e",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_2.png",
+      "sha256": "34e1eea06c3531af079ac8a3fe1a93cab3bc2792a10c08db481776875eb08f25",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_3.png",
+      "sha256": "ee94f11c7610dbd668f3a4aff2257ed081845f3b868076d69555926bb0b470e7",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_4.png",
+      "sha256": "ee94f11c7610dbd668f3a4aff2257ed081845f3b868076d69555926bb0b470e7",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_5.png",
+      "sha256": "1ad009ff13f8cfef2355d49a650e3e5861f9053f9a394caebe931d0aaf219906",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_6.png",
+      "sha256": "05afe7af5f18a5a57ba7ee38cfed39b23906de6edb3bbd4fd2897aa032ac0c32",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_7.png",
+      "sha256": "3f36361c93fa86371faa50ec7cc3c38d9221ee482e239edf3cece07cd4c9217c",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_8.png",
+      "sha256": "ab25180e8855a7ae0d0627cf915dd88377238fbd8b742f36699232dc75b8eac3",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_9.png",
+      "sha256": "8362b6436fb05fb1d693ecbe55106aa7fc4ec3bd098fc22f1846b54227f207e5",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_8.png.import",
+      "sha256": "3b4b3e4b29842013c540e3466a024ea5ea6e1231f0b531443b43441378d5d68b",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_9.png.import",
+      "sha256": "6c2883b350cfee72561ec9c59f638140818bfde9345f5d8c7591edc85562b454",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_7.png.import",
+      "sha256": "15680ae94630bda330063de163000dfb8efc44396ba0eee7c4b55ec177943794",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_6.png.import",
+      "sha256": "48abaaef877d6a07e91d3c2f4887ed520188c334eb92ba4be6ceef03f5e52a9d",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_5.png.import",
+      "sha256": "a3ab29ada79403f8ee57bb2df490c8befd0a1f4a4cbe5984df2a8158c0167c83",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_4.png.import",
+      "sha256": "633dfb84c1a996bffaf112fea3838359faee97f1c7f2e009da6e576ca7733faa",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_3.png.import",
+      "sha256": "62450ac7943c2c7e9985b152282f281a590c193b2bc714c37925a9c17107ec02",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_2.png.import",
+      "sha256": "39a5b1957cd07f024f527f7690da3ecdab85ee8a06ed8dd3ee095b690e9193e0",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Cast/Bringer-of-Death_Cast_1.png.import",
+      "sha256": "cb4bd6b05cb418261cec941f2bbd39e58d3b33afe31c89fd77a62aeedf0f0ede",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_1.png",
+      "sha256": "54af0f55c50fddc560fb3c748c54b08e9acf46d92dd56d35261f214f7e12fe2b",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_10.png",
+      "sha256": "11597ee7578cbe180901c2237896ef6272687a36515586d3b7a8c6c217f84a9a",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_2.png",
+      "sha256": "19ad6e173ce8a14d0ce4922de9cc1eadff5004d5a1c9c0fd6c021315ff5d395e",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_3.png",
+      "sha256": "26c67310e0add88ae1268f55bf2b6389cfdd645ead26e27745130b35f18823cb",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_4.png",
+      "sha256": "7eb1674798c6e1df51c436364b0406d3986f27033ca1a2686643cf786744caf4",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_5.png",
+      "sha256": "2177d2e91b068a267141b8dcd26d443727b837651f861414f7ae603fa66d853c",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_6.png",
+      "sha256": "51d3cadc12ca9a7adb525b7b678dacbefd275b34870a8045df9a168a5d75adbe",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_7.png",
+      "sha256": "ced1363855469692950171e4423ec1c4bfab160f032a13f7bc71cb599b934ad7",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_8.png",
+      "sha256": "9e93163fdf9e53a73c93d0486de5fc32d2772bcf7b792887736b07a886b3c026",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_9.png",
+      "sha256": "9dfa53cfa619654cd2bbad737ece0b6ca4041658f33b3a1a77fbb156c6e2567a",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_10.png.import",
+      "sha256": "2289832d8ed396fbb32475d1fc22f1c6095546e4181470ddbec9938533c98afb",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_9.png.import",
+      "sha256": "8f87a94121ea8c555316951e1d713b00fb548bc558be26a5e11d36cb9b69c0c6",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_8.png.import",
+      "sha256": "ecd856f05df28636c304f3bdc1c4310ecb4df4a04a7e49f219096c852db57fb1",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_7.png.import",
+      "sha256": "b2a7836ff0aa6496320e7a0cf9924fd0aedc4594b9627ef91bf27ec12bc8d887",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_5.png.import",
+      "sha256": "5948d367d603ab05083cfd1861c8720e9f516dba351b866914e06cae95e18bb9",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_6.png.import",
+      "sha256": "06b1fc396fc25c0dd0d308aa24cd169886602420c24248ffcf06cbca64f0f2a5",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_4.png.import",
+      "sha256": "874083091714eeb4f8eb7fb705566922c65e32f2b12d46a23cd91be61885dead",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_3.png.import",
+      "sha256": "bca9d71d77efac08b0e3ad00300e721147d9a346360a038258e4bec00d110558",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_2.png.import",
+      "sha256": "2d83859ebb060cf7b1718b3bdfe26f6830673c0eafb0012ba4a993b2c5633985",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Death/Bringer-of-Death_Death_1.png.import",
+      "sha256": "4dc25d100b27ce9ff7627def06325d46db971bbf9da279c643d9a86827921af4",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Hurt/Bringer-of-Death_Hurt_1.png",
+      "sha256": "1605a7ff480329129772f16139b7e4b66c64706d7b9c46b12599d8835b2c51bb",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Hurt/Bringer-of-Death_Hurt_2.png",
+      "sha256": "875e128f33e841d03cce099ce7d220bff34654e458e685d10bac6611b8e9e206",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Hurt/Bringer-of-Death_Hurt_3.png",
+      "sha256": "90ffc45d50148ee4cad915d230b09beb679a32dd15ae8dddebdfae7b5f9c828c",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Hurt/Bringer-of-Death_Hurt_3.png.import",
+      "sha256": "a33d6b9993925d990c0f5ad2052b4c9df2882c8e7c5c699ae081d1999cefed98",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Hurt/Bringer-of-Death_Hurt_2.png.import",
+      "sha256": "eb69b839d2742dacf68e2f9fe85a47d335fc8e990d3a126fb9ad803f251ad3f6",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Hurt/Bringer-of-Death_Hurt_1.png.import",
+      "sha256": "c05be39ecf066de1614fefcbc33777cabc1a20442c551a4c16c45f4fcdf26bd9",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_1.png",
+      "sha256": "aa054aa2f819b833db82194563e117e4622d90041efd451dcab5e3c16f508896",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_10.png",
+      "sha256": "aa054aa2f819b833db82194563e117e4622d90041efd451dcab5e3c16f508896",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_11.png",
+      "sha256": "c6780f1724dee53ad8beb289125a0c807f937d6c29d4aaf61c3a700f946c9e43",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_12.png",
+      "sha256": "c6780f1724dee53ad8beb289125a0c807f937d6c29d4aaf61c3a700f946c9e43",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_13.png",
+      "sha256": "634cd1512a24965049bbdd0abfdb095eded9bc4c29dbec51d1f00794e4dac956",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_14.png",
+      "sha256": "634cd1512a24965049bbdd0abfdb095eded9bc4c29dbec51d1f00794e4dac956",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_15.png",
+      "sha256": "723cd51a4896c00ca4e46ac2fb417e3035202b261e107b27d6fb68ee5749ab72",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_16.png",
+      "sha256": "723cd51a4896c00ca4e46ac2fb417e3035202b261e107b27d6fb68ee5749ab72",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_2.png",
+      "sha256": "aa054aa2f819b833db82194563e117e4622d90041efd451dcab5e3c16f508896",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_3.png",
+      "sha256": "c6780f1724dee53ad8beb289125a0c807f937d6c29d4aaf61c3a700f946c9e43",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_4.png",
+      "sha256": "c6780f1724dee53ad8beb289125a0c807f937d6c29d4aaf61c3a700f946c9e43",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_5.png",
+      "sha256": "634cd1512a24965049bbdd0abfdb095eded9bc4c29dbec51d1f00794e4dac956",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_6.png",
+      "sha256": "634cd1512a24965049bbdd0abfdb095eded9bc4c29dbec51d1f00794e4dac956",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_7.png",
+      "sha256": "723cd51a4896c00ca4e46ac2fb417e3035202b261e107b27d6fb68ee5749ab72",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_8.png",
+      "sha256": "723cd51a4896c00ca4e46ac2fb417e3035202b261e107b27d6fb68ee5749ab72",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_9.png",
+      "sha256": "aa054aa2f819b833db82194563e117e4622d90041efd451dcab5e3c16f508896",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_3.png.import",
+      "sha256": "2e03c624e49e9e7cc45358e79bd8f6596c93dc2362444c89496592c950443c77",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_9.png.import",
+      "sha256": "0f9e50738ffc28b5ac9e102d3c91487ce68a0cd594df27a28542952aed560d96",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_7.png.import",
+      "sha256": "08934b3665d98251baa4426f8dc03dda5ff10cbcc0a0d388de946ff097521194",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_6.png.import",
+      "sha256": "0e96af5c4643344216e0fe4320d82091680c128a68e5218234e0218be31a4bd8",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_8.png.import",
+      "sha256": "1a397ba02e4f00d3c2b30dc69813431b1cd0cbd20c4910429800a5afd1ce68a7",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_4.png.import",
+      "sha256": "b2f8a3c3c07b0261864465fa6d5c0c8b93e5c242f3f9c4bbd81d0fec53e9d953",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_12.png.import",
+      "sha256": "f03be5bf5469dce07c5142c07b0e43c1d9b21b4221cec2056ab2c1db320abf5c",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_2.png.import",
+      "sha256": "9d99be9b5e0acd2425429c7d92c7e05f2834a76bccb4ce60a8e1919a6bcf1451",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_11.png.import",
+      "sha256": "723dc4079e874bd74609e81f9d3a2bd85ed99e1595a8014fbe709dde8bce2f79",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_13.png.import",
+      "sha256": "88d79e18de15939cb32d751eddfdc1c332c2f3384114342bea3c5ba66571ffd4",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_5.png.import",
+      "sha256": "c2c8f767013d72daeb5864a7508a3879addf4fe8a77e2b6de3c61a59b580d730",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_10.png.import",
+      "sha256": "62b0b9a43cb8dc05fdb30872e25a5e05cef283985b1759bf4c196b8e96a661f3",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_1.png.import",
+      "sha256": "28485f7baf58d15b2062df4c289695c7cb0b15e82a13a7558cd0715894db0694",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_15.png.import",
+      "sha256": "fd4c71858bc024bdc36361c108f3d117b6c37d84b2413d876bcbdfc80961803c",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_16.png.import",
+      "sha256": "15f7cbdc5a9f92c56b480c3358c4dc79e63654828a013e0e7b339a48172db7ec",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/No Effect Sprites/Spell/Bringer-of-Death_Spell_14.png.import",
+      "sha256": "ccbc5db7826f4a70796d72bb2a16da34f7432d6c6cdbd74fd1c98f4fc79ca5d8",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_1.png",
+      "sha256": "aa054aa2f819b833db82194563e117e4622d90041efd451dcab5e3c16f508896",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_10.png",
+      "sha256": "7f0668800ecec2957554613998c4dbea5d2ec575becbc0bc2a59ecca6c3acbca",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_11.png",
+      "sha256": "1524987a9d22a1c40352e49a0fcdf92083b9b484a464b01d85398a6aa4ae57c5",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_12.png",
+      "sha256": "42df272a3626c244d889776f7a2401b33734b908009b9b87fdfca44d5ebc144f",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_13.png",
+      "sha256": "d57f12626b2449d0c4e93b27af5033bdfc1e1cc4e0a37538c8977066c8b647bd",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_14.png",
+      "sha256": "634cd1512a24965049bbdd0abfdb095eded9bc4c29dbec51d1f00794e4dac956",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_15.png",
+      "sha256": "723cd51a4896c00ca4e46ac2fb417e3035202b261e107b27d6fb68ee5749ab72",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_16.png",
+      "sha256": "723cd51a4896c00ca4e46ac2fb417e3035202b261e107b27d6fb68ee5749ab72",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_2.png",
+      "sha256": "aa054aa2f819b833db82194563e117e4622d90041efd451dcab5e3c16f508896",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_3.png",
+      "sha256": "c6780f1724dee53ad8beb289125a0c807f937d6c29d4aaf61c3a700f946c9e43",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_4.png",
+      "sha256": "c6780f1724dee53ad8beb289125a0c807f937d6c29d4aaf61c3a700f946c9e43",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_5.png",
+      "sha256": "a799df507bd6d3aae195c6e1330511a6f86ed1757b187270112f999b120ff1b0",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_6.png",
+      "sha256": "18640df6c60f20bd9d30514e8c9c540151427fdac85bdf307dd527992249d48e",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_7.png",
+      "sha256": "0993574fc43ac18962fee1e72256ada6374a68537c705658ffdb6d18f0031d81",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_8.png",
+      "sha256": "07e74e27d56ca8036d6484ace5bc528ce7a7817aecaa6d7e7b3525ad50be9d03",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_9.png",
+      "sha256": "4096d3c527907e813ab38d16d541b3d85244ba17858bf4ac8257940fc5423030",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_16.png.import",
+      "sha256": "a2e34d79ac31534d99c7b0194de90ed6e8f759b2d86efd6f038d6bed2162403b",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_15.png.import",
+      "sha256": "6270373f549155f092e289a43ee2d04c9832e6bfe959bbf1e7d7bd1b8a7973c6",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_13.png.import",
+      "sha256": "c529641482b455197fe537ee36abacb90248012e172f0a1943438e23ec4b0bed",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_14.png.import",
+      "sha256": "bb332fa9e058e08a789f63df48efcd0bd9b77b6d88cbeb18f52857c74b50916d",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_12.png.import",
+      "sha256": "acc3bd6d39b0a7358aac7eeb4e469d050039940f57a60aa3ec63db6e92097116",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_11.png.import",
+      "sha256": "15287332b2ef97189cb583bc440be37045e25d80973a82eaa8d69fa8f553b7bf",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_10.png.import",
+      "sha256": "79684facf112b80aa4a83572b5cba73400a0979fdea697ac9e7d56317c2563bd",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_9.png.import",
+      "sha256": "ba936c4b42fe2fbf75725eb36362c0ad433ed5c81b397e1ed270d6d73e2760ff",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_8.png.import",
+      "sha256": "76080938f8927fc8025bbf2c8aa9afb3952a184049e7e676649c8261dc6e3b78",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_7.png.import",
+      "sha256": "5dd5d2cd66348c053e8893a4b21e851bd3b42a039bf166b84bde54b2bf2284b4",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_5.png.import",
+      "sha256": "6b1c88572d15f5d8dcf625bcaa8f99c306e7ad153ceee7070284b3b56bd75489",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_6.png.import",
+      "sha256": "c3ae5639972e91474d453fa37a5ab9e9e4055d4eba01635b739f388fdcabd12a",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_4.png.import",
+      "sha256": "ed09ecef08e3af4fe1a56468b6da696fa787e2d5ce70f4c8204b112a00c2d379",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_3.png.import",
+      "sha256": "1a25980e4818cd65c0a0f1006488802bcf413bd952bae94eae91fb718e4e2c33",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_2.png.import",
+      "sha256": "e06f68b5e03353c19b8b90d0cf6bbc62f9098f784d5428b07b512d7668c74a73",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Spell/Bringer-of-Death_Spell_1.png.import",
+      "sha256": "97ba97f8183ec3847bdc00c340361395ea0c866138cacb4843ca965bf8dbc6e3",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_1.png",
+      "sha256": "430eb9847a757f81a5465b05c1076b17374c5210ab7f9c6fa8a6271a925c98e2",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_2.png",
+      "sha256": "5f093e148704eef582fed6d095519e48cd55a6bb6d90361ac52ed0e53cc4fccf",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_3.png",
+      "sha256": "eff94dd10052860cc8c7e180ea47a8b8c478d54655e2dda778abc8ea65c53c08",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_4.png",
+      "sha256": "40ac82f28638be301274ae5c86c38cc63509f9920b0c5da33b4f06a8cf6ab9c0",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_5.png",
+      "sha256": "e5429b040b42b2a37c258f52acc90d4385ea96eb9711a0d0ae1c2924f72290d5",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_6.png",
+      "sha256": "d9001fe02cf29447f09f80c3ac668145a8fdfd2d34fc198252005bc2bfd75740",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_7.png",
+      "sha256": "f917802c177d084a53b32803c2828e4510950d8cd820f940a5fed3a929f52042",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_8.png",
+      "sha256": "d552828fded1b0a168a743203ee373eada32b08f57f0b7440ad5ef95f67e290a",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_8.png.import",
+      "sha256": "d7458593c4313a963b27c6acf49b6676978b54806e972330589bf83fdf19336d",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_6.png.import",
+      "sha256": "83fdacdcfb263c02396e0a48650988eb39ad9cc77ccfde0cf626b3665d1c5a4e",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_5.png.import",
+      "sha256": "84bdb7aa33e487e4caa2a74c1592dcbe51abccc98d5493b028c9f047456c0db7",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_4.png.import",
+      "sha256": "6c60426291168ba82b50958e11da34cee496ed0c995bb8f045b1db5d0177d37c",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_7.png.import",
+      "sha256": "ead39ff3ef1b08353a71b5c54e48d7d108237443dfa7f5c664663e29045e9ea0",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_3.png.import",
+      "sha256": "a8138700814d6b392fbf0c019e8ac0a36f102a39b5c804791240c919ff254064",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_2.png.import",
+      "sha256": "972aa4ffb6faa38c53e71741f6b4aacd9229e840f9b820ee6c92e95e5db64e50",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/Individual Sprite/Walk/Bringer-of-Death_Walk_1.png.import",
+      "sha256": "5d9a7f0e1a4a94d001ae42b4678f3af19651260cd65880aa1173c3c488ef0be0",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet.png",
+      "sha256": "126c755e384332bf4868bb09e06cc187d3b04466e08595c4676926064a239ed8",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet_no-Effect.png",
+      "sha256": "7aed6188c6b691a668070af03ab047eed3ec296355c38d2f1537f2457c84874e",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet.png.import",
+      "sha256": "62ab44196eba9b9074c2e1aa6d6f120e85becb6de3939d9be8a3b206989fcfc5",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet_no-Effect.png.import",
+      "sha256": "4d0e2fcb6b512ec9c8e68e82fc33121aceef5e88ddf856f0c5ccef6928a2917a",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    },
+    {
+      "path": "assets/monsters/NightBorne/NightBorne.png",
+      "sha256": "ed65a2f186a1f963de99720d8cd5bf4317c4c3c54f69524dd6be0f5157876467",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/NightBorne/NightBorne_attack.gif",
+      "sha256": "89713127fb2e12714ddbfaea19ab498f28441871801fe973465cdcd3af2fed80",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/NightBorne/NightBorne_death..gif",
+      "sha256": "41a44ed53db4bfaaf241d1bb7c4e020ddac8260dca0f077b2401bf1d785c6492",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/NightBorne/NightBorne_hurt.gif",
+      "sha256": "68996071cdd3e0fe082a4eaa5d659c7543bfa0caab13e8bdd21dee496e92cf56",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/NightBorne/NightBorne_idle.gif",
+      "sha256": "45df178ae21bf6149f61d1512713af50f048d130bb36ef7e11138ed39c850d87",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/NightBorne/NightBorne_run.gif",
+      "sha256": "64a41ec9a0c777c4f73809d32bc99586d9e95a2ca1c94a35c82973468a4997fb",
+      "purpose": "Supplied original input/alternate animation/reference/license; preserved. Runtime references are listed separately."
+    },
+    {
+      "path": "assets/monsters/NightBorne/NightBorne.png.import",
+      "sha256": "868eacb6813bae17eb09261018357d96f00ad22570f103d2adff330ec8a35707",
+      "purpose": "Supplied/editor-managed import metadata; preserved."
+    }
+  ]
+}

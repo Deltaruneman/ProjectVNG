@@ -1,0 +1,60 @@
+[
+  {
+    "floor": 1,
+    "map": "Floor",
+    "old_count": 913,
+    "new_count": 1556,
+    "changed_old_cells": []
+  },
+  {
+    "floor": 1,
+    "map": "Wall",
+    "old_count": 288,
+    "new_count": 506,
+    "changed_old_cells": [
+      [
+        "7,14",
+        1441974
+      ],
+      [
+        "7,15",
+        1441974
+      ],
+      [
+        "7,16",
+        1441974
+      ]
+    ]
+  },
+  {
+    "floor": 1,
+    "changed_existing_gameplay_nodes": []
+  },
+  {
+    "floor": 2,
+    "map": "Floor",
+    "old_count": 901,
+    "new_count": 1582,
+    "changed_old_cells": []
+  },
+  {
+    "floor": 2,
+    "map": "Wall",
+    "old_count": 268,
+    "new_count": 494,
+    "changed_old_cells": [
+      [
+        "21,13",
+        1441974
+      ],
+      [
+        "21,14",
+        1441974
+      ]
+    ]
+  },
+  {
+    "floor": 2,
+    "changed_existing_gameplay_nodes": []
+  }
+]

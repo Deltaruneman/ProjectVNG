@@ -1,0 +1,16 @@
+[
+  "scripts/boss_catalog.gd",
+  "scripts/boss_presentation.gd",
+  "scripts/enemy.gd",
+  "ui/boss_health_hud.gd",
+  "levels/objects/room/basement_room.gd",
+  "levels/level_1/castle_b2/castle_b2.gd",
+  "levels/level_1/castle_b2.tscn",
+  "scenes/enemies/castle/castle_boss_hud.gd",
+  "scenes/enemies/demon_slime/hud.gd",
+  "scenes/enemies/darkfairy/darkfairy.gd",
+  "scenes/enemies/darkfairy/darkfairy.tscn",
+  "scenes/enemies/arcane/arcane_enemy.gd",
+  "scenes/ui/enemy_health_bar.gd",
+  "tests/boss_gate_review_check.gd"
+]

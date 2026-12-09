@@ -1,0 +1,21 @@
+
+Algorithm : SHA256
+Hash      : 28F7A3E79287EB1587A7EB23924023E25568690722D1D67CEB2FC793711C0CC4
+Path      : D:\VNG\ProjectVNG\levels\level_1\basement_wall_collision_buffer.gd
+
+Algorithm : SHA256
+Hash      : 29F2D7B3F428BDA2E18580890620138D7D4F7E68C43C7F4ED0BEE31A0DF92BFE
+Path      : D:\VNG\ProjectVNG\docs\validation\door-foot-clearance-2026-12-09\door-foot-check.gd
+
+Algorithm : SHA256
+Hash      : BE70DC20572DCFCCA0609635DEF7B8A1CE0A38A3871BC67A8847FCC399ADF45E
+Path      : D:\VNG\ProjectVNG\docs\validation\door-foot-clearance-2026-12-09\door-foot-check.tscn
+
+Algorithm : SHA256
+Hash      : C557AE24E51837D2C0496CB98FC183898DAEC792837CFDFD2FAFAA26BDF81EDB
+Path      : D:\VNG\ProjectVNG\docs\validation\door-foot-clearance-2026-12-09\expansion-foot-check.gd
+
+Algorithm : SHA256
+Hash      : 4BE51261C4838EB098F894B32566764957ED2B16169C5204DB6CFDD53C090C01
+Path      : D:\VNG\ProjectVNG\docs\validation\door-foot-clearance-2026-12-09\expansion-foot-check.tscn
+

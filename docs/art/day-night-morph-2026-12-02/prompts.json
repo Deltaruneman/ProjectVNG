@@ -1,0 +1,62 @@
+[
+  {
+    "id": "00_sun",
+    "prompt": "Use case: stylized-concept. Asset type: one standalone transparent PNG keyframe for a small 48px pixel-art fantasy game's sun-to-moon HUD animation. Square canvas. A single perfectly centered celestial glyph, original cozy dark-fantasy pixel-art style, chunky clean stair-step pixels, restrained 6-8 tone palette, strong dark indigo outer pixel outline and a subtle pale edge for contrast on a dungeon. Orthographic flat icon, no perspective, no face. The icon fills about 70% of canvas, generous equal transparent padding on all sides, no border, frame, text, numbers, UI, clouds, landscape, checkerboard, watermark or detached sparkles. Actual transparent background, crisp edges, no blur or painted texture.\nStage 0 of 7, bright daytime endpoint: a circular warm golden sun with a honey-yellow center and eight short symmetric blocky rays. No moon shape or stars. Locked canvas center and scale will be the anchor for seven later keyframes.",
+    "reference": null
+  },
+  {
+    "id": "01_early_dusk",
+    "prompt": "Use case: stylized-concept. Asset type: one standalone transparent PNG keyframe for a small 48px pixel-art fantasy game's sun-to-moon HUD animation. Square canvas. A single perfectly centered celestial glyph, original cozy dark-fantasy pixel-art style, chunky clean stair-step pixels, restrained 6-8 tone palette, strong dark indigo outer pixel outline and a subtle pale edge for contrast on a dungeon. Orthographic flat icon, no perspective, no face. The icon fills about 70% of canvas, generous equal transparent padding on all sides, no border, frame, text, numbers, UI, clouds, landscape, checkerboard, watermark or detached sparkles. Actual transparent background, crisp edges, no blur or painted texture.\nStage 1 of 7, 14% transformation: preserve the reference sun's exact center, scale, outline thickness, pixel style and transparent padding. Sun is still dominant. The rightmost edge of the golden sun becomes slightly cool ivory; right-hand rays shorten subtly; all left rays remain golden. One combined transforming glyph, not two separate icons.",
+    "reference": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-545d017f-e59d-48ac-a825-d6fb794c5ea3.png"
+  },
+  {
+    "id": "02_dusk",
+    "prompt": "Use case: stylized-concept. Asset type: one standalone transparent PNG keyframe for a small 48px pixel-art fantasy game's sun-to-moon HUD animation. Square canvas. A single perfectly centered celestial glyph, original cozy dark-fantasy pixel-art style, chunky clean stair-step pixels, restrained 6-8 tone palette, strong dark indigo outer pixel outline and a subtle pale edge for contrast on a dungeon. Orthographic flat icon, no perspective, no face. The icon fills about 70% of canvas, generous equal transparent padding on all sides, no border, frame, text, numbers, UI, clouds, landscape, checkerboard, watermark or detached sparkles. Actual transparent background, crisp edges, no blur or painted texture.\nStage 2 of 7, 29% transformation: preserve reference center, scale and style. Warm golden sun still fills left two-thirds, right third cool ivory/silver begins to curve inward toward a crescent; right-hand rays nearly gone, remaining left rays shortened. One cohesive transitioning celestial silhouette.",
+    "reference": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-545d017f-e59d-48ac-a825-d6fb794c5ea3.png"
+  },
+  {
+    "id": "03_sunset",
+    "prompt": "Use case: stylized-concept. Asset type: one standalone transparent PNG keyframe for a small 48px pixel-art fantasy game's sun-to-moon HUD animation. Square canvas. A single perfectly centered celestial glyph, original cozy dark-fantasy pixel-art style, chunky clean stair-step pixels, restrained 6-8 tone palette, strong dark indigo outer pixel outline and a subtle pale edge for contrast on a dungeon. Orthographic flat icon, no perspective, no face. The icon fills about 70% of canvas, generous equal transparent padding on all sides, no border, frame, text, numbers, UI, clouds, landscape, checkerboard, watermark or detached sparkles. Actual transparent background, crisp edges, no blur or painted texture.\nStage 3 of 7, 43% transformation: exact same center and consistent footprint. About half of the symbol remains a golden sun on the left with a few short blocky rays, while the right half has become a cool silver crescent outer arc. Dark-indigo internal pixels separate the curved cool arc from warm core. One connected icon, not two detached objects. Important silhouette continuity: the cool moon arc stays on the RIGHT side, its opening points toward UPPER LEFT, matching reference image 2; never swap sides.",
+    "reference": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-545d017f-e59d-48ac-a825-d6fb794c5ea3.png",
+    "references": [
+      "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-545d017f-e59d-48ac-a825-d6fb794c5ea3.png",
+      "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-83e9705b-6d13-4b0e-a009-db0d1903397c.png"
+    ]
+  },
+  {
+    "id": "04_twilight",
+    "prompt": "Use case: stylized-concept. Asset type: one standalone transparent PNG keyframe for a small 48px pixel-art fantasy game's sun-to-moon HUD animation. Square canvas. A single perfectly centered celestial glyph, original cozy dark-fantasy pixel-art style, chunky clean stair-step pixels, restrained 6-8 tone palette, strong dark indigo outer pixel outline and a subtle pale edge for contrast on a dungeon. Orthographic flat icon, no perspective, no face. The icon fills about 70% of canvas, generous equal transparent padding on all sides, no border, frame, text, numbers, UI, clouds, landscape, checkerboard, watermark or detached sparkles. Actual transparent background, crisp edges, no blur or painted texture.\nStage 4 of 7, 57% transformation: same center, footprint, outline and style. Cool silver crescent now dominant with a remaining golden segment in its inner-left curve; only one or two tiny warm ray stubs on the far left. Maintain smooth intermediate silhouette between sun and moon. Reference image 1 is the half-transformed icon and image 2 the final moon: interpolate them at the specified stage. Keep the silver moon body on the RIGHT and its opening toward UPPER LEFT; never mirror it. Maintain one centered glyph.",
+    "reference": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-545d017f-e59d-48ac-a825-d6fb794c5ea3.png",
+    "references": [
+      "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-04013d94-fe7e-444d-8b2a-7bcc07bc743a.png",
+      "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-af6e2076-c52d-40f9-ac58-edaa18aaba81.png"
+    ]
+  },
+  {
+    "id": "05_moonrise",
+    "prompt": "Use case: stylized-concept. Asset type: one standalone transparent PNG keyframe for a small 48px pixel-art fantasy game's sun-to-moon HUD animation. Square canvas. A single perfectly centered celestial glyph, original cozy dark-fantasy pixel-art style, chunky clean stair-step pixels, restrained 6-8 tone palette, strong dark indigo outer pixel outline and a subtle pale edge for contrast on a dungeon. Orthographic flat icon, no perspective, no face. The icon fills about 70% of canvas, generous equal transparent padding on all sides, no border, frame, text, numbers, UI, clouds, landscape, checkerboard, watermark or detached sparkles. Actual transparent background, crisp edges, no blur or painted texture.\nStage 5 of 7, 71% transformation: same center and scale. A clear cool silver-blue crescent moon opening to the upper-left, a very small warm amber remnant along the inner curve and no long sun rays. Indigo shaded interior and small pixel highlight. Reference image 1 is the half-transformed icon and image 2 the final moon: interpolate them at the specified stage. Keep the silver moon body on the RIGHT and its opening toward UPPER LEFT; never mirror it. Maintain one centered glyph.",
+    "reference": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-545d017f-e59d-48ac-a825-d6fb794c5ea3.png",
+    "references": [
+      "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-04013d94-fe7e-444d-8b2a-7bcc07bc743a.png",
+      "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-af6e2076-c52d-40f9-ac58-edaa18aaba81.png"
+    ]
+  },
+  {
+    "id": "06_early_night",
+    "prompt": "Use case: stylized-concept. Asset type: one standalone transparent PNG keyframe for a small 48px pixel-art fantasy game's sun-to-moon HUD animation. Square canvas. A single perfectly centered celestial glyph, original cozy dark-fantasy pixel-art style, chunky clean stair-step pixels, restrained 6-8 tone palette, strong dark indigo outer pixel outline and a subtle pale edge for contrast on a dungeon. Orthographic flat icon, no perspective, no face. The icon fills about 70% of canvas, generous equal transparent padding on all sides, no border, frame, text, numbers, UI, clouds, landscape, checkerboard, watermark or detached sparkles. Actual transparent background, crisp edges, no blur or painted texture.\nStage 6 of 7, 86% transformation: same center and scale. Almost complete ivory/silver-blue crescent moon opening to the upper-left, only a tiny desaturated warm glint on inner lower curve recalls the disappearing sun. No sun rays, no separate objects. Reference image 1 is the half-transformed icon and image 2 the final moon: interpolate them at the specified stage. Keep the silver moon body on the RIGHT and its opening toward UPPER LEFT; never mirror it. Maintain one centered glyph.",
+    "reference": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-545d017f-e59d-48ac-a825-d6fb794c5ea3.png",
+    "references": [
+      "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-04013d94-fe7e-444d-8b2a-7bcc07bc743a.png",
+      "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-af6e2076-c52d-40f9-ac58-edaa18aaba81.png"
+    ]
+  },
+  {
+    "id": "07_moon",
+    "prompt": "Use case: stylized-concept. Asset type: one standalone transparent PNG keyframe for a small 48px pixel-art fantasy game's sun-to-moon HUD animation. Square canvas. A single perfectly centered celestial glyph, original cozy dark-fantasy pixel-art style, chunky clean stair-step pixels, restrained 6-8 tone palette, strong dark indigo outer pixel outline and a subtle pale edge for contrast on a dungeon. Orthographic flat icon, no perspective, no face. The icon fills about 70% of canvas, generous equal transparent padding on all sides, no border, frame, text, numbers, UI, clouds, landscape, checkerboard, watermark or detached sparkles. Actual transparent background, crisp edges, no blur or painted texture.\nStage 7 of 7, fully night endpoint: centered ivory and cool silver-blue crescent moon opening to the upper-left, gentle indigo shading, clean dark outline, no gold, no rays, no stars. Match the anchor sun's visual weight, center and occupied footprint for seamless reverse animation. The cool crescent body occupies the RIGHT side and opens to the UPPER LEFT, matching the curved cool arc in reference image 2. The outer visual footprint is comparable to the sun; keep the whole glyph centered.",
+    "reference": "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-545d017f-e59d-48ac-a825-d6fb794c5ea3.png",
+    "references": [
+      "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-545d017f-e59d-48ac-a825-d6fb794c5ea3.png",
+      "C:\\Users\\BaoHo\\.codex\\generated_images\\01a23644-2de1-7e81-b129-133b3f3defa9\\exec-83e9705b-6d13-4b0e-a009-db0d1903397c.png"
+    ]
+  }
+]

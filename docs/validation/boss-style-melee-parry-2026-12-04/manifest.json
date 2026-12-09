@@ -1,0 +1,504 @@
+{
+  "date": "2026-12-04",
+  "purpose": "Per-artifact evidence manifest; this file is manifest metadata",
+  "files": [
+    {
+      "file": "before/ui/boss_health_hud.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 3626,
+      "sha256": "10a8a92b5742e1640b96fbb9217aa78ab85d4d97eb3ff284a1394bb4d652f1a1"
+    },
+    {
+      "file": "before/ui/area_name_hud.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 3227,
+      "sha256": "9b4b36b342a48a0e21e66f28aae7cc010f69f226a9ea279075f1f041f88b9a97"
+    },
+    {
+      "file": "before/scripts/boss_presentation.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 10775,
+      "sha256": "4e3c6ba9f380de84a4d91eb10a4fe805ee50d1d28536bf1f5aeb94b0b249b683"
+    },
+    {
+      "file": "before/scripts/boss_catalog.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 1533,
+      "sha256": "ccc2685cad2817448662b492fbca58b47ed3b59cb4aa34732f1a8863212fcb79"
+    },
+    {
+      "file": "before/scenes/player/parry.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 2243,
+      "sha256": "4e201a5d9854db2fe9858caf9c4cf7db9c6678257918d3f22512c697b09dcef5"
+    },
+    {
+      "file": "before/scenes/player/melee_range_vfx.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 3738,
+      "sha256": "cd17a7525ddfc0a7bc3083192b2baffd6daba5b63488ba763c6f595c28b4bb1d"
+    },
+    {
+      "file": "before/scenes/player/melee_range.gdshader",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 1013,
+      "sha256": "fd2f64ad459e0e4cd74ef7784f871d676680cac13de750a825e0cc881338375e"
+    },
+    {
+      "file": "before/scenes/player/states/weapon_attack.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 19728,
+      "sha256": "c94abbc81f1fd3754e391691a38768990778c50f3c7f76a8513ee8b3b26cecb8"
+    },
+    {
+      "file": "before/tests/review_combat_check.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 5397,
+      "sha256": "6a55b119564fe68a281ea7fee5b4ba7bbeb289d4cfff7ab5a7dac3ca7f4db34e"
+    },
+    {
+      "file": "before/tests/boss_presentation_check.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 6420,
+      "sha256": "72c4258bf543a1291bd11f2ba71cf44339bbe9454812fb268f864b73a890118b"
+    },
+    {
+      "file": "before/tests/demon_slime_boss_check.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 13464,
+      "sha256": "2c96b2de6eb32fa25e0e355644401805194a7e6bbcc5544de8157c3e11bdb164"
+    },
+    {
+      "file": "before/tests/area_name_hud_check.gd",
+      "purpose": "Source snapshot before this implementation, including prior dirty work",
+      "bytes": 6891,
+      "sha256": "8f280f87e614d9ff0e0894c069f9794b72069126f4a8b93d934b9d27e476d4fd"
+    },
+    {
+      "file": "history-melee-parse.log",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 3933,
+      "sha256": "c240fca8b3829ef8787f57d0e713913e58163dbf3d6a6a121fc7dd92625a72ba"
+    },
+    {
+      "file": "history-area-root-hud.log",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 5679,
+      "sha256": "3a7f1a2caf037a9f844fe2a3439765fc5a6fb4fbea552e893439921cc7d07de0"
+    },
+    {
+      "file": "file-purposes.json",
+      "purpose": "Every included source/test/record and purpose",
+      "bytes": 2885,
+      "sha256": "7ae677d0ec9526f3dfb53e69c1d500c00698e745a48c67cb51719166af51356d"
+    },
+    {
+      "file": "hashes.json",
+      "purpose": "15changed source/test SHA256 and trial equality",
+      "bytes": 4461,
+      "sha256": "7df0f261c63a55a54eb0fc83c75c6113473f23ff22549ecebccca0a50b40af51"
+    },
+    {
+      "file": "n201-area-delivery.exit.txt",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n201-area-delivery.log",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 9198,
+      "sha256": "502e34a1a1f674ed6ba4435291af292d315820a05b97a567beedea0eb48f2757"
+    },
+    {
+      "file": "n201-area-final.exit.txt",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 4,
+      "sha256": "186a919b8c7cb84aebf4e53c70cd1cc028a93a1d183ee29dd6e10cd18a714577"
+    },
+    {
+      "file": "n201-area-final.log",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 5679,
+      "sha256": "3a7f1a2caf037a9f844fe2a3439765fc5a6fb4fbea552e893439921cc7d07de0"
+    },
+    {
+      "file": "n201-boss-delivery.exit.txt",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n201-boss-delivery.log",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 11124,
+      "sha256": "777358b78e77b3c0d59d22fbf242c5a30026d0f0a5fe9363e5c644eaab7c9bc8"
+    },
+    {
+      "file": "n201-boss-final.exit.txt",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n201-boss-final.log",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 10658,
+      "sha256": "0b97008e5cc4e7e5ddf368bcb9ff0dfa29bbe710505f31b84e70733dd761e865"
+    },
+    {
+      "file": "n201-boss-story-final.exit.txt",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n201-boss-story-final.log",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 5672,
+      "sha256": "458e25820980d753f555df8a21710fcaaa528cd667e5e987b423ec8255f078ff"
+    },
+    {
+      "file": "n201-boss.exit.txt",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "file": "n201-boss.log",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 9044,
+      "sha256": "4132f3473bda260a3fdd705d5d8f3a4d79a2129e17e5e2ca9db268c04681a92d"
+    },
+    {
+      "file": "n201-edges-final.exit.txt",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n201-edges-final.log",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 6963,
+      "sha256": "288bfc5f5181ae4997bab3ffa44c705174c98ca520ffe24b0ceb6fa7145f62ee"
+    },
+    {
+      "file": "n201-measure.log",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 4123,
+      "sha256": "9c1bda49c9a65eee33a50b1fbf9415e97bb2ff70582fdde8a59e046753e4432d"
+    },
+    {
+      "file": "n201-melee-final.exit.txt",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n201-melee-final.log",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 45746,
+      "sha256": "203a04f755fd4afc91d12bdea63bf6fdb1c086be2f305be99db42ae249f302f0"
+    },
+    {
+      "file": "n201-melee.exit.txt",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 4,
+      "sha256": "186a919b8c7cb84aebf4e53c70cd1cc028a93a1d183ee29dd6e10cd18a714577"
+    },
+    {
+      "file": "n201-melee.log",
+      "purpose": "Historical/baseline/intermediate run, excluded from final acceptance",
+      "bytes": 3933,
+      "sha256": "c240fca8b3829ef8787f57d0e713913e58163dbf3d6a6a121fc7dd92625a72ba"
+    },
+    {
+      "file": "n201-parry.exit.txt",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n201-parry.log",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 9078,
+      "sha256": "da894521d077a39523cd4035ae9bcd6333ab948a2f2709a714e5f6873f9e578d"
+    },
+    {
+      "file": "n201-slime-final.exit.txt",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "n201-slime-final.log",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 9160,
+      "sha256": "ec5fdbfaf682e26708a99adea48a8eed35f4dc3f209690651b3ea58e178d482f"
+    },
+    {
+      "file": "area-b1-1280x720.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 779673,
+      "sha256": "74cd36291fa9b2d44cdade7cc15af0fa5411c00799f0785d2239547f37b78dc1"
+    },
+    {
+      "file": "area-b1-720x1280.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1000326,
+      "sha256": "fbae061cf446dd8e2373840fe4342f59521cfef5b0406041c8dc234136f5e53d"
+    },
+    {
+      "file": "area-b1-720x720.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 555703,
+      "sha256": "4e7942aaf95283188e1a458062a591aa9d43870f8162bddd7d85158e759c7a27"
+    },
+    {
+      "file": "area-b2-1280x720.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 760476,
+      "sha256": "6a70ff0df6974f3e3de8e7a39a68397eb44170639d5fced2cdc9fe88d0ce9395"
+    },
+    {
+      "file": "area-b2-720x1280.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 970229,
+      "sha256": "1d27632bf3c8732523a68952a1970ad524f35324bfcc196be6b1828fef282cbc"
+    },
+    {
+      "file": "area-b2-720x720.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 535049,
+      "sha256": "92d0c6fba1fb8b27976ddcfbfaf362ba6809256a57b2001e0c159834dca0e68a"
+    },
+    {
+      "file": "area-castle-b2.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1034821,
+      "sha256": "ced54c725b13d9b5320f8f0a07f365ee7b7f01ee69586891685398c4f3b2199d"
+    },
+    {
+      "file": "guard-axe.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1913644,
+      "sha256": "00036d1b6c28f63c8030aba126e44f923829023820d1a373e4eed0eda6a37cbb"
+    },
+    {
+      "file": "guard-dagger.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1912820,
+      "sha256": "43dcd0be6c2c9150156f4d2fe40fc8f8e0488b6ccdabf660a8377432a6f21db8"
+    },
+    {
+      "file": "guard-spear.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1913052,
+      "sha256": "932c6175c950d68769071d8bd42c093d95fe3d9078278f20dcced941840350fc"
+    },
+    {
+      "file": "guard-starter_blade.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1912498,
+      "sha256": "a41e71544d1ea3acdb8dee4eec2e29097c6260e1e09211e1092b523fd041ccdf"
+    },
+    {
+      "file": "guard-sword.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1914079,
+      "sha256": "1ffddc4b80f75e189e1c8fa9c5259c2d13141985904521a2ae0422bb6191893a"
+    },
+    {
+      "file": "n199-bringer_of_death-hud.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 995070,
+      "sha256": "7a635586367ba9e86b35012517414dbce58a510fb7401686b70223c0349ce102"
+    },
+    {
+      "file": "n199-bringer_of_death-intro.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1923952,
+      "sha256": "2abc37d4df98504c1a3fdeb08f91c0eba58bc4c21072a18d5491cddb8238c965"
+    },
+    {
+      "file": "n199-darkfairy-hud.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1106030,
+      "sha256": "7ec4f237358dca64b34aa34e65b297022a57a27b631a0607845f86ba4f6c4933"
+    },
+    {
+      "file": "n199-darkfairy-intro.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 865487,
+      "sha256": "f2dfe2fca75e1209d5a8dfe3c14ac801dfb795896d644a9c396878668870f067"
+    },
+    {
+      "file": "n199-demon_slime-hud.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1111007,
+      "sha256": "c7ffdde6ac26db4c0ce9bf31b2b3a86d97eed9b398d70aedf9cd3d7e3eeb8b07"
+    },
+    {
+      "file": "n199-demon_slime-intro.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1169406,
+      "sha256": "aa82f7dd7cacc3fbce2a84f283a16ccf59481f72dbeba1cbb2beff4086234cd5"
+    },
+    {
+      "file": "n199-hud-1280x720.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1289219,
+      "sha256": "ed7e02b843a368db1a91fd4818b0fa8f97b8147323715c91e2e4d0113e384d37"
+    },
+    {
+      "file": "n199-hud-720x1280.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1110907,
+      "sha256": "9c4a5c7325a26019b659787e75422595c29c24ac93b649acc387e096512b8972"
+    },
+    {
+      "file": "n199-hud-720x720.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 821026,
+      "sha256": "048116a72ce40b0fc9eac0d0249ed1a9ccb0f21c44595dc3bba3e10db56e1bb8"
+    },
+    {
+      "file": "n199-necromancer-hud.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1099796,
+      "sha256": "9d35c0b14249a5ea2f6953e3a92c78dc7d3182607817f00fe9f877d0a2144ff4"
+    },
+    {
+      "file": "n199-necromancer-intro.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1199325,
+      "sha256": "60822bfad6122e2d89fec13905c3dbff0d3ba503b5befde6764284dff03286a1"
+    },
+    {
+      "file": "n199-nightborne-hud.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1105816,
+      "sha256": "11792054317eb5889de2d8381c4abdd32b11032f404256874bb0cf55aeb9a729"
+    },
+    {
+      "file": "n199-nightborne-intro.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1057832,
+      "sha256": "e4ff4095b7b0f0463e9430a7475e5822a489539506ab76a0d96f463a5e59d4d1"
+    },
+    {
+      "file": "n199-undead_executioner-hud.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1101727,
+      "sha256": "621a61436ec02aca0f06b0edfc84a597b25d0e440c70eec4550602ab37c9ef83"
+    },
+    {
+      "file": "n199-undead_executioner-intro.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1034436,
+      "sha256": "a14931f7dba9f61cf019f2f6b6530ebfaf80b3e8a3bca2c48bd0de81076d995f"
+    },
+    {
+      "file": "n201-melee-edge-axe.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1743179,
+      "sha256": "1c87ff448b235598eb3be0dcc9148c42b8cdb23c95f2d905bf7aecc0116a828a"
+    },
+    {
+      "file": "n201-melee-edge-dagger.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1762432,
+      "sha256": "2e571e48ebd93565e56c6fe11d9ab5512ae5dd5baa6a3e6ff0012da5989339e0"
+    },
+    {
+      "file": "n201-melee-edge-spear.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1742263,
+      "sha256": "756498c1f3563b02fafe36c9851e146e027ce03855f47912dfd5643a257d08fa"
+    },
+    {
+      "file": "n201-melee-edge-starter_blade.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1747443,
+      "sha256": "cecf770c3e6ef915da0368f3d27138780c3bef6b0d79e6dfdb5f433f601c21a7"
+    },
+    {
+      "file": "n201-melee-edge-sword.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1750982,
+      "sha256": "e7ed979e102ec1492a67251d6e69ce0054f055779bdd0088ed634e2e8e765ab6"
+    },
+    {
+      "file": "n201-parry-hidden-axe.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1770202,
+      "sha256": "2fcceb685e924e27a628040a68d2f25415d77cf54a4b7b985b63779152e4e953"
+    },
+    {
+      "file": "n201-parry-hidden-dagger.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1778713,
+      "sha256": "275e8414586f63f822795802abb3e6f0b7a4909596b1bd9703a9a16da40d733f"
+    },
+    {
+      "file": "n201-parry-hidden-spear.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1778208,
+      "sha256": "c0b0ca5430f43fc51ccd9c3b5859fb5dcfa671be17097ce4ca6b4b2fc0f7b7d3"
+    },
+    {
+      "file": "n201-parry-hidden-starter_blade.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1768117,
+      "sha256": "2b97b473e82ecbce36fef36a93147e7b871c297d5e816ccd78f575361de63f42"
+    },
+    {
+      "file": "n201-parry-hidden-sword.png",
+      "purpose": "Rendered native condition or frame identified by filename",
+      "bytes": 1769535,
+      "sha256": "00a8451a48a857045110a85e82543b3e84d47993871ab57d0c096718c308247e"
+    },
+    {
+      "file": "n201-blade-coverage.json",
+      "purpose": "All11bright blade frame depth measurements",
+      "bytes": 719,
+      "sha256": "eef6ac68b30c5457aaffc4a102697360dc511cad3ab341730409a7bc03e2a3bb"
+    },
+    {
+      "file": "n199-presentation-metrics.json",
+      "purpose": "Native boss full attack/frame/camera measurements",
+      "bytes": 1314,
+      "sha256": "10e4c14298ae1575a605f636ab2f106da3755687ec7303582556c5928fe0b568"
+    },
+    {
+      "file": "invariants.json",
+      "purpose": "Core combat/asset preservation and source/trial equality",
+      "bytes": 297,
+      "sha256": "1af1ae3dd28801da90d15e85a2bdd865db1c60c3e6ac445bc7bf88f21f6c28a4"
+    },
+    {
+      "file": "results.json",
+      "purpose": "Exact selected counts/isolation/diagnostics/history/limits",
+      "bytes": 21341,
+      "sha256": "21ecc22a4f6b85630f25310b485dd3028aecfd8efceb127b22ebfcfbfabf1c11"
+    },
+    {
+      "file": "n201-melee-delivery.log",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 47245,
+      "sha256": "945c7a6e32c836a572aeadfa6e9de01f258eda50368ae117d9981c2946a0df48"
+    },
+    {
+      "file": "n201-melee-delivery.exit.txt",
+      "purpose": "Selected passing native validation lane/exit",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "file": "README.md",
+      "purpose": "Evidence explanation or initial metadata",
+      "bytes": 1884,
+      "sha256": "d571775219b1cde087894ed9ebf2ba3e3fe82b4a7af2ac40d0c10fccea7644ac"
+    }
+  ]
+}

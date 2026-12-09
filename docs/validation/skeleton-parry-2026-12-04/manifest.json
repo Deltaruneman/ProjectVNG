@@ -1,0 +1,572 @@
+[
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-final.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "F1B2F662800122BED0FF255693DF89C4487FBDCF453D3524A42D4EC20C3D9C04"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-final.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 5442,
+    "sha256": "BE2D4A70D8572B009E62DB6A27482101BCD42828B0B2958DC222CB4837EEFA74"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-selected.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "F1B2F662800122BED0FF255693DF89C4487FBDCF453D3524A42D4EC20C3D9C04"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-selected.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 5259,
+    "sha256": "5CDAAF5D715BBE98BA163732E8C9D8A800196F16FA060AD5CF7EA5B7530F7A36"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-verified.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-verified.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 5652,
+    "sha256": "486219D9C8C3E765A5A32729CCC5ED7D15F344DAF4D171148F1B815F8C002D18"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/file-purposes.json",
+    "purpose": "Every included source/art/task/record file and purpose.",
+    "bytes": 4687,
+    "sha256": "46204061422621FAD7391985339EF807CDF0F64C031CC6807137806CD42779C8"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/hashes.json",
+    "purpose": "Final23source/trial SHA256 comparisons.",
+    "bytes": 5827,
+    "sha256": "39C5D7BAD7825C73D3F8D11E0DA0C73D55CC029555E72D012FC46189B94BEE80"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-b2-native-wave.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 2660240,
+    "sha256": "2CE6B45D58B6325F8771A234FC4129DA1D0993DB594FBE68E63E5B6473382FF3"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-native-comparison.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 153993,
+    "sha256": "DDA8B551741CA37661D99848B3B924F3CFCC7F40C06C492E751F2248A6899D4E"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-parry-guard-axe.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 1772013,
+    "sha256": "8F6C4D694C266D77C3798673BCFC02262FE019DE8643BE194D1D7587BD3EB1AF"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-parry-guard-dagger.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 1779726,
+    "sha256": "0DF21B5485D2BA5B1611C83F22F2A1AA5D8E0A14B7E882396442BBE671525B40"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-parry-guard-spear.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 1779703,
+    "sha256": "AF62355CAEEB007ACC7F5AB66B8A7EF1911A129BF6D403949BA11C26FC822ED6"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-parry-guard-starter_blade.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 1767902,
+    "sha256": "287BD3C9D5CE63E62E25B0AA8C8A8FBDFD93E0EB70E20ED508025C7805B7C583"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-parry-guard-sword.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 1770610,
+    "sha256": "843E24ACE14CA93F7ACC93FBD1A684C9F73BF8688BC5C95A4914CDAA254BBB38"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-SkeletonGrandMage-impact.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 154077,
+    "sha256": "3DDAED60A373A26F3F88C37D54DB09C13D64989C6056B89135D07155A914EAEF"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-SkeletonGrandWarrior-impact.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 147054,
+    "sha256": "EFAA01315294A2E2F2EAB34421B14147BAC6A9838236C8C108ED9ED2F991FCEF"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b1-objective-1280x720.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 1055537,
+    "sha256": "1B78B633580A04831D68E1A79BF877E4FB98CC13A133C89A6B01519AEFBE1E80"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b1-objective-720x1280.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 1225630,
+    "sha256": "8669E36075C129440F093A88AB749291900D0D496E352FA6F4B1165670E8B865"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b1-objective-720x720.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 686885,
+    "sha256": "543ABE36044333022782817B9FEA43A3C87FAE7B4C6D144D5286FBD100F84DCB"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b2-objective-1280x720.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 461331,
+    "sha256": "D9C2CA558BEEB12916F0A49D1BBA885852442177CE328778E88D45BA36F66EE0"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b2-objective-720x1280.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 542875,
+    "sha256": "929F72BABDF52A9D5C5345BC0EB4DA5DD446AF0E081B341D0CD4939C922CA9AE"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b2-objective-720x720.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 330191,
+    "sha256": "AA9927DC7320F91D8DED8F9E12B9A272E806B7779DC322D1882EAFCFDCCDCBF1"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-practice-start-1280x720.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 985064,
+    "sha256": "11D9006DA167798CFCFB51FB2BC61F333E277EEE12EA65E75EFDF2068FF4A202"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-practice-start-720x1280.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 1225515,
+    "sha256": "188F04414BEDF5BC7114341C8591609FED7008F70F3652D8BF2D1B7E59AD9880"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-practice-start-720x720.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 681084,
+    "sha256": "633760E79E6CC958B99F6F8673411771F731479106C4DE6E7B96D61D37D78621"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-axe-down.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 49745,
+    "sha256": "0FE9895751D42440A239E29FE858A116686D0F12487E7A42874C3E8AF3657078"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-axe-left.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 49310,
+    "sha256": "1E9720B24B4CF3A5A2AC97C2F2E7E5966422F592621049ECB4F00E08823D6E67"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-axe-right.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 49733,
+    "sha256": "33EC033BC342462086FC70508E3F64ED211E76E9767D6BA73893A5D3025D16DD"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-axe-up.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 46683,
+    "sha256": "F541059AFE623FE0049659EC8BE6C7E38BD00754F0C4F9B63BF7A5B86774BD3F"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-dagger-down.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 47121,
+    "sha256": "093EF07554D6D76CEA0D9CEA6B9197A3D9F7864676AB5638B58C5DCE920C0B08"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-dagger-left.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 47053,
+    "sha256": "32FC8AE5C60C8F653F1E8BEDBD9B0D78512A5A2AF81DF76BEF680B9D99AEF7CE"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-dagger-right.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 47161,
+    "sha256": "8F65A02CCAAE2153D66637291ECD906BE260A35A40F8738BA234BCD1DF4F306A"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-dagger-up.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 45793,
+    "sha256": "93A00B39FC4769E30C3E7FBCAA0251D65BC676AEBD9202146418A87634D9A5B7"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-spear-down.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 47841,
+    "sha256": "6FA6ACA992956FC269F728C9A36C7EC6BEC80D20C24FC46BE5BD5245B8492FC4"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-spear-left.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 47703,
+    "sha256": "E516979A0FCD0ABB825FD8DC4CCE4FB08EF63776BA72FDBCC5DAC68FA5C48907"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-spear-right.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 47828,
+    "sha256": "4662EC98AAD90F6F8CD9DAD392923A9DB27696BDB298B57BC1905D0275003F3E"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-spear-up.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 46011,
+    "sha256": "B7ABB6BA3C0E48EE8DFBC2477989D0BD2F9BE77CBF0422F60C5F11E8DFD229D1"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-starter_blade-down.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 47295,
+    "sha256": "282B2C3DBCFCFE8BD53F31F1A4939547B4F05899985B8CA42516C1C8FAB5E329"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-starter_blade-left.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 47025,
+    "sha256": "907E0FF4D18F17A7609DAE0283F69BBCEB841955C5FA73E46A55C000FB1E01A3"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-starter_blade-right.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 47279,
+    "sha256": "6108A427D1DA2782D50B1712B26D4E2AF1EF97E307D08007A4257C36C3FE49C9"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-starter_blade-up.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 44853,
+    "sha256": "9FB5EDCFFD8FA422F87632242DD0478D4552217DED1BBF50172BC74E85BB7155"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-sword-down.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 48541,
+    "sha256": "728D25FA9480C7B1D38D2513819D7C0654508A713B40D93FFEB45EF85EBF6202"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-sword-left.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 48266,
+    "sha256": "E07565B314020C0C157DEAB339861EF2FA59D08F6EB9CEE12688C4CA96633976"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-sword-right.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 48615,
+    "sha256": "634C0892D6CDE7012AC7D7987AADAA5198A293691B4B00D6EED22E42DDF4B4C2"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-sword-up.png",
+    "purpose": "Native rendered evidence; final names/selected lanes and historical limitations documented in README.",
+    "bytes": 46165,
+    "sha256": "15B875BF6CDB3487F32BD3FBC4172BAE05BC677F9BE62B8E0C7FF0400C41125C"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/objective-rage-final.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/objective-rage-final.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 6875,
+    "sha256": "C871E1E77F6DF7C5473956D82BBFE68E7FF79EE0BA02C1DCAD8DD06C898B7150"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/objective-rage-first.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/objective-rage-first.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 6753,
+    "sha256": "02FF6E3199A2EF2D86394B0A10845B70D527F44BA42186880B5ACF9F11458262"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-final-selected.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-final-selected.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 7267,
+    "sha256": "56D43F31A9C6884BE84594F0DD1E378298C3AD7497FA1D288EE905678328D675"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-final.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-final.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 7028,
+    "sha256": "9B91358E7B07581BA15FF32EE41C2B70D9EE22CDCA6067ECF42A4E589D5E79FB"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-selected.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-selected.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 7267,
+    "sha256": "56D43F31A9C6884BE84594F0DD1E378298C3AD7497FA1D288EE905678328D675"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-verified.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "F1B2F662800122BED0FF255693DF89C4487FBDCF453D3524A42D4EC20C3D9C04"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-verified.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 7267,
+    "sha256": "E6F8DF293D0647B9BB3A1CAE3CEB19BF747A048D7E6FBF524DD4FA8B1AFCEDF2"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-final.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-final.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 39177,
+    "sha256": "0D087FFD1527BA92367290357F6C1D9F4F2641B332D2C7F550736F3D1BF75234"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-first.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-first.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 39177,
+    "sha256": "0D087FFD1527BA92367290357F6C1D9F4F2641B332D2C7F550736F3D1BF75234"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-selected.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-selected.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 39177,
+    "sha256": "0D087FFD1527BA92367290357F6C1D9F4F2641B332D2C7F550736F3D1BF75234"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/practice-guide-final.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/practice-guide-final.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 14237,
+    "sha256": "F8DAAC6BBF402F5AECFB59FE622BC800532B9A99C47F902301DC4A1C96DE8912"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/README.md",
+    "purpose": "Evidence overview/provenance/index.",
+    "bytes": 6594,
+    "sha256": "3BCEA193924F0BCB2A4702F6833478BDE2404C09A41DA624BD1989ACAB34CD32"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/results.json",
+    "purpose": "Seven selected native lanes/counts/diagnostics/limits.",
+    "bytes": 25225,
+    "sha256": "6FFF9C3DD64CAD7AEF3AE3763DE3E7DC5B54B4B4CC4AF3A1B839BFB1E168D756"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/review-combat-final-selected.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/review-combat-final-selected.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 8931,
+    "sha256": "2429BE4451797E963161E5C94FD2BD7920C79805F5C8E0C28C0630208005B3D6"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/review-combat-final.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/review-combat-final.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 8931,
+    "sha256": "2429BE4451797E963161E5C94FD2BD7920C79805F5C8E0C28C0630208005B3D6"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-final.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-final.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 8961,
+    "sha256": "B2938DBDFC57F5691991A842AFAA1A9161135BBE79ED567035B7EB6F4477D298"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-first.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "F1B2F662800122BED0FF255693DF89C4487FBDCF453D3524A42D4EC20C3D9C04"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-first.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 628,
+    "sha256": "628F426804E6C391B4394126E0CCD052F806906E827E615FA2586ACC37A75207"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-second.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "F1B2F662800122BED0FF255693DF89C4487FBDCF453D3524A42D4EC20C3D9C04"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-second.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 9725,
+    "sha256": "FAA01D859E97E6E591BD03DE32CD43C780D1DACC83DCA586767A5EBA41E0214F"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-selected.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-selected.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 8961,
+    "sha256": "B2938DBDFC57F5691991A842AFAA1A9161135BBE79ED567035B7EB6F4477D298"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-verified.exit.txt",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 3,
+    "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-verified.log",
+    "purpose": "Native lane output/exit; selected or historical status specified by results.json/README.",
+    "bytes": 8961,
+    "sha256": "B2938DBDFC57F5691991A842AFAA1A9161135BBE79ED567035B7EB6F4477D298"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/trial-paths.json",
+    "purpose": "Disposable project/engine/distinct-user path provenance.",
+    "bytes": 303,
+    "sha256": "F7A9E0C6A81B313E80F55249DEB6097EBCB14072F2C53899CB4A1A8C8D29C994"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/arcana_rewards_check.gd",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 6155,
+    "sha256": "1CE602F1DF8CE87671C0E6CEB5CAF64727FA349E6A3FE0173F8A663B3EF4DF44"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/b2_skirmish.tres",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 1459,
+    "sha256": "D3FC0A3CF2A2FE1CA5DD9AFCFA71AB25F9ADA6E51E31E5DB5460E9D9EBFF3D05"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/basement_onboarding.gd",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 11106,
+    "sha256": "9A574FB46CEB032C464563E76BE025B3B1651938EEC87E6BE6A041F37F7B1E48"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/floating_blade.gd",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 3563,
+    "sha256": "86BDE530E9EF880644CCD27C0DF98877EB012467B1632001C77FAFF3FECD2A99"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/hud.tscn",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 3579,
+    "sha256": "7CBA8314BC7B5ED3498550262F312894A929E7270C33FA4FC0D96E371B447D4B"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/melee_parry_edges_check.gd",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 5313,
+    "sha256": "600854F0A8881572DE4097F63F85A0720917923EEAC48B6BDBD9974E8CBE0968"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/parry_weapon_pose_check.gd",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 3246,
+    "sha256": "BEF75A133CEEBF43D54A3B454B5478067EA81418821B433E9BAFC91F3D919E32"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/parry.gd",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 2024,
+    "sha256": "2540921DD480D11D0EDE666EBD6261D9450948D15447815E6C2AD056EE19640A"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/player.gd",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 91042,
+    "sha256": "8D1FEB3E427E858482287E39F816E64CDCEBEB4CC12F577E3B1F853FF81254CE"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/practice_wave_check.gd",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 13107,
+    "sha256": "02141C973FAD1EA3EB5D7D1FD4F089E11E327BB7E70605895F76B575E40877D2"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/review_combat_check.gd",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 5461,
+    "sha256": "6245B631180622334069E27AA5298A7CED1EC12D31C94EB02DBA9AB2BE0B7B56"
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/route_guide.gd",
+    "purpose": "Exact incoming source snapshot before this task edit.",
+    "bytes": 5040,
+    "sha256": "C59811C0ABC3E1B57487A9ADB3823197E7FC0A83CDF757A770BBED07D2C36685"
+  }
+]

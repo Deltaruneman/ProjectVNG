@@ -1,0 +1,15 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(0.55, 0.86, 0.98, 1),
+&"custom_info": {"prefix": "", "sound_mood_default": "", "sound_moods": {}, "style": "", "suffix": ""},
+&"default_portrait": "normal",
+&"description": "Caretaker in basement_1's recovery room.",
+&"display_name": "Linh",
+&"mirror": false,
+&"nicknames": [""],
+&"offset": Vector2(0, 0),
+&"portraits": {},
+&"scale": 1.0
+}

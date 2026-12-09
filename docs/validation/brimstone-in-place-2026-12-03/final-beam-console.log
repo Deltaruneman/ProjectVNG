@@ -1,0 +1,148 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS initial arrival: one arrival beam at spawn
+PASS initial arrival: beam anchors final spawn position
+Player: changing from state Fall to Idle
+PASS initial arrival: beam completes and cleans up
+Nhan sat thuong
+PASS late rune: actual lethal hit reaches zero HP
+Player: changing from state Idle to Dead
+PASS late rune: authored death state locks movement
+PASS late rune: same live Stage and Player, no checkpoint reload
+Player: changing from state Dead to Idle
+PASS late rune: revived at exact death transform with2HP
+PASS late rune: idle and movement restored
+PASS late rune: post-checkpoint loot and progress are retained
+PASS late rune: one-shot resurrection FX exists in actual scene
+PASS late rune: in-place resurrection does not replay arrival beam
+Nhan sat thuong
+PASS late rune: grace prevents immediate repeated lethal damage
+PASS late rune: resurrection FX finishes and cleans itself up
+PASS late rune: temporary protection expires
+PASS rune acquired/equipped AFTER checkpoint consumed once
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Player: changing from state Run to Idle
+PASS revived actual Player can move again
+Nhan sat thuong
+PASS damage works normally after protection expires
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+Nhan sat thuong
+PASS actual lethal hit reaches zero HP without rune
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS ordinary death still reloads checkpoint Stage
+PASS ordinary respawn: one arrival beam at spawn
+PASS ordinary respawn: beam anchors final spawn position
+Player: changing from state Fall to Idle
+FAIL ordinary respawn: beam completes and cleans up
+PASS next death without rune uses normal full-health respawn
+Nhan sat thuong
+PASS actual lethal hit reaches zero HP without rune
+Player: changing from state Idle to Dead
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS ordinary death still reloads checkpoint Stage
+PASS ordinary respawn: one arrival beam at spawn
+PASS ordinary respawn: beam anchors final spawn position
+Player: changing from state Fall to Idle
+FAIL ordinary respawn: beam completes and cleans up
+PASS unequipped rune cannot trigger from checkpoint equipment
+PASS ordinary checkpoint equipment rollback is retained
+Nhan sat thuong
+PASS checkpoint rune: actual lethal hit reaches zero HP
+Player: changing from state Idle to Dead
+PASS checkpoint rune: authored death state locks movement
+PASS checkpoint rune: same live Stage and Player, no checkpoint reload
+Player: changing from state Dead to Idle
+PASS checkpoint rune: revived at exact death transform with2HP
+PASS checkpoint rune: idle and movement restored
+PASS checkpoint rune: post-checkpoint loot and progress are retained
+PASS checkpoint rune: one-shot resurrection FX exists in actual scene
+PASS checkpoint rune: in-place resurrection does not replay arrival beam
+Nhan sat thuong
+PASS checkpoint rune: grace prevents immediate repeated lethal damage
+PASS checkpoint rune: resurrection FX finishes and cleans itself up
+PASS checkpoint rune: temporary protection expires
+PASS checkpoint rune consumed after in-place resurrection
+PASS spent exact rune removed from checkpoint snapshot
+PASS save/load and checkpoint rollback cannot recreate spent rune
+Nhan sat thuong
+PASS exact instance: actual lethal hit reaches zero HP
+Player: changing from state Idle to Dead
+PASS exact instance: authored death state locks movement
+PASS exact instance: same live Stage and Player, no checkpoint reload
+Player: changing from state Dead to Idle
+PASS exact instance: revived at exact death transform with2HP
+PASS exact instance: idle and movement restored
+PASS exact instance: post-checkpoint loot and progress are retained
+PASS exact instance: one-shot resurrection FX exists in actual scene
+PASS exact instance: in-place resurrection does not replay arrival beam
+Nhan sat thuong
+PASS exact instance: grace prevents immediate repeated lethal damage
+PASS exact instance: resurrection FX finishes and cleans itself up
+PASS exact instance: temporary protection expires
+PASS consume exact death-equipped rune and preserve second rune
+PASS duplicate callback on living Player cannot consume another rune
+BRIMSTONE_IN_PLACE_RESULT 55/57 FAILURES=2

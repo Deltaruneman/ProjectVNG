@@ -1,0 +1,1863 @@
+{
+  "source_and_documentation": [
+    {
+      "file": "levels/level_1/basement_1.tscn",
+      "purpose": "Authored compact B1 rooms/connectors/spawns, stable rewards/checkpoint/story, crate puzzle/clues/secret boss return/objective and area HUD; incoming painted cells preserved.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_2.tscn",
+      "purpose": "Authored compact B2 rooms/connectors, stable native IDs, mixed encounter/crate puzzle/secret boss return/objective and area HUD.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_3.tscn",
+      "purpose": "Local area HUD/room bounds only; original cells/encounter/transition retained.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/castle.tscn",
+      "purpose": "Local area HUD and height-separated native ground/upper room names only.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/castle_b2.tscn",
+      "purpose": "Local area HUD/room/secret/cloud-gate names, removal of old room-name signs; original cells/stair/gameplay retained.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/castle_summit.tscn",
+      "purpose": "Local summit name HUD with existing separate landing scene unchanged.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_expansion/hidden_passage.gd",
+      "purpose": "Condition-responsive nearby crack/green-light clue; existing F physical opening/discovery/save retained.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_expansion/boss_room.tscn",
+      "purpose": "Remove floating secret-boss room nameplate; encounter unchanged.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_expansion/slime_room.tscn",
+      "purpose": "Remove inherited floating Slime room label override; original waves/boss retained.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_compact/return_passage.gd",
+      "purpose": "Explicit post-victory F teleport to same-floor main junction preserving HP/gold/checkpoint.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_compact/return_passage.tscn",
+      "purpose": "Editable return arch, interaction reach and action sign.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_compact/route_guide.gd",
+      "purpose": "Local actionable main objective and gold next-door cue; no unrevealed-secret marker, current crate objective.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_compact/b1_skirmish.tres",
+      "purpose": "One richer mixed B1 optional wave using existing enemies, unique resource identity.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_compact/b2_skirmish.tres",
+      "purpose": "One richer mixed B2 optional wave using existing enemies, unique resource identity.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_compact/box_puzzle.gd",
+      "purpose": "Local authored puzzle board, obstacle/goal rules, tweened body, full-board undo/reset, requested hints, save/death migration and stable unique reward.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_compact/box_interaction.gd",
+      "purpose": "Valid live F interaction, facing arbitration between crates and Undo/Reset/Hint input guards.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_compact/box_crate.tscn",
+      "purpose": "Native crate visual/body and adjacent F interaction reach.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/level_1/basement_compact/box_room.tscn",
+      "purpose": "Editable saved crate/goal/stone/grid-inlay/button nodes inside the existing compact room.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/objects/experience_point/floor_clear_chest.gd",
+      "purpose": "Narrow shared reward-presentation hooks; original unique roll/save-before-animation/pending drop/cleanup logic retained.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/objects/experience_point/floor_clear_chest.tscn",
+      "purpose": "Native hinged chest visual instance with hidden legacy Sprite3D for compatible callers.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/objects/experience_point/dungeon_chest.gd",
+      "purpose": "Presentation-only smooth authored lid hinge, existing chest-open audio and restrained light.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/objects/experience_point/dungeon_chest.tscn",
+      "purpose": "Existing CC0 wood/iron chest model, shadow/glow and existing TomMusic sound.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/objects/layouts/archive_chamber.tscn",
+      "purpose": "Measured ResearchDesk/ArchiveBoxes collider coverage correction in shared layout prefab.",
+      "type": "runtime"
+    },
+    {
+      "file": "levels/objects/layouts/crypt_chamber.tscn",
+      "purpose": "Measured prison-bed collider coverage correction in shared layout prefab.",
+      "type": "runtime"
+    },
+    {
+      "file": "scenes/player/player.gd",
+      "purpose": "Keyboard attack explicitly selects keyboard aim context; existing hold-repeat and targeting retained.",
+      "type": "runtime"
+    },
+    {
+      "file": "scenes/player/parry.gd",
+      "purpose": "Nonlegacy guard uses neutral body and real equipped weapon; old parry timing/source/success/legacy/cleanup retained.",
+      "type": "runtime"
+    },
+    {
+      "file": "scenes/player/weapon/floating_blade.gd",
+      "purpose": "Equipped guard pose at existing camera-plane hand grip with ordinary-pose restoration.",
+      "type": "runtime"
+    },
+    {
+      "file": "ui/inventory_menu.gd",
+      "purpose": "Noto fonts, pinned selected item/actions, separately scrolling descriptions, responsive columns/minimum-size layout, contextual Q/explicit Close.",
+      "type": "runtime"
+    },
+    {
+      "file": "ui/control_guide.gd",
+      "purpose": "Explain held-J/held-mouse normal attacks and keyboard auto aim.",
+      "type": "runtime"
+    },
+    {
+      "file": "ui/readable_theme.tres",
+      "purpose": "Global Vietnamese-readable Noto Sans fallback theme.",
+      "type": "runtime"
+    },
+    {
+      "file": "ui/area_name_hud.gd",
+      "purpose": "Stage-local lower-left name HUD with viewport/hotbar clearance, floor heading and pause/talk/death/loading visibility; no progress writes.",
+      "type": "runtime"
+    },
+    {
+      "file": "ui/area_name_hud.tscn",
+      "purpose": "Reusable local area-name CanvasLayer prefab.",
+      "type": "runtime"
+    },
+    {
+      "file": "ui/area_name_region.gd",
+      "purpose": "Inspector-editable names/priority, native BoxShape3D or custom bounds and reveal visibility checks.",
+      "type": "runtime"
+    },
+    {
+      "file": "tests/basement_fixture_helpers.gd",
+      "purpose": "Extracted native scene/physics/F/damage/capture helpers plus independent crate-solution input helper.",
+      "type": "test"
+    },
+    {
+      "file": "tests/basement_compact_check.gd",
+      "purpose": "Current rendered compact native fight/puzzle/vault/boss/return/save/checkpoint/main-transition fixture.",
+      "type": "test"
+    },
+    {
+      "file": "tests/basement_expansion_check.gd",
+      "purpose": "Compatibility entry point to current compact fixture, old loop body archived.",
+      "type": "test"
+    },
+    {
+      "file": "tests/basement_expansion_editing_check.gd",
+      "purpose": "Compact scene edit/save/reopen and physical safety probes; isolation/coordinate updates.",
+      "type": "test"
+    },
+    {
+      "file": "tests/basement_wave_check.gd",
+      "purpose": "Current spawner counts; actual spawn-signal spacing; initialized Player FSM and safe fixture unload.",
+      "type": "test"
+    },
+    {
+      "file": "tests/basement_route_story_check.gd",
+      "purpose": "Fix synthetic Dialogic text-reveal cancellation race in existing story/transition fixture.",
+      "type": "test"
+    },
+    {
+      "file": "tests/demon_slime_boss_check.gd",
+      "purpose": "Compact arena coordinates/isolation/render timing in existing two-phase boss fixture; production boss unchanged.",
+      "type": "test"
+    },
+    {
+      "file": "tests/review_inventory_check.gd",
+      "purpose": "Actual resized menu action visibility/clicks/potion/close and Vietnamese glyph checks.",
+      "type": "test"
+    },
+    {
+      "file": "tests/inventory_footer_check.gd",
+      "purpose": "Existing potion/enchant/Esc regression adapted for pinned action lookup and separate description space.",
+      "type": "test"
+    },
+    {
+      "file": "tests/review_prop_audit.gd",
+      "purpose": "Capture real imported visual AABBs versus authored furniture collider dimensions.",
+      "type": "test"
+    },
+    {
+      "file": "tests/review_combat_check.gd",
+      "purpose": "Actual five-weapon right-click parry, held-J native contact and Player/furniture collision probes.",
+      "type": "test"
+    },
+    {
+      "file": "tests/box_puzzle_check.gd",
+      "purpose": "Actual F puzzle routes, deliberate ordering mistake, Undo/Reset/Hint, death/save/old clear migration and unique chest opening.",
+      "type": "test"
+    },
+    {
+      "file": "tests/box_puzzle_reference.json",
+      "purpose": "Independent authored boards and shortest-push/physical-walk reference solutions.",
+      "type": "test"
+    },
+    {
+      "file": "tests/chest_visual_check.gd",
+      "purpose": "Actual room art comparison/lid/unique reward cleanup evidence.",
+      "type": "test"
+    },
+    {
+      "file": "tests/area_name_hud_check.gd",
+      "purpose": "Six-stage region/hidden name/floor/lifetime/pause/resized lower-left HUD checks.",
+      "type": "test"
+    },
+    {
+      "file": "tests/castle_b2_rooms_check.gd",
+      "purpose": "Only broaden disposable-directory guard for existing203native room/secret/return regression.",
+      "type": "test"
+    },
+    {
+      "file": "tests/castle_b2_check.gd",
+      "purpose": "Only broaden disposable-directory guard for existing28native stair timing/pause/cancel/arrival regression.",
+      "type": "test"
+    },
+    {
+      "file": "assets/fonts/Noto/NotoSerif.ttf",
+      "purpose": "Official Noto font binary with Vietnamese glyphs, OFL1.1.",
+      "type": "asset"
+    },
+    {
+      "file": "assets/fonts/Noto/NotoSans.ttf",
+      "purpose": "Official Noto font binary with Vietnamese glyphs, OFL1.1.",
+      "type": "asset"
+    },
+    {
+      "file": "assets/fonts/Noto/OFL-Serif.txt",
+      "purpose": "Bundled corresponding Noto SIL OFL1.1 license.",
+      "type": "asset"
+    },
+    {
+      "file": "assets/fonts/Noto/OFL-Sans.txt",
+      "purpose": "Bundled corresponding Noto SIL OFL1.1 license.",
+      "type": "asset"
+    },
+    {
+      "file": "assets/fonts/Noto/SOURCES.json",
+      "purpose": "Official Noto source/download/SHA256 provenance.",
+      "type": "asset"
+    },
+    {
+      "file": "project.godot",
+      "purpose": "Declare only GUI readable_theme; incoming source settings preserved, disposable test isolation remains separate.",
+      "type": "runtime"
+    },
+    {
+      "file": "tests/box_puzzle_reference.cjs",
+      "purpose": "Read-only independent push BFS; no scene/map generation or writes.",
+      "type": "test"
+    },
+    {
+      "file": "levels/level_1/basement_expansion/hidden_passage.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "levels/level_1/basement_compact/return_passage.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "levels/level_1/basement_compact/route_guide.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "levels/level_1/basement_compact/box_puzzle.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "levels/level_1/basement_compact/box_interaction.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "levels/objects/experience_point/floor_clear_chest.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "levels/objects/experience_point/dungeon_chest.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "scenes/player/player.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "scenes/player/parry.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "scenes/player/weapon/floating_blade.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "ui/inventory_menu.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "ui/control_guide.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/basement_fixture_helpers.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/basement_compact_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/basement_expansion_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/basement_expansion_editing_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/basement_wave_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/basement_route_story_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/demon_slime_boss_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/review_inventory_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/inventory_footer_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/review_prop_audit.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/review_combat_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/box_puzzle_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/chest_visual_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/castle_b2_rooms_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "tests/castle_b2_check.gd.uid",
+      "purpose": "Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.",
+      "type": "metadata"
+    },
+    {
+      "file": "assets/fonts/Noto/NotoSans.ttf.import",
+      "purpose": "Normal editor-generated font import settings/identity sidecar.",
+      "type": "metadata"
+    },
+    {
+      "file": "assets/fonts/Noto/NotoSerif.ttf.import",
+      "purpose": "Normal editor-generated font import settings/identity sidecar.",
+      "type": "metadata"
+    },
+    {
+      "file": "docs/basement-expansion-editing.txt",
+      "purpose": "Current user authoring guidance, stable IDs/coordinates and editable AreaNames/HUD fields.",
+      "type": "documentation"
+    },
+    {
+      "file": "docs/castle-b2-editing.txt",
+      "purpose": "Current user authoring guidance, stable IDs/coordinates and editable AreaNames/HUD fields.",
+      "type": "documentation"
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/tasks.md",
+      "purpose": "Cumulative recorded pre-implementation scope/AC, ownership/integration/verification/history/limits and exact included-file record.",
+      "type": "documentation"
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/validation.md",
+      "purpose": "Cumulative recorded pre-implementation scope/AC, ownership/integration/verification/history/limits and exact included-file record.",
+      "type": "documentation"
+    },
+    {
+      "file": "docs/project-changes-2026-11-14.txt",
+      "purpose": "Cumulative recorded pre-implementation scope/AC, ownership/integration/verification/history/limits and exact included-file record.",
+      "type": "documentation"
+    },
+    {
+      "file": ".godot/uid_cache.bin",
+      "purpose": "Incoming/normal source-editor indexing cache change retained, never hand-edited or discarded.",
+      "type": "managed-cache"
+    },
+    {
+      "file": ".godot/scene_groups_cache.cfg",
+      "purpose": "Incoming/normal source-editor indexing cache change retained, never hand-edited or discarded.",
+      "type": "managed-cache"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/README.md",
+      "purpose": "Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.",
+      "type": "documentation"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/results.json",
+      "purpose": "Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.",
+      "type": "documentation"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/hashes.json",
+      "purpose": "Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.",
+      "type": "documentation"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/asset-provenance.json",
+      "purpose": "Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.",
+      "type": "documentation"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area-name-regions.json",
+      "purpose": "Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.",
+      "type": "documentation"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/incoming-invariants-final.json",
+      "purpose": "Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.",
+      "type": "documentation"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/README.md",
+      "purpose": "Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.",
+      "type": "documentation"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/manifest.json",
+      "purpose": "Exact included-file/purpose inventory and retained incoming-work boundary.",
+      "type": "documentation"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/file-record.txt",
+      "purpose": "Readable exact per-file/purpose record reproduced in the cumulative ledger.",
+      "type": "documentation"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui__inventory_menu.gd.before.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/project.godot.before.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/scenes__player__parry.gd.before.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/scenes__player__weapon__floating_blade.gd.before.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/scenes__player__player.tscn.before.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/scenes__player__states__weapon_attack.gd.before.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui__control_guide.gd.before.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/scope.txt",
+      "purpose": "Recorded implementation scope/layout and retained incoming cell data.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-before-console.log",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-before-stderr.log",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-before.log",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-before-exit.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/before-review-ui-1280x720.png",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/before-review-ui-720x1280.png",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/before-review-ui-720x720.png",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/font-import.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-after-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-after-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-after.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-after-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-final-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-final-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-final-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/prop-audit.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/prop-audit-result.json",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/after-review-ui-1280x720.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/after-review-ui-720x1280.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/after-review-ui-720x720.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/levels__objects__layouts__crypt_chamber.tscn.before.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/levels__objects__layouts__archive_chamber.tscn.before.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-first-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-first-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-first.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-first-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-second.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-second.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-second.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-second.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/import-new.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-third.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-third.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-third.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/combat-third.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/chest_visual_check-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/chest_visual_check-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/chest_visual_check-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/chest_visual_check-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/review_combat_check-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/review_combat_check-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/review_combat_check-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/review_combat_check-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/review_inventory_check-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/review_inventory_check-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/review_inventory_check-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/review_inventory_check-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/chest-new-closeup.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/chest-new-open.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/compact-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/compact-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/compact-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/compact-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/parry-pose-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/parry-pose-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/parry-pose-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/parry-pose-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/weapon-combo-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/weapon-combo-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/weapon-combo-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/weapon-combo-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/waves-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/waves-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/waves-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/waves-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/editing-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/editing-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/editing-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/editing-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/slime-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/slime-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/slime-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/slime-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/compact-revised.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/compact-revised.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/compact-revised.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/compact-revised.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-revised.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-revised.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-revised.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-revised.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-revised.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-revised.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-revised.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-revised.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/puzzle-final.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/puzzle-final.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/puzzle-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/puzzle-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-revised.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-revised.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-revised.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/ui-revised.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-final.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-accepted.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-accepted.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-accepted.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/inventory-footer-accepted.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/chest-accepted.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/chest-accepted.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/chest-accepted.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/chest-accepted.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/puzzle-accepted.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/puzzle-accepted.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/puzzle-accepted.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/puzzle-accepted.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle.before-area-hud.tscn.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle_b2.before-area-hud.tscn.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle_summit.before-area-hud.tscn.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/basement_3.before-area-hud.tscn.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/boss_room.tscn.before-area-hud.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/slime_room.tscn.before-area-hud.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area-name-first.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area-name-first.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area-name-first.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area-name-first.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area-name-basement-landscape.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area-name-basement-portrait.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/area-name-castle-portrait.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/puzzle-b1.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/puzzle-b2.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-accepted.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-accepted.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-accepted.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/story-accepted.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/import-accepted.console.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/import-accepted.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/import-accepted.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_1.before.tscn.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_2.before.tscn.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/scope.txt",
+      "purpose": "Recorded implementation scope/layout and retained incoming cell data.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/layout-scope.json",
+      "purpose": "Recorded implementation scope/layout and retained incoming cell data.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/import.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/expansion-fixture.before.gd.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/editing-fixture.before.gd.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/slime-fixture.before.gd.txt",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-first-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-first-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-first.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-first-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-second-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-second-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-second.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-third-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-third-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-third.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-second-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-fourth-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-fourth-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-third-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-fourth.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-fifth-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-fifth-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-fifth.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-fourth-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/compact-fifth-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b1-DemonSlime-wave1.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b1-DemonSlime-wave2.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b1-ForgottenCache-clue.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b1-mechanism-before.png",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b1-mechanism-solved.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b1-objective.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b1-Ossuary-wave1.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b1-RelicVault-clue.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b1-return-main.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b2-ForgottenCache-clue.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b2-mechanism-before.png",
+      "purpose": "Archived baseline/source/fixture snapshot; not final acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b2-mechanism-solved.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b2-objective.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b2-RelicVault-clue.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b2-return-main.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b2-SealedArchive-wave1.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b2-Warden-wave1.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-b2-Warden-wave2.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n190-metrics.json",
+      "purpose": "Measured native active-game route timing, not human orientation evidence.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-final-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-final-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-final-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-final-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-final-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-final.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-final-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-accepted-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-accepted-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-accepted.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed-console.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed-stderr.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed-exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-demon-slime-phase1.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-demon-slime-phase2.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/n187-demon-slime-warning.png",
+      "purpose": "Native rendered evidence image, conditions/current-vs-historical status in README/results.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/waves-direct.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/story-clean.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/incoming-invariants.json",
+      "purpose": "Read-only preservation comparison.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/results.json",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-upgrade-scope.txt",
+      "purpose": "Recorded implementation scope/layout and retained incoming cell data.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-first.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-first.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-first.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-second.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-second.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-second.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-first.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-second.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-third.stdout.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-third.stderr.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-third.log",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/basement-compact-2026-12-04/puzzle-third.exit.txt",
+      "purpose": "Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.",
+      "type": "evidence"
+    },
+    {
+      "file": "docs/validation/review-usability-2026-12-04/diff-check-final.txt",
+      "purpose": "Final git diff --check output; exit0 with line-ending notices only, no whitespace error.",
+      "type": "evidence"
+    }
+  ],
+  "pre_existing_work_retained": [
+    "Incoming Basement B1 painted connector",
+    "Incoming project.godot settings before declared GUI theme",
+    "scenes/enemies/arcane/evil_wizard_1.tscn",
+    "scenes/enemies/arcane/evil_wizard_2.tscn",
+    "scenes/enemies/skeleton/skeleton_warrior.tscn",
+    "assets/npc/expansion_v1/",
+    "docs/art/npc-expansion-2026-12-04/",
+    "output/",
+    "Source-editor temporary/managed cache files"
+  ],
+  "ownership": "Direct user-authorized Lam/Quan map and Bao UI/Player integration; no independent teammate/reviewer agreement claimed."
+}

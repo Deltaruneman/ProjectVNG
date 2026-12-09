@@ -1,0 +1,155 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:50)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS sword evolution adds only the accepted damage bonus at tier1
+PASS sword tier1 generated referenced art imports128px/alpha
+PASS sword evolution adds only the accepted damage bonus at tier2
+PASS sword tier2 generated referenced art imports128px/alpha
+PASS sword base catalog remains immutable
+PASS axe evolution adds only the accepted damage bonus at tier1
+PASS axe tier1 generated referenced art imports128px/alpha
+PASS axe evolution adds only the accepted damage bonus at tier2
+PASS axe tier2 generated referenced art imports128px/alpha
+PASS axe base catalog remains immutable
+PASS spear evolution adds only the accepted damage bonus at tier1
+PASS spear tier1 generated referenced art imports128px/alpha
+PASS spear evolution adds only the accepted damage bonus at tier2
+PASS spear tier2 generated referenced art imports128px/alpha
+PASS spear base catalog remains immutable
+PASS dagger evolution adds only the accepted damage bonus at tier1
+PASS dagger tier1 generated referenced art imports128px/alpha
+PASS dagger evolution adds only the accepted damage bonus at tier2
+PASS dagger tier2 generated referenced art imports128px/alpha
+PASS dagger base catalog remains immutable
+PASS Kiếm cũ catalog art/stats never evolve
+PASS armor_light generated armor art imports128px
+PASS armor generated armor art imports128px
+PASS armor_heavy generated armor art imports128px
+PASS equip owned sword
+PASS actual skill purchase form_wind
+PASS actual skill purchase active_wind_1
+PASS actual skill purchase active_wind_2
+PASS learning ordinary skills alone never evolves weapons
+PASS actual skill purchase ultimate_wind_1
+PASS first ultimate immediately updates derived inventory tier and equipped damage
+PASS evolution retains same items/UIDs/enchant with no duplicate grants
+PASS equip owned sword
+PASS sword tier1 held weapon has new art at original world scale
+PASS sword retains canonicalID and resolves evolved inventory presentation
+PASS equip owned axe
+PASS axe tier1 held weapon has new art at original world scale
+PASS axe retains canonicalID and resolves evolved inventory presentation
+PASS equip owned spear
+PASS spear tier1 held weapon has new art at original world scale
+PASS spear retains canonicalID and resolves evolved inventory presentation
+PASS equip owned dagger
+PASS dagger tier1 held weapon has new art at original world scale
+PASS dagger retains canonicalID and resolves evolved inventory presentation
+PASS weapon acquired after unlock inherits current character tier
+PASS equip owned sword
+PASS actual skill purchase active_wind_3
+PASS actual skill purchase active_wind_4
+PASS actual skill purchase ultimate_wind_2
+PASS second ultimate applies final+2damage without stacking prior bonus
+PASS equip owned sword
+PASS sword final evolution refreshes actual held art
+PASS equip owned axe
+PASS axe final evolution refreshes actual held art
+PASS equip owned spear
+PASS spear final evolution refreshes actual held art
+PASS equip owned dagger
+PASS dagger final evolution refreshes actual held art
+PASS selecting first ultimate does not downgrade two unlocked ultimates
+PASS actual equipped Kiếm cũ keeps its original sprite at tier2
+PASS equip owned sword
+PASS save stores original item identity, not derived evolution duplicates
+PASS respec reverses tier/art/damage while retaining weapon/enchant
+PASS real save/load restores derived final evolution from unlocked ultimates
+PASS native checkpoint rollback restores matching ultimate tier and armor inventory
+PASS actual skill purchase active_wind_3
+PASS actual skill purchase active_wind_4
+PASS actual skill purchase ultimate_wind_2
+PASS equip owned spear
+PASS actual saved-floor-weapon restore uses evolved art at correct world scale
+FAIL respec updates the existing floor weapon instead of replacing its UID
+PASS native floor pickup recovers exactly the same evolved-family weapon
+PASS actual skill purchase form_fire
+PASS actual skill purchase active_fire_1
+PASS actual skill purchase active_fire_2
+PASS actual skill purchase active_fire_3
+PASS actual skill purchase active_fire_4
+PASS actual skill purchase ultimate_fire_2
+PASS buying ultimate slot2 first still means exactly one learned ultimate
+PASS actual skill purchase ultimate_fire_1
+PASS two learned ultimates in a different element give tier2 to every weapon family
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+ERROR: Node not found: "FarmController" (relative to "/root/Stage").
+   at: get_node (scene/main/node.cpp:1975)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/equipment_evolution_check.gd:148)
+       [1] load_stage (res://tests/equipment_evolution_check.gd:44)
+       [2] frames (res://tests/equipment_evolution_check.gd:16)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _run (res://tests/equipment_evolution_check.gd:149)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/equipment_evolution_check.gd:149)
+       [1] load_stage (res://tests/equipment_evolution_check.gd:44)
+       [2] frames (res://tests/equipment_evolution_check.gd:16)

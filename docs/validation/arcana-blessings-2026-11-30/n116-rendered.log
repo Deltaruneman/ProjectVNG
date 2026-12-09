@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS uncleared rooms and spawn room award nothing
+PASS repeated room scans queue one reward
+PASS three unique choices
+PASS offers stable before selection
+PASS cannot select rewards during active encounter
+PASS wave and remaining-enemy display visible in combat
+PASS dialogue blocks reward opening
+PASS reward menu owns pause
+PASS reward panel fits (480, 270)
+PASS reward panel fits (270, 480)
+PASS reward panel fits (360, 270)
+PASS reward creates the exported pixel burst
+PASS selection releases pause
+PASS one reward consumed
+PASS owned blessing excluded from future offers
+PASS choice persisted through save serializer
+PASS duplicate selection rejected
+PASS reload restores choice without regrant
+PASS melee hook applies burn and slow
+PASS melee tempo reduces cooldown
+PASS fury augments existing hit rage
+PASS multi-hit cannot bypass blessing cooldown
+PASS actual parry state succeeds
+PASS successful parry restores stamina and rage
+PASS parry reduces active cooldown
+PASS same parry cannot grant twice
+PASS resource and cooldown limits enforced
+PASS different stage has no inherited blessings
+PASS defer retains reward and unpauses
+PASS stage reward teardown releases its pause
+PASS controller teardown retains saved progression
+PASS one-shot reward FX cleans itself up
+N116 RESULT: 32 checks / 0 failures

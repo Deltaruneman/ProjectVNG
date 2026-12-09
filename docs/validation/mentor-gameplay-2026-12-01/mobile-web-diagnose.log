@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Background 3 Medium.png-b8dfc43860eac478a93ee2c3aefde47a.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://assets/vendor/Joystick Pack/Background/Background 3 Medium.png.import[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Handle 3 Medium.png-88b94aaa34b3389aef8429d352494190.ctex[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://assets/vendor/Joystick Pack/Handles/Handle 3 Medium.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://ui/mobile_controls.gdc[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-9f65c7e2fb8b36b686abdbdbc1f4b92e-mobile_controls.scn[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://camera.gdc[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://diagnose.gdc[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://main.gdc[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://player.gdc[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://ui/mobile_controls.gd.remap[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://ui/mobile_controls.tscn.remap[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://camera.gd.remap[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://diagnose.gd.remap[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://main.gd.remap[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://main.tscn.remap[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://player.gd.remap[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m
+EXPORT_RETURN=0
+ERROR: 6 RID allocations of type 'N16RendererViewport8ViewportE' were leaked at exit.
+ERROR: 9 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N17RendererSceneCull8ScenarioE' were leaked at exit.
+ERROR: 83 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: 6 RIDs of type "Canvas" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 38 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 225 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

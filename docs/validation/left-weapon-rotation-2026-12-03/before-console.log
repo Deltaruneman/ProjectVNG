@@ -1,0 +1,119 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS starter_blade rests at hand up
+PASS starter_blade projected held tip up baseline
+PASS starter_blade rests at hand down
+PASS starter_blade projected held tip down baseline
+PASS starter_blade rests at hand left
+PASS starter_blade projected held tip left baseline
+PASS starter_blade rests at hand right
+PASS starter_blade projected held tip right baseline
+PASS starter_blade removed TPS request keeps fixed view
+Player: changing from state Idle to Skill
+FAIL starter_blade launches
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS sword rests at hand up
+PASS sword projected held tip up baseline
+PASS sword rests at hand down
+PASS sword projected held tip down baseline
+PASS sword rests at hand left
+PASS sword projected held tip left baseline
+PASS sword rests at hand right
+PASS sword projected held tip right baseline
+PASS sword removed TPS request keeps fixed view
+Player: changing from state Idle to Skill
+FAIL sword launches
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS axe rests at hand up
+PASS axe projected held tip up baseline
+PASS axe rests at hand down
+PASS axe projected held tip down baseline
+PASS axe rests at hand left
+PASS axe projected held tip left baseline
+PASS axe rests at hand right
+PASS axe projected held tip right baseline
+PASS axe removed TPS request keeps fixed view
+Player: changing from state Idle to Skill
+FAIL axe launches
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS spear rests at hand up
+PASS spear projected held tip up baseline
+PASS spear rests at hand down
+PASS spear projected held tip down baseline
+PASS spear rests at hand left
+PASS spear projected held tip left baseline
+PASS spear rests at hand right
+PASS spear projected held tip right baseline
+PASS spear removed TPS request keeps fixed view
+Player: changing from state Idle to Skill
+FAIL spear launches

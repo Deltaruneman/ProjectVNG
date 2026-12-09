@@ -1,0 +1,32 @@
+{
+  "lava": {
+    "events": [
+      {
+        "amount": 1.0,
+        "frame": 918
+      },
+      {
+        "amount": 1.0,
+        "frame": 1038
+      }
+    ],
+    "first_frames": 60,
+    "interval_frames": 120
+  },
+  "spike": {
+    "events": [
+      {
+        "amount": 0.5,
+        "frame": 1438
+      },
+      {
+        "amount": 0.5,
+        "frame": 1498
+      },
+      {
+        "amount": 0.5,
+        "frame": 1558
+      }
+    ]
+  }
+}

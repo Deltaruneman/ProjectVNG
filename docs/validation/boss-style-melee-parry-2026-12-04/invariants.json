@@ -1,0 +1,8 @@
+{
+  "core_weapon_attack_exact_before": true,
+  "melee_shader_exact_before": true,
+  "source_trial_equal": true,
+  "no_original_slash_asset_or_ice_shield_change_in_group": true,
+  "no_map_generator_or_production_save_or_manual_cache_edit": true,
+  "protected_slash_assets_clean_against_git": true
+}

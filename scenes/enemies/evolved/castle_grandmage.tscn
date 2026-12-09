@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/skeleton/skeleton_grandmage.tscn" id="visual"]
+[ext_resource type="Script" path="res://scenes/enemies/evolved/castle_elite.gd" id="combat"]
+
+[node name="Castle_grandmage" instance=ExtResource("visual")]
+script = ExtResource("combat")
+archetype = "mage"
+evolved_phase_role = "mage"
+max_health = 20
+attack_damage = 2.0
+movement_speed = 7
+attack_range = 11
+attack_cooldown = 1.25

@@ -1,0 +1,58 @@
+[
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Required cumulative file/integration/results/handoff record."
+  },
+  {
+    "file": "docs/validation/inscription-assets-2026-12-05/README.txt",
+    "purpose": "N221 result/hash/log/archive or evidence explanation."
+  },
+  {
+    "file": "docs/validation/inscription-assets-2026-12-05/file-purposes.json",
+    "purpose": "Complete purpose index for included files."
+  },
+  {
+    "file": "docs/validation/inscription-assets-2026-12-05/hashes.json",
+    "purpose": "N221 result/hash/log/archive or evidence explanation."
+  },
+  {
+    "file": "docs/validation/inscription-assets-2026-12-05/results.json",
+    "purpose": "N221 result/hash/log/archive or evidence explanation."
+  },
+  {
+    "file": "docs/validation/inscription-assets-2026-12-05/runtime-logs.zip",
+    "purpose": "N221 result/hash/log/archive or evidence explanation."
+  },
+  {
+    "file": "docs/validation/inscription-assets-2026-12-05/screenshots/recovered-generated-art.png",
+    "purpose": "Rendered native image of recovered/generated or fallback reward UI."
+  },
+  {
+    "file": "docs/validation/inscription-assets-2026-12-05/screenshots/unavailable-generated-art-fallback.png",
+    "purpose": "Rendered native image of recovered/generated or fallback reward UI."
+  },
+  {
+    "file": "docs/validation/inscription-assets-2026-12-05/source-before/skill_tree_layout.gd.txt",
+    "purpose": "Non-executable exact source snapshot before fix."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "Cumulative N221 scope/AC/implementation/verification and limitations."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Cumulative measured baseline, final runtime and diagnostic/acceptance boundary."
+  },
+  {
+    "file": "tests/inscription_asset_recovery_check.gd",
+    "purpose": "Native null-resource auto-opening/fallback/selection/confirm/save/close regression."
+  },
+  {
+    "file": "tests/inscription_asset_recovery_check.gd.uid",
+    "purpose": "Native Godot-generated test script identity."
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "purpose": "Reacquire generated art at use, validate atlas/null/dimensions, packaged icon fallback, refit card panel on minimum change."
+  }
+]

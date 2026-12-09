@@ -1,0 +1,4918 @@
+[
+  {
+    "file": "assets/effects/pixelfx/arcane/rune-circle/LICENSE.txt",
+    "bytes": 1093
+  },
+  {
+    "file": "assets/effects/pixelfx/arcane/rune-circle/provenance.txt",
+    "bytes": 438
+  },
+  {
+    "file": "assets/effects/pixelfx/arcane/rune-circle/rune-circle.json",
+    "bytes": 37877
+  },
+  {
+    "file": "assets/effects/pixelfx/arcane/rune-circle/rune-circle.png",
+    "bytes": 862421
+  },
+  {
+    "file": "assets/effects/pixelfx/arcane/rune-circle/rune-circle.png.import",
+    "bytes": 979
+  },
+  {
+    "file": "assets/fonts/Noto/NotoSans.ttf",
+    "bytes": 2049096
+  },
+  {
+    "file": "assets/fonts/Noto/NotoSans.ttf.import",
+    "bytes": 766
+  },
+  {
+    "file": "assets/fonts/Noto/NotoSerif.ttf",
+    "bytes": 1887192
+  },
+  {
+    "file": "assets/fonts/Noto/NotoSerif.ttf.import",
+    "bytes": 769
+  },
+  {
+    "file": "assets/fonts/Noto/OFL-Sans.txt",
+    "bytes": 4396
+  },
+  {
+    "file": "assets/fonts/Noto/OFL-Serif.txt",
+    "bytes": 4396
+  },
+  {
+    "file": "assets/fonts/Noto/SOURCES.json",
+    "bytes": 688
+  },
+  {
+    "file": "assets/monsters/arcane/evolved/wizard_grandlunar.png",
+    "bytes": 2161348
+  },
+  {
+    "file": "assets/monsters/arcane/evolved/wizard_grandlunar.png.import",
+    "bytes": 985
+  },
+  {
+    "file": "assets/monsters/arcane/evolved/wizard_grandsolar.png",
+    "bytes": 1962752
+  },
+  {
+    "file": "assets/monsters/arcane/evolved/wizard_grandsolar.png.import",
+    "bytes": 986
+  },
+  {
+    "file": "assets/monsters/skeleton/evolved/skeleton_grandmage.png",
+    "bytes": 2468110
+  },
+  {
+    "file": "assets/monsters/skeleton/evolved/skeleton_grandmage.png.import",
+    "bytes": 991
+  },
+  {
+    "file": "assets/monsters/skeleton/evolved/skeleton_grandwarrior.png",
+    "bytes": 2192512
+  },
+  {
+    "file": "assets/monsters/skeleton/evolved/skeleton_grandwarrior.png.import",
+    "bytes": 1000
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_01.png",
+    "bytes": 102558
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_01.png.import",
+    "bytes": 973
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_02.png",
+    "bytes": 104470
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_02.png.import",
+    "bytes": 974
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_03.png",
+    "bytes": 102191
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_03.png.import",
+    "bytes": 974
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_04.png",
+    "bytes": 100361
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/idle/frame_04.png.import",
+    "bytes": 974
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/portraits/concerned.png",
+    "bytes": 148185
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/portraits/concerned.png.import",
+    "bytes": 982
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/portraits/determined.png",
+    "bytes": 144631
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/portraits/determined.png.import",
+    "bytes": 984
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/portraits/happy.png",
+    "bytes": 152295
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/portraits/happy.png.import",
+    "bytes": 970
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/portraits/neutral.png",
+    "bytes": 144784
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/portraits/neutral.png.import",
+    "bytes": 975
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/props/broken_cuff.png",
+    "bytes": 67151
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/props/broken_cuff.png.import",
+    "bytes": 983
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/props/escape_map.png",
+    "bytes": 92329
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/props/escape_map.png.import",
+    "bytes": 981
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/props/prison_key.png",
+    "bytes": 71768
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/props/prison_key.png.import",
+    "bytes": 981
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/props/supply_crate.png",
+    "bytes": 101838
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/props/supply_crate.png.import",
+    "bytes": 986
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/sheet.png",
+    "bytes": 1196079
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/sheet.png.import",
+    "bytes": 960
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/sprites/back.png",
+    "bytes": 95677
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/sprites/back.png.import",
+    "bytes": 965
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/sprites/front.png",
+    "bytes": 103823
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/sprites/front.png.import",
+    "bytes": 967
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/sprites/left.png",
+    "bytes": 85665
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/sprites/left.png.import",
+    "bytes": 965
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/sprites/right.png",
+    "bytes": 86500
+  },
+  {
+    "file": "assets/npc/expansion_v1/escaped_prisoner/sprites/right.png.import",
+    "bytes": 968
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/idle/frame_01.png",
+    "bytes": 119109
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/idle/frame_01.png.import",
+    "bytes": 973
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/idle/frame_02.png",
+    "bytes": 120156
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/idle/frame_02.png.import",
+    "bytes": 974
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/idle/frame_03.png",
+    "bytes": 119743
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/idle/frame_03.png.import",
+    "bytes": 974
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/idle/frame_04.png",
+    "bytes": 119721
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/idle/frame_04.png.import",
+    "bytes": 974
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/portraits/concerned.png",
+    "bytes": 175611
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/portraits/concerned.png.import",
+    "bytes": 982
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/portraits/determined.png",
+    "bytes": 173546
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/portraits/determined.png.import",
+    "bytes": 985
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/portraits/happy.png",
+    "bytes": 173960
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/portraits/happy.png.import",
+    "bytes": 969
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/portraits/neutral.png",
+    "bytes": 172683
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/portraits/neutral.png.import",
+    "bytes": 976
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/props/healing_potion.png",
+    "bytes": 88196
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/props/healing_potion.png.import",
+    "bytes": 993
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/props/herb_planter.png",
+    "bytes": 123392
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/props/herb_planter.png.import",
+    "bytes": 987
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/props/medicinal_herbs.png",
+    "bytes": 107629
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/props/medicinal_herbs.png.import",
+    "bytes": 996
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/props/mortar_pestle.png",
+    "bytes": 92551
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/props/mortar_pestle.png.import",
+    "bytes": 990
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/sheet.png",
+    "bytes": 1430152
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/sheet.png.import",
+    "bytes": 960
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/sprites/back.png",
+    "bytes": 114751
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/sprites/back.png.import",
+    "bytes": 965
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/sprites/front.png",
+    "bytes": 118155
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/sprites/front.png.import",
+    "bytes": 968
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/sprites/left.png",
+    "bytes": 109677
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/sprites/left.png.import",
+    "bytes": 965
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/sprites/right.png",
+    "bytes": 113129
+  },
+  {
+    "file": "assets/npc/expansion_v1/garden_alchemist/sprites/right.png.import",
+    "bytes": 968
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/idle/frame_01.png",
+    "bytes": 110536
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/idle/frame_01.png.import",
+    "bytes": 972
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/idle/frame_02.png",
+    "bytes": 112363
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/idle/frame_02.png.import",
+    "bytes": 972
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/idle/frame_03.png",
+    "bytes": 111290
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/idle/frame_03.png.import",
+    "bytes": 972
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/idle/frame_04.png",
+    "bytes": 108905
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/idle/frame_04.png.import",
+    "bytes": 972
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/portraits/concerned.png",
+    "bytes": 141092
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/portraits/concerned.png.import",
+    "bytes": 980
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/portraits/determined.png",
+    "bytes": 137482
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/portraits/determined.png.import",
+    "bytes": 982
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/portraits/happy.png",
+    "bytes": 137805
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/portraits/happy.png.import",
+    "bytes": 968
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/portraits/neutral.png",
+    "bytes": 138195
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/portraits/neutral.png.import",
+    "bytes": 973
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/props/brass_lantern.png",
+    "bytes": 73927
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/props/brass_lantern.png.import",
+    "bytes": 988
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/props/lamp_oil.png",
+    "bytes": 100987
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/props/lamp_oil.png.import",
+    "bytes": 973
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/props/rune_tablet.png",
+    "bytes": 84173
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/props/rune_tablet.png.import",
+    "bytes": 982
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/props/unlit_torch.png",
+    "bytes": 56178
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/props/unlit_torch.png.import",
+    "bytes": 982
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/sheet.png",
+    "bytes": 1141944
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/sheet.png.import",
+    "bytes": 958
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/sprites/back.png",
+    "bytes": 89975
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/sprites/back.png.import",
+    "bytes": 963
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/sprites/front.png",
+    "bytes": 111320
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/sprites/front.png.import",
+    "bytes": 966
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/sprites/left.png",
+    "bytes": 92822
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/sprites/left.png.import",
+    "bytes": 962
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/sprites/right.png",
+    "bytes": 95212
+  },
+  {
+    "file": "assets/npc/expansion_v1/lantern_keeper/sprites/right.png.import",
+    "bytes": 966
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/idle/frame_01.png",
+    "bytes": 106961
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/idle/frame_01.png.import",
+    "bytes": 970
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/idle/frame_02.png",
+    "bytes": 111126
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/idle/frame_02.png.import",
+    "bytes": 970
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/idle/frame_03.png",
+    "bytes": 108808
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/idle/frame_03.png.import",
+    "bytes": 970
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/idle/frame_04.png",
+    "bytes": 106084
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/idle/frame_04.png.import",
+    "bytes": 970
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/portraits/concerned.png",
+    "bytes": 160718
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/portraits/concerned.png.import",
+    "bytes": 978
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/portraits/determined.png",
+    "bytes": 159495
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/portraits/determined.png.import",
+    "bytes": 980
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/portraits/happy.png",
+    "bytes": 160206
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/portraits/happy.png.import",
+    "bytes": 965
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/portraits/neutral.png",
+    "bytes": 160632
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/portraits/neutral.png.import",
+    "bytes": 972
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/props/blank_signpost.png",
+    "bytes": 94865
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/props/blank_signpost.png.import",
+    "bytes": 989
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/props/delivery_scroll.png",
+    "bytes": 90507
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/props/delivery_scroll.png.import",
+    "bytes": 992
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/props/messenger_satchel.png",
+    "bytes": 105593
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/props/messenger_satchel.png.import",
+    "bytes": 997
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/props/sealed_letter.png",
+    "bytes": 75727
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/props/sealed_letter.png.import",
+    "bytes": 986
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/sheet.png",
+    "bytes": 1367111
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/sheet.png.import",
+    "bytes": 956
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/sprites/back.png",
+    "bytes": 100335
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/sprites/back.png.import",
+    "bytes": 961
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/sprites/front.png",
+    "bytes": 107762
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/sprites/front.png.import",
+    "bytes": 963
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/sprites/left.png",
+    "bytes": 93111
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/sprites/left.png.import",
+    "bytes": 961
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/sprites/right.png",
+    "bytes": 98180
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_courier/sprites/right.png.import",
+    "bytes": 964
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/idle/frame_01.png",
+    "bytes": 122729
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/idle/frame_01.png.import",
+    "bytes": 970
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/idle/frame_02.png",
+    "bytes": 126623
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/idle/frame_02.png.import",
+    "bytes": 970
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/idle/frame_03.png",
+    "bytes": 126836
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/idle/frame_03.png.import",
+    "bytes": 970
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/idle/frame_04.png",
+    "bytes": 125918
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/idle/frame_04.png.import",
+    "bytes": 969
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/portraits/concerned.png",
+    "bytes": 173661
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/portraits/concerned.png.import",
+    "bytes": 978
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/portraits/determined.png",
+    "bytes": 173321
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/portraits/determined.png.import",
+    "bytes": 981
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/portraits/happy.png",
+    "bytes": 176816
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/portraits/happy.png.import",
+    "bytes": 965
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/portraits/neutral.png",
+    "bytes": 174159
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/portraits/neutral.png.import",
+    "bytes": 972
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/props/archive_chest.png",
+    "bytes": 118436
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/props/archive_chest.png.import",
+    "bytes": 986
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/props/magnifying_glass.png",
+    "bytes": 84334
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/props/magnifying_glass.png.import",
+    "bytes": 995
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/props/research_journal.png",
+    "bytes": 131039
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/props/research_journal.png.import",
+    "bytes": 995
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/props/torn_manuscript.png",
+    "bytes": 116373
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/props/torn_manuscript.png.import",
+    "bytes": 991
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/sheet.png",
+    "bytes": 1519465
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/sheet.png.import",
+    "bytes": 955
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/sprites/back.png",
+    "bytes": 109700
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/sprites/back.png.import",
+    "bytes": 960
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/sprites/front.png",
+    "bytes": 123918
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/sprites/front.png.import",
+    "bytes": 964
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/sprites/left.png",
+    "bytes": 107029
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/sprites/left.png.import",
+    "bytes": 961
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/sprites/right.png",
+    "bytes": 110243
+  },
+  {
+    "file": "assets/npc/expansion_v1/lost_scholar/sprites/right.png.import",
+    "bytes": 964
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_01.png",
+    "bytes": 107543
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_01.png.import",
+    "bytes": 978
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_02.png",
+    "bytes": 110746
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_02.png.import",
+    "bytes": 979
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_03.png",
+    "bytes": 110276
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_03.png.import",
+    "bytes": 978
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_04.png",
+    "bytes": 108898
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/idle/frame_04.png.import",
+    "bytes": 979
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/portraits/concerned.png",
+    "bytes": 162812
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/portraits/concerned.png.import",
+    "bytes": 986
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/portraits/determined.png",
+    "bytes": 161706
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/portraits/determined.png.import",
+    "bytes": 990
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/portraits/happy.png",
+    "bytes": 163990
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/portraits/happy.png.import",
+    "bytes": 974
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/portraits/neutral.png",
+    "bytes": 162934
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/portraits/neutral.png.import",
+    "bytes": 980
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/props/practice_sword.png",
+    "bytes": 63495
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/props/practice_sword.png.import",
+    "bytes": 998
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/props/training_dummy.png",
+    "bytes": 108950
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/props/training_dummy.png.import",
+    "bytes": 998
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/props/training_medal.png",
+    "bytes": 104901
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/props/training_medal.png.import",
+    "bytes": 998
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/props/training_shield.png",
+    "bytes": 110497
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/props/training_shield.png.import",
+    "bytes": 1000
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/sheet.png",
+    "bytes": 1373729
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/sheet.png.import",
+    "bytes": 965
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/sprites/back.png",
+    "bytes": 94363
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/sprites/back.png.import",
+    "bytes": 970
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/sprites/front.png",
+    "bytes": 106936
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/sprites/front.png.import",
+    "bytes": 973
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/sprites/left.png",
+    "bytes": 99785
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/sprites/left.png.import",
+    "bytes": 970
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/sprites/right.png",
+    "bytes": 104716
+  },
+  {
+    "file": "assets/npc/expansion_v1/wandering_swordmaster/sprites/right.png.import",
+    "bytes": 973
+  },
+  {
+    "file": "dialog/timelines/basement_annex_opened.dtl",
+    "bytes": 370
+  },
+  {
+    "file": "dialog/timelines/basement_annex_opened.dtl.uid",
+    "bytes": 19
+  },
+  {
+    "file": "docs/art/npc-expansion-2026-12-04/assets-manifest.json",
+    "bytes": 27425
+  },
+  {
+    "file": "docs/art/npc-expansion-2026-12-04/delivery.json",
+    "bytes": 395
+  },
+  {
+    "file": "docs/art/npc-expansion-2026-12-04/export-assets.ps1",
+    "bytes": 10661
+  },
+  {
+    "file": "docs/art/npc-expansion-2026-12-04/outputs.json",
+    "bytes": 2203
+  },
+  {
+    "file": "docs/art/npc-expansion-2026-12-04/preview.html",
+    "bytes": 31389
+  },
+  {
+    "file": "docs/art/npc-expansion-2026-12-04/prompts.json",
+    "bytes": 22750
+  },
+  {
+    "file": "docs/art/npc-expansion-2026-12-04/README.md",
+    "bytes": 5297
+  },
+  {
+    "file": "docs/art/npc-expansion-2026-12-04/validation.json",
+    "bytes": 57780
+  },
+  {
+    "file": "docs/art/skeleton-evolution-2026-12-04/author-resources.ps1",
+    "bytes": 4750
+  },
+  {
+    "file": "docs/art/skeleton-evolution-2026-12-04/grid-analysis.json",
+    "bytes": 20575
+  },
+  {
+    "file": "docs/art/skeleton-evolution-2026-12-04/prompts.md",
+    "bytes": 4404
+  },
+  {
+    "file": "docs/art/skeleton-evolution-2026-12-04/README.md",
+    "bytes": 1348
+  },
+  {
+    "file": "docs/art/wizard-evolution-2026-12-04/author-resources.ps1",
+    "bytes": 5513
+  },
+  {
+    "file": "docs/art/wizard-evolution-2026-12-04/grid-analysis.json",
+    "bytes": 22852
+  },
+  {
+    "file": "docs/art/wizard-evolution-2026-12-04/prompts.md",
+    "bytes": 5836
+  },
+  {
+    "file": "docs/art/wizard-evolution-2026-12-04/README.md",
+    "bytes": 1463
+  },
+  {
+    "file": "docs/basement-expansion-editing.txt",
+    "bytes": 8410
+  },
+  {
+    "file": "docs/castle-b2-editing.txt",
+    "bytes": 7842
+  },
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "bytes": 6089255
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_1.before.tscn.txt",
+    "bytes": 81972
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_2.before.tscn.txt",
+    "bytes": 72199
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-accepted-console.log",
+    "bytes": 7952
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-accepted-stderr.log",
+    "bytes": 3354
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-accepted.log",
+    "bytes": 11077
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed-console.log",
+    "bytes": 11820
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed-stderr.log",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed.log",
+    "bytes": 14837
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final-console.log",
+    "bytes": 2122
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final-stderr.log",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final.log",
+    "bytes": 5394
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed-console.log",
+    "bytes": 2122
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed-stderr.log",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed.log",
+    "bytes": 5394
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-final-console.log",
+    "bytes": 3111
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-final-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-final-stderr.log",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-final.log",
+    "bytes": 6336
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed-console.log",
+    "bytes": 3111
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed-stderr.log",
+    "bytes": 4316
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed.log",
+    "bytes": 7039
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-final-console.log",
+    "bytes": 28503
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-final-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-final-stderr.log",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-final.log",
+    "bytes": 31122
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed-console.log",
+    "bytes": 289
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed-stderr.log",
+    "bytes": 3354
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed.log",
+    "bytes": 3205
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-fifth-console.log",
+    "bytes": 11736
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-fifth-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-fifth-stderr.log",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-fifth.log",
+    "bytes": 14753
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-first-console.log",
+    "bytes": 289
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-first-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-first-stderr.log",
+    "bytes": 322
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-first.log",
+    "bytes": 604
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-fourth-console.log",
+    "bytes": 3979
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-fourth-exit.txt",
+    "bytes": 4
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-fourth-stderr.log",
+    "bytes": 3354
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-fourth.log",
+    "bytes": 7217
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-second-console.log",
+    "bytes": 771
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-second-exit.txt",
+    "bytes": 4
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-second-stderr.log",
+    "bytes": 4109
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-second.log",
+    "bytes": 4825
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-third-console.log",
+    "bytes": 1501
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-third-exit.txt",
+    "bytes": 4
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-third-stderr.log",
+    "bytes": 3354
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/compact-third.log",
+    "bytes": 4793
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final-console.log",
+    "bytes": 5989
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final-stderr.log",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final.log",
+    "bytes": 9160
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed-console.log",
+    "bytes": 5989
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed-stderr.log",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed.log",
+    "bytes": 9160
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/editing-fixture.before.gd.txt",
+    "bytes": 3919
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/expansion-fixture.before.gd.txt",
+    "bytes": 20617
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/import.log",
+    "bytes": 4790
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/incoming-invariants.json",
+    "bytes": 152
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/layout-scope.json",
+    "bytes": 35322
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b1-DemonSlime-wave1.png",
+    "bytes": 3181995
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b1-DemonSlime-wave2.png",
+    "bytes": 3104205
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b1-ForgottenCache-clue.png",
+    "bytes": 1695569
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b1-mechanism-before.png",
+    "bytes": 1517259
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b1-mechanism-solved.png",
+    "bytes": 1550318
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b1-objective.png",
+    "bytes": 2007305
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b1-Ossuary-wave1.png",
+    "bytes": 2848334
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b1-RelicVault-clue.png",
+    "bytes": 1453199
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b1-return-main.png",
+    "bytes": 655926
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b2-ForgottenCache-clue.png",
+    "bytes": 1630213
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b2-mechanism-before.png",
+    "bytes": 1531109
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b2-mechanism-solved.png",
+    "bytes": 1683581
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b2-objective.png",
+    "bytes": 832794
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b2-RelicVault-clue.png",
+    "bytes": 1452582
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b2-return-main.png",
+    "bytes": 2012502
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b2-SealedArchive-wave1.png",
+    "bytes": 2621337
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b2-Warden-wave1.png",
+    "bytes": 3189600
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-b2-Warden-wave2.png",
+    "bytes": 3180925
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-demon-slime-phase1.png",
+    "bytes": 3073096
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-demon-slime-phase2.png",
+    "bytes": 3073465
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n187-demon-slime-warning.png",
+    "bytes": 3078944
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/n190-metrics.json",
+    "bytes": 308
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-first.exit.txt",
+    "bytes": 4
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-first.log",
+    "bytes": 7012
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-first.stderr.txt",
+    "bytes": 4058
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-first.stdout.txt",
+    "bytes": 3065
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-second.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-second.log",
+    "bytes": 11758
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-second.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-second.stdout.txt",
+    "bytes": 8638
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-third.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-third.log",
+    "bytes": 12578
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-third.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-third.stdout.txt",
+    "bytes": 9485
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/puzzle-upgrade-scope.txt",
+    "bytes": 2316
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/README.md",
+    "bytes": 2708
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/results.json",
+    "bytes": 1180
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/scope.txt",
+    "bytes": 3993
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/slime-fixture.before.gd.txt",
+    "bytes": 12815
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/story-clean.log",
+    "bytes": 6336
+  },
+  {
+    "file": "docs/validation/basement-compact-2026-12-04/waves-direct.log",
+    "bytes": 33180
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/baseline-gates.log",
+    "bytes": 4342
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/baseline-sanctum.png",
+    "bytes": 2145770
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/arcana_rewards.gd",
+    "bytes": 9030
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/basement_floor_visibility.gd",
+    "bytes": 8784
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/basement_wave_check.gd",
+    "bytes": 9041
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/castle_new_bosses_check.gd",
+    "bytes": 19770
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/clear_portal.gd",
+    "bytes": 4075
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/demon_slime_boss_check.gd",
+    "bytes": 12967
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/levels/level_1/castle_b2.tscn",
+    "bytes": 228829
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/levels/level_1/castle_b2/castle_b2.gd",
+    "bytes": 757
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/levels/objects/room/basement_room.gd",
+    "bytes": 5176
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/scenes/enemies/arcane/arcane_enemy.gd",
+    "bytes": 8719
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/scenes/enemies/castle/castle_boss_hud.gd",
+    "bytes": 1770
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/scenes/enemies/darkfairy/darkfairy.gd",
+    "bytes": 10671
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/scenes/enemies/darkfairy/darkfairy.tscn",
+    "bytes": 3663
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/scenes/enemies/demon_slime/hud.gd",
+    "bytes": 1951
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/scenes/ui/enemy_health_bar.gd",
+    "bytes": 700
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/scripts/enemy.gd",
+    "bytes": 17751
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/before/tests/castle_b2_rooms_check.gd",
+    "bytes": 11126
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/bringer_of_death-hud.png",
+    "bytes": 1067678
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/bringer_of_death-intro.png",
+    "bytes": 2247023
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/changed-files.json",
+    "bytes": 522
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/darkfairy-hud.png",
+    "bytes": 1098275
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/darkfairy-intro.png",
+    "bytes": 1028384
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/demon_slime-hud.png",
+    "bytes": 1101975
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/demon_slime-intro.png",
+    "bytes": 1352001
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/file-purposes.json",
+    "bytes": 4620
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/hashes.json",
+    "bytes": 8515
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/hud-1280x720.png",
+    "bytes": 1260943
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/hud-720x1280.png",
+    "bytes": 1103541
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/hud-720x720.png",
+    "bytes": 814997
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/invariants.json",
+    "bytes": 240
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/manifest.json",
+    "bytes": 22358
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-b2-rooms-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-b2-rooms-final.log",
+    "bytes": 13389
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-boss-final3.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-boss-final3.log",
+    "bytes": 8902
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-boss-story-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-boss-story-final.log",
+    "bytes": 5552
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-boss-story.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-boss-story.log",
+    "bytes": 5398
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-castle-boss-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-castle-boss-final.log",
+    "bytes": 8902
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-castle-boss-final2.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-castle-boss-final2.log",
+    "bytes": 8903
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-gate-baseline.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-gate-baseline.log",
+    "bytes": 4342
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-gate-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-gate-final.log",
+    "bytes": 4588
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-gate-final2.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-gate-final2.log",
+    "bytes": 4588
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-gate-loot-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-gate-loot-final.log",
+    "bytes": 5309
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-import.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-import.log",
+    "bytes": 4915
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation-delivery.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation-delivery.log",
+    "bytes": 9003
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation-final.log",
+    "bytes": 9003
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation-final2.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation-final2.log",
+    "bytes": 9003
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation-fit.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation-fit.log",
+    "bytes": 9003
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation-metrics.json",
+    "bytes": 1314
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-presentation.log",
+    "bytes": 9003
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-puzzle.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-puzzle.log",
+    "bytes": 12829
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-slime-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-slime-final.log",
+    "bytes": 9160
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-slime-final2.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-slime-final2.log",
+    "bytes": 9160
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-story-accepted.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-story-accepted.log",
+    "bytes": 5672
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-story-diag.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-story-diag.log",
+    "bytes": 5732
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-tactics-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-tactics-final.log",
+    "bytes": 5870
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-telegraph-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-telegraph-final.log",
+    "bytes": 4515
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-telegraph-visual.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-telegraph-visual.log",
+    "bytes": 4515
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-wave-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/n199-wave-final.log",
+    "bytes": 33975
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/necromancer-hud.png",
+    "bytes": 1091221
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/necromancer-intro.png",
+    "bytes": 1366268
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/nightborne-hud.png",
+    "bytes": 1099058
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/nightborne-intro.png",
+    "bytes": 1234904
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/README.md",
+    "bytes": 1876
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/results.json",
+    "bytes": 29289
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/sanctum-before-or-after.png",
+    "bytes": 2189497
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/undead_executioner-hud.png",
+    "bytes": 1093613
+  },
+  {
+    "file": "docs/validation/boss-room-review-2026-12-04/undead_executioner-intro.png",
+    "bytes": 1200545
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/area-b1-1280x720.png",
+    "bytes": 779673
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/area-b1-720x1280.png",
+    "bytes": 1000326
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/area-b1-720x720.png",
+    "bytes": 555703
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/area-b2-1280x720.png",
+    "bytes": 760476
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/area-b2-720x1280.png",
+    "bytes": 970229
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/area-b2-720x720.png",
+    "bytes": 535049
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/area-castle-b2.png",
+    "bytes": 1034821
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/scenes/player/melee_range_vfx.gd",
+    "bytes": 3738
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/scenes/player/melee_range.gdshader",
+    "bytes": 1013
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/scenes/player/parry.gd",
+    "bytes": 2243
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/scenes/player/states/weapon_attack.gd",
+    "bytes": 19728
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/scripts/boss_catalog.gd",
+    "bytes": 1533
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/scripts/boss_presentation.gd",
+    "bytes": 10775
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/tests/area_name_hud_check.gd",
+    "bytes": 6891
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/tests/boss_presentation_check.gd",
+    "bytes": 6420
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/tests/demon_slime_boss_check.gd",
+    "bytes": 13464
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/tests/review_combat_check.gd",
+    "bytes": 5397
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/ui/area_name_hud.gd",
+    "bytes": 3227
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/before/ui/boss_health_hud.gd",
+    "bytes": 3626
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/file-purposes.json",
+    "bytes": 2885
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/guard-axe.png",
+    "bytes": 1913644
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/guard-dagger.png",
+    "bytes": 1912820
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/guard-spear.png",
+    "bytes": 1913052
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/guard-starter_blade.png",
+    "bytes": 1912498
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/guard-sword.png",
+    "bytes": 1914079
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/hashes.json",
+    "bytes": 4461
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/history-area-root-hud.log",
+    "bytes": 5679
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/history-melee-parse.log",
+    "bytes": 3933
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/invariants.json",
+    "bytes": 297
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/manifest.json",
+    "bytes": 19925
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-bringer_of_death-hud.png",
+    "bytes": 995070
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-bringer_of_death-intro.png",
+    "bytes": 1923952
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-darkfairy-hud.png",
+    "bytes": 1106030
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-darkfairy-intro.png",
+    "bytes": 865487
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-demon_slime-hud.png",
+    "bytes": 1111007
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-demon_slime-intro.png",
+    "bytes": 1169406
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-hud-1280x720.png",
+    "bytes": 1289219
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-hud-720x1280.png",
+    "bytes": 1110907
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-hud-720x720.png",
+    "bytes": 821026
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-necromancer-hud.png",
+    "bytes": 1099796
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-necromancer-intro.png",
+    "bytes": 1199325
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-nightborne-hud.png",
+    "bytes": 1105816
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-nightborne-intro.png",
+    "bytes": 1057832
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-presentation-metrics.json",
+    "bytes": 1314
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-undead_executioner-hud.png",
+    "bytes": 1101727
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n199-undead_executioner-intro.png",
+    "bytes": 1034436
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-area-delivery.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-area-delivery.log",
+    "bytes": 9198
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-area-final.exit.txt",
+    "bytes": 4
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-area-final.log",
+    "bytes": 5679
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-blade-coverage.json",
+    "bytes": 719
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-boss-delivery.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-boss-delivery.log",
+    "bytes": 11124
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-boss-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-boss-final.log",
+    "bytes": 10658
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-boss-story-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-boss-story-final.log",
+    "bytes": 5672
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-boss.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-boss.log",
+    "bytes": 9044
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-edges-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-edges-final.log",
+    "bytes": 6963
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-measure.log",
+    "bytes": 4123
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee-delivery.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee-delivery.log",
+    "bytes": 47245
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee-edge-axe.png",
+    "bytes": 1743179
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee-edge-dagger.png",
+    "bytes": 1762432
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee-edge-spear.png",
+    "bytes": 1742263
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee-edge-starter_blade.png",
+    "bytes": 1747443
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee-edge-sword.png",
+    "bytes": 1750982
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee-final.log",
+    "bytes": 45746
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee.exit.txt",
+    "bytes": 4
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-melee.log",
+    "bytes": 3933
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-parry-hidden-axe.png",
+    "bytes": 1770202
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-parry-hidden-dagger.png",
+    "bytes": 1778713
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-parry-hidden-spear.png",
+    "bytes": 1778208
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-parry-hidden-starter_blade.png",
+    "bytes": 1768117
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-parry-hidden-sword.png",
+    "bytes": 1769535
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-parry.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-parry.log",
+    "bytes": 9078
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-slime-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/n201-slime-final.log",
+    "bytes": 9160
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/README.md",
+    "bytes": 1884
+  },
+  {
+    "file": "docs/validation/boss-style-melee-parry-2026-12-04/results.json",
+    "bytes": 21341
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/basement-wizard-regression.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/basement-wizard-regression.log",
+    "bytes": 8781
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/before/levels__level_1__castle_b2__guard_waves.tres",
+    "bytes": 1842
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/before/levels__level_1__castle_b2__mystic_waves.tres",
+    "bytes": 1968
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/before/levels__level_1__castle.tscn",
+    "bytes": 146289
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/before/scripts__day_night_enemy.gd",
+    "bytes": 2403
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/boss-showcase-current.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/boss-showcase-current.log",
+    "bytes": 5672
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/boss-story-regression.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/boss-story-regression.log",
+    "bytes": 5269
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/castle-rooms-regression.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/castle-rooms-regression.log",
+    "bytes": 13389
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-final.log",
+    "bytes": 11786
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-first.exit.txt",
+    "bytes": 4
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-first.log",
+    "bytes": 4304
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-second.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-second.log",
+    "bytes": 9925
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-selected.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-selected.log",
+    "bytes": 11786
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-third.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-third.log",
+    "bytes": 11786
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-verified.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/combat-verified.log",
+    "bytes": 11786
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/docs__castle-b2-editing.txt",
+    "bytes": 7842
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/edges-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/edges-final.log",
+    "bytes": 6213
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/edges-first.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/edges-first.log",
+    "bytes": 6015
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/edges-verified.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/edges-verified.log",
+    "bytes": 6348
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/file-purposes.json",
+    "bytes": 5630
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/hashes.json",
+    "bytes": 4262
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/import-first.log",
+    "bytes": 3950
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/invariants.json",
+    "bytes": 2200
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/load-first.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/load-first.log",
+    "bytes": 3504
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/manifest.json",
+    "bytes": 18777
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-castle-RoomA-wave1.png",
+    "bytes": 3289114
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-castle-RoomA-wave2.png",
+    "bytes": 3292680
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-castle-RoomA-wave3.png",
+    "bytes": 3292765
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-castle-RoomB-wave1.png",
+    "bytes": 3540026
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-castle-RoomB-wave2.png",
+    "bytes": 3538196
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-castle-RoomB-wave3.png",
+    "bytes": 3535760
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-castle-roster.png",
+    "bytes": 220988
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-cb2-Archives-wave1.png",
+    "bytes": 3031761
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-cb2-Archives-wave2.png",
+    "bytes": 3014361
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-cb2-Armory-wave1.png",
+    "bytes": 3002640
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-cb2-Armory-wave2.png",
+    "bytes": 2962929
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-cb2-Hall-wave1.png",
+    "bytes": 2699374
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-cb2-Hall-wave2.png",
+    "bytes": 2695040
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-cb2-Observatory-wave1.png",
+    "bytes": 2799198
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-cb2-Observatory-wave2.png",
+    "bytes": 2798170
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-cb2-Sanctum-wave1.png",
+    "bytes": 2692134
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-cb2-Sanctum-wave2.png",
+    "bytes": 2646228
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-warning-bone_fan.png",
+    "bytes": 119611
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-warning-bone_trap.png",
+    "bytes": 117789
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-warning-charge.png",
+    "bytes": 119644
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-warning-cleave.png",
+    "bytes": 107339
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-warning-crescent_wave.png",
+    "bytes": 124683
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-warning-lunar_lunge.png",
+    "bytes": 119207
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-warning-lunar_sweep.png",
+    "bytes": 117112
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-warning-nova.png",
+    "bytes": 108566
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-warning-solar_marks.png",
+    "bytes": 120531
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/n187-n208-warning-sun_lance.png",
+    "bytes": 117379
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/README.md",
+    "bytes": 7900
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/results.json",
+    "bytes": 18279
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/trial-paths.json",
+    "bytes": 284
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/waves-first.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/waves-first.log",
+    "bytes": 17691
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/waves-selected.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/waves-selected.log",
+    "bytes": 17691
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/waves-verified.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/castle-evolved-combat-2026-12-04/waves-verified.log",
+    "bytes": 17855
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/levels/level_1/basement_1.tscn",
+    "bytes": 71583
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/levels/level_1/basement_2.tscn",
+    "bytes": 65479
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/levels/level_1/basement_3.tscn",
+    "bytes": 24935
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/levels/level_1/basement_compact/route_guide.gd",
+    "bytes": 4711
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/levels/level_1/basement_story.gd",
+    "bytes": 8261
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/tests/basement_compact_check.gd",
+    "bytes": 8608
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/tests/basement_expansion_editing_check.gd",
+    "bytes": 4005
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/tests/box_puzzle_check.gd",
+    "bytes": 6470
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/before/tests/demon_slime_boss_check.gd",
+    "bytes": 13449
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/file-purposes.json",
+    "bytes": 2415
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/hashes.json",
+    "bytes": 3138
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/invariants.json",
+    "bytes": 216
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/manifest.json",
+    "bytes": 5967
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-announcement.png",
+    "bytes": 2265658
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-b1-locked.png",
+    "bytes": 1722079
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-b1-stairs.png",
+    "bytes": 1475611
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-b2-locked.png",
+    "bytes": 1466396
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-b2-stairs.png",
+    "bytes": 1101225
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-b3-stairs.png",
+    "bytes": 2040440
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-use-ReturnToAnnexB2.png",
+    "bytes": 1701325
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-use-ReturnToB3.png",
+    "bytes": 745954
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-use-ToAnnexB1.png",
+    "bytes": 1497787
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n187-n203-use-ToAnnexB2.png",
+    "bytes": 2051652
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-basement_expansion_editing_check-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-basement_expansion_editing_check.log",
+    "bytes": 5394
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-basement_wave_check-exit.txt",
+    "bytes": 4
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-basement_wave_check.log",
+    "bytes": 2072
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-before-guide.log",
+    "bytes": 9250
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-box_puzzle_check-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-box_puzzle_check.log",
+    "bytes": 12829
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-final-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-final.log",
+    "bytes": 9340
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-first.log",
+    "bytes": 9250
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-import.log",
+    "bytes": 113534
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-wave-final-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/n203-wave-final.log",
+    "bytes": 33876
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/README.md",
+    "bytes": 1667
+  },
+  {
+    "file": "docs/validation/dark-fairy-annex-2026-12-04/results.json",
+    "bytes": 551
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/combat-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/combat-final.log",
+    "bytes": 8624
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/dependency-hashes.json",
+    "bytes": 4567
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/first-hit-metrics.json",
+    "bytes": 4498
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/fixture-history.txt",
+    "bytes": 1821
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/hashes.json",
+    "bytes": 1964
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/invariants.json",
+    "bytes": 448
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/manifest.json",
+    "bytes": 4152
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/n198-baseline-corrected.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/n198-baseline-corrected.log",
+    "bytes": 13681
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/n198-baseline.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/n198-baseline.log",
+    "bytes": 13007
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/n198-expanded.log",
+    "bytes": 16520
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/n198-geometry-probe.log",
+    "bytes": 7230
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/n198-lethal-edges-fixed-fixture.log",
+    "bytes": 9355
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/n198-lethal-edges.log",
+    "bytes": 3994
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/n198-repaired-first.log",
+    "bytes": 8112
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/practice-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/practice-final.log",
+    "bytes": 14150
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/README.md",
+    "bytes": 5259
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/reception-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/reception-final.log",
+    "bytes": 16789
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/results.json",
+    "bytes": 12019
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/scenes__enemies__arcane__arcane_enemy.gd.before.txt",
+    "bytes": 8732
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/scenes__enemies__crab__dead.gd.before.txt",
+    "bytes": 490
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/scenes__enemies__crab__hurt.gd.before.txt",
+    "bytes": 480
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/scenes__enemies__skeleton__skeleton.gd.before.txt",
+    "bytes": 4894
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/scenes__player__states__weapon_attack.gd.before.txt",
+    "bytes": 19728
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/scripts__enemy.gd.before.txt",
+    "bytes": 17242
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/scripts__hit_area_3d.gd.before.txt",
+    "bytes": 2769
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/stunned-melee-final.png",
+    "bytes": 110203
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/tactics-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/enemy-hit-reception-2026-12-04/tactics-final.log",
+    "bytes": 5870
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/after-warrior-tactics.png",
+    "bytes": 78070
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/before-warrior.png",
+    "bytes": 66210
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/before/boss_telegraph.gd",
+    "bytes": 3056
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/before/enemy_tactics.gd",
+    "bytes": 3197
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/boss-cues.png",
+    "bytes": 2630035
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/manifest.json",
+    "bytes": 3774
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/n200-import.log",
+    "bytes": 5080
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/n200-tactics-before.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/n200-tactics-before.log",
+    "bytes": 5870
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/n200-tactics-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/n200-tactics-final.log",
+    "bytes": 5870
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/README.md",
+    "bytes": 1162
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/warm-rune-preview.png",
+    "bytes": 125450
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/warrior-late.png",
+    "bytes": 2565530
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/warrior-middle.png",
+    "bytes": 2532809
+  },
+  {
+    "file": "docs/validation/enemy-telegraphs-2026-12-04/warrior-start.png",
+    "bytes": 2532803
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/alignment-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/alignment-final.log",
+    "bytes": 14909
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/baseline-1836x935.png",
+    "bytes": 1189778
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/consumables-1280x720.png",
+    "bytes": 716956
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/consumables-1836x935.png",
+    "bytes": 1153093
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/consumables-720x1280.png",
+    "bytes": 412297
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/consumables-720x720.png",
+    "bytes": 389252
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/equipment-1280x720.png",
+    "bytes": 714046
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/equipment-1836x935.png",
+    "bytes": 1130391
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/equipment-720x1280.png",
+    "bytes": 402647
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/equipment-720x720.png",
+    "bytes": 381232
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/farm_items-1280x720.png",
+    "bytes": 702872
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/farm_items-1836x935.png",
+    "bytes": 1047614
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/farm_items-720x1280.png",
+    "bytes": 381034
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/farm_items-720x720.png",
+    "bytes": 364676
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/footer-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/footer-final.log",
+    "bytes": 9029
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/hashes.json",
+    "bytes": 654
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/inventory_menu.before.txt",
+    "bytes": 29789
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/manifest.json",
+    "bytes": 2960
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/n196-baseline.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/n196-baseline.log",
+    "bytes": 9455
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/n196-loadout-rounding-history.log",
+    "bytes": 11090
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/README.md",
+    "bytes": 3317
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/results.json",
+    "bytes": 8689
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/review-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/inventory-alignment-2026-12-04/review-final.log",
+    "bytes": 4876
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/baseline-compact-invariant.json",
+    "bytes": 139
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/baseline-probe-fixture.gd.txt",
+    "bytes": 1250
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/basement_1.before.txt",
+    "bytes": 70307
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/basement_onboarding.before.txt",
+    "bytes": 8768
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/dependency-hashes.json",
+    "bytes": 5478
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/edges-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/edges-final.log",
+    "bytes": 6168
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/fixture-history.txt",
+    "bytes": 2171
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/hashes.json",
+    "bytes": 1748
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/invariants.json",
+    "bytes": 251
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/manifest.json",
+    "bytes": 4211
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/n197-baseline-probe.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/n197-baseline-probe.log",
+    "bytes": 4616
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/n197-compact-regression.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/n197-compact-regression.log",
+    "bytes": 15678
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/n197-edges-duplicate-binding-history.log",
+    "bytes": 6006
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/n197-import.log",
+    "bytes": 4595
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/n197-practice-room-aggro-history.log",
+    "bytes": 14030
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/practice-checkpoint-step.png",
+    "bytes": 935276
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/practice-complete.png",
+    "bytes": 977026
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/practice-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/practice-final.log",
+    "bytes": 14134
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/practice-gate-blocks-jump.png",
+    "bytes": 1363736
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/practice-melee-done.png",
+    "bytes": 1346025
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/practice-sample-wave.png",
+    "bytes": 952301
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/practice-start-1280x720.png",
+    "bytes": 975917
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/practice-start-720x1280.png",
+    "bytes": 1208638
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/practice-start-720x720.png",
+    "bytes": 676932
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/README.md",
+    "bytes": 5492
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/results.json",
+    "bytes": 12182
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/room-waves-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/room-waves-final.log",
+    "bytes": 33841
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/route_guide.before.txt",
+    "bytes": 4416
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/story-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/practice-wave-2026-12-04/story-final.log",
+    "bytes": 6336
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/after-review-ui-1280x720.png",
+    "bytes": 826316
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/after-review-ui-720x1280.png",
+    "bytes": 512848
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/after-review-ui-720x720.png",
+    "bytes": 469474
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.log",
+    "bytes": 7993
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.stdout.txt",
+    "bytes": 4816
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area-name-basement-landscape.png",
+    "bytes": 776704
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area-name-basement-portrait.png",
+    "bytes": 990164
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area-name-castle-portrait.png",
+    "bytes": 1037817
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area-name-first.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area-name-first.log",
+    "bytes": 6985
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area-name-first.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area-name-first.stdout.txt",
+    "bytes": 3769
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/area-name-regions.json",
+    "bytes": 6582
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/asset-provenance.json",
+    "bytes": 1554
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/basement_3.before-area-hud.tscn.txt",
+    "bytes": 24346
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.log",
+    "bytes": 15549
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.stdout.txt",
+    "bytes": 12543
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/before-review-ui-1280x720.png",
+    "bytes": 782012
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/before-review-ui-720x1280.png",
+    "bytes": 491410
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/before-review-ui-720x720.png",
+    "bytes": 415786
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/boss_room.tscn.before-area-hud.txt",
+    "bytes": 1629
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.log",
+    "bytes": 7318
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.stdout.txt",
+    "bytes": 4098
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.log",
+    "bytes": 13564
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.stdout.txt",
+    "bytes": 10517
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle_b2.before-area-hud.tscn.txt",
+    "bytes": 228376
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle_summit.before-area-hud.tscn.txt",
+    "bytes": 1063
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/castle.before-area-hud.tscn.txt",
+    "bytes": 144821
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/chest_visual_check-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/chest_visual_check-final.log",
+    "bytes": 4218
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/chest_visual_check-final.stderr.txt",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/chest_visual_check-final.stdout.txt",
+    "bytes": 912
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/chest-accepted.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/chest-accepted.log",
+    "bytes": 4218
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/chest-accepted.stderr.txt",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/chest-accepted.stdout.txt",
+    "bytes": 912
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/chest-new-closeup.png",
+    "bytes": 2299512
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/chest-new-open.png",
+    "bytes": 2324957
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-first-console.log",
+    "bytes": 156655
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-first-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-first-stderr.log",
+    "bytes": 4111
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-first.log",
+    "bytes": 156652
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-second.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-second.log",
+    "bytes": 8625
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-second.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-second.stdout.txt",
+    "bytes": 5418
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-third.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-third.log",
+    "bytes": 9206
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-third.stderr.txt",
+    "bytes": 4194
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/combat-third.stdout.txt",
+    "bytes": 5417
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/compact-final.exit.txt",
+    "bytes": 4
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/compact-final.log",
+    "bytes": 9642
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/compact-final.stderr.txt",
+    "bytes": 3354
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/compact-final.stdout.txt",
+    "bytes": 6483
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/compact-revised.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/compact-revised.log",
+    "bytes": 15549
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/compact-revised.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/compact-revised.stdout.txt",
+    "bytes": 12543
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/diff-check-final.txt",
+    "bytes": 906
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/editing-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/editing-final.log",
+    "bytes": 5394
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/editing-final.stderr.txt",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/editing-final.stdout.txt",
+    "bytes": 2122
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/file-record.txt",
+    "bytes": 65534
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/font-import.log",
+    "bytes": 19612
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/hashes.json",
+    "bytes": 15148
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/import-accepted.console.txt",
+    "bytes": 5727
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/import-accepted.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/import-accepted.log",
+    "bytes": 4685
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/import-new.log",
+    "bytes": 4896
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/incoming-invariants-final.json",
+    "bytes": 619
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-accepted.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-accepted.log",
+    "bytes": 9029
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-accepted.stderr.txt",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-accepted.stdout.txt",
+    "bytes": 5786
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-final.log",
+    "bytes": 8822
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-final.stderr.txt",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-final.stdout.txt",
+    "bytes": 5579
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-revised.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-revised.log",
+    "bytes": 8819
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-revised.stderr.txt",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/inventory-footer-revised.stdout.txt",
+    "bytes": 5576
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/levels__objects__layouts__archive_chamber.tscn.before.txt",
+    "bytes": 2218
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/levels__objects__layouts__crypt_chamber.tscn.before.txt",
+    "bytes": 2621
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/manifest.json",
+    "bytes": 92325
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/parry-pose-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/parry-pose-final.log",
+    "bytes": 8028
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/parry-pose-final.stderr.txt",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/parry-pose-final.stdout.txt",
+    "bytes": 4796
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/project.godot.before.txt",
+    "bytes": 16575
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/prop-audit-result.json",
+    "bytes": 8429
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/prop-audit.log",
+    "bytes": 4481
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/puzzle-accepted.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/puzzle-accepted.log",
+    "bytes": 12829
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/puzzle-accepted.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/puzzle-accepted.stdout.txt",
+    "bytes": 9741
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/puzzle-b1.png",
+    "bytes": 1154656
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/puzzle-b2.png",
+    "bytes": 1143553
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/puzzle-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/puzzle-final.log",
+    "bytes": 12829
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/puzzle-final.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/puzzle-final.stdout.txt",
+    "bytes": 9741
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/README.md",
+    "bytes": 9720
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/results.json",
+    "bytes": 5492
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/review_combat_check-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/review_combat_check-final.log",
+    "bytes": 8624
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/review_combat_check-final.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/review_combat_check-final.stdout.txt",
+    "bytes": 5417
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/review_inventory_check-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/review_inventory_check-final.log",
+    "bytes": 4876
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/review_inventory_check-final.stderr.txt",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/review_inventory_check-final.stdout.txt",
+    "bytes": 1581
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/scenes__player__parry.gd.before.txt",
+    "bytes": 1679
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/scenes__player__player.tscn.before.txt",
+    "bytes": 7266
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/scenes__player__states__weapon_attack.gd.before.txt",
+    "bytes": 19728
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/scenes__player__weapon__floating_blade.gd.before.txt",
+    "bytes": 3302
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/scope.txt",
+    "bytes": 2174
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/slime_room.tscn.before-area-hud.txt",
+    "bytes": 448
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/slime-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/slime-final.log",
+    "bytes": 9160
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/slime-final.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/slime-final.stdout.txt",
+    "bytes": 5989
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-accepted.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-accepted.log",
+    "bytes": 6336
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-accepted.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-accepted.stdout.txt",
+    "bytes": 3111
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-final.log",
+    "bytes": 443
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-final.stderr.txt",
+    "bytes": 159
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-final.stdout.txt",
+    "bytes": 289
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-revised.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-revised.log",
+    "bytes": 6336
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-revised.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/story-revised.stdout.txt",
+    "bytes": 3111
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui__control_guide.gd.before.txt",
+    "bytes": 7381
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui__inventory_menu.gd.before.txt",
+    "bytes": 28196
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-after-console.log",
+    "bytes": 289
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-after-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-after-stderr.log",
+    "bytes": 3354
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-after.log",
+    "bytes": 3617
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-before-console.log",
+    "bytes": 1442
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-before-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-before-stderr.log",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-before.log",
+    "bytes": 4739
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-final-console.log",
+    "bytes": 1442
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-final-exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-final-stderr.log",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-final.log",
+    "bytes": 4739
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-revised.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-revised.log",
+    "bytes": 4876
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-revised.stderr.txt",
+    "bytes": 3603
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/ui-revised.stdout.txt",
+    "bytes": 1581
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/waves-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/waves-final.log",
+    "bytes": 33148
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/waves-final.stderr.txt",
+    "bytes": 3604
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/waves-final.stdout.txt",
+    "bytes": 30524
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/weapon-combo-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/weapon-combo-final.log",
+    "bytes": 24071
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/weapon-combo-final.stderr.txt",
+    "bytes": 4654
+  },
+  {
+    "file": "docs/validation/review-usability-2026-12-04/weapon-combo-final.stdout.txt",
+    "bytes": 20362
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-final.log",
+    "bytes": 5442
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-selected.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-selected.log",
+    "bytes": 5259
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-verified.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/b2-room-verified.log",
+    "bytes": 5652
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/arcana_rewards_check.gd",
+    "bytes": 6155
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/b2_skirmish.tres",
+    "bytes": 1459
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/basement_onboarding.gd",
+    "bytes": 11106
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/floating_blade.gd",
+    "bytes": 3563
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/hud.tscn",
+    "bytes": 3579
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/melee_parry_edges_check.gd",
+    "bytes": 5313
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/parry_weapon_pose_check.gd",
+    "bytes": 3246
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/parry.gd",
+    "bytes": 2024
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/player.gd",
+    "bytes": 91042
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/practice_wave_check.gd",
+    "bytes": 13107
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/review_combat_check.gd",
+    "bytes": 5461
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/before/route_guide.gd",
+    "bytes": 5040
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/file-purposes.json",
+    "bytes": 4687
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/hashes.json",
+    "bytes": 5827
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/manifest.json",
+    "bytes": 28964
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-b2-native-wave.png",
+    "bytes": 2660240
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-native-comparison.png",
+    "bytes": 153993
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-parry-guard-axe.png",
+    "bytes": 1772013
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-parry-guard-dagger.png",
+    "bytes": 1779726
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-parry-guard-spear.png",
+    "bytes": 1779703
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-parry-guard-starter_blade.png",
+    "bytes": 1767902
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-parry-guard-sword.png",
+    "bytes": 1770610
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-SkeletonGrandMage-impact.png",
+    "bytes": 154077
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n204-SkeletonGrandWarrior-impact.png",
+    "bytes": 147054
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b1-objective-1280x720.png",
+    "bytes": 1055537
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b1-objective-720x1280.png",
+    "bytes": 1225630
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b1-objective-720x720.png",
+    "bytes": 686885
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b2-objective-1280x720.png",
+    "bytes": 461331
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b2-objective-720x1280.png",
+    "bytes": 542875
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-n206-b2-objective-720x720.png",
+    "bytes": 330191
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-practice-start-1280x720.png",
+    "bytes": 985064
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-practice-start-720x1280.png",
+    "bytes": 1225515
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n187-practice-start-720x720.png",
+    "bytes": 681084
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-axe-down.png",
+    "bytes": 49745
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-axe-left.png",
+    "bytes": 49310
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-axe-right.png",
+    "bytes": 49733
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-axe-up.png",
+    "bytes": 46683
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-dagger-down.png",
+    "bytes": 47121
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-dagger-left.png",
+    "bytes": 47053
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-dagger-right.png",
+    "bytes": 47161
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-dagger-up.png",
+    "bytes": 45793
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-spear-down.png",
+    "bytes": 47841
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-spear-left.png",
+    "bytes": 47703
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-spear-right.png",
+    "bytes": 47828
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-spear-up.png",
+    "bytes": 46011
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-starter_blade-down.png",
+    "bytes": 47295
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-starter_blade-left.png",
+    "bytes": 47025
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-starter_blade-right.png",
+    "bytes": 47279
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-starter_blade-up.png",
+    "bytes": 44853
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-sword-down.png",
+    "bytes": 48541
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-sword-left.png",
+    "bytes": 48266
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-sword-right.png",
+    "bytes": 48615
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/n204-guard-sword-up.png",
+    "bytes": 46165
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/objective-rage-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/objective-rage-final.log",
+    "bytes": 6875
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/objective-rage-first.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/objective-rage-first.log",
+    "bytes": 6753
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-final-selected.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-final-selected.log",
+    "bytes": 7267
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-final.log",
+    "bytes": 7028
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-selected.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-selected.log",
+    "bytes": 7267
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-verified.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-edges-verified.log",
+    "bytes": 7267
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-final.log",
+    "bytes": 39177
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-first.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-first.log",
+    "bytes": 39177
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-selected.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/parry-pose-selected.log",
+    "bytes": 39177
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/practice-guide-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/practice-guide-final.log",
+    "bytes": 14237
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/README.md",
+    "bytes": 6594
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/results.json",
+    "bytes": 25225
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/review-combat-final-selected.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/review-combat-final-selected.log",
+    "bytes": 8931
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/review-combat-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/review-combat-final.log",
+    "bytes": 8931
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-final.log",
+    "bytes": 8961
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-first.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-first.log",
+    "bytes": 628
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-second.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-second.log",
+    "bytes": 9725
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-selected.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-selected.log",
+    "bytes": 8961
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-verified.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/skeleton-verified.log",
+    "bytes": 8961
+  },
+  {
+    "file": "docs/validation/skeleton-parry-2026-12-04/trial-paths.json",
+    "bytes": 303
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/b2-annex-final.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/b2-annex-final.log",
+    "bytes": 5648
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/b2-main-first.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/b2-main-first.log",
+    "bytes": 5939
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/before/b2_regular_waves.tres",
+    "bytes": 2708
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/before/b2_skirmish.tres",
+    "bytes": 1419
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/before/skeleton_evolved_room_check.gd",
+    "bytes": 3532
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/file-purposes.json",
+    "bytes": 3439
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/hashes.json",
+    "bytes": 3384
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/import.log",
+    "bytes": 4915
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/manifest.json",
+    "bytes": 6686
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/metrics.json",
+    "bytes": 208
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-b2-main-wave1.png",
+    "bytes": 2611044
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-b2-main-wave2.png",
+    "bytes": 2596802
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-b2-main-wave3.png",
+    "bytes": 2593519
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-b2-native-wave.png",
+    "bytes": 2690767
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-day-solar-lunar-comparison.png",
+    "bytes": 166292
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-wizard_grandlunar-attack.png",
+    "bytes": 162793
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-wizard_grandlunar-attack2.png",
+    "bytes": 161058
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/n187-n207-wizard_grandsolar-attack.png",
+    "bytes": 165110
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/README.md",
+    "bytes": 4866
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/results.json",
+    "bytes": 9325
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/trial-paths.json",
+    "bytes": 396
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/wizard-first.exit.txt",
+    "bytes": 3
+  },
+  {
+    "file": "docs/validation/wizard-evolution-2026-12-04/wizard-first.log",
+    "bytes": 8781
+  },
+  {
+    "file": "levels/level_1/b2_regular_waves.tres",
+    "bytes": 2664
+  },
+  {
+    "file": "levels/level_1/basement_1.tscn",
+    "bytes": 72435
+  },
+  {
+    "file": "levels/level_1/basement_2.tscn",
+    "bytes": 66573
+  },
+  {
+    "file": "levels/level_1/basement_3.tscn",
+    "bytes": 25311
+  },
+  {
+    "file": "levels/level_1/basement_compact/b1_skirmish.tres",
+    "bytes": 1206
+  },
+  {
+    "file": "levels/level_1/basement_compact/b2_skirmish.tres",
+    "bytes": 1397
+  },
+  {
+    "file": "levels/level_1/basement_compact/box_crate.tscn",
+    "bytes": 944
+  },
+  {
+    "file": "levels/level_1/basement_compact/box_interaction.gd",
+    "bytes": 2244
+  },
+  {
+    "file": "levels/level_1/basement_compact/box_interaction.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "levels/level_1/basement_compact/box_puzzle.gd",
+    "bytes": 5171
+  },
+  {
+    "file": "levels/level_1/basement_compact/box_puzzle.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "levels/level_1/basement_compact/box_room.tscn",
+    "bytes": 7230
+  },
+  {
+    "file": "levels/level_1/basement_compact/return_passage.gd",
+    "bytes": 1144
+  },
+  {
+    "file": "levels/level_1/basement_compact/return_passage.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "levels/level_1/basement_compact/return_passage.tscn",
+    "bytes": 1270
+  },
+  {
+    "file": "levels/level_1/basement_compact/route_guide.gd",
+    "bytes": 5833
+  },
+  {
+    "file": "levels/level_1/basement_compact/route_guide.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "levels/level_1/basement_expansion/boss_room.tscn",
+    "bytes": 1412
+  },
+  {
+    "file": "levels/level_1/basement_expansion/fairy_passage.gd",
+    "bytes": 1565
+  },
+  {
+    "file": "levels/level_1/basement_expansion/fairy_passage.gd.uid",
+    "bytes": 19
+  },
+  {
+    "file": "levels/level_1/basement_expansion/fairy_passage.tscn",
+    "bytes": 2155
+  },
+  {
+    "file": "levels/level_1/basement_expansion/fairy_seal.gd",
+    "bytes": 577
+  },
+  {
+    "file": "levels/level_1/basement_expansion/fairy_seal.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "levels/level_1/basement_expansion/hidden_passage.gd",
+    "bytes": 2224
+  },
+  {
+    "file": "levels/level_1/basement_expansion/slime_room.tscn",
+    "bytes": 370
+  },
+  {
+    "file": "levels/level_1/basement_floor_visibility.gd",
+    "bytes": 8931
+  },
+  {
+    "file": "levels/level_1/basement_onboarding.gd",
+    "bytes": 10973
+  },
+  {
+    "file": "levels/level_1/basement_story.gd",
+    "bytes": 8405
+  },
+  {
+    "file": "levels/level_1/castle_b2.tscn",
+    "bytes": 228830
+  },
+  {
+    "file": "levels/level_1/castle_b2/castle_b2.gd",
+    "bytes": 2464
+  },
+  {
+    "file": "levels/level_1/castle_b2/guard_waves.tres",
+    "bytes": 1768
+  },
+  {
+    "file": "levels/level_1/castle_b2/mystic_waves.tres",
+    "bytes": 1868
+  },
+  {
+    "file": "levels/level_1/castle_guard_waves.tres",
+    "bytes": 1829
+  },
+  {
+    "file": "levels/level_1/castle_mixed_waves.tres",
+    "bytes": 2582
+  },
+  {
+    "file": "levels/level_1/castle_summit.tscn",
+    "bytes": 1408
+  },
+  {
+    "file": "levels/level_1/castle.tscn",
+    "bytes": 146249
+  },
+  {
+    "file": "levels/level_1/practice_wave.tres",
+    "bytes": 1225
+  },
+  {
+    "file": "levels/objects/door/clear_portal.gd",
+    "bytes": 4250
+  },
+  {
+    "file": "levels/objects/experience_point/dungeon_chest.gd",
+    "bytes": 520
+  },
+  {
+    "file": "levels/objects/experience_point/dungeon_chest.gd.uid",
+    "bytes": 19
+  },
+  {
+    "file": "levels/objects/experience_point/dungeon_chest.tscn",
+    "bytes": 1313
+  },
+  {
+    "file": "levels/objects/experience_point/floor_clear_chest.gd",
+    "bytes": 4983
+  },
+  {
+    "file": "levels/objects/experience_point/floor_clear_chest.tscn",
+    "bytes": 1084
+  },
+  {
+    "file": "levels/objects/layouts/archive_chamber.tscn",
+    "bytes": 2222
+  },
+  {
+    "file": "levels/objects/layouts/crypt_chamber.tscn",
+    "bytes": 2623
+  },
+  {
+    "file": "levels/objects/room/basement_room.gd",
+    "bytes": 5395
+  },
+  {
+    "file": "project.godot",
+    "bytes": 16704
+  },
+  {
+    "file": "scenes/enemies/arcane/arcane_enemy.gd",
+    "bytes": 8736
+  },
+  {
+    "file": "scenes/enemies/arcane/evil_wizard_1.tscn",
+    "bytes": 2246
+  },
+  {
+    "file": "scenes/enemies/arcane/evil_wizard_2.tscn",
+    "bytes": 2283
+  },
+  {
+    "file": "scenes/enemies/arcane/wizard_grandlunar_anims.tres",
+    "bytes": 6713
+  },
+  {
+    "file": "scenes/enemies/arcane/wizard_grandlunar.tscn",
+    "bytes": 759
+  },
+  {
+    "file": "scenes/enemies/arcane/wizard_grandsolar_anims.tres",
+    "bytes": 5391
+  },
+  {
+    "file": "scenes/enemies/arcane/wizard_grandsolar.tscn",
+    "bytes": 760
+  },
+  {
+    "file": "scenes/enemies/castle/boss_telegraph.gd",
+    "bytes": 6187
+  },
+  {
+    "file": "scenes/enemies/castle/castle_boss_hud.gd",
+    "bytes": 38
+  },
+  {
+    "file": "scenes/enemies/crab/dead.gd",
+    "bytes": 495
+  },
+  {
+    "file": "scenes/enemies/crab/hurt.gd",
+    "bytes": 651
+  },
+  {
+    "file": "scenes/enemies/darkfairy/darkfairy.tscn",
+    "bytes": 3780
+  },
+  {
+    "file": "scenes/enemies/demon_slime/hud.gd",
+    "bytes": 38
+  },
+  {
+    "file": "scenes/enemies/enemy_tactics.gd",
+    "bytes": 3100
+  },
+  {
+    "file": "scenes/enemies/evolved/castle_elite.gd",
+    "bytes": 16476
+  },
+  {
+    "file": "scenes/enemies/evolved/castle_elite.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "scenes/enemies/evolved/castle_grandmage.tscn",
+    "bytes": 459
+  },
+  {
+    "file": "scenes/enemies/evolved/castle_grandwarrior.tscn",
+    "bytes": 466
+  },
+  {
+    "file": "scenes/enemies/evolved/castle_lunar.tscn",
+    "bytes": 456
+  },
+  {
+    "file": "scenes/enemies/evolved/castle_solar.tscn",
+    "bytes": 451
+  },
+  {
+    "file": "scenes/enemies/evolved/elite_hazard.gd",
+    "bytes": 2256
+  },
+  {
+    "file": "scenes/enemies/evolved/elite_hazard.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "scenes/enemies/evolved/elite_projectile.gd",
+    "bytes": 597
+  },
+  {
+    "file": "scenes/enemies/evolved/elite_projectile.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "scenes/enemies/skeleton/skeleton_grandmage_anims.tres",
+    "bytes": 5266
+  },
+  {
+    "file": "scenes/enemies/skeleton/skeleton_grandmage.tscn",
+    "bytes": 780
+  },
+  {
+    "file": "scenes/enemies/skeleton/skeleton_grandwarrior_anims.tres",
+    "bytes": 5304
+  },
+  {
+    "file": "scenes/enemies/skeleton/skeleton_grandwarrior.tscn",
+    "bytes": 792
+  },
+  {
+    "file": "scenes/enemies/skeleton/skeleton_mage.tscn",
+    "bytes": 2230
+  },
+  {
+    "file": "scenes/enemies/skeleton/skeleton_warrior.tscn",
+    "bytes": 2259
+  },
+  {
+    "file": "scenes/enemies/skeleton/skeleton.gd",
+    "bytes": 5007
+  },
+  {
+    "file": "scenes/player/melee_range_vfx.gd",
+    "bytes": 4220
+  },
+  {
+    "file": "scenes/player/parry.gd",
+    "bytes": 2745
+  },
+  {
+    "file": "scenes/player/player.gd",
+    "bytes": 91083
+  },
+  {
+    "file": "scenes/player/weapon/floating_blade.gd",
+    "bytes": 4101
+  },
+  {
+    "file": "scenes/ui/enemy_health_bar.gd",
+    "bytes": 736
+  },
+  {
+    "file": "scripts/boss_catalog.gd",
+    "bytes": 1914
+  },
+  {
+    "file": "scripts/boss_catalog.gd.uid",
+    "bytes": 18
+  },
+  {
+    "file": "scripts/boss_presentation.gd",
+    "bytes": 10102
+  },
+  {
+    "file": "scripts/boss_presentation.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "scripts/day_night_enemy.gd",
+    "bytes": 2564
+  },
+  {
+    "file": "scripts/enemy.gd",
+    "bytes": 18416
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "bytes": 624073
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "bytes": 757883
+  },
+  {
+    "file": "tests/arcana_rewards_check.gd",
+    "bytes": 6155
+  },
+  {
+    "file": "tests/area_name_hud_check.gd",
+    "bytes": 7243
+  },
+  {
+    "file": "tests/area_name_hud_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/basement_compact_check.gd",
+    "bytes": 8744
+  },
+  {
+    "file": "tests/basement_compact_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/basement_expansion_check.gd",
+    "bytes": 127
+  },
+  {
+    "file": "tests/basement_expansion_editing_check.gd",
+    "bytes": 4141
+  },
+  {
+    "file": "tests/basement_fixture_helpers.gd",
+    "bytes": 17548
+  },
+  {
+    "file": "tests/basement_fixture_helpers.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/basement_route_story_check.gd",
+    "bytes": 6390
+  },
+  {
+    "file": "tests/basement_wave_check.gd",
+    "bytes": 9181
+  },
+  {
+    "file": "tests/boss_gate_review_check.gd",
+    "bytes": 3940
+  },
+  {
+    "file": "tests/boss_gate_review_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/boss_presentation_check.gd",
+    "bytes": 7921
+  },
+  {
+    "file": "tests/boss_presentation_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/boss_story_presentation_check.gd",
+    "bytes": 3943
+  },
+  {
+    "file": "tests/boss_story_presentation_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/box_puzzle_check.gd",
+    "bytes": 6606
+  },
+  {
+    "file": "tests/box_puzzle_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/box_puzzle_reference.cjs",
+    "bytes": 2300
+  },
+  {
+    "file": "tests/box_puzzle_reference.json",
+    "bytes": 4178
+  },
+  {
+    "file": "tests/castle_b2_check.gd",
+    "bytes": 7471
+  },
+  {
+    "file": "tests/castle_b2_rooms_check.gd",
+    "bytes": 11150
+  },
+  {
+    "file": "tests/castle_elite_combat_check.gd",
+    "bytes": 11156
+  },
+  {
+    "file": "tests/castle_elite_combat_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/castle_elite_edges_check.gd",
+    "bytes": 8979
+  },
+  {
+    "file": "tests/castle_elite_edges_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/castle_elite_load_check.gd",
+    "bytes": 374
+  },
+  {
+    "file": "tests/castle_elite_load_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/castle_elite_waves_check.gd",
+    "bytes": 4668
+  },
+  {
+    "file": "tests/castle_elite_waves_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/castle_new_bosses_check.gd",
+    "bytes": 20212
+  },
+  {
+    "file": "tests/chest_visual_check.gd",
+    "bytes": 2937
+  },
+  {
+    "file": "tests/chest_visual_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/dark_fairy_annex_check.gd",
+    "bytes": 7142
+  },
+  {
+    "file": "tests/dark_fairy_annex_check.gd.uid",
+    "bytes": 19
+  },
+  {
+    "file": "tests/demon_slime_boss_check.gd",
+    "bytes": 13585
+  },
+  {
+    "file": "tests/enemy_hit_reception_check.gd",
+    "bytes": 11060
+  },
+  {
+    "file": "tests/enemy_hit_reception_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/enemy_hit_reception_check.tscn",
+    "bytes": 235
+  },
+  {
+    "file": "tests/enemy_hit_tactics_check.gd",
+    "bytes": 176
+  },
+  {
+    "file": "tests/enemy_hit_tactics_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/enemy_hit_tactics_check.tscn",
+    "bytes": 223
+  },
+  {
+    "file": "tests/inventory_alignment_check.gd",
+    "bytes": 4865
+  },
+  {
+    "file": "tests/inventory_alignment_check.gd.uid",
+    "bytes": 19
+  },
+  {
+    "file": "tests/inventory_alignment_check.tscn",
+    "bytes": 196
+  },
+  {
+    "file": "tests/inventory_footer_check.gd",
+    "bytes": 6279
+  },
+  {
+    "file": "tests/melee_alignment_check.gd",
+    "bytes": 9959
+  },
+  {
+    "file": "tests/melee_alignment_check.gd.uid",
+    "bytes": 19
+  },
+  {
+    "file": "tests/melee_alignment_check.tscn",
+    "bytes": 220
+  },
+  {
+    "file": "tests/melee_parry_edges_check.gd",
+    "bytes": 6392
+  },
+  {
+    "file": "tests/melee_parry_edges_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/objective_rage_check.gd",
+    "bytes": 3722
+  },
+  {
+    "file": "tests/objective_rage_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/parry_weapon_pose_check.gd",
+    "bytes": 5093
+  },
+  {
+    "file": "tests/practice_edges_check.gd",
+    "bytes": 3421
+  },
+  {
+    "file": "tests/practice_edges_check.gd.uid",
+    "bytes": 19
+  },
+  {
+    "file": "tests/practice_wave_check.gd",
+    "bytes": 13302
+  },
+  {
+    "file": "tests/practice_wave_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/review_combat_check.gd",
+    "bytes": 5495
+  },
+  {
+    "file": "tests/review_combat_check.gd.uid",
+    "bytes": 19
+  },
+  {
+    "file": "tests/review_inventory_check.gd",
+    "bytes": 4776
+  },
+  {
+    "file": "tests/review_inventory_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/review_prop_audit.gd",
+    "bytes": 1840
+  },
+  {
+    "file": "tests/review_prop_audit.gd.uid",
+    "bytes": 19
+  },
+  {
+    "file": "tests/skeleton_evolution_check.gd",
+    "bytes": 8172
+  },
+  {
+    "file": "tests/skeleton_evolution_check.gd.uid",
+    "bytes": 19
+  },
+  {
+    "file": "tests/skeleton_evolved_room_check.gd",
+    "bytes": 3532
+  },
+  {
+    "file": "tests/skeleton_evolved_room_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/telegraph_tactics_check.gd",
+    "bytes": 170
+  },
+  {
+    "file": "tests/telegraph_tactics_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/telegraph_tactics_check.tscn",
+    "bytes": 222
+  },
+  {
+    "file": "tests/telegraph_visual_check.gd",
+    "bytes": 2836
+  },
+  {
+    "file": "tests/telegraph_visual_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "tests/wizard_evolution_check.gd",
+    "bytes": 9128
+  },
+  {
+    "file": "tests/wizard_evolution_check.gd.uid",
+    "bytes": 19
+  },
+  {
+    "file": "tests/wizard_evolved_room_check.gd",
+    "bytes": 2736
+  },
+  {
+    "file": "tests/wizard_evolved_room_check.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "ui/arcana_rewards.gd",
+    "bytes": 9042
+  },
+  {
+    "file": "ui/area_name_hud.gd",
+    "bytes": 3959
+  },
+  {
+    "file": "ui/area_name_hud.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "ui/area_name_hud.tscn",
+    "bytes": 170
+  },
+  {
+    "file": "ui/area_name_region.gd",
+    "bytes": 885
+  },
+  {
+    "file": "ui/area_name_region.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "ui/boss_health_fill.gdshader",
+    "bytes": 502
+  },
+  {
+    "file": "ui/boss_health_fill.gdshader.uid",
+    "bytes": 20
+  },
+  {
+    "file": "ui/boss_health_hud.gd",
+    "bytes": 3735
+  },
+  {
+    "file": "ui/boss_health_hud.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "ui/boss_intro_title.gd",
+    "bytes": 2181
+  },
+  {
+    "file": "ui/boss_intro_title.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "ui/control_guide.gd",
+    "bytes": 7398
+  },
+  {
+    "file": "ui/hud.tscn",
+    "bytes": 3089
+  },
+  {
+    "file": "ui/inventory_menu.gd",
+    "bytes": 31662
+  },
+  {
+    "file": "ui/practice_hud.gd",
+    "bytes": 2468
+  },
+  {
+    "file": "ui/practice_hud.gd.uid",
+    "bytes": 20
+  },
+  {
+    "file": "ui/readable_theme.tres",
+    "bytes": 190
+  }
+]

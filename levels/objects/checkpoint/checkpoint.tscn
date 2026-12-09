@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://crb65yxteq68h"]
+
+[ext_resource type="Script" uid="uid://dbgk2f0ceis2" path="res://levels/objects/checkpoint/checkpoint.gd" id="1_8vxoj"]
+[ext_resource type="Texture2D" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/dungeon_texture.png" id="2_stone_palette"]
+[ext_resource type="Shader" path="res://levels/objects/checkpoint/checkpoint_pillar.gdshader" id="3_pillar"]
+[ext_resource type="ArrayMesh" path="res://levels/objects/checkpoint/checkpoint_stone.obj" id="4_stone"]
+[ext_resource type="ArrayMesh" path="res://levels/objects/checkpoint/checkpoint_runes.obj" id="5_runes"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+texture_filter = 0
+albedo_texture = ExtResource("2_stone_palette")
+roughness = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_runes"]
+resource_local_to_scene = true
+shader = ExtResource("3_pillar")
+shader_parameter/active_mix = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ql73s"]
+size = Vector3(1.8, 2, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar_solid"]
+size = Vector3(1.6, 2.33, 1.18)
+
+[node name="Checkpoint" type="Area3D" unique_id=360418892]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_8vxoj")
+
+[node name="PillarVisual" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_stone")
+mesh = ExtResource("4_stone")
+
+[node name="Runes" type="MeshInstance3D" parent="PillarVisual"]
+cast_shadow = 0
+material_override = SubResource("ShaderMaterial_runes")
+mesh = ExtResource("5_runes")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1852447225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_ql73s")
+
+[node name="Spawn" type="Marker3D" parent="." unique_id=2092503658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 2)
+
+[node name="ActivatedLabel" type="Label3D" parent="."]
+position = Vector3(0, 2.65, 0)
+visible = false
+billboard = 1
+no_depth_test = true
+pixel_size = 0.01
+modulate = Color(0.63, 0.89, 1, 1)
+text = "Activated"
+font_size = 32
+outline_size = 8
+
+[node name="SolidBody" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+position = Vector3(0, 1.165, 0)
+shape = SubResource("BoxShape3D_pillar_solid")

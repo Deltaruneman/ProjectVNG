@@ -1,0 +1,5 @@
+mentor_book: Ta là Người Giữ Sách. Ta sẽ đồng hành cùng con qua các bài tập và những tầng hầm phía trước.
+mentor_book: Ta sẽ chỉ từng bước trước khi con thực hành. Nếu cần nghe lại, hãy tương tác với ta. Hai phép dùng Z / X, tuyệt kỹ dùng C.
+mentor_book: Khi cửa mở, theo dấu vàng đến phòng chiến đấu. Hạ hết các wave để tiếp tục.
+[signal arg="story_done"]
+[end_timeline]

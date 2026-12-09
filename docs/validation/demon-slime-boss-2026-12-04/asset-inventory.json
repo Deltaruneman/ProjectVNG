@@ -1,0 +1,770 @@
+[
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/aseprite/demon_slime_FREE_v1.0.aseprite",
+    "bytes": 122080,
+    "sha256": "f29ca200671dff3cbaa8eafaf8bfd9a9ee5ce6d2156c76c841a8a7a619f59645",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/gifs/01_d_idle.gif",
+    "bytes": 34375,
+    "sha256": "93c6109fcab14abe6215c6d1c0a54b46a866fa67574c17f75dc2cc8a463ee091",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/gifs/02_d_walk.gif",
+    "bytes": 61839,
+    "sha256": "3234a5417c1fb43a019fcf10120ee800f1480314c49b9caf8df4ffa6607684f1",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/gifs/03_d_cleave.gif",
+    "bytes": 82834,
+    "sha256": "725b5b0916f28e1975b27d44de366000664acb88bcb09cf0e75b34b6b6e70d6e",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/gifs/04_d_take_hit.gif",
+    "bytes": 29504,
+    "sha256": "a43ad4657f58588c9268e5924ea075f908271ff9bfda05059ab55cd1653d9f9b",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/gifs/05_d_death.gif",
+    "bytes": 90787,
+    "sha256": "448a63516c990089e59afcd1cf67041c4e05956ea285372c6eef84588e39a4ae",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_1.png",
+    "bytes": 4084,
+    "sha256": "b7697c99805d6ea16729763c1358bcdb08968172fb671d639a46d93ef7cea382",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_2.png",
+    "bytes": 4170,
+    "sha256": "5af8ea5f7047e45b4ee7cd0216aeae96cfa86dca6f31e3de669d8749f6e153c8",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_3.png",
+    "bytes": 4184,
+    "sha256": "3a063f931c34543c13b6ce1293314fb090899f248102c97aa45b74b1549201a2",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_4.png",
+    "bytes": 4291,
+    "sha256": "0dbf6a798aceadbd1c573583edaaab3aeb1a9eeb9fc4ac9c9354c43ebad10f43",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_5.png",
+    "bytes": 4252,
+    "sha256": "f8a8102fda40e13f11f2cfafa263ed0fe899bd6e3bf2ee6ecad6c49f1c8cc3c7",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_6.png",
+    "bytes": 4122,
+    "sha256": "af5b29ff1296a4f3175f569ecc3396230eee70c7901773ade39bf4fb70dbeabd",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_3.png.import",
+    "bytes": 1015,
+    "sha256": "bece4ad682856208ce643493ec17a8508a1e33f69091a456cdcfddde0946ae05",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_2.png.import",
+    "bytes": 1016,
+    "sha256": "d6321a08d51aef585782106fccbed0240502990bd4484627d6b0bd084902a698",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_5.png.import",
+    "bytes": 1016,
+    "sha256": "76a30d518fcd51d765a2abe3bc2aed5377ec770dae0e611771648a62e35a64b3",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_4.png.import",
+    "bytes": 1016,
+    "sha256": "baeea39e96685884d9c64b04c03eb00b9c612e5654b39b8c95cc0b1aa67e001d",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_1.png.import",
+    "bytes": 1016,
+    "sha256": "892e831022f3e50551930e209493e735fe16d230a9e82ee752694d0a97b2a4fc",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/01_demon_idle/demon_idle_6.png.import",
+    "bytes": 1016,
+    "sha256": "d724cf43f20a6af786335871fe8c510aae1492057528eb27914faadb389d0d35",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_1.png",
+    "bytes": 3863,
+    "sha256": "275d33ba302bd943dd5d72026720393562aa0a2872cfe895ae78b06db4fbbf87",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_10.png",
+    "bytes": 3781,
+    "sha256": "a1aff3fedcd2ffdf4b6e5cb25b042df05d7b96ca978a3ea90b0769b9040ea916",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_11.png",
+    "bytes": 3634,
+    "sha256": "1a0c4d2489154f480df118bad6a67b819c7f573c84fa202db29720304616cae4",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_12.png",
+    "bytes": 3772,
+    "sha256": "19840754cb20d2b18c2de3b14aaf1eeb44f9a83839d78a9688ca1a68d2471ac1",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_2.png",
+    "bytes": 3766,
+    "sha256": "ad183226ee9f820cdcd1fc887811326ea568cbfe6ffdf0408c5c11121ad98f0a",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_3.png",
+    "bytes": 3832,
+    "sha256": "15fa8e36762ec9d3f0f3c40a1f697e8deecb485af9d859469128040318028c3a",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_4.png",
+    "bytes": 3714,
+    "sha256": "f41fb0cdf3fd537f50864e4248581dbec1ee5fe62d7322588349660bec7a1bdc",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_5.png",
+    "bytes": 3845,
+    "sha256": "069983236dd618fabf72107166c9ff2f0a3a14d6d4a4d85e0d910ab60f8fcc14",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_6.png",
+    "bytes": 3822,
+    "sha256": "0f86443d243cab78c7c37159dfdc86b95fe22fd48e937287be5605d6ede18039",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_7.png",
+    "bytes": 3916,
+    "sha256": "2addf1b56bff458e825c8b2662837ff39272cc2f96ec1904479add00dd4fe7d1",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_8.png",
+    "bytes": 3897,
+    "sha256": "3c0abef2ff4363067cfe8dae17779179b2da410920af9b81da971f73128400fc",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_9.png",
+    "bytes": 3897,
+    "sha256": "1abf38c3a8f30eb9113e2a4ea4a2a94c1a4a0270c74b4102597fb6783be99a43",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_3.png.import",
+    "bytes": 1016,
+    "sha256": "c22fa077c5847a8073f1b65f9929a78ad719cf79e6697af49a1dfd561236db81",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_1.png.import",
+    "bytes": 1016,
+    "sha256": "4db684d7544ba9cf839b2a0a0367337b751838ee3f5b147105a76ddf9288281a",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_2.png.import",
+    "bytes": 1016,
+    "sha256": "b6de4b13162bfcb310fcfdd9e73adfd55ea01b42aa3a3f98744d9ff2cc8df207",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_6.png.import",
+    "bytes": 1016,
+    "sha256": "8875d36f608c94e4933dadef5c002da69625ab56fade1f39e7643189192da658",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_5.png.import",
+    "bytes": 1016,
+    "sha256": "46b9b5d1c0586306c913be5874d7b9780b6314ad8700f36ff6c4821a0438e480",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_4.png.import",
+    "bytes": 1015,
+    "sha256": "87ac546869cf7bd6056225ca3a55db3e955990f7090ea5481db2cf9101ce8853",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_7.png.import",
+    "bytes": 1016,
+    "sha256": "8adb27bce02fc060f1b8bccd380b3852e9b46c17d2032958e108e58e9f960bf8",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_8.png.import",
+    "bytes": 1016,
+    "sha256": "89406ff10860d860c165f543dd01b213b8d99b0c8b82aec13649c37a29901e74",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_9.png.import",
+    "bytes": 1016,
+    "sha256": "6137cf994ed2c1f0c6a318bbd43f36b5568a957b73cdc34aef083c784fa0df35",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_10.png.import",
+    "bytes": 1019,
+    "sha256": "3bbebcaf5ede353a958c3938dc299b47f82904c172c8689787a057895bef5704",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_11.png.import",
+    "bytes": 1019,
+    "sha256": "bcb5a5b92b0838bc65ab83c87456c07fd222fab4ebbaa7fa037acea9fcbebb43",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/02_demon_walk/demon_walk_12.png.import",
+    "bytes": 1019,
+    "sha256": "c23800f7c5c9f8426e3e46a93f002416a9b6a3db3bde031d6728b06e60d88cf9",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_1.png",
+    "bytes": 4120,
+    "sha256": "f2a6157883a88393fb553c226669f50c2eb71ceba0a20a0bf741ac4ba7f43fcb",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_10.png",
+    "bytes": 4872,
+    "sha256": "6944fc63e3631737eb85e5041f8865a58f2d0010878e28cb67f2acaa7830f49a",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_11.png",
+    "bytes": 4470,
+    "sha256": "2761a0b411a8a310efcc4aa850a078616ab77dec8da322882a569b5beee5a76f",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_12.png",
+    "bytes": 4103,
+    "sha256": "f8d881e3a277b0aedaba7658745cb001cbad9162ab8602d627ad6dcc42285748",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_13.png",
+    "bytes": 3901,
+    "sha256": "3b3792c2b83020f66e3701e68c8ddebc86b92b51b50c18f65a489c551effcc90",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_14.png",
+    "bytes": 3954,
+    "sha256": "18ada89d59d670d507106a3fd3e0d13c27a3c44b459cc4251fa44ae770bc1653",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_15.png",
+    "bytes": 4169,
+    "sha256": "d9f7a67a3e7f14ba16d30555d690c704f2d52bd3bd6ca166dee9bf0bd022fc08",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_2.png",
+    "bytes": 3998,
+    "sha256": "983d8b86bf19c9292551a6cb5ef0de8bbbd32925745dc5839480ae0bb9e3db9e",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_3.png",
+    "bytes": 4289,
+    "sha256": "49eaa12868e76ee77de6795b9b58554dd160c7b340aee936e1868f76cfa7ce2b",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_4.png",
+    "bytes": 4110,
+    "sha256": "a3a8c0f229b451d8bb9250f407150e43d3a0668d976f4a35a86a35a18dc78de7",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_5.png",
+    "bytes": 4033,
+    "sha256": "ce60687a6ceeac62a2fdd7f1eb844e86829ddead8f0375b0cb39b41863bd7c31",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_6.png",
+    "bytes": 3830,
+    "sha256": "86327f7c429415c8307fa70293ca7432c5c6e371df9f31a24fa75cdc1e40892c",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_7.png",
+    "bytes": 3902,
+    "sha256": "df72b0af2b5bb1878b6f135695245cd28c21211d322389ac005a158445b7af56",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_8.png",
+    "bytes": 4129,
+    "sha256": "06a510a71e8002848a6813e99785ad288bb5a7761d9d5a70f963854cc0527d92",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_9.png",
+    "bytes": 4170,
+    "sha256": "02a74bece44fe1797a670d0d0c700b0f3329671e1d7ad0605c8f1d952b1ae160",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_15.png.import",
+    "bytes": 1026,
+    "sha256": "8c44391ce7fb9138513c964f46c008d639820122b4adcd4417df259c7b77aa38",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_14.png.import",
+    "bytes": 1027,
+    "sha256": "1cce8494144b23376c7615e4d1c29cb2f774ee639e22ecfab77eb1592c9dea46",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_1.png.import",
+    "bytes": 1024,
+    "sha256": "cfeac253d13e49765bfafdd607c8995b2bf79b3b5c63ec6d79c2eaad2a892656",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_4.png.import",
+    "bytes": 1023,
+    "sha256": "f43db5340d09299da41b9111e3a4c5a927c942eb37075a769895db4d32efb4ee",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_2.png.import",
+    "bytes": 1023,
+    "sha256": "da5939823825836868268160babc93d17441d211f1b33acd8025ae50d3d158a9",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_3.png.import",
+    "bytes": 1024,
+    "sha256": "8d2389bef3bf2d8c2b96184bb22bdc79e19dce2b5081309ff7e73d414a795012",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_6.png.import",
+    "bytes": 1024,
+    "sha256": "af9a0a734dbba1304399456ee7511ab8bb0d690ce27ead9c554ee3ccfd57c079",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_5.png.import",
+    "bytes": 1023,
+    "sha256": "165685255b6de0a36c06b2ecd82ae04f3ba9ab244ad46391a52c57f7cb10244a",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_7.png.import",
+    "bytes": 1024,
+    "sha256": "b369bb2e6bf7b0ba9a33f3ad85b30a0e44e68c421f2f592e21e997241b8b0d8e",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_8.png.import",
+    "bytes": 1024,
+    "sha256": "17f9d09973d95a3bbda78e5c9a16cf294a6d7ff75cdcd28c8e89ef4f4b2406a8",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_9.png.import",
+    "bytes": 1024,
+    "sha256": "a9dcc73d2eb5ad1d052c9f79d5794eabba0f3c16cc558d4098bad762ab52f2cd",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_10.png.import",
+    "bytes": 1027,
+    "sha256": "44361389119b1b7847185f2b39d0b130ded288bb4052523b497e97d6dce39fb0",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_11.png.import",
+    "bytes": 1027,
+    "sha256": "1a996e78eb45d6ca3f61490f23bc609e7f3df26331151ec71add2ff41dee2ca7",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_12.png.import",
+    "bytes": 1027,
+    "sha256": "4863bcf93affa7cae3a0ac63a22c73b04cb4fe5e506142ce076bac1d6dc4dc7a",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/03_demon_cleave/demon_cleave_13.png.import",
+    "bytes": 1026,
+    "sha256": "8d3bf489c9399267f3670f567aad14bf3810230e11a9d40dcbe3483731387707",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_1.png",
+    "bytes": 4373,
+    "sha256": "dd51174508b1c610e1ad171221b904b7a0551b5f4e120e657122052933d9e3c4",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_2.png",
+    "bytes": 4282,
+    "sha256": "73abc1428c0a2ad8c1bbf7aa5827b09a1d2d66e2e43f934ec7d77c166cffa4d2",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_3.png",
+    "bytes": 4491,
+    "sha256": "c5070fcae4f2655364eebd61a756886bf17a5d03b68c17b6cd2af61865cf2cfe",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_4.png",
+    "bytes": 4422,
+    "sha256": "8ad11426255ad764ef28f824e67b05a10875fc1d27916f5c111adc904c22521a",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_5.png",
+    "bytes": 4068,
+    "sha256": "122eb7824659d24c443a3068fa719898ddc5cdc3d8bf339fecfb023140680f4b",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_3.png.import",
+    "bytes": 1032,
+    "sha256": "e297478f4004efef32e6e80f9555284ab74fe823e1b2ccf87871baf5349fbe4b",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_1.png.import",
+    "bytes": 1032,
+    "sha256": "1ab1c5419e6783cf73ce01ba6ed392c972424948d33dad97711038873ad8c3de",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_4.png.import",
+    "bytes": 1032,
+    "sha256": "e09200aae4e4c161a50a67842fe725eb55e4e5a070e2afc315a5fea2ec9ac337",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_2.png.import",
+    "bytes": 1031,
+    "sha256": "3f3ba3b1295eb098cf51ee624787d2a192acc89c99f00c87934bd072d3e12561",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/04_demon_take_hit/demon_take_hit_5.png.import",
+    "bytes": 1032,
+    "sha256": "3db040d5e413b76bfea3d172512f1d2c6152211cdef1e86097babd434c77769b",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_1.png",
+    "bytes": 3474,
+    "sha256": "a04c9c62e917b73ea03bebeef734cc3d3ba10ae773d7a43a8a7dd8635751b98d",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_10.png",
+    "bytes": 5739,
+    "sha256": "b252e3c239d519b15dc7982963449ba81efe97947a530568d0d25133f2dd1e55",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_11.png",
+    "bytes": 4245,
+    "sha256": "2c07fc9f06d115573ef7445ebb7f970203a8c8559b36fa4f0a5007755fd0667a",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_12.png",
+    "bytes": 2727,
+    "sha256": "8a23e73371d93e99a6d7edd42dfb3def4dd9465885bb0c6505e875f90b6bdab7",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_13.png",
+    "bytes": 2671,
+    "sha256": "f118591b4dce11aadcc8d44fcfbda5572ba1fb5e403ef83b154e5492606210eb",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_14.png",
+    "bytes": 2694,
+    "sha256": "c99ff769dfb648259d9dfd42d32fcbabaca78e3a088753f2d1adffd97c2b6538",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_15.png",
+    "bytes": 2618,
+    "sha256": "0201b7637d0b837d460f4d7c5947aee0c82ef2b36cf0b76a3cf3d6bf6d57bf01",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_16.png",
+    "bytes": 1571,
+    "sha256": "e1d7bf39054b605d87b358f6e824d6fe60a60ca16c9f6b6b85d4d5af7643bcf1",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_17.png",
+    "bytes": 1166,
+    "sha256": "8c6a3bce1435c09fc1c67231735268d0a0184619409e8498c2a380f0dcbbd7bb",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_18.png",
+    "bytes": 803,
+    "sha256": "9a207f9fe175c9d805fd3d92bd1779993f113d869b9cf56dd47e4bf3a4e7c576",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_19.png",
+    "bytes": 624,
+    "sha256": "4f72dfe1e2b115d4401a9ed3ba2c2557f447ce6e6c0461ea9effdf25e03784d3",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_2.png",
+    "bytes": 3611,
+    "sha256": "125fce8f70d56da23d6e468f9c053a12f0095c3d2a7f5c1ed51b8848dd134d23",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_20.png",
+    "bytes": 453,
+    "sha256": "b672f40aa5ffd17ab771cb15926148aedb792b52f938f0b006c576a160dcb6db",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_21.png",
+    "bytes": 340,
+    "sha256": "590ca5b5b978478d7b0e44851e882a3eec9278b397d22f87a1fb87f2771de882",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_22.png",
+    "bytes": 340,
+    "sha256": "590ca5b5b978478d7b0e44851e882a3eec9278b397d22f87a1fb87f2771de882",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_3.png",
+    "bytes": 3385,
+    "sha256": "30ad2e4e8c0d932af944ada7a14dafef4a6c292bc53560fdcacd81c105cffb33",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_4.png",
+    "bytes": 3726,
+    "sha256": "86726a5544683426fb62034d69d8cf0af76aa7252fdfc7f9d9d7c0296aab50ec",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_5.png",
+    "bytes": 4542,
+    "sha256": "6fc9444052d5cdb7dd5c64093edd9f4fe367b3ec2f3d84d74d101c9bf9fda65b",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_6.png",
+    "bytes": 4421,
+    "sha256": "16b3eee9f5f1c431b6edc900d63ab0a823f8b67a68ebfdf22b6c97aabb910df5",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_7.png",
+    "bytes": 4600,
+    "sha256": "d260dbd44a6687c0e50ad90f978f1ab4fd46623b966763c79fd9cf81fc8b1114",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_8.png",
+    "bytes": 4868,
+    "sha256": "ccc3a0c7b5ee72ba35a513418dbe6a382686ccd09a91e7dd81b90025ab05b440",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_9.png",
+    "bytes": 5699,
+    "sha256": "a1bc86aa54e51b4f638c08ac4078228664a2d825f3ff09ce21c1c2be6532c855",
+    "purpose": "Unchanged supplied reference/source asset; not used by runtime boss."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_3.png.import",
+    "bytes": 1020,
+    "sha256": "8f7341f79f179219cf53e7ea9237df62317d8e57ffc101b10be19421bc0f4f96",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_2.png.import",
+    "bytes": 1019,
+    "sha256": "194889843e983ab3637cd2581ab580b0b930f0f6f9b4e963619b0c61fb0f20ee",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_1.png.import",
+    "bytes": 1018,
+    "sha256": "ed1e3ebabdfc18c3c55de5575afe28de5eb09f3bd77f54a426863f5b6c21a56f",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_4.png.import",
+    "bytes": 1020,
+    "sha256": "7e87b20a59ad3dbe1bb6e9f88b07722865d2161512e10382ca3f200753235ed2",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_5.png.import",
+    "bytes": 1020,
+    "sha256": "745c2b2acde6f55edb1228c7ef1dd843b881abe44b506a08ae5170f08a64574b",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_11.png.import",
+    "bytes": 1023,
+    "sha256": "89f0004fa661f6370e9d1b3630e1feebe3151a5aa956b21b2420dfaac9620ad4",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_7.png.import",
+    "bytes": 1020,
+    "sha256": "510c8dc67b3dffaf70f68993704bb249f89fae73d7e58ebbaedaaec1d61131a8",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_14.png.import",
+    "bytes": 1023,
+    "sha256": "abd674982c9f42de26a0c40961536c88cf1036f24e6397fe1f536917cb17afa6",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_15.png.import",
+    "bytes": 1023,
+    "sha256": "bd0d361125703fc99b4ef1da0194bbf2408b079fd9ada2edbe01750a73c4ab94",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_6.png.import",
+    "bytes": 1020,
+    "sha256": "0fdfb0250073bb0d756c2fb502a7d6c64c1dfe6ce8825dd0d29df52fac229a27",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_17.png.import",
+    "bytes": 1023,
+    "sha256": "048f70ca44c4136d6aad3686d4c211c9b965e92c4d956251a1dea0ccc1136a2a",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_16.png.import",
+    "bytes": 1023,
+    "sha256": "0b268df5db479ca3ff73b446395da3d7df74ad2d8d38035115a3403d361b89d1",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_13.png.import",
+    "bytes": 1023,
+    "sha256": "291315d1b93627976f7c9b5a17933196c7db94206911b912196568af53510c81",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_9.png.import",
+    "bytes": 1020,
+    "sha256": "d673b236c9bfb36673945260f28964e7015653d723d9a7d2ec18f74589b7a6f6",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_10.png.import",
+    "bytes": 1023,
+    "sha256": "4871a9b514300688606d89e34a9d8ac303e90c267b797345e0ef6d94434eca77",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_8.png.import",
+    "bytes": 1020,
+    "sha256": "ac030920a6008c52c05127f3189ddd2652d9b54027a245edad50587b867017d1",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_12.png.import",
+    "bytes": 1023,
+    "sha256": "77716e15a9a7d84bbd3b50f9fa800f22f4f0931ea39863cf88879d76a554b02e",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_21.png.import",
+    "bytes": 1023,
+    "sha256": "35f5d1294170d1288cbb77cc834f11e1e8042caaee92b0a50adf9d10624f3b98",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_22.png.import",
+    "bytes": 1023,
+    "sha256": "9806c0560c4968217bd0eeb183ba218c4bcf8ae8a24b6bb5dde1f63a7355cb70",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_20.png.import",
+    "bytes": 1023,
+    "sha256": "4c70ffaf2df87dc4c81617adb90145e2b74ea89812629252427103064a48839d",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_19.png.import",
+    "bytes": 1023,
+    "sha256": "d2668a5d0484455c9975cd9c44e68b9169ddf697297a3ac663ec56eaae34030f",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/individual sprites/05_demon_death/demon_death_18.png.import",
+    "bytes": 1022,
+    "sha256": "f21d0b849dd1374a142151b415d5b10bc01a04071c56dc31846061c7c95df9bc",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/spritesheets/demon_slime_FREE_v1.0_288x160_spritesheet.png",
+    "bytes": 160647,
+    "sha256": "272110dbc97c487fe8574bd7c883d3a876113ea8f3d0128f0d0be943ed022392",
+    "purpose": "Supplied sheet used by Demon Slime; unchanged user asset."
+  },
+  {
+    "path": "assets/monsters/boss_demon_slime_FREE_v1.0/spritesheets/demon_slime_FREE_v1.0_288x160_spritesheet.png.import",
+    "bytes": 1082,
+    "sha256": "227ae789fc732dc681a08022c27113b037b81697b4e5a00e97b01c53709825a9",
+    "purpose": "Godot Editor-generated import companion retained; original user artwork unchanged."
+  }
+]

@@ -1,0 +1,29 @@
+inventory_check-console.log: 15 failures identical to pre-art HEAD UI baseline; no new failing labels.
+FAIL insufficient SP cannot enchant
+FAIL one choice consumes exactly its quoted SP
+FAIL pending offers and spent enchant SP persist
+FAIL saved inventory with empty main slot equips the original Blade
+FAIL catalog has original Blade plus four elemental main types and two neutral offhands
+FAIL existing line upgrade consumes SP without adding a fourth line
+FAIL Blade keeps purchasing 50 times beyond rank ten with exact quoted SP spending
+FAIL matching resonance plus charm buffs elemental skill
+FAIL wrong element gets charm only
+FAIL equipped item uses a fitting readable text badge
+FAIL P opens cheat menu
+FAIL inventory cannot take pause owned by settings
+FAIL haste enchant reduces actual skill cooldown
+FAIL resonance and affliction enchants buff matching skill damage and status duration
+FAIL existing five boss units still award exactly 100 EXP
+settings_menu_check-console.log: 12 failures identical to pre-art HEAD UI baseline; no new failing labels.
+FAIL HUD shows rebound skill slot key
+FAIL cancel restores bindings
+FAIL cancel restores mixer
+FAIL mode change requires confirmation
+FAIL confirmation traps keyboard focus
+FAIL timeout restores original window mode
+FAIL timeout dismisses confirmation
+FAIL Escape reverts risky display mode
+FAIL confirmed 960x540 window size
+FAIL write failure is surfaced instead of claiming saved
+FAIL Escape resumes gameplay
+FAIL existing Skill Tree opens normally

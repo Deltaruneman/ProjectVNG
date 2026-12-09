@@ -1,0 +1,6 @@
+Built-in image_gen; transparent background requested; no external reference bitmap; original generated artifact copied unchanged into project.
+Original: C:/Users/BaoHo/.codex/generated_images/01a241ef-4f06-70c3-b224-92edfd2ea674/exec-6e1d5b31-157c-4abc-a2e8-d747e79b46a4.png
+Consumer: ui/mentor_guide.gd contextual helper portrait. Human/mentor aesthetic acceptance not inferred.
+
+Final prompt:
+Create a single production-ready square UI portrait bitmap for the pixel-art action RPG Tower of Arcana. A friendly spectral fox archivist guide, bust portrait, three-quarter view facing right. Cream fox fur, very readable bright eyes, midnight indigo hood with restrained antique gold trim, one tiny cyan rune pendant, warm confident expression. Match a 2.5D dark-fantasy dungeon game with KayKit stone architecture and small pixel-art fox characters. Crisp deliberate pixel clusters, limited refined palette (indigo, warm cream, antique gold, cyan accent), no painterly blur, no gradients that imitate photography. Centered bust fills square, cropped at chest, clean silhouette at a tiny 48-pixel display size, generous 8% transparent margin. Truly transparent background. No scenery, no text, no letters, no border, no UI mockup, no sprite sheet, no extra characters. The portrait will be used in a compact contextual helper card; prioritize appealing face and clarity.

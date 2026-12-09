@@ -1,0 +1,5 @@
+undead_executioner: Đã lâu rồi không có ai vượt qua được đám lính gác của ta.
+foxy: Ngươi đang canh giữ thứ gì ở nơi này?
+undead_executioner: Nếu muốn biết, hãy tự mình vượt qua ta!
+[signal arg="story_done"]
+[end_timeline]

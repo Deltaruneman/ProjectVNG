@@ -1,0 +1,369 @@
+levels/level_1/basement_1.tscn — Authored compact B1 rooms/connectors/spawns, stable rewards/checkpoint/story, crate puzzle/clues/secret boss return/objective and area HUD; incoming painted cells preserved.
+levels/level_1/basement_2.tscn — Authored compact B2 rooms/connectors, stable native IDs, mixed encounter/crate puzzle/secret boss return/objective and area HUD.
+levels/level_1/basement_3.tscn — Local area HUD/room bounds only; original cells/encounter/transition retained.
+levels/level_1/castle.tscn — Local area HUD and height-separated native ground/upper room names only.
+levels/level_1/castle_b2.tscn — Local area HUD/room/secret/cloud-gate names, removal of old room-name signs; original cells/stair/gameplay retained.
+levels/level_1/castle_summit.tscn — Local summit name HUD with existing separate landing scene unchanged.
+levels/level_1/basement_expansion/hidden_passage.gd — Condition-responsive nearby crack/green-light clue; existing F physical opening/discovery/save retained.
+levels/level_1/basement_expansion/boss_room.tscn — Remove floating secret-boss room nameplate; encounter unchanged.
+levels/level_1/basement_expansion/slime_room.tscn — Remove inherited floating Slime room label override; original waves/boss retained.
+levels/level_1/basement_compact/return_passage.gd — Explicit post-victory F teleport to same-floor main junction preserving HP/gold/checkpoint.
+levels/level_1/basement_compact/return_passage.tscn — Editable return arch, interaction reach and action sign.
+levels/level_1/basement_compact/route_guide.gd — Local actionable main objective and gold next-door cue; no unrevealed-secret marker, current crate objective.
+levels/level_1/basement_compact/b1_skirmish.tres — One richer mixed B1 optional wave using existing enemies, unique resource identity.
+levels/level_1/basement_compact/b2_skirmish.tres — One richer mixed B2 optional wave using existing enemies, unique resource identity.
+levels/level_1/basement_compact/box_puzzle.gd — Local authored puzzle board, obstacle/goal rules, tweened body, full-board undo/reset, requested hints, save/death migration and stable unique reward.
+levels/level_1/basement_compact/box_interaction.gd — Valid live F interaction, facing arbitration between crates and Undo/Reset/Hint input guards.
+levels/level_1/basement_compact/box_crate.tscn — Native crate visual/body and adjacent F interaction reach.
+levels/level_1/basement_compact/box_room.tscn — Editable saved crate/goal/stone/grid-inlay/button nodes inside the existing compact room.
+levels/objects/experience_point/floor_clear_chest.gd — Narrow shared reward-presentation hooks; original unique roll/save-before-animation/pending drop/cleanup logic retained.
+levels/objects/experience_point/floor_clear_chest.tscn — Native hinged chest visual instance with hidden legacy Sprite3D for compatible callers.
+levels/objects/experience_point/dungeon_chest.gd — Presentation-only smooth authored lid hinge, existing chest-open audio and restrained light.
+levels/objects/experience_point/dungeon_chest.tscn — Existing CC0 wood/iron chest model, shadow/glow and existing TomMusic sound.
+levels/objects/layouts/archive_chamber.tscn — Measured ResearchDesk/ArchiveBoxes collider coverage correction in shared layout prefab.
+levels/objects/layouts/crypt_chamber.tscn — Measured prison-bed collider coverage correction in shared layout prefab.
+scenes/player/player.gd — Keyboard attack explicitly selects keyboard aim context; existing hold-repeat and targeting retained.
+scenes/player/parry.gd — Nonlegacy guard uses neutral body and real equipped weapon; old parry timing/source/success/legacy/cleanup retained.
+scenes/player/weapon/floating_blade.gd — Equipped guard pose at existing camera-plane hand grip with ordinary-pose restoration.
+ui/inventory_menu.gd — Noto fonts, pinned selected item/actions, separately scrolling descriptions, responsive columns/minimum-size layout, contextual Q/explicit Close.
+ui/control_guide.gd — Explain held-J/held-mouse normal attacks and keyboard auto aim.
+ui/readable_theme.tres — Global Vietnamese-readable Noto Sans fallback theme.
+ui/area_name_hud.gd — Stage-local lower-left name HUD with viewport/hotbar clearance, floor heading and pause/talk/death/loading visibility; no progress writes.
+ui/area_name_hud.tscn — Reusable local area-name CanvasLayer prefab.
+ui/area_name_region.gd — Inspector-editable names/priority, native BoxShape3D or custom bounds and reveal visibility checks.
+tests/basement_fixture_helpers.gd — Extracted native scene/physics/F/damage/capture helpers plus independent crate-solution input helper.
+tests/basement_compact_check.gd — Current rendered compact native fight/puzzle/vault/boss/return/save/checkpoint/main-transition fixture.
+tests/basement_expansion_check.gd — Compatibility entry point to current compact fixture, old loop body archived.
+tests/basement_expansion_editing_check.gd — Compact scene edit/save/reopen and physical safety probes; isolation/coordinate updates.
+tests/basement_wave_check.gd — Current spawner counts; actual spawn-signal spacing; initialized Player FSM and safe fixture unload.
+tests/basement_route_story_check.gd — Fix synthetic Dialogic text-reveal cancellation race in existing story/transition fixture.
+tests/demon_slime_boss_check.gd — Compact arena coordinates/isolation/render timing in existing two-phase boss fixture; production boss unchanged.
+tests/review_inventory_check.gd — Actual resized menu action visibility/clicks/potion/close and Vietnamese glyph checks.
+tests/inventory_footer_check.gd — Existing potion/enchant/Esc regression adapted for pinned action lookup and separate description space.
+tests/review_prop_audit.gd — Capture real imported visual AABBs versus authored furniture collider dimensions.
+tests/review_combat_check.gd — Actual five-weapon right-click parry, held-J native contact and Player/furniture collision probes.
+tests/box_puzzle_check.gd — Actual F puzzle routes, deliberate ordering mistake, Undo/Reset/Hint, death/save/old clear migration and unique chest opening.
+tests/box_puzzle_reference.json — Independent authored boards and shortest-push/physical-walk reference solutions.
+tests/chest_visual_check.gd — Actual room art comparison/lid/unique reward cleanup evidence.
+tests/area_name_hud_check.gd — Six-stage region/hidden name/floor/lifetime/pause/resized lower-left HUD checks.
+tests/castle_b2_rooms_check.gd — Only broaden disposable-directory guard for existing203native room/secret/return regression.
+tests/castle_b2_check.gd — Only broaden disposable-directory guard for existing28native stair timing/pause/cancel/arrival regression.
+assets/fonts/Noto/NotoSerif.ttf — Official Noto font binary with Vietnamese glyphs, OFL1.1.
+assets/fonts/Noto/NotoSans.ttf — Official Noto font binary with Vietnamese glyphs, OFL1.1.
+assets/fonts/Noto/OFL-Serif.txt — Bundled corresponding Noto SIL OFL1.1 license.
+assets/fonts/Noto/OFL-Sans.txt — Bundled corresponding Noto SIL OFL1.1 license.
+assets/fonts/Noto/SOURCES.json — Official Noto source/download/SHA256 provenance.
+project.godot — Declare only GUI readable_theme; incoming source settings preserved, disposable test isolation remains separate.
+tests/box_puzzle_reference.cjs — Read-only independent push BFS; no scene/map generation or writes.
+levels/level_1/basement_expansion/hidden_passage.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+levels/level_1/basement_compact/return_passage.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+levels/level_1/basement_compact/route_guide.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+levels/level_1/basement_compact/box_puzzle.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+levels/level_1/basement_compact/box_interaction.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+levels/objects/experience_point/floor_clear_chest.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+levels/objects/experience_point/dungeon_chest.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+scenes/player/player.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+scenes/player/parry.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+scenes/player/weapon/floating_blade.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+ui/inventory_menu.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+ui/control_guide.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/basement_fixture_helpers.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/basement_compact_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/basement_expansion_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/basement_expansion_editing_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/basement_wave_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/basement_route_story_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/demon_slime_boss_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/review_inventory_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/inventory_footer_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/review_prop_audit.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/review_combat_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/box_puzzle_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/chest_visual_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/castle_b2_rooms_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+tests/castle_b2_check.gd.uid — Normal editor-generated Godot script UID sidecar; no manual managed-cache edit.
+assets/fonts/Noto/NotoSans.ttf.import — Normal editor-generated font import settings/identity sidecar.
+assets/fonts/Noto/NotoSerif.ttf.import — Normal editor-generated font import settings/identity sidecar.
+docs/basement-expansion-editing.txt — Current user authoring guidance, stable IDs/coordinates and editable AreaNames/HUD fields.
+docs/castle-b2-editing.txt — Current user authoring guidance, stable IDs/coordinates and editable AreaNames/HUD fields.
+specs/001-integrate-basement-stage/tasks.md — Cumulative recorded pre-implementation scope/AC, ownership/integration/verification/history/limits and exact included-file record.
+specs/001-integrate-basement-stage/validation.md — Cumulative recorded pre-implementation scope/AC, ownership/integration/verification/history/limits and exact included-file record.
+docs/project-changes-2026-11-14.txt — Cumulative recorded pre-implementation scope/AC, ownership/integration/verification/history/limits and exact included-file record.
+.godot/uid_cache.bin — Incoming/normal source-editor indexing cache change retained, never hand-edited or discarded.
+.godot/scene_groups_cache.cfg — Incoming/normal source-editor indexing cache change retained, never hand-edited or discarded.
+docs/validation/review-usability-2026-12-04/README.md — Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.
+docs/validation/review-usability-2026-12-04/results.json — Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.
+docs/validation/review-usability-2026-12-04/hashes.json — Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.
+docs/validation/review-usability-2026-12-04/asset-provenance.json — Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.
+docs/validation/review-usability-2026-12-04/area-name-regions.json — Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.
+docs/validation/review-usability-2026-12-04/incoming-invariants-final.json — Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.
+docs/validation/basement-compact-2026-12-04/README.md — Current behavior/evidence/asset/region/hash/preservation report; historical version is distinguished.
+docs/validation/review-usability-2026-12-04/manifest.json — Exact included-file/purpose inventory and retained incoming-work boundary.
+docs/validation/review-usability-2026-12-04/file-record.txt — Readable exact per-file/purpose record reproduced in the cumulative ledger.
+docs/validation/review-usability-2026-12-04/ui__inventory_menu.gd.before.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/project.godot.before.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/scenes__player__parry.gd.before.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/scenes__player__weapon__floating_blade.gd.before.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/scenes__player__player.tscn.before.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/scenes__player__states__weapon_attack.gd.before.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/ui__control_guide.gd.before.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/scope.txt — Recorded implementation scope/layout and retained incoming cell data.
+docs/validation/review-usability-2026-12-04/ui-before-console.log — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/ui-before-stderr.log — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/ui-before.log — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/ui-before-exit.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/before-review-ui-1280x720.png — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/before-review-ui-720x1280.png — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/before-review-ui-720x720.png — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/font-import.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-after-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-after-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-after.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-after-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-final-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-final-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-final-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/prop-audit.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/prop-audit-result.json — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/after-review-ui-1280x720.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/review-usability-2026-12-04/after-review-ui-720x1280.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/review-usability-2026-12-04/after-review-ui-720x720.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/review-usability-2026-12-04/levels__objects__layouts__crypt_chamber.tscn.before.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/levels__objects__layouts__archive_chamber.tscn.before.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/combat-first-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-first-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-first.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-first-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-second.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-second.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-second.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-second.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/import-new.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-third.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-third.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-third.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/combat-third.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/chest_visual_check-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/chest_visual_check-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/chest_visual_check-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/chest_visual_check-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/review_combat_check-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/review_combat_check-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/review_combat_check-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/review_combat_check-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/review_inventory_check-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/review_inventory_check-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/review_inventory_check-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/review_inventory_check-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/chest-new-closeup.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/review-usability-2026-12-04/chest-new-open.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/review-usability-2026-12-04/compact-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/compact-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/compact-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/compact-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/parry-pose-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/parry-pose-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/parry-pose-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/parry-pose-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/weapon-combo-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/weapon-combo-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/weapon-combo-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/weapon-combo-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/waves-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/waves-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/waves-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/waves-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/editing-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/editing-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/editing-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/editing-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/slime-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/slime-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/slime-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/slime-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/compact-revised.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/compact-revised.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/compact-revised.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/compact-revised.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-revised.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-revised.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-revised.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-revised.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-revised.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-revised.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-revised.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-revised.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/puzzle-final.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/puzzle-final.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/puzzle-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/puzzle-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-revised.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-revised.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-revised.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/ui-revised.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-final.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-accepted.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-accepted.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-accepted.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/inventory-footer-accepted.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/chest-accepted.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/chest-accepted.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/chest-accepted.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/chest-accepted.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/puzzle-accepted.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/puzzle-accepted.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/puzzle-accepted.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/puzzle-accepted.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/castle.before-area-hud.tscn.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/castle_b2.before-area-hud.tscn.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/castle_summit.before-area-hud.tscn.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/basement_3.before-area-hud.tscn.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/boss_room.tscn.before-area-hud.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/slime_room.tscn.before-area-hud.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/review-usability-2026-12-04/area-name-first.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/area-name-first.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/area-name-first.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/area-name-first.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/area_name_hud_check-accepted.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/castle_b2_rooms_check-accepted.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/castle_b2_check-accepted.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/basement_compact_check-accepted.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/area-name-basement-landscape.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/review-usability-2026-12-04/area-name-basement-portrait.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/review-usability-2026-12-04/area-name-castle-portrait.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/review-usability-2026-12-04/puzzle-b1.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/review-usability-2026-12-04/puzzle-b2.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/review-usability-2026-12-04/story-accepted.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-accepted.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-accepted.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/story-accepted.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/import-accepted.console.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/import-accepted.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/import-accepted.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_1.before.tscn.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/basement-compact-2026-12-04/basement_2.before.tscn.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/basement-compact-2026-12-04/scope.txt — Recorded implementation scope/layout and retained incoming cell data.
+docs/validation/basement-compact-2026-12-04/layout-scope.json — Recorded implementation scope/layout and retained incoming cell data.
+docs/validation/basement-compact-2026-12-04/import.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/expansion-fixture.before.gd.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/basement-compact-2026-12-04/editing-fixture.before.gd.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/basement-compact-2026-12-04/slime-fixture.before.gd.txt — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/basement-compact-2026-12-04/compact-first-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-first-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-first.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-first-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-second-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-second-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-second.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-third-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-third-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-third.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-second-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-fourth-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-fourth-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-third-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-fourth.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-fifth-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-fifth-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-fifth.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-fourth-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/compact-fifth-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/n187-b1-DemonSlime-wave1.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b1-DemonSlime-wave2.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b1-ForgottenCache-clue.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b1-mechanism-before.png — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/basement-compact-2026-12-04/n187-b1-mechanism-solved.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b1-objective.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b1-Ossuary-wave1.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b1-RelicVault-clue.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b1-return-main.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b2-ForgottenCache-clue.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b2-mechanism-before.png — Archived baseline/source/fixture snapshot; not final acceptance.
+docs/validation/basement-compact-2026-12-04/n187-b2-mechanism-solved.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b2-objective.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b2-RelicVault-clue.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b2-return-main.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b2-SealedArchive-wave1.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b2-Warden-wave1.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-b2-Warden-wave2.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n190-metrics.json — Measured native active-game route timing, not human orientation evidence.
+docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-final-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-final-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_wave_check-final-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_wave_check-final-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_wave_check-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_wave_check-final-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_route_story_check-final-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_route_story_check-final-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_route_story_check-final.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_route_story_check-final-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_compact_check-accepted-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_compact_check-accepted-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_compact_check-accepted.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_compact_check-resumed-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_expansion_editing_check-resumed-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/demon_slime_boss_check-resumed-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_wave_check-resumed-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed-console.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed-stderr.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/basement_route_story_check-resumed-exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/n187-demon-slime-phase1.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-demon-slime-phase2.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/n187-demon-slime-warning.png — Native rendered evidence image, conditions/current-vs-historical status in README/results.
+docs/validation/basement-compact-2026-12-04/waves-direct.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/story-clean.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/incoming-invariants.json — Read-only preservation comparison.
+docs/validation/basement-compact-2026-12-04/results.json — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-upgrade-scope.txt — Recorded implementation scope/layout and retained incoming cell data.
+docs/validation/basement-compact-2026-12-04/puzzle-first.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-first.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-first.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-second.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-second.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-second.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-first.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-second.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-third.stdout.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-third.stderr.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-third.log — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/basement-compact-2026-12-04/puzzle-third.exit.txt — Raw fixture/import log, stdout/stderr/exit or historical artifact; only lanes selected in current results.json count as acceptance.
+docs/validation/review-usability-2026-12-04/diff-check-final.txt — Final git diff --check output; exit0 with line-ending notices only, no whitespace error.

@@ -1,0 +1,6 @@
+desktop: PASS
+touch-laptop: PASS
+android-landscape: PASS
+android-portrait: PASS
+iphone-chromium: PASS
+MOBILE_AUTO_AIM_WEB_RESULT 5/5 (Chromium emulation, not physical phones or WebKit)

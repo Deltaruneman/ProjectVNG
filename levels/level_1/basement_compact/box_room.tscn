@@ -1,0 +1,188 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://levels/level_1/basement_compact/box_puzzle.gd" id="script"]
+[ext_resource type="Script" path="res://levels/level_1/basement_compact/box_interaction.gd" id="control"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/box_crate.tscn" id="crate"]
+[sub_resource type="StandardMaterial3D" id="stone"]
+albedo_color = Color(0.22, 0.27, 0.3, 1)
+roughness = 0.9
+[sub_resource type="BoxMesh" id="block"]
+size = Vector3(1.9, 1.5, 1.9)
+material = SubResource("stone")
+[sub_resource type="BoxShape3D" id="solid"]
+size = Vector3(1.9, 1.5, 1.9)
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.65, 0.46, 0.17, 1)
+metallic = 0.45
+[sub_resource type="TorusMesh" id="seal"]
+inner_radius = 0.55
+outer_radius = 0.78
+material = SubResource("brass")
+[sub_resource type="CylinderMesh" id="button"]
+top_radius = 0.5
+bottom_radius = 0.7
+height = 0.5
+material = SubResource("stone")
+[sub_resource type="SphereShape3D" id="reach"]
+radius = 1.1
+[sub_resource type="StandardMaterial3D" id="inlay"]
+albedo_color = Color(0.5, 0.43, 0.28, 1)
+[sub_resource type="BoxMesh" id="line"]
+size = Vector3(10, 0.018, 0.035)
+material = SubResource("inlay")
+[node name="BoxPuzzle" type="Node3D" node_paths=PackedStringArray("clear_reward", "boxes_root", "goals_root")]
+script = ExtResource("script")
+clear_reward = NodePath("ClearReward")
+boxes_root = NodePath("Boxes")
+goals_root = NodePath("Goals")
+[node name="ClearReward" type="Marker3D" parent="."]
+position = Vector3(-6, 1, 0)
+[node name="Instruction" type="Label3D" parent="."]
+position = Vector3(0, 3, -6)
+font_size = 24
+pixel_size = 0.01
+billboard = 1
+[node name="Hint" type="Label3D" parent="."]
+position = Vector3(0, 2.2, -6)
+font_size = 20
+pixel_size = 0.01
+billboard = 1
+[node name="Boxes" type="Node3D" parent="."]
+[node name="Crate0" parent="Boxes" node_paths=PackedStringArray("room") instance=ExtResource("crate")]
+room = NodePath("../..")
+[node name="Crate1" parent="Boxes" node_paths=PackedStringArray("room") instance=ExtResource("crate")]
+box_index = 1
+room = NodePath("../..")
+[node name="Goals" type="Node3D" parent="."]
+[node name="Goal0" type="Node3D" parent="Goals"]
+[node name="Seal" type="MeshInstance3D" parent="Goals/Goal0"]
+mesh = SubResource("seal")
+[node name="Light" type="OmniLight3D" parent="Goals/Goal0"]
+position = Vector3(0, 0.7, 0)
+light_energy = 0.7
+omni_range = 3.0
+[node name="Goal1" type="Node3D" parent="Goals"]
+[node name="Seal" type="MeshInstance3D" parent="Goals/Goal1"]
+mesh = SubResource("seal")
+[node name="Light" type="OmniLight3D" parent="Goals/Goal1"]
+position = Vector3(0, 0.7, 0)
+light_energy = 0.7
+omni_range = 3.0
+[node name="Obstacles" type="Node3D" parent="."]
+[node name="Stone1" type="MeshInstance3D" parent="Obstacles"]
+position = Vector3(0, 1.75, -2)
+mesh = SubResource("block")
+[node name="Body" type="StaticBody3D" parent="Obstacles/Stone1" groups=["path_blockers"]]
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="Obstacles/Stone1/Body"]
+shape = SubResource("solid")
+[node name="Stone2" type="MeshInstance3D" parent="Obstacles"]
+position = Vector3(0, 1.75, 0)
+mesh = SubResource("block")
+[node name="Body" type="StaticBody3D" parent="Obstacles/Stone2" groups=["path_blockers"]]
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="Obstacles/Stone2/Body"]
+shape = SubResource("solid")
+[node name="Stone3" type="MeshInstance3D" parent="Obstacles"]
+position = Vector3(0, 1.75, 2)
+mesh = SubResource("block")
+[node name="Body" type="StaticBody3D" parent="Obstacles/Stone3" groups=["path_blockers"]]
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="Obstacles/Stone3/Body"]
+shape = SubResource("solid")
+[node name="Undo" type="Area3D" parent="." node_paths=PackedStringArray("room")]
+position = Vector3(-6, 1.25, 6)
+script = ExtResource("control")
+room = NodePath("..")
+action = "undo"
+[node name="Reach" type="CollisionShape3D" parent="Undo"]
+shape = SubResource("reach")
+[node name="Button" type="MeshInstance3D" parent="Undo"]
+mesh = SubResource("button")
+[node name="Label" type="Label3D" parent="Undo"]
+position = Vector3(0, 1, 0)
+text = "LÙI BƯỚC"
+font_size = 22
+pixel_size = 0.01
+billboard = 1
+[node name="Reset" type="Area3D" parent="." node_paths=PackedStringArray("room")]
+position = Vector3(0, 1.25, 6)
+script = ExtResource("control")
+room = NodePath("..")
+action = "reset"
+[node name="Reach" type="CollisionShape3D" parent="Reset"]
+shape = SubResource("reach")
+[node name="Button" type="MeshInstance3D" parent="Reset"]
+mesh = SubResource("button")
+[node name="Light" type="OmniLight3D" parent="Reset"]
+position = Vector3(0, 0.8, 0)
+light_color = Color(0.3, 1, 0.5, 1)
+light_energy = 0.8
+omni_range = 3.0
+[node name="Label" type="Label3D" parent="Reset"]
+position = Vector3(0, 1, 0)
+text = "ĐẶT LẠI"
+font_size = 22
+pixel_size = 0.01
+billboard = 1
+[node name="HintControl" type="Area3D" parent="." node_paths=PackedStringArray("room")]
+position = Vector3(6, 1.25, 6)
+script = ExtResource("control")
+room = NodePath("..")
+action = "hint"
+[node name="Reach" type="CollisionShape3D" parent="HintControl"]
+shape = SubResource("reach")
+[node name="Button" type="MeshInstance3D" parent="HintControl"]
+mesh = SubResource("button")
+[node name="Label" type="Label3D" parent="HintControl"]
+position = Vector3(0, 1, 0)
+text = "GỢI Ý"
+font_size = 22
+pixel_size = 0.01
+billboard = 1
+
+[node name="BoardInlay" type="Node3D" parent="."]
+[node name="Row0" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(0, 1.025, -5)
+mesh = SubResource("line")
+[node name="Column0" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(-5, 1.025, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("line")
+[node name="Row1" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(0, 1.025, -3)
+mesh = SubResource("line")
+[node name="Column1" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(-3, 1.025, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("line")
+[node name="Row2" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(0, 1.025, -1)
+mesh = SubResource("line")
+[node name="Column2" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(-1, 1.025, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("line")
+[node name="Row3" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(0, 1.025, 1)
+mesh = SubResource("line")
+[node name="Column3" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(1, 1.025, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("line")
+[node name="Row4" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(0, 1.025, 3)
+mesh = SubResource("line")
+[node name="Column4" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(3, 1.025, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("line")
+[node name="Row5" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(0, 1.025, 5)
+mesh = SubResource("line")
+[node name="Column5" type="MeshInstance3D" parent="BoardInlay"]
+position = Vector3(5, 1.025, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("line")

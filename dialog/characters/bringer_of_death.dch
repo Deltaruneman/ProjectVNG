@@ -1,0 +1,31 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(0.8, 0.55, 0.95, 1),
+&"custom_info": {
+	"prefix": "",
+	"sound_mood_default": "",
+	"sound_moods": {},
+	"style": "",
+	"suffix": ""
+},
+&"default_portrait": "normal",
+&"description": "",
+&"display_name": "Bringer of Death",
+&"mirror": false,
+&"nicknames": [""],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"normal": {
+"export_overrides": {
+"image": "\"res://dialog/portraits/bringer_of_death.tres\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "res://dialog/portraits/bringer_of_death.tscn"
+}
+},
+&"scale": 1.0
+}

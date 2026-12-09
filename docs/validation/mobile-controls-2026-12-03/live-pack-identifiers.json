@@ -1,0 +1,3310 @@
+{
+  "res://scenes/player/player.gd": {
+    "constants": [
+      "res://scripts/status_icons.gd",
+      0,
+      "active_%s_1",
+      "ArcanaComboMark",
+      null,
+      true,
+      "form",
+      "owner_id",
+      5.0,
+      "fire",
+      "evo_fire_ember",
+      4.0,
+      "ComboMarkLabel",
+      24,
+      8,
+      0.015,
+      0.0,
+      1.1,
+      "",
+      "Icon",
+      false,
+      1.4,
+      1.5,
+      0.24,
+      0.7,
+      "ice",
+      0.6,
+      "ComboRewardLock",
+      0.3,
+      16.0,
+      "wind",
+      8.0,
+      "lightning",
+      0.5,
+      1,
+      "ComboAttunement",
+      "res://scenes/objects/offhand_projectile.gd",
+      "res://scripts/item_catalog.gd",
+      "res://scenes/player/battle_vfx.gd",
+      "res://scenes/player/ultimate_cinematic.gd",
+      "res://scenes/player/ultimate_screen_glow.gdshader",
+      "res://scenes/player/ultimate_neon.gdshader",
+      "res://scenes/player/lightning_clone.gd",
+      "res://scenes/player/skill_aim_reticle.gd",
+      45.0,
+      2.25,
+      12.0,
+      0.75,
+      0.1,
+      0.05,
+      3.6,
+      0.32,
+      0.085,
+      2.5,
+      14.0,
+      3.2,
+      0.55,
+      1.6,
+      100.0,
+      20.0,
+      2.0,
+      15.0,
+      25.0,
+      60.0,
+      40.0,
+      12.5,
+      1.2,
+      1.0,
+      0.2,
+      1.25,
+      "basic_dagger",
+      "active_wind_1",
+      "active_wind_2",
+      "active_wind_3",
+      6.0,
+      "active_wind_4",
+      "active_fire_1",
+      "active_fire_2",
+      10.0,
+      "active_fire_3",
+      "active_fire_4",
+      13.0,
+      "active_ice_1",
+      1.8,
+      "active_ice_2",
+      "active_ice_3",
+      "active_ice_4",
+      "active_lightning_1",
+      "active_lightning_2",
+      7.0,
+      "active_lightning_3",
+      9.0,
+      "active_lightning_4",
+      "ultimate_wind_1",
+      "ultimate_wind_2",
+      18.0,
+      "ultimate_fire_1",
+      "ultimate_fire_2",
+      "ultimate_ice_1",
+      22.0,
+      "ultimate_ice_2",
+      "ultimate_lightning_1",
+      "ultimate_lightning_2",
+      0.25,
+      0.0625,
+      3,
+      0.167,
+      2.2,
+      "player",
+      "Sprite3D",
+      "SkillAimReticle",
+      25,
+      "pause_cancel_requested",
+      "idle",
+      "run",
+      0.12,
+      0.06,
+      0.65,
+      0.001,
+      3.0,
+      0.005,
+      0.0001,
+      "staminaexhausted",
+      0.000001,
+      "strength",
+      0.62,
+      "intensity",
+      "Chỉ dùng thuốc khi còn sống.",
+      "healing_potion",
+      "HP đã đầy.",
+      "protection_potion",
+      "Khiên hộ mệnh vẫn còn hiệu lực.",
+      "strength_potion",
+      "Cường lực vẫn còn hiệu lực.",
+      "Vật phẩm này không dùng được.",
+      2,
+      "dead",
+      "interact",
+      "quick_item",
+      4,
+      "active_skill_%d",
+      "weapon_throw",
+      "skill",
+      "ultimate",
+      "PauseMenu",
+      "InventoryMenu",
+      "/root/",
+      "is_open",
+      "hurt",
+      "carry",
+      "throw",
+      "main",
+      "offhand_",
+      "offhand",
+      "active_%s_%d",
+      "haste",
+      "charm",
+      "cooldown_reduction",
+      "armor",
+      "attack",
+      "label",
+      "ATK +%d",
+      "remaining",
+      "kind",
+      "speed",
+      "TỐC ĐỘ",
+      "shield",
+      "KHIÊN ×%d",
+      "left",
+      "right",
+      "up",
+      "down",
+      "mobile_controls",
+      "get_movement_vector",
+      "%s_%s",
+      0.01,
+      0.9,
+      "burning",
+      "slowed",
+      "electrified",
+      "ArcanaRewards",
+      "evo_ice_frostbite",
+      0.35,
+      "heal_on_hit_chance",
+      "char_heal",
+      "char_health",
+      "health",
+      "char_attack",
+      "bonus",
+      "sharpness",
+      "char_speed",
+      "movement_speed_bonus",
+      "char_dash",
+      "char_parry",
+      "char_element",
+      "evo_wind_gale",
+      "wind/wind-blade",
+      0.18,
+      "d2fff9",
+      0.8,
+      0.16,
+      "line",
+      "frozen",
+      "any",
+      "evo_wind_tornado",
+      "wind/whirlwind",
+      0.85,
+      "e9fff9",
+      "circle",
+      360.0,
+      "evo_fire_inferno",
+      "explosions/fire-nova",
+      "fff2e0",
+      "fire_impact",
+      "evo_fire_meteor",
+      4.5,
+      3.5,
+      "evo_ice_shatter",
+      32.0,
+      "ice/frost-breath",
+      0.72,
+      "cone",
+      "evo_ice_storm",
+      "ice/ice-spike",
+      "f0fbff",
+      "evo_lightning_chain",
+      "evo_lightning_storm",
+      "configure",
+      "lightning/static-burst",
+      4.8,
+      "effdff",
+      "enemies",
+      "Direction/HurtArea3D",
+      "lightning/lightning-strike",
+      2.7,
+      "f4fdff",
+      1.35,
+      "lightning/chain-lightning",
+      "e5fbff",
+      0.45,
+      2.4,
+      "CollisionShape3D",
+      1.7,
+      "fire/lava-burst",
+      "fff3df",
+      "global",
+      "box",
+      "finished",
+      "aborted",
+      "begin",
+      "direction",
+      "next_direction",
+      "animation",
+      "animation_position",
+      "animation_active",
+      "animation_playing",
+      "sprite_frame",
+      "sprite_flip_h",
+      "idle_down",
+      "",
+      "windultimate",
+      "wind/wind-gust",
+      5.8,
+      "impacts/shockwave-ring",
+      "c0fff5",
+      "fire/fire-pillar",
+      3.8,
+      "fff5e4",
+      "fire/meteor-strike",
+      7.2,
+      "fff4e4",
+      "explosions/big-explosion",
+      6.4,
+      5.2,
+      "fff2a8",
+      5.6,
+      10,
+      "ultimate_fire_",
+      "ultimate_lightning",
+      0.00001,
+      "UltimateElementGlow",
+      23,
+      "ScreenGlow",
+      "element_color",
+      "sprite_texture",
+      "frame_uv_rect",
+      "_",
+      "ff6549",
+      "64dfff",
+      "fff068",
+      "67ffe5",
+      2.6,
+      64.0,
+      5.4,
+      "d3fff7",
+      "dash_%s",
+      "dash",
+      2.8,
+      "c6fff5",
+      0.82,
+      0.95,
+      "shadow/void-implosion",
+      5,
+      "active_wind_%d",
+      "Nhan sat thuong",
+      "player_hit",
+      "bow",
+      25.2,
+      "char_crit",
+      "reach",
+      "legacy",
+      "crit",
+      "critical",
+      "axe",
+      "vampirism",
+      "impact",
+      "skill_damage_bonus",
+      "resonance",
+      "affliction",
+      "control_duration_bonus",
+      "OffhandCastWeapon",
+      0.009,
+      -0.06,
+      "get_attack_vector",
+      0.04,
+      3.75,
+      8.25,
+      -1.0
+    ],
+    "identifiers": [
+      "Player",
+      "BaseCharacter",
+      "STATUS_ICONS",
+      "_prime_combo",
+      "enemy",
+      "EnemyCharacter",
+      "form",
+      "String",
+      "health",
+      "GameManager",
+      "weapon_form",
+      "unlocked_skills",
+      "has",
+      "mark",
+      "get_node_or_null",
+      "Timer",
+      "new",
+      "name",
+      "one_shot",
+      "add_child",
+      "set_meta",
+      "get_instance_id",
+      "start",
+      "skill_allocations",
+      "label",
+      "Label3D",
+      "font_size",
+      "outline_size",
+      "pixel_size",
+      "billboard",
+      "BaseMaterial3D",
+      "BILLBOARD_ENABLED",
+      "no_depth_test",
+      "position",
+      "to_local",
+      "sprite",
+      "to_global",
+      "Vector3",
+      "get_aabb",
+      "end",
+      "y",
+      "timeout",
+      "connect",
+      "hide",
+      "text",
+      "modulate",
+      "Color",
+      "WHITE",
+      "icon",
+      "Sprite3D",
+      "texture_filter",
+      "TEXTURE_FILTER_NEAREST",
+      "shaded",
+      "cast_shadow",
+      "GeometryInstance3D",
+      "SHADOW_CASTING_SETTING_OFF",
+      "texture",
+      "float",
+      "get_width",
+      "show",
+      "BattleFX",
+      "impact",
+      "global_position",
+      "UP",
+      "ZERO",
+      "_consume_combo",
+      "base_damage",
+      "int",
+      "is_stopped",
+      "get_meta",
+      "stop",
+      "apply_skill_freeze",
+      "apply_skill_burn",
+      "lock",
+      "stamina",
+      "minf",
+      "MAX_STAMINA",
+      "stamina_changed",
+      "emit",
+      "id",
+      "Variant",
+      "_active_skill_cooldowns",
+      "maxf",
+      "maxi",
+      "ceili",
+      "_arm_combo",
+      "charge",
+      "_combo_contact_damage",
+      "area",
+      "Node",
+      "damage",
+      "_get_enemy_from_hurt_area",
+      "Area3D",
+      "_melee_combo",
+      "OFFHAND_PROJECTILE",
+      "ITEM_CATALOG",
+      "ULTIMATE_CINEMATIC_SCRIPT",
+      "ULTIMATE_SCREEN_GLOW_SHADER",
+      "ULTIMATE_NEON_SHADER",
+      "LIGHTNING_CLONE_SCRIPT",
+      "SKILL_AIM_RETICLE_SCRIPT",
+      "SKILL_AIM_HOLD_TIME",
+      "SKILL_AIM_RANGE",
+      "NORMAL_MELEE_RANGE_SCALE",
+      "SKILL_AUTO_AIM_RADIUS",
+      "MAX_STAIR_STEP_HEIGHT",
+      "STEP_LIFT_INCREMENT",
+      "STEP_LIFT_TRIALS",
+      "MIN_STAIR_STEP_HEIGHT",
+      "STEP_SUPPORT_MARGIN",
+      "WIND_ULTIMATE_DURATION",
+      "WIND_ULTIMATE_PULSE_INTERVAL",
+      "WIND_ULTIMATE_TRAIL_INTERVAL",
+      "WIND_ULTIMATE_ROTATIONS",
+      "WIND_ULTIMATE_DASH_SPEED",
+      "WIND_ULTIMATE_DAMAGE_RADIUS",
+      "WIND_ULTIMATE_SLOW_DURATION",
+      "LIGHTNING_BEAM_WIDTH",
+      "STAMINA_DASH_COST",
+      "BASE_DASH_COOLDOWN_SECONDS",
+      "STAMINA_PARRY_COST",
+      "STAMINA_CHARGE_COST",
+      "HEALTH_REGEN_INTERVALS",
+      "STAMINA_REGEN_RATE",
+      "STAMINA_REGEN_DELAY",
+      "STAMINA_EXHAUSTION_DURATION",
+      "is_invulnerable",
+      "bool",
+      "hurt_push_direction",
+      "is_talking",
+      "_movement_enabled_before_talk",
+      "_orbit_facing",
+      "MODEL_FRONT",
+      "_last_view_direction",
+      "died",
+      "rage_changed",
+      "current",
+      "maximum",
+      "active_skill_slot_changed",
+      "slot",
+      "skill_id",
+      "rage",
+      "attack_input_cooldown",
+      "_melee_pointer_input",
+      "_stamina_regen_delay",
+      "_health_regen_elapsed",
+      "_health_regen_rank",
+      "stamina_exhausted",
+      "MAX_RAGE",
+      "NORMAL_ICE_SLOW_DURATION",
+      "NORMAL_LIGHTNING_STUN_DURATION",
+      "NORMAL_WIND_SPEED_MULTIPLIER",
+      "selected_active_slot",
+      "ACTIVE_SKILL_COOLDOWNS",
+      "ULTIMATE_SKILL_COOLDOWNS",
+      "Dictionary",
+      "LIGHTNING_STORM_DURATION",
+      "LIGHTNING_STORM_INTERVAL",
+      "LIGHTNING_STORM_TICKS",
+      "LIGHTNING_STORM_RADIUS",
+      "_lightning_storm_active",
+      "_lightning_storm_elapsed",
+      "_lightning_storm_tick",
+      "_lightning_storm_total_damage",
+      "_lightning_storm_contacts",
+      "_ultimate_cooldown_remaining",
+      "_ultimate_cinematic_running",
+      "_ultimate_visual_layer",
+      "CanvasLayer",
+      "_ultimate_screen_material",
+      "ShaderMaterial",
+      "_ultimate_neon_material",
+      "_ultimate_previous_material_overlay",
+      "Material",
+      "_ultimate_visual_elapsed",
+      "_ultimate_visual_remaining",
+      "_hud_status_time_remaining",
+      "_offhand_cast_sprite",
+      "_offhand_cast_suppressed_blade",
+      "_original_blade_texture",
+      "Texture2D",
+      "_original_blade_pixel_size",
+      "_base_attack_damage",
+      "_base_max_health",
+      "_equipment_health_bonus",
+      "_equipment_initialized",
+      "_base_movement_speed",
+      "_base_dash_cooldown",
+      "_base_parry_window",
+      "_ground_jump_consumed",
+      "_temp_attack_bonus",
+      "_temp_speed_bonus",
+      "ice_shield",
+      "POTION_EFFECT_SECONDS",
+      "potion_effects_changed",
+      "potion_shield_health",
+      "potion_shield_capacity",
+      "potion_shield_remaining",
+      "potion_strength_remaining",
+      "_ice_shield_generation",
+      "_ice_shield_visual",
+      "Node3D",
+      "_wind_ultimate_active",
+      "_wind_ultimate_elapsed",
+      "_wind_ultimate_pulse_timer",
+      "_wind_ultimate_trail_timer",
+      "_wind_ultimate_center",
+      "_wind_ultimate_start_angle",
+      "_wind_ultimate_radius",
+      "_wind_ultimate_target",
+      "_wind_ultimate_blade_suppressed",
+      "_wind_dash_cooldown_reset_pending",
+      "_skill_button_held",
+      "_skill_button_action",
+      "weapon_throw_requested",
+      "_skill_aim_active",
+      "_skill_aim_is_auto",
+      "_skill_hold_elapsed",
+      "_skill_aim_point",
+      "_cast_aim_point_valid",
+      "_ultimate_aim_point",
+      "_ultimate_aim_point_valid",
+      "_aim_reticle_layer",
+      "_aim_camera_rig",
+      "CameraRig",
+      "_enter_tree",
+      "add_to_group",
+      "_ready",
+      "maxjump",
+      "fsm",
+      "FSM",
+      "States",
+      "Idle",
+      "Direction",
+      "HitArea3D",
+      "contact_filter",
+      "Attack",
+      "accept_melee_contact",
+      "hitted",
+      "on_melee_contact",
+      "_on_attack_hit",
+      "contact_damage_modifier",
+      "_finish_ultimate_presentation",
+      "attack_damage",
+      "max_health",
+      "movement_speed",
+      "dash_cooldown",
+      "parry_window",
+      "blade",
+      "blade_sprite",
+      "health_changed",
+      "_on_regeneration_health_changed",
+      "_clear_potion_effects_on_death",
+      "skill_progress_changed",
+      "_apply_skill_bonuses",
+      "get_selected_active_skill_id",
+      "layer",
+      "process_mode",
+      "PROCESS_MODE_ALWAYS",
+      "reticle",
+      "Control",
+      "_cancel_skill_aim",
+      "visible",
+      "_stair_route",
+      "PackedVector3Array",
+      "_stair_stuck_time",
+      "_ladder_climb",
+      "start_automatic_stairs",
+      "route",
+      "ladder",
+      "is_empty",
+      "can_interact",
+      "is_on_floor",
+      "current_state",
+      "to_lower",
+      "velocity",
+      "is_climbing_stairs",
+      "is_climbing_ladder",
+      "stop_automatic_stairs",
+      "clear",
+      "stop_horizontal",
+      "change_animation",
+      "_update_automatic_stairs",
+      "delta",
+      "movement_enabled",
+      "_get_movement_vector",
+      "length",
+      "offset",
+      "horizontal",
+      "x",
+      "z",
+      "absf",
+      "remove_at",
+      "motion",
+      "normalized",
+      "face_movement",
+      "FORWARD",
+      "before",
+      "climb_motion",
+      "move_and_collide",
+      "_update_movement",
+      "distance_to",
+      "_check_changed_direction",
+      "_check_changed_animation",
+      "_physics_process",
+      "_update_lightning_storm",
+      "_update_health_regeneration",
+      "_update_stamina",
+      "_refresh_skill_aim_point",
+      "get_tree",
+      "paused",
+      "interval",
+      "try_spend_stamina",
+      "amount",
+      "_begin_stamina_exhaustion",
+      "states",
+      "change_state",
+      "staminaexhausted",
+      "previous",
+      "is_equal_approx",
+      "is_inside_tree",
+      "gravity",
+      "curjump",
+      "was_grounded",
+      "horizontal_motion",
+      "length_squared",
+      "test_move",
+      "global_transform",
+      "_try_step_up",
+      "saved_velocity",
+      "move_and_slide",
+      "start_transform",
+      "step_index",
+      "range",
+      "lift_height",
+      "lift_motion",
+      "raised_transform",
+      "origin",
+      "destination_transform",
+      "landing_collision",
+      "KinematicCollision3D",
+      "down_motion",
+      "DOWN",
+      "floor_snap_length",
+      "get_normal",
+      "dot",
+      "cos",
+      "floor_max_angle",
+      "drop_distance",
+      "get_travel",
+      "actual_step_height",
+      "_process",
+      "_tick_potion_effects",
+      "_update_offhand_cast_pose",
+      "_can_continue_skill_input",
+      "_set_skill_aim_camera",
+      "_place_ultimate_weapon_in_hand",
+      "fade_in",
+      "clampf",
+      "fade_out",
+      "intensity",
+      "set_shader_parameter",
+      "_update_ultimate_neon_frame_region",
+      "key",
+      "keys",
+      "str",
+      "remaining",
+      "erase",
+      "status_id",
+      "status_remaining",
+      "apply_potion",
+      "definition",
+      "absorb_potion_damage",
+      "absorbed",
+      "_clear_potion_shield",
+      "potion_normal_attack_damage",
+      "expired",
+      "_maximum",
+      "die",
+      "end_offhand_cast",
+      "dead",
+      "_exit_tree",
+      "_unhandled_input",
+      "event",
+      "InputEvent",
+      "InputEventJoypadButton",
+      "InputEventJoypadMotion",
+      "axis_value",
+      "InputEventScreenTouch",
+      "InputEventScreenDrag",
+      "InputEventMouseButton",
+      "InputEventMouseMotion",
+      "relative",
+      "_is_gameplay_menu_open",
+      "is_action_pressed",
+      "is_echo",
+      "get_viewport",
+      "set_input_as_handled",
+      "use_quick_item",
+      "action",
+      "_can_start_active_skill_cast",
+      "_begin_skill_aim",
+      "is_action_released",
+      "_finish_skill_aim",
+      "_can_start_weapon_throw",
+      "_can_use_skills",
+      "selected_ultimate_skill",
+      "_is_ultimate_ready",
+      "_start_ultimate_cinematic",
+      "cast_ultimate",
+      "menu_name",
+      "menu",
+      "get",
+      "start_talk",
+      "_partner",
+      "finish_talk",
+      "_can_start_skill_cast",
+      "inventory",
+      "id_for_slot",
+      "_can_start_skill_action",
+      "get_active_skill_cooldown_for_id",
+      "skill",
+      "can_throw",
+      "enabled",
+      "is_instance_valid",
+      "set_aim_mode",
+      "camera",
+      "get_camera_3d",
+      "get_parent",
+      "rig",
+      "target",
+      "clear_skill_cast_aim",
+      "_find_auto_aim_target",
+      "forward",
+      "center",
+      "get_mouse_position",
+      "get_aim_screen_point",
+      "view_mode",
+      "ViewMode",
+      "TOP_DOWN",
+      "top_down_aim_point",
+      "ray_origin",
+      "project_ray_origin",
+      "ray_end",
+      "project_ray_normal",
+      "query",
+      "PhysicsRayQueryParameters3D",
+      "create",
+      "exclude",
+      "get_rid",
+      "hit",
+      "get_world_3d",
+      "direct_space_state",
+      "intersect_ray",
+      "get_active_skill_id_for_slot",
+      "uses_offhand",
+      "get_active_skill_cooldown_key_for_slot",
+      "cooldown_key",
+      "get_active_skill_cooldown_for_slot",
+      "get_active_skill_cooldown_duration_for_slot",
+      "get_active_skill_cooldown_duration",
+      "_flat_skill_cooldown_reduction",
+      "start_active_skill_cooldown",
+      "consume_active_skill_cooldown_reset",
+      "should_reset",
+      "get_ultimate_cooldown_remaining",
+      "get_ultimate_cooldown_duration",
+      "enchant_rank",
+      "definition_for_slot",
+      "get_hud_statuses",
+      "Array",
+      "statuses",
+      "attack_time",
+      "append",
+      "speed_time",
+      "shield_time",
+      "_track_hud_status",
+      "duration",
+      "refresh",
+      "existing",
+      "can_control_camera",
+      "get_camera_movement_input",
+      "input",
+      "active_camera",
+      "movement_vector",
+      "Vector2",
+      "Input",
+      "get_vector",
+      "controls",
+      "get_first_node_in_group",
+      "has_method",
+      "joystick_input",
+      "call",
+      "limit_length",
+      "change_direction",
+      "direction_from_input",
+      "_apply_direction",
+      "new_direction",
+      "rotated",
+      "DIRECTION_YAW",
+      "rotation",
+      "atan2",
+      "_view_direction",
+      "facing_in_view",
+      "yaw",
+      "get_animation_name",
+      "current_animation",
+      "NON_DIRECTIONAL_ANIMATIONS",
+      "view_direction",
+      "changed_view",
+      "preserve_phase",
+      "_next_animation",
+      "anim_player",
+      "is_playing",
+      "playback_position",
+      "current_animation_position",
+      "_played_direction",
+      "seek",
+      "current_animation_length",
+      "get_skill_aim_direction",
+      "toward_target",
+      "view_forward",
+      "global_basis",
+      "get_projectile_aim_direction",
+      "spawn_position",
+      "skill_effect_position",
+      "aim",
+      "distance",
+      "height",
+      "get_normal_attack_element",
+      "normal_attack_speed_multiplier",
+      "element",
+      "apply_normal_attack_element",
+      "is_queued_for_deletion",
+      "enemy_status",
+      "BURN_DURATION",
+      "apply_skill_slow",
+      "apply_skill_stun",
+      "_area",
+      "_weapon_hit_effect",
+      "rewards",
+      "on_melee_hit",
+      "_try_blood_charm_heal",
+      "_gain_rage",
+      "_on_skill_hit",
+      "elemental_form",
+      "burn_duration",
+      "burn_damage",
+      "BURN_DAMAGE",
+      "frostbite_rank",
+      "slow_duration",
+      "elemental_status_duration_bonus",
+      "freeze_duration",
+      "stage",
+      "current_scene",
+      "impact_direction",
+      "candidate",
+      "chance",
+      "randf",
+      "ranks",
+      "regen_rank",
+      "clampi",
+      "size",
+      "extra_health",
+      "previous_max",
+      "armor_health",
+      "_refresh_equipment_art",
+      "cast_active_skill",
+      "active_id",
+      "begins_with",
+      "cast_offhand",
+      "scaled_skill_damage",
+      "effect_position",
+      "swing",
+      "_apply_timed_buff",
+      "dash_origin",
+      "gale_rank",
+      "dash_reach",
+      "kill_state",
+      "play_pvfx",
+      "slash",
+      "_damage_enemies_in_shape",
+      "tornado_rank",
+      "tornado_radius",
+      "inferno_rank",
+      "blast_radius",
+      "timer",
+      "create_timer",
+      "blast_center",
+      "play_skill_sound",
+      "_fire_rage_sequence",
+      "call_deferred",
+      "meteor_rank",
+      "meteor_center",
+      "meteor",
+      "shatter_rank",
+      "cone_reach",
+      "cone_half_angle",
+      "shield_generation",
+      "shield",
+      "emberline_ring",
+      "storm_rank",
+      "storm_radius",
+      "chain_rank",
+      "chain_reach",
+      "_cast_lightning_beam",
+      "lightning_rank",
+      "clone",
+      "storm_lightning_rank",
+      "storm_center",
+      "lightning_enemy_area",
+      "get_nodes_in_group",
+      "lightning_target_area",
+      "lightning_offset_area",
+      "skill_damage",
+      "reach",
+      "beam_direction",
+      "_find_lightning_beam_target",
+      "target_position",
+      "beam_offset",
+      "beam_length",
+      "beam_center",
+      "hurt_area",
+      "HurtArea3D",
+      "hit_position",
+      "take_damage",
+      "_teleport_behind_lightning_target",
+      "closest_forward_distance",
+      "right_direction",
+      "offset_3d",
+      "forward_distance",
+      "lateral_distance",
+      "body_shape",
+      "CollisionShape3D",
+      "shape",
+      "flat_direction",
+      "space",
+      "candidate_position",
+      "_is_lightning_teleport_position_safe",
+      "PhysicsDirectSpaceState3D",
+      "shape_query",
+      "PhysicsShapeQueryParameters3D",
+      "transform",
+      "Transform3D",
+      "basis",
+      "collision_mask",
+      "margin",
+      "intersect_shape",
+      "floor_query",
+      "radius",
+      "tick",
+      "attack_bonus",
+      "speed_bonus",
+      "width",
+      "half_angle",
+      "bonus_vs_frozen",
+      "freeze_status_id",
+      "aim_2d",
+      "right_2d",
+      "hit_count",
+      "hits",
+      "deg_to_rad",
+      "health_before_hit",
+      "final_damage",
+      "is_skill_frozen",
+      "scene",
+      "cinematic",
+      "_on_ultimate_cinematic_finished",
+      "CONNECT_ONE_SHOT",
+      "_on_ultimate_cinematic_aborted",
+      "begin_ultimate_cinematic_pose",
+      "saved_pose",
+      "direction",
+      "_next_direction",
+      "is_animation_active",
+      "frame",
+      "flip_h",
+      "has_animation",
+      "play",
+      "restore_ultimate_cinematic_pose",
+      "saved_animation",
+      "StringName",
+      "was_active",
+      "was_playing",
+      "pause",
+      "Blade",
+      "clear_temporary_position",
+      "update_held_pose",
+      "skill_id_override",
+      "_start_ultimate_presentation",
+      "_start_wind_ultimate",
+      "_ultimate_presentation_duration",
+      "vfx_position",
+      "ultimate_impact",
+      "angle_index",
+      "angle",
+      "radial",
+      "sin",
+      "lightning_enemy_global",
+      "lightning_target_global",
+      "chain_vector_global",
+      "chain_direction_global",
+      "chain_length_global",
+      "circle_burst",
+      "_ice_pillar_pulses",
+      "ultimate_shape",
+      "ultimate_freeze",
+      "ultimate_burn",
+      "ultimate_freeze_status",
+      "_start_lightning_storm",
+      "total_damage",
+      "_apply_lightning_storm_pulse",
+      "is_visible_in_tree",
+      "first",
+      "bonus",
+      "apply_periodic_skill_hit",
+      "element_color",
+      "_ultimate_element_color",
+      "screen_rect",
+      "ColorRect",
+      "set_anchors_and_offsets_preset",
+      "PRESET_FULL_RECT",
+      "mouse_filter",
+      "MOUSE_FILTER_IGNORE",
+      "shader",
+      "material",
+      "material_overlay",
+      "columns",
+      "hframes",
+      "rows",
+      "vframes",
+      "frame_index",
+      "frame_width",
+      "frame_height",
+      "frame_column",
+      "frame_row",
+      "floori",
+      "frame_rect",
+      "Vector4",
+      "queue_free",
+      "get_slice",
+      "_find_nearest_wind_ultimate_target",
+      "invincible",
+      "suppress_blade",
+      "FSMState",
+      "nearest",
+      "nearest_distance_squared",
+      "to_pointer",
+      "distance_squared",
+      "_enter_wind_ultimate_state",
+      "tangent",
+      "_wind_ultimate_tangent",
+      "dash_trail_start",
+      "_apply_wind_ultimate_pulse",
+      "_update_wind_ultimate",
+      "progress",
+      "dash_vector",
+      "dash_velocity",
+      "dash_trail_afterimage",
+      "idle",
+      "_finish_wind_ultimate",
+      "cooldowns_cleared",
+      "pulse",
+      "_on_hurt_area_3d_hurt",
+      "hit_direction",
+      "print",
+      "source",
+      "attacker",
+      "_slot",
+      "projectile",
+      "speed",
+      "max_distance",
+      "thrower",
+      "roll_weapon_damage",
+      "projectile_aim",
+      "muzzle",
+      "exclusions",
+      "RID",
+      "enemy_body",
+      "CollisionObject3D",
+      "free",
+      "data",
+      "has_weapon",
+      "texture_for_slot",
+      "weapon_pixel_size",
+      "weapon_evolution_tier",
+      "base",
+      "push",
+      "drain",
+      "main_weapon",
+      "include_control",
+      "begin_offhand_cast",
+      "side",
+      "place_weapon_below_body",
+      "weapon_sprite",
+      "SpriteBase3D",
+      "depth_offset",
+      "_place_sprite_at_body_depth",
+      "place_weapon_fx_behind_body",
+      "effect_sprite",
+      "body",
+      "get_node",
+      "at",
+      "depth",
+      "native_depth",
+      "screen",
+      "unproject_position",
+      "ray",
+      "along",
+      "origin_depth",
+      "get_melee_attack_direction",
+      "movement",
+      "pointer",
+      "stick",
+      "pointed",
+      "_melee_direction_from_screen",
+      "_find_melee_aim_target",
+      "Camera3D",
+      "get_visible_rect",
+      "has_point",
+      "plane",
+      "Plane",
+      "project_aim_ray_origin",
+      "point",
+      "intersects_ray",
+      "min_alignment",
+      "best",
+      "best_score",
+      "node",
+      "PROCESS_MODE_DISABLED",
+      "alignment",
+      "angle_weight",
+      "score",
+      "get_mouse_throw_target",
+      "mouse",
+      "from",
+      "ground",
+      "normal",
+      "can_start_ground_jump",
+      "jump"
+    ],
+    "tokens_900_950": [
+      {
+        "index": 0,
+        "line": 900,
+        "type": 40
+      },
+      {
+        "index": 475,
+        "line": 900,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 900,
+        "type": 6
+      },
+      {
+        "index": 16,
+        "line": 900,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 900,
+        "type": 10
+      },
+      {
+        "index": 192,
+        "line": 900,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 900,
+        "type": 6
+      },
+      {
+        "index": 1,
+        "line": 900,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 900,
+        "type": 84
+      },
+      {
+        "index": 471,
+        "line": 901,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 81
+      },
+      {
+        "index": 473,
+        "line": 901,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 75
+      },
+      {
+        "index": 160,
+        "line": 901,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 84
+      },
+      {
+        "index": 167,
+        "line": 901,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 27
+      },
+      {
+        "index": 192,
+        "line": 901,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 79
+      },
+      {
+        "index": 162,
+        "line": 901,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 84
+      },
+      {
+        "index": 475,
+        "line": 901,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 79
+      },
+      {
+        "index": 163,
+        "line": 901,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 84
+      },
+      {
+        "index": 166,
+        "line": 901,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 76
+      },
+      {
+        "index": 0,
+        "line": 901,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 902,
+        "type": 48
+      },
+      {
+        "index": 471,
+        "line": 902,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 60
+      },
+      {
+        "index": 476,
+        "line": 905,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 77
+      },
+      {
+        "index": 368,
+        "line": 905,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 84
+      },
+      {
+        "index": 7,
+        "line": 905,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 79
+      },
+      {
+        "index": 477,
+        "line": 905,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 84
+      },
+      {
+        "index": 57,
+        "line": 905,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 79
+      },
+      {
+        "index": 478,
+        "line": 905,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 84
+      },
+      {
+        "index": 127,
+        "line": 905,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 28
+      },
+      {
+        "index": 20,
+        "line": 905,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 86
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 71
+      },
+      {
+        "index": 0,
+        "line": 905,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 906,
+        "type": 40
+      },
+      {
+        "index": 477,
+        "line": 906,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 906,
+        "type": 5
+      },
+      {
+        "index": 16,
+        "line": 906,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 906,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 907,
+        "type": 48
+      },
+      {
+        "index": 0,
+        "line": 908,
+        "type": 70
+      },
+      {
+        "index": 479,
+        "line": 908,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 908,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 908,
+        "type": 28
+      },
+      {
+        "index": 57,
+        "line": 908,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 908,
+        "type": 77
+      },
+      {
+        "index": 176,
+        "line": 908,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 908,
+        "type": 81
+      },
+      {
+        "index": 412,
+        "line": 908,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 908,
+        "type": 77
+      },
+      {
+        "index": 368,
+        "line": 908,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 908,
+        "type": 79
+      },
+      {
+        "index": 16,
+        "line": 908,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 908,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 908,
+        "type": 78
+      },
+      {
+        "index": 176,
+        "line": 909,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 909,
+        "type": 73
+      },
+      {
+        "index": 368,
+        "line": 909,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 909,
+        "type": 74
+      },
+      {
+        "index": 0,
+        "line": 909,
+        "type": 28
+      },
+      {
+        "index": 477,
+        "line": 909,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 909,
+        "type": 40
+      },
+      {
+        "index": 478,
+        "line": 909,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 909,
+        "type": 42
+      },
+      {
+        "index": 82,
+        "line": 909,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 909,
+        "type": 77
+      },
+      {
+        "index": 479,
+        "line": 909,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 909,
+        "type": 79
+      },
+      {
+        "index": 477,
+        "line": 909,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 909,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 912,
+        "type": 60
+      },
+      {
+        "index": 480,
+        "line": 912,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 912,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 912,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 912,
+        "type": 86
+      },
+      {
+        "index": 127,
+        "line": 912,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 912,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 913,
+        "type": 48
+      },
+      {
+        "index": 8,
+        "line": 913,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 913,
+        "type": 6
+      },
+      {
+        "index": 1,
+        "line": 913,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 913,
+        "type": 10
+      },
+      {
+        "index": 0,
+        "line": 913,
+        "type": 12
+      },
+      {
+        "index": 129,
+        "line": 913,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 916,
+        "type": 60
+      },
+      {
+        "index": 481,
+        "line": 916,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 916,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 916,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 916,
+        "type": 86
+      },
+      {
+        "index": 37,
+        "line": 916,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 916,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 917,
+        "type": 70
+      },
+      {
+        "index": 482,
+        "line": 917,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 917,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 917,
+        "type": 28
+      },
+      {
+        "index": 285,
+        "line": 917,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 917,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 917,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 918,
+        "type": 70
+      },
+      {
+        "index": 483,
+        "line": 918,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 918,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 918,
+        "type": 28
+      },
+      {
+        "index": 396,
+        "line": 918,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 918,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 918,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 918,
+        "type": 81
+      },
+      {
+        "index": 427,
+        "line": 918,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 918,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 918,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 919,
+        "type": 40
+      },
+      {
+        "index": 483,
+        "line": 919,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 919,
+        "type": 9
+      },
+      {
+        "index": 4,
+        "line": 919,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 919,
+        "type": 10
+      },
+      {
+        "index": 483,
+        "line": 919,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 919,
+        "type": 81
+      },
+      {
+        "index": 428,
+        "line": 919,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 919,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 919,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 919,
+        "type": 62
+      },
+      {
+        "index": 224,
+        "line": 919,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 919,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 920,
+        "type": 48
+      },
+      {
+        "index": 0,
+        "line": 920,
+        "type": 77
+      },
+      {
+        "index": 483,
+        "line": 920,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 920,
+        "type": 81
+      },
+      {
+        "index": 428,
+        "line": 920,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 920,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 920,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 920,
+        "type": 51
+      },
+      {
+        "index": 224,
+        "line": 920,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 920,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 920,
+        "type": 81
+      },
+      {
+        "index": 484,
+        "line": 920,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 920,
+        "type": 77
+      },
+      {
+        "index": 482,
+        "line": 920,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 920,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 921,
+        "type": 48
+      },
+      {
+        "index": 37,
+        "line": 921,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 921,
+        "type": 77
+      },
+      {
+        "index": 482,
+        "line": 921,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 921,
+        "type": 81
+      },
+      {
+        "index": 289,
+        "line": 921,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 921,
+        "type": 79
+      },
+      {
+        "index": 16,
+        "line": 921,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 921,
+        "type": 79
+      },
+      {
+        "index": 482,
+        "line": 921,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 921,
+        "type": 81
+      },
+      {
+        "index": 40,
+        "line": 921,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 921,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 924,
+        "type": 60
+      },
+      {
+        "index": 285,
+        "line": 924,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 924,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 924,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 924,
+        "type": 86
+      },
+      {
+        "index": 485,
+        "line": 924,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 924,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 925,
+        "type": 70
+      },
+      {
+        "index": 482,
+        "line": 925,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 925,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 925,
+        "type": 28
+      },
+      {
+        "index": 486,
+        "line": 925,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 925,
+        "type": 81
+      },
+      {
+        "index": 487,
+        "line": 925,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 925,
+        "type": 77
+      },
+      {
+        "index": 168,
+        "line": 925,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 925,
+        "type": 79
+      },
+      {
+        "index": 169,
+        "line": 925,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 925,
+        "type": 79
+      },
+      {
+        "index": 170,
+        "line": 925,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 925,
+        "type": 79
+      },
+      {
+        "index": 171,
+        "line": 925,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 925,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 926,
+        "type": 70
+      },
+      {
+        "index": 488,
+        "line": 926,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 926,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 926,
+        "type": 28
+      },
+      {
+        "index": 309,
+        "line": 926,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 926,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 926,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 926,
+        "type": 81
+      },
+      {
+        "index": 489,
+        "line": 926,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 926,
+        "type": 77
+      },
+      {
+        "index": 172,
+        "line": 926,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 926,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 927,
+        "type": 40
+      },
+      {
+        "index": 488,
+        "line": 927,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 927,
+        "type": 9
+      },
+      {
+        "index": 4,
+        "line": 927,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 927,
+        "type": 10
+      },
+      {
+        "index": 488,
+        "line": 927,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 927,
+        "type": 81
+      },
+      {
+        "index": 490,
+        "line": 927,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 927,
+        "type": 77
+      },
+      {
+        "index": 173,
+        "line": 927,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 927,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 927,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 928,
+        "type": 70
+      },
+      {
+        "index": 491,
+        "line": 928,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 928,
+        "type": 84
+      },
+      {
+        "index": 485,
+        "line": 928,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 928,
+        "type": 28
+      },
+      {
+        "index": 488,
+        "line": 928,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 928,
+        "type": 81
+      },
+      {
+        "index": 492,
+        "line": 928,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 928,
+        "type": 77
+      },
+      {
+        "index": 173,
+        "line": 928,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 928,
+        "type": 78
+      },
+      {
+        "index": 482,
+        "line": 929,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 929,
+        "type": 29
+      },
+      {
+        "index": 491,
+        "line": 929,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 930,
+        "type": 48
+      },
+      {
+        "index": 482,
+        "line": 930,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 930,
+        "type": 81
+      },
+      {
+        "index": 493,
+        "line": 930,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 930,
+        "type": 77
+      },
+      {
+        "index": 67,
+        "line": 930,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 930,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 933,
+        "type": 60
+      },
+      {
+        "index": 295,
+        "line": 933,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 933,
+        "type": 77
+      },
+      {
+        "index": 293,
+        "line": 933,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 933,
+        "type": 84
+      },
+      {
+        "index": 37,
+        "line": 933,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 933,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 933,
+        "type": 86
+      },
+      {
+        "index": 0,
+        "line": 933,
+        "type": 71
+      },
+      {
+        "index": 0,
+        "line": 933,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 934,
+        "type": 40
+      },
+      {
+        "index": 293,
+        "line": 934,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 934,
+        "type": 81
+      },
+      {
+        "index": 325,
+        "line": 934,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 934,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 934,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 934,
+        "type": 4
+      },
+      {
+        "index": 123,
+        "line": 934,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 934,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 935,
+        "type": 48
+      },
+      {
+        "index": 494,
+        "line": 936,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 936,
+        "type": 77
+      },
+      {
+        "index": 1,
+        "line": 936,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 936,
+        "type": 81
+      },
+      {
+        "index": 495,
+        "line": 936,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 936,
+        "type": 77
+      },
+      {
+        "index": 485,
+        "line": 936,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 936,
+        "type": 77
+      },
+      {
+        "index": 293,
+        "line": 936,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 936,
+        "type": 81
+      },
+      {
+        "index": 289,
+        "line": 936,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 936,
+        "type": 79
+      },
+      {
+        "index": 293,
+        "line": 936,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 936,
+        "type": 81
+      },
+      {
+        "index": 290,
+        "line": 936,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 936,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 936,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 936,
+        "type": 78
+      },
+      {
+        "index": 131,
+        "line": 937,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 937,
+        "type": 28
+      },
+      {
+        "index": 37,
+        "line": 937,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 937,
+        "type": 77
+      },
+      {
+        "index": 293,
+        "line": 937,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 937,
+        "type": 81
+      },
+      {
+        "index": 289,
+        "line": 937,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 937,
+        "type": 79
+      },
+      {
+        "index": 16,
+        "line": 937,
+        "type": 3
+      },
+      {
+        "index": 0,
+        "line": 937,
+        "type": 79
+      },
+      {
+        "index": 293,
+        "line": 937,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 937,
+        "type": 81
+      },
+      {
+        "index": 290,
+        "line": 937,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 937,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 937,
+        "type": 81
+      },
+      {
+        "index": 294,
+        "line": 937,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 937,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 937,
+        "type": 78
+      },
+      {
+        "index": 496,
+        "line": 938,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 938,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 938,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 941,
+        "type": 60
+      },
+      {
+        "index": 494,
+        "line": 941,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 941,
+        "type": 77
+      },
+      {
+        "index": 497,
+        "line": 941,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 941,
+        "type": 84
+      },
+      {
+        "index": 7,
+        "line": 941,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 941,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 941,
+        "type": 86
+      },
+      {
+        "index": 0,
+        "line": 941,
+        "type": 71
+      },
+      {
+        "index": 0,
+        "line": 941,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 942,
+        "type": 68
+      },
+      {
+        "index": 0,
+        "line": 942,
+        "type": 81
+      },
+      {
+        "index": 494,
+        "line": 942,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 942,
+        "type": 77
+      },
+      {
+        "index": 497,
+        "line": 942,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 942,
+        "type": 78
+      },
+      {
+        "index": 131,
+        "line": 943,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 943,
+        "type": 28
+      },
+      {
+        "index": 37,
+        "line": 943,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 943,
+        "type": 81
+      },
+      {
+        "index": 132,
+        "line": 943,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 943,
+        "type": 81
+      },
+      {
+        "index": 498,
+        "line": 943,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 943,
+        "type": 77
+      },
+      {
+        "index": 37,
+        "line": 943,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 943,
+        "type": 81
+      },
+      {
+        "index": 63,
+        "line": 943,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 943,
+        "type": 79
+      },
+      {
+        "index": 499,
+        "line": 943,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 943,
+        "type": 73
+      },
+      {
+        "index": 497,
+        "line": 943,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 943,
+        "type": 74
+      },
+      {
+        "index": 0,
+        "line": 943,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 946,
+        "type": 60
+      },
+      {
+        "index": 433,
+        "line": 946,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 946,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 946,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 946,
+        "type": 86
+      },
+      {
+        "index": 37,
+        "line": 946,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 946,
+        "type": 84
+      },
+      {
+        "index": 0,
+        "line": 947,
+        "type": 48
+      },
+      {
+        "index": 131,
+        "line": 947,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 950,
+        "type": 60
+      },
+      {
+        "index": 496,
+        "line": 950,
+        "type": 2
+      },
+      {
+        "index": 0,
+        "line": 950,
+        "type": 77
+      },
+      {
+        "index": 0,
+        "line": 950,
+        "type": 78
+      },
+      {
+        "index": 0,
+        "line": 950,
+        "type": 86
+      },
+      {
+        "index": 0,
+        "line": 950,
+        "type": 71
+      },
+      {
+        "index": 0,
+        "line": 950,
+        "type": 84
+      }
+    ],
+    "version": 101
+  },
+  "res://scenes/player/states/player_state.gd": {
+    "constants": [
+      "res://scenes/player/battle_vfx.gd",
+      1.0,
+      0.1,
+      false,
+      true,
+      "jump",
+      "attack",
+      "dash",
+      null,
+      0,
+      0.0,
+      "main",
+      "",
+      "parry",
+      "player_hit",
+      0.12,
+      0.22,
+      "carry",
+      "mang"
+    ],
+    "identifiers": [
+      "PlayerState",
+      "FSMState",
+      "PLAYER_HIT_FX",
+      "_enter",
+      "_exit",
+      "_update",
+      "delta",
+      "float",
+      "move_by_input",
+      "speed_scale",
+      "bool",
+      "input",
+      "Vector3",
+      "obj",
+      "get_camera_movement_input",
+      "length",
+      "stop_horizontal",
+      "face_movement",
+      "velocity",
+      "x",
+      "movement_speed",
+      "z",
+      "control_moving",
+      "is_moving",
+      "is_on_floor",
+      "change_state",
+      "fsm",
+      "states",
+      "run",
+      "control_jump",
+      "Input",
+      "is_action_just_pressed",
+      "can_start_ground_jump",
+      "jump",
+      "control_attack",
+      "player",
+      "Player",
+      "is_action_pressed",
+      "health",
+      "is_talking",
+      "_is_gameplay_menu_open",
+      "attack_input_cooldown",
+      "GameManager",
+      "inventory",
+      "id_for_slot",
+      "attack",
+      "control_dash",
+      "dash_cooldown_timer",
+      "try_spend_stamina",
+      "STAMINA_DASH_COST",
+      "stamina_exhausted",
+      "_cancel_skill_aim",
+      "dash",
+      "take_damage",
+      "damage",
+      "invincible",
+      "parrying",
+      "has",
+      "parry",
+      "try_parry",
+      "play_skill_sound",
+      "hp_damage",
+      "absorb_potion_damage",
+      "camera_impulse",
+      "dead",
+      "hurt",
+      "control_parry",
+      "parry_cooldown_timer",
+      "STAMINA_PARRY_COST",
+      "control_carry",
+      "print",
+      "carry"
+    ],
+    "tokens_900_950": [],
+    "version": 101
+  },
+  "res://ui/mobile_controls.gd": {
+    "constants": [
+      "res://assets/vendor/Joystick Pack/Background/Background 3 Medium.png",
+      "res://assets/vendor/Joystick Pack/Handles/Handle 3 Medium.png",
+      100.0,
+      0.12,
+      0.3,
+      "action",
+      "ui_cancel",
+      "label",
+      "DỪNG",
+      "size",
+      34.0,
+      "group",
+      "utility",
+      "column",
+      0,
+      "inventory",
+      "TÚI",
+      1,
+      "skill_tree",
+      "SÁCH",
+      2,
+      "quick_item",
+      "ĐỒ",
+      3,
+      "active_skill_1",
+      "1",
+      38.0,
+      "skills",
+      "active_skill_2",
+      "2",
+      "active_skill_3",
+      "3",
+      "active_skill_4",
+      "4",
+      "ultimate",
+      "ULT",
+      4,
+      "skill",
+      "PHÉP",
+      5,
+      "weapon_throw",
+      "NÉM",
+      6,
+      "interact",
+      "DÙNG",
+      40.0,
+      "context",
+      "carry",
+      "MANG",
+      "attack",
+      "ĐÁNH",
+      62.0,
+      "combat",
+      "jump",
+      "NHẢY",
+      44.0,
+      "dash",
+      "LƯỚT",
+      42.0,
+      "parry",
+      "ĐỠ",
+      false,
+      -1,
+      true,
+      "mobile_controls",
+      null,
+      0.5,
+      0.38,
+      0.65,
+      "mobile",
+      "web_android",
+      "web_ios",
+      "MovementJoystick",
+      "Background",
+      0.92,
+      0.95,
+      1.0,
+      0.58,
+      "Handle",
+      0.88,
+      0.85,
+      "Touch_%s",
+      "",
+      0.78,
+      "Label_%s",
+      "font_size",
+      10,
+      11,
+      "font_color",
+      "fff7df",
+      "font_outline_color",
+      0.04,
+      0.06,
+      0.1,
+      "outline_size",
+      "AttackAimHandle",
+      0.9,
+      480.0,
+      270.0,
+      0.72,
+      1.4,
+      10.0,
+      25.0,
+      0.42,
+      20.0,
+      22.0,
+      70.0,
+      206.0,
+      50.0,
+      35.0,
+      48.0,
+      108.0,
+      93.0,
+      46.0,
+      101.0,
+      102.0,
+      8,
+      11.0,
+      0.34,
+      0.31,
+      "hud",
+      "SkillTreeLayer/SkillTree",
+      "set_open",
+      "player"
+    ],
+    "identifiers": [
+      "Control",
+      "JOYSTICK_BACKGROUND_PATH",
+      "JOYSTICK_HANDLE_PATH",
+      "JOYSTICK_DIAMETER",
+      "JOYSTICK_DEADZONE",
+      "ATTACK_AIM_DEADZONE",
+      "ACTION_BUTTONS",
+      "_repeat_attack_held",
+      "_attack_touch_index",
+      "_attack_vector",
+      "Vector2",
+      "ZERO",
+      "_attack_handle",
+      "TextureRect",
+      "_has_focus",
+      "_joystick_zone",
+      "_joystick_handle",
+      "_joystick_vector",
+      "_joystick_touch_index",
+      "_aim_touch_index",
+      "_button_nodes",
+      "Dictionary",
+      "_button_labels",
+      "_button_centers",
+      "_button_sizes",
+      "_base_texture",
+      "Texture2D",
+      "_handle_texture",
+      "_ready",
+      "add_to_group",
+      "process_mode",
+      "Node",
+      "PROCESS_MODE_ALWAYS",
+      "set_anchors_and_offsets_preset",
+      "PRESET_FULL_RECT",
+      "mouse_filter",
+      "MOUSE_FILTER_IGNORE",
+      "visible",
+      "is_mobile_device",
+      "_load_pack_texture",
+      "_create_joystick",
+      "_create_action_buttons",
+      "get_viewport",
+      "size_changed",
+      "connect",
+      "_layout_controls",
+      "get_movement_vector",
+      "get_tree",
+      "paused",
+      "_input",
+      "event",
+      "InputEvent",
+      "_mobile_combat_available",
+      "InputEventScreenTouch",
+      "touch",
+      "pressed",
+      "canceled",
+      "index",
+      "_end_repeat_attack",
+      "set_input_as_handled",
+      "_reset_joystick",
+      "get_global_rect",
+      "has_point",
+      "position",
+      "_set_joystick_from_local",
+      "global_position",
+      "distance_to",
+      "attack",
+      "float",
+      "_begin_repeat_attack",
+      "_update_attack_drag",
+      "x",
+      "size",
+      "_is_on_control_button",
+      "_update_aim_point",
+      "InputEventScreenDrag",
+      "drag",
+      "get_attack_vector",
+      "point",
+      "radius",
+      "offset",
+      "normalized",
+      "length",
+      "limit_length",
+      "bool",
+      "OS",
+      "has_feature",
+      "path",
+      "String",
+      "load",
+      "new",
+      "name",
+      "add_child",
+      "background",
+      "texture",
+      "expand_mode",
+      "EXPAND_IGNORE_SIZE",
+      "stretch_mode",
+      "STRETCH_SCALE",
+      "modulate",
+      "Color",
+      "spec",
+      "action",
+      "str",
+      "button",
+      "TouchScreenButton",
+      "released",
+      "texture_normal",
+      "texture_pressed",
+      "visibility_mode",
+      "VISIBILITY_ALWAYS",
+      "hit_shape",
+      "CircleShape2D",
+      "shape",
+      "shape_centered",
+      "shape_visible",
+      "set_process_input",
+      "label",
+      "Label",
+      "text",
+      "horizontal_alignment",
+      "HORIZONTAL_ALIGNMENT_CENTER",
+      "vertical_alignment",
+      "VERTICAL_ALIGNMENT_CENTER",
+      "add_theme_font_size_override",
+      "group",
+      "add_theme_color_override",
+      "add_theme_constant_override",
+      "hide",
+      "_cancel_touches",
+      "viewport_size",
+      "get_viewport_rect",
+      "ui_scale",
+      "clampf",
+      "minf",
+      "y",
+      "joystick_diameter",
+      "ONE",
+      "handle_diameter",
+      "_update_joystick_handle",
+      "column",
+      "int",
+      "center",
+      "button_size",
+      "scale",
+      "maxf",
+      "get_width",
+      "maxi",
+      "roundi",
+      "strength",
+      "remapped_strength",
+      "travel",
+      "camera",
+      "get_camera_3d",
+      "get_parent",
+      "CameraRig",
+      "set_touch_aim_screen_point",
+      "_unhandled_input",
+      "is_action_pressed",
+      "is_echo",
+      "hud",
+      "get_first_node_in_group",
+      "skill_tree",
+      "get_node_or_null",
+      "has_method",
+      "call",
+      "is_visible_in_tree",
+      "actor",
+      "Player",
+      "health",
+      "is_talking",
+      "_is_gameplay_menu_open",
+      "Input",
+      "action_press",
+      "action_release",
+      "_physics_process",
+      "delta",
+      "available",
+      "enabled",
+      "_notification",
+      "what",
+      "NOTIFICATION_APPLICATION_FOCUS_OUT",
+      "values",
+      "NOTIFICATION_APPLICATION_FOCUS_IN",
+      "_exit_tree"
+    ],
+    "tokens_900_950": [],
+    "version": 101
+  }
+}

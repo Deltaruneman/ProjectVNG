@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RoomWaveConfig" format=3 uid="uid://djfqe1y08a1dr"]
+
+[ext_resource type="PackedScene" uid="uid://dse428mal7ix5" path="res://scenes/enemies/darkfairy/darkfairy.tscn" id="boss"]
+[ext_resource type="Script" uid="uid://cx68wya0afy4c" path="res://levels/objects/room/room_wave_config.gd" id="config"]
+[ext_resource type="Script" uid="uid://ovkx0bl8sbky" path="res://levels/objects/room/wave_enemy_entry.gd" id="entry"]
+[ext_resource type="Script" uid="uid://ba28djart854y" path="res://levels/objects/room/wave_data.gd" id="wave"]
+
+[sub_resource type="Resource" id="boss_entry"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("boss")
+
+[sub_resource type="Resource" id="boss_wave"]
+script = ExtResource("wave")
+entries = Array[ExtResource("entry")]([SubResource("boss_entry")])
+
+[resource]
+script = ExtResource("config")
+waves = Array[ExtResource("wave")]([SubResource("boss_wave")])

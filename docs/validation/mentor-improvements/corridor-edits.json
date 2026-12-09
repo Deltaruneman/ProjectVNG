@@ -1,0 +1,58 @@
+[
+  {
+    "grid": "[node name=\"Floor\" type=\"GridMap\" parent=\"B1/World\" unique_id=725215549]",
+    "x": 20,
+    "old_z": 22,
+    "new_z": 23,
+    "purpose": "floor extension"
+  },
+  {
+    "grid": "[node name=\"Floor\" type=\"GridMap\" parent=\"B1/World\" unique_id=725215549]",
+    "x": 21,
+    "old_z": 22,
+    "new_z": 23,
+    "purpose": "floor extension"
+  },
+  {
+    "grid": "[node name=\"Floor\" type=\"GridMap\" parent=\"B1/World\" unique_id=725215549]",
+    "x": 22,
+    "old_z": 22,
+    "new_z": 23,
+    "purpose": "floor extension"
+  },
+  {
+    "grid": "[node name=\"Floor\" type=\"GridMap\" parent=\"B1/World\" unique_id=725215549]",
+    "x": 23,
+    "old_z": 22,
+    "new_z": 23,
+    "purpose": "floor extension"
+  },
+  {
+    "grid": "[node name=\"Wall\" type=\"GridMap\" parent=\"B1/World\" unique_id=698018912]",
+    "x": 20,
+    "old_z": 22,
+    "new_z": 23,
+    "purpose": "wall moved outward"
+  },
+  {
+    "grid": "[node name=\"Wall\" type=\"GridMap\" parent=\"B1/World\" unique_id=698018912]",
+    "x": 21,
+    "old_z": 22,
+    "new_z": 23,
+    "purpose": "wall moved outward"
+  },
+  {
+    "grid": "[node name=\"Wall\" type=\"GridMap\" parent=\"B1/World\" unique_id=698018912]",
+    "x": 22,
+    "old_z": 22,
+    "new_z": 23,
+    "purpose": "wall moved outward"
+  },
+  {
+    "grid": "[node name=\"Wall\" type=\"GridMap\" parent=\"B1/World\" unique_id=698018912]",
+    "x": 23,
+    "old_z": 22,
+    "new_z": 23,
+    "purpose": "wall moved outward"
+  }
+]

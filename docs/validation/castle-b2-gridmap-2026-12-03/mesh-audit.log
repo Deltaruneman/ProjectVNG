@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+Flight1 surfaces=53 vertices=2052 aabb=[P: (-52.94407, -4.967699, -2.15), S: (62.3, 8.856667, 20.38625)] vertexmin=(-52.94407, -4.967699, -2.15) vertexmax=(9.35593, 3.888968, 18.23625) first=(-9.444069, -1.469365, -1.65)
+Landing0 surfaces=1 vertices=24 aabb=[P: (-1.8, -0.15, -6.8), S: (3.6, 0.3, 13.6)] vertexmin=(-1.8, -0.15, -6.8) vertexmax=(1.8, 0.15, 6.8) first=(-1.8, 0.15, 6.8)
+Flight2 surfaces=53 vertices=2052 aabb=[P: (-53.75254, -12.96897, -2.15), S: (62.6, 16.85667, 30.3675)] vertexmin=(-53.75254, -12.96897, -2.15) vertexmax=(8.847462, 3.887693, 28.2175) first=(8.847462, -1.47064, -2.149999)
+Landing1 surfaces=1 vertices=24 aabb=[P: (-1.8, -0.15, -6.8), S: (3.6, 0.3, 13.6)] vertexmin=(-1.8, -0.15, -6.8) vertexmax=(1.8, 0.15, 6.8) first=(-1.8, 0.15, 6.8)
+Flight3 surfaces=53 vertices=2052 aabb=[P: (-53.84746, -20.96897, -2.150002), S: (62.6, 24.85667, 40.3675)] vertexmin=(-53.84746, -20.96897, -2.150002) vertexmax=(8.752537, 3.887693, 38.2175) first=(-8.847462, -1.470639, -1.650002)
+Landing2 surfaces=1 vertices=24 aabb=[P: (-1.8, -0.15, -6.8), S: (3.6, 0.3, 13.6)] vertexmin=(-1.8, -0.15, -6.8) vertexmax=(1.8, 0.15, 6.8) first=(-1.8, 0.15, 6.8)
+Flight4 surfaces=53 vertices=2052 aabb=[P: (-53.75254, -28.96897, -2.150002), S: (62.6, 32.85667, 50.3675)] vertexmin=(-53.75254, -28.96897, -2.150002) vertexmax=(8.847462, 3.887693, 48.2175) first=(8.847462, -1.470639, -2.150001)
+Landing3 surfaces=1 vertices=24 aabb=[P: (-1.8, -0.15, -6.8), S: (3.6, 0.3, 13.6)] vertexmin=(-1.8, -0.15, -6.8) vertexmax=(1.8, 0.15, 6.8) first=(-1.8, 0.15, 6.8)
+Flight5 surfaces=53 vertices=2052 aabb=[P: (-53.84746, -36.96898, -2.150002), S: (62.6, 40.85667, 60.3675)] vertexmin=(-53.84746, -36.96898, -2.150002) vertexmax=(8.752537, 3.887693, 58.2175) first=(-8.847462, -1.470643, -1.650002)
+Landing4 surfaces=1 vertices=24 aabb=[P: (-1.8, -0.15, -6.8), S: (3.6, 0.3, 13.6)] vertexmin=(-1.8, -0.15, -6.8) vertexmax=(1.8, 0.15, 6.8) first=(-1.8, 0.15, 6.8)
+Flight6 surfaces=53 vertices=2052 aabb=[P: (-54.35, -44.97, -2.150002), S: (62.8, 48.85667, 70.355)] vertexmin=(-54.35, -44.97, -2.150002) vertexmax=(8.450001, 3.886667, 68.205) first=(8.450001, -1.471669, -2.150001)
+TopLanding surfaces=1 vertices=24 aabb=[P: (-5.0, -0.15, -3.0), S: (10.0, 0.3, 6.0)] vertexmin=(-5.0, -0.15, -3.0) vertexmax=(5.0, 0.15, 3.0) first=(-5.0, 0.15, 3.0)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:50)

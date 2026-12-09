@@ -1,0 +1,341 @@
+[
+  {
+    "file": "levels/level_1/exploration_fog.gd",
+    "purpose": "Reveal structural wall borders beside discovered floor; exclude book visuals, retain hidden unknown floor/content.",
+    "source_sha256": "222b1c8c65d37d30438ea71d11ba92182d3b68c9b978e5c525ca4ecbcf9688d4",
+    "trial_sha256": "222b1c8c65d37d30438ea71d11ba92182d3b68c9b978e5c525ca4ecbcf9688d4",
+    "matches": true
+  },
+  {
+    "file": "scenes/camera/wall_occlusion.gd",
+    "purpose": "Existing native camera fade/restore on wall copies; configurable height and unchanged solid collision.",
+    "source_sha256": "03c5f5a80c927fd10f63d6413ffff2b543a8b08277e88a450a53aa58975b1fce",
+    "trial_sha256": "03c5f5a80c927fd10f63d6413ffff2b543a8b08277e88a450a53aa58975b1fce",
+    "matches": true
+  },
+  {
+    "file": "scenes/camera/camera_rig.gd",
+    "purpose": "Export3m visual wall height while retaining legacy opt-in.",
+    "source_sha256": "36646f989f855f1a1ed21917bcf918594dc932a360370ab89cbc7b76397ddfe6",
+    "trial_sha256": "36646f989f855f1a1ed21917bcf918594dc932a360370ab89cbc7b76397ddfe6",
+    "matches": true
+  },
+  {
+    "file": "ui/mentor_guide.gd",
+    "purpose": "Flying animated book, stable3s context hints, existing shared story conversation and F replay.",
+    "source_sha256": "d703931e2cb62396cf0a6b020bfd2572b39977e3d39393dbb3b9429fd662f8fc",
+    "trial_sha256": "d703931e2cb62396cf0a6b020bfd2572b39977e3d39393dbb3b9429fd662f8fc",
+    "matches": true
+  },
+  {
+    "file": "ui/practice_hud.gd",
+    "purpose": "Compact persistent task/progress, instruction body consumed by guide.",
+    "source_sha256": "0a68cd410d0e1729b7a431a7f1d67fb121e109b820683e0a3fc57a19889717e5",
+    "trial_sha256": "0a68cd410d0e1729b7a431a7f1d67fb121e109b820683e0a3fc57a19889717e5",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_onboarding.gd",
+    "purpose": "Expose replay eligibility outside checkpoint interaction lesson.",
+    "source_sha256": "6a43004bafb0332a72dfa265801d73fa76e1b0391b0f2ace77f90e488a655d22",
+    "trial_sha256": "6a43004bafb0332a72dfa265801d73fa76e1b0391b0f2ace77f90e488a655d22",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_story.gd",
+    "purpose": "Optional prepared timeline delegates book speech to existing boss/story Dialogic ownership/manual advance/restoration.",
+    "source_sha256": "f720f8c08f279ccc9b8535667e60e8be7672a9f141c22bdad4d8b65bbb586c83",
+    "trial_sha256": "f720f8c08f279ccc9b8535667e60e8be7672a9f141c22bdad4d8b65bbb586c83",
+    "matches": true
+  },
+  {
+    "file": "ui/arcana_rewards.gd",
+    "purpose": "Final-floor boss contracts, safe one-shot awakening/auto-open, legacy claim/effect preservation.",
+    "source_sha256": "a38f8857446c63efd90095f7551df337877ee2f4b185282f44e5fd49e7674400",
+    "trial_sha256": "a38f8857446c63efd90095f7551df337877ee2f4b185282f44e5fd49e7674400",
+    "matches": true
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "purpose": "Remove manual inscription tab, animated auto-open, responsive generated cards, explicit confirm/replacement and restore ordinary book.",
+    "source_sha256": "bf78f2485f0635ce19dfc99a99fdf2736fe5c73140aac7e2cac2cfe1dd2406b2",
+    "trial_sha256": "bf78f2485f0635ce19dfc99a99fdf2736fe5c73140aac7e2cac2cfe1dd2406b2",
+    "matches": true
+  },
+  {
+    "file": "scripts/boss_presentation.gd",
+    "purpose": "Synchronous hide/restore of world-space book guide during cinematic.",
+    "source_sha256": "0c0b4d0d41c68ed0176c71ad971948b0cb5638472a2c0105bf2a472306e626e2",
+    "trial_sha256": "0c0b4d0d41c68ed0176c71ad971948b0cb5638472a2c0105bf2a472306e626e2",
+    "matches": true
+  },
+  {
+    "file": "project.godot",
+    "purpose": "Register mentor_book Dialogic character; retain prior input work.",
+    "source_sha256": "eb7141c13c7459fb08509831ced190087858976030b31fb1069898a8f910061b",
+    "trial_sha256": "142db15b9cdeba238b6226f41071b6a52f3263196def4f304309ee319bf78550",
+    "matches": false
+  },
+  {
+    "file": "dialog/characters/mentor_book.dch",
+    "purpose": "Named book character using existing speaker portrait convention.",
+    "source_sha256": "a5b37740327d8fb4f6626d6db58219fb8d01d76812156428d92ffa64ebfb6aa9",
+    "trial_sha256": "a5b37740327d8fb4f6626d6db58219fb8d01d76812156428d92ffa64ebfb6aa9",
+    "matches": true
+  },
+  {
+    "file": "dialog/portraits/mentor_book.tres",
+    "purpose": "Atlas crop from existing book sheet for standard boss/NPC dialogue portrait.",
+    "source_sha256": "9a38a0b9d1eb405a436504fdd607ef4e3bc07584aaa78fe581d6ab692b1e5029",
+    "trial_sha256": "9a38a0b9d1eb405a436504fdd607ef4e3bc07584aaa78fe581d6ab692b1e5029",
+    "matches": true
+  },
+  {
+    "file": "dialog/timelines/basement_practice.dtl",
+    "purpose": "Existing intro conversation spoken by book with updated two-active/ultimate guidance.",
+    "source_sha256": "c0ca1264a175d28f5b1220d48aaa0c51a37d2d3890d4c518149656ca5fd76b99",
+    "trial_sha256": "c0ca1264a175d28f5b1220d48aaa0c51a37d2d3890d4c518149656ca5fd76b99",
+    "matches": true
+  },
+  {
+    "file": "assets/ui/inscriptions/inscription-emblems-v1.png",
+    "purpose": "Unchanged generated RGBA1254x1254 transparent2x3 six-emblem atlas.",
+    "source_sha256": "0ecdedda28092a67e4f1dcdacd727f7fa698f13bf559ef28924b4ed3a2a2ac54",
+    "trial_sha256": "0ecdedda28092a67e4f1dcdacd727f7fa698f13bf559ef28924b4ed3a2a2ac54",
+    "matches": true
+  },
+  {
+    "file": "assets/ui/inscriptions/inscription-card-v1.png",
+    "purpose": "Unchanged generated RGB1086x1448 nine-slice pixel card frame.",
+    "source_sha256": "201578d2ac9b2280d5a3f1eb8f5382dc1685a507a1accf9bef506de58e870b88",
+    "trial_sha256": "201578d2ac9b2280d5a3f1eb8f5382dc1685a507a1accf9bef506de58e870b88",
+    "matches": true
+  },
+  {
+    "file": "assets/ui/inscriptions/provenance.json",
+    "purpose": "Full imagegen prompts/tool/origin and acceptance boundaries.",
+    "source_sha256": "243279aa816e5ea260112082249f3f6d423ae9eb9af4cf4a39936c213da6fc01"
+  },
+  {
+    "file": "tests/fog_wall_hint_check.gd",
+    "purpose": "Rendered native wall/fog/fade/collision and3s hint timing before/after.",
+    "source_sha256": "76dd45919f40f05b36a18aadc5e26e81cead70b937202f582c50e087e22b8b2b",
+    "trial_sha256": "76dd45919f40f05b36a18aadc5e26e81cead70b937202f582c50e087e22b8b2b",
+    "matches": true
+  },
+  {
+    "file": "tests/final_boss_inscription_check.gd",
+    "purpose": "Live final boss/native deaths, awakening/book animation, pointer confirm/defer/replacement/save/reload/layout.",
+    "source_sha256": "05803c765cc6c0b61aa0c3c211d180f32c4c2ec8e92eb7a45d0a58b924157240",
+    "trial_sha256": "05803c765cc6c0b61aa0c3c211d180f32c4c2ec8e92eb7a45d0a58b924157240",
+    "matches": true
+  },
+  {
+    "file": "tests/final_floor_reward_routes_check.gd",
+    "purpose": "Native B2/B3/Castle/CastleB2 room flag contracts.",
+    "source_sha256": "6ea0b4ae3f4cd6546b822245323117d81f60891c68ba076e9feca6c2fe57fd05",
+    "trial_sha256": "6ea0b4ae3f4cd6546b822245323117d81f60891c68ba076e9feca6c2fe57fd05",
+    "matches": true
+  },
+  {
+    "file": "tests/flying_book_guide_check.gd",
+    "purpose": "Shared boss Dialogic/manual advance/replay/progress/foreign-dialogue plus flying and tall walls.",
+    "source_sha256": "a020bf790ebd1c85a2dcd33544e96c302e2dfc5751b583df19c3eeaa855996ef",
+    "trial_sha256": "a020bf790ebd1c85a2dcd33544e96c302e2dfc5751b583df19c3eeaa855996ef",
+    "matches": true
+  },
+  {
+    "file": "tests/practice_wave_check.gd",
+    "purpose": "Full practice with optional native manual guide-dialogue advance, existing assertions retained.",
+    "source_sha256": "7343d54c28a6de3910928b1d04a0f43262c08312e2de1f880d926d03ef553af1",
+    "trial_sha256": "7343d54c28a6de3910928b1d04a0f43262c08312e2de1f880d926d03ef553af1",
+    "matches": true
+  },
+  {
+    "file": "tests/practice_edges_check.gd",
+    "purpose": "Existing legacy edge assertions; isolate unrelated new presentation.",
+    "source_sha256": "4008c9d7244c64bf9e2a183aa0c925ae84303365e88ad8b7d1148a54e8b9e30f",
+    "trial_sha256": "4008c9d7244c64bf9e2a183aa0c925ae84303365e88ad8b7d1148a54e8b9e30f",
+    "matches": true
+  },
+  {
+    "file": "tests/basement_wave_check.gd",
+    "purpose": "Existing512 wave/gate/reload/unload assertions; isolate menu/guide presentation before helper mounts.",
+    "source_sha256": "30d1b3dce03ea9c908c5f317dbdaa3ccbaefe957d3d834744cb34d98af60fb64",
+    "trial_sha256": "30d1b3dce03ea9c908c5f317dbdaa3ccbaefe957d3d834744cb34d98af60fb64",
+    "matches": true
+  },
+  {
+    "file": "tests/mentor_improvements_check.gd",
+    "purpose": "Update tall/fading wall and context label expectations, retain57integration assertions.",
+    "source_sha256": "471941f46db224e2b4b41ee3352b3be37a1426f70ad8145a2b68f757bacbd581",
+    "trial_sha256": "471941f46db224e2b4b41ee3352b3be37a1426f70ad8145a2b68f757bacbd581",
+    "matches": true
+  },
+  {
+    "file": "tests/boss_presentation_check.gd",
+    "purpose": "Retain129 native boss showcase assertions; isolate unrelated helper conversations.",
+    "source_sha256": "1be7e02db351e519eb760cbaf61194ce749e9fa3b7a9756c84d31440465c2896",
+    "trial_sha256": "1be7e02db351e519eb760cbaf61194ce749e9fa3b7a9756c84d31440465c2896",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/exploration_fog.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for levels/level_1/exploration_fog.gd",
+    "source_sha256": "ce1fc1d6bded60e0f2485da2f00834ab5b27729785ab87debb682d2f4d9dc4af",
+    "trial_sha256": "ce1fc1d6bded60e0f2485da2f00834ab5b27729785ab87debb682d2f4d9dc4af",
+    "matches": true
+  },
+  {
+    "file": "scenes/camera/wall_occlusion.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for scenes/camera/wall_occlusion.gd",
+    "source_sha256": "a72e38146b520d809680326414a534d41d25ddaf115bc0bb30c816014e2630e4",
+    "trial_sha256": "a72e38146b520d809680326414a534d41d25ddaf115bc0bb30c816014e2630e4",
+    "matches": true
+  },
+  {
+    "file": "scenes/camera/camera_rig.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for scenes/camera/camera_rig.gd",
+    "source_sha256": "eb3ae7910803ebc74e97d7ad7da2877d5e73ac071be818eb00e73ab7397e90cc",
+    "trial_sha256": "eb3ae7910803ebc74e97d7ad7da2877d5e73ac071be818eb00e73ab7397e90cc",
+    "matches": true
+  },
+  {
+    "file": "ui/mentor_guide.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for ui/mentor_guide.gd",
+    "source_sha256": "9924c12e2c78341824cfdc72897b8fa82ceb7907c52da4c10e342c993ec9a3ce",
+    "trial_sha256": "9924c12e2c78341824cfdc72897b8fa82ceb7907c52da4c10e342c993ec9a3ce",
+    "matches": true
+  },
+  {
+    "file": "ui/practice_hud.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for ui/practice_hud.gd",
+    "source_sha256": "7ba9309466a933f1e3b2eed83f6e0faed00d9ecf4410625ab4e855d0d5f5c0a8",
+    "trial_sha256": "7ba9309466a933f1e3b2eed83f6e0faed00d9ecf4410625ab4e855d0d5f5c0a8",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_onboarding.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for levels/level_1/basement_onboarding.gd",
+    "source_sha256": "6a206764a7940f708ebb89033d332bf0bc63da7271ace07ef56543b6a33a636e",
+    "trial_sha256": "6a206764a7940f708ebb89033d332bf0bc63da7271ace07ef56543b6a33a636e",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_story.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for levels/level_1/basement_story.gd",
+    "source_sha256": "a3ec9002e173667c3d480ee7f98400f33ebf5087489c8d1327712da4aa67470f",
+    "trial_sha256": "a3ec9002e173667c3d480ee7f98400f33ebf5087489c8d1327712da4aa67470f",
+    "matches": true
+  },
+  {
+    "file": "ui/arcana_rewards.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for ui/arcana_rewards.gd",
+    "source_sha256": "42fddf6e9291dcbee8bfd50cce1a30911252f7e7406c08ad96f6929f714275a3",
+    "trial_sha256": "42fddf6e9291dcbee8bfd50cce1a30911252f7e7406c08ad96f6929f714275a3",
+    "matches": true
+  },
+  {
+    "file": "ui/skill_tree_layout.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for ui/skill_tree_layout.gd",
+    "source_sha256": "6558014c4301aab1485c56d6fb7e45a5f0fcaea8c18eaabee40d8a41969838f8",
+    "trial_sha256": "6558014c4301aab1485c56d6fb7e45a5f0fcaea8c18eaabee40d8a41969838f8",
+    "matches": true
+  },
+  {
+    "file": "scripts/boss_presentation.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for scripts/boss_presentation.gd",
+    "source_sha256": "e1bed78dd0a0101bb0dc1c682e231e6d613f84c4e5f89a0473bb09072dab3592",
+    "trial_sha256": "e1bed78dd0a0101bb0dc1c682e231e6d613f84c4e5f89a0473bb09072dab3592",
+    "matches": true
+  },
+  {
+    "file": "dialog/timelines/basement_practice.dtl.uid",
+    "purpose": "Native Godot resource identity/import metadata for dialog/timelines/basement_practice.dtl",
+    "source_sha256": "84a54e172bf4ce9fb77804c49b6c8d563e357b3a74eb60e49f58ebaf7ff63200",
+    "trial_sha256": "84a54e172bf4ce9fb77804c49b6c8d563e357b3a74eb60e49f58ebaf7ff63200",
+    "matches": true
+  },
+  {
+    "file": "assets/ui/inscriptions/inscription-emblems-v1.png.import",
+    "purpose": "Native Godot resource identity/import metadata for assets/ui/inscriptions/inscription-emblems-v1.png",
+    "source_sha256": "976d3d2aea465ae227f3b301b0a1ad54aa2e21e4ae796d0f23e43a59a25b21ee",
+    "trial_sha256": "976d3d2aea465ae227f3b301b0a1ad54aa2e21e4ae796d0f23e43a59a25b21ee",
+    "matches": true
+  },
+  {
+    "file": "assets/ui/inscriptions/inscription-card-v1.png.import",
+    "purpose": "Native Godot resource identity/import metadata for assets/ui/inscriptions/inscription-card-v1.png",
+    "source_sha256": "cae646e4136ff36128b9c829f46808f31317093cdb725d4519a5a608bb5964f8",
+    "trial_sha256": "cae646e4136ff36128b9c829f46808f31317093cdb725d4519a5a608bb5964f8",
+    "matches": true
+  },
+  {
+    "file": "tests/fog_wall_hint_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/fog_wall_hint_check.gd",
+    "source_sha256": "f4c5c1f08afdb4739b43266f1a8b9fd7ca54dfccb730993486dfee3601a81380",
+    "trial_sha256": "f4c5c1f08afdb4739b43266f1a8b9fd7ca54dfccb730993486dfee3601a81380",
+    "matches": true
+  },
+  {
+    "file": "tests/final_boss_inscription_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/final_boss_inscription_check.gd",
+    "source_sha256": "3052f2205d480e44c33a6edf3e0f6f44c9fc29ecaf8e2b0446aebf9501b67238",
+    "trial_sha256": "3052f2205d480e44c33a6edf3e0f6f44c9fc29ecaf8e2b0446aebf9501b67238",
+    "matches": true
+  },
+  {
+    "file": "tests/final_floor_reward_routes_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/final_floor_reward_routes_check.gd",
+    "source_sha256": "20e1eec6972c1de0b404ee9cb6ea70a787a3749e31d4ee2910c7db4a89e82955",
+    "trial_sha256": "20e1eec6972c1de0b404ee9cb6ea70a787a3749e31d4ee2910c7db4a89e82955",
+    "matches": true
+  },
+  {
+    "file": "tests/flying_book_guide_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/flying_book_guide_check.gd",
+    "source_sha256": "0ccc3f63971dfb85c4d09286221148d004bf86aa06d01b0b3c67b3c622abb57f",
+    "trial_sha256": "0ccc3f63971dfb85c4d09286221148d004bf86aa06d01b0b3c67b3c622abb57f",
+    "matches": true
+  },
+  {
+    "file": "tests/practice_wave_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/practice_wave_check.gd",
+    "source_sha256": "91a0260e97cd58d6c32c00c63cc2033cf76eeabb3802ce3e0bf89f0eb7bca69b",
+    "trial_sha256": "91a0260e97cd58d6c32c00c63cc2033cf76eeabb3802ce3e0bf89f0eb7bca69b",
+    "matches": true
+  },
+  {
+    "file": "tests/practice_edges_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/practice_edges_check.gd",
+    "source_sha256": "4f933d9750aa91bf9a6f88bca3619c0257f65565ff1bb6af96e8674d494f408d",
+    "trial_sha256": "4f933d9750aa91bf9a6f88bca3619c0257f65565ff1bb6af96e8674d494f408d",
+    "matches": true
+  },
+  {
+    "file": "tests/basement_wave_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/basement_wave_check.gd",
+    "source_sha256": "e82818fc9c557bda350a3fbb6962d44ba976e7dd50e7247d0656ab503894d4c6",
+    "trial_sha256": "e82818fc9c557bda350a3fbb6962d44ba976e7dd50e7247d0656ab503894d4c6",
+    "matches": true
+  },
+  {
+    "file": "tests/mentor_improvements_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/mentor_improvements_check.gd",
+    "source_sha256": "1a9dca6a66474ea03d9c4a26bf7757c5fbd0801ff67c029d5f09c686eeffbbac",
+    "trial_sha256": "1a9dca6a66474ea03d9c4a26bf7757c5fbd0801ff67c029d5f09c686eeffbbac",
+    "matches": true
+  },
+  {
+    "file": "tests/boss_presentation_check.gd.uid",
+    "purpose": "Native Godot resource identity/import metadata for tests/boss_presentation_check.gd",
+    "source_sha256": "12f06950677247a63c3460e3d6fbe1e4b3d928d2797cbd4832469227b5708aad",
+    "trial_sha256": "12f06950677247a63c3460e3d6fbe1e4b3d928d2797cbd4832469227b5708aad",
+    "matches": true
+  },
+  {
+    "file": "project.godot isolation",
+    "normalized_matches": true,
+    "purpose": "Only application name/custom user directory settings differ; native-import character dictionary ordering synchronized."
+  }
+]

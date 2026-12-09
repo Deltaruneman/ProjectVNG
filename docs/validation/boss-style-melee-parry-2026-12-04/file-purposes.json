@@ -1,0 +1,21 @@
+{
+  "ui/boss_intro_title.gd": "Dark Fairy-inspired large dark typography, BOSS ENCOUNTER subtitle and animated angled accent banner with per-boss palette",
+  "ui/boss_health_fill.gdshader": "Recolor native red fill to boss palette while preserving original gold rim/black empty; use vertex modulation before sampling",
+  "ui/boss_health_hud.gd": "Original Fairy native HP textures/plain name treatment, no menu frame or numeric clutter, per-boss fill",
+  "scripts/boss_catalog.gd": "Six existing boss accent colors shared by entrance and HP; encounter/reward identities unchanged",
+  "scripts/boss_presentation.gd": "Use new entrance title/fade with original N199 native attack showcase/camera/pause/control lifecycle",
+  "scenes/player/melee_range_vfx.gd": "Tight per-frame opaque blade columns in existing UV crop so bright length matches physical footprint; original art/shape/timing unchanged",
+  "scenes/player/parry.gd": "Neutral unarmed body and balanced shared suppression lease throughout window/recovery/success and every exit",
+  "ui/area_name_hud.gd": "Compact96px max plaque with6/8fonts, tight padding/ellipsis,4px left inset and bottom aligned to actual Player/Hud toolbar",
+  "tests/melee_alignment_check.gd": "Guarded native8direction×5weapon visible width/depth and reach/pause/cancel/effect reuse plus all11bright blade frame measurements",
+  "tests/melee_alignment_check.tscn": "Native alignment fixture scene retaining Bullets contract",
+  "tests/melee_parry_edges_check.gd": "Actual B1 far-edge/outside native damage and once-per-strike checks for5weapons; real input parry window/recovery/timeout/independent hide owner/success attack cancel/lethal exit",
+  "tests/review_combat_check.gd": "Update intentional neutral parry/hidden blade expectations; preserve native success, keyboard contacts and furniture regression",
+  "tests/boss_presentation_check.gd": "Original-style and per-boss title/HP checks, actual GPU pixel hue validation; capture exact restoration in finished callback before ordinary follow resumes",
+  "tests/demon_slime_boss_check.gd": "Return shared phase title expectation to original PHASE1/2 style; mechanics/story/death/save checks retained",
+  "tests/area_name_hud_check.gd": "Retain six-stage name/secret/lifetime coverage; test compact size/left inset/toolbar nonoverlap and bottom alignment in3window sizes",
+  "docs/basement-expansion-editing.txt": "Document boss palette/title/HUD, measured UV crop, parry suppression and compact area placement",
+  "specs/001-integrate-basement-stage/tasks.md": "Before implementation AC and cumulative implementation/verified/unverified state",
+  "specs/001-integrate-basement-stage/validation.md": "Native acceptance evidence, history, diagnostics and limitations",
+  "docs/project-changes-2026-11-14.txt": "Required cumulative file/purpose/integration/results/limits/reviewer-boundary ledger"
+}

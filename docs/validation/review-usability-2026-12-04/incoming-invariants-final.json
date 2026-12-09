@@ -1,0 +1,27 @@
+{
+  "Floor": {
+    "incoming_changed_or_added": 181,
+    "incoming_removed": 0,
+    "all_preserved": true
+  },
+  "Wall": {
+    "incoming_changed_or_added": 64,
+    "incoming_removed": 7,
+    "all_preserved": true
+  },
+  "castle": {
+    "all_authored_packed_cell_arrays_unchanged": true
+  },
+  "castle_b2": {
+    "all_authored_packed_cell_arrays_unchanged": true
+  },
+  "castle_summit": {
+    "all_authored_packed_cell_arrays_unchanged": true
+  },
+  "basement_3": {
+    "all_authored_packed_cell_arrays_unchanged": true
+  },
+  "project_settings": {
+    "incoming_settings_unchanged_except_declared_gui_theme": true
+  }
+}

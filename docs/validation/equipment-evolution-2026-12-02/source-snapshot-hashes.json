@@ -1,0 +1,212 @@
+[
+  {
+    "path": "scripts/item_catalog.gd",
+    "sourceSha256": "5c2c13603e250fe3e8473ac8a3a9d868f0edfdb3f051d13a9d3328d1303652f9",
+    "snapshotSha256": "5c2c13603e250fe3e8473ac8a3a9d868f0edfdb3f051d13a9d3328d1303652f9",
+    "match": true
+  },
+  {
+    "path": "scripts/inventory_state.gd",
+    "sourceSha256": "455d996d81e482aaba7a559d38f9fb06840b851e02e98092c5956a1805cdc76a",
+    "snapshotSha256": "455d996d81e482aaba7a559d38f9fb06840b851e02e98092c5956a1805cdc76a",
+    "match": true
+  },
+  {
+    "path": "scripts/autoload/game_manager.gd",
+    "sourceSha256": "9dc11a115bcfc549189868ec8de7db0952e422d710a7200a37aba3119917ce8d",
+    "snapshotSha256": "9dc11a115bcfc549189868ec8de7db0952e422d710a7200a37aba3119917ce8d",
+    "match": true
+  },
+  {
+    "path": "scenes/player/player.gd",
+    "sourceSha256": "0cb46c5c7bd77a8ca5b54ba3d1aa7045ea209e8d8b8777eed29bfebdd21f40ba",
+    "snapshotSha256": "0cb46c5c7bd77a8ca5b54ba3d1aa7045ea209e8d8b8777eed29bfebdd21f40ba",
+    "match": true
+  },
+  {
+    "path": "scenes/player/thrown_weapon.gd",
+    "sourceSha256": "90723c3c87d2678ea1698c411106b0909a3d268132e123caccdec125e0e66e7b",
+    "snapshotSha256": "90723c3c87d2678ea1698c411106b0909a3d268132e123caccdec125e0e66e7b",
+    "match": true
+  },
+  {
+    "path": "ui/inventory_menu.gd",
+    "sourceSha256": "e0fa2519b81e93b69704448613203470fe92a0d165c320e2d65815af5775b5a0",
+    "snapshotSha256": "e0fa2519b81e93b69704448613203470fe92a0d165c320e2d65815af5775b5a0",
+    "match": true
+  },
+  {
+    "path": "ui/player_hud.gd",
+    "sourceSha256": "3b74ccf86d218450beb099854c36d7293569f4df933c62bc3e75fedc72e62211",
+    "snapshotSha256": "3b74ccf86d218450beb099854c36d7293569f4df933c62bc3e75fedc72e62211",
+    "match": true
+  },
+  {
+    "path": "ui/skill_tree_layout.gd",
+    "sourceSha256": "db94c8185b123c6e236eff4cfa08b0c8a581f0fc740ad16512bda8713bc1617e",
+    "snapshotSha256": "db94c8185b123c6e236eff4cfa08b0c8a581f0fc740ad16512bda8713bc1617e",
+    "match": true
+  },
+  {
+    "path": "levels/sketch/farm_controller.gd",
+    "sourceSha256": "201e6fe0fec914ea1d92d286ff12a3c40ea6f41a2f76757848b99e049641ed26",
+    "snapshotSha256": "201e6fe0fec914ea1d92d286ff12a3c40ea6f41a2f76757848b99e049641ed26",
+    "match": true
+  },
+  {
+    "path": "levels/objects/experience_point/chest_pickup.gd",
+    "sourceSha256": "512697edea6e751897314bc296306d06afcdf47c1f22dfe38643b704406e1066",
+    "snapshotSha256": "512697edea6e751897314bc296306d06afcdf47c1f22dfe38643b704406e1066",
+    "match": true
+  },
+  {
+    "path": "tests/equipment_evolution_check.gd",
+    "sourceSha256": "4138a2f941786305b39e3fea26040eb512a9b74d40d6cc83e0269bb443647681",
+    "snapshotSha256": "4138a2f941786305b39e3fea26040eb512a9b74d40d6cc83e0269bb443647681",
+    "match": true
+  },
+  {
+    "path": "tests/equipment_evolution_check.tscn",
+    "sourceSha256": "4d7a2a1a13212e843b44f4605e5b68b59a7f0e2c1b5372ad9817046b8c9be2be",
+    "snapshotSha256": "4d7a2a1a13212e843b44f4605e5b68b59a7f0e2c1b5372ad9817046b8c9be2be",
+    "match": true
+  },
+  {
+    "path": "tests/equipment_evolution_check.gd.uid",
+    "sourceSha256": "9858236efb71e4232b7320fef0f34a26ce173515e24e17552304a7f49c0a07f9",
+    "snapshotSha256": "9858236efb71e4232b7320fef0f34a26ce173515e24e17552304a7f49c0a07f9",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/armor_light.png",
+    "sourceSha256": "9467c6b054b326aa337fbff6d387981c93f29c2ed6f9090cbbf79d3df0c3c870",
+    "snapshotSha256": "9467c6b054b326aa337fbff6d387981c93f29c2ed6f9090cbbf79d3df0c3c870",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/armor_guard.png",
+    "sourceSha256": "bdd7ac566d61b5adff981306f47dbafa07cfab2587102bd3f97d4ca6ea5fe252",
+    "snapshotSha256": "bdd7ac566d61b5adff981306f47dbafa07cfab2587102bd3f97d4ca6ea5fe252",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/armor_heavy.png",
+    "sourceSha256": "27c4f671cba64e9c523f9efc9c2ff50ba8ca6a0b92f94f1d8bca91776ff53c9d",
+    "snapshotSha256": "27c4f671cba64e9c523f9efc9c2ff50ba8ca6a0b92f94f1d8bca91776ff53c9d",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/sword_evolution_1.png",
+    "sourceSha256": "901dfc3c88ee1e54a88ee81eb4faa73a7c59eee547e90495e8202b4c48ec4477",
+    "snapshotSha256": "901dfc3c88ee1e54a88ee81eb4faa73a7c59eee547e90495e8202b4c48ec4477",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/axe_evolution_1.png",
+    "sourceSha256": "daa02eac9ebe37cb5cfd996910c77c05f112cf42c2d12e0cc21b50ceec8346ea",
+    "snapshotSha256": "daa02eac9ebe37cb5cfd996910c77c05f112cf42c2d12e0cc21b50ceec8346ea",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/spear_evolution_1.png",
+    "sourceSha256": "48bd216018b941a737ffe247b18295199fa42190036db21d05cb9d24201bd9fb",
+    "snapshotSha256": "48bd216018b941a737ffe247b18295199fa42190036db21d05cb9d24201bd9fb",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/dagger_evolution_1.png",
+    "sourceSha256": "6535eaf7073b66546c676d5d8b9b6ade2a978aa204d73be602b143be4de3e575",
+    "snapshotSha256": "6535eaf7073b66546c676d5d8b9b6ade2a978aa204d73be602b143be4de3e575",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/sword_evolution_2.png",
+    "sourceSha256": "12c6e86254cd16335bb7db5f175a1fd66a440b98b1303b65a3c0e16fa3f75f5f",
+    "snapshotSha256": "12c6e86254cd16335bb7db5f175a1fd66a440b98b1303b65a3c0e16fa3f75f5f",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/axe_evolution_2.png",
+    "sourceSha256": "35d4182cf7efd0c5ab27e632db4507d1ace7a70fb2db4e3b8fba48d7f6756b04",
+    "snapshotSha256": "35d4182cf7efd0c5ab27e632db4507d1ace7a70fb2db4e3b8fba48d7f6756b04",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/spear_evolution_2.png",
+    "sourceSha256": "2a67974a06d99e9efe94664a2f127af204bc2a2d9588fd30757a469fdc7cc556",
+    "snapshotSha256": "2a67974a06d99e9efe94664a2f127af204bc2a2d9588fd30757a469fdc7cc556",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/dagger_evolution_2.png",
+    "sourceSha256": "edb533528667fd63f8187f4eebcdf44f47f38a98fb0d74b5f34271ba8071ab58",
+    "snapshotSha256": "edb533528667fd63f8187f4eebcdf44f47f38a98fb0d74b5f34271ba8071ab58",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/armor_guard.png.import",
+    "sourceSha256": "80bc39110eecc7fc0eab03cc698235f10d757788ae14b0998d681ac86a323e39",
+    "snapshotSha256": "80bc39110eecc7fc0eab03cc698235f10d757788ae14b0998d681ac86a323e39",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/armor_heavy.png.import",
+    "sourceSha256": "f2e4402f7a8a8ceac30a8b3a3bc88fdee39a3429bdb682308c3a0623f51ad68e",
+    "snapshotSha256": "f2e4402f7a8a8ceac30a8b3a3bc88fdee39a3429bdb682308c3a0623f51ad68e",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/armor_light.png.import",
+    "sourceSha256": "58ce4033d768ed1ef71ed68c7e5963b9dc734683888c65d4a5f4ea04a40e8a0e",
+    "snapshotSha256": "58ce4033d768ed1ef71ed68c7e5963b9dc734683888c65d4a5f4ea04a40e8a0e",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/axe_evolution_1.png.import",
+    "sourceSha256": "cf2d0c34bc9350fd9b7564c2ce99d468aef5a99739961614fde98da2c6019976",
+    "snapshotSha256": "cf2d0c34bc9350fd9b7564c2ce99d468aef5a99739961614fde98da2c6019976",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/axe_evolution_2.png.import",
+    "sourceSha256": "8b4ce52d58973767398e16c9d5ef6c092c3f65bbdcfe6efd644f93832618893f",
+    "snapshotSha256": "8b4ce52d58973767398e16c9d5ef6c092c3f65bbdcfe6efd644f93832618893f",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/dagger_evolution_1.png.import",
+    "sourceSha256": "e7ee78e6c28e0ac06b2629248fac21d94e0530b6a222ea76951e2809c93a2830",
+    "snapshotSha256": "e7ee78e6c28e0ac06b2629248fac21d94e0530b6a222ea76951e2809c93a2830",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/dagger_evolution_2.png.import",
+    "sourceSha256": "1249158f397989d595169e0d4a1882cf2c068db82fa2a0099555d86918bf912b",
+    "snapshotSha256": "1249158f397989d595169e0d4a1882cf2c068db82fa2a0099555d86918bf912b",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/spear_evolution_1.png.import",
+    "sourceSha256": "c0dacc113533a09a4598c9eb4a1538b447293298cb72d635c05ef32212b2ca25",
+    "snapshotSha256": "c0dacc113533a09a4598c9eb4a1538b447293298cb72d635c05ef32212b2ca25",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/spear_evolution_2.png.import",
+    "sourceSha256": "29c8a821afb22d51596db581f6bb0b2edd84865825b58ce4564e598088487278",
+    "snapshotSha256": "29c8a821afb22d51596db581f6bb0b2edd84865825b58ce4564e598088487278",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/sword_evolution_1.png.import",
+    "sourceSha256": "3763c608016423e1a2a6872ddf9efbb40ea642521decb18ae59c5c65d833429d",
+    "snapshotSha256": "3763c608016423e1a2a6872ddf9efbb40ea642521decb18ae59c5c65d833429d",
+    "match": true
+  },
+  {
+    "path": "assets/items/equipment_evolution_v1/sword_evolution_2.png.import",
+    "sourceSha256": "a2a04594eb5ed708c2a1fdb37fbe4ebc2af6a0bc5b887150d96b92e31e233866",
+    "snapshotSha256": "a2a04594eb5ed708c2a1fdb37fbe4ebc2af6a0bc5b887150d96b92e31e233866",
+    "match": true
+  }
+]

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level_1/b1_room_gate.gd" id="1_gate"]
+[ext_resource type="MeshLibrary" path="res://assets/meshes/KKD_library.tres" id="2_kaykit"]
+
+[node name="WideEncounterDoorway" type="Node3D"]
+script = ExtResource("1_gate")
+width = 8.0
+start_open = true
+
+[node name="Doorway" type="GridMap" parent="."]
+scale = Vector3(2.3952096, 1, 0.6)
+mesh_library = ExtResource("2_kaykit")
+collision_layer = 0
+collision_mask = 0
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+data = {
+"cells": PackedInt32Array(0, 0, 198)
+}

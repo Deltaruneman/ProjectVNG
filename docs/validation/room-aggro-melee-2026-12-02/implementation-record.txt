@@ -1,0 +1,35 @@
+
+
+N156 final — additional50% normal melee, whole-room enemy awareness, half-size exclamation arrows (2026-12-02).
+Status implemented and controlled-runtime verified; current user explicitly authorizes Bao combat/HUD and Duy enemy integration under recorded prior cross-owner authorization. No independent teammate/reviewer sign-off inferred. Interpret latest typed exclamation request as red enemy indicator; stated this assumption before implementation.
+Included files/purposes:
+- scenes/player/player.gd: NORMAL_MELEE_RANGE_SCALE1.5->2.25 (=another50% current), target acquisition clamp3.75..8.25; existing WeaponAttack uses same constant for width/depth/forward offset and ground slash follows real shape.
+- scripts/enemy.gd: bind authored BasementRoom Box trigger; room-aware live Player acquisition every0.15s, transformed bounds with body/jump tolerance, retain across local sphere exits and reject/clear other rooms/floors. Non-room/custom non-Box detection/leashes preserved; no resource shape/scenes/save/gate mutation.
+- scenes/enemies/darkfairy/darkfairy.gd: room-bound engagement follows common room predicate; non-room18m fallback retained, intro/phases/attack patterns unchanged.
+- ui/chest_offscreen_indicator.gd: marker_scale default1.0, local draw transform scales entire frame/!/arrow/outline at existing edge anchor, chest geometry/color/texture defaults unchanged.
+- ui/enemy_offscreen_indicators.gd: set red enemy marker_scale0.5; existing live/floor/visibility cleanup retained.
+- tests/accessible_combat_check.gd: update real eight-heading contacts to4m and assert2.25 dimensions, red0.5/gold1.0 alongside existing64 behavior checks.
+- tests/room_aggro_check.gd + tests/room_aggro_check.tscn: new actual B1 Room2 fifteen-assertion awareness/pursuit/retain/leave/floor/pause/boss fixture using authored spawn markers, wave scheduler held for controlled check.
+- tests/room_aggro_check.gd.uid: Godot-generated isolated import UID sidecar for new fixture script.
+- specs/001-integrate-basement-stage/tasks.md: N156 scope/owners/AC/checks before implementation and final checked/open state.
+- specs/001-integrate-basement-stage/validation.md: separately requested melee/room/indicator checks, exact actual results/historical failure and limits.
+- specs/002-mobile-controls/tasks.md + validation.md: shared normal tuning and native touch verification/physical-device limits; no touch adapter/input/layout change.
+- docs/project-changes-2026-11-14.txt: this append-only cumulative file/effects/evidence/known-error/unbuilt record.
+Integration: common EnemyCharacter/Player and red/chest HUD draw; normal melee projectile-interception volume also grows with hit shape. No new damage/HP/attack timing/movement speed beyond prior tuning, room-wave scheduling/gates/rewards/save schema/InputMap/map/library generator or art edits. Whole-room behavior only when actor belongs to authored BasementRoom Box trigger; Castle/non-room leashes retain previous behavior. Incoming N151-N155 and concurrent scene/cache edits preserved, no unrelated revert or cache hand-edit/discard.
+Verification: disposable %TEMP%/ArcanaMeleeN124/custom user ArcanaRoomAggroN156 explicitly inserted before import/launch. Godot4.7.2 Compatibility/OpenGL3 AMD760M. Focused rendered combat64/64 (eight real4m contacts, dimensions/facing/skill/contact/indicator), actual B1 Room2 rendered15/15 (25.61m authored corners, warrior/mage acquisition/walk/real distance closure, local detector retention, boss >18m predicate, corridor/floor/pause/re-entry). Melee76/76 and ground slash147/147 rendered; touch33/33, tactics39/0fail, three-basement waves371PASS/WAVE_FAILURES=0 headless; import exit0. Original regression sources unchanged, copy-only isolation guards. Final exercised scripts have no new parse/compile/runtime exception. Red marker screenshot inspected; slash/room captures retained. No source project or production save/settings launched by this task.
+Known errors: initial room fixture14/15 placed warrior outside actual room south boundary atz59 (actual room trigger center66,44, southz56), so geometry prevented pursuit. Changed fixture to actual spawn markers Point1/Point4/Point2; preserved navigation; final15/15. Historical log retained. Existing vendor BattleFX UID fallback, CheatMenu anchor and shutdown ObjectDB/resources-in-use warnings persist (1resource most runs,5mobile); exact leak origins not audited/fixed. Diff check result follows. No automatic approval rejection; authorized elevated tools used due workspace sandbox access denial.
+Limits/unbuilt: natural campaign balance, every authored boss pattern/room-edge/jump variant, physical phones/Safari/Web and independent owner review unverified. Boss check is actual actor under B1 Room2 with physics/cinematic disabled for predicate testing, not an authored roster change or natural boss fight. Source snapshot includes incoming concurrent scene reserializations; this group did not author those. No external assets, generators, commit or push.
+Evidence manifest:
+- docs/validation/room-aggro-melee-2026-12-02/combo-accessible-red-arrows.png: Controlled rendered screenshot; filename mapped in README; assertions establish timing/physics.
+- docs/validation/room-aggro-melee-2026-12-02/combo-range-sword-right.png: Controlled rendered screenshot; filename mapped in README; assertions establish timing/physics.
+- docs/validation/room-aggro-melee-2026-12-02/combo-room-corner-awareness.png: Controlled rendered screenshot; filename mapped in README; assertions establish timing/physics.
+- docs/validation/room-aggro-melee-2026-12-02/n156-combat-rendered.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-import.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-melee.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-mobile.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-range.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-room-initial.log: Historical14/15 with invalid outside-room spawn, corrected before final.
+- docs/validation/room-aggro-melee-2026-12-02/n156-room-rendered.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-tactics.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/n156-waves.log: Exact final Godot assertion/import log and diagnostics; results mapped above/README.
+- docs/validation/room-aggro-melee-2026-12-02/README.md: Exact result/reproduction/isolation mapping and controlled-scope limitations.

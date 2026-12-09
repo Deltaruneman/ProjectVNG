@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cryhy4c1ghlco"]
+
+[ext_resource type="Script" uid="uid://cgeu57iq36y5b" path="res://scenes/enemies/arcane/arcane_enemy.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://caf71f2v7fm4v" path="res://assets/monsters/Evil_wizard_1/Evil Wizard/Sprites/Idle.png" id="2"]
+[ext_resource type="AnimationLibrary" uid="uid://c5hi17llr6pbv" path="res://scenes/enemies/arcane/evil_wizard_1_anims.tres" id="3"]
+[ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="4"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.35
+height = 1.2
+
+[sub_resource type="SphereShape3D" id="sight"]
+radius = 9.0
+
+[node name="EvilWizard1" type="CharacterBody3D" unique_id=2108544835]
+collision_layer = 8
+collision_mask = 9
+script = ExtResource("1")
+attack_cooldown = 0.5
+exp_point_drop = 3
+movement_speed = 2.0
+max_health = 15
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=347874154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+pixel_size = 0.035
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2")
+hframes = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1604231753]
+libraries/ = ExtResource("3")
+autoplay = &"idle"
+
+[node name="Direction" type="Node3D" parent="." unique_id=505396145]
+
+[node name="HurtArea3D" type="Area3D" parent="Direction" unique_id=1693953296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=1498483746]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+shape = SubResource("body")
+
+[node name="DetectPlayerArea3D" type="Area3D" parent="Direction" unique_id=1451147780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/DetectPlayerArea3D" unique_id=2133115962]
+shape = SubResource("sight")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1071256704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("body")

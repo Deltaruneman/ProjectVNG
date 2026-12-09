@@ -1,0 +1,154 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS one stage-local area HUD
+PASS old world room/area name tags removed
+PASS existing room bounds select correct room name
+PASS puzzle chamber has its own area name
+PASS name stays in lower-left at (1280, 720)
+PASS name clears bottom hotbar/XP
+PASS name stays in lower-left at (720, 720)
+PASS name clears bottom hotbar/XP
+PASS name stays in lower-left at (720, 1280)
+PASS name clears bottom hotbar/XP
+PASS unrevealed hidden room name never leaks
+PASS actual F reveal enables named secret room
+PASS leaving room restores area name without stale room
+PASS dialogue/talk hides area label
+PASS paused inventory hides area label
+PASS closing inventory restores current area
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS one stage-local area HUD
+PASS old world room/area name tags removed
+PASS existing room bounds select correct room name
+PASS puzzle chamber has its own area name
+PASS name stays in lower-left at (1280, 720)
+PASS name clears bottom hotbar/XP
+PASS name stays in lower-left at (720, 720)
+PASS name clears bottom hotbar/XP
+PASS name stays in lower-left at (720, 1280)
+PASS name clears bottom hotbar/XP
+PASS unrevealed hidden room name never leaks
+PASS actual F reveal enables named secret room
+PASS leaving room restores area name without stale room
+PASS dialogue/talk hides area label
+PASS paused inventory hides area label
+PASS closing inventory restores current area
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS Castle ground-floor boss room name
+PASS stacked Castle floors have distinct name regions
+PASS Castle upper-floor room and floor heading change together
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS Basement B3 boss room has stage-local name
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS Castle B2 Hall actual room name
+PASS Castle B2 Armory actual room name
+PASS Castle B2 Archives actual room name
+PASS Castle B2 Observatory actual room name
+PASS Castle B2 Sanctum actual room name
+PASS Castle room world name tag removed
+PASS F ascent and mist action hints retained
+PASS room naming rejects a different floor height
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS scene transition frees prior HUD and shows summit name
+N195_CHECKS=45 FAILURES=0

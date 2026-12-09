@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="PackedScene" path="res://scenes/previews/floor_layouts/archive_chamber.tscn" id="room"]
+[node name="Decor" type="Node3D"]
+[node name="Room1" parent="." instance=ExtResource("room")]
+position = Vector3(16, 1, 13)
+[node name="Room2" parent="." instance=ExtResource("room")]
+position = Vector3(46, 1, 44)
+[node name="Room3" parent="." instance=ExtResource("room")]
+position = Vector3(78, 1, 82)
+rotation_degrees = Vector3(0, 180, 0)

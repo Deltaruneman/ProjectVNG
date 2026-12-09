@@ -1,0 +1,124 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Parry
+PASS starter_blade actual right-click enters parry
+PASS starter_blade body has no unrelated baked sword
+PASS starter_blade keeps equipped art
+PASS starter_blade appropriate native equipped guard
+Nhan sat thuong
+PASS starter_blade native parry success protects HP
+Player: changing from state Parry to Idle
+PASS starter_blade guard/cooldown cleans up on exit
+Player: changing from state Idle to Parry
+PASS sword actual right-click enters parry
+PASS sword body has no unrelated baked sword
+PASS sword keeps equipped art
+PASS sword appropriate native equipped guard
+Nhan sat thuong
+PASS sword native parry success protects HP
+Player: changing from state Parry to Idle
+PASS sword guard/cooldown cleans up on exit
+Player: changing from state Idle to Parry
+PASS axe actual right-click enters parry
+PASS axe body has no unrelated baked sword
+PASS axe keeps equipped art
+PASS axe appropriate native equipped guard
+Nhan sat thuong
+PASS axe native parry success protects HP
+Player: changing from state Parry to Idle
+PASS axe guard/cooldown cleans up on exit
+Player: changing from state Idle to Parry
+PASS spear actual right-click enters parry
+PASS spear body has no unrelated baked sword
+PASS spear keeps equipped art
+PASS spear appropriate native equipped guard
+Nhan sat thuong
+PASS spear native parry success protects HP
+Player: changing from state Parry to Idle
+PASS spear guard/cooldown cleans up on exit
+Player: changing from state Idle to Parry
+PASS dagger actual right-click enters parry
+PASS dagger body has no unrelated baked sword
+PASS dagger keeps equipped art
+PASS dagger appropriate native equipped guard
+Nhan sat thuong
+PASS dagger native parry success protects HP
+Player: changing from state Parry to Idle
+PASS dagger guard/cooldown cleans up on exit
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+PASS actual heldJ repeats multiple contacts with keyboard auto aim
+PASS native hit feedback is triggered by real contact
+PASS releasing held key restores normal control
+PASS PrisonBedWest collider covers real imported visual footprint
+PASS PrisonBedWest actual Player cannot walk into furniture
+PASS PrisonBedEast collider covers real imported visual footprint
+PASS PrisonBedEast actual Player cannot walk into furniture
+PASS PrisonBedWest collider covers real imported visual footprint
+PASS PrisonBedWest actual Player cannot walk into furniture
+PASS PrisonBedEast collider covers real imported visual footprint
+PASS PrisonBedEast actual Player cannot walk into furniture
+PASS PrisonBedWest collider covers real imported visual footprint
+PASS PrisonBedWest actual Player cannot walk into furniture
+PASS PrisonBedEast collider covers real imported visual footprint
+PASS PrisonBedEast actual Player cannot walk into furniture
+PASS PrisonBedWest collider covers real imported visual footprint
+PASS PrisonBedWest actual Player cannot walk into furniture
+PASS PrisonBedEast collider covers real imported visual footprint
+PASS PrisonBedEast actual Player cannot walk into furniture
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS ResearchDesk collider covers real imported visual footprint
+PASS ResearchDesk actual Player cannot walk into furniture
+PASS ArchiveBoxes collider covers real imported visual footprint
+PASS ArchiveBoxes actual Player cannot walk into furniture
+PASS ResearchDesk collider covers real imported visual footprint
+PASS ResearchDesk actual Player cannot walk into furniture
+PASS ArchiveBoxes collider covers real imported visual footprint
+PASS ArchiveBoxes actual Player cannot walk into furniture
+PASS ResearchDesk collider covers real imported visual footprint
+PASS ResearchDesk actual Player cannot walk into furniture
+PASS ArchiveBoxes collider covers real imported visual footprint
+PASS ArchiveBoxes actual Player cannot walk into furniture
+PASS ResearchDesk collider covers real imported visual footprint
+PASS ResearchDesk actual Player cannot walk into furniture
+PASS ArchiveBoxes collider covers real imported visual footprint
+PASS ArchiveBoxes actual Player cannot walk into furniture
+N192_CHECKS=65 FAILURES=0

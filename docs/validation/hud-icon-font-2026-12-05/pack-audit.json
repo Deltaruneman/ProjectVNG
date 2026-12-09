@@ -1,0 +1,20 @@
+{
+  "bytes": 133938236,
+  "sha256": "36f79289ec6489cbe5630b51329d9e2ad7b3a9bfb4850b7fa916f48c40f98ab5",
+  "entries": 5299,
+  "icons": [
+    {
+      "source": "assets/ui/hud_symbols/empty-active-v1.png",
+      "size": 2130
+    },
+    {
+      "source": "assets/ui/hud_symbols/empty-ultimate-v1.png",
+      "size": 2506
+    },
+    {
+      "source": "assets/ui/hud_symbols/health-heart-v1.png",
+      "size": 3402
+    }
+  ],
+  "excluded_development_entries": 0
+}

@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+PASS pixel font covers Vietnamese including all tone combinations: 
+PASS global and menu pixel font
+FAIL bundled symbol fallback retained
+PASS main menu shared shader backdrop
+PASS title panel portrait fits
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS real Garden trade opens 3-column cards
+PASS all original offers retained
+PASS wallet pinned outside scroll
+PASS merchant shader visible only when panel opens
+PASS keyboard focus previews correct item description
+PASS actual pointer click purchases armor for original 60 gold
+PASS purchase grants real inventory item
+PASS sell lists unequipped purchased item
+PASS sale grants original quarter price and removes exactly one
+PASS empty sell detail resets correctly
+PASS insufficient gold disables all offers
+PASS economy still rejects unaffordable buy
+PASS shop panel/wallet/exit fit (720, 1280)
+PASS grid/detail fit panel (720, 1280)
+PASS responsive card columns (720, 1280)
+FAIL shop panel/wallet/exit fit (844, 390)
+PASS grid/detail fit panel (844, 390)
+PASS responsive card columns (844, 390)
+PASS shop panel/wallet/exit fit (1280, 720)
+PASS grid/detail fit panel (1280, 720)
+PASS responsive card columns (1280, 720)
+PASS closing shop restores world and interaction
+PASS seed menu retains 4 native choices
+PASS crafting retains native recipes/actions
+PASS inventory opens normally
+PASS inventory shared shader
+PASS pause opens normally
+PASS settings shared shader
+PASS actual player spellbook found
+PASS book shared shader
+PASS loading shared shader
+PIXEL_UI_RESULT 34/36 failed=2
+ERROR: 46 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 7 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

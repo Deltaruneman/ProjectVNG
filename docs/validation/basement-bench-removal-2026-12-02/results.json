@@ -1,0 +1,53 @@
+{
+  "hashMatches": 16,
+  "hashCount": 16,
+  "originalProductionScenes": [
+    {
+      "path": "levels/level_1/basement_1.tscn",
+      "incomingRecordedHash": "46863DCBDDDA3A0A1478505A55BC8CC331EB7694DD6CD9D1BD23401565FBCD10",
+      "currentHash": "46863DCBDDDA3A0A1478505A55BC8CC331EB7694DD6CD9D1BD23401565FBCD10",
+      "unchanged": true
+    },
+    {
+      "path": "levels/level_1/basement_2.tscn",
+      "incomingRecordedHash": "A8103CBEB87BD60C3067F844930CCE28CB5325B622A2E2ED39F6985B37DF46C9",
+      "currentHash": "A8103CBEB87BD60C3067F844930CCE28CB5325B622A2E2ED39F6985B37DF46C9",
+      "unchanged": true
+    },
+    {
+      "path": "levels/level_1/basement_3.tscn",
+      "incomingRecordedHash": "5F486071DDE010FF9966C8E91A2A1777D08D763BF2789C32C2C70E0579617D52",
+      "currentHash": "5F486071DDE010FF9966C8E91A2A1777D08D763BF2789C32C2C70E0579617D52",
+      "unchanged": true
+    }
+  ],
+  "runtime": [
+    {
+      "log": "n166-before.log",
+      "pass": 1,
+      "errors": 0,
+      "result": [
+        "N166_BENCH_RESULT 1/1 FAILURES=0"
+      ]
+    },
+    {
+      "log": "n166-after.log",
+      "pass": 10,
+      "errors": 0,
+      "result": [
+        "N166_BENCH_RESULT 10/10 FAILURES=0"
+      ]
+    },
+    {
+      "log": "n166-layout-regression.log",
+      "pass": 11,
+      "errors": 0,
+      "result": [
+        "PURSUIT_DISTANCE initial=19.6799945831299 best=2.95992112159729 detour=0.0",
+        "N160_LAYOUT_COMBAT_RESULT 11/11 FAILURES=0"
+      ]
+    }
+  ],
+  "newWrapperTrailingWhitespace": 0,
+  "sourceChange": "Only preview archive template replaced with inherited production scene; no production geometry/anchors/library/caches/AI/gameplay files changed."
+}

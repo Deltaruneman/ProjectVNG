@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:63)
+PASS New Game opens confirmation
+PASS New Game confirmation actions are visible
+PASS confirmation shade covers the game viewport
+PASS confirmation actions stay inside the dialog
+PASS initial New Game confirmation panel fits (480, 270)
+PASS initial confirmation Back button fits (480, 270)
+PASS initial confirmation New Game button fits (480, 270)
+PASS menu root fits (480, 270)
+PASS main New Game button fits (480, 270)
+PASS title panel fits (480, 270)
+PASS confirmation shade covers viewport (480, 270) (logical (480, 270))
+PASS New Game confirmation panel fits (480, 270)
+PASS confirmation Back button fits (480, 270)
+PASS confirmation New Game button fits (480, 270)
+PASS menu root fits (480, 480)
+PASS main New Game button fits (480, 480)
+PASS title panel fits (480, 480)
+PASS confirmation shade covers viewport (360, 360) (logical (480, 480))
+PASS New Game confirmation panel fits (480, 480)
+PASS confirmation Back button fits (480, 480)
+PASS confirmation New Game button fits (480, 480)
+PASS menu root fits (480, 360)
+PASS main New Game button fits (480, 360)
+PASS title panel fits (480, 360)
+PASS confirmation shade covers viewport (360, 270) (logical (480, 360))
+PASS New Game confirmation panel fits (480, 360)
+PASS confirmation Back button fits (480, 360)
+PASS confirmation New Game button fits (480, 360)
+PASS menu root fits (800, 270)
+PASS main New Game button fits (800, 270)
+PASS title panel fits (800, 270)
+PASS confirmation shade covers viewport (800, 270) (logical (800, 270))
+PASS New Game confirmation panel fits (800, 270)
+PASS confirmation Back button fits (800, 270)
+PASS confirmation New Game button fits (800, 270)
+PASS menu root fits (480, 853)
+PASS main New Game button fits (480, 853)
+PASS title panel fits (480, 853)
+PASS confirmation shade covers viewport (270, 480) (logical (480, 853))
+PASS New Game confirmation panel fits (480, 853)
+PASS confirmation Back button fits (480, 853)
+PASS confirmation New Game button fits (480, 853)
+MENU_LAYOUT_RESULT 42/42

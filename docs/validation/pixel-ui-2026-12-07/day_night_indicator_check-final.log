@@ -1,0 +1,70 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS illustrated indicator replaces the old day/night board
+PASS no persistent rectangular announcement or text label remains
+PASS eight separately generated keyframes are bound
+PASS frame0 uses lightweight128px import
+PASS frame0 is a visible true-alpha standalone PNG
+PASS frame0 is individually reachable by the animation
+PASS frame1 uses lightweight128px import
+PASS frame1 is a visible true-alpha standalone PNG
+PASS frame1 is individually reachable by the animation
+PASS frame2 uses lightweight128px import
+PASS frame2 is a visible true-alpha standalone PNG
+PASS frame2 is individually reachable by the animation
+PASS frame3 uses lightweight128px import
+PASS frame3 is a visible true-alpha standalone PNG
+PASS frame3 is individually reachable by the animation
+PASS frame4 uses lightweight128px import
+PASS frame4 is a visible true-alpha standalone PNG
+PASS frame4 is individually reachable by the animation
+PASS frame5 uses lightweight128px import
+PASS frame5 is a visible true-alpha standalone PNG
+PASS frame5 is individually reachable by the animation
+PASS frame6 uses lightweight128px import
+PASS frame6 is a visible true-alpha standalone PNG
+PASS frame6 is individually reachable by the animation
+PASS frame7 uses lightweight128px import
+PASS frame7 is a visible true-alpha standalone PNG
+PASS frame7 is individually reachable by the animation
+PASS adjacent keyframes use shader interpolation including transparent edges
+PASS night phase starts from current sun without snapping
+FAIL six-second night transition reaches middle after three active seconds
+FAIL phase reversal preserves current blend
+FAIL reverse path smoothly returns toward sun
+PASS reverse transition settles at sun endpoint
+FAIL real active frames cross150second boundary and finish sun-to-moon transition
+FAIL real transition visits all eight generated frames
+FAIL phase/countdown and five-minute timing remain available on hover
+PASS real conversation guard freezes morph and clock together
+FAIL closing conversation resumes morph and clock
+FAIL actual inventory opens during reverse transition
+PASS actual inventory freezes both transition and cycle
+PASS tree pause freezes transition
+PASS indicator hides with skill tree
+PASS indicator returns after skill tree closes
+PASS illustrated indicator fits viewport without covering HP (1920, 1080)
+PASS illustrated indicator fits viewport without covering HP (844, 390)
+PASS illustrated indicator fits viewport without covering HP (540, 960)
+N168_INDICATOR_RESULT 38/46 FAILURES=8
+ERROR: 34 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

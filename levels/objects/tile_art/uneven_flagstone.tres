@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dpsw8e0cqjv83"]
+
+[ext_resource type="Texture2D" uid="uid://cqv7a4nckl7a1" path="res://assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_BaseColor.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://dxrjuh2kqvhlx" path="res://assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_Roughness.png" id="2_roughness"]
+[ext_resource type="Texture2D" uid="uid://c43gdu2yk5ar2" path="res://assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_Normal.png" id="3_normal"]
+
+[resource]
+albedo_texture = ExtResource("1_albedo")
+roughness_texture = ExtResource("2_roughness")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_normal")

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/basement_spawn_race_check.gd" id="check"]
+
+[node name="BasementSpawnRaceCheck" type="Node"]
+script = ExtResource("check")

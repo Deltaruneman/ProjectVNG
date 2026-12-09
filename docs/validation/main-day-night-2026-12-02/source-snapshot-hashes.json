@@ -1,0 +1,242 @@
+[
+  {
+    "path": "levels/level_1/basement_1.tscn",
+    "sourceSha256": "63278d0ac5e90879c898cd0afd7acaf115333259c680c32bfb48e4b588454756",
+    "snapshotSha256": "63278d0ac5e90879c898cd0afd7acaf115333259c680c32bfb48e4b588454756",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/basement_2.tscn",
+    "sourceSha256": "204d119a0fae261840438e77bd3cb23235fde0bcc646a0ad37e92396515fd81e",
+    "snapshotSha256": "204d119a0fae261840438e77bd3cb23235fde0bcc646a0ad37e92396515fd81e",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/basement_3.tscn",
+    "sourceSha256": "65d52d6dcc49801a2cfffd968086612f8aef3be57180e4db523c5bb0f8ce6bb2",
+    "snapshotSha256": "65d52d6dcc49801a2cfffd968086612f8aef3be57180e4db523c5bb0f8ce6bb2",
+    "match": true
+  },
+  {
+    "path": "levels/objects/layouts/crypt_chamber.tscn",
+    "sourceSha256": "5fc3de06140860c1a769a3dd0a606f2e7068816cbc97bc0da738803802f0287c",
+    "snapshotSha256": "5fc3de06140860c1a769a3dd0a606f2e7068816cbc97bc0da738803802f0287c",
+    "match": true
+  },
+  {
+    "path": "levels/objects/layouts/archive_chamber.tscn",
+    "sourceSha256": "531dcd3c0e75ef28babc62d87393a0950e4ae6cfd30e1df3d2f355ab7ff25aac",
+    "snapshotSha256": "531dcd3c0e75ef28babc62d87393a0950e4ae6cfd30e1df3d2f355ab7ff25aac",
+    "match": true
+  },
+  {
+    "path": "levels/objects/layouts/b1_crypt.tscn",
+    "sourceSha256": "f4586128fa927cfbd67a92dbd00105b5eb5a05f3853a1554afa136a132977fa8",
+    "snapshotSha256": "f4586128fa927cfbd67a92dbd00105b5eb5a05f3853a1554afa136a132977fa8",
+    "match": true
+  },
+  {
+    "path": "levels/objects/layouts/b2_archive.tscn",
+    "sourceSha256": "52671aa323bcd896011e5ecd75ad3b13d7b3aac68ac35008dd2c75fcf3ccdff1",
+    "snapshotSha256": "52671aa323bcd896011e5ecd75ad3b13d7b3aac68ac35008dd2c75fcf3ccdff1",
+    "match": true
+  },
+  {
+    "path": "levels/objects/layouts/b3_ritual.tscn",
+    "sourceSha256": "da2b1ff62e91507b301bdbd6a105685465af890c869956d654d7d4dd7b205ae3",
+    "snapshotSha256": "da2b1ff62e91507b301bdbd6a105685465af890c869956d654d7d4dd7b205ae3",
+    "match": true
+  },
+  {
+    "path": "levels/objects/layouts/layout_navigation.gd",
+    "sourceSha256": "375b97fe4c4a4e540d6ad6284e7daf6be85b0d7a0bc30f0dd8602936df291221",
+    "snapshotSha256": "375b97fe4c4a4e540d6ad6284e7daf6be85b0d7a0bc30f0dd8602936df291221",
+    "match": true
+  },
+  {
+    "path": "scripts/world_cycle.gd",
+    "sourceSha256": "f6b31bc7fc940af8ad732115b7770511a1b6566c9b6498495d279556cd26f279",
+    "snapshotSha256": "f6b31bc7fc940af8ad732115b7770511a1b6566c9b6498495d279556cd26f279",
+    "match": true
+  },
+  {
+    "path": "scripts/autoload/game_manager.gd",
+    "sourceSha256": "e04704ef715336b22d1907c725ce8e8a349e7a1191ee73db9e9f64f76f7538b6",
+    "snapshotSha256": "e04704ef715336b22d1907c725ce8e8a349e7a1191ee73db9e9f64f76f7538b6",
+    "match": true
+  },
+  {
+    "path": "scripts/world_cycle_stage.gd",
+    "sourceSha256": "507a8db9de64b565f91290299fae82cd9af8a680c3b3fcd786ae379d077c7ce1",
+    "snapshotSha256": "507a8db9de64b565f91290299fae82cd9af8a680c3b3fcd786ae379d077c7ce1",
+    "match": true
+  },
+  {
+    "path": "scripts/contact_shadow.gd",
+    "sourceSha256": "74a31e389f68cae6a3dc633f2aad87c4086048996478e87731704a829dad5636",
+    "snapshotSha256": "74a31e389f68cae6a3dc633f2aad87c4086048996478e87731704a829dad5636",
+    "match": true
+  },
+  {
+    "path": "levels/stage.gd",
+    "sourceSha256": "ce19fb1c1c4b64f4abb872050679daa431a75e00033e08c7dbf130531241bfed",
+    "snapshotSha256": "ce19fb1c1c4b64f4abb872050679daa431a75e00033e08c7dbf130531241bfed",
+    "match": true
+  },
+  {
+    "path": "levels/objects/room/basement_room.gd",
+    "sourceSha256": "57a9c759957eb01192f4d1bd02bfb3f0fad2941524e4f34adb98b203cd361498",
+    "snapshotSha256": "57a9c759957eb01192f4d1bd02bfb3f0fad2941524e4f34adb98b203cd361498",
+    "match": true
+  },
+  {
+    "path": "scripts/day_night_enemy.gd",
+    "sourceSha256": "35a479e15accda2318deff3c1124d51900bc1d3d30539461a4a7d7691e415507",
+    "snapshotSha256": "35a479e15accda2318deff3c1124d51900bc1d3d30539461a4a7d7691e415507",
+    "match": true
+  },
+  {
+    "path": "scripts/enemy.gd",
+    "sourceSha256": "7d5b8470a3f7c0dd2396335f0fa87805b2f9b8d6a36ad1c69c107ee9f5d104dd",
+    "snapshotSha256": "7d5b8470a3f7c0dd2396335f0fa87805b2f9b8d6a36ad1c69c107ee9f5d104dd",
+    "match": true
+  },
+  {
+    "path": "scenes/enemies/enemy_tactics.gd",
+    "sourceSha256": "7bb2195ba21c95530a55bb89f340483d9163510fc20e267f34acfca5fda503bc",
+    "snapshotSha256": "7bb2195ba21c95530a55bb89f340483d9163510fc20e267f34acfca5fda503bc",
+    "match": true
+  },
+  {
+    "path": "levels/objects/rest_station.gd",
+    "sourceSha256": "9a61b5c77c611ff371c7eda6c310717be3fd8a051ce092b518102e50fad0319a",
+    "snapshotSha256": "9a61b5c77c611ff371c7eda6c310717be3fd8a051ce092b518102e50fad0319a",
+    "match": true
+  },
+  {
+    "path": "levels/level_1/garden.tscn",
+    "sourceSha256": "8730c8e562cb798dd56caf854234693b8b2c4ee7194b20b64a7220deb9cba0e2",
+    "snapshotSha256": "8730c8e562cb798dd56caf854234693b8b2c4ee7194b20b64a7220deb9cba0e2",
+    "match": true
+  },
+  {
+    "path": "scripts/item_catalog.gd",
+    "sourceSha256": "2fce0afad81b89354f165f8c6ef68b2213ab0e2d6c8e003c51948766067e1149",
+    "snapshotSha256": "2fce0afad81b89354f165f8c6ef68b2213ab0e2d6c8e003c51948766067e1149",
+    "match": true
+  },
+  {
+    "path": "levels/objects/experience_point/floor_clear_chest.gd",
+    "sourceSha256": "ac860aa72151d53537553daafdd8d057a215a20004a19b1e9f874793fd6b4635",
+    "snapshotSha256": "ac860aa72151d53537553daafdd8d057a215a20004a19b1e9f874793fd6b4635",
+    "match": true
+  },
+  {
+    "path": "levels/sketch/farm_controller.gd",
+    "sourceSha256": "5d9eb047314d3a3510b6ae37681a4017939887273f9fbf2d56ea419079f4f244",
+    "snapshotSha256": "5d9eb047314d3a3510b6ae37681a4017939887273f9fbf2d56ea419079f4f244",
+    "match": true
+  },
+  {
+    "path": "ui/inventory_menu.gd",
+    "sourceSha256": "6de6cfe7edd063c9e0ce1b7b253ad31f8e375609014cf7047e2a5e0e8b65bfd5",
+    "snapshotSha256": "6de6cfe7edd063c9e0ce1b7b253ad31f8e375609014cf7047e2a5e0e8b65bfd5",
+    "match": true
+  },
+  {
+    "path": "scenes/previews/floor_gallery.gd",
+    "sourceSha256": "6009bce8da366cc4ce06eae36bdaf2dfff3df34fe99a5d1114ad424a89147ff4",
+    "snapshotSha256": "6009bce8da366cc4ce06eae36bdaf2dfff3df34fe99a5d1114ad424a89147ff4",
+    "match": true
+  },
+  {
+    "path": "tests/day_night_gameplay_check.gd",
+    "sourceSha256": "b41837ebfa850d282acc9cca1d2404f3e7c04cf49f64262f50ea98d6e8f0c07a",
+    "snapshotSha256": "b41837ebfa850d282acc9cca1d2404f3e7c04cf49f64262f50ea98d6e8f0c07a",
+    "match": true
+  },
+  {
+    "path": "tests/day_night_gameplay_check.tscn",
+    "sourceSha256": "1fce5ff7b4fec41ec9bdbcce873a61377110fb9c7a0819b9aff294c903540a65",
+    "snapshotSha256": "1fce5ff7b4fec41ec9bdbcce873a61377110fb9c7a0819b9aff294c903540a65",
+    "match": true
+  },
+  {
+    "path": "tests/main_entry_day_night_check.gd",
+    "sourceSha256": "1a49ce88d0db5a43478cf536d381702dca3a26983d00e30a6a753d96e7b2ea6a",
+    "snapshotSha256": "1a49ce88d0db5a43478cf536d381702dca3a26983d00e30a6a753d96e7b2ea6a",
+    "match": true
+  },
+  {
+    "path": "tests/main_entry_day_night_check.tscn",
+    "sourceSha256": "ab5665e1a3e6d7a19b26929a81cc7ecd9c1b147652a72db79e034c70a9c92a25",
+    "snapshotSha256": "ab5665e1a3e6d7a19b26929a81cc7ecd9c1b147652a72db79e034c70a9c92a25",
+    "match": true
+  },
+  {
+    "path": "tests/layout_combat_respawn_check.gd",
+    "sourceSha256": "b81071e4da152c12299712792cd0ec553d3f9235171fc4681ae4b2c8d7e17883",
+    "snapshotSha256": "b81071e4da152c12299712792cd0ec553d3f9235171fc4681ae4b2c8d7e17883",
+    "match": true
+  },
+  {
+    "path": "tests/layout_combat_respawn_check.tscn",
+    "sourceSha256": "43549d4bf6c82035873ac5e3de0dbc392812d8aa9bafc744a2aa6f134f9ba39f",
+    "snapshotSha256": "43549d4bf6c82035873ac5e3de0dbc392812d8aa9bafc744a2aa6f134f9ba39f",
+    "match": true
+  },
+  {
+    "path": "levels/objects/layouts/layout_navigation.gd.uid",
+    "sourceSha256": "2f4cff1b1cccc5043147e5ddcf4a0902c392feac92e329111100253ba3afbed3",
+    "snapshotSha256": "2f4cff1b1cccc5043147e5ddcf4a0902c392feac92e329111100253ba3afbed3",
+    "match": true
+  },
+  {
+    "path": "scripts/world_cycle.gd.uid",
+    "sourceSha256": "44f2870b06545cc338d4f195854e3a4b19a0c2ec6f064c105f0215f60aab8c94",
+    "snapshotSha256": "44f2870b06545cc338d4f195854e3a4b19a0c2ec6f064c105f0215f60aab8c94",
+    "match": true
+  },
+  {
+    "path": "scripts/world_cycle_stage.gd.uid",
+    "sourceSha256": "7412651ff1f6da1498e08688f20710a868df166169be9a201a1ff1873aa3f42e",
+    "snapshotSha256": "7412651ff1f6da1498e08688f20710a868df166169be9a201a1ff1873aa3f42e",
+    "match": true
+  },
+  {
+    "path": "scripts/contact_shadow.gd.uid",
+    "sourceSha256": "cd579b7908d0464d1801c74a2f2a4055ad2221af756db4a7b010b9a7025d1333",
+    "snapshotSha256": "cd579b7908d0464d1801c74a2f2a4055ad2221af756db4a7b010b9a7025d1333",
+    "match": true
+  },
+  {
+    "path": "scripts/day_night_enemy.gd.uid",
+    "sourceSha256": "439caaa03f73e65f035a35eeceeee0569df7ae26a5d86826016ef2127741a18e",
+    "snapshotSha256": "439caaa03f73e65f035a35eeceeee0569df7ae26a5d86826016ef2127741a18e",
+    "match": true
+  },
+  {
+    "path": "levels/objects/rest_station.gd.uid",
+    "sourceSha256": "6b9613d74b28c8a24900f10b0ef66d22a0cfd92bbd7e83897409fa41b2d2da84",
+    "snapshotSha256": "6b9613d74b28c8a24900f10b0ef66d22a0cfd92bbd7e83897409fa41b2d2da84",
+    "match": true
+  },
+  {
+    "path": "tests/day_night_gameplay_check.gd.uid",
+    "sourceSha256": "7b82c65d201510b028c39efacc09b404df8b8a7fcc158bb3a0552eaaacb5de15",
+    "snapshotSha256": "7b82c65d201510b028c39efacc09b404df8b8a7fcc158bb3a0552eaaacb5de15",
+    "match": true
+  },
+  {
+    "path": "tests/main_entry_day_night_check.gd.uid",
+    "sourceSha256": "99e5bc2ebbb3e783aa6f50f096665fdaa914d7615d1a23e0a22c39c5483d0b0d",
+    "snapshotSha256": "99e5bc2ebbb3e783aa6f50f096665fdaa914d7615d1a23e0a22c39c5483d0b0d",
+    "match": true
+  },
+  {
+    "path": "tests/layout_combat_respawn_check.gd.uid",
+    "sourceSha256": "1d524325270cd8cbaac0b587a935a9561a6fb412b3bfa8eebffc9b97534d4164",
+    "snapshotSha256": "1d524325270cd8cbaac0b587a935a9561a6fb412b3bfa8eebffc9b97534d4164",
+    "match": true
+  }
+]

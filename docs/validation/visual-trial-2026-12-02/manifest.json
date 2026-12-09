@@ -1,0 +1,117 @@
+{
+  "task": "N158",
+  "date": "2026-12-02",
+  "state": "opt-in implemented; controlled rendered21/21; no production rollout or independent acceptance",
+  "files": [
+    {
+      "path": "scenes/previews/basement_visual_trial.tscn",
+      "purpose": "Standalone opt-in preview entry scene; production main scene unchanged.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "scenes/previews/basement_visual_trial.gd",
+      "purpose": "Isolated bootstrap, real B1/Room2 setup, F6 A/B, deterministic rendered21-check capture fixture.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "scenes/previews/basement_visual_trial.gd.uid",
+      "purpose": "Engine-generated stable script identity from isolated import.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "scenes/previews/basement_visual_style.gd",
+      "purpose": "Runtime-local environment/floor/material/light/player tint/HUD presentation adapter and restoration.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "scenes/previews/basement_visual_style.gd.uid",
+      "purpose": "Engine-generated stable script identity from isolated import.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "scenes/previews/contact_shadow.gd",
+      "purpose": "Cosmetic soft ray-projected shadow; height fade and missing-ground hiding; no collision body.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "scenes/previews/contact_shadow.gd.uid",
+      "purpose": "Engine-generated stable script identity from isolated import.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "tools/run_visual_trial.ps1",
+      "purpose": "Clone game and imported cache to temporary directory; custom user-dir/autoload configuration; interactive or capture launch.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "specs/001-integrate-basement-stage/tasks.md",
+      "purpose": "N158 preimplementation ownership/scope/acceptance and final checked/pending state.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "specs/001-integrate-basement-stage/validation.md",
+      "purpose": "N158 exact runtime evidence, historical failures and unverified boundaries.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/project-changes-2026-11-14.txt",
+      "purpose": "Cumulative preimplementation and final complete file-purpose/integration/result/limitations record.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/validation/visual-trial-2026-12-02/README.md",
+      "purpose": "Launch instructions, trial behavior, evidence conditions and limitations.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/validation/visual-trial-2026-12-02/launcher.log",
+      "purpose": "Actual complete final launcher -Capture output; shell exit0.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/validation/visual-trial-2026-12-02/trial-paths.json",
+      "purpose": "Actual final disposable project, executable and isolated user directory paths.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/validation/visual-trial-2026-12-02/rendered-final.log",
+      "purpose": "Actual final Godot rendered21/21 checks and existing warnings; no script/runtime errors.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/validation/visual-trial-2026-12-02/before.png",
+      "purpose": "Inspected actual original-mode same-room/camera physically grounded capture.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/validation/visual-trial-2026-12-02/after.png",
+      "purpose": "Inspected actual refined trial-mode matching capture.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/validation/visual-trial-2026-12-02/trial-844x390.png",
+      "purpose": "Inspected native landscape viewport candidate; not physical mobile/touch acceptance.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/validation/visual-trial-2026-12-02/trial-540x960.png",
+      "purpose": "Inspected native portrait viewport candidate; retains existing HUD scale.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/validation/visual-trial-2026-12-02/initial-diagnostics.txt",
+      "purpose": "Historical bootstrap/render/fixture failures, corrections and preserved cache observation.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": "docs/validation/visual-trial-2026-12-02/manifest.json",
+      "purpose": "Complete task-authored file purposes plus separately observed source cache change.",
+      "ownership": "task_authored"
+    },
+    {
+      "path": ".godot/uid_cache.bin",
+      "purpose": "Observed tracked cache changed while source editor open; actor unproven; preserved, not hand-edited or task-authored.",
+      "ownership": "observed_preserved_not_authored"
+    }
+  ]
+}

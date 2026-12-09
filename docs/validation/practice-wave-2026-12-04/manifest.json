@@ -1,0 +1,138 @@
+[
+  {
+    "file": "basement_onboarding.before.txt",
+    "purpose": "Incoming source snapshot before N197"
+  },
+  {
+    "file": "basement_1.before.txt",
+    "purpose": "Incoming source snapshot before N197"
+  },
+  {
+    "file": "route_guide.before.txt",
+    "purpose": "Incoming source snapshot before N197"
+  },
+  {
+    "file": "dependency-hashes.json",
+    "purpose": "25unchanged dependency source-trial SHA256 comparisons"
+  },
+  {
+    "file": "practice-final.log",
+    "purpose": "Selected native final fixture log/exit code"
+  },
+  {
+    "file": "practice-final.exit.txt",
+    "purpose": "Selected native final fixture log/exit code"
+  },
+  {
+    "file": "edges-final.log",
+    "purpose": "Selected native final fixture log/exit code"
+  },
+  {
+    "file": "edges-final.exit.txt",
+    "purpose": "Selected native final fixture log/exit code"
+  },
+  {
+    "file": "room-waves-final.log",
+    "purpose": "Selected native final fixture log/exit code"
+  },
+  {
+    "file": "room-waves-final.exit.txt",
+    "purpose": "Selected native final fixture log/exit code"
+  },
+  {
+    "file": "story-final.log",
+    "purpose": "Selected native final fixture log/exit code"
+  },
+  {
+    "file": "story-final.exit.txt",
+    "purpose": "Selected native final fixture log/exit code"
+  },
+  {
+    "file": "n197-compact-regression.log",
+    "purpose": "Existing compact suite216/217; pre-existing expectation mismatch recorded separately"
+  },
+  {
+    "file": "n197-compact-regression.exit.txt",
+    "purpose": "Existing compact suite216/217; pre-existing expectation mismatch recorded separately"
+  },
+  {
+    "file": "n197-baseline-probe.log",
+    "purpose": "Native before/current compact config comparison and exact probe fixture"
+  },
+  {
+    "file": "n197-baseline-probe.exit.txt",
+    "purpose": "Native before/current compact config comparison and exact probe fixture"
+  },
+  {
+    "file": "n197-practice-room-aggro-history.log",
+    "purpose": "Historical failed run, not final acceptance"
+  },
+  {
+    "file": "n197-edges-duplicate-binding-history.log",
+    "purpose": "Historical failed run, not final acceptance"
+  },
+  {
+    "file": "n197-import.log",
+    "purpose": "Disposable Godot import scan log"
+  },
+  {
+    "file": "baseline-probe-fixture.gd.txt",
+    "purpose": "Native before/current compact config comparison and exact probe fixture"
+  },
+  {
+    "file": "baseline-compact-invariant.json",
+    "purpose": "Native before/current compact config comparison and exact probe fixture"
+  },
+  {
+    "file": "practice-checkpoint-step.png",
+    "purpose": "Native rendered evidence for named lesson/wave/gate or viewport size"
+  },
+  {
+    "file": "practice-complete.png",
+    "purpose": "Native rendered evidence for named lesson/wave/gate or viewport size"
+  },
+  {
+    "file": "practice-gate-blocks-jump.png",
+    "purpose": "Native rendered evidence for named lesson/wave/gate or viewport size"
+  },
+  {
+    "file": "practice-melee-done.png",
+    "purpose": "Native rendered evidence for named lesson/wave/gate or viewport size"
+  },
+  {
+    "file": "practice-sample-wave.png",
+    "purpose": "Native rendered evidence for named lesson/wave/gate or viewport size"
+  },
+  {
+    "file": "practice-start-1280x720.png",
+    "purpose": "Native rendered evidence for named lesson/wave/gate or viewport size"
+  },
+  {
+    "file": "practice-start-720x1280.png",
+    "purpose": "Native rendered evidence for named lesson/wave/gate or viewport size"
+  },
+  {
+    "file": "practice-start-720x720.png",
+    "purpose": "Native rendered evidence for named lesson/wave/gate or viewport size"
+  },
+  {
+    "file": "hashes.json",
+    "purpose": "Eight changed runtime/test source-trial SHA256 comparisons"
+  },
+  {
+    "file": "invariants.json",
+    "purpose": "B1 painted-cell preservation and checked integration invariants"
+  },
+  {
+    "file": "results.json",
+    "purpose": "Selected passing lanes and separately failing pre-existing compact assertion"
+  },
+  {
+    "file": "fixture-history.txt",
+    "purpose": "Historical setup/product failures and resolutions; excluded from acceptance"
+  },
+  {
+    "file": "README.md",
+    "purpose": "Behavior, actual checks, integration boundaries, diagnostics and limits"
+  }
+]

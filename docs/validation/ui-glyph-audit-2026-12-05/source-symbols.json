@@ -1,0 +1,410 @@
+[
+  {
+    "file": "ui/skill_tree_node.gd",
+    "line": 19,
+    "chars": "✦",
+    "text": "var icon_text := \"✦\""
+  },
+  {
+    "file": "ui/pause_menu.gd",
+    "line": 393,
+    "chars": "×",
+    "text": "_option(\"Kích thước cửa sổ\", \"resolution\", [\"960 × 540\", \"1280 × 720\", \"1600 × 900\", \"1920 × 1080\", \"2560 × 1440\"], [0, 1, 2, 3, 4])"
+  },
+  {
+    "file": "ui/pause_menu.gd",
+    "line": 397,
+    "chars": "×",
+    "text": "_option(\"Khử răng cưa MSAA\", \"msaa\", [\"Tắt\", \"2×\", \"4×\", \"8×\"], [0, 1, 2, 3])"
+  },
+  {
+    "file": "ui/pause_menu.gd",
+    "line": 465,
+    "chars": "×",
+    "text": "var clear := _button(\"×\", _clear_binding.bind(action, slot))"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 61,
+    "chars": "↩",
+    "text": "{\"id\": \"evo_wind_return\", \"name\": \"Hồi Phong\", \"short\": \"Hồi Phong\", \"icon\": \"↩\", \"icon_asset\": \"wind_shard\", \"desc\": \"Phi dao bay xa hơn 1m và quay về nhanh hơn 1m/s.\", \"req\": 3, \"requires\""
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 62,
+    "chars": "➤",
+    "text": "{\"id\": \"evo_wind_gale\", \"name\": \"Tàn Ảnh\", \"short\": \"Tàn Ảnh\", \"icon\": \"➤\", \"icon_asset\": \"wind_strike\", \"desc\": \"Quét Kiếm lướt xa hơn 0.5m và gây thêm 2 sát thương mỗi cấp.\", \"req\": 7, \"re"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 63,
+    "chars": "✧",
+    "text": "{\"id\": \"evo_wind_tornado\", \"name\": \"Cuồng Phong\", \"short\": \"Cuồng Phong\", \"icon\": \"✧\", \"icon_asset\": \"wind_nova\", \"desc\": \"Lốc Xoáy lớn hơn và làm chậm lâu hơn.\", \"req\": 10, \"requires\": \"act"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 66,
+    "chars": "✦",
+    "text": "{\"id\": \"evo_fire_ember\", \"name\": \"Tàn Hỏa\", \"short\": \"Tàn Hỏa\", \"icon\": \"✦\", \"icon_asset\": \"fire_star\", \"desc\": \"Kéo dài dấu Lửa từ 4 lên 5 giây để dễ nối combo.\", \"req\": 3, \"requires\": \"act"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 67,
+    "chars": "✹",
+    "text": "{\"id\": \"evo_fire_inferno\", \"name\": \"Bùng Nổ\", \"short\": \"Bùng Nổ\", \"icon\": \"✹\", \"icon_asset\": \"fire_nova\", \"desc\": \"Ma Hỏa, Hỏa Nộ và Hỏa Thần có bán kính nổ tăng 1m.\", \"req\": 7, \"requires\": "
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 68,
+    "chars": "☄",
+    "text": "{\"id\": \"evo_fire_meteor\", \"name\": \"Mưa Lửa\", \"short\": \"Mưa Lửa\", \"icon\": \"☄\", \"icon_asset\": \"fire_nova\", \"desc\": \"Mưa Thiên Thạch gây thêm sát thương và thiêu đốt.\", \"req\": 10, \"requires\": \""
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 71,
+    "chars": "❄",
+    "text": "{\"id\": \"evo_ice_frostbite\", \"name\": \"Hàn Khí\", \"short\": \"Hàn Khí\", \"icon\": \"❄\", \"icon_asset\": \"ice_star\", \"desc\": \"Băng cầu làm chậm thêm 1 giây; Hầm Băng đóng băng thêm 0.5 giây.\", \"req\": 3"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 72,
+    "chars": "✧",
+    "text": "{\"id\": \"evo_ice_shatter\", \"name\": \"Vỡ Băng\", \"short\": \"Vỡ Băng\", \"icon\": \"✧\", \"icon_asset\": \"ice_nova\", \"desc\": \"Hầm Băng gây thêm 2 sát thương mỗi cấp lên kẻ địch đang đóng băng.\", \"req\": 6"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 73,
+    "chars": "❄",
+    "text": "{\"id\": \"evo_ice_storm\", \"name\": \"Băng Tâm\", \"short\": \"Băng Tâm\", \"icon\": \"❄\", \"icon_asset\": \"ice_nova\", \"desc\": \"Bão Băng đóng băng lâu hơn và tăng bán kính.\", \"req\": 10, \"requires\": \"active"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 76,
+    "chars": "⚡",
+    "text": "{\"id\": \"evo_lightning_chain\", \"name\": \"Dẫn Điện\", \"short\": \"Dẫn Điện\", \"icon\": \"⚡\", \"icon_asset\": \"lightning_strike\", \"desc\": \"Xích Lôi đánh xa hơn và làm choáng lâu hơn.\", \"req\": 4, \"requir"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 77,
+    "chars": "✦",
+    "text": "{\"id\": \"evo_lightning_storm\", \"name\": \"Tụ Lôi\", \"short\": \"Tụ Lôi\", \"icon\": \"✦\", \"icon_asset\": \"lightning_nova\", \"desc\": \"Sét Đánh và Lôi Bạo gây thêm sát thương.\", \"req\": 8, \"requires\": \"act"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 493,
+    "chars": "⋮",
+    "text": "var drag_hint := _label(\"⋮⋮  Kéo để di chuyển\", 16, Color(\"49321f\"))"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 721,
+    "chars": "◈",
+    "text": "_folio_hint.text = \"◈ Chọn ấn · Chọn dòng · Xác nhận\" if violet else \"Cuộn: thu / phóng · Chuột trái/giữa: kéo\""
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 962,
+    "chars": "−",
+    "text": "zoom_out.text = \"−\""
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 984,
+    "chars": "↺",
+    "text": "zoom_reset.text = \"↺\""
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 1031,
+    "chars": "⚠",
+    "text": "var title := _label(\"⚠  Hoàn điểm kỹ năng?\", 21, Color(\"f1c56b\"))"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 1046,
+    "chars": "▶",
+    "text": "_reset_back_button.text = \"▶  Quay lại\""
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 1406,
+    "chars": "✓",
+    "text": "for data in [[\"Title\",str(arcana.BLESSINGS[id][0]),24,Color(\"ffe2a1\")],[\"Description\",str(arcana.BLESSINGS[id][1]),20,Color(\"eee9f5\")],[\"Selected\",\"✓ ĐANG CHỌN\" if id == _arcana_selection el"
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "line": 1445,
+    "chars": "→",
+    "text": "_description_body.text = old + \" → \" + str(arcana.BLESSINGS[_arcana_selection][0]) + \"\\n\\n\" + str(arcana.BLESSINGS[_arcana_selection][1])"
+  },
+  {
+    "file": "ui/player_hud.gd",
+    "line": 227,
+    "chars": "✦",
+    "text": "_skill_points_label.text = \"✦ %d ĐIỂM\" % GameManager.skill_points"
+  },
+  {
+    "file": "ui/player_hud.gd",
+    "line": 514,
+    "chars": "→×",
+    "text": "_quick_panel.tooltip_text = \"B · Túi đồ → Tiêu hao → Gán vào ô %s\" % _input_hint(\"quick_item\") if count == 0 else \"%s · %s · ×%d\" % [_input_hint(\"quick_item\"), GameManager.inventory.definiti"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 236,
+    "chars": "⚠",
+    "text": "_confirmation_title = _label(\"⚠  Bắt đầu hành trình mới?\", 20, Color(\"f6bf55\"))"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 550,
+    "chars": "⚠",
+    "text": "_set_confirmation_copy(\"⚠  Bắt đầu hành trình mới?\", \"Tiến trình hiện tại của Foxy sẽ bị xóa vĩnh viễn và không thể khôi phục.\", \"Chơi mới\", false)"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 627,
+    "chars": "⌖",
+    "text": "{\"icon\": \"⌖\", \"name\": \"Dấu chân đầu tiên\", \"unlocked\": reached_b1, \"done\": \"Đã kích hoạt checkpoint Tầng 1.\", \"hint\": \"Gợi ý: Kích hoạt checkpoint ở Tầng 1.\"},"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 628,
+    "chars": "✦",
+    "text": "{\"icon\": \"✦\", \"name\": \"Hoàn thành Tầng 1\", \"unlocked\": cleared_b1, \"done\": \"Đã hoàn thành mục tiêu chính ở Tầng 1.\", \"hint\": \"Gợi ý: Hoàn thành mục tiêu chính tại Tầng 1.\"},"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 629,
+    "chars": "⇣",
+    "text": "{\"icon\": \"⇣\", \"name\": \"Tầng hầm sâu\", \"unlocked\": reached_b2, \"done\": \"Đã tới checkpoint Tầng 2.\", \"hint\": \"Gợi ý: Tìm và kích hoạt checkpoint ở Tầng 2.\"},"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 630,
+    "chars": "✧",
+    "text": "{\"icon\": \"✧\", \"name\": \"Kẻ canh cổng\", \"unlocked\": cleared_b2, \"done\": \"Đã mở lối đi tiếp từ Tầng 2.\", \"hint\": \"Gợi ý: Hoàn thành mục tiêu chính tại Tầng 2.\"},"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 631,
+    "chars": "⇧",
+    "text": "{\"icon\": \"⇧\", \"name\": \"Đường tới Tầng 3\", \"unlocked\": reached_b3, \"done\": \"Đã kích hoạt checkpoint Tầng 3.\", \"hint\": \"Gợi ý: Mở lối từ Tầng 2 rồi kích hoạt checkpoint Tầng 3.\"},"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 632,
+    "chars": "❖",
+    "text": "{\"icon\": \"❖\", \"name\": \"Chọn nguyên tố\", \"unlocked\": chose_form, \"done\": \"Đã chọn một nguyên tố cho vũ khí.\", \"hint\": \"Gợi ý: Mở Cây kỹ năng và chọn nguyên tố cho vũ khí.\"},"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 633,
+    "chars": "✶",
+    "text": "{\"icon\": \"✶\", \"name\": \"Thức tỉnh Arcana\", \"unlocked\": skill_count >= 1, \"done\": \"Đã mở khóa kỹ năng đầu tiên.\", \"hint\": \"Gợi ý: Dùng điểm kỹ năng để mở khóa một kỹ năng.\"},"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 634,
+    "chars": "✚",
+    "text": "{\"icon\": \"✚\", \"name\": \"Đầu tư nghiêm túc\", \"unlocked\": spent_ranks >= 5, \"done\": \"Đã phân bổ 5 điểm vào kỹ năng.\", \"hint\": \"Gợi ý: Phân bổ tổng cộng 5 điểm trong Cây kỹ năng.\"},"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 637,
+    "chars": "✷",
+    "text": "{\"icon\": \"✷\", \"name\": \"Nhặt ký ức\", \"unlocked\": exp_count >= 3, \"done\": \"Đã ghi nhận 3 mốc kinh nghiệm.\", \"hint\": \"Gợi ý: Thu thập 3 mốc kinh nghiệm trong hành trình.\"},"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 638,
+    "chars": "✹",
+    "text": "{\"icon\": \"✹\", \"name\": \"Sưu tầm ký ức\", \"unlocked\": exp_count >= 10, \"done\": \"Đã ghi nhận 10 mốc kinh nghiệm.\", \"hint\": \"Gợi ý: Tiếp tục tìm các mốc kinh nghiệm ẩn.\"}"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 669,
+    "chars": "◇",
+    "text": "icon.text = str(achievement.get(\"icon\", \"◇\"))"
+  },
+  {
+    "file": "ui/main_menu.gd",
+    "line": 713,
+    "chars": "✦",
+    "text": "_set_confirmation_copy(\"✦  Thành tựu\", \"\", \"Đóng\", false, true)"
+  },
+  {
+    "file": "ui/mobile_controls.gd",
+    "line": 266,
+    "chars": "−",
+    "text": "_more_label.text = \"−\" if _more_expanded else \"+\""
+  },
+  {
+    "file": "ui/arcana_rewards.gd",
+    "line": 7,
+    "chars": "−",
+    "text": "\"tempo\": [\"Nhịp phép\", \"Đánh trúng: −0,5s hồi phép. Hồi: 1s.\"],"
+  },
+  {
+    "file": "ui/arcana_rewards.gd",
+    "line": 10,
+    "chars": "−",
+    "text": "\"reprise\": [\"Phản kích\", \"Đỡ thành công: −1s hồi phép, +10 Nộ. Hồi: 2s.\"],"
+  },
+  {
+    "file": "ui/arcana_rewards.gd",
+    "line": 204,
+    "chars": "−",
+    "text": "_notify(\"Nhịp phép · Hồi kỹ năng −0,5s\")"
+  },
+  {
+    "file": "ui/arcana_rewards.gd",
+    "line": 216,
+    "chars": "−",
+    "text": "_notify(\"Phản kích · +10 Nộ / Hồi kỹ năng −1s\")"
+  },
+  {
+    "file": "ui/arcana_rewards.gd",
+    "line": 232,
+    "chars": "◈",
+    "text": "_badge.text = \"◈ +%d\" % pending.size() if not pending.is_empty() else \"◈ %d/3\" % slots.size()"
+  },
+  {
+    "file": "ui/control_guide.gd",
+    "line": 73,
+    "chars": "×",
+    "text": "_close = _button(\"×\", \"Thu gọn hướng dẫn\")"
+  },
+  {
+    "file": "scripts/autoload/game_settings.gd",
+    "line": 206,
+    "chars": "↑↓←→",
+    "text": "KEY_UP: \"↑\", KEY_DOWN: \"↓\", KEY_LEFT: \"←\", KEY_RIGHT: \"→\","
+  },
+  {
+    "file": "scripts/enemy.gd",
+    "line": 27,
+    "chars": "└─",
+    "text": "##   └── Direction (Node3D)"
+  },
+  {
+    "file": "scripts/enemy.gd",
+    "line": 28,
+    "chars": "├─",
+    "text": "##       ├── FrontRayCast3D      hit a wall yet?"
+  },
+  {
+    "file": "scripts/enemy.gd",
+    "line": 29,
+    "chars": "├─",
+    "text": "##       ├── DownRayCast3D       still floor ahead?"
+  },
+  {
+    "file": "scripts/enemy.gd",
+    "line": 30,
+    "chars": "├─",
+    "text": "##       ├── DetectPlayerArea3D  is the fox in range yet?"
+  },
+  {
+    "file": "scripts/enemy.gd",
+    "line": 31,
+    "chars": "└─",
+    "text": "##       └── HurtArea3D          takes hits from the fox"
+  },
+  {
+    "file": "scenes/enemies/zone_crab/states/chase.gd",
+    "line": 5,
+    "chars": "→",
+    "text": "## (→ Return) or when the fox is gone from sight or dead (→ Wander)."
+  },
+  {
+    "file": "scenes/enemies/zone_crab/states/wander.gd",
+    "line": 8,
+    "chars": "→",
+    "text": "## again first: too far, or still on its way back → Return; the fox in sight → Chase. A crab hit"
+  },
+  {
+    "file": "scenes/objects/poison_potion.gd",
+    "line": 252,
+    "chars": "×",
+    "text": "# All four packed pivots are (22, 7) in the 44×14 trims. Undo the baked"
+  },
+  {
+    "file": "scenes/player/weapon/floating_blade.gd",
+    "line": 89,
+    "chars": "°",
+    "text": "# Camera-plane -90° projects as a clockwise quarter-turn on screen."
+  },
+  {
+    "file": "scenes/player/player.gd",
+    "line": 944,
+    "chars": "×",
+    "text": "statuses.append({\"label\": \"KHIÊN ×%d\" % ice_shield, \"remaining\": shield_time, \"kind\": \"shield\"})"
+  },
+  {
+    "file": "levels/level_1/castle.tscn",
+    "line": 216,
+    "chars": "°",
+    "text": "metadata/note = \"Cầu thang lên F2: stairs_long kéo dài (cao 8 m, dài 16 m). Va chạm là mặt dốc 26.6° (Player đi được dốc tới 50°).\""
+  },
+  {
+    "file": "levels/level_1/garden.tscn",
+    "line": 530,
+    "chars": "←",
+    "text": "text = \"← Basement\""
+  },
+  {
+    "file": "levels/level_1/garden.tscn",
+    "line": 538,
+    "chars": "→",
+    "text": "text = \"Castle →\""
+  },
+  {
+    "file": "levels/level_1/basement_onboarding.gd",
+    "line": 105,
+    "chars": "✓",
+    "text": "_feedback = \"✓ \" + [\"Đã di chuyển\", \"Đã nhảy và tiếp đất\", \"Đã chém trúng 3 lần\", \"Đã lướt né\", \"Đã vào thế đỡ\", \"Đã học phép\", \"Đã dùng phép\", \"Đã lưu tại trạm\"][step]"
+  },
+  {
+    "file": "levels/level_1/basement_onboarding.gd",
+    "line": 151,
+    "chars": "✓",
+    "text": "_feedback = \"✓ Đã hạ hết quái — cửa phòng đã mở\""
+  },
+  {
+    "file": "levels/level_1/basement_onboarding.gd",
+    "line": 188,
+    "chars": "→",
+    "text": "hint = \"Mở sách %s → chọn nguyên tố (1 SP) → học chiêu 1 (1 SP), rồi đóng sách. Nếu đã tiêu SP: Hoàn điểm trong sách.\" % _key(\"skill_tree\")"
+  },
+  {
+    "file": "levels/level_1/basement_floor_visibility.gd",
+    "line": 12,
+    "chars": "→",
+    "text": "## Mặt sàn tầng 0 ở độ cao này (ô y = 0, cell_center_y = false → 2·0 + 1)."
+  },
+  {
+    "file": "levels/level_1/basement_floor_visibility.gd",
+    "line": 14,
+    "chars": "×",
+    "text": "## Chênh độ cao giữa hai tầng (3 ô × 2 m)."
+  },
+  {
+    "file": "levels/level_1/basement_floor_visibility.gd",
+    "line": 33,
+    "chars": "→",
+    "text": "## Tầng secret → Rect2 (x, z) vùng sàn của nó, theo tọa độ thế giới."
+  },
+  {
+    "file": "levels/sketch/garden_farm_sketch.tscn",
+    "line": 97,
+    "chars": "→",
+    "text": "To 1 → Basement\""
+  },
+  {
+    "file": "levels/sketch/garden_farm_sketch.tscn",
+    "line": 126,
+    "chars": "→",
+    "text": "To 3 → Castle\""
+  }
+]

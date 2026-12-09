@@ -1,0 +1,101 @@
+[
+  {
+    "file": "historical-runs.zip",
+    "purpose": "Excluded parse/geometry/story/route/import/VFX intermediates"
+  },
+  {
+    "file": "n187-background-B3.png",
+    "purpose": "Actual third-floor background transparency render"
+  },
+  {
+    "file": "n187-seal-B1-locked.png",
+    "purpose": "Final vertical purple seal loops, exact warning and background through concealment"
+  },
+  {
+    "file": "n187-seal-B1-open.png",
+    "purpose": "Controlled native unlock removes effect and permits route"
+  },
+  {
+    "file": "n187-seal-B2-locked.png",
+    "purpose": "Final vertical purple seal loops, exact warning and background through concealment"
+  },
+  {
+    "file": "n187-seal-B2-open.png",
+    "purpose": "Controlled native unlock removes effect and permits route"
+  },
+  {
+    "file": "n187-solid-checkpoint.png",
+    "purpose": "Opaque stock pillar with separate solid collider"
+  },
+  {
+    "file": "pixelfx-check.txt",
+    "purpose": "Observed upstream checker1/1 pass"
+  },
+  {
+    "file": "README.txt",
+    "purpose": "Evidence index, environment, ownership and limits"
+  },
+  {
+    "file": "seal-import-final.err",
+    "purpose": "Isolated editor import exit0 before final roll/floor refinement"
+  },
+  {
+    "file": "seal-import-final.exit",
+    "purpose": "Isolated editor import exit0 before final roll/floor refinement"
+  },
+  {
+    "file": "seal-import-final.out",
+    "purpose": "Isolated editor import exit0 before final roll/floor refinement"
+  },
+  {
+    "file": "seal-practice.err",
+    "purpose": "Final68 complete native tutorial/book/checkpoint/death/retry evidence and exit0"
+  },
+  {
+    "file": "seal-practice.exit",
+    "purpose": "Final68 complete native tutorial/book/checkpoint/death/retry evidence and exit0"
+  },
+  {
+    "file": "seal-practice.out",
+    "purpose": "Final68 complete native tutorial/book/checkpoint/death/retry evidence and exit0"
+  },
+  {
+    "file": "seal-solid.err",
+    "purpose": "Final76 rendered FX/solid checkpoint/alpha-floor/background/Annex arrival+respawn evidence and exit0"
+  },
+  {
+    "file": "seal-solid.exit",
+    "purpose": "Final76 rendered FX/solid checkpoint/alpha-floor/background/Annex arrival+respawn evidence and exit0"
+  },
+  {
+    "file": "seal-solid.out",
+    "purpose": "Final76 rendered FX/solid checkpoint/alpha-floor/background/Annex arrival+respawn evidence and exit0"
+  },
+  {
+    "file": "source-hashes.json",
+    "purpose": "Thirteen final source/trial hash pairs"
+  },
+  {
+    "file": "candidates/arcane/rune-circle/contact.png",
+    "purpose": "Inspected fantasy rune candidate contact sheet"
+  },
+  {
+    "file": "candidates/scifi/force-field/contact.png",
+    "purpose": "Inspected rejected sci-fi force-field candidate contact sheet"
+  },
+  {
+    "file": "purple-export/arcane/rune-circle/contact.png",
+    "purpose": [
+      "Selected dedicated purple export contact sheet",
+      "Original source96-frame purple sheet before project naming"
+    ]
+  },
+  {
+    "file": "purple-export/arcane/rune-circle/rune-circle.json",
+    "purpose": "Original exported24fps/frame/pivot metadata"
+  },
+  {
+    "file": "purple-export/arcane/rune-circle/rune-circle.png",
+    "purpose": "Original source96-frame purple sheet before project naming"
+  }
+]

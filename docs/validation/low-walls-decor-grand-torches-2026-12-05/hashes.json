@@ -1,0 +1,128 @@
+[
+  {
+    "file": "scenes/camera/camera_rig.gd",
+    "source_sha256": "201d26a29efcb591087c41239e9b9a21808b8aaa47598684426853e7f6940d66",
+    "trial_sha256": "201d26a29efcb591087c41239e9b9a21808b8aaa47598684426853e7f6940d66",
+    "matches": true
+  },
+  {
+    "file": "scenes/camera/wall_occlusion.gd",
+    "source_sha256": "f442162b952fa382fe64f55b0b13c6c124ceaa3c20177b5f45056b1820ab20d5",
+    "trial_sha256": "f442162b952fa382fe64f55b0b13c6c124ceaa3c20177b5f45056b1820ab20d5",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_1.tscn",
+    "source_sha256": "83f85ba9250f891d7474eb9661b4c89d5a8a588c4d028ff6db8ec0b0bab67793",
+    "trial_sha256": "83f85ba9250f891d7474eb9661b4c89d5a8a588c4d028ff6db8ec0b0bab67793",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_2.tscn",
+    "source_sha256": "0c80ac18cc2e8690fb0c4528290be33b4ac9354547e5ac7ca6507ef0a59ef211",
+    "trial_sha256": "0c80ac18cc2e8690fb0c4528290be33b4ac9354547e5ac7ca6507ef0a59ef211",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/basement_3.tscn",
+    "source_sha256": "3ebe8ec80868a8e8643480aaef97ea4088bca71f458d7a3fdcb7420dccafc958",
+    "trial_sha256": "3ebe8ec80868a8e8643480aaef97ea4088bca71f458d7a3fdcb7420dccafc958",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/exploration_fog.gd",
+    "source_sha256": "3b76bbd4a02ef35780602ef9f5d8c0bf172b87f0639422166b54378621dfc814",
+    "trial_sha256": "3b76bbd4a02ef35780602ef9f5d8c0bf172b87f0639422166b54378621dfc814",
+    "matches": true
+  },
+  {
+    "file": "levels/level_1/b2_regular_waves.tres",
+    "source_sha256": "54092bee5a1bc82953303baf885213a34f551c07505d05f368c4ea158e034ac6",
+    "trial_sha256": "54092bee5a1bc82953303baf885213a34f551c07505d05f368c4ea158e034ac6",
+    "matches": true
+  },
+  {
+    "file": "scenes/enemies/arcane/wizard_grandsolar_anims.tres",
+    "source_sha256": "0c1a33c7dc3a7a7541a9109c887fb6de7a0cdc2aff975513be9d03403738c23e",
+    "trial_sha256": "0c1a33c7dc3a7a7541a9109c887fb6de7a0cdc2aff975513be9d03403738c23e",
+    "matches": true
+  },
+  {
+    "file": "scenes/enemies/arcane/wizard_grandlunar_anims.tres",
+    "source_sha256": "21cfa30f850864a3c4a64571be7c9f44137a112b7a188bb2e712f1910a7f27c1",
+    "trial_sha256": "21cfa30f850864a3c4a64571be7c9f44137a112b7a188bb2e712f1910a7f27c1",
+    "matches": true
+  },
+  {
+    "file": "tests/low_wall_decor_check.gd",
+    "source_sha256": "4f316622cfd59dbf0b173e5e94f545435720d42afba8304f1bc4954f459178ec",
+    "trial_sha256": "4f316622cfd59dbf0b173e5e94f545435720d42afba8304f1bc4954f459178ec",
+    "matches": true
+  },
+  {
+    "file": "tests/grand_frame_check.gd",
+    "source_sha256": "d13d1e773bc35ee483c6c3165e20efcd2f784b4a4ddf5c54622662cb24093515",
+    "trial_sha256": "d13d1e773bc35ee483c6c3165e20efcd2f784b4a4ddf5c54622662cb24093515",
+    "matches": true
+  },
+  {
+    "file": "tests/visual_followup_audit.gd",
+    "source_sha256": "668c6b8a18a6a74fabd2929c8a64944b2d2f8faded971ae8a67647ca2dd5a3de",
+    "trial_sha256": "668c6b8a18a6a74fabd2929c8a64944b2d2f8faded971ae8a67647ca2dd5a3de",
+    "matches": true
+  },
+  {
+    "file": "tests/basement_wave_check.gd",
+    "source_sha256": "16ac84a54b1ba5268ab6d3339c8a82ad28248fef4d49aee4609ea7c690ef9c59",
+    "trial_sha256": "16ac84a54b1ba5268ab6d3339c8a82ad28248fef4d49aee4609ea7c690ef9c59",
+    "matches": true
+  },
+  {
+    "file": "tests/castle_elite_combat_check.gd",
+    "source_sha256": "87de5b580a46c899d7e79298cf9e27930313bfb6c3c78b1f64d9aecdda7b8703",
+    "trial_sha256": "87de5b580a46c899d7e79298cf9e27930313bfb6c3c78b1f64d9aecdda7b8703",
+    "matches": true
+  },
+  {
+    "file": "tests/wall_floor_gate_check.gd",
+    "source_sha256": "b974087149f9cc91d75c600fc5210b126649442c6b4e1bb21125688b2f637a68",
+    "trial_sha256": "b974087149f9cc91d75c600fc5210b126649442c6b4e1bb21125688b2f637a68",
+    "matches": true
+  },
+  {
+    "file": "tests/fog_wall_hint_check.gd",
+    "source_sha256": "cc005dc7930a34de386b6cca3cc4d2724b55c1f3da1ae289a5274b6ecebc63ef",
+    "trial_sha256": "cc005dc7930a34de386b6cca3cc4d2724b55c1f3da1ae289a5274b6ecebc63ef",
+    "matches": true
+  },
+  {
+    "file": "tests/mentor_improvements_check.gd",
+    "source_sha256": "9d49a2649d1d5e5297968925cc824f65d80a44cf0af69ec487f77c22002968e7",
+    "trial_sha256": "9d49a2649d1d5e5297968925cc824f65d80a44cf0af69ec487f77c22002968e7",
+    "matches": true
+  },
+  {
+    "file": "tests/flying_book_guide_check.gd",
+    "source_sha256": "67400ac3b542612738d3cbde423802d8543cce549878e3279cbd7cd6981e0a37",
+    "trial_sha256": "67400ac3b542612738d3cbde423802d8543cce549878e3279cbd7cd6981e0a37",
+    "matches": true
+  },
+  {
+    "file": "tests/low_wall_decor_check.gd.uid",
+    "source_sha256": "f739931905c52b6cc35b22644ef404ebbfe5d50c64ddc51a29782f4a6c337805",
+    "trial_sha256": "f739931905c52b6cc35b22644ef404ebbfe5d50c64ddc51a29782f4a6c337805",
+    "matches": true
+  },
+  {
+    "file": "tests/grand_frame_check.gd.uid",
+    "source_sha256": "516a2ef212d1e0a6a6601e0150fc9c4aa9629af5e91b4f61cb2c75517a63746c",
+    "trial_sha256": "516a2ef212d1e0a6a6601e0150fc9c4aa9629af5e91b4f61cb2c75517a63746c",
+    "matches": true
+  },
+  {
+    "file": "tests/visual_followup_audit.gd.uid",
+    "source_sha256": "eff8956c7dc8fc0525155cc8b64be27873f9f2940bc7713c05d061ba054504c7",
+    "trial_sha256": "eff8956c7dc8fc0525155cc8b64be27873f9f2940bc7713c05d061ba054504c7",
+    "matches": true
+  }
+]

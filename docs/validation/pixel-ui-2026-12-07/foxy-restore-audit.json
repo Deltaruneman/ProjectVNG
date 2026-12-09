@@ -1,0 +1,26 @@
+[
+  {
+    "file": "scenes/player/player.tscn",
+    "matchesHEAD": true
+  },
+  {
+    "file": "scenes/player/player_anims.tres",
+    "matchesHEAD": true
+  },
+  {
+    "file": "scenes/player/states/weapon_attack.gd",
+    "matchesHEAD": true
+  },
+  {
+    "file": "scenes/player/weapon/floating_blade.gd",
+    "matchesHEAD": true
+  },
+  {
+    "file": "dialog/portraits/foxy.tres",
+    "matchesHEAD": true
+  },
+  {
+    "file": "tests/parry_weapon_pose_check.gd",
+    "matchesHEAD": true
+  }
+]

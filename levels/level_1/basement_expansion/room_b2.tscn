@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/room.tscn" id="room"]
+[ext_resource type="Resource" path="res://levels/level_1/basement_expansion/b2_waves.tres" id="config"]
+
+[node name="ArchiveRoom" instance=ExtResource("room")]
+
+[node name="WaveSpawner" parent="." index="5"]
+config = ExtResource("config")
+
+[node name="NorthLight" parent="." index="7"]
+light_color = Color(0.42, 0.75, 1, 1)
+
+[node name="SouthLight" parent="." index="8"]
+light_color = Color(0.8, 0.52, 1, 1)

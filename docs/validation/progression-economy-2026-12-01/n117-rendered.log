@@ -1,0 +1,83 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+PASS fresh budget: 3 SP / 50 Gold
+PASS first EXP threshold 120
+PASS reward accepted
+PASS pickup grants 10 EXP and 5 Gold
+PASS duplicate source cannot mint Gold
+PASS multi-level overflow awards 2 SP per level
+PASS form purchase
+PASS cannot skip first active
+PASS starting budget buys linked starter combo
+PASS third active waits for earned SP and funds
+PASS level two unlocks third active
+PASS second ultimate requires active four
+PASS ultimate prerequisite opens
+PASS respec refunds exact legacy spending
+PASS old commerce SP refunded on load
+PASS legacy skills and refund ledger preserved
+PASS checkpoint commerce refund migrated
+PASS save roundtrip does not repeat refund
+PASS invalid and unaffordable trade rejected
+PASS purchase spends Gold only
+PASS sell one item from stack at quarter price
+PASS last sold item removed
+PASS stale sale cannot pay twice
+PASS equipped starter protected
+PASS equipped purchased weapon protected
+PASS first enchant costs 20 Gold
+PASS enchant quotes survive reload at Gold prices
+PASS stale enchant rejected without payment
+PASS enchant spends Gold only
+PASS checkpoint restores Gold and farm atomically
+PASS checkpoint cannot retain post-checkpoint purchased goods
+PASS new economy persists
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS actual projectile callback marks target visibly
+PASS melee delivers combo bonus in one damage event
+PASS wind consumes mark and restores 16 stamina
+PASS same mark cannot explode twice
+PASS other element cannot prime current build
+PASS support cast primes next melee once
+PASS pause preserves combo window
+PASS expired mark hides and cannot detonate
+PASS ice consumes one mark and restores 8 stamina
+PASS ice finisher freezes
+PASS fire consumes one mark and restores 8 stamina
+PASS fire finisher burns
+PASS lightning consumes one mark and restores 8 stamina
+PASS lightning finisher reduces cooldown
+PASS fire evolution extends combo window
+PASS rage cannot bypass HP cost at one HP
+PASS Ma Hoa detonates projectile mark before timeout
+PASS respec disables stale mark
+PASS actual seed shop spends 10 Gold only
+PASS seed shop rejects insufficient Gold
+PASS seed transaction persisted together
+PASS trade menu opens and pauses safely
+PASS trade panel fits gameplay viewport
+PASS trade prices and separate currencies visible
+PASS trade menu releases pause
+PASS actual stage skill tree available
+PASS tree displays new gates
+PASS selected skill explains named prerequisite and combo
+PASS skill tree releases pause
+N117 RESULT: 61 checks / 0 failures

@@ -1,0 +1,260 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:117)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:53)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS initial arrival: one arrival beam at spawn
+PASS initial arrival: beam top extends beyond viewport
+FAIL initial arrival: beam anchors final spawn position
+Player: changing from state Fall to Idle
+PASS initial arrival: beam completes and cleans up
+Nhan sat thuong
+PASS late rune: actual lethal hit reaches zero HP
+Player: changing from state Idle to Dead
+PASS late rune: authored death state locks movement
+PASS late rune: same live Stage and Player, no checkpoint reload
+Player: changing from state Dead to Idle
+PASS late rune: revived at exact death transform with2HP
+PASS late rune: idle and movement restored
+PASS late rune: post-checkpoint loot and progress are retained
+PASS late rune: one-shot resurrection FX exists in actual scene
+PASS late rune: resurrection beam top extends beyond viewport
+PASS late rune: in-place resurrection does not replay arrival beam
+Nhan sat thuong
+PASS late rune: grace prevents immediate repeated lethal damage
+PASS late rune: resurrection FX finishes and cleans itself up
+PASS late rune: temporary protection expires
+PASS rune acquired/equipped AFTER checkpoint consumed once
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Player: changing from state Run to Idle
+PASS revived actual Player can move again
+Nhan sat thuong
+PASS damage works normally after protection expires
+Player: changing from state Idle to Hurt
+Player: changing from state Hurt to Idle
+Nhan sat thuong
+PASS actual lethal hit reaches zero HP without rune
+Player: changing from state Idle to Dead
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/revive_menu.gd:66)
+       [1] _ready (res://ui/revive_menu.gd:48)
+       [2] _show_revive_menu (res://scripts/autoload/game_manager.gd:386)
+       [3] _update (res://scenes/player/dead.gd:23)
+       [4] _update (res://scripts/fsm/fsm.gd:71)
+       [5] _physics_process (res://scripts/base_character.gd:122)
+       [6] _physics_process (res://scenes/player/player.gd:398)
+PASS ordinary death shows manual revival menu
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS ordinary death still reloads checkpoint Stage
+PASS ordinary respawn: one arrival beam at spawn
+PASS ordinary respawn: beam top extends beyond viewport
+PASS ordinary respawn: beam anchors final spawn position
+Player: changing from state Fall to Idle
+PASS ordinary respawn: beam completes and cleans up
+PASS next death without rune uses normal full-health respawn
+Nhan sat thuong
+PASS actual lethal hit reaches zero HP without rune
+Player: changing from state Idle to Dead
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/revive_menu.gd:66)
+       [1] _ready (res://ui/revive_menu.gd:48)
+       [2] _show_revive_menu (res://scripts/autoload/game_manager.gd:386)
+       [3] _update (res://scenes/player/dead.gd:23)
+       [4] _update (res://scripts/fsm/fsm.gd:71)
+       [5] _physics_process (res://scripts/base_character.gd:122)
+       [6] _physics_process (res://scenes/player/player.gd:398)
+PASS ordinary death shows manual revival menu
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS ordinary death still reloads checkpoint Stage
+PASS ordinary respawn: one arrival beam at spawn
+PASS ordinary respawn: beam top extends beyond viewport
+PASS ordinary respawn: beam anchors final spawn position
+Player: changing from state Fall to Idle
+PASS ordinary respawn: beam completes and cleans up
+PASS unequipped rune cannot trigger from checkpoint equipment
+PASS ordinary checkpoint equipment rollback is retained
+Nhan sat thuong
+PASS checkpoint rune: actual lethal hit reaches zero HP
+Player: changing from state Idle to Dead
+PASS checkpoint rune: authored death state locks movement
+PASS checkpoint rune: same live Stage and Player, no checkpoint reload
+Player: changing from state Dead to Idle
+PASS checkpoint rune: revived at exact death transform with2HP
+PASS checkpoint rune: idle and movement restored
+PASS checkpoint rune: post-checkpoint loot and progress are retained
+PASS checkpoint rune: one-shot resurrection FX exists in actual scene
+PASS checkpoint rune: resurrection beam top extends beyond viewport
+PASS checkpoint rune: in-place resurrection does not replay arrival beam
+Nhan sat thuong
+PASS checkpoint rune: grace prevents immediate repeated lethal damage
+PASS checkpoint rune: resurrection FX finishes and cleans itself up
+PASS checkpoint rune: temporary protection expires
+PASS checkpoint rune consumed after in-place resurrection
+PASS spent exact rune removed from checkpoint snapshot
+PASS save/load and checkpoint rollback cannot recreate spent rune
+Nhan sat thuong
+PASS exact instance: actual lethal hit reaches zero HP
+Player: changing from state Idle to Dead
+PASS exact instance: authored death state locks movement
+PASS exact instance: same live Stage and Player, no checkpoint reload
+Player: changing from state Dead to Idle
+PASS exact instance: revived at exact death transform with2HP
+PASS exact instance: idle and movement restored
+PASS exact instance: post-checkpoint loot and progress are retained
+PASS exact instance: one-shot resurrection FX exists in actual scene
+PASS exact instance: resurrection beam top extends beyond viewport
+PASS exact instance: in-place resurrection does not replay arrival beam
+Nhan sat thuong
+PASS exact instance: grace prevents immediate repeated lethal damage
+PASS exact instance: resurrection FX finishes and cleans itself up
+PASS exact instance: temporary protection expires
+PASS consume exact death-equipped rune and preserve second rune
+PASS duplicate callback on living Player cannot consume another rune
+BRIMSTONE_IN_PLACE_RESULT 64/65 FAILURES=1
+ERROR: 26 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: 6 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+ERROR: Texture with GL ID of 45: leaked 2097152 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 83: leaked 2097152 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 84: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 85: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 86: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 128: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 129: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 130: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 131: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 132: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 151: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 152: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 153: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 154: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 155: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 156: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 157: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 158: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 159: leaked 699050 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 161: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 162: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 163: leaked 174762 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 164: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 165: leaked 174762 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 169: leaked 2097152 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 173: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+WARNING: 98 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

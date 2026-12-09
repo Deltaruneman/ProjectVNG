@@ -1,0 +1,2431 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+[  66% ] first_scan_filesystem | Initializing plugins...
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+Timeline contains varying indentation. Found 	 instead of expected 		.
+[   0% ] update_scripts_classes | Started Registering global classes... (640 steps)
+[   0% ] update_scripts_classes | DialogicGameHandler
+[   0% ] update_scripts_classes | DialogicResourceUtil
+[   0% ] update_scripts_classes | DialogicUtil
+[   0% ] update_scripts_classes | DialogicSubsystem
+[   0% ] update_scripts_classes | DialogicIndexer
+[   0% ] update_scripts_classes | DialogicSaveState
+[   0% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | DialogicCharacterEditorMainSection
+[   1% ] update_scripts_classes | DialogicCharacterEditorPortraitSection
+[   1% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | DialogicCharacterPrefixSuffixSection
+[   1% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | DCSS
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | DialogicSidebar
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | DialogicVisualEditorFieldNumber
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | DialogicVisualEditorFieldVector
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | DialogicVisualEditorField
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | DialogicCsvFile
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | DialogicSettingsPage
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | DialogicEditor
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | DialogicRichTextTransitionEffect
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | DialogicAudioEvent
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | DialogicBackgroundTransition
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | DialogicBackground
+[  16% ] update_scripts_classes | DialogicBackgroundEvent
+[  16% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | DialogicNode_BackgroundHolder
+[  16% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | DialogicCallEvent
+[  16% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | DialogicAnimation
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | DialogicPortraitAnimationUtil
+[  19% ] update_scripts_classes | DialogicPortrait
+[  20% ] update_scripts_classes | DialogicCharacterEvent
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | DialogicNode_PortraitContainer
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | DialogicChoiceEvent
+[  21% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | DialogicNode_ButtonSound
+[  21% ] update_scripts_classes | DialogicNode_ChoiceButton
+[  21% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | DialogicClearEvent
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | DialogicCommentEvent
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | DialogicConditionEvent
+[  22% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | DialogicEndBranchEvent
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | DialogicEndTimelineEvent
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | DialogicGlossaryEvent
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | DialogicGlossary
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | DialogicHistoryEvent
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | DialogicJumpEvent
+[  28% ] update_scripts_classes | DialogicLabelEvent
+[  29% ] update_scripts_classes | DialogicReturnEvent
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | DialogicSaveEvent
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | DialogicSettingEvent
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | DialogicSignalEvent
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | DialogicStylesUtil
+[  31% ] update_scripts_classes | DialogicStyleEvent
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | DialogicNode_StyleLayer
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | DialogicAutoAdvance
+[  33% ] update_scripts_classes | DialogicAutoSkip
+[  33% ] update_scripts_classes | DialogicTextEvent
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | DialogicManualAdvance
+[  34% ] update_scripts_classes | DialogicNode_DialogText
+[  34% ] update_scripts_classes | DialogicNode_Input
+[  34% ] update_scripts_classes | DialogicNode_NameLabel
+[  34% ] update_scripts_classes | DialogicNode_NextIndicator
+[  34% ] update_scripts_classes | DialogicNode_TypeSounds
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | DialogicTextInputEvent
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | DialogicNode_TextInput
+[  35% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | DialogicVariableEvent
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | DialogicVoiceEvent
+[  36% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | DialogicWaitEvent
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | DialogicWaitInputEvent
+[  37% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | DialogicCharacter
+[  38% ] update_scripts_classes | DialogicCharacterFormatLoader
+[  38% ] update_scripts_classes | DialogicCharacterFormatSaver
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | DialogicLayoutBase
+[  38% ] update_scripts_classes | DialogicLayoutLayer
+[  39% ] update_scripts_classes | DialogicStyle
+[  39% ] update_scripts_classes | DialogicStyleLayer
+[  39% ] update_scripts_classes | DialogicEvent
+[  39% ] update_scripts_classes | DialogicTimeline
+[  39% ] update_scripts_classes | DialogicTimelineFormatLoader
+[  39% ] update_scripts_classes | DialogicTimelineFormatSaver
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | EmberEffect2D
+[  40% ] update_scripts_classes | VFXBattleShieldBB
+[  40% ] update_scripts_classes | VFXBattleSlashBB
+[  40% ] update_scripts_classes | VFXEmitterBB
+[  40% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | HiddenRoomReveal
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | DecorProp
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | EnemyZone
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | ExpPointPickup
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | MagicTile
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | BasementRoom
+[  51% ] update_scripts_classes | FallZone
+[  51% ] update_scripts_classes | FloorBoundary
+[  51% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | RoomGate
+[  52% ] update_scripts_classes | RoomWaveConfig
+[  52% ] update_scripts_classes | RoomWaveSpawner
+[  52% ] update_scripts_classes | WaveData
+[  52% ] update_scripts_classes | WaveEnemyEntry
+[  52% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | Stage
+[  53% ] update_scripts_classes | CameraRig
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | MushroomCarriedState
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | MushroomThrownState
+[  58% ] update_scripts_classes | Pelican
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | EnemyState
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | ZoneCrab
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | Skill
+[  61% ] update_scripts_classes | PlayerCarryState
+[  61% ] update_scripts_classes | DashState
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | PlayerState
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | PlayerSkillState
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | PlayerThrowState
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | WindUltimateState
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | BattleVFX
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | Player
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | FSM
+[  67% ] update_scripts_classes | FSMState
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | BaseCharacter
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | Conversation
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | EnemyCharacter
+[  68% ] update_scripts_classes | GridPathfinder
+[  68% ] update_scripts_classes | HitArea3D
+[  68% ] update_scripts_classes | HurtArea3D
+[  68% ] update_scripts_classes | InteractiveArea3D
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | Node3DFactory
+[  69% ] update_scripts_classes | PathAgent
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | PlayerHUD
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | SkillTreeUI
+[  99% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | SkillTreeGraph
+[  99% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | SkillTreeNode
+[  99% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started Scanning actions... (1752 steps)
+[   0% ] _update_scan_actions | icon_bg.png
+[   0% ] _update_scan_actions | default.svg
+[   0% ] _update_scan_actions | divide.svg
+[   0% ] _update_scan_actions | join.svg
+[   0% ] _update_scan_actions | leave.svg
+[   0% ] _update_scan_actions | minus.svg
+[   0% ] _update_scan_actions | multiply.svg
+[   0% ] _update_scan_actions | plus.svg
+[   0% ] _update_scan_actions | set.svg
+[   0% ] _update_scan_actions | update.svg
+[   0% ] _update_scan_actions | decrement_icon.svg
+[   0% ] _update_scan_actions | increment_icon.svg
+[   0% ] _update_scan_actions | add-folder.svg
+[   0% ] _update_scan_actions | close-icon.svg
+[   0% ] _update_scan_actions | closed-icon.svg
+[   0% ] _update_scan_actions | expand-icon.svg
+[   0% ] _update_scan_actions | open-icon.svg
+[   0% ] _update_scan_actions | variable.svg
+[   1% ] _update_scan_actions | variable_icon.png
+[   1% ] _update_scan_actions | warning.svg
+[   1% ] _update_scan_actions | character.svg
+[   1% ] _update_scan_actions | icon_character.png
+[   1% ] _update_scan_actions | portrait.svg
+[   1% ] _update_scan_actions | timeline.svg
+[   1% ] _update_scan_actions | add-character.svg
+[   1% ] _update_scan_actions | add-timeline.svg
+[   1% ] _update_scan_actions | dialogic-logo.svg
+[   1% ] _update_scan_actions | plugin-icon.svg
+[   1% ] _update_scan_actions | preview_character.png
+[   1% ] _update_scan_actions | preview_character_speaker.png
+[   1% ] _update_scan_actions | Unknown.png
+[   1% ] _update_scan_actions | BubbleEnd.png
+[   1% ] _update_scan_actions | rpg_box.webp
+[   1% ] _update_scan_actions | Roboto-Bold.ttf
+[   1% ] _update_scan_actions | Roboto-Italic.ttf
+[   1% ] _update_scan_actions | Roboto-Regular.ttf
+[   2% ] _update_scan_actions | next-indicator-dialogic-1.png
+[   2% ] _update_scan_actions | next-indicator.png
+[   2% ] _update_scan_actions | pl5 blink.png
+[   2% ] _update_scan_actions | pl5 doubt.png
+[   2% ] _update_scan_actions | pl5 hate.png
+[   2% ] _update_scan_actions | pl5 plot.png
+[   2% ] _update_scan_actions | pl5 sad.png
+[   2% ] _update_scan_actions | pl5 scoff.png
+[   2% ] _update_scan_actions | pl5 shy.png
+[   2% ] _update_scan_actions | pl5 surprise.png
+[   2% ] _update_scan_actions | pl5.png
+[   2% ] _update_scan_actions | pl3 avoid.png
+[   2% ] _update_scan_actions | pl3 blink.png
+[   2% ] _update_scan_actions | pl3 concept.png
+[   2% ] _update_scan_actions | pl3 confusion.png
+[   2% ] _update_scan_actions | pl3 doubt.png
+[   2% ] _update_scan_actions | pl3 happy.png
+[   3% ] _update_scan_actions | pl3 plot.png
+[   3% ] _update_scan_actions | pl3 sad.png
+[   3% ] _update_scan_actions | pl3 shy.png
+[   3% ] _update_scan_actions | pl3 surprise.png
+[   3% ] _update_scan_actions | anger.png
+[   3% ] _update_scan_actions | frown.png
+[   3% ] _update_scan_actions | joy.png
+[   3% ] _update_scan_actions | neutral.png
+[   3% ] _update_scan_actions | princess_blank.png
+[   3% ] _update_scan_actions | shock.png
+[   3% ] _update_scan_actions | smile.png
+[   3% ] _update_scan_actions | base1.png
+[   3% ] _update_scan_actions | base2.png
+[   3% ] _update_scan_actions | base3.png
+[   3% ] _update_scan_actions | base4.png
+[   3% ] _update_scan_actions | Portrait1.png
+[   3% ] _update_scan_actions | Portrait2.png
+[   3% ] _update_scan_actions | typing1.wav
+[   4% ] _update_scan_actions | typing2.wav
+[   4% ] _update_scan_actions | typing3.wav
+[   4% ] _update_scan_actions | typing4.wav
+[   4% ] _update_scan_actions | typing5.wav
+[   4% ] _update_scan_actions | icon_music.png
+[   4% ] _update_scan_actions | icon_sound.png
+[   4% ] _update_scan_actions | icon.png
+[   4% ] _update_scan_actions | icon.png
+[   4% ] _update_scan_actions | custom_portrait_thumbnail.png
+[   4% ] _update_scan_actions | default_portrait_thumbnail.png
+[   4% ] _update_scan_actions | icon.svg
+[   4% ] _update_scan_actions | icon_position.png
+[   4% ] _update_scan_actions | portrait_position.svg
+[   4% ] _update_scan_actions | simple_image_portrait_thumbnail.png
+[   4% ] _update_scan_actions | update_mirror.svg
+[   4% ] _update_scan_actions | update_portrait.svg
+[   4% ] _update_scan_actions | update_position.svg
+[   5% ] _update_scan_actions | update_position.svg.2023_09_23_08_37_47.0.svg
+[   5% ] _update_scan_actions | update_z_index.svg
+[   5% ] _update_scan_actions | icon.svg
+[   5% ] _update_scan_actions | clear_background.svg
+[   5% ] _update_scan_actions | clear_characters.svg
+[   5% ] _update_scan_actions | clear_music.svg
+[   5% ] _update_scan_actions | clear_positions.svg
+[   5% ] _update_scan_actions | clear_style.svg
+[   5% ] _update_scan_actions | clear_textbox.svg
+[   5% ] _update_scan_actions | icon.png
+[   5% ] _update_scan_actions | icon.png
+[   5% ] _update_scan_actions | icon.svg
+[   5% ] _update_scan_actions | icon.png
+[   5% ] _update_scan_actions | background_layer_icon.svg
+[   5% ] _update_scan_actions | preview.png
+[   5% ] _update_scan_actions | popup_glossary_layer_icon.svg
+[   5% ] _update_scan_actions | preview.png
+[   5% ] _update_scan_actions | history_icon.svg
+[   6% ] _update_scan_actions | preview.png
+[   6% ] _update_scan_actions | input_layer_icon.svg
+[   6% ] _update_scan_actions | preview.png
+[   6% ] _update_scan_actions | preview.png
+[   6% ] _update_scan_actions | speaker-textbox-icon.svg
+[   6% ] _update_scan_actions | preview.png
+[   6% ] _update_scan_actions | text_bubble_layer_icon.svg
+[   6% ] _update_scan_actions | preview.png
+[   6% ] _update_scan_actions | text_input_layer_icon.svg
+[   6% ] _update_scan_actions | choices_layer_icon.svg
+[   6% ] _update_scan_actions | preview.png
+[   6% ] _update_scan_actions | portrait_layer_icon.svg
+[   6% ] _update_scan_actions | preview.png
+[   6% ] _update_scan_actions | next.svg
+[   6% ] _update_scan_actions | preview.png
+[   6% ] _update_scan_actions | textbox_layer_icon.svg
+[   6% ] _update_scan_actions | preview.png
+[   7% ] _update_scan_actions | preview.png
+[   7% ] _update_scan_actions | preview.png
+[   7% ] _update_scan_actions | icon.png
+[   7% ] _update_scan_actions | add-glossary.svg
+[   7% ] _update_scan_actions | icon.svg
+[   7% ] _update_scan_actions | highlight_portrait_thumbnail.png
+[   7% ] _update_scan_actions | definition.svg
+[   7% ] _update_scan_actions | icon.svg
+[   7% ] _update_scan_actions | icon_jump.png
+[   7% ] _update_scan_actions | icon_label.png
+[   7% ] _update_scan_actions | icon_return.svg
+[   7% ] _update_scan_actions | layered_portrait_thumbnail.png
+[   7% ] _update_scan_actions | icon.svg
+[   7% ] _update_scan_actions | icon.svg
+[   7% ] _update_scan_actions | icon.png
+[   7% ] _update_scan_actions | icon.png
+[   7% ] _update_scan_actions | styles_icon.svg
+[   7% ] _update_scan_actions | icon.svg
+[   8% ] _update_scan_actions | node_dialog_text_icon.svg
+[   8% ] _update_scan_actions | node_name_label_icon.svg
+[   8% ] _update_scan_actions | node_next_indicator_icon.svg
+[   8% ] _update_scan_actions | icon.png
+[   8% ] _update_scan_actions | add-variable.svg
+[   8% ] _update_scan_actions | icon.png
+[   8% ] _update_scan_actions | variable.svg
+[   8% ] _update_scan_actions | icon.png
+[   8% ] _update_scan_actions | icon.svg
+[   8% ] _update_scan_actions | icon.svg
+[   8% ] _update_scan_actions | rune-circle.png
+[   8% ] _update_scan_actions | spell-charge.png
+[   8% ] _update_scan_actions | ascent-runes.png
+[   8% ] _update_scan_actions | ascent-wind.png
+[   8% ] _update_scan_actions | fairy-seal-runes.png
+[   8% ] _update_scan_actions | plasma-explosion.png
+[   8% ] _update_scan_actions | fire-ring.png
+[   9% ] _update_scan_actions | frost-nova.png
+[   9% ] _update_scan_actions | ice-shatter.png
+[   9% ] _update_scan_actions | ground-slam.png
+[   9% ] _update_scan_actions | hit-spark.png
+[   9% ] _update_scan_actions | impact-frame.png
+[   9% ] _update_scan_actions | contact.png
+[   9% ] _update_scan_actions | parry.png
+[   9% ] _update_scan_actions | electrified.png
+[   9% ] _update_scan_actions | thunderclap.png
+[   9% ] _update_scan_actions | claw-swipe.png
+[   9% ] _update_scan_actions | dagger-flurry.png
+[   9% ] _update_scan_actions | spear-sweep.png
+[   9% ] _update_scan_actions | sword-slash.png
+[   9% ] _update_scan_actions | thrust.png
+[   9% ] _update_scan_actions | leaf-storm.png
+[   9% ] _update_scan_actions | collect-burst.png
+[   9% ] _update_scan_actions | contact.png
+[   9% ] _update_scan_actions | orb-fire.png
+[  10% ] _update_scan_actions | contact.png
+[  10% ] _update_scan_actions | orb-ice.png
+[  10% ] _update_scan_actions | contact.png
+[  10% ] _update_scan_actions | orb-lightning.png
+[  10% ] _update_scan_actions | contact.png
+[  10% ] _update_scan_actions | orb-white.png
+[  10% ] _update_scan_actions | poof.png
+[  10% ] _update_scan_actions | respawn-beam.png
+[  10% ] _update_scan_actions | soul-rise.png
+[  10% ] _update_scan_actions | slowed.png
+[  10% ] _update_scan_actions | NotoSans.ttf
+[  10% ] _update_scan_actions | NotoSerif.ttf
+[  10% ] _update_scan_actions | NotoSansSymbols2-Regular.ttf
+[  10% ] _update_scan_actions | NotoSansSymbols.ttf
+[  10% ] _update_scan_actions | VT323-Regular.ttf
+[  10% ] _update_scan_actions | foxy_hat_full_sheet.png
+[  10% ] _update_scan_actions | checkpoint_stone_pillar.png
+[  11% ] _update_scan_actions | floor_ground_0.glb
+[  11% ] _update_scan_actions | floor_ground_0_floor_ground_0_floor_ground_0.png
+[  11% ] _update_scan_actions | floor_ground_1.glb
+[  11% ] _update_scan_actions | floor_ground_1_floor_ground_1_floor_ground_1.png
+[  11% ] _update_scan_actions | floor_ground_2.glb
+[  11% ] _update_scan_actions | floor_ground_2_floor_ground_2_floor_ground_2.png
+[  11% ] _update_scan_actions | floor_ground_3.glb
+[  11% ] _update_scan_actions | floor_ground_3_floor_ground_3_floor_ground_3.png
+[  11% ] _update_scan_actions | floor_path_0.glb
+[  11% ] _update_scan_actions | floor_path_0_floor_path_0_floor_path_0.png
+[  11% ] _update_scan_actions | floor_path_1.glb
+[  11% ] _update_scan_actions | floor_path_1_floor_path_1_floor_path_1.png
+[  11% ] _update_scan_actions | floor_path_2.glb
+[  11% ] _update_scan_actions | floor_path_2_floor_path_2_floor_path_2.png
+[  11% ] _update_scan_actions | floor_path_corner_in.glb
+[  11% ] _update_scan_actions | floor_path_corner_in_floor_path_corner_in_floor_path_corner_in.png
+[  11% ] _update_scan_actions | floor_path_corner_out.glb
+[  11% ] _update_scan_actions | floor_path_corner_out_floor_path_corner_out_floor_path_corner_out.png
+[  12% ] _update_scan_actions | full_lava.png
+[  12% ] _update_scan_actions | lava_tile.png
+[  12% ] _update_scan_actions | magic-tile.png
+[  12% ] _update_scan_actions | stair_beside_bottom.glb
+[  12% ] _update_scan_actions | stair_beside_bottom_stair_beside_bottom_stair_beside_bottom.png
+[  12% ] _update_scan_actions | stair_beside_medium.glb
+[  12% ] _update_scan_actions | stair_beside_medium_stair_beside_medium_stair_beside_medium.png
+[  12% ] _update_scan_actions | stair_beside_top.glb
+[  12% ] _update_scan_actions | stair_beside_top_stair_beside_top_stair_beside_top.png
+[  12% ] _update_scan_actions | stair_bottom_left.glb
+[  12% ] _update_scan_actions | stair_bottom_left_stair_bottom_left_stair_bottom_left.png
+[  12% ] _update_scan_actions | stair_bottom_right.glb
+[  12% ] _update_scan_actions | stair_bottom_right_stair_bottom_right_stair_bottom_right.png
+[  12% ] _update_scan_actions | stair_medium_left.glb
+[  12% ] _update_scan_actions | stair_medium_left_stair_medium_left_stair_medium_left.png
+[  12% ] _update_scan_actions | stair_medium_right.glb
+[  12% ] _update_scan_actions | stair_medium_right_stair_medium_right_stair_medium_right.png
+[  13% ] _update_scan_actions | stair_small_left.glb
+[  13% ] _update_scan_actions | stair_small_left_stair_small_left_stair_small_left.png
+[  13% ] _update_scan_actions | stair_small_right.glb
+[  13% ] _update_scan_actions | stair_small_right_stair_small_right_stair_small_right.png
+[  13% ] _update_scan_actions | stair_top_left.glb
+[  13% ] _update_scan_actions | stair_top_left_stair_top_left_stair_top_left.png
+[  13% ] _update_scan_actions | stair_top_right.glb
+[  13% ] _update_scan_actions | stair_top_right_stair_top_right_stair_top_right.png
+[  13% ] _update_scan_actions | wall_bottom.glb
+[  13% ] _update_scan_actions | wall_bottom_corner.glb
+[  13% ] _update_scan_actions | wall_bottom_corner_wall_bottom_corner_wall_bottom_corner.png
+[  13% ] _update_scan_actions | wall_bottom_inner.glb
+[  13% ] _update_scan_actions | wall_bottom_inner_wall_bottom_inner_wall_bottom_inner.png
+[  13% ] _update_scan_actions | wall_bottom_wall_bottom_wall_bottom.png
+[  13% ] _update_scan_actions | wall_medium.glb
+[  13% ] _update_scan_actions | wall_medium_corner.glb
+[  13% ] _update_scan_actions | wall_medium_corner_wall_medium_corner_wall_medium_corner.png
+[  13% ] _update_scan_actions | wall_medium_inner.glb
+[  14% ] _update_scan_actions | wall_medium_inner_wall_medium_inner_wall_medium_inner.png
+[  14% ] _update_scan_actions | wall_medium_wall_medium_wall_medium.png
+[  14% ] _update_scan_actions | wall_small.glb
+[  14% ] _update_scan_actions | wall_small_corner.glb
+[  14% ] _update_scan_actions | wall_small_corner_wall_small_corner_wall_small_corner.png
+[  14% ] _update_scan_actions | wall_small_inner.glb
+[  14% ] _update_scan_actions | wall_small_inner_wall_small_inner_wall_small_inner.png
+[  14% ] _update_scan_actions | wall_small_wall_small_wall_small.png
+[  14% ] _update_scan_actions | wall_top.glb
+[  14% ] _update_scan_actions | wall_top_corner.glb
+[  14% ] _update_scan_actions | wall_top_corner_wall_top_corner_wall_top_corner.png
+[  14% ] _update_scan_actions | wall_top_inner.glb
+[  14% ] _update_scan_actions | wall_top_inner_wall_top_inner_wall_top_inner.png
+[  14% ] _update_scan_actions | wall_top_wall_top_wall_top.png
+[  14% ] _update_scan_actions | floor_ground_0.glb
+[  14% ] _update_scan_actions | floor_ground_0_floor_ground_0.png
+[  14% ] _update_scan_actions | floor_ground_1.glb
+[  15% ] _update_scan_actions | floor_ground_1_floor_ground_1.png
+[  15% ] _update_scan_actions | floor_ground_2.glb
+[  15% ] _update_scan_actions | floor_ground_2_floor_ground_2.png
+[  15% ] _update_scan_actions | floor_ground_3.glb
+[  15% ] _update_scan_actions | floor_ground_3_floor_ground_3.png
+[  15% ] _update_scan_actions | floor_path_0.glb
+[  15% ] _update_scan_actions | floor_path_0_floor_path_0.png
+[  15% ] _update_scan_actions | floor_path_1.glb
+[  15% ] _update_scan_actions | floor_path_1_floor_path_1.png
+[  15% ] _update_scan_actions | floor_path_2.glb
+[  15% ] _update_scan_actions | floor_path_2_floor_path_2.png
+[  15% ] _update_scan_actions | floor_path_corner_in.glb
+[  15% ] _update_scan_actions | floor_path_corner_in_floor_path_corner_in.png
+[  15% ] _update_scan_actions | floor_path_corner_out.glb
+[  15% ] _update_scan_actions | floor_path_corner_out_floor_path_corner_out.png
+[  15% ] _update_scan_actions | stair_beside_bottom.glb
+[  15% ] _update_scan_actions | stair_beside_bottom_stair_beside_bottom.png
+[  15% ] _update_scan_actions | stair_beside_medium.glb
+[  16% ] _update_scan_actions | stair_beside_medium_stair_beside_medium.png
+[  16% ] _update_scan_actions | stair_beside_top.glb
+[  16% ] _update_scan_actions | stair_beside_top_stair_beside_top.png
+[  16% ] _update_scan_actions | stair_bottom_left.glb
+[  16% ] _update_scan_actions | stair_bottom_left_stair_bottom_left.png
+[  16% ] _update_scan_actions | stair_bottom_right.glb
+[  16% ] _update_scan_actions | stair_bottom_right_stair_bottom_right.png
+[  16% ] _update_scan_actions | stair_medium_left.glb
+[  16% ] _update_scan_actions | stair_medium_left_stair_medium_left.png
+[  16% ] _update_scan_actions | stair_medium_right.glb
+[  16% ] _update_scan_actions | stair_medium_right_stair_medium_right.png
+[  16% ] _update_scan_actions | stair_small_left.glb
+[  16% ] _update_scan_actions | stair_small_left_stair_small_left.png
+[  16% ] _update_scan_actions | stair_small_right.glb
+[  16% ] _update_scan_actions | stair_small_right_stair_small_right.png
+[  16% ] _update_scan_actions | stair_top_left.glb
+[  16% ] _update_scan_actions | stair_top_left_stair_top_left.png
+[  16% ] _update_scan_actions | stair_top_right.glb
+[  17% ] _update_scan_actions | stair_top_right_stair_top_right.png
+[  17% ] _update_scan_actions | wall_bottom.glb
+[  17% ] _update_scan_actions | wall_bottom_corner.glb
+[  17% ] _update_scan_actions | wall_bottom_corner_wall_bottom_corner.png
+[  17% ] _update_scan_actions | wall_bottom_inner.glb
+[  17% ] _update_scan_actions | wall_bottom_inner_wall_bottom_inner.png
+[  17% ] _update_scan_actions | wall_bottom_wall_bottom.png
+[  17% ] _update_scan_actions | wall_medium.glb
+[  17% ] _update_scan_actions | wall_medium_corner.glb
+[  17% ] _update_scan_actions | wall_medium_corner_wall_medium_corner.png
+[  17% ] _update_scan_actions | wall_medium_inner.glb
+[  17% ] _update_scan_actions | wall_medium_inner_wall_medium_inner.png
+[  17% ] _update_scan_actions | wall_medium_wall_medium.png
+[  17% ] _update_scan_actions | wall_small.glb
+[  17% ] _update_scan_actions | wall_small_corner.glb
+[  17% ] _update_scan_actions | wall_small_corner_wall_small_corner.png
+[  17% ] _update_scan_actions | wall_small_inner.glb
+[  18% ] _update_scan_actions | wall_small_inner_wall_small_inner.png
+[  18% ] _update_scan_actions | wall_small_wall_small.png
+[  18% ] _update_scan_actions | wall_top.glb
+[  18% ] _update_scan_actions | wall_top_corner.glb
+[  18% ] _update_scan_actions | wall_top_corner_wall_top_corner.png
+[  18% ] _update_scan_actions | wall_top_inner.glb
+[  18% ] _update_scan_actions | wall_top_inner_wall_top_inner.png
+[  18% ] _update_scan_actions | wall_top_wall_top.png
+[  18% ] _update_scan_actions | armor_guard.png
+[  18% ] _update_scan_actions | armor_heavy.png
+[  18% ] _update_scan_actions | armor_light.png
+[  18% ] _update_scan_actions | axe_evolution_1.png
+[  18% ] _update_scan_actions | axe_evolution_2.png
+[  18% ] _update_scan_actions | dagger_evolution_1.png
+[  18% ] _update_scan_actions | dagger_evolution_2.png
+[  18% ] _update_scan_actions | spear_evolution_1.png
+[  18% ] _update_scan_actions | spear_evolution_2.png
+[  18% ] _update_scan_actions | sword_evolution_1.png
+[  19% ] _update_scan_actions | sword_evolution_2.png
+[  19% ] _update_scan_actions | tree_tree.png
+[  19% ] _update_scan_actions | item4.png
+[  19% ] _update_scan_actions | wizard_grandlunar.png
+[  19% ] _update_scan_actions | wizard_grandsolar.png
+[  19% ] _update_scan_actions | barrel_bullet.png
+[  19% ] _update_scan_actions | barrel_sprite_sheet.png
+[  19% ] _update_scan_actions | demon_idle_1.png
+[  19% ] _update_scan_actions | demon_idle_2.png
+[  19% ] _update_scan_actions | demon_idle_3.png
+[  19% ] _update_scan_actions | demon_idle_4.png
+[  19% ] _update_scan_actions | demon_idle_5.png
+[  19% ] _update_scan_actions | demon_idle_6.png
+[  19% ] _update_scan_actions | demon_walk_1.png
+[  19% ] _update_scan_actions | demon_walk_2.png
+[  19% ] _update_scan_actions | demon_walk_3.png
+[  19% ] _update_scan_actions | demon_walk_4.png
+[  20% ] _update_scan_actions | demon_walk_5.png
+[  20% ] _update_scan_actions | demon_walk_6.png
+[  20% ] _update_scan_actions | demon_walk_7.png
+[  20% ] _update_scan_actions | demon_walk_8.png
+[  20% ] _update_scan_actions | demon_walk_9.png
+[  20% ] _update_scan_actions | demon_walk_10.png
+[  20% ] _update_scan_actions | demon_walk_11.png
+[  20% ] _update_scan_actions | demon_walk_12.png
+[  20% ] _update_scan_actions | demon_cleave_1.png
+[  20% ] _update_scan_actions | demon_cleave_2.png
+[  20% ] _update_scan_actions | demon_cleave_3.png
+[  20% ] _update_scan_actions | demon_cleave_4.png
+[  20% ] _update_scan_actions | demon_cleave_5.png
+[  20% ] _update_scan_actions | demon_cleave_6.png
+[  20% ] _update_scan_actions | demon_cleave_7.png
+[  20% ] _update_scan_actions | demon_cleave_8.png
+[  20% ] _update_scan_actions | demon_cleave_9.png
+[  20% ] _update_scan_actions | demon_cleave_10.png
+[  21% ] _update_scan_actions | demon_cleave_11.png
+[  21% ] _update_scan_actions | demon_cleave_12.png
+[  21% ] _update_scan_actions | demon_cleave_13.png
+[  21% ] _update_scan_actions | demon_cleave_14.png
+[  21% ] _update_scan_actions | demon_cleave_15.png
+[  21% ] _update_scan_actions | demon_take_hit_1.png
+[  21% ] _update_scan_actions | demon_take_hit_2.png
+[  21% ] _update_scan_actions | demon_take_hit_3.png
+[  21% ] _update_scan_actions | demon_take_hit_4.png
+[  21% ] _update_scan_actions | demon_take_hit_5.png
+[  21% ] _update_scan_actions | demon_death_1.png
+[  21% ] _update_scan_actions | demon_death_2.png
+[  21% ] _update_scan_actions | demon_death_3.png
+[  21% ] _update_scan_actions | demon_death_4.png
+[  21% ] _update_scan_actions | demon_death_5.png
+[  21% ] _update_scan_actions | demon_death_6.png
+[  21% ] _update_scan_actions | demon_death_7.png
+[  22% ] _update_scan_actions | demon_death_8.png
+[  22% ] _update_scan_actions | demon_death_9.png
+[  22% ] _update_scan_actions | demon_death_10.png
+[  22% ] _update_scan_actions | demon_death_11.png
+[  22% ] _update_scan_actions | demon_death_12.png
+[  22% ] _update_scan_actions | demon_death_13.png
+[  22% ] _update_scan_actions | demon_death_14.png
+[  22% ] _update_scan_actions | demon_death_15.png
+[  22% ] _update_scan_actions | demon_death_16.png
+[  22% ] _update_scan_actions | demon_death_17.png
+[  22% ] _update_scan_actions | demon_death_18.png
+[  22% ] _update_scan_actions | demon_death_19.png
+[  22% ] _update_scan_actions | demon_death_20.png
+[  22% ] _update_scan_actions | demon_death_21.png
+[  22% ] _update_scan_actions | demon_death_22.png
+[  22% ] _update_scan_actions | demon_slime_FREE_v1.0_288x160_spritesheet.png
+[  22% ] _update_scan_actions | Bringer-of-Death_Attack_1.png
+[  22% ] _update_scan_actions | Bringer-of-Death_Attack_2.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Attack_3.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Attack_4.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Attack_5.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Attack_6.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Attack_7.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Attack_8.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Attack_9.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Attack_10.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Cast_1.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Cast_2.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Cast_3.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Cast_4.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Cast_5.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Cast_6.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Cast_7.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Cast_8.png
+[  23% ] _update_scan_actions | Bringer-of-Death_Cast_9.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Death_1.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Death_2.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Death_3.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Death_4.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Death_5.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Death_6.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Death_7.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Death_8.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Death_9.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Death_10.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Hurt_1.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Hurt_2.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Hurt_3.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Idle_1.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Idle_2.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Idle_3.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Idle_4.png
+[  24% ] _update_scan_actions | Bringer-of-Death_Idle_5.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Idle_6.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Idle_7.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Idle_8.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Attack_1.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Attack_2.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Attack_3.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Attack_4.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Attack_5.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Attack_6.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Attack_7.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Attack_8.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Attack_9.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Attack_10.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Cast_1.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Cast_2.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Cast_3.png
+[  25% ] _update_scan_actions | Bringer-of-Death_Cast_4.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Cast_5.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Cast_6.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Cast_7.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Cast_8.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Cast_9.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Death_1.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Death_2.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Death_3.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Death_4.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Death_5.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Death_6.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Death_7.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Death_8.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Death_9.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Death_10.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Hurt_1.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Hurt_2.png
+[  26% ] _update_scan_actions | Bringer-of-Death_Hurt_3.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_1.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_2.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_3.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_4.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_5.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_6.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_7.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_8.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_9.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_10.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_11.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_12.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_13.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_14.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_15.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_16.png
+[  27% ] _update_scan_actions | Bringer-of-Death_Spell_1.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_2.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_3.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_4.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_5.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_6.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_7.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_8.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_9.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_10.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_11.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_12.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_13.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_14.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_15.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Spell_16.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Walk_1.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Walk_2.png
+[  28% ] _update_scan_actions | Bringer-of-Death_Walk_3.png
+[  29% ] _update_scan_actions | Bringer-of-Death_Walk_4.png
+[  29% ] _update_scan_actions | Bringer-of-Death_Walk_5.png
+[  29% ] _update_scan_actions | Bringer-of-Death_Walk_6.png
+[  29% ] _update_scan_actions | Bringer-of-Death_Walk_7.png
+[  29% ] _update_scan_actions | Bringer-of-Death_Walk_8.png
+[  29% ] _update_scan_actions | Bringer-of-Death-SpritSheet.png
+[  29% ] _update_scan_actions | Bringer-of-Death-SpritSheet_no-Effect.png
+[  29% ] _update_scan_actions | crab_sprite_sheet.png
+[  29% ] _update_scan_actions | darkfairy_phase1_castspell.png
+[  29% ] _update_scan_actions | darkfairy_phase1_closeattack.png
+[  29% ] _update_scan_actions | darkfairy_phase1_createshield.png
+[  29% ] _update_scan_actions | darkfairy_phase1_hurt.png
+[  29% ] _update_scan_actions | darkfairy_phase1_idle.png
+[  29% ] _update_scan_actions | darkfairy_phase1_shieldhit.png
+[  29% ] _update_scan_actions | darkfairy_phase1_spell.png
+[  29% ] _update_scan_actions | darkfairy_phase1_teleportation.png
+[  29% ] _update_scan_actions | darkfairy_phase2_castspell.png
+[  30% ] _update_scan_actions | darkfairy_phase2_death.png
+[  30% ] _update_scan_actions | darkfairy_phase2_explosion.png
+[  30% ] _update_scan_actions | darkfairy_phase2_hurt.png
+[  30% ] _update_scan_actions | darkfairy_phase2_idle.png
+[  30% ] _update_scan_actions | darkfairy_phase2_spell.png
+[  30% ] _update_scan_actions | darkfairy_phase2_summonspirits.png
+[  30% ] _update_scan_actions | darkfairy_transformation_into_phase2.png
+[  30% ] _update_scan_actions | darkfairy_spirit_death.png
+[  30% ] _update_scan_actions | darkfairy_spirit_hurt.png
+[  30% ] _update_scan_actions | darkfairy_spirit_idle.png
+[  30% ] _update_scan_actions | darkfairy_spirit_summoned.png
+[  30% ] _update_scan_actions | Attack.png
+[  30% ] _update_scan_actions | Death.png
+[  30% ] _update_scan_actions | Idle.png
+[  30% ] _update_scan_actions | Move.png
+[  30% ] _update_scan_actions | Take Hit.png
+[  30% ] _update_scan_actions | Attack1.png
+[  30% ] _update_scan_actions | Attack2.png
+[  31% ] _update_scan_actions | Death.png
+[  31% ] _update_scan_actions | Idle.png
+[  31% ] _update_scan_actions | Run.png
+[  31% ] _update_scan_actions | Take hit.png
+[  31% ] _update_scan_actions | mushroom_sprite_sheet.png
+[  31% ] _update_scan_actions | Necromancer_creativekind-Sheet.png
+[  31% ] _update_scan_actions | NightBorne.png
+[  31% ] _update_scan_actions | pelican_01.png
+[  31% ] _update_scan_actions | pelican_02.png
+[  31% ] _update_scan_actions | pelican_03.png
+[  31% ] _update_scan_actions | pelican_04.png
+[  31% ] _update_scan_actions | pelican_atk_01.png
+[  31% ] _update_scan_actions | pelican_atk_02.png
+[  31% ] _update_scan_actions | pelican_atk_03.png
+[  31% ] _update_scan_actions | pelican_bullet.png
+[  31% ] _update_scan_actions | skeleton_grandmage.png
+[  31% ] _update_scan_actions | skeleton_grandwarrior.png
+[  32% ] _update_scan_actions | Skeleton Mage.png
+[  32% ] _update_scan_actions | Skeleton Warrior.png
+[  32% ] _update_scan_actions | starfish_sprite_sheet.png
+[  32% ] _update_scan_actions | attacking.png
+[  32% ] _update_scan_actions | death.png
+[  32% ] _update_scan_actions | idle2.png
+[  32% ] _update_scan_actions | idle.png
+[  32% ] _update_scan_actions | skill1.png
+[  32% ] _update_scan_actions | summon.png
+[  32% ] _update_scan_actions | summonAppear.png
+[  32% ] _update_scan_actions | summonDeath.png
+[  32% ] _update_scan_actions | summonIdle.png
+[  32% ] _update_scan_actions | keys_to_the_keep.mp3
+[  32% ] _update_scan_actions | Porch_Swing_Morning.mp3
+[  32% ] _update_scan_actions | Through_the_Gilded_Vaults.mp3
+[  32% ] _update_scan_actions | prisoner.png
+[  32% ] _update_scan_actions | frame_01.png
+[  32% ] _update_scan_actions | frame_02.png
+[  33% ] _update_scan_actions | frame_03.png
+[  33% ] _update_scan_actions | frame_04.png
+[  33% ] _update_scan_actions | concerned.png
+[  33% ] _update_scan_actions | determined.png
+[  33% ] _update_scan_actions | happy.png
+[  33% ] _update_scan_actions | neutral.png
+[  33% ] _update_scan_actions | broken_cuff.png
+[  33% ] _update_scan_actions | escape_map.png
+[  33% ] _update_scan_actions | prison_key.png
+[  33% ] _update_scan_actions | supply_crate.png
+[  33% ] _update_scan_actions | back.png
+[  33% ] _update_scan_actions | front.png
+[  33% ] _update_scan_actions | left.png
+[  33% ] _update_scan_actions | right.png
+[  33% ] _update_scan_actions | sheet.png
+[  33% ] _update_scan_actions | frame_01.png
+[  33% ] _update_scan_actions | frame_02.png
+[  33% ] _update_scan_actions | frame_03.png
+[  34% ] _update_scan_actions | frame_04.png
+[  34% ] _update_scan_actions | concerned.png
+[  34% ] _update_scan_actions | determined.png
+[  34% ] _update_scan_actions | happy.png
+[  34% ] _update_scan_actions | neutral.png
+[  34% ] _update_scan_actions | healing_potion.png
+[  34% ] _update_scan_actions | herb_planter.png
+[  34% ] _update_scan_actions | medicinal_herbs.png
+[  34% ] _update_scan_actions | mortar_pestle.png
+[  34% ] _update_scan_actions | back.png
+[  34% ] _update_scan_actions | front.png
+[  34% ] _update_scan_actions | left.png
+[  34% ] _update_scan_actions | right.png
+[  34% ] _update_scan_actions | sheet.png
+[  34% ] _update_scan_actions | frame_01.png
+[  34% ] _update_scan_actions | frame_02.png
+[  34% ] _update_scan_actions | frame_03.png
+[  35% ] _update_scan_actions | frame_04.png
+[  35% ] _update_scan_actions | concerned.png
+[  35% ] _update_scan_actions | determined.png
+[  35% ] _update_scan_actions | happy.png
+[  35% ] _update_scan_actions | neutral.png
+[  35% ] _update_scan_actions | brass_lantern.png
+[  35% ] _update_scan_actions | lamp_oil.png
+[  35% ] _update_scan_actions | rune_tablet.png
+[  35% ] _update_scan_actions | unlit_torch.png
+[  35% ] _update_scan_actions | back.png
+[  35% ] _update_scan_actions | front.png
+[  35% ] _update_scan_actions | left.png
+[  35% ] _update_scan_actions | right.png
+[  35% ] _update_scan_actions | sheet.png
+[  35% ] _update_scan_actions | frame_01.png
+[  35% ] _update_scan_actions | frame_02.png
+[  35% ] _update_scan_actions | frame_03.png
+[  35% ] _update_scan_actions | frame_04.png
+[  36% ] _update_scan_actions | concerned.png
+[  36% ] _update_scan_actions | determined.png
+[  36% ] _update_scan_actions | happy.png
+[  36% ] _update_scan_actions | neutral.png
+[  36% ] _update_scan_actions | blank_signpost.png
+[  36% ] _update_scan_actions | delivery_scroll.png
+[  36% ] _update_scan_actions | messenger_satchel.png
+[  36% ] _update_scan_actions | sealed_letter.png
+[  36% ] _update_scan_actions | back.png
+[  36% ] _update_scan_actions | front.png
+[  36% ] _update_scan_actions | left.png
+[  36% ] _update_scan_actions | right.png
+[  36% ] _update_scan_actions | sheet.png
+[  36% ] _update_scan_actions | frame_01.png
+[  36% ] _update_scan_actions | frame_02.png
+[  36% ] _update_scan_actions | frame_03.png
+[  36% ] _update_scan_actions | frame_04.png
+[  37% ] _update_scan_actions | concerned.png
+[  37% ] _update_scan_actions | determined.png
+[  37% ] _update_scan_actions | happy.png
+[  37% ] _update_scan_actions | neutral.png
+[  37% ] _update_scan_actions | archive_chest.png
+[  37% ] _update_scan_actions | magnifying_glass.png
+[  37% ] _update_scan_actions | research_journal.png
+[  37% ] _update_scan_actions | torn_manuscript.png
+[  37% ] _update_scan_actions | back.png
+[  37% ] _update_scan_actions | front.png
+[  37% ] _update_scan_actions | left.png
+[  37% ] _update_scan_actions | right.png
+[  37% ] _update_scan_actions | sheet.png
+[  37% ] _update_scan_actions | frame_01.png
+[  37% ] _update_scan_actions | frame_02.png
+[  37% ] _update_scan_actions | frame_03.png
+[  37% ] _update_scan_actions | frame_04.png
+[  37% ] _update_scan_actions | concerned.png
+[  38% ] _update_scan_actions | determined.png
+[  38% ] _update_scan_actions | happy.png
+[  38% ] _update_scan_actions | neutral.png
+[  38% ] _update_scan_actions | practice_sword.png
+[  38% ] _update_scan_actions | training_dummy.png
+[  38% ] _update_scan_actions | training_medal.png
+[  38% ] _update_scan_actions | training_shield.png
+[  38% ] _update_scan_actions | back.png
+[  38% ] _update_scan_actions | front.png
+[  38% ] _update_scan_actions | left.png
+[  38% ] _update_scan_actions | right.png
+[  38% ] _update_scan_actions | sheet.png
+[  38% ] _update_scan_actions | Traveler.png
+[  38% ] _update_scan_actions | Untitled 11-30-2026 02-28-58.png
+[  38% ] _update_scan_actions | red_hat_original.png
+[  38% ] _update_scan_actions | Bow Attack 1.ogg
+[  38% ] _update_scan_actions | Bow Attack 2.ogg
+[  39% ] _update_scan_actions | Bow Blocked 1.ogg
+[  39% ] _update_scan_actions | Bow Blocked 2.ogg
+[  39% ] _update_scan_actions | Bow Blocked 3.ogg
+[  39% ] _update_scan_actions | Bow Impact Hit 1.ogg
+[  39% ] _update_scan_actions | Bow Impact Hit 2.ogg
+[  39% ] _update_scan_actions | Bow Impact Hit 3.ogg
+[  39% ] _update_scan_actions | Bow Put Away 1.ogg
+[  39% ] _update_scan_actions | Bow Take Out 1.ogg
+[  39% ] _update_scan_actions | Sword Attack 1.ogg
+[  39% ] _update_scan_actions | Sword Attack 2.ogg
+[  39% ] _update_scan_actions | Sword Attack 3.ogg
+[  39% ] _update_scan_actions | Sword Blocked 1.ogg
+[  39% ] _update_scan_actions | Sword Blocked 2.ogg
+[  39% ] _update_scan_actions | Sword Blocked 3.ogg
+[  39% ] _update_scan_actions | Sword Impact Hit 1.ogg
+[  39% ] _update_scan_actions | Sword Impact Hit 2.ogg
+[  39% ] _update_scan_actions | Sword Impact Hit 3.ogg
+[  39% ] _update_scan_actions | Sword Parry 1.ogg
+[  40% ] _update_scan_actions | Sword Parry 2.ogg
+[  40% ] _update_scan_actions | Sword Parry 3.ogg
+[  40% ] _update_scan_actions | Sword Sheath 1.ogg
+[  40% ] _update_scan_actions | Sword Sheath 2.ogg
+[  40% ] _update_scan_actions | Sword Unsheath 1.ogg
+[  40% ] _update_scan_actions | Sword Unsheath 2.ogg
+[  40% ] _update_scan_actions | chop 1.ogg
+[  40% ] _update_scan_actions | chop 2.ogg
+[  40% ] _update_scan_actions | chop 3.ogg
+[  40% ] _update_scan_actions | chop 4.ogg
+[  40% ] _update_scan_actions | mine 1.ogg
+[  40% ] _update_scan_actions | mine 2.ogg
+[  40% ] _update_scan_actions | mine 3.ogg
+[  40% ] _update_scan_actions | mine 4.ogg
+[  40% ] _update_scan_actions | mine 5.ogg
+[  40% ] _update_scan_actions | Chest Close 1.ogg
+[  40% ] _update_scan_actions | Chest Close 2.ogg
+[  41% ] _update_scan_actions | Chest Open 1.ogg
+[  41% ] _update_scan_actions | Chest Open 2.ogg
+[  41% ] _update_scan_actions | Door Close 1.ogg
+[  41% ] _update_scan_actions | Door Close 2.ogg
+[  41% ] _update_scan_actions | Door Open 1.ogg
+[  41% ] _update_scan_actions | Door Open 2.ogg
+[  41% ] _update_scan_actions | Gate Close.ogg
+[  41% ] _update_scan_actions | Gate Open.ogg
+[  41% ] _update_scan_actions | Lock Unlock.ogg
+[  41% ] _update_scan_actions | Portcullis Gate.ogg
+[  41% ] _update_scan_actions | Fireball 1.ogg
+[  41% ] _update_scan_actions | Fireball 2.ogg
+[  41% ] _update_scan_actions | Fireball 3.ogg
+[  41% ] _update_scan_actions | Firebuff 1.ogg
+[  41% ] _update_scan_actions | Firebuff 2.ogg
+[  41% ] _update_scan_actions | Firespray 1.ogg
+[  41% ] _update_scan_actions | Firespray 2.ogg
+[  41% ] _update_scan_actions | Ice Barrage 1.ogg
+[  42% ] _update_scan_actions | Ice Barrage 2.ogg
+[  42% ] _update_scan_actions | Ice Freeze 1.ogg
+[  42% ] _update_scan_actions | Ice Freeze 2.ogg
+[  42% ] _update_scan_actions | Ice Throw 1.ogg
+[  42% ] _update_scan_actions | Ice Throw 2.ogg
+[  42% ] _update_scan_actions | Ice Wall 1.ogg
+[  42% ] _update_scan_actions | Ice Wall 2.ogg
+[  42% ] _update_scan_actions | Rock Meteor Swarm 1.ogg
+[  42% ] _update_scan_actions | Rock Meteor Swarm 2.ogg
+[  42% ] _update_scan_actions | Rock Meteor Throw 1.ogg
+[  42% ] _update_scan_actions | Rock Meteor Throw 2.ogg
+[  42% ] _update_scan_actions | Rock Wall 1.ogg
+[  42% ] _update_scan_actions | Rock Wall 2.ogg
+[  42% ] _update_scan_actions | Spell Impact 1.ogg
+[  42% ] _update_scan_actions | Spell Impact 2.ogg
+[  42% ] _update_scan_actions | Spell Impact 3.ogg
+[  42% ] _update_scan_actions | Waterspray 1.ogg
+[  43% ] _update_scan_actions | Waterspray 2.ogg
+[  43% ] _update_scan_actions | Wave Attack 1.ogg
+[  43% ] _update_scan_actions | Wave Attack 2.ogg
+[  43% ] _update_scan_actions | closing.png
+[  43% ] _update_scan_actions | idle.png
+[  43% ] _update_scan_actions | opening.png
+[  43% ] _update_scan_actions | ArmorT1.png
+[  43% ] _update_scan_actions | ArmorT2.png
+[  43% ] _update_scan_actions | AxeDoubleT1.png
+[  43% ] _update_scan_actions | AxeDoubleT2.png
+[  43% ] _update_scan_actions | AxeT1.png
+[  43% ] _update_scan_actions | AxeT2.png
+[  43% ] _update_scan_actions | Backpack.png
+[  43% ] _update_scan_actions | BowT1.png
+[  43% ] _update_scan_actions | BowT2.png
+[  43% ] _update_scan_actions | Coin.png
+[  43% ] _update_scan_actions | DaggerT1.png
+[  43% ] _update_scan_actions | DaggerT2.png
+[  44% ] _update_scan_actions | FrameRound.png
+[  44% ] _update_scan_actions | FrameSquare.png
+[  44% ] _update_scan_actions | GemBlue.png
+[  44% ] _update_scan_actions | GemGreen.png
+[  44% ] _update_scan_actions | GemRed.png
+[  44% ] _update_scan_actions | GemYellow.png
+[  44% ] _update_scan_actions | HammerT1.png
+[  44% ] _update_scan_actions | HammerT2.png
+[  44% ] _update_scan_actions | HeartEmpty.png
+[  44% ] _update_scan_actions | HeartFull.png
+[  44% ] _update_scan_actions | HeartHalf.png
+[  44% ] _update_scan_actions | HelmetT1.png
+[  44% ] _update_scan_actions | HelmetT2.png
+[  44% ] _update_scan_actions | Letter.png
+[  44% ] _update_scan_actions | Map.png
+[  44% ] _update_scan_actions | PotionBlue.png
+[  44% ] _update_scan_actions | PotionGreen.png
+[  45% ] _update_scan_actions | PotionRed.png
+[  45% ] _update_scan_actions | PotionYellow.png
+[  45% ] _update_scan_actions | Scroll.png
+[  45% ] _update_scan_actions | ShieldLargeT1.png
+[  45% ] _update_scan_actions | ShieldLargeT2.png
+[  45% ] _update_scan_actions | ShieldSmallT1.png
+[  45% ] _update_scan_actions | ShieldSmallT2.png
+[  45% ] _update_scan_actions | SpearT1.png
+[  45% ] _update_scan_actions | SpearT2.png
+[  45% ] _update_scan_actions | SwordT1.png
+[  45% ] _update_scan_actions | SwordT2.png
+[  45% ] _update_scan_actions | SwordWood.png
+[  45% ] _update_scan_actions | TomeBlue.png
+[  45% ] _update_scan_actions | TomeGreen.png
+[  45% ] _update_scan_actions | TomeRed.png
+[  45% ] _update_scan_actions | TomeYellow.png
+[  45% ] _update_scan_actions | WandT1.png
+[  45% ] _update_scan_actions | WandT2.png
+[  46% ] _update_scan_actions | X.png
+[  46% ] _update_scan_actions | ArmorT1.png
+[  46% ] _update_scan_actions | ArmorT2.png
+[  46% ] _update_scan_actions | AxeDoubleT1.png
+[  46% ] _update_scan_actions | AxeDoubleT2.png
+[  46% ] _update_scan_actions | AxeT1.png
+[  46% ] _update_scan_actions | AxeT2.png
+[  46% ] _update_scan_actions | Backpack.png
+[  46% ] _update_scan_actions | BowT1.png
+[  46% ] _update_scan_actions | BowT2.png
+[  46% ] _update_scan_actions | Coin.png
+[  46% ] _update_scan_actions | DaggerT1.png
+[  46% ] _update_scan_actions | DaggerT2.png
+[  46% ] _update_scan_actions | FrameRound.png
+[  46% ] _update_scan_actions | FrameSquare.png
+[  46% ] _update_scan_actions | GemBlue.png
+[  46% ] _update_scan_actions | GemGreen.png
+[  47% ] _update_scan_actions | GemRed.png
+[  47% ] _update_scan_actions | GemYellow.png
+[  47% ] _update_scan_actions | HammerT1.png
+[  47% ] _update_scan_actions | HammerT2.png
+[  47% ] _update_scan_actions | HeartEmpty.png
+[  47% ] _update_scan_actions | HeartFull.png
+[  47% ] _update_scan_actions | HeartHalf.png
+[  47% ] _update_scan_actions | HelmetT1.png
+[  47% ] _update_scan_actions | HelmetT2.png
+[  47% ] _update_scan_actions | Letter.png
+[  47% ] _update_scan_actions | Map.png
+[  47% ] _update_scan_actions | PotionBlue.png
+[  47% ] _update_scan_actions | PotionGreen.png
+[  47% ] _update_scan_actions | PotionRed.png
+[  47% ] _update_scan_actions | PotionYellow.png
+[  47% ] _update_scan_actions | Scroll.png
+[  47% ] _update_scan_actions | ShieldLargeT1.png
+[  47% ] _update_scan_actions | ShieldLargeT2.png
+[  48% ] _update_scan_actions | ShieldSmallT1.png
+[  48% ] _update_scan_actions | ShieldSmallT2.png
+[  48% ] _update_scan_actions | SpearT1.png
+[  48% ] _update_scan_actions | SpearT2.png
+[  48% ] _update_scan_actions | SwordT1.png
+[  48% ] _update_scan_actions | SwordT2.png
+[  48% ] _update_scan_actions | SwordWood.png
+[  48% ] _update_scan_actions | TomeBlue.png
+[  48% ] _update_scan_actions | TomeGreen.png
+[  48% ] _update_scan_actions | TomeRed.png
+[  48% ] _update_scan_actions | TomeYellow.png
+[  48% ] _update_scan_actions | WandT1.png
+[  48% ] _update_scan_actions | WandT2.png
+[  48% ] _update_scan_actions | X.png
+[  48% ] _update_scan_actions | RavenmoreIconPackPreview.png
+[  48% ] _update_scan_actions | fantasy_epicweapons_pack1_nobg.png
+[  48% ] _update_scan_actions | fantasy_weapons_pack1_noglow.png
+[  49% ] _update_scan_actions | blade_throw_1.png
+[  49% ] _update_scan_actions | chest_gold_close_01.png
+[  49% ] _update_scan_actions | chest_gold_open_01.png
+[  49% ] _update_scan_actions | chest_gold_open_02.png
+[  49% ] _update_scan_actions | chest_gold_open_03.png
+[  49% ] _update_scan_actions | chest_gold_open_04.png
+[  49% ] _update_scan_actions | chest_gold_open_05.png
+[  49% ] _update_scan_actions | dark_nova.png
+[  49% ] _update_scan_actions | dark_orb.png
+[  49% ] _update_scan_actions | dark_shard.png
+[  49% ] _update_scan_actions | dark_star.png
+[  49% ] _update_scan_actions | dark_strike.png
+[  49% ] _update_scan_actions | dark_ward.png
+[  49% ] _update_scan_actions | earth_nova.png
+[  49% ] _update_scan_actions | earth_orb.png
+[  49% ] _update_scan_actions | earth_shard.png
+[  49% ] _update_scan_actions | earth_star.png
+[  49% ] _update_scan_actions | earth_strike.png
+[  50% ] _update_scan_actions | earth_ward.png
+[  50% ] _update_scan_actions | fire_nova.png
+[  50% ] _update_scan_actions | fire_orb.png
+[  50% ] _update_scan_actions | fire_shard.png
+[  50% ] _update_scan_actions | fire_star.png
+[  50% ] _update_scan_actions | fire_strike.png
+[  50% ] _update_scan_actions | fire_ward.png
+[  50% ] _update_scan_actions | holy_nova.png
+[  50% ] _update_scan_actions | holy_orb.png
+[  50% ] _update_scan_actions | holy_shard.png
+[  50% ] _update_scan_actions | holy_star.png
+[  50% ] _update_scan_actions | holy_strike.png
+[  50% ] _update_scan_actions | holy_ward.png
+[  50% ] _update_scan_actions | ice_nova.png
+[  50% ] _update_scan_actions | ice_orb.png
+[  50% ] _update_scan_actions | ice_shard.png
+[  50% ] _update_scan_actions | ice_star.png
+[  50% ] _update_scan_actions | ice_strike.png
+[  51% ] _update_scan_actions | ice_ward.png
+[  51% ] _update_scan_actions | lightning_nova.png
+[  51% ] _update_scan_actions | lightning_orb.png
+[  51% ] _update_scan_actions | lightning_shard.png
+[  51% ] _update_scan_actions | lightning_star.png
+[  51% ] _update_scan_actions | lightning_strike.png
+[  51% ] _update_scan_actions | lightning_ward.png
+[  51% ] _update_scan_actions | poison_nova.png
+[  51% ] _update_scan_actions | poison_orb.png
+[  51% ] _update_scan_actions | poison_shard.png
+[  51% ] _update_scan_actions | poison_star.png
+[  51% ] _update_scan_actions | poison_strike.png
+[  51% ] _update_scan_actions | poison_ward.png
+[  51% ] _update_scan_actions | wind_nova.png
+[  51% ] _update_scan_actions | wind_orb.png
+[  51% ] _update_scan_actions | wind_shard.png
+[  51% ] _update_scan_actions | wind_star.png
+[  52% ] _update_scan_actions | wind_strike.png
+[  52% ] _update_scan_actions | wind_ward.png
+[  52% ] _update_scan_actions | ship_helm_idle_01.png
+[  52% ] _update_scan_actions | ship_helm_idle_02.png
+[  52% ] _update_scan_actions | ship_helm_idle_03.png
+[  52% ] _update_scan_actions | ship_helm_idle_04.png
+[  52% ] _update_scan_actions | ship_helm_idle_05.png
+[  52% ] _update_scan_actions | ship_helm_idle_06.png
+[  52% ] _update_scan_actions | background.png
+[  52% ] _update_scan_actions | buttons.png
+[  52% ] _update_scan_actions | icons.png
+[  52% ] _update_scan_actions | panel.png
+[  52% ] _update_scan_actions | tabs.png
+[  52% ] _update_scan_actions | button-disabled.png
+[  52% ] _update_scan_actions | button-hover.png
+[  52% ] _update_scan_actions | button-normal.png
+[  52% ] _update_scan_actions | button-pressed.png
+[  52% ] _update_scan_actions | icon-book.png
+[  53% ] _update_scan_actions | icon-celestial.png
+[  53% ] _update_scan_actions | icon-combat.png
+[  53% ] _update_scan_actions | icon-craft.png
+[  53% ] _update_scan_actions | icon-exit.png
+[  53% ] _update_scan_actions | icon-gold.png
+[  53% ] _update_scan_actions | icon-inventory.png
+[  53% ] _update_scan_actions | icon-map.png
+[  53% ] _update_scan_actions | icon-potion.png
+[  53% ] _update_scan_actions | icon-settings.png
+[  53% ] _update_scan_actions | icon-shield.png
+[  53% ] _update_scan_actions | icon-trophy.png
+[  53% ] _update_scan_actions | panel-body.png
+[  53% ] _update_scan_actions | panel.png
+[  53% ] _update_scan_actions | tab-active.png
+[  53% ] _update_scan_actions | tab-hover.png
+[  53% ] _update_scan_actions | tab-inactive.png
+[  53% ] _update_scan_actions | Close_book_boolmarks.png
+[  54% ] _update_scan_actions | Open_book_bookmarks1.png
+[  54% ] _update_scan_actions | Open_book_bookmarks2.png
+[  54% ] _update_scan_actions | Turning_pages_left.png
+[  54% ] _update_scan_actions | Turning_pages_right.png
+[  54% ] _update_scan_actions | Icon1.png
+[  54% ] _update_scan_actions | Icon1_big.png
+[  54% ] _update_scan_actions | Icon2.png
+[  54% ] _update_scan_actions | Icon2_big.png
+[  54% ] _update_scan_actions | Icon3.png
+[  54% ] _update_scan_actions | Icon3_big.png
+[  54% ] _update_scan_actions | Icon4.png
+[  54% ] _update_scan_actions | Icon4_big.png
+[  54% ] _update_scan_actions | Icon5.png
+[  54% ] _update_scan_actions | Icon5_big.png
+[  54% ] _update_scan_actions | Icon6.png
+[  54% ] _update_scan_actions | Icon6_big.png
+[  54% ] _update_scan_actions | Icon7.png
+[  54% ] _update_scan_actions | Icon7_big.png
+[  55% ] _update_scan_actions | Icon8.png
+[  55% ] _update_scan_actions | Icon8_big.png
+[  55% ] _update_scan_actions | Icon9.png
+[  55% ] _update_scan_actions | Icon9_big.png
+[  55% ] _update_scan_actions | Icon10.png
+[  55% ] _update_scan_actions | Icon10_big.png
+[  55% ] _update_scan_actions | Icon11.png
+[  55% ] _update_scan_actions | Icon11_big.png
+[  55% ] _update_scan_actions | Icon12.png
+[  55% ] _update_scan_actions | Icon12_big.png
+[  55% ] _update_scan_actions | Icon13.png
+[  55% ] _update_scan_actions | Icon13_big.png
+[  55% ] _update_scan_actions | Icon14.png
+[  55% ] _update_scan_actions | Icon14_big.png
+[  55% ] _update_scan_actions | Icon15.png
+[  55% ] _update_scan_actions | Icon15_big.png
+[  55% ] _update_scan_actions | Icon16.png
+[  56% ] _update_scan_actions | Icon16_big.png
+[  56% ] _update_scan_actions | Icon17.png
+[  56% ] _update_scan_actions | Icon17_big.png
+[  56% ] _update_scan_actions | Icon18.png
+[  56% ] _update_scan_actions | Icon18_big.png
+[  56% ] _update_scan_actions | Icon19.png
+[  56% ] _update_scan_actions | Icon19_big.png
+[  56% ] _update_scan_actions | Icon20.png
+[  56% ] _update_scan_actions | Icon20_big.png
+[  56% ] _update_scan_actions | bookmarks.png
+[  56% ] _update_scan_actions | book_content.png
+[  56% ] _update_scan_actions | Close_book.png
+[  56% ] _update_scan_actions | Close_book_boolmarks.png
+[  56% ] _update_scan_actions | Icons.png
+[  56% ] _update_scan_actions | info_tileset.png
+[  56% ] _update_scan_actions | Open_book.png
+[  56% ] _update_scan_actions | Open_book_bookmarks1.png
+[  56% ] _update_scan_actions | Open_book_bookmarks2.png
+[  57% ] _update_scan_actions | pages_apper.png
+[  57% ] _update_scan_actions | pages_desappear-Sheet.png
+[  57% ] _update_scan_actions | sells_full.png
+[  57% ] _update_scan_actions | Text1.png
+[  57% ] _update_scan_actions | Text2.png
+[  57% ] _update_scan_actions | Turning_pages_left.png
+[  57% ] _update_scan_actions | Turning_pages_right.png
+[  57% ] _update_scan_actions | 00_sun.png
+[  57% ] _update_scan_actions | 01_early_dusk.png
+[  57% ] _update_scan_actions | 02_dusk.png
+[  57% ] _update_scan_actions | 03_sunset.png
+[  57% ] _update_scan_actions | 04_twilight.png
+[  57% ] _update_scan_actions | 05_moonrise.png
+[  57% ] _update_scan_actions | 06_early_night.png
+[  57% ] _update_scan_actions | 07_moon.png
+[  57% ] _update_scan_actions | buff_attack.png
+[  57% ] _update_scan_actions | buff_ice_shield.png
+[  58% ] _update_scan_actions | buff_protection.png
+[  58% ] _update_scan_actions | buff_speed.png
+[  58% ] _update_scan_actions | buff_strength.png
+[  58% ] _update_scan_actions | debuff_poison.png
+[  58% ] _update_scan_actions | effect_healing.png
+[  58% ] _update_scan_actions | mark_fire.png
+[  58% ] _update_scan_actions | mark_ice.png
+[  58% ] _update_scan_actions | mark_lightning.png
+[  58% ] _update_scan_actions | mark_wind.png
+[  58% ] _update_scan_actions | button_a_wood_disabled.png
+[  58% ] _update_scan_actions | button_a_wood_hover.png
+[  58% ] _update_scan_actions | button_a_wood_normal.png
+[  58% ] _update_scan_actions | button_a_wood_pressed.png
+[  58% ] _update_scan_actions | panel_parchment.png
+[  58% ] _update_scan_actions | panel_stone.png
+[  58% ] _update_scan_actions | scroll_thumb.png
+[  58% ] _update_scan_actions | scroll_track.png
+[  58% ] _update_scan_actions | slot_hover.png
+[  59% ] _update_scan_actions | slot_normal.png
+[  59% ] _update_scan_actions | slot_selected.png
+[  59% ] _update_scan_actions | tab_wood_active.png
+[  59% ] _update_scan_actions | tab_wood_inactive.png
+[  59% ] _update_scan_actions | back-v1.png
+[  59% ] _update_scan_actions | check-v1.png
+[  59% ] _update_scan_actions | close-v1.png
+[  59% ] _update_scan_actions | empty-active-v1.png
+[  59% ] _update_scan_actions | empty-ultimate-v1.png
+[  59% ] _update_scan_actions | health-heart-v1.png
+[  59% ] _update_scan_actions | reset-v1.png
+[  59% ] _update_scan_actions | warning-v1.png
+[  59% ] _update_scan_actions | inscription-card-v1.png
+[  59% ] _update_scan_actions | inscription-emblems-v1.png
+[  59% ] _update_scan_actions | button_rectangle_border.png
+[  59% ] _update_scan_actions | button_rectangle_depth_gloss.png
+[  59% ] _update_scan_actions | button_rectangle_flat.png
+[  60% ] _update_scan_actions | day-night-tower.png
+[  60% ] _update_scan_actions | fox-archivist.png
+[  60% ] _update_scan_actions | button-normal.png
+[  60% ] _update_scan_actions | button-pressed.png
+[  60% ] _update_scan_actions | joystick-base.png
+[  60% ] _update_scan_actions | joystick-handle.png
+[  60% ] _update_scan_actions | dragonfire_potion.png
+[  60% ] _update_scan_actions | great_health_potion.png
+[  60% ] _update_scan_actions | oasis_elixir.png
+[  60% ] _update_scan_actions | venom_potion.png
+[  60% ] _update_scan_actions | amber_rune.png
+[  60% ] _update_scan_actions | arcane_rune.png
+[  60% ] _update_scan_actions | binding_rune.png
+[  60% ] _update_scan_actions | blood_rune.png
+[  60% ] _update_scan_actions | brimstone_rune.png
+[  60% ] _update_scan_actions | sky_rune.png
+[  60% ] _update_scan_actions | time_rune.png
+[  60% ] _update_scan_actions | artichoke_stage0_seed.png
+[  61% ] _update_scan_actions | artichoke_stage1_sprout.png
+[  61% ] _update_scan_actions | artichoke_stage2_growing.png
+[  61% ] _update_scan_actions | artichoke_stage3_mature.png
+[  61% ] _update_scan_actions | artichoke_stage4_harvest.png
+[  61% ] _update_scan_actions | asparagus_stage0_seed.png
+[  61% ] _update_scan_actions | asparagus_stage1_sprout.png
+[  61% ] _update_scan_actions | asparagus_stage2_growing.png
+[  61% ] _update_scan_actions | asparagus_stage3_mature.png
+[  61% ] _update_scan_actions | asparagus_stage4_harvest.png
+[  61% ] _update_scan_actions | bok_choy_stage0_seed.png
+[  61% ] _update_scan_actions | bok_choy_stage1_sprout.png
+[  61% ] _update_scan_actions | bok_choy_stage2_growing.png
+[  61% ] _update_scan_actions | bok_choy_stage3_mature.png
+[  61% ] _update_scan_actions | bok_choy_stage4_harvest.png
+[  61% ] _update_scan_actions | broccoli_stage0_seed.png
+[  61% ] _update_scan_actions | broccoli_stage1_sprout.png
+[  61% ] _update_scan_actions | broccoli_stage2_growing.png
+[  62% ] _update_scan_actions | broccoli_stage3_mature.png
+[  62% ] _update_scan_actions | broccoli_stage4_harvest.png
+[  62% ] _update_scan_actions | celery_stage0_seed.png
+[  62% ] _update_scan_actions | celery_stage1_sprout.png
+[  62% ] _update_scan_actions | celery_stage2_growing.png
+[  62% ] _update_scan_actions | celery_stage3_mature.png
+[  62% ] _update_scan_actions | celery_stage4_harvest.png
+[  62% ] _update_scan_actions | coffee_stage0_seed.png
+[  62% ] _update_scan_actions | coffee_stage1_sprout.png
+[  62% ] _update_scan_actions | coffee_stage2_growing.png
+[  62% ] _update_scan_actions | coffee_stage3_mature.png
+[  62% ] _update_scan_actions | coffee_stage4_harvest.png
+[  62% ] _update_scan_actions | cotton_stage0_seed.png
+[  62% ] _update_scan_actions | cotton_stage1_sprout.png
+[  62% ] _update_scan_actions | cotton_stage2_growing.png
+[  62% ] _update_scan_actions | cotton_stage3_mature.png
+[  62% ] _update_scan_actions | cotton_stage4_harvest.png
+[  62% ] _update_scan_actions | cucumber_stage0_seed.png
+[  63% ] _update_scan_actions | cucumber_stage1_sprout.png
+[  63% ] _update_scan_actions | cucumber_stage2_growing.png
+[  63% ] _update_scan_actions | cucumber_stage3_mature.png
+[  63% ] _update_scan_actions | cucumber_stage4_harvest.png
+[  63% ] _update_scan_actions | ginger_stage0_seed.png
+[  63% ] _update_scan_actions | ginger_stage1_sprout.png
+[  63% ] _update_scan_actions | ginger_stage2_growing.png
+[  63% ] _update_scan_actions | ginger_stage3_mature.png
+[  63% ] _update_scan_actions | ginger_stage4_harvest.png
+[  63% ] _update_scan_actions | grape_stage0_seed.png
+[  63% ] _update_scan_actions | grape_stage1_sprout.png
+[  63% ] _update_scan_actions | grape_stage2_growing.png
+[  63% ] _update_scan_actions | grape_stage3_mature.png
+[  63% ] _update_scan_actions | grape_stage4_harvest.png
+[  63% ] _update_scan_actions | green_bean_stage0_seed.png
+[  63% ] _update_scan_actions | green_bean_stage1_sprout.png
+[  63% ] _update_scan_actions | green_bean_stage2_growing.png
+[  64% ] _update_scan_actions | green_bean_stage3_mature.png
+[  64% ] _update_scan_actions | green_bean_stage4_harvest.png
+[  64% ] _update_scan_actions | hops_stage0_seed.png
+[  64% ] _update_scan_actions | hops_stage1_sprout.png
+[  64% ] _update_scan_actions | hops_stage2_growing.png
+[  64% ] _update_scan_actions | hops_stage3_mature.png
+[  64% ] _update_scan_actions | hops_stage4_harvest.png
+[  64% ] _update_scan_actions | lavender_stage0_seed.png
+[  64% ] _update_scan_actions | lavender_stage1_sprout.png
+[  64% ] _update_scan_actions | lavender_stage2_growing.png
+[  64% ] _update_scan_actions | lavender_stage3_mature.png
+[  64% ] _update_scan_actions | lavender_stage4_harvest.png
+[  64% ] _update_scan_actions | okra_stage0_seed.png
+[  64% ] _update_scan_actions | okra_stage1_sprout.png
+[  64% ] _update_scan_actions | okra_stage2_growing.png
+[  64% ] _update_scan_actions | okra_stage3_mature.png
+[  64% ] _update_scan_actions | okra_stage4_harvest.png
+[  64% ] _update_scan_actions | pineapple_stage0_seed.png
+[  65% ] _update_scan_actions | pineapple_stage1_sprout.png
+[  65% ] _update_scan_actions | pineapple_stage2_growing.png
+[  65% ] _update_scan_actions | pineapple_stage3_mature.png
+[  65% ] _update_scan_actions | pineapple_stage4_harvest.png
+[  65% ] _update_scan_actions | raspberry_stage0_seed.png
+[  65% ] _update_scan_actions | raspberry_stage1_sprout.png
+[  65% ] _update_scan_actions | raspberry_stage2_growing.png
+[  65% ] _update_scan_actions | raspberry_stage3_mature.png
+[  65% ] _update_scan_actions | raspberry_stage4_harvest.png
+[  65% ] _update_scan_actions | rhubarb_stage0_seed.png
+[  65% ] _update_scan_actions | rhubarb_stage1_sprout.png
+[  65% ] _update_scan_actions | rhubarb_stage2_growing.png
+[  65% ] _update_scan_actions | rhubarb_stage3_mature.png
+[  65% ] _update_scan_actions | rhubarb_stage4_harvest.png
+[  65% ] _update_scan_actions | rice_stage0_seed.png
+[  65% ] _update_scan_actions | rice_stage1_sprout.png
+[  65% ] _update_scan_actions | rice_stage2_growing.png
+[  66% ] _update_scan_actions | rice_stage3_mature.png
+[  66% ] _update_scan_actions | rice_stage4_harvest.png
+[  66% ] _update_scan_actions | soybean_stage0_seed.png
+[  66% ] _update_scan_actions | soybean_stage1_sprout.png
+[  66% ] _update_scan_actions | soybean_stage2_growing.png
+[  66% ] _update_scan_actions | soybean_stage3_mature.png
+[  66% ] _update_scan_actions | soybean_stage4_harvest.png
+[  66% ] _update_scan_actions | spinach_stage0_seed.png
+[  66% ] _update_scan_actions | spinach_stage1_sprout.png
+[  66% ] _update_scan_actions | spinach_stage2_growing.png
+[  66% ] _update_scan_actions | spinach_stage3_mature.png
+[  66% ] _update_scan_actions | spinach_stage4_harvest.png
+[  66% ] _update_scan_actions | sweet_potato_stage0_seed.png
+[  66% ] _update_scan_actions | sweet_potato_stage1_sprout.png
+[  66% ] _update_scan_actions | sweet_potato_stage2_growing.png
+[  66% ] _update_scan_actions | sweet_potato_stage3_mature.png
+[  66% ] _update_scan_actions | sweet_potato_stage4_harvest.png
+[  66% ] _update_scan_actions | tea_stage0_seed.png
+[  67% ] _update_scan_actions | tea_stage1_sprout.png
+[  67% ] _update_scan_actions | tea_stage2_growing.png
+[  67% ] _update_scan_actions | tea_stage3_mature.png
+[  67% ] _update_scan_actions | tea_stage4_harvest.png
+[  67% ] _update_scan_actions | tulip_stage0_seed.png
+[  67% ] _update_scan_actions | tulip_stage1_sprout.png
+[  67% ] _update_scan_actions | tulip_stage2_growing.png
+[  67% ] _update_scan_actions | tulip_stage3_mature.png
+[  67% ] _update_scan_actions | tulip_stage4_harvest.png
+[  67% ] _update_scan_actions | zucchini_stage0_seed.png
+[  67% ] _update_scan_actions | zucchini_stage1_sprout.png
+[  67% ] _update_scan_actions | zucchini_stage2_growing.png
+[  67% ] _update_scan_actions | zucchini_stage3_mature.png
+[  67% ] _update_scan_actions | zucchini_stage4_harvest.png
+[  67% ] _update_scan_actions | artichoke.png
+[  67% ] _update_scan_actions | asparagus.png
+[  67% ] _update_scan_actions | bok_choy.png
+[  67% ] _update_scan_actions | broccoli.png
+[  68% ] _update_scan_actions | celery.png
+[  68% ] _update_scan_actions | coffee.png
+[  68% ] _update_scan_actions | cotton.png
+[  68% ] _update_scan_actions | cucumber.png
+[  68% ] _update_scan_actions | ginger.png
+[  68% ] _update_scan_actions | grape.png
+[  68% ] _update_scan_actions | green_bean.png
+[  68% ] _update_scan_actions | hops.png
+[  68% ] _update_scan_actions | lavender.png
+[  68% ] _update_scan_actions | okra.png
+[  68% ] _update_scan_actions | pineapple.png
+[  68% ] _update_scan_actions | raspberry.png
+[  68% ] _update_scan_actions | rhubarb.png
+[  68% ] _update_scan_actions | rice.png
+[  68% ] _update_scan_actions | soybean.png
+[  68% ] _update_scan_actions | spinach.png
+[  68% ] _update_scan_actions | sweet_potato.png
+[  69% ] _update_scan_actions | tea.png
+[  69% ] _update_scan_actions | tulip.png
+[  69% ] _update_scan_actions | zucchini.png
+[  69% ] _update_scan_actions | artichoke_seeds.png
+[  69% ] _update_scan_actions | asparagus_seeds.png
+[  69% ] _update_scan_actions | bok_choy_seeds.png
+[  69% ] _update_scan_actions | broccoli_seeds.png
+[  69% ] _update_scan_actions | celery_seeds.png
+[  69% ] _update_scan_actions | coffee_seeds.png
+[  69% ] _update_scan_actions | cotton_seeds.png
+[  69% ] _update_scan_actions | cucumber_seeds.png
+[  69% ] _update_scan_actions | ginger_seeds.png
+[  69% ] _update_scan_actions | grape_seeds.png
+[  69% ] _update_scan_actions | green_bean_seeds.png
+[  69% ] _update_scan_actions | hops_seeds.png
+[  69% ] _update_scan_actions | lavender_seeds.png
+[  69% ] _update_scan_actions | okra_seeds.png
+[  69% ] _update_scan_actions | pineapple_seeds.png
+[  70% ] _update_scan_actions | raspberry_seeds.png
+[  70% ] _update_scan_actions | rhubarb_seeds.png
+[  70% ] _update_scan_actions | rice_seeds.png
+[  70% ] _update_scan_actions | soybean_seeds.png
+[  70% ] _update_scan_actions | spinach_seeds.png
+[  70% ] _update_scan_actions | sweet_potato_seeds.png
+[  70% ] _update_scan_actions | tea_seeds.png
+[  70% ] _update_scan_actions | tulip_seeds.png
+[  70% ] _update_scan_actions | zucchini_seeds.png
+[  70% ] _update_scan_actions | axe.png
+[  70% ] _update_scan_actions | harvest_basket.png
+[  70% ] _update_scan_actions | hoe.png
+[  70% ] _update_scan_actions | pickaxe.png
+[  70% ] _update_scan_actions | pitchfork.png
+[  70% ] _update_scan_actions | pruning_shears.png
+[  70% ] _update_scan_actions | rake.png
+[  70% ] _update_scan_actions | shovel.png
+[  71% ] _update_scan_actions | sickle.png
+[  71% ] _update_scan_actions | trowel.png
+[  71% ] _update_scan_actions | watering_can.png
+[  71% ] _update_scan_actions | wheelbarrow.png
+[  71% ] _update_scan_actions | Healthbar_style_1.png
+[  71% ] _update_scan_actions | Healthbar_style_2.png
+[  71% ] _update_scan_actions | Hearts.png
+[  71% ] _update_scan_actions | Potions.png
+[  71% ] _update_scan_actions | Background 1 Big.png
+[  71% ] _update_scan_actions | Background 1 Medium.png
+[  71% ] _update_scan_actions | Background 1 Small.png
+[  71% ] _update_scan_actions | Background 2 Big.png
+[  71% ] _update_scan_actions | Background 2 Medium.png
+[  71% ] _update_scan_actions | Background 2 Small.png
+[  71% ] _update_scan_actions | Background 3 Big.png
+[  71% ] _update_scan_actions | Background 3 Medium.png
+[  71% ] _update_scan_actions | Background 3 Small.png
+[  71% ] _update_scan_actions | Background 4 Big.png
+[  72% ] _update_scan_actions | Background 4 Medium.png
+[  72% ] _update_scan_actions | Background 4 Small.png
+[  72% ] _update_scan_actions | Background 5 Big.png
+[  72% ] _update_scan_actions | Background 5 Medium.png
+[  72% ] _update_scan_actions | Background 5 Small.png
+[  72% ] _update_scan_actions | Handle 1 Big.png
+[  72% ] _update_scan_actions | Handle 1 Medium.png
+[  72% ] _update_scan_actions | Handle 1 Small.png
+[  72% ] _update_scan_actions | Handle 2 Big.png
+[  72% ] _update_scan_actions | Handle 2 Medium.png
+[  72% ] _update_scan_actions | Handle 2 Small.png
+[  72% ] _update_scan_actions | Handle 3 Big.png
+[  72% ] _update_scan_actions | Handle 3 Medium.png
+[  72% ] _update_scan_actions | Handle 3 Small.png
+[  72% ] _update_scan_actions | Handle 4 Big.png
+[  72% ] _update_scan_actions | Handle 4 Medium.png
+[  72% ] _update_scan_actions | Handle 4 Small.png
+[  73% ] _update_scan_actions | Handle 5 Big.png
+[  73% ] _update_scan_actions | Handle 5 Medium.png
+[  73% ] _update_scan_actions | Handle 5 Small.png
+[  73% ] _update_scan_actions | dungeon_texture.png
+[  73% ] _update_scan_actions | dungeon_texture.png
+[  73% ] _update_scan_actions | banner_patternA_red.gltf
+[  73% ] _update_scan_actions | banner_shield_red.gltf
+[  73% ] _update_scan_actions | banner_thin_red.gltf
+[  73% ] _update_scan_actions | barrel_large.gltf
+[  73% ] _update_scan_actions | barrel_small_stack.gltf
+[  73% ] _update_scan_actions | barrier.gltf
+[  73% ] _update_scan_actions | bed_floor.gltf
+[  73% ] _update_scan_actions | bed_frame.gltf
+[  73% ] _update_scan_actions | box_stacked.gltf
+[  73% ] _update_scan_actions | chair.gltf
+[  73% ] _update_scan_actions | chest_gold.gltf
+[  73% ] _update_scan_actions | crates_stacked.gltf
+[  73% ] _update_scan_actions | dungeon_texture.png
+[  74% ] _update_scan_actions | keg_decorated.gltf
+[  74% ] _update_scan_actions | pillar.gltf
+[  74% ] _update_scan_actions | pillar_decorated.gltf
+[  74% ] _update_scan_actions | rubble_half.gltf
+[  74% ] _update_scan_actions | rubble_large.gltf
+[  74% ] _update_scan_actions | shelves.gltf
+[  74% ] _update_scan_actions | stairs_long.gltf
+[  74% ] _update_scan_actions | stool.gltf
+[  74% ] _update_scan_actions | sword_shield.gltf
+[  74% ] _update_scan_actions | table_long_decorated_A.gltf
+[  74% ] _update_scan_actions | table_long_tablecloth_decorated_A.gltf
+[  74% ] _update_scan_actions | table_medium.gltf
+[  74% ] _update_scan_actions | torch_mounted.gltf
+[  74% ] _update_scan_actions | dungeon_texture.png
+[  74% ] _update_scan_actions | floor_tile_small.obj
+[  74% ] _update_scan_actions | torch_lit.obj
+[  74% ] _update_scan_actions | Prop_Crate.gltf
+[  75% ] _update_scan_actions | Prop_Wagon.gltf
+[  75% ] _update_scan_actions | Prop_WoodenFence_Single.gltf
+[  75% ] _update_scan_actions | T_Brick_BaseColor.png
+[  75% ] _update_scan_actions | T_Brick_Normal.png
+[  75% ] _update_scan_actions | T_Brick_Roughness.png
+[  75% ] _update_scan_actions | T_MetalOrnaments_BaseColor.png
+[  75% ] _update_scan_actions | T_MetalOrnaments_Roughness.png
+[  75% ] _update_scan_actions | T_Plaster_BaseColor.png
+[  75% ] _update_scan_actions | T_Plaster_Normal.png
+[  75% ] _update_scan_actions | T_Plaster_ORM.png
+[  75% ] _update_scan_actions | T_RedBrick_BaseColor.png
+[  75% ] _update_scan_actions | T_RockTrim_BaseColor.png
+[  75% ] _update_scan_actions | T_RockTrim_Normal.png
+[  75% ] _update_scan_actions | T_RockTrim_ORM.png
+[  75% ] _update_scan_actions | T_RoundTiles_BaseColor.png
+[  75% ] _update_scan_actions | T_RoundTiles_Normal.png
+[  75% ] _update_scan_actions | T_RoundTiles_Roughness.png
+[  75% ] _update_scan_actions | T_UnevenBrick_BaseColor.png
+[  76% ] _update_scan_actions | T_UnevenBrick_Normal.png
+[  76% ] _update_scan_actions | T_UnevenBrick_Roughness.png
+[  76% ] _update_scan_actions | T_VineLeaf_png.png
+[  76% ] _update_scan_actions | T_WoodTrim_BaseColor.png
+[  76% ] _update_scan_actions | T_WoodTrim_Normal.png
+[  76% ] _update_scan_actions | T_WoodTrim_Roughness.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  76% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  77% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  78% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  79% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  80% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  81% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  82% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  83% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  84% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  85% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  86% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  87% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  88% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  89% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  90% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  91% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  92% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  93% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  94% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  95% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  96% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  97% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  98% ] _update_scan_actions | sprite-sheet.png
+[  99% ] _update_scan_actions | sprite-sheet.png
+[  99% ] _update_scan_actions | sprite-sheet.png
+[  99% ] _update_scan_actions | sprite-sheet.png
+[  99% ] _update_scan_actions | sprite-sheet.png
+[  99% ] _update_scan_actions | sprite-sheet.png
+[  99% ] _update_scan_actions | sprite-sheet.png
+[  99% ] _update_scan_actions | sprite-sheet.png
+[  99% ] _update_scan_actions | cloud-billow.glb
+[  99% ] _update_scan_actions | cloud-soft.glb
+[  99% ] _update_scan_actions | cloud-wide.glb
+[  99% ] _update_scan_actions | checkpoint_runes.obj
+[  99% ] _update_scan_actions | checkpoint_stone.obj
+[  99% ] _update_scan_actions | lava_flagstone_crust.obj
+[  99% ] _update_scan_actions | lava_flagstone_frame.obj
+[  99% ] _update_scan_actions | magic_flagstone.obj
+[  99% ] _update_scan_actions | icon.svg
+[ DONE ] _update_scan_actions
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[ DONE ] loading_editor_layout
+

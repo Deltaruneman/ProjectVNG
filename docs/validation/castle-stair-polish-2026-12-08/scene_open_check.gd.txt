@@ -1,0 +1,6 @@
+extends SceneTree
+
+func _initialize() -> void:
+	var scene := load("res://levels/level_1/castle.tscn") as PackedScene
+	print("CASTLE_SCENE_LOAD ", scene != null)
+	quit(0 if scene != null else 1)

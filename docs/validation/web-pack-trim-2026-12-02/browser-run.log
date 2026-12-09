@@ -1,0 +1,7 @@
+page.waitForFunction: TypeError: Cannot read properties of null (reading 'style')
+    at eval (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:38)
+    at predicate (eval at evaluate (:311:30), <anonymous>:7:27)
+    at next (eval at evaluate (:311:30), <anonymous>:29:33)
+    at D:\VNG\ProjectVNG\docs\validation\web-pack-trim-2026-12-02\browser-menu-check.cjs:22:16 {
+  log: []
+}

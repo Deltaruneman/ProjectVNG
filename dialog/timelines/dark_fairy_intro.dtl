@@ -1,0 +1,8 @@
+dark_fairy: ???
+dark_fairy: Ngươi?? Sao ngươi tìm được đường đến đây
+dark_fairy: Ta là một trong những kẻ canh giữ tòa tháp này
+foxy: Bảo vật ở đâu??
+foxy: Trả lời cho ta mọi câu hỏi.
+foxy: Hoặc bỏ lại mạng tại đây đi.
+[signal arg="story_done"]
+[end_timeline]

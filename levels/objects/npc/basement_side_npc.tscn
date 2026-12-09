@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://levels/objects/npc/basement_side_npc.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/interactive_area_3d.gd" id="2_interaction"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.32
+height = 1.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.28
+height = 0.56
+
+[sub_resource type="SphereShape3D" id="SphereShape_interaction"]
+radius = 2.5
+
+[sub_resource type="StandardMaterial3D" id="Material_body"]
+albedo_color = Color(0.42, 0.58, 0.78, 1)
+
+[node name="BasementSideNPC" type="Node3D"]
+script = ExtResource("1_npc")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("CapsuleMesh_body")
+material_override = SubResource("Material_body")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.6, 0)
+mesh = SubResource("SphereMesh_head")
+material_override = SubResource("Material_body")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+position = Vector3(0, 2, 0)
+visible = false
+pixel_size = 0.015625
+billboard = 1
+shaded = false
+alpha_cut = 1
+texture_filter = 1
+
+[node name="Name" type="Label3D" parent="."]
+position = Vector3(0, 2.25, 0)
+text = "Traveler"
+font_size = 32
+outline_size = 8
+pixel_size = 0.01
+billboard = 1
+
+[node name="InteractiveArea3D" type="Area3D" parent="."]
+script = ExtResource("2_interaction")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractiveArea3D"]
+shape = SubResource("SphereShape_interaction")

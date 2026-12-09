@@ -1,0 +1,58 @@
+{
+  "zip": "exported/Tower-of-Arcana-mobile-2026-12-03-r2.zip",
+  "bytes": 90779892,
+  "sha256": "396567b3efaab58d905aec9d693ef53abdb88c206f62964cfa7d1d895e52355a",
+  "production_project_config_matches": true,
+  "source_trial": [
+    {
+      "file": "project.godot",
+      "source": "f64519d9e5702ab26640c1ea52bbb8e85bafb23f8b3c28e4c332df5f22199f12",
+      "trial": "f64519d9e5702ab26640c1ea52bbb8e85bafb23f8b3c28e4c332df5f22199f12"
+    },
+    {
+      "file": "ui/mobile_controls.gd",
+      "source": "be4a6795a21c51badb7b9c528fd0746f8300549d21230c7df221f60aa7b0a1ce",
+      "trial": "be4a6795a21c51badb7b9c528fd0746f8300549d21230c7df221f60aa7b0a1ce"
+    },
+    {
+      "file": "scenes/player/player.gd",
+      "source": "9867dacf0726c5ac006d82826a407649d5dcdb343a21679f1a0724fe22f9fa86",
+      "trial": "9867dacf0726c5ac006d82826a407649d5dcdb343a21679f1a0724fe22f9fa86"
+    },
+    {
+      "file": "scenes/player/dead.gd",
+      "source": "67e1646dffd23ec0de7c147471c59064036db02aa438cc515ded8cc124824c5a",
+      "trial": "67e1646dffd23ec0de7c147471c59064036db02aa438cc515ded8cc124824c5a"
+    },
+    {
+      "file": "scenes/player/battle_vfx.gd",
+      "source": "0de9841d675d6d4b24df512997423f8866de9d3b6841dbd58af6d79e4282458a",
+      "trial": "0de9841d675d6d4b24df512997423f8866de9d3b6841dbd58af6d79e4282458a"
+    },
+    {
+      "file": "scripts/autoload/game_manager.gd",
+      "source": "60930e797dd92ca94b25c5e9d3e7f78b1f86a231c70945bb5c40575d1318429f",
+      "trial": "60930e797dd92ca94b25c5e9d3e7f78b1f86a231c70945bb5c40575d1318429f"
+    },
+    {
+      "file": "scripts/item_catalog.gd",
+      "source": "80ca92e877f6df6f370221d300776a0d2a50d04da8d630f50fcc7ab1be082c46",
+      "trial": "80ca92e877f6df6f370221d300776a0d2a50d04da8d630f50fcc7ab1be082c46"
+    },
+    {
+      "file": "scripts/inventory_state.gd",
+      "source": "12aee0001f2eb49c450cdb8ba062118aa6ea3ed25e5d0c2a41c90c02994172b3",
+      "trial": "12aee0001f2eb49c450cdb8ba062118aa6ea3ed25e5d0c2a41c90c02994172b3"
+    },
+    {
+      "file": "assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.png",
+      "source": "d7f01a55c4722eaa32ff397d012ecedc87a5509c0107724bf230aa3eed6a6a23",
+      "trial": "d7f01a55c4722eaa32ff397d012ecedc87a5509c0107724bf230aa3eed6a6a23"
+    },
+    {
+      "file": "assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.json",
+      "source": "d71f787cccb496d33d6ed4e3db964c01305f4bed77cd364525ced66a2126e0c8",
+      "trial": "d71f787cccb496d33d6ed4e3db964c01305f4bed77cd364525ced66a2126e0c8"
+    }
+  ]
+}

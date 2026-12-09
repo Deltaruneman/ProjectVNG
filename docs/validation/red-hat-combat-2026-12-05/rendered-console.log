@@ -1,0 +1,638 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:115)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:53)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS starter_blade uses original sheet and grid
+PASS starter_blade has idle_down
+PASS idle_down original nonblank view/mirroring
+PASS starter_blade has run_down
+PASS run_down original nonblank view/mirroring
+PASS starter_blade has jump_down
+PASS jump_down original nonblank view/mirroring
+PASS starter_blade has fall_down
+PASS fall_down original nonblank view/mirroring
+PASS starter_blade has hurt_down
+PASS hurt_down original nonblank view/mirroring
+PASS starter_blade has dead_down
+PASS dead_down original nonblank view/mirroring
+PASS starter_blade has carry_down
+PASS carry_down original nonblank view/mirroring
+PASS starter_blade has carry_idle_down
+PASS carry_idle_down original nonblank view/mirroring
+PASS starter_blade has throw_down
+PASS throw_down original nonblank view/mirroring
+PASS starter_blade has parry_down
+PASS parry_down original nonblank view/mirroring
+PASS starter_blade has attack_starter_down
+PASS attack_starter_down original nonblank view/mirroring
+PASS starter_blade has idle_right
+PASS idle_right original nonblank view/mirroring
+PASS starter_blade has run_right
+PASS run_right original nonblank view/mirroring
+PASS starter_blade has jump_right
+PASS jump_right original nonblank view/mirroring
+PASS starter_blade has fall_right
+PASS fall_right original nonblank view/mirroring
+PASS starter_blade has hurt_right
+PASS hurt_right original nonblank view/mirroring
+PASS starter_blade has dead_right
+PASS dead_right original nonblank view/mirroring
+PASS starter_blade has carry_right
+PASS carry_right original nonblank view/mirroring
+PASS starter_blade has carry_idle_right
+PASS carry_idle_right original nonblank view/mirroring
+PASS starter_blade has throw_right
+PASS throw_right original nonblank view/mirroring
+PASS starter_blade has parry_right
+PASS parry_right original nonblank view/mirroring
+PASS starter_blade has attack_starter_right
+PASS attack_starter_right original nonblank view/mirroring
+PASS starter_blade has idle_up
+PASS idle_up original nonblank view/mirroring
+PASS starter_blade has run_up
+PASS run_up original nonblank view/mirroring
+PASS starter_blade has jump_up
+PASS jump_up original nonblank view/mirroring
+PASS starter_blade has fall_up
+PASS fall_up original nonblank view/mirroring
+PASS starter_blade has hurt_up
+PASS hurt_up original nonblank view/mirroring
+PASS starter_blade has dead_up
+PASS dead_up original nonblank view/mirroring
+PASS starter_blade has carry_up
+PASS carry_up original nonblank view/mirroring
+PASS starter_blade has carry_idle_up
+PASS carry_idle_up original nonblank view/mirroring
+PASS starter_blade has throw_up
+PASS throw_up original nonblank view/mirroring
+PASS starter_blade has parry_up
+PASS parry_up original nonblank view/mirroring
+PASS starter_blade has attack_starter_up
+PASS attack_starter_up original nonblank view/mirroring
+PASS starter_blade has idle_left
+PASS idle_left original nonblank view/mirroring
+PASS starter_blade has run_left
+PASS run_left original nonblank view/mirroring
+PASS starter_blade has jump_left
+PASS jump_left original nonblank view/mirroring
+PASS starter_blade has fall_left
+PASS fall_left original nonblank view/mirroring
+PASS starter_blade has hurt_left
+PASS hurt_left original nonblank view/mirroring
+PASS starter_blade has dead_left
+PASS dead_left original nonblank view/mirroring
+PASS starter_blade has carry_left
+PASS carry_left original nonblank view/mirroring
+PASS starter_blade has carry_idle_left
+PASS carry_idle_left original nonblank view/mirroring
+PASS starter_blade has throw_left
+PASS throw_left original nonblank view/mirroring
+PASS starter_blade has parry_left
+PASS parry_left original nonblank view/mirroring
+PASS starter_blade has attack_starter_left
+PASS attack_starter_left original nonblank view/mirroring
+Player: changing from state Idle to Attack
+PASS starter_blade input starts its own body attack immediately
+PASS starter_blade equipped weapon remains visible without baked duplicate
+Player: changing from state Attack to Idle
+PASS starter_blade tap restores body, speed and idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Dash
+PASS starter_blade dash cancels and restores equipment/hitbox
+Player: changing from state Dash to Idle
+Player: changing from state Idle to Attack
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS sword uses original sheet and grid
+PASS sword has idle_down
+PASS idle_down original nonblank view/mirroring
+PASS sword has run_down
+PASS run_down original nonblank view/mirroring
+PASS sword has jump_down
+PASS jump_down original nonblank view/mirroring
+PASS sword has fall_down
+PASS fall_down original nonblank view/mirroring
+PASS sword has hurt_down
+PASS hurt_down original nonblank view/mirroring
+PASS sword has dead_down
+PASS dead_down original nonblank view/mirroring
+PASS sword has carry_down
+PASS carry_down original nonblank view/mirroring
+PASS sword has carry_idle_down
+PASS carry_idle_down original nonblank view/mirroring
+PASS sword has throw_down
+PASS throw_down original nonblank view/mirroring
+PASS sword has parry_down
+PASS parry_down original nonblank view/mirroring
+PASS sword has attack_sword_down
+PASS attack_sword_down original nonblank view/mirroring
+PASS sword has idle_right
+PASS idle_right original nonblank view/mirroring
+PASS sword has run_right
+PASS run_right original nonblank view/mirroring
+PASS sword has jump_right
+PASS jump_right original nonblank view/mirroring
+PASS sword has fall_right
+PASS fall_right original nonblank view/mirroring
+PASS sword has hurt_right
+PASS hurt_right original nonblank view/mirroring
+PASS sword has dead_right
+PASS dead_right original nonblank view/mirroring
+PASS sword has carry_right
+PASS carry_right original nonblank view/mirroring
+PASS sword has carry_idle_right
+PASS carry_idle_right original nonblank view/mirroring
+PASS sword has throw_right
+PASS throw_right original nonblank view/mirroring
+PASS sword has parry_right
+PASS parry_right original nonblank view/mirroring
+PASS sword has attack_sword_right
+PASS attack_sword_right original nonblank view/mirroring
+PASS sword has idle_up
+PASS idle_up original nonblank view/mirroring
+PASS sword has run_up
+PASS run_up original nonblank view/mirroring
+PASS sword has jump_up
+PASS jump_up original nonblank view/mirroring
+PASS sword has fall_up
+PASS fall_up original nonblank view/mirroring
+PASS sword has hurt_up
+PASS hurt_up original nonblank view/mirroring
+PASS sword has dead_up
+PASS dead_up original nonblank view/mirroring
+PASS sword has carry_up
+PASS carry_up original nonblank view/mirroring
+PASS sword has carry_idle_up
+PASS carry_idle_up original nonblank view/mirroring
+PASS sword has throw_up
+PASS throw_up original nonblank view/mirroring
+PASS sword has parry_up
+PASS parry_up original nonblank view/mirroring
+PASS sword has attack_sword_up
+PASS attack_sword_up original nonblank view/mirroring
+PASS sword has idle_left
+PASS idle_left original nonblank view/mirroring
+PASS sword has run_left
+PASS run_left original nonblank view/mirroring
+PASS sword has jump_left
+PASS jump_left original nonblank view/mirroring
+PASS sword has fall_left
+PASS fall_left original nonblank view/mirroring
+PASS sword has hurt_left
+PASS hurt_left original nonblank view/mirroring
+PASS sword has dead_left
+PASS dead_left original nonblank view/mirroring
+PASS sword has carry_left
+PASS carry_left original nonblank view/mirroring
+PASS sword has carry_idle_left
+PASS carry_idle_left original nonblank view/mirroring
+PASS sword has throw_left
+PASS throw_left original nonblank view/mirroring
+PASS sword has parry_left
+PASS parry_left original nonblank view/mirroring
+PASS sword has attack_sword_left
+PASS attack_sword_left original nonblank view/mirroring
+Player: changing from state Idle to Attack
+PASS sword input starts its own body attack immediately
+PASS sword equipped weapon remains visible without baked duplicate
+Player: changing from state Attack to Idle
+PASS sword tap restores body, speed and idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Dash
+PASS sword dash cancels and restores equipment/hitbox
+Player: changing from state Dash to Idle
+Player: changing from state Idle to Attack
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS axe uses original sheet and grid
+PASS axe has idle_down
+PASS idle_down original nonblank view/mirroring
+PASS axe has run_down
+PASS run_down original nonblank view/mirroring
+PASS axe has jump_down
+PASS jump_down original nonblank view/mirroring
+PASS axe has fall_down
+PASS fall_down original nonblank view/mirroring
+PASS axe has hurt_down
+PASS hurt_down original nonblank view/mirroring
+PASS axe has dead_down
+PASS dead_down original nonblank view/mirroring
+PASS axe has carry_down
+PASS carry_down original nonblank view/mirroring
+PASS axe has carry_idle_down
+PASS carry_idle_down original nonblank view/mirroring
+PASS axe has throw_down
+PASS throw_down original nonblank view/mirroring
+PASS axe has parry_down
+PASS parry_down original nonblank view/mirroring
+PASS axe has attack_axe_down
+PASS attack_axe_down original nonblank view/mirroring
+PASS axe has idle_right
+PASS idle_right original nonblank view/mirroring
+PASS axe has run_right
+PASS run_right original nonblank view/mirroring
+PASS axe has jump_right
+PASS jump_right original nonblank view/mirroring
+PASS axe has fall_right
+PASS fall_right original nonblank view/mirroring
+PASS axe has hurt_right
+PASS hurt_right original nonblank view/mirroring
+PASS axe has dead_right
+PASS dead_right original nonblank view/mirroring
+PASS axe has carry_right
+PASS carry_right original nonblank view/mirroring
+PASS axe has carry_idle_right
+PASS carry_idle_right original nonblank view/mirroring
+PASS axe has throw_right
+PASS throw_right original nonblank view/mirroring
+PASS axe has parry_right
+PASS parry_right original nonblank view/mirroring
+PASS axe has attack_axe_right
+PASS attack_axe_right original nonblank view/mirroring
+PASS axe has idle_up
+PASS idle_up original nonblank view/mirroring
+PASS axe has run_up
+PASS run_up original nonblank view/mirroring
+PASS axe has jump_up
+PASS jump_up original nonblank view/mirroring
+PASS axe has fall_up
+PASS fall_up original nonblank view/mirroring
+PASS axe has hurt_up
+PASS hurt_up original nonblank view/mirroring
+PASS axe has dead_up
+PASS dead_up original nonblank view/mirroring
+PASS axe has carry_up
+PASS carry_up original nonblank view/mirroring
+PASS axe has carry_idle_up
+PASS carry_idle_up original nonblank view/mirroring
+PASS axe has throw_up
+PASS throw_up original nonblank view/mirroring
+PASS axe has parry_up
+PASS parry_up original nonblank view/mirroring
+PASS axe has attack_axe_up
+PASS attack_axe_up original nonblank view/mirroring
+PASS axe has idle_left
+PASS idle_left original nonblank view/mirroring
+PASS axe has run_left
+PASS run_left original nonblank view/mirroring
+PASS axe has jump_left
+PASS jump_left original nonblank view/mirroring
+PASS axe has fall_left
+PASS fall_left original nonblank view/mirroring
+PASS axe has hurt_left
+PASS hurt_left original nonblank view/mirroring
+PASS axe has dead_left
+PASS dead_left original nonblank view/mirroring
+PASS axe has carry_left
+PASS carry_left original nonblank view/mirroring
+PASS axe has carry_idle_left
+PASS carry_idle_left original nonblank view/mirroring
+PASS axe has throw_left
+PASS throw_left original nonblank view/mirroring
+PASS axe has parry_left
+PASS parry_left original nonblank view/mirroring
+PASS axe has attack_axe_left
+PASS attack_axe_left original nonblank view/mirroring
+Player: changing from state Idle to Attack
+PASS axe input starts its own body attack immediately
+PASS axe equipped weapon remains visible without baked duplicate
+Player: changing from state Attack to Idle
+PASS axe tap restores body, speed and idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Dash
+PASS axe dash cancels and restores equipment/hitbox
+Player: changing from state Dash to Idle
+Player: changing from state Idle to Attack
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS spear uses original sheet and grid
+PASS spear has idle_down
+PASS idle_down original nonblank view/mirroring
+PASS spear has run_down
+PASS run_down original nonblank view/mirroring
+PASS spear has jump_down
+PASS jump_down original nonblank view/mirroring
+PASS spear has fall_down
+PASS fall_down original nonblank view/mirroring
+PASS spear has hurt_down
+PASS hurt_down original nonblank view/mirroring
+PASS spear has dead_down
+PASS dead_down original nonblank view/mirroring
+PASS spear has carry_down
+PASS carry_down original nonblank view/mirroring
+PASS spear has carry_idle_down
+PASS carry_idle_down original nonblank view/mirroring
+PASS spear has throw_down
+PASS throw_down original nonblank view/mirroring
+PASS spear has parry_down
+PASS parry_down original nonblank view/mirroring
+PASS spear has attack_spear_down
+PASS attack_spear_down original nonblank view/mirroring
+PASS spear has idle_right
+PASS idle_right original nonblank view/mirroring
+PASS spear has run_right
+PASS run_right original nonblank view/mirroring
+PASS spear has jump_right
+PASS jump_right original nonblank view/mirroring
+PASS spear has fall_right
+PASS fall_right original nonblank view/mirroring
+PASS spear has hurt_right
+PASS hurt_right original nonblank view/mirroring
+PASS spear has dead_right
+PASS dead_right original nonblank view/mirroring
+PASS spear has carry_right
+PASS carry_right original nonblank view/mirroring
+PASS spear has carry_idle_right
+PASS carry_idle_right original nonblank view/mirroring
+PASS spear has throw_right
+PASS throw_right original nonblank view/mirroring
+PASS spear has parry_right
+PASS parry_right original nonblank view/mirroring
+PASS spear has attack_spear_right
+PASS attack_spear_right original nonblank view/mirroring
+PASS spear has idle_up
+PASS idle_up original nonblank view/mirroring
+PASS spear has run_up
+PASS run_up original nonblank view/mirroring
+PASS spear has jump_up
+PASS jump_up original nonblank view/mirroring
+PASS spear has fall_up
+PASS fall_up original nonblank view/mirroring
+PASS spear has hurt_up
+PASS hurt_up original nonblank view/mirroring
+PASS spear has dead_up
+PASS dead_up original nonblank view/mirroring
+PASS spear has carry_up
+PASS carry_up original nonblank view/mirroring
+PASS spear has carry_idle_up
+PASS carry_idle_up original nonblank view/mirroring
+PASS spear has throw_up
+PASS throw_up original nonblank view/mirroring
+PASS spear has parry_up
+PASS parry_up original nonblank view/mirroring
+PASS spear has attack_spear_up
+PASS attack_spear_up original nonblank view/mirroring
+PASS spear has idle_left
+PASS idle_left original nonblank view/mirroring
+PASS spear has run_left
+PASS run_left original nonblank view/mirroring
+PASS spear has jump_left
+PASS jump_left original nonblank view/mirroring
+PASS spear has fall_left
+PASS fall_left original nonblank view/mirroring
+PASS spear has hurt_left
+PASS hurt_left original nonblank view/mirroring
+PASS spear has dead_left
+PASS dead_left original nonblank view/mirroring
+PASS spear has carry_left
+PASS carry_left original nonblank view/mirroring
+PASS spear has carry_idle_left
+PASS carry_idle_left original nonblank view/mirroring
+PASS spear has throw_left
+PASS throw_left original nonblank view/mirroring
+PASS spear has parry_left
+PASS parry_left original nonblank view/mirroring
+PASS spear has attack_spear_left
+PASS attack_spear_left original nonblank view/mirroring
+Player: changing from state Idle to Attack
+PASS spear input starts its own body attack immediately
+PASS spear equipped weapon remains visible without baked duplicate
+Player: changing from state Attack to Idle
+PASS spear tap restores body, speed and idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Dash
+PASS spear dash cancels and restores equipment/hitbox
+Player: changing from state Dash to Idle
+Player: changing from state Idle to Attack
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS dagger uses original sheet and grid
+PASS dagger has idle_down
+PASS idle_down original nonblank view/mirroring
+PASS dagger has run_down
+PASS run_down original nonblank view/mirroring
+PASS dagger has jump_down
+PASS jump_down original nonblank view/mirroring
+PASS dagger has fall_down
+PASS fall_down original nonblank view/mirroring
+PASS dagger has hurt_down
+PASS hurt_down original nonblank view/mirroring
+PASS dagger has dead_down
+PASS dead_down original nonblank view/mirroring
+PASS dagger has carry_down
+PASS carry_down original nonblank view/mirroring
+PASS dagger has carry_idle_down
+PASS carry_idle_down original nonblank view/mirroring
+PASS dagger has throw_down
+PASS throw_down original nonblank view/mirroring
+PASS dagger has parry_down
+PASS parry_down original nonblank view/mirroring
+PASS dagger has attack_dagger_down
+PASS attack_dagger_down original nonblank view/mirroring
+PASS dagger has idle_right
+PASS idle_right original nonblank view/mirroring
+PASS dagger has run_right
+PASS run_right original nonblank view/mirroring
+PASS dagger has jump_right
+PASS jump_right original nonblank view/mirroring
+PASS dagger has fall_right
+PASS fall_right original nonblank view/mirroring
+PASS dagger has hurt_right
+PASS hurt_right original nonblank view/mirroring
+PASS dagger has dead_right
+PASS dead_right original nonblank view/mirroring
+PASS dagger has carry_right
+PASS carry_right original nonblank view/mirroring
+PASS dagger has carry_idle_right
+PASS carry_idle_right original nonblank view/mirroring
+PASS dagger has throw_right
+PASS throw_right original nonblank view/mirroring
+PASS dagger has parry_right
+PASS parry_right original nonblank view/mirroring
+PASS dagger has attack_dagger_right
+PASS attack_dagger_right original nonblank view/mirroring
+PASS dagger has idle_up
+PASS idle_up original nonblank view/mirroring
+PASS dagger has run_up
+PASS run_up original nonblank view/mirroring
+PASS dagger has jump_up
+PASS jump_up original nonblank view/mirroring
+PASS dagger has fall_up
+PASS fall_up original nonblank view/mirroring
+PASS dagger has hurt_up
+PASS hurt_up original nonblank view/mirroring
+PASS dagger has dead_up
+PASS dead_up original nonblank view/mirroring
+PASS dagger has carry_up
+PASS carry_up original nonblank view/mirroring
+PASS dagger has carry_idle_up
+PASS carry_idle_up original nonblank view/mirroring
+PASS dagger has throw_up
+PASS throw_up original nonblank view/mirroring
+PASS dagger has parry_up
+PASS parry_up original nonblank view/mirroring
+PASS dagger has attack_dagger_up
+PASS attack_dagger_up original nonblank view/mirroring
+PASS dagger has idle_left
+PASS idle_left original nonblank view/mirroring
+PASS dagger has run_left
+PASS run_left original nonblank view/mirroring
+PASS dagger has jump_left
+PASS jump_left original nonblank view/mirroring
+PASS dagger has fall_left
+PASS fall_left original nonblank view/mirroring
+PASS dagger has hurt_left
+PASS hurt_left original nonblank view/mirroring
+PASS dagger has dead_left
+PASS dead_left original nonblank view/mirroring
+PASS dagger has carry_left
+PASS carry_left original nonblank view/mirroring
+PASS dagger has carry_idle_left
+PASS carry_idle_left original nonblank view/mirroring
+PASS dagger has throw_left
+PASS throw_left original nonblank view/mirroring
+PASS dagger has parry_left
+PASS parry_left original nonblank view/mirroring
+PASS dagger has attack_dagger_left
+PASS attack_dagger_left original nonblank view/mirroring
+Player: changing from state Idle to Attack
+PASS dagger input starts its own body attack immediately
+PASS dagger equipped weapon remains visible without baked duplicate
+Player: changing from state Attack to Idle
+PASS dagger tap restores body, speed and idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Dash
+PASS dagger dash cancels and restores equipment/hitbox
+Player: changing from state Dash to Idle
+Player: changing from state Idle to Attack
+RED_HAT_RESULT 465/465 FAILURES=0
+ERROR: 9 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+ERROR: Texture with GL ID of 100: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 101: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 102: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 103: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 104: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 105: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 106: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 107: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 113: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+WARNING: 54 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -1,0 +1,20 @@
+{
+  "unchangedBossFunctions": {
+    "impact": true,
+    "_spawn_pillar": true,
+    "begin_attack": true,
+    "_has_target": true,
+    "_on_hurt_area_3d_hurt": true,
+    "_enter_parry_hurt": true,
+    "_cancel_attack": true,
+    "_clear_warning": true,
+    "_clear_hazards": true,
+    "_die": true,
+    "_play": true,
+    "_on_animation_finished": true,
+    "_exit_tree": true
+  },
+  "physicsOnlyAddsWarningPulse": true,
+  "pillarHitClockUnchanged": true,
+  "sourceUidCacheSha256": "95f079b4ed13a2d30048946a16135997354eaf6d3bc7fe3816bcd334311d9339"
+}
