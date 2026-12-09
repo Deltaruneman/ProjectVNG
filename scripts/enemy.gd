@@ -8,6 +8,8 @@ var _fallback_previous_physics := true
 var _fallback_animation_playing := false
 ## Boss attacks continue through ordinary hits; parry still explicitly interrupts.
 var damage_stagger_enabled := true
+## Opt-in; all other enemies keep their existing status behavior.
+var status_effects_immune := false
 
 const HEALTH_BAR_SCENE := preload("res://scenes/ui/enemy_health_bar.tscn")
 const SKILL_POINT_SCENE := preload("res://levels/objects/experience_point/exp_point.tscn")
@@ -141,6 +143,8 @@ func _drop_exp_points(points: int, pickup_id: String = "") -> void:
 
 ## Unlike movement-only freeze on legacy mobs, stun also suspends AI/cast frames.
 func apply_skill_stun(duration: float) -> void:
+	if status_effects_immune:
+		return
 	if duration <= 0.0 or health <= 0.0:
 		return
 	if not _skill_stun_running:
@@ -169,6 +173,8 @@ func _update_skill_stun(delta: float) -> void:
 				anim_player.play()
 
 func apply_skill_freeze(duration: float) -> void:
+	if status_effects_immune:
+		return
 	if duration <= 0.0 or health <= 0:
 		return
 	movement_enabled = false
@@ -195,6 +201,8 @@ func is_skill_slowed() -> bool:
 	return _skill_slow_base_speed >= 0.0 and _skill_slow_remaining > 0.0
 
 func apply_skill_slow(duration: float, speed_factor: float = 0.5) -> void:
+	if status_effects_immune:
+		return
 	if duration <= 0.0 or health <= 0:
 		return
 	if _skill_slow_base_speed < 0.0:
@@ -232,6 +240,8 @@ func apply_periodic_skill_hit(source: Node3D, direction: Vector3, damage: float)
 	return health < before
 
 func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _duration: float = BURN_DURATION, _tick_interval: float = 1.0) -> void:
+	if status_effects_immune:
+		return
 	if health <= 0:
 		return
 	_skill_burn_damage = BURN_DAMAGE

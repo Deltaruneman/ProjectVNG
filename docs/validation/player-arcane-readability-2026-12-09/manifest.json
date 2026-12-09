@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-09",
+  "lanes": {
+    "readability": 34,
+    "depth": 177,
+    "parry": 720,
+    "tactics": 39,
+    "seal-solid": 76
+  },
+  "files": [
+    {
+      "file": "readability-import.log",
+      "purpose": "Historical run/import diagnostics"
+    },
+    {
+      "file": "readability-rendered.log",
+      "purpose": "Historical run/import diagnostics"
+    },
+    {
+      "file": "readability-final.log",
+      "purpose": "Historical run/import diagnostics"
+    },
+    {
+      "file": "readability-final2.log",
+      "purpose": "Historical run/import diagnostics"
+    },
+    {
+      "file": "depth-regression.log",
+      "purpose": "Historical run/import diagnostics"
+    },
+    {
+      "file": "parry-regression.log",
+      "purpose": "Historical run/import diagnostics"
+    },
+    {
+      "file": "tactics-regression.log",
+      "purpose": "Historical run/import diagnostics"
+    },
+    {
+      "file": "tactics-isolated.log",
+      "purpose": "Historical run/import diagnostics"
+    },
+    {
+      "file": "seal-solid-regression.log",
+      "purpose": "Historical run/import diagnostics"
+    },
+    {
+      "file": "combo-opaque-cover.png",
+      "purpose": "Rendered gameplay evidence"
+    },
+    {
+      "file": "combo-transparent-cover.png",
+      "purpose": "Rendered gameplay evidence"
+    },
+    {
+      "file": "combo-solid-checkpoint.png",
+      "purpose": "Rendered gameplay evidence"
+    },
+    {
+      "file": "combo-executioner-sector.png",
+      "purpose": "Rendered gameplay evidence"
+    },
+    {
+      "file": "combo-executioner-ring.png",
+      "purpose": "Rendered gameplay evidence"
+    },
+    {
+      "file": "combo-necro-army.png",
+      "purpose": "Rendered gameplay evidence"
+    },
+    {
+      "file": "n187-solid-checkpoint.png",
+      "purpose": "Rendered gameplay evidence"
+    },
+    {
+      "file": "source-hashes.json",
+      "purpose": "Final source/trial SHA-256 equality"
+    },
+    {
+      "file": "readability-verified.log",
+      "purpose": "Final sequential native Godot lane"
+    },
+    {
+      "file": "depth-verified.log",
+      "purpose": "Final sequential native Godot lane"
+    },
+    {
+      "file": "parry-verified.log",
+      "purpose": "Final sequential native Godot lane"
+    },
+    {
+      "file": "tactics-verified.log",
+      "purpose": "Final sequential native Godot lane"
+    },
+    {
+      "file": "seal-solid-verified.log",
+      "purpose": "Final sequential native Godot lane"
+    },
+    {
+      "file": "README.txt",
+      "purpose": "Evidence conditions, interpretation and limits"
+    }
+  ]
+}

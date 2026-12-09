@@ -12,6 +12,16 @@ const SKELETON := preload("res://scenes/enemies/skeleton/skeleton_warrior.tscn")
 @export var summon_limit := 2
 @export var summon_cooldown := 8.0
 @export var summon_scene: PackedScene
+@export_range(1, 6) var summon_batch_size := 1
+const SUMMON_VARIANTS := [
+	preload("res://scenes/enemies/skeleton/skeleton_warrior.tscn"),
+	preload("res://scenes/enemies/skeleton/skeleton_mage.tscn"),
+	preload("res://scenes/enemies/skeleton/skeleton_grandwarrior.tscn"),
+	preload("res://scenes/enemies/skeleton/skeleton_grandmage.tscn"),
+]
+var _summon_variant := 0
+var attack_warning: MeshInstance3D
+var _warning_state: StringName = &""
 
 var state: StringName = &"idle"
 var cooldown := 0.8
@@ -28,7 +38,8 @@ var zones: Array[Node3D] = []
 
 
 func _ready() -> void:
-	damage_stagger_enabled = kind != "executioner"
+	status_effects_immune = kind == "necromancer"
+	damage_stagger_enabled = kind not in ["executioner", "necromancer"]
 	super._ready()
 	tactics = preload("res://scenes/enemies/enemy_tactics.gd").new(self)
 	anim_player.animation_finished.connect(_on_animation_finished)
@@ -51,6 +62,7 @@ func _physics_process(delta: float) -> void:
 		_frozen_animation = false
 		if state != &"windup":
 			anim_player.play()
+	_sync_attack_warning(delta)
 	if kind == "summon":
 		_lifetime -= delta
 		if _lifetime <= 0.0:
@@ -108,9 +120,7 @@ func _begin_attack(offset: Vector3) -> void:
 	attack_direction = offset.normalized()
 	attack_count += 1
 	# Check stale references before any typed callback conversion, retaining the typed array.
-	for index in range(summons.size() - 1, -1, -1):
-		if not is_instance_valid(summons[index]) or summons[index].is_queued_for_deletion():
-			summons.remove_at(index)
+	_prune_summons()
 	if kind in ["necromancer", "executioner"] and summon_timer <= 0.0 and summons.size() < summon_limit:
 		_play(&"summon")
 	elif kind == "executioner" and attack_count % 3 == 0:
@@ -160,7 +170,56 @@ func attack() -> void:
 		if hurt != null:
 			hurt.take_damage(offset.normalized(), attack_damage, self)
 
+func _prune_summons() -> void:
+	for index in range(summons.size() - 1, -1, -1):
+		if not is_instance_valid(summons[index]) or summons[index].is_queued_for_deletion() or summons[index].health <= 0:
+			summons.remove_at(index)
+
 func _spawn_summon() -> void:
+	_prune_summons()
+	if kind != "necromancer":
+		_spawn_single_summon()
+		return
+	var remaining := mini(summon_batch_size, summon_limit - summons.size())
+	for candidate in 24:
+		if remaining <= 0:
+			break
+		var angle := TAU * float(candidate % 12) / 12.0
+		var radius := 2.1 if candidate < 12 else 3.3
+		var point := global_position + Vector3(cos(angle) * radius, 1.0, sin(angle) * radius)
+		var ray := PhysicsRayQueryParameters3D.create(point, point - Vector3.UP * 2.0, 1)
+		var floor_hit := get_world_3d().direct_space_state.intersect_ray(ray)
+		if floor_hit.is_empty() or absf(floor_hit.position.y - global_position.y) > 0.45:
+			continue
+		var spawn_position: Vector3 = floor_hit.position + Vector3.UP * 0.05
+		if not combat_line_clear(spawn_position):
+			continue
+		var packed: PackedScene = summon_scene if summon_scene != null else SUMMON_VARIANTS[_summon_variant % SUMMON_VARIANTS.size()]
+		var unit := packed.instantiate() as EnemyCharacter
+		var body := unit.get_node("CollisionShape3D") as CollisionShape3D
+		var query := PhysicsShapeQueryParameters3D.new()
+		query.shape = body.shape
+		query.transform = body.transform
+		query.transform.origin += spawn_position
+		query.collision_mask = 11
+		# Earlier additions in this callback may not be in the physics space yet.
+		var crowded := false
+		for existing in summons:
+			if existing.global_position.distance_to(spawn_position) < 1.2:
+				crowded = true
+		if crowded or not get_world_3d().direct_space_state.intersect_shape(query).is_empty():
+			unit.free()
+			continue
+		unit.exp_point_drop = 0
+		unit.position = get_parent().to_local(spawn_position)
+		get_parent().add_child(unit)
+		unit.found_player = found_player
+		summons.append(unit)
+		_summon_variant += 1
+		remaining -= 1
+	summon_timer = summon_cooldown
+
+func _spawn_single_summon() -> void:
 	if summons.size() >= summon_limit:
 		return
 	var packed := summon_scene if summon_scene != null else SKELETON
@@ -216,7 +275,7 @@ func _on_hurt_area_3d_hurt(_hit_direction: Vector3, damage: float) -> void:
 
 
 func _enter_parry_hurt(_hit_direction: Vector3) -> void:
-	if state == &"death":
+	if status_effects_immune or state == &"death":
 		return
 	tactics.cancel()
 	stop_horizontal()
@@ -244,6 +303,7 @@ func _die() -> void:
 
 
 func _clear_summons() -> void:
+	_clear_attack_warning()
 	if tactics != null:
 		tactics.cancel()
 	for zone in zones:
@@ -264,7 +324,9 @@ func _play(next: StringName) -> void:
 	if state == next:
 		return
 	state = next
-	anim_player.play(state, -1.0, 1.2 if state in [&"attack", &"attack2", &"skill", &"summon"] else 1.0)
+	var speed := 1.8 if kind == "necromancer" and state == &"summon" else (1.2 if state in [&"attack", &"attack2", &"skill", &"summon"] else 1.0)
+	anim_player.play(state, -1.0, speed)
+	_sync_attack_warning(0.0)
 
 
 func _on_animation_finished(animation: StringName) -> void:
@@ -276,3 +338,32 @@ func _on_animation_finished(animation: StringName) -> void:
 			if kind == "executioner" and animation == &"skill":
 				cooldown = attack_cooldown * 1.35
 		_play(&"idle")
+
+
+func _clear_attack_warning() -> void:
+	if is_instance_valid(attack_warning):
+		attack_warning.queue_free()
+	attack_warning = null
+	_warning_state = &""
+
+func _sync_attack_warning(delta: float) -> void:
+	if kind != "executioner":
+		return
+	if state not in [&"attack", &"skill"] or health <= 0:
+		_clear_attack_warning()
+		return
+	if _warning_state != state or not is_instance_valid(attack_warning):
+		_clear_attack_warning()
+		attack_warning = preload("res://scenes/enemies/castle/boss_telegraph.gd").new()
+		attack_warning.name = "ExecutionerAttackWarning"
+		var tint := Color(1.0, 0.24, 0.12)
+		if state == &"skill":
+			attack_warning.setup_ring(attack_range + 1.0, tint)
+		else:
+			attack_warning.setup_sector(attack_range, acos(0.3), tint)
+		add_child(attack_warning)
+		attack_warning.position = Vector3.UP * 0.06
+		attack_warning.rotation.y = atan2(attack_direction.x, attack_direction.z)
+		attack_warning.set_duration(anim_player.get_animation(state).length / maxf(absf(anim_player.get_playing_speed()), 0.01))
+		_warning_state = state
+	attack_warning.advance(delta)

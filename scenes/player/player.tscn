@@ -24,6 +24,8 @@
 [ext_resource type="Script" uid="uid://wktq6d6j2o0p" path="res://scenes/player/states/wind_ultimate.gd" id="23_windult"]
 [ext_resource type="Script" uid="uid://je65qe8if51b" path="res://scenes/player/states/stamina_exhausted.gd" id="24_stamina_exhausted"]
 
+[ext_resource type="Script" path="res://scenes/player/player_visibility.gd" id="25_visibility"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xnqru"]
 radius = 0.6
 height = 1.6
@@ -147,5 +149,8 @@ script = ExtResource("24_stamina_exhausted")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
 
 [node name="Hud" parent="." index="6" unique_id=1949566559 instance=ExtResource("22_yj68g")]
+
+[node name="PlayerVisibility" type="Node" parent="." index="7"]
+script = ExtResource("25_visibility")
 
 [connection signal="hurt" from="Direction/HurtArea3D" to="." method="_on_hurt_area_3d_hurt"]

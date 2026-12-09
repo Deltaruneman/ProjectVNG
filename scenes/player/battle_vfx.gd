@@ -207,7 +207,7 @@ static func lightning_strike(parent: Node3D, position: Vector3, scale: float = 2
 
 
 static func enemy_status(target: Node3D, status_id: String, duration: float) -> void:
-	if not is_instance_valid(target):
+	if not is_instance_valid(target) or (target is EnemyCharacter and target.status_effects_immune):
 		return
 	match status_id:
 		"burning":

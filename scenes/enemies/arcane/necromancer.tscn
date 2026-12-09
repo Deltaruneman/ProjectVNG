@@ -21,10 +21,11 @@ collision_layer = 8
 script = ExtResource("1")
 kind = "necromancer"
 attack_cooldown = 1.0
-summon_limit = 5
-summon_cooldown = 2.0
+summon_limit = 12
+summon_cooldown = 1.0
+summon_batch_size = 3
 exp_point_drop = 10
-movement_speed = 1.6
+movement_speed = 2.2
 max_health = 150
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1308769044]

@@ -86,7 +86,8 @@ func _ready() -> void:
 					check(after_depth < body_depth - 0.04, "front weapon stays ahead of body " + label)
 				else:
 					check(after_depth > body_depth + 0.04, "back-facing body still covers weapon " + label)
-				check(rig.camera.unproject_position(native).distance_to(rig.camera.unproject_position(sprite.global_position)) < 0.01 and not sprite.no_depth_test, "grip projection and terrain depth retained " + label)
+				var correct_layer := sprite.render_priority < body.render_priority if facing == "up" else sprite.render_priority > body.render_priority
+				check(rig.camera.unproject_position(native).distance_to(rig.camera.unproject_position(sprite.global_position)) < 0.01 and sprite.no_depth_test and correct_layer, "grip projection and player-first draw order retained " + label)
 				if facing == "down" and is_equal_approx(progress, 0.45):
 					print("DEPTH_SAMPLE ", kind, " native_y=", native.y, " sprite_y=", sprite.global_position.y)
 					await frames(2)

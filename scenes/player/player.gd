@@ -4,7 +4,7 @@ extends BaseCharacter
 const STATUS_ICONS := preload("res://scripts/status_icons.gd")
 
 func _prime_combo(enemy: EnemyCharacter, form: String) -> void:
-	if enemy.health <= 0 or form != GameManager.weapon_form or not GameManager.unlocked_skills.has("active_%s_1" % form):
+	if enemy.status_effects_immune or enemy.health <= 0 or form != GameManager.weapon_form or not GameManager.unlocked_skills.has("active_%s_1" % form):
 		return
 	var mark := enemy.get_node_or_null("ArcanaComboMark") as Timer
 	if mark == null:
@@ -2074,7 +2074,7 @@ func place_weapon_below_body(weapon_sprite: SpriteBase3D) -> void:
 	# Keep the visible screen position while switching weapon occlusion with the
 	# Player's camera-relative facing. The back-facing "up" pose covers the weapon.
 	var depth_offset := 0.06 if _view_direction() == "up" else -0.06
-	_place_sprite_at_body_depth(weapon_sprite, depth_offset)
+	_place_sprite_at_body_depth(weapon_sprite, depth_offset, true)
 
 
 func place_weapon_fx_behind_body(effect_sprite: SpriteBase3D) -> void:
@@ -2082,7 +2082,7 @@ func place_weapon_fx_behind_body(effect_sprite: SpriteBase3D) -> void:
 	_place_sprite_at_body_depth(effect_sprite, 0.06)
 
 
-func _place_sprite_at_body_depth(sprite: SpriteBase3D, depth_offset: float) -> void:
+func _place_sprite_at_body_depth(sprite: SpriteBase3D, depth_offset: float, above_world: bool = false) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null or not is_instance_valid(sprite):
 		return
@@ -2102,7 +2102,12 @@ func _place_sprite_at_body_depth(sprite: SpriteBase3D, depth_offset: float) -> v
 		return
 	var origin_depth := (ray_origin - camera.global_position).dot(-camera.global_basis.z)
 	sprite.global_position = ray_origin + ray * ((depth - origin_depth) / along)
-	sprite.no_depth_test = false
+	if above_world:
+		sprite.no_depth_test = true
+		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		sprite.render_priority = 121 if depth_offset < 0.0 else 119
+	else:
+		sprite.no_depth_test = false
 
 
 func get_melee_attack_direction() -> Vector3:
