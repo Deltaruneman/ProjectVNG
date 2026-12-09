@@ -37,7 +37,7 @@ func run() -> void:
 		if lesson.step == 2: break
 	Input.action_release("right")
 	await ticks(4)
-	check(lesson.step == 2 and lesson._walked >= 3, "movement advances directly to melee without obsolete jump lesson")
+	check(lesson.step == 2 and lesson._walked >= 2, "movement advances directly to melee without obsolete jump lesson")
 	await key(KEY_SPACE)
 	await ticks(8)
 	check(lesson.step == 2 and player.is_on_floor(), "retired jump input cannot block or advance tutorial")
@@ -47,6 +47,7 @@ func run() -> void:
 		if player.position.x >= 19.5: break
 	Input.action_release("right")
 	await idle()
+	print("PRACTICE_MELEE_APPROACH pos=",player.global_position," dummy=",lesson._dummy.global_position," step=",lesson.step)
 	var before_hits: int = lesson._hits
 	lesson._dummy.get_node("Direction/HurtArea3D").take_damage(Vector3.RIGHT, 1, player)
 	await ticks(2)
@@ -54,14 +55,15 @@ func run() -> void:
 	await key_down(KEY_J, true)
 	for i in 360:
 		await ticks(1)
-		if lesson.step == 3: break
+		if lesson._advance_pending: break
 	await key_down(KEY_J, false)
-	check(lesson.step == 3 and lesson._hits == 3, "held J actual three dummy contacts complete step3")
+	await ticks(65)
+	check(lesson.step == 3 and lesson._hits == 2, "held J actual two dummy contacts complete step3")
 	check(not lesson._spawner._started and not lesson._gate.is_open, "melee alone does not unlock or spawn wave")
 	await capture("practice-melee-done")
 	await manager.change_stage(PATH,"f1_start",false)
 	await boot(false)
-	check(lesson.step == 3 and lesson._hits == 3, "partial practice progress survives scene reload")
+	check(lesson.step == 3 and lesson._hits == 2, "partial practice progress survives scene reload")
 	await idle()
 	Input.action_press("down")
 	await key_down(KEY_SHIFT,true)
@@ -117,6 +119,7 @@ func run() -> void:
 	await idle()
 	check(lesson._checkpoint.overlaps_body(player), "native walk arrives inside real checkpoint interaction")
 	await press_f()
+	await ticks(45)
 	check(lesson.step == 8 and lesson._spawner._started, "actual F at checkpoint begins exactly one sample wave after all7steps")
 	check(manager._checkpoint_progress.unlocked_skills.has("active_wind_1"), "checkpoint snapshots learned spell before combat retry")
 	check(not lesson._dummy.visible and not lesson._dummy.is_in_group("enemies"), "dummy removed from combat autoaim during wave")
@@ -132,6 +135,20 @@ func run() -> void:
 	var previous = weakref(stage)
 	player.invincible = false
 	player.get_node("Direction/HurtArea3D").take_damage(Vector3.RIGHT,999)
+	# Current game waits for the native revive choice rather than auto-respawning.
+	for i in 600:
+		await ticks(1)
+		if stage.has_node("ReviveMenu"): break
+	var revive: Button = stage.get_node("ReviveMenu").get("_revive")
+	check(revive.is_visible_in_tree() and paused, "native revive menu waits for player choice")
+	var point := revive.get_global_transform_with_canvas() * (revive.size * 0.5)
+	for down in [true,false]:
+		var mouse := InputEventMouseButton.new()
+		mouse.position = point
+		mouse.button_index = MOUSE_BUTTON_LEFT
+		mouse.pressed = down
+		root.push_input(mouse,true)
+		await ticks(2)
 	for i in 1200:
 		await ticks(1)
 		if is_instance_valid(manager.current_stage) and manager.current_stage != stage and not manager.is_changing(): break
@@ -250,14 +267,14 @@ func buy(book: Node, title: String) -> void:
 
 func wait_sample() -> void:
 	for i in 900:
-		if not lesson._spawner._spawning_wave and lesson._spawner._remaining.size() == 3: return
+		if not lesson._spawner._spawning_wave and lesson._spawner._remaining.size() == 1: return
 		await ticks(1)
 	check(false,"sample wave becomes live")
 
 func verify_wave() -> void:
 	var enemies: Array = lesson._enemies.get_children().filter(func(n): return n is CharacterBody3D and n.get("health") != null and n.health > 0)
-	check(enemies.size() == 3 and lesson._spawner.config.waves.size() == 1, "exactly3 live enemies in one finite wave")
-	check(enemies.filter(func(n): return n.scene_file_path.ends_with("skeleton_warrior.tscn")).size() == 2 and enemies.filter(func(n): return n.scene_file_path.ends_with("skeleton_mage.tscn")).size() == 1, "native2melee plus1ranged composition")
+	check(enemies.size() == 1 and lesson._spawner.config.waves.size() == 1, "exactly1 live enemy in one finite wave")
+	check(enemies.filter(func(n): return n.scene_file_path.ends_with("skeleton_warrior.tscn")).size() == 1 and enemies.filter(func(n): return n.scene_file_path.ends_with("skeleton_mage.tscn")).size() == 0, "native1melee without ranged pressure")
 	check(enemies.all(func(n): return n.exp_point_drop == 0), "all sample enemies have no XP drops")
 	check(not lesson._gate.is_open, "exit stays locked until whole wave dies")
 	var before: Array = enemies.map(func(n): return n.global_position)
@@ -273,7 +290,7 @@ func action_key(action: String) -> void:
 
 func _spawn_verified(_current: int, total: int) -> void:
 	var actors: Array = lesson._enemies.get_children()
-	check(total == 3 and lesson._spawner._pending_spawns == 0, "single sample batch contains all3enemies at spawn signal")
+	check(total == 1 and lesson._spawner._pending_spawns == 0, "single sample batch contains the single warrior at spawn signal")
 	check(actors.all(func(actor): return actor._combat_room == stage.get_node("B1/Room1")), "sample enemies inherit native whole-room aggro")
 	check(actors.all(func(actor): return lesson._spawner._flat_distance(actor.global_position,player.global_position) >= 5.0), "sample spawn respects actual5m player clearance")
 

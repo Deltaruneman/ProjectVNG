@@ -78,3 +78,6 @@ pixel_size = 0.01
 billboard = 1
 text = "Checkpoint activated."
 font_size = 40
+
+[node name="CollisionShape3D" parent="SolidBody"]
+disabled = true

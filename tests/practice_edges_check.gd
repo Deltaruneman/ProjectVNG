@@ -79,6 +79,7 @@ func run() -> void:
 		key.pressed = down
 		Input.parse_input_event(key)
 		await ticks(3)
+	await ticks(70)
 	check(lesson.step == 7, "remapped E performs real native cast and advances lesson")
 	check(not lesson._spawner._started, "remapped skill still cannot skip checkpoint F")
 	print("PRACTICE_EDGES_RESULT ", checks-failures,"/",checks," FAILURES=",failures)

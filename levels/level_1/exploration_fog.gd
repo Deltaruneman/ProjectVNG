@@ -1,6 +1,7 @@
 extends Node3D
 ## Room discovery: entering an area reveals it permanently; unknown areas stay concealed.
 const REGIONS := preload("res://levels/level_1/visibility_regions.gd")
+const FLOOR_CLIP_SHADER := preload("res://levels/level_1/floor_visibility.gdshader")
 var _regions = REGIONS.new()
 var _active_region := -1
 var _seal: Node3D
@@ -77,7 +78,7 @@ func setup() -> void:
 		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		material.vertex_color_use_as_albedo = true
-		material.albedo_color = Color(0.012, 0.015, 0.025, 1)
+		material.albedo_color = Color.WHITE
 		plane.material = material
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D
@@ -91,7 +92,10 @@ func setup() -> void:
 			multi.set_instance_color(i,Color.WHITE)
 		fog.multimesh = multi
 		add_child(fog)
-		_floors.append({"grid":grid, "fog":fog, "points":centers, "alpha":[]})
+		fog.hide() # Logical mask bookkeeping only; no opaque black cover is rendered.
+		var floor_data := _clip_floor(grid, centers)
+		floor_data.merge({"grid":grid, "fog":fog, "points":centers, "alpha":[]})
+		_floors.append(floor_data)
 	for candidate in _stage.find_children("*", "Node3D", true, false):
 		if candidate is BasementRoom:
 			_rooms.append(candidate)
@@ -104,6 +108,49 @@ func setup() -> void:
 	_update_discovery()
 	_scan_visuals()
 	_update_visuals(1.0)
+
+
+func _clip_floor(grid: GridMap, points: Array[Vector3]) -> Dictionary:
+	# Private render copies retain every item ID/name/shape/transform and parent.
+	# Clip hidden floor fragments so the existing BG_CANVAS paint shows through.
+	var minimum := Vector2i(floori(points[0].x / 2), floori(points[0].z / 2))
+	var maximum := minimum
+	for point in points:
+		var cell := Vector2i(floori(point.x / 2), floori(point.z / 2))
+		minimum = minimum.min(cell)
+		maximum = maximum.max(cell)
+	var size := maximum - minimum + Vector2i.ONE
+	var image := Image.create(size.x, size.y, false, Image.FORMAT_R8)
+	image.fill(Color.BLACK)
+	var texture := ImageTexture.create_from_image(image)
+	var source: MeshLibrary = grid.mesh_library
+	var copy := source.duplicate() as MeshLibrary
+	var used: Dictionary = {}
+	for cell in grid.get_used_cells(): used[grid.get_cell_item(cell)] = true
+	for item: int in used:
+		var original := source.get_item_mesh(item)
+		if original == null: continue
+		var mesh := original.duplicate() as Mesh
+		for surface in mesh.get_surface_count():
+			var prior := original.surface_get_material(surface) as BaseMaterial3D
+			var material := ShaderMaterial.new()
+			material.shader = FLOOR_CLIP_SHADER
+			material.set_shader_parameter("visibility_mask", texture)
+			material.set_shader_parameter("mask_origin", Vector2(minimum))
+			material.set_shader_parameter("mask_size", Vector2(size))
+			if prior != null:
+				material.set_shader_parameter("floor_tint", prior.albedo_color)
+				material.set_shader_parameter("floor_roughness", prior.roughness)
+				material.set_shader_parameter("floor_metallic", prior.metallic)
+				material.set_shader_parameter("uv_scale", Vector2(prior.uv1_scale.x, prior.uv1_scale.y))
+				material.set_shader_parameter("uv_offset", Vector2(prior.uv1_offset.x, prior.uv1_offset.y))
+				material.set_shader_parameter("use_vertex_color", prior.vertex_color_use_as_albedo)
+				material.set_shader_parameter("has_floor_texture", prior.albedo_texture != null)
+				if prior.albedo_texture != null: material.set_shader_parameter("floor_texture", prior.albedo_texture)
+			mesh.surface_set_material(surface, material)
+		copy.set_item_mesh(item, mesh)
+	grid.mesh_library = copy
+	return {"library":source,"clipped_library":copy,"mask_image":image,"mask_texture":texture,"mask_origin":minimum}
 
 func reveal_room(_room: BasementRoom) -> void:
 	# Encounter triggers must not reveal an adjacent room before the threshold.
@@ -252,6 +299,7 @@ func _scan_visuals() -> void:
 func _visual_is_shown(visual: VisualInstance3D) -> bool:
 	# The near-seal message belongs to the visible side of the locked boundary.
 	if is_instance_valid(_seal) and visual == _seal.get_node("SealLabel"): return true
+	if is_instance_valid(_seal) and _seal.is_ancestor_of(visual) and bool(visual.get_meta("fairy_seal_effect",false)): return true
 	if _annex_locked(_visibility_point(visual)): return false
 	if bool(visual.get_meta("camera_wall_visual",false)):
 		return _wall_borders_visible_floor(visual)
@@ -317,7 +365,8 @@ func _update_visuals(_delta: float) -> void:
 			if not _stage.is_ancestor_of(enemy) or not enemy is EnemyCharacter: continue
 			enemy.set_meta("mentor_fog_hidden", not _visible_regions.has(_regions.region_at(enemy.global_position)))
 	for floor: Dictionary in _floors:
-		floor.fog.visible = floor.grid.is_visible_in_tree()
+		floor.fog.hide()
+		var mask_changed := false
 		if floor.alpha.is_empty(): floor.alpha.resize(floor.points.size()); floor.alpha.fill(1.0)
 		for i in floor.points.size():
 			# Only entered areas and their exact wall footprint may clear the floor mask.
@@ -325,6 +374,10 @@ func _update_visuals(_delta: float) -> void:
 			if next_alpha == floor.alpha[i]: continue
 			floor.alpha[i] = next_alpha
 			floor.fog.multimesh.set_instance_color(i, Color(1,1,1,floor.alpha[i]))
+			var cell := Vector2i(floori(floor.points[i].x / 2), floori(floor.points[i].z / 2)) - (floor.mask_origin as Vector2i)
+			(floor.mask_image as Image).set_pixelv(cell, Color.WHITE if next_alpha == 0.0 else Color.BLACK)
+			mask_changed = true
+		if mask_changed: (floor.mask_texture as ImageTexture).update(floor.mask_image)
 
 func _process(delta: float) -> void:
 	if _floors.is_empty() or not is_instance_valid(_stage.player) or GameManager.current_stage != _stage: return
@@ -350,6 +403,9 @@ func _process(delta: float) -> void:
 		GameManager.save_game()
 
 func _exit_tree() -> void:
+	for floor: Dictionary in _floors:
+		if is_instance_valid(floor.grid) and floor.grid.mesh_library == floor.clipped_library:
+			floor.grid.mesh_library = floor.library
 	for gate in _annex_gates:
 		if is_instance_valid(gate): gate.visible = bool(_annex_gates[gate])
 	for visual in _visuals.keys():

@@ -1,0 +1,66 @@
+[
+  {
+    "file": "comfort-final.exit",
+    "purpose": "Focused engine exit0"
+  },
+  {
+    "file": "comfort-final.log",
+    "purpose": "Final65 actual-scene timing/skip/decline runtime and known diagnostics"
+  },
+  {
+    "file": "comfort-import-console.log",
+    "purpose": "Isolated editor import before final UI fit refinement"
+  },
+  {
+    "file": "edges-verified.err",
+    "purpose": "Final8 edge/remap evidence and exit"
+  },
+  {
+    "file": "edges-verified.exit",
+    "purpose": "Final8 edge/remap evidence and exit"
+  },
+  {
+    "file": "edges-verified.out",
+    "purpose": "Final8 edge/remap evidence and exit"
+  },
+  {
+    "file": "historical-runs.zip",
+    "purpose": "Excluded intermediate/no-result/raw diagnostic history"
+  },
+  {
+    "file": "n187-comfort-inscription-1280x720.png",
+    "purpose": "Rendered full3slot replacement/decline/defer controls, viewport encoded in name"
+  },
+  {
+    "file": "n187-comfort-inscription-720x1280.png",
+    "purpose": "Rendered full3slot replacement/decline/defer controls, viewport encoded in name"
+  },
+  {
+    "file": "n187-comfort-tutorial-1280x720.png",
+    "purpose": "Rendered tutorial objective/skip, viewport encoded in name"
+  },
+  {
+    "file": "n187-comfort-tutorial-720x1280.png",
+    "purpose": "Rendered tutorial objective/skip, viewport encoded in name"
+  },
+  {
+    "file": "practice-verified.err",
+    "purpose": "Final68 full tutorial/shared dialogue/death/revive/retry evidence and exit"
+  },
+  {
+    "file": "practice-verified.exit",
+    "purpose": "Final68 full tutorial/shared dialogue/death/revive/retry evidence and exit"
+  },
+  {
+    "file": "practice-verified.out",
+    "purpose": "Final68 full tutorial/shared dialogue/death/revive/retry evidence and exit"
+  },
+  {
+    "file": "README.txt",
+    "purpose": "Evidence index, environment and limitations"
+  },
+  {
+    "file": "source-hashes.json",
+    "purpose": "Ten production/trial code-resource SHA256 pairs"
+  }
+]

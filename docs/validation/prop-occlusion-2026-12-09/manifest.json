@@ -1,0 +1,82 @@
+[
+  {
+    "file": "b2-checkpoint.png",
+    "purpose": "Actual B2 pillar readability"
+  },
+  {
+    "file": "b3-checkpoint.png",
+    "purpose": "Actual B3 pillar readability"
+  },
+  {
+    "file": "barrel-player-visible.png",
+    "purpose": "DecorProp existing asset fade and live collider"
+  },
+  {
+    "file": "checkpoint-after.png",
+    "purpose": "Final B1 stone+runes fade to reveal Foxy"
+  },
+  {
+    "file": "checkpoint-before.png",
+    "purpose": "Reported B1 checkpoint obstruction reproduced"
+  },
+  {
+    "file": "doorway-player-visible.png",
+    "purpose": "Foreground doorway/frame fades during actual Player movement"
+  },
+  {
+    "file": "historical-runs.zip",
+    "purpose": "Excluded intermediate diagnostic history"
+  },
+  {
+    "file": "prop-after.err",
+    "purpose": "Final36 actual3floor fade/collision/F-save/restore checks; exit0"
+  },
+  {
+    "file": "prop-after.exit",
+    "purpose": "Final36 actual3floor fade/collision/F-save/restore checks; exit0"
+  },
+  {
+    "file": "prop-after.out",
+    "purpose": "Final36 actual3floor fade/collision/F-save/restore checks; exit0"
+  },
+  {
+    "file": "prop-before.err",
+    "purpose": "Original baseline with9real fade failures and1fixture-key failure; exit1"
+  },
+  {
+    "file": "prop-before.exit",
+    "purpose": "Original baseline with9real fade failures and1fixture-key failure; exit1"
+  },
+  {
+    "file": "prop-before.out",
+    "purpose": "Original baseline with9real fade failures and1fixture-key failure; exit1"
+  },
+  {
+    "file": "prop-practice.err",
+    "purpose": "Final-source68 full tutorial/shared speech/death/retry checks; exit0"
+  },
+  {
+    "file": "prop-practice.exit",
+    "purpose": "Final-source68 full tutorial/shared speech/death/retry checks; exit0"
+  },
+  {
+    "file": "prop-practice.out",
+    "purpose": "Final-source68 full tutorial/shared speech/death/retry checks; exit0"
+  },
+  {
+    "file": "README.txt",
+    "purpose": "Evidence index, environment and limits"
+  },
+  {
+    "file": "source-hashes.json",
+    "purpose": "Seven source/trial code/resource SHA256 pairs"
+  },
+  {
+    "file": "prop_occlusion_check.gd.txt",
+    "purpose": "Archived now-retired prior fade verification fixture, superseded at user request"
+  },
+  {
+    "file": "prop_occlusion_check.gd.uid.txt",
+    "purpose": "Historical fixture UID, retired with script"
+  }
+]

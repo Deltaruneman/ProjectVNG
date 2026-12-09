@@ -1,0 +1,161 @@
+extends "res://tests/basement_fixture_helpers.gd"
+const PATH := "res://levels/level_1/basement_1.tscn"
+var actor: Node
+var rig: Node
+var occlusion: Node
+
+func run() -> void:
+	if not "PropOcclusion" in OS.get_user_data_dir():
+		quit(3)
+		return
+	manager = root.get_node("GameManager")
+	manager.stage_changed.connect(_quiet)
+	root.get_node("SaveSystem").save_path = "user://prop-occlusion.json"
+	manager.reset()
+	manager.flags["story_possession"] = true
+	manager.flags["story_basement_practice"] = true
+	manager.skill_points = 3
+	manager.spend_skill_point("form_wind","wind")
+	manager.spend_skill_point("active_wind_1")
+	manager.flags["b1_practice_v2"] = {"step":7}
+	manager.change_stage(PATH,"f1_start",false)
+	stage = await loaded(PATH)
+	actor = stage.player
+	actor.invincible = true
+	rig = stage.camera_rig
+	occlusion = rig._wall_occlusion
+	stage.get_node("ArcanaRewards").set_process(false)
+	await ticks(12)
+	var lesson = stage.get_node("B1/Onboarding")
+	lesson.set_process(false) # Isolate readability from the separately tested tutorial wave.
+	var checkpoint: Area3D = stage.get_node("B1/Checkpoint_start")
+	var stone: MeshInstance3D = checkpoint.get_node("PillarVisual")
+	var runes: MeshInstance3D = stone.get_node("Runes")
+	var stone_original := stone.material_override
+	var rune_original := runes.material_override
+	var shape: CollisionShape3D = checkpoint.get_node("CollisionShape3D")
+	var original_shape := shape.shape
+	var original_transform := shape.transform
+	check(rig.wall_occlusion_fade_enabled, "Basement opts in to foreground-wall readability")
+	await place(checkpoint.global_position)
+	await ticks(55)
+	check(occlusion._meshes.has(stone) and occlusion._meshes.has(runes), "checkpoint Area and both visible meshes registered")
+	check(alpha(stone) < 0.3, "stone fades at screenshot overlap")
+	check(alpha(runes) < 0.3, "custom shader runes fade with stone")
+	check((rune_original as ShaderMaterial).get_shader_parameter("active_mix") > 0.9, "active rune animation survives fade")
+	check(shape.shape == original_shape and shape.transform == original_transform and checkpoint.collision_layer == 0 and checkpoint.collision_mask == 2, "checkpoint trigger shape and masks unchanged")
+	check(checkpoint.overlaps_body(actor), "actual Player still overlaps native save area")
+	await capture("prop-checkpoint-overlap")
+	await press_f()
+	check(manager.checkpoint_id == "f1_start" and manager.checkpoint_stage == PATH, "native F checkpoint save still works when faded")
+	var saved: Variant = root.get_node("SaveSystem").load_data()
+	check(saved is Dictionary and str(saved.get("checkpoint","")) == "f1_start", "native checkpoint persisted to isolated disk")
+	var start: Vector3 = actor.global_position
+	Input.action_press("down")
+	await ticks(55)
+	Input.action_release("down")
+	await ticks(40)
+	check(actor.global_position.distance_to(start) > 2.5, "real Player walks out of checkpoint overlap")
+	check(stone.material_override == stone_original and is_equal_approx(alpha(stone),1.0), "stone restores exact authored material when clear")
+	check(runes.material_override == rune_original and is_equal_approx(alpha(runes),1.0), "rune shader alpha restores while preserving material identity")
+	check(occlusion._grids.values().any(func(state): return state.records.any(func(record): return record.blend > 0.5)), "foreground doorway wall fades instead of hiding walking Player")
+	await capture("prop-checkpoint-clear")
+	await place(checkpoint.global_position + Vector3(0,0,-0.7))
+	await ticks(40)
+	check(alpha(stone) < 0.3 and alpha(runes) < 0.3, "standing behind checkpoint fades complete pillar")
+	rig.set_physics_process(false)
+	await ticks(5)
+	check(is_equal_approx(alpha(stone),1.0) and is_equal_approx(alpha(runes),1.0), "camera handoff restores stone and shader")
+	rig.set_physics_process(true)
+	await ticks(40)
+	check(alpha(stone) < 0.3, "returning player camera fades blocker again")
+	paused = true
+	await ticks(8)
+	check(alpha(stone) < 0.3, "pause retains readable overlapping Player")
+	paused = false
+	# Existing asset / real DecorProp builder; its visual is a sibling of its collider.
+	var prop := DecorProp.new()
+	prop.name = "FixtureBarrel"
+	prop.model = load("res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_large.gltf")
+	prop.collision_size = Vector3(1.7,2.0,1.7)
+	prop.position = Vector3(17,1,18)
+	stage.add_child(prop)
+	var meshes := mesh_children(prop)
+	check(not meshes.is_empty(), "actual DecorProp internal generated mesh exists")
+	var originals: Array = meshes.map(func(mesh): return mesh.get_active_material(0))
+	await place(Vector3(17,1,16.7))
+	await ticks(55)
+	check(meshes.all(func(mesh): return occlusion._meshes.has(mesh)), "DecorProp internal children registered despite sibling collider")
+	check(meshes.all(func(mesh): return alpha(mesh) < 0.3), "visible foreground barrel fades on Player sightline")
+	check(originals.all(func(material): return material is BaseMaterial3D and is_equal_approx(material.albedo_color.a,1.0)), "shared barrel asset materials never changed")
+	var body: StaticBody3D = prop._built.get_children().filter(func(n): return n is StaticBody3D)[0]
+	check(body.collision_layer == 1 and body.get_child(0).shape.size == Vector3(1.7,2.0,1.7), "decor collider stays enabled and unchanged")
+	var before: Vector3 = actor.global_position
+	Input.action_press("down")
+	await ticks(30)
+	Input.action_release("down")
+	await ticks(3)
+	check(actor.global_position.z < 17.2, "real Player still collides with faded barrel")
+	check(actor.global_position.distance_to(before) < 0.9, "fade does not let Player walk through prop")
+	await capture("prop-barrel-blocking")
+	await place(Vector3(21,1,16.7))
+	await ticks(40)
+	check(meshes.all(func(mesh): return is_equal_approx(alpha(mesh),1.0)), "off-sightline prop restores opacity")
+	check(meshes.all(func(mesh): return mesh.get_active_material(0) == originals[meshes.find(mesh)]), "decor restores exact original material resources")
+	prop.hide()
+	await place(Vector3(17,1,16.7))
+	await ticks(35)
+	check(not prop.visible and meshes.all(func(mesh): return is_equal_approx(alpha(mesh),1.0)), "authored hidden prop stays hidden and opaque internally")
+	prop.show()
+	await ticks(35)
+	check(meshes.all(func(mesh): return alpha(mesh) < 0.3), "visible prop resumes fade after hidden state")
+	prop.queue_free()
+	await ticks(35)
+	check(occlusion._meshes.keys().all(func(mesh): return is_instance_valid(mesh)), "removed prop leaves no stale mesh entries")
+	await place(checkpoint.global_position)
+	await ticks(35)
+	manager.save_game()
+	manager.change_stage(PATH,"f1_start",false)
+	stage = await loaded(PATH)
+	await ticks(35)
+	var new_checkpoint = stage.get_node("B1/Checkpoint_start")
+	check(manager.checkpoint_id == "f1_start" and new_checkpoint._is_current(), "scene reload retains real activated checkpoint")
+	for config in [["res://levels/level_1/basement_2.tscn","f2_start","story_b2_arrival"],["res://levels/level_1/basement_3.tscn","f3_start","story_b3_arrival"]]:
+		manager.flags[config[2]] = true
+		manager.change_stage(config[0],config[1],false)
+		stage = await loaded(config[0])
+		actor = stage.player
+		rig = stage.camera_rig
+		stage.get_node("ArcanaRewards").set_process(false)
+		var point: Node3D
+		for candidate in get_nodes_in_group("checkpoints"):
+			if stage.is_ancestor_of(candidate) and candidate.id == config[1]: point = candidate
+		check(point != null and rig.wall_occlusion_fade_enabled, config[1] + " actual floor has wall fade and native checkpoint")
+		if point != null:
+			await place(point.global_position)
+			await ticks(55)
+			check(alpha(point.get_node("PillarVisual")) < 0.3 and alpha(point.get_node("PillarVisual/Runes")) < 0.3, config[1] + " real pillar reveals Player")
+			await press_f()
+			check(manager.checkpoint_id == config[1], config[1] + " native save still works")
+			await capture("prop-" + config[1])
+	print("PROP_OCCLUSION_RESULT ",checks-failures,"/",checks," FAILURES=",failures)
+	quit(0 if failures == 0 else 1)
+
+func alpha(mesh: MeshInstance3D) -> float:
+	var material := mesh.get_active_material(0)
+	if material is BaseMaterial3D: return material.albedo_color.a
+	if material is ShaderMaterial:
+		var value: Variant = material.get_shader_parameter("camera_occlusion_alpha")
+		return float(value) if value != null else 1.0
+	return 1.0
+
+func mesh_children(node: Node) -> Array[MeshInstance3D]:
+	var found: Array[MeshInstance3D] = []
+	for child in node.get_children(true):
+		if child is MeshInstance3D: found.append(child)
+		found.append_array(mesh_children(child))
+	return found
+
+func _quiet(scene: Node) -> void:
+	scene.child_entered_tree.connect(func(child: Node) -> void:
+		if child.name == "MentorGuide": child._automatic_dialogue = false)

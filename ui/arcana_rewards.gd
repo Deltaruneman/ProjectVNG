@@ -1,5 +1,6 @@
 extends CanvasLayer
 ## Rewards are claimed once per floor; three active inscriptions follow the run across stages.
+const SKIPPED := "skipped"
 const RUN_SLOTS_KEY := "arcana_inscriptions:slots"
 const FX = preload("res://scenes/player/battle_vfx.gd")
 const BLESSINGS := {
@@ -47,7 +48,7 @@ func _ready() -> void:
 	var saved: Variant = GameManager.flags.get(_key, {})
 	if saved is Dictionary:
 		for room: Variant in saved:
-			if str(saved[room]) in BLESSINGS:
+			if str(saved[room]) in BLESSINGS or str(saved[room]) == SKIPPED:
 				choices[str(room)] = str(saved[room])
 	_restore_run_slots()
 	_build_ui()
@@ -196,6 +197,17 @@ func inscribe(id: String, index: int) -> bool:
 	GameManager.save_game()
 	pending.erase(_room)
 	cooldowns.clear()
+	prepare_offers()
+	_refresh_badge()
+	inscriptions_changed.emit()
+	return true
+
+func skip_reward() -> bool:
+	if not can_inscribe() or not is_open or _room.is_empty() or not pending.has(_room) or choices.has(_room): return false
+	choices[_room] = SKIPPED
+	GameManager.flags[_key] = choices.duplicate()
+	GameManager.save_game()
+	pending.erase(_room)
 	prepare_offers()
 	_refresh_badge()
 	inscriptions_changed.emit()

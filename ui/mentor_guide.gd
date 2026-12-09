@@ -199,6 +199,8 @@ func _maybe_speak() -> void:
 func _speak() -> void:
 	var story := _stage.get_node_or_null("BasementStory")
 	if story == null or story.busy or Dialogic.current_timeline != null or get_tree().paused or not _stage.player.can_interact(): return
+	var practice := _stage.get_node_or_null("B1/Onboarding")
+	if practice != null and practice.is_practice_active() and not practice.mentor_dialogue_allowed(): return
 	_spoken_hints[_hint_id] = true
 	_hint_remaining = 0.0
 	_sprite.play("pages")

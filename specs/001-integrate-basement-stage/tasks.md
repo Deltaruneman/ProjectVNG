@@ -3377,3 +3377,59 @@ Direct user follow-up: secret walls need visible discovery hints; mini-boss wall
 - [x] B1 Slime/B2 Warden walls require both annex room1 and room2 clear flags; either flag alone rejects actual F. Existing six walls use native open/persist logic and suppress hints after opening/reload.
 - [x] Isolated rendered Godot4.7.2 Compatibility/ANGLE fixture60/60, exit0, no Script/Parse Error. Covers all6 B1/B2 doors, locked/eligible copy/render layers, real F, native barrier removal, disk flags and scene reload; four mini-boss before/ready captures inspected. Source/trial5-file hashes match and scoped diff check passes.
 - [ ] Controlled flag progression, not natural full two-room combat; no manual full campaign/Web/mobile or independent reviewer acceptance. Fog-lock toggling/distant-camera matrix not separately exercised in this fixture; source keeps the existing fog policy. Existing vendor/shutdown diagnostics remain. Evidence docs/validation/annex-wall-hints-2026-12-09; no production saves, generators, commit/push or tracked-cache edits.
+
+
+## Tutorial comfort and optional inscriptions — 2026-12-09 (before implementation)
+Direct user request: decline an inscription, skip tutorial, ease tutorial, and let actions finish before the next blocking book dialogue. Bao tutorial/book/UI; Lam/Quan existing B1 local encounter/gate interface, directly user-authorized scope, no independent owner/reviewer agreement. Initial diff only tracked .godot/uid_cache.bin, preserve it. AC: decline persists per floor without changing equipped slots; defer retains reward; skip during practice/book-owned dialogue/guided learning opens native exit, stops pending/live sample enemies, persists DONE without grants or changes to learned skills/SP/checkpoint schema; next tutorial conversation waits for grounded idle/run after the action plus grace. Ease to 2m movement/2 melee hits/0.5m dash and one warrior (no mage), retain actual actions and native learning/checkpoint. Verify isolated actual B1 dialogue timing, pointer skip/decline, wave cancellation, reload, portrait/landscape and relevant regressions. No production save, source cache edit, generator, commit/push or inferred acceptance. Status pending.
+
+
+
+### Tutorial comfort — final task state, 2026-12-09
+- [x] Optional skip in practice, owned tutorial dialogue and guided skill book; safely open/save exit/DONE, cancel pending/live sample without rewards or SP spending.
+- [x] Queued successful action completes before next blocking book speech, with grounded safe-state/grace; real melee/dash/cast timing checked.
+- [x] Easier local thresholds2m/2hits/0.5m and single warrior sample; native lesson/checkpoint/legacy numeric IDs retained.
+- [x] Explicit decline current inscription, persist "skipped", keep defer, three equipped slots and effect cooldowns; responsive full replacement controls.
+- [x] Final native focused65/65, full tutorial/shared speech/death/revive/retry68/68, edges/remap8/8; exits0, no Script/Parse Error in final lanes. Final images inspected,10source/trial hash pairs match; detailed historical diagnostics/evidence in validation and cumulative journal.
+- [ ] Natural newcomer/full-campaign balance, physical mobile/Web/Safari, full cross-floor decline matrix and independent owner/reviewer acceptance remain unverified. No commit/push; initial tracked cache modification preserved.
+
+
+## Foxy obscured by props/checkpoint — 2026-12-09 (before implementation)
+Direct user screenshot: B1 checkpoint stone/runes cover Foxy during tutorial checkpoint lesson. Bao camera readability; Lam/Quan existing checkpoint/DecorProp visual integration directly user-requested, no independent owner acceptance. Preserve all dirty tutorial changes/docs/cache. Static: wall fade is disabled by authored scene policy; mesh registry only recognizes StaticBody parent/children, missing checkpoint Area3D and DecorProp sibling collider; custom rune shader also has no alpha hook. Scope camera-local prop catalog/group bounds and local fades independent of wall opt-in, explicit rune shader alpha; no collision/save/checkpoint/map/AI changes. AC actual B1 center/behind checkpoint reveals body, restore after walking away, stone+runes fade together while active rune animation/save/F work; actual DecorProp meshes (including internal generated children) fade only on Player sightline, retain exact shared materials/collider/fog/layers; walls remain opaque under existing policy. Rendered baseline/final B1 plus prop overlap/movement, restore/pause/camera handoff/reload and relevant tutorial regression in disposable project/private user data. No generator/source-cache edit/production save/commit/push. Implementation/verification pending.
+
+
+
+### Readability scope refinement — 2026-12-09
+Rendered movement after the checkpoint fix exposed a second related obstruction: the B1 southern doorway wall/frame completely hides Foxy. User's current request is player visibility, so the prior opaque-wall opt-out is superseded for Basement1/2/3 only. Add existing wall_occlusion_fade_enabled=true on their CameraRig nodes; do not change wall geometry/collision/region/fog/history. Existing foreground-centerline wall fade/restore logic remains. Expand actual rendered check to doorway approach plus checkpoint in each of3Basement stages. Initial prop-only29/29 did not establish doorway readability; retain it as intermediate, rerun final sources.
+
+
+
+### Foxy object obstruction — final task state, 2026-12-09
+- [x] Reproduced actual B1 checkpoint obstruction; register Area checkpoint + internally built DecorProp visuals, fade complete prop with rune shader and restore exact material/activation.
+- [x] Rendered walking exposed a second doorway/frame obstruction; enable existing foreground-wall fade in Basement1/2/3, with original collision/geometry/fog/gate rules.
+- [x] Actual3floor/rendered36/36 + final-source full tutorial68/68, engine exits0, no Script/Parse Error in final lanes.6images inspected,7source/trial hashes match; evidence docs/validation/prop-occlusion-2026-12-09.
+- [ ] Full campaign/all props/angles, Garden/Castle visual matrix, mobile/Web/Safari/performance and independent reviewer acceptance remain unverified. Existing vendor/anchor/shutdown diagnostics retained; no commit/push/cache hand edit/production save.
+
+
+## Seal VFX + remove occlusion fading / solid checkpoint — 2026-12-09 (before implementation)
+User requests an attractive effect at the Fairy seal warning, then explicitly removes the newly added fade-when-covering-Player feature and states checkpoint is a solid object with its own collision. Preserve tutorial/inscription work and cumulative evidence. Bao VFX/camera integration, Lam/Quan seal/checkpoint visual/physics boundary directly user-authorized; no independent owner review claimed.
+Scope: undo only previous five-file prop/shader/three-floor fade implementation after confirming diffs are exclusively that group; retire its now-obsolete new test to historical evidence without deleting prior runtime records. Existing baseline camera code remains and Basement wall fade returns disabled. Source checkpoint currently only has an Area save trigger (not a blocking body), so add a separate StaticBody/Box matching stone AABB1.6x2.33x1.18 while retaining trigger/save/Spawn; disable it on inherited legacy checkpoint whose pillar is hidden.
+VFX: inspect existing pixelfx rune-circle / force-field candidates, reuse a looping magic sigil/motes effect on the public seal boundary; preserve hidden annex art/floors, exact warning, collision, boss unlock and save flags. New effect receives a narrowly scoped fog exemption, no general fog reveal; remove/hide on unlock, pause normally. No slash/ice-shield changes, no new combat reward/damage or portal. AC opacity stays1/no new fade hooks; actual Player blocked by solid pillar on four sides, can approach/F-save and spawn safely/finish tutorial; B1/B2 seal locked VFX visible/animated on public side, foreign hidden geometry stays hidden, physical lock retained, existing boss flag unlock removes effect and opens native route. Disposable rendered Godot/custom saves, focused physics/state/visual checks plus relevant tutorial regression. No generator, production save/cache hand edit, commit/push or invented aesthetic acceptance. Implementation/validation pending.
+
+
+
+### User direction correction — 2026-12-09
+User explicitly requests all new seal effects rotated90degrees. Apply to every B1/B2 rune sprite using a camera-facing basis with90degree roll (shader billboard disabled so it cannot discard the roll), lift sigil centers1.4m to keep the rotated vertical ring above the floor. No other combat/projectile effects rotated. Prior53/53 focused run and ongoing tutorial cover unrotated effect; final rendered orientation/visibility regression required. All opacity/collider steering retained.
+
+
+
+### Transparent unknown areas — 2026-12-09 (before implementation)
+User asks concealed areas show the gameplay background instead of black. Current black MultiMesh covers still-visible floor geometry; merely lowering its alpha would reveal unknown floors, contrary to concealment. Scope ExplorationFog private floor mesh/material copies with per-cell visibility texture and alpha-scissor shader, keeping native GridMaps/children/item IDs/collision shapes and existing reveal/fog/save predicates. Hide the old black-cover rendering while retaining logical alpha records for integrations. Unseen floors become actual alpha holes revealing existing BG_CANVAS paint; actors/walls/annexes remain concealed. Restore original mesh libraries on controller exit. Add rendered background-pixel comparison and private library/collision invariants, rerun focused seal/solid and tutorial. No new map generation, source MeshLibrary edits, production save, cache hand edits or independent acceptance. All FX90degree/opaque checkpoint steering remains.
+
+
+
+### Seal / transparency / solid checkpoint — final task state, 2026-12-09
+- [x] Dedicated purple pixelfx loops at both Fairy seals, every new sprite rotated90degrees; exact warning, animation/pause, physical lock, unlock and reload checked.
+- [x] User-requested prior fade feature removed; opaque checkpoint has separate solid collider while Area/F save, four-side approach, safe Spawn, native Annex arrivals/respawns and legacy hidden checkpoint remain usable.
+- [x] Black concealed-floor cover replaced by true alpha-scissor holes showing existing gameplay background; concealed geometry remains hidden, collider/item transforms/source resources preserved.
+- [x] Final rendered76/76 + full tutorial68/68, both native exits0, no script/shader/parse errors; pixelfx1/1 checker passes. Six captures inspected and actual B1/B2/B3 background pixels compared. Detailed source hashes/file purposes/history in validation and docs/validation/seal-vfx-solid-checkpoint-2026-12-09.
+- [ ] Full campaign/natural boss combat, every angle/save/material, Garden/Castle visual matrix, mobile/Web/Safari/performance and independent acceptance remain unverified. Existing engine/vendor diagnostics recorded; no commit/push or production-save/cache hand edit.

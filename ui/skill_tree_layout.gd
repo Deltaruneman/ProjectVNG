@@ -240,6 +240,16 @@ func begin_guided_upgrade_tutorial() -> bool:
 	return true
 
 
+func cancel_guided_upgrade_tutorial() -> void:
+	_guided_tutorial_active = false
+	_guided_tutorial_step = ""
+	_tutorial_overlay.hide()
+
+func _skip_practice() -> void:
+	var stage := GameManager.current_stage
+	var practice := stage.get_node_or_null("B1/Onboarding") if is_instance_valid(stage) else null
+	if practice != null: practice.skip_tutorial()
+
 func is_guided_upgrade_tutorial_complete() -> bool:
 	return not _guided_tutorial_active and _guided_tutorial_step == "complete"
 
@@ -289,6 +299,16 @@ func _build_tutorial_spotlight() -> void:
 	_tutorial_hint.add_theme_constant_override("outline_size", 5)
 	_tutorial_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tutorial_overlay.add_child(_tutorial_hint)
+	var skip := Button.new()
+	skip.name = "SkipTutorial"
+	skip.text = "Bỏ qua hướng dẫn"
+	skip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	skip.offset_left = -245
+	skip.offset_top = -65
+	skip.offset_right = -20
+	skip.offset_bottom = -20
+	skip.pressed.connect(_skip_practice)
+	_tutorial_overlay.add_child(skip)
 
 
 func _guided_target() -> Control:
@@ -1481,6 +1501,7 @@ func _build_arcana_page() -> void:
 	_reward_detail.text = "Chọn một ấn để xem trước, rồi xác nhận."
 	if arcana == null: return
 	arcana.prepare_offers()
+	_reward_stack.get_node("RewardActions/SkipInscription").visible = not arcana.pending.is_empty() and arcana.can_inscribe()
 	if _arcana_selection not in arcana.offers:
 		_arcana_selection = ""
 		_arcana_destination = -1
@@ -1502,8 +1523,8 @@ func _build_arcana_page() -> void:
 	if not arcana.can_inscribe():
 		_reward_grid.add_child(_label("Chờ giao chiến và hội thoại kết thúc.",22,Color("e0d9ed")))
 	elif arcana.offers.is_empty():
-		_reward_grid.add_child(_label("ĐÃ KHẮC ẤN\nĐóng sách để tiếp tục hành trình.",24,Color("f4d584")))
-		_reward_detail.text = "Ấn đã có hiệu lực. Chúc bạn may mắn ở tầng tiếp theo!"
+		_reward_grid.add_child(_label("ĐÃ XỬ LÝ PHẦN THƯỞNG\nĐóng sách để tiếp tục hành trình.",24,Color("f4d584")))
+		_reward_detail.text = "Các ấn đang dùng được giữ lại. Chúc bạn may mắn ở tầng tiếp theo!"
 	else:
 		for id: String in arcana.offers:
 			_offer_card(id,arcana)
@@ -1655,7 +1676,7 @@ func _build_reward_panel() -> void:
 	_reward_detail = _label("",18,Color("ded2e9"))
 	_reward_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_reward_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var bottom := HBoxContainer.new()
+	var bottom := VBoxContainer.new()
 	bottom.name = "RewardActions"
 	bottom.add_theme_constant_override("separation",14)
 	_reward_stack.add_child(bottom)
@@ -1666,6 +1687,17 @@ func _build_reward_panel() -> void:
 	_style_book_button(close)
 	close.add_theme_font_size_override("font_size",18)
 	close.pressed.connect(func() -> void: set_open(false))
+	var skip := Button.new()
+	skip.name = "SkipInscription"
+	skip.text = "BỎ ẤN NÀY"
+	skip.tooltip_text = "Bỏ phần thưởng lần này và giữ nguyên các ấn đang dùng."
+	skip.custom_minimum_size.y = 48
+	_style_book_button(skip)
+	skip.add_theme_font_size_override("font_size",18)
+	skip.pressed.connect(func() -> void:
+		var rewards := _arcana_controller()
+		if not _transitioning and rewards != null and rewards.skip_reward(): set_open(false))
+	bottom.add_child(skip)
 	bottom.add_child(close)
 	_reward_panel.hide()
 
@@ -1706,3 +1738,8 @@ func _layout_reward() -> void:
 			if card is Button:
 				card.custom_minimum_size = Vector2(0,164 if portrait else 320)
 				_layout_offer(card)
+	# Action rows and wrapped descriptions can exceed the base design height.
+	var fitted := design.max(_reward_panel.get_combined_minimum_size())
+	_reward_panel.size = fitted
+	_reward_panel.scale = Vector2.ONE * minf(view.x*0.92/fitted.x,view.y*0.92/fitted.y)
+	_reward_panel.position = (view - fitted*_reward_panel.scale)*0.5

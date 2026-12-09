@@ -1,6 +1,8 @@
 extends CanvasLayer
 ## Scene-local practice objective; never consumes gameplay input or owns pause.
 const ART := preload("res://ui/arcana_theme.gd")
+signal skip_requested
+var _skip: Button
 var _root: Control
 var _card: PanelContainer
 var _heading: Label
@@ -38,6 +40,12 @@ func _ready() -> void:
 	_progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(_progress)
 	_feedback = _label(column, 13, Color("91efce"))
+	_skip = Button.new()
+	_skip.name = "SkipTutorial"
+	_skip.text = "Bỏ qua hướng dẫn"
+	_skip.custom_minimum_size.y = 38
+	_skip.pressed.connect(func() -> void: skip_requested.emit())
+	column.add_child(_skip)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 
@@ -59,7 +67,14 @@ func present(index: int, title: String, hint: String, feedback: String) -> void:
 	_feedback.text = feedback
 	_feedback.visible = not feedback.is_empty()
 	_progress.value = visible_index
+	_skip.visible = index < 9
 	_layout()
+
+func set_dialogue_mode(active: bool) -> void:
+	# The shared Dialogic style captures clicks at layer 105.
+	layer = 106 if active else 40
+	for item in [_heading, _task, _progress, _feedback]: item.visible = not active
+	if not active: _feedback.visible = not _feedback.text.is_empty()
 
 func _layout() -> void:
 	if _root == null: return
