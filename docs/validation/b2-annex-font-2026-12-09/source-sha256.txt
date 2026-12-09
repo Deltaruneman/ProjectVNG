@@ -1,0 +1,89 @@
+
+Algorithm : SHA256
+Hash      : AB1D661501AE7BBCAD6F4688C54478450C5E9AF06873234B9F105D59FB283846
+Path      : D:\VNG\ProjectVNG\levels\level_1\basement_1.tscn
+
+Algorithm : SHA256
+Hash      : 2209DED5EAA6EC125332FA60C98AE44050FCC25F1D3D570DDD10C25E616DBA61
+Path      : D:\VNG\ProjectVNG\levels\level_1\basement_2.tscn
+
+Algorithm : SHA256
+Hash      : 96028B1D5B4AC2FFB5CD803C3FA41BF0912C60E481FD3334BDA55F45CB5B204F
+Path      : D:\VNG\ProjectVNG\levels\level_1\basement_expansion\arrival.gd
+
+Algorithm : SHA256
+Hash      : 53EC974F8B03A27E8F8E2E5DAB278EA4D5702B92F423CC2569D7ACE729F9D249
+Path      : D:\VNG\ProjectVNG\levels\level_1\basement_expansion\arrival.gd.uid
+
+Algorithm : SHA256
+Hash      : 198B4777A6C0A4C3E00D0EB94F4B4E25457548DFA22922770BEE7F659375848E
+Path      : D:\VNG\ProjectVNG\levels\level_1\basement_expansion\fairy_passage.gd
+
+Algorithm : SHA256
+Hash      : EF4D86B32F1FE70A1DDD415E5F59E07F94B053529C70EFD71D249F58841D6619
+Path      : D:\VNG\ProjectVNG\levels\level_1\basement_expansion\fairy_seal.gd
+
+Algorithm : SHA256
+Hash      : DA1806F4A78A3C7C87912D2DD1C953B7EBD497886F5FC18D8A4181BBA7869604
+Path      : D:\VNG\ProjectVNG\levels\level_1\basement_compact\route_guide.gd
+
+Algorithm : SHA256
+Hash      : EEEA5387F8040E123A66F89BE74F3BD13456AAC58D0E8A6F4B3370A75DBCFB5D
+Path      : D:\VNG\ProjectVNG\levels\level_1\exploration_fog.gd
+
+Algorithm : SHA256
+Hash      : BE73D723216D37C441B19BCD86F584FBCD92F79C7FF7A974C5A648CDED1EE05B
+Path      : D:\VNG\ProjectVNG\scripts\autoload\game_manager.gd
+
+Algorithm : SHA256
+Hash      : E2E1E74D499F6BB394F5A05D921CD1F03065B584E9E54D97F6FBBEBDA7382AAF
+Path      : D:\VNG\ProjectVNG\ui\ui_fonts.gd
+
+Algorithm : SHA256
+Hash      : 556D4180D421E218D7000D7147CDF75848D66B117DA45E2469ED56D8F60F9120
+Path      : D:\VNG\ProjectVNG\ui\area_name_hud.gd
+
+Algorithm : SHA256
+Hash      : 2FA02C1F4395509001C052804F1A1C7186D3CD5DAF88275E89B36A2BC7C19DBC
+Path      : D:\VNG\ProjectVNG\ui\inventory_menu.gd
+
+Algorithm : SHA256
+Hash      : 53EB04A50B98611E2020E0E9DAFE55CF513D36C96C751201934EDC3A04157F94
+Path      : D:\VNG\ProjectVNG\ui\skill_tree_layout.gd
+
+Algorithm : SHA256
+Hash      : F5B17AAAF0A8DD2F7D3FF3073C80AF2EC944E292C05FB8EA2D8168E6F45064CB
+Path      : D:\VNG\ProjectVNG\ui\mini_map\model.gd
+
+Algorithm : SHA256
+Hash      : 6AB4D48FFB3780774D5CC8B41F94D5E897467E9AB169F75914C633003650A33B
+Path      : D:\VNG\ProjectVNG\tests\dark_fairy_annex_check.gd
+
+Algorithm : SHA256
+Hash      : 87AB0166AAAB3DB55C385E71BE6340148655A454D7D2EA0CD60D9D1647E0F0FC
+Path      : D:\VNG\ProjectVNG\tests\basement_compact_check.gd
+
+Algorithm : SHA256
+Hash      : F49FDDE5962047DBDEE1A9CCBCE2C9741573FA98626309A2E4FCA80FD1253B0C
+Path      : D:\VNG\ProjectVNG\tests\gateway_merge_check.gd
+
+Algorithm : SHA256
+Hash      : 20230797804E0556FBC0BB6A67B51A251892E06DA45E9E03B26421F71AC8D6A9
+Path      : D:\VNG\ProjectVNG\docs\validation\b2-annex-font-2026-12-09\b2-annex-font-check.gd
+
+Algorithm : SHA256
+Hash      : 47A1C72676B249CC87DA39C2EC6798B70F2722893C573D268CB339DCA4D4D0A2
+Path      : D:\VNG\ProjectVNG\docs\validation\b2-annex-font-2026-12-09\b2-annex-font-check.tscn
+
+Algorithm : SHA256
+Hash      : 306941C62C22E3AD52CFF5FB98F9F9C033526B49F1918807645DE7D4CA5BE35D
+Path      : D:\VNG\ProjectVNG\docs\validation\b2-annex-font-2026-12-09\font-layout-check.gd
+
+Algorithm : SHA256
+Hash      : CBE0A38EA66E99E4B586ACF07C24F4A3755DADEE717DE4DC00506FF41B81F685
+Path      : D:\VNG\ProjectVNG\docs\validation\b2-annex-font-2026-12-09\font-layout-check.tscn
+
+Algorithm : SHA256
+Hash      : 29F2D7B3F428BDA2E18580890620138D7D4F7E68C43C7F4ED0BEE31A0DF92BFE
+Path      : D:\VNG\ProjectVNG\docs\validation\door-foot-clearance-2026-12-09\door-foot-check.gd
+

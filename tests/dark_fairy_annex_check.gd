@@ -4,6 +4,7 @@ const BASE := "res://levels/level_1/basement_%d.tscn"
 func load_floor(f: int, spawn := "") -> void:
 	manager.change_stage(BASE % f, spawn, false)
 	stage = await loaded(BASE % f)
+	stage.get_node("ArcanaRewards").set_process(false) # Automatic reward UI is outside this route fixture.
 	var guide := get_first_node_in_group("control_guide")
 	if guide != null: guide._close.pressed.emit()
 	stage.player.invincible = true
@@ -17,10 +18,12 @@ func travel(node: Node, target: int, at: Vector3) -> void:
 	var hp: float = stage.player.health
 	await press_f()
 	stage = await loaded(BASE % target)
+	stage.get_node("ArcanaRewards").set_process(false)
 	stage.player.set_physics_process(false)
 	check(stage.player.global_position.distance_to(at) < 0.5, "F correct named arrival in B%d annex" % target)
 	check(stage.player.health == hp, "stair transition preserves health")
-	check(manager.checkpoint_id == "f%d_start" % target, "native floor checkpoint preserved")
+	var expected_checkpoint := "b%d_annex_entry" % target if target in [1,2] else "f%d_start" % target
+	check(manager.checkpoint_id == expected_checkpoint, "native arrival checkpoint preserved")
 	await ticks(12)
 	check(stage.scene_file_path == BASE % target and not manager.is_changing(), "no automatic return bounce")
 
@@ -42,9 +45,11 @@ func run() -> void:
 		stage.player.global_position = seal.to_global(Vector3(0, 5, -2))
 		check(stage.player.test_move(stage.player.global_transform, seal.global_basis * Vector3(0, 0, 4)), "B%d double-jump height cannot bypass seal" % f)
 		stage.player.global_position = previous
-		var link = stage.get_node("B1/Expansion/ReturnToAnnexB2" if f == 1 else "B2/Expansion/ToAnnexB1")
-		await place(link.global_position + Vector3.UP * 0.2)
-		check(not link.get_node("Door").visible and not link._prompt.visible and not link._someone_can_interact(), "B%d hidden stairs have no early prompt/interaction" % f)
+		if f == 1:
+			check(not stage.has_node("B1/Expansion/ReturnToAnnexB2") and not stage.get_node("B1/Expansion/AnnexArrival").has_method("_travel"), "B1 arrival is one-way with no return stair")
+		else:
+			var locked_link = stage.get_node("B2/Expansion/ToAnnexB1")
+			check(not locked_link.get_node("Door").visible and not locked_link._prompt.visible and not locked_link._someone_can_interact(), "B2 hidden stairs have no early prompt/interaction")
 		await press_f()
 		check(not manager.is_changing(), "F cannot use locked passage")
 		await capture("n203-b%d-locked" % f)
@@ -93,20 +98,36 @@ func run() -> void:
 	await walk(PackedVector3Array([stage.player.global_position, Vector3(39, 1.2, 32)]), "walk to newly revealed B3 stairs")
 	await ticks(150) # Let native victory toast clear for visual inspection.
 	await capture("n203-b3-stairs")
+	manager.flags["b2_secret_warden_open"] = true
+	manager.flags["b2_secret_warden_clear"] = true # Restored terminal room state, not a Warden fight.
 	await travel(link, 2, Vector3(22, 1.2, 45))
+	check(not stage.has_node("B2/Expansion/ReturnToB3") and not stage.get_node("B2/Expansion/AnnexArrival").has_method("_travel"), "B2 arrival checkpoint has no return B3 portal")
+	manager.flags.erase("b2_secret_warden_clear")
 	var seal = stage.get_node("B2/FairySeal")
 	check(seal.is_open and seal._shape.disabled, "B2 old completed save unlocks seal")
 	check(stage.get_node("RouteGuide")._label.text.contains("Khám phá khu mở rộng B2"), "post-boss B2 guide describes new route")
 	await probe(seal, false, "B2 post-victory seal")
 	await capture("n203-b2-stairs")
+	check(not stage.get_node("B2/Expansion/ToAnnexB1").is_unlocked(), "Fairy victory alone does not unlock B1 descent")
+	manager.flags["b2_secret_warden_clear"] = true # Controlled local terminal-clear state; no Warden fight claim.
+	await ticks(5)
+	manager.flags["b1_secret_slime_open"] = true
+	manager.flags["b1_secret_slime_clear"] = true # Restore completed room for conditional exit/route testing.
 	await travel(stage.get_node("B2/Expansion/ToAnnexB1"), 1, Vector3(10, 1.2, 43))
 	seal = stage.get_node("B1/FairySeal")
 	check(seal.is_open and seal._shape.disabled, "B1 post-victory seal opens")
 	check(stage.get_node("RouteGuide")._label.text.contains("Khám phá khu mở rộng B1"), "post-boss B1 guide describes exploration")
 	await probe(seal, false, "B1 post-victory seal")
 	await capture("n203-b1-stairs")
-	await travel(stage.get_node("B1/Expansion/ReturnToAnnexB2"), 2, Vector3(10, 1.2, 45))
-	await travel(stage.get_node("B2/Expansion/ReturnToB3"), 3, Vector3(42, 1.2, 32))
+	check(not stage.has_node("B1/Expansion/ReturnToAnnexB2"), "no reverse portal after actual one-way arrival")
+	var finish = stage.get_node("B1/Expansion/SlimeArena/ExitToB3")
+	manager.flags.erase("b1_secret_slime_clear")
+	await ticks(3)
+	check(not finish.is_unlocked() and not finish.get_node("Door").visible, "B1 exit hidden without Slime victory")
+	manager.flags["b1_secret_slime_clear"] = true
+	await ticks(3)
+	check(finish.is_unlocked(), "B1 Slime victory unlocks final B3 exit")
+	await travel(finish, 3, Vector3(42, 1.2, 32))
 	check(stage.get_node("BasementStory")._next_route_event().is_empty(), "announcement never repeats on return")
 	manager.save_game()
 	var saved_flags: Dictionary = manager.flags.duplicate(true)

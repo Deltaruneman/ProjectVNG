@@ -29,8 +29,8 @@ const APPROACH := {
 	"castle_b2_sanctum": ["Rooms/Hall/Gate_N", "Rooms/Hall/Gate_E"],
 }
 const EXITS := {
-	"basement_1": {"B1/ExitToB2": "B2", "B1/Expansion/ReturnToAnnexB2": "Annex B2"},
-	"basement_2": {"B2/ExitToB3": "B3", "B2/Expansion/ToAnnexB1": "Annex B1", "B2/Expansion/ReturnToB3": "B3"},
+	"basement_1": {"B1/ExitToB2": "B2", "B1/Expansion/SlimeArena/ExitToB3": "B3"},
+	"basement_2": {"B2/ExitToB3": "B3", "B2/Expansion/ToAnnexB1": "Annex B1"},
 	"basement_3": {"B3/ExitToGarden": "Garden", "B3/ToAnnexB2": "Annex B2"},
 	"garden": {"Transitions/Door_from_basement": "B3", "Transitions/Door_to_castle": "Castle"},
 	"castle": {"F1/Transitions/Door_from_garden": "Garden", "F1/Stairs/AutoClimb": "F2", "F2/StairsDown": "F1", "F2/Transitions/Door_to_next": "Castle B2"},
@@ -409,7 +409,7 @@ func refresh(delta: float) -> void:
 		if marker.kind == "stairs":
 			if not is_instance_valid(marker.node):
 				continue
-			if marker.node.get_script() == FAIRY_PASSAGE and not annex_open:
+			if marker.node is FAIRY_PASSAGE and not marker.node.is_unlocked():
 				continue
 		current_markers.append(marker)
 	if _dirty:
@@ -500,6 +500,7 @@ func marker_done(marker: Dictionary) -> bool:
 		"heaven":
 			return GameManager.is_door_unlocked("castle_b2_cleared")
 		"stairs":
+			if marker.node is FAIRY_PASSAGE: return marker.node.is_unlocked()
 			var required := str(marker.node.get("required_clear_flag")) if marker.node.get("required_clear_flag") != null else ""
 			if marker.node.get("locked") == true:
 				required = str(marker.node.get("unlock_flag"))

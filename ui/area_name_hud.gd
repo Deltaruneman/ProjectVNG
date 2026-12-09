@@ -42,7 +42,7 @@ func _ready() -> void:
 	_section.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stack.add_child(_section)
 	_title = Label.new()
-	_title.add_theme_font_override("font", preload("res://assets/fonts/VT323/VT323-Regular.ttf"))
+	_title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	_title.add_theme_font_size_override("font_size", 8)
 	_title.add_theme_color_override("font_color", Color(0.96, 0.93, 0.85))
 	_title.autowrap_mode = TextServer.AUTOWRAP_OFF

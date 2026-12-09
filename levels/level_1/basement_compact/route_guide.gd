@@ -125,7 +125,10 @@ func _update_goal() -> void:
 	var active: bool = actor.health > 0 and not actor.is_talking and Dialogic.current_timeline == null
 	var exploring := GameManager.is_door_unlocked("bsm3_boss")
 	if exploring and not engaged:
-		_label.text = ("Khám phá khu mở rộng B%d" % floor_number) + (" · Lối mới xuống B1" if floor_number == 2 else " · Lối quay về B2") + optional
+		var annex_goal := "Cổng về B3 đã mở tại phòng boss" if GameManager.is_door_unlocked("b1_secret_slime_clear") else "Hạ boss bí mật để mở lối về B3"
+		if floor_number == 2:
+			annex_goal = "Cổng xuống B1 đã mở tại phòng boss" if GameManager.is_door_unlocked("b2_secret_warden_clear") else "Hạ boss bí mật để mở lối xuống B1"
+		_label.text = ("Khám phá khu mở rộng B%d · " % floor_number) + annex_goal + optional
 	_label.visible = active
 	_door.visible = active and not engaged and not exploring
 	_arrow.visible = false

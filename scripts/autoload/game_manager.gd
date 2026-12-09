@@ -434,9 +434,12 @@ func _checkpoint_basement_arrival(stage: Stage) -> void:
 	var id: String = FLOOR_CHECKPOINTS.get(stage.scene_file_path, "")
 	if id.is_empty() or has_checkpoint_conflict() or stage.player.health <= 0.0:
 		return
-	if checkpoint_stage == stage.scene_file_path and checkpoint_id == id \
+	if checkpoint_stage == stage.scene_file_path \
 			and (_arrival_from_stage.is_empty() or _arrival_from_stage == stage.scene_file_path):
-		return # Only a live arrival from another scene can refresh this snapshot.
+		# Reload/respawn must retain a valid authored checkpoint, including annex entries.
+		for point: Node in get_tree().get_nodes_in_group("checkpoints"):
+			if stage.is_ancestor_of(point) and point.get("id") == checkpoint_id:
+				return
 	var declared := 0
 	for point: Node in get_tree().get_nodes_in_group("spawn_points"):
 		if stage.is_ancestor_of(point) and point.get("id") == id \

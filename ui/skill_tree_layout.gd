@@ -654,7 +654,7 @@ func _build() -> void:
 	drag_handle.tooltip_text = "Kéo để di chuyển cửa sổ kỹ năng"
 	drag_handle.gui_input.connect(_on_book_drag_input)
 	_page_content.add_child(drag_handle)
-	var drag_hint := _label("⋮⋮  Kéo để di chuyển", 16, Color("49321f"))
+	var drag_hint := _label("Kéo để di chuyển", 16, Color("49321f"))
 	drag_hint.position = Vector2(320, 4)
 	drag_handle.add_child(drag_hint)
 
@@ -669,7 +669,7 @@ func _build() -> void:
 	left.add_child(imprint)
 	var title := _label("Cổ thư kỹ năng", 34, INK)
 	_book_title = title
-	var serif := preload("res://assets/fonts/VT323/VT323-Regular.ttf")
+	var serif := preload("res://ui/ui_fonts.gd").TITLE
 	title.add_theme_font_override("font", serif)
 	_book_serif = serif
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1141,8 +1141,8 @@ func _make_zoom_controls() -> HBoxContainer:
 	zoom_in.pressed.connect(func() -> void: _set_graph_zoom(_graph_zoom + 0.15))
 	controls.add_child(zoom_in)
 	var zoom_reset := Button.new()
-	zoom_reset.text = "↺"
-	zoom_reset.custom_minimum_size = Vector2(40.0, 36.0)
+	zoom_reset.text = "Đặt lại"
+	zoom_reset.custom_minimum_size = Vector2(72.0, 36.0)
 	zoom_reset.add_theme_font_size_override("font_size", 15)
 	zoom_reset.tooltip_text = "Đặt lại zoom"
 	_style_book_button(zoom_reset)

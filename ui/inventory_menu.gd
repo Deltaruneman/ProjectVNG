@@ -145,7 +145,7 @@ func _build() -> void:
 	header_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(header_icon)
 	_title = _label("TÚI ĐỒ", 26)
-	_title.add_theme_font_override("font", preload("res://assets/fonts/VT323/VT323-Regular.ttf"))
+	_title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	_title.add_theme_color_override("font_color", GOLD)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -155,7 +155,7 @@ func _build() -> void:
 	header.add_child(_balance)
 	var close_button := _button(header, "Đóng túi đồ", close_menu)
 	close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	close_button.custom_minimum_size.x = 132
+	close_button.custom_minimum_size.x = 176
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", 12)

@@ -107,18 +107,17 @@ func run() -> void:
 		check(door._clue_ready and door._someone_can_interact(), "boss clue responds to solved mechanism")
 		await press_f()
 		check(door.opened, "real F opens preserved secret boss")
-		var shortcut = door.reveal_root.get_node("ReturnToHall")
-		check(not shortcut._someone_can_interact(), "return unavailable before victory")
+		var shortcut = door.reveal_root.get_node("ExitToB3") if f == 1 else annex().get_node("ToAnnexB1")
+		check(not shortcut._someone_can_interact(), "boss portal unavailable before victory")
 		await walk(PackedVector3Array([stage.player.global_position, Vector3(-49, 1.2, z)]), "secret boss entrance")
 		await fight(door.reveal_root.get_node(boss))
 		await place(shortcut.global_position + Vector3.UP * 0.2)
-		check(shortcut._someone_can_interact(), "victory enables explicit F shortcut")
-		var hp: float = stage.player.health
-		var gold: int = manager.gold
-		await press_f()
-		check(stage.player.global_position.distance_to(annex().get_node("ReturnAnchor").global_position) < 0.1 and hp == stage.player.health and gold == manager.gold, "actual return shortcut keeps HP/gold and lands at main junction")
+		check(shortcut._someone_can_interact(), "victory enables explicit F boss portal")
+		# Keep this local combat/puzzle fixture on its floor; the chain fixture exercises actual F travel.
+		var next_floor := 3 if f == 1 else 1
+		check(shortcut.target_stage == "res://levels/level_1/basement_%d.tscn" % next_floor and not shortcut.target_spawn.is_empty(), "one-way boss portal targets correct next floor")
 		check(not manager.is_door_unlocked("bsm%d_room3" % f), "optional content never bypasses main boss")
-		await capture("b%d-return-main" % f)
+		await capture("b%d-boss-exit" % f)
 		manager.save_game()
 		manager.flags.erase("b%d_annex_2" % f)
 		manager.load_game()

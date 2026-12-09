@@ -1,6 +1,6 @@
 class_name CameraRig
 extends Node3D
-## Single fixed action camera. Legacy API data/signatures are inert compatibility only.
+## Fixed action camera with a timed-ascent cinematic. Legacy view APIs remain inert.
 ## Stage retains the target / Camera3D / snap_to_target contract.
 ## Stage opt-ins control wall height and whether camera occlusion may fade walls.
 
@@ -72,6 +72,10 @@ var _aim_pointer := Vector2.ZERO
 var _aim_pointer_valid := false
 var _follow_height := 0.0
 var _wall_occlusion: Node
+var _stair_shot_blend := 0.0
+var _stair_shot_yaw := 0.0
+var _stair_cinematic: Node
+var _stair_shot_age := 0.0
 
 ## Compatibility only: old callers cannot revive removed camera implementations.
 func set_view_mode(_mode: ViewMode) -> void:
@@ -179,6 +183,9 @@ func movement_vector(input: Vector2) -> Vector3:
 
 func snap_to_target() -> void:
 	clear_screen_shake()
+	_stair_shot_blend = 0.0
+	_stair_shot_age = 0.0
+	_stair_shot_yaw = yaw
 	if not is_instance_valid(target):
 		return
 	_apply_fixed_view()
@@ -190,6 +197,7 @@ func snap_to_target() -> void:
 	reset_physics_interpolation()
 
 func _process(delta: float) -> void:
+	_update_stair_shot(delta)
 	_update_screen_shake(delta)
 	if get_tree().paused and is_instance_valid(target):
 		_place_camera()
@@ -231,9 +239,36 @@ func _safe_fraction(origin: Vector3, motion: Vector3) -> float:
 func _boom_direction() -> Vector3:
 	return Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch))
 
+func _update_stair_shot(delta: float) -> void:
+	if get_tree().paused:
+		return
+	var direction := Vector3.ZERO
+	if _can_control() and target.has_method("stair_camera_direction"):
+		direction = target.call("stair_camera_direction")
+	var weight := 1.0 - exp(-5.0 * delta)
+	if not direction.is_zero_approx():
+		if not is_instance_valid(_stair_cinematic):
+			_stair_cinematic = preload("res://scenes/camera/stair_cinematic.gd").new()
+			_stair_cinematic.rig = self
+			add_child(_stair_cinematic)
+		# Side profile with a little trailing angle: the ascent reads left to right.
+		var side := (direction.cross(Vector3.UP) - direction * 0.25).normalized()
+		var shot_yaw := atan2(side.x, side.z)
+		_stair_shot_yaw = shot_yaw if _stair_shot_blend < 0.001 else lerp_angle(_stair_shot_yaw, shot_yaw, weight)
+	_stair_shot_blend = lerpf(_stair_shot_blend, 0.0 if direction.is_zero_approx() else 1.0, weight)
+	if _stair_shot_blend < 0.001:
+		_stair_shot_blend = 0.0
+		_stair_shot_age = 0.0
+	else:
+		_stair_shot_age += delta
+
 func _place_camera(_check_shoulder_collision: bool = false) -> void:
-	var boom := _boom_direction()
-	camera.global_position = global_position + boom * current_distance + _shake_offset
+	var shot_yaw := lerp_angle(yaw, _stair_shot_yaw, _stair_shot_blend)
+	var shot_pitch := lerpf(pitch, deg_to_rad(12.0), _stair_shot_blend)
+	var boom := Vector3(sin(shot_yaw) * cos(shot_pitch), sin(shot_pitch), cos(shot_yaw) * cos(shot_pitch))
+	var breathing := sin(_stair_shot_age * 0.7) * 0.15
+	var distance := lerpf(current_distance, 9.0 + breathing, _stair_shot_blend)
+	camera.global_position = global_position + boom * distance + _shake_offset
 	camera.global_basis = Basis.looking_at(-boom)
 
 func _release_mouse() -> void:

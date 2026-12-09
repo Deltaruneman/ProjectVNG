@@ -333,6 +333,18 @@ func is_climbing_ladder() -> bool:
 	return is_climbing_stairs() and _ladder_climb
 
 
+## Presentation direction for the timed tower ascent; ordinary routes/ladders keep gameplay framing.
+func stair_camera_direction() -> Vector3:
+	if not is_climbing_stairs() or _ladder_climb or _stair_speed_override <= 0.0 \
+			or _stair_route[-1].y < global_position.y + 0.65:
+		return Vector3.ZERO
+	for point in _stair_route:
+		var horizontal := Vector3(point.x - global_position.x, 0.0, point.z - global_position.z)
+		if horizontal.length() > 0.35:
+			return horizontal.normalized()
+	return Vector3.ZERO
+
+
 func stop_automatic_stairs() -> void:
 	_stair_route.clear()
 	_stair_speed_override = -1.0
@@ -999,8 +1011,10 @@ func _view_direction() -> String:
 	var active_camera := get_viewport().get_camera_3d()
 	if active_camera == null or not active_camera.get_parent() is CameraRig:
 		return BaseCharacter.direction_from_input(Vector2(_orbit_facing.x, _orbit_facing.z))
-	var rig := active_camera.get_parent() as CameraRig
-	var facing_in_view := _orbit_facing.rotated(Vector3.UP, -rig.yaw)
+	# The cinematic lens can turn while the gameplay/input yaw stays fixed.
+	var lens_back := active_camera.global_basis.z
+	var lens_yaw := atan2(lens_back.x, lens_back.z)
+	var facing_in_view := _orbit_facing.rotated(Vector3.UP, -lens_yaw)
 	return BaseCharacter.direction_from_input(Vector2(facing_in_view.x, facing_in_view.z))
 
 

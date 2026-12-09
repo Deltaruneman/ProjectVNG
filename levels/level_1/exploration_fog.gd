@@ -3,6 +3,9 @@ extends Node3D
 const REGIONS := preload("res://levels/level_1/visibility_regions.gd")
 var _regions = REGIONS.new()
 var _active_region := -1
+var _seal: Node3D
+var _annex_regions: Dictionary = {}
+var _annex_cells: Dictionary = {}
 var _visible_regions: Dictionary = {}
 var _visited_seeds: Dictionary = {}
 var _visited_key := ""
@@ -92,6 +95,7 @@ func setup() -> void:
 			_rooms.append(candidate)
 			candidate.entered.connect(reveal_room.bind(candidate))
 	_regions.build(_stage, _floors)
+	_build_annex_regions()
 	_update_discovery()
 	_scan_visuals()
 	_update_visuals(1.0)
@@ -110,7 +114,27 @@ func reveal_region(bounds: AABB) -> void:
 		for point: Vector3 in floor.points:
 			if bounds.has_point(Vector3(point.x,bounds.get_center().y,point.z)): _discover(point)
 
+func _annex_side(point: Vector3) -> bool:
+	if not is_instance_valid(_seal): return false
+	var seal := _seal.global_position
+	return point.x < seal.x and absf(point.z - seal.z) < 35.0 and point.z >= seal.z - 5.0
+
+func _build_annex_regions() -> void:
+	_seal = _stage.find_child("FairySeal", true, false) as Node3D
+	if _seal == null: return
+	for floor: Dictionary in _floors:
+		var explicit_annex := "/Expansion/" in ("/" + str(_stage.get_path_to(floor.grid)))
+		for point: Vector3 in floor.points:
+			if not explicit_annex and not _annex_side(point): continue
+			_annex_cells[_regions.cell(point)] = true
+			var region: int = _regions.regions.get(_regions.cell(point), -1)
+			if region >= 0: _annex_regions[region] = true
+
+func _annex_locked(point: Vector3) -> bool:
+	return is_instance_valid(_seal) and not GameManager.is_door_unlocked("bsm3_boss") and (_annex_side(point) or _annex_cells.has(_regions.cell(point)))
+
 func is_visible_at(point: Vector3) -> bool:
+	if _annex_locked(point): return false
 	var key: Vector3i = _regions.cell(point)
 	if _regions.regions.has(key): return _visible_regions.has(_regions.regions[key])
 	if _regions.seams.has(key):
@@ -123,7 +147,7 @@ func _select_region() -> bool:
 	# Separate entered-area seeds from old radial/reveal/cinematic history.
 	var stored: Variant = GameManager.flags.get(_visited_key,{})
 	if stored is Dictionary: _visited_seeds.merge(stored,false)
-	if next >= 0:
+	if next >= 0 and not _annex_locked(_stage.player.global_position):
 		var seed: String = _regions.seed_key(next)
 		if not _visited_seeds.has(seed):
 			_visited_seeds[seed] = true
@@ -136,7 +160,7 @@ func _select_region() -> bool:
 		var actor: Node3D = _cinematic_actor.get_ref() as Node3D
 		if is_instance_valid(actor) and actor.is_inside_tree():
 			var focus: int = _regions.region_at(actor.global_position)
-			if focus >= 0: visible[focus] = true
+			if focus >= 0 and not _annex_locked(actor.global_position): visible[focus] = true
 		else: _cinematic_actor = null
 	var changed := next != _active_region or visible != _visible_regions
 	_active_region = next
@@ -210,6 +234,7 @@ func _register_visual(instance_id: int) -> void:
 	_visibility_due = true
 
 func is_content_visible_at(point: Vector3) -> bool:
+	if _annex_locked(point): return false
 	return _visible_regions.has(_regions.region_at(point))
 
 func _scan_visuals() -> void:
@@ -220,6 +245,9 @@ func _scan_visuals() -> void:
 		if visual is Light3D and not _lights.has(visual): _lights[visual] = visual.light_cull_mask
 
 func _visual_is_shown(visual: VisualInstance3D) -> bool:
+	# The near-seal message belongs to the visible side of the locked boundary.
+	if is_instance_valid(_seal) and visual == _seal.get_node("SealLabel"): return true
+	if _annex_locked(_visibility_point(visual)): return false
 	if bool(visual.get_meta("camera_wall_visual",false)):
 		return _wall_borders_visible_floor(visual)
 	return is_content_visible_at(_visibility_point(visual))
@@ -277,7 +305,7 @@ func _update_visuals(_delta: float) -> void:
 		if floor.alpha.is_empty(): floor.alpha.resize(floor.points.size()); floor.alpha.fill(1.0)
 		for i in floor.points.size():
 			# Only entered areas and their exact wall footprint may clear the floor mask.
-			var next_alpha := 0.0 if is_visible_at(floor.points[i]) or _visible_wall_floor.has(_cell_key(floor.points[i])) else 1.0
+			var next_alpha := 0.0 if not _annex_locked(floor.points[i]) and (is_visible_at(floor.points[i]) or _visible_wall_floor.has(_cell_key(floor.points[i]))) else 1.0
 			if next_alpha == floor.alpha[i]: continue
 			floor.alpha[i] = next_alpha
 			floor.fog.multimesh.set_instance_color(i, Color(1,1,1,floor.alpha[i]))

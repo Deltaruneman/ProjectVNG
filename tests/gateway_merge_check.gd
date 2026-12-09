@@ -41,7 +41,7 @@ func run() -> void:
 				if not opened: gate.close(false)
 		if floor_index == 1:
 			check(stage.get_node("B1/Onboarding")._gate == stage.get_node("B1/Room1/Gates/Exit1"), "mandatory practice retains its real exit gate")
-			check(stage.has_node("B1/Expansion/WardenStores/Boxes") and stage.has_node("B1/ReturnToAnnexB2") == false and stage.has_node("B1/Expansion/ReturnToAnnexB2"), "current puzzle and Fairy passage preserved")
+			check(stage.has_node("B1/Expansion/WardenStores/Boxes") and stage.has_node("B1/ReturnToAnnexB2") == false and stage.has_node("B1/Expansion/AnnexArrival") and not stage.has_node("B1/Expansion/ReturnToAnnexB2"), "current puzzle and one-way Fairy arrival preserved")
 			check(stage.get_node("B1/Expansion/RelicVaultDoor").ossuary == stage.get_node("B1/Expansion/Ossuary"), "Vault adapter uses relocated current Ossuary")
 		var chest = chest_scene.instantiate()
 		chest.chest_id = "n209-floor-%d" % floor_index

@@ -3,6 +3,8 @@ extends InteractiveArea3D
 @export var id := ""
 @export_file("*.tscn") var target_stage := ""
 @export var target_spawn := ""
+## Additional local victory required after the shared Dark Fairy seal opens.
+@export var required_clear_flag := ""
 @export var caption := "Xuống B2 · khu mở rộng"
 var _transitioning := false
 
@@ -15,8 +17,11 @@ func _ready() -> void:
 	interacted.connect(_travel)
 	_refresh()
 
+func is_unlocked() -> bool:
+	return GameManager.is_door_unlocked("bsm3_boss") and (required_clear_flag.is_empty() or GameManager.is_door_unlocked(required_clear_flag))
+
 func _someone_can_interact() -> bool:
-	if not GameManager.is_door_unlocked("bsm3_boss") or _transitioning or GameManager.is_changing() or get_tree().paused or Dialogic.current_timeline != null:
+	if not is_unlocked() or _transitioning or GameManager.is_changing() or get_tree().paused or Dialogic.current_timeline != null:
 		return false
 	for actor in get_overlapping_bodies():
 		if actor is Player and actor.health > 0 and actor.can_interact(): return true
@@ -26,7 +31,7 @@ func _process(_delta: float) -> void:
 	_refresh()
 
 func _refresh() -> void:
-	$Door.visible = GameManager.is_door_unlocked("bsm3_boss")
+	$Door.visible = is_unlocked()
 	var eligible := _someone_can_interact()
 	_prompt.visible = eligible
 	set_process_unhandled_input(eligible)

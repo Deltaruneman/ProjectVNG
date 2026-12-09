@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/boss_room.tscn" id="n188_room"]
 [ext_resource type="Script" uid="uid://bu14ahiytxobr" path="res://levels/level_1/basement_compact/route_guide.gd" id="n190_guide"]
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/two_seal_room.tscn" id="n190_puzzle"]
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/return_passage.tscn" id="n190_return"]
+[ext_resource type="Script" path="res://levels/level_1/basement_expansion/arrival.gd" id="n203_arrival"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
@@ -586,10 +586,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49, 0, 45)
 clear_flag = "b2_secret_warden_clear"
 clear_reward_chest_id = "b2_secret_warden_reward"
 
-[node name="ReturnToHall" parent="B2/Expansion/SealedArena" unique_id=1934649549 node_paths=PackedStringArray("destination") instance=ExtResource("n190_return")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 1, 45)
-required_clear_flag = "b2_secret_warden_clear"
-destination = NodePath("../../ReturnAnchor")
 
 [node name="SealedArenaDoor" parent="B2/Expansion" unique_id=669958871 node_paths=PackedStringArray("reveal_root") instance=ExtResource("n187_secret")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -32, 1, 45)
@@ -601,18 +597,27 @@ reveal_root = NodePath("../SealedArena")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 1.2, 45)
 
 [node name="ToAnnexB1" parent="B2/Expansion" unique_id=1598431390 instance=ExtResource("n203_passage")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 1, 45)
 id = "b2_annex_from_b1"
 target_stage = "res://levels/level_1/basement_1.tscn"
 target_spawn = "b1_annex_from_b2"
 caption = "Xuống B1 · khu mở rộng"
+required_clear_flag = "b2_secret_warden_clear"
 
-[node name="ReturnToB3" parent="B2/Expansion" unique_id=1534737086 instance=ExtResource("n203_passage")]
+[node name="AnnexArrival" type="Node3D" parent="B2/Expansion" unique_id=1534737086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1, 45)
+script = ExtResource("n203_arrival")
 id = "b2_annex_from_b3"
-target_stage = "res://levels/level_1/basement_3.tscn"
-target_spawn = "b3_annex_return"
-caption = "Trở về B3"
+
+[node name="Spawn" type="Marker3D" parent="B2/Expansion/AnnexArrival"]
+position = Vector3(3, 0.2, 0)
+
+[node name="Checkpoint_entry" parent="B2/Expansion" instance=ExtResource("r_checkpoint")]
+position = Vector3(22, 1, 45)
+id = "b2_annex_entry"
+
+[node name="Spawn" parent="B2/Expansion/Checkpoint_entry" index="2"]
+position = Vector3(1.5, 0.2, 0)
 
 [node name="FairySeal" parent="B2" unique_id=1424741919 instance=ExtResource("r_gate")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25, 1, 45)
