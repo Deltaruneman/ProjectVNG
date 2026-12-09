@@ -1,0 +1,100 @@
+extends "res://tests/door-foot-check.gd"
+var fog: Node
+func quiet(scene: Node) -> void:
+    for child_name in ["BasementStory", "ArcanaRewards"]:
+        var child := scene.get_node_or_null(child_name)
+        if child: child.set_process(false)
+func refresh() -> void:
+    fog._update_discovery()
+    fog._scan_visuals()
+    fog._visibility_due = true
+    fog._update_visuals(1.0)
+    await ticks(4)
+func press_f() -> void:
+    for pressed in [true, false]:
+        var event := InputEventKey.new()
+        event.physical_keycode = KEY_F
+        event.keycode = KEY_F
+        event.pressed = pressed
+        Input.parse_input_event(event)
+        await ticks(3)
+func run() -> void:
+    if not OS.get_user_data_dir().contains("AnnexWallHints-20261209"):
+        get_tree().quit(3)
+        return
+    SaveSystem.save_path = "user://wall-hints.json"
+    GameManager.stage_changed.connect(quiet)
+    get_tree().current_scene = null
+    for f in [1,2]:
+        GameManager.reset()
+        for flag in ["story_possession", "story_basement_practice", "story_b1_clear", "story_b2_arrival", "story_b2_clear", "story_b3_arrival", "story_basement_annex_opened", "bsm1_room2", "bsm1_room3", "bsm2_room1", "bsm2_room2", "bsm2_room3", "bsm3_boss", "b1_annex_1", "b1_annex_2", "b2_annex_1", "b2_annex_2", "b1_secret_slime_clear", "b2_secret_warden_clear"]:
+            GameManager.flags[flag] = true
+        GameManager.flags["b1_practice_v2"] = {"step":9}
+        stage = load("res://levels/level_1/basement_%d.tscn" % f).instantiate()
+        get_tree().root.add_child(stage)
+        get_tree().current_scene = stage
+        actor = stage.player
+        actor.invincible = true
+        await ticks(30)
+        if Dialogic.current_timeline: Dialogic.end_timeline(true)
+        for guide: Node in get_tree().get_nodes_in_group("control_guide"):
+            if "_close" in guide: guide._close.pressed.emit()
+        get_tree().paused = false
+        fog = stage.get_node("ExplorationFog")
+        var boss_name := "SlimeArenaDoor" if f == 1 else "SealedArenaDoor"
+        for name in ["RelicVaultDoor", "ForgottenCacheDoor", boss_name]:
+            var door: Node3D = stage.get_node("B%d/Expansion/%s" % [f,name])
+            var first := "b%d_annex_1" % f
+            var second := "b%d_annex_2" % f
+            GameManager.flags.erase(first)
+            GameManager.flags.erase(second)
+            await place(door.global_position + door.global_basis.z * 1.8 + Vector3.UP * 0.1)
+            await refresh()
+            check(not door.opened and door._clue.visible and door._clue.layers != 0 and door._clue.is_visible_in_tree(), "B%d %s visible clue before prerequisites" % [f,name])
+            var expected := "Có vẻ cánh cổng này có thể mở được" if f == 1 and name == "RelicVaultDoor" else "Có vẻ bức tường này có thể phá vỡ được"
+            check(door._clue.text == expected and not door._prompt.visible, "B%d %s correct locked copy and single hint" % [f,name])
+            await press_f()
+            check(not door.opened and not GameManager.flags.get(door.flag,false), "B%d %s premature F rejected" % [f,name])
+            if name == boss_name:
+                capture("b%d-boss-wall-locked" % f)
+                GameManager.flags[second] = true
+                await refresh()
+                check(not door._someone_can_interact() and door._clue.visible and not door._prompt.visible, "B%d mini boss room2 alone rejected" % f)
+                await press_f()
+                check(not door.opened, "B%d room2-only F cannot break boss wall" % f)
+                GameManager.flags.erase(second)
+                GameManager.flags[first] = true
+                await refresh()
+                check(not door._someone_can_interact() and door._clue.visible, "B%d mini boss room1 alone rejected" % f)
+            GameManager.flags[first] = true
+            GameManager.flags[second] = true
+            if f == 1 and name == "RelicVaultDoor": door._show_gate(false)
+            await refresh()
+            check(door._someone_can_interact() and door._prompt.visible and door._prompt.layers != 0 and not door._clue.visible, "B%d %s eligible F replaces clue" % [f,name])
+            check(door._prompt.text == ("F: Mở cổng Vault" if f == 1 and name == "RelicVaultDoor" else "Ấn F để phá tường"), "B%d %s action copy" % [f,name])
+            if name == boss_name: capture("b%d-boss-wall-ready" % f)
+            await press_f()
+            await refresh()
+            check(door.opened and GameManager.flags.get(door.flag,false) and door.get_node("ConcealedWall").get_used_cells().is_empty(), "B%d %s actual F opens and stores flag" % [f,name])
+            check(door.get_node("WallCollision").collision_layer == 0 and not door._clue.visible and not door._prompt.visible, "B%d %s opening removes barrier and hints" % [f,name])
+            var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SaveSystem.save_path))
+            check(saved.get("flags",{}).get(door.flag,false), "B%d %s open flag saved to disk" % [f,name])
+        stage.queue_free()
+        await ticks(5)
+        stage = load("res://levels/level_1/basement_%d.tscn" % f).instantiate()
+        get_tree().root.add_child(stage)
+        get_tree().current_scene = stage
+        actor = stage.player
+        actor.invincible = true
+        await ticks(20)
+        get_tree().paused = false
+        fog = stage.get_node("ExplorationFog")
+        for name in ["RelicVaultDoor", "ForgottenCacheDoor", boss_name]:
+            var door: Node3D = stage.get_node("B%d/Expansion/%s" % [f,name])
+            await place(door.global_position + door.global_basis.z * 1.8 + Vector3.UP * 0.1)
+            await refresh()
+            check(door.opened and not door._clue.visible and not door._prompt.visible, "B%d %s reload leaves no stale hint" % [f,name])
+        stage.queue_free()
+        await ticks(5)
+    print("ANNEX_WALL_HINTS_RESULT ", checks-failures, "/", checks)
+    get_tree().quit(1 if failures else 0)

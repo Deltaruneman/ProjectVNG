@@ -591,6 +591,7 @@ clear_reward_chest_id = "b2_secret_warden_reward"
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -32, 1, 45)
 flag = "b2_secret_warden_open"
 required_clear_flag = "b2_annex_2"
+additional_clear_flags = PackedStringArray("b2_annex_1")
 reveal_root = NodePath("../SealedArena")
 
 [node name="ReturnAnchor" type="Marker3D" parent="B2/Expansion" unique_id=752375815]

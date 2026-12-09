@@ -10,6 +10,8 @@ var _visible_regions: Dictionary = {}
 var _visited_seeds: Dictionary = {}
 var _visited_key := ""
 var _lights: Dictionary = {}
+# Gate roots also own GridMaps, which are not VisualInstance3D nodes.
+var _annex_gates: Dictionary = {}
 var _cinematic_actor: WeakRef
 var discovered: Dictionary = {}
 var _stage: Stage
@@ -96,6 +98,9 @@ func setup() -> void:
 			candidate.entered.connect(reveal_room.bind(candidate))
 	_regions.build(_stage, _floors)
 	_build_annex_regions()
+	for candidate in _stage.find_children("*", "Node3D", true, false):
+		if candidate is RoomGate and "/Expansion/" in str(_stage.get_path_to(candidate)):
+			_annex_gates[candidate] = candidate.visible
 	_update_discovery()
 	_scan_visuals()
 	_update_visuals(1.0)
@@ -283,6 +288,17 @@ func _visibility_point(visual: VisualInstance3D) -> Vector3:
 	return Vector3(visual.global_position.x,_stage.player.global_position.y,visual.global_position.z)
 
 func _update_visuals(_delta: float) -> void:
+	# Hide the whole doorway, including authored GridMaps and camera copies;
+	# child render layers alone cannot conceal the original GridMap frame.
+	for gate in _annex_gates.keys():
+		if not is_instance_valid(gate):
+			_annex_gates.erase(gate)
+			continue
+		gate.visible = bool(_annex_gates[gate]) and GameManager.is_door_unlocked("bsm3_boss") and is_content_visible_at(gate.global_position)
+	# The seal sits on the public boundary. Keep only its separate warning;
+	# hiding generated art does not disable its physical barrier.
+	if is_instance_valid(_seal) and is_instance_valid(_seal._built):
+		_seal._built.hide()
 	if _visibility_due:
 		_visibility_due = false
 		_visible_wall_floor.clear()
@@ -334,6 +350,8 @@ func _process(delta: float) -> void:
 		GameManager.save_game()
 
 func _exit_tree() -> void:
+	for gate in _annex_gates:
+		if is_instance_valid(gate): gate.visible = bool(_annex_gates[gate])
 	for visual in _visuals.keys():
 		if is_instance_valid(visual): visual.layers = int(_visuals[visual])
 	for light in _lights:

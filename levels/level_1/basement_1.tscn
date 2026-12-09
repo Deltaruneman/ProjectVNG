@@ -743,6 +743,7 @@ required_clear_flag = "b1_secret_slime_clear"
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -32, 1, 43)
 flag = "b1_secret_slime_open"
 required_clear_flag = "b1_annex_2"
+additional_clear_flags = PackedStringArray("b1_annex_1")
 reveal_root = NodePath("../SlimeArena")
 
 [node name="ReturnAnchor" type="Marker3D" parent="B1/Expansion" unique_id=601672558]

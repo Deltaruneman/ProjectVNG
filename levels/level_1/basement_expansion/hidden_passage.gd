@@ -2,6 +2,7 @@ extends InteractiveArea3D
 ## Optional annex secrets use their own persistent flags, independent of old rooms.
 @export var flag := ""
 @export var required_clear_flag := ""
+@export var additional_clear_flags: PackedStringArray = []
 @export var reveal_root: Node3D
 var opened := false
 var _clue_ready := false
@@ -9,15 +10,19 @@ var _clue: Label3D
 
 func _ready() -> void:
 	super._ready()
-	_prompt.text = "F: Kiểm tra vách tường"
+	_prompt.text = "Ấn F để phá tường"
 	_prompt.font_size = 26
+	_prompt.position = Vector3(0, 2.4, 2.0)
 	interacted.connect(_discover)
 	_clue = Label3D.new()
 	_clue.font_size = 22
 	_clue.pixel_size = 0.01
 	_clue.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_clue.position.y = 2.4
-	_clue.text = "Vết nứt • có tiếng động phía sau"
+	_clue.position = _prompt.position
+	_clue.no_depth_test = true
+	_clue.width = 520.0
+	_clue.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_clue.text = "Có vẻ bức tường này có thể phá vỡ được"
 	_clue.hide()
 	add_child(_clue)
 	if bool(GameManager.flags.get(flag, false)):
@@ -25,8 +30,14 @@ func _ready() -> void:
 	elif is_instance_valid(reveal_root):
 		reveal_root.hide()
 
+func _requirements_met() -> bool:
+	if not GameManager.is_door_unlocked(required_clear_flag): return false
+	for prerequisite in additional_clear_flags:
+		if not GameManager.is_door_unlocked(prerequisite): return false
+	return true
+
 func _someone_can_interact() -> bool:
-	if opened or GameManager.is_changing() or not GameManager.is_door_unlocked(required_clear_flag):
+	if opened or GameManager.is_changing() or not _requirements_met():
 		return false
 	for actor in get_overlapping_bodies():
 		if actor is Player and actor.health > 0 and actor.can_interact():
@@ -34,14 +45,14 @@ func _someone_can_interact() -> bool:
 	return false
 
 func _process(_delta: float) -> void:
-	if not opened and not _clue_ready and GameManager.is_door_unlocked(required_clear_flag):
+	if not opened and not _clue_ready and _requirements_met():
 		_clue_ready = true
 		$LightLeak.light_color = Color(0.3, 1, 0.65)
 		$LightLeak.light_energy = 2.0
 	var eligible := _someone_can_interact()
 	_prompt.visible = eligible
 	set_process_unhandled_input(eligible)
-	_clue.visible = not opened and _clue_ready and _player_near()
+	_clue.visible = not opened and not eligible and _player_near()
 
 func _player_near() -> bool:
 	var stage = GameManager.current_stage

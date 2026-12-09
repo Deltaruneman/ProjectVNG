@@ -13,6 +13,7 @@ func _ready() -> void:
 	_gate_visual.build(6.0)
 	$Doorway.visible = opened
 	_prompt.text = "F: Mở cổng Vault"
+	_clue.text = "Có vẻ cánh cổng này có thể mở được"
 	if not opened and GameManager.is_door_unlocked(required_clear_flag):
 		_show_gate(false)
 	ossuary.cleared.connect(_show_gate.bind(true))
