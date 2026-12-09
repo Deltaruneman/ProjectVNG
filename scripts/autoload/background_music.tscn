@@ -1,9 +1,8 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="AudioStream" path="res://assets/music/keys_to_the_keep.mp3" id="1_music"]
+[ext_resource type="Script" path="res://scripts/autoload/background_music.gd" id="1_music"]
 
 [node name="BackgroundMusic" type="AudioStreamPlayer"]
 process_mode = 3
-stream = ExtResource("1_music")
-autoplay = true
 bus = &"Music"
+script = ExtResource("1_music")
