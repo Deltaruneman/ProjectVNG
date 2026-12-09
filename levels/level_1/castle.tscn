@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://dfxa6l7kn5dt7" path="res://levels/objects/door/clear_portal.gd" id="boss_clear"]
 [ext_resource type="Script" uid="uid://dx6jg276vgvdf" path="res://levels/level_1/castle_boss_stairs.gd" id="boss_stairs"]
 [ext_resource type="Script" uid="uid://ctpb3uqvjgbly" path="res://levels/level_1/castle_boss_stair_gate.gd" id="boss_stair_gate"]
+[ext_resource type="Script" path="res://levels/level_1/castle_stair_east_decor.gd" id="east_decor"]
 [ext_resource type="PackedScene" uid="uid://5xfo56cbr5k8" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/box_stacked.gltf" id="boxes"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
 [ext_resource type="Script" uid="uid://cqjxa106mwvnr" path="res://levels/level_1/castle_story.gd" id="castle_story"]
@@ -250,7 +251,7 @@ metadata/note = "Tường Castle bên trái, Gate phải và chân thang theo Ex
 
 [node name="East" parent="F1/StairsCage" unique_id=1061363511 instance=ExtResource("n180_gate")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.970042, 1, 36.5)
-script = ExtResource("boss_stair_gate")
+script = ExtResource("east_decor")
 module_count = 5
 width = 18.2
 height = 7.8
@@ -1627,7 +1628,7 @@ script = ExtResource("n180_room")
 clear_flag = "castle_executioner_defeated"
 enemies = NodePath("../UndeadExecutionerEncounter")
 entry_gates = [NodePath("../F1/ArenaGates/North"), NodePath("../F1/ArenaGates/South"), NodePath("../F1/ArenaGates/West"), NodePath("../F1/ArenaGates/East")]
-exit_gates = [NodePath("../F1/ArenaGates/Stairs"), NodePath("../F1/StairsCage/East")]
+exit_gates = [NodePath("../F1/ArenaGates/Stairs")]
 clear_reward = NodePath("../UndeadExecutionerRewardSpawn")
 clear_reward_chest_id = "castle_undead_executioner"
 

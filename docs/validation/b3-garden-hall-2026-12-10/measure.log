@@ -1,0 +1,210 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:117)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:53)
+ERROR: Cannot get path of node as it is not in a scene tree.
+   at: get_path (scene/main/node.cpp:2431)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://tests/measure.gd:12)
+ERROR: Cannot get path of node as it is not in a scene tree.
+   at: get_path (scene/main/node.cpp:2431)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://tests/measure.gd:12)
+STAGE basement_1 floor= cell=(2.0, 2.0, 2.0) wall=
+ROW z=0 runs=4..19
+ROW z=1 runs=4..19
+ROW z=2 runs=4..19
+ROW z=3 runs=4..19
+ROW z=4 runs=4..19
+ROW z=5 runs=4..19
+ROW z=6 runs=4..19
+ROW z=7 runs=4..19
+ROW z=8 runs=4..19
+ROW z=9 runs=4..19
+ROW z=10 runs=4..19
+ROW z=11 runs=4..19
+ROW z=12 runs=4..19
+ROW z=13 runs=6..10
+ROW z=14 runs=6..10
+ROW z=15 runs=-14..2,6..10
+ROW z=16 runs=-14..2,6..10
+ROW z=17 runs=-14..2,6..10
+ROW z=18 runs=-14..2,6..38
+ROW z=19 runs=-14..38
+ROW z=20 runs=-17..38
+ROW z=21 runs=-17..38
+ROW z=22 runs=-17..38
+ROW z=23 runs=-14..9,27..38
+ROW z=24 runs=-14..2,27..38,52..58
+ROW z=25 runs=-14..2,27..38,52..58
+ROW z=26 runs=-14..2,34..38,52..58
+ROW z=27 runs=-14..2,34..38,52..58
+ROW z=28 runs=-7..-5,34..58
+ROW z=29 runs=-10..-2,34..58
+ROW z=30 runs=-10..-2,34..58
+ROW z=31 runs=-10..0,34..58
+ROW z=32 runs=-10..0,34..38
+ROW z=33 runs=-10..0,34..38
+ROW z=34 runs=-10..6,34..38
+ROW z=35 runs=-10..-3,34..38
+ROW z=36 runs=-10..-3,34..38
+ROW z=37 runs=34..38
+ROW z=38 runs=29..45
+ROW z=39 runs=28..45
+ROW z=40 runs=28..45
+ROW z=41 runs=28..45
+ROW z=42 runs=28..45
+ROW z=43 runs=28..45
+ROW z=44 runs=14..45
+ROW z=45 runs=14..45
+ROW z=46 runs=14..45
+ROW z=47 runs=14..45
+ROW z=48 runs=14..45
+ROW z=49 runs=28..45
+ROW z=50 runs=28..45
+ROW z=51 runs=28..45
+ERROR: Cannot get path of node as it is not in a scene tree.
+   at: get_path (scene/main/node.cpp:2431)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://tests/measure.gd:12)
+ERROR: Cannot get path of node as it is not in a scene tree.
+   at: get_path (scene/main/node.cpp:2431)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://tests/measure.gd:12)
+STAGE basement_2 floor= cell=(2.0, 2.0, 2.0) wall=
+ROW z=0 runs=0..15
+ROW z=1 runs=0..15
+ROW z=2 runs=-5..-2,0..15
+ROW z=3 runs=-8..24
+ROW z=4 runs=-8..24
+ROW z=5 runs=-8..24
+ROW z=6 runs=-8..24
+ROW z=7 runs=-8..24
+ROW z=8 runs=-8..15,20..24
+ROW z=9 runs=-8..15,20..24
+ROW z=10 runs=0..15,20..24
+ROW z=11 runs=0..15,20..24
+ROW z=12 runs=0..15,20..24
+ROW z=13 runs=20..24
+ROW z=14 runs=20..24
+ROW z=15 runs=14..31
+ROW z=16 runs=-14..2,14..31
+ROW z=17 runs=-14..2,14..31
+ROW z=18 runs=-14..2,14..31
+ROW z=19 runs=-14..2,14..31
+ROW z=20 runs=-14..31
+ROW z=21 runs=-17..31
+ROW z=22 runs=-17..31
+ROW z=23 runs=-17..41
+ROW z=24 runs=-14..41
+ROW z=25 runs=-14..2,14..41
+ROW z=26 runs=-14..2,14..41
+ROW z=27 runs=-14..2,14..41
+ROW z=28 runs=-14..2,14..31,37..41
+ROW z=29 runs=-7..-5,37..41
+ROW z=30 runs=-10..-2,37..41
+ROW z=31 runs=-10..-2,37..41
+ROW z=32 runs=-10..0,37..41
+ROW z=33 runs=-10..0,37..41
+ROW z=34 runs=-10..0,30..47
+ROW z=35 runs=-10..-2,30..47
+ROW z=36 runs=-10..-2,30..47
+ROW z=37 runs=-10..-2,30..47
+ROW z=38 runs=30..47
+ROW z=39 runs=30..47
+ROW z=40 runs=30..47
+ROW z=41 runs=30..47
+ROW z=42 runs=30..47
+ROW z=43 runs=30..47
+ROW z=44 runs=30..47
+ROW z=45 runs=30..47
+ROW z=46 runs=30..47
+ROW z=47 runs=30..47
+ROW z=48 runs=35..39
+ROW z=49 runs=35..39
+ROW z=50 runs=35..39
+ROW z=51 runs=35..39
+ROW z=52 runs=35..39
+ROW z=53 runs=35..39
+ROW z=54 runs=35..39
+ROW z=55 runs=35..39
+ROW z=56 runs=35..39
+ROW z=57 runs=35..39
+ROW z=58 runs=35..39
+PORTAL_BASE_ITEM wall_doorway_sides bounds=[P: (-2.500001, -0.0, -2.0), S: (5.000001, 4.0, 4.0)]
+ERROR: Cannot get path of node as it is not in a scene tree.
+WALL_MESH_AABB [P: (-2.0, -0.0, -0.5), S: (4.0, 4.0, 1.0)] SHAPES [(res://assets/meshes/KKD_library.tres::BoxShape3D_5yhul):<BoxShape3D#-9223371862455612891>, [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 2.0, 0.0)]]
+   at: get_path (scene/main/node.cpp:2431)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://tests/measure.gd:12)
+ERROR: Cannot get path of node as it is not in a scene tree.
+   at: get_path (scene/main/node.cpp:2431)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://tests/measure.gd:12)
+STAGE basement_3 floor= cell=(2.0, 2.0, 2.0) wall=
+ROW z=0 runs=0..23
+ROW z=1 runs=0..23
+ROW z=2 runs=0..23
+ROW z=3 runs=0..23
+ROW z=4 runs=0..23
+ROW z=5 runs=0..23
+ROW z=6 runs=0..23
+ROW z=7 runs=0..35
+ROW z=8 runs=0..35
+ROW z=9 runs=0..35
+ROW z=10 runs=0..35
+ROW z=11 runs=0..35
+ROW z=12 runs=0..23
+ROW z=13 runs=0..23
+ROW z=14 runs=0..23
+ROW z=15 runs=0..23
+ROW z=16 runs=0..23
+ROW z=17 runs=0..23
+ROW z=18 runs=0..23
+ROW z=19 runs=0..23
+WALL (23, 0, 4) item=182 name=wall
+WALL (23, 0, 5) item=182 name=wall
+WALL (23, 0, 6) item=398 name=wall
+WALL (23, 0, 12) item=398 name=wall
+WALL (23, 0, 13) item=182 name=wall
+WALL (23, 0, 14) item=182 name=wall
+WALL (23, 0, 15) item=182 name=wall
+WALL (24, 0, 7) item=182 name=wall
+WALL (24, 0, 11) item=182 name=wall
+WALL (25, 0, 7) item=182 name=wall
+WALL (25, 0, 11) item=182 name=wall
+WALL (26, 0, 7) item=182 name=wall
+WALL (26, 0, 11) item=182 name=wall
+WALL (27, 0, 7) item=182 name=wall
+WALL (27, 0, 11) item=182 name=wall
+WALL (28, 0, 7) item=182 name=wall
+WALL (28, 0, 11) item=182 name=wall
+WALL (29, 0, 7) item=182 name=wall
+WALL (29, 0, 11) item=182 name=wall
+WALL (30, 0, 7) item=182 name=wall
+WALL (30, 0, 11) item=182 name=wall
+WALL (31, 0, 7) item=182 name=wall
+WALL (31, 0, 11) item=182 name=wall
+WALL (32, 0, 7) item=182 name=wall
+WALL (32, 0, 11) item=182 name=wall

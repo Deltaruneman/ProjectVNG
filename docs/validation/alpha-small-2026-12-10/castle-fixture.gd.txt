@@ -1,0 +1,85 @@
+extends Node3D
+var checks := 0
+var failures := 0
+func check(ok: bool, label: String) -> void:
+    checks += 1
+    if not ok: failures += 1
+    print(("PASS " if ok else "FAIL ") + label)
+func frames(n: int = 1) -> void:
+    for i in n:
+        await get_tree().physics_frame
+        await get_tree().process_frame
+func capture(name: String) -> void:
+    if DisplayServer.get_name() == "headless": return
+    await RenderingServer.frame_post_draw
+    var path = "user://alpha-castle-" + name + ".png"
+    print("CAPTURE=", ProjectSettings.globalize_path(path), " ERR=", get_viewport().get_texture().get_image().save_png(path))
+func _ready() -> void:
+    _run.call_deferred()
+func load_castle() -> Stage:
+    var stage = preload("res://levels/level_1/castle.tscn").instantiate() as Stage
+    get_tree().root.add_child(stage)
+    get_tree().current_scene = stage
+    await frames(10)
+    return stage
+func _run() -> void:
+    SaveSystem.save_path = "user://alpha-small-castle-fixture.json"
+    GameManager.reset()
+    GameManager._booted = true
+    for flag in ["story_garden_first_arrival_seen", "story_garden_castle_door_seen", "story_castle_first_arrival_seen", "story_castle_executioner_intro_seen"]:
+        GameManager.flags[flag] = true
+    var stage = await load_castle()
+    var east = stage.get_node("F1/StairsCage/East")
+    var foot = stage.get_node("F1/ArenaGates/Stairs")
+    var room = stage.get_node("UndeadExecutionerReward")
+    var pose: Transform3D = east.transform
+    var section_y: float = east._sections[0].position.y
+    check(not east.is_open and not east._shape.disabled, "East begins fixed closed and collidable")
+    check(not foot.is_open and not foot._shape.disabled, "foot gate remains locked before boss")
+    check(not room.exit_gates.has(east) and room.exit_gates.has(foot), "boss room controls foot, not East")
+    stage.player.global_position = Vector3(8, 1.1, 47)
+    stage.camera_rig.snap_to_target()
+    await frames(6)
+    await capture("before")
+    east.open()
+    await frames(15)
+    check(not east.is_open and east.transform == pose and is_equal_approx(east._sections[0].position.y, section_y), "direct East open command cannot animate decor")
+    room._complete(true)
+    await frames(48)
+    var book = stage.find_child("SkillTree", true, false)
+    if book != null and book.is_open():
+        if book._book_animation != null and book._book_animation.is_valid(): book._book_animation.kill()
+        book._is_open = false
+        book._finish_close()
+        await frames(4)
+    check(room.is_cleared and GameManager.is_door_unlocked("castle_executioner_defeated"), "existing boss clear flag recorded")
+    check(foot.is_open and foot._shape.disabled, "remaining foot gate opens after clear")
+    check(not east.is_open and not east._shape.disabled and east.transform == pose and is_equal_approx(east._sections[0].position.y, section_y), "East unchanged after clear")
+    await capture("after")
+    stage.player.invincible = true
+    stage.player.global_position = Vector3(8, 1.1, 47)
+    stage.player.velocity = Vector3.ZERO
+    await frames(12)
+    var auto = stage.get_node("F1/Stairs/AutoClimb")
+    check(auto._someone_can_interact(), "F stair interaction available after boss flag")
+    for down in [true, false]:
+        var action := InputEventAction.new()
+        action.action = "interact"
+        action.pressed = down
+        get_viewport().push_input(action, true)
+        await frames(2)
+    for i in 500:
+        if stage.player.global_position.y > 8.0: break
+        await frames(1)
+    check(stage.player.global_position.y > 8.0, "Player reaches F2 through existing F stair route")
+    stage.queue_free()
+    await frames(6)
+    stage = await load_castle()
+    east = stage.get_node("F1/StairsCage/East")
+    foot = stage.get_node("F1/ArenaGates/Stairs")
+    check(not east.is_open and not east._shape.disabled and east.transform == pose and is_equal_approx(east._sections[0].position.y, section_y), "East fixed after reload with defeated flag")
+    check(foot.is_open and foot._shape.disabled, "foot gate restores open after reload")
+    print("ALPHA_SMALL_CASTLE_RESULT ", checks - failures, "/", checks, " FAILURES=", failures)
+    get_tree().quit(1 if failures else 0)
+
+

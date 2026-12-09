@@ -1,0 +1,44 @@
+[
+  {
+    "file": "levels/level_1/basement_3.tscn",
+    "source_sha256": "138b3e9c252a98e6090ca3e4048eb382faaca8ba4a0be0d38d0ea5cddb3f930d",
+    "trial_sha256": "138b3e9c252a98e6090ca3e4048eb382faaca8ba4a0be0d38d0ea5cddb3f930d",
+    "match": true
+  },
+  {
+    "file": "levels/objects/b3_cobweb/cobweb.gd",
+    "source_sha256": "335011574dd55f80d4426b60f65d302becbfe05db9d7e5b27acacd91d051a6a6",
+    "trial_sha256": "335011574dd55f80d4426b60f65d302becbfe05db9d7e5b27acacd91d051a6a6",
+    "match": true
+  },
+  {
+    "file": "levels/objects/b3_cobweb/cobweb.tscn",
+    "source_sha256": "5083d5724d043c4e2be806d5e4cb48f93f87331e24e156e3357a73042addf569",
+    "trial_sha256": "5083d5724d043c4e2be806d5e4cb48f93f87331e24e156e3357a73042addf569",
+    "match": true
+  },
+  {
+    "file": "levels/objects/b3_old_path/old_path.gd",
+    "source_sha256": "2e3d1c0b921ef72130bc12e0e34ea82a8e0638821585d3a710f1f63230fe27ba",
+    "trial_sha256": "2e3d1c0b921ef72130bc12e0e34ea82a8e0638821585d3a710f1f63230fe27ba",
+    "match": true
+  },
+  {
+    "file": "levels/objects/b3_old_path/old_path.tscn",
+    "source_sha256": "9f2c7036189c1dd89c34c66c13599974e9674a9fcb82a9424d869c2eaccab122",
+    "trial_sha256": "9f2c7036189c1dd89c34c66c13599974e9674a9fcb82a9424d869c2eaccab122",
+    "match": true
+  },
+  {
+    "file": "levels/objects/doorway_samples/mossy_magic_doorway.gd",
+    "source_sha256": "c0b49e2a37a17305570aa86b91d9dec631369e9d2080bb65607fd91a6fbc6520",
+    "trial_sha256": "c0b49e2a37a17305570aa86b91d9dec631369e9d2080bb65607fd91a6fbc6520",
+    "match": true
+  },
+  {
+    "file": "levels/objects/doorway_samples/mossy_magic_doorway.tscn",
+    "source_sha256": "1a8ea6092bd8d98c517fe266631ba886353e94e45b6e18182654664113abd934",
+    "trial_sha256": "1a8ea6092bd8d98c517fe266631ba886353e94e45b6e18182654664113abd934",
+    "match": true
+  }
+]

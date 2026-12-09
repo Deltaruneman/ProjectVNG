@@ -1,0 +1,53 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.22024.3004)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS three melee-contact blocker layers
+PASS corner webs visual only
+PASS old path and boulders built
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS first web blocks Player
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+DEBUG attack 0 paused=false fsm=Idle cooldown=0.0 menu=false
+PASS normal attack breaks web 1
+PASS next web survives same attack 1
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+DEBUG attack 1 paused=false fsm=Idle cooldown=0.0 menu=false
+PASS normal attack breaks web 2
+PASS next web survives same attack 2
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+DEBUG attack 2 paused=false fsm=Idle cooldown=0.0 menu=false
+PASS normal attack breaks web 3
+PASS broken corridor traversable
+PASS north rock border blocks leaving path
+PASS south rock border blocks leaving path
+PASS edge blocked x=64.0 side=-1.0
+PASS edge blocked x=64.0 side=1.0
+PASS edge blocked x=65.5 side=-1.0
+PASS edge blocked x=65.5 side=1.0
+PASS edge blocked x=69.0 side=-1.0
+PASS edge blocked x=69.0 side=1.0
+PASS mossy portal starts inactive
+PASS portal activates with existing VFX
+RESULT failures=0
+ERROR: 23 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

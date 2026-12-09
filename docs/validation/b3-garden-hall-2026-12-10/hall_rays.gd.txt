@@ -1,0 +1,25 @@
+extends Node
+func _ready() -> void:
+	call_deferred("run_check")
+func ray(from: Vector3, to: Vector3) -> Dictionary:
+	return get_viewport().world_3d.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from,to,1))
+func run_check() -> void:
+	GameManager.flags["bsm3_boss"] = true
+	var stage: Node3D = load("res://levels/level_1/basement_3.tscn").instantiate()
+	stage.get_node("BasementStory").free()
+	get_tree().root.add_child(stage)
+	get_tree().current_scene = stage
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var floor: GridMap = stage.get_node("B3/World/Floor")
+	var wall: GridMap = stage.get_node("B3/World/Wall")
+	for x in [27,33]:
+		var left := ray(Vector3(x*2+1,2,19),Vector3(x*2+1,2,9))
+		var right := ray(Vector3(x*2+1,2,19),Vector3(x*2+1,2,29))
+		print("RAY x=",x*2+1," left=",left.get("position",Vector3.ZERO)," right=",right.get("position",Vector3.ZERO)," clear=",right.get("position",Vector3.ZERO).z-left.get("position",Vector3.ZERO).z)
+	print("END_RAY ",ray(Vector3(66,2,19),Vector3(76,2,19)).get("position",Vector3.ZERO))
+	print("PORTAL_POS ",stage.get_node("B3/ExitToGarden/MagicDoorway").global_position)
+	print("FLOOR z7 x30=",floor.get_cell_item(Vector3i(30,0,7))," z11=",floor.get_cell_item(Vector3i(30,0,11)))
+	print("WALL z8 x30=",wall.get_cell_item(Vector3i(30,0,8))," z7=",wall.get_cell_item(Vector3i(30,0,7))," end=",wall.get_cell_item(Vector3i(35,0,9)))
+	get_tree().quit()
+

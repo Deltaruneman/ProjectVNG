@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b5xkxbsl00g8x"]
+
+[ext_resource type="Script" uid="uid://bivdwb56e7ofi" path="res://levels/objects/doorway_samples/mossy_magic_doorway.gd" id="1"]
+
+[node name="MossyMagicDoorway" type="Node3D" unique_id=1445983928]
+script = ExtResource("1")

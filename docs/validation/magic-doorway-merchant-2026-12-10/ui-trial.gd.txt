@@ -1,0 +1,39 @@
+extends Node
+var failures := 0
+func _ready() -> void:
+	call_deferred("run_check")
+func check(ok: bool, label: String) -> void:
+	print(("PASS " if ok else "FAIL ") + label)
+	if not ok: failures += 1
+func run_check() -> void:
+	get_window().size = Vector2i(1280,720)
+	GameManager.flags["garden_farm_v1"] = {"seeds":{}, "produce":{}, "plots":{}}
+	var scene: Node = load("res://levels/level_1/garden.tscn").instantiate()
+	get_tree().root.add_child(scene)
+	get_tree().current_scene = scene
+	await get_tree().process_frame
+	var farm = scene.get_node("Farm")
+	var plot = farm.plots[0]
+	farm._show_panel(plot,"plant")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var label: Label = farm.choices.get_child(0)
+	check(label.text == "Không có hạt giống.", "empty message")
+	check(label.size.x >= 220.0, "empty message readable width")
+	check(farm.choices.get_child_count() == 1, "only one empty-state line")
+	farm._close()
+	farm._show_panel(null,"trade")
+	await get_tree().process_frame
+	for tab in farm.trade_tabs.get_children():
+		var caption: Label = tab.get_node("CenteredText")
+		check(absf(caption.get_global_rect().get_center().x - tab.get_global_rect().get_center().x) < 1.0, "centered tab " + tab.name)
+		check(absf(caption.get_global_rect().get_center().y - tab.get_global_rect().get_center().y) < 1.0, "vertical tab " + tab.name)
+	get_window().size = Vector2i(1920,1080)
+	farm._layout_ui()
+	await get_tree().process_frame
+	for tab in farm.trade_tabs.get_children():
+		var caption: Label = tab.get_node("CenteredText")
+		check(absf(caption.get_global_rect().get_center().x - tab.get_global_rect().get_center().x) < 1.0, "1920 centered " + tab.name)
+	print("RESULT failures=", failures)
+	get_tree().quit(0 if failures == 0 else 1)
+

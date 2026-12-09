@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: res://assets/meshes/KKD_library.tres:3 - ext_resource, invalid UID: uid://bkt3pvefrve55 - using text path instead: res://assets/vendor/KayKit_Dungeon/Assets/fbx/dungeon_texture.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://state_check.gd:10)
+WARNING: res://assets/meshes/KKD_library.tres:4 - ext_resource, invalid UID: uid://cw3ktw3oiiaue - using text path instead: res://assets/vendor/KayKit_Dungeon/Assets/fbx(unity)/dungeon_texture.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://state_check.gd:10)
+WARNING: res://assets/meshes/KKD_library.tres:5 - ext_resource, invalid UID: uid://bs7jvkr0ex1l3 - using text path instead: res://assets/vendor/KayKit_Dungeon/Assets/gltf/dungeon_texture.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://state_check.gd:10)
+PASS initial closed and solid
+PASS closed ray intersects doorway
+PASS initial inactive, no particles
+PASS other instance loads active
+PASS hinge rotates through intermediate pose
+PASS partly open doorway remains blocked
+PASS reverse command reaches open
+PASS open leaf collider disabled
+PASS open center passage has no collider
+PASS independent portal instances
+PASS occupied passage defers close
+PASS passage exit closes and restores collision
+PASS deactivation leaves other instance active
+FAILURES=0

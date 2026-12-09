@@ -1,0 +1,83 @@
+extends Node
+var failures := 0
+func _ready() -> void: call_deferred("run_check")
+func check(ok: bool, label: String) -> void:
+	print(("PASS " if ok else "FAIL ") + label)
+	if not ok: failures += 1
+func attack_at(player: Player, x: float) -> void:
+	player.global_position=Vector3(x,1,19)
+	player.velocity=Vector3.ZERO
+	player._melee_pointer_input=false
+	player.face_movement(Vector3.RIGHT)
+	for settle in 12: await get_tree().physics_frame
+	Input.action_press("attack")
+	for i in 20: await get_tree().physics_frame
+	Input.action_release("attack")
+	for i in 85: await get_tree().physics_frame
+func run_check() -> void:
+	GameManager.flags["bsm3_boss"]=true
+	GameManager.flags["arcana_rewards:res://levels/level_1/basement_3.tscn"]={"bsm3_boss":"skipped"}
+	GameManager.flags.erase("b3_garden_magic_portal_active")
+	var stage: Node3D=load("res://levels/level_1/basement_3.tscn").instantiate()
+	stage.get_node("BasementStory").free()
+	get_tree().root.add_child(stage)
+	get_tree().current_scene=stage
+	await get_tree().physics_frame
+	get_tree().paused=false
+	var player: Player=stage.get_node("Player")
+	var root=stage.get_node("B3/OvergrownPassage")
+	var webs=[root.get_node("BlockingWeb1"),root.get_node("BlockingWeb2"),root.get_node("BlockingWeb3")]
+	check(webs.size()==3 and webs[0].collision_layer==33,"three melee-contact blocker layers")
+	check(root.get_node("CornerWebNorth").collision_layer==0 and root.get_node("CornerWebSouth").collision_layer==0,"corner webs visual only")
+	check(root.get_node("OldStonePath/PathVisuals").get_child_count()>20,"old path and boulders built")
+	player.global_position=Vector3(48,1,19)
+	stage.get_node("CameraRig").snap_to_target()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("user://overgrown_webs.png")
+	await get_tree().physics_frame
+	var before:=player.move_and_collide(Vector3(4,0,0))
+	check(before!=null and player.global_position.x<51,"first web blocks Player")
+	for i in 3:
+		await attack_at(player,49.4+4.0*float(i))
+		print("DEBUG attack ",i," paused=",get_tree().paused," fsm=",player.fsm.current_state.name," cooldown=",player.attack_input_cooldown," menu=",player._is_gameplay_menu_open())
+		check(not is_instance_valid(webs[i]) or webs[i].broken,"normal attack breaks web "+str(i+1))
+		if i<2: check(is_instance_valid(webs[i+1]) and not webs[i+1].broken,"next web survives same attack "+str(i+1))
+	player.global_position=Vector3(60,1,19)
+	await get_tree().physics_frame
+	var crossing:=player.move_and_collide(Vector3(7,0,0))
+	check(crossing==null and player.global_position.x>66,"broken corridor traversable")
+	player.global_position=Vector3(67,1,19)
+	await get_tree().physics_frame
+	var north:=player.move_and_collide(Vector3(0,0,-6))
+	check(north!=null and str(north.get_collider().name).begins_with("BorderBoulder"),"north rock border blocks leaving path")
+	player.global_position=Vector3(67,1,19)
+	await get_tree().physics_frame
+	var south:=player.move_and_collide(Vector3(0,0,6))
+	check(south!=null and str(south.get_collider().name).begins_with("BorderBoulder"),"south rock border blocks leaving path")
+	for edge_x in [64.0, 65.5, 69.0]:
+		for side in [-1.0, 1.0]:
+			player.global_position=Vector3(edge_x,1,19)
+			await get_tree().physics_frame
+			var edge_hit:=player.move_and_collide(Vector3(0,0,side * 7.0))
+			check(edge_hit!=null and player.global_position.z > 14.5 and player.global_position.z < 23.5,"edge blocked x="+str(edge_x)+" side="+str(side))
+	var exit=stage.get_node("B3/ExitToGarden")
+	check(exit.get_node("MagicDoorway").state=="inactive","mossy portal starts inactive")
+	player.global_position=Vector3(67,1,19)
+	stage.get_node("CameraRig").snap_to_target()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("user://overgrown_inactive.png")
+	get_tree().paused=false
+	exit._interact()
+	await get_tree().create_timer(1.3).timeout
+	get_tree().paused=false
+	await get_tree().create_timer(0.3).timeout
+	check(exit.get_node("MagicDoorway").state=="active","portal activates with existing VFX")
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("user://overgrown_active.png")
+	print("RESULT failures=",failures)
+	get_tree().quit(0 if failures==0 else 1)
+
+
+

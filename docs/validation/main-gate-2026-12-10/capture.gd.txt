@@ -1,0 +1,31 @@
+extends SceneTree
+func _initialize() -> void: call_deferred("capture")
+func snap(label: String) -> void:
+ var error:=root.get_texture().get_image().save_png("user://"+label+".png")
+ print("CAPTURE ",label," ",error)
+func capture() -> void:
+ var demo: Node3D=load("res://levels/objects/doorway_samples/main_gate_demo.tscn").instantiate()
+ root.add_child(demo)
+ current_scene=demo
+ await create_timer(0.4).timeout
+ await RenderingServer.frame_post_draw
+ snap("main_gate_front_closed")
+ var gate=demo.get_node("MainGate")
+ gate.open()
+ await create_timer(0.35).timeout
+ await RenderingServer.frame_post_draw
+ print("MID state=",gate.state," angle=",gate.get_node("PrototypeGeometry/LeftHinge").rotation_degrees.y)
+ snap("main_gate_front_opening")
+ await create_timer(0.65).timeout
+ await RenderingServer.frame_post_draw
+ snap("main_gate_front_open")
+ demo.set_gameplay_view(true)
+ await create_timer(0.3).timeout
+ await RenderingServer.frame_post_draw
+ snap("main_gate_gameplay_open")
+ gate.set_open_immediate(false)
+ await create_timer(0.3).timeout
+ await RenderingServer.frame_post_draw
+ snap("main_gate_gameplay_closed")
+ print("RESULT state=",gate.state)
+ quit(0)

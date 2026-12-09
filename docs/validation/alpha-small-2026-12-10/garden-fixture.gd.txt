@@ -1,0 +1,120 @@
+extends Node3D
+var checks := 0
+var failures := 0
+func check(ok: bool, label: String) -> void:
+    checks += 1
+    if not ok: failures += 1
+    print(("PASS " if ok else "FAIL ") + label)
+func frames(count: int = 1) -> void:
+    for i in count:
+        await get_tree().physics_frame
+        await get_tree().process_frame
+func capture(name: String) -> void:
+    if DisplayServer.get_name() == "headless": return
+    await RenderingServer.frame_post_draw
+    var path = "user://alpha-" + name + ".png"
+    print("CAPTURE=", ProjectSettings.globalize_path(path), " ERR=", get_viewport().get_texture().get_image().save_png(path))
+func press_f() -> void:
+    for down in [true, false]:
+        var event := InputEventAction.new()
+        event.action = "interact"
+        event.pressed = down
+        get_viewport().push_input(event, true)
+        await frames(2)
+func _ready() -> void:
+    _run.call_deferred()
+func _run() -> void:
+    SaveSystem.save_path = "user://alpha-small-fixture.json"
+    GameManager.reset()
+    GameManager._booted = true
+    GameManager.flags["story_garden_first_arrival_seen"] = true
+    var stage = preload("res://levels/level_1/garden.tscn").instantiate() as Stage
+    get_tree().root.add_child(stage)
+    get_tree().current_scene = stage
+    await frames(8)
+    var farm = stage.get_node("Farm")
+    var player = stage.player as Player
+    player.invincible = true
+    farm._start_interaction()
+    farm._show_panel(null, "trade")
+    farm._select_trade_tab("sell")
+    await frames(2)
+    check(farm.choices.get_child_count() == 0 and farm.shop_item_name.text == "Không có đồ dư", "initial empty sell list, right detail retained")
+    check(farm.shop_selection == "", "empty sell has no stale selection")
+    await capture("merchant-empty")
+    var base_size = farm.panel.size
+    farm._select_trade_tab("buy")
+    farm._select_trade_tab("sell")
+    print("SELL_SIZES=", base_size, " -> ", farm.panel.size, " UI_ROOT=", farm.ui_root.size, " VIEWPORT=", get_viewport().get_visible_rect().size)
+    check(farm.choices.get_child_count() == 0 and farm.panel.size == base_size, "reopen empty Sell keeps geometry")
+    var uid = GameManager.inventory.grant("healing_potion")
+    farm._refresh_menu()
+    await frames(2)
+    check(farm.choices.has_node("Sell_" + uid), "sellable potion appears")
+    (farm.choices.get_node("Sell_" + uid) as Button).pressed.emit()
+    check(farm.sell_modal.visible, "sale requires confirmation")
+    farm._cancel_sell()
+    check(GameManager.inventory.items.has(uid), "cancel retains item")
+    (farm.choices.get_node("Sell_" + uid) as Button).pressed.emit()
+    var before_gold = GameManager.gold
+    farm._accept_sell()
+    await frames(3)
+    check(not GameManager.inventory.items.has(uid) and GameManager.gold == before_gold + 10, "last sale removes one item and credits existing price")
+    check(farm.choices.get_child_count() == 0 and farm.shop_selection == "", "last sale clears list and selection")
+    check(not farm.choices.is_ancestor_of(get_viewport().gui_get_focus_owner()), "focus leaves removed sell card")
+    farm._select_trade_tab("buy")
+    farm._select_trade_tab("sell")
+    check(farm.choices.get_child_count() == 0, "return to Sell stays empty")
+    farm._close()
+    GameManager.gold = 100
+    farm._start_interaction()
+    farm._show_panel(null, "shop")
+    (farm.choices.get_node("Seed_broccoli") as Button).pressed.emit()
+    (farm.choices.get_node("Seed_cucumber") as Button).pressed.emit()
+    await frames(2)
+    var inventory_stock = InventoryMenu._farm_data().get("seeds", {})
+    check(int(inventory_stock.get("broccoli", 0)) == 1 and int(inventory_stock.get("cucumber", 0)) == 1, "bought seeds visible in Inventory-backed farm stock")
+    farm._close()
+    var plot = farm.plots[0] as Node3D
+    player.global_position = plot.global_position + Vector3(0, 0.15, 0)
+    player.velocity = Vector3.ZERO
+    await frames(5)
+    await press_f()
+    await frames(2)
+    check(farm.opened and farm.menu_page == "plant" and farm.target_plot == plot, "real F opens selected empty plot")
+    check(farm.choices.get_child_count() == 2 and farm.title.text == "Chọn hạt để trồng", "positive seed choices only; harvest summary removed")
+    await capture("seed-menu")
+    var first = farm.choices.get_child(0) as Button
+    check(first.text.contains("Bông cải") and first.text.contains("1") and first.size.x >= 220, "seed button name/count and readable width")
+    print("BUTTON_WIDTH=", first.size.x, " PANEL_WIDTH=", farm.panel.size.x, " CHOICES=", farm.choices.size, " MIN=", farm.choices.custom_minimum_size, " CONTENT=", farm.choices.get_parent().size, " SCROLL=", farm.scroll.size, " BODY=", farm.shop_body.size, " VERTICAL=", farm.shop_body.vertical)
+    farm._back()
+    check(not farm.data.plots.has(farm._plot_key(plot)) and int(farm.data.seeds.broccoli) == 1, "cancel does not plant or spend")
+    await press_f()
+    await frames(2)
+    (farm.choices.get_child(0) as Button).pressed.emit()
+    await frames(2)
+    check(not farm.opened and str(farm.data.plots[farm._plot_key(plot)].crop) == "broccoli" and int(farm.data.seeds.broccoli) == 0, "one press plants correct crop/plot and spends one seed")
+    farm._choose(0)
+    check(int(farm.data.seeds.broccoli) == 0, "repeated callback cannot spend twice")
+    var plot2 = farm.plots[1] as Node3D
+    player.global_position = plot2.global_position + Vector3(0, 0.15, 0)
+    await frames(4)
+    await press_f()
+    await frames(2)
+    check(farm.choices.get_child_count() == 1 and (farm.choices.get_child(0) as Button).text.contains("Dưa leo"), "exhausted broccoli omitted, cucumber remains")
+    (farm.choices.get_child(0) as Button).pressed.emit()
+    await frames(2)
+    check(str(farm.data.plots[farm._plot_key(plot2)].crop) == "cucumber" and int(farm.data.seeds.cucumber) == 0, "second seed plants own crop and spends last one")
+    var plot3 = farm.plots[2] as Node3D
+    player.global_position = plot3.global_position + Vector3(0, 0.15, 0)
+    await frames(4)
+    await press_f()
+    await frames(2)
+    check(farm.opened and farm.choices.get_child_count() == 1 and (farm.choices.get_child(0) as Label).text == "Bạn chưa có hạt giống.", "no-stock message with no seed button")
+    farm._back()
+    check(not farm.data.plots.has(farm._plot_key(plot3)), "close no-stock menu leaves plot empty")
+    print("ALPHA_SMALL_GARDEN_RESULT ", checks - failures, "/", checks, " FAILURES=", failures)
+    get_tree().quit(1 if failures else 0)
+
+
+

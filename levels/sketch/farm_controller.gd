@@ -169,13 +169,22 @@ func _make_ui() -> void:
 	for mode: String in ["buy", "sell"]:
 		var tab := Button.new()
 		tab.name = "BuyTab" if mode == "buy" else "SellTab"
-		tab.text = "Mua" if mode == "buy" else "Bán"
+		var tab_caption := "Mua" if mode == "buy" else "Bán"
+		tab.text = ""
 		tab.toggle_mode = true
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tab.custom_minimum_size.y = 42
 		tab.pressed.connect(_select_trade_tab.bind(mode))
 		trade_tabs.add_child(tab)
 		preload("res://ui/arcana_theme.gd").button_icon(tab,"gold" if mode == "sell" else "inventory")
+		var centered_text := Label.new()
+		centered_text.name = "CenteredText"
+		centered_text.text = tab_caption
+		centered_text.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		centered_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		centered_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		centered_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tab.add_child(centered_text)
 	choices = GridContainer.new()
 	choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	choices.columns = 1
@@ -224,8 +233,10 @@ func _layout_ui() -> void:
 		sell_modal.size = ui_root.size
 		sell_dialog.size = Vector2(minf(480, ui_root.size.x - 48), 156)
 		sell_dialog.position = (ui_root.size - sell_dialog.size) * 0.5
-	shop_body.vertical = portrait and trading
+	shop_body.vertical = not trading or portrait
 	choices.columns = (2 if portrait else 3) if trading else 1
+	# ScrollContainer must reserve actual width for the one-column plot menu.
+	choices.custom_minimum_size.x = 0.0 if trading else maxf(220.0, minf(440.0, panel.size.x - 72.0))
 	shop_detail.visible = trading
 	shop_detail.custom_minimum_size = Vector2(0, 210) if portrait else Vector2(232, 0)
 	shop_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL if portrait else Control.SIZE_FILL
@@ -276,6 +287,8 @@ func _shop_label(parent: Node, caption: String, font_size: int, color: Color) ->
 	return label
 
 func _preview_shop_item(id: String, price: int, selling: bool, count: int) -> void:
+	if selling and not GameManager.inventory.items.has(id):
+		return # A sold card can still have a queued hover/focus callback this frame.
 	shop_selection = id
 	var definition := str(GameManager.inventory.items[id].definition) if selling else id
 	var info := _equipment_data(definition)
@@ -374,6 +387,8 @@ func _accept_sell() -> void:
 	var safe := not has_method("_shop_is_safe") or bool(call("_shop_is_safe"))
 	var accepted := opened and menu_page == "trade" and trade_mode == "sell" and offers_trading() \
 			and safe and not GameManager.is_changing() and GameManager.sell_trade_item(uid)
+	if accepted and not GameManager.inventory.items.has(uid):
+		shop_selection = ""
 	trade_notice = "Đã bán." if accepted else "Không thể bán vật phẩm này."
 	_sell_busy = false
 	if opened:
@@ -572,6 +587,9 @@ func _refresh_menu() -> void:
 	if is_instance_valid(timing):
 		timing.running = false
 	timing = null
+	var focused := get_viewport().gui_get_focus_owner()
+	if focused != null and choices.is_ancestor_of(focused):
+		focused.release_focus()
 	for child in choices.get_children():
 		choices.remove_child(child)
 		child.queue_free()
@@ -593,6 +611,9 @@ func _refresh_menu() -> void:
 		_build_seed_shop()
 	else:
 		_build_seed_choices()
+	# The previous tab's cards may have enlarged PanelContainer's minimum size.
+	# Reconcile geometry after rebuilding the actual list, including an empty Sell tab.
+	_layout_ui.call_deferred()
 	_focus_first.call_deferred()
 
 func _build_item_trade() -> void:
@@ -615,8 +636,7 @@ func _build_item_trade() -> void:
 			_shop_card(uid, str(item.definition), price, true, int(item.get("count", 1)), not GameManager.has_checkpoint_conflict() and GameManager.flags.get("thrown_main_weapon", {}).is_empty())
 			count += 1
 		if count == 0:
-			choices.columns = 1
-			_shop_label(choices, "TÚI ĐÃ GỌN GÀNG\nKhông có đồ dư để bán.\nĐồ đang trang bị được giữ lại.", 24, Color("a9b6c4"))
+			shop_selection = ""
 			shop_item_icon.texture = ART.icon("inventory")
 			shop_item_name.text = "Không có đồ dư"
 			shop_item_type.text = "HÀNH TRANG"
@@ -629,6 +649,7 @@ func _select_trade_tab(mode: String) -> void:
 		return
 	trade_mode = mode
 	trade_notice = ""
+	shop_selection = ""
 	_refresh_menu()
 
 func _trade_item(action: String, id: String) -> void:
@@ -644,23 +665,28 @@ func _trade_item(action: String, id: String) -> void:
 	_refresh_menu()
 
 func _build_seed_choices() -> void:
-	var shop_mode := menu_page == "shop"
-	var stock := []
-	for i in range(CROPS.size()):
-		stock.append("%s: %d" % [NAMES[i], int(data.produce.get(CROPS[i], 0))])
-	title.text = ("Mua hạt · %d Vàng\n" % GameManager.gold if shop_mode else "Chọn hạt để trồng\n") + "Đã thu hoạch: " + ", ".join(stock)
+	title.text = "Chọn hạt để trồng"
+	var available := 0
 	for i in range(CROPS.size()):
 		var index := i
 		var count := int(data.seeds.get(CROPS[i], 0))
-		var text := "%s · hạt: %d%s" % [NAMES[i], count, " · mua 10 Vàng" if shop_mode else ""]
-		var button := _panel_button(text, InventoryMenu._farm_icon("seeds", CROPS[i]))
-		button.disabled = GameManager.has_checkpoint_conflict() or (GameManager.gold < 10 if shop_mode else count < 1)
+		if count <= 0:
+			continue
+		available += 1
+		var button := _panel_button("Hạt %s · %d" % [NAMES[i], count], InventoryMenu._farm_icon("seeds", CROPS[i]))
+		button.disabled = GameManager.has_checkpoint_conflict()
 		button.pressed.connect(func(): _choose(index))
+	if available == 0:
+		var empty_label := _shop_label(choices, "Không có hạt giống.", 18, Color("a9b6c4"))
+		empty_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		empty_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		empty_label.custom_minimum_size.x = 220.0
 
 func _panel_button(text: String, icon: Texture2D) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.icon = icon
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.expand_icon = true
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.custom_minimum_size = Vector2(0, 54)
@@ -827,7 +853,8 @@ func _choose(index: int) -> void:
 		_save()
 		GameManager.skill_progress_changed.emit()
 		_refresh_menu()
-	elif menu_page == "plant" and is_instance_valid(target_plot) and not data.plots.has(_plot_key(target_plot)) and int(data.seeds.get(crop, 0)) > 0:
+	elif menu_page == "plant" and is_instance_valid(target_plot) and not target_plot.is_queued_for_deletion() \
+			and plots.has(target_plot) and not data.plots.has(_plot_key(target_plot)) and int(data.seeds.get(crop, 0)) > 0:
 		data.seeds[crop] = int(data.seeds[crop]) - 1
 		data.plots[_plot_key(target_plot)] = {"crop": crop, "planted_at": Time.get_unix_time_from_system(), "timing_version": 2, "attempts": 0, "hits": 0}
 		_save()

@@ -1,0 +1,12 @@
+WARNING: res://assets/meshes/KKD_library.tres:3 - ext_resource, invalid UID: uid://bkt3pvefrve55 - using text path instead: res://assets/vendor/KayKit_Dungeon/Assets/fbx/dungeon_texture.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://capture.gd:7)
+WARNING: res://assets/meshes/KKD_library.tres:4 - ext_resource, invalid UID: uid://cw3ktw3oiiaue - using text path instead: res://assets/vendor/KayKit_Dungeon/Assets/fbx(unity)/dungeon_texture.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://capture.gd:7)
+WARNING: res://assets/meshes/KKD_library.tres:5 - ext_resource, invalid UID: uid://bs7jvkr0ex1l3 - using text path instead: res://assets/vendor/KayKit_Dungeon/Assets/gltf/dungeon_texture.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] run_check (res://capture.gd:7)
