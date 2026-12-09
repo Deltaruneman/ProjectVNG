@@ -1,0 +1,307 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:117)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:53)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS desktop starts without joystick or touch buttons
+PASS desktop retains PC hotbar and menu shortcuts
+PASS mobile removes duplicate PC hotbar and shortcuts
+PASS mobile bag and skill book use Arcana icons
+PASS minimal layout hides secondary actions and locked skills
+PASS legacy fallback HUD cannot duplicate or steal Player touch input
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+TOUCH_ONLY_DIAGNOSTIC input=(1.0, 0.0) state=Run velocity=(8.0, 0.0, 0.0) moved=(3.200001, 0.0) attack=false
+PASS touch alone moves actual Player from idle (1.0, 0.0)
+Player: changing from state Run to Idle
+PASS touch-only release stops actual Player
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+TOUCH_ONLY_DIAGNOSTIC input=(-1.0, 0.0) state=Run velocity=(-8.0, 0.0, 0.0) moved=(-3.200001, 0.0) attack=false
+PASS touch alone moves actual Player from idle (-1.0, 0.0)
+Player: changing from state Run to Idle
+PASS touch-only release stops actual Player
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+TOUCH_ONLY_DIAGNOSTIC input=(0.0, -1.0) state=Run velocity=(0.0, 0.0, -8.0) moved=(0.0, -3.200001) attack=false
+PASS touch alone moves actual Player from idle (0.0, -1.0)
+Player: changing from state Run to Idle
+PASS touch-only release stops actual Player
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+TOUCH_ONLY_DIAGNOSTIC input=(0.0, 1.0) state=Run velocity=(0.0, 0.0, 8.0) moved=(0.0, 3.200001) attack=false
+PASS touch alone moves actual Player from idle (0.0, 1.0)
+Player: changing from state Run to Idle
+PASS touch-only release stops actual Player
+PASS auto targeting finds nearby enemy behind player without manual aim
+PASS off-center ATK touch starts in auto mode 0.0
+PASS off-center ATK still acquires enemy 0.0
+PASS minor thumb jitter retains auto aim 0.0
+PASS intentional drag uses touch origin 0.0
+PASS return to touch origin restores auto aim 0.0
+PASS off-center ATK touch starts in auto mode 0.78539816339745
+PASS off-center ATK still acquires enemy 0.78539816339745
+PASS minor thumb jitter retains auto aim 0.78539816339745
+PASS intentional drag uses touch origin 0.78539816339745
+PASS return to touch origin restores auto aim 0.78539816339745
+PASS off-center ATK touch starts in auto mode 1.5707963267949
+PASS off-center ATK still acquires enemy 1.5707963267949
+PASS minor thumb jitter retains auto aim 1.5707963267949
+PASS intentional drag uses touch origin 1.5707963267949
+PASS return to touch origin restores auto aim 1.5707963267949
+PASS off-center ATK touch starts in auto mode 2.35619449019234
+PASS off-center ATK still acquires enemy 2.35619449019234
+PASS minor thumb jitter retains auto aim 2.35619449019234
+PASS intentional drag uses touch origin 2.35619449019234
+PASS return to touch origin restores auto aim 2.35619449019234
+PASS off-center ATK touch starts in auto mode 3.14159265358979
+PASS off-center ATK still acquires enemy 3.14159265358979
+PASS minor thumb jitter retains auto aim 3.14159265358979
+PASS intentional drag uses touch origin 3.14159265358979
+PASS return to touch origin restores auto aim 3.14159265358979
+PASS off-center ATK touch starts in auto mode 3.92699081698724
+PASS off-center ATK still acquires enemy 3.92699081698724
+PASS minor thumb jitter retains auto aim 3.92699081698724
+PASS intentional drag uses touch origin 3.92699081698724
+PASS return to touch origin restores auto aim 3.92699081698724
+PASS off-center ATK touch starts in auto mode 4.71238898038469
+PASS off-center ATK still acquires enemy 4.71238898038469
+PASS minor thumb jitter retains auto aim 4.71238898038469
+PASS intentional drag uses touch origin 4.71238898038469
+PASS return to touch origin restores auto aim 4.71238898038469
+PASS off-center ATK touch starts in auto mode 5.49778714378214
+PASS off-center ATK still acquires enemy 5.49778714378214
+PASS minor thumb jitter retains auto aim 5.49778714378214
+PASS intentional drag uses touch origin 5.49778714378214
+PASS return to touch origin restores auto aim 5.49778714378214
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Player: changing from state Idle to Attack
+PASS holding touch ATK lands repeated ordinary hits
+PASS touch ATK never becomes a charge or spends charge stamina
+PASS joystick movement works while holding attack
+Player: changing from state Attack to Idle
+PASS finger release stops repeat input and queued chain settles
+Player: changing from state Idle to Attack
+PASS pause clears held repeat and synthesized attack
+Player: changing from state Attack to Idle
+PASS charge button removed: ATK hold is the only melee action
+Player: changing from state Idle to Attack
+PASS dialogue cancels mobile repeat input
+PASS hiding controls releases synthetic attack
+PASS touch control fits viewport attack
+PASS touch control fits viewport dash
+PASS touch control fits viewport parry
+PASS touch control fits viewport interact
+PASS all touch button hit circles have separation at base viewport
+PASS joystick textures respect authored control sizes
+PASS attack texture and label share the same center
+Player: changing from state Attack to Idle
+PASS two fingers independently own movement and attack
+PASS center hold preserves auto aim
+Player: changing from state Idle to Attack
+PASS joystick stays captured beyond its original circle
+PASS dragging attack outside circle keeps repeat and selects heading
+PASS manual attack heading overrides nearby off-axis target
+PASS another finger cannot steal or release attack
+PASS cancel outside circles releases both sticks
+PASS dialogue clears even zero-vector touch ownership
+PASS blocked gameplay hides action hitboxes but keeps pause reachable
+PASS old finger cannot resume attack after dialogue
+PASS fresh movement touch works after interruption
+PASS plus reveals secondary combat without forcing unavailable carry
+FAIL real grabbable reveals carry without expanding
+FAIL native carry button receives actual touch
+PASS pause releases native held actions as well as attack
+Player: changing from state Attack to Idle
+PASS carry hides after carried target is released and removed
+PASS focus loss clears attack ownership
+PASS focus return requires a fresh touch
+PASS attack stick follows actual CameraRig mapping at four yaws
+PASS mobile uses the same resolved skill textures as PC
+PASS newly unlocked skill appears on mobile
+PASS mobile cooldown mirrors PC after actual skill cooldown starts
+PASS changing equipped element refreshes the mobile icon
+PASS expanded buttons in bounds, separated and clear of joystick (480, 270)
+PASS utility dock centered at bottom (480, 270)
+PASS skills form arc around larger attack (480, 270)
+PASS expanded throw touch routes existing action (480, 270)
+PASS relayout releases native held action (480, 270)
+PASS quick item stays on dock while secondary actions collapse (480, 270)
+PASS bottom expand shows combat but keeps unavailable carry hidden (480, 270)
+PASS expanded buttons in bounds, separated and clear of joystick (844, 390)
+PASS utility dock centered at bottom (844, 390)
+PASS skills form arc around larger attack (844, 390)
+PASS expanded throw touch routes existing action (844, 390)
+PASS relayout releases native held action (844, 390)
+PASS quick item stays on dock while secondary actions collapse (844, 390)
+PASS bottom expand shows combat but keeps unavailable carry hidden (844, 390)
+PASS expanded buttons in bounds, separated and clear of joystick (720, 720)
+PASS utility dock centered at bottom (720, 720)
+PASS skills form arc around larger attack (720, 720)
+PASS expanded throw touch routes existing action (720, 720)
+PASS relayout releases native held action (720, 720)
+PASS quick item stays on dock while secondary actions collapse (720, 720)
+PASS bottom expand shows combat but keeps unavailable carry hidden (720, 720)
+PASS expanded buttons in bounds, separated and clear of joystick (390, 844)
+PASS utility dock centered at bottom (390, 844)
+PASS skills form arc around larger attack (390, 844)
+PASS expanded throw touch routes existing action (390, 844)
+PASS relayout releases native held action (390, 844)
+PASS quick item stays on dock while secondary actions collapse (390, 844)
+PASS bottom expand shows combat but keeps unavailable carry hidden (390, 844)
+PASS expanded buttons in bounds, separated and clear of joystick (540, 960)
+PASS utility dock centered at bottom (540, 960)
+PASS skills form arc around larger attack (540, 960)
+PASS expanded throw touch routes existing action (540, 960)
+PASS relayout releases native held action (540, 960)
+PASS quick item stays on dock while secondary actions collapse (540, 960)
+PASS bottom expand shows combat but keeps unavailable carry hidden (540, 960)
+PASS bottom bag touch opens actual inventory
+PASS bottom book touch opens actual skill tree
+FAIL bottom pause touch opens actual pause
+FAIL bottom pause touch resumes while paused
+Warning: Trying to change to same state
+PASS ordinary play hides both context controls even when expanded
+FAIL entering real interaction area shows only USE
+FAIL context USE touch dispatches actual interaction once
+PASS leaving interaction range hides USE
+PASS disabled used-up interaction hides USE while still overlapping
+PASS freed interaction source leaves no stale USE
+FAIL real empty farm plot reveals USE
+PASS real growing crop hides USE
+FAIL real ripe crop reveals USE
+FAIL real merchant proximity reveals USE
+PASS leaving farm context hides USE
+PASS actual recoverable landed weapon reveals USE
+PASS airborne weapon does not reveal USE
+MOBILE_MENTOR_RESULT 136/145 FAILURES=9

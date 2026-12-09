@@ -184,16 +184,40 @@ func mobile_checks() -> void:
 	touch(19, more_center, true)
 	touch(19, more_center, false)
 	await frames(2)
-	check(controls._more_expanded and controls._button_nodes.carry.visible and controls._button_nodes.parry.visible, "plus button reveals secondary actions with a real touch")
+	check(controls._more_expanded and not controls._button_nodes.carry.visible and controls._button_nodes.parry.visible, "plus reveals secondary combat without forcing unavailable carry")
+	await frames(60)
+	var mushroom := preload("res://scenes/enemies/mushroom/mushroom.tscn").instantiate() as CharacterBody3D
+	add_child(mushroom)
+	mushroom.set_physics_process(false)
+	mushroom.collision_layer = 64
+	mushroom.collision_mask = 0
+	mushroom.global_position = player.get_node("Direction/GrabArea3D/CollisionShape3D").global_position
+	controls._more_expanded = false
+	await frames(5)
+	print("CARRY_DIAGNOSTIC state=", player.fsm.current_state.name, " overlaps=", player.get_node("Direction/GrabArea3D").get_overlapping_bodies(), " target=", player.fsm.states.carry._find_target(), " visible=", controls._button_nodes.carry.visible)
+	check(controls._button_nodes.carry.visible, "real grabbable reveals carry without expanding")
 	touch(14, carry_center, true)
-	await frames(1)
+	await frames(4)
 	check(Input.is_action_pressed("carry"), "native carry button receives actual touch")
+	check(player.fsm.current_state == player.fsm.states.carry and player.fsm.states.carry.carried == mushroom and controls._button_nodes.carry.visible, "actual held mushroom keeps carry visible for throw")
 	get_tree().paused = true
 	await get_tree().create_timer(0.1, true).timeout
 	check(not Input.is_action_pressed("carry"), "pause releases native held actions as well as attack")
 	get_tree().paused = false
 	await frames(2)
 	touch(14, carry_center, false)
+	await frames(16)
+	touch(15, carry_center, true)
+	await frames(4)
+	check(player.fsm.states.carry.charging and controls._button_nodes.carry.visible, "held carry stays visible while charging throw")
+	await capture("moba-context-carry")
+	touch(15, carry_center, false)
+	await frames(4)
+	check(player.fsm.states.carry.carried == null and not controls._button_nodes.carry.visible, "release throws actual carried target and hides carry")
+	player.fsm.change_state(player.fsm.states.idle)
+	mushroom.queue_free()
+	await frames(3)
+	check(not controls._button_nodes.carry.visible, "carry hides after carried target is released and removed")
 	touch(12, attack_center, true)
 	controls.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
 	await frames(2)
@@ -245,6 +269,7 @@ func mobile_checks() -> void:
 	controls._more_label.text = "+"
 	await frames(3)
 	await capture("mobile-mentor")
+	await check_moba_layout(controls)
 	print("MOBILE_MENTOR_RESULT ",checks-failures,"/",checks," FAILURES=",failures)
 	get_tree().quit(0 if failures==0 else 1)
 
@@ -263,3 +288,206 @@ func drag(index: int, point: Vector2) -> void:
 	event.index = index
 	event.position = point
 	get_viewport().push_input(event, true)
+
+
+func check_moba_layout(controls: Control) -> void:
+	# Equip a complete private-fixture loadout so collapsed screenshots exercise all three skills.
+	GameManager.weapon_form = "fire"
+	for skill_id: String in ["active_fire_1", "active_fire_2", "ultimate_fire_1"]:
+		if not GameManager.unlocked_skills.has(skill_id):
+			GameManager.unlocked_skills.append(skill_id)
+	GameManager.equip_active_skill("active_fire_1", 0)
+	GameManager.equip_active_skill("active_fire_2", 1)
+	GameManager.selected_ultimate_skill = "ultimate_fire_1"
+	GameManager.skill_progress_changed.emit()
+	await frames(3)
+	var window := get_tree().root
+	var original_size := window.size
+	var original_scale_size := window.content_scale_size
+	window.content_scale_size = Vector2i.ZERO
+	for dimensions in [Vector2i(480, 270), Vector2i(844, 390), Vector2i(720, 720), Vector2i(390, 844), Vector2i(540, 960)]:
+		window.size = dimensions
+		await frames(4)
+		controls._layout_controls()
+		controls._more_expanded = true
+		await frames(3)
+		var centers: Dictionary = controls._button_centers.duplicate()
+		var diameters: Dictionary = controls._button_sizes.duplicate()
+		centers["more"] = controls._more_label.position + controls._more_label.size * 0.5
+		diameters["more"] = controls._more_label.size.x
+		var bounds := Rect2(Vector2.ZERO, controls.size)
+		var fits := true
+		var separate := true
+		var joystick_clear := true
+		var stick_rect: Rect2 = controls._joystick_zone.get_global_rect()
+		for action: String in centers:
+			var center: Vector2 = centers[action]
+			var radius: float = diameters[action] * 0.5
+			fits = fits and bounds.encloses(Rect2(center - Vector2.ONE * radius, Vector2.ONE * radius * 2.0))
+			var nearest := center.clamp(stick_rect.position, stick_rect.end)
+			joystick_clear = joystick_clear and center.distance_to(nearest) > radius + 2.0
+			for other: String in centers:
+				if action != other and center.distance_to(centers[other]) < (diameters[action] + diameters[other]) * 0.5 + 2.0:
+					print("MOBA_OVERLAP ", dimensions, " ", action, "/", other)
+					separate = false
+		check(fits and separate and joystick_clear, "expanded buttons in bounds, separated and clear of joystick " + str(dimensions))
+		var dock_midpoint: Vector2 = (centers.ui_cancel + centers.more) * 0.5
+		check(absf(dock_midpoint.x - controls.size.x * 0.5) < 1.0 and centers.inventory.y > controls.size.y * 0.8 and is_equal_approx(centers.inventory.y, centers.skill_tree.y), "utility dock centered at bottom " + str(dimensions))
+		check(centers.active_skill_1.x < centers.attack.x and centers.active_skill_2.y < centers.active_skill_1.y and centers.ultimate.y < centers.active_skill_2.y and diameters.attack > diameters.ultimate, "skills form arc around larger attack " + str(dimensions))
+		# Native auxiliary buttons must also release on rotation, not just ATK.
+		var throw_center: Vector2 = centers.weapon_throw
+		touch(31, throw_center, true)
+		await frames(1)
+		check(Input.is_action_pressed("weapon_throw"), "expanded throw touch routes existing action " + str(dimensions))
+		controls._layout_controls()
+		check(not Input.is_action_pressed("weapon_throw"), "relayout releases native held action " + str(dimensions))
+		touch(31, throw_center, false)
+		controls._more_expanded = false
+		await frames(3)
+		check(controls._button_nodes.quick_item.visible and not controls._button_nodes.carry.visible, "quick item stays on dock while secondary actions collapse " + str(dimensions))
+		var more_center: Vector2 = centers.more
+		touch(32, more_center, true)
+		touch(32, more_center, false)
+		await frames(3)
+		check(controls._more_expanded and controls._button_nodes.parry.visible and not controls._button_nodes.carry.visible, "bottom expand shows combat but keeps unavailable carry hidden " + str(dimensions))
+		await capture("moba-expanded-%dx%d" % [dimensions.x, dimensions.y])
+		controls._more_expanded = false
+		controls._more_label.text = "+"
+		await frames(3)
+		await capture("moba-%dx%d" % [dimensions.x, dimensions.y])
+	# Bottom menu icons must still reach the real menu handlers.
+	var bag: Vector2 = controls._button_centers.inventory
+	touch(33, bag, true)
+	touch(33, bag, false)
+	await frames(4)
+	check(InventoryMenu.is_open, "bottom bag touch opens actual inventory")
+	InventoryMenu.close_menu()
+	await frames(3)
+	var book: Vector2 = controls._button_centers.skill_tree
+	touch(34, book, true)
+	touch(34, book, false)
+	await frames(4)
+	var tree := player.get_node("Hud/SkillTreeLayer/SkillTree")
+	check(tree.visible, "bottom book touch opens actual skill tree")
+	tree.set_open(false)
+	# The book completes its opening leaf before reversing and returning pause.
+	for frame in 240:
+		await frames(1)
+		if not tree.visible and not tree._owns_pause:
+			break
+	check(not tree.visible and not get_tree().paused, "actual skill book completes close and returns gameplay")
+	var pause_center: Vector2 = controls._button_centers.ui_cancel
+	touch(35, pause_center, true)
+	touch(35, pause_center, false)
+	await frames(3)
+	check(PauseMenu.is_open and get_tree().paused, "bottom pause touch opens actual pause")
+	touch(35, pause_center, true)
+	touch(35, pause_center, false)
+	for frame in 120:
+		await frames(1)
+		if not PauseMenu.is_open and not get_tree().paused:
+			break
+	check(not PauseMenu.is_open and not get_tree().paused, "bottom pause touch resumes while paused")
+	await check_context_buttons(controls)
+	window.content_scale_size = original_scale_size
+	window.size = original_size
+	await frames(4)
+
+func check_context_buttons(controls: Control) -> void:
+	for dropped in get_tree().get_nodes_in_group("thrown_weapons"):
+		dropped.queue_free()
+	GameManager.flags["thrown_main_weapon"] = {}
+	player.fsm.change_state(player.fsm.states.idle)
+	await frames(4)
+	controls._more_expanded = true
+	await frames(3)
+	check(not controls._button_nodes.interact.visible and not controls._button_nodes.carry.visible, "ordinary play hides both context controls even when expanded")
+	var area := InteractiveArea3D.new()
+	var shape := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 1.2
+	shape.shape = sphere
+	area.add_child(shape)
+	add_child(area)
+	area.global_position = player.global_position
+	var hits := [0]
+	area.interacted.connect(func(): hits[0] += 1)
+	await frames(5)
+	print("AREA_DIAGNOSTIC sources=", controls._context_sources.size(), " overlaps=", area.get_overlapping_bodies(), " eligible=", area._someone_can_interact(), " processing=",area.is_processing_unhandled_input(), " context=", controls._context_actions_available())
+	check(controls._button_nodes.interact.visible and not controls._button_nodes.carry.visible, "entering real interaction area shows only USE")
+	var use_center: Vector2 = controls._button_centers.interact
+	touch(36, use_center, true)
+	touch(36, use_center, false)
+	await frames(2)
+	check(hits[0] == 1, "context USE touch dispatches actual interaction once")
+	await capture("moba-context-use")
+	area.position += Vector3(10, 0, 0)
+	await frames(5)
+	check(not controls._button_nodes.interact.visible, "leaving interaction range hides USE")
+	area.global_position = player.global_position
+	await frames(5)
+	area.set_process_unhandled_input(false)
+	area._prompt.hide()
+	await frames(3)
+	check(not controls._button_nodes.interact.visible, "disabled used-up interaction hides USE while still overlapping")
+	area.queue_free()
+	await frames(3)
+	check(not controls._button_nodes.interact.visible, "freed interaction source leaves no stale USE")
+	# Test the real farm's existing hint: empty and ripe plots are actionable;
+	# a growing crop is information only. Do not change the farm implementation.
+	var markers := Node3D.new()
+	markers.name = "MobileFarmPlots"
+	var plot := Node3D.new()
+	plot.name = "Plot_Mobile"
+	markers.add_child(plot)
+	add_child(markers)
+	plot.global_position = player.global_position
+	var farm := preload("res://levels/sketch/farm_controller.gd").new()
+	farm.plots_path = NodePath("../MobileFarmPlots")
+	farm.merchant_position = player.global_position + Vector3(20, 0, 0)
+	add_child(farm)
+	await frames(5)
+	print("FARM_DIAGNOSTIC sources=", controls._context_sources.size(), " hint=", farm.hint.text, " script=",farm.get_script().resource_path, " context=",controls._context_actions_available())
+	check(controls._button_nodes.interact.visible, "real empty farm plot reveals USE")
+	var key: String = farm._plot_key(plot)
+	farm.data.plots[key] = {"crop": "broccoli", "planted_at": Time.get_unix_time_from_system()}
+	await frames(4)
+	check(not controls._button_nodes.interact.visible, "real growing crop hides USE")
+	farm.data.plots[key].planted_at = Time.get_unix_time_from_system() - 100.0
+	await frames(4)
+	check(controls._button_nodes.interact.visible, "real ripe crop reveals USE")
+	plot.position += Vector3(10, 0, 0)
+	farm.get_node("SeedMerchant").global_position = player.global_position
+	await frames(4)
+	check(controls._button_nodes.interact.visible, "real merchant proximity reveals USE")
+	farm.queue_free()
+	markers.queue_free()
+	await frames(4)
+	check(not controls._button_nodes.interact.visible, "leaving farm context hides USE")
+	# Preserve the existing recoverable-weapon flow without changing its rules.
+	var uid: String = GameManager.grant_item("sword")
+	var weapon := preload("res://scenes/player/thrown_weapon.gd").new()
+	weapon.definition = "sword"
+	weapon.item_uid = uid
+	weapon.landed = true
+	GameManager.flags["thrown_main_weapon"] = {"uid": uid}
+	add_child(weapon)
+	weapon.global_position = player.global_position
+	await frames(4)
+	check(controls._button_nodes.interact.visible, "actual recoverable landed weapon reveals USE")
+	weapon.landed = false
+	await frames(3)
+	check(not controls._button_nodes.interact.visible, "airborne weapon does not reveal USE")
+	weapon.queue_free()
+	GameManager.flags["thrown_main_weapon"] = {}
+	check(player.start_automatic_stairs(PackedVector3Array([player.global_position + Vector3(0, 0, 3)])), "actual automatic-stair route starts for cancel test")
+	await frames(2)
+	check(controls._button_nodes.interact.visible, "USE remains available to cancel automatic stairs")
+	var cancel_center: Vector2 = controls._button_centers.interact
+	touch(37, cancel_center, true)
+	touch(37, cancel_center, false)
+	await frames(4)
+	check(not player.is_climbing_stairs() and not controls._button_nodes.interact.visible, "USE cancels actual stair route and hides when no target remains")
+	controls._more_expanded = false
+	controls._more_label.text = "+"
+	await frames(3)

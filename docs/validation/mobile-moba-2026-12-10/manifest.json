@@ -1,0 +1,174 @@
+[
+  {
+    "path": "ui/mobile_controls.gd",
+    "purpose": "Bottom utility dock, responsive MOBA arc, native relayout release, weak context index and availability-gated carry/use"
+  },
+  {
+    "path": "tests/mobile_mentor_check.gd",
+    "purpose": "Actual Player touch/context regression, five-size geometry and rendered captures"
+  },
+  {
+    "path": "specs/002-mobile-controls/tasks.md",
+    "purpose": "User scope/refinement, acceptance criteria and final implemented/verified/pending task status"
+  },
+  {
+    "path": "specs/002-mobile-controls/validation.md",
+    "purpose": "Native evidence, test history, diagnostics and explicit acceptance limits"
+  },
+  {
+    "path": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Required cumulative file-purpose/integration/status/verification record"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-390x844.png",
+    "purpose": "Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-480x270.png",
+    "purpose": "Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-540x960.png",
+    "purpose": "Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-720x720.png",
+    "purpose": "Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-844x390.png",
+    "purpose": "Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-context-carry.png",
+    "purpose": "Final rendered actual context availability/held carry capture"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-context-use.png",
+    "purpose": "Final rendered actual context availability/held carry capture"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-expanded-390x844.png",
+    "purpose": "Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-expanded-480x270.png",
+    "purpose": "Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-expanded-540x960.png",
+    "purpose": "Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-expanded-720x720.png",
+    "purpose": "Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/combo-moba-expanded-844x390.png",
+    "purpose": "Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/diff-check.log",
+    "purpose": "Final whitespace verification output, exit0"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/git-status.txt",
+    "purpose": "Scoped modified-file inventory after checks"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-console.log",
+    "purpose": "Authoritative final exact-source native fixture output and retained diagnostics,152/152"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-complete-console.log",
+    "purpose": "Historical 152/152 complete context evidence before final stairs guard"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-complete-stderr.log",
+    "purpose": "Historical 152/152 complete context evidence before final stairs guard"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-complete.log",
+    "purpose": "Historical 152/152 complete context evidence before final stairs guard"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-deferred-console.log",
+    "purpose": "Historical 146/147 deferred carry-state assertion diagnostics, superseded"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-deferred-stderr.log",
+    "purpose": "Historical 146/147 deferred carry-state assertion diagnostics, superseded"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-deferred.log",
+    "purpose": "Historical 146/147 deferred carry-state assertion diagnostics, superseded"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-first-console.log",
+    "purpose": "Historical 136/145 context fixture diagnostics, superseded"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-first-stderr.log",
+    "purpose": "Historical 136/145 context fixture diagnostics, superseded"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-first.log",
+    "purpose": "Historical 136/145 context fixture diagnostics, superseded"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-timing-console.log",
+    "purpose": "Historical 141/145 fixture book-close timing diagnostics, superseded"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-timing-stderr.log",
+    "purpose": "Historical 141/145 fixture book-close timing diagnostics, superseded"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-context-timing.log",
+    "purpose": "Historical 141/145 fixture book-close timing diagnostics, superseded"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-first-console.log",
+    "purpose": "Historical pre-context 128/128 native layout evidence"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-first-stderr.log",
+    "purpose": "Historical pre-context 128/128 native layout evidence"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-first.log",
+    "purpose": "Historical pre-context 128/128 native layout evidence"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-pid.txt",
+    "purpose": "Detached final fixture process identifier; process ended"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native-stderr.log",
+    "purpose": "Authoritative final exact-source native fixture output and retained diagnostics,152/152"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/native.log",
+    "purpose": "Authoritative final exact-source native fixture output and retained diagnostics,152/152"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/README.txt",
+    "purpose": "Reproduction, verified behavior, history and limitations"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/results.json",
+    "purpose": "Structured final native result and unverified acceptance boundaries"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/source-hashes.json",
+    "purpose": "Seven runtime source/trial SHA256 pairs and fixture parity described in README"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/trial-path.txt",
+    "purpose": "Disposable project location for reproduction"
+  },
+  {
+    "path": "docs/validation/mobile-moba-2026-12-10/manifest.json",
+    "purpose": "Complete included file-purpose inventory for this implementation group"
+  }
+]

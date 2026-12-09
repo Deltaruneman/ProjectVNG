@@ -36408,3 +36408,59 @@ Included files and purposes:
 - docs/validation/the-unknow-ui-2026-12-09/results.json — Structured final results and explicit scope/diagnostics.
 - docs/validation/the-unknow-ui-2026-12-09/diff-check.log — Final whitespace/diff verification.
 - docs/validation/the-unknow-ui-2026-12-09/manifest.json — Complete included file-purpose inventory.
+
+[MOBILE MOBA LAYOUT — 2026-12-10, before implementation]
+Bao-owned HUD presentation; direct user authorization. Baseline clean. Planned files/purposes: ui/mobile_controls.gd (bottom utility dock/right-thumb skill arc/responsive spacing); tests/mobile_mentor_check.gd (actual touch and responsive regression); specs/002-mobile-controls/tasks.md (scope/AC/status); specs/002-mobile-controls/validation.md (evidence/limits); this cumulative record. Evidence files will be enumerated on completion. No map/enemy/combat values/InputMap/save schema/autoload/generator/source-cache changes or cross-owner implementation. Preserve desktop and existing touch lifecycle/presentation integration. Verification pending; no independent sign-off, commit or push.
+
+[MOBILE MOBA CONTEXT REFINEMENT — 2026-12-10, before implementation]
+User additionally requires MANG/DUNG visible only when needed. Same Bao-owned UI/fixture/document scope; no map/enemy/player code changes. Read existing grab-area/state/interaction-area/landed-weapon/farm prompt/stair state through a UI-only weak-reference registry; expand cannot reveal unavailable context buttons. Initial rendered layout regression128/128 and five-size hit geometry/menu tests passed before this refinement; final verification still pending. No independent review acceptance.
+
+[MOBILE MOBA + CONTEXT BUTTONS — final 2026-12-10]
+Implemented: Bao-owned mobile HUD bottom-center pause/bag/book/quick-item/expand dock, larger lower-right ATK and two-active/ultimate arc, separate portrait dock band, secondary combat via expand. MANG/DUNG are context-only even when expanded; actual carry target/held object, enabled area overlap/eligibility, canonical farm F: hint, recoverable landed weapon and automatic-stair cancel determine visibility. Native held actions released on viewport relayout. No map/enemy/player gameplay implementation, combat values, InputMap, save schema, autoload, generators or source-cache edits. Same current PlayerHUD read-only icons/cooldowns and existing InputMap integration retained. User directly authorized these UI changes; no independent teammate/reviewer acceptance claimed.
+Verified: exact production UI in disposable/private-user Godot4.7.2 Compatibility/ANGLE actual Player/HUD/touch fixture152/152,0fail; five sizes480x270/844x390/720x720/390x844/540x960, complete expanded hit geometry; native touch menu/pause/carry charge/release/interaction/farm/drop/stair tests plus prior touch/desktop regressions. Seven runtime source/trial hashes match; fixture only changes private-user guard in trial. Final screenshots inspected. git diff --check exit0; detached native OS exit code not retained, process completion and final152/152 result observed.
+History: initial128/128 was pre-context;136/145,141/145,146/147 historical fixture assertions ran before attack idle/book close/deferred carry-state transition, corrected with actual completion waits; no failed result presented as acceptance. Full context152/152 followed by final explicit carry-hide-during-stairs guard and final exact-source152/152. Full history/diagnostics retained.
+Known limitations: current farm F: prompt adapter must stay synchronized if localized/changed. Vendor UID fallbacks/cheat-anchor/fixture same-state/shutdown GL texture/font/ObjectDB/resources-in-use diagnostics remain; no final Script/Parse/Shader Error. Physical phone/Safari/WebKit/safe area/notch/home indicator/natural campaign ergonomics/full-game Web export/performance/independent review unverified. No production save, source cache hand edit, export/upload, commit or push.
+Every included file and purpose:
+- ui/mobile_controls.gd — Bottom utility dock, responsive MOBA arc, native relayout release, weak context index and availability-gated carry/use.
+- tests/mobile_mentor_check.gd — Actual Player touch/context regression, five-size geometry and rendered captures.
+- specs/002-mobile-controls/tasks.md — User scope/refinement, acceptance criteria and final implemented/verified/pending task status.
+- specs/002-mobile-controls/validation.md — Native evidence, test history, diagnostics and explicit acceptance limits.
+- docs/project-changes-2026-11-14.txt — Required cumulative file-purpose/integration/status/verification record.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-390x844.png — Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-480x270.png — Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-540x960.png — Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-720x720.png — Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-844x390.png — Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-context-carry.png — Final rendered actual context availability/held carry capture.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-context-use.png — Final rendered actual context availability/held carry capture.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-expanded-390x844.png — Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-expanded-480x270.png — Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-expanded-540x960.png — Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-expanded-720x720.png — Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename.
+- docs/validation/mobile-moba-2026-12-10/combo-moba-expanded-844x390.png — Final rendered responsive MOBA HUD snapshot; dimensions/expanded state in filename.
+- docs/validation/mobile-moba-2026-12-10/diff-check.log — Final whitespace verification output, exit0.
+- docs/validation/mobile-moba-2026-12-10/git-status.txt — Scoped modified-file inventory after checks.
+- docs/validation/mobile-moba-2026-12-10/native-console.log — Authoritative final exact-source native fixture output and retained diagnostics,152/152.
+- docs/validation/mobile-moba-2026-12-10/native-context-complete-console.log — Historical 152/152 complete context evidence before final stairs guard.
+- docs/validation/mobile-moba-2026-12-10/native-context-complete-stderr.log — Historical 152/152 complete context evidence before final stairs guard.
+- docs/validation/mobile-moba-2026-12-10/native-context-complete.log — Historical 152/152 complete context evidence before final stairs guard.
+- docs/validation/mobile-moba-2026-12-10/native-context-deferred-console.log — Historical 146/147 deferred carry-state assertion diagnostics, superseded.
+- docs/validation/mobile-moba-2026-12-10/native-context-deferred-stderr.log — Historical 146/147 deferred carry-state assertion diagnostics, superseded.
+- docs/validation/mobile-moba-2026-12-10/native-context-deferred.log — Historical 146/147 deferred carry-state assertion diagnostics, superseded.
+- docs/validation/mobile-moba-2026-12-10/native-context-first-console.log — Historical 136/145 context fixture diagnostics, superseded.
+- docs/validation/mobile-moba-2026-12-10/native-context-first-stderr.log — Historical 136/145 context fixture diagnostics, superseded.
+- docs/validation/mobile-moba-2026-12-10/native-context-first.log — Historical 136/145 context fixture diagnostics, superseded.
+- docs/validation/mobile-moba-2026-12-10/native-context-timing-console.log — Historical 141/145 fixture book-close timing diagnostics, superseded.
+- docs/validation/mobile-moba-2026-12-10/native-context-timing-stderr.log — Historical 141/145 fixture book-close timing diagnostics, superseded.
+- docs/validation/mobile-moba-2026-12-10/native-context-timing.log — Historical 141/145 fixture book-close timing diagnostics, superseded.
+- docs/validation/mobile-moba-2026-12-10/native-first-console.log — Historical pre-context 128/128 native layout evidence.
+- docs/validation/mobile-moba-2026-12-10/native-first-stderr.log — Historical pre-context 128/128 native layout evidence.
+- docs/validation/mobile-moba-2026-12-10/native-first.log — Historical pre-context 128/128 native layout evidence.
+- docs/validation/mobile-moba-2026-12-10/native-pid.txt — Detached final fixture process identifier; process ended.
+- docs/validation/mobile-moba-2026-12-10/native-stderr.log — Authoritative final exact-source native fixture output and retained diagnostics,152/152.
+- docs/validation/mobile-moba-2026-12-10/native.log — Authoritative final exact-source native fixture output and retained diagnostics,152/152.
+- docs/validation/mobile-moba-2026-12-10/README.txt — Reproduction, verified behavior, history and limitations.
+- docs/validation/mobile-moba-2026-12-10/results.json — Structured final native result and unverified acceptance boundaries.
+- docs/validation/mobile-moba-2026-12-10/source-hashes.json — Seven runtime source/trial SHA256 pairs and fixture parity described in README.
+- docs/validation/mobile-moba-2026-12-10/trial-path.txt — Disposable project location for reproduction.
+- docs/validation/mobile-moba-2026-12-10/manifest.json — Complete included file-purpose inventory for this implementation group.

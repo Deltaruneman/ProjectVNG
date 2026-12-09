@@ -1,0 +1,5 @@
+warning: in the working copy of 'docs/project-changes-2026-11-14.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'specs/002-mobile-controls/tasks.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'specs/002-mobile-controls/validation.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'tests/mobile_mentor_check.gd', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'ui/mobile_controls.gd', CRLF will be replaced by LF the next time Git touches it

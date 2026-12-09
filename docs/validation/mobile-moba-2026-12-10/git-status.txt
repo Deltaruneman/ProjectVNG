@@ -1,0 +1,6 @@
+ M docs/project-changes-2026-11-14.txt
+ M specs/002-mobile-controls/tasks.md
+ M specs/002-mobile-controls/validation.md
+ M tests/mobile_mentor_check.gd
+ M ui/mobile_controls.gd
+?? docs/validation/mobile-moba-2026-12-10/

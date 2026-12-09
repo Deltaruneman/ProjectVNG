@@ -8,23 +8,25 @@ const BUTTON_PRESSED_PATH := "res://assets/ui/mobile_arcana_v1/button-pressed.pn
 const JOYSTICK_DIAMETER := 100.0
 const JOYSTICK_DEADZONE := 0.12
 const ATTACK_AIM_DEADZONE := 0.3
+const FARM_CONTROLLER_PATH := "res://levels/sketch/farm_controller.gd"
 
 const ACTION_BUTTONS := [
 	{"action": "ui_cancel", "label": "DỪNG", "size": 34.0, "group": "utility", "column": 0},
 	{"action": "inventory", "label": "TÚI", "size": 34.0, "group": "utility", "column": 1},
 	{"action": "skill_tree", "label": "SÁCH", "size": 34.0, "group": "utility", "column": 2},
 	{"action": "quick_item", "label": "ĐỒ", "size": 34.0, "group": "utility", "column": 3},
-	{"action": "active_skill_1", "label": "Z", "size": 38.0, "group": "skills", "column": 0},
-	{"action": "active_skill_2", "label": "X", "size": 38.0, "group": "skills", "column": 1},
-	{"action": "ultimate", "label": "C", "size": 38.0, "group": "skills", "column": 2},
+	{"action": "active_skill_1", "label": "Z", "size": 44.0, "group": "skills", "column": 0},
+	{"action": "active_skill_2", "label": "X", "size": 44.0, "group": "skills", "column": 1},
+	{"action": "ultimate", "label": "C", "size": 48.0, "group": "skills", "column": 2},
 	{"action": "weapon_throw", "label": "NÉM", "size": 38.0, "group": "skills", "column": 3},
 	{"action": "interact", "label": "DÙNG", "size": 40.0, "group": "context", "column": 0},
 	{"action": "carry", "label": "MANG", "size": 40.0, "group": "context", "column": 1},
-	{"action": "attack", "label": "ĐÁNH", "size": 62.0, "group": "combat", "column": 0},
+	{"action": "attack", "label": "ĐÁNH", "size": 66.0, "group": "combat", "column": 0},
 	{"action": "dash", "label": "LƯỚT", "size": 42.0, "group": "combat", "column": 2},
 	{"action": "parry", "label": "ĐỠ", "size": 42.0, "group": "combat", "column": 3},
 ]
 
+var _context_sources: Array[WeakRef] = []
 var _repeat_attack_held := false
 var _attack_touch_index := -1
 var _attack_vector := Vector2.ZERO
@@ -259,6 +261,7 @@ func _create_action_buttons() -> void:
 	_more_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_more_label.add_theme_color_override("font_color", Color("f4dfac"))
 	add_child(_more_label)
+	_watch_context_sources()
 
 
 func _toggle_more_controls() -> void:
@@ -267,7 +270,7 @@ func _toggle_more_controls() -> void:
 
 
 func _is_primary_action(action: String) -> bool:
-	if action in ["ui_cancel", "inventory", "skill_tree", "attack", "dash", "interact", "active_skill_1"]:
+	if action in ["ui_cancel", "inventory", "skill_tree", "quick_item", "attack", "dash", "interact", "active_skill_1"]:
 		return true
 	if action in ["active_skill_2", "ultimate"] and is_instance_valid(_presentation_hud):
 		var data: Dictionary = _presentation_hud.call("get_mobile_action_presentation", action)
@@ -277,17 +280,24 @@ func _is_primary_action(action: String) -> bool:
 func _layout_controls() -> void:
 	if _joystick_zone == null:
 		return
+	# A rotated/resized viewport must not leave native skill/item actions held.
 	_cancel_touches()
+	for button: TouchScreenButton in _button_nodes.values():
+		button.hide()
 	var viewport_size := get_viewport_rect().size
-	var ui_scale := clampf(minf(viewport_size.x / 480.0, viewport_size.y / 270.0), 0.72, 1.4)
 	var portrait := viewport_size.y > viewport_size.x
+	var ui_scale := clampf(minf(viewport_size.x / 480.0, viewport_size.y / 270.0), 0.72, 1.4)
 	if portrait:
-		ui_scale = maxf(ui_scale, 1.6)
+		ui_scale = minf(1.6, viewport_size.x / 340.0)
+	# Portrait reserves a separate bottom band for the utility dock. Both
+	# combat and movement sit above it so neither thumb covers menu buttons.
+	var bottom_band := 54.0 * ui_scale if portrait else 0.0
+	var attack_center := viewport_size - Vector2(42.0 * ui_scale, 55.0 * ui_scale + bottom_band)
+	var dock_center := Vector2(viewport_size.x * 0.5, viewport_size.y - 22.0 * ui_scale)
 	var joystick_diameter := JOYSTICK_DIAMETER * ui_scale
 	_joystick_zone.size = Vector2.ONE * joystick_diameter
-	_joystick_zone.position = Vector2(10.0, viewport_size.y - joystick_diameter - 25.0)
-	var handle_diameter := joystick_diameter * 0.42
-	_joystick_handle.size = Vector2.ONE * handle_diameter
+	_joystick_zone.position = Vector2(12.0 * ui_scale, viewport_size.y - joystick_diameter - 25.0 * ui_scale - bottom_band)
+	_joystick_handle.size = Vector2.ONE * joystick_diameter * 0.42
 	_update_joystick_handle()
 
 	for spec in ACTION_BUTTONS:
@@ -298,23 +308,19 @@ func _layout_controls() -> void:
 		var button_size := float(spec.size) * ui_scale
 		match group:
 			"utility":
-				center = Vector2(viewport_size.x - (20.0 + 42.0 * column) * ui_scale, 20.0 * ui_scale)
-				if action == "quick_item":
-					center.x -= 42.0 * ui_scale
+				center = dock_center + Vector2((column - 2) * 40.0 * ui_scale, 0.0)
 			"skills":
-				center = Vector2(viewport_size.x - (22.0 + 44.0 * (column % 4)) * ui_scale, (70.0 + 44.0 * (column / 4)) * ui_scale)
+				# MOBA arc: skill 1 left of ATK, skill 2 upper-left, ultimate
+				# at the top. Keep the equipped skills close to the right thumb.
+				var arc_offsets := [Vector2(-80, -46), Vector2(-55, -105), Vector2(5, -124), Vector2(-129, -36)]
+				center = attack_center + arc_offsets[column] * ui_scale
 			"context":
-				center = Vector2(viewport_size.x - (206.0 + 50.0 * column) * ui_scale, viewport_size.y - 100.0 * ui_scale)
-				if portrait:
-					center.y = viewport_size.y - (JOYSTICK_DIAMETER * ui_scale + 25.0 + button_size * 0.5 + 8.0)
+				center = Vector2(viewport_size.x * 0.5, viewport_size.y - (262.0 + 50.0 * column if portrait else 76.0 + 50.0 * column) * ui_scale)
 			"combat":
-				match column:
-					0: center = Vector2(viewport_size.x - 35.0 * ui_scale, viewport_size.y - 48.0 * ui_scale)
-					1: center = Vector2(viewport_size.x - 38.0 * ui_scale, viewport_size.y - 108.0 * ui_scale)
-					2: center = Vector2(viewport_size.x - 93.0 * ui_scale, viewport_size.y - 46.0 * ui_scale)
-					_: center = Vector2(viewport_size.x - 101.0 * ui_scale, viewport_size.y - 102.0 * ui_scale)
-		if portrait and action == "quick_item":
-			center = Vector2(viewport_size.x - 156.0 * ui_scale, viewport_size.y - (JOYSTICK_DIAMETER * ui_scale + 25.0 + 20.0 * ui_scale + 8.0))
+				match action:
+					"attack": center = attack_center
+					"dash": center = attack_center + Vector2(-67, 29) * ui_scale
+					"parry": center = attack_center + Vector2(-126, -94) * ui_scale
 		var button := _button_nodes[action] as TouchScreenButton
 		button.position = center - Vector2.ONE * button_size * 0.5
 		button.scale = Vector2.ONE * (button_size / maxf(float(_button_texture.get_width()) if _button_texture != null else 1.0, 1.0))
@@ -327,13 +333,14 @@ func _layout_controls() -> void:
 		_button_centers[action] = center
 		_button_sizes[action] = button_size
 	_attack_handle.size = Vector2.ONE * 22.0 * ui_scale
-	_more_button.position = Vector2(viewport_size.x - 163.0 * ui_scale, 3.0 * ui_scale)
+	_more_button.position = dock_center + Vector2(63.0, -17.0) * ui_scale
 	_more_button.scale = Vector2.ONE * 34.0 * ui_scale / float(_button_texture.get_width())
 	_more_label.position = _more_button.position
 	_more_label.size = Vector2.ONE * 34.0 * ui_scale
 	_more_label.add_theme_font_size_override("font_size", roundi(22.0 * ui_scale))
-	_refresh_button_visuals()
-
+	# Restore availability immediately after hiding native buttons to release
+	# their touch ownership. Desktop controls are still created only on mobile.
+	_physics_process(0.0)
 
 func _refresh_button_visuals() -> void:
 	if not is_instance_valid(_presentation_hud):
@@ -465,8 +472,72 @@ func _end_repeat_attack() -> void:
 	if _attack_handle != null:
 		_attack_handle.hide()
 
+func _watch_context_sources() -> void:
+	if get_tree().node_added.is_connected(_track_context_source):
+		return
+	get_tree().node_added.connect(_track_context_source)
+	_index_context_subtree(get_tree().root)
+
+
+func _index_context_subtree(node: Node) -> void:
+	_track_context_source(node)
+	for child: Node in node.get_children():
+		_index_context_subtree(child)
+
+
+func _track_context_source(node: Node) -> void:
+	var script := node.get_script() as Script
+	if node is InteractiveArea3D or (script != null and script.resource_path == FARM_CONTROLLER_PATH):
+		_context_sources.append(weakref(node))
+
+
+func _context_actions_available() -> Dictionary:
+	var result := {"interact": false, "carry": false}
+	var actor := get_tree().get_first_node_in_group("player") as Player
+	if actor == null or actor.fsm == null:
+		return result
+	var carry_state := actor.fsm.states.get("carry") as PlayerCarryState
+	if carry_state != null:
+		result.carry = (actor.fsm.current_state == carry_state and is_instance_valid(carry_state.carried)) \
+			or (actor.fsm.current_state.name.to_lower() in ["idle", "run"] and carry_state._find_target() != null)
+	# F already cancels automatic stairs, even though can_interact() is false.
+	if actor.is_climbing_stairs():
+		result.carry = false
+		result.interact = true
+		return result
+	if not actor.can_interact():
+		return result
+	for index in range(_context_sources.size() - 1, -1, -1):
+		var source := _context_sources[index].get_ref() as Node
+		if not is_instance_valid(source) or not source.is_inside_tree():
+			_context_sources.remove_at(index)
+			continue
+		if source is InteractiveArea3D:
+			var area := source as InteractiveArea3D
+			if area.is_visible_in_tree() and area.interact_input_action == "interact" \
+					and area.is_processing_unhandled_input() and area.overlaps_body(actor) and area._someone_can_interact():
+				result.interact = true
+				return result
+		else:
+			# Farm's canonical prompt distinguishes actionable empty/ripe plots
+			# and merchants from growing crops; no farming rules are duplicated.
+			var hint := source.get("hint") as Label3D
+			if source.get("player") == actor and is_instance_valid(hint) and hint.is_visible_in_tree() and hint.text.begins_with("F:"):
+				result.interact = true
+				return result
+	var dropped: Dictionary = GameManager.flags.get("thrown_main_weapon", {})
+	if not GameManager.has_checkpoint_conflict() and not dropped.is_empty():
+		for weapon: Node3D in get_tree().get_nodes_in_group("thrown_weapons"):
+			var uid := str(weapon.get("item_uid"))
+			if bool(weapon.get("landed")) and actor.global_position.distance_to(weapon.global_position) < 2.0 \
+					and str(dropped.get("uid", "")) == uid and GameManager.inventory.items.has(uid):
+				result.interact = true
+				break
+	return result
+
 func _physics_process(delta: float) -> void:
 	var available := _mobile_combat_available()
+	var context := _context_actions_available() if available else {"interact": false, "carry": false}
 	if _joystick_zone != null:
 		_joystick_zone.visible = available
 	if _more_button != null:
@@ -475,6 +546,8 @@ func _physics_process(delta: float) -> void:
 	for action: String in _button_nodes:
 		# Utility panels and pause remain tappable while gameplay is blocked.
 		var enabled := (available and (_more_expanded or _is_primary_action(action))) or (is_visible_in_tree() and _has_focus and action in ["ui_cancel", "inventory", "skill_tree"])
+		if action in ["interact", "carry"]:
+			enabled = available and bool(context[action])
 		_button_nodes[action].visible = enabled
 		if action == "attack":
 			_button_nodes[action].set_process_input(false)

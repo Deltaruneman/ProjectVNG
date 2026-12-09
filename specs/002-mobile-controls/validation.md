@@ -125,3 +125,13 @@ Two equipped actives+one ultimate Z/X/C; remove jump/skill3/skill4 touch control
 
 ## N218–N220 menu/dialogue follow-up — 2026-12-05
 Three reward cards stack vertically in portrait and remain native buttons; explicit confirm/occupied-slot replacement and close/defer are retained. Flying-book tutorial conversations reuse the existing boss/NPC Dialogic layout and manual advance, not a separate touch input router. Existing joystick/held attack/touch spell controls are unchanged by these groups. Native resized viewport/pointer and shared tutorial dialogue checked in main001; physical touch devices, Safari/Web export/performance remain unverified for this follow-up. No new mobile-specific acceptance or owner sign-off claimed.
+
+## Mobile MOBA layout — 2026-12-10
+Pre-implementation: native regression, responsive rendered geometry and screenshots planned. No runtime result yet. See task AC/scope. Physical device/Web/Safari acceptance pending.
+
+### Mobile MOBA/context final native verification — 2026-12-10
+Exact final UI: Godot4.7.2 Compatibility/ANGLE actual Player/HUD/touch fixture152/152, FAILURES=0. Unique disposable project/private saves; source cache copied read-only. Seven runtime source/trial SHA256 pairs match; test differs only in private-user guard. Native detached OS exit code not retained; final result and process completion observed.
+Five rendered sizes480x270,844x390,720x720,390x844,540x960: all button circles including expand/context remain inside viewport, separated and clear of joystick. Final collapsed/expanded screenshots plus actual carry/use captures inspected. Existing touch/desktop/icon/cooldown regressions and new real menu/pause/carry charge/release/interaction lifecycle/farm/drop/stair checks pass.
+Earlier128/128 preceded context refinement; historical136/145,141/145 and146/147 were fixture state/animation waits, corrected without changing gameplay. Complete152/152 preceded final hide-carry-on-stairs guard, and final152/152 rechecked that exact source. See README.txt and native* logs.
+Farm adapter reads canonical current F: actionable prompt; future localization needs synchronization. Vendor UID fallback/cheat anchor/fixture same-state/shutdown GL texture/font/ObjectDB/resources-in-use diagnostics retained; no final Script/Parse/Shader Error. Physical phones/Safari/WebKit, safe-area/orientation on hardware, natural campaign usability, full-game Web export/performance and independent owner/aesthetic/reviewer acceptance remain unverified. No generator/production-save/source-cache hand edits, commit or push.
+Evidence and file inventory: docs/validation/mobile-moba-2026-12-10/README.txt, results.json, source-hashes.json, manifest.json and cumulative project record.

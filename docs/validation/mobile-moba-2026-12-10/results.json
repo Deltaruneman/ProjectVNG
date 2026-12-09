@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "engine": "Godot 4.7.2 Compatibility/ANGLE",
+  "passed": 152,
+  "total": 152,
+  "failed": 0,
+  "profile_sizes": [
+    "480x270",
+    "844x390",
+    "720x720",
+    "390x844",
+    "540x960"
+  ],
+  "runtime_source_pairs": 7,
+  "fixture_equivalent_except_private_user_guard": true,
+  "physical_phone_verified": false,
+  "web_safari_verified": false,
+  "independent_reviewer_agreement": false,
+  "native_os_exit_code": "not retained by detached launcher",
+  "diagnostics": "Vendor UID fallback/anchor warnings and shutdown GL texture/font/ObjectDB/resources in use; no Script/Parse/Shader Error"
+}
