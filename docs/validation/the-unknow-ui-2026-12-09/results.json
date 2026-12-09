@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-09",
+  "completed": "2026-12-10",
+  "timezone": "Asia/Bangkok",
+  "engine": "Godot4.7.2 Compatibility/ANGLE AMD Radeon780M",
+  "import_exit": 0,
+  "native": {
+    "passed": 154,
+    "total": 154,
+    "failures": 0,
+    "process_exit": "observed exited; OS exit code not captured by initial detached launcher"
+  },
+  "menu_layout_regression": {
+    "passed": 42,
+    "total": 42,
+    "exit": 0,
+    "trial_only_change": "custom-user directory guard ArcanaN83 -> ArcanaTheUnknow"
+  },
+  "runtime_source_trial_pairs": 18,
+  "all_hashes_match": true,
+  "script_parse_shader_errors_in_final_lanes": 0,
+  "diagnostics": [
+    "Existing vendor invalid-UID text-path fallbacks and cheat-menu anchor warning.",
+    "Native fixture shutdown reports GL texture leaks,61 ObjectDB instances and4resources in use; not silently removed."
+  ],
+  "limitations": [
+    "Physical phones/Web/Safari/full campaign/export/performance not tested.",
+    "Portrait layout retains existing responsive scaling; no mobile readability acceptance.",
+    "No independent owner/reviewer/aesthetic agreement; no commit/push."
+  ]
+}

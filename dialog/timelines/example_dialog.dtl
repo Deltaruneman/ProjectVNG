@@ -1,7 +1,7 @@
 # Dialogic 2 timeline syntax, by example.
 # Goes in res://dialog/timelines/example_timeline.dtl. Needs the Dialogic variable PlayerScore
 # (Dialogic tab, Variables) and the characters foxy and mushroom. Indent with tabs.
-mushroom: Chào Cáo! Ta đang thử cú pháp của Dialogic.[pause=0.5] Cáo sẵn sàng chưa?
+mushroom: Chào The Unknow! Ta đang thử cú pháp của Dialogic.[pause=0.5] The Unknow sẵn sàng chưa?
 
 
 foxy: Sẵn sàng! Thử một câu viết trên nhiều dòng. \
@@ -9,7 +9,7 @@ foxy: Sẵn sàng! Thử một câu viết trên nhiều dòng. \
 và dòng thứ ba!
 
 
-mushroom: Ta cho Cáo 10 điểm để bắt đầu.
+mushroom: Ta cho The Unknow 10 điểm để bắt đầu.
 # Set a variable
 set {PlayerScore} = 10
 # A label: where "jump Menu" comes back to
@@ -26,7 +26,7 @@ label Menu (Chọn lại)
 
 # Conditions: if / elif / else
 if {PlayerScore} >= 10:
-    mushroom: Điểm cao! Cáo giỏi đấy.
+    mushroom: Điểm cao! The Unknow giỏi đấy.
 elif {PlayerScore} == 5:
     foxy: Điểm thấp quá, chọn lại thôi.
     jump Menu

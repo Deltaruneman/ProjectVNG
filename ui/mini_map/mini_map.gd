@@ -257,7 +257,7 @@ func _draw() -> void:
 	var body := Rect2(Vector2.ZERO, size)
 	_draw_frame(body, edge)
 	if expanded:
-		_text(Vector2(7, size.y - 27), "◆ Foxy · " + str(CARD_NAMES[_live_view]), 8, GOLD)
+		_text(Vector2(7, size.y - 27), "◆ The Unknow · " + str(CARD_NAMES[_live_view]), 8, GOLD)
 	var top := 18 if expanded else 12
 	draw_line(Vector2(2, top), Vector2(size.x - 2, top), edge.darkened(0.45), 0.8)
 	var margin := 6 if expanded else 2

@@ -1,0 +1,250 @@
+{
+  "started": "2026-12-09",
+  "completed": "2026-12-10",
+  "files": [
+    {
+      "file": "dialog/characters/foxy.dch",
+      "purpose": "Display The Unknow and mount current-element custom portrait; retain internal timeline identity."
+    },
+    {
+      "file": "dialog/portraits/foxy.tres",
+      "purpose": "Neutral new-character fallback crop replaces old Foxy atlas."
+    },
+    {
+      "file": "dialog/portraits/the_unknow.gd",
+      "purpose": "Native DialogicPortrait tracks current Player form/tier through existing GameManager state."
+    },
+    {
+      "file": "dialog/portraits/the_unknow.gd.uid",
+      "purpose": "Godot-generated script identity."
+    },
+    {
+      "file": "dialog/portraits/the_unknow.tscn",
+      "purpose": "Native pixel-filtered Sprite2D portrait scene, standard Dialogic sizing/pivot."
+    },
+    {
+      "file": "dialog/timelines/b1_researcher_npc_repeat.dtl",
+      "purpose": "Rename spoken Foxy reference to The Unknow."
+    },
+    {
+      "file": "dialog/timelines/example_dialog.dtl",
+      "purpose": "Rename spoken Cao references; internal foxy speakers unchanged."
+    },
+    {
+      "file": "dialog/timelines/mushroom.dtl",
+      "purpose": "Rename spoken Cao references; timeline control flow unchanged."
+    },
+    {
+      "file": "scripts/item_catalog.gd",
+      "purpose": "Update player name only in poison-potion description; economy/behavior unchanged."
+    },
+    {
+      "file": "ui/main_menu.gd",
+      "purpose": "Nine-state neutral/element tier2/tier3 idle showcase at3.6s, matching brief ring/caption/orbs, new identity and confirmation copy."
+    },
+    {
+      "file": "ui/the_unknow_visuals.gd",
+      "purpose": "Read-only UI adapter reuses existing appearance sheets, tiers and six idle rows; no progress/save writes."
+    },
+    {
+      "file": "ui/the_unknow_visuals.gd.uid",
+      "purpose": "Godot-generated script identity."
+    },
+    {
+      "file": "ui/scene_loading.gd",
+      "purpose": "Animate same current-character sheet on loading cover and rename fallback copy."
+    },
+    {
+      "file": "ui/revive_menu.gd",
+      "purpose": "Rename defeat heading and fit longer name; resurrection behavior unchanged."
+    },
+    {
+      "file": "ui/mini_map/mini_map.gd",
+      "purpose": "Rename player legend only; map logic unchanged."
+    },
+    {
+      "file": "tests/the_unknow_ui_check.gd",
+      "purpose": "Private-user native actual menu/Player/Dialogic/loading integration fixture, purchases/respec/load/NPC/save immutability/layout/transition checks."
+    },
+    {
+      "file": "tests/the_unknow_ui_check.gd.uid",
+      "purpose": "Godot-generated fixture script identity."
+    },
+    {
+      "file": "tests/the_unknow_ui_check.tscn",
+      "purpose": "Rendered fixture entry point."
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/tasks.md",
+      "purpose": "Pre-implementation scope/AC and final implemented/verified/pending status."
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/validation.md",
+      "purpose": "Actual verification conditions, results/history and explicit limitations."
+    },
+    {
+      "file": "docs/project-changes-2026-11-14.txt",
+      "purpose": "Cumulative task/files/integration/verification/known limitations record required by AGENTS.md."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/trial-path.txt",
+      "purpose": "Disposable project path for reproducibility."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/import-console.log",
+      "purpose": "Disposable native import exit0 and diagnostics."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/import.log",
+      "purpose": "Disposable native import exit0 and diagnostics."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/README.txt",
+      "purpose": "Verification conditions, reproduction, history and limitations."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/native-first-console.log",
+      "purpose": "Historical first fixture diagnostics150/154; superseded, see README."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/native-first-stderr.log",
+      "purpose": "Historical first fixture diagnostics150/154; superseded, see README."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/native-pid.txt",
+      "purpose": "Detached final fixture process identifier; exited."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/native-first.log",
+      "purpose": "Historical first fixture diagnostics150/154; superseded, see README."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/native-final-console.log",
+      "purpose": "Authoritative actual UI/Player/Dialogic fixture154/154; retained runtime and shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/native-final-stderr.log",
+      "purpose": "Authoritative actual UI/Player/Dialogic fixture154/154; retained runtime and shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/native-final.log",
+      "purpose": "Authoritative actual UI/Player/Dialogic fixture154/154; retained runtime and shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/menu-regression-console.log",
+      "purpose": "Existing layout-only regression42/42 and exit0."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/menu-regression-stderr.log",
+      "purpose": "Existing layout-only regression42/42 and exit0."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/menu-regression.log",
+      "purpose": "Existing layout-only regression42/42 and exit0."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/menu-regression-exit.txt",
+      "purpose": "Existing layout-only regression42/42 and exit0."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-confirmation-1280.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-confirmation-540.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-fire-tier2.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-fire-tier3.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-ice-tier2.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-ice-tier3.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-lightning-tier2.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-lightning-tier3.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-neutral.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-npc-unchanged.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-portrait-ice.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-wind-tier2.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-wind-tier3.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-loading-fire.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-menu-fire.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-menu-ice.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-menu-layout-1280.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-menu-layout-540.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-menu-lightning.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-menu-neutral.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/unknow-menu-wind.png",
+      "purpose": "Final native rendered screenshot; scenario encoded in filename."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/source-hashes.json",
+      "purpose": "Production/runtime trial integrity pairs."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/results.json",
+      "purpose": "Structured final results and explicit scope/diagnostics."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/diff-check.log",
+      "purpose": "Final whitespace/diff verification."
+    },
+    {
+      "file": "docs/validation/the-unknow-ui-2026-12-09/manifest.json",
+      "purpose": "Complete included file-purpose inventory."
+    }
+  ]
+}

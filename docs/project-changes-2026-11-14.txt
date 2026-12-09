@@ -36327,3 +36327,84 @@ Included files and purpose for this group:
 - docs/validation/player-elemental-forms-2026-12-09/manifest.json — Complete evidence file-purpose map
 
 Final repository verification: scoped git diff --check exit0 (only CRLF normalization warning). All18runtime source/trial pairs match;8supplied sheet copies unchanged. pixelfx-check.log confirms1/1pass,0warnings. diff-check.log and pixelfx-check.log are included in the evidence manifest and file-purpose inventory. Final image default-tier1-face-v2.png shows warm face/gray side hair; actual B1 v2 captured and inspected. No further implementation changes after final native lanes.
+
+
+## The Unknow identity and elemental menu/dialogue — 2026-12-09 (before implementation)
+Owner Bao; direct user request to replace remaining Foxy UI/dialogue with the existing new Player and exact name The Unknow. Baseline git status clean. Scope: read-only presentation helper, main menu showcase, loading portrait, custom native Dialogic portrait and display name, visible revive/minimap/item/NPC text. Retain internal foxy timeline identity for compatibility. No map, enemy, save schema, unlock, input, generator or source cache edits. No independent reviewer agreement.
+AC: menu cycles neutral and four elements/two tiers with native idle frames and brief transition, never mutating progress/save; actual dialogue shows The Unknow and same sheet as Player (neutral before ultimate, tier2/3 from existing weapon_evolution_tier), follows progression/respec/restore and repeated lines; NPC portraits unchanged. Loading uses current sheet/native idle; remaining production player-facing Foxy text replaced. Checks: disposable project/private saves, native real Dialogic/menu/loading and landscape/portrait bounds; inspect screenshots. Physical mobile/Web/Safari/full campaign and independent aesthetic acceptance separate. Implementation/verification pending.
+
+
+### The Unknow menu/dialogue — implemented and controlled-runtime verified, completed2026-12-10
+[x] Player-facing menu/dialogue/loading/revive/minimap/item/NPC references use The Unknow. Native Dialogic custom speaker portrait follows same neutral/tier2/tier3 sheet as actual Player; existing foxy IDs and other NPC portraits retained. Main menu cycles neutral plus four elements/two tiers every3.6s with six-frame idle, matching element caption/highlight and brief ring; showcase writes no progression/save state.
+[x] Disposable Godot4.7.2 Compatibility/ANGLE import exit0; native actual UI/Player154/154 and existing menu-layout42/42 exit0 (196selected passing assertions). Source/trial18runtime file hashes match. Neutral and elemental menu/dialogue, portrait layout, confirmation and loading screenshots inspected; no final Script/Parse/Shader Error. Native fixture OS exit code not captured by detached launcher; final result line and process completion observed.
+[ ] Physical phones/Web/Safari/full campaign/export/performance and independent owner/reviewer/aesthetic acceptance remain unverified. Existing vendor UID fallbacks, cheat anchor warning and native shutdown GL textures/ObjectDB/resources-in-use diagnostics retained. Evidence: docs/validation/the-unknow-ui-2026-12-09/README.txt. No generator/production-save/source-cache hand edit/commit/push.
+
+
+## The Unknow identity/menu/dialogue — native verification completed2026-12-10
+Direct user request/Bao presentation boundary. Started2026-12-09, finished after local midnight. Baseline clean; no gameplay/map/enemy/economy behavior/schema or teammate-system implementation changes. Internal foxy ID remains to preserve all existing timelines. UI helper reads exactly existing weapon_form/weapon_evolution_tier and appearance SHEETS. Showcase independently previews all nine available bodies and does not mutate saves/unlocks.
+Disposable project/private custom user dir ArcanaTheUnknow-20261209 and SaveSystem unknow-fixture.json. Native Godot4.7.2 Compatibility/ANGLE actual menu/Player/Dialogic/loading fixture154/154, final result FAILURES=0, process exited; detached launch did not retain OS exit code. Existing main_menu_check --layout-only42/42 exit0, trial-only user-dir guard changed. Import exit0. Source/trial18runtime pairs match; no final Script/Parse/Shader Errors. Tests cover nine show states/wrap, idle advance/transition end, state+save bytes unchanged,1280x720/540x960 and regression resolutions, confirmation retained, exact rendered speaker name, actual portrait atlas vs Player across native purchases/four elements/two tiers, neutral before ultimate, respec/live portrait, reopened dialogue, native save load with correct Player recreation, unchanged Mushroom portrait via seed_merchant, loading neutral/restoredFire. Final captures include neutral/four element menus, neutral/eight elemental dialogue crops, portraitIce, originalNPC, two confirmations/layouts and loadingFire. Selected screenshots visually inspected; source assets reused unchanged.
+History: first fixture150/154 failed two first-portrait bounds checks before Dialogic native0.5s join animation completed and two load expectations against a pre-load old Player. Correct fixture waits45frames and recreates Player as native load does; production code unchanged by those corrections. Initial NPC test used old mushroom timeline with pre-existing malformed escaped condition; native expression warning retained in historical log. Final uses production seed_merchant instead; old condition syntax not silently altered. Initial unavailable Python alias made no changes, Node used for edits. Final errors limited to known shutdown GL texture leak/ObjectDB/resources-in-use reports; vendor invalidUID path fallbacks/cheat-menu anchor warnings persist.
+Evidence README/results/manifest/source-hashes/logs/screenshots under docs/validation/the-unknow-ui-2026-12-09/. All included file purposes recorded in manifest and cumulative journal. Physical mobile/Web/Safari/full campaign/export/performance/independent aesthetic/reviewer acceptance not established; existing portrait/menu responsive scaling retained. No production save, generators, source cache hand edits, commit or push.
+
+Included files and purposes:
+- dialog/characters/foxy.dch — Display The Unknow and mount current-element custom portrait; retain internal timeline identity.
+- dialog/portraits/foxy.tres — Neutral new-character fallback crop replaces old Foxy atlas.
+- dialog/portraits/the_unknow.gd — Native DialogicPortrait tracks current Player form/tier through existing GameManager state.
+- dialog/portraits/the_unknow.gd.uid — Godot-generated script identity.
+- dialog/portraits/the_unknow.tscn — Native pixel-filtered Sprite2D portrait scene, standard Dialogic sizing/pivot.
+- dialog/timelines/b1_researcher_npc_repeat.dtl — Rename spoken Foxy reference to The Unknow.
+- dialog/timelines/example_dialog.dtl — Rename spoken Cao references; internal foxy speakers unchanged.
+- dialog/timelines/mushroom.dtl — Rename spoken Cao references; timeline control flow unchanged.
+- scripts/item_catalog.gd — Update player name only in poison-potion description; economy/behavior unchanged.
+- ui/main_menu.gd — Nine-state neutral/element tier2/tier3 idle showcase at3.6s, matching brief ring/caption/orbs, new identity and confirmation copy.
+- ui/the_unknow_visuals.gd — Read-only UI adapter reuses existing appearance sheets, tiers and six idle rows; no progress/save writes.
+- ui/the_unknow_visuals.gd.uid — Godot-generated script identity.
+- ui/scene_loading.gd — Animate same current-character sheet on loading cover and rename fallback copy.
+- ui/revive_menu.gd — Rename defeat heading and fit longer name; resurrection behavior unchanged.
+- ui/mini_map/mini_map.gd — Rename player legend only; map logic unchanged.
+- tests/the_unknow_ui_check.gd — Private-user native actual menu/Player/Dialogic/loading integration fixture, purchases/respec/load/NPC/save immutability/layout/transition checks.
+- tests/the_unknow_ui_check.gd.uid — Godot-generated fixture script identity.
+- tests/the_unknow_ui_check.tscn — Rendered fixture entry point.
+- specs/001-integrate-basement-stage/tasks.md — Pre-implementation scope/AC and final implemented/verified/pending status.
+- specs/001-integrate-basement-stage/validation.md — Actual verification conditions, results/history and explicit limitations.
+- docs/project-changes-2026-11-14.txt — Cumulative task/files/integration/verification/known limitations record required by AGENTS.md.
+- docs/validation/the-unknow-ui-2026-12-09/trial-path.txt — Disposable project path for reproducibility.
+- docs/validation/the-unknow-ui-2026-12-09/import-console.log — Disposable native import exit0 and diagnostics.
+- docs/validation/the-unknow-ui-2026-12-09/import.log — Disposable native import exit0 and diagnostics.
+- docs/validation/the-unknow-ui-2026-12-09/README.txt — Verification conditions, reproduction, history and limitations.
+- docs/validation/the-unknow-ui-2026-12-09/native-first-console.log — Historical first fixture diagnostics150/154; superseded, see README.
+- docs/validation/the-unknow-ui-2026-12-09/native-first-stderr.log — Historical first fixture diagnostics150/154; superseded, see README.
+- docs/validation/the-unknow-ui-2026-12-09/native-pid.txt — Detached final fixture process identifier; exited.
+- docs/validation/the-unknow-ui-2026-12-09/native-first.log — Historical first fixture diagnostics150/154; superseded, see README.
+- docs/validation/the-unknow-ui-2026-12-09/native-final-console.log — Authoritative actual UI/Player/Dialogic fixture154/154; retained runtime and shutdown diagnostics.
+- docs/validation/the-unknow-ui-2026-12-09/native-final-stderr.log — Authoritative actual UI/Player/Dialogic fixture154/154; retained runtime and shutdown diagnostics.
+- docs/validation/the-unknow-ui-2026-12-09/native-final.log — Authoritative actual UI/Player/Dialogic fixture154/154; retained runtime and shutdown diagnostics.
+- docs/validation/the-unknow-ui-2026-12-09/menu-regression-console.log — Existing layout-only regression42/42 and exit0.
+- docs/validation/the-unknow-ui-2026-12-09/menu-regression-stderr.log — Existing layout-only regression42/42 and exit0.
+- docs/validation/the-unknow-ui-2026-12-09/menu-regression.log — Existing layout-only regression42/42 and exit0.
+- docs/validation/the-unknow-ui-2026-12-09/menu-regression-exit.txt — Existing layout-only regression42/42 and exit0.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-confirmation-1280.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-confirmation-540.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-fire-tier2.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-fire-tier3.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-ice-tier2.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-ice-tier3.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-lightning-tier2.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-lightning-tier3.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-neutral.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-npc-unchanged.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-portrait-ice.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-wind-tier2.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-dialogue-wind-tier3.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-loading-fire.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-menu-fire.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-menu-ice.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-menu-layout-1280.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-menu-layout-540.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-menu-lightning.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-menu-neutral.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/unknow-menu-wind.png — Final native rendered screenshot; scenario encoded in filename.
+- docs/validation/the-unknow-ui-2026-12-09/source-hashes.json — Production/runtime trial integrity pairs.
+- docs/validation/the-unknow-ui-2026-12-09/results.json — Structured final results and explicit scope/diagnostics.
+- docs/validation/the-unknow-ui-2026-12-09/diff-check.log — Final whitespace/diff verification.
+- docs/validation/the-unknow-ui-2026-12-09/manifest.json — Complete included file-purpose inventory.

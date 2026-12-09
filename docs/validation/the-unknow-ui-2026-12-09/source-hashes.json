@@ -1,0 +1,112 @@
+{
+  "runtime": [
+    {
+      "file": "dialog/characters/foxy.dch",
+      "source": "a883c7bded97dcb71a1dcfdca72e2a0652996d5ae6c22472faef144f4dbbc7d7",
+      "trial": "a883c7bded97dcb71a1dcfdca72e2a0652996d5ae6c22472faef144f4dbbc7d7",
+      "equal": true
+    },
+    {
+      "file": "dialog/portraits/foxy.tres",
+      "source": "d3d8f54ef748029117469125737423d6e4eb13014c9de080146ac5e82beea7bd",
+      "trial": "d3d8f54ef748029117469125737423d6e4eb13014c9de080146ac5e82beea7bd",
+      "equal": true
+    },
+    {
+      "file": "dialog/portraits/the_unknow.gd",
+      "source": "e84bca57515e0206ab1c2c590415a60fa4c21051448e5c90e0e9825f1f7021b0",
+      "trial": "e84bca57515e0206ab1c2c590415a60fa4c21051448e5c90e0e9825f1f7021b0",
+      "equal": true
+    },
+    {
+      "file": "dialog/portraits/the_unknow.gd.uid",
+      "source": "02f5105b9e0b1c54957ebea76395d61896d1e5eac40c2854f3048e59401211b1",
+      "trial": "02f5105b9e0b1c54957ebea76395d61896d1e5eac40c2854f3048e59401211b1",
+      "equal": true
+    },
+    {
+      "file": "dialog/portraits/the_unknow.tscn",
+      "source": "013f93563c92224fa02309c833bba7ae06642ca4257968cc0a795d2879b4d5d9",
+      "trial": "013f93563c92224fa02309c833bba7ae06642ca4257968cc0a795d2879b4d5d9",
+      "equal": true
+    },
+    {
+      "file": "dialog/timelines/b1_researcher_npc_repeat.dtl",
+      "source": "1ba20517c028c29609874d755e037c07ae7989bd5906a066e34dabb700e35439",
+      "trial": "1ba20517c028c29609874d755e037c07ae7989bd5906a066e34dabb700e35439",
+      "equal": true
+    },
+    {
+      "file": "dialog/timelines/example_dialog.dtl",
+      "source": "277ec192d782640e6cbb2ac130306dafe97a23f252e91e94a6e0b6314ee9f2d6",
+      "trial": "277ec192d782640e6cbb2ac130306dafe97a23f252e91e94a6e0b6314ee9f2d6",
+      "equal": true
+    },
+    {
+      "file": "dialog/timelines/mushroom.dtl",
+      "source": "27e162a3f76bc0fe1274cfea3c1b0b356b5192c010cc390d5366458673b1ab9d",
+      "trial": "27e162a3f76bc0fe1274cfea3c1b0b356b5192c010cc390d5366458673b1ab9d",
+      "equal": true
+    },
+    {
+      "file": "scripts/item_catalog.gd",
+      "source": "67c5f0fa103337a01b3bd43c9eb7f3f9d124115c10378d55b356a04cf09254fa",
+      "trial": "67c5f0fa103337a01b3bd43c9eb7f3f9d124115c10378d55b356a04cf09254fa",
+      "equal": true
+    },
+    {
+      "file": "ui/main_menu.gd",
+      "source": "715b2acc62fd03d35b3715155d8d6b55396d131ddc723fa756e9a703e6184437",
+      "trial": "715b2acc62fd03d35b3715155d8d6b55396d131ddc723fa756e9a703e6184437",
+      "equal": true
+    },
+    {
+      "file": "ui/the_unknow_visuals.gd",
+      "source": "9e2b803f4f54b8673c2dbb254b11e7932513c40f7cb59a589df843d40889e5d8",
+      "trial": "9e2b803f4f54b8673c2dbb254b11e7932513c40f7cb59a589df843d40889e5d8",
+      "equal": true
+    },
+    {
+      "file": "ui/the_unknow_visuals.gd.uid",
+      "source": "cd5656a430bbcc8f0db050410db27dba53f181abf5daa548a6543c6c031b9155",
+      "trial": "cd5656a430bbcc8f0db050410db27dba53f181abf5daa548a6543c6c031b9155",
+      "equal": true
+    },
+    {
+      "file": "ui/scene_loading.gd",
+      "source": "29f19d7e0ddb43e08cf9dd311ff510ebf231423e56a199a4ff24342e0ba6b302",
+      "trial": "29f19d7e0ddb43e08cf9dd311ff510ebf231423e56a199a4ff24342e0ba6b302",
+      "equal": true
+    },
+    {
+      "file": "ui/revive_menu.gd",
+      "source": "1d4a6480123149dc86d94667c3d820f435a913f2b8d5ffa2b84b0d3315ba5a4b",
+      "trial": "1d4a6480123149dc86d94667c3d820f435a913f2b8d5ffa2b84b0d3315ba5a4b",
+      "equal": true
+    },
+    {
+      "file": "ui/mini_map/mini_map.gd",
+      "source": "2082291dcd2e2116c495fe5abd1a770a0efe8fa7eac3d532dfbcb197d06dc437",
+      "trial": "2082291dcd2e2116c495fe5abd1a770a0efe8fa7eac3d532dfbcb197d06dc437",
+      "equal": true
+    },
+    {
+      "file": "tests/the_unknow_ui_check.gd",
+      "source": "7155ec37e1a17bcd1d21e2d28ae007093d9bfca49c29329f5a86080e731fee31",
+      "trial": "7155ec37e1a17bcd1d21e2d28ae007093d9bfca49c29329f5a86080e731fee31",
+      "equal": true
+    },
+    {
+      "file": "tests/the_unknow_ui_check.gd.uid",
+      "source": "ddc2b4c8cae9e7e13c55b7186edd0c7c98022641bfafc826f5f0f829b20ac288",
+      "trial": "ddc2b4c8cae9e7e13c55b7186edd0c7c98022641bfafc826f5f0f829b20ac288",
+      "equal": true
+    },
+    {
+      "file": "tests/the_unknow_ui_check.tscn",
+      "source": "653b654b4ecfa9b527430cac6633ab3e98ecc9dbbfbe6a2c56711d731241e529",
+      "trial": "653b654b4ecfa9b527430cac6633ab3e98ecc9dbbfbe6a2c56711d731241e529",
+      "equal": true
+    }
+  ]
+}

@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Owned by GameManager so the cover survives replacement of the current scene.
 signal finished(success: bool)
 signal processing_frame
+const VISUALS := preload("res://ui/the_unknow_visuals.gd")
 const ART := preload("res://ui/arcana_theme.gd")
 const COMBAT_WARMUP := preload("res://ui/combat_warmup.gd")
 const MIN_DISPLAY_SECONDS := 0.45
@@ -67,8 +68,8 @@ func _ready() -> void:
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	var atlas := AtlasTexture.new()
-	atlas.atlas = preload("res://assets/foxy/fox_hat/foxy_hat_full_sheet.png")
-	atlas.region = Rect2(0,256,64,64)
+	atlas.atlas = VISUALS.current_sheet()
+	atlas.region = VISUALS.idle_region(0.0)
 	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_portrait.texture = atlas
 	row.add_child(_portrait)
@@ -140,7 +141,9 @@ func _process(delta: float) -> void:
 	processing_frame.emit()
 	if not busy: return
 	_elapsed += delta
-	(_portrait.texture as AtlasTexture).region.position.y = 256.0+float(int(_elapsed/0.3)%2)*64.0
+	var atlas := _portrait.texture as AtlasTexture
+	atlas.atlas = VISUALS.current_sheet()
+	atlas.region = VISUALS.idle_region(_elapsed)
 	_percent.text = "%d%%" % roundi(_progress.value)
 
 func start(path: String) -> void:
@@ -159,7 +162,7 @@ func start(path: String) -> void:
 	_progress.value = 0
 	_heading.text = "HÀNH TRÌNH TIẾP DIỄN"
 	var names := {"basement_full":"Hầm ngục", "basement_b3":"Hầm ngục · Tầng 3", "basement_1":"Hầm ngục · Tầng 1", "basement_2":"Hầm ngục · Tầng 2", "basement_3":"Hầm ngục · Kẻ canh giữ", "garden":"Khu vườn", "castle":"Lâu đài", "castle_b2":"Lâu đài · Nội điện B2", "castle_summit":"Đỉnh lâu đài", "main_menu":"Menu chính"}
-	_destination.text = names.get(path.get_file().get_basename(),"Hành trình của Foxy")
+	_destination.text = names.get(path.get_file().get_basename(),"Hành trình của The Unknow")
 	_status.text = "Đang chuẩn bị…"
 	_load.call_deferred(path)
 

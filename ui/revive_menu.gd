@@ -28,10 +28,10 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", 15)
 	_card.add_child(column)
 	var title := Label.new()
-	title.text = "FOXY ĐÃ GỤC NGÃ"
+	title.text = "THE UNKNOW ĐÃ GỤC NGÃ"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
-	title.add_theme_font_size_override("font_size", 32)
+	title.add_theme_font_size_override("font_size", 26)
 	title.add_theme_color_override("font_color", ART.GOLD)
 	column.add_child(title)
 	var detail := Label.new()

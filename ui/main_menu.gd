@@ -1,6 +1,8 @@
 extends Control
 
 const ART := preload("res://ui/arcana_theme.gd")
+const VISUALS := preload("res://ui/the_unknow_visuals.gd")
+const FORM_SECONDS := 3.6
 const SYMBOLS := preload("res://ui/bitmap_symbols.gd")
 
 var continue_button: Button
@@ -25,6 +27,9 @@ var _achievement_percentage_label: Label
 var _confirmation_checkpoint: Label
 var _modal_tall := false
 var _starting := false
+var _form_caption: Label
+var _form_flash: ColorRect
+var _showcase_index := -1
 var _portrait: TextureRect
 var _content_root: Control
 var _title_panel: PanelContainer
@@ -43,8 +48,8 @@ var _logo_title: Label
 
 const ELEMENT_PATHS := [
 	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/fire/fire_orb.png",
-	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/earth/earth_orb.png",
 	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/ice/ice_orb.png",
+	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/lightning/lightning_orb.png",
 	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/wind/wind_orb.png",
 ]
 const ELEMENT_BASES := [Vector2(120, 320), Vector2(350, 320), Vector2(165, 420), Vector2(305, 420)]
@@ -106,16 +111,37 @@ func _ready() -> void:
 	_content_root.add_child(subtitle)
 
 	_portrait = TextureRect.new()
-	_portrait.position = Vector2(155, 246)
-	_portrait.size = Vector2(180, 196)
+	_portrait.position = Vector2(125, 222)
+	_portrait.size = Vector2(240, 240)
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	var atlas := AtlasTexture.new()
-	atlas.atlas = preload("res://assets/foxy/fox_hat/foxy_hat_full_sheet.png")
-	atlas.region = Rect2(0, 256, 64, 64)
+	atlas.atlas = VISUALS.DEFAULT
+	atlas.region = VISUALS.idle_region(0.0)
 	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_portrait.texture = atlas
+	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_content_root.add_child(_portrait)
+	_form_flash = ColorRect.new()
+	_form_flash.name = "ElementalTransition"
+	_form_flash.position = _portrait.position
+	_form_flash.size = _portrait.size
+	_form_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var flash_shader := Shader.new()
+	flash_shader.code = "shader_type canvas_item; uniform vec4 tint:source_color = vec4(1.0); uniform float pulse = 0.0; void fragment() { float r = length(UV - vec2(0.5)); float ring = 1.0 - smoothstep(0.018, 0.045, abs(r - (0.12 + (1.0 - pulse) * 0.35))); float glow = 1.0 - smoothstep(0.0, 0.48, r); COLOR = vec4(tint.rgb, (ring * 0.5 + glow * 0.24) * pulse); }"
+	var flash_material := ShaderMaterial.new()
+	flash_material.shader = flash_shader
+	_form_flash.material = flash_material
+	_content_root.add_child(_form_flash)
+	var character_name := _label(VISUALS.DISPLAY_NAME, 22, Color("fff0c9"))
+	character_name.position = Vector2(70, 448)
+	character_name.size = Vector2(350, 30)
+	_content_root.add_child(character_name)
+	_form_caption = _label("", 13, InventoryMenu.GOLD)
+	_form_caption.position = Vector2(70, 480)
+	_form_caption.size = Vector2(350, 24)
+	_content_root.add_child(_form_caption)
+	_update_showcase()
 
 	for i in ELEMENT_PATHS.size():
 		var icon := TextureRect.new()
@@ -155,7 +181,7 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
 	panel.add_child(box)
-	box.add_child(ART.heading(_label("HÀNH TRÌNH CỦA FOXY", 18, InventoryMenu.GOLD)))
+	box.add_child(ART.heading(_label("HÀNH TRÌNH CỦA THE UNKNOW", 18, InventoryMenu.GOLD)))
 	continue_button = _button("Tiếp tục", _continue_game)
 	continue_button.name = "Continue"
 	continue_button.custom_minimum_size.y = 48
@@ -323,7 +349,7 @@ func _build_confirmation() -> void:
 	scroll_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll_content.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	scroll_margin.add_child(scroll_content)
-	_confirmation_message = _label("Tiến trình hiện tại của Foxy sẽ bị xóa vĩnh viễn và không thể khôi phục.", 16, Color("f5e6c4"))
+	_confirmation_message = _label("Tiến trình hiện tại của The Unknow sẽ bị xóa vĩnh viễn và không thể khôi phục.", 16, Color("f5e6c4"))
 	_confirmation_message.name = "DialogMessage"
 	_confirmation_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_confirmation_message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -408,22 +434,39 @@ func _process(delta: float) -> void:
 	if is_instance_valid(_logo_title):
 		_logo_title.modulate = Color(1.0, 0.96 + sin(_elapsed * 0.8) * 0.035, 0.88 + sin(_elapsed * 0.8) * 0.06)
 	var atlas := _portrait.texture as AtlasTexture
-	atlas.region.position.y = 256.0 + float(int(_elapsed / 0.3) % 2) * 64.0
-	_portrait.position.y = 250.0 + sin(_elapsed * 1.6) * 3.0
+	_update_showcase()
+	atlas.region = VISUALS.idle_region(_elapsed)
+	_portrait.position.y = 222.0 + sin(_elapsed * 1.6) * 3.0
 	for i in _element_icons.size():
 		var phase := float(ELEMENT_PHASES[i])
 		var angle := phase + _elapsed * 0.36
 		var center := _portrait.position + _portrait.size * 0.5
-		var orbit := Vector2(cos(angle) * 112.0, sin(angle) * 72.0)
+		var orbit := Vector2(cos(angle) * 122.0, sin(angle) * 82.0)
 		_element_icons[i].position = center + orbit - _element_icons[i].size * 0.5
 		_element_icons[i].rotation = sin(angle) * 0.12
-		_element_icons[i].modulate = Color(1.0, 0.82 + 0.18 * sin(_elapsed * 2.5 + phase), 0.66 + 0.26 * sin(_elapsed * 2.5 + phase), 1.0)
+		var selected := _showcase_index > 0 and i == (_showcase_index - 1) / 2
+		_element_icons[i].modulate = Color.WHITE if selected else Color(0.65, 0.65, 0.75, 0.65)
+		_element_icons[i].scale = Vector2.ONE * (1.18 if selected else 0.85)
 	if is_instance_valid(_achievement_fade) and is_instance_valid(_confirmation_scroll) and is_instance_valid(_achievement_list):
 		var can_scroll := _modal_tall and is_instance_valid(confirmation_panel) and confirmation_panel.visible
 		var vertical_bar := _confirmation_scroll.get_v_scroll_bar()
 		var remaining_scroll := maxf(0.0, vertical_bar.max_value - vertical_bar.page - _confirmation_scroll.scroll_vertical)
 		_achievement_fade.visible = can_scroll and _achievement_list.visible and remaining_scroll > 1.0
 	queue_redraw()
+
+func _update_showcase() -> void:
+	var index := int(_elapsed / FORM_SECONDS) % 9
+	var element := "" if index == 0 else str(VISUALS.ELEMENTS[(index - 1) / 2])
+	var tier := 0 if index == 0 else 1 + (index - 1) % 2
+	var tint: Color = VISUALS.APPEARANCE.COLORS.get(element, InventoryMenu.GOLD)
+	if index != _showcase_index:
+		_showcase_index = index
+		(_portrait.texture as AtlasTexture).atlas = VISUALS.sheet(element, tier)
+		_form_caption.text = str(VISUALS.NAMES[element]) + (" · Bậc %d" % (tier + 1) if tier > 0 else "")
+		_form_caption.modulate = tint
+	var pulse := maxf(0.0, 1.0 - fmod(_elapsed, FORM_SECONDS) / 0.65)
+	(_form_flash.material as ShaderMaterial).set_shader_parameter("tint", tint)
+	(_form_flash.material as ShaderMaterial).set_shader_parameter("pulse", pulse)
 
 func _ensure_menu_navigation() -> void:
 	var keys := {"ui_up": KEY_W, "ui_left": KEY_A, "ui_down": KEY_S, "ui_right": KEY_D}
@@ -540,7 +583,7 @@ func _ask_new_game() -> void:
 	if _starting: return
 	_return_focus = get_viewport().gui_get_focus_owner()
 	if SaveSystem.has_save():
-		_set_confirmation_copy("Bắt đầu hành trình mới?", "Tiến trình hiện tại của Foxy sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới", false)
+		_set_confirmation_copy("Bắt đầu hành trình mới?", "Tiến trình hiện tại của The Unknow sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới", false)
 		confirmation_shade.show()
 		confirmation_panel.show()
 		(confirmation_back as Button).grab_focus()
