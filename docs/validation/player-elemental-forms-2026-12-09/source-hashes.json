@@ -1,0 +1,155 @@
+{
+  "runtime": [
+    {
+      "file": "scenes/player/player.gd",
+      "source": "c177f202783dd15714fe6d8800e13ed241b7696b4fd332acf8fcf08e81cba1c9",
+      "trial": "c177f202783dd15714fe6d8800e13ed241b7696b4fd332acf8fcf08e81cba1c9",
+      "equal": true
+    },
+    {
+      "file": "scenes/player/player.tscn",
+      "source": "eebe2f7c4f4e7d4a02670745dc787cedb79c72b0e991aa396673e05bfef8506d",
+      "trial": "eebe2f7c4f4e7d4a02670745dc787cedb79c72b0e991aa396673e05bfef8506d",
+      "equal": true
+    },
+    {
+      "file": "scenes/player/states/weapon_attack.gd",
+      "source": "05837d934087d6f199871c41b000e26430a175dc85067e654675e875b71ef0f8",
+      "trial": "05837d934087d6f199871c41b000e26430a175dc85067e654675e875b71ef0f8",
+      "equal": true
+    },
+    {
+      "file": "scenes/player/elemental_appearance.gd",
+      "source": "ae1d789e0423760d076c536a3d33d5204a8b7f516bc907ec8165a1b644911ff6",
+      "trial": "ae1d789e0423760d076c536a3d33d5204a8b7f516bc907ec8165a1b644911ff6",
+      "equal": true
+    },
+    {
+      "file": "tests/player_elemental_forms_check.gd",
+      "source": "e44ac2ea22969ffd98364e716c0560d0897b0e477e4afde350c2e081c2550464",
+      "trial": "e44ac2ea22969ffd98364e716c0560d0897b0e477e4afde350c2e081c2550464",
+      "equal": true
+    },
+    {
+      "file": "tests/player_elemental_forms_check.tscn",
+      "source": "e1088481d2b097bd6c11b2e4a02a32a076ad2a6f7301cd784e13efc32c54bfd6",
+      "trial": "e1088481d2b097bd6c11b2e4a02a32a076ad2a6f7301cd784e13efc32c54bfd6",
+      "equal": true
+    },
+    {
+      "file": "tools/build_default_player_sheet.gd",
+      "source": "70b599e6bcfcd4f79c242b781626a731e14fd0edfa5f2c6b1af071cc3baa4c90",
+      "trial": "70b599e6bcfcd4f79c242b781626a731e14fd0edfa5f2c6b1af071cc3baa4c90",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/fire_tier2.png",
+      "source": "bae4860076113604d08338a0f15267e0744ef30c504d5b2a4ce30e28640506aa",
+      "trial": "bae4860076113604d08338a0f15267e0744ef30c504d5b2a4ce30e28640506aa",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/fire_tier3.png",
+      "source": "c9421567a77442c2cfcd120ee900cd7dd287678ccf380adc30a1ab3e779b3022",
+      "trial": "c9421567a77442c2cfcd120ee900cd7dd287678ccf380adc30a1ab3e779b3022",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/ice_tier2.png",
+      "source": "bd607db862185348626be13630488ecb16b89aa69cc4132805ed64c0a568b06b",
+      "trial": "bd607db862185348626be13630488ecb16b89aa69cc4132805ed64c0a568b06b",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/ice_tier3.png",
+      "source": "0103ff5ec0ee711dae29bab05157b4611ca9aff9a38797afd81cde0d5e2557b3",
+      "trial": "0103ff5ec0ee711dae29bab05157b4611ca9aff9a38797afd81cde0d5e2557b3",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/lightning_tier2.png",
+      "source": "37955359ea4b783d90ac6f0bbca5f42dc0e439f4e597d75c5f8396865b31f014",
+      "trial": "37955359ea4b783d90ac6f0bbca5f42dc0e439f4e597d75c5f8396865b31f014",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/lightning_tier3.png",
+      "source": "ddc19da70eb9994fe0ae9da3b73aeaec9ff93e2446f0ceb30456a5670b70224c",
+      "trial": "ddc19da70eb9994fe0ae9da3b73aeaec9ff93e2446f0ceb30456a5670b70224c",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/wind_tier2.png",
+      "source": "10e9c627f1a734e4ff0b3e09b9f836f62267098044020accfff88c5d09530b25",
+      "trial": "10e9c627f1a734e4ff0b3e09b9f836f62267098044020accfff88c5d09530b25",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/wind_tier3.png",
+      "source": "d6de83cddef8c4864c6ad7e3384d67922f71de44c7428ba7871e7d8435d3bcc5",
+      "trial": "d6de83cddef8c4864c6ad7e3384d67922f71de44c7428ba7871e7d8435d3bcc5",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/default_tier1_v2.png",
+      "source": "7c8092ab0456b50baa0c2c20435961aed67fe5b7f140b0aa5b586262111f26e3",
+      "trial": "7c8092ab0456b50baa0c2c20435961aed67fe5b7f140b0aa5b586262111f26e3",
+      "equal": true
+    },
+    {
+      "file": "assets/effects/pixelfx/arcane/mana-burst/mana-burst.png",
+      "source": "73b08e5081e4a4bf7dc09b35948acb9620a82edf77e0f9e22aaee531f50ae865",
+      "trial": "73b08e5081e4a4bf7dc09b35948acb9620a82edf77e0f9e22aaee531f50ae865",
+      "equal": true
+    },
+    {
+      "file": "assets/effects/pixelfx/arcane/mana-burst/mana-burst.json",
+      "source": "eb61e1806be877730f61bb693f80968e091cec1f05e85cd6dcece83e1c40d8ce",
+      "trial": "eb61e1806be877730f61bb693f80968e091cec1f05e85cd6dcece83e1c40d8ce",
+      "equal": true
+    }
+  ],
+  "authored_sheet_copies": [
+    {
+      "file": "assets/characters/elemental/fire_tier2.png",
+      "input": "scenes/dev_preview/sheets/fire_t2_ref_v4_sheet.png",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/fire_tier3.png",
+      "input": "scenes/dev_preview/sheets/fire_t3_ref_v1_sheet.png",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/ice_tier2.png",
+      "input": "scenes/dev_preview/sheets/ice_t2_ref_v3_sheet.png",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/ice_tier3.png",
+      "input": "scenes/dev_preview/sheets/ice_t3_ref_v2_sheet.png",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/lightning_tier2.png",
+      "input": "scenes/dev_preview/sheets/lightning_t2_ref_v2_sheet.png",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/lightning_tier3.png",
+      "input": "scenes/dev_preview/sheets/lightning_t3_ref_v4_sheet.png",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/wind_tier2.png",
+      "input": "scenes/dev_preview/sheets/wind_t2_ref_v1_sheet.png",
+      "equal": true
+    },
+    {
+      "file": "assets/characters/elemental/wind_tier3.png",
+      "input": "scenes/dev_preview/sheets/wind_t3_ref_v5_sheet.png",
+      "equal": true
+    }
+  ],
+  "neutral_builder_output_matches": true
+}

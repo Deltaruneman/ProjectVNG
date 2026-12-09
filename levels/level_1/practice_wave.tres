@@ -8,7 +8,6 @@
 [sub_resource type="Resource" id="melee_entry"]
 script = ExtResource("entry")
 enemy_scene = ExtResource("melee")
-count = 1
 
 [sub_resource type="Resource" id="sample_wave"]
 script = ExtResource("wave")

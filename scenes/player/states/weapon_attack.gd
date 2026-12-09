@@ -460,7 +460,8 @@ func _set_weapon_pose(local_position: Vector3, tip_direction: Vector3) -> void:
 
 func _play_attack_pose(progress: float) -> void:
 	var body_sprite := obj.get_node("Sprite3D") as Sprite3D
-	if _legacy_blade:
+	if _legacy_blade or body_sprite.vframes == 38:
+		# Quan's elemental sheets contain weapon-free strike poses in rows11–14.
 		obj.change_animation("attack")
 	else:
 		# Other weapons use a compact run-step with a short forward body pulse;

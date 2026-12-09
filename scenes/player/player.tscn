@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/base_character.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://2euugfy3lnlf" path="res://scenes/player/player.gd" id="2_player"]
-[ext_resource type="Texture2D" uid="uid://dsuk1m8k46ji7" path="res://assets/foxy/fox_hat/foxy_hat_full_sheet.png" id="3_sheet"]
+[ext_resource type="Texture2D" path="res://assets/characters/elemental/default_tier1_v2.png" id="3_sheet"]
 [ext_resource type="AnimationLibrary" uid="uid://blgio7o0e5eqa" path="res://scenes/player/player_anims.tres" id="4_anims"]
 [ext_resource type="Script" uid="uid://bytwgpxy1wbb3" path="res://scenes/player/states/idle.gd" id="5_idle"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="5_ugbui"]
@@ -25,6 +25,8 @@
 [ext_resource type="Script" uid="uid://je65qe8if51b" path="res://scenes/player/states/stamina_exhausted.gd" id="24_stamina_exhausted"]
 
 [ext_resource type="Script" path="res://scenes/player/player_visibility.gd" id="25_visibility"]
+
+[ext_resource type="Script" path="res://scenes/player/elemental_appearance.gd" id="26_appearance"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xnqru"]
 radius = 0.6
@@ -58,7 +60,7 @@ offset = Vector2(0, 21.5)
 shaded = false
 texture = ExtResource("3_sheet")
 hframes = 4
-vframes = 24
+vframes = 38
 frame = 16
 
 [node name="AnimationPlayer" parent="." index="1"]
@@ -152,5 +154,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
 
 [node name="PlayerVisibility" type="Node" parent="." index="7"]
 script = ExtResource("25_visibility")
+
+[node name="ElementalAppearance" type="Node" parent="." index="8"]
+script = ExtResource("26_appearance")
 
 [connection signal="hurt" from="Direction/HurtArea3D" to="." method="_on_hurt_area_3d_hurt"]

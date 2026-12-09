@@ -1735,6 +1735,7 @@ func _start_ultimate_presentation(skill_id: String, duration: float) -> void:
 func _update_ultimate_neon_frame_region() -> void:
 	if not is_instance_valid(sprite) or _ultimate_neon_material == null:
 		return
+	_ultimate_neon_material.set_shader_parameter("sprite_texture", sprite.texture)
 	var columns := maxi(sprite.hframes, 1)
 	var rows := maxi(sprite.vframes, 1)
 	var frame_index := clampi(sprite.frame, 0, columns * rows - 1)

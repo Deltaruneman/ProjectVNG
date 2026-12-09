@@ -1,0 +1,161 @@
+{
+  "adjacent_frames": [
+    {
+      "changed_pixels_including_wrap": [
+        302,
+        302,
+        294,
+        294
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "view": 0
+    },
+    {
+      "changed_pixels_including_wrap": [
+        316,
+        313,
+        312,
+        315
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "view": 1
+    },
+    {
+      "changed_pixels_including_wrap": [
+        306,
+        306,
+        305,
+        305
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "view": 2
+    },
+    {
+      "changed_pixels_including_wrap": [
+        0,
+        1,
+        292,
+        1,
+        0,
+        293
+      ],
+      "rows": [
+        4,
+        31,
+        32,
+        5,
+        33,
+        34
+      ],
+      "view": 0
+    },
+    {
+      "changed_pixels_including_wrap": [
+        0,
+        1,
+        309,
+        1,
+        0,
+        309
+      ],
+      "rows": [
+        4,
+        31,
+        32,
+        5,
+        33,
+        34
+      ],
+      "view": 1
+    },
+    {
+      "changed_pixels_including_wrap": [
+        0,
+        0,
+        303,
+        0,
+        0,
+        303
+      ],
+      "rows": [
+        4,
+        31,
+        32,
+        5,
+        33,
+        34
+      ],
+      "view": 2
+    },
+    {
+      "changed_pixels_including_wrap": [
+        110,
+        289,
+        250,
+        324
+      ],
+      "rows": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "view": 0
+    },
+    {
+      "changed_pixels_including_wrap": [
+        421,
+        317,
+        291,
+        325
+      ],
+      "rows": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "view": 1
+    },
+    {
+      "changed_pixels_including_wrap": [
+        171,
+        300,
+        280,
+        389
+      ],
+      "rows": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "view": 2
+    }
+  ],
+  "all_pixels_within_2px_margin": true,
+  "background": "transparent",
+  "cell_size": 64,
+  "columns": 4,
+  "frames": 114,
+  "motion_template": "res://scenes/dev_preview/sheets/fire_t2_ref_v4_sheet.png",
+  "palette_colors": 24,
+  "reference": "res://art_work/player_fire_preview/ref_tier1_v5_magenta.png",
+  "rows": 38,
+  "walk_idle_soles_y53": true
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-09",
+  "final_default": "default_tier1_v2",
+  "rendered_forms": {
+    "passed": 547,
+    "total": 547,
+    "exit": 0
+  },
+  "rendered_B1": {
+    "passed": 12,
+    "total": 12,
+    "exit": 0
+  },
+  "headless_melee": {
+    "passed": 72,
+    "total": 72,
+    "exit": 0,
+    "skipped_OS_cursor": 4
+  },
+  "selected_total": 631,
+  "not_verified": [
+    "four physical OS-cursor assertions",
+    "physical mobile/Web/Safari",
+    "natural campaign",
+    "export/performance",
+    "independent owner/reviewer acceptance"
+  ]
+}

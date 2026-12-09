@@ -1,0 +1,381 @@
+{
+  "date": "2026-12-09",
+  "files": [
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/candidates/arcane/mana-burst/contact.png",
+      "purpose": "PixelFX candidate comparison contact sheet"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/candidates/arcane/magic-circle-cast/contact.png",
+      "purpose": "PixelFX candidate comparison contact sheet"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/drafts/default_tier1_v1.png",
+      "purpose": "Superseded gray-face v1 draft, not referenced by shipped Player"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/drafts/default_tier1_v1.png.import.txt",
+      "purpose": "Superseded gray-face v1 draft, not referenced by shipped Player"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/scene-v2-mapped-write-candidate.txt",
+      "purpose": "Exact scene candidate retained after editor-mapped file write failed"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/forms-import.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/forms-import2.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/forms-rendered.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/forms-rendered2.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/forms-rendered3.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/forms-final.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/forms-verified.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/campaign-verified.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/forms-verified2.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/campaign-verified2.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/melee-regression.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-build.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-import.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-forms-final.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-campaign-final.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-melee-final.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-melee-headless.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-campaign-verified.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-build-verified.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-v2-build.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-v2-import.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-v2-campaign.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-v2-forms-verified.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-v2-campaign-verified.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/v2-melee-headless-verified.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/face-preview.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-campaign-default-tier1.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-campaign-ice-tier2.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-campaign-ice-tier3-fx.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-campaign-ice-tier3.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-default-tier1-attack-axe.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-default-tier1-attack-dagger.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-default-tier1-attack-spear.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-default-tier1-attack-starter_blade.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-default-tier1-attack-sword.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-default-tier1-idle.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier2-fx.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier2-idle.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier2-left.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier2-up.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier3-attack-axe.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier3-attack-dagger.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier3-attack-spear.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/pixelfx-check.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier3-attack-starter_blade.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier3-attack-sword.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier3-death.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier3-fx.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier3-idle.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier3-left.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/diff-check.log",
+      "purpose": "Runtime/import diagnostics; authoritative vs historical status in README.txt"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-fire-tier3-up.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-ice-tier2-fx.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-ice-tier2-idle.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-ice-tier2-left.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-ice-tier2-up.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-ice-tier3-fx.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-ice-tier3-idle.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-ice-tier3-left.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-ice-tier3-up.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-lightning-tier2-fx.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-lightning-tier2-idle.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-lightning-tier2-left.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-lightning-tier2-up.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-lightning-tier3-fx.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-lightning-tier3-idle.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-lightning-tier3-left.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-lightning-tier3-up.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-wind-tier2-fx.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-wind-tier2-idle.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-wind-tier2-left.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-wind-tier2-up.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-wind-tier3-fx.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-wind-tier3-idle.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-wind-tier3-left.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-form-wind-tier3-up.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-tier3-attack-axe.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-tier3-attack-dagger.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-tier3-attack-spear.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-tier3-attack-starter_blade.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/combo-tier3-attack-sword.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-tier1-contact-v1.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-tier1-contact-v2.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-tier1-face-v2.png",
+      "purpose": "Rendered Player/FX/art evidence; captures use latest stated lane"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-tier1-metrics-v1.json",
+      "purpose": "Superseded neutral v1 art metrics"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/default-tier1-metrics-v2.json",
+      "purpose": "Neutral v2 art palette/margin/sole/adjacent-frame metrics"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/source-hashes.json",
+      "purpose": "Source/trial and authored-copy integrity evidence"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/README.txt",
+      "purpose": "Verification steps, final lanes, failed history and limits"
+    },
+    {
+      "file": "docs/validation/player-elemental-forms-2026-12-09/results.json",
+      "purpose": "Final selected lane results and explicit limits"
+    }
+  ]
+}
