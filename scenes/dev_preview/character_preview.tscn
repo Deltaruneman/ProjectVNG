@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dk5tam3hjk10b"]
+
+[ext_resource type="Script" uid="uid://b78e4qoc20ryl" path="res://scenes/dev_preview/character_preview.gd" id="1"]
+
+[node name="CharacterPreview" type="Node2D" unique_id=511606024]
+script = ExtResource("1")
