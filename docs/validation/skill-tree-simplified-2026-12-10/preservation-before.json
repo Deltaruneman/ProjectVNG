@@ -1,0 +1,17 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "4214DD48BDFB3E143FD34D797DEFB146F04418A58F5225C83277121C37CDBEDC",
+    "Path": "D:\\VNG\\ProjectVNG\\.godot\\uid_cache.bin"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "CAF080D077F47C9E83CE81867A8FB3990055AD41431D71707BC49144A78C7FAF",
+    "Path": "D:\\VNG\\ProjectVNG\\project.godot"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "656A319113013F44892C1ED350797E25ADBC317F65FC00CA30E8638EC98EB6E6",
+    "Path": "D:\\VNG\\ProjectVNG\\tests\\room_revive_full_health_check.gd.uid"
+  }
+]

@@ -49,8 +49,8 @@ func check_dialogue(label: String) -> void:
 		check(get_viewport().get_visible_rect().encloses(rect) and rect.size.y >= 30, label + " portrait readable and within viewport")
 	var named := false
 	for node in get_tree().get_nodes_in_group("dialogic_name_label"):
-		if "The Unknow" in str(node.text): named = true
-	check(named, label + " actual speaker name is The Unknow")
+		if "The Unknown" in str(node.text): named = true
+	check(named, label + " actual speaker name is The Unknown")
 	Dialogic.Text.skip_text_reveal()
 
 func buy(id: String) -> void:
@@ -99,7 +99,7 @@ func run() -> void:
 		menu._ask_new_game()
 		await frames()
 		check(menu.confirmation_panel.visible and fits(menu.confirmation_panel) and fits(menu.confirmation_start), "New Game confirmation retained " + str(size))
-		check("The Unknow" in menu._confirmation_message.text, "confirmation uses new name")
+		check("The Unknown" in menu._confirmation_message.text, "confirmation uses new name")
 		await capture("confirmation-" + str(size.x))
 		menu._close_confirmation()
 		await capture("menu-layout-" + str(size.x))
@@ -118,14 +118,12 @@ func run() -> void:
 		GameManager.player_level = 10
 		GameManager.skill_points = 100
 		buy("form_" + element)
+		await check_dialogue(element + " chosen immediately tier2")
+		await capture("dialogue-" + element + "-tier2")
 		for index in [1,2]: buy("active_%s_%d" % [element,index])
-		await check_dialogue(element + " before ultimate remains neutral")
-		for tier in [1,2]:
-			if tier == 2:
-				for index in [3,4]: buy("active_%s_%d" % [element,index])
-			buy("ultimate_%s_%d" % [element,tier])
-			await check_dialogue(element + " tier" + str(tier+1))
-			await capture("dialogue-" + element + "-tier" + str(tier+1))
+		buy("ultimate_%s_2" % element)
+		await check_dialogue(element + " ultimate immediately tier3")
+		await capture("dialogue-" + element + "-tier3")
 		if element == "ice":
 			get_viewport().size = Vector2i(540,960)
 			await check_dialogue("portrait ice")
@@ -171,7 +169,7 @@ func run() -> void:
 	loader._process(0.12)
 	check(loader._portrait.texture.atlas == player.sprite.texture, "loading portrait uses current neutral")
 	GameManager.weapon_form = "fire"
-	GameManager.unlocked_skills = ["ultimate_fire_1", "ultimate_fire_2"]
+	GameManager.unlocked_skills = ["ultimate_fire_2"]
 	GameManager.skill_progress_changed.emit()
 	loader._process(0.12)
 	check(loader._portrait.texture.atlas == player.sprite.texture and loader._portrait.texture.atlas == VISUALS.sheet("fire",2), "loading refresh follows restored elemental state")
@@ -181,5 +179,5 @@ func run() -> void:
 	player.queue_free()
 	menu.queue_free()
 	await frames()
-	print("THE_UNKNOW_UI_RESULT ", checks-failures, "/", checks, " FAILURES=",failures)
+	print("THE_UNKNOWN_UI_RESULT ", checks-failures, "/", checks, " FAILURES=",failures)
 	get_tree().quit(0 if failures == 0 else 1)

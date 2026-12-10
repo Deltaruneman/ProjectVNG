@@ -181,7 +181,7 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
 	panel.add_child(box)
-	box.add_child(ART.heading(_label("HÀNH TRÌNH CỦA THE UNKNOW", 18, InventoryMenu.GOLD)))
+	box.add_child(ART.heading(_label("HÀNH TRÌNH CỦA THE UNKNOWN", 18, InventoryMenu.GOLD)))
 	continue_button = _button("Tiếp tục", _continue_game)
 	continue_button.name = "Continue"
 	continue_button.custom_minimum_size.y = 48
@@ -349,7 +349,7 @@ func _build_confirmation() -> void:
 	scroll_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll_content.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	scroll_margin.add_child(scroll_content)
-	_confirmation_message = _label("Tiến trình hiện tại của The Unknow sẽ bị xóa vĩnh viễn và không thể khôi phục.", 16, Color("f5e6c4"))
+	_confirmation_message = _label("Tiến trình hiện tại của The Unknown sẽ bị xóa vĩnh viễn và không thể khôi phục.", 16, Color("f5e6c4"))
 	_confirmation_message.name = "DialogMessage"
 	_confirmation_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_confirmation_message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -583,7 +583,7 @@ func _ask_new_game() -> void:
 	if _starting: return
 	_return_focus = get_viewport().gui_get_focus_owner()
 	if SaveSystem.has_save():
-		_set_confirmation_copy("Bắt đầu hành trình mới?", "Tiến trình hiện tại của The Unknow sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới", false)
+		_set_confirmation_copy("Bắt đầu hành trình mới?", "Tiến trình hiện tại của The Unknown sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới", false)
 		confirmation_shade.show()
 		confirmation_panel.show()
 		(confirmation_back as Button).grab_focus()

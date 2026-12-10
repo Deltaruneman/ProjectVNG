@@ -1,0 +1,334 @@
+{
+  "scope": "Simplified elemental tree, The Unknown and readable scaling descriptions",
+  "owner": "Bao",
+  "reviewerAgreement": "Not recorded",
+  "excludedIncoming": [
+    "tests/room_revive_full_health_check.gd.uid"
+  ],
+  "files": [
+    {
+      "file": "dialog/characters/foxy.dch",
+      "purpose": "Correct native Dialogic display name; legacy speaker/portrait path preserved."
+    },
+    {
+      "file": "dialog/timelines/b1_researcher_npc_repeat.dtl",
+      "purpose": "Correct spoken player name in researcher repeat line."
+    },
+    {
+      "file": "dialog/timelines/example_dialog.dtl",
+      "purpose": "Correct player name in sample dialogue."
+    },
+    {
+      "file": "dialog/timelines/mushroom.dtl",
+      "purpose": "Correct player name in mushroom dialogue."
+    },
+    {
+      "file": "docs/project-changes-2026-11-14.txt",
+      "purpose": "Cumulative pre/final implementation, per-file purposes, integration effects, evidence and unfinished work."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Identity-exit.txt",
+      "purpose": "Observed final OS process exit code for named lane."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Identity-native.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Identity-pid.txt",
+      "purpose": "Observed process identifier for named isolated Godot lane."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Identity-stderr.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Identity-stdout.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Import-exit.txt",
+      "purpose": "Observed final OS process exit code for named lane."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Import-pid.txt",
+      "purpose": "Observed process identifier for named isolated Godot lane."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Import-stderr.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Import-stdout.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Levels-exit.txt",
+      "purpose": "Observed final OS process exit code for named lane."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Levels-native.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Levels-pid.txt",
+      "purpose": "Observed process identifier for named isolated Godot lane."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Levels-stderr.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Levels-stdout.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/README.txt",
+      "purpose": "Reproduction, implementation/integration, actual results/history, diagnostics and limitations."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Setup-exit.txt",
+      "purpose": "Observed final OS process exit code for named lane."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Setup-import.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Setup-pid.txt",
+      "purpose": "Observed process identifier for named isolated Godot lane."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Setup-stderr.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Setup-stdout.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Tree-exit.txt",
+      "purpose": "Observed final OS process exit code for named lane."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Tree-native.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Tree-pid.txt",
+      "purpose": "Observed process identifier for named isolated Godot lane."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Tree-stderr.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/Tree-stdout.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/copy.log",
+      "purpose": "Disposable project copy tool output; copy failure was checked by runner."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/description-first-Tree-native.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/description-first-Tree-stderr.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/description-first-Tree-stdout.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/description-second-Tree-native.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/description-second-Tree-stderr.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/description-second-Tree-stdout.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/diff-check.txt",
+      "purpose": "Final scoped git diff whitespace check status."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/first-Levels-exit.txt",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/first-Levels-native.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/first-Levels-stderr.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/first-Levels-stdout.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/first-Tree-native.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/first-Tree-pid.txt",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/first-Tree-stderr.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/first-Tree-stdout.log",
+      "purpose": "Historical superseded fixture/compile failure diagnostics, not final verification."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/import.log",
+      "purpose": "Named isolated Godot lane native/import/stdout/stderr diagnostics; retain existing warnings/shutdown diagnostics."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/manifest.json",
+      "purpose": "Complete included-file inventory and purposes, excluding preserved incoming unrelated UID."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/preservation-before.json",
+      "purpose": "Source project.godot/cache and incoming unrelated UID preservation hashes."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/preservation-results.json",
+      "purpose": "Source project.godot/cache and incoming unrelated UID preservation hashes."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/results.json",
+      "purpose": "Authoritative final assertion counts, OS exit codes, engine and unverified scope."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/run-checks.ps1",
+      "purpose": "Reproducible private-save native setup/import/tree/level/identity runner."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/screenshots/description-1280.png",
+      "purpose": "Rendered native screenshot evidence of tree/details or corrected identity/elemental portrait; layout/selected dialogue frames inspected."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/screenshots/description-540.png",
+      "purpose": "Rendered native screenshot evidence of tree/details or corrected identity/elemental portrait; layout/selected dialogue frames inspected."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/screenshots/tree-1280.png",
+      "purpose": "Rendered native screenshot evidence of tree/details or corrected identity/elemental portrait; layout/selected dialogue frames inspected."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/screenshots/tree-540.png",
+      "purpose": "Rendered native screenshot evidence of tree/details or corrected identity/elemental portrait; layout/selected dialogue frames inspected."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/screenshots/unknow-confirmation-1280.png",
+      "purpose": "Rendered native screenshot evidence of tree/details or corrected identity/elemental portrait; layout/selected dialogue frames inspected."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/screenshots/unknow-dialogue-fire-tier2.png",
+      "purpose": "Rendered native screenshot evidence of tree/details or corrected identity/elemental portrait; layout/selected dialogue frames inspected."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/screenshots/unknow-dialogue-fire-tier3.png",
+      "purpose": "Rendered native screenshot evidence of tree/details or corrected identity/elemental portrait; layout/selected dialogue frames inspected."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/screenshots/unknow-menu-neutral.png",
+      "purpose": "Rendered native screenshot evidence of tree/details or corrected identity/elemental portrait; layout/selected dialogue frames inspected."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/source-hashes.json",
+      "purpose": "20 exact final runtime/fixture source-to-trial SHA256 comparisons."
+    },
+    {
+      "file": "docs/validation/skill-tree-simplified-2026-12-10/trial-paths.json",
+      "purpose": "Disposable project, private user directory and engine paths."
+    },
+    {
+      "file": "scripts/autoload/game_manager.gd",
+      "purpose": "New form/final-ultimate tier milestones; fixed auto loadout; exact retired-purchase refund during save/checkpoint restoration."
+    },
+    {
+      "file": "scripts/item_catalog.gd",
+      "purpose": "Correct player name in poison potion description."
+    },
+    {
+      "file": "scripts/skill_progression.gd",
+      "purpose": "Three-skill purchase definitions, retired-node recognition, short accurate Z→normal/X/C combo text."
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/spec.md",
+      "purpose": "Record current superseding elemental tree, milestones, identity and simple scaling-description requirements."
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/tasks.md",
+      "purpose": "Owner/scope/AC, implementation status, verification history and remaining review/device limits."
+    },
+    {
+      "file": "specs/001-integrate-basement-stage/validation.md",
+      "purpose": "Planned checks, final native results, known diagnostics and limitations."
+    },
+    {
+      "file": "tests/skill_tree_level_check.gd",
+      "purpose": "Adapt catalog/prerequisites/retired evolution and private-trial guard to current tree, retain cost/stat/weapon-art regressions."
+    },
+    {
+      "file": "tests/skill_tree_simplified_check.gd",
+      "purpose": "Native real Player/book purchase, appearance, fixed slots, legacy refund/checkpoint and numeric description regression."
+    },
+    {
+      "file": "tests/skill_tree_simplified_check.gd.uid",
+      "purpose": "Godot-generated resource identity for new regression fixture."
+    },
+    {
+      "file": "tests/skill_tree_simplified_check.tscn",
+      "purpose": "Native Node3D regression entry scene."
+    },
+    {
+      "file": "tests/the_unknow_ui_check.gd",
+      "purpose": "Correct name assertions and immediate form tier2/final ultimate tier3 checks in real menu/dialogue/loading regression."
+    },
+    {
+      "file": "ui/main_menu.gd",
+      "purpose": "Correct title and new-game confirmation player name."
+    },
+    {
+      "file": "ui/mini_map/mini_map.gd",
+      "purpose": "Correct player marker caption."
+    },
+    {
+      "file": "ui/revive_menu.gd",
+      "purpose": "Correct death title."
+    },
+    {
+      "file": "ui/scene_loading.gd",
+      "purpose": "Correct fallback destination identity."
+    },
+    {
+      "file": "ui/skill_descriptions.gd",
+      "purpose": "Read-only current damage/scaling/range/status/cooldown/HP/rage descriptions for all twelve retained skills."
+    },
+    {
+      "file": "ui/skill_descriptions.gd.uid",
+      "purpose": "Godot-generated resource identity for new description helper."
+    },
+    {
+      "file": "ui/skill_tree_layout.gd",
+      "purpose": "Three-skill graph, automatic equip interaction and concise dynamic detail integration; character stat wording."
+    },
+    {
+      "file": "ui/the_unknow_visuals.gd",
+      "purpose": "Correct shared display-name constant; legacy path retained."
+    }
+  ]
+}

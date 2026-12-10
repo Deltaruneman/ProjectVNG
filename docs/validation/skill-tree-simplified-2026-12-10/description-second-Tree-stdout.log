@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS fresh Player has neutral tier1
+PASS native book opens and pauses
+PASS wind form chosen via book costs1SP
+PASS wind form immediately changes Player/weapon to tier2
+PASS wind selection does not invent learned skills
+PASS wind book has exactly3 skills without side purchases
+PASS wind prerequisite locks follow three-skill chain
+PASS active_wind_3 retired purchase rejected
+PASS active_wind_4 retired purchase rejected
+PASS ultimate_wind_1 retired purchase rejected
+PASS wind first skill auto equipsZ with exact cost
+PASS wind actual Player routesZ without slot picker
+PASS wind second skill auto equipsX
+PASS wind actual Player routesX and refuses swapping
+PASS wind ultimate still needs4SP
+PASS wind ultimate auto equipsC with exact cost
+PASS wind ultimate immediately changes Player to tier3
+PASS wind no repeat spend or retired ultimate selection
+PASS wind retainedC is ready with existing rage/cooldown rules
+PASS wind save/load retains all three fixed slots/tier
+PASS wind equip +1 elemental damage charm
+PASS wind projectile description includes actual ATK/element/sharpness/equipment/buff scale
+PASS Wind buff described as buff, not damage
+PASS wind C description uses actual ultimate multiplier/flat bonus without character element rank
+PASS active_wind_1 concise numeric cooldown description
+PASS active_wind_2 concise numeric cooldown description
+PASS ultimate_wind_2 concise numeric cooldown description

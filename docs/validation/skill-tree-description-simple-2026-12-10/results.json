@@ -1,0 +1,9 @@
+{
+  "checks": 125,
+  "failures": 0,
+  "osExit": 0,
+  "scope": "native actual Player/book/scaling regression after skill-only description text refinement",
+  "sourceParity": 2,
+  "preservation": 2,
+  "reviewerAgreement": "not recorded"
+}

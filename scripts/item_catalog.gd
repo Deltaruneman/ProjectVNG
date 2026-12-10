@@ -53,7 +53,7 @@ static func definitions() -> Dictionary:
 			"texture_path": "res://assets/vendor/32x32_rpg_animated_free_pack_v2/spritesheet/potions/oasis_elixir_icon.tres"},
 		"strength_potion": {"name": "Bình cường lực", "slot": "consumable", "description": "Nhân đôi sát thương đòn đánh thường trong 8 giây.",
 			"texture_path": "res://assets/vendor/32x32_rpg_animated_free_pack_v2/spritesheet/potions/dragonfire_potion_icon.tres"},
-		"venom_potion": {"name": "Bình độc lan", "slot": "consumable", "description": "Gán vào ô Q để ném. Khi vỡ, bình tạo vùng độc trong 8 giây, ảnh hưởng cả The Unknow.",
+		"venom_potion": {"name": "Bình độc lan", "slot": "consumable", "description": "Gán vào ô Q để ném. Khi vỡ, bình tạo vùng độc trong 8 giây, ảnh hưởng cả The Unknown.",
 			"texture_path": "res://assets/vendor/32x32_rpg_animated_free_pack_v2/spritesheet/potions/venom_potion_icon.tres"},
 	}
 	# Prototype catalog only: no drop rates or final balance implied.

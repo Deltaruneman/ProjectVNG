@@ -2,6 +2,7 @@ extends Control
 
 const ART := preload("res://ui/arcana_theme.gd")
 
+const SKILL_TEXT := preload("res://ui/skill_descriptions.gd")
 const TREE_GRAPH := preload("res://ui/skill_tree_graph.gd")
 const TREE_NODE := preload("res://ui/skill_tree_node.gd")
 const MAGIC_BOOK_ROOT := "res://assets/ui/craftpix-net-809047-free-animated-magic-book-pixel-art-asset-pack/PNG/"
@@ -56,27 +57,6 @@ const ULTIMATE_SHORT_NAMES := {
 	"ice": ["Chân Băng", "Kỷ Băng Hà"],
 	"lightning": ["Tâm Bão", "Thiên Lôi"],
 }
-const WEAPON_EVOLUTIONS := {
-	"wind": [
-		{"id": "evo_wind_return", "name": "Hồi Phong", "short": "Hồi Phong", "icon": "↩", "icon_asset": "wind_shard", "desc": "Phi dao bay xa hơn 1m và quay về nhanh hơn 1m/s.", "req": 3, "requires": "active_wind_1"},
-		{"id": "evo_wind_gale", "name": "Tàn Ảnh", "short": "Tàn Ảnh", "icon": "➤", "icon_asset": "wind_strike", "desc": "Quét Kiếm lướt xa hơn 0.5m và gây thêm 2 sát thương mỗi cấp.", "req": 7, "requires": "active_wind_3"},
-		{"id": "evo_wind_tornado", "name": "Cuồng Phong", "short": "Cuồng Phong", "icon": "✧", "icon_asset": "wind_nova", "desc": "Lốc Xoáy lớn hơn và làm chậm lâu hơn.", "req": 10, "requires": "active_wind_4"},
-	],
-	"fire": [
-		{"id": "evo_fire_ember", "name": "Tàn Hỏa", "short": "Tàn Hỏa", "icon": "✦", "icon_asset": "fire_star", "desc": "Kéo dài dấu Lửa từ 4 lên 5 giây để dễ nối combo.", "req": 3, "requires": "active_fire_1"},
-		{"id": "evo_fire_inferno", "name": "Bùng Nổ", "short": "Bùng Nổ", "icon": "✹", "icon_asset": "fire_nova", "desc": "Ma Hỏa, Hỏa Nộ và Hỏa Thần có bán kính nổ tăng 1m.", "req": 7, "requires": "active_fire_2"},
-		{"id": "evo_fire_meteor", "name": "Mưa Lửa", "short": "Mưa Lửa", "icon": "☄", "icon_asset": "fire_nova", "desc": "Mưa Thiên Thạch gây thêm sát thương và thiêu đốt.", "req": 10, "requires": "active_fire_4"},
-	],
-	"ice": [
-		{"id": "evo_ice_frostbite", "name": "Hàn Khí", "short": "Hàn Khí", "icon": "❄", "icon_asset": "ice_star", "desc": "Băng cầu làm chậm thêm 1 giây; Hầm Băng đóng băng thêm 0.5 giây.", "req": 3, "requires": "active_ice_1"},
-		{"id": "evo_ice_shatter", "name": "Vỡ Băng", "short": "Vỡ Băng", "icon": "✧", "icon_asset": "ice_nova", "desc": "Hầm Băng gây thêm 2 sát thương mỗi cấp lên kẻ địch đang đóng băng.", "req": 6, "requires": "active_ice_2"},
-		{"id": "evo_ice_storm", "name": "Băng Tâm", "short": "Băng Tâm", "icon": "❄", "icon_asset": "ice_nova", "desc": "Bão Băng đóng băng lâu hơn và tăng bán kính.", "req": 10, "requires": "active_ice_4"},
-	],
-	"lightning": [
-		{"id": "evo_lightning_chain", "name": "Dẫn Điện", "short": "Dẫn Điện", "icon": "⚡", "icon_asset": "lightning_strike", "desc": "Xích Lôi đánh xa hơn và làm choáng lâu hơn.", "req": 4, "requires": "active_lightning_2"},
-		{"id": "evo_lightning_storm", "name": "Tụ Lôi", "short": "Tụ Lôi", "icon": "✦", "icon_asset": "lightning_nova", "desc": "Sét Đánh và Lôi Bạo gây thêm sát thương.", "req": 8, "requires": "active_lightning_3"},
-	],
-}
 const SKILL_DESCRIPTIONS := {
 	"Phi Dao Gió": "Phóng dao gió xuyên qua nhiều kẻ địch.",
 	"Phong Bộc": "Trong 5 giây, tăng tốc độ chạy và sát thương đòn đánh.",
@@ -111,8 +91,8 @@ const NORMAL_ATTACK_TRAITS := {
 }
 const CHARACTER_NODES := [
 		{"id": "char_attack", "name": "Tấn Công", "short": "Tấn Công", "icon": "sword", "desc": "+1 sát thương đòn đánh thường mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 0},
-		{"id": "char_crit", "name": "Sắc Bén", "short": "Sắc Bén", "icon": "spark", "desc": "+1 sát thương dao phóng mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 1},
-		{"id": "char_element", "name": "Cộng Hưởng", "short": "Cộng Hưởng", "icon": "spark", "desc": "+1 sát thương kỹ năng nguyên tố mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 2},
+		{"id": "char_crit", "name": "Sắc Bén", "short": "Sắc Bén", "icon": "spark", "desc": "+1 sát thương chiêu Z mỗi bậc", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 1},
+		{"id": "char_element", "name": "Cộng Hưởng", "short": "Cộng Hưởng", "icon": "spark", "desc": "Mỗi bậc: +1 sát thương chiêu Z; +2 sát thương chiêu X gây sát thương. Không tăng sát thương ultimate.", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 2},
 		{"id": "char_health", "name": "Sinh Lực", "short": "Sinh Lực", "icon": "heart", "desc": "+1 HP tối đa mỗi cấp. Giữ nguyên HP hiện tại khi nâng cấp.", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 0},
 		{"id": "char_heal", "name": "Hồi Phục", "short": "Hồi Phục", "icon": "leaf", "desc": "Tự hồi 1 máu sau mỗi 60 / 40 / 20 giây khi đang chơi, theo bậc 1 / 2 / 3.", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 1},
 		{"id": "char_parry", "name": "Phản Đòn", "short": "Phản Đòn", "icon": "shield", "desc": "Tăng 0,05 giây thời gian đỡ đòn mỗi cấp", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 2, "req": 2},
@@ -914,10 +894,10 @@ func _build_weapon_tree() -> void:
 	var current_form: String = GameManager.weapon_form
 	if current_form == "":
 		_description_title.text = "DAO GĂM CƠ BẢN · CHỌN NGUYÊN TỐ"
-		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP.\n\nCuộn để thu/phóng; chuột trái hoặc giữa để kéo cây."
+		_description_body.text = "Chọn nguyên tố để đổi ngay sang dạng tier 2. Mỗi nguyên tố có hai chiêu và một ultimate; chọn nguyên tố tốn 1 SP.\n\nCuộn để thu/phóng; chuột trái hoặc giữa để kéo cây."
 	else:
 		_description_title.text = "DAO GĂM · %s" % str(_form_data(current_form).short).to_upper()
-		_description_body.text = "Chỉ trang bị hai phép vào Z / X; chọn phép đã học để đổi ô. Tuyệt kỹ đang chọn dùng C. Học chiêu theo thứ tự nhánh và điều kiện tiên quyết; chiêu tốn 1 / 1 / 2 / 2 SP, tuyệt kỹ tốn 3 / 4 SP. Không yêu cầu cấp nhân vật. Rê chuột hoặc chọn nút để xem hiệu ứng."
+		_description_body.text = "Học lần lượt: chiêu 1 · Z (1 SP), chiêu 2 · X (1 SP), ultimate · C (4 SP). Tự trang bị khi học. Chọn nguyên tố đổi dạng tier 2; học ultimate đổi dạng tier 3. Không yêu cầu cấp nhân vật."
 	var graph: SkillTreeGraph = TREE_GRAPH.new()
 	_prepare_graph(graph)
 	var root_color := Color("e5d08d")
@@ -935,7 +915,7 @@ func _build_weapon_tree() -> void:
 			graph.add_link(root_position, position, form_color.darkened(0.15), already_chosen)
 			var form_callback := func() -> void:
 				GameManager.spend_skill_point("form_" + form_id, form_id)
-			var form_tooltip := "%s\nChọn nguyên tố này để mở cây kỹ năng tương ứng. Tốn 1 SP.\n%s" % [str(form_data["name"]), str(NORMAL_ATTACK_TRAITS.get(form_id, ""))]
+			var form_tooltip := "%s\nĐổi ngay sang dạng tier 2 và mở nhánh ba kỹ năng. Tốn 1 SP.\n%s" % [str(form_data["name"]), str(NORMAL_ATTACK_TRAITS.get(form_id, ""))]
 			_make_node(graph, position, form_id.substr(0, 1).to_upper(), str(form_data["short"]), "0/1 · 1 SP", form_color, can_choose, already_chosen, false, form_tooltip, form_callback, _skill_icon_path(form_id + "_orb"), true, "CHỌN NGUYÊN TỐ", GameManager.weapon_form != "")
 		return
 
@@ -946,89 +926,32 @@ func _build_weapon_tree() -> void:
 	_make_node(graph, form_position, current_form.substr(0, 1).to_upper(), str(selected_form.short), "ĐÃ CHỌN", form_color, false, true, true, str(selected_form.name), Callable(), _skill_icon_path(current_form + "_orb"))
 	var active_names: Array = ACTIVE_SKILLS[current_form]
 	var short_names: Array = ACTIVE_SHORT_NAMES[current_form]
-	var active_positions: Array[Vector2] = [Vector2(0.18, 0.50), Vector2(0.39, 0.50), Vector2(0.61, 0.50), Vector2(0.82, 0.50)]
-	for index in active_names.size():
+	var active_positions: Array[Vector2] = [Vector2(0.27, 0.44), Vector2(0.50, 0.44)]
+	for index in 2:
 		var skill_id := "active_%s_%d" % [current_form, index + 1]
 		var position: Vector2 = active_positions[index]
 		graph.add_link(form_position if index == 0 else active_positions[index - 1], position, form_color.darkened(0.3), GameManager.unlocked_skills.has(skill_id))
-		_add_skill_node(graph, position, skill_id, str(active_names[index]), str(short_names[index]), str(index + 1), str(SKILL_DESCRIPTIONS.get(active_names[index], "Kỹ năng vũ khí.")), false, form_color)
+		_add_skill_node(graph, position, skill_id, str(active_names[index]), str(short_names[index]), "Z" if index == 0 else "X", str(SKILL_DESCRIPTIONS.get(active_names[index], "Kỹ năng vũ khí.")), false, form_color)
 
-	var ultimate_names: Array = ULTIMATE_SKILLS[current_form]
-	var ultimate_short: Array = ULTIMATE_SHORT_NAMES[current_form]
-	var evolution_data: Array = WEAPON_EVOLUTIONS[current_form]
-	var evolution_positions: Array[Vector2] = []
-	if evolution_data.size() == 3:
-		evolution_positions = [Vector2(0.2, 0.33), Vector2(0.5, 0.33), Vector2(0.8, 0.33)]
-	else:
-		evolution_positions = [Vector2(0.35, 0.33), Vector2(0.65, 0.33)]
-	for index in evolution_data.size():
-		var required_skill: String = str(evolution_data[index]["requires"])
-		var required_slot := clampi(int(required_skill.get_slice("_", 2)) - 1, 0, active_positions.size() - 1)
-		graph.add_link(active_positions[required_slot], evolution_positions[index], form_color.darkened(0.4), GameManager.skill_allocations.has(evolution_data[index]["id"]))
-		_add_evolution_node(graph, evolution_positions[index], evolution_data[index], form_color)
-	var ultimate_positions: Array[Vector2] = [Vector2(0.35, 0.16), Vector2(0.65, 0.16)]
-	graph.add_link(active_positions[1], ultimate_positions[0], form_color.darkened(0.45), GameManager.unlocked_skills.has("active_%s_2" % current_form))
-	graph.add_link(active_positions[3], ultimate_positions[1], form_color.darkened(0.45), GameManager.unlocked_skills.has("active_%s_4" % current_form))
-	for index in ultimate_names.size():
-		var skill_id := "ultimate_%s_%d" % [current_form, index + 1]
-		_add_skill_node(graph, ultimate_positions[index], skill_id, str(ultimate_names[index]), str(ultimate_short[index]), "C", str(SKILL_DESCRIPTIONS.get(ultimate_names[index], "Tuyệt kỹ.")), true, form_color)
-
-
-func _choose_active_slot(skill_id: String) -> void:
-	var picker := AcceptDialog.new()
-	picker.title = "Trang bị kỹ năng · hai ô Z / X"
-	picker.dialog_text = ""
-	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 16)
-	var explanation := Label.new()
-	explanation.text = "Chọn ô để thay phép. Các phép đã học vẫn giữ trong sách."
-	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	explanation.custom_minimum_size = Vector2(260, 40)
-	explanation.add_theme_font_size_override("font_size", 14)
-	body.add_child(explanation)
-	picker.process_mode = Node.PROCESS_MODE_ALWAYS
-	var row := HBoxContainer.new()
-	for slot in 2:
-		var button := Button.new()
-		button.text = "Gắn Z" if slot == 0 else "Gắn X"
-		button.custom_minimum_size = Vector2(110, 36)
-		button.pressed.connect(func() -> void:
-			GameManager.equip_active_skill(skill_id, slot)
-			picker.queue_free())
-		row.add_child(button)
-	body.add_child(row)
-	picker.add_child(body)
-	picker.get_ok_button().text = "Đóng"
-	picker.confirmed.connect(picker.queue_free)
-	picker.canceled.connect(picker.queue_free)
-	add_child(picker)
-	picker.popup_centered(Vector2i(310, 150))
-
-func _add_evolution_node(graph: SkillTreeGraph, position: Vector2, data: Dictionary, color: Color) -> void:
-	var rank := int(GameManager.skill_allocations.get(data.id, 0))
-	var cost := GameManager.skill_point_cost(str(data.id))
-	var can_buy := GameManager.can_purchase_skill(str(data.id))
-	var tooltip := "%s\n%s\nCần mở kỹ năng nhánh · Tốn %d SP" % [data.name, data.desc, cost]
-	if rank > 0:
-		tooltip = "%s\n%s\nĐã tiến hóa" % [data.name, data.desc]
-	var purchase_callback := func() -> void:
-		GameManager.spend_skill_point(str(data.id))
-	_make_node(graph, position, str(data.icon), str(data.short), "1/1" if rank > 0 else "%d SP" % cost, color.lightened(0.12), can_buy, rank > 0, false, tooltip, purchase_callback, _skill_icon_path(str(data.icon_asset)), false, "TIẾN HÓA", not GameManager.unlocked_skills.has(str(data.requires)))
+	var ultimate_position := Vector2(0.73, 0.44)
+	var ultimate_id := "ultimate_%s_2" % current_form
+	var ultimate_name: String = ULTIMATE_SKILLS[current_form][1]
+	graph.add_link(active_positions[1], ultimate_position, form_color.darkened(0.3), GameManager.unlocked_skills.has(ultimate_id))
+	_add_skill_node(graph, ultimate_position, ultimate_id, ultimate_name, str(ULTIMATE_SHORT_NAMES[current_form][1]), "C", str(SKILL_DESCRIPTIONS.get(ultimate_name, "Tuyệt kỹ.")), true, form_color)
 
 
 func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String, skill_name: String, short_name: String, icon: String, description: String, ultimate: bool, color: Color) -> void:
 	var unlocked: bool = GameManager.unlocked_skills.has(skill_id)
 	var cost := GameManager.skill_point_cost(skill_id)
-	var can_buy := unlocked or GameManager.can_purchase_skill(skill_id)
+	var can_buy := not unlocked and GameManager.can_purchase_skill(skill_id)
 	var rank_text := "1/1" if unlocked else "%d SP" % cost
 	var equipped := GameManager.active_skill_loadout().find(skill_id) if not ultimate else -1
 	var is_selected := (ultimate and skill_id == GameManager.selected_ultimate_skill) or equipped >= 0
 	if is_selected:
 		rank_text = "C" if ultimate else ("Z" if equipped == 0 else "X")
 	var definition := GameManager.PROGRESSION.definition(skill_id)
-	description += "\n\n" + GameManager.PROGRESSION.combo_description(skill_id)
-	if ultimate:
-		description += "\n\nMỗi tuyệt kỹ đã học tăng 1 bậc tiến hóa cho kiếm, rìu, thương và dao: +1/+2 sát thương cùng hình mới. Kiếm cũ giữ nguyên. Hoàn SP đổi về bậc tương ứng; đổi chiêu đang dùng không đổi bậc."
+	var player := get_tree().get_first_node_in_group("player") as Player
+	description = SKILL_TEXT.describe(skill_id, player)
 	if definition.has("requires"):
 		var prerequisite := str(definition.requires)
 		var form := prerequisite.get_slice("_", 1)
@@ -1036,14 +959,10 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 		description += "\nCần học: " + prerequisite_name
 	var tooltip := "%s\n%s\n%s" % [skill_name, description, "Đã mở khóa" if unlocked else "Tốn %d SP" % cost]
 	var skill_callback := func() -> void:
-		if unlocked:
-			if ultimate: GameManager.select_ultimate_skill(skill_id)
-			else: _choose_active_slot(skill_id)
-		elif GameManager.spend_skill_point(skill_id):
-			if ultimate: GameManager.select_ultimate_skill(skill_id)
-	var action_label := "HỌC TUYỆT KỸ" if ultimate else "HỌC CHIÊU"
+		GameManager.spend_skill_point(skill_id)
+	var action_label := "HỌC ULTIMATE · C" if ultimate else "HỌC CHIÊU · " + ("Z" if skill_id.ends_with("_1") else "X")
 	if unlocked:
-		action_label = "CHỌN TUYỆT KỸ · C" if ultimate else "TRANG BỊ · Z / X"
+		action_label = "ĐANG DÙNG"
 	var prerequisite_missing := definition.has("requires") and not GameManager.skill_allocations.has(str(definition.requires)) and not GameManager.unlocked_skills.has(str(definition.requires))
 	var skill_node := _make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label, not unlocked and prerequisite_missing)
 	skill_node.set_meta("guided_skill_id", skill_id)
@@ -1310,10 +1229,10 @@ func _reset_skill_description() -> void:
 		_description_body.text = "Điểm kỹ năng dùng chung cho các nhánh. Chọn một nút để xem hiệu ứng, điều kiện và giá nâng cấp; nút xác nhận sẽ sáng khi có thể mua."
 	elif GameManager.weapon_form == "":
 		_description_title.text = "DAO GĂM CƠ BẢN · CHỌN NGUYÊN TỐ"
-		_description_body.text = "Chọn một nguyên tố để mở cây kỹ năng cho Dao Găm. Mỗi nguyên tố tốn 1 SP."
+		_description_body.text = "Chọn nguyên tố: 1 SP, đổi ngay sang dạng tier 2. Mỗi nhánh có hai chiêu và một ultimate."
 	else:
 		_description_title.text = "DAO GĂM · %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
-		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nChỉ trang bị hai phép vào Z / X; chọn phép đã học để đổi ô. Tuyệt kỹ đang chọn dùng C. Học chiêu theo thứ tự nhánh và điều kiện tiên quyết; không yêu cầu cấp nhân vật. Rê chuột hoặc chọn nút để xem hiệu ứng và giá."
+		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nHai chiêu cố định Z / X, ultimate dùng C; tự trang bị khi học. Chọn nguyên tố đổi dạng tier 2; học ultimate đổi dạng tier 3. Học lần lượt với giá 1 / 1 / 4 SP, không yêu cầu cấp nhân vật."
 
 
 func _show_skill_description(source: Control, title: String, description: String, color: Color) -> void:

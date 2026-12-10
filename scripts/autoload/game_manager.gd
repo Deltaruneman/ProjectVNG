@@ -769,6 +769,7 @@ func _restore_checkpoint_progress() -> void:
 			var snapshot_state: Variant = checkpoint_chest_loot[raw_key]
 			if snapshot_state is Dictionary:
 				flags[str(raw_key)] = snapshot_state.duplicate(true)
+	_normalize_elemental_progress()
 	inventory_changed.emit()
 	_publish_skill_progress()
 
@@ -825,6 +826,8 @@ func spend_skill_point(node_id: String, form: String = "") -> bool:
 	if node_id.begins_with("active_") or node_id.begins_with("ultimate_"):
 		if not unlocked_skills.has(node_id):
 			unlocked_skills.append(node_id)
+	if node_id.begins_with("ultimate_"):
+		selected_ultimate_skill = node_id
 	_publish_skill_progress()
 	save_game()
 	return true
@@ -833,11 +836,7 @@ func spend_skill_point(node_id: String, form: String = "") -> bool:
 func weapon_evolution_tier() -> int:
 	if not weapon_form in PROGRESSION.FORMS:
 		return 0
-	var tier := 0
-	for index in [1, 2]:
-		if unlocked_skills.has("ultimate_%s_%d" % [weapon_form, index]):
-			tier += 1
-	return tier
+	return 2 if unlocked_skills.has("ultimate_%s_2" % weapon_form) else 1
 
 func _publish_skill_progress() -> void:
 	var tier := weapon_evolution_tier()
@@ -847,42 +846,45 @@ func _publish_skill_progress() -> void:
 		inventory_changed.emit()
 	skill_progress_changed.emit()
 
-## Two equipped spells per form; ownership/SP remain separate.
+## Fixed Z/X slots: learning a skill equips it without another menu.
 func active_skill_loadout() -> Array[String]:
 	var result: Array[String] = ["", ""]
-	var saved: Variant = flags.get("combat_loadout:" + weapon_form, [])
-	if saved is Array:
-		for index in mini(2, saved.size()):
-			var id := str(saved[index])
-			if id.begins_with("active_" + weapon_form + "_") and unlocked_skills.has(id) and not result.has(id):
-				result[index] = id
-	for index in 4:
+	if weapon_form not in PROGRESSION.FORMS:
+		return result
+	for index in 2:
 		var id := "active_%s_%d" % [weapon_form, index + 1]
-		if unlocked_skills.has(id) and not result.has(id) and result.has(""):
-			result[result.find("")] = id
+		if unlocked_skills.has(id):
+			result[index] = id
 	return result
 
+## Retained API for callers; fixed slots cannot be swapped.
 func equip_active_skill(skill_id: String, slot: int) -> bool:
-	if slot < 0 or slot > 1 or not unlocked_skills.has(skill_id) or not skill_id.begins_with("active_" + weapon_form + "_"):
-		return false
-	var loadout := active_skill_loadout()
-	var previous := loadout[slot]
-	var other := loadout.find(skill_id)
-	loadout[slot] = skill_id
-	if other >= 0 and other != slot:
-		loadout[other] = previous
-	flags["combat_loadout:" + weapon_form] = loadout
-	_publish_skill_progress()
-	save_game()
-	return true
+	return slot >= 0 and slot < 2 and skill_id != "" and active_skill_loadout()[slot] == skill_id
 
 func select_ultimate_skill(skill_id: String) -> bool:
-	if not skill_id.begins_with("ultimate_") or not unlocked_skills.has(skill_id):
+	if weapon_form not in PROGRESSION.FORMS or skill_id != "ultimate_%s_2" % weapon_form or not unlocked_skills.has(skill_id):
 		return false
 	selected_ultimate_skill = skill_id
 	_publish_skill_progress()
 	save_game()
 	return true
+
+## Normalize both normal saves and room-entry snapshots; refund recorded costs once.
+func _normalize_elemental_progress() -> void:
+	for raw_id: Variant in skill_allocations.keys():
+		var id := str(raw_id)
+		if not PROGRESSION.is_retired(id):
+			continue
+		skill_points += maxi(0, int(skill_spending.get(id, skill_allocations[raw_id])))
+		skill_allocations.erase(raw_id)
+		skill_spending.erase(id)
+	for index in range(unlocked_skills.size() - 1, -1, -1):
+		if PROGRESSION.is_retired(unlocked_skills[index]):
+			unlocked_skills.remove_at(index)
+	for form in PROGRESSION.FORMS:
+		flags.erase("combat_loadout:" + str(form))
+	var ultimate := "ultimate_%s_2" % weapon_form
+	selected_ultimate_skill = ultimate if weapon_form in PROGRESSION.FORMS and unlocked_skills.has(ultimate) else ""
 
 
 func reset_skill_tree() -> void:
@@ -952,8 +954,9 @@ func load_game() -> void:
 	if saved_collectibles is Array:
 		for collectible: Variant in saved_collectibles:
 			collected_exp_points.append(str(collectible))
-	inventory.weapon_evolution_tier = weapon_evolution_tier()
 	flags = saved_flags.duplicate(true) if saved_flags is Dictionary else {}
+	_normalize_elemental_progress()
+	inventory.weapon_evolution_tier = weapon_evolution_tier()
 	if LEGACY_BASEMENT_CHECKPOINTS.get(checkpoint_stage, "") == checkpoint_id \
 			and LEGACY_BASEMENT_CHECKPOINTS.has(checkpoint_stage):
 		checkpoint_stage = FIRST_STAGE

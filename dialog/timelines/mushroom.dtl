@@ -1,8 +1,8 @@
 if GameManager.is_door_unlocked("gate")\:
-    mushroom: Cửa sang đảo bên kia mở rồi đó. The Unknow đi cẩn thận nhé!
+    mushroom: Cửa sang đảo bên kia mở rồi đó. The Unknown đi cẩn thận nhé!
 else:
-    mushroom: Chào The Unknow! Ta là Nấm, người giữ cánh cửa trên bục cao.
-    mushroom: Bên kia cửa là đảo của đàn cua dữ. The Unknow có muốn sang đó không?
+    mushroom: Chào The Unknown! Ta là Nấm, người giữ cánh cửa trên bục cao.
+    mushroom: Bên kia cửa là đảo của đàn cua dữ. The Unknown có muốn sang đó không?
     - Có, mở cửa giúp ta!
         foxy: Ta không sợ cua đâu!
         do GameManager.unlock_door("gate")

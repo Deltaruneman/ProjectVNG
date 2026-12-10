@@ -8,7 +8,7 @@ func check(ok: bool, label: String) -> void:
 	print("PASS " if ok else "FAIL ", label)
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	if not str(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")).begins_with("ArcanaVisualTrial-N169-"):
+	if not str(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")).begins_with("ArcanaVisualTrial-"):
 		get_tree().quit(2)
 		return
 	_run.call_deferred()
@@ -22,9 +22,9 @@ func _run() -> void:
 	GameManager.set_process(false)
 	for form in ["wind", "fire", "ice", "lightning"]:
 		for prefix in ["active", "ultimate"]:
-			var count := 4 if prefix == "active" else 2
-			for i in count:
-				var id := "%s_%s_%d" % [prefix, form, i + 1]
+			var slots := [1, 2] if prefix == "active" else [2]
+			for slot in slots:
+				var id := "%s_%s_%d" % [prefix, form, slot]
 				var data := GameManager.PROGRESSION.definition(id)
 				prepare_progress(form, 1)
 				GameManager.skill_allocations[str(data.requires)] = 1
@@ -48,9 +48,9 @@ func _run() -> void:
 	check(GameManager.can_purchase_skill("char_element"), "character stat can be purchased at level1 with SP")
 	prepare_progress("wind", 1)
 	GameManager.skill_allocations["active_wind_1"] = 1
-	check(GameManager.can_purchase_skill("evo_wind_return"), "evolution can be purchased at level1 when branch prerequisite and SP are met")
+	check(not GameManager.can_purchase_skill("evo_wind_return"), "retired evolution cannot be purchased")
 	prepare_progress("wind", 10)
-	GameManager.skill_allocations["active_wind_4"] = 1
+	GameManager.skill_allocations["active_wind_2"] = 1
 	check(GameManager.spend_skill_point("ultimate_wind_2"), "buy ultimate at level10")
 	GameManager.player_level = 1
 	GameManager.save_game()

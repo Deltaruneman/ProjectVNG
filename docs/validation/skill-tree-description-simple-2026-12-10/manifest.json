@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/README.txt",
+      "purpose": "Reproduction, scope, observed results and limitations."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/Tree-exit.txt",
+      "purpose": "Native regression log, diagnostic, process ID or observed exit code."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/Tree-native.log",
+      "purpose": "Native regression log, diagnostic, process ID or observed exit code."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/Tree-pid.txt",
+      "purpose": "Native regression log, diagnostic, process ID or observed exit code."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/Tree-stderr.log",
+      "purpose": "Native regression log, diagnostic, process ID or observed exit code."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/Tree-stdout.log",
+      "purpose": "Native regression log, diagnostic, process ID or observed exit code."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/diff-check.txt",
+      "purpose": "Final whitespace verification status."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/manifest.json",
+      "purpose": "Per-file evidence inventory."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/preservation-before.json",
+      "purpose": "Incoming source cache/project hashes before this text-only check."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/preservation-results.json",
+      "purpose": "Cache/project preservation comparison after native run."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/results.json",
+      "purpose": "125/125 final native result and exit0."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/run-checks.ps1",
+      "purpose": "Existing private-save test runner copied for separate evidence output."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/screenshots/description-1280.png",
+      "purpose": "Inspected native selected skill description screenshot."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/screenshots/description-540.png",
+      "purpose": "Inspected native selected skill description screenshot."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/skill_descriptions.gd.before.txt",
+      "purpose": "Exact pre-refinement helper source."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/skill_tree_layout.gd.before.txt",
+      "purpose": "Exact pre-refinement book source."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/source-hashes.json",
+      "purpose": "Two exact runtime source/trial hashes."
+    },
+    {
+      "file": "docs/validation/skill-tree-description-simple-2026-12-10/trial-paths.json",
+      "purpose": "Existing disposable project/engine/private user path."
+    }
+  ]
+}

@@ -162,7 +162,7 @@ func start(path: String) -> void:
 	_progress.value = 0
 	_heading.text = "HÀNH TRÌNH TIẾP DIỄN"
 	var names := {"basement_full":"Hầm ngục", "basement_b3":"Hầm ngục · Tầng 3", "basement_1":"Hầm ngục · Tầng 1", "basement_2":"Hầm ngục · Tầng 2", "basement_3":"Hầm ngục · Kẻ canh giữ", "garden":"Khu vườn", "castle":"Lâu đài", "castle_b2":"Lâu đài · Nội điện B2", "castle_summit":"Đỉnh lâu đài", "main_menu":"Menu chính"}
-	_destination.text = names.get(path.get_file().get_basename(),"Hành trình của The Unknow")
+	_destination.text = names.get(path.get_file().get_basename(),"Hành trình của The Unknown")
 	_status.text = "Đang chuẩn bị…"
 	_load.call_deferred(path)
 

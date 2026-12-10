@@ -1,0 +1,162 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+PASS menu showcase 0
+PASS brief matching transition 0
+PASS menu showcase 1
+PASS brief matching transition 1
+PASS menu showcase 2
+PASS brief matching transition 2
+PASS menu showcase 3
+PASS brief matching transition 3
+PASS menu showcase 4
+PASS brief matching transition 4
+PASS menu showcase 5
+PASS brief matching transition 5
+PASS menu showcase 6
+PASS brief matching transition 6
+PASS menu showcase 7
+PASS brief matching transition 7
+PASS menu showcase 8
+PASS brief matching transition 8
+PASS menu showcase 9
+PASS brief matching transition 9
+PASS new six-frame idle animation advances
+PASS transition ends instead of continuous flashing
+PASS showcase never changes selected element/unlocks
+PASS showcase leaves saved bytes unchanged
+PASS menu character/caption bounds (1280, 720)
+PASS menu actions bounds (1280, 720)
+PASS New Game confirmation retained (1280, 720)
+PASS confirmation uses new name
+PASS menu character/caption bounds (540, 960)
+PASS menu actions bounds (540, 960)
+PASS New Game confirmation retained (540, 960)
+PASS confirmation uses new name
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS neutral actual Dialogic custom speaker portrait mounted
+PASS neutral textbox sheet matches actual Player
+PASS neutral portrait contains visible pixels
+PASS neutral portrait readable and within viewport
+PASS neutral actual speaker name is The Unknown
+PASS native purchase form_fire
+PASS fire chosen immediately tier2 actual Dialogic custom speaker portrait mounted
+PASS fire chosen immediately tier2 textbox sheet matches actual Player
+PASS fire chosen immediately tier2 portrait contains visible pixels
+PASS fire chosen immediately tier2 portrait readable and within viewport
+PASS fire chosen immediately tier2 actual speaker name is The Unknown
+PASS native purchase active_fire_1
+PASS native purchase active_fire_2
+PASS native purchase ultimate_fire_2
+PASS fire ultimate immediately tier3 actual Dialogic custom speaker portrait mounted
+PASS fire ultimate immediately tier3 textbox sheet matches actual Player
+PASS fire ultimate immediately tier3 portrait contains visible pixels
+PASS fire ultimate immediately tier3 portrait readable and within viewport
+PASS fire ultimate immediately tier3 actual speaker name is The Unknown
+PASS native purchase form_ice
+PASS ice chosen immediately tier2 actual Dialogic custom speaker portrait mounted
+PASS ice chosen immediately tier2 textbox sheet matches actual Player
+PASS ice chosen immediately tier2 portrait contains visible pixels
+PASS ice chosen immediately tier2 portrait readable and within viewport
+PASS ice chosen immediately tier2 actual speaker name is The Unknown
+PASS native purchase active_ice_1
+PASS native purchase active_ice_2
+PASS native purchase ultimate_ice_2
+PASS ice ultimate immediately tier3 actual Dialogic custom speaker portrait mounted
+PASS ice ultimate immediately tier3 textbox sheet matches actual Player
+PASS ice ultimate immediately tier3 portrait contains visible pixels
+PASS ice ultimate immediately tier3 portrait readable and within viewport
+PASS ice ultimate immediately tier3 actual speaker name is The Unknown
+PASS portrait ice actual Dialogic custom speaker portrait mounted
+PASS portrait ice textbox sheet matches actual Player
+PASS portrait ice portrait contains visible pixels
+PASS portrait ice portrait readable and within viewport
+PASS portrait ice actual speaker name is The Unknown
+PASS native purchase form_lightning
+PASS lightning chosen immediately tier2 actual Dialogic custom speaker portrait mounted
+PASS lightning chosen immediately tier2 textbox sheet matches actual Player
+PASS lightning chosen immediately tier2 portrait contains visible pixels
+PASS lightning chosen immediately tier2 portrait readable and within viewport
+PASS lightning chosen immediately tier2 actual speaker name is The Unknown
+PASS native purchase active_lightning_1
+PASS native purchase active_lightning_2
+PASS native purchase ultimate_lightning_2
+PASS lightning ultimate immediately tier3 actual Dialogic custom speaker portrait mounted
+PASS lightning ultimate immediately tier3 textbox sheet matches actual Player
+PASS lightning ultimate immediately tier3 portrait contains visible pixels
+PASS lightning ultimate immediately tier3 portrait readable and within viewport
+PASS lightning ultimate immediately tier3 actual speaker name is The Unknown
+PASS native purchase form_wind
+PASS wind chosen immediately tier2 actual Dialogic custom speaker portrait mounted
+PASS wind chosen immediately tier2 textbox sheet matches actual Player
+PASS wind chosen immediately tier2 portrait contains visible pixels
+PASS wind chosen immediately tier2 portrait readable and within viewport
+PASS wind chosen immediately tier2 actual speaker name is The Unknown
+PASS native purchase active_wind_1
+PASS native purchase active_wind_2
+PASS native purchase ultimate_wind_2
+PASS wind ultimate immediately tier3 actual Dialogic custom speaker portrait mounted
+PASS wind ultimate immediately tier3 textbox sheet matches actual Player
+PASS wind ultimate immediately tier3 portrait contains visible pixels
+PASS wind ultimate immediately tier3 portrait readable and within viewport
+PASS wind ultimate immediately tier3 actual speaker name is The Unknown
+PASS reopened wind actual Dialogic custom speaker portrait mounted
+PASS reopened wind textbox sheet matches actual Player
+PASS reopened wind portrait contains visible pixels
+PASS reopened wind portrait readable and within viewport
+PASS reopened wind actual speaker name is The Unknown
+PASS respec returns neutral actual Dialogic custom speaker portrait mounted
+PASS respec returns neutral textbox sheet matches actual Player
+PASS respec returns neutral portrait contains visible pixels
+PASS respec returns neutral portrait readable and within viewport
+PASS respec returns neutral actual speaker name is The Unknown
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS native load recreates wind Player actual Dialogic custom speaker portrait mounted
+PASS native load recreates wind Player textbox sheet matches actual Player
+PASS native load recreates wind Player portrait contains visible pixels
+PASS native load recreates wind Player portrait readable and within viewport
+PASS native load recreates wind Player actual speaker name is The Unknown
+PASS native load restores previous tier
+PASS second respec neutral actual Dialogic custom speaker portrait mounted
+PASS second respec neutral textbox sheet matches actual Player
+PASS second respec neutral portrait contains visible pixels
+PASS second respec neutral portrait readable and within viewport
+PASS second respec neutral actual speaker name is The Unknown
+PASS NPC retains original native portrait
+PASS loading portrait uses current neutral
+PASS loading refresh follows restored elemental state
+THE_UNKNOWN_UI_RESULT 122/122 FAILURES=0
+ERROR: 14 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

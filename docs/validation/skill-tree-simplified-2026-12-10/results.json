@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-10",
+  "engine": "Godot 4.7.2",
+  "renderer": "Compatibility/ANGLE AMD Radeon 780M",
+  "checks": {
+    "treeAndDescriptions": 125,
+    "levels": 82,
+    "identity": 122,
+    "total": 329,
+    "failures": 0
+  },
+  "osExits": {
+    "tree": 0,
+    "levels": 0,
+    "identity": 0
+  },
+  "unverified": [
+    "manual/full campaign",
+    "physical device/Web/Safari/export",
+    "balance/performance",
+    "independent reviewer agreement"
+  ]
+}

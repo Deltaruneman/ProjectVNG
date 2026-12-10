@@ -1,6 +1,6 @@
 extends RefCounted
 ## Read-only UI projection of the existing Player appearance rules.
-const DISPLAY_NAME := "The Unknow"
+const DISPLAY_NAME := "The Unknown"
 const DEFAULT := preload("res://assets/characters/elemental/default_tier1_v2.png")
 const APPEARANCE := preload("res://scenes/player/elemental_appearance.gd")
 const IDLE_ROWS := [4, 31, 32, 5, 33, 34]
