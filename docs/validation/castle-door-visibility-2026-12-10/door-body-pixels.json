@@ -1,0 +1,32 @@
+[
+	{
+		"reference": 8847,
+		"scenario": "castle_from_garden-neutral",
+		"visible": 8847
+	},
+	{
+		"reference": 9653,
+		"scenario": "castle_to_next-neutral",
+		"visible": 9653
+	},
+	{
+		"reference": 10362,
+		"scenario": "castle_from_garden-fire-tier2",
+		"visible": 10362
+	},
+	{
+		"reference": 10357,
+		"scenario": "castle_to_next-fire-tier2",
+		"visible": 10357
+	},
+	{
+		"reference": 12050,
+		"scenario": "castle_from_garden-fire-tier3",
+		"visible": 12050
+	},
+	{
+		"reference": 12050,
+		"scenario": "castle_to_next-fire-tier3",
+		"visible": 12050
+	}
+]

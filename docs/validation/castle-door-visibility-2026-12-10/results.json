@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-10",
+  "status": "implemented and focused native verified",
+  "doorChecks": 56,
+  "castleRegressionChecks": 53,
+  "passingAssertions": 109,
+  "failures": 0,
+  "osExits": [
+    0,
+    0
+  ],
+  "doorBuffers": 2,
+  "bufferSize": [
+    3.5,
+    1.62,
+    3.105
+  ],
+  "frontContactBefore": 0.5078,
+  "frontContactAfter": 1.8203,
+  "nativeForms": [
+    "neutral",
+    "fire-tier2",
+    "fire-tier3"
+  ],
+  "allSixDoorPixelPairsEqual": true,
+  "actualFCastleToGarden": true,
+  "namedCastleReturnViaStageAPI": true,
+  "F2OnwardTravelExecuted": false,
+  "sharedDoorAndPlayerUnchanged": true,
+  "runtimeHashPairs": 7,
+  "preservedHashes": 9,
+  "independentAcceptance": "not established"
+}

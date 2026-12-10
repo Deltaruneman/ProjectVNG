@@ -1,0 +1,738 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS new Player starts blue-black tier1 with no transformation
+PASS all animation frame keys fit38rows
+PASS all directional keys keep correct front/side/back columns
+PASS actual animated facing run_down
+PASS actual animated facing idle_down
+PASS actual animated facing jump_down
+PASS actual animated facing fall_down
+PASS actual animated facing parry_down
+PASS actual animated facing hurt_down
+PASS actual animated facing carry_down
+PASS actual animated facing attack_down
+PASS actual animated facing dead_down
+PASS six-stage authored death down
+PASS actual animated facing run_left
+PASS actual animated facing idle_left
+PASS actual animated facing jump_left
+PASS actual animated facing fall_left
+PASS actual animated facing parry_left
+PASS actual animated facing hurt_left
+PASS actual animated facing carry_left
+PASS actual animated facing attack_left
+PASS actual animated facing dead_left
+PASS six-stage authored death left
+PASS actual animated facing run_right
+PASS actual animated facing idle_right
+PASS actual animated facing jump_right
+PASS actual animated facing fall_right
+PASS actual animated facing parry_right
+PASS actual animated facing hurt_right
+PASS actual animated facing carry_right
+PASS actual animated facing attack_right
+PASS actual animated facing dead_right
+PASS six-stage authored death right
+PASS actual animated facing run_up
+PASS actual animated facing idle_up
+PASS actual animated facing jump_up
+PASS actual animated facing fall_up
+PASS actual animated facing parry_up
+PASS actual animated facing hurt_up
+PASS actual animated facing carry_up
+PASS actual animated facing attack_up
+PASS actual animated facing dead_up
+PASS six-stage authored death up
+Player: changing from state Idle to Attack
+PASS sword samples authored elemental attack rows
+PASS sword retains separate weapon on weapon-free body
+Player: changing from state Attack to Idle
+PASS actual default-tier1 sword damages fresh real target
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+PASS axe samples authored elemental attack rows
+PASS axe retains separate weapon on weapon-free body
+Player: changing from state Attack to Idle
+PASS actual default-tier1 axe damages fresh real target
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+PASS spear samples authored elemental attack rows
+PASS spear retains separate weapon on weapon-free body
+Player: changing from state Attack to Idle
+PASS actual default-tier1 spear damages fresh real target
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+PASS dagger samples authored elemental attack rows
+PASS dagger retains separate weapon on weapon-free body
+Player: changing from state Attack to Idle
+PASS actual default-tier1 dagger damages fresh real target
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+PASS starter_blade samples authored elemental attack rows
+PASS starter_blade retains separate weapon on weapon-free body
+Player: changing from state Attack to Idle
+PASS actual default-tier1 starter_blade damages fresh real target
+Warning: Trying to change to same state
+PASS native purchase form_fire
+PASS native purchase active_fire_1
+PASS native purchase active_fire_2
+PASS fire ordinary skills retain neutral tier1
+PASS native purchase ultimate_fire_1
+PASS fire native ultimate milestone selects character tier2
+PASS fire transparent64px frame sheet
+PASS fire matching one-shot transformation
+PASS transformation pauses with game
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS actual movement keeps transformation attached
+Player: changing from state Run to Idle
+PASS one-shot transformation cleans up
+PASS unchanged progress never replays transformation
+PASS all animation frame keys fit38rows
+PASS all directional keys keep correct front/side/back columns
+PASS actual animated facing run_down
+PASS actual animated facing idle_down
+PASS actual animated facing jump_down
+PASS actual animated facing fall_down
+PASS actual animated facing parry_down
+PASS actual animated facing hurt_down
+PASS actual animated facing carry_down
+PASS actual animated facing attack_down
+PASS actual animated facing dead_down
+PASS six-stage authored death down
+PASS actual animated facing run_left
+PASS actual animated facing idle_left
+PASS actual animated facing jump_left
+PASS actual animated facing fall_left
+PASS actual animated facing parry_left
+PASS actual animated facing hurt_left
+PASS actual animated facing carry_left
+PASS actual animated facing attack_left
+PASS actual animated facing dead_left
+PASS six-stage authored death left
+PASS actual animated facing run_right
+PASS actual animated facing idle_right
+PASS actual animated facing jump_right
+PASS actual animated facing fall_right
+PASS actual animated facing parry_right
+PASS actual animated facing hurt_right
+PASS actual animated facing carry_right
+PASS actual animated facing attack_right
+PASS actual animated facing dead_right
+PASS six-stage authored death right
+PASS actual animated facing run_up
+PASS actual animated facing idle_up
+PASS actual animated facing jump_up
+PASS actual animated facing fall_up
+PASS actual animated facing parry_up
+PASS actual animated facing hurt_up
+PASS actual animated facing carry_up
+PASS actual animated facing attack_up
+PASS actual animated facing dead_up
+PASS six-stage authored death up
+PASS elemental body retains wall occlusion and native layering
+PASS native purchase active_fire_3
+PASS native purchase active_fire_4
+PASS native purchase ultimate_fire_2
+PASS fire native ultimate milestone selects character tier3
+PASS fire transparent64px frame sheet
+PASS fire matching one-shot transformation
+PASS transformation pauses with game
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS actual movement keeps transformation attached
+Player: changing from state Run to Idle
+PASS one-shot transformation cleans up
+PASS unchanged progress never replays transformation
+PASS all animation frame keys fit38rows
+PASS all directional keys keep correct front/side/back columns
+PASS actual animated facing run_down
+PASS actual animated facing idle_down
+PASS actual animated facing jump_down
+PASS actual animated facing fall_down
+PASS actual animated facing parry_down
+PASS actual animated facing hurt_down
+PASS actual animated facing carry_down
+PASS actual animated facing attack_down
+PASS actual animated facing dead_down
+PASS six-stage authored death down
+PASS actual animated facing run_left
+PASS actual animated facing idle_left
+PASS actual animated facing jump_left
+PASS actual animated facing fall_left
+PASS actual animated facing parry_left
+PASS actual animated facing hurt_left
+PASS actual animated facing carry_left
+PASS actual animated facing attack_left
+PASS actual animated facing dead_left
+PASS six-stage authored death left
+PASS actual animated facing run_right
+PASS actual animated facing idle_right
+PASS actual animated facing jump_right
+PASS actual animated facing fall_right
+PASS actual animated facing parry_right
+PASS actual animated facing hurt_right
+PASS actual animated facing carry_right
+PASS actual animated facing attack_right
+PASS actual animated facing dead_right
+PASS six-stage authored death right
+PASS actual animated facing run_up
+PASS actual animated facing idle_up
+PASS actual animated facing jump_up
+PASS actual animated facing fall_up
+PASS actual animated facing parry_up
+PASS actual animated facing hurt_up
+PASS actual animated facing carry_up
+PASS actual animated facing attack_up
+PASS actual animated facing dead_up
+PASS six-stage authored death up
+PASS elemental body retains wall occlusion and native layering
+PASS selecting lower ultimate never downgrades body
+PASS appearance adds no save fields
+PASS respec restores neutral tier1 art/library
+PASS native saved unlocks restore elemental body
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS recreated Player restores form without false FX
+PASS elemental animation library is instance-local
+@CharacterBody3D@549: starting with state Idle
+PASS checkpoint rollback restores matching tier2 body
+PASS active neon follows restored texture
+PASS native purchase form_ice
+PASS native purchase active_ice_1
+PASS native purchase active_ice_2
+PASS ice ordinary skills retain neutral tier1
+PASS native purchase ultimate_ice_1
+PASS ice native ultimate milestone selects character tier2
+PASS ice transparent64px frame sheet
+PASS ice matching one-shot transformation
+PASS transformation pauses with game
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS actual movement keeps transformation attached
+Player: changing from state Run to Idle
+PASS one-shot transformation cleans up
+PASS unchanged progress never replays transformation
+PASS all animation frame keys fit38rows
+PASS all directional keys keep correct front/side/back columns
+PASS actual animated facing run_down
+PASS actual animated facing idle_down
+PASS actual animated facing jump_down
+PASS actual animated facing fall_down
+PASS actual animated facing parry_down
+PASS actual animated facing hurt_down
+PASS actual animated facing carry_down
+PASS actual animated facing attack_down
+PASS actual animated facing dead_down
+PASS six-stage authored death down
+PASS actual animated facing run_left
+PASS actual animated facing idle_left
+PASS actual animated facing jump_left
+PASS actual animated facing fall_left
+PASS actual animated facing parry_left
+PASS actual animated facing hurt_left
+PASS actual animated facing carry_left
+PASS actual animated facing attack_left
+PASS actual animated facing dead_left
+PASS six-stage authored death left
+PASS actual animated facing run_right
+PASS actual animated facing idle_right
+PASS actual animated facing jump_right
+PASS actual animated facing fall_right
+PASS actual animated facing parry_right
+PASS actual animated facing hurt_right
+PASS actual animated facing carry_right
+PASS actual animated facing attack_right
+PASS actual animated facing dead_right
+PASS six-stage authored death right
+PASS actual animated facing run_up
+PASS actual animated facing idle_up
+PASS actual animated facing jump_up
+PASS actual animated facing fall_up
+PASS actual animated facing parry_up
+PASS actual animated facing hurt_up
+PASS actual animated facing carry_up
+PASS actual animated facing attack_up
+PASS actual animated facing dead_up
+PASS six-stage authored death up
+PASS elemental body retains wall occlusion and native layering
+PASS native purchase active_ice_3
+PASS native purchase active_ice_4
+PASS native purchase ultimate_ice_2
+PASS ice native ultimate milestone selects character tier3
+PASS ice transparent64px frame sheet
+PASS ice matching one-shot transformation
+PASS transformation pauses with game
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS actual movement keeps transformation attached
+Player: changing from state Run to Idle
+PASS one-shot transformation cleans up
+PASS unchanged progress never replays transformation
+PASS all animation frame keys fit38rows
+PASS all directional keys keep correct front/side/back columns
+PASS actual animated facing run_down
+PASS actual animated facing idle_down
+PASS actual animated facing jump_down
+PASS actual animated facing fall_down
+PASS actual animated facing parry_down
+PASS actual animated facing hurt_down
+PASS actual animated facing carry_down
+PASS actual animated facing attack_down
+PASS actual animated facing dead_down
+PASS six-stage authored death down
+PASS actual animated facing run_left
+PASS actual animated facing idle_left
+PASS actual animated facing jump_left
+PASS actual animated facing fall_left
+PASS actual animated facing parry_left
+PASS actual animated facing hurt_left
+PASS actual animated facing carry_left
+PASS actual animated facing attack_left
+PASS actual animated facing dead_left
+PASS six-stage authored death left
+PASS actual animated facing run_right
+PASS actual animated facing idle_right
+PASS actual animated facing jump_right
+PASS actual animated facing fall_right
+PASS actual animated facing parry_right
+PASS actual animated facing hurt_right
+PASS actual animated facing carry_right
+PASS actual animated facing attack_right
+PASS actual animated facing dead_right
+PASS six-stage authored death right
+PASS actual animated facing run_up
+PASS actual animated facing idle_up
+PASS actual animated facing jump_up
+PASS actual animated facing fall_up
+PASS actual animated facing parry_up
+PASS actual animated facing hurt_up
+PASS actual animated facing carry_up
+PASS actual animated facing attack_up
+PASS actual animated facing dead_up
+PASS six-stage authored death up
+PASS elemental body retains wall occlusion and native layering
+PASS selecting lower ultimate never downgrades body
+PASS appearance adds no save fields
+PASS respec restores neutral tier1 art/library
+PASS native saved unlocks restore elemental body
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS recreated Player restores form without false FX
+PASS elemental animation library is instance-local
+@CharacterBody3D@860: starting with state Idle
+PASS checkpoint rollback restores matching tier2 body
+PASS active neon follows restored texture
+PASS native purchase form_lightning
+PASS native purchase active_lightning_1
+PASS native purchase active_lightning_2
+PASS lightning ordinary skills retain neutral tier1
+PASS native purchase ultimate_lightning_1
+PASS lightning native ultimate milestone selects character tier2
+PASS lightning transparent64px frame sheet
+PASS lightning matching one-shot transformation
+PASS transformation pauses with game
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS actual movement keeps transformation attached
+Player: changing from state Run to Idle
+PASS one-shot transformation cleans up
+PASS unchanged progress never replays transformation
+PASS all animation frame keys fit38rows
+PASS all directional keys keep correct front/side/back columns
+PASS actual animated facing run_down
+PASS actual animated facing idle_down
+PASS actual animated facing jump_down
+PASS actual animated facing fall_down
+PASS actual animated facing parry_down
+PASS actual animated facing hurt_down
+PASS actual animated facing carry_down
+PASS actual animated facing attack_down
+PASS actual animated facing dead_down
+PASS six-stage authored death down
+PASS actual animated facing run_left
+PASS actual animated facing idle_left
+PASS actual animated facing jump_left
+PASS actual animated facing fall_left
+PASS actual animated facing parry_left
+PASS actual animated facing hurt_left
+PASS actual animated facing carry_left
+PASS actual animated facing attack_left
+PASS actual animated facing dead_left
+PASS six-stage authored death left
+PASS actual animated facing run_right
+PASS actual animated facing idle_right
+PASS actual animated facing jump_right
+PASS actual animated facing fall_right
+PASS actual animated facing parry_right
+PASS actual animated facing hurt_right
+PASS actual animated facing carry_right
+PASS actual animated facing attack_right
+PASS actual animated facing dead_right
+PASS six-stage authored death right
+PASS actual animated facing run_up
+PASS actual animated facing idle_up
+PASS actual animated facing jump_up
+PASS actual animated facing fall_up
+PASS actual animated facing parry_up
+PASS actual animated facing hurt_up
+PASS actual animated facing carry_up
+PASS actual animated facing attack_up
+PASS actual animated facing dead_up
+PASS six-stage authored death up
+PASS elemental body retains wall occlusion and native layering
+PASS native purchase active_lightning_3
+PASS native purchase active_lightning_4
+PASS native purchase ultimate_lightning_2
+PASS lightning native ultimate milestone selects character tier3
+PASS lightning transparent64px frame sheet
+PASS lightning matching one-shot transformation
+PASS transformation pauses with game
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS actual movement keeps transformation attached
+Player: changing from state Run to Idle
+PASS one-shot transformation cleans up
+PASS unchanged progress never replays transformation
+PASS all animation frame keys fit38rows
+PASS all directional keys keep correct front/side/back columns
+PASS actual animated facing run_down
+PASS actual animated facing idle_down
+PASS actual animated facing jump_down
+PASS actual animated facing fall_down
+PASS actual animated facing parry_down
+PASS actual animated facing hurt_down
+PASS actual animated facing carry_down
+PASS actual animated facing attack_down
+PASS actual animated facing dead_down
+PASS six-stage authored death down
+PASS actual animated facing run_left
+PASS actual animated facing idle_left
+PASS actual animated facing jump_left
+PASS actual animated facing fall_left
+PASS actual animated facing parry_left
+PASS actual animated facing hurt_left
+PASS actual animated facing carry_left
+PASS actual animated facing attack_left
+PASS actual animated facing dead_left
+PASS six-stage authored death left
+PASS actual animated facing run_right
+PASS actual animated facing idle_right
+PASS actual animated facing jump_right
+PASS actual animated facing fall_right
+PASS actual animated facing parry_right
+PASS actual animated facing hurt_right
+PASS actual animated facing carry_right
+PASS actual animated facing attack_right
+PASS actual animated facing dead_right
+PASS six-stage authored death right
+PASS actual animated facing run_up
+PASS actual animated facing idle_up
+PASS actual animated facing jump_up
+PASS actual animated facing fall_up
+PASS actual animated facing parry_up
+PASS actual animated facing hurt_up
+PASS actual animated facing carry_up
+PASS actual animated facing attack_up
+PASS actual animated facing dead_up
+PASS six-stage authored death up
+PASS elemental body retains wall occlusion and native layering
+PASS selecting lower ultimate never downgrades body
+PASS appearance adds no save fields
+PASS respec restores neutral tier1 art/library
+PASS native saved unlocks restore elemental body
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS recreated Player restores form without false FX
+PASS elemental animation library is instance-local
+@CharacterBody3D@1160: starting with state Idle
+PASS checkpoint rollback restores matching tier2 body
+PASS active neon follows restored texture
+PASS native purchase form_wind
+PASS native purchase active_wind_1
+PASS native purchase active_wind_2
+PASS wind ordinary skills retain neutral tier1
+PASS native purchase ultimate_wind_1
+PASS wind native ultimate milestone selects character tier2
+PASS wind transparent64px frame sheet
+PASS wind matching one-shot transformation
+PASS transformation pauses with game
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS actual movement keeps transformation attached
+Player: changing from state Run to Idle
+PASS one-shot transformation cleans up
+PASS unchanged progress never replays transformation
+PASS all animation frame keys fit38rows
+PASS all directional keys keep correct front/side/back columns
+PASS actual animated facing run_down
+PASS actual animated facing idle_down
+PASS actual animated facing jump_down
+PASS actual animated facing fall_down
+PASS actual animated facing parry_down
+PASS actual animated facing hurt_down
+PASS actual animated facing carry_down
+PASS actual animated facing attack_down
+PASS actual animated facing dead_down
+PASS six-stage authored death down
+PASS actual animated facing run_left
+PASS actual animated facing idle_left
+PASS actual animated facing jump_left
+PASS actual animated facing fall_left
+PASS actual animated facing parry_left
+PASS actual animated facing hurt_left
+PASS actual animated facing carry_left
+PASS actual animated facing attack_left
+PASS actual animated facing dead_left
+PASS six-stage authored death left
+PASS actual animated facing run_right
+PASS actual animated facing idle_right
+PASS actual animated facing jump_right
+PASS actual animated facing fall_right
+PASS actual animated facing parry_right
+PASS actual animated facing hurt_right
+PASS actual animated facing carry_right
+PASS actual animated facing attack_right
+PASS actual animated facing dead_right
+PASS six-stage authored death right
+PASS actual animated facing run_up
+PASS actual animated facing idle_up
+PASS actual animated facing jump_up
+PASS actual animated facing fall_up
+PASS actual animated facing parry_up
+PASS actual animated facing hurt_up
+PASS actual animated facing carry_up
+PASS actual animated facing attack_up
+PASS actual animated facing dead_up
+PASS six-stage authored death up
+PASS elemental body retains wall occlusion and native layering
+PASS native purchase active_wind_3
+PASS native purchase active_wind_4
+PASS native purchase ultimate_wind_2
+PASS wind native ultimate milestone selects character tier3
+PASS wind transparent64px frame sheet
+PASS wind matching one-shot transformation
+PASS transformation pauses with game
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+PASS actual movement keeps transformation attached
+Player: changing from state Run to Idle
+PASS one-shot transformation cleans up
+PASS unchanged progress never replays transformation
+PASS all animation frame keys fit38rows
+PASS all directional keys keep correct front/side/back columns
+PASS actual animated facing run_down
+PASS actual animated facing idle_down
+PASS actual animated facing jump_down
+PASS actual animated facing fall_down
+PASS actual animated facing parry_down
+PASS actual animated facing hurt_down
+PASS actual animated facing carry_down
+PASS actual animated facing attack_down
+PASS actual animated facing dead_down
+PASS six-stage authored death down
+PASS actual animated facing run_left
+PASS actual animated facing idle_left
+PASS actual animated facing jump_left
+PASS actual animated facing fall_left
+PASS actual animated facing parry_left
+PASS actual animated facing hurt_left
+PASS actual animated facing carry_left
+PASS actual animated facing attack_left
+PASS actual animated facing dead_left
+PASS six-stage authored death left
+PASS actual animated facing run_right
+PASS actual animated facing idle_right
+PASS actual animated facing jump_right
+PASS actual animated facing fall_right
+PASS actual animated facing parry_right
+PASS actual animated facing hurt_right
+PASS actual animated facing carry_right
+PASS actual animated facing attack_right
+PASS actual animated facing dead_right
+PASS six-stage authored death right
+PASS actual animated facing run_up
+PASS actual animated facing idle_up
+PASS actual animated facing jump_up
+PASS actual animated facing fall_up
+PASS actual animated facing parry_up
+PASS actual animated facing hurt_up
+PASS actual animated facing carry_up
+PASS actual animated facing attack_up
+PASS actual animated facing dead_up
+PASS six-stage authored death up
+PASS elemental body retains wall occlusion and native layering
+PASS selecting lower ultimate never downgrades body
+PASS appearance adds no save fields
+PASS respec restores neutral tier1 art/library
+PASS native saved unlocks restore elemental body
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS recreated Player restores form without false FX
+PASS elemental animation library is instance-local
+@CharacterBody3D@1468: starting with state Idle
+PASS checkpoint rollback restores matching tier2 body
+PASS active neon follows restored texture
+PASS shared original animation resource remains unchanged
+PASS native purchase form_fire
+PASS native purchase active_fire_1
+PASS native purchase active_fire_2
+PASS native purchase active_fire_3
+PASS native purchase active_fire_4
+PASS native purchase ultimate_fire_1
+PASS native purchase ultimate_fire_2
+Player: changing from state Idle to Attack
+PASS sword samples authored elemental attack rows
+PASS sword retains separate weapon on weapon-free body
+Player: changing from state Attack to Idle
+PASS actual tier3 sword damages fresh real target
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+PASS axe samples authored elemental attack rows
+PASS axe retains separate weapon on weapon-free body
+Player: changing from state Attack to Idle
+PASS actual tier3 axe damages fresh real target
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+PASS spear samples authored elemental attack rows
+PASS spear retains separate weapon on weapon-free body
+Player: changing from state Attack to Idle
+PASS actual tier3 spear damages fresh real target
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+PASS dagger samples authored elemental attack rows
+PASS dagger retains separate weapon on weapon-free body
+Player: changing from state Attack to Idle
+PASS actual tier3 dagger damages fresh real target
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+PASS starter_blade samples authored elemental attack rows
+PASS starter_blade retains separate weapon on weapon-free body
+Player: changing from state Attack to Idle
+PASS actual tier3 starter_blade damages fresh real target
+Warning: Trying to change to same state
+Player: changing from state Idle to Dead
+PASS natural elemental death reaches fallen-hat final rows
+PASS death clears transformation
+ELEMENTAL_FORMS_RESULT 547/547 FAILURES=0
+ERROR: 8 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

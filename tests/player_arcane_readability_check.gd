@@ -40,19 +40,25 @@ func run() -> void:
 	camera.size = 12
 	camera.current = true
 	await fresh("sword")
+	# Spawn art uses a separate CanvasLayer; let its native one-shot finish
+	# before comparing body/held pixels against a hidden-Player reference.
+	for tick in 180:
+		if get_node_or_null("PixelFXOverlay/PlayerSpawnBeam") == null: break
+		await frames()
+	check(get_node_or_null("PixelFXOverlay/PlayerSpawnBeam") == null, "native spawn overlay finished before occlusion measurement")
 	player.set_physics_process(false)
 	player.position = Vector3.ZERO
 	player.anim_player.pause()
 	var guide := get_tree().get_first_node_in_group("control_guide")
 	if guide != null: guide._close.pressed.emit()
-	check(player.sprite.no_depth_test and player.sprite.alpha_cut == SpriteBase3D.ALPHA_CUT_DISABLED, "native Player art ignores world depth")
-	check(player.get_node("Direction/Blade/Sprite3D").no_depth_test, "held weapon stays visible")
+	check(not player.sprite.no_depth_test and player.sprite.alpha_cut == SpriteBase3D.ALPHA_CUT_DISABLED, "native Player art respects world depth")
+	check(not player.get_node("Direction/Blade/Sprite3D").no_depth_test, "held weapon respects wall depth")
 	var extra := Sprite3D.new()
 	extra.name = "OffhandCastWeapon"
 	extra.texture = player.sprite.texture
 	player.add_child(extra)
 	await frames(2)
-	check(extra.no_depth_test and extra.render_priority < player.sprite.render_priority, "dynamically added held art inherits visibility")
+	check(not extra.no_depth_test and extra.render_priority < player.sprite.render_priority, "dynamic offhand retains wall depth and body layering")
 	extra.queue_free()
 	var transient := Sprite3D.new()
 	transient.name = "OffhandCastWeapon"
@@ -60,6 +66,7 @@ func run() -> void:
 	transient.free()
 	await frames(2)
 	check(is_instance_valid(player.sprite), "transient art freed before deferred setup is safe")
+	await pixels_visible("unobstructed")
 	var cover := MeshInstance3D.new()
 	cover.mesh = BoxMesh.new()
 	cover.mesh.size = Vector3(5,5,1)
@@ -70,7 +77,7 @@ func run() -> void:
 	cover.material_override = material
 	add_child(cover)
 	await frames(3)
-	await pixels_visible("opaque-cover")
+	await pixels_visible("opaque-cover", true)
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	material.albedo_color.a = 0.8
 	await pixels_visible("transparent-cover")
@@ -195,7 +202,7 @@ func run() -> void:
 	print("READABILITY_RESULT ",checks," FAILURES=",failures)
 	get_tree().quit(1 if failures else 0)
 
-func pixels_visible(label: String) -> void:
+func pixels_visible(label: String, occluded: bool = false) -> void:
 	await frames(3)
 	await RenderingServer.frame_post_draw
 	var shown := get_viewport().get_texture().get_image()
@@ -211,5 +218,5 @@ func pixels_visible(label: String) -> void:
 		for x in range(center.x-60,center.x+60):
 			if absf(shown.get_pixel(x,y).r-hidden.get_pixel(x,y).r)+absf(shown.get_pixel(x,y).g-hidden.get_pixel(x,y).g)+absf(shown.get_pixel(x,y).b-hidden.get_pixel(x,y).b) > 0.1: differences += 1
 	print("VISIBLE_PIXELS ",label," ",differences)
-	check(differences > 80,label+" renders native Player pixels above occluder")
+	check(differences < 10 if occluded else differences > 80, label + (" hides native Player behind opaque wall" if occluded else " retains visible Player pixels"))
 	await capture(label)

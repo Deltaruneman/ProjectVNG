@@ -1,0 +1,22 @@
+[
+  {
+    "file": "tests/melee_feel_check.gd",
+    "trialOnlyChange": "private user directory guard",
+    "match": true
+  },
+  {
+    "file": "tests/player_elemental_forms_check.gd",
+    "trialOnlyChange": "private user directory guard",
+    "match": true
+  },
+  {
+    "file": "tests/player_arcane_readability_check.gd",
+    "trialOnlyChange": "private user directory guard",
+    "match": true
+  },
+  {
+    "file": "tests/topdown_weapon_depth_check.gd",
+    "trialOnlyChange": "private user directory guard",
+    "match": true
+  }
+]

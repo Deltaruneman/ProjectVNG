@@ -121,7 +121,7 @@ func run_forms() -> void:
 			GameManager._publish_skill_progress()
 			check(not is_instance_valid(appearance._transformation), "unchanged progress never replays transformation")
 			verify_tracks()
-			check(player.sprite.no_depth_test and player.sprite.render_priority == 120, "elemental body retains native visibility policy")
+			check(not player.sprite.no_depth_test and player.sprite.render_priority == 120, "elemental body retains wall occlusion and native layering")
 			await capture("form-%s-tier%d-idle" % [element,tier+1])
 			# Native animation renders both side and back, not only front.
 			for facing in ["left", "up"]:

@@ -26,12 +26,13 @@
 [ext_resource type="Script" uid="uid://dkhatamvsdsgf" path="res://levels/level_1/castle_f2_progress.gd" id="f2_progress"]
 [ext_resource type="Script" uid="uid://c8gba441oxxvn" path="res://levels/level_1/castle_f2_shared_gate.gd" id="f2_shared_gate"]
 [ext_resource type="PackedScene" uid="uid://cduartu6sw4kx" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/keg_decorated.gltf" id="keg"]
+[ext_resource type="Script" path="res://levels/level_1/castle_wall_foot_boxes.gd" id="wall_foot_boxes"]
 [ext_resource type="MeshLibrary" uid="uid://6qsq1khaqva3" path="res://assets/meshes/KKD_library.tres" id="kkd"]
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="mvp"]
 [ext_resource type="Script" uid="uid://bcyi0xktcec04" path="res://levels/level_1/castle_boss_room.gd" id="n180_boss_room"]
 [ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="n180_gate"]
-[ext_resource type="Resource" uid="uid://kmcnw7ntu8gv" path="res://levels/level_1/castle_guard_waves.tres" id="n180_guard_waves"]
-[ext_resource type="Resource" uid="uid://b58pnkjtfsind" path="res://levels/level_1/castle_mixed_waves.tres" id="n180_mixed_waves"]
+[ext_resource type="Resource" path="res://levels/level_1/castle_guard_waves.tres" id="n180_guard_waves"]
+[ext_resource type="Resource" path="res://levels/level_1/castle_mixed_waves.tres" id="n180_mixed_waves"]
 [ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="n180_room"]
 [ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="n180_wave"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
@@ -132,6 +133,9 @@ size = Vector3(26, 3, 26)
 script = ExtResource("stage")
 metadata/kaykit_reward_chest = true
 metadata/note = "Castle 2 tầng. F1 (sàn Y = 1): vào từ Garden, đấu Mini Boss, cầu thang lên ở góc tây. F2 (sàn Y = 9): 3 phòng có bãi quái, dọn hết thì mở cửa lên tầng sau. Ô sàn 2 m, ô tường 4 m, mỗi tầng cao 8 m."
+
+[node name="WallFootBoxes" type="Node" parent="."]
+script = ExtResource("wall_foot_boxes")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1246364590]
 environment = SubResource("Environment_castle")

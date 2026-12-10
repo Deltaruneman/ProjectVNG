@@ -59,6 +59,9 @@ func _ready() -> void:
 	rig.target = player
 	add_child(rig)
 	await frames(10)
+	for tick in 180:
+		if get_node_or_null("PixelFXOverlay/PlayerSpawnBeam") == null: break
+		await frames()
 	player.set_physics_process(false)
 	var attack: Node = player.get_node("States/Attack")
 	var sprite := player.get_node("Direction/Blade/Sprite3D") as Sprite3D
@@ -87,7 +90,15 @@ func _ready() -> void:
 				else:
 					check(after_depth > body_depth + 0.04, "back-facing body still covers weapon " + label)
 				var correct_layer := sprite.render_priority < body.render_priority if facing == "up" else sprite.render_priority > body.render_priority
-				check(rig.camera.unproject_position(native).distance_to(rig.camera.unproject_position(sprite.global_position)) < 0.01 and sprite.no_depth_test and correct_layer, "grip projection and player-first draw order retained " + label)
+				check(rig.camera.unproject_position(native).distance_to(rig.camera.unproject_position(sprite.global_position)) < 0.01 and not sprite.no_depth_test and correct_layer, "grip projection, wall depth and body ordering retained " + label)
+				if is_equal_approx(progress, 0.45):
+					var hit_shape := player.get_node("Direction/HitArea3D/CollisionShape3D") as CollisionShape3D
+					var slash := hit_shape.get_node("MeleeRangeFX") as Node3D
+					slash.advance_swing(progress, true, false)
+					check(slash.global_position.distance_to(hit_shape.global_position) < 0.001 and slash.global_position.y > player.global_position.y + 0.8, "slash raised to waist without shifting reach " + label)
+					var plane := slash.get_node("RangeSlash") as MeshInstance3D
+					var slash_box := hit_shape.shape as BoxShape3D
+					check((plane.mesh as PlaneMesh).size.is_equal_approx(Vector2(slash_box.size.x, slash_box.size.z)), "slash width/depth still follows damage box " + label)
 				if facing == "down" and is_equal_approx(progress, 0.45):
 					print("DEPTH_SAMPLE ", kind, " native_y=", native.y, " sprite_y=", sprite.global_position.y)
 					await frames(2)

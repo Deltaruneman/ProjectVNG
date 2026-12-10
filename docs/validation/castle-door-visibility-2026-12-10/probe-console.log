@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+APPROACH castle_from_garden-before local=(0.0, -0.046924, 0.507812) interact=true hit=StaticBody3D:<StaticBody3D#276136203196>
+BODY_PIXELS castle_from_garden-before visible=4279 reference=8966
+APPROACH castle_from_garden-buffer local=(0.0, -0.046924, 1.820312) interact=true hit=StaticBody3D:<StaticBody3D#276136203196>
+BODY_PIXELS castle_from_garden-buffer visible=10633 reference=9606
+APPROACH castle_from_garden-billboard local=(0.0, -0.046924, 0.507812) interact=true hit=StaticBody3D:<StaticBody3D#276136203196>
+BODY_PIXELS castle_from_garden-billboard visible=8224 reference=7958
+APPROACH castle_to_next-before local=(0.0, -0.046924, 0.507813) interact=true hit=StaticBody3D:<StaticBody3D#279558755464>
+BODY_PIXELS castle_to_next-before visible=6113 reference=11562
+APPROACH castle_to_next-buffer local=(0.0, -0.046924, 1.820313) interact=true hit=StaticBody3D:<StaticBody3D#279558755464>
+BODY_PIXELS castle_to_next-buffer visible=12689 reference=10824
+APPROACH castle_to_next-billboard local=(0.0, -0.046924, 0.507813) interact=true hit=StaticBody3D:<StaticBody3D#279558755464>
+BODY_PIXELS castle_to_next-billboard visible=10357 reference=8746
+PROBE_COMPLETE
+ERROR: 28 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

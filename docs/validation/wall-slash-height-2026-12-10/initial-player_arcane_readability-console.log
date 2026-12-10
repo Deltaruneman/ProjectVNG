@@ -1,0 +1,65 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS native Player art respects world depth
+PASS held weapon respects wall depth
+PASS dynamic offhand retains wall depth and body layering
+PASS transient art freed before deferred setup is safe
+VISIBLE_PIXELS unobstructed 14320
+PASS unobstructed retains visible Player pixels
+VISIBLE_PIXELS opaque-cover 1635
+FAIL opaque-cover hides native Player behind opaque wall
+VISIBLE_PIXELS transparent-cover 13709
+PASS transparent-cover retains visible Player pixels
+PASS world material opacity untouched
+VISIBLE_PIXELS solid-checkpoint 12194
+PASS solid-checkpoint retains visible Player pixels
+PASS checkpoint remains solid
+PASS Player movement still collides with checkpoint
+PASS Necromancer rejects all four native statuses
+PASS immune statuses preserve movement
+PASS immune statuses create no misleading art
+PASS direct damage lands without stagger or parry status
+PASS summon cast is faster
+PASS real animation impact summons three units
+PASS four casts reach twelve live summons
+PASS summons include warrior mage grandwarrior and grandmage
+PASS summons placed on floor and yield no XP
+PASS live cap and faster cooldown enforced
+PASS blocked floor/body probes reject invalid summon positions
+PASS freed reference releases a summon slot
+PASS boss death cleans up the entire army
+PASS ordinary enemies still accept statuses
+PASS Executioner normal attack has visible sector
+PASS sector reaches exact damage range
+PASS pause holds danger warning
+PASS freeze holds attack warning
+Nhan sat thuong
+PASS player inside sector receives native impact
+PASS player behind sector escapes damage
+PASS skill ring matches full radial damage range
+Nhan sat thuong
+PASS skill ring damages behind as authored
+PASS parry removes attack danger art
+PASS death removes attack danger art
+READABILITY_RESULT 35 FAILURES=1
+ERROR: 9 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-10",
+  "status": "implemented and focused runtime verified",
+  "passingAssertions": 864,
+  "lanes": {
+    "meleeHeadless": 72,
+    "elemental": 547,
+    "depthAndSlash": 209,
+    "readability": 36
+  },
+  "osExits": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "opaqueCoverPixels": 0,
+  "unobstructedPixels": 12144,
+  "nativeSlashHeightBefore": 0.075,
+  "nativeSlashHeightAfter": 0.85,
+  "skipped": "4 OS-pointer assertions (headless)",
+  "reviewerAcceptance": "not established",
+  "limits": [
+    "full campaign/all map angles",
+    "physical devices/Web/Safari",
+    "performance",
+    "existing separate CanvasLayer spawn/skill effect visibility retained"
+  ]
+}

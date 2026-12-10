@@ -36464,3 +36464,209 @@ Every included file and purpose:
 - docs/validation/mobile-moba-2026-12-10/source-hashes.json — Seven runtime source/trial SHA256 pairs and fixture parity described in README.
 - docs/validation/mobile-moba-2026-12-10/trial-path.txt — Disposable project location for reproduction.
 - docs/validation/mobile-moba-2026-12-10/manifest.json — Complete included file-purpose inventory for this implementation group.
+
+## Wall occlusion and raised melee slash — 2026-12-10
+Direct user request supersedes the earlier Player-above-world policy. Bao-owned Player presentation only; no map/enemy/collision/camera/fade/save changes. Preserve existing dirty .godot/uid_cache.bin. No independent reviewer agreement claimed.
+Scope: Player body/held/offhand depth policy and existing melee-range visual height; update relevant visibility/depth/elemental fixture expectations. AC: opaque walls hide body and held/offhand equipment; front/back weapon layering and projected grip retained; slash lies at hitbox center (native0.85m instead of bottom0.075m), follows facing/width/reach without changing hitbox/damage/timing; normal open-floor rendering and intentional hide remain. Checks: disposable/private-user native rendered opaque-cover pixel comparison, four-weapon/four-facing depth and slash alignment/capture, current melee regression and scoped diff/hash checks. Physical devices/full campaign/independent aesthetic acceptance remain unverified. Status: implementation starting.
+Planned file purposes: scenes/player/player_visibility.gd body/held/offhand world-depth policy; scenes/player/player.gd per-pose weapon depth policy; scenes/player/melee_range_vfx.gd raise visual to hitbox center; tests/player_arcane_readability_check.gd opaque-cover pixel regression; tests/topdown_weapon_depth_check.gd depth/grip/slash alignment; tests/player_elemental_forms_check.gd current policy expectation; specs/001-integrate-basement-stage/tasks.md and validation.md status/evidence; this cumulative journal. Evidence inventory/results will be appended. No commit/push.
+
+Runtime refinement — 2026-12-10: initial readability35checks/1failure; native image shows body correctly hidden but active ElementalTransformation still ignores depth (1635central changed pixels). Extend same Bao-owned presentation scope to scenes/player/elemental_appearance.gd, changing only transformation no_depth_test to false; preserve timing/palette/progression. Update elemental FX assertion accordingly, rerun final lanes. No independent review acceptance. Import scanned unrelated copied output/git-remote-recovery hooks and logged binary-resource diagnostics; preserve as import history, not gameplay script errors.
+
+Correction to runtime refinement: the visible cyan column is native PlayerSpawnBeam rendered in the existing separate CanvasLayer, NOT ElementalTransformation. The attempted transformation depth change did not resolve35/1failure and is reverted exactly; no elemental FX production change remains. Occlusion/depth fixtures now await the native spawn one-shot ending (bounded180frames) before pixel comparison/captures. Preserve existing spawn/skill effect policy; no transformation assertion change included. Historical failed native runs retained. Final checks pending.
+
+### Wall occlusion and raised melee slash — final 2026-12-10
+[x] Player body, held weapon and dynamically added offhand retain world depth testing, while body-relative front/back weapon ordering and grip projection stay intact. Opaque wall fully hides native body/held equipment in rendered pixel comparison (0changed pixels; unobstructed12144). Earlier above-world acceptance is superseded by this direct user request.
+[x] Existing melee slash visual moved from nativeY0.075 to hitbox centerY0.85; inherited X/Z width/reach/facing retained, hitbox/damage/timing untouched. Four weapons/four facings verified; four rendered attack captures inspected.
+[x] Disposable Godot4.7.2 Compatibility/ANGLE: readability36/36, depth+slash209/209, elemental forms547/547, headless current melee72/72;864passing assertions, all4OS exits0. Four OS-cursor assertions explicitly skipped by headless melee; not claimed verified. Final lanes have no Script/Parse/Compile/Shader Error. Six runtime source/trial hashes match, four fixtures match except private-user guard, git diff --check exit0. Open/opaque wall and four slash images inspected.
+History/known diagnostics: first two35/1failures measured the existing CanvasLayer PlayerSpawnBeam still animating, not body leakage. The attempted ElementalTransformation depth change was unnecessary, reverted exactly; no production elemental FX change. Fixtures now wait for native spawn one-shot completion. Depth fixture initially reused outer-scope variable names and failed parse; corrected names, stopped only its disposable processes, final209passed. Import scanned unrelated copied output/git-remote-recovery hooks and logged invalid binary resource errors; final gameplay lanes compile/load normally. Existing vendor UID fallback, timeline indentation (import), cheat-menu anchor, same-state and shutdown GL texture/ObjectDB/resources-in-use diagnostics retained.
+[ ] Full campaign/all map angles, physical phones/Web/Safari/performance, four OS cursor assertions and independent owner/reviewer/aesthetic acceptance remain unverified. Existing separate CanvasLayer spawn/skill effects retain their prior visibility policy; this scope changes body/held art and melee visual height only. Initial dirty .godot/uid_cache.bin preserved without task hand edits. No map, camera/fade, collision, enemy, input, save schema, generator, production-save, commit or push changes.
+Evidence/reproduction: docs/validation/wall-slash-height-2026-12-10/README.txt, exit-codes.json, source-hashes.json, test-guard-parity.json, results.json and manifest.json.
+Every included file and purpose:
+- scenes/player/player_visibility.gd — Player body/held/dynamic offhand world-depth policy; retain body sorting.
+- scenes/player/player.gd — Per-pose weapon depth test, preserving projected grip/front-back ordering.
+- scenes/player/melee_range_vfx.gd — Raise slash visual to hitbox center without modifying collision/damage geometry.
+- tests/player_arcane_readability_check.gd — Opaque/open native rendered pixel checks; await native spawn overlay completion.
+- tests/topdown_weapon_depth_check.gd — Four-weapon/four-facing depth, grip and slash height/width/reach/capture regression.
+- tests/player_elemental_forms_check.gd — Update elemental body visibility assertion to current wall-depth policy.
+- specs/001-integrate-basement-stage/tasks.md — Scope/AC/history/final implementation and pending task state.
+- specs/001-integrate-basement-stage/validation.md — Actual final runtime checks/history/diagnostics and acceptance limits.
+- docs/project-changes-2026-11-14.txt — Required cumulative status/file-purpose/integration/verification journal.
+- docs/validation/wall-slash-height-2026-12-10/combo-opaque-cover.png — Final rendered native image; scenario/weapon encoded in filename, inspected as recorded.
+- docs/validation/wall-slash-height-2026-12-10/combo-transparent-cover.png — Final rendered native image; scenario/weapon encoded in filename, inspected as recorded.
+- docs/validation/wall-slash-height-2026-12-10/combo-unobstructed.png — Final rendered native image; scenario/weapon encoded in filename, inspected as recorded.
+- docs/validation/wall-slash-height-2026-12-10/depth-axe-down.png — Final rendered native image; scenario/weapon encoded in filename, inspected as recorded.
+- docs/validation/wall-slash-height-2026-12-10/depth-dagger-down.png — Final rendered native image; scenario/weapon encoded in filename, inspected as recorded.
+- docs/validation/wall-slash-height-2026-12-10/depth-spear-down.png — Final rendered native image; scenario/weapon encoded in filename, inspected as recorded.
+- docs/validation/wall-slash-height-2026-12-10/depth-sword-down.png — Final rendered native image; scenario/weapon encoded in filename, inspected as recorded.
+- docs/validation/wall-slash-height-2026-12-10/diff-check.log — Final git whitespace/diff verification output; exit0.
+- docs/validation/wall-slash-height-2026-12-10/exit-codes.json — Actual four final native process OS exit codes.
+- docs/validation/wall-slash-height-2026-12-10/fixture-parse-topdown_weapon_depth-console.log — Superseded fixture-only shadowed-variable parse diagnostic; corrected before final run.
+- docs/validation/wall-slash-height-2026-12-10/fixture-parse-topdown_weapon_depth-stderr.log — Superseded fixture-only shadowed-variable parse diagnostic; corrected before final run.
+- docs/validation/wall-slash-height-2026-12-10/fixture-parse-topdown_weapon_depth.log — Superseded fixture-only shadowed-variable parse diagnostic; corrected before final run.
+- docs/validation/wall-slash-height-2026-12-10/import-console.log — Disposable Godot import log/process identity, including unrelated copied recovery-hook diagnostics.
+- docs/validation/wall-slash-height-2026-12-10/import-pid.txt — Disposable Godot import log/process identity, including unrelated copied recovery-hook diagnostics.
+- docs/validation/wall-slash-height-2026-12-10/import-stderr.log — Disposable Godot import log/process identity, including unrelated copied recovery-hook diagnostics.
+- docs/validation/wall-slash-height-2026-12-10/import.log — Disposable Godot import log/process identity, including unrelated copied recovery-hook diagnostics.
+- docs/validation/wall-slash-height-2026-12-10/initial-exit-codes.json — Superseded native spawn-overlay pixel measurement and OS outcome history.
+- docs/validation/wall-slash-height-2026-12-10/initial-player_arcane_readability-console.log — Superseded native spawn-overlay pixel measurement and OS outcome history.
+- docs/validation/wall-slash-height-2026-12-10/initial-player_arcane_readability-stderr.log — Superseded native spawn-overlay pixel measurement and OS outcome history.
+- docs/validation/wall-slash-height-2026-12-10/initial-player_arcane_readability.log — Superseded native spawn-overlay pixel measurement and OS outcome history.
+- docs/validation/wall-slash-height-2026-12-10/melee_feel-console.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/melee_feel-stderr.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/melee_feel.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/player_arcane_readability-console.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/player_arcane_readability-stderr.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/player_arcane_readability.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/player_elemental_forms-console.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/player_elemental_forms-stderr.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/player_elemental_forms.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/README.txt — Reproduction, behavior/evidence/history/known diagnostics/limitations.
+- docs/validation/wall-slash-height-2026-12-10/results.json — Structured final results and explicit unverified scope.
+- docs/validation/wall-slash-height-2026-12-10/runner-console.log — Sequential private-project lane launcher stdout/stderr.
+- docs/validation/wall-slash-height-2026-12-10/runner-final-console.log — Sequential private-project lane launcher stdout/stderr.
+- docs/validation/wall-slash-height-2026-12-10/runner-final-stderr.log — Sequential private-project lane launcher stdout/stderr.
+- docs/validation/wall-slash-height-2026-12-10/runner-remaining-console.log — Sequential private-project lane launcher stdout/stderr.
+- docs/validation/wall-slash-height-2026-12-10/runner-remaining-stderr.log — Sequential private-project lane launcher stdout/stderr.
+- docs/validation/wall-slash-height-2026-12-10/runner-stderr.log — Sequential private-project lane launcher stdout/stderr.
+- docs/validation/wall-slash-height-2026-12-10/runner-verified-console.log — Sequential private-project lane launcher stdout/stderr.
+- docs/validation/wall-slash-height-2026-12-10/runner-verified-stderr.log — Sequential private-project lane launcher stdout/stderr.
+- docs/validation/wall-slash-height-2026-12-10/source-hashes.json — Six runtime source/trial SHA256 pairs.
+- docs/validation/wall-slash-height-2026-12-10/spawn-overlay-exit-codes.json — Superseded native spawn-overlay pixel measurement and OS outcome history.
+- docs/validation/wall-slash-height-2026-12-10/spawn-overlay-player_arcane_readability-console.log — Superseded native spawn-overlay pixel measurement and OS outcome history.
+- docs/validation/wall-slash-height-2026-12-10/spawn-overlay-player_arcane_readability-stderr.log — Superseded native spawn-overlay pixel measurement and OS outcome history.
+- docs/validation/wall-slash-height-2026-12-10/spawn-overlay-player_arcane_readability.log — Superseded native spawn-overlay pixel measurement and OS outcome history.
+- docs/validation/wall-slash-height-2026-12-10/test-guard-parity.json — Four fixture exact-text parity checks after private-user guard substitution.
+- docs/validation/wall-slash-height-2026-12-10/topdown_weapon_depth-console.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/topdown_weapon_depth-stderr.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/topdown_weapon_depth.log — Final native lane engine/stdout/stderr output; lane encoded in filename.
+- docs/validation/wall-slash-height-2026-12-10/trial-path.txt — Disposable runtime project path, separate from source and production saves.
+- docs/validation/wall-slash-height-2026-12-10/manifest.json — Complete included file-purpose inventory.
+Integration: native Player prefab presentation changes in every scene, with no map geometry/material/fade modifications. Hitbox sizing/damage/timing and existing separate CanvasLayer effect policy remain. No independent reviewer acceptance. No commit/push.
+
+## Castle F1–F2 invisible wall-foot boxes — 2026-12-10 (before implementation)
+User explicitly confirms applying Basement-style invisible collision boxes to Castle F1–F2. Lam/Quan map collision presentation under this direct user request; no independent teammate/reviewer agreement inferred. Preserve incoming Player/slash work, tracked dirty cache, Castle wave-resource UID edits and corresponding two Castle scene resource-reference edits.
+Scope: new Castle-local helper reusing Basement sizing/doorway clearance, one helper node in castle.tscn, focused native collision/traversal fixture and task/validation/journal evidence. Basement helper/shared MeshLibrary unchanged. Generate boxes at ground-row solid wall cells only (not upper row/doorway/roof/pathfinder), at each floor's real height. Reserve native gate/painted doorway/transition door and stair ramp/landing approach volumes. Retain existing base wall/door/gate collision and encounter/flags/waves/save/camera rules.
+AC: non-rendered solid boxes hold Player back from normal F1/F2 walls like Basement; dimensions match existing Basement constants; no cross-floor boxes or material/library edits; F2 shared doors and stair-room opening remain traversable when open and blocked by their original gate when closed; Garden/next-floor door aprons and actual F ascent/descent remain usable. Checks: disposable/private-user rendered Godot actual Player move_and_collide against wall feet, dash-sized movements, both-direction door traversal/open-close, real F stairs up/down, base-resource invariants and inspected wall/door/stair captures; scoped diff/hash checks. Full natural boss/campaign/all edges/mobile/Web/performance and independent review separate. No generator/production-save/cache hand edit/commit/push. Status implementing.
+Castle feet refinement: initial fixture startup typed/preloaded gameplay scripts before SceneTree autoloads; corrected test-only deferred loads. First runtime38/50 and diagnostic40/50 include samples colliding with authored storage props, an incorrect symmetric2m Player-origin threshold (native capsule has Z offset), and F attempts while native reward book paused. Update samples/threshold and close book through native Escape before actual F. Runtime also exposed unbuffered wall_cracked/wall_pillar art: these are solid in Castle's separate WallCollision but have no MeshLibrary shapes. Castle-local helper now includes those two solid variants using standard wall shape template; no door/corner/open arch or shared library edits. Final verification pending; no acceptance inferred.
+
+Runtime53/53 exit0 verifies collision/doors/F stairs. Render review shows the early F2 wall capture still shows F1 because the fixture teleported with physics disabled while native reward UI paused the tree. Refine fixture only: close native reward book before wall checks and settle via native physics before each floor-wall capture, allowing Castle's own floor visibility to update. Rerun for final correct-floor image evidence; no production helper changes after53/53.
+
+### Castle F1–F2 invisible wall-foot boxes — final2026-12-10
+[x] User-confirmed Castle F1–F2 scope implemented: Castle-local helper uses unchanged Basement buffer dimensions/clearance methods, adds71F1 +106F2 non-rendered solid foot boxes at each floor's ground row. Plain/cracked/pillar wall modules covered; decorative cracked/pillar modules use standard wall shape template because their own library shape arrays are empty. Upper rows, doors/open arches/roof/pathfinder cells excluded. Existing native wall/frame/gate solids, source MeshLibrary and Basement helper unchanged. Door/gate/ramp/landing approaches reserved.
+[x] Final disposable Godot4.7.2 Compatibility/ANGLE controlled rendered native fixture53/53, OS exit0, no Script/Parse/Compile/Shader Error. Ten dash-sized native move_and_collide wall sweeps (four faces plus cracked wall per floor) hit added boxes, actor-origin setback1.8477..2.3164m reflecting existing capsule Z offset. Three F2 gates crossed in both directions at three lateral offsets (18traversals); each closed gate retains its original blocking body. Two transition-door aprons clear. Actual F ascent/descent grounded at F2/F1; same box counts restored on revisit, repeated setup no duplicates. Five final captures inspected, including native settled F2 visibility and stairs.
+[x] Seven final runtime source/trial hashes match. Seven preserved source/resource hashes unchanged. Removing only the added helper resource/node restores incoming Castle scene text exactly, including its pre-existing wave UID reference edits. git diff --check exit0. Generated .gd.uid files come from native editor import; no tracked cache hand edits.
+History: initial SceneTree test eagerly typed/preloaded gameplay before autoload availability, fixed test-only deferred loads. Historical38/50 and40/50 include storage-prop samples, wrong symmetric2m threshold for offset capsule, and F while restored reward book paused; tests use unobstructed wall samples and native Escape to close reward UI. First53/53 proved collision but early F2 capture still showed F1 under paused/disabled-physics teleport; final fixture closes UI before checks and settles natively before floor captures. Final53/53 supersedes intermediate evidence. Existing vendor UID fallback, cheat anchor/same-state and shutdown texture/ObjectDB/resources-in-use diagnostics retained.
+[ ] Natural full boss/campaign/AI-path behavior, every corner/jump/manual dash, physical mobile/Web/Safari/performance and independent owner/reviewer/aesthetic acceptance remain unverified. Boss/room clear flags are controlled to test open routes; no natural victory/progression claim. Pathfinder data unchanged; new solid wall-foot margin applies to collision-aware bodies. Preserve incoming Player/slash changes, Castle wave resource UID changes and dirty .godot/uid_cache.bin. No map/library generator, production-save, shared library/AI/combat/camera/fade/encounter/save-schema change, commit or push.
+Evidence and file purposes: docs/validation/castle-wall-foot-boxes-2026-12-10/README.txt, results.json, source-hashes.json, preservation-results.json, manifest.json; full inventory also appended to cumulative journal.
+Every included file and purpose:
+- levels/level_1/castle_wall_foot_boxes.gd — Castle-local ground-row wall/cracked/pillar foot collision with unchanged Basement sizing and gate/door/stair clearances.
+- levels/level_1/castle_wall_foot_boxes.gd.uid — Native editor-generated helper script identity.
+- levels/level_1/castle.tscn — Mount one helper node/resource; preserve all incoming scene text otherwise.
+- tests/castle_wall_foot_check.gd — Private-save rendered native Player wall/gate/apron/F-stairs/revisit collision regression.
+- tests/castle_wall_foot_check.gd.uid — Native editor-generated regression script identity.
+- specs/001-integrate-basement-stage/tasks.md — User scope/AC/history and final implementation/verification/pending state.
+- specs/001-integrate-basement-stage/validation.md — Actual native checks, diagnostics, limitations and acceptance boundaries.
+- docs/project-changes-2026-11-14.txt — Required cumulative file-purpose/integration/status/verification journal.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/castle-before.tscn.txt — Incoming Castle scene snapshot for exact helper-only insertion verification.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/diagnostic-native-console.log — Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/diagnostic-native-exit.txt — Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/diagnostic-native-stderr.log — Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/diagnostic-native.log — Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/diff-check.log — Final whitespace/diff check output, exit0.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/first-geometry-native-console.log — Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/first-geometry-native-exit.txt — Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/first-geometry-native-stderr.log — Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/first-geometry-native.log — Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/initial-autoload-native-console.log — Historical fixture-only pre-autoload compilation/Nil cascade diagnostics.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/initial-autoload-native-stderr.log — Historical fixture-only pre-autoload compilation/Nil cascade diagnostics.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/initial-autoload-native.log — Historical fixture-only pre-autoload compilation/Nil cascade diagnostics.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/n187-castle-feet-F1.png — Final inspected native rendered capture; floor/door/stair scenario encoded in filename.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/n187-castle-feet-f2-doorway.png — Final inspected native rendered capture; floor/door/stair scenario encoded in filename.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/n187-castle-feet-F2.png — Final inspected native rendered capture; floor/door/stair scenario encoded in filename.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/n187-castle-feet-stair-bottom.png — Final inspected native rendered capture; floor/door/stair scenario encoded in filename.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/n187-castle-feet-stair-top.png — Final inspected native rendered capture; floor/door/stair scenario encoded in filename.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/native-console.log — Authoritative final53/53 native engine/stdout/stderr, retaining known diagnostics.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/native-exit.txt — Actual authoritative native OS process exit0.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/native-pid.txt — Task-launched disposable native process identity, now exited.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/native-stderr.log — Authoritative final53/53 native engine/stdout/stderr, retaining known diagnostics.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/native.log — Authoritative final53/53 native engine/stdout/stderr, retaining known diagnostics.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/pre-render-refinement-native-console.log — Historical53/53 with final production helper before correct-floor capture timing refinement.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/pre-render-refinement-native-exit.txt — Historical53/53 with final production helper before correct-floor capture timing refinement.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/pre-render-refinement-native-stderr.log — Historical53/53 with final production helper before correct-floor capture timing refinement.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/pre-render-refinement-native.log — Historical53/53 with final production helper before correct-floor capture timing refinement.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/preservation-results.json — Incoming/shared file preservation hashes and comparison results.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/preserved-before.json — Incoming/shared file preservation hashes and comparison results.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/README.txt — Reproduction, verified behavior, history/diagnostics/limitations.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/results.json — Structured final behavior/check/process and review-boundary results.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/runner-console.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/runner-final-console.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/runner-final-stderr.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/runner-probe-console.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/runner-probe-stderr.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/runner-refined-console.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/runner-refined-stderr.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/runner-stderr.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/runner-verified-console.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/runner-verified-stderr.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/source-hashes.json — Seven exact final runtime source/trial SHA256 pairs.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/trial-path.txt — Disposable project path, separate custom user/save directory described in README.
+- docs/validation/castle-wall-foot-boxes-2026-12-10/manifest.json — Complete included file-purpose inventory.
+Shared integration: Castle-specific collision only, native shared library/helper/Player/encounter/pathfinder/camera/save implementations unchanged. New margin affects collision-aware bodies. User directly confirmed Castle F1–F2; no independent owner or reviewer sign-off claimed. No commit/push.
+
+## Castle transition door hides Player — 2026-12-10 (before implementation)
+User screenshot reports native transition-door art covering the Player while approaching F. Direct Castle collision/presentation follow-up within confirmed F1–F2 scope; no independent Lam/Quan/reviewer agreement claimed. Preserve all incoming Castle/Player/slash/cache/wave edits.
+Native disposable probe reproduces F1: closest solid-plane approach localZ0.5078 hides head/upper body; adding a1.62m-high,3.105m-deep low foot buffer stops atZ1.8203 with clear body and F still eligible. Choose Castle-local physical door-foot buffers, retaining existing shared door art/orientation/depth/collider/areas/Spawn/transition code and Player world occlusion. No billboard change shipped.
+Scope: extend existing Castle-local helper to add one low collision shape to each of its two transition-door bodies, same Basement depth/height and door width+0.7m; update prior foot regression's front-apron sample to the new valid standing location; new guarded focused native door visibility/contact/F transition test; task/validation/journal evidence. AC: actual front contact at F1/F2 door shows full neutral/evolved body, F remains reachable, original door and ordinary walls remain depth-tested/opaque; original door plane still solid, buffer ground anchored, safe Spawn/revisit/no duplicates; real F travel still works. Checks: rendered closest approach plus paused-frame body pixel reference/screenshot, native actual F Castle->Garden/arrival where feasible, previous Castle wall/gate/stair regression. No shared door/Player/camera/AI/save-schema/generator/source-cache edits. Status implementing; final runtime pending.
+### Castle door obscures Player — implemented and rendered verified2026-12-10
+[x] Added two Castle-local low FootClearance boxes under the existing transition door bodies,3.5wide x1.62high x3.105deep, anchored at floorY0. One-time/idempotent setup; same Basement height/depth constants. Native front contact now localZ1.8203 instead of0.5078, keeping body in front of the door while F remains reachable. Original full-height2.8x3.5x0.5 door plane/areas/Spawn/art/orientation/depth/animation/transition code unchanged. Ordinary wall occlusion and71F1/106F2 wall-foot boxes retained. Prior foot fixture's apron sample updated fromZ1.25 to valid front standingZ2.0.
+[x] Final disposable/private-user Godot4.7.2 Compatibility/ANGLE native door56/56 + Castle wall/gate/stair regression53/53 =109passing assertions, both OS exits0. Real physical closest approach at both doors, neutral/Firetier2/Firetier3 from native purchases, exact frozen-camera/animation visibility pairs:8847/8847,9653/9653,10362/10362,10357/10357,12050/12050,12050/12050 body pixels with door present vs absent. F prompt available in all6cases. Actual F opens door and travels Castle->Garden with grounded arrival; existing named Castle return placement tested through stage API, safe outside buffer. No duplicate door boxes. Regression retains10wall sweeps,18open-gate traversals/3closed gates, two door aprons, real F stair up/down and revisit counts. Selected final neutral/Fire3 F1/F2 images inspected.
+[x] Seven exact runtime source/trial SHA256pairs match; prior Castle fixture differs only in private-user guard. Nine preserved files unchanged, including shared door prefab/script, Castle scene, Basement helper, Player/slash and wave resources. Scoped git diff --check exit0. Native logs contain no Script/Parse/Compile/Shader Error; existing vendor UID fallback/cheat-anchor and shutdown RID/font/texture/ObjectDB/resources diagnostics retained.
+History: exploratory native probe reproduced body hiding at original thin door contact and compared temporary low buffer vs billboard. Chose physical buffer; no billboard change shipped. Probe pixel pairs were unpaused and are qualitative/exploratory only; final quantitative test freezes camera/animations/UI for visibility-only pairs. Some neutral captures include existing spawn-beam/guide overlays; clean Fire3 images show the reported character case. Sprite visibility comparison controls those independent overlays.
+[ ] Full campaign/natural boss/progression, every jump/diagonal/manual dash, all other elemental appearances/maps, physical mobile/Web/Safari/performance and independent owner/reviewer/aesthetic acceptance remain unverified. F2 onward transition not executed; its F area tested reachable. Named return uses stage API, not a claimed natural round trip. Scope remains Castle's two transition doors; shared doors elsewhere unchanged. No production save, source-cache hand edit, generator, shared door/Player/AI/camera/save-schema edit, commit or push. Incoming dirty cache, Castle/wave UID and earlier Player/slash/map work preserved. Direct user repair request, no independent teammate agreement invented.
+Evidence/reproduction/file purposes: docs/validation/castle-door-visibility-2026-12-10/README.txt, door-body-pixels.json, source-hashes.json, regression-guard-parity.json, preservation-results.json, results.json, manifest.json and cumulative project journal.
+Every included file and purpose:
+- levels/level_1/castle_wall_foot_boxes.gd — Add two Castle-only low door-foot collision shapes, preserving native door bodies/visuals and wall buffers.
+- tests/castle_wall_foot_check.gd — Move transition-apron sample to safe frontZ2.0 after new buffer; existing wall/gate/stair regression retained.
+- tests/castle_door_visibility_check.gd — Private-save native front contact/F, neutral and evolved body pixel comparison, actual Garden travel and safe named return regression.
+- specs/001-integrate-basement-stage/tasks.md — Repair scope/acceptance, final implementation and verified/pending task state.
+- specs/001-integrate-basement-stage/validation.md — Actual runtime/image results, history, known diagnostics and limits.
+- docs/project-changes-2026-11-14.txt — Required cumulative status/file-purpose/shared-integration/verification record.
+- docs/validation/castle-door-visibility-2026-12-10/castle_door_visibility-console.log — Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics.
+- docs/validation/castle-door-visibility-2026-12-10/castle_door_visibility-exit.txt — Actual final native OS exit0 for the named test lane.
+- docs/validation/castle-door-visibility-2026-12-10/castle_door_visibility-pid.txt — Task-launched disposable test process identity, now exited.
+- docs/validation/castle-door-visibility-2026-12-10/castle_door_visibility-stderr.log — Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics.
+- docs/validation/castle-door-visibility-2026-12-10/castle_door_visibility.log — Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics.
+- docs/validation/castle-door-visibility-2026-12-10/castle_wall_foot-console.log — Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics.
+- docs/validation/castle-door-visibility-2026-12-10/castle_wall_foot-exit.txt — Actual final native OS exit0 for the named test lane.
+- docs/validation/castle-door-visibility-2026-12-10/castle_wall_foot-pid.txt — Task-launched disposable test process identity, now exited.
+- docs/validation/castle-door-visibility-2026-12-10/castle_wall_foot-stderr.log — Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics.
+- docs/validation/castle-door-visibility-2026-12-10/castle_wall_foot.log — Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics.
+- docs/validation/castle-door-visibility-2026-12-10/castle-helper-before.gd.txt — Incoming Castle helper snapshot before door-buffer extension.
+- docs/validation/castle-door-visibility-2026-12-10/diff-check.log — Final whitespace/diff check output, exit0.
+- docs/validation/castle-door-visibility-2026-12-10/door-body-pixels.json — Six final frozen-frame visible/reference body pixel count pairs.
+- docs/validation/castle-door-visibility-2026-12-10/door-visibility-probe.gd.txt — Exploratory isolated native before/buffer/billboard comparison and retained diagnostics; not shipped art change.
+- docs/validation/castle-door-visibility-2026-12-10/n187-door-castle_from_garden-before.png — Exploratory native closest-contact before/temporary-buffer image; scenario encoded in filename.
+- docs/validation/castle-door-visibility-2026-12-10/n187-door-castle_from_garden-buffer.png — Exploratory native closest-contact before/temporary-buffer image; scenario encoded in filename.
+- docs/validation/castle-door-visibility-2026-12-10/n187-door-castle_to_next-before.png — Exploratory native closest-contact before/temporary-buffer image; scenario encoded in filename.
+- docs/validation/castle-door-visibility-2026-12-10/n187-door-castle_to_next-buffer.png — Exploratory native closest-contact before/temporary-buffer image; scenario encoded in filename.
+- docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_from_garden-fire-tier2.png — Final native contact screenshot; floor/door/form encoded in filename, selected images inspected.
+- docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_from_garden-fire-tier3.png — Final native contact screenshot; floor/door/form encoded in filename, selected images inspected.
+- docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_from_garden-neutral.png — Final native contact screenshot; floor/door/form encoded in filename, selected images inspected.
+- docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_to_next-fire-tier2.png — Final native contact screenshot; floor/door/form encoded in filename, selected images inspected.
+- docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_to_next-fire-tier3.png — Final native contact screenshot; floor/door/form encoded in filename, selected images inspected.
+- docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_to_next-neutral.png — Final native contact screenshot; floor/door/form encoded in filename, selected images inspected.
+- docs/validation/castle-door-visibility-2026-12-10/preservation-results.json — Nine incoming/shared source file preservation hashes/results.
+- docs/validation/castle-door-visibility-2026-12-10/preserved-before.json — Nine incoming/shared source file preservation hashes/results.
+- docs/validation/castle-door-visibility-2026-12-10/probe-console.log — Exploratory isolated native before/buffer/billboard comparison and retained diagnostics; not shipped art change.
+- docs/validation/castle-door-visibility-2026-12-10/probe-stderr.log — Exploratory isolated native before/buffer/billboard comparison and retained diagnostics; not shipped art change.
+- docs/validation/castle-door-visibility-2026-12-10/probe.log — Exploratory isolated native before/buffer/billboard comparison and retained diagnostics; not shipped art change.
+- docs/validation/castle-door-visibility-2026-12-10/README.txt — Reproduction, behavior/evidence, history/diagnostics and explicit limits.
+- docs/validation/castle-door-visibility-2026-12-10/regression-guard-parity.json — Prior Castle fixture parity with private user-directory guard substitution only.
+- docs/validation/castle-door-visibility-2026-12-10/results.json — Structured final checks and verified/pending boundaries.
+- docs/validation/castle-door-visibility-2026-12-10/runner-console.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-door-visibility-2026-12-10/runner-stderr.log — Sequential isolated native launcher stdout/stderr.
+- docs/validation/castle-door-visibility-2026-12-10/source-hashes.json — Seven final runtime source/trial SHA256 pairs.
+- docs/validation/castle-door-visibility-2026-12-10/trial-path.txt — Disposable project location; private custom user directory documented in README.
+- docs/validation/castle-door-visibility-2026-12-10/user-door-occlusion.png — User-supplied visual bug report; source request context.
+- docs/validation/castle-door-visibility-2026-12-10/manifest.json — Complete included file-purpose inventory.
+Shared integration: new shapes attach only to two existing transition-door bodies in Castle, preserving their original shared full-height plane and native F/animation/targets/Spawn behavior. Wider near-door ground margin applies to collision-aware bodies; ordinary wall occlusion and prior Castle stair/gate rules retained. Direct user repair authorization; no independent owner/reviewer acceptance. No commit/push.

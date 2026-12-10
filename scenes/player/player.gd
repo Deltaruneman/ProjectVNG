@@ -2083,7 +2083,7 @@ func place_weapon_fx_behind_body(effect_sprite: SpriteBase3D) -> void:
 	_place_sprite_at_body_depth(effect_sprite, 0.06)
 
 
-func _place_sprite_at_body_depth(sprite: SpriteBase3D, depth_offset: float, above_world: bool = false) -> void:
+func _place_sprite_at_body_depth(sprite: SpriteBase3D, depth_offset: float, body_ordered: bool = false) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null or not is_instance_valid(sprite):
 		return
@@ -2103,8 +2103,8 @@ func _place_sprite_at_body_depth(sprite: SpriteBase3D, depth_offset: float, abov
 		return
 	var origin_depth := (ray_origin - camera.global_position).dot(-camera.global_basis.z)
 	sprite.global_position = ray_origin + ray * ((depth - origin_depth) / along)
-	if above_world:
-		sprite.no_depth_test = true
+	if body_ordered:
+		sprite.no_depth_test = false
 		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 		sprite.render_priority = 121 if depth_offset < 0.0 else 119
 	else:

@@ -1,0 +1,18 @@
+[
+  {
+    "lane": "player_arcane_readability",
+    "exit": 0
+  },
+  {
+    "lane": "topdown_weapon_depth",
+    "exit": 0
+  },
+  {
+    "lane": "player_elemental_forms",
+    "exit": 0
+  },
+  {
+    "lane": "melee_feel",
+    "exit": 0
+  }
+]

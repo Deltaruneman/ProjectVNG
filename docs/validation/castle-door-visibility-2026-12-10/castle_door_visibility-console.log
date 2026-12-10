@@ -1,0 +1,122 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS castle_from_garden low ground-anchored door buffer
+PASS castle_from_garden original full-height door plane unchanged
+PASS native Player/door depth policy retained
+PASS native approach blocked by real door body castle_from_garden
+PASS castle_from_garden safe front contact (0.0, -0.046924, 1.820312)
+PASS castle_from_garden F available at closest contact
+BODY_PIXELS castle_from_garden-neutral visible=8847 reference=8847
+PASS castle_from_garden-neutral body remains visible in front of opaque door
+PASS castle_to_next low ground-anchored door buffer
+PASS castle_to_next original full-height door plane unchanged
+PASS native Player/door depth policy retained
+PASS native approach blocked by real door body castle_to_next
+PASS castle_to_next safe front contact (0.0, -0.046924, 1.820313)
+PASS castle_to_next F available at closest contact
+BODY_PIXELS castle_to_next-neutral visible=9653 reference=9653
+PASS castle_to_next-neutral body remains visible in front of opaque door
+PASS native purchase form_fire
+PASS native purchase active_fire_1
+PASS native purchase active_fire_2
+PASS native purchase ultimate_fire_1
+PASS native evolved appearance selected fire-tier2
+PASS castle_from_garden low ground-anchored door buffer
+PASS castle_from_garden original full-height door plane unchanged
+PASS native Player/door depth policy retained
+PASS native approach blocked by real door body castle_from_garden
+PASS castle_from_garden safe front contact (0.0, -0.046924, 1.820312)
+PASS castle_from_garden F available at closest contact
+BODY_PIXELS castle_from_garden-fire-tier2 visible=10362 reference=10362
+PASS castle_from_garden-fire-tier2 body remains visible in front of opaque door
+PASS castle_to_next low ground-anchored door buffer
+PASS castle_to_next original full-height door plane unchanged
+PASS native Player/door depth policy retained
+PASS native approach blocked by real door body castle_to_next
+PASS castle_to_next safe front contact (0.0, -0.046924, 1.820313)
+PASS castle_to_next F available at closest contact
+BODY_PIXELS castle_to_next-fire-tier2 visible=10357 reference=10357
+PASS castle_to_next-fire-tier2 body remains visible in front of opaque door
+PASS native purchase active_fire_3
+PASS native purchase active_fire_4
+PASS native purchase ultimate_fire_2
+PASS native evolved appearance selected fire-tier3
+PASS castle_from_garden low ground-anchored door buffer
+PASS castle_from_garden original full-height door plane unchanged
+PASS native Player/door depth policy retained
+PASS native approach blocked by real door body castle_from_garden
+PASS castle_from_garden safe front contact (0.0, -0.046924, 1.820312)
+PASS castle_from_garden F available at closest contact
+BODY_PIXELS castle_from_garden-fire-tier3 visible=12050 reference=12050
+PASS castle_from_garden-fire-tier3 body remains visible in front of opaque door
+PASS castle_to_next low ground-anchored door buffer
+PASS castle_to_next original full-height door plane unchanged
+PASS native Player/door depth policy retained
+PASS native approach blocked by real door body castle_to_next
+PASS castle_to_next safe front contact (0.0, -0.046924, 1.820313)
+PASS castle_to_next F available at closest contact
+BODY_PIXELS castle_to_next-fire-tier3 visible=12050 reference=12050
+PASS castle_to_next-fire-tier3 body remains visible in front of opaque door
+PASS door buffer setup idempotent F1/Transitions/Door_from_garden
+PASS door buffer setup idempotent F2/Transitions/Door_to_next
+PASS native F departure available
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS actual F Castle to Garden finishes with supported arrival
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS named Castle arrival stays safely outside door buffer
+CASTLE_DOOR_VISIBILITY_RESULT 56/56 FAILURES=0
+ERROR: 33 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

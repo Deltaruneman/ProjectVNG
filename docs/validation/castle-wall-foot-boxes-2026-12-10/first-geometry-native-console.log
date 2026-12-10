@@ -1,0 +1,102 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS F1 creates invisible wall-foot collision
+FOOT_COUNT F1 45
+PASS F1 solid world layer, no rendered geometry
+PASS F1 Basement sizing, grounded only at this floor (no upper-row boxes)
+PASS F1/Wall keeps original shared library
+PASS F2 creates invisible wall-foot collision
+FOOT_COUNT F2 75
+PASS F2 solid world layer, no rendered geometry
+PASS F2 Basement sizing, grounded only at this floor (no upper-row boxes)
+PASS F2/Wall keeps original shared library
+PASS F2/Stair-Wall keeps original shared library
+PASS repeat setup does not duplicate floor 0
+PASS repeat setup does not duplicate floor 1
+WALL_STOP F1 north at=(26.0, 1.05, 3.820313) setback=1.8203125 collider=_InvisibleWallFootBlockers:<StaticBody3D#307090168128>
+FAIL F1 north dash-sized sweep stops at invisible foot box
+WALL_STOP F1 south at=(26.0, 1.05, 56.74219) setback=5.2578125 collider=Collision:<StaticBody3D#274374595481>
+FAIL F1 south dash-sized sweep stops at invisible foot box
+WALL_STOP F1 west at=(7.609375, 1.05, 54.0) setback=5.609375 collider=Collision:<StaticBody3D#274173268877>
+FAIL F1 west dash-sized sweep stops at invisible foot box
+WALL_STOP F1 east at=(104.9609, 1.05, 54.0) setback=1.0390625 collider=WallCollision:<StaticBody3D#269341429421>
+FAIL F1 east dash-sized sweep stops at invisible foot box
+WALL_STOP F2 north at=(26.0, 9.05, 3.820313) setback=1.8203125 collider=_InvisibleWallFootBlockers:<StaticBody3D#308717558160>
+FAIL F2 north dash-sized sweep stops at invisible foot box
+WALL_STOP F2 south at=(26.0, 9.05, 59.67188) setback=2.328125 collider=_InvisibleWallFootBlockers:<StaticBody3D#308717558160>
+PASS F2 south dash-sized sweep stops at invisible foot box
+WALL_STOP F2 west at=(4.054688, 9.05, 54.0) setback=2.0546875 collider=_InvisibleWallFootBlockers:<StaticBody3D#308717558160>
+PASS F2 west dash-sized sweep stops at invisible foot box
+WALL_STOP F2 east at=(100.4199, 9.05, 54.05761) setback=5.580078125 collider=Collision:<StaticBody3D#277897811051>
+FAIL F2 east dash-sized sweep stops at invisible foot box
+PASS F2/Rooms/RoomA/Gates/Entry open traversal side=-1.0 lateral=-2.5
+PASS F2/Rooms/RoomA/Gates/Entry open traversal side=-1.0 lateral=0.0
+PASS F2/Rooms/RoomA/Gates/Entry open traversal side=-1.0 lateral=2.5
+PASS F2/Rooms/RoomA/Gates/Entry open traversal side=1.0 lateral=-2.5
+PASS F2/Rooms/RoomA/Gates/Entry open traversal side=1.0 lateral=0.0
+PASS F2/Rooms/RoomA/Gates/Entry open traversal side=1.0 lateral=2.5
+PASS F2/Rooms/RoomA/Gates/Entry closed gate retains original collision
+PASS F2/Rooms/RoomA/Gates/Exit open traversal side=-1.0 lateral=-2.5
+PASS F2/Rooms/RoomA/Gates/Exit open traversal side=-1.0 lateral=0.0
+PASS F2/Rooms/RoomA/Gates/Exit open traversal side=-1.0 lateral=2.5
+PASS F2/Rooms/RoomA/Gates/Exit open traversal side=1.0 lateral=-2.5
+PASS F2/Rooms/RoomA/Gates/Exit open traversal side=1.0 lateral=0.0
+PASS F2/Rooms/RoomA/Gates/Exit open traversal side=1.0 lateral=2.5
+PASS F2/Rooms/RoomA/Gates/Exit closed gate retains original collision
+PASS F2/Rooms/RoomB/Gates/Exit open traversal side=-1.0 lateral=-2.5
+PASS F2/Rooms/RoomB/Gates/Exit open traversal side=-1.0 lateral=0.0
+PASS F2/Rooms/RoomB/Gates/Exit open traversal side=-1.0 lateral=2.5
+PASS F2/Rooms/RoomB/Gates/Exit open traversal side=1.0 lateral=-2.5
+PASS F2/Rooms/RoomB/Gates/Exit open traversal side=1.0 lateral=0.0
+PASS F2/Rooms/RoomB/Gates/Exit open traversal side=1.0 lateral=2.5
+PASS F2/Rooms/RoomB/Gates/Exit closed gate retains original collision
+PASS F1/Transitions/Door_from_garden interaction apron clear of added boxes
+PASS F2/Transitions/Door_to_next interaction apron clear of added boxes
+FAIL native F ascent reachable after controlled boss-clear flag
+FAIL real F starts ascent
+FAIL actual collision-aware ascent reaches F2
+FAIL native F descent landing reachable
+FAIL real F starts descent
+FAIL actual collision-aware descent returns to F1
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS revisit restores same foot boxes on floor 0
+PASS revisit restores same foot boxes on floor 1
+CASTLE_FEET_RESULT 38/50 FAILURES=12
+ERROR: 28 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

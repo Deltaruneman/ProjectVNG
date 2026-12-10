@@ -41,8 +41,9 @@ func configure(shape: CollisionShape3D, frames: SpriteFrames, tint: Color) -> vo
 		add_child(_mesh)
 	var size := (shape.shape as BoxShape3D).size
 	(_mesh.mesh as PlaneMesh).size = Vector2(size.x, size.z)
-	# Follow the real box bottom, just above the floor to avoid z-fighting.
-	position = Vector3(0.0, -size.y * 0.5 + 0.025, 0.0)
+	# Draw at the hitbox center (native waist height), clear of floor textures.
+	# Only the visual rises; inherited X/Z reach and the damage box stay unchanged.
+	position = Vector3.ZERO
 	_material.set_shader_parameter("range_tint", tint)
 	_duration = 0.0
 	for frame in _frames.get_frame_count("default"):

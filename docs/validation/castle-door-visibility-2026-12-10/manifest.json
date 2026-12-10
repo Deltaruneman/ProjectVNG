@@ -1,0 +1,178 @@
+[
+  {
+    "file": "levels/level_1/castle_wall_foot_boxes.gd",
+    "purpose": "Add two Castle-only low door-foot collision shapes, preserving native door bodies/visuals and wall buffers."
+  },
+  {
+    "file": "tests/castle_wall_foot_check.gd",
+    "purpose": "Move transition-apron sample to safe frontZ2.0 after new buffer; existing wall/gate/stair regression retained."
+  },
+  {
+    "file": "tests/castle_door_visibility_check.gd",
+    "purpose": "Private-save native front contact/F, neutral and evolved body pixel comparison, actual Garden travel and safe named return regression."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "Repair scope/acceptance, final implementation and verified/pending task state."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Actual runtime/image results, history, known diagnostics and limits."
+  },
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Required cumulative status/file-purpose/shared-integration/verification record."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle_door_visibility-console.log",
+    "purpose": "Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle_door_visibility-exit.txt",
+    "purpose": "Actual final native OS exit0 for the named test lane."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle_door_visibility-pid.txt",
+    "purpose": "Task-launched disposable test process identity, now exited."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle_door_visibility-stderr.log",
+    "purpose": "Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle_door_visibility.log",
+    "purpose": "Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle_wall_foot-console.log",
+    "purpose": "Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle_wall_foot-exit.txt",
+    "purpose": "Actual final native OS exit0 for the named test lane."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle_wall_foot-pid.txt",
+    "purpose": "Task-launched disposable test process identity, now exited."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle_wall_foot-stderr.log",
+    "purpose": "Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle_wall_foot.log",
+    "purpose": "Authoritative final native door56/56 or Castle regression53/53 log/stdout/stderr with retained diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/castle-helper-before.gd.txt",
+    "purpose": "Incoming Castle helper snapshot before door-buffer extension."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/diff-check.log",
+    "purpose": "Final whitespace/diff check output, exit0."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/door-body-pixels.json",
+    "purpose": "Six final frozen-frame visible/reference body pixel count pairs."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/door-visibility-probe.gd.txt",
+    "purpose": "Exploratory isolated native before/buffer/billboard comparison and retained diagnostics; not shipped art change."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/n187-door-castle_from_garden-before.png",
+    "purpose": "Exploratory native closest-contact before/temporary-buffer image; scenario encoded in filename."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/n187-door-castle_from_garden-buffer.png",
+    "purpose": "Exploratory native closest-contact before/temporary-buffer image; scenario encoded in filename."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/n187-door-castle_to_next-before.png",
+    "purpose": "Exploratory native closest-contact before/temporary-buffer image; scenario encoded in filename."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/n187-door-castle_to_next-buffer.png",
+    "purpose": "Exploratory native closest-contact before/temporary-buffer image; scenario encoded in filename."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_from_garden-fire-tier2.png",
+    "purpose": "Final native contact screenshot; floor/door/form encoded in filename, selected images inspected."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_from_garden-fire-tier3.png",
+    "purpose": "Final native contact screenshot; floor/door/form encoded in filename, selected images inspected."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_from_garden-neutral.png",
+    "purpose": "Final native contact screenshot; floor/door/form encoded in filename, selected images inspected."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_to_next-fire-tier2.png",
+    "purpose": "Final native contact screenshot; floor/door/form encoded in filename, selected images inspected."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_to_next-fire-tier3.png",
+    "purpose": "Final native contact screenshot; floor/door/form encoded in filename, selected images inspected."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/n187-door-fixed-castle_to_next-neutral.png",
+    "purpose": "Final native contact screenshot; floor/door/form encoded in filename, selected images inspected."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/preservation-results.json",
+    "purpose": "Nine incoming/shared source file preservation hashes/results."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/preserved-before.json",
+    "purpose": "Nine incoming/shared source file preservation hashes/results."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/probe-console.log",
+    "purpose": "Exploratory isolated native before/buffer/billboard comparison and retained diagnostics; not shipped art change."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/probe-stderr.log",
+    "purpose": "Exploratory isolated native before/buffer/billboard comparison and retained diagnostics; not shipped art change."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/probe.log",
+    "purpose": "Exploratory isolated native before/buffer/billboard comparison and retained diagnostics; not shipped art change."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/README.txt",
+    "purpose": "Reproduction, behavior/evidence, history/diagnostics and explicit limits."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/regression-guard-parity.json",
+    "purpose": "Prior Castle fixture parity with private user-directory guard substitution only."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/results.json",
+    "purpose": "Structured final checks and verified/pending boundaries."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/runner-console.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/runner-stderr.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/source-hashes.json",
+    "purpose": "Seven final runtime source/trial SHA256 pairs."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/trial-path.txt",
+    "purpose": "Disposable project location; private custom user directory documented in README."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/user-door-occlusion.png",
+    "purpose": "User-supplied visual bug report; source request context."
+  },
+  {
+    "file": "docs/validation/castle-door-visibility-2026-12-10/manifest.json",
+    "purpose": "Complete included file-purpose inventory."
+  }
+]

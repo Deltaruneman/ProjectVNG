@@ -1,0 +1,210 @@
+[
+  {
+    "file": "levels/level_1/castle_wall_foot_boxes.gd",
+    "purpose": "Castle-local ground-row wall/cracked/pillar foot collision with unchanged Basement sizing and gate/door/stair clearances."
+  },
+  {
+    "file": "levels/level_1/castle_wall_foot_boxes.gd.uid",
+    "purpose": "Native editor-generated helper script identity."
+  },
+  {
+    "file": "levels/level_1/castle.tscn",
+    "purpose": "Mount one helper node/resource; preserve all incoming scene text otherwise."
+  },
+  {
+    "file": "tests/castle_wall_foot_check.gd",
+    "purpose": "Private-save rendered native Player wall/gate/apron/F-stairs/revisit collision regression."
+  },
+  {
+    "file": "tests/castle_wall_foot_check.gd.uid",
+    "purpose": "Native editor-generated regression script identity."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "User scope/AC/history and final implementation/verification/pending state."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Actual native checks, diagnostics, limitations and acceptance boundaries."
+  },
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Required cumulative file-purpose/integration/status/verification journal."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/castle-before.tscn.txt",
+    "purpose": "Incoming Castle scene snapshot for exact helper-only insertion verification."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/diagnostic-native-console.log",
+    "purpose": "Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/diagnostic-native-exit.txt",
+    "purpose": "Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/diagnostic-native-stderr.log",
+    "purpose": "Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/diagnostic-native.log",
+    "purpose": "Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/diff-check.log",
+    "purpose": "Final whitespace/diff check output, exit0."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/first-geometry-native-console.log",
+    "purpose": "Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/first-geometry-native-exit.txt",
+    "purpose": "Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/first-geometry-native-stderr.log",
+    "purpose": "Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/first-geometry-native.log",
+    "purpose": "Historical wall sample/capsule/UI-state diagnostics; superseded by final53/53."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/initial-autoload-native-console.log",
+    "purpose": "Historical fixture-only pre-autoload compilation/Nil cascade diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/initial-autoload-native-stderr.log",
+    "purpose": "Historical fixture-only pre-autoload compilation/Nil cascade diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/initial-autoload-native.log",
+    "purpose": "Historical fixture-only pre-autoload compilation/Nil cascade diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/n187-castle-feet-F1.png",
+    "purpose": "Final inspected native rendered capture; floor/door/stair scenario encoded in filename."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/n187-castle-feet-f2-doorway.png",
+    "purpose": "Final inspected native rendered capture; floor/door/stair scenario encoded in filename."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/n187-castle-feet-F2.png",
+    "purpose": "Final inspected native rendered capture; floor/door/stair scenario encoded in filename."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/n187-castle-feet-stair-bottom.png",
+    "purpose": "Final inspected native rendered capture; floor/door/stair scenario encoded in filename."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/n187-castle-feet-stair-top.png",
+    "purpose": "Final inspected native rendered capture; floor/door/stair scenario encoded in filename."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/native-console.log",
+    "purpose": "Authoritative final53/53 native engine/stdout/stderr, retaining known diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/native-exit.txt",
+    "purpose": "Actual authoritative native OS process exit0."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/native-pid.txt",
+    "purpose": "Task-launched disposable native process identity, now exited."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/native-stderr.log",
+    "purpose": "Authoritative final53/53 native engine/stdout/stderr, retaining known diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/native.log",
+    "purpose": "Authoritative final53/53 native engine/stdout/stderr, retaining known diagnostics."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/pre-render-refinement-native-console.log",
+    "purpose": "Historical53/53 with final production helper before correct-floor capture timing refinement."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/pre-render-refinement-native-exit.txt",
+    "purpose": "Historical53/53 with final production helper before correct-floor capture timing refinement."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/pre-render-refinement-native-stderr.log",
+    "purpose": "Historical53/53 with final production helper before correct-floor capture timing refinement."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/pre-render-refinement-native.log",
+    "purpose": "Historical53/53 with final production helper before correct-floor capture timing refinement."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/preservation-results.json",
+    "purpose": "Incoming/shared file preservation hashes and comparison results."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/preserved-before.json",
+    "purpose": "Incoming/shared file preservation hashes and comparison results."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/README.txt",
+    "purpose": "Reproduction, verified behavior, history/diagnostics/limitations."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/results.json",
+    "purpose": "Structured final behavior/check/process and review-boundary results."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/runner-console.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/runner-final-console.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/runner-final-stderr.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/runner-probe-console.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/runner-probe-stderr.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/runner-refined-console.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/runner-refined-stderr.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/runner-stderr.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/runner-verified-console.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/runner-verified-stderr.log",
+    "purpose": "Sequential isolated native launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/source-hashes.json",
+    "purpose": "Seven exact final runtime source/trial SHA256 pairs."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/trial-path.txt",
+    "purpose": "Disposable project path, separate custom user/save directory described in README."
+  },
+  {
+    "file": "docs/validation/castle-wall-foot-boxes-2026-12-10/manifest.json",
+    "purpose": "Complete included file-purpose inventory."
+  }
+]

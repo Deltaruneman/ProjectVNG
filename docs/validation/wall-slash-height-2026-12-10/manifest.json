@@ -1,0 +1,238 @@
+[
+  {
+    "file": "scenes/player/player_visibility.gd",
+    "purpose": "Player body/held/dynamic offhand world-depth policy; retain body sorting."
+  },
+  {
+    "file": "scenes/player/player.gd",
+    "purpose": "Per-pose weapon depth test, preserving projected grip/front-back ordering."
+  },
+  {
+    "file": "scenes/player/melee_range_vfx.gd",
+    "purpose": "Raise slash visual to hitbox center without modifying collision/damage geometry."
+  },
+  {
+    "file": "tests/player_arcane_readability_check.gd",
+    "purpose": "Opaque/open native rendered pixel checks; await native spawn overlay completion."
+  },
+  {
+    "file": "tests/topdown_weapon_depth_check.gd",
+    "purpose": "Four-weapon/four-facing depth, grip and slash height/width/reach/capture regression."
+  },
+  {
+    "file": "tests/player_elemental_forms_check.gd",
+    "purpose": "Update elemental body visibility assertion to current wall-depth policy."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "Scope/AC/history/final implementation and pending task state."
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Actual final runtime checks/history/diagnostics and acceptance limits."
+  },
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Required cumulative status/file-purpose/integration/verification journal."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/combo-opaque-cover.png",
+    "purpose": "Final rendered native image; scenario/weapon encoded in filename, inspected as recorded."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/combo-transparent-cover.png",
+    "purpose": "Final rendered native image; scenario/weapon encoded in filename, inspected as recorded."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/combo-unobstructed.png",
+    "purpose": "Final rendered native image; scenario/weapon encoded in filename, inspected as recorded."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/depth-axe-down.png",
+    "purpose": "Final rendered native image; scenario/weapon encoded in filename, inspected as recorded."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/depth-dagger-down.png",
+    "purpose": "Final rendered native image; scenario/weapon encoded in filename, inspected as recorded."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/depth-spear-down.png",
+    "purpose": "Final rendered native image; scenario/weapon encoded in filename, inspected as recorded."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/depth-sword-down.png",
+    "purpose": "Final rendered native image; scenario/weapon encoded in filename, inspected as recorded."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/diff-check.log",
+    "purpose": "Final git whitespace/diff verification output; exit0."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/exit-codes.json",
+    "purpose": "Actual four final native process OS exit codes."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/fixture-parse-topdown_weapon_depth-console.log",
+    "purpose": "Superseded fixture-only shadowed-variable parse diagnostic; corrected before final run."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/fixture-parse-topdown_weapon_depth-stderr.log",
+    "purpose": "Superseded fixture-only shadowed-variable parse diagnostic; corrected before final run."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/fixture-parse-topdown_weapon_depth.log",
+    "purpose": "Superseded fixture-only shadowed-variable parse diagnostic; corrected before final run."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/import-console.log",
+    "purpose": "Disposable Godot import log/process identity, including unrelated copied recovery-hook diagnostics."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/import-pid.txt",
+    "purpose": "Disposable Godot import log/process identity, including unrelated copied recovery-hook diagnostics."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/import-stderr.log",
+    "purpose": "Disposable Godot import log/process identity, including unrelated copied recovery-hook diagnostics."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/import.log",
+    "purpose": "Disposable Godot import log/process identity, including unrelated copied recovery-hook diagnostics."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/initial-exit-codes.json",
+    "purpose": "Superseded native spawn-overlay pixel measurement and OS outcome history."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/initial-player_arcane_readability-console.log",
+    "purpose": "Superseded native spawn-overlay pixel measurement and OS outcome history."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/initial-player_arcane_readability-stderr.log",
+    "purpose": "Superseded native spawn-overlay pixel measurement and OS outcome history."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/initial-player_arcane_readability.log",
+    "purpose": "Superseded native spawn-overlay pixel measurement and OS outcome history."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/melee_feel-console.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/melee_feel-stderr.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/melee_feel.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/player_arcane_readability-console.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/player_arcane_readability-stderr.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/player_arcane_readability.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/player_elemental_forms-console.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/player_elemental_forms-stderr.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/player_elemental_forms.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/README.txt",
+    "purpose": "Reproduction, behavior/evidence/history/known diagnostics/limitations."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/results.json",
+    "purpose": "Structured final results and explicit unverified scope."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/runner-console.log",
+    "purpose": "Sequential private-project lane launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/runner-final-console.log",
+    "purpose": "Sequential private-project lane launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/runner-final-stderr.log",
+    "purpose": "Sequential private-project lane launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/runner-remaining-console.log",
+    "purpose": "Sequential private-project lane launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/runner-remaining-stderr.log",
+    "purpose": "Sequential private-project lane launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/runner-stderr.log",
+    "purpose": "Sequential private-project lane launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/runner-verified-console.log",
+    "purpose": "Sequential private-project lane launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/runner-verified-stderr.log",
+    "purpose": "Sequential private-project lane launcher stdout/stderr."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/source-hashes.json",
+    "purpose": "Six runtime source/trial SHA256 pairs."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/spawn-overlay-exit-codes.json",
+    "purpose": "Superseded native spawn-overlay pixel measurement and OS outcome history."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/spawn-overlay-player_arcane_readability-console.log",
+    "purpose": "Superseded native spawn-overlay pixel measurement and OS outcome history."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/spawn-overlay-player_arcane_readability-stderr.log",
+    "purpose": "Superseded native spawn-overlay pixel measurement and OS outcome history."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/spawn-overlay-player_arcane_readability.log",
+    "purpose": "Superseded native spawn-overlay pixel measurement and OS outcome history."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/test-guard-parity.json",
+    "purpose": "Four fixture exact-text parity checks after private-user guard substitution."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/topdown_weapon_depth-console.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/topdown_weapon_depth-stderr.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/topdown_weapon_depth.log",
+    "purpose": "Final native lane engine/stdout/stderr output; lane encoded in filename."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/trial-path.txt",
+    "purpose": "Disposable runtime project path, separate from source and production saves."
+  },
+  {
+    "file": "docs/validation/wall-slash-height-2026-12-10/manifest.json",
+    "purpose": "Complete included file-purpose inventory."
+  }
+]

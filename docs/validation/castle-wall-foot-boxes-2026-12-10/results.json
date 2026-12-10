@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "status": "implemented and focused rendered runtime verified",
+  "checks": 53,
+  "failures": 0,
+  "osExit": 0,
+  "footBoxes": {
+    "F2": 106,
+    "F1": 71
+  },
+  "wallSweeps": 10,
+  "openGateTraversals": 18,
+  "closedGateChecks": 3,
+  "nativeFAscentDescent": true,
+  "revisit": true,
+  "runtimeHashPairs": 7,
+  "preservedHashes": 7,
+  "incomingScenePreservedExceptMount": true,
+  "naturalCombatOrCampaign": false,
+  "independentReview": "not established"
+}
