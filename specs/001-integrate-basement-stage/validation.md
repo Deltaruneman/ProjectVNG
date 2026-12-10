@@ -4859,3 +4859,19 @@ Final 2026-12-11: Godot 4.7.2 Compatibility/ANGLE rendered B2 motion fixture 11/
 - [x] Rendered Godot 4.7.2 Compatibility/ANGLE, isolated user data, 76/76, exit 0. Scene AnimationPlayer exposes 16 playable clips and RESET. Both heavy clips hold a raised discrete pose and contain method keys at 0.81 and 1.05 seconds.
 - [x] The actual boss reacted to sustained proximity, respected the cooldown, damaged a hero inside the ring once, missed a hero outside it, and entered a punish window after native Night parry. A parry callback from an earlier hazard left the current windup intact. A form transition canceled the pending attack and warning.
 - [x] Existing Summit arrival, switching, all attack warnings, Giờ Tận, victory, reward, return and reload checks still passed. No final script or shader errors. Vendor UID and shutdown resource diagnostics were observed. Natural fight balance and independent review remain unverified.
+
+## N232 — Castle/Chronos assets, waves and gold route guidance (2026-12-11)
+
+Implementation status: source changes complete; runtime behavior is unverified. The user reports approval from Duy (enemy/waves) and Lam/Quan (map/scene); direct reviewer agreement is not asserted. Working-tree baseline includes unrelated modified `.godot/scene_groups_cache.cfg`, `.godot/uid_cache.bin` and untracked `tests/route_guide_motion_check.gd.uid`; all were preserved.
+
+Observable acceptance criteria are recorded in tasks.md N232: sky-gate-like Chronos arch retains gate collision/opening; Baby Ninja appears only through a one-time wave on entering the lower TowerAscent room and does not affect the five required Castle B2 rooms; Nightborne joins Castle's final wave beat without losing its story/boss/reward wiring; golden route arrows track the current objective in both Castle scenes and suppress while paused/dead/talking/changing stage.
+
+Checks: `git diff --check` passed; Git emitted only CRLF-to-LF normalization warnings for edited GDScript/Markdown. New external scene/resource paths exist. Static scene review confirms the Baby Ninja room is outside the five-room progression, the original Nightborne actor/reward path remains and its story trigger is armed only when the final wave reveals it, the summit collider/open flow is unchanged, and no shared wave framework, save schema, Player or pathfinder source was edited. No automated tests or Godot runtime were run. Runtime appearance/timing, persistence and navigation remain unverified.
+
+## N233 — Castle B2 entry gate and route arrow spacing (2026-12-11)
+
+User screenshot follow-up: the Castle B2 entry still showed its wooden door, and the user asked to move the gold direction arrow farther out. Static inspection identified `Transitions/Door_from_castle/AnimatedSprite3D` as the wooden appearance, with interaction/collision and routing on the parent Door. Added `SkyGateVisual` as a child presentation script that hides only that sprite and constructs stone columns, a gold ring and a mist plane using the existing `mist_veil.gdshader`. Door parent and its existing destinations, interaction and collision are untouched.
+
+Moved the Castle/Castle B2 route arrow from overhead to 3 m ahead at ground height. Increased the Basement compact guide radius from 2 m to 3 m, retaining its smoothed heading.
+
+Static checks: new script/resource paths and TSCN node references were inspected; `git diff --check` passed. Godot was not launched and tests were not run, so portal framing, orientation, shader appearance, door interaction after presentation change and arrow readability while playing remain unverified. Existing `.godot` cache edits and unrelated fixture UID are preserved. No commit/push.

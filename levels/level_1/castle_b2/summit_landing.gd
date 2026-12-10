@@ -24,10 +24,13 @@ var hand_shadow: Node3D
 var _cleared := false
 var _court_material: ShaderMaterial
 var _court_tint := DAY_STONE
+var _portal_material: ShaderMaterial
+var _portal_phase := 0.0
 
 
 func _ready() -> void:
 	_build_courtyard()
+	_build_sky_portal()
 	var surface := $Arena/Platform/Surface as MeshInstance3D
 	_court_material = surface.mesh.surface_get_material(0).duplicate() as ShaderMaterial
 	surface.material_override = _court_material
@@ -49,6 +52,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_portal_phase += delta
+	if is_instance_valid(_portal_material):
+		_portal_material.set_shader_parameter("phase", _portal_phase)
 	var fighting: bool = is_instance_valid(boss) and boss.active and not _cleared
 	var framing := (arena.global_position - player.global_position).limit_length(3.0) if fighting else Vector3.ZERO
 	framing.y = 1.3
@@ -89,6 +95,63 @@ func _physics_process(delta: float) -> void:
 func _update_gate(closed: bool) -> void:
 	gate.visible = closed
 	gate.get_node("Barrier").set_deferred("disabled", not closed)
+
+
+func _build_sky_portal() -> void:
+	var arch := Node3D.new()
+	arch.name = "SkyPortalArch"
+	gate.add_child(arch)
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color("737d99")
+	stone.metallic = 0.18
+	stone.roughness = 0.62
+	var gold := StandardMaterial3D.new()
+	gold.albedo_color = BRASS
+	gold.metallic = 0.68
+	gold.roughness = 0.3
+	gold.emission_enabled = true
+	gold.emission = Color("6d4822")
+	for side in [-1.0, 1.0]:
+		var column_mesh := CylinderMesh.new()
+		column_mesh.top_radius = 0.34
+		column_mesh.bottom_radius = 0.48
+		column_mesh.height = 4.7
+		var column := _portal_piece(arch, "PearlColumn", column_mesh, Vector3(side * 3.0, 2.35, 0.0), stone)
+		column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var capital_mesh := BoxMesh.new()
+		capital_mesh.size = Vector3(0.98, 0.32, 0.76)
+		_portal_piece(arch, "GoldCapital", capital_mesh, Vector3(side * 3.0, 4.65, 0.0), gold)
+	var crown_mesh := TorusMesh.new()
+	crown_mesh.inner_radius = 2.88
+	crown_mesh.outer_radius = 3.16
+	crown_mesh.rings = 48
+	crown_mesh.ring_segments = 10
+	var crown := _portal_piece(arch, "GoldenCrown", crown_mesh, Vector3(0.0, 2.75, 0.0), gold)
+	crown.rotation.x = PI / 2.0
+	crown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var veil := MeshInstance3D.new()
+	veil.name = "MistVeil"
+	var veil_mesh := PlaneMesh.new()
+	veil_mesh.size = Vector2(5.72, 4.95)
+	veil.mesh = veil_mesh
+	veil.position = Vector3(0.0, 2.55, 0.04)
+	veil.rotation.x = PI / 2.0
+	_portal_material = ShaderMaterial.new()
+	_portal_material.shader = load("res://levels/level_1/castle_b2/mist_veil.gdshader") as Shader
+	_portal_material.set_shader_parameter("opacity", 0.78)
+	veil.material_override = _portal_material
+	veil.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	arch.add_child(veil)
+
+
+func _portal_piece(parent: Node3D, label: String, mesh: Mesh, at: Vector3, material: Material) -> MeshInstance3D:
+	var piece := MeshInstance3D.new()
+	piece.name = label
+	piece.mesh = mesh
+	piece.position = at
+	piece.material_override = material
+	parent.add_child(piece)
+	return piece
 
 
 func _on_chronos_defeated() -> void:

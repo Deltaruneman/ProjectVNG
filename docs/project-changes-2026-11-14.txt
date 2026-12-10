@@ -37294,3 +37294,48 @@ Verification: rendered Godot 4.7.2 Compatibility/ANGLE 76/76 and exit 0, includi
 
 ### GitHub publication scope for features/addFinalBoss (2026-12-10)
 The user requested checkout, commit and push under the final branch name features/addFinalBoss. The branch starts from features/addHeavyAttackForEnemy at 9043b1ef. This commit includes the previously recorded Chronos artwork and editable animation library, Castle Summit integration, close-range Heavy Attack, authored import metadata, the native regression fixture and the accompanying art and verification records. The last rendered verification passed 76/76 in isolated Godot 4.7.2. Unrelated background music, wave, doorway, engine-cache, Ninja Baby and project-settings edits are outside this commit. No pull request or independent approval is recorded.
+
+## N232 — Castle/Chronos portal, waves and route arrows (2026-12-11)
+
+Status: source implementation complete; runtime behavior remains unverified. The user reports approval from Duy for enemy/wave work and Lam/Quan for the map/scene work. This records that report only; no direct reviewer agreement or teammate acceptance is claimed.
+
+Included files and purposes:
+- `levels/level_1/castle_summit.tscn` — Remove the flat translucent Chronos entrance-seal mesh/material.
+- `levels/level_1/castle_b2/summit_landing.gd` — Build a gold ring-and-column portal at the existing Chronos gate, reuse the Sky Gate mist shader, and animate its phase while preserving the existing gate visibility and collider flow.
+- `levels/level_1/castle_boss_room.gd` — Keep the authored Nightborne actor and its defeat/story integration, hide and disable its collisions until the existing Castle Room C wave reaches its final wave, then reveal it. The room still waits for both the wave set and boss defeat.
+- `levels/level_1/castle_story.gd` — Keep the authored Nightborne intro trigger unmonitored until that final-wave reveal, so the dialogue cannot start before the boss appears.
+- `levels/level_1/castle_b2/stair_ninja.tscn` — Wave variant preserving the existing B2 Baby Ninja tuning (50 HP, 0 attack damage).
+- `levels/level_1/castle_b2/stair_ninja_waves.tres` — One-wave Baby Ninja configuration using the native room spawner.
+- `levels/level_1/castle_b2.tscn` — Remove the preplaced Baby Ninja; add a lower TowerAscent trigger, spawn points and a saved one-time room with clear flag `castle_b2_tower_baby_ninja`; attach route guidance. The new room is outside `Rooms`, so it does not change the five-room unlock count.
+- `levels/level_1/castle_route_guide.gd` — Draw the gold arrow and destination ring, select the next Castle/Castle B2 room or door, follow ordered TowerAscent markers, and suppress guidance during pause, death, dialogue and stage transitions.
+- `levels/level_1/castle.tscn` — Attach the route guide to Castle.
+- `specs/001-integrate-basement-stage/tasks.md` — Record N232 scope, approval report, acceptance criteria, status and limitations.
+- `specs/001-integrate-basement-stage/validation.md` — Record baseline, checks and unverified behavior.
+- `docs/project-changes-2026-11-14.txt` — This cumulative implementation record.
+
+Shared-system and integration effects: reuses the existing `RoomWaveSpawner`, `BasementRoom` lifecycle, Castle room progression flags, Nightborne actor/story/boss-clear/chest paths, and the Sky Gate mist shader. The Baby Ninja encounter uses the existing room-clear save flag mechanism; no save schema, shared wave framework, Player, enemy AI, pathfinder or mesh library code changed. Existing `.godot` cache edits and the unrelated route-fixture UID remain untouched.
+
+Verification: static `git diff --check` passed. Git reported only CRLF-to-LF normalization warnings in edited files. Referenced scripts, shader and scene/resource files exist, and their new references and scene placement were inspected. No Godot launch or automated tests were run. No runtime result is claimed.
+
+Known errors and limitations: no runtime errors were observed because the game was not launched. Portal appearance/orientation, TowerAscent spawn-floor clearance, one-time persistence, Nightborne wave timing, arrow navigation in both Castle scenes, and the combined campaign flow remain unverified. Direct teammate review/sign-off is not recorded. No commit or push.
+
+## N233 — Castle B2 gate appearance and farther route arrows (2026-12-11)
+
+Status: source implementation complete; runtime behavior remains unverified. Follow-up to the user's screenshot showing the wooden Castle B2 door and request to move the gold direction arrow farther ahead. N232 approval report remains as recorded; this entry does not claim direct teammate acceptance.
+
+Included files and purposes:
+- `levels/level_1/castle_b2/castle_entry_portal.gd` — Hide only the existing Door's wooden AnimatedSprite3D and build a stone-column, gold-ring and mist portal presentation using the existing mist shader.
+- `levels/level_1/castle_b2.tscn` — Attach the new portal presentation below the existing functional Castle B2 return Door.
+- `levels/level_1/castle_route_guide.gd` — Put the Castle and Castle B2 gold arrow at ground level 3 m ahead of the player instead of overhead.
+- `levels/level_1/basement_compact/route_guide.gd` — Extend the existing smoothed gold arrow spacing from 2 m to 3 m.
+- `specs/001-integrate-basement-stage/tasks.md` — Record follow-up task and unverified criteria.
+- `specs/001-integrate-basement-stage/validation.md` — Record static inspection and remaining runtime validation.
+- `docs/project-changes-2026-11-14.txt` — This cumulative implementation record.
+
+Shared-system and integration effects: visual-only child under the existing Door; its interaction, collision, IDs and destination remain on the existing Door instance. Reuses `mist_veil.gdshader`; no shared Door script, save, Player, pathfinder or wave system changes. Route spacing is presentation-only.
+
+Verification: `git diff --check` and static scene/script/resource reference inspection. No Godot runtime or automated tests were run. No runtime appearance, door-use or route-readability result is claimed. Existing `.godot` cache edits and unrelated UID artifacts are preserved. No commit or push.
+
+Known limitations and unfinished work: inspect the portal and 3 m guidance in a live game, confirm readable route direction and normal use of the Castle B2 Door. Independent reviewer agreement is not recorded.
+
+Commit preparation: include the implementation and documentation files listed in N232/N233; leave `.godot/scene_groups_cache.cfg`, `.godot/uid_cache.bin`, `tests/route_guide_motion_check.gd.uid`, and the generated `levels/level_1/castle_route_guide.gd.uid` outside the commit. No push.

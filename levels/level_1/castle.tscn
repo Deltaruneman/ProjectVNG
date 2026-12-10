@@ -47,6 +47,7 @@
 [ext_resource type="PackedScene" uid="uid://dlvkr70bk3b3u" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/rubble_half.gltf" id="rubble_half"]
 [ext_resource type="PackedScene" uid="uid://ctwsls5lcmswr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/shelves.gltf" id="shelves"]
 [ext_resource type="Script" uid="uid://b4nyuxbjm1tl3" path="res://levels/level_1/castle_floors.gd" id="stage"]
+[ext_resource type="Script" path="res://levels/level_1/castle_route_guide.gd" id="n232_route"]
 [ext_resource type="PackedScene" uid="uid://cmuqipu6xx4eb" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/stairs_long.gltf" id="stairs_long"]
 [ext_resource type="Script" uid="uid://c7c7omrjdwwi7" path="res://levels/level_1/castle_stair_rear_wall.gd" id="stair_rear_wall"]
 [ext_resource type="PackedScene" uid="uid://c0oulfu6sje6g" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/stool.gltf" id="stool"]
@@ -1531,3 +1532,6 @@ source_bounds = NodePath("../../F2/Rooms/RoomB/Trigger/CollisionShape3D")
 script = ExtResource("n195_region")
 display_name = "Điện NightBorne"
 source_bounds = NodePath("../../F2/Rooms/RoomC/Trigger/CollisionShape3D")
+
+[node name="RouteGuide" type="Node3D" parent="."]
+script = ExtResource("n232_route")

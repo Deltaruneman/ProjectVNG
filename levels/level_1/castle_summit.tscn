@@ -56,16 +56,6 @@ outer_radius = 2.4
 [sub_resource type="BoxShape3D" id="seal_collision"]
 size = Vector3(6.4, 5, 0.45)
 
-[sub_resource type="StandardMaterial3D" id="seal_brass"]
-transparency = 1
-albedo_color = Color(0.73, 0.5, 0.22, 0.65)
-emission_enabled = true
-emission = Color(0.4, 0.22, 0.08, 1)
-
-[sub_resource type="BoxMesh" id="seal_mesh"]
-material = SubResource("seal_brass")
-size = Vector3(6.35, 1.55, 0.28)
-
 [sub_resource type="BoxShape3D" id="region_bounds"]
 size = Vector3(22, 6, 21)
 
@@ -156,10 +146,6 @@ visible = false
 position = Vector3(0, 2.5, 0)
 shape = SubResource("seal_collision")
 disabled = true
-
-[node name="Seal" type="MeshInstance3D" parent="Arena/EntryGate"]
-position = Vector3(0, 0.78, 0)
-mesh = SubResource("seal_mesh")
 
 [node name="Chronos" parent="Arena" instance=ExtResource("chronos")]
 

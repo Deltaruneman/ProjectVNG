@@ -19,7 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://ley4h21labwe" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/sword_shield.gltf" id="17_vjifb"]
 [ext_resource type="Resource" uid="uid://c62jeerffcqpx" path="res://levels/level_1/castle_b2/mystic_waves.tres" id="18_3cp6t"]
 [ext_resource type="PackedScene" uid="uid://ctwsls5lcmswr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/shelves.gltf" id="19_e2ecu"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/ninja_baby/ninja_baby.tscn" id="20_w8p7m"]
 [ext_resource type="PackedScene" uid="uid://bbci3j6okt6t4" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chest_gold.gltf" id="20_xdnyh"]
 [ext_resource type="PackedScene" path="res://levels/objects/experience_point/floor_clear_chest.tscn" id="21_2cast"]
 [ext_resource type="Script" uid="uid://d4l3xv08b3an6" path="res://levels/level_1/castle_b2/secret_passage.gd" id="23_oq2dd"]
@@ -41,6 +40,10 @@
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
 [ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="Script" uid="uid://c3lb0bkrdhdlc" path="res://levels/level_1/castle_b2/castle_b2.gd" id="stage"]
+[ext_resource type="Script" path="res://levels/objects/room/basement_room.gd" id="n232_room"]
+[ext_resource type="Resource" path="res://levels/level_1/castle_b2/stair_ninja_waves.tres" id="n232_waves"]
+[ext_resource type="Script" path="res://levels/level_1/castle_route_guide.gd" id="n232_route"]
+[ext_resource type="Script" path="res://levels/level_1/castle_b2/castle_entry_portal.gd" id="n233_portal"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d3k5k"]
 size = Vector3(22, 3, 22)
@@ -150,6 +153,9 @@ ring_segments = 6
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_guw15"]
 size = Vector3(42, 58, 78)
+
+[sub_resource type="BoxShape3D" id="StairWaveTrigger"]
+size = Vector3(28, 8, 20)
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 1
@@ -1025,11 +1031,6 @@ data = {
 }
 script = ExtResource("7_w8p7m")
 
-[node name="NinjaBaby" parent="Rooms/Sanctum" unique_id=1780037590 instance=ExtResource("20_w8p7m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.63425, 1.26, -16.622597)
-attack_damage = 0.0
-max_health = 50
-
 [node name="SecretRooms" type="Node3D" parent="." unique_id=574537140]
 
 [node name="Reliquary" type="Node3D" parent="SecretRooms" unique_id=1209385446]
@@ -1401,6 +1402,9 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20, 
 id = "castle_b2_entry"
 target_stage = "res://levels/level_1/castle.tscn"
 target_door = "castle_to_next"
+
+[node name="SkyGateVisual" type="Node3D" parent="Transitions/Door_from_castle"]
+script = ExtResource("n233_portal")
 
 [node name="Checkpoint_entry" parent="Transitions" unique_id=360418892 instance=ExtResource("27_m2c8v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, 80)
@@ -2072,3 +2076,46 @@ script = ExtResource("n195_region")
 display_name = "Cổng biển mây"
 source_bounds = NodePath("../../SkyAscent/SummitSunArch/MistGate/Trigger")
 bounds_padding = Vector3(4, 3, 4)
+
+[node name="TowerBabyRoom" type="Node3D" parent="." node_paths=PackedStringArray("enemies", "wave_spawner")]
+script = ExtResource("n232_room")
+clear_flag = "castle_b2_tower_baby_ninja"
+enemies = NodePath("Enemies")
+wave_spawner = NodePath("WaveSpawner")
+
+[node name="Trigger" type="Area3D" parent="TowerBabyRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 2, -20)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TowerBabyRoom/Trigger"]
+shape = SubResource("StairWaveTrigger")
+
+[node name="Enemies" type="Node3D" parent="TowerBabyRoom"]
+
+[node name="SpawnPoints" type="Node3D" parent="TowerBabyRoom"]
+
+[node name="SpawnWest" type="Marker3D" parent="TowerBabyRoom/SpawnPoints"]
+position = Vector3(36, 1, -18)
+
+[node name="SpawnEast" type="Marker3D" parent="TowerBabyRoom/SpawnPoints"]
+position = Vector3(68, 1, -18)
+
+[node name="SpawnOriginalAnchor" type="Marker3D" parent="TowerBabyRoom/SpawnPoints"]
+position = Vector3(65.63425, 1.26, -16.622597)
+
+[node name="SpawnWestNorth" type="Marker3D" parent="TowerBabyRoom/SpawnPoints"]
+position = Vector3(36, 1, -24)
+
+[node name="SpawnEastNorth" type="Marker3D" parent="TowerBabyRoom/SpawnPoints"]
+position = Vector3(68, 1, -24)
+
+[node name="WaveSpawner" type="Node" parent="TowerBabyRoom" node_paths=PackedStringArray("spawn_points", "enemies_container")]
+script = ExtResource("10_bic5c")
+config = ExtResource("n232_waves")
+spawn_points = NodePath("../SpawnPoints")
+enemies_container = NodePath("../Enemies")
+
+[node name="RouteGuide" type="Node3D" parent="."]
+script = ExtResource("n232_route")
+castle_b2 = true

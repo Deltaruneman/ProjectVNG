@@ -42,6 +42,7 @@ func _install_boss_trigger(boss_name: String, timeline: String, story_flag: Stri
 	trigger.name = "%sIntroTrigger" % boss_name
 	trigger.collision_layer = 0
 	trigger.collision_mask = 2
+	trigger.monitoring = boss.visible
 	var shape := CollisionShape3D.new()
 	var radius := SphereShape3D.new()
 	radius.radius = 6.5

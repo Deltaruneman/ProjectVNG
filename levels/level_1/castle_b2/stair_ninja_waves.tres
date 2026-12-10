@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RoomWaveConfig" format=3]
+
+[ext_resource type="Script" uid="uid://cx68wya0afy4c" path="res://levels/objects/room/room_wave_config.gd" id="config"]
+[ext_resource type="Script" uid="uid://ovkx0bl8sbky" path="res://levels/objects/room/wave_enemy_entry.gd" id="entry"]
+[ext_resource type="Script" uid="uid://ba28djart854y" path="res://levels/objects/room/wave_data.gd" id="wave"]
+[ext_resource type="PackedScene" path="res://levels/level_1/castle_b2/stair_ninja.tscn" id="ninja"]
+
+[sub_resource type="Resource" id="ninja_entry"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("ninja")
+
+[sub_resource type="Resource" id="stair_wave"]
+script = ExtResource("wave")
+entries = Array[ExtResource("entry")]([SubResource("ninja_entry")])
+
+[resource]
+script = ExtResource("config")
+waves = Array[ExtResource("wave")]([SubResource("stair_wave")])

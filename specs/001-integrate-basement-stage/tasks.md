@@ -3718,3 +3718,23 @@ Direct user request authorizes replacing the summit scaffold with the local aren
 
 - [x] Duy-owned boss follow-up from direct user feedback. Add Đập Trục Giờ to counter sustained close pressure and author body poses in the scene AnimationPlayer for editor scrubbing.
 - [x] Native rendered fixture verifies sustained proximity triggers, windup/flash/impact, radius escape, Day damage, Night parry, cooldown and phase cancellation. Summit regression 76/76, exit 0.
+
+## N232 — Castle/Chronos assets, Castle waves and golden route guidance (2026-12-11)
+
+Owner boundary: user reports required approval from Duy and Lam/Quan. This records the user's report, not direct teammate review or acceptance. Scope: replace the Chronos entrance seal's flat look with a sky-gate-inspired gold arch while preserving the gate collider and clear behavior; convert Castle B2's Baby Ninja stair encounter to a one-time RoomWaveSpawner wave triggered on entering the lower stairs-to-heaven room; activate the existing Nightborne boss as the final Castle wave beat while preserving its story, combat-room, clear and reward hookups; add scene-local golden objective arrows for Castle and Castle B2. Keep the shared room/wave framework, Player, save schema, pathfinder, enemy AI and door rules unchanged. Preserve the pre-existing `.godot` and UID working-tree edits.
+
+Acceptance criteria: (1) Chronos' fight gate reads as a gold sky portal and is hidden after the encounter opens/clears; the collision barrier and entrance flow remain unchanged. (2) Baby Ninja is absent before lower-stair entry, appears through the existing wave reveal when the player enters the stairs room, runs once per saved clear flag, and does not count as one of Castle B2's five required rooms. (3) Nightborne appears only on Castle's final wave, and its existing intro, boss tracking, clear flag and reward chest remain connected; the room cannot clear until both its finite waves and boss are defeated. (4) A visible gold arrow and destination ring track the next Castle/Castle B2 objective and update as rooms clear; pause, death, dialogue and stage transitions suppress them.
+
+Validation plan: review exact scene/script/resource diffs and config references, ensure the five-room progression and existing gates are unchanged, and inspect static diffs. No tests or Godot run were requested or performed; runtime wave appearance, saved-clear behavior, route usability and portal visibility remain pending. No commit/push.
+
+- [x] Implemented: Chronos now builds a gold ring-and-column sky portal with the existing mist shader; Baby Ninja uses a tuned wave variant in a one-time lower-stair encounter; Nightborne is revealed on the Castle boss room's final wave; Castle and Castle B2 have scene-local objective arrows. The cumulative change record lists every file and purpose.
+- [x] Static `git diff --check` passed with only existing CRLF normalization warnings; all new external scene/resource paths exist and references were inspected. No Godot run or automated tests were performed. Runtime wave appearance, saved-clear behavior, route usability and portal appearance remain unverified.
+
+## N233 — Castle B2 entry gate and route arrow spacing (2026-12-11)
+
+Follow-up from the user's screenshot: replace the visible wooden door presentation with the same sky-gate language, and move the gold guidance marker farther ahead at ground level. Keep the existing Door interaction, collision, destination and save flow intact. Increase the Castle/Castle B2 arrow lead to 3 m; adjust the existing Basement guide to the same 3 m spacing.
+
+- [x] Implemented a scene-local portal presentation under the existing Castle B2 return Door. It hides only the Door's `AnimatedSprite3D`, builds stone columns, gold crown and animated mist veil from the existing Sky Gate shader; the parent Door remains in place.
+- [x] Castle and Castle B2 arrow now sits 3 m ahead of the player near ground height. Basement's existing smooth arrow also moves from 2 m to 3 m ahead.
+- [x] Static scene/resource reference inspection and `git diff --check` recorded in validation.md.
+- [ ] Runtime appearance, arrow readability and door use remain unverified; no Godot run or tests requested/performed.

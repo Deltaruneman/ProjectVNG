@@ -181,9 +181,9 @@ func _update_arrow(delta: float) -> void:
 		# Angular interpolation crosses +/-PI by the short arc, without a full-turn snap.
 		var target_yaw := atan2(offset.x, offset.z)
 		_arrow.rotation.y = lerp_angle(_arrow.rotation.y, target_yaw, 1.0 - exp(-ARROW_TURN_RESPONSE * delta))
-	# Position and heading share one smoothed angle; keep the marker on a 2 m circle.
+# Position and heading share one smoothed angle; keep the marker a little farther ahead.
 	var direction := Vector3(sin(_arrow.rotation.y), 0.0, cos(_arrow.rotation.y))
-	_arrow.global_position = actor.global_position + direction * 2.0 + Vector3.UP * 0.05
+	_arrow.global_position = actor.global_position + direction * 3.0 + Vector3.UP * 0.05
 func _process(delta: float) -> void:
 	_timer -= delta
 	if _timer <= 0:
