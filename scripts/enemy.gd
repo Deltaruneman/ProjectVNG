@@ -21,6 +21,13 @@ var _feedback_health := 0.0
 var _death_feedback_played := false
 var projectile_speed_scale := 1.4
 const DAY_NIGHT_PROFILE := preload("res://scripts/day_night_enemy.gd")
+const BOSS_CATALOG := preload("res://scripts/boss_catalog.gd")
+const MOB_DETECTION_SCALE := 1.25
+const RANGED_DETECTION_SCALE := 1.5
+const BOSS_DETECTION_SCALE := 1.75
+const MAX_ENGAGED_MOBS := 2
+const MOB_CHASE_DURATION := 2.0
+const MOB_CHASE_REST := 1.0
 
 ## Common framework for every enemy. Every child node below is OPTIONAL — attach whichever an
 ## enemy needs: a stationary barrel doesn't need a RayCast, a crab doesn't need a detection area.
@@ -44,6 +51,8 @@ var found_player: Node3D = null
 var _combat_room: BasementRoom
 var _room_trigger: CollisionShape3D
 var _room_awareness_remaining := 0.0
+var _last_chase_frame := -2
+var _chase_elapsed := 0.0
 var _skill_slow_base_speed := -1.0
 var _skill_slow_factor := 1.0
 var _skill_slow_remaining := 0.0
@@ -251,7 +260,7 @@ func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _du
 
 
 func _process(delta: float) -> void:
-	_update_room_awareness(delta)
+	_update_player_awareness(delta)
 	_update_skill_slow(delta)
 	_update_skill_stun(delta)
 	if not _skill_burn_running:
@@ -273,7 +282,7 @@ func _process(delta: float) -> void:
 		_skill_burn_source = null
 
 
-## Whole-room awareness uses authored encounter bounds, never an unbounded map radius.
+## Encounter bounds keep targets on the correct floor and inside the fight.
 func is_player_in_combat_room(candidate: Node3D) -> bool:
 	if not is_instance_valid(_combat_room) or not is_instance_valid(_room_trigger) or not _room_trigger.shape is BoxShape3D:
 		return false
@@ -285,19 +294,60 @@ func is_player_in_combat_room(candidate: Node3D) -> bool:
 	return absf(local.x) <= half_size.x and absf(local.y) <= half_size.y and absf(local.z) <= half_size.z
 
 
-func _update_room_awareness(delta: float) -> void:
-	if not is_instance_valid(_combat_room) or health <= 0 or not is_visible_in_tree():
+func has_boss_pursuit() -> bool:
+	return BOSS_CATALOG.is_boss(self) or is_in_group("mini_bosses")
+
+
+func uses_ranged_detection() -> bool:
+	return "ranged" in self and get("ranged")
+
+
+func _update_player_awareness(delta: float) -> void:
+	var in_room := is_instance_valid(_combat_room)
+	var boss := has_boss_pursuit()
+	if health <= 0 or not is_visible_in_tree():
+		if not boss:
+			release_player()
+		return
+	if (boss and not in_room) or (not boss and detect_player_area == null):
 		return
 	_room_awareness_remaining -= delta
 	if _room_awareness_remaining > 0.0:
 		return
 	_room_awareness_remaining = 0.15
 	var player := get_tree().get_first_node_in_group("player") as Player
-	if is_player_in_combat_room(player):
-		if found_player != player:
-			found_player = player
-			_on_player_in_sight(player.global_position)
-	elif found_player != null:
+	if player != null and player.health > 0 and (not in_room or is_player_in_combat_room(player)) and (
+		boss or detect_player_area.overlaps_body(player)
+	):
+		try_engage_player(player)
+	else:
+		release_player()
+
+
+func try_engage_player(player: Player) -> bool:
+	if not is_instance_valid(player) or player.health <= 0:
+		return false
+	if found_player == player:
+		return true
+	if not has_boss_pursuit():
+		if not is_visible_in_tree() or health <= 0 or is_queued_for_deletion():
+			return false
+		var engaged := 0
+		for enemy: EnemyCharacter in get_tree().get_nodes_in_group("engaged_mobs"):
+			if enemy.found_player == player and enemy.health > 0 and enemy.is_visible_in_tree() and not enemy.is_queued_for_deletion():
+				engaged += 1
+		if engaged >= MAX_ENGAGED_MOBS:
+			return false
+		add_to_group("engaged_mobs")
+	found_player = player
+	_on_player_in_sight(player.global_position)
+	return true
+
+
+func release_player() -> void:
+	if is_in_group("engaged_mobs"):
+		remove_from_group("engaged_mobs")
+	if found_player != null:
 		found_player = null
 		_on_player_not_in_sight()
 
@@ -317,12 +367,15 @@ func _init_detect_player_area() -> void:
 	var collider := detect_player_area.get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if collider != null and collider.shape != null:
 		collider.shape = collider.shape.duplicate()
+		var detection_scale := RANGED_DETECTION_SCALE if uses_ranged_detection() else MOB_DETECTION_SCALE
+		if has_boss_pursuit():
+			detection_scale = BOSS_DETECTION_SCALE
 		if collider.shape is SphereShape3D:
-			collider.shape.radius *= 1.75
+			collider.shape.radius *= detection_scale
 		elif collider.shape is BoxShape3D:
-			collider.shape.size *= Vector3(1.75, 1.0, 1.75)
+			collider.shape.size *= Vector3(detection_scale, 1.0, detection_scale)
 		elif collider.shape is CapsuleShape3D:
-			collider.shape.radius *= 1.75
+			collider.shape.radius *= detection_scale
 			collider.shape.height = maxf(collider.shape.height, collider.shape.radius * 2.0)
 	movement_speed *= 1.1
 	for property in ["attack_cooldown", "cooldown"]:
@@ -360,17 +413,15 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 	if is_instance_valid(_combat_room) and not is_player_in_combat_room(body):
 		return
-	found_player = body
-	_on_player_in_sight(body.global_position)
+	try_engage_player(body)
 
 
 func _on_body_exited(body: Node3D) -> void:
 	if body != found_player:
 		return
-	if is_player_in_combat_room(body):
+	if has_boss_pursuit() and is_player_in_combat_room(body):
 		return
-	found_player = null
-	_on_player_not_in_sight()
+	release_player()
 
 
 ## The current state decides how to take the hit — the Dead state overrides this to skip it.
@@ -480,7 +531,22 @@ func combat_line_clear(target_position: Vector3) -> bool:
 	var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.7, target_position + Vector3.UP * 0.7, 1)
 	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
-func combat_approach_direction(target_position: Vector3) -> Vector3:
+## Break up sustained approaches while leaving attacks and repositioning available.
+func can_continue_chase(delta: float) -> bool:
+	if has_boss_pursuit():
+		return true
+	var frame := Engine.get_physics_frames()
+	if frame > _last_chase_frame + 1 or _chase_elapsed >= MOB_CHASE_DURATION + MOB_CHASE_REST:
+		_chase_elapsed = 0.0
+	_last_chase_frame = frame
+	var can_chase := _chase_elapsed < MOB_CHASE_DURATION
+	_chase_elapsed += delta
+	return can_chase
+
+
+func combat_approach_direction(target_position: Vector3, delta: float) -> Vector3:
+	if not can_continue_chase(delta):
+		return Vector3.ZERO
 	var offset := target_position - global_position
 	offset.y = 0.0
 	if combat_line_clear(target_position):

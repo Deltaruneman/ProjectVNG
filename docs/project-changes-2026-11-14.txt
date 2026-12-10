@@ -36786,3 +36786,28 @@ Included files/purposes for fog optimization (all paths explicit; final native e
 - docs/validation/fog-performance-2026-12-10/trial-paths.json — Disposable project, private user directory and Godot executable paths.
 - docs/validation/fog-performance-2026-12-10/manifest.json — Complete included-file purposes; no teammate acceptance inferred.
 Shared integration: existing ExplorationFog APIs and GameManager history/targeting metadata retained; no new shared infrastructure/interface, scene or owner-system implementation changes. The only changed runtime file is the map fog helper. User authorized scope; independent Lam/Quan/Duy/Bao reviewer agreement is not recorded.
+
+## Enemy pursuit and engagement (2026-12-10)
+Status: implemented and checked. Duy-owned enemy AI change requested by the user. Ninja Baby explicitly confirmed as a mini-boss. Existing boss catalog entries, room-wide boss sensing and uninterrupted boss pursuit retain their behavior. Ordinary melee and ranged detector dimensions are approximately 29% and 14% smaller respectively than the previous runtime dimensions. Two living ordinary enemies per player can hold an active target at once. Waiting nearby enemies retry after a slot opens. Ordinary sustained pursuit runs for two seconds and pauses for one second. Ranged enemies have longer sight than melee variants and retreat or strafe between attacks.
+
+Included files and purposes:
+- scripts/enemy.gd — Separate ordinary local sensing from boss room awareness, coordinate the two ordinary engagement slots, and time ordinary approach movement.
+- scenes/enemies/arcane/arcane_enemy.gd — Preserve boss classification, tune Wizard 1 retreat and detection, and let ordinary summoned units acquire through their own detector. Lost ordinary targets no longer generate new attack effects.
+- scenes/enemies/castle/castle_boss.gd — Register boss classification before shared initialization and pass physics delta through the existing approach path.
+- scenes/enemies/darkfairy/darkfairy_spirit.gd — Bound the summoned spirit's ordinary pursuit by range, engagement slots, and time.
+- scenes/enemies/demon_slime/demon_slime.gd — Pass physics delta through the existing shared approach path with the boss exemption.
+- scenes/enemies/evolved/castle_elite.gd — Classify ranged elite variants, increase their retreat distance, and apply ordinary pursuit timing.
+- scenes/enemies/ninja_baby/ninja_baby.tscn — Mark the confirmed mini-boss for pursuit exemption without changing his presentation catalog.
+- scenes/enemies/pelican/pelican.gd — Use shared engagement for aimed dives and bomb drops, with a 0.9-second dive limit.
+- scenes/enemies/skeleton/skeleton.gd — Increase mage retreat distance, apply timed approach, and require a live target at the attack callback.
+- scenes/enemies/starfish/attack.gd — Keep the detector active during the charge and stop the charge on target loss.
+- scenes/enemies/zone_crab/states/chase.gd — Apply the pursuit cap while keeping navigation, leash return, and existing resting animation.
+- tests/room_aggro_check.gd — Validate the new rules against authored B1 Room2 and hold unrelated cinematics for this controlled fixture.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record the confirmed scope, completed tasks, private runs, and limits.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration: existing waves still spawn their authored enemy batches and determine clears by defeats. The cap governs active ordinary targeting. Incidental contact, existing projectiles and environmental hazards can still overlap combat. Boss slots, attack damage, room layouts, wave resources, and save schema retain their existing behavior. Pre-existing working edits in wave resources, project settings and Godot caches were preserved.
+Verification: isolated Godot 4.7.2 Compatibility with private user directories. Rendered controlled pursuit 66/66, authored B1 room aggro 15/15, enemy tactics 39/39, all exit 0. Source/isolated-copy SHA256 parity 12/12 and git diff --check passed. Older fixture assumptions used obsolete room distances and let the boss introduction stop the stage. Final runs have no script or parse errors. Existing vendor UID fallbacks and engine shutdown resource diagnostics remain. Natural campaign play, full-wave balance and independent teammate review remain unverified.
+
+### Crowded-wave playtest follow-up (2026-12-10)
+At the user's request, stopped after preliminary rendered tests using native authored B1 Room2 waves 2/3 (4/6 enemies) and Castle F2 RoomB waves 2/3 (4/6 enemies), scripted movement and normal sword inputs, and an invulnerable player in the isolated trial. B1 samples reached two ordinary enemies targeting and attacking, while the sampled Castle routes reached one. No ranged retreat was observed in those samples because the scripted player did not draw a ranged enemy into engagement. The Castle trigger check also sampled before its configured gate delay expired. These samples do not establish ranged engagement or whole-wave balance. The provisional role-based handoff was removed at the change of task. No wave, revive, or additional AI change is included in this follow-up.

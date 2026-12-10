@@ -11,12 +11,10 @@ func _enter() -> void:
 	obj.change_animation("attack")
 	obj.stop_horizontal()
 	_charge_direction = _aim_at_player()
-	obj.disable_check_player_in_sight()
 	_charging = false
 	timer = wind_up
 
 func _exit() -> void:
-	obj.enable_check_player_in_sight()
 	if is_instance_valid(obj) and obj.sprite:
 		obj.sprite.modulate = Color.WHITE
 func _aim_at_player() -> Vector3:
@@ -29,6 +27,10 @@ func _aim_at_player() -> Vector3:
 	return aim.normalized()
 
 func _update(delta: float) -> void:
+	if not is_instance_valid(obj.found_player):
+		obj.stop_horizontal()
+		change_state(fsm.states.run)
+		return
 	if not _charging:
 		var flash_speed = delta * 0.5 
 		if sin(flash_speed) > 0:

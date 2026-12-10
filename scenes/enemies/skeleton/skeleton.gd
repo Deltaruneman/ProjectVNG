@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 						tactics.begin(offset)
 				else:
 					if ranged:
-						var step: Vector3 = tactics.spacing(offset, 4.0)
+						var step: Vector3 = tactics.spacing(offset, 6.0)
 						velocity.x = step.x * movement_speed
 						velocity.z = step.z * movement_speed
 						_play(&"walk")
@@ -66,10 +66,10 @@ func _physics_process(delta: float) -> void:
 					attack_target = found_player.global_position
 					tactics.begin(offset)
 					return
-				var approach := combat_approach_direction(found_player.global_position)
+				var approach := combat_approach_direction(found_player.global_position, delta)
 				velocity.x = approach.x * movement_speed
 				velocity.z = approach.z * movement_speed
-				_play(&"walk")
+				_play(&"idle" if approach.is_zero_approx() else &"walk")
 		else:
 			_play(&"idle")
 	_update_movement(delta)
@@ -86,6 +86,8 @@ func _play(next: StringName) -> void:
 func attack() -> void:
 	if state != &"attack" or health <= 0 or is_skill_frozen():
 		return
+	if not is_instance_valid(found_player) or found_player.health <= 0:
+		return
 	if ranged:
 		var bullet := BULLET_SCENE.instantiate() as RigidBody3D
 		get_tree().current_scene.add_child(bullet)
@@ -93,7 +95,7 @@ func attack() -> void:
 		bullet.linear_velocity = bullet.global_position.direction_to(attack_target) * 7.0 * projectile_speed_scale
 		bullet.get_node("HitArea3D").damage = attack_damage
 		register_projectile(bullet)
-	elif is_instance_valid(found_player) and found_player.health > 0:
+	else:
 		var offset := found_player.global_position - global_position
 		if attack_direction.dot(Vector3(offset.x, 0, offset.z).normalized()) > 0.3 and Vector2(offset.x, offset.z).length() <= attack_range and absf(offset.y) < 1.5 and combat_line_clear(found_player.global_position):
 			var hurt_area := found_player.get_node_or_null("Direction/HurtArea3D")

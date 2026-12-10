@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 				else: _play(&"idle")
 			else:
 				var speed := movement_speed * (1.2 if phase == 2 else 1.0)
-				var desired := combat_approach_direction(found_player.global_position)
+				var desired := combat_approach_direction(found_player.global_position, delta)
 				var safe: Vector3 = _safety.safe_direction(desired, speed * delta + 0.4)
 				velocity.x = safe.x * speed
 				velocity.z = safe.z * speed

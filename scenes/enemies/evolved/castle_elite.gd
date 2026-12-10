@@ -45,6 +45,10 @@ func _ready() -> void:
 	anim_player.play("idle")
 	cooldown += float(get_instance_id()%7)*0.055
 
+func uses_ranged_detection() -> bool:
+	return archetype in ["mage", "solar"]
+
+
 func _physics_process(delta: float) -> void:
 	if state==&"death": return
 	if is_skill_frozen():
@@ -104,7 +108,7 @@ func _decide(delta: float) -> void:
 	offset.y=0
 	var distance:=offset.length()
 	sprite.flip_h=offset.x<0
-	var ranged:=archetype in ["mage","solar"]
+	var ranged:=uses_ranged_detection()
 	var camera:=get_viewport().get_camera_3d()
 	var in_view:=camera==null or camera.is_position_in_frustum(global_position+Vector3.UP)
 	var reach:=attack_range if ranged else 6.0
@@ -127,10 +131,10 @@ func _decide(delta: float) -> void:
 			anim_player.play("walk")
 			return
 	if ranged and in_view and distance<=attack_range and combat_line_clear(found_player.global_position):
-		var step:Vector3=_motion.spacing(offset,5.5 if archetype=="mage" else 5.0)
+		var step:Vector3=_motion.spacing(offset,7.0 if archetype=="mage" else 6.0)
 		_move_safely(step,movement_speed*0.55,delta)
 	else:
-		_move_safely(combat_approach_direction(found_player.global_position),movement_speed,delta)
+		_move_safely(combat_approach_direction(found_player.global_position,delta),movement_speed,delta)
 	if Vector2(velocity.x,velocity.z).length()>0.05:
 		if state!=&"walk":state=&"walk";anim_player.play("walk")
 	else:_play_idle()

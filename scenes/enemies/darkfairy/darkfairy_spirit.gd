@@ -1,5 +1,7 @@
 extends EnemyCharacter
 
+const CHASE_RANGE := 8.0
+
 var target: Node3D
 var state: StringName = &"summoned"
 var lifetime := 12.0
@@ -24,6 +26,13 @@ func _physics_process(delta: float) -> void:
 		return
 	var offset := target.global_position - global_position
 	offset.y = 0.0
+	if offset.length_squared() > CHASE_RANGE * CHASE_RANGE:
+		release_player()
+		stop_horizontal()
+		return
+	if not try_engage_player(target as Player) or not can_continue_chase(delta):
+		stop_horizontal()
+		return
 	velocity = offset.normalized() * movement_speed
 	move_and_slide()
 	sprite.flip_h = offset.x < 0.0
@@ -53,6 +62,7 @@ func _hurt() -> void:
 
 
 func _die() -> void:
+	release_player()
 	state = &"death"
 	$HitArea3D.set_deferred("monitoring", false)
 	$Direction/HurtArea3D.set_deferred("collision_layer", 0)

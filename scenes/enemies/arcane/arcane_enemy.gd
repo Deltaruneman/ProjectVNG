@@ -40,15 +40,19 @@ var zones: Array[Node3D] = []
 func _ready() -> void:
 	status_effects_immune = kind == "necromancer"
 	damage_stagger_enabled = kind not in ["executioner", "necromancer"]
+	if kind in ["executioner", "necromancer"]:
+		add_to_group("bosses")
 	super._ready()
 	tactics = preload("res://scenes/enemies/enemy_tactics.gd").new(self)
 	anim_player.animation_finished.connect(_on_animation_finished)
 	fallback_hurt_finished.connect(_on_fallback_finished)
 	anim_player.play("idle")
-	if kind in ["executioner", "necromancer"]:
-		add_to_group("bosses")
 	if kind == "summon":
 		_play(&"appear")
+
+
+func uses_ranged_detection() -> bool:
+	return kind == "wizard_1"
 
 
 func _physics_process(delta: float) -> void:
@@ -84,7 +88,7 @@ func _physics_process(delta: float) -> void:
 					_begin_attack(offset)
 				else:
 					if kind in ["wizard_1", "necromancer"]:
-						var step: Vector3 = tactics.spacing(offset, 3.5)
+						var step: Vector3 = tactics.spacing(offset, 5.0 if kind == "wizard_1" else 3.5)
 						velocity.x = step.x * movement_speed
 						velocity.z = step.z * movement_speed
 						_play(&"walk")
@@ -97,10 +101,10 @@ func _physics_process(delta: float) -> void:
 					attack_count += 1
 					tactics.begin(offset, kind == "executioner")
 					return
-				var approach := combat_approach_direction(found_player.global_position)
+				var approach := combat_approach_direction(found_player.global_position, delta)
 				velocity.x = approach.x * movement_speed
 				velocity.z = approach.z * movement_speed
-				_play(&"walk")
+				_play(&"idle" if approach.is_zero_approx() else &"walk")
 		else:
 			_play(&"idle")
 	_update_movement(delta)
@@ -139,6 +143,8 @@ func attack() -> void:
 		_spawn_summon()
 		return
 	if state not in [&"attack", &"attack2", &"skill"]:
+		return
+	if not has_boss_pursuit() and not _has_target():
 		return
 	if kind in ["wizard_1", "necromancer"]:
 		if attack_count % 2 == 0:
@@ -213,7 +219,6 @@ func _spawn_summon() -> void:
 		unit.exp_point_drop = 0
 		unit.position = get_parent().to_local(spawn_position)
 		get_parent().add_child(unit)
-		unit.found_player = found_player
 		summons.append(unit)
 		_summon_variant += 1
 		remaining -= 1
@@ -244,7 +249,6 @@ func _spawn_single_summon() -> void:
 		unit.exp_point_drop = 0
 		get_parent().add_child(unit)
 		unit.global_position = spawn_position
-		unit.found_player = found_player
 		summons.append(unit)
 		break
 	summon_timer = summon_cooldown
