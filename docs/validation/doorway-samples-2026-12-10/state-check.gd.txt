@@ -1,0 +1,69 @@
+extends SceneTree
+
+var failures := 0
+func _initialize() -> void:
+    call_deferred("run_check")
+func check(ok: bool, label: String) -> void:
+    print(("PASS " if ok else "FAIL ") + label)
+    if not ok: failures += 1
+func run_check() -> void:
+    var demo = load("res://levels/objects/doorway_samples/doorway_demo.tscn").instantiate()
+    root.add_child(demo)
+    current_scene = demo
+    await process_frame
+    await physics_frame
+    var door = demo.get_node("CastleDoorway")
+    var left = demo.get_node("MagicInactive")
+    var right = demo.get_node("MagicActive")
+    check(door.state == "closed" and door.get_node("PrototypeGeometry/LeftHinge/Leaf/LeafCollision").collision_layer == 1, "initial closed and solid")
+    check(ray_hits_door(demo, door), "closed ray intersects doorway")
+    check(left.state == "inactive" and left.get_node("PrototypeGeometry/CyanMintParticles").emitting == false, "initial inactive, no particles")
+    check(right.state == "active" and right.get_node("PrototypeGeometry/CyanMintParticles").emitting, "other instance loads active")
+    door.open()
+    door.open()
+    left.activate()
+    await create_timer(0.2).timeout
+    var midway = door.get_node("PrototypeGeometry/LeftHinge").rotation_degrees.y
+    check(midway > 0.0 and midway < 98.0, "hinge rotates through intermediate pose")
+    check(ray_hits_door(demo, door), "partly open doorway remains blocked")
+    door.close()
+    await create_timer(0.08).timeout
+    door.open()
+    await create_timer(1.0).timeout
+    check(door.state == "open" and abs(door.get_node("PrototypeGeometry/LeftHinge").rotation_degrees.y - 98.0) < 0.2, "reverse command reaches open")
+    check(door.get_node("PrototypeGeometry/LeftHinge/Leaf/LeafCollision").collision_layer == 0, "open leaf collider disabled")
+    await physics_frame
+    check(not ray_hits_door(demo, door), "open center passage has no collider")
+    check(left.state == "active" and right.state == "active", "independent portal instances")
+    var body := CharacterBody3D.new()
+    body.name = "PassageOccupant"
+    body.collision_layer = 2
+    body.collision_mask = 9
+    body.position = door.position + Vector3(0, 1.0, 0)
+    var shape := CollisionShape3D.new()
+    shape.shape = CapsuleShape3D.new()
+    body.add_child(shape)
+    demo.add_child(body)
+    await physics_frame
+    await physics_frame
+    door.close()
+    check(door.state == "open", "occupied passage defers close")
+    body.position = door.position + Vector3(0, 1.0, 4.0)
+    await physics_frame
+    await physics_frame
+    await create_timer(1.0).timeout
+    check(door.state == "closed" and door.get_node("PrototypeGeometry/LeftHinge/Leaf/LeafCollision").collision_layer == 1, "passage exit closes and restores collision")
+    left.deactivate()
+    await create_timer(1.1).timeout
+    check(left.state == "inactive" and not left.get_node("PrototypeGeometry/CyanMintParticles").emitting and right.state == "active", "deactivation leaves other instance active")
+    print("FAILURES=", failures)
+    quit(1 if failures else 0)
+
+func ray_hits_door(demo: Node3D, door: Node3D) -> bool:
+    var start = door.global_position + Vector3(0, 1.4, 2.4)
+    var end = door.global_position + Vector3(0, 1.4, -2.4)
+    var query = PhysicsRayQueryParameters3D.create(start, end)
+    return not demo.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+

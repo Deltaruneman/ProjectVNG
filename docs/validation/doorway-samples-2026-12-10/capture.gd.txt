@@ -1,0 +1,45 @@
+extends SceneTree
+
+func _initialize() -> void:
+    call_deferred("run_check")
+
+func run_check() -> void:
+    var demo = load("res://levels/objects/doorway_samples/doorway_demo.tscn").instantiate()
+    root.add_child(demo)
+    current_scene = demo
+    await process_frame
+    await process_frame
+    await create_timer(0.6).timeout
+    var castle = demo.get_node("CastleDoorway")
+    var left = demo.get_node("MagicInactive")
+    var right = demo.get_node("MagicActive")
+    print("INITIAL castle=", castle.state, " left=", left.state, " right=", right.state)
+    capture("01_initial")
+    castle.open()
+    left.activate()
+    right.deactivate()
+    await create_timer(0.25).timeout
+    print("MID castle=", castle.state, " angle=", castle.get_node("PrototypeGeometry/LeftHinge").rotation_degrees.y, " left=", left.state, " right=", right.state)
+    capture("02_mid")
+    castle.close()
+    left.deactivate()
+    right.activate()
+    await create_timer(0.13).timeout
+    castle.open()
+    left.activate()
+    await create_timer(1.35).timeout
+    print("FINAL castle=", castle.state, " angle=", castle.get_node("PrototypeGeometry/LeftHinge").rotation_degrees.y, " left=", left.state, " right=", right.state)
+    print("COLLISION closed? ", castle.get_node("PrototypeGeometry/LeftHinge/Leaf/LeafCollision").collision_layer)
+    capture("03_final")
+    castle.set_open_immediate(false)
+    left.set_active_immediate(false)
+    right.set_active_immediate(true)
+    await process_frame
+    print("RESET castle=", castle.state, " collision=", castle.get_node("PrototypeGeometry/LeftHinge/Leaf/LeafCollision").collision_layer)
+    capture("04_reset")
+    quit(0)
+
+func capture(label: String) -> void:
+    var path = "res://captures/" + label + ".png"
+    var error = root.get_texture().get_image().save_png(path)
+    print("CAPTURE ", path, " err=", error)

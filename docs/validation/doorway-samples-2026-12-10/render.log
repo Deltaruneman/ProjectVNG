@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 25.20.24.03.251024 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon 780M Graphics
+
+INITIAL castle=closed left=inactive right=active
+CAPTURE res://captures/01_initial.png err=0
+MID castle=opening angle=24.6926651000977 left=activating right=deactivating
+CAPTURE res://captures/02_mid.png err=0
+FINAL castle=open angle=97.9999923706055 left=active right=active
+COLLISION closed? 0
+CAPTURE res://captures/03_final.png err=0
+RESET castle=closed collision=1
+CAPTURE res://captures/04_reset.png err=0

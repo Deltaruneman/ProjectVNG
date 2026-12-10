@@ -1,0 +1,45 @@
+extends Node
+var failures:=0
+func _ready() -> void: call_deferred("run_check")
+func check(ok: bool,label: String) -> void:
+	print(("PASS " if ok else "FAIL ")+label)
+	if not ok: failures+=1
+func run_check() -> void:
+	GameManager.flags["bsm3_boss"]=true
+	GameManager.flags.erase("b3_garden_magic_portal_active")
+	var stage: Node3D=load("res://levels/level_1/basement_3.tscn").instantiate()
+	stage.get_node("BasementStory").free()
+	get_tree().root.add_child(stage)
+	get_tree().current_scene=stage
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	get_tree().paused=false
+	var player: Player=stage.get_node("Player")
+	player.global_position=Vector3(50,1,19)
+	player.velocity=Vector3.ZERO
+	stage.get_node("CameraRig").snap_to_target()
+	await get_tree().physics_frame
+	var hit:=player.move_and_collide(Vector3(18,0,0))
+	check(hit==null and player.global_position.x>67.5,"Player traverses post-boss hall")
+	var end_hit:=player.move_and_collide(Vector3(8,0,0))
+	check(end_hit!=null and player.global_position.x<73,"Player blocked at invisible floor edge")
+	player.global_position=Vector3(55,1,19)
+	await get_tree().physics_frame
+	var side_hit:=player.move_and_collide(Vector3(0,0,7))
+	check(side_hit!=null and player.global_position.z<23,"right side remains collidable")
+	player.global_position=Vector3(55,1,19)
+	await get_tree().physics_frame
+	var other_hit:=player.move_and_collide(Vector3(0,0,-7))
+	check(other_hit!=null and player.global_position.z>15,"left side remains collidable")
+	player.global_position=Vector3(63,1,19)
+	stage.get_node("CameraRig").snap_to_target()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("user://b3_hall_portal.png")
+	var exit=stage.get_node("B3/ExitToGarden")
+	check(absf(exit.get_node("MagicDoorway").global_position.z-19.0)<0.01,"portal centered on hall axis")
+	check(not exit._transitioning,"standing in hallway does not auto transition")
+	print("RESULT failures=",failures)
+	get_tree().quit(0 if failures==0 else 1)
+
+

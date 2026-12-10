@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://levels/objects/doorway_samples/main_gate_demo.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://levels/objects/doorway_samples/castle_main_gate.tscn" id="2_gate"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
+sky_top_color = Color(0.36, 0.58, 0.85, 1)
+sky_horizon_color = Color(0.72, 0.84, 0.92, 1)
+ground_horizon_color = Color(0.72, 0.84, 0.92, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="GardenEnvironment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.956, 0.956, 0.956, 1)
+ambient_light_energy = 0.56
+
+[node name="MainGateDemo" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("GardenEnvironment")
+
+[node name="MainGate" parent="." instance=ExtResource("2_gate")]
+
+[node name="FrontCamera" type="Camera3D" parent="."]
+position = Vector3(0, 3.9, 17)
+fov = 45.0
+current = true
+
+[node name="GameplayCamera" type="Camera3D" parent="."]
+position = Vector3(0, 12.5, 13)
+fov = 54.0
+
+[node name="GardenSun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, -3, 11, 5)
+light_energy = 0.286
+shadow_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 900.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 20

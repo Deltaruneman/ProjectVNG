@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://levels/objects/doorway_samples/magic_doorway.gd" id="1_script"]
+
+[node name="MagicDoorway" type="Node3D"]
+script = ExtResource("1_script")

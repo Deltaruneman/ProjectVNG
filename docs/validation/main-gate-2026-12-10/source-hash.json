@@ -1,0 +1,26 @@
+[
+  {
+    "file": "levels/objects/doorway_samples/castle_main_gate.gd",
+    "source_sha256": "052096a51ec9119b16c4f3a6dfec3d01f1ee14e063c170763af8aff6f52f5f25",
+    "trial_sha256": "052096a51ec9119b16c4f3a6dfec3d01f1ee14e063c170763af8aff6f52f5f25",
+    "match": true
+  },
+  {
+    "file": "levels/objects/doorway_samples/castle_main_gate.tscn",
+    "source_sha256": "1f5cc33ccf341ba65caad9be139e6faae9d60f63fd4890eca1d6a6ba631cc7c9",
+    "trial_sha256": "1f5cc33ccf341ba65caad9be139e6faae9d60f63fd4890eca1d6a6ba631cc7c9",
+    "match": true
+  },
+  {
+    "file": "levels/objects/doorway_samples/main_gate_demo.gd",
+    "source_sha256": "5f3c7bce24e0ec028e45c16cb51ca0b534c5c328902a4a9c7edc483b47ce5d30",
+    "trial_sha256": "5f3c7bce24e0ec028e45c16cb51ca0b534c5c328902a4a9c7edc483b47ce5d30",
+    "match": true
+  },
+  {
+    "file": "levels/objects/doorway_samples/main_gate_demo.tscn",
+    "source_sha256": "3145b7b81e527ab6f590a395b686d786e509d3f55d0949fd422c45a3de6c0ac2",
+    "trial_sha256": "3145b7b81e527ab6f590a395b686d786e509d3f55d0949fd422c45a3de6c0ac2",
+    "match": true
+  }
+]

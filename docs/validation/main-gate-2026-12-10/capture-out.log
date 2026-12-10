@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 25.20.24.03.251024 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon 780M Graphics
+
+CAPTURE main_gate_front_closed 0
+MID state=opening angle=41.2898826599121
+CAPTURE main_gate_front_opening 0
+CAPTURE main_gate_front_open 0
+CAPTURE main_gate_gameplay_open 0
+CAPTURE main_gate_gameplay_closed 0
+RESULT state=closed

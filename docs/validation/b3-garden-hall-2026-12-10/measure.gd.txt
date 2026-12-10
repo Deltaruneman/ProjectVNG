@@ -1,0 +1,41 @@
+extends Node
+func _ready() -> void:
+	call_deferred("run_check")
+func run_check() -> void:
+	for stage_name in ["basement_1", "basement_2", "basement_3"]:
+		var path: String = "res://levels/level_1/" + stage_name + ".tscn"
+		var stage: Node = load(path).instantiate()
+		var floor: GridMap = stage.find_child("Floor", true, false)
+		var wall: GridMap = stage.find_child("Wall", true, false)
+		if stage_name == "basement_3": print("PORTAL_BASE_ITEM ", wall.mesh_library.get_item_name(198), " bounds=",wall.mesh_library.get_item_mesh(198).get_aabb())
+		if stage_name == "basement_3": print("WALL_MESH_AABB ", wall.mesh_library.get_item_mesh(182).get_aabb(), " SHAPES ", wall.mesh_library.get_item_shapes(182))
+		print("STAGE ",stage_name," floor=",floor.get_path()," cell=",floor.cell_size," wall=",wall.get_path())
+		var rows := {}
+		for c: Vector3i in floor.get_used_cells():
+			if c.y != 0: continue
+			if not rows.has(c.z): rows[c.z]=[]
+			rows[c.z].append(c.x)
+		var zs := rows.keys()
+		zs.sort()
+		for z in zs:
+			var xs: Array = rows[z]
+			xs.sort()
+			if stage_name == "basement_3" and xs[xs.size()-1] < 16: continue
+			var runs := []
+			var a: int = xs[0]
+			var b: int = a
+			for x in xs.slice(1):
+				if x != b+1:
+					runs.append("%s..%s" %[a,b]); a=x
+				b=x
+			runs.append("%s..%s" %[a,b])
+			print("ROW z=",z," runs=",",".join(runs))
+		if stage_name == "basement_3":
+			for c: Vector3i in wall.get_used_cells():
+				if c.x>=17 and c.x<=38 and c.z>=4 and c.z<=15:
+					print("WALL ",c," item=",wall.get_cell_item(c)," name=",wall.mesh_library.get_item_name(wall.get_cell_item(c)))
+		stage.free()
+	get_tree().quit()
+
+
+

@@ -1,0 +1,20 @@
+extends Node
+func _ready() -> void: call_deferred("run_check")
+func ray(a: Vector3,b: Vector3) -> Vector3:
+	return get_viewport().world_3d.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a,b,1)).get("position",Vector3.ZERO)
+func run_check() -> void:
+	for name in ["basement_1","basement_2"]:
+		var stage: Node3D = load("res://levels/level_1/"+name+".tscn").instantiate()
+		var story := stage.get_node_or_null("BasementStory")
+		if story: story.free()
+		get_tree().root.add_child(stage)
+		get_tree().current_scene=stage
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var center := Vector3(17,2,31) if name=="basement_1" else Vector3(45,2,25)
+		var a:=ray(center,center+Vector3(-12,0,0))
+		var b:=ray(center,center+Vector3(12,0,0))
+		print("STANDARD ",name," a=",a," b=",b," clear=",b.x-a.x)
+		stage.queue_free()
+		await get_tree().process_frame
+	get_tree().quit()

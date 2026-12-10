@@ -1,0 +1,4 @@
+WARNING: OBJ: Ambient light for material 'texture' is ignored in PBR
+   at: _parse_material_library (editor/import/3d/resource_importer_obj.cpp:60)
+ERROR: Couldn't open MTL file 'res://assets/vendor/KayKit_Dungeon/Assets/obj/floor_tile_small.mtl', it may not exist or not be readable.
+   at: _parse_material_library (editor/import/3d/resource_importer_obj.cpp:44)

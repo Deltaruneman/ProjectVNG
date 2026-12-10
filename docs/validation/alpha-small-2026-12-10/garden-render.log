@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.22024.3004)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS initial empty sell list, right detail retained
+PASS empty sell has no stale selection
+CAPTURE=E:/Test/ProjectVNG/.alpha-small-trial/profile/Roaming/ArcanaMeleeN124/alpha-merchant-empty.png ERR=0
+SELL_SIZES=(928.0, 568.0) -> (928.0, 568.0) UI_ROOT=(960.0, 600.0) VIEWPORT=(480.0, 300.0)
+PASS reopen empty Sell keeps geometry
+PASS sellable potion appears
+PASS sale requires confirmation
+PASS cancel retains item
+PASS last sale removes one item and credits existing price
+PASS last sale clears list and selection
+PASS focus leaves removed sell card
+PASS return to Sell stays empty
+PASS bought seeds visible in Inventory-backed farm stock
+PASS real F opens selected empty plot
+PASS positive seed choices only; harvest summary removed
+CAPTURE=E:/Test/ProjectVNG/.alpha-small-trial/profile/Roaming/ArcanaMeleeN124/alpha-seed-menu.png ERR=0
+PASS seed button name/count and readable width
+BUTTON_WIDTH=524.0 PANEL_WIDTH=560.0 CHOICES=(524.0, 118.0) MIN=(440.0, 0.0) CONTENT=(524.0, 118.0) SCROLL=(524.0, 341.0) BODY=(524.0, 341.0) VERTICAL=true
+PASS cancel does not plant or spend
+PASS one press plants correct crop/plot and spends one seed
+PASS repeated callback cannot spend twice
+PASS exhausted broccoli omitted, cucumber remains
+PASS second seed plants own crop and spends last one
+PASS no-stock message with no seed button
+PASS close no-stock menu leaves plot empty
+ALPHA_SMALL_GARDEN_RESULT 21/21 FAILURES=0
+ERROR: 25 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

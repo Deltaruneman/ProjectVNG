@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS initially closed and solid
+PASS symmetric 4.86m hinge span
+PASS Gothic apex 7.12m
+PASS closed center passage blocks
+PASS mid-swing symmetric leaves
+PASS reverse reaches open without reset
+PASS open leaf collision disabled
+PASS open passage has no invisible blocker
+PASS occupied passage defers close
+PASS leaving passage closes and restores collision
+PASS two instances keep separate state
+PASS open-initialized instance has clear leaves
+RESULT failures=0

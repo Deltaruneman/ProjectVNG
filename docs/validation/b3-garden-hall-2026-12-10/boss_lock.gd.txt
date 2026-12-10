@@ -1,0 +1,16 @@
+extends Node
+func _ready() -> void: call_deferred("run_check")
+func run_check() -> void:
+	GameManager.flags.erase("bsm3_boss")
+	GameManager.flags.erase("b3_garden_magic_portal_active")
+	var stage: Node3D = load("res://levels/level_1/basement_3.tscn").instantiate()
+	stage.get_node("BasementStory").free()
+	get_tree().root.add_child(stage)
+	get_tree().current_scene=stage
+	await get_tree().physics_frame
+	var gate=stage.get_node("B3/BossRoom/Gates/Exit1")
+	var portal=stage.get_node("B3/ExitToGarden")
+	print("PASS boss exit gate closed" if not gate.is_open else "FAIL boss exit gate open")
+	portal._interact()
+	print("PASS portal locked before boss" if portal.get_node("MagicDoorway").state=="inactive" else "FAIL portal unlocked early")
+	get_tree().quit(0 if not gate.is_open and portal.get_node("MagicDoorway").state=="inactive" else 1)
