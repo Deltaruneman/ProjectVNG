@@ -1,4 +1,6 @@
 extends CanvasLayer
+
+const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
 ## Original Dark Fairy treatment: native HP texture and plain name, without a menu panel.
 const CATALOG := preload("res://scripts/boss_catalog.gd")
 var actor: EnemyCharacter
@@ -83,4 +85,4 @@ func refresh() -> void:
 	elif "enraged" in actor and actor.get("enraged"): suffix = " / ENRAGED"
 	if "shield_hits" in actor and actor.get("shield_hits") > 0: suffix += " / SHIELD"
 	title.text = str(CATALOG.profile(actor)[0]) + suffix
-	amount.text = "%s / %s" % [snappedf(actor.health,0.1),actor.max_health]
+	amount.text = "%s / %s" % [COMBAT_STATS.text(actor.health),COMBAT_STATS.text(actor.max_health)]

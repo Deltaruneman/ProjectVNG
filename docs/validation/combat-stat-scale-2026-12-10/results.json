@@ -1,0 +1,26 @@
+[
+  {
+    "lane": "Headless",
+    "result": "COMBAT_STAT_SCALE_RESULT 35/35 FAILURES=0",
+    "exit": 0,
+    "scriptErrors": false
+  },
+  {
+    "lane": "Scale",
+    "result": "COMBAT_STAT_SCALE_RESULT 35/35 FAILURES=0",
+    "exit": 0,
+    "scriptErrors": false
+  },
+  {
+    "lane": "Tree",
+    "result": "SIMPLIFIED_SKILL_TREE_RESULT 125/125 FAILURES=0",
+    "exit": 0,
+    "scriptErrors": false
+  },
+  {
+    "lane": "Health",
+    "result": "MAX_HEALTH_UPGRADE_RESULT 10/10 FAILURES=0",
+    "exit": 0,
+    "scriptErrors": false
+  }
+]

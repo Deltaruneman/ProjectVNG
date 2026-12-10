@@ -1,0 +1,182 @@
+[
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/baseline.json",
+    "purpose": "source/cache baseline before implementation"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/scripts/base_character.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/scripts/item_catalog.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/scenes/player/player.tscn.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/scenes/objects/poison_potion.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/ui/player_hud.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/ui/boss_health_hud.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/ui/inventory_menu.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/ui/skill_descriptions.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/ui/skill_tree_layout.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/ui/segmented_health_bar.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/tests/skill_tree_simplified_check.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/before/tests/max_health_upgrade_check.gd.txt",
+    "purpose": "exact pre-change source snapshot for review"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/run-checks.ps1",
+    "purpose": "reproducible private-save Godot runner"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/trial-paths.json",
+    "purpose": "engine/disposable project/private user paths"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Headless-stdout.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Headless-stderr.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Headless-pid.txt",
+    "purpose": "native OS exit status or process identifier"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Headless-native.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Headless-exit.txt",
+    "purpose": "native OS exit status or process identifier"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/screenshots/scale-dealt.png",
+    "purpose": "native rendered viewport evidence (selected images inspected)"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/screenshots/scale-hud.png",
+    "purpose": "native rendered viewport evidence (selected images inspected)"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/screenshots/scale-received.png",
+    "purpose": "native rendered viewport evidence (selected images inspected)"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/screenshots/scale-inventory.png",
+    "purpose": "native rendered viewport evidence (selected images inspected)"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Scale-stdout.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Scale-stderr.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Scale-pid.txt",
+    "purpose": "native OS exit status or process identifier"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Scale-native.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Scale-exit.txt",
+    "purpose": "native OS exit status or process identifier"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Tree-stdout.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Tree-stderr.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Tree-pid.txt",
+    "purpose": "native OS exit status or process identifier"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Tree-native.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Tree-exit.txt",
+    "purpose": "native OS exit status or process identifier"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Health-stdout.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Health-stderr.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Health-pid.txt",
+    "purpose": "native OS exit status or process identifier"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Health-native.log",
+    "purpose": "final native result and diagnostic log"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/Health-exit.txt",
+    "purpose": "native OS exit status or process identifier"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/source-hashes.json",
+    "purpose": "sixteen exact runtime source/trial SHA256 comparisons"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/preservation-results.json",
+    "purpose": "original configuration/cache preservation SHA256 comparison"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/results.json",
+    "purpose": "four-lane final assertions/exit/script-error results"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/README.txt",
+    "purpose": "reproduction, observed results, architecture and limitations"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/manifest.json",
+    "purpose": "complete evidence-file purpose inventory"
+  },
+  {
+    "file": "docs/validation/combat-stat-scale-2026-12-10/diff-check.txt",
+    "purpose": "final whitespace verification status"
+  }
+]

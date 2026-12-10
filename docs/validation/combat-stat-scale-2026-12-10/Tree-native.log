@@ -1,0 +1,170 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:117)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:55)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS fresh Player has neutral tier1
+PASS native book opens and pauses
+PASS wind form chosen via book costs1SP
+PASS wind form immediately changes Player/weapon to tier2
+PASS wind selection does not invent learned skills
+PASS wind book has exactly3 skills without side purchases
+PASS wind prerequisite locks follow three-skill chain
+PASS active_wind_3 retired purchase rejected
+PASS active_wind_4 retired purchase rejected
+PASS ultimate_wind_1 retired purchase rejected
+PASS wind first skill auto equipsZ with exact cost
+PASS wind actual Player routesZ without slot picker
+PASS wind second skill auto equipsX
+PASS wind actual Player routesX and refuses swapping
+PASS wind ultimate still needs4SP
+PASS wind ultimate auto equipsC with exact cost
+PASS wind ultimate immediately changes Player to tier3
+PASS wind no repeat spend or retired ultimate selection
+PASS wind retainedC is ready with existing rage/cooldown rules
+PASS wind save/load retains all three fixed slots/tier
+PASS wind equip +1 elemental damage charm
+PASS wind projectile description includes actual ATK/element/sharpness/equipment/buff scale
+PASS Wind buff described as buff, not damage
+PASS wind C description uses actual ultimate multiplier/flat bonus without character element rank
+PASS active_wind_1 concise numeric cooldown description
+PASS active_wind_2 concise numeric cooldown description
+PASS ultimate_wind_2 concise numeric cooldown description
+PASS wind respec refunds exact7SP and restores neutral
+PASS fire form chosen via book costs1SP
+PASS fire form immediately changes Player/weapon to tier2
+PASS fire selection does not invent learned skills
+PASS fire book has exactly3 skills without side purchases
+PASS fire prerequisite locks follow three-skill chain
+PASS active_fire_3 retired purchase rejected
+PASS active_fire_4 retired purchase rejected
+PASS ultimate_fire_1 retired purchase rejected
+PASS fire first skill auto equipsZ with exact cost
+PASS fire actual Player routesZ without slot picker
+PASS fire second skill auto equipsX
+PASS fire actual Player routesX and refuses swapping
+PASS fire ultimate still needs4SP
+PASS fire ultimate auto equipsC with exact cost
+PASS fire ultimate immediately changes Player to tier3
+PASS fire no repeat spend or retired ultimate selection
+PASS fire retainedC is ready with existing rage/cooldown rules
+PASS fire save/load retains all three fixed slots/tier
+PASS fire equip +1 elemental damage charm
+PASS fire projectile description includes actual ATK/element/sharpness/equipment/buff scale
+PASS fire X description multiplies rank/gear bonus in correct order
+PASS fire C description uses actual ultimate multiplier/flat bonus without character element rank
+PASS active_fire_1 concise numeric cooldown description
+PASS active_fire_2 concise numeric cooldown description
+PASS ultimate_fire_2 concise numeric cooldown description
+PASS book skill in bounds (1280, 720) Hỏa Cầu
+PASS book skill in bounds (1280, 720) Ma Hỏa
+PASS book skill in bounds (1280, 720) Hỏa Thần
+PASS selected fire ultimate shows readable scaling/cost at (1280, 720)
+PASS book skill in bounds (540, 960) Hỏa Cầu
+PASS book skill in bounds (540, 960) Ma Hỏa
+PASS book skill in bounds (540, 960) Hỏa Thần
+PASS selected fire ultimate shows readable scaling/cost at (540, 960)
+PASS fire respec refunds exact7SP and restores neutral
+PASS ice form chosen via book costs1SP
+PASS ice form immediately changes Player/weapon to tier2
+PASS ice selection does not invent learned skills
+PASS ice book has exactly3 skills without side purchases
+PASS ice prerequisite locks follow three-skill chain
+PASS active_ice_3 retired purchase rejected
+PASS active_ice_4 retired purchase rejected
+PASS ultimate_ice_1 retired purchase rejected
+PASS ice first skill auto equipsZ with exact cost
+PASS ice actual Player routesZ without slot picker
+PASS ice second skill auto equipsX
+PASS ice actual Player routesX and refuses swapping
+PASS ice ultimate still needs4SP
+PASS ice ultimate auto equipsC with exact cost
+PASS ice ultimate immediately changes Player to tier3
+PASS ice no repeat spend or retired ultimate selection
+PASS ice retainedC is ready with existing rage/cooldown rules
+PASS ice save/load retains all three fixed slots/tier
+PASS ice equip +1 elemental damage charm
+PASS ice projectile description includes actual ATK/element/sharpness/equipment/buff scale
+PASS ice X description multiplies rank/gear bonus in correct order
+PASS ice C description uses actual ultimate multiplier/flat bonus without character element rank
+PASS active_ice_1 concise numeric cooldown description
+PASS active_ice_2 concise numeric cooldown description
+PASS ultimate_ice_2 concise numeric cooldown description
+PASS ice respec refunds exact7SP and restores neutral
+PASS lightning form chosen via book costs1SP
+PASS lightning form immediately changes Player/weapon to tier2
+PASS lightning selection does not invent learned skills
+PASS lightning book has exactly3 skills without side purchases
+PASS lightning prerequisite locks follow three-skill chain
+PASS active_lightning_3 retired purchase rejected
+PASS active_lightning_4 retired purchase rejected
+PASS ultimate_lightning_1 retired purchase rejected
+PASS lightning first skill auto equipsZ with exact cost
+PASS lightning actual Player routesZ without slot picker
+PASS lightning second skill auto equipsX
+PASS lightning actual Player routesX and refuses swapping
+PASS lightning ultimate still needs4SP
+PASS lightning ultimate auto equipsC with exact cost
+PASS lightning ultimate immediately changes Player to tier3
+PASS lightning no repeat spend or retired ultimate selection
+PASS lightning retainedC is ready with existing rage/cooldown rules
+PASS lightning save/load retains all three fixed slots/tier
+PASS lightning equip +1 elemental damage charm
+PASS lightning projectile description includes actual ATK/element/sharpness/equipment/buff scale
+PASS lightning X description multiplies rank/gear bonus in correct order
+PASS lightning C description uses actual ultimate multiplier/flat bonus without character element rank
+PASS active_lightning_1 concise numeric cooldown description
+PASS active_lightning_2 concise numeric cooldown description
+PASS ultimate_lightning_2 concise numeric cooldown description
+PASS lightning respec refunds exact7SP and restores neutral
+PASS old save refunds exactly9SP and retains total27
+PASS old save preserves character/retained skills and removes retired purchases
+PASS old swapped slots/ultimate normalize toZXC
+PASS unrelated save flags preserved
+PASS saved migration cannot refund twice
+PASS old room-entry snapshot normalizes/refunds exact once and publishes appearance
+PASS repeated checkpoint restore cannot accumulate refunds
+PASS respec after migration returns retained spending without double refund
+PASS legacy save without spending refunds original rank basis
+PASS shared identity is exactly The Unknown
+PASS closing book releases owned pause
+SIMPLIFIED_SKILL_TREE_RESULT 125/125 FAILURES=0

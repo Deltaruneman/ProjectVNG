@@ -1,6 +1,8 @@
 class_name PlayerHUD
 extends CanvasLayer
 
+const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
+
 const STATUS_ICONS := preload("res://scripts/status_icons.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
 const MOBILE_ART := preload("res://ui/arcana_theme.gd")
@@ -461,8 +463,8 @@ func _refresh_potion_buffs() -> void:
 	_potion_badges["protection_potion"].visible = shield_active
 	_potion_badges["strength_potion"].visible = player.potion_strength_remaining > 0.0
 	if shield_active:
-		_potion_seconds["protection_potion"].text = "%ds · %s/%d" % [
-			ceili(player.potion_shield_remaining), player.potion_shield_health, player.potion_shield_capacity]
+		_potion_seconds["protection_potion"].text = "%ds · %s/%s" % [
+			ceili(player.potion_shield_remaining), COMBAT_STATS.text(player.potion_shield_health), COMBAT_STATS.text(player.potion_shield_capacity)]
 		_potion_shield_bar.max_value = player.potion_shield_capacity
 		_potion_shield_bar.value = player.potion_shield_health
 	_potion_seconds["strength_potion"].text = "%ds" % ceili(player.potion_strength_remaining)
@@ -1341,7 +1343,7 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 func _refresh(current: float, maximum: int, animate: bool) -> void:
 	_bar.max_value = maximum
 	if _label != null:
-		_label.text = "%s / %d" % [str(snappedf(current, 0.1)).trim_suffix(".0"), maximum]
+		_label.text = "%s / %s" % [COMBAT_STATS.text(current), COMBAT_STATS.text(maximum)]
 	_critical_health_active = maximum > 0 and current > 0 and current * 3 <= maximum
 	if _low_health_warning != null:
 		_low_health_warning.visible = _critical_health_active and not _skill_tree_is_open

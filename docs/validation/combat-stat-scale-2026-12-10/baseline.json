@@ -1,0 +1,28 @@
+{
+  "files": [
+    "scripts/base_character.gd",
+    "scenes/player/player.tscn",
+    "scenes/objects/poison_potion.gd",
+    "ui/player_hud.gd",
+    "ui/boss_health_hud.gd",
+    "ui/inventory_menu.gd",
+    "ui/skill_descriptions.gd",
+    "ui/skill_tree_layout.gd",
+    "ui/segmented_health_bar.gd",
+    "scripts/item_catalog.gd"
+  ],
+  "preserve": [
+    {
+      "file": "project.godot",
+      "sha256": "caf080d077f47c9e83ce81867a8fb3990055ad41431d71707bc49144a78c7faf"
+    },
+    {
+      "file": ".godot/uid_cache.bin",
+      "sha256": "9d270ca31030d49f1956c63ae9c7049068ef1da8a9d23ee3d305420870ca459b"
+    },
+    {
+      "file": ".godot/scene_groups_cache.cfg",
+      "sha256": "9c58c921dff8990aeb5c32dbfcfe1b52f8b414872c1a77de879304e8235f6206"
+    }
+  ]
+}

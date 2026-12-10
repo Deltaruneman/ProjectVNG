@@ -1,6 +1,8 @@
 class_name BaseCharacter
 extends CharacterBody3D
 
+const DAMAGE_NUMBERS := preload("res://ui/combat_damage_number.gd")
+
 ## The Y-axis rotation of the Direction node for each facing direction. A character's front is its
 ## local +Z (Vector3.MODEL_FRONT) and the topdown camera sits toward +Z, so yaw 0 faces "down"
 ## (toward the camera) and PI faces "up".
@@ -221,7 +223,12 @@ func _on_changed_direction() -> void:
 func take_damage(damage: float) -> void:
 	if invincible:
 		return
+	var previous_health := health
 	health -= damage
+	show_damage_number(previous_health - health)
+
+func show_damage_number(lost_health: float) -> void:
+	DAMAGE_NUMBERS.show_hit(self, lost_health)
 
 ## The facing vector, in the XZ plane.
 func forward() -> Vector3:

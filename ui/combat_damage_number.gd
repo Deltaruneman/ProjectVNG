@@ -1,0 +1,61 @@
+extends Label
+## Scene-owned, bounded feedback survives the hit actor's death and pauses with gameplay.
+const STATS := preload("res://scripts/combat_stats.gd")
+const LIFETIME := 0.85
+const MAX_NUMBERS := 64
+const GROUP := &"combat_damage_numbers"
+var anchor := Vector3.ZERO
+var age := 0.0
+var lane := 0.0
+
+static func show_hit(actor: Node3D, lost_health: float) -> void:
+	if lost_health <= 0.0 or not actor.is_inside_tree() or not actor.is_visible_in_tree():
+		return
+	var scene := actor.get_tree().current_scene
+	var camera := actor.get_viewport().get_camera_3d()
+	if scene == null or camera == null:
+		return
+	var point := actor.global_position + Vector3.UP * 2.0
+	var sprite := actor.get_node_or_null("Sprite3D") as Sprite3D
+	if sprite != null:
+		point = sprite.to_global(Vector3(0.0, sprite.get_aabb().end.y + 0.25, 0.0))
+	if camera.is_position_behind(point) or not actor.get_viewport().get_visible_rect().has_point(camera.unproject_position(point)):
+		return
+	var layer := scene.get_node_or_null("CombatDamageNumbers") as CanvasLayer
+	if layer == null:
+		layer = CanvasLayer.new()
+		layer.name = "CombatDamageNumbers"
+		layer.layer = 31
+		scene.add_child(layer)
+	var live := actor.get_tree().get_nodes_in_group(GROUP)
+	if live.size() >= MAX_NUMBERS:
+		# Remove the oldest immediately, so a same-frame burst is bounded too.
+		live[0].free()
+	var label := new()
+	label.name = "DamageNumber"
+	label.text = STATS.text(lost_health)
+	label.anchor = point
+	label.lane = float(layer.get_meta("hit_sequence", 0) % 3 - 1) * 12.0
+	layer.set_meta("hit_sequence", int(layer.get_meta("hit_sequence", 0)) + 1)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", 19)
+	label.add_theme_color_override("font_color", Color("ff625a") if actor.is_in_group("player") else Color("ffe08a"))
+	label.add_theme_color_override("font_outline_color", Color("21121d"))
+	label.add_theme_constant_override("outline_size", 4)
+	label.set_meta("lost_health", lost_health)
+	layer.add_child(label)
+	label.add_to_group(GROUP)
+	label._process(0.0)
+
+func _process(delta: float) -> void:
+	age += delta
+	if age >= LIFETIME:
+		queue_free()
+		return
+	var camera := get_viewport().get_camera_3d()
+	visible = camera != null and not camera.is_position_behind(anchor)
+	if not visible:
+		return
+	var screen := camera.unproject_position(anchor)
+	position = (screen + Vector2(lane - size.x * 0.5, -size.y - age * 42.0)).round()
+	modulate.a = clampf((LIFETIME - age) / 0.3, 0.0, 1.0)

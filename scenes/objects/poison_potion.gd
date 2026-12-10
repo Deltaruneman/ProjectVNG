@@ -173,9 +173,12 @@ func _tick_player_infection() -> void:
 		# This periodic cost uses HP directly. Lethal damage uses the normal
 		# Player death entry point, including the checkpoint/respawn path.
 		if _player.health == 1:
+			_player.show_damage_number(_player.health)
 			_player.die()
 			return
+		var previous_health: float = _player.health
 		_player.health -= 1
+		_player.show_damage_number(previous_health - _player.health)
 	if gameplay_time + EPSILON >= infection_until:
 		_clear_infection()
 

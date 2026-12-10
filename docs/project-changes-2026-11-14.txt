@@ -36924,3 +36924,87 @@ Evidence file purposes — skill-only copy refinement:
 - docs/validation/skill-tree-description-simple-2026-12-10/skill_tree_layout.gd.before.txt — Exact pre-refinement book source.
 - docs/validation/skill-tree-description-simple-2026-12-10/source-hashes.json — Two exact runtime source/trial hashes.
 - docs/validation/skill-tree-description-simple-2026-12-10/trial-paths.json — Existing disposable project/engine/private user path.
+
+
+## Combat stat scale and floating damage — 2026-12-10 (before implementation)
+Owner Bao; direct user request and clarification: starting Player displays 100 HP, all other HP/damage/healing/shield bonuses use ten times the previous scale. Shared BaseCharacter presentation affects enemies under this explicit request; enemy AI/stats/resources unchanged. No independent owner/reviewer sign-off inferred. Baseline build3 clean.
+Architecture: retain normalized combat/save units; one shared presentation converter maps one internal HP/damage to ten displayed units. Player native base capacity changes 5->10 (display100), the one intentional balance increase requested. This is presentation-unit conversion, not a rewrite of persisted health, attack formulas, timers, speed, percentages, stamina or rage. Existing saves retain their normalized absolute HP; no automatic heal on Continue.
+Scope: scripts/combat_stats.gd conversion; ui/combat_damage_number.gd bounded world-anchored temporary labels; scripts/base_character.gd actual-damage hook; scenes/objects/poison_potion.gd direct poison-loss feedback; Player base scene; HUD/shield/boss/inventory/skill/item text and segmented-bar comment; focused native fixture, isolated runner/evidence and cumulative ledger.
+AC: fresh actual Player100/100; damage1->10, fractional0.5->5, lethal popup capped to HP actually lost; red Player/gold enemy numbers rise and expire independent of dead actor, bounded count, camera projection, pause, no number on invincibility/parry/full absorption/heal/initialization; direct poison damage included. Skill/equipment/current stats, costs/burn/heal/enchant and shield text agree; unaffected time/range/percentage/resource values. Save/checkpoint normalized serialization retains compatibility. Checks: scoped diff, native actual Player/enemy/HUD and skill scaling fixtures in disposable/private-user Godot project; rendered captures inspected, cleanup and baseline hashes checked. Full campaign/physical mobile/Web/performance/independent review remain separate. No generator/cache hand edit/production-save/commit/push.
+Status: implementing; runtime unverified.
+
+
+### Combat stat scale — implemented and controlled-runtime verified2026-12-10
+[x] Fresh Player100HP; other HP/damage/heal/shield/equipment/skill text x10 through normalized display conversion. Player native base5->10 is the intentional requested balance increase. Actual red received/gold dealt floating numbers use actual HP loss; full shield/parry/invincibility/heal/initialization emit none; direct poison covered,64label cap,0.85s lifetime/pause/world projection/actor-deletion cleanup. Normalized save schema retained; old absoluteHP preserved without autoheal.
+[x] Godot4.7.2 Compatibility/ANGLE private-user rendered integration35/35, skill-book/scaling125/125, maxHP upgrade10/10 =170passing assertions, plus headless integration35/35; all4OSexits0, no Script/Parse/Compile/Shader Error. Sixteen source/trial hashes match; source project/cache3hashes unchanged. Final gold10/red5/armor+20 captures inspected (actual OS viewport2880x1800). git diff --check passes with CRLF normalization warnings.
+[ ] Full natural campaign/balance/all enemy/boss paths, portrait/physical mobile/Web/Safari/export/performance and independent owner/reviewer/art acceptance not verified. Historical fiveHP fixtures not rerun/rebaselined. Existing vendor UID fallback/cheat anchor and shutdown GL/font/ObjectDB/resource diagnostics persist. No independent teammate sign-off, generator/cache hand edit/production-save/commit/push. Initial30/30 checks extended to final35/35 for poison/inventory/private JSONHP round-trip; no runtime failure.
+Shared integration: common BaseCharacter presentation applies to Player/enemies without changing AI/resources/hit routing; direct poison hook preserves old rules. Combat/save calculations stay normalized (1->10display); unchanged timers/ranges/speeds/percentages/stamina/rage. Review boundary Bao presentation/combat and common enemy display under explicit user scope, no teammate approval invented. Evidence/reproduction: docs/validation/combat-stat-scale-2026-12-10/README.txt and manifest.json.
+
+Included files and purpose — combat stat scale:
+- scripts/combat_stats.gd — shared normalized-to-displayed x10 conversion and fractional formatting
+- ui/combat_damage_number.gd — bounded scene-owned world-projected red/gold damage labels and pause/expiry lifecycle
+- scripts/base_character.gd — emit floating number after confirmed actual health loss for Player/enemies
+- scenes/objects/poison_potion.gd — add actual-loss feedback to direct Player infection tick and lethal tick
+- scenes/player/player.tscn — native baseHP5->10, displayed100 per explicit user choice
+- ui/player_hud.gd — scale current/maxHP and potion shield text
+- ui/boss_health_hud.gd — scale prepared boss numericHP text, preserve its existing hidden policy
+- ui/inventory_menu.gd — scale actual ATK/maxHP/equipment/skill damage bonus fields
+- ui/skill_descriptions.gd — scale live damage, HP cost, burn and Wind buff text; preserve formulas/time/rage
+- ui/skill_tree_layout.gd — scale fixed HP/attack/heal/burn prose, unchanged SP/ranks/time/movement
+- ui/segmented_health_bar.gd — document each divider represents10 displayedHP; retain normalized fill
+- scripts/item_catalog.gd — scale item/enchant/heal/revive/evolution prose; preserve normalized tuning
+- tests/combat_stat_scale_check.gd — 35 integrated runtime assertions and actual rendered captures with private-save guard
+- tests/combat_stat_scale_check.tscn — load focused native integration fixture
+- tests/skill_tree_simplified_check.gd — update existing damage/HP/buff description expectations for x10 display units
+- tests/max_health_upgrade_check.gd — update existing HUD expectation and allow recorded disposable trial guard
+- specs/001-integrate-basement-stage/spec.md — record latest user requirement and normalized-unit architecture
+- specs/001-integrate-basement-stage/tasks.md — record pre-implementation scope/AC, final status/evidence/limits
+- specs/001-integrate-basement-stage/validation.md — record observed runtime results and unresolved checks
+- docs/project-changes-2026-11-14.txt — cumulative task/file/integration/verification/error/limitations ledger
+
+Evidence files and purpose — combat stat scale:
+- docs/validation/combat-stat-scale-2026-12-10/baseline.json — source/cache baseline before implementation
+- docs/validation/combat-stat-scale-2026-12-10/before/scripts/base_character.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/scripts/item_catalog.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/scenes/player/player.tscn.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/scenes/objects/poison_potion.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/ui/player_hud.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/ui/boss_health_hud.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/ui/inventory_menu.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/ui/skill_descriptions.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/ui/skill_tree_layout.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/ui/segmented_health_bar.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/tests/skill_tree_simplified_check.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/before/tests/max_health_upgrade_check.gd.txt — exact pre-change source snapshot for review
+- docs/validation/combat-stat-scale-2026-12-10/run-checks.ps1 — reproducible private-save Godot runner
+- docs/validation/combat-stat-scale-2026-12-10/trial-paths.json — engine/disposable project/private user paths
+- docs/validation/combat-stat-scale-2026-12-10/Headless-stdout.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Headless-stderr.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Headless-pid.txt — native OS exit status or process identifier
+- docs/validation/combat-stat-scale-2026-12-10/Headless-native.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Headless-exit.txt — native OS exit status or process identifier
+- docs/validation/combat-stat-scale-2026-12-10/screenshots/scale-dealt.png — native rendered viewport evidence (selected images inspected)
+- docs/validation/combat-stat-scale-2026-12-10/screenshots/scale-hud.png — native rendered viewport evidence (selected images inspected)
+- docs/validation/combat-stat-scale-2026-12-10/screenshots/scale-received.png — native rendered viewport evidence (selected images inspected)
+- docs/validation/combat-stat-scale-2026-12-10/screenshots/scale-inventory.png — native rendered viewport evidence (selected images inspected)
+- docs/validation/combat-stat-scale-2026-12-10/Scale-stdout.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Scale-stderr.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Scale-pid.txt — native OS exit status or process identifier
+- docs/validation/combat-stat-scale-2026-12-10/Scale-native.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Scale-exit.txt — native OS exit status or process identifier
+- docs/validation/combat-stat-scale-2026-12-10/Tree-stdout.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Tree-stderr.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Tree-pid.txt — native OS exit status or process identifier
+- docs/validation/combat-stat-scale-2026-12-10/Tree-native.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Tree-exit.txt — native OS exit status or process identifier
+- docs/validation/combat-stat-scale-2026-12-10/Health-stdout.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Health-stderr.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Health-pid.txt — native OS exit status or process identifier
+- docs/validation/combat-stat-scale-2026-12-10/Health-native.log — final native result and diagnostic log
+- docs/validation/combat-stat-scale-2026-12-10/Health-exit.txt — native OS exit status or process identifier
+- docs/validation/combat-stat-scale-2026-12-10/source-hashes.json — sixteen exact runtime source/trial SHA256 comparisons
+- docs/validation/combat-stat-scale-2026-12-10/preservation-results.json — original configuration/cache preservation SHA256 comparison
+- docs/validation/combat-stat-scale-2026-12-10/results.json — four-lane final assertions/exit/script-error results
+- docs/validation/combat-stat-scale-2026-12-10/README.txt — reproduction, observed results, architecture and limitations
+- docs/validation/combat-stat-scale-2026-12-10/manifest.json — complete evidence-file purpose inventory
+- docs/validation/combat-stat-scale-2026-12-10/diff-check.txt — final whitespace verification status

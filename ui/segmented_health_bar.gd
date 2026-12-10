@@ -1,5 +1,5 @@
 extends TextureProgressBar
-## Each divider marks one HP. Range's fractional fill displays half-HP hits.
+## Each divider marks ten displayed HP (one normalized combat unit).
 func _ready() -> void:
 	changed.connect(queue_redraw)
 	value_changed.connect(func(_value: float) -> void: queue_redraw())

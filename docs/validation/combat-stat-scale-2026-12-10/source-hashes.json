@@ -1,0 +1,98 @@
+[
+  {
+    "file": "scripts/base_character.gd",
+    "source": "a651e2c09dd46c6b21d7d0ecc2ce2039d150aa50dd4dca0ab49b692974a9b6a2",
+    "trial": "a651e2c09dd46c6b21d7d0ecc2ce2039d150aa50dd4dca0ab49b692974a9b6a2",
+    "match": true
+  },
+  {
+    "file": "scenes/player/player.tscn",
+    "source": "3620aa03bb35f0943f94ff9009dc022b861db9553ab47ab61609f00015ced306",
+    "trial": "3620aa03bb35f0943f94ff9009dc022b861db9553ab47ab61609f00015ced306",
+    "match": true
+  },
+  {
+    "file": "scenes/objects/poison_potion.gd",
+    "source": "951dfc93c0fa45135e04a232fdb0386778dab34af90924adea9a7732aadf09cd",
+    "trial": "951dfc93c0fa45135e04a232fdb0386778dab34af90924adea9a7732aadf09cd",
+    "match": true
+  },
+  {
+    "file": "ui/player_hud.gd",
+    "source": "c0cd1607b7882ef0799f26d52821e8f17245238ab9ae6928e0576f2c51eb78fc",
+    "trial": "c0cd1607b7882ef0799f26d52821e8f17245238ab9ae6928e0576f2c51eb78fc",
+    "match": true
+  },
+  {
+    "file": "ui/boss_health_hud.gd",
+    "source": "ab6a83edae3385005b39325397d24bcf19e3179de1c80fe347e6f97320d89090",
+    "trial": "ab6a83edae3385005b39325397d24bcf19e3179de1c80fe347e6f97320d89090",
+    "match": true
+  },
+  {
+    "file": "ui/inventory_menu.gd",
+    "source": "d3b93a0715452c4df7acbb33bc91857008d89034e55e1da14facbe78e82c5371",
+    "trial": "d3b93a0715452c4df7acbb33bc91857008d89034e55e1da14facbe78e82c5371",
+    "match": true
+  },
+  {
+    "file": "ui/skill_descriptions.gd",
+    "source": "dac13f0de77d71d19c52eeefd55d8114cdad66a6777da448b4ca7fa03c6aa413",
+    "trial": "dac13f0de77d71d19c52eeefd55d8114cdad66a6777da448b4ca7fa03c6aa413",
+    "match": true
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "source": "55c24218b3c268f20ff149d538d51d85ff823fd65b96b57b9f5d106045218481",
+    "trial": "55c24218b3c268f20ff149d538d51d85ff823fd65b96b57b9f5d106045218481",
+    "match": true
+  },
+  {
+    "file": "ui/segmented_health_bar.gd",
+    "source": "17e169e4ac1aee7d4768fc6427ccc48bc50cc802a1d9045c1b8f6ed4fa232f35",
+    "trial": "17e169e4ac1aee7d4768fc6427ccc48bc50cc802a1d9045c1b8f6ed4fa232f35",
+    "match": true
+  },
+  {
+    "file": "scripts/item_catalog.gd",
+    "source": "736c286c5138c7382811164c0f88194ccb2a33904ed923e2c92994cf51f4503f",
+    "trial": "736c286c5138c7382811164c0f88194ccb2a33904ed923e2c92994cf51f4503f",
+    "match": true
+  },
+  {
+    "file": "scripts/combat_stats.gd",
+    "source": "053d8929987e42342911b22715ad9bc4e4dd63f63d7155a6d5b2d1626e72e8e5",
+    "trial": "053d8929987e42342911b22715ad9bc4e4dd63f63d7155a6d5b2d1626e72e8e5",
+    "match": true
+  },
+  {
+    "file": "ui/combat_damage_number.gd",
+    "source": "5e61406901716e295d08faa9391594bce0d483a2cd14b119ead803e5976d3666",
+    "trial": "5e61406901716e295d08faa9391594bce0d483a2cd14b119ead803e5976d3666",
+    "match": true
+  },
+  {
+    "file": "tests/combat_stat_scale_check.gd",
+    "source": "b822c37afa30230f74215b7b546a1af45f0baed0eb0910311ca3cf7dd383d373",
+    "trial": "b822c37afa30230f74215b7b546a1af45f0baed0eb0910311ca3cf7dd383d373",
+    "match": true
+  },
+  {
+    "file": "tests/combat_stat_scale_check.tscn",
+    "source": "3d95c83c2f408efa444c4fd4f5a5dd446b6d4e6afa419f7e2e204749d1e2cd88",
+    "trial": "3d95c83c2f408efa444c4fd4f5a5dd446b6d4e6afa419f7e2e204749d1e2cd88",
+    "match": true
+  },
+  {
+    "file": "tests/skill_tree_simplified_check.gd",
+    "source": "1105d9d7dddc2140b66efcff3fc15f1c27b9bcaad2413fe253f684a8ed87c79c",
+    "trial": "1105d9d7dddc2140b66efcff3fc15f1c27b9bcaad2413fe253f684a8ed87c79c",
+    "match": true
+  },
+  {
+    "file": "tests/max_health_upgrade_check.gd",
+    "source": "636116e5b784ef4087e3b86848582004338b2532bff37daa0b6d541b8a0e2b64",
+    "trial": "636116e5b784ef4087e3b86848582004338b2532bff37daa0b6d541b8a0e2b64",
+    "match": true
+  }
+]

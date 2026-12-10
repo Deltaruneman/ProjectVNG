@@ -111,13 +111,13 @@ func run() -> void:
 		var first_text := DESCRIPTIONS.describe(first,player)
 		var second_text := DESCRIPTIONS.describe(second,player)
 		var ultimate_text := DESCRIPTIONS.describe(ultimate,player)
-		check(first_text.contains("Sát thương: %d (" % player.scaled_skill_damage(attack+5,form)) and first_text.contains("Sắc Bén"), form + " projectile description includes actual ATK/element/sharpness/equipment/buff scale")
+		check(first_text.contains("Sát thương: %d (" % (10*player.scaled_skill_damage(attack+5,form))) and first_text.contains("Sắc Bén"), form + " projectile description includes actual ATK/element/sharpness/equipment/buff scale")
 		if form == "wind":
-			check(second_text.contains("Tăng 1 Tấn công") and not second_text.contains("Sát thương:"), "Wind buff described as buff, not damage")
+			check(second_text.contains("Tăng 10 Tấn công") and not second_text.contains("Sát thương:"), "Wind buff described as buff, not damage")
 		else:
-			check(second_text.contains("Sát thương: %d (" % (2*player.scaled_skill_damage(attack+2,form))) and not second_text.contains("Sắc Bén"), form + " X description multiplies rank/gear bonus in correct order")
+			check(second_text.contains("Sát thương: %d (" % (20*player.scaled_skill_damage(attack+2,form))) and not second_text.contains("Sắc Bén"), form + " X description multiplies rank/gear bonus in correct order")
 		var multiplier := 4 if form == "fire" else (1 if form == "wind" else 2)
-		check(ultimate_text.contains("Sát thương: %d (" % player.scaled_skill_damage(attack*multiplier,form)) and not ultimate_text.contains("Cộng Hưởng") and ultimate_text.contains("100 Nộ"), form + " C description uses actual ultimate multiplier/flat bonus without character element rank")
+		check(ultimate_text.contains("Sát thương: %d (" % (10*player.scaled_skill_damage(attack*multiplier,form))) and not ultimate_text.contains("Cộng Hưởng") and ultimate_text.contains("100 Nộ"), form + " C description uses actual ultimate multiplier/flat bonus without character element rank")
 		for id in [first,second,ultimate]:
 			check(DESCRIPTIONS.describe(id,player).contains("Hồi chiêu:") and DESCRIPTIONS.describe(id,player).length() < 500, id + " concise numeric cooldown description")
 		# Restore test-only ranks/buff/equipment without affecting recorded SP expectations.
@@ -140,7 +140,7 @@ func run() -> void:
 				for node in skill_nodes():
 					if str(node.get_meta("guided_skill_id", "")) == ultimate:
 						menu._on_skill_node_activated(node)
-						check(menu._description_body.text.contains("4 × Tấn công") and menu._description_body.text.contains("10 HP"), "selected fire ultimate shows readable scaling/cost at " + str(viewport_size))
+						check(menu._description_body.text.contains("4 × Tấn công") and menu._description_body.text.contains("100 HP"), "selected fire ultimate shows readable scaling/cost at " + str(viewport_size))
 				await frames()
 				get_viewport().get_texture().get_image().save_png("user://description-" + str(viewport_size.x) + ".png")
 				menu._refresh()

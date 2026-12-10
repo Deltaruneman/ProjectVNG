@@ -691,3 +691,7 @@ Descriptions use simple Vietnamese action/stat lines, showing current pre-combo 
 
 ### Skill-only copy refinement — 2026-12-10
 Latest user clarification supersedes the short combo note requirement above. Skill descriptions contain direct skill effects and the previously requested scaling/stats only. Omit combo/mark explanations and auto-equip/tier instructions from skill detail prose; retain numeric damage/formula, range/status/duration/cooldown and HP/rage costs. Combat mechanics and progression rules remain unchanged.
+
+
+## Combat stat scale — 2026-12-10
+User confirms fresh Player100HP, other health/damage/recovery quantities x10; show actual damage over enemy/Player on dealt/received hits. Use normalized existing combat/save units with a shared x10 display converter and native Player base10. No scaling of time, movement, ranges, percentages, rage or stamina. Preserve existing saves and emit no damage number for blocked hits.

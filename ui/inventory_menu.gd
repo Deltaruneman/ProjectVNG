@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
+
 const ART := preload("res://ui/arcana_theme.gd")
 const CATALOG := preload("res://scripts/item_catalog.gd")
 const CHEAT_MENU_SCRIPT := preload("res://ui/cheat_menu.gd")
@@ -463,8 +465,8 @@ func _build_loadout() -> void:
 	var summary := VBoxContainer.new()
 	stats_panel.add_child(summary)
 	var player := get_tree().get_first_node_in_group("player") as Player
-	_paragraph(summary, "Sát thương  %d" % (player.attack_damage if player != null else 0))
-	_paragraph(summary, "HP tối đa  %d" % (player.max_health if player != null else 0))
+	_paragraph(summary, "Sát thương  %s" % COMBAT_STATS.text(player.attack_damage if player != null else 0))
+	_paragraph(summary, "HP tối đa  %s" % COMBAT_STATS.text(player.max_health if player != null else 0))
 
 func _empty_equipment_slot(parent: Control, slot: String) -> void:
 	var tile := PanelContainer.new()
@@ -638,9 +640,9 @@ func _item_details(uid: String) -> void:
 	if data.slot == "consumable":
 		_paragraph(_detail, "Số lượng · %d" % int(entry.get("count", 1)))
 	if data.has("bonus"):
-		_paragraph(_detail, "Sát thương cộng thêm · +%d" % int(data.bonus))
+		_paragraph(_detail, "Sát thương cộng thêm · +%s" % COMBAT_STATS.text(data.bonus))
 	if data.has("health"):
-		_paragraph(_detail, "HP tối đa · +%d" % int(data.health))
+		_paragraph(_detail, "HP tối đa · +%s" % COMBAT_STATS.text(data.health))
 	if data.has("movement_speed_bonus"):
 		_paragraph(_detail, "Tốc độ di chuyển · +%.2f m/s" % float(data.movement_speed_bonus))
 	if data.has("cooldown_reduction"):
@@ -648,7 +650,7 @@ func _item_details(uid: String) -> void:
 	if data.get("kind", "") in ["sword", "axe", "spear", "dagger"]:
 		_paragraph(_detail, "Tiến hóa · %d/2 · Theo số tuyệt kỹ đã học" % int(data.get("evolution_tier", 0)))
 	if data.has("skill_damage_bonus"):
-		_paragraph(_detail, "Sát thương kỹ năng · +%d" % int(data.skill_damage_bonus))
+		_paragraph(_detail, "Sát thương kỹ năng · +%s" % COMBAT_STATS.text(data.skill_damage_bonus))
 	_paragraph(_detail, str(data.description))
 	if data.slot == "quest":
 		return

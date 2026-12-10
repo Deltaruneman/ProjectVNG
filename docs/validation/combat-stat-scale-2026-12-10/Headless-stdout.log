@@ -1,0 +1,63 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS fresh actual Player/HUD100HP
+PASS initialization emits no damage
+PASS whole/fractional damage use same scale without truncation
+Nhan sat thuong
+PASS actual received half-unit hit removes five displayed HP
+PASS received actual damage appears exactly once
+PASS Player damage red
+PASS invincibility produces no false damage number
+PASS healing updates scaled HUD without damage number
+PASS full potion absorption emits no HP damage
+PASS partial absorption displays only HP actually lost
+Player: changing from state Idle to Parry
+PASS successful native parry emits no damage number
+Player: changing from state Parry to Idle
+Player: changing from state Idle to Attack
+PASS actual melee Input routes through enemy damage with one number
+PASS dealt popup matches actual confirmed melee HP loss
+PASS enemy damage gold
+PASS world projected number rises
+PASS number lifetime pauses with gameplay
+PASS number survives actor deletion
+Player: changing from state Attack to Idle
+PASS number expires and frees itself
+PASS lethal overkill displays only remaining HP lost
+PASS same-frame100hit burst capped at64labels
+PASS hidden actors emit no visible feedback
+PASS offscreen damage emits no label
+PASS shield current/capacity use same scale
+PASS maxHP upgrade adds10 without healing
+PASS burn description uses five damage and keeps one second
+PASS HP cost scaled; rage unchanged
+PASS equipment normalized value preserved and prose scaled
+PASS evolution dynamic damage prose scales
+PASS direct actual poison tick emits10damage without changing its rules
+PASS legacy normalized2.5HP displays25 without healing or false hit
+PASS open native inventory
+PASS native equipment summary displays HP/ATK in same units
+PASS native selected armor displays20HP bonus
+PASS actual saved checkpoint retains normalized HP2.5
+PASS actual save/load does not multiply saved health or heal
+COMBAT_STAT_SCALE_RESULT 35/35 FAILURES=0
+ERROR: 14 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
