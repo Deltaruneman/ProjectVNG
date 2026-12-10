@@ -25,7 +25,8 @@ const BOOK_ART_SIZE := Vector2(984.0, 732.0)
 const BOOK_PIVOT := Vector2(544.0, 702.0)
 const INK := Color("513b2b")
 const FOLIO := preload("res://ui/skill_tree_folio.gd")
-const SKILL_ICON_ROOT := "res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/"
+const SKILL_ICON_ROOT := "res://assets/ui/skill_icons_v1/"
+const LEGACY_SKILL_ICON_ROOT := "res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/"
 
 const FORMS := [
 	{"id": "wind", "name": "Kiếm Gió", "short": "Phong", "color": Color("6acfff")},
@@ -916,14 +917,14 @@ func _build_weapon_tree() -> void:
 			var form_callback := func() -> void:
 				GameManager.spend_skill_point("form_" + form_id, form_id)
 			var form_tooltip := "%s\nĐổi ngay sang dạng tier 2 và mở nhánh ba kỹ năng. Tốn 1 SP.\n%s" % [str(form_data["name"]), str(NORMAL_ATTACK_TRAITS.get(form_id, ""))]
-			_make_node(graph, position, form_id.substr(0, 1).to_upper(), str(form_data["short"]), "0/1 · 1 SP", form_color, can_choose, already_chosen, false, form_tooltip, form_callback, _skill_icon_path(form_id + "_orb"), true, "CHỌN NGUYÊN TỐ", GameManager.weapon_form != "")
+			_make_node(graph, position, form_id.substr(0, 1).to_upper(), str(form_data["short"]), "0/1 · 1 SP", form_color, can_choose, already_chosen, false, form_tooltip, form_callback, _skill_icon_path("form_" + form_id), true, "CHỌN NGUYÊN TỐ", GameManager.weapon_form != "")
 		return
 
 	var selected_form: Dictionary = _form_data(current_form)
 	var form_color: Color = selected_form.color
 	var form_position := Vector2(0.5, 0.67)
 	graph.add_link(root_position, form_position, form_color, true)
-	_make_node(graph, form_position, current_form.substr(0, 1).to_upper(), str(selected_form.short), "ĐÃ CHỌN", form_color, false, true, true, str(selected_form.name), Callable(), _skill_icon_path(current_form + "_orb"))
+	_make_node(graph, form_position, current_form.substr(0, 1).to_upper(), str(selected_form.short), "ĐÃ CHỌN", form_color, false, true, true, str(selected_form.name), Callable(), _skill_icon_path("form_" + current_form))
 	var active_names: Array = ACTIVE_SKILLS[current_form]
 	var short_names: Array = ACTIVE_SHORT_NAMES[current_form]
 	var active_positions: Array[Vector2] = [Vector2(0.27, 0.44), Vector2(0.50, 0.44)]
@@ -1326,23 +1327,19 @@ func _confirm_selected_node_action() -> void:
 
 
 func _skill_icon_path(icon_name: String) -> String:
+	return SKILL_ICON_ROOT + icon_name + ".png"
+
+
+func _legacy_skill_icon_path(icon_name: String) -> String:
 	var element := icon_name.get_slice("_", 0)
-	return SKILL_ICON_ROOT + element + "/" + icon_name + ".png"
+	return LEGACY_SKILL_ICON_ROOT + element + "/" + icon_name + ".png"
 
 
 func _icon_kind_for_skill(skill_id: String) -> String:
 	var parts := skill_id.split("_")
-	if parts.size() < 3:
+	if parts.size() < 3 or (parts[0] != "active" and parts[0] != "ultimate"):
 		return ""
-	var element: String = parts[1]
-	var index := int(parts[2]) - 1
-	if parts[0] == "active":
-		var active_icons: Array[String] = ["shard", "orb", "strike", "nova"]
-		return element + "_" + active_icons[clampi(index, 0, active_icons.size() - 1)]
-	if parts[0] == "ultimate":
-		var ultimate_icons: Array[String] = ["nova", "star"]
-		return element + "_" + ultimate_icons[clampi(index, 0, ultimate_icons.size() - 1)]
-	return ""
+	return "%s_%s_%d" % [parts[0], parts[1], int(parts[2])]
 
 
 func _form_data(form_id: String) -> Dictionary:
@@ -1482,7 +1479,7 @@ func _inscription_icon(id: String) -> Texture2D:
 			return emblem
 	# Imported generated art is optional for choosing a reward. Keep the real
 	# card/description/confirm controls usable with the existing packaged icons.
-	return load(_skill_icon_path(str(INSCRIPTION_FALLBACK_ICONS.get(id,"holy_orb")))) as Texture2D
+	return load(_legacy_skill_icon_path(str(INSCRIPTION_FALLBACK_ICONS.get(id,"holy_orb")))) as Texture2D
 
 func _offer_card(id: String, arcana: Node) -> void:
 	_ensure_inscription_art()

@@ -10,7 +10,7 @@ const HEALTH_ICON := preload("res://assets/ui/hud_symbols/health-heart-v1.png")
 const EMPTY_ACTIVE_ICON := preload("res://assets/ui/hud_symbols/empty-active-v1.png")
 const EMPTY_ULTIMATE_ICON := preload("res://assets/ui/hud_symbols/empty-ultimate-v1.png")
 
-const SKILL_ICON_ROOT := "res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/"
+const SKILL_ICON_ROOT := "res://assets/ui/skill_icons_v1/"
 const BASIC_DAGGER_ICON := "res://assets/sprites/object/blade/blade_throw_1.png"
 const SKILL_TREE_BOOK_ICON_SHEET := "res://assets/ui/craftpix-net-809047-free-animated-magic-book-pixel-art-asset-pack/PNG/Open_book.png"
 const SKILL_TREE_BOOK_ICON_REGION := Rect2(829.0, 628.0, 246.0, 183.0)
@@ -557,10 +557,10 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 	slot.add_child(content)
 	var icon := TextureRect.new()
 	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
-	icon.offset_left = 1.0
-	icon.offset_top = 8.0 if is_defense_slot else 0.0
-	icon.offset_right = -1.0
-	icon.offset_bottom = -2.0 if is_defense_slot else 0.0
+	icon.offset_left = 2.0
+	icon.offset_top = 2.0
+	icon.offset_right = -2.0
+	icon.offset_bottom = -2.0
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -622,15 +622,14 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 	key_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.add_child(key_label)
 	if index == SKILL_TREE_SLOT:
-		icon.offset_left = -1.0
-		icon.offset_top = -2.0
-		icon.offset_right = 1.0
-		icon.offset_bottom = 2.0
-		var book_icon := AtlasTexture.new()
-		book_icon.atlas = load(SKILL_TREE_BOOK_ICON_SHEET)
-		book_icon.region = SKILL_TREE_BOOK_ICON_REGION
-		icon.texture = book_icon
-		icon.offset_bottom = -7.0
+		var custom_book := _custom_skill_icon("menu_book")
+		if custom_book != null:
+			icon.texture = custom_book
+		else:
+			var book_icon := AtlasTexture.new()
+			book_icon.atlas = load(SKILL_TREE_BOOK_ICON_SHEET)
+			book_icon.region = SKILL_TREE_BOOK_ICON_REGION
+			icon.texture = book_icon
 		placeholder.visible = false
 		key_label.visible = true
 		slot_style.bg_color = Color(0.05, 0.06, 0.07, 0.45)
@@ -824,6 +823,10 @@ func _update_slot_style(index: int, background: Color, border: Color, width: int
 
 func _load_action_icon(action_id: String) -> Texture2D:
 	if not _action_icon_cache.has(action_id):
+		var custom_icon := _custom_skill_icon("action_" + action_id)
+		if custom_icon != null:
+			_action_icon_cache[action_id] = custom_icon
+			return custom_icon
 		var image := Image.create(16, 16, false, Image.FORMAT_RGBA8)
 		image.fill(Color(0.0, 0.0, 0.0, 0.0))
 		if action_id == "dash":
@@ -991,27 +994,30 @@ func _skill_icon_name(skill_id: String) -> String:
 	var parts := skill_id.split("_")
 	if parts.size() < 3:
 		return ""
-	var element: String = parts[1]
-	var index := int(parts[2]) - 1
-	if parts[0] == "active":
-		var active_icons: Array[String] = ["shard", "orb", "strike", "nova"]
-		return element + "_" + active_icons[clampi(index, 0, active_icons.size() - 1)]
-	if parts[0] == "ultimate":
-		var ultimate_icons: Array[String] = ["nova", "star"]
-		return element + "_" + ultimate_icons[mini(index, 1)]
-	return ""
+	if parts[0] != "active" and parts[0] != "ultimate":
+		return ""
+	return "%s_%s_%d" % [parts[0], parts[1], int(parts[2])]
 
 
 func _load_skill_icon(icon_name: String) -> Texture2D:
 	if icon_name == "":
 		return null
 	if not _skill_icon_cache.has(icon_name):
-		var element := icon_name.get_slice("_", 0)
-		_skill_icon_cache[icon_name] = load(SKILL_ICON_ROOT + element + "/" + icon_name + ".png") as Texture2D
+		_skill_icon_cache[icon_name] = load(SKILL_ICON_ROOT + icon_name + ".png") as Texture2D
 	return _skill_icon_cache[icon_name] as Texture2D
 
 
+func _custom_skill_icon(icon_name: String) -> Texture2D:
+	if not ResourceLoader.exists(SKILL_ICON_ROOT + icon_name + ".png"):
+		return null
+	return _load_skill_icon(icon_name)
+
+
 func _load_basic_projectile_icon(form: String) -> Texture2D:
+	var basic_form := form if form in ["fire", "ice", "lightning", "wind"] else "neutral"
+	var custom_basic := _custom_skill_icon("basic_" + basic_form)
+	if custom_basic != null:
+		return custom_basic
 	if form == "wind":
 		if not _skill_icon_cache.has("basic_dagger"):
 			_skill_icon_cache["basic_dagger"] = load(BASIC_DAGGER_ICON) as Texture2D
@@ -1486,8 +1492,8 @@ func _build_inventory_shortcut(row: HBoxContainer) -> void:
 	var icon := TextureRect.new()
 	icon.texture = preload("res://assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/64/Backpack.png")
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.position = Vector2(3, 1)
-	icon.size = Vector2(SLOT_W - 6, SLOT_H - 9)
+	icon.position = Vector2(4, 4)
+	icon.size = Vector2(SLOT_W - 8, SLOT_H - 8)
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
