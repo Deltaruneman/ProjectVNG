@@ -1,0 +1,318 @@
+Scene cleanup proposal — 2026-12-11
+STATUS: pending explicit approval; NO source files deleted.
+109 scenes, 310 total files, 871448 bytes (851.0 KiB).
+All proposed removals are Git-tracked and recoverable from the current Git baseline.
+Gameplay scenes, active sample dependencies, standalone SceneTree checks, plugins and authoring assets are retained.
+The isolated validation project omits the proposed files during copying; the source repository remains unchanged.
+
+Every proposed file and purpose:
+levels/objects/doorway_samples/castle_doorway.gd — exclusive scene script
+levels/objects/doorway_samples/castle_doorway.gd.uid — exclusive scene script identity
+levels/objects/doorway_samples/castle_doorway.tscn — unused scene, subject to incoming-reference protection
+levels/objects/doorway_samples/castle_main_gate.gd — exclusive scene script
+levels/objects/doorway_samples/castle_main_gate.gd.uid — exclusive scene script identity
+levels/objects/doorway_samples/castle_main_gate.tscn — unused scene, subject to incoming-reference protection
+levels/objects/doorway_samples/doorway_demo.gd — exclusive scene script
+levels/objects/doorway_samples/doorway_demo.gd.uid — exclusive scene script identity
+levels/objects/doorway_samples/doorway_demo.tscn — unused scene, subject to incoming-reference protection
+levels/objects/doorway_samples/magic_doorway.tscn — unused scene, subject to incoming-reference protection
+levels/objects/doorway_samples/main_gate_demo.gd — exclusive scene script
+levels/objects/doorway_samples/main_gate_demo.gd.uid — exclusive scene script identity
+levels/objects/doorway_samples/main_gate_demo.tscn — unused scene, subject to incoming-reference protection
+levels/objects/enemy_zone/enemy_zone.tscn — unused scene, subject to incoming-reference protection
+levels/sketch/garden_farm_sketch.tscn — unused scene, subject to incoming-reference protection
+scenes/dev_preview/basement_1_char_test.tscn — unused scene, subject to incoming-reference protection
+scenes/dev_preview/char_swap.gd — exclusive preview helper
+scenes/dev_preview/char_swap.gd.uid — exclusive preview helper
+scenes/dev_preview/char_test_tmp.tscn — unused scene, subject to incoming-reference protection
+scenes/dev_preview/character_preview.gd — exclusive scene script
+scenes/dev_preview/character_preview.gd.uid — exclusive scene script identity
+scenes/dev_preview/character_preview.tscn — unused scene, subject to incoming-reference protection
+scenes/previews/basement_visual_style.gd — exclusive preview helper
+scenes/previews/basement_visual_style.gd.uid — exclusive preview helper
+scenes/previews/basement_visual_trial.gd — exclusive scene script
+scenes/previews/basement_visual_trial.gd.uid — exclusive scene script identity
+scenes/previews/basement_visual_trial.tscn — unused scene, subject to incoming-reference protection
+scenes/previews/contact_shadow.gd — exclusive preview helper
+scenes/previews/contact_shadow.gd.uid — exclusive preview helper
+scenes/previews/floor_gallery.gd — exclusive scene script
+scenes/previews/floor_gallery.gd.uid — exclusive scene script identity
+scenes/previews/floor_gallery.tscn — unused scene, subject to incoming-reference protection
+scenes/previews/floor_layouts/archive_chamber.tscn — unused scene, subject to incoming-reference protection
+scenes/previews/floor_layouts/b1_crypt.tscn — unused scene, subject to incoming-reference protection
+scenes/previews/floor_layouts/b2_archive.tscn — unused scene, subject to incoming-reference protection
+scenes/previews/floor_layouts/b3_ritual.tscn — unused scene, subject to incoming-reference protection
+scenes/previews/floor_layouts/crypt_chamber.tscn — unused scene, subject to incoming-reference protection
+tests/accessible_combat_check.gd — exclusive scene script
+tests/accessible_combat_check.gd.uid — exclusive scene script identity
+tests/accessible_combat_check.tscn — unused scene, subject to incoming-reference protection
+tests/arcana_book_check.gd — exclusive scene script
+tests/arcana_book_check.gd.uid — exclusive scene script identity
+tests/arcana_book_check.tscn — unused scene, subject to incoming-reference protection
+tests/arcana_rewards_check.gd — exclusive scene script
+tests/arcana_rewards_check.gd.uid — exclusive scene script identity
+tests/arcana_rewards_check.tscn — unused scene, subject to incoming-reference protection
+tests/arcane_enemies_test.tscn — unused scene, subject to incoming-reference protection
+tests/basement_b3_check.gd — exclusive scene script
+tests/basement_b3_check.gd.uid — exclusive scene script identity
+tests/basement_b3_check.tscn — unused scene, subject to incoming-reference protection
+tests/basement_boss_dialogue_check.gd — exclusive scene script
+tests/basement_boss_dialogue_check.gd.uid — exclusive scene script identity
+tests/basement_boss_dialogue_check.tscn — unused scene, subject to incoming-reference protection
+tests/basement_boundary_jump_check.gd — exclusive scene script
+tests/basement_boundary_jump_check.gd.uid — exclusive scene script identity
+tests/basement_boundary_jump_check.tscn — unused scene, subject to incoming-reference protection
+tests/basement_floor_visibility_check.gd — exclusive scene script
+tests/basement_floor_visibility_check.gd.uid — exclusive scene script identity
+tests/basement_floor_visibility_check.tscn — unused scene, subject to incoming-reference protection
+tests/basement_rooms_check.gd — exclusive scene script
+tests/basement_rooms_check.gd.uid — exclusive scene script identity
+tests/basement_rooms_check.tscn — unused scene, subject to incoming-reference protection
+tests/basement_route_story_check.gd — exclusive scene script
+tests/basement_route_story_check.gd.uid — exclusive scene script identity
+tests/basement_route_story_check.tscn — unused scene, subject to incoming-reference protection
+tests/basement_spawn_race_check.gd — exclusive scene script
+tests/basement_spawn_race_check.gd.uid — exclusive scene script identity
+tests/basement_spawn_race_check.tscn — unused scene, subject to incoming-reference protection
+tests/basement_wall_fade_check.gd — exclusive scene script
+tests/basement_wall_fade_check.gd.uid — exclusive scene script identity
+tests/basement_wall_fade_check.tscn — unused scene, subject to incoming-reference protection
+tests/basement_wave_check.gd — exclusive scene script
+tests/basement_wave_check.gd.uid — exclusive scene script identity
+tests/basement_wave_check.tscn — unused scene, subject to incoming-reference protection
+tests/castle_arena_torch_check.gd — exclusive scene script
+tests/castle_arena_torch_check.gd.uid — exclusive scene script identity
+tests/castle_arena_torch_check.tscn — unused scene, subject to incoming-reference protection
+tests/castle_f2_decor_gate_check.gd — exclusive scene script
+tests/castle_f2_decor_gate_check.gd.uid — exclusive scene script identity
+tests/castle_f2_decor_gate_check.tscn — unused scene, subject to incoming-reference protection
+tests/checkpoint_readability_check.gd — exclusive scene script
+tests/checkpoint_readability_check.gd.uid — exclusive scene script identity
+tests/checkpoint_readability_check.tscn — unused scene, subject to incoming-reference protection
+tests/combat_balance_check.gd — exclusive scene script
+tests/combat_balance_check.gd.uid — exclusive scene script identity
+tests/combat_balance_check.tscn — unused scene, subject to incoming-reference protection
+tests/combat_feedback_check.gd — exclusive scene script
+tests/combat_feedback_check.gd.uid — exclusive scene script identity
+tests/combat_feedback_check.tscn — unused scene, subject to incoming-reference protection
+tests/combat_stat_scale_check.gd — exclusive scene script
+tests/combat_stat_scale_check.gd.uid — exclusive scene script identity
+tests/combat_stat_scale_check.tscn — unused scene, subject to incoming-reference protection
+tests/control_guide_check.gd — exclusive scene script
+tests/control_guide_check.gd.uid — exclusive scene script identity
+tests/control_guide_check.tscn — unused scene, subject to incoming-reference protection
+tests/damage_source_lifecycle_check.gd — exclusive scene script
+tests/damage_source_lifecycle_check.gd.uid — exclusive scene script identity
+tests/damage_source_lifecycle_check.tscn — unused scene, subject to incoming-reference protection
+tests/darkfairy_arena.gd — exclusive scene script
+tests/darkfairy_arena.gd.uid — exclusive scene script identity
+tests/darkfairy_arena.tscn — unused scene, subject to incoming-reference protection
+tests/day_night_gameplay_check.gd — exclusive scene script
+tests/day_night_gameplay_check.gd.uid — exclusive scene script identity
+tests/day_night_gameplay_check.tscn — unused scene, subject to incoming-reference protection
+tests/day_night_indicator_check.gd — exclusive scene script
+tests/day_night_indicator_check.gd.uid — exclusive scene script identity
+tests/day_night_indicator_check.tscn — unused scene, subject to incoming-reference protection
+tests/dialogue_portrait_check.gd — exclusive scene script
+tests/dialogue_portrait_check.gd.uid — exclusive scene script identity
+tests/dialogue_portrait_check.tscn — unused scene, subject to incoming-reference protection
+tests/door_clearance_check.gd — exclusive scene script
+tests/door_clearance_check.gd.uid — exclusive scene script identity
+tests/door_clearance_check.tscn — unused scene, subject to incoming-reference protection
+tests/enemy_hit_reception_check.gd — exclusive scene script
+tests/enemy_hit_reception_check.gd.uid — exclusive scene script identity
+tests/enemy_hit_reception_check.tscn — unused scene, subject to incoming-reference protection
+tests/enemy_hit_tactics_check.gd — exclusive scene script
+tests/enemy_hit_tactics_check.gd.uid — exclusive scene script identity
+tests/enemy_hit_tactics_check.tscn — unused scene, subject to incoming-reference protection
+tests/enemy_tactics_check.gd — exclusive scene script
+tests/enemy_tactics_check.gd.uid — exclusive scene script identity
+tests/enemy_tactics_check.tscn — unused scene, subject to incoming-reference protection
+tests/equipment_evolution_check.gd — exclusive scene script
+tests/equipment_evolution_check.gd.uid — exclusive scene script identity
+tests/equipment_evolution_check.tscn — unused scene, subject to incoming-reference protection
+tests/exp_progression_check.gd — exclusive scene script
+tests/exp_progression_check.gd.uid — exclusive scene script identity
+tests/exp_progression_check.tscn — unused scene, subject to incoming-reference protection
+tests/export_combat_audio_check.gd — exclusive scene script
+tests/export_combat_audio_check.gd.uid — exclusive scene script identity
+tests/export_combat_audio_check.tscn — unused scene, subject to incoming-reference protection
+tests/fixed_action_camera_check.gd — exclusive scene script
+tests/fixed_action_camera_check.gd.uid — exclusive scene script identity
+tests/fixed_action_camera_check.tscn — unused scene, subject to incoming-reference protection
+tests/floor_merchant_check.gd — exclusive scene script
+tests/floor_merchant_check.gd.uid — exclusive scene script identity
+tests/floor_merchant_check.tscn — unused scene, subject to incoming-reference protection
+tests/gameplay_background_check.gd — exclusive scene script
+tests/gameplay_background_check.gd.uid — exclusive scene script identity
+tests/gameplay_background_check.tscn — unused scene, subject to incoming-reference protection
+tests/garden_b3_return_spawn_check.gd — exclusive scene script
+tests/garden_b3_return_spawn_check.gd.uid — exclusive scene script identity
+tests/garden_b3_return_spawn_check.tscn — unused scene, subject to incoming-reference protection
+tests/garden_trade_check.gd — exclusive scene script
+tests/garden_trade_check.gd.uid — exclusive scene script identity
+tests/garden_trade_check.tscn — unused scene, subject to incoming-reference protection
+tests/harvest_trade_projectile_check.gd — exclusive scene script
+tests/harvest_trade_projectile_check.gd.uid — exclusive scene script identity
+tests/harvest_trade_projectile_check.tscn — unused scene, subject to incoming-reference protection
+tests/hp_segments_damage_check.gd — exclusive scene script
+tests/hp_segments_damage_check.gd.uid — exclusive scene script identity
+tests/hp_segments_damage_check.tscn — unused scene, subject to incoming-reference protection
+tests/hud_icon_font_check.gd — exclusive scene script
+tests/hud_icon_font_check.gd.uid — exclusive scene script identity
+tests/hud_icon_font_check.tscn — unused scene, subject to incoming-reference protection
+tests/inscription_persistence_check.gd — exclusive scene script
+tests/inscription_persistence_check.gd.uid — exclusive scene script identity
+tests/inscription_persistence_check.tscn — unused scene, subject to incoming-reference protection
+tests/inventory_alignment_check.gd — exclusive scene script
+tests/inventory_alignment_check.gd.uid — exclusive scene script identity
+tests/inventory_alignment_check.tscn — unused scene, subject to incoming-reference protection
+tests/inventory_check.gd — exclusive scene script
+tests/inventory_check.gd.uid — exclusive scene script identity
+tests/inventory_check.tscn — unused scene, subject to incoming-reference protection
+tests/inventory_footer_check.gd — exclusive scene script
+tests/inventory_footer_check.gd.uid — exclusive scene script identity
+tests/inventory_footer_check.tscn — unused scene, subject to incoming-reference protection
+tests/layout_combat_respawn_check.gd — exclusive scene script
+tests/layout_combat_respawn_check.gd.uid — exclusive scene script identity
+tests/layout_combat_respawn_check.tscn — unused scene, subject to incoming-reference protection
+tests/layout_refresh_check.gd — exclusive scene script
+tests/layout_refresh_check.gd.uid — exclusive scene script identity
+tests/layout_refresh_check.tscn — unused scene, subject to incoming-reference protection
+tests/lightning_storm_check.gd — exclusive scene script
+tests/lightning_storm_check.gd.uid — exclusive scene script identity
+tests/lightning_storm_check.tscn — unused scene, subject to incoming-reference protection
+tests/low_throw_check.gd — exclusive scene script
+tests/low_throw_check.gd.uid — exclusive scene script identity
+tests/low_throw_check.tscn — unused scene, subject to incoming-reference protection
+tests/main_entry_day_night_check.gd — exclusive scene script
+tests/main_entry_day_night_check.gd.uid — exclusive scene script identity
+tests/main_entry_day_night_check.tscn — unused scene, subject to incoming-reference protection
+tests/main_menu_check.gd — exclusive scene script
+tests/main_menu_check.gd.uid — exclusive scene script identity
+tests/main_menu_check.tscn — unused scene, subject to incoming-reference protection
+tests/max_health_upgrade_check.gd — exclusive scene script
+tests/max_health_upgrade_check.gd.uid — exclusive scene script identity
+tests/max_health_upgrade_check.tscn — unused scene, subject to incoming-reference protection
+tests/melee_alignment_check.gd — exclusive scene script
+tests/melee_alignment_check.gd.uid — exclusive scene script identity
+tests/melee_alignment_check.tscn — unused scene, subject to incoming-reference protection
+tests/melee_feel_check.gd — exclusive scene script
+tests/melee_feel_check.gd.uid — exclusive scene script identity
+tests/melee_feel_check.tscn — unused scene, subject to incoming-reference protection
+tests/melee_range_check.gd — exclusive scene script
+tests/melee_range_check.gd.uid — exclusive scene script identity
+tests/melee_range_check.tscn — unused scene, subject to incoming-reference protection
+tests/mentor_gameplay_check.gd — exclusive scene script
+tests/mentor_gameplay_check.gd.uid — exclusive scene script identity
+tests/mentor_gameplay_check.tscn — unused scene, subject to incoming-reference protection
+tests/mobile_mentor_check.gd — exclusive scene script
+tests/mobile_mentor_check.gd.uid — exclusive scene script identity
+tests/mobile_mentor_check.tscn — unused scene, subject to incoming-reference protection
+tests/nearest_arrival_checkpoint_check.gd — exclusive scene script
+tests/nearest_arrival_checkpoint_check.gd.uid — exclusive scene script identity
+tests/nearest_arrival_checkpoint_check.tscn — unused scene, subject to incoming-reference protection
+tests/normal_element_traits_check.gd — exclusive scene script
+tests/normal_element_traits_check.gd.uid — exclusive scene script identity
+tests/normal_element_traits_check.tscn — unused scene, subject to incoming-reference protection
+tests/opening_onboarding_check.gd — exclusive scene script
+tests/opening_onboarding_check.gd.uid — exclusive scene script identity
+tests/opening_onboarding_check.tscn — unused scene, subject to incoming-reference protection
+tests/parry_weapon_pose_check.gd — exclusive scene script
+tests/parry_weapon_pose_check.gd.uid — exclusive scene script identity
+tests/parry_weapon_pose_check.tscn — unused scene, subject to incoming-reference protection
+tests/pixel_ui_check.gd — exclusive scene script
+tests/pixel_ui_check.gd.uid — exclusive scene script identity
+tests/pixel_ui_check.tscn — unused scene, subject to incoming-reference protection
+tests/player_arcane_readability_check.gd — exclusive scene script
+tests/player_arcane_readability_check.gd.uid — exclusive scene script identity
+tests/player_arcane_readability_check.tscn — unused scene, subject to incoming-reference protection
+tests/player_elemental_forms_check.gd — exclusive scene script
+tests/player_elemental_forms_check.gd.uid — exclusive scene script identity
+tests/player_elemental_forms_check.tscn — unused scene, subject to incoming-reference protection
+tests/possession_return_check.gd — exclusive scene script
+tests/possession_return_check.gd.uid — exclusive scene script identity
+tests/possession_return_check.tscn — unused scene, subject to incoming-reference protection
+tests/presentation_audio_check.gd — exclusive scene script
+tests/presentation_audio_check.gd.uid — exclusive scene script identity
+tests/presentation_audio_check.tscn — unused scene, subject to incoming-reference protection
+tests/progression_economy_combo_check.gd — exclusive scene script
+tests/progression_economy_combo_check.gd.uid — exclusive scene script identity
+tests/progression_economy_combo_check.tscn — unused scene, subject to incoming-reference protection
+tests/quick_item_hud_check.gd — exclusive scene script
+tests/quick_item_hud_check.gd.uid — exclusive scene script identity
+tests/quick_item_hud_check.tscn — unused scene, subject to incoming-reference protection
+tests/red_hat_combat_check.gd — exclusive scene script
+tests/red_hat_combat_check.gd.uid — exclusive scene script identity
+tests/red_hat_combat_check.tscn — unused scene, subject to incoming-reference protection
+tests/room_aggro_check.gd — exclusive scene script
+tests/room_aggro_check.gd.uid — exclusive scene script identity
+tests/room_aggro_check.tscn — unused scene, subject to incoming-reference protection
+tests/room_revive_full_health_check.gd — exclusive scene script
+tests/room_revive_full_health_check.gd.uid — exclusive scene script identity
+tests/room_revive_full_health_check.tscn — unused scene, subject to incoming-reference protection
+tests/scene_loading_check.gd — exclusive scene script
+tests/scene_loading_check.gd.uid — exclusive scene script identity
+tests/scene_loading_check.tscn — unused scene, subject to incoming-reference protection
+tests/secret_room_walls_check.gd — exclusive scene script
+tests/secret_room_walls_check.gd.uid — exclusive scene script identity
+tests/secret_room_walls_check.tscn — unused scene, subject to incoming-reference protection
+tests/settings_menu_check.gd — exclusive scene script
+tests/settings_menu_check.gd.uid — exclusive scene script identity
+tests/settings_menu_check.tscn — unused scene, subject to incoming-reference protection
+tests/single_jump_no_wall_slide_check.gd — exclusive scene script
+tests/single_jump_no_wall_slide_check.gd.uid — exclusive scene script identity
+tests/single_jump_no_wall_slide_check.tscn — unused scene, subject to incoming-reference protection
+tests/skeleton_test.tscn — unused scene, subject to incoming-reference protection
+tests/skill_tree_level_check.gd — exclusive scene script
+tests/skill_tree_level_check.gd.uid — exclusive scene script identity
+tests/skill_tree_level_check.tscn — unused scene, subject to incoming-reference protection
+tests/skill_tree_menu_check.gd — exclusive scene script
+tests/skill_tree_menu_check.gd.uid — exclusive scene script identity
+tests/skill_tree_menu_check.tscn — unused scene, subject to incoming-reference protection
+tests/skill_tree_simplified_check.gd — exclusive scene script
+tests/skill_tree_simplified_check.gd.uid — exclusive scene script identity
+tests/skill_tree_simplified_check.tscn — unused scene, subject to incoming-reference protection
+tests/speed_knockback_check.gd — exclusive scene script
+tests/speed_knockback_check.gd.uid — exclusive scene script identity
+tests/speed_knockback_check.tscn — unused scene, subject to incoming-reference protection
+tests/status_icons_check.gd — exclusive scene script
+tests/status_icons_check.gd.uid — exclusive scene script identity
+tests/status_icons_check.tscn — unused scene, subject to incoming-reference protection
+tests/subaru_stair_camera_check.gd — exclusive scene script
+tests/subaru_stair_camera_check.gd.uid — exclusive scene script identity
+tests/subaru_stair_camera_check.tscn — unused scene, subject to incoming-reference protection
+tests/summon_lifecycle_check.gd — exclusive scene script
+tests/summon_lifecycle_check.gd.uid — exclusive scene script identity
+tests/summon_lifecycle_check.tscn — unused scene, subject to incoming-reference protection
+tests/tab_k_controls_check.gd — exclusive scene script
+tests/tab_k_controls_check.gd.uid — exclusive scene script identity
+tests/tab_k_controls_check.tscn — unused scene, subject to incoming-reference protection
+tests/telegraph_tactics_check.gd — exclusive scene script
+tests/telegraph_tactics_check.gd.uid — exclusive scene script identity
+tests/telegraph_tactics_check.tscn — unused scene, subject to incoming-reference protection
+tests/the_unknow_ui_check.gd — exclusive scene script
+tests/the_unknow_ui_check.gd.uid — exclusive scene script identity
+tests/the_unknow_ui_check.tscn — unused scene, subject to incoming-reference protection
+tests/topdown_weapon_depth_check.gd — exclusive scene script
+tests/topdown_weapon_depth_check.gd.uid — exclusive scene script identity
+tests/topdown_weapon_depth_check.tscn — unused scene, subject to incoming-reference protection
+tests/torch_resource_check.gd — exclusive scene script
+tests/torch_resource_check.gd.uid — exclusive scene script identity
+tests/torch_resource_check.tscn — unused scene, subject to incoming-reference protection
+tests/wall_occlusion_check.gd — exclusive scene script
+tests/wall_occlusion_check.gd.uid — exclusive scene script identity
+tests/wall_occlusion_check.tscn — unused scene, subject to incoming-reference protection
+tests/weapon_combo_check.gd — exclusive scene script
+tests/weapon_combo_check.gd.uid — exclusive scene script identity
+tests/weapon_combo_check.tscn — unused scene, subject to incoming-reference protection
+tests/weapon_presentation_check.gd — exclusive scene script
+tests/weapon_presentation_check.gd.uid — exclusive scene script identity
+tests/weapon_presentation_check.tscn — unused scene, subject to incoming-reference protection
+tests/web_performance_check.gd — exclusive scene script
+tests/web_performance_check.gd.uid — exclusive scene script identity
+tests/web_performance_check.tscn — unused scene, subject to incoming-reference protection
+tests/world_interactions_check.gd — exclusive scene script
+tests/world_interactions_check.gd.uid — exclusive scene script identity
+tests/world_interactions_check.tscn — unused scene, subject to incoming-reference protection
+tools/run_visual_trial.ps1 — launcher exclusively for removed visual preview scenes

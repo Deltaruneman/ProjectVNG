@@ -1,0 +1,16 @@
+{
+  "status": "PROPOSAL ONLY; source deletion pending approval",
+  "filesProposed": 310,
+  "scenesProposed": 109,
+  "bytes": 871448,
+  "sourceProposalsPresent": 310,
+  "trialProposalsAbsent": 310,
+  "retainedChanged": [],
+  "incomingChanged": [],
+  "trialChanged": [],
+  "loadedSceneCount": 98,
+  "sceneLoadFailures": 0,
+  "importExit": 0,
+  "sceneLoadExit": 0,
+  "mainMenuExit": 0
+}

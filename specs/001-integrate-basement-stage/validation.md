@@ -4875,3 +4875,24 @@ User screenshot follow-up: the Castle B2 entry still showed its wooden door, and
 Moved the Castle/Castle B2 route arrow from overhead to 3 m ahead at ground height. Increased the Basement compact guide radius from 2 m to 3 m, retaining its smoothed heading.
 
 Static checks: new script/resource paths and TSCN node references were inspected; `git diff --check` passed. Godot was not launched and tests were not run, so portal framing, orientation, shader appearance, door interaction after presentation change and arrow readability while playing remain unverified. Existing `.godot` cache edits and unrelated fixture UID are preserved. No commit/push.
+
+## Chronos final-boss ending (2026-12-11)
+
+Status: implemented; runtime unverified. User reports all affected work is approved; this is not recorded as independent reviewer agreement.
+
+Implementation: a scene-local controller connects to the existing Chronos `defeated` signal with deferred delivery so the existing Summit callback can save victory/reward state first. It keeps the defeated pose visible, disables Player input/physics processing for the cutscene, takes over only this scene's camera rig, cycles the Summit-local duplicated sky/environment and sun through three Day/Night passes while the Player rises, then fades to black and reveals the title treatment already used by the main menu. Chronos, Player, camera, save, reward, gate and door scripts were not modified.
+
+Static inspection: verified the controller is referenced by `castle_summit.tscn`, uses the existing Chronos signal and title font, and only mutates the duplicated Environment resource for this stage. Scoped-diff review and `git diff --check` passed; Git emitted only the existing CRLF-to-LF normalization warning for the cumulative log. Godot was not launched; the requested actual-defeat sequence, flight framing, sky cycle, fade, logo hold and cleared-Summit reentry are unverified. No runtime errors can be reported. Existing unrelated `.godot` and UID working-tree changes remain preserved. No commit/push.
+
+## Scene/test cleanup proposal — 2026-12-11
+Status: proposal prepared and isolated smoke verified; source deletion is NOT implemented. Automatic approval review rejected the 310-file deletion because the broad candidate set requires explicit approval of the exact manifest. Approval question submitted with whole-list/demo-only/report-only choices; no reply recorded yet. No split deletion or indirect modification of original scenes was attempted.
+
+Inventory: 109 proposed scene removals (92 tests, 17 demos/previews/unreferenced scenes), 310 total tracked files including exclusive script/UID pairs and the obsolete visual-trial launcher; 871448 bytes (~851 KiB). Exact paths, reasons and SHA256 are in docs/validation/scene-cleanup-2026-12-11/removal-manifest.json; readable complete list in cleanup-review.txt. Removing paired fixtures also removes their runnable regression coverage; standalone SceneTree checks remain. All proposed files are recoverable from the existing Git baseline.
+
+Static checks: retained path, UID, dynamic-directory, global-class and embedded binary scene-path references protect dependencies. Mossy B3 doorway and its base script/shader, Garden farm controller, EnemyZone script, Dialogic, authoring mesh-library scenes and player-sheet assets remain. Audit/runner JS syntax and scoped git diff --check pass. Retained source hashes, incoming dirty/cache hashes, and copied retained runtime source hashes all match. All 310 proposals still exist in the source; none exists in the isolated candidate copy.
+
+Godot 4.7.2 headless, unique temporary project and private APPDATA/LOCALAPPDATA/user directory: editor import exit0; load+instantiate+free all98 retained non-vendor/non-authoring scenes,98pass/0failure/exit0; main-menu startup20frames exit0. No Script/Parse/Compile/Failed-loading errors in the three lanes. Instantiation does not run scene _ready or simulate campaign play. No generators were invoked or source caches/production saves modified.
+
+Observed diagnostics: import reports28 unrecognized-resource errors for existing output/git-remote-recovery-2026-12-04.git/hooks/*.sample backup files; not a clean import log despite exit0. Retained vendor UID fallback warnings and cheat-menu anchor warning appear. Main-menu shutdown reports2 leaked ObjectDB instances and1 resource still in use. Scene-load lane has no ERROR lines. Full campaign, actual travel/combat/collision/cinematic behavior, rendered visuals, Web/native exports, file-size/FPS gains and independent owner/reviewer acceptance are unverified. Existing legacy missing references remain documented in the baseline audit. No commit/push.
+
+Evidence: docs/validation/scene-cleanup-2026-12-11/README.txt indexes every artifact, runner and limitation; verification.json records exact checks. Source deletion and post-deletion recheck remain pending approval.

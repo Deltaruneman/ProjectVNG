@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://levels/objects/door/door.tscn" id="door"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/chronos/chronos.tscn" id="chronos"]
 [ext_resource type="Shader" path="res://levels/level_1/castle_b2/summit_dial.gdshader" id="dial_surface"]
+[ext_resource type="Script" path="res://levels/level_1/castle_b2/summit_ending.gd" id="ending"]
 
 [sub_resource type="ProceduralSkyMaterial" id="dawn"]
 sky_top_color = Color(0.25, 0.43, 0.69, 1)
@@ -67,6 +68,9 @@ script = ExtResource("stage")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")
+
+[node name="FinalEnding" type="Node" parent="."]
+script = ExtResource("ending")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-55, -30, 0)
