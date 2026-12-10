@@ -1,0 +1,4 @@
+SCRIPT ERROR: Parse Error: Expected end of file.
+   at: GDScript::reload (res://tests/route_guide_motion_check.gd:97)
+ERROR: Failed to load script "res://tests/route_guide_motion_check.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

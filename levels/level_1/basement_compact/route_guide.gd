@@ -7,6 +7,8 @@ var _timer := 0.0
 var current_target: Marker3D
 var _arrow: MeshInstance3D
 var _door: MeshInstance3D
+var _route_point := Vector3.ZERO
+const ARROW_TURN_RESPONSE := 12.0
 
 func _ready() -> void:
 	_stage = get_parent()
@@ -131,19 +133,13 @@ func _update_goal() -> void:
 		_label.text = ("Khám phá khu mở rộng B%d · " % floor_number) + annex_goal + optional
 	_label.visible = active
 	_door.visible = active and not engaged and not exploring
-	_arrow.visible = false
+	var arrow_was_visible := _arrow.visible
+	_arrow.hide()
 	_door.global_position = current_target.global_position + Vector3.UP * 0.08
 	if not active or engaged or exploring: return
 	var finder = _stage.get_node("B%d/Pathfinder" % floor_number)
 	var path: PackedVector3Array = finder.find_path(actor.global_position, current_target.global_position)
-	for point in path:
-		var offset: Vector3 = point - actor.global_position
-		offset.y = 0
-		if offset.length() >= 3:
-			_arrow.global_position = actor.global_position + offset.normalized() * 2 + Vector3.UP * 0.05
-			_arrow.rotation.y = atan2(offset.x, offset.z)
-			_arrow.visible = true
-			break
+	_set_arrow_route(path, actor, arrow_was_visible)
 
 func _update_garden_route() -> void:
 	current_target = $Exit
@@ -157,22 +153,40 @@ func _update_garden_route() -> void:
 		and Dialogic.current_timeline == null and not GameManager.is_changing() and not get_tree().paused
 	_label.visible = active or quest_visible
 	_door.visible = active
+	var arrow_was_visible := _arrow.visible
 	_arrow.hide()
 	_door.global_position = current_target.global_position + Vector3.UP * 0.08
 	if not active: return
 	var finder = _stage.get_node("B3/Pathfinder")
 	var path: PackedVector3Array = finder.find_path(actor.global_position, current_target.global_position)
+	_set_arrow_route(path, actor, arrow_was_visible)
+
+func _set_arrow_route(path: PackedVector3Array, actor: Node3D, was_visible: bool) -> void:
 	for point in path:
-		var offset: Vector3 = point - actor.global_position
-		offset.y = 0
-		if offset.length() >= 3:
-			_arrow.global_position = actor.global_position + offset.normalized() * 2 + Vector3.UP * 0.05
-			_arrow.rotation.y = atan2(offset.x, offset.z)
+		var offset := point - actor.global_position
+		offset.y = 0.0
+		if offset.length() >= 3.0:
+			_route_point = point
+			if not was_visible:
+				_arrow.rotation.y = atan2(offset.x, offset.z)
 			_arrow.show()
+			_update_arrow(0.0)
 			break
 
+func _update_arrow(delta: float) -> void:
+	if not _arrow.visible: return
+	var actor: Node3D = _stage.player
+	var offset := _route_point - actor.global_position
+	if Vector2(offset.x, offset.z).length_squared() > 0.0001:
+		# Angular interpolation crosses +/-PI by the short arc, without a full-turn snap.
+		var target_yaw := atan2(offset.x, offset.z)
+		_arrow.rotation.y = lerp_angle(_arrow.rotation.y, target_yaw, 1.0 - exp(-ARROW_TURN_RESPONSE * delta))
+	# Position and heading share one smoothed angle; keep the marker on a 2 m circle.
+	var direction := Vector3(sin(_arrow.rotation.y), 0.0, cos(_arrow.rotation.y))
+	_arrow.global_position = actor.global_position + direction * 2.0 + Vector3.UP * 0.05
 func _process(delta: float) -> void:
 	_timer -= delta
 	if _timer <= 0:
 		_timer = 0.2
 		_update_goal()
+	_update_arrow(delta)

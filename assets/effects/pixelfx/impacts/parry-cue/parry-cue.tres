@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=18 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bird6bsv05yv"]
 
-[ext_resource type="Texture2D" path="res://assets/effects/pixelfx/impacts/parry-cue/parry-cue.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://byc2ucs23afkt" path="res://assets/effects/pixelfx/impacts/parry-cue/parry-cue.png" id="1_sheet"]
 
 [sub_resource type="AtlasTexture" id="Frame01"]
 atlas = ExtResource("1_sheet")
@@ -133,7 +133,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Frame16")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 30.0
 }]

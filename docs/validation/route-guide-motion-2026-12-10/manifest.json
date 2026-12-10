@@ -1,0 +1,66 @@
+[
+  {
+    "Name": "exit.txt",
+    "Length": 3
+  },
+  {
+    "Name": "final.png",
+    "Length": 1223001
+  },
+  {
+    "Name": "initial-exit.txt",
+    "Length": 3
+  },
+  {
+    "Name": "initial-native.log",
+    "Length": 564
+  },
+  {
+    "Name": "initial-stderr.log",
+    "Length": 282
+  },
+  {
+    "Name": "initial-stdout.log",
+    "Length": 289
+  },
+  {
+    "Name": "manifest.json",
+    "Length": 928
+  },
+  {
+    "Name": "native.log",
+    "Length": 4648
+  },
+  {
+    "Name": "pid.txt",
+    "Length": 7
+  },
+  {
+    "Name": "preservation-before.json",
+    "Length": 456
+  },
+  {
+    "Name": "preservation-results.json",
+    "Length": 780
+  },
+  {
+    "Name": "results.json",
+    "Length": 336
+  },
+  {
+    "Name": "run-check.ps1",
+    "Length": 2086
+  },
+  {
+    "Name": "source-hashes.json",
+    "Length": 753
+  },
+  {
+    "Name": "stderr.log",
+    "Length": 7668
+  },
+  {
+    "Name": "stdout.log",
+    "Length": 1520
+  }
+]
