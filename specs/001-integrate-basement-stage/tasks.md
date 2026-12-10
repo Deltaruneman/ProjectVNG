@@ -3706,3 +3706,15 @@ Owner boundary: Duy, enemy AI. User requests shorter detection and pursuit for o
 
 
 Final 2026-12-11: Godot 4.7.2 Compatibility/ANGLE rendered B2 motion fixture 11/11, exit 0, no Script/Parse/Compile Error. Full 360-degree orbit, seam crossing, per-frame following, frame-rate consistency, waypoint settle and dialogue/death/combat suppression verified. Final screenshot inspected. Route and two fixture source/trial hashes match; reused historical trial stage not asserted fully equal. Original project.godot and two incoming tracked caches unchanged. Existing vendor UID/anchor/shutdown resource diagnostics persist. Human gameplay, B1/B3 campaign and independent review unverified. No commit/push. Evidence additionally includes final.png (inspected view), preservation-results.json (cache/config preservation), results.json (11/11 results and limits), manifest.json (file inventory). Implementation and controlled B2 checks complete.
+## Castle Summit và Chronos Thiên Đồng (2026-12-10)
+
+Direct user request authorizes replacing the summit scaffold with the local arena and integrating the approved Chronos Day/Night forms. Scope covers Lam/Quan's summit layout, Duy's boss encounter and two neutral runtime modifiers on Bao's Player for walking and skill cooldowns. No independent owner or reviewer sign-off is recorded.
+
+- [x] Connect the existing Castle B2 mist arrival, return door and checkpoint to a new walkable celestial clock arena with solid perimeter, gated entrance and twelve hour switches.
+- [x] Implement Chronos as a native stationary damageable boss with the two approved sprite forms, hour and minute hands, HP phases, transformation vulnerability, attacks, hour-switch cleanse, breakable hand, Last Hour and persistent clear handling.
+- [x] Rendered native mist arrival, checkpoint, physical traversal and gate, hurt-area delivery, phase transitions, attack warnings, final safe mark, reward, return and saved clear. Godot 4.7.2 Compatibility/ANGLE passed 61/61, exit 0.
+
+## Chronos close-range Heavy Attack and AnimationPlayer (2026-12-10)
+
+- [x] Duy-owned boss follow-up from direct user feedback. Add Đập Trục Giờ to counter sustained close pressure and author body poses in the scene AnimationPlayer for editor scrubbing.
+- [x] Native rendered fixture verifies sustained proximity triggers, windup/flash/impact, radius escape, Day damage, Night parry, cooldown and phase cancellation. Summit regression 76/76, exit 0.

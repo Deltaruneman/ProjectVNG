@@ -37239,3 +37239,58 @@ Additional included evidence/purposes: final.png (inspected final native view); 
 
 
 Final 2026-12-11: Godot 4.7.2 Compatibility/ANGLE rendered B2 motion fixture 11/11, exit 0, no Script/Parse/Compile Error. Full 360-degree orbit, seam crossing, per-frame following, frame-rate consistency, waypoint settle and dialogue/death/combat suppression verified. Final screenshot inspected. Route and two fixture source/trial hashes match; reused historical trial stage not asserted fully equal. Original project.godot and two incoming tracked caches unchanged. Existing vendor UID/anchor/shutdown resource diagnostics persist. Human gameplay, B1/B3 campaign and independent review unverified. No commit/push. Evidence additionally includes final.png (inspected view), preservation-results.json (cache/config preservation), results.json (11/11 results and limits), manifest.json (file inventory). Implementation and controlled B2 checks complete.
+## Chronos Thiên Đồng visual asset pack (2026-12-10)
+
+Status: Duy-owned boss presentation assets created and verified in isolation. The user approved A for Day and B for Night, then requested ImageGen animations and attack assets. The pack provides four eight-frame attack and cast strips, idle/hit/defeat for both forms, 16-frame transformations in both directions with 4-second and 3-second timings, and 23 effect, prop and switch-state clips. The reverse transition reuses the same poses in reverse. Attack clips share a body windup and release by type within a form.
+
+Included files and purposes:
+- assets/bosses/chronos/chronos_body.png — 96 × 96 RGBA cells for both boss forms and transformation stages.
+- assets/bosses/chronos/chronos_body.tres — 14 SpriteFrames clips for body poses and timed transformations.
+- assets/bosses/chronos/chronos_effects.png — RGBA cells for Day and Night attacks, phase effects, clock hands, exposed core, hand shadow, switch states and warning borders.
+- assets/bosses/chronos/chronos_effects.tres — 23 SpriteFrames clips for visual effects and reusable props.
+- docs/art/chronos-thien-dong-2026-12-10/README.md — Usage, animation timing, pivot notes and attack-to-effect mapping.
+- docs/art/chronos-thien-dong-2026-12-10/preview.html — Local two-panel animation player and per-frame inspection.
+- docs/project-changes-2026-11-14.txt — Cumulative task and verification record.
+
+Integration and verification: asset-only additions. Final private-data Godot 4.7.2 import and playback fixture passed 360/360 checks and exited 0. Verified RGBA transparency, valid frame regions, no detectable chroma green, required effect clips, reverse frame parity, both phase timings, matching idle endpoints and AnimatedSprite2D completion. The first isolated import attempt tried to write editor data under the default Windows profile. A repeat with private profile directories completed cleanly. The preview script passed local atlas path, selector, frame scrubbing and draw checks under Node DOM stubs. The raw ImageGen sheets and working preview are outside project resources.
+
+Remaining work: attach the resources to the campaign encounter, implement attack paths and targets, the twelve-step hour sequence, hit rules, sound, HUD and map integration, and playtest the full encounter. No playtest or teammate acceptance is recorded for the new asset pack.
+
+## Castle Summit completion and Chronos integration (2026-12-10)
+
+Status: implemented and verified in a controlled solo Godot run. The existing Castle B2 mist, arrival ID, checkpoint ID and return ID lead to the new Thiên Đồng Đài. The approved A and B forms use their existing pixel atlases. The encounter has a round clock, physical entrance seal and twelve contact switches, a breakable hour hand, timed Day/Night transitions, three HP phases, warning and attack effects, a safe shadow for Chính Ngọ, and a required Giờ Tận sequence. Victory opens the entrance, switches off combat framing, persists clear, and records a unique floor EXP reward in the existing checkpoint.
+
+Included files and purposes:
+- levels/level_1/castle_summit.tscn — Authored walkable terrace, main disc and collision, checkpoint, return door, encounter seal, boss instance, regional HUD and victory sign.
+- levels/level_1/castle_b2/summit_landing.gd — Build local clock markers and decoration, drive arena framing and visibility, and handle encounter activation, clear and checkpoint save.
+- levels/level_1/castle_b2/summit_dial.gdshader and summit_dial.gdshader.uid — Stone dial shading with Day/Night tint and a rotating two-tone Phase 3 boundary.
+- scenes/enemies/chronos/chronos.tscn — Native EnemyCharacter body, HurtArea3D, collision and approved sprite frame driver.
+- scenes/enemies/chronos/chronos.gd and chronos.gd.uid — Clock, forms, transition timings, HP gates, status effects, switches, Last Hour and defeat.
+- scenes/enemies/chronos/chronos_effects.gd and chronos_effects.gd.uid — Attack warnings, visual releases, hit tests, floor hazards, moving obstacle and sweep.
+- scripts/boss_catalog.gd — Register Chronos' display name and color in the native boss catalog.
+- scenes/player/player.gd and scenes/player/states/player_state.gd — Apply neutral-by-default encounter modifiers to walk and skill cooldown ticking, and gate movement actions during the freeze.
+- assets/bosses/chronos/chronos_body.png.import and chronos_effects.png.import — Editor-generated import metadata for the previously approved body and effect atlases. The PNG and SpriteFrames purposes are recorded in the preceding image-pack entry.
+- tests/chronos_summit_check.gd and chronos_summit_check.gd.uid — Native rendered fixture for route, encounter, attack, save and return verification.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Scope, task status, evidence and limitations.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation record.
+
+Integration and verification: rendered Godot 4.7.2 Compatibility/ANGLE passed 61/61, exit 0. The fixture selected Có through native Dialogic, physically walked and probed the arena, exercised native actor damage, phases, effect releases and Giờ Tận, then used the F return door and checked persistent victory on reentry. Video settings and saves were isolated. The landing gained an authored collider after the first runtime test fell through its visible tiles. The final safe mark now holds its contact latch until exit after the sequence. Shutdown emitted vendor/engine resource diagnostics. No final GDScript or shader errors. Natural solo fight balance and complete campaign, multiplayer, bespoke loot, devices and independent owner agreement remain outside verified coverage.
+
+## Chronos close-range Heavy Attack and AnimationPlayer (2026-12-10)
+
+Status: implemented and verified in a controlled solo run. User identified face-tanking the stationary clock boss and requested editable AnimationPlayer clips. Đập Trục Giờ charges after 1.6 seconds within 2.8 m, warns for 1.05 seconds, and checks a single 3.55 m impact radius. Day damage is 30% of max HP and Night damage is 12%. Flash leads the native method-key impact by 0.24 seconds. Cooldown is 8 seconds and parry opens at least a 1.8-second punish window. Normal clock specials and prior stage transitions retain their encounter flow. The pose library reuses the approved pixel atlas.
+
+Included files and purposes:
+- scenes/enemies/chronos/chronos.gd — Track close pressure and cooldown, play editable body clips, and route heavy cue, impact and parry recovery.
+- scenes/enemies/chronos/chronos_effects.gd — Draw the close attack ring and impact, check distance once, apply the native damage, and clear canceled warnings.
+- scenes/enemies/chronos/chronos.tscn — Bind the AnimationLibrary on AnimationPlayer and use the approved Sprite3D atlas directly.
+- scenes/enemies/chronos/chronos_anims.tres — 16 editable pixel body clips and RESET, with discrete texture tracks and heavy cue and impact methods.
+- tests/chronos_summit_check.gd — Validate the packed playback, proximity trigger, single impact, evasion, cooldown, parry, cancellation and existing Summit flow.
+- docs/art/chronos-thien-dong-2026-12-10/README.md — Document editor location, library and heavy timing.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record scope and evidence.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification.
+
+Verification: rendered Godot 4.7.2 Compatibility/ANGLE 76/76 and exit 0, including the original Castle B2 mist, summit checkpoint, phase switches, Last Hour and victory return. No final script/parse/shader errors. Existing vendor UID warnings and engine/RID shutdown diagnostics appear in the log. Natural fight balance, sustained player behavior and independent review have not been evaluated.
+
+### GitHub publication scope for features/addFinalBoss (2026-12-10)
+The user requested checkout, commit and push under the final branch name features/addFinalBoss. The branch starts from features/addHeavyAttackForEnemy at 9043b1ef. This commit includes the previously recorded Chronos artwork and editable animation library, Castle Summit integration, close-range Heavy Attack, authored import metadata, the native regression fixture and the accompanying art and verification records. The last rendered verification passed 76/76 in isolated Godot 4.7.2. Unrelated background music, wave, doorway, engine-cache, Ninja Baby and project-settings edits are outside this commit. No pull request or independent approval is recorded.

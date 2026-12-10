@@ -179,6 +179,8 @@ const ULTIMATE_SKILL_COOLDOWNS := {
 	"ultimate_lightning_1": 20.0, "ultimate_lightning_2": 25.0,
 }
 var _active_skill_cooldowns: Dictionary = {}
+var encounter_move_multiplier := 1.0
+var encounter_cooldown_rate := 1.0
 const LIGHTNING_STORM_DURATION := 2.0
 const LIGHTNING_STORM_INTERVAL := 0.25
 const LIGHTNING_STORM_TICKS := 8
@@ -549,14 +551,15 @@ func _process(delta: float) -> void:
 			_update_ultimate_neon_frame_region()
 		if _ultimate_visual_remaining <= 0.0:
 			_finish_ultimate_presentation()
+	var cooldown_delta := delta * encounter_cooldown_rate
 	for key: Variant in _active_skill_cooldowns.keys():
 		var skill_id: String = str(key)
-		var remaining: float = maxf(0.0, float(_active_skill_cooldowns[skill_id]) - delta)
+		var remaining: float = maxf(0.0, float(_active_skill_cooldowns[skill_id]) - cooldown_delta)
 		if remaining <= 0.0:
 			_active_skill_cooldowns.erase(skill_id)
 		else:
 			_active_skill_cooldowns[skill_id] = remaining
-	_ultimate_cooldown_remaining = maxf(0.0, _ultimate_cooldown_remaining - delta)
+	_ultimate_cooldown_remaining = maxf(0.0, _ultimate_cooldown_remaining - cooldown_delta)
 	for status_id: Variant in _hud_status_time_remaining.keys():
 		var status_remaining := maxf(0.0, float(_hud_status_time_remaining[status_id]) - delta)
 		if status_remaining <= 0.0:
@@ -640,6 +643,8 @@ func revive_from_brimstone() -> void:
 	invincible = false
 	parrying = false
 	input_lock_timer = 0.0
+	encounter_move_multiplier = 1.0
+	encounter_cooldown_rate = 1.0
 	movement_enabled = true
 	_brimstone_grace_remaining = 1.5
 	health = 2

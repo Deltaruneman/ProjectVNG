@@ -1,35 +1,190 @@
 [gd_scene format=3]
+
 [ext_resource type="Script" path="res://levels/level_1/castle_b2/summit_landing.gd" id="stage"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
-[ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
-[ext_resource type="Script" path="res://ui/area_name_region.gd" id="n195_region"]
-[ext_resource type="PackedScene" path="res://levels/objects/checkpoint/checkpoint.tscn" id="arrival_checkpoint"]
+[ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="area_hud"]
+[ext_resource type="Script" path="res://ui/area_name_region.gd" id="area_region"]
+[ext_resource type="PackedScene" path="res://levels/objects/checkpoint/checkpoint.tscn" id="checkpoint"]
+[ext_resource type="PackedScene" path="res://levels/objects/door/door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/chronos/chronos.tscn" id="chronos"]
+[ext_resource type="Shader" path="res://levels/level_1/castle_b2/summit_dial.gdshader" id="dial_surface"]
+
+[sub_resource type="ProceduralSkyMaterial" id="dawn"]
+sky_top_color = Color(0.25, 0.43, 0.69, 1)
+sky_horizon_color = Color(0.86, 0.71, 0.61, 1)
+ground_horizon_color = Color(0.71, 0.67, 0.77, 1)
+ground_bottom_color = Color(0.26, 0.26, 0.43, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("dawn")
+
 [sub_resource type="Environment" id="environment"]
-background_mode = 1
-background_color = Color(0.045,0.05,0.075,1)
+background_mode = 2
+sky = SubResource("sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.7,0.72,0.8,1)
-ambient_light_energy = 0.75
+ambient_light_color = Color(0.77, 0.81, 1, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="ShaderMaterial" id="court_stone"]
+shader = ExtResource("dial_surface")
+
+[sub_resource type="CylinderMesh" id="court_mesh"]
+material = SubResource("court_stone")
+top_radius = 10.72
+bottom_radius = 10.72
+height = 0.62
+
+[sub_resource type="CylinderShape3D" id="court_collision"]
+radius = 10.72
+height = 0.62
+
+[sub_resource type="StandardMaterial3D" id="dial_brass"]
+albedo_color = Color(0.62, 0.43, 0.25, 1)
+roughness = 0.67
+
+[sub_resource type="TorusMesh" id="dial_outer"]
+material = SubResource("dial_brass")
+inner_radius = 8.05
+outer_radius = 8.18
+
+[sub_resource type="TorusMesh" id="dial_inner"]
+material = SubResource("dial_brass")
+inner_radius = 2.25
+outer_radius = 2.4
+
+[sub_resource type="BoxShape3D" id="seal_collision"]
+size = Vector3(6.4, 5, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="seal_brass"]
+transparency = 1
+albedo_color = Color(0.73, 0.5, 0.22, 0.65)
+emission_enabled = true
+emission = Color(0.4, 0.22, 0.08, 1)
+
+[sub_resource type="BoxMesh" id="seal_mesh"]
+material = SubResource("seal_brass")
+size = Vector3(6.35, 1.55, 0.28)
+
+[sub_resource type="BoxShape3D" id="region_bounds"]
+size = Vector3(22, 6, 21)
+
+[sub_resource type="BoxShape3D" id="landing_collision"]
+size = Vector3(8, 0.55, 8.05)
+
 [node name="Stage" type="Node3D"]
 script = ExtResource("stage")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("environment")
+
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-55,-30,0)
+rotation_degrees = Vector3(-55, -30, 0)
 light_energy = 0.8
+
 [node name="Player" parent="." instance=ExtResource("player")]
-position = Vector3(0,1.2,-3.8)
+position = Vector3(0, 1.2, -3.8)
+
 [node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("camera")]
 target = NodePath("../Player")
+
 [node name="Bullets" type="Node3D" parent="."]
 
-[node name="AreaNameHUD" parent="." instance=ExtResource("n195_hud")]
+[node name="AreaNameHUD" parent="." instance=ExtResource("area_hud")]
 stage_title = "LÂU ĐÀI"
 fallback_name = "Đỉnh tháp"
 
 [node name="AreaNames" type="Node3D" parent="."]
 
-[node name="ArrivalCheckpoint" parent="." instance=ExtResource("arrival_checkpoint")]
+[node name="ThienDongDai" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+script = ExtResource("area_region")
+display_name = "Thiên Đồng Đài"
+source_bounds = NodePath("../../Arena/AreaBounds")
+
+[node name="ArrivalCheckpoint" parent="." instance=ExtResource("checkpoint")]
 position = Vector3(3, 1, -4)
 id = "castle_summit_start"
+
+[node name="Door_to_b2" parent="." instance=ExtResource("door")]
+position = Vector3(0, 1, -7)
+id = "summit_from_b2"
+target_stage = "res://levels/level_1/castle_b2.tscn"
+target_door = "castle_b2_from_summit"
+
+[node name="Terrace" type="Node3D" parent="."]
+
+[node name="LandingBody" type="StaticBody3D" parent="Terrace"]
+position = Vector3(0, 0.725, -4)
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape3D" parent="Terrace/LandingBody"]
+shape = SubResource("landing_collision")
+
+[node name="Arena" type="Node3D" parent="."]
+position = Vector3(0, 1, 8.5)
+
+[node name="Platform" type="StaticBody3D" parent="Arena"]
+position = Vector3(0, -0.31, 0)
+collision_mask = 0
+
+[node name="Surface" type="MeshInstance3D" parent="Arena/Platform"]
+mesh = SubResource("court_mesh")
+
+[node name="Floor" type="CollisionShape3D" parent="Arena/Platform"]
+shape = SubResource("court_collision")
+
+[node name="OuterDial" type="MeshInstance3D" parent="Arena"]
+position = Vector3(0, 0.04, 0)
+scale = Vector3(1, 0.18, 1)
+mesh = SubResource("dial_outer")
+
+[node name="InnerDial" type="MeshInstance3D" parent="Arena"]
+position = Vector3(0, 0.05, 0)
+scale = Vector3(1, 0.23, 1)
+mesh = SubResource("dial_inner")
+
+[node name="AreaBounds" type="CollisionShape3D" parent="Arena"]
+shape = SubResource("region_bounds")
+disabled = true
+
+[node name="EntryGate" type="StaticBody3D" parent="Arena"]
+position = Vector3(0, 0, -9.55)
+collision_mask = 0
+visible = false
+
+[node name="Barrier" type="CollisionShape3D" parent="Arena/EntryGate"]
+position = Vector3(0, 2.5, 0)
+shape = SubResource("seal_collision")
+disabled = true
+
+[node name="Seal" type="MeshInstance3D" parent="Arena/EntryGate"]
+position = Vector3(0, 0.78, 0)
+mesh = SubResource("seal_mesh")
+
+[node name="Chronos" parent="Arena" instance=ExtResource("chronos")]
+
+[node name="EncounterHUD" type="CanvasLayer" parent="."]
+layer = 28
+
+[node name="Message" type="Label" parent="EncounterHUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 75.0
+offset_right = 160.0
+offset_bottom = 100.0
+horizontal_alignment = 1
+theme_override_colors/font_shadow_color = Color(0.08, 0.08, 0.12, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 8
+
+[node name="Victory" type="Label3D" parent="."]
+position = Vector3(0, 2.7, 8.5)
+visible = false
+billboard = 1
+text = "THIÊN ĐỒNG ĐÀI\nĐã chỉnh lại nhịp ngày đêm"
+font_size = 38
+outline_size = 9
+pixel_size = 0.011
