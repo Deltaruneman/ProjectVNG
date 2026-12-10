@@ -87,14 +87,14 @@ func _physics_process(delta: float) -> void:
 				if cooldown <= 0.0:
 					_begin_attack(offset)
 				else:
-					if kind in ["wizard_1", "necromancer"]:
-						var step: Vector3 = tactics.spacing(offset, 5.0 if kind == "wizard_1" else 3.5)
+					if kind == "necromancer":
+						var step: Vector3 = tactics.spacing(offset, 3.5)
 						velocity.x = step.x * movement_speed
 						velocity.z = step.z * movement_speed
 						_play(&"walk")
 					else:
 						_play(&"idle")
-			else:
+			elif kind != "wizard_1":
 				if kind in ["executioner", "wizard_2"] and cooldown <= 0.0 and offset.length() <= attack_range + 1.0 and _has_line_of_sight():
 					attack_target = found_player.global_position
 					attack_direction = offset.normalized()
@@ -105,6 +105,8 @@ func _physics_process(delta: float) -> void:
 				velocity.x = approach.x * movement_speed
 				velocity.z = approach.z * movement_speed
 				_play(&"idle" if approach.is_zero_approx() else &"walk")
+			else:
+				_play(&"idle")
 		else:
 			_play(&"idle")
 	_update_movement(delta)
@@ -145,6 +147,8 @@ func attack() -> void:
 	if state not in [&"attack", &"attack2", &"skill"]:
 		return
 	if not has_boss_pursuit() and not _has_target():
+		return
+	if kind == "wizard_1" and not can_cast_at(found_player, attack_range):
 		return
 	if kind in ["wizard_1", "necromancer"]:
 		if attack_count % 2 == 0:

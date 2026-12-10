@@ -36811,3 +36811,28 @@ Verification: isolated Godot 4.7.2 Compatibility with private user directories. 
 
 ### Crowded-wave playtest follow-up (2026-12-10)
 At the user's request, stopped after preliminary rendered tests using native authored B1 Room2 waves 2/3 (4/6 enemies) and Castle F2 RoomB waves 2/3 (4/6 enemies), scripted movement and normal sword inputs, and an invulnerable player in the isolated trial. B1 samples reached two ordinary enemies targeting and attacking, while the sampled Castle routes reached one. No ranged retreat was observed in those samples because the scripted player did not draw a ranged enemy into engagement. The Castle trigger check also sampled before its configured gate delay expired. These samples do not establish ranged engagement or whole-wave balance. The provisional role-based handoff was removed at the change of task. No wave, revive, or additional AI change is included in this follow-up.
+
+## Stationary ranged spellcasters (2026-12-10)
+Status: implemented and validated for Duy-owned ordinary spellcasters. Old max HP was 5 for Skeleton Mage and Skeleton Grand Mage, 15 for Evil Wizard 1 and Wizard Grand Solar, 20 for Castle Grand Mage and 32 for Castle Solar. All six now start at 2 HP. They remain in place for AI decisions and check distance, floor and world occlusion to acquire an attack slot and again to release a spell. Existing spells and cooldowns remain authored. Knockback, boss/mini-boss AI, melee AI, Pelican flight and the barrel hazard keep their existing behavior. This supersedes the earlier kiting behavior for the six spellcasters.
+
+Included files and purposes:
+- scripts/enemy.gd — Shared cast eligibility and engagement slot release when ordinary ranged casters lose a valid target.
+- scenes/enemies/skeleton/skeleton.gd and skeleton_mage.tscn — Stop ranged approach/retreat, validate projectile release and set 2 HP for the Mage and inherited Grand Mage.
+- scenes/enemies/arcane/arcane_enemy.gd and evil_wizard_1.tscn — Hold ordinary ranged position and validate spell release. Set 2 HP for Wizard 1 and inherited Grand Solar. Retain Necromancer tactics.
+- scenes/enemies/evolved/castle_elite.gd, castle_grandmage.tscn and castle_solar.tscn — Keep Mage and Solar stationary, gate spell release and set both scenes to 2 HP. Retain Lunar sidestep.
+- tests/enemy_tactics_check.gd, tests/castle_elite_combat_check.gd and tests/castle_elite_edges_check.gd — Update assertions that previously expected caster retreat or greater HP.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Scope, checks and known limitations.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Verification: exact-source private Godot 4.7.2 Compatibility render fixture 48/48, enemy tactics 40/40 and authored B1 room aggro 15/15, all exit 0. Castle combat baseline and candidate both 93/95 with the same two failures. Castle edge baseline and candidate both report 24/24 and emit the same pre-existing nil target script error in its direct Solar decision case. No new Castle diagnostics observed. No production save, wave configuration, tracked Godot cache, or boss roster changes. Full-wave/campaign balance and independent review remain unverified.
+
+## Heal on player kills (2026-12-10)
+Implemented under the user-authorized enemy death reward behavior. The player who delivered the lethal damage gains 0.5 HP once, capped by the player's current maximum. Nonlethal hits, environmental kills, delayed kills by a dead player and kills at full health grant no HP. The health setter updates the existing HUD, including fractional HP.
+- scripts/enemy.gd — Award healing on the existing one-time positive-to-zero transition using the current hurt source. Resolve reflected shots via the projectile's existing attacker.
+- scenes/enemies/mushroom/thrown.gd — Pass the player thrower through the enemy hurt receiver for attributed throws while retaining the prior damage calculation and the fallback for other overlaps.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record scope and runtime verification.
+- docs/project-changes-2026-11-14.txt — Cumulative record for the change.
+Integration: existing player HP, hurt delivery, enemy death effects, drops and room clear accounting are reused. No save schema, item catalog, wave configuration or HUD edits. Private Godot 4.7.2 rendered fixture 12/12, enemy tactics 40/40 and weapon-throw 10/10, without script or parse errors. The controlled mushroom check invokes the actual impact callback. Campaign-wide balance and independent owner/reviewer agreement are unverified.
+
+### Feature branch publication (2026-12-10)
+Commit scope for features/ChangeEnemyVision combines the two implementation groups immediately above, including their shared enemy script, regression adjustments, task and validation records, and this cumulative journal. Runtime evidence and known Castle fixture failures are recorded in each group. Existing map, wave, project-settings and Godot-cache edits are outside this publication.

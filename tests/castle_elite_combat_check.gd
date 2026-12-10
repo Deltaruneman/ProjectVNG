@@ -72,7 +72,8 @@ func run() -> void:
 		actors.append(actor)
 		label_at(actor.position+Vector3(0,-0.1,1.0),kinds[i])
 		var original=load("res://scenes/enemies/"+originals[i]+".tscn").instantiate()
-		check(actor.max_health>original.max_health and actor.attack_damage>original.attack_damage and actor.attack_range>original.attack_range,kinds[i]+" stronger HP/damage/reach than original")
+		var hp_ok: bool = (actor.max_health == 2 and original.max_health == 2) if actor.uses_ranged_detection() else actor.max_health > original.max_health
+		check(hp_ok and actor.attack_damage>original.attack_damage and actor.attack_range>original.attack_range,kinds[i]+" expected HP and stronger damage/reach")
 		original.free()
 	await ticks(160)
 	await capture("n208-castle-roster")
@@ -121,12 +122,13 @@ func run() -> void:
 		actor.cooldown=10
 		actor._escape_cooldown=0
 		actor._decide(0.016)
-		check(actor.state==&"reposition","caster retreats / Lunar sidesteps in recovery")
+		check(actor.state == (&"idle" if index == 1 else &"reposition"), "mage holds position and Lunar still sidesteps in recovery")
 		var at:Vector3=actor.position
 		actor.set_physics_process(true)
 		await ticks(8)
 		actor.set_physics_process(false)
-		check(actor.position.distance_to(at)>0.2,"native safe reposition physically moves actor")
+		var shift := Vector2(actor.position.x - at.x, actor.position.z - at.z).length()
+		check(shift < 0.05 if index == 1 else shift > 0.2, "native movement matches the selected combat behavior")
 		actor._cancel_action()
 		actor.position=Vector3(40,0,0)
 		actor.hide()

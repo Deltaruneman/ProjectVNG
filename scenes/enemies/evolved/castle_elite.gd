@@ -121,20 +121,19 @@ func _decide(delta: float) -> void:
 			elif archetype=="solar":begin_action("nova" if distance<3.0 else ("solar_marks" if action_count%2==1 else "sun_lance"))
 			else:begin_action("lunar_sweep" if distance<=attack_range else ("crescent_wave" if action_count%2==1 else "lunar_lunge"))
 			return
-	if _escape_cooldown<=0 and (archetype=="mage" and distance<3.0 or archetype=="lunar" and distance>3.5 and distance<7.5):
+	if ranged:
+		_play_idle()
+		return
+	if _escape_cooldown<=0 and archetype=="lunar" and distance>3.5 and distance<7.5:
 		var radial:=offset.normalized()
-		_move_direction=-radial if archetype=="mage" else Vector3(-radial.z,0,radial.x)*(1.0 if action_count%2==0 else -1.0)
+		_move_direction=Vector3(-radial.z,0,radial.x)*(1.0 if action_count%2==0 else -1.0)
 		if not _motion.safe_direction(_move_direction,1.7).is_zero_approx():
 			state=&"reposition"
 			recovery_remaining=0.24
 			_escape_cooldown=3.2
 			anim_player.play("walk")
 			return
-	if ranged and in_view and distance<=attack_range and combat_line_clear(found_player.global_position):
-		var step:Vector3=_motion.spacing(offset,7.0 if archetype=="mage" else 6.0)
-		_move_safely(step,movement_speed*0.55,delta)
-	else:
-		_move_safely(combat_approach_direction(found_player.global_position,delta),movement_speed,delta)
+	_move_safely(combat_approach_direction(found_player.global_position,delta),movement_speed,delta)
 	if Vector2(velocity.x,velocity.z).length()>0.05:
 		if state!=&"walk":state=&"walk";anim_player.play("walk")
 	else:_play_idle()
@@ -206,6 +205,7 @@ func _start_strike() -> void:
 func attack() -> void:
 	if state not in [&"attack",&"attack2"] or _impact_fired or health<=0 or is_skill_frozen() or _skill_stun_running:return
 	_impact_fired=true
+	if uses_ranged_detection() and not can_cast_at(found_player,attack_range):return
 	impacts+=1
 	match action:
 		"bone_fan":_fan(3,18,9.0)

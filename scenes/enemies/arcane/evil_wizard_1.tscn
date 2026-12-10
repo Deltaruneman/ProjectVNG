@@ -19,7 +19,7 @@ script = ExtResource("1")
 attack_cooldown = 0.5
 exp_point_drop = 3
 movement_speed = 2.0
-max_health = 15
+max_health = 2
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=347874154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)

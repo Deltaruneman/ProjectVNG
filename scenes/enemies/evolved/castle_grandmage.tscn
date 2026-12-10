@@ -7,7 +7,7 @@
 script = ExtResource("combat")
 archetype = "mage"
 evolved_phase_role = "mage"
-max_health = 20
+max_health = 2
 attack_damage = 2.0
 movement_speed = 7
 attack_range = 11

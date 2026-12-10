@@ -3566,3 +3566,11 @@ Owner boundary: Duy, enemy AI. User requests shorter detection and pursuit for o
 - [x] Limit ordinary acquisition to the local detector and two active enemy slots per player. A nearby waiting enemy can engage when a slot opens. Apply two-second pursuit bursts and one-second pauses to sustained pursuit.
 - [x] Set ranged detection above melee detection and increase ranged retreat distances. Preserve whole-room boss awareness, boss detection and boss pursuit, including Ninja Baby.
 - [x] Verify scene loading, slot handoff, melee timing, ranged detection and retreat, and boss exemptions in a private Godot project. Update the authored Basement room regression to exercise the new rules.
+
+## Stationary ranged spellcasters (2026-12-10)
+- [x] Duy-owned follow-up. Six ordinary ranged spellcaster scenes have 2 HP. They hold position, acquire a combat slot only when a living player can be targeted within authored casting range, and validate range again at the cast frame. Authored spells, cooldowns, melee and boss behavior, the flying Pelican and the shooting barrel retain their existing rules.
+- [x] Verify all six instantiated scenes and run enemy tactics and B1 room aggro in isolated Godot. Compare the Castle combat and edge fixtures against the baseline to identify existing failures.
+
+## Heal on player kills (2026-12-10)
+- [x] When a living player's damage kills an enemy, restore 0.5 HP up to the player's current maximum. Use the existing damage attribution for melee, projectiles, periodic damage and reflected shots. Attribute thrown mushroom impacts to the thrower.
+- [x] Private Godot checks cover one heal per kill, full/near-full health, nonlethal hits, environmental kills, delayed damage and HUD updates.
