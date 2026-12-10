@@ -36901,3 +36901,33 @@ Included files and purposes:
 Integration and verification: each animation marker starts the cue 0.24 s before its existing Heavy Attack impact. The effect's bright frames occur before contact. The Player parry window and damage handling remain in their existing code. Private Godot 4.7.2 native placement 29/29, native cue/impact/parry 34/34, extra heavy impacts 14/14 and saved pose checks 29/29, all exit 0. Rendered placement was visually reviewed on all seven enemies in both directions. A looping GIF preview and rendered pose image were produced for review. Earlier fixture issues involved a short restart wait and a missing output argument. Existing vendor UID and shutdown resource diagnostics remain. Campaign-wide visibility, human reaction timing and independent reviewer agreement remain unverified.
 
 Local commit scope: the Heavy Attack, authored windup poses and parry cue groups above are included together on `features/addHeavyAttackForEnemy`. The 15 files cover the four enemy scripts, five animation libraries, three cue assets and three tracking records. The user requested a local commit. Existing wave, doorway, Ninja Baby scene, project settings and Godot-cache edits are outside its scope.
+
+## Parry cue visibility during play (2026-12-10)
+Status: implemented and verified in authored Basement B1 Room2. The original cue was on a visible camera layer with normal fog, but the attacking Skeleton Warrior's 2D health bar covered the brightest portion of the 3D weapon flash. The bar now clears the projected cue rectangle while they overlap and returns to the regular sprite anchor when the cue ends.
+
+Included files and purposes:
+- scenes/ui/enemy_health_bar.gd — Move the attacking enemy's health bar above its own visible parry cue when their screen rectangles overlap.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record the observed problem, scope and verification.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration and verification: weapon anchoring, cue timing, camera/fog, parry and damage logic continue to use the existing implementation. An isolated Godot 4.7.2 Compatibility/ANGLE run reproduced the overlap and the patched run passed 7/7, exit 0. Both snapshots were visually inspected at 7.53 s of the controlled encounter. The health bar restoration was verified after the cue finished. Existing engine shutdown diagnostics remain. The test used a fixed invulnerable player and the Skeleton Warrior's normal attack cooldowns. Other room layouts and independent review remain unverified.
+
+## Parry cues on melee attack animations (2026-12-10)
+Status: implemented on `features/addHeavyAttackForEnemy`. The existing weapon flash now cues ordinary attacks, alternate swings, melee combos, boss and mini-boss strikes, and Starfish charge windups. Keys follow existing damage or charge timing. The fast Nightborne combo uses one opening cue. Ranged spells, projectile releases and passive contact are outside the melee cue scope.
+
+Included files and purposes:
+- scripts/enemy.gd and scenes/ui/enemy_health_bar.gd — Reuse one cue for melee attacks, stop it on interruption before impact, preserve the spark tail on hit or parry, and keep the enemy health bar clear.
+- scenes/enemies/skeleton/skeleton_warrior_anims.tres and skeleton_grandwarrior_anims.tres — Set cue markers and weapon anchors for the normal sword swings.
+- scenes/enemies/arcane/evil_wizard_2_anims.tres, wizard_grandlunar_anims.tres and executioner_summon_anims.tres — Cue regular and alternate melee swings.
+- scenes/enemies/arcane/undead_executioner_anims.tres and scenes/enemies/darkfairy/darkfairy_anims.tres — Cue both Executioner swings, its sweep and Dark Fairy's close strike.
+- scenes/enemies/castle/castle_boss_animations.gd and scenes/enemies/demon_slime/animations.gd — Cue the generated melee clips for Bringer, Nightborne and Demon Slime.
+- scenes/enemies/evolved/castle_elite.gd — Filter out Lunar's ranged use of the shared attack2 animation.
+- scenes/enemies/ninja_baby/ninja_baby.gd and ninja_baby_anims.tres — Cue all three sword animations and skip fake swings by illusions.
+- scenes/enemies/starfish/starfish_anims.tres — Cue all four charge windup animations.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record scope, verification and remaining coverage.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration and verification: Player parry, damage, hit and movement timing, camera and fog use their existing implementations. Private Godot 4.7.2 runs passed 46/46 for marker coverage and rendered light parry, 7/7 for the rendered B1 first light attack and health bar clearance, 34/34 for rendered Heavy Attack, and 14/14 for additional native heavy impacts. Final exits were 0. The early heavy fixture used a stale light damage key index after cue insertion and was updated. Existing vendor UID and shutdown diagnostics remain. The B1 run used a fixed invulnerable player. Full-campaign visibility and independent review remain unverified.
+
+### GitHub branch publication (2026-12-10)
+The user authorized publishing `features/addHeavyAttackForEnemy` to GitHub. The follow-up commit combines the enemy health bar visibility fix and the melee cue expansion recorded above, with 15 runtime and animation files and three tracking records. The branch already includes `030ba787` for Heavy Attack and the original weapon cue. Existing cache, wave, doorway, project settings and Ninja Baby scene edits are outside this publication. No pull request or reviewer agreement is recorded.

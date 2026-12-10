@@ -21,6 +21,10 @@ static func build(bringer: bool) -> AnimationLibrary:
 			animation.track_set_path(impact,".")
 			var times: Array = [0.50] if bringer else [0.72]
 			if name == "cast": times = [0.72] if bringer else [0.72,0.81,0.90]
+			if name == "attack" or not bringer:
+				var first_hit := float(times[0])
+				var weapon_pixel := Vector2(122, 27) if bringer else Vector2(31, 25)
+				animation.track_insert_key(impact, first_hit - 0.24, {"method": &"show_attack_parry_cue", "args": [weapon_pixel, first_hit]})
 			for i in times.size():
 				animation.track_insert_key(impact, float(times[i]), {"method":&"impact", "args":[i]})
 		library.add_animation(name,animation)

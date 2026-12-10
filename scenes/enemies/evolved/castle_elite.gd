@@ -211,6 +211,10 @@ func _start_strike() -> void:
 	_dash_remaining=0.24 if action in ["charge","lunar_lunge"] else 0.0
 	_dash_speed=(12.0 if archetype=="warrior" else 10.0)*float(get_meta("phase_dash_scale",1.0))
 
+func show_attack_parry_cue(weapon_pixel: Vector2, impact_time: float) -> void:
+	if action != "crescent_wave" or is_heavy_attacking():
+		super.show_attack_parry_cue(weapon_pixel, impact_time)
+
 ## Called by the original visible animation impact track.
 func attack() -> void:
 	if state not in [&"attack",&"attack2"] or _impact_fired or health<=0 or is_skill_frozen() or _skill_stun_running:return

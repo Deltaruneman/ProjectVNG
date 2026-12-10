@@ -274,6 +274,11 @@ func _blade_point(x: float, y: float) -> Vector3:
 	return sprite.global_position + (attack_direction * (x - 32) + Vector3.UP * (32 - y)) * sprite.pixel_size
 
 
+func show_attack_parry_cue(weapon_pixel: Vector2, impact_time: float) -> void:
+	if not illusion:
+		super.show_attack_parry_cue(weapon_pixel, impact_time)
+
+
 func attack() -> void:
 	if illusion or swing_hit or not _target_alive():
 		return

@@ -76,9 +76,12 @@ tracks/5/path = NodePath(".")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.555556),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.315556, 0.555556),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
+"args": [Vector2(104, 147), 0.555556],
+"method": &"show_attack_parry_cue"
+}, {
 "args": [],
 "method": &"attack"
 }]
@@ -157,8 +160,8 @@ tracks/5/keys = {
 "times": PackedFloat32Array(1.315556, 1.555556),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
-"args": [Vector2(104, 139)],
-"method": &"show_heavy_parry_cue"
+"args": [Vector2(104, 139), 1.555556],
+"method": &"show_attack_parry_cue"
 }, {
 "args": [],
 "method": &"heavy_attack_impact"
@@ -234,9 +237,12 @@ tracks/5/path = NodePath(".")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.555556),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.315556, 0.555556),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
+"args": [Vector2(103, 88), 0.555556],
+"method": &"show_attack_parry_cue"
+}, {
 "args": [],
 "method": &"attack"
 }]

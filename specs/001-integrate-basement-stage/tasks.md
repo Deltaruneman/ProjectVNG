@@ -3590,3 +3590,11 @@ Owner boundary: Duy, enemy AI. User requests shorter detection and pursuit for o
 ## Heavy attack parry cue (2026-12-10)
 - [x] Duy-owned enemy VFX on `features/addHeavyAttackForEnemy`. Draw a transparent, full 8-bit gold spark animation with the image model, following the reference's radial spark shape. Play it once on the seven authored ordinary melee Heavy Attacks. Position the flash on the raised weapon or the weaponless summon's strike origin. Start it 0.24 s before contact. Enemy animations use the existing Player parry contract.
 - [x] Verified atlas import, the two facing directions on seven enemies, lead timing, early cancellation, full ember tail and successful native parry in isolated Godot runs.
+
+## Parry cue visibility during play (2026-12-10)
+- [x] Duy-owned enemy HUD follow-up. In an authored B1 Room2 run the camera and fog displayed the weapon flash, but the attacking enemy's health bar overlapped its bright center. Moved that health bar above the flash during screen overlap, retaining the weapon anchor and attack timing.
+- [x] Reproduced the same B1 encounter and verified the light cue is visibly clear and the bar returns to its usual position when the cue ends.
+
+## Parry cues on melee attack animations (2026-12-10)
+- [x] Duy-owned expansion on `features/addHeavyAttackForEnemy`. Apply the shared weapon flash to light swings, alternate swings, melee combos and the Starfish charge windup, including melee boss and mini-boss attacks. Cue timing follows the existing damage or charge key. Ranged casts and passive contact have different hit timing. Reuse the existing Player parry contract, weapon anchor projection and enemy HUD overlap handling.
+- [x] Verified authored cue keys, native light hit/parry, projectile exclusions, interruption cleanup and retained heavy cue behavior in isolated Godot runs. Ninja illusion exclusion was checked in source.

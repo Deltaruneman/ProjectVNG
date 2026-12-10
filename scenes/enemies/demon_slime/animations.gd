@@ -16,6 +16,7 @@ static func build() -> AnimationLibrary:
 		if name == "attack":
 			var method := animation.add_track(Animation.TYPE_METHOD)
 			animation.track_set_path(method, ".")
+			animation.track_insert_key(method, 0.76, {"method": &"show_attack_parry_cue", "args": [Vector2(180, 58), 1.0]})
 			animation.track_insert_key(method, 1.0, {"method": &"cleave_impact", "args": []})
 		library.add_animation(name, animation)
 	return library

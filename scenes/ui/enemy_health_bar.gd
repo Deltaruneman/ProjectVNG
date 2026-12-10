@@ -23,4 +23,14 @@ func _update_position() -> void:
 	var anchor := enemy.sprite.to_global(Vector3(0.0, sprite_top + 0.3, 0.0))
 	visible = not enemy.is_in_group("bosses") and enemy.is_visible_in_tree() and enemy.health > 0 and not camera.is_position_behind(anchor)
 	if visible:
-		position = (camera.unproject_position(anchor) - size * 0.5).round()
+		var bar := Rect2(camera.unproject_position(anchor) - size * 0.5, size)
+		var cue := enemy.get_node_or_null("ParryCue") as AnimatedSprite3D
+		if cue != null and cue.is_visible_in_tree() and (cue.layers & camera.cull_mask) != 0 and not camera.is_position_behind(cue.global_position):
+			var half_extent := cue.get_item_rect().size * cue.pixel_size * 0.5
+			var corner := cue.global_position + camera.global_basis.x * half_extent.x + camera.global_basis.y * half_extent.y
+			var center := camera.unproject_position(cue.global_position)
+			var extent := (camera.unproject_position(corner) - center).abs()
+			var flash := Rect2(center - extent, extent * 2.0)
+			if bar.intersects(flash):
+				bar.position.y = flash.position.y - size.y - 4.0
+		position = bar.position.round()

@@ -31,7 +31,7 @@ const MOB_CHASE_REST := 1.0
 const PLAYER_KILL_HEAL := 0.5
 const HEAVY_ATTACK_INTERVAL := 5.0
 const HEAVY_ATTACK_ANIMATION := &"heavy_attack"
-const HEAVY_PARRY_CUE_FRAMES := preload("res://assets/effects/pixelfx/impacts/parry-cue/parry-cue.tres")
+const ATTACK_PARRY_CUE_FRAMES := preload("res://assets/effects/pixelfx/impacts/parry-cue/parry-cue.tres")
 
 ## Common framework for every enemy. Every child node below is OPTIONAL — attach whichever an
 ## enemy needs: a stationary barrel doesn't need a RayCast, a crab doesn't need a detection area.
@@ -62,7 +62,9 @@ var _heavy_attack_remaining := HEAVY_ATTACK_INTERVAL
 var _heavy_attack_windup := false
 var _heavy_attack_reach := 0.0
 var _heavy_attack_direction := Vector3.ZERO
-var _heavy_parry_cue: AnimatedSprite3D
+var _parry_cue: AnimatedSprite3D
+var _parry_cue_attack := &""
+var _parry_cue_impact_time := 0.0
 var _skill_slow_base_speed := -1.0
 var _skill_slow_factor := 1.0
 var _skill_slow_remaining := 0.0
@@ -287,6 +289,7 @@ func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _du
 
 func _process(delta: float) -> void:
 	_update_player_awareness(delta)
+	_update_parry_cue()
 	if _heavy_attack_enabled and not is_heavy_attacking() and is_instance_valid(found_player) and found_player.health > 0:
 		_heavy_attack_remaining = maxf(0.0, _heavy_attack_remaining - delta)
 	_update_skill_slow(delta)
@@ -371,17 +374,22 @@ func update_heavy_attack(can_start: bool, reach: float) -> bool:
 	return true
 
 
-func show_heavy_parry_cue(weapon_pixel: Vector2) -> void:
-	if not is_heavy_attack_winding_up() or not is_visible_in_tree() or is_instance_valid(_heavy_parry_cue):
+func show_attack_parry_cue(weapon_pixel: Vector2, impact_time: float) -> void:
+	if health <= 0.0 or not is_visible_in_tree() or not is_instance_valid(found_player) or found_player.health <= 0.0:
 		return
-	var cue := AnimatedSprite3D.new()
-	cue.name = "HeavyParryCue"
-	cue.sprite_frames = HEAVY_PARRY_CUE_FRAMES
-	cue.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	cue.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	cue.pixel_size = 0.025
-	cue.render_priority = 1
-	add_child(cue)
+	if is_instance_valid(_parry_cue) and _parry_cue.is_queued_for_deletion():
+		remove_child(_parry_cue)
+		_parry_cue = null
+	if not is_instance_valid(_parry_cue):
+		_parry_cue = AnimatedSprite3D.new()
+		_parry_cue.name = "ParryCue"
+		_parry_cue.sprite_frames = ATTACK_PARRY_CUE_FRAMES
+		_parry_cue.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_parry_cue.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		_parry_cue.pixel_size = 0.025
+		_parry_cue.render_priority = 1
+		add_child(_parry_cue)
+		_parry_cue.animation_finished.connect(_parry_cue.queue_free, CONNECT_ONE_SHOT)
 	# Authored pixel anchors are measured on the unflipped weapon pose in each clip.
 	var rect := sprite.get_item_rect()
 	var weapon_x := rect.size.x - weapon_pixel.x if sprite.flip_h else weapon_pixel.x
@@ -391,15 +399,27 @@ func show_heavy_parry_cue(weapon_pixel: Vector2) -> void:
 	var sprite_scale := sprite.global_basis.get_scale()
 	var width_offset := axes.x * weapon_offset.x * sprite.pixel_size * sprite_scale.x
 	var height_offset := axes.y * weapon_offset.y * sprite.pixel_size * sprite_scale.y
-	cue.global_position = sprite.global_position + width_offset + height_offset + axes.z * 0.05
-	cue.animation_finished.connect(cue.queue_free, CONNECT_ONE_SHOT)
-	_heavy_parry_cue = cue
-	cue.play(&"default")
+	_parry_cue.global_position = sprite.global_position + width_offset + height_offset + axes.z * 0.05
+	_parry_cue_attack = anim_player.current_animation
+	_parry_cue_impact_time = impact_time
+	_parry_cue.stop()
+	_parry_cue.play(&"default")
+
+
+func _update_parry_cue() -> void:
+	if not is_instance_valid(_parry_cue) or _parry_cue_impact_time <= 0.0:
+		return
+	if anim_player.current_animation != _parry_cue_attack or not is_instance_valid(found_player) or found_player.health <= 0.0:
+		_parry_cue.queue_free()
+		_parry_cue_impact_time = 0.0
+	elif anim_player.current_animation_position >= _parry_cue_impact_time:
+		_parry_cue_impact_time = 0.0
 
 
 func heavy_attack_impact() -> void:
 	if not is_heavy_attack_winding_up():
 		return
+	_parry_cue_impact_time = 0.0
 	_heavy_attack_windup = false
 	if health <= 0.0 or not can_cast_at(found_player, _heavy_attack_reach):
 		return
@@ -415,9 +435,6 @@ func heavy_attack_impact() -> void:
 func cancel_heavy_attack() -> void:
 	if not is_heavy_attacking():
 		return
-	if _heavy_attack_windup and is_instance_valid(_heavy_parry_cue):
-		_heavy_parry_cue.queue_free()
-	_heavy_parry_cue = null
 	_heavy_attack_windup = false
 	set("state", &"idle")
 	anim_player.play(&"idle")
@@ -632,6 +649,7 @@ func _play_fallback_hurt() -> void:
 func on_parried(direction: Vector3) -> void:
 	if health <= 0:
 		return
+	_parry_cue_impact_time = 0.0
 	cancel_heavy_attack()
 	if fsm != null:
 		if not fsm.states.has("hurt"):
