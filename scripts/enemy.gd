@@ -21,6 +21,17 @@ var _feedback_health := 0.0
 var _death_feedback_played := false
 var projectile_speed_scale := 1.4
 const DAY_NIGHT_PROFILE := preload("res://scripts/day_night_enemy.gd")
+const BOSS_CATALOG := preload("res://scripts/boss_catalog.gd")
+const MOB_DETECTION_SCALE := 1.25
+const RANGED_DETECTION_SCALE := 1.5
+const BOSS_DETECTION_SCALE := 1.75
+const MAX_ENGAGED_MOBS := 2
+const MOB_CHASE_DURATION := 2.0
+const MOB_CHASE_REST := 1.0
+const PLAYER_KILL_HEAL := 0.5
+const HEAVY_ATTACK_INTERVAL := 5.0
+const HEAVY_ATTACK_ANIMATION := &"heavy_attack"
+const ATTACK_PARRY_CUE_FRAMES := preload("res://assets/effects/pixelfx/impacts/parry-cue/parry-cue.tres")
 
 ## Common framework for every enemy. Every child node below is OPTIONAL — attach whichever an
 ## enemy needs: a stationary barrel doesn't need a RayCast, a crab doesn't need a detection area.
@@ -44,6 +55,16 @@ var found_player: Node3D = null
 var _combat_room: BasementRoom
 var _room_trigger: CollisionShape3D
 var _room_awareness_remaining := 0.0
+var _last_chase_frame := -2
+var _chase_elapsed := 0.0
+var _heavy_attack_enabled := false
+var _heavy_attack_remaining := HEAVY_ATTACK_INTERVAL
+var _heavy_attack_windup := false
+var _heavy_attack_reach := 0.0
+var _heavy_attack_direction := Vector3.ZERO
+var _parry_cue: AnimatedSprite3D
+var _parry_cue_attack := &""
+var _parry_cue_impact_time := 0.0
 var _skill_slow_base_speed := -1.0
 var _skill_slow_factor := 1.0
 var _skill_slow_remaining := 0.0
@@ -109,7 +130,23 @@ func _on_feedback_health_changed(current: float, _maximum: int) -> void:
 	_feedback_health = current
 	if current <= 0.0 and previous > 0.0 and not _death_feedback_played:
 		_death_feedback_played = true
+		_heal_player_on_kill()
 		BattleFX.enemy_death(self)
+
+
+func _heal_player_on_kill() -> void:
+	var hurt_area := get_node_or_null("Direction/HurtArea3D") as HurtArea3D
+	if hurt_area == null:
+		return
+	var source := hurt_area.attacker
+	# Reflected shots keep the projectile as the hit source and the player as its attacker.
+	if is_instance_valid(source) and source.has_method("parry_from_player"):
+		var hit_area := source.get_node_or_null("HitArea3D") as HitArea3D
+		if hit_area != null:
+			source = hit_area.attacker
+	var player := source as Player if is_instance_valid(source) else null
+	if player != null and player.health > 0.0 and player.health < player.max_health:
+		player.health += PLAYER_KILL_HEAL
 
 
 func _on_enemy_animation_started(animation_name: StringName) -> void:
@@ -143,7 +180,7 @@ func _drop_exp_points(points: int, pickup_id: String = "") -> void:
 
 ## Unlike movement-only freeze on legacy mobs, stun also suspends AI/cast frames.
 func apply_skill_stun(duration: float) -> void:
-	if status_effects_immune:
+	if status_effects_immune or is_heavy_attack_winding_up():
 		return
 	if duration <= 0.0 or health <= 0.0:
 		return
@@ -173,7 +210,7 @@ func _update_skill_stun(delta: float) -> void:
 				anim_player.play()
 
 func apply_skill_freeze(duration: float) -> void:
-	if status_effects_immune:
+	if status_effects_immune or is_heavy_attack_winding_up():
 		return
 	if duration <= 0.0 or health <= 0:
 		return
@@ -251,7 +288,10 @@ func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _du
 
 
 func _process(delta: float) -> void:
-	_update_room_awareness(delta)
+	_update_player_awareness(delta)
+	_update_parry_cue()
+	if _heavy_attack_enabled and not is_heavy_attacking() and is_instance_valid(found_player) and found_player.health > 0:
+		_heavy_attack_remaining = maxf(0.0, _heavy_attack_remaining - delta)
 	_update_skill_slow(delta)
 	_update_skill_stun(delta)
 	if not _skill_burn_running:
@@ -273,7 +313,7 @@ func _process(delta: float) -> void:
 		_skill_burn_source = null
 
 
-## Whole-room awareness uses authored encounter bounds, never an unbounded map radius.
+## Encounter bounds keep targets on the correct floor and inside the fight.
 func is_player_in_combat_room(candidate: Node3D) -> bool:
 	if not is_instance_valid(_combat_room) or not is_instance_valid(_room_trigger) or not _room_trigger.shape is BoxShape3D:
 		return false
@@ -285,19 +325,177 @@ func is_player_in_combat_room(candidate: Node3D) -> bool:
 	return absf(local.x) <= half_size.x and absf(local.y) <= half_size.y and absf(local.z) <= half_size.z
 
 
-func _update_room_awareness(delta: float) -> void:
-	if not is_instance_valid(_combat_room) or health <= 0 or not is_visible_in_tree():
+func has_boss_pursuit() -> bool:
+	return BOSS_CATALOG.is_boss(self) or is_in_group("mini_bosses")
+
+
+func uses_ranged_detection() -> bool:
+	return "ranged" in self and get("ranged")
+
+
+func setup_heavy_attack() -> void:
+	if has_boss_pursuit() or uses_ranged_detection() or not anim_player.has_animation(HEAVY_ATTACK_ANIMATION):
+		return
+	_heavy_attack_enabled = true
+	anim_player.animation_finished.connect(_on_heavy_attack_finished)
+
+
+func is_heavy_attacking() -> bool:
+	return _heavy_attack_enabled and get("state") == HEAVY_ATTACK_ANIMATION
+
+
+func is_heavy_attack_winding_up() -> bool:
+	return _heavy_attack_windup and is_heavy_attacking()
+
+
+func update_heavy_attack(can_start: bool, reach: float) -> bool:
+	if not _heavy_attack_enabled:
+		return false
+	if is_heavy_attacking():
+		if not is_instance_valid(found_player) or found_player.health <= 0 or not is_visible_in_tree():
+			cancel_heavy_attack()
+			return false
+		stop_horizontal()
+		return true
+	if not can_start or _heavy_attack_remaining > 0.0 or not can_cast_at(found_player, reach):
+		return false
+	_heavy_attack_remaining = HEAVY_ATTACK_INTERVAL
+	_heavy_attack_reach = reach
+	_heavy_attack_direction = found_player.global_position - global_position
+	_heavy_attack_direction.y = 0.0
+	_heavy_attack_direction = _heavy_attack_direction.normalized()
+	if absf(_heavy_attack_direction.x) > 0.01:
+		sprite.flip_h = _heavy_attack_direction.x < 0.0
+	_heavy_attack_windup = true
+	set("state", HEAVY_ATTACK_ANIMATION)
+	stop_horizontal()
+	anim_player.speed_scale = 1.0
+	anim_player.play(HEAVY_ATTACK_ANIMATION)
+	return true
+
+
+func show_attack_parry_cue(weapon_pixel: Vector2, impact_time: float) -> void:
+	if health <= 0.0 or not is_visible_in_tree() or not is_instance_valid(found_player) or found_player.health <= 0.0:
+		return
+	if is_instance_valid(_parry_cue) and _parry_cue.is_queued_for_deletion():
+		remove_child(_parry_cue)
+		_parry_cue = null
+	if not is_instance_valid(_parry_cue):
+		_parry_cue = AnimatedSprite3D.new()
+		_parry_cue.name = "ParryCue"
+		_parry_cue.sprite_frames = ATTACK_PARRY_CUE_FRAMES
+		_parry_cue.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_parry_cue.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		_parry_cue.pixel_size = 0.025
+		_parry_cue.render_priority = 1
+		add_child(_parry_cue)
+		_parry_cue.animation_finished.connect(_parry_cue.queue_free, CONNECT_ONE_SHOT)
+	# Authored pixel anchors are measured on the unflipped weapon pose in each clip.
+	var rect := sprite.get_item_rect()
+	var weapon_x := rect.size.x - weapon_pixel.x if sprite.flip_h else weapon_pixel.x
+	var weapon_offset := Vector2(rect.position.x + weapon_x, rect.end.y - weapon_pixel.y)
+	var camera := get_viewport().get_camera_3d()
+	var axes := camera.global_basis.orthonormalized() if camera != null else sprite.global_basis.orthonormalized()
+	var sprite_scale := sprite.global_basis.get_scale()
+	var width_offset := axes.x * weapon_offset.x * sprite.pixel_size * sprite_scale.x
+	var height_offset := axes.y * weapon_offset.y * sprite.pixel_size * sprite_scale.y
+	_parry_cue.global_position = sprite.global_position + width_offset + height_offset + axes.z * 0.05
+	_parry_cue_attack = anim_player.current_animation
+	_parry_cue_impact_time = impact_time
+	_parry_cue.stop()
+	_parry_cue.play(&"default")
+
+
+func _update_parry_cue() -> void:
+	if not is_instance_valid(_parry_cue) or _parry_cue_impact_time <= 0.0:
+		return
+	if anim_player.current_animation != _parry_cue_attack or not is_instance_valid(found_player) or found_player.health <= 0.0:
+		_parry_cue.queue_free()
+		_parry_cue_impact_time = 0.0
+	elif anim_player.current_animation_position >= _parry_cue_impact_time:
+		_parry_cue_impact_time = 0.0
+
+
+func heavy_attack_impact() -> void:
+	if not is_heavy_attack_winding_up():
+		return
+	_parry_cue_impact_time = 0.0
+	_heavy_attack_windup = false
+	if health <= 0.0 or not can_cast_at(found_player, _heavy_attack_reach):
+		return
+	var offset := found_player.global_position - global_position
+	offset.y = 0.0
+	if offset.length_squared() > 0.01 and _heavy_attack_direction.dot(offset.normalized()) < 0.3:
+		return
+	var hurt := found_player.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
+	if hurt != null:
+		hurt.take_damage(offset.normalized(), attack_damage * 2.0, self)
+
+
+func cancel_heavy_attack() -> void:
+	if not is_heavy_attacking():
+		return
+	_heavy_attack_windup = false
+	set("state", &"idle")
+	anim_player.play(&"idle")
+
+
+func _on_heavy_attack_finished(animation: StringName) -> void:
+	if animation == HEAVY_ATTACK_ANIMATION:
+		cancel_heavy_attack()
+
+
+func _update_player_awareness(delta: float) -> void:
+	var in_room := is_instance_valid(_combat_room)
+	var boss := has_boss_pursuit()
+	if health <= 0 or not is_visible_in_tree():
+		if not boss:
+			release_player()
+		return
+	if (boss and not in_room) or (not boss and detect_player_area == null):
 		return
 	_room_awareness_remaining -= delta
 	if _room_awareness_remaining > 0.0:
 		return
 	_room_awareness_remaining = 0.15
 	var player := get_tree().get_first_node_in_group("player") as Player
-	if is_player_in_combat_room(player):
-		if found_player != player:
-			found_player = player
-			_on_player_in_sight(player.global_position)
-	elif found_player != null:
+	if player != null and player.health > 0 and (not in_room or is_player_in_combat_room(player)) and (
+		boss or detect_player_area.overlaps_body(player)
+	):
+		try_engage_player(player)
+	else:
+		release_player()
+
+
+func try_engage_player(player: Player) -> bool:
+	if not is_instance_valid(player) or player.health <= 0:
+		return false
+	if uses_ranged_detection() and "attack_range" in self and not has_boss_pursuit():
+		if not can_cast_at(player, float(get("attack_range"))):
+			if found_player == player:
+				release_player()
+			return false
+	if found_player == player:
+		return true
+	if not has_boss_pursuit():
+		if not is_visible_in_tree() or health <= 0 or is_queued_for_deletion():
+			return false
+		var engaged := 0
+		for enemy: EnemyCharacter in get_tree().get_nodes_in_group("engaged_mobs"):
+			if enemy.found_player == player and enemy.health > 0 and enemy.is_visible_in_tree() and not enemy.is_queued_for_deletion():
+				engaged += 1
+		if engaged >= MAX_ENGAGED_MOBS:
+			return false
+		add_to_group("engaged_mobs")
+	found_player = player
+	_on_player_in_sight(player.global_position)
+	return true
+
+
+func release_player() -> void:
+	if is_in_group("engaged_mobs"):
+		remove_from_group("engaged_mobs")
+	if found_player != null:
 		found_player = null
 		_on_player_not_in_sight()
 
@@ -317,12 +515,15 @@ func _init_detect_player_area() -> void:
 	var collider := detect_player_area.get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if collider != null and collider.shape != null:
 		collider.shape = collider.shape.duplicate()
+		var detection_scale := RANGED_DETECTION_SCALE if uses_ranged_detection() else MOB_DETECTION_SCALE
+		if has_boss_pursuit():
+			detection_scale = BOSS_DETECTION_SCALE
 		if collider.shape is SphereShape3D:
-			collider.shape.radius *= 1.75
+			collider.shape.radius *= detection_scale
 		elif collider.shape is BoxShape3D:
-			collider.shape.size *= Vector3(1.75, 1.0, 1.75)
+			collider.shape.size *= Vector3(detection_scale, 1.0, detection_scale)
 		elif collider.shape is CapsuleShape3D:
-			collider.shape.radius *= 1.75
+			collider.shape.radius *= detection_scale
 			collider.shape.height = maxf(collider.shape.height, collider.shape.radius * 2.0)
 	movement_speed *= 1.1
 	for property in ["attack_cooldown", "cooldown"]:
@@ -360,17 +561,15 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 	if is_instance_valid(_combat_room) and not is_player_in_combat_room(body):
 		return
-	found_player = body
-	_on_player_in_sight(body.global_position)
+	try_engage_player(body)
 
 
 func _on_body_exited(body: Node3D) -> void:
 	if body != found_player:
 		return
-	if is_player_in_combat_room(body):
+	if has_boss_pursuit() and is_player_in_combat_room(body):
 		return
-	found_player = null
-	_on_player_not_in_sight()
+	release_player()
 
 
 ## The current state decides how to take the hit — the Dead state overrides this to skip it.
@@ -402,6 +601,10 @@ func has_hurt_animation() -> bool:
 
 
 func take_damage(damage: float) -> void:
+	if is_heavy_attack_winding_up():
+		return
+	if damage > 0.0:
+		cancel_heavy_attack()
 	var previous_health := health
 	super.take_damage(damage)
 	if previous_health > 0 and health <= 0 and _skill_stun_running:
@@ -446,6 +649,8 @@ func _play_fallback_hurt() -> void:
 func on_parried(direction: Vector3) -> void:
 	if health <= 0:
 		return
+	_parry_cue_impact_time = 0.0
+	cancel_heavy_attack()
 	if fsm != null:
 		if not fsm.states.has("hurt"):
 			return
@@ -480,7 +685,29 @@ func combat_line_clear(target_position: Vector3) -> bool:
 	var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.7, target_position + Vector3.UP * 0.7, 1)
 	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
-func combat_approach_direction(target_position: Vector3) -> Vector3:
+
+func can_cast_at(target: Node3D, reach: float) -> bool:
+	if not is_instance_valid(target) or not target is BaseCharacter or target.health <= 0:
+		return false
+	var offset := target.global_position - global_position
+	return absf(offset.y) < 1.5 and Vector2(offset.x, offset.z).length_squared() <= reach * reach and combat_line_clear(target.global_position)
+
+## Break up sustained approaches while leaving attacks and repositioning available.
+func can_continue_chase(delta: float) -> bool:
+	if has_boss_pursuit():
+		return true
+	var frame := Engine.get_physics_frames()
+	if frame > _last_chase_frame + 1 or _chase_elapsed >= MOB_CHASE_DURATION + MOB_CHASE_REST:
+		_chase_elapsed = 0.0
+	_last_chase_frame = frame
+	var can_chase := _chase_elapsed < MOB_CHASE_DURATION
+	_chase_elapsed += delta
+	return can_chase
+
+
+func combat_approach_direction(target_position: Vector3, delta: float) -> Vector3:
+	if not can_continue_chase(delta):
+		return Vector3.ZERO
 	var offset := target_position - global_position
 	offset.y = 0.0
 	if combat_line_clear(target_position):

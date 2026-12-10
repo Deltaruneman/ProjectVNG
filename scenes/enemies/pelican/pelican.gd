@@ -8,6 +8,7 @@ enum FlightState {
 }
 
 const BULLET_SCENE := preload("res://scenes/enemies/pelican/pelican_bullet.tscn")
+const MAX_DIVE_TIME := 0.9
 
 @export var patrol_height: float = 5.0
 @export var patrol_speed: float = 1.5
@@ -19,7 +20,6 @@ const BULLET_SCENE := preload("res://scenes/enemies/pelican/pelican_bullet.tscn"
 @export var attack_cooldown: float = 1.5
 
 
-@onready var player_detector: Area3D = $Direction/DetectPlayerArea3D
 @onready var hit_area: Area3D = $Direction/HitArea3D
 
 var flight_state: FlightState = FlightState.PATROL
@@ -28,6 +28,7 @@ var dive_target: Vector3
 var tracked_player: Node3D
 var bullet_timer: float
 var cooldown_timer: float
+var dive_remaining: float
 var patrol_direction: float = 1.0
 
 
@@ -69,35 +70,38 @@ func _update_patrol(delta: float) -> void:
 	sprite.flip_h = patrol_direction < 0.0
 
 	bullet_timer -= delta
-	if bullet_timer <= 0.0:
+	if bullet_timer <= 0.0 and is_instance_valid(found_player):
 		_drop_bullet()
 		bullet_timer = bullet_drop_interval
 
-	tracked_player = _find_airborne_player()
+	tracked_player = found_player if is_instance_valid(found_player) and not found_player.is_on_floor() else null
 	if tracked_player != null and cooldown_timer <= 0.0:
 		dive_target = tracked_player.global_position
+		dive_remaining = MAX_DIVE_TIME
 		flight_state = FlightState.DIVE
 		hit_area.set_deferred("monitoring", true)
 		anim_player.play("atk")
 
 
-func _update_dive(_delta: float) -> void:
-	if is_instance_valid(tracked_player):
-		if tracked_player.is_on_floor():
-			flight_state = FlightState.ASCEND
-			hit_area.set_deferred("monitoring", false)
-			anim_player.play("move")
-			return
-		dive_target = tracked_player.global_position
+func _update_dive(delta: float) -> void:
+	dive_remaining -= delta
+	if dive_remaining <= 0.0 or not is_instance_valid(tracked_player) or tracked_player != found_player or tracked_player.is_on_floor():
+		_begin_ascend()
+		return
+	dive_target = tracked_player.global_position
 
 	var target := Vector3(dive_target.x, maxf(dive_target.y, patrol_center.y - patrol_height), dive_target.z)
 	velocity = global_position.direction_to(target) * dive_speed
 	move_and_slide()
 
 	if global_position.distance_to(target) < 0.35 or global_position.y <= patrol_center.y - patrol_height:
-		flight_state = FlightState.ASCEND
-		hit_area.set_deferred("monitoring", false)
-		anim_player.play("move")
+		_begin_ascend()
+
+
+func _begin_ascend() -> void:
+	flight_state = FlightState.ASCEND
+	hit_area.set_deferred("monitoring", false)
+	anim_player.play("move")
 
 
 func _update_ascend(_delta: float) -> void:
@@ -113,14 +117,8 @@ func _update_ascend(_delta: float) -> void:
 		anim_player.play("move")
 
 
-func _find_airborne_player() -> Node3D:
-	for body in player_detector.get_overlapping_bodies():
-		if not body is Node3D or not body.has_method("is_on_floor"):
-			continue
-		if body.is_on_floor():
-			continue
-		return body
-	return null
+func uses_ranged_detection() -> bool:
+	return true
 
 
 func _drop_bullet() -> void:

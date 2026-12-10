@@ -37082,3 +37082,147 @@ User explicitly requests committing the completed chat work. One scoped commit i
 Read-only final review confirms runtime deltas match the four recorded requests. Recorded controlled native results: controls22/22, Garden→B3 19/19, Castle89/89, checkpoint36/36+2/2; all final engine exits0. No new runtime edits or broad test reruns for this commit operation. Original old-fixture unused local remains as recorded; physical inputs/full campaign/mobile/Web/export/performance and independent owner/reviewer acceptance remain unverified. No teammate sign-off inferred. Existing engine shutdown/vendor/anchor warnings and historical failed fixture attempts remain in evidence with explicit final-vs-history distinctions.
 Exclude and preserve incoming .godot/uid_cache.bin; its bytes still match this chat's baseline. No source cache hand edit, generator, production save or push. This commit records implemented work and controlled verification, not human/reviewer acceptance. Final staged whitespace/path checks follow before creating the commit.
 Final commit-preparation checks: stopped only this task's sequential stage loop and identified stale Codex background diff/optional-status jobs. The stale original zero-byte index lock was recovered after verifying no explicit Git writer and comparing its known UTC timestamp correctly; earlier conservative recovery attempts made no changes because their timestamp/reader guards refused. Working files and source cache retained, no Git refs changed during recovery. Exact inventory is staged in one batch; per-command Git options only. Raw native logs/snapshots stay verbatim, while staged implementation/tests/prose/inventory receive whitespace checks. No new runtime edit or acceptance claim.
+## Enemy pursuit and engagement (2026-12-10)
+Status: implemented and checked. Duy-owned enemy AI change requested by the user. Ninja Baby explicitly confirmed as a mini-boss. Existing boss catalog entries, room-wide boss sensing and uninterrupted boss pursuit retain their behavior. Ordinary melee and ranged detector dimensions are approximately 29% and 14% smaller respectively than the previous runtime dimensions. Two living ordinary enemies per player can hold an active target at once. Waiting nearby enemies retry after a slot opens. Ordinary sustained pursuit runs for two seconds and pauses for one second. Ranged enemies have longer sight than melee variants and retreat or strafe between attacks.
+
+Included files and purposes:
+- scripts/enemy.gd — Separate ordinary local sensing from boss room awareness, coordinate the two ordinary engagement slots, and time ordinary approach movement.
+- scenes/enemies/arcane/arcane_enemy.gd — Preserve boss classification, tune Wizard 1 retreat and detection, and let ordinary summoned units acquire through their own detector. Lost ordinary targets no longer generate new attack effects.
+- scenes/enemies/castle/castle_boss.gd — Register boss classification before shared initialization and pass physics delta through the existing approach path.
+- scenes/enemies/darkfairy/darkfairy_spirit.gd — Bound the summoned spirit's ordinary pursuit by range, engagement slots, and time.
+- scenes/enemies/demon_slime/demon_slime.gd — Pass physics delta through the existing shared approach path with the boss exemption.
+- scenes/enemies/evolved/castle_elite.gd — Classify ranged elite variants, increase their retreat distance, and apply ordinary pursuit timing.
+- scenes/enemies/ninja_baby/ninja_baby.tscn — Mark the confirmed mini-boss for pursuit exemption without changing his presentation catalog.
+- scenes/enemies/pelican/pelican.gd — Use shared engagement for aimed dives and bomb drops, with a 0.9-second dive limit.
+- scenes/enemies/skeleton/skeleton.gd — Increase mage retreat distance, apply timed approach, and require a live target at the attack callback.
+- scenes/enemies/starfish/attack.gd — Keep the detector active during the charge and stop the charge on target loss.
+- scenes/enemies/zone_crab/states/chase.gd — Apply the pursuit cap while keeping navigation, leash return, and existing resting animation.
+- tests/room_aggro_check.gd — Validate the new rules against authored B1 Room2 and hold unrelated cinematics for this controlled fixture.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record the confirmed scope, completed tasks, private runs, and limits.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration: existing waves still spawn their authored enemy batches and determine clears by defeats. The cap governs active ordinary targeting. Incidental contact, existing projectiles and environmental hazards can still overlap combat. Boss slots, attack damage, room layouts, wave resources, and save schema retain their existing behavior. Pre-existing working edits in wave resources, project settings and Godot caches were preserved.
+Verification: isolated Godot 4.7.2 Compatibility with private user directories. Rendered controlled pursuit 66/66, authored B1 room aggro 15/15, enemy tactics 39/39, all exit 0. Source/isolated-copy SHA256 parity 12/12 and git diff --check passed. Older fixture assumptions used obsolete room distances and let the boss introduction stop the stage. Final runs have no script or parse errors. Existing vendor UID fallbacks and engine shutdown resource diagnostics remain. Natural campaign play, full-wave balance and independent teammate review remain unverified.
+
+### Crowded-wave playtest follow-up (2026-12-10)
+At the user's request, stopped after preliminary rendered tests using native authored B1 Room2 waves 2/3 (4/6 enemies) and Castle F2 RoomB waves 2/3 (4/6 enemies), scripted movement and normal sword inputs, and an invulnerable player in the isolated trial. B1 samples reached two ordinary enemies targeting and attacking, while the sampled Castle routes reached one. No ranged retreat was observed in those samples because the scripted player did not draw a ranged enemy into engagement. The Castle trigger check also sampled before its configured gate delay expired. These samples do not establish ranged engagement or whole-wave balance. The provisional role-based handoff was removed at the change of task. No wave, revive, or additional AI change is included in this follow-up.
+
+## Stationary ranged spellcasters (2026-12-10)
+Status: implemented and validated for Duy-owned ordinary spellcasters. Old max HP was 5 for Skeleton Mage and Skeleton Grand Mage, 15 for Evil Wizard 1 and Wizard Grand Solar, 20 for Castle Grand Mage and 32 for Castle Solar. All six now start at 2 HP. They remain in place for AI decisions and check distance, floor and world occlusion to acquire an attack slot and again to release a spell. Existing spells and cooldowns remain authored. Knockback, boss/mini-boss AI, melee AI, Pelican flight and the barrel hazard keep their existing behavior. This supersedes the earlier kiting behavior for the six spellcasters.
+
+Included files and purposes:
+- scripts/enemy.gd — Shared cast eligibility and engagement slot release when ordinary ranged casters lose a valid target.
+- scenes/enemies/skeleton/skeleton.gd and skeleton_mage.tscn — Stop ranged approach/retreat, validate projectile release and set 2 HP for the Mage and inherited Grand Mage.
+- scenes/enemies/arcane/arcane_enemy.gd and evil_wizard_1.tscn — Hold ordinary ranged position and validate spell release. Set 2 HP for Wizard 1 and inherited Grand Solar. Retain Necromancer tactics.
+- scenes/enemies/evolved/castle_elite.gd, castle_grandmage.tscn and castle_solar.tscn — Keep Mage and Solar stationary, gate spell release and set both scenes to 2 HP. Retain Lunar sidestep.
+- tests/enemy_tactics_check.gd, tests/castle_elite_combat_check.gd and tests/castle_elite_edges_check.gd — Update assertions that previously expected caster retreat or greater HP.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Scope, checks and known limitations.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Verification: exact-source private Godot 4.7.2 Compatibility render fixture 48/48, enemy tactics 40/40 and authored B1 room aggro 15/15, all exit 0. Castle combat baseline and candidate both 93/95 with the same two failures. Castle edge baseline and candidate both report 24/24 and emit the same pre-existing nil target script error in its direct Solar decision case. No new Castle diagnostics observed. No production save, wave configuration, tracked Godot cache, or boss roster changes. Full-wave/campaign balance and independent review remain unverified.
+
+## Heal on player kills (2026-12-10)
+Implemented under the user-authorized enemy death reward behavior. The player who delivered the lethal damage gains 0.5 HP once, capped by the player's current maximum. Nonlethal hits, environmental kills, delayed kills by a dead player and kills at full health grant no HP. The health setter updates the existing HUD, including fractional HP.
+- scripts/enemy.gd — Award healing on the existing one-time positive-to-zero transition using the current hurt source. Resolve reflected shots via the projectile's existing attacker.
+- scenes/enemies/mushroom/thrown.gd — Pass the player thrower through the enemy hurt receiver for attributed throws while retaining the prior damage calculation and the fallback for other overlaps.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record scope and runtime verification.
+- docs/project-changes-2026-11-14.txt — Cumulative record for the change.
+Integration: existing player HP, hurt delivery, enemy death effects, drops and room clear accounting are reused. No save schema, item catalog, wave configuration or HUD edits. Private Godot 4.7.2 rendered fixture 12/12, enemy tactics 40/40 and weapon-throw 10/10, without script or parse errors. The controlled mushroom check invokes the actual impact callback. Campaign-wide balance and independent owner/reviewer agreement are unverified.
+
+### Feature branch publication (2026-12-10)
+Commit scope for features/ChangeEnemyVision combines the two implementation groups immediately above, including their shared enemy script, regression adjustments, task and validation records, and this cumulative journal. Runtime evidence and known Castle fixture failures are recorded in each group. Existing map, wave, project-settings and Godot-cache edits are outside this publication.
+
+## Unengaged melee patrol (2026-12-10)
+Status: implemented and runtime-checked under Duy's enemy AI scope. Ordinary skeletal warriors, Wizard 2 and Castle melee elites walk at half movement speed between nearby waypoints anchored to their first idle position. They use their normal combat behavior upon target acquisition and resume patrol after target loss. Existing sentries and bosses retain their roles. Enemies that already roam use their own AI.
+
+Included files and purposes:
+- scenes/enemies/enemy_tactics.gd — Choose one of four waypoints within 2 m, reject points outside an authored room trigger, and reuse the collision and floor probe before setting patrol movement and facing.
+- scenes/enemies/skeleton/skeleton.gd — Run patrol for unengaged skeletal warriors, with the existing ranged and mini-boss exclusions.
+- scenes/enemies/arcane/arcane_enemy.gd — Run patrol in Wizard 2's unengaged walking or idle branch.
+- scenes/enemies/evolved/castle_elite.gd — Run patrol with the existing walk animation for unengaged melee elites.
+- tests/room_aggro_check.gd — Verify that the warrior patrols outside its detector in authored B1 Room2.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record patrol scope, completed checks and limits.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration: patrol uses each enemy's existing walk animation, movement speed, collision and floor detection. Targeting, engagement slots, attacks, wave configuration and room-clear logic retain their existing contracts. No map, player, save or production cache changes are included.
+
+Verification: isolated Godot 4.7.2 private-user project, rendered actual-scene fixture 15/15 and authored B1 Room2 aggro 15/15, also 15/15 headless. Fixed 60 FPS headless enemy tactics 40/40 and stationary caster checks 48/48. Final runs exited 0. Source/trial hashes match for all four changed runtime scripts and the changed fixture. Initial incomplete disposable project failed on missing dependencies and was replaced. The uncapped tactics run missed the Executioner warning timing threshold (39/40). Existing resource/UID and shutdown diagnostics remain. Full campaign and independent teammate review remain unverified.
+
+Commit scope: the eight files listed above on features/ChangeEnemyVision. The user requested a local commit only. Existing scene, wave, project settings and cache edits remain outside this commit.
+
+## Ordinary melee heavy attack (2026-12-10)
+Status: implemented and verified on `features/addHeavyAttackForEnemy` under Duy's enemy AI scope. Skeleton Warrior and Grand Warrior, Wizard 2 and Wizard Grand Lunar, Executioner Summon, Castle Grand Warrior and Castle Lunar share a periodic heavy strike. After five engaged seconds they use it at their existing melee range once ready to attack. The separately registered `heavy_attack` animation is built from each scene's original attack and holds the raised pose for one additional second. Incoming damage and stun/freeze are blocked during the windup. The impact deals double damage through the existing Player hurt and parry path. The swing commits to the starting direction. Bosses, mini-bosses, ranged and contact-driven enemies retain their existing attack mechanisms.
+
+Included files and purposes:
+- scripts/enemy.gd — Build the shared animation from each ordinary melee actor's own strike, track engaged time and windup immunity, validate the hit and clear state on impact, parry, animation completion or target loss as appropriate.
+- scenes/enemies/skeleton/skeleton.gd — Enable heavy strikes for the skeletal warriors and end heavy attacks through existing recovery handling.
+- scenes/enemies/arcane/arcane_enemy.gd — Enable heavy strikes for the melee wizard and summon families.
+- scenes/enemies/evolved/castle_elite.gd — Enable the heavy strike for melee elites and count it in the existing attack slot limit.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record scope, checks and outstanding coverage.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration: existing damage delivery, player parry, target acquisition, movement and authored light attacks are reused. There are no changes to Player, waves, maps or saves. The new animation is generated per eligible scene instance at runtime. Pre-existing working-tree edits remain outside this implementation group.
+
+Verification: isolated Godot 4.7.2 Compatibility/ANGLE render 25/25, additional native melee impacts and cancellation 14/14 headless, enemy tactics 40/40, stationary casters 48/48 and authored B1 aggro 15/15. All final runs exited 0. The first render run had three assertions affected by initial regular-attack cooldown setup, which was corrected in the fixture. Existing vendor UID and shutdown resource diagnostics remain. Campaign-wide pacing and attack-spam balance were not tested. No independent teammate acceptance is recorded.
+
+## Authored heavy attack windup poses (2026-12-10)
+Status: implemented and verified on `features/addHeavyAttackForEnemy`. This supersedes runtime animation generation. The seven melee scenes now expose `heavy_attack` from five saved animation libraries. Each clip adds one second to a visually chosen preparation frame before the first swing frame. The existing hit timing relative to the released swing, normal attack clips, damage immunity and shared impact/parry path are retained.
+
+Included files and purposes:
+- scenes/enemies/skeleton/skeleton_warrior_anims.tres — Add `heavy_attack` with the sword above the head at 0.5 s, ahead of the sweep effect.
+- scenes/enemies/skeleton/skeleton_grandwarrior_anims.tres — Add `heavy_attack` at the 0.4875 s overhead sword pose, shared by the Castle Grand Warrior.
+- scenes/enemies/arcane/evil_wizard_2_anims.tres — Add `heavy_attack` at the 0.222222 s drawn-back pose ahead of the arc.
+- scenes/enemies/arcane/wizard_grandlunar_anims.tres — Add `heavy_attack` at the 0.444445 s upright staff pose, shared by Castle Lunar.
+- scenes/enemies/arcane/executioner_summon_anims.tres — Add `heavy_attack` at the 0.166667 s compressed silhouette before it extends.
+- scripts/enemy.gd — Load the saved clip through each existing AnimationPlayer. The same shared impact callback handles damage and the existing Player parry response.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record the selected poses, task status, tests and limits.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration and checks: no new map, Player, wave or save integration. Godot 4.7.2 private project matched all six changed runtime/resource files. Packed-scene access and pose timing passed 29/29, rendered heavy attack and parry passed 25/25, and six additional native heavy impacts plus cancellation passed 14/14. Frame strips from all seven scenes were visually inspected. All final runs exited 0. Existing vendor UID and shutdown resource diagnostics remain. The packed-scene check establishes availability before runtime initialization. Interactive Editor scrubbing, campaign balance and independent review remain unverified.
+
+## Heavy attack parry cue at the weapon (2026-12-10)
+Status: implemented and checked on `features/addHeavyAttackForEnemy`. The user supplied a gold spark burst as visual reference. The built-in image model drew a transparent 16-frame 8-bit flipbook with a growing gold-white glint, radial yellow and orange rays, and a fading ember tail. The prompt used a uniform 4 × 4 grid and fixed pivot, hard pixels, a cream-white to rust palette, clear gutters, no text and no background. The final atlas was packed at 64 × 64 pixels per frame with its generated alpha retained.
+
+Included files and purposes:
+- assets/effects/pixelfx/impacts/parry-cue/parry-cue.png — Generated pixel-art atlas for the complete spark animation.
+- assets/effects/pixelfx/impacts/parry-cue/parry-cue.png.import — Godot texture import metadata.
+- assets/effects/pixelfx/impacts/parry-cue/parry-cue.tres — Sixteen ordered frames at 30 FPS for one-shot playback.
+- scripts/enemy.gd — Place the shared cue at an authored sprite pixel in world space, mirror it with the weapon, preserve the tail through successful parry and clear it when the attack is cancelled before contact.
+- scenes/enemies/skeleton/skeleton_warrior_anims.tres and skeleton_grandwarrior_anims.tres — Set cue markers on the raised blade in the authored heavy clips, including inherited Castle Grand Warrior.
+- scenes/enemies/arcane/evil_wizard_2_anims.tres, wizard_grandlunar_anims.tres and executioner_summon_anims.tres — Set cue markers on the Wizard strike focus, the Lunar staff head and the weaponless summon strike origin. Castle Lunar shares the Lunar clip.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record the scope, completed checks and remaining coverage.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration and verification: each animation marker starts the cue 0.24 s before its existing Heavy Attack impact. The effect's bright frames occur before contact. The Player parry window and damage handling remain in their existing code. Private Godot 4.7.2 native placement 29/29, native cue/impact/parry 34/34, extra heavy impacts 14/14 and saved pose checks 29/29, all exit 0. Rendered placement was visually reviewed on all seven enemies in both directions. A looping GIF preview and rendered pose image were produced for review. Earlier fixture issues involved a short restart wait and a missing output argument. Existing vendor UID and shutdown resource diagnostics remain. Campaign-wide visibility, human reaction timing and independent reviewer agreement remain unverified.
+
+Local commit scope: the Heavy Attack, authored windup poses and parry cue groups above are included together on `features/addHeavyAttackForEnemy`. The 15 files cover the four enemy scripts, five animation libraries, three cue assets and three tracking records. The user requested a local commit. Existing wave, doorway, Ninja Baby scene, project settings and Godot-cache edits are outside its scope.
+
+## Parry cue visibility during play (2026-12-10)
+Status: implemented and verified in authored Basement B1 Room2. The original cue was on a visible camera layer with normal fog, but the attacking Skeleton Warrior's 2D health bar covered the brightest portion of the 3D weapon flash. The bar now clears the projected cue rectangle while they overlap and returns to the regular sprite anchor when the cue ends.
+
+Included files and purposes:
+- scenes/ui/enemy_health_bar.gd — Move the attacking enemy's health bar above its own visible parry cue when their screen rectangles overlap.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record the observed problem, scope and verification.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration and verification: weapon anchoring, cue timing, camera/fog, parry and damage logic continue to use the existing implementation. An isolated Godot 4.7.2 Compatibility/ANGLE run reproduced the overlap and the patched run passed 7/7, exit 0. Both snapshots were visually inspected at 7.53 s of the controlled encounter. The health bar restoration was verified after the cue finished. Existing engine shutdown diagnostics remain. The test used a fixed invulnerable player and the Skeleton Warrior's normal attack cooldowns. Other room layouts and independent review remain unverified.
+
+## Parry cues on melee attack animations (2026-12-10)
+Status: implemented on `features/addHeavyAttackForEnemy`. The existing weapon flash now cues ordinary attacks, alternate swings, melee combos, boss and mini-boss strikes, and Starfish charge windups. Keys follow existing damage or charge timing. The fast Nightborne combo uses one opening cue. Ranged spells, projectile releases and passive contact are outside the melee cue scope.
+
+Included files and purposes:
+- scripts/enemy.gd and scenes/ui/enemy_health_bar.gd — Reuse one cue for melee attacks, stop it on interruption before impact, preserve the spark tail on hit or parry, and keep the enemy health bar clear.
+- scenes/enemies/skeleton/skeleton_warrior_anims.tres and skeleton_grandwarrior_anims.tres — Set cue markers and weapon anchors for the normal sword swings.
+- scenes/enemies/arcane/evil_wizard_2_anims.tres, wizard_grandlunar_anims.tres and executioner_summon_anims.tres — Cue regular and alternate melee swings.
+- scenes/enemies/arcane/undead_executioner_anims.tres and scenes/enemies/darkfairy/darkfairy_anims.tres — Cue both Executioner swings, its sweep and Dark Fairy's close strike.
+- scenes/enemies/castle/castle_boss_animations.gd and scenes/enemies/demon_slime/animations.gd — Cue the generated melee clips for Bringer, Nightborne and Demon Slime.
+- scenes/enemies/evolved/castle_elite.gd — Filter out Lunar's ranged use of the shared attack2 animation.
+- scenes/enemies/ninja_baby/ninja_baby.gd and ninja_baby_anims.tres — Cue all three sword animations and skip fake swings by illusions.
+- scenes/enemies/starfish/starfish_anims.tres — Cue all four charge windup animations.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record scope, verification and remaining coverage.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration and verification: Player parry, damage, hit and movement timing, camera and fog use their existing implementations. Private Godot 4.7.2 runs passed 46/46 for marker coverage and rendered light parry, 7/7 for the rendered B1 first light attack and health bar clearance, 34/34 for rendered Heavy Attack, and 14/14 for additional native heavy impacts. Final exits were 0. The early heavy fixture used a stale light damage key index after cue insertion and was updated. Existing vendor UID and shutdown diagnostics remain. The B1 run used a fixed invulnerable player. Full-campaign visibility and independent review remain unverified.
+
+### GitHub branch publication (2026-12-10)
+The user authorized publishing `features/addHeavyAttackForEnemy` to GitHub. The follow-up commit combines the enemy health bar visibility fix and the melee cue expansion recorded above, with 15 runtime and animation files and three tracking records. The branch already includes `030ba787` for Heavy Attack and the original weapon cue. Existing cache, wave, doorway, project settings and Ninja Baby scene edits are outside this publication. No pull request or reviewer agreement is recorded.

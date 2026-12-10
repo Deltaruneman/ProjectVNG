@@ -72,7 +72,8 @@ func run() -> void:
 		actors.append(actor)
 		label_at(actor.position+Vector3(0,-0.1,1.0),kinds[i])
 		var original=load("res://scenes/enemies/"+originals[i]+".tscn").instantiate()
-		check(actor.max_health>original.max_health and actor.attack_damage>original.attack_damage and actor.attack_range>original.attack_range,kinds[i]+" stronger HP/damage/reach than original")
+		var hp_ok: bool = (actor.max_health == 2 and original.max_health == 2) if actor.uses_ranged_detection() else actor.max_health > original.max_health
+		check(hp_ok and actor.attack_damage>original.attack_damage and actor.attack_range>original.attack_range,kinds[i]+" expected HP and stronger damage/reach")
 		original.free()
 	await ticks(160)
 	await capture("n208-castle-roster")

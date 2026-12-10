@@ -3658,3 +3658,41 @@ Native Garden first pass: local28percent stone fade and foot contact work. Initi
 [x] Stock 3D checkpoint mounts local28percent stone/rune fade only on camera→Player occlusion. Restores native opaque stone, independent rune activation/materials and authored label positions on clear; checkpoint labels rise2m while faded so the face remains visible. Local low foot clearance2.15x1.2x2.05m; cloned3.2x2x3.2m save trigger remains reachable. Original tall solid, Spawn/IDs/save rules, camera/Player/walls and legacy hidden-pillar sprite behavior retained.
 [x] Godot4.7.2 rendered private-user Garden36/36 + CastleF2 2/2 =38/38, both OSexit0, nine exact source/trial hashes. Four-side actual movement/contact/F save; native dash, active/inactive fade/restore/instance isolation, pause/hide/camera target, on-screen label clearance, save/load and safe Spawn; legacy no buffer; F2 grounding checked. Garden faded/restored and CastleF2 images inspected. Source project.godot/incoming dirty cache unchanged; scoped diff check passes. Full evidence/history/limits in validation.md and docs/validation/checkpoint-readability-2026-12-10/README.txt.
 [ ] Human physical keyboard/touch/controller, every checkpoint/camera angle, natural campaign, mobile/Web/export/performance, full old seal/annex suite and independent owner/reviewer/aesthetic agreement not verified. No generator/production save/source-cache hand edit/commit/push. Direct user acceptance authorizes implementation; no teammate sign-off inferred.
+
+## Enemy pursuit and engagement (2026-12-10)
+Owner boundary: Duy, enemy AI. User requests shorter detection and pursuit for ordinary enemies, at most two ordinary enemies actively targeting the player, and longer detection with kiting for ranged enemies. User confirmed Ninja Baby is a mini-boss and retains its original pursuit behavior.
+- [x] Limit ordinary acquisition to the local detector and two active enemy slots per player. A nearby waiting enemy can engage when a slot opens. Apply two-second pursuit bursts and one-second pauses to sustained pursuit.
+- [x] Set ranged detection above melee detection and increase ranged retreat distances. Preserve whole-room boss awareness, boss detection and boss pursuit, including Ninja Baby.
+- [x] Verify scene loading, slot handoff, melee timing, ranged detection and retreat, and boss exemptions in a private Godot project. Update the authored Basement room regression to exercise the new rules.
+
+## Stationary ranged spellcasters (2026-12-10)
+- [x] Duy-owned follow-up. Six ordinary ranged spellcaster scenes have 2 HP. They hold position, acquire a combat slot only when a living player can be targeted within authored casting range, and validate range again at the cast frame. Authored spells, cooldowns, melee and boss behavior, the flying Pelican and the shooting barrel retain their existing rules.
+- [x] Verify all six instantiated scenes and run enemy tactics and B1 room aggro in isolated Godot. Compare the Castle combat and edge fixtures against the baseline to identify existing failures.
+
+## Heal on player kills (2026-12-10)
+- [x] When a living player's damage kills an enemy, restore 0.5 HP up to the player's current maximum. Use the existing damage attribution for melee, projectiles, periodic damage and reflected shots. Attribute thrown mushroom impacts to the thrower.
+- [x] Private Godot checks cover one heal per kill, full/near-full health, nonlethal hits, environmental kills, delayed damage and HUD updates.
+
+## Unengaged melee patrol (2026-12-10)
+- [x] Duy-owned enemy AI. Let ordinary skeletal warriors, Wizard 2 and Castle melee elites walk between nearby points while they have no combat target. Start the route at the first idle location, use existing collision and floor checks, and bound waypoints to the authored combat room. Reuse the existing movement, animation and targeting APIs. Bosses, existing ranged sentries and enemies with their own roaming behavior retain their roles.
+- [x] Verify local patrol before acquisition and after target loss, safe turns at obstacles and ledges, and retained stationary and boss roles in an isolated Godot project. Update the authored B1 room regression for the changed out-of-sight behavior.
+
+## Ordinary melee heavy attack (2026-12-10)
+- [x] Duy-owned AI on `features/addHeavyAttackForEnemy`. Share one heavy attack implementation among ordinary enemies with an authored melee strike. Default cadence is five engaged seconds, with one extra second on the raised attack pose, damage immunity until impact, double damage on contact and the existing player parry response. Boss, mini-boss and ranged exclusions are required. Combat shares the existing HurtArea3D and parry APIs without changing Player code. Contact-driven enemies have distinct attack mechanics.
+- [x] Verify native heavy animation timing, immunity under repeated hits, normal damage after release, native parry, dodging, repeat timing and exclusions in a private Godot run.
+
+## Authored heavy attack windup poses (2026-12-10)
+- [x] Duy-owned follow-up on `features/addHeavyAttackForEnemy`. Inspected each of the seven scenes' light-attack frames and saved a separate `heavy_attack` clip in each of the five distinct animation libraries. The selected raised pose holds for one extra second, followed by the swing and existing shared hit, immunity and parry code.
+- [x] Verified each packed scene exposes its clip before script initialization and checked the seven held frames, impact timing, heavy hit and parry in isolated Godot runs.
+
+## Heavy attack parry cue (2026-12-10)
+- [x] Duy-owned enemy VFX on `features/addHeavyAttackForEnemy`. Draw a transparent, full 8-bit gold spark animation with the image model, following the reference's radial spark shape. Play it once on the seven authored ordinary melee Heavy Attacks. Position the flash on the raised weapon or the weaponless summon's strike origin. Start it 0.24 s before contact. Enemy animations use the existing Player parry contract.
+- [x] Verified atlas import, the two facing directions on seven enemies, lead timing, early cancellation, full ember tail and successful native parry in isolated Godot runs.
+
+## Parry cue visibility during play (2026-12-10)
+- [x] Duy-owned enemy HUD follow-up. In an authored B1 Room2 run the camera and fog displayed the weapon flash, but the attacking enemy's health bar overlapped its bright center. Moved that health bar above the flash during screen overlap, retaining the weapon anchor and attack timing.
+- [x] Reproduced the same B1 encounter and verified the light cue is visibly clear and the bar returns to its usual position when the cue ends.
+
+## Parry cues on melee attack animations (2026-12-10)
+- [x] Duy-owned expansion on `features/addHeavyAttackForEnemy`. Apply the shared weapon flash to light swings, alternate swings, melee combos and the Starfish charge windup, including melee boss and mini-boss attacks. Cue timing follows the existing damage or charge key. Ranged casts and passive contact have different hit timing. Reuse the existing Player parry contract, weapon anchor projection and enemy HUD overlap handling.
+- [x] Verified authored cue keys, native light hit/parry, projectile exclusions, interruption cleanup and retained heavy cue behavior in isolated Godot runs. Ninja illusion exclusion was checked in source.

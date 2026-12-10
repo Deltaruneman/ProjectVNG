@@ -44,13 +44,18 @@ func _update(delta: float) -> void:
 func _hit(other: Object) -> void:
 	var dir := Vector3(obj.velocity.x, 0.0, obj.velocity.z).normalized()
 	var other_fsm = other.get("fsm")
-	if other_fsm != null:
-		var st = other_fsm.current_state
-		if st is EnemyState:
-			st.take_damage(dir, hit_damage)  
+	var other_state = other_fsm.current_state if other_fsm != null else null
+	if other is EnemyCharacter and thrower is Player:
+		var hurt_area := other.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
+		if hurt_area != null:
+			var damage := hit_damage if other_state is EnemyState else float(int(hit_damage))
+			hurt_area.take_damage(dir, damage, thrower)
 			return
-		if st is PlayerState:
-			return                        
+	if other_state is EnemyState:
+		other_state.take_damage(dir, hit_damage)
+		return
+	if other_state is PlayerState:
+		return
 	if other.has_method("take_damage"):
 		other.take_damage(int(hit_damage))
 

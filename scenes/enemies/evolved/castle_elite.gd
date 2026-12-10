@@ -41,9 +41,14 @@ func _ready() -> void:
 	super._ready()
 	_motion=MOTION.new(self)
 	add_to_group("castle_elites")
+	setup_heavy_attack()
 	anim_player.animation_finished.connect(_on_animation_finished)
 	anim_player.play("idle")
 	cooldown += float(get_instance_id()%7)*0.055
+
+func uses_ranged_detection() -> bool:
+	return archetype in ["mage", "solar"]
+
 
 func _physics_process(delta: float) -> void:
 	if state==&"death": return
@@ -66,9 +71,18 @@ func _physics_process(delta: float) -> void:
 		velocity.z=move_toward(velocity.z,0,delta*14)
 		_update_movement(delta)
 		return
+	if update_heavy_attack(state in [&"idle", &"walk"] and _valid_target() and _attack_slot_available(), attack_range):
+		_update_movement(delta)
+		return
 	if not _valid_target():
 		if state in [&"windup",&"attack",&"attack2",&"reposition"] or not _owned.is_empty():_cancel_action()
-		_play_idle()
+		if _motion.patrol():
+			if state!=&"walk":
+				state=&"walk"
+				anim_player.speed_scale=1.0
+				anim_player.play("walk")
+		else:
+			_play_idle()
 		_update_movement(delta)
 		return
 	if state==&"windup":
@@ -104,7 +118,7 @@ func _decide(delta: float) -> void:
 	offset.y=0
 	var distance:=offset.length()
 	sprite.flip_h=offset.x<0
-	var ranged:=archetype in ["mage","solar"]
+	var ranged:=uses_ranged_detection()
 	var camera:=get_viewport().get_camera_3d()
 	var in_view:=camera==null or camera.is_position_in_frustum(global_position+Vector3.UP)
 	var reach:=attack_range if ranged else 6.0
@@ -117,20 +131,19 @@ func _decide(delta: float) -> void:
 			elif archetype=="solar":begin_action("nova" if distance<3.0 else ("solar_marks" if action_count%2==1 else "sun_lance"))
 			else:begin_action("lunar_sweep" if distance<=attack_range else ("crescent_wave" if action_count%2==1 else "lunar_lunge"))
 			return
-	if _escape_cooldown<=0 and (archetype=="mage" and distance<3.0 or archetype=="lunar" and distance>3.5 and distance<7.5):
+	if ranged:
+		_play_idle()
+		return
+	if _escape_cooldown<=0 and archetype=="lunar" and distance>3.5 and distance<7.5:
 		var radial:=offset.normalized()
-		_move_direction=-radial if archetype=="mage" else Vector3(-radial.z,0,radial.x)*(1.0 if action_count%2==0 else -1.0)
+		_move_direction=Vector3(-radial.z,0,radial.x)*(1.0 if action_count%2==0 else -1.0)
 		if not _motion.safe_direction(_move_direction,1.7).is_zero_approx():
 			state=&"reposition"
 			recovery_remaining=0.24
 			_escape_cooldown=3.2
 			anim_player.play("walk")
 			return
-	if ranged and in_view and distance<=attack_range and combat_line_clear(found_player.global_position):
-		var step:Vector3=_motion.spacing(offset,5.5 if archetype=="mage" else 5.0)
-		_move_safely(step,movement_speed*0.55,delta)
-	else:
-		_move_safely(combat_approach_direction(found_player.global_position),movement_speed,delta)
+	_move_safely(combat_approach_direction(found_player.global_position,delta),movement_speed,delta)
 	if Vector2(velocity.x,velocity.z).length()>0.05:
 		if state!=&"walk":state=&"walk";anim_player.play("walk")
 	else:_play_idle()
@@ -139,7 +152,7 @@ func _attack_slot_available() -> bool:
 	var count:=0
 	for actor in get_tree().get_nodes_in_group("castle_elites"):
 		if actor==self or not is_instance_valid(actor) or actor.health<=0:continue
-		if actor._combat_room==_combat_room and actor.global_position.distance_to(global_position)<14 and actor.state in [&"windup",&"attack",&"attack2"]:count+=1
+		if actor._combat_room==_combat_room and actor.global_position.distance_to(global_position)<14 and actor.state in [&"windup",&"attack",&"attack2",HEAVY_ATTACK_ANIMATION]:count+=1
 	return count<2
 
 func _move_safely(direction: Vector3,speed: float,delta: float) -> void:
@@ -198,10 +211,15 @@ func _start_strike() -> void:
 	_dash_remaining=0.24 if action in ["charge","lunar_lunge"] else 0.0
 	_dash_speed=(12.0 if archetype=="warrior" else 10.0)*float(get_meta("phase_dash_scale",1.0))
 
+func show_attack_parry_cue(weapon_pixel: Vector2, impact_time: float) -> void:
+	if action != "crescent_wave" or is_heavy_attacking():
+		super.show_attack_parry_cue(weapon_pixel, impact_time)
+
 ## Called by the original visible animation impact track.
 func attack() -> void:
 	if state not in [&"attack",&"attack2"] or _impact_fired or health<=0 or is_skill_frozen() or _skill_stun_running:return
 	_impact_fired=true
+	if uses_ranged_detection() and not can_cast_at(found_player,attack_range):return
 	impacts+=1
 	match action:
 		"bone_fan":_fan(3,18,9.0)
@@ -348,7 +366,7 @@ func _cancel_action() -> void:
 		if is_instance_valid(child) and child.is_in_group("castle_elite_hazards"):child.queue_free()
 
 func _on_hurt_area_3d_hurt(direction: Vector3,damage: float) -> void:
-	if state==&"death":return
+	if state==&"death" or is_heavy_attack_winding_up():return
 	var recovering:=state==&"hurt"
 	var resisting:=retaliation>0 and state in [&"windup",&"attack",&"attack2"]
 	take_damage(damage)
@@ -372,6 +390,7 @@ func _enter_parry_hurt(direction: Vector3) -> void:
 	anim_player.play("hurt")
 
 func apply_skill_freeze(duration: float) -> void:
+	if is_heavy_attack_winding_up():return
 	if duration>0 and health>0:
 		_cancel_action()
 		state=&"idle"
@@ -381,6 +400,7 @@ func apply_skill_freeze(duration: float) -> void:
 	super.apply_skill_freeze(duration)
 
 func apply_skill_stun(duration: float) -> void:
+	if is_heavy_attack_winding_up():return
 	if duration>0 and health>0:
 		_cancel_action()
 		state=&"hurt"

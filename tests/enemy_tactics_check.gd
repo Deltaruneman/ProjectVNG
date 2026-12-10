@@ -125,7 +125,8 @@ func run_tactics() -> void:
 	mage.cooldown = 3.0
 	var mage_start: Vector3 = mage.position
 	await frames(20)
-	check(mage.position.x > mage_start.x + 0.2, "real ranged AI retreats from close player")
+	check(mage.max_health == 2 and mage.health == 2, "ranged enemy starts with two HP")
+	check(absf(mage.position.x - mage_start.x) < 0.05 and mage.state == &"idle", "ranged enemy holds position during cooldown")
 	mage.set_physics_process(false)
 	mage.queue_free()
 	await frames(3)

@@ -19,6 +19,7 @@ var retaliation := 0.0
 func _ready() -> void:
 	super._ready()
 	tactics = preload("res://scenes/enemies/enemy_tactics.gd").new(self)
+	setup_heavy_attack()
 	anim_player.animation_finished.connect(_on_animation_finished)
 	anim_player.play("idle")
 
@@ -37,6 +38,9 @@ func _physics_process(delta: float) -> void:
 	if tactics.update(delta):
 		_update_movement(delta)
 		return
+	if update_heavy_attack(state in [&"idle", &"walk"], attack_range):
+		_update_movement(delta)
+		return
 	if state == &"idle" or state == &"walk":
 		stop_horizontal()
 		if is_instance_valid(found_player) and found_player.health > 0:
@@ -53,25 +57,21 @@ func _physics_process(delta: float) -> void:
 					else:
 						tactics.begin(offset)
 				else:
-					if ranged:
-						var step: Vector3 = tactics.spacing(offset, 4.0)
-						velocity.x = step.x * movement_speed
-						velocity.z = step.z * movement_speed
-						_play(&"walk")
-					else:
-						_play(&"idle")
-			else:
-				if not ranged and absf(found_player.global_position.y - global_position.y) < 1.5 and cooldown <= 0.0 and offset.length() <= attack_range + 1.0 and combat_line_clear(found_player.global_position):
+					_play(&"idle")
+			elif not ranged:
+				if absf(found_player.global_position.y - global_position.y) < 1.5 and cooldown <= 0.0 and offset.length() <= attack_range + 1.0 and combat_line_clear(found_player.global_position):
 					attack_direction = offset.normalized()
 					attack_target = found_player.global_position
 					tactics.begin(offset)
 					return
-				var approach := combat_approach_direction(found_player.global_position)
+				var approach := combat_approach_direction(found_player.global_position, delta)
 				velocity.x = approach.x * movement_speed
 				velocity.z = approach.z * movement_speed
-				_play(&"walk")
+				_play(&"idle" if approach.is_zero_approx() else &"walk")
+			else:
+				_play(&"idle")
 		else:
-			_play(&"idle")
+			_play(&"walk" if tactics.patrol() else &"idle")
 	_update_movement(delta)
 
 
@@ -86,14 +86,18 @@ func _play(next: StringName) -> void:
 func attack() -> void:
 	if state != &"attack" or health <= 0 or is_skill_frozen():
 		return
+	if not is_instance_valid(found_player) or found_player.health <= 0:
+		return
 	if ranged:
+		if not can_cast_at(found_player, attack_range):
+			return
 		var bullet := BULLET_SCENE.instantiate() as RigidBody3D
 		get_tree().current_scene.add_child(bullet)
 		bullet.global_position = global_position + Vector3.UP * 0.7
 		bullet.linear_velocity = bullet.global_position.direction_to(attack_target) * 7.0 * projectile_speed_scale
 		bullet.get_node("HitArea3D").damage = attack_damage
 		register_projectile(bullet)
-	elif is_instance_valid(found_player) and found_player.health > 0:
+	else:
 		var offset := found_player.global_position - global_position
 		if attack_direction.dot(Vector3(offset.x, 0, offset.z).normalized()) > 0.3 and Vector2(offset.x, offset.z).length() <= attack_range and absf(offset.y) < 1.5 and combat_line_clear(found_player.global_position):
 			var hurt_area := found_player.get_node_or_null("Direction/HurtArea3D")
@@ -103,7 +107,7 @@ func attack() -> void:
 
 
 func _on_hurt_area_3d_hurt(hit_direction: Vector3, damage: float) -> void:
-	if state == &"death":
+	if state == &"death" or is_heavy_attack_winding_up():
 		return
 	# Hurt is a flinch, not invulnerability. Further hits keep its original duration.
 	var recovering := state == &"hurt" and not _skill_burn_applying
@@ -136,9 +140,9 @@ func _enter_parry_hurt(hit_direction: Vector3) -> void:
 func _on_animation_finished(animation: StringName) -> void:
 	if animation == &"death":
 		queue_free()
-	elif animation == &"attack" or animation == &"hurt":
+	elif animation in [&"attack", HEAVY_ATTACK_ANIMATION, &"hurt"]:
 		stop_horizontal()
-		if animation == &"attack":
+		if animation != &"hurt":
 			cooldown = attack_cooldown
 			retaliation = 0.0
 		else:

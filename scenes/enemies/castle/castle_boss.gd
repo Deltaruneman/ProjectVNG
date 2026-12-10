@@ -27,8 +27,8 @@ var _safety: RefCounted
 func _ready() -> void:
 	damage_stagger_enabled = false
 	anim_player.add_animation_library("",ANIMATIONS.build(archetype == "bringer"))
-	super._ready()
 	add_to_group("bosses")
+	super._ready()
 	_safety = preload("res://scenes/enemies/enemy_tactics.gd").new(self)
 	anim_player.animation_finished.connect(_on_animation_finished)
 	anim_player.play("idle")
@@ -76,7 +76,7 @@ func _physics_process(delta: float) -> void:
 				if cooldown <= 0: begin_attack()
 				else: _play(&"idle")
 			else:
-				var desired := combat_approach_direction(found_player.global_position)
+				var desired := combat_approach_direction(found_player.global_position, delta)
 				var safe: Vector3 = _safety.safe_direction(desired,movement_speed*delta+0.4)
 				velocity.x = safe.x*movement_speed
 				velocity.z = safe.z*movement_speed

@@ -13,6 +13,10 @@ func _enter() -> void:
 	timer = 0.0    # aim at the fox on the very first frame
 
 
+func _exit() -> void:
+	obj.anim_player.speed_scale = 1.0
+
+
 func _update(delta: float) -> void:
 	if obj.is_out_of_leash():
 		change_state(fsm.states.return)
@@ -25,4 +29,9 @@ func _update(delta: float) -> void:
 	if timer <= 0.0:
 		obj.agent.target_position = fox.global_position
 		timer = RETARGET_TIME
-	obj.steer_along_path(obj.chase_speed)
+	if obj.can_continue_chase(delta):
+		obj.anim_player.speed_scale = 1.0
+		obj.steer_along_path(obj.chase_speed)
+	else:
+		obj.anim_player.speed_scale = 0.0
+		obj.stop_horizontal()
