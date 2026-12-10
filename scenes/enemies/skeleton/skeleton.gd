@@ -19,6 +19,7 @@ var retaliation := 0.0
 func _ready() -> void:
 	super._ready()
 	tactics = preload("res://scenes/enemies/enemy_tactics.gd").new(self)
+	setup_heavy_attack()
 	anim_player.animation_finished.connect(_on_animation_finished)
 	anim_player.play("idle")
 
@@ -35,6 +36,9 @@ func _physics_process(delta: float) -> void:
 		if state != &"windup":
 			anim_player.play()
 	if tactics.update(delta):
+		_update_movement(delta)
+		return
+	if update_heavy_attack(state in [&"idle", &"walk"], attack_range):
 		_update_movement(delta)
 		return
 	if state == &"idle" or state == &"walk":
@@ -103,7 +107,7 @@ func attack() -> void:
 
 
 func _on_hurt_area_3d_hurt(hit_direction: Vector3, damage: float) -> void:
-	if state == &"death":
+	if state == &"death" or is_heavy_attack_winding_up():
 		return
 	# Hurt is a flinch, not invulnerability. Further hits keep its original duration.
 	var recovering := state == &"hurt" and not _skill_burn_applying
@@ -136,9 +140,9 @@ func _enter_parry_hurt(hit_direction: Vector3) -> void:
 func _on_animation_finished(animation: StringName) -> void:
 	if animation == &"death":
 		queue_free()
-	elif animation == &"attack" or animation == &"hurt":
+	elif animation in [&"attack", HEAVY_ATTACK_ANIMATION, &"hurt"]:
 		stop_horizontal()
-		if animation == &"attack":
+		if animation != &"hurt":
 			cooldown = attack_cooldown
 			retaliation = 0.0
 		else:

@@ -44,6 +44,8 @@ func _ready() -> void:
 		add_to_group("bosses")
 	super._ready()
 	tactics = preload("res://scenes/enemies/enemy_tactics.gd").new(self)
+	if kind in ["wizard_2", "summon"]:
+		setup_heavy_attack()
 	anim_player.animation_finished.connect(_on_animation_finished)
 	fallback_hurt_finished.connect(_on_fallback_finished)
 	anim_player.play("idle")
@@ -75,6 +77,9 @@ func _physics_process(delta: float) -> void:
 	cooldown = maxf(0.0, cooldown - delta)
 	summon_timer = maxf(0.0, summon_timer - delta)
 	if tactics.update(delta):
+		_update_movement(delta)
+		return
+	if update_heavy_attack(state in [&"idle", &"walk"], attack_range):
 		_update_movement(delta)
 		return
 	if state in [&"idle", &"walk"]:
@@ -259,7 +264,7 @@ func _spawn_single_summon() -> void:
 
 
 func _on_hurt_area_3d_hurt(_hit_direction: Vector3, damage: float) -> void:
-	if invincible or state in [&"death", &"appear"] or damage <= 0.0:
+	if invincible or is_heavy_attack_winding_up() or state in [&"death", &"appear"] or damage <= 0.0:
 		return
 	var recovering := state == &"hurt" or _fallback_hurt_running
 	if not _skill_burn_applying and damage_stagger_enabled and not recovering:

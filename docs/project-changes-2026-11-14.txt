@@ -36854,3 +36854,50 @@ Integration: patrol uses each enemy's existing walk animation, movement speed, c
 Verification: isolated Godot 4.7.2 private-user project, rendered actual-scene fixture 15/15 and authored B1 Room2 aggro 15/15, also 15/15 headless. Fixed 60 FPS headless enemy tactics 40/40 and stationary caster checks 48/48. Final runs exited 0. Source/trial hashes match for all four changed runtime scripts and the changed fixture. Initial incomplete disposable project failed on missing dependencies and was replaced. The uncapped tactics run missed the Executioner warning timing threshold (39/40). Existing resource/UID and shutdown diagnostics remain. Full campaign and independent teammate review remain unverified.
 
 Commit scope: the eight files listed above on features/ChangeEnemyVision. The user requested a local commit only. Existing scene, wave, project settings and cache edits remain outside this commit.
+
+## Ordinary melee heavy attack (2026-12-10)
+Status: implemented and verified on `features/addHeavyAttackForEnemy` under Duy's enemy AI scope. Skeleton Warrior and Grand Warrior, Wizard 2 and Wizard Grand Lunar, Executioner Summon, Castle Grand Warrior and Castle Lunar share a periodic heavy strike. After five engaged seconds they use it at their existing melee range once ready to attack. The separately registered `heavy_attack` animation is built from each scene's original attack and holds the raised pose for one additional second. Incoming damage and stun/freeze are blocked during the windup. The impact deals double damage through the existing Player hurt and parry path. The swing commits to the starting direction. Bosses, mini-bosses, ranged and contact-driven enemies retain their existing attack mechanisms.
+
+Included files and purposes:
+- scripts/enemy.gd — Build the shared animation from each ordinary melee actor's own strike, track engaged time and windup immunity, validate the hit and clear state on impact, parry, animation completion or target loss as appropriate.
+- scenes/enemies/skeleton/skeleton.gd — Enable heavy strikes for the skeletal warriors and end heavy attacks through existing recovery handling.
+- scenes/enemies/arcane/arcane_enemy.gd — Enable heavy strikes for the melee wizard and summon families.
+- scenes/enemies/evolved/castle_elite.gd — Enable the heavy strike for melee elites and count it in the existing attack slot limit.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record scope, checks and outstanding coverage.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration: existing damage delivery, player parry, target acquisition, movement and authored light attacks are reused. There are no changes to Player, waves, maps or saves. The new animation is generated per eligible scene instance at runtime. Pre-existing working-tree edits remain outside this implementation group.
+
+Verification: isolated Godot 4.7.2 Compatibility/ANGLE render 25/25, additional native melee impacts and cancellation 14/14 headless, enemy tactics 40/40, stationary casters 48/48 and authored B1 aggro 15/15. All final runs exited 0. The first render run had three assertions affected by initial regular-attack cooldown setup, which was corrected in the fixture. Existing vendor UID and shutdown resource diagnostics remain. Campaign-wide pacing and attack-spam balance were not tested. No independent teammate acceptance is recorded.
+
+## Authored heavy attack windup poses (2026-12-10)
+Status: implemented and verified on `features/addHeavyAttackForEnemy`. This supersedes runtime animation generation. The seven melee scenes now expose `heavy_attack` from five saved animation libraries. Each clip adds one second to a visually chosen preparation frame before the first swing frame. The existing hit timing relative to the released swing, normal attack clips, damage immunity and shared impact/parry path are retained.
+
+Included files and purposes:
+- scenes/enemies/skeleton/skeleton_warrior_anims.tres — Add `heavy_attack` with the sword above the head at 0.5 s, ahead of the sweep effect.
+- scenes/enemies/skeleton/skeleton_grandwarrior_anims.tres — Add `heavy_attack` at the 0.4875 s overhead sword pose, shared by the Castle Grand Warrior.
+- scenes/enemies/arcane/evil_wizard_2_anims.tres — Add `heavy_attack` at the 0.222222 s drawn-back pose ahead of the arc.
+- scenes/enemies/arcane/wizard_grandlunar_anims.tres — Add `heavy_attack` at the 0.444445 s upright staff pose, shared by Castle Lunar.
+- scenes/enemies/arcane/executioner_summon_anims.tres — Add `heavy_attack` at the 0.166667 s compressed silhouette before it extends.
+- scripts/enemy.gd — Load the saved clip through each existing AnimationPlayer. The same shared impact callback handles damage and the existing Player parry response.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record the selected poses, task status, tests and limits.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration and checks: no new map, Player, wave or save integration. Godot 4.7.2 private project matched all six changed runtime/resource files. Packed-scene access and pose timing passed 29/29, rendered heavy attack and parry passed 25/25, and six additional native heavy impacts plus cancellation passed 14/14. Frame strips from all seven scenes were visually inspected. All final runs exited 0. Existing vendor UID and shutdown resource diagnostics remain. The packed-scene check establishes availability before runtime initialization. Interactive Editor scrubbing, campaign balance and independent review remain unverified.
+
+## Heavy attack parry cue at the weapon (2026-12-10)
+Status: implemented and checked on `features/addHeavyAttackForEnemy`. The user supplied a gold spark burst as visual reference. The built-in image model drew a transparent 16-frame 8-bit flipbook with a growing gold-white glint, radial yellow and orange rays, and a fading ember tail. The prompt used a uniform 4 × 4 grid and fixed pivot, hard pixels, a cream-white to rust palette, clear gutters, no text and no background. The final atlas was packed at 64 × 64 pixels per frame with its generated alpha retained.
+
+Included files and purposes:
+- assets/effects/pixelfx/impacts/parry-cue/parry-cue.png — Generated pixel-art atlas for the complete spark animation.
+- assets/effects/pixelfx/impacts/parry-cue/parry-cue.png.import — Godot texture import metadata.
+- assets/effects/pixelfx/impacts/parry-cue/parry-cue.tres — Sixteen ordered frames at 30 FPS for one-shot playback.
+- scripts/enemy.gd — Place the shared cue at an authored sprite pixel in world space, mirror it with the weapon, preserve the tail through successful parry and clear it when the attack is cancelled before contact.
+- scenes/enemies/skeleton/skeleton_warrior_anims.tres and skeleton_grandwarrior_anims.tres — Set cue markers on the raised blade in the authored heavy clips, including inherited Castle Grand Warrior.
+- scenes/enemies/arcane/evil_wizard_2_anims.tres, wizard_grandlunar_anims.tres and executioner_summon_anims.tres — Set cue markers on the Wizard strike focus, the Lunar staff head and the weaponless summon strike origin. Castle Lunar shares the Lunar clip.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record the scope, completed checks and remaining coverage.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration and verification: each animation marker starts the cue 0.24 s before its existing Heavy Attack impact. The effect's bright frames occur before contact. The Player parry window and damage handling remain in their existing code. Private Godot 4.7.2 native placement 29/29, native cue/impact/parry 34/34, extra heavy impacts 14/14 and saved pose checks 29/29, all exit 0. Rendered placement was visually reviewed on all seven enemies in both directions. A looping GIF preview and rendered pose image were produced for review. Earlier fixture issues involved a short restart wait and a missing output argument. Existing vendor UID and shutdown resource diagnostics remain. Campaign-wide visibility, human reaction timing and independent reviewer agreement remain unverified.
+
+Local commit scope: the Heavy Attack, authored windup poses and parry cue groups above are included together on `features/addHeavyAttackForEnemy`. The 15 files cover the four enemy scripts, five animation libraries, three cue assets and three tracking records. The user requested a local commit. Existing wave, doorway, Ninja Baby scene, project settings and Godot-cache edits are outside its scope.

@@ -29,6 +29,9 @@ const MAX_ENGAGED_MOBS := 2
 const MOB_CHASE_DURATION := 2.0
 const MOB_CHASE_REST := 1.0
 const PLAYER_KILL_HEAL := 0.5
+const HEAVY_ATTACK_INTERVAL := 5.0
+const HEAVY_ATTACK_ANIMATION := &"heavy_attack"
+const HEAVY_PARRY_CUE_FRAMES := preload("res://assets/effects/pixelfx/impacts/parry-cue/parry-cue.tres")
 
 ## Common framework for every enemy. Every child node below is OPTIONAL — attach whichever an
 ## enemy needs: a stationary barrel doesn't need a RayCast, a crab doesn't need a detection area.
@@ -54,6 +57,12 @@ var _room_trigger: CollisionShape3D
 var _room_awareness_remaining := 0.0
 var _last_chase_frame := -2
 var _chase_elapsed := 0.0
+var _heavy_attack_enabled := false
+var _heavy_attack_remaining := HEAVY_ATTACK_INTERVAL
+var _heavy_attack_windup := false
+var _heavy_attack_reach := 0.0
+var _heavy_attack_direction := Vector3.ZERO
+var _heavy_parry_cue: AnimatedSprite3D
 var _skill_slow_base_speed := -1.0
 var _skill_slow_factor := 1.0
 var _skill_slow_remaining := 0.0
@@ -169,7 +178,7 @@ func _drop_exp_points(points: int, pickup_id: String = "") -> void:
 
 ## Unlike movement-only freeze on legacy mobs, stun also suspends AI/cast frames.
 func apply_skill_stun(duration: float) -> void:
-	if status_effects_immune:
+	if status_effects_immune or is_heavy_attack_winding_up():
 		return
 	if duration <= 0.0 or health <= 0.0:
 		return
@@ -199,7 +208,7 @@ func _update_skill_stun(delta: float) -> void:
 				anim_player.play()
 
 func apply_skill_freeze(duration: float) -> void:
-	if status_effects_immune:
+	if status_effects_immune or is_heavy_attack_winding_up():
 		return
 	if duration <= 0.0 or health <= 0:
 		return
@@ -278,6 +287,8 @@ func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _du
 
 func _process(delta: float) -> void:
 	_update_player_awareness(delta)
+	if _heavy_attack_enabled and not is_heavy_attacking() and is_instance_valid(found_player) and found_player.health > 0:
+		_heavy_attack_remaining = maxf(0.0, _heavy_attack_remaining - delta)
 	_update_skill_slow(delta)
 	_update_skill_stun(delta)
 	if not _skill_burn_running:
@@ -317,6 +328,104 @@ func has_boss_pursuit() -> bool:
 
 func uses_ranged_detection() -> bool:
 	return "ranged" in self and get("ranged")
+
+
+func setup_heavy_attack() -> void:
+	if has_boss_pursuit() or uses_ranged_detection() or not anim_player.has_animation(HEAVY_ATTACK_ANIMATION):
+		return
+	_heavy_attack_enabled = true
+	anim_player.animation_finished.connect(_on_heavy_attack_finished)
+
+
+func is_heavy_attacking() -> bool:
+	return _heavy_attack_enabled and get("state") == HEAVY_ATTACK_ANIMATION
+
+
+func is_heavy_attack_winding_up() -> bool:
+	return _heavy_attack_windup and is_heavy_attacking()
+
+
+func update_heavy_attack(can_start: bool, reach: float) -> bool:
+	if not _heavy_attack_enabled:
+		return false
+	if is_heavy_attacking():
+		if not is_instance_valid(found_player) or found_player.health <= 0 or not is_visible_in_tree():
+			cancel_heavy_attack()
+			return false
+		stop_horizontal()
+		return true
+	if not can_start or _heavy_attack_remaining > 0.0 or not can_cast_at(found_player, reach):
+		return false
+	_heavy_attack_remaining = HEAVY_ATTACK_INTERVAL
+	_heavy_attack_reach = reach
+	_heavy_attack_direction = found_player.global_position - global_position
+	_heavy_attack_direction.y = 0.0
+	_heavy_attack_direction = _heavy_attack_direction.normalized()
+	if absf(_heavy_attack_direction.x) > 0.01:
+		sprite.flip_h = _heavy_attack_direction.x < 0.0
+	_heavy_attack_windup = true
+	set("state", HEAVY_ATTACK_ANIMATION)
+	stop_horizontal()
+	anim_player.speed_scale = 1.0
+	anim_player.play(HEAVY_ATTACK_ANIMATION)
+	return true
+
+
+func show_heavy_parry_cue(weapon_pixel: Vector2) -> void:
+	if not is_heavy_attack_winding_up() or not is_visible_in_tree() or is_instance_valid(_heavy_parry_cue):
+		return
+	var cue := AnimatedSprite3D.new()
+	cue.name = "HeavyParryCue"
+	cue.sprite_frames = HEAVY_PARRY_CUE_FRAMES
+	cue.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	cue.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	cue.pixel_size = 0.025
+	cue.render_priority = 1
+	add_child(cue)
+	# Authored pixel anchors are measured on the unflipped weapon pose in each clip.
+	var rect := sprite.get_item_rect()
+	var weapon_x := rect.size.x - weapon_pixel.x if sprite.flip_h else weapon_pixel.x
+	var weapon_offset := Vector2(rect.position.x + weapon_x, rect.end.y - weapon_pixel.y)
+	var camera := get_viewport().get_camera_3d()
+	var axes := camera.global_basis.orthonormalized() if camera != null else sprite.global_basis.orthonormalized()
+	var sprite_scale := sprite.global_basis.get_scale()
+	var width_offset := axes.x * weapon_offset.x * sprite.pixel_size * sprite_scale.x
+	var height_offset := axes.y * weapon_offset.y * sprite.pixel_size * sprite_scale.y
+	cue.global_position = sprite.global_position + width_offset + height_offset + axes.z * 0.05
+	cue.animation_finished.connect(cue.queue_free, CONNECT_ONE_SHOT)
+	_heavy_parry_cue = cue
+	cue.play(&"default")
+
+
+func heavy_attack_impact() -> void:
+	if not is_heavy_attack_winding_up():
+		return
+	_heavy_attack_windup = false
+	if health <= 0.0 or not can_cast_at(found_player, _heavy_attack_reach):
+		return
+	var offset := found_player.global_position - global_position
+	offset.y = 0.0
+	if offset.length_squared() > 0.01 and _heavy_attack_direction.dot(offset.normalized()) < 0.3:
+		return
+	var hurt := found_player.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
+	if hurt != null:
+		hurt.take_damage(offset.normalized(), attack_damage * 2.0, self)
+
+
+func cancel_heavy_attack() -> void:
+	if not is_heavy_attacking():
+		return
+	if _heavy_attack_windup and is_instance_valid(_heavy_parry_cue):
+		_heavy_parry_cue.queue_free()
+	_heavy_parry_cue = null
+	_heavy_attack_windup = false
+	set("state", &"idle")
+	anim_player.play(&"idle")
+
+
+func _on_heavy_attack_finished(animation: StringName) -> void:
+	if animation == HEAVY_ATTACK_ANIMATION:
+		cancel_heavy_attack()
 
 
 func _update_player_awareness(delta: float) -> void:
@@ -475,6 +584,10 @@ func has_hurt_animation() -> bool:
 
 
 func take_damage(damage: float) -> void:
+	if is_heavy_attack_winding_up():
+		return
+	if damage > 0.0:
+		cancel_heavy_attack()
 	var previous_health := health
 	super.take_damage(damage)
 	if previous_health > 0 and health <= 0 and _skill_stun_running:
@@ -519,6 +632,7 @@ func _play_fallback_hurt() -> void:
 func on_parried(direction: Vector3) -> void:
 	if health <= 0:
 		return
+	cancel_heavy_attack()
 	if fsm != null:
 		if not fsm.states.has("hurt"):
 			return

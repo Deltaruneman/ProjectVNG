@@ -41,6 +41,7 @@ func _ready() -> void:
 	super._ready()
 	_motion=MOTION.new(self)
 	add_to_group("castle_elites")
+	setup_heavy_attack()
 	anim_player.animation_finished.connect(_on_animation_finished)
 	anim_player.play("idle")
 	cooldown += float(get_instance_id()%7)*0.055
@@ -68,6 +69,9 @@ func _physics_process(delta: float) -> void:
 	if state==&"hurt":
 		velocity.x=move_toward(velocity.x,0,delta*14)
 		velocity.z=move_toward(velocity.z,0,delta*14)
+		_update_movement(delta)
+		return
+	if update_heavy_attack(state in [&"idle", &"walk"] and _valid_target() and _attack_slot_available(), attack_range):
 		_update_movement(delta)
 		return
 	if not _valid_target():
@@ -148,7 +152,7 @@ func _attack_slot_available() -> bool:
 	var count:=0
 	for actor in get_tree().get_nodes_in_group("castle_elites"):
 		if actor==self or not is_instance_valid(actor) or actor.health<=0:continue
-		if actor._combat_room==_combat_room and actor.global_position.distance_to(global_position)<14 and actor.state in [&"windup",&"attack",&"attack2"]:count+=1
+		if actor._combat_room==_combat_room and actor.global_position.distance_to(global_position)<14 and actor.state in [&"windup",&"attack",&"attack2",HEAVY_ATTACK_ANIMATION]:count+=1
 	return count<2
 
 func _move_safely(direction: Vector3,speed: float,delta: float) -> void:
@@ -358,7 +362,7 @@ func _cancel_action() -> void:
 		if is_instance_valid(child) and child.is_in_group("castle_elite_hazards"):child.queue_free()
 
 func _on_hurt_area_3d_hurt(direction: Vector3,damage: float) -> void:
-	if state==&"death":return
+	if state==&"death" or is_heavy_attack_winding_up():return
 	var recovering:=state==&"hurt"
 	var resisting:=retaliation>0 and state in [&"windup",&"attack",&"attack2"]
 	take_damage(damage)
@@ -382,6 +386,7 @@ func _enter_parry_hurt(direction: Vector3) -> void:
 	anim_player.play("hurt")
 
 func apply_skill_freeze(duration: float) -> void:
+	if is_heavy_attack_winding_up():return
 	if duration>0 and health>0:
 		_cancel_action()
 		state=&"idle"
@@ -391,6 +396,7 @@ func apply_skill_freeze(duration: float) -> void:
 	super.apply_skill_freeze(duration)
 
 func apply_skill_stun(duration: float) -> void:
+	if is_heavy_attack_winding_up():return
 	if duration>0 and health>0:
 		_cancel_action()
 		state=&"hurt"

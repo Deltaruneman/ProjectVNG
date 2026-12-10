@@ -3578,3 +3578,15 @@ Owner boundary: Duy, enemy AI. User requests shorter detection and pursuit for o
 ## Unengaged melee patrol (2026-12-10)
 - [x] Duy-owned enemy AI. Let ordinary skeletal warriors, Wizard 2 and Castle melee elites walk between nearby points while they have no combat target. Start the route at the first idle location, use existing collision and floor checks, and bound waypoints to the authored combat room. Reuse the existing movement, animation and targeting APIs. Bosses, existing ranged sentries and enemies with their own roaming behavior retain their roles.
 - [x] Verify local patrol before acquisition and after target loss, safe turns at obstacles and ledges, and retained stationary and boss roles in an isolated Godot project. Update the authored B1 room regression for the changed out-of-sight behavior.
+
+## Ordinary melee heavy attack (2026-12-10)
+- [x] Duy-owned AI on `features/addHeavyAttackForEnemy`. Share one heavy attack implementation among ordinary enemies with an authored melee strike. Default cadence is five engaged seconds, with one extra second on the raised attack pose, damage immunity until impact, double damage on contact and the existing player parry response. Boss, mini-boss and ranged exclusions are required. Combat shares the existing HurtArea3D and parry APIs without changing Player code. Contact-driven enemies have distinct attack mechanics.
+- [x] Verify native heavy animation timing, immunity under repeated hits, normal damage after release, native parry, dodging, repeat timing and exclusions in a private Godot run.
+
+## Authored heavy attack windup poses (2026-12-10)
+- [x] Duy-owned follow-up on `features/addHeavyAttackForEnemy`. Inspected each of the seven scenes' light-attack frames and saved a separate `heavy_attack` clip in each of the five distinct animation libraries. The selected raised pose holds for one extra second, followed by the swing and existing shared hit, immunity and parry code.
+- [x] Verified each packed scene exposes its clip before script initialization and checked the seven held frames, impact timing, heavy hit and parry in isolated Godot runs.
+
+## Heavy attack parry cue (2026-12-10)
+- [x] Duy-owned enemy VFX on `features/addHeavyAttackForEnemy`. Draw a transparent, full 8-bit gold spark animation with the image model, following the reference's radial spark shape. Play it once on the seven authored ordinary melee Heavy Attacks. Position the flash on the raised weapon or the weaponless summon's strike origin. Start it 0.24 s before contact. Enemy animations use the existing Player parry contract.
+- [x] Verified atlas import, the two facing directions on seven enemies, lead timing, early cancellation, full ember tail and successful native parry in isolated Godot runs.
