@@ -1,6 +1,7 @@
 extends RefCounted
 ## Existing encounter identities shared by presentation and combat reward policy.
 const PROFILES := {
+	"res://scenes/enemies/chronos/chronos.tscn": ["CHRONOS THIÊN ĐỒNG", "attack", 1.6, 11.0],
 	"res://scenes/enemies/castle/bringer_of_death.tscn": ["BRINGER OF DEATH", "attack", 1.8, 9.0],
 	"res://scenes/enemies/castle/nightborne.tscn": ["NIGHTBORNE", "attack", 1.6, 8.0],
 	"res://scenes/enemies/demon_slime/demon_slime.tscn": ["DEMON SLIME", "attack", 1.4, 10.0],
@@ -28,6 +29,7 @@ static func room_has_boss(room: Node) -> bool:
 
 static func accent(actor: Node) -> Color:
 	match actor.scene_file_path.get_file():
+		"chronos.tscn": return Color("e8b466")
 		"bringer_of_death.tscn": return Color("b795df")
 		"nightborne.tscn": return Color("7e9de5")
 		"demon_slime.tscn": return Color("f5a05d")

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chronos Thiên Đồng — Xem animation</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#151820;color:#f5eee3}
+body{margin:0 auto;padding:32px 20px 50px;max-width:940px}
+h1{margin:0 0 8px;font-size:clamp(28px,6vw,52px);letter-spacing:-.04em}
+p{color:#c9c6c9;margin:0 0 24px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px}
+article{border:1px solid #444355;background:#212438;border-radius:10px;overflow:hidden}
+h2{font-size:17px;margin:0}header,footer{padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+canvas{display:block;width:100%;image-rendering:pixelated;background:#1b1e2c}
+button,select{padding:8px;color:inherit;background:#2a2c43;border:1px solid #626078;border-radius:4px;font:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #efb463}
+select{max-width:100%}input{max-width:42%;accent-color:#eaa94f}output{font-size:13px;color:#e1d8cb;min-width:70px}
+</style>
+<h1>Chronos Thiên Đồng</h1>
+<p>Chọn dải khung, bấm tạm dừng hoặc kéo thanh để xem từng khung pixel.</p>
+<main>
+<article data-set="body">
+<header><h2>Thân boss</h2><select aria-label="Animation thân boss"></select></header>
+<canvas width="192" height="112" aria-label="Phát thử animation thân boss"></canvas>
+<footer><button>Phát</button><input type="range" min="0" value="0" aria-label="Khung thân boss"><output></output></footer>
+</article>
+<article data-set="effects">
+<header><h2>Đòn đánh và đạo cụ</h2><select aria-label="Hiệu ứng"></select></header>
+<canvas width="192" height="112" aria-label="Phát thử hiệu ứng đòn đánh"></canvas>
+<footer><button>Phát</button><input type="range" min="0" value="0" aria-label="Khung hiệu ứng"><output></output></footer>
+</article>
+</main>
+<script type="application/json" id="clips">{"cell":96,"columns":8,"body":[{"name":"day_idle","label":"Ngày · Chờ","frames":[0,1,2,3],"fps":8,"hold":[3,1,2,2],"loop":true},{"name":"day_attack","label":"Ngày · Tấn công","frames":[8,9,10,11,12,13,14,15],"fps":14,"hold":[1,1,1,2,1,1,1,2],"loop":false},{"name":"day_cast","label":"Ngày · Tung phép","frames":[16,17,18,19,20,21,22,23],"fps":12,"hold":[1,1,1,3,1,1,1,2],"loop":false},{"name":"day_hit","label":"Ngày · Trúng đòn","frames":[4,5,0],"fps":14,"hold":[1,2,1],"loop":false},{"name":"day_defeat","label":"Ngày · Gục","frames":[0,4,5,6,7],"fps":9,"hold":[1,1,1,2,5],"loop":false},{"name":"night_idle","label":"Đêm · Chờ","frames":[24,25,26,27],"fps":8,"hold":[3,1,2,2],"loop":true},{"name":"night_attack","label":"Đêm · Tấn công","frames":[32,33,34,35,36,37,38,39],"fps":14,"hold":[1,1,1,2,1,1,1,2],"loop":false},{"name":"night_cast","label":"Đêm · Tung phép","frames":[40,41,42,43,44,45,46,47],"fps":12,"hold":[1,1,1,3,1,1,1,2],"loop":false},{"name":"night_hit","label":"Đêm · Trúng đòn","frames":[28,29,24],"fps":14,"hold":[1,2,1],"loop":false},{"name":"night_defeat","label":"Đêm · Gục","frames":[24,28,29,30,31],"fps":9,"hold":[1,1,1,2,5],"loop":false},{"name":"day_to_night","label":"Ngày → Đêm","frames":[0,48,49,50,51,52,53,54,55,56,57,58,59,60,61,24],"fps":10,"hold":[1,1,1,2,2,2,3,8,9,3,2,2,1,1,1,1],"loop":false},{"name":"night_to_day","label":"Đêm → Ngày","frames":[24,61,60,59,58,57,56,55,54,53,52,51,50,49,48,0],"fps":10,"hold":[1,1,1,1,2,2,3,9,8,3,2,2,2,1,1,1],"loop":false},{"name":"day_to_night_chaos","label":"Ngày → Đêm · Pha 3","frames":[0,48,49,50,51,52,53,54,55,56,57,58,59,60,61,24],"fps":10,"hold":[1,1,1,2,2,2,3,3,4,3,2,2,1,1,1,1],"loop":false},{"name":"night_to_day_chaos","label":"Đêm → Ngày · Pha 3","frames":[24,61,60,59,58,57,56,55,54,53,52,51,50,49,48,0],"fps":10,"hold":[1,1,1,1,2,2,3,4,3,3,2,2,2,1,1,1],"loop":false}],"effects":[{"name":"minute_sweep","label":"Kim Phút Quét","frames":[0,1,2,3],"fps":8,"hold":[10,1,1,1],"loop":false},{"name":"solar_gears","label":"Nhật Luân Chém","frames":[4,5,6,7],"fps":12,"hold":[1,1,1,1],"loop":true},{"name":"day_meteor","label":"Sao Băng Ban Ngày","frames":[8,9,10,11],"fps":10,"hold":[9,3,1,2],"loop":false},{"name":"high_noon","label":"Chính Ngọ","frames":[12,13,14,15],"fps":12,"hold":[28,4,2,2],"loop":false},{"name":"freeze_time","label":"Thời Gian Đóng Băng","frames":[16,17,18,19],"fps":10,"hold":[4,2,2,2],"loop":false},{"name":"dying_hour","label":"Giờ Hấp Hối","frames":[20,21,22,23],"fps":10,"hold":[1,1,1,1],"loop":true},{"name":"quicksand","label":"Cát Chảy","frames":[24,25,26,27],"fps":7,"hold":[2,1,1,2],"loop":true},{"name":"midnight","label":"Nửa Đêm","frames":[28,29,30,31],"fps":10,"hold":[3,2,2,3],"loop":false},{"name":"install_minute_hand","label":"Lắp kim phút","frames":[32,33,34,35],"fps":8,"hold":[3,3,2,3],"loop":false},{"name":"rolling_obstacle","label":"Bánh răng cản đường","frames":[36,37,38,39],"fps":12,"hold":[1,1,1,1],"loop":true},{"name":"time_chaos","label":"Thời Gian Rối Loạn","frames":[40,41,42,43],"fps":9,"hold":[2,2,2,2],"loop":true},{"name":"last_hour_burst","label":"Giờ Tận · Vụ nổ","frames":[44,45,46,47],"fps":8,"hold":[2,2,1,3],"loop":false},{"name":"hour_hand","label":"Kim giờ đồng thau","frames":[48],"fps":1,"hold":[1],"loop":false},{"name":"minute_hand","label":"Kim phút bạc","frames":[49],"fps":1,"hold":[1],"loop":false},{"name":"exposed_core","label":"Lõi lộ ra","frames":[50],"fps":1,"hold":[1],"loop":false},{"name":"hand_shadow","label":"Bóng kim giờ","frames":[51],"fps":1,"hold":[1],"loop":false},{"name":"switch_ready","label":"Mốc sẵn sàng","frames":[52],"fps":1,"hold":[1],"loop":false},{"name":"switch_active","label":"Mốc kích hoạt","frames":[53],"fps":1,"hold":[1],"loop":false},{"name":"switch_cooldown","label":"Mốc đang hồi","frames":[54],"fps":1,"hold":[1],"loop":false},{"name":"switch_broken","label":"Mốc bị hỏng","frames":[55],"fps":1,"hold":[1],"loop":false},{"name":"day_warning","label":"Viền báo pha Ngày","frames":[56,57,58,59],"fps":8,"hold":[1,1,1,1],"loop":true},{"name":"night_warning","label":"Viền báo pha Đêm","frames":[60,61,62,63],"fps":8,"hold":[1,1,1,1],"loop":true},{"name":"synchronize","label":"Đồng Bộ · Phát sáng","frames":[53,50,53,52],"fps":10,"hold":[1,1,1,2],"loop":false}]}</script>
+<script>
+const manifest = JSON.parse(document.querySelector('#clips').textContent);
+const {cell, columns} = manifest;
+function makePlayer(panel) {
+  const {set} = panel.dataset;
+  const clips = manifest[set];
+  const select = panel.querySelector('select');
+  const canvas = panel.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  context.imageSmoothingEnabled = false;
+  const button = panel.querySelector('button');
+  const slider = panel.querySelector('input');
+  const info = panel.querySelector('output');
+  const atlas = new Image();
+  let clip, elapsed = 0, previous = 0, playing = true, index = 0;
+  for (const animation of clips) select.add(new Option(animation.label, animation.name));
+  function selectClip() {
+    clip = clips[select.selectedIndex];
+    slider.max = clip.frames.length - 1;
+    updateControls(0);
+    playing = clip.frames.length > 1;
+    button.textContent = playing ? 'Tạm dừng' : 'Phát';
+    elapsed = 0;
+  }
+  function updateControls(value) {
+    slider.value = value;
+    info.textContent = (value + 1) + ' / ' + clip.frames.length;
+    index = value;
+  }
+  function draw() {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    if (!atlas.complete || atlas.naturalWidth === 0) return;
+    const slot = clip.frames[index];
+    context.drawImage(atlas, slot % columns * cell, Math.floor(slot / columns) * cell,
+      cell, cell, (canvas.width - cell) / 2, 8, cell, cell);
+  }
+  function tick(now) {
+    if (playing) {
+      elapsed += Math.min(80, now - (previous || now));
+      const unit = 1000 / clip.fps;
+      const times = clip.hold.map(hold => hold * unit);
+      const total = times.reduce((sum, value) => sum + value, 0);
+      let position = elapsed % (total + (clip.loop ? 0 : 650));
+      let frame = 0;
+      while (frame < times.length - 1 && position >= times[frame]) position -= times[frame++];
+      updateControls(frame);
+    }
+    previous = now;
+    draw();
+    requestAnimationFrame(tick);
+  }
+  button.onclick = () => {
+    if (clip.frames.length === 1) return;
+    playing = !playing;
+    button.textContent = playing ? 'Tạm dừng' : 'Phát';
+  };
+  slider.oninput = () => {
+    playing = false;
+    button.textContent = 'Phát';
+    updateControls(Number(slider.value));
+    elapsed = clip.hold.slice(0, index).reduce((sum, value) => sum + value, 0) * 1000 / clip.fps;
+    draw();
+  };
+  select.onchange = selectClip;
+  select.value = set === 'body' ? 'day_to_night' : 'day_meteor';
+  selectClip();
+  atlas.onerror = () => { info.textContent = 'Thiếu tệp PNG'; };
+  atlas.src = '../../../assets/bosses/chronos/chronos_' + set + '.png';
+  requestAnimationFrame(tick);
+}
+document.querySelectorAll('article').forEach(makePlayer);
+</script>
+</html>

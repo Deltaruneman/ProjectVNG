@@ -3598,3 +3598,16 @@ Owner boundary: Duy, enemy AI. User requests shorter detection and pursuit for o
 ## Parry cues on melee attack animations (2026-12-10)
 - [x] Duy-owned expansion on `features/addHeavyAttackForEnemy`. Apply the shared weapon flash to light swings, alternate swings, melee combos and the Starfish charge windup, including melee boss and mini-boss attacks. Cue timing follows the existing damage or charge key. Ranged casts and passive contact have different hit timing. Reuse the existing Player parry contract, weapon anchor projection and enemy HUD overlap handling.
 - [x] Verified authored cue keys, native light hit/parry, projectile exclusions, interruption cleanup and retained heavy cue behavior in isolated Godot runs. Ninja illusion exclusion was checked in source.
+
+## Castle Summit và Chronos Thiên Đồng (2026-12-10)
+
+Direct user request authorizes replacing the summit scaffold with the local arena and integrating the approved Chronos Day/Night forms. Scope covers Lam/Quan's summit layout, Duy's boss encounter and two neutral runtime modifiers on Bao's Player for walking and skill cooldowns. No independent owner or reviewer sign-off is recorded.
+
+- [x] Connect the existing Castle B2 mist arrival, return door and checkpoint to a new walkable celestial clock arena with solid perimeter, gated entrance and twelve hour switches.
+- [x] Implement Chronos as a native stationary damageable boss with the two approved sprite forms, hour and minute hands, HP phases, transformation vulnerability, attacks, hour-switch cleanse, breakable hand, Last Hour and persistent clear handling.
+- [x] Rendered native mist arrival, checkpoint, physical traversal and gate, hurt-area delivery, phase transitions, attack warnings, final safe mark, reward, return and saved clear. Godot 4.7.2 Compatibility/ANGLE passed 61/61, exit 0.
+
+## Chronos close-range Heavy Attack and AnimationPlayer (2026-12-10)
+
+- [x] Duy-owned boss follow-up from direct user feedback. Add Đập Trục Giờ to counter sustained close pressure and author body poses in the scene AnimationPlayer for editor scrubbing.
+- [x] Native rendered fixture verifies sustained proximity triggers, windup/flash/impact, radius escape, Day damage, Night parry, cooldown and phase cancellation. Summit regression 76/76, exit 0.

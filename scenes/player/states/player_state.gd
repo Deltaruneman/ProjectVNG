@@ -14,12 +14,13 @@ func _update(delta: float) -> void:
 
 func move_by_input(speed_scale: float = 1.0) -> bool:
 	var input: Vector3 = obj.get_camera_movement_input()
-	if input.length() <= 0.1:
+	if input.length() <= 0.1 or obj.encounter_move_multiplier <= 0.0:
 		obj.stop_horizontal()
 		return false
 	obj.face_movement(input)
-	obj.velocity.x = obj.movement_speed * speed_scale * input.x
-	obj.velocity.z = obj.movement_speed * speed_scale * input.z
+	var speed: float = obj.movement_speed * speed_scale * obj.encounter_move_multiplier
+	obj.velocity.x = speed * input.x
+	obj.velocity.z = speed * input.z
 	return true
 
 #Control moving and changing state to run
@@ -34,7 +35,7 @@ func control_moving() -> bool:
 #Return true if jumping
 func control_jump() -> bool:
 	#If jump is pressed change to jump state and return true
-	if Input.is_action_just_pressed("jump") and obj.is_on_floor():
+	if Input.is_action_just_pressed("jump") and obj.is_on_floor() and obj.encounter_move_multiplier > 0.0:
 		if obj.can_start_ground_jump():
 			obj.jump()
 			change_state(fsm.states.jump)
@@ -56,7 +57,7 @@ func control_attack() -> bool:
 #Control dash (Shift)
 #Return true if dashing
 func control_dash() -> bool:
-	if Input.is_action_just_pressed("dash") and obj.dash_cooldown_timer <= 0.0:
+	if Input.is_action_just_pressed("dash") and obj.dash_cooldown_timer <= 0.0 and obj.encounter_move_multiplier > 0.0:
 		if not obj.try_spend_stamina(Player.STAMINA_DASH_COST):
 			return obj.stamina_exhausted
 		obj._cancel_skill_aim()
