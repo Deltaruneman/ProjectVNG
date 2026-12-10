@@ -1,0 +1,86 @@
+[
+  {
+    "file": "baseline-final-exit.txt",
+    "purpose": "Authoritative native pre-fix18/19 result/log/OS exit"
+  },
+  {
+    "file": "baseline-final-native.log",
+    "purpose": "Authoritative native pre-fix18/19 result/log/OS exit"
+  },
+  {
+    "file": "baseline-final-stderr.log",
+    "purpose": "Authoritative native pre-fix18/19 result/log/OS exit"
+  },
+  {
+    "file": "baseline-final-stdout.log",
+    "purpose": "Authoritative native pre-fix18/19 result/log/OS exit"
+  },
+  {
+    "file": "baseline-native.log",
+    "purpose": "Historical initial autoload setup failure or process ID"
+  },
+  {
+    "file": "baseline-pid.txt",
+    "purpose": "Historical initial autoload setup failure or process ID"
+  },
+  {
+    "file": "baseline-stderr.log",
+    "purpose": "Historical initial autoload setup failure or process ID"
+  },
+  {
+    "file": "baseline-stdout.log",
+    "purpose": "Historical initial autoload setup failure or process ID"
+  },
+  {
+    "file": "final-exit.txt",
+    "purpose": "Authoritative native post-fix19/19 result/log/OS exit"
+  },
+  {
+    "file": "final-native.log",
+    "purpose": "Authoritative native post-fix19/19 result/log/OS exit"
+  },
+  {
+    "file": "final-stderr.log",
+    "purpose": "Authoritative native post-fix19/19 result/log/OS exit"
+  },
+  {
+    "file": "final-stdout.log",
+    "purpose": "Authoritative native post-fix19/19 result/log/OS exit"
+  },
+  {
+    "file": "game-manager-before.gd.txt",
+    "purpose": "Original runtime source for baseline and review"
+  },
+  {
+    "file": "import-final-pid.txt",
+    "purpose": "Private copied-project editor import repair log/process ID"
+  },
+  {
+    "file": "import-final-stderr.log",
+    "purpose": "Private copied-project editor import repair log/process ID"
+  },
+  {
+    "file": "import-final-stdout.log",
+    "purpose": "Private copied-project editor import repair log/process ID"
+  },
+  {
+    "file": "import-pid.txt",
+    "purpose": "Historical incorrect copied-project Dialogic path import log/process ID"
+  },
+  {
+    "file": "import-stderr.log",
+    "purpose": "Historical incorrect copied-project Dialogic path import log/process ID"
+  },
+  {
+    "file": "import-stdout.log",
+    "purpose": "Historical incorrect copied-project Dialogic path import log/process ID"
+  },
+  {
+    "file": "README.txt",
+    "purpose": "Reproduction, behavior and limitations"
+  },
+  {
+    "file": "source-hashes.json",
+    "purpose": "Seven exact source/trial SHA256 comparisons"
+  }
+]

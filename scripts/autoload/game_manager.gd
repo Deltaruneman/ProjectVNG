@@ -492,13 +492,12 @@ func respawn() -> void:
 		return
 	_restore_checkpoint_progress()
 	save_game()
-	var restored_health := float(_checkpoint_progress.get("health", -1.0))
+	# A fresh Player initializes full HP after restored upgrades/equipment apply.
+	# Keep change_stage's no-health-transfer sentinel instead of snapshot HP.
 	if checkpoint_id != "":
 		change_stage(checkpoint_stage, checkpoint_id, false)
 	else:
 		change_stage(NEW_GAME_STAGE, "", false)
-	if is_changing():
-		player_health = restored_health
 
 
 func save_death_menu_progress() -> void:

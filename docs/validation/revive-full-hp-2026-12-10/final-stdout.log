@@ -1,0 +1,100 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+REVIVE PASS authored checkpoint active
+REVIVE PASS room entry connected
+Player: changing from state Idle to Fall
+REVIVE PASS actual Area3D entry locks encounter
+REVIVE PASS room entry immediately saved
+REVIVE PASS room snapshot records character Gold
+REVIVE PASS room snapshot records health
+REVIVE_STATE before_die=Fall physics=true
+REVIVE_STATE next=Dead
+Player: changing from state Fall to Dead
+REVIVE_STATE after=Dead paused=true
+REVIVE PASS death animation opens revival menu
+REVIVE_LAYOUT size=(520.0, 270.0) minimum=(437.0, 241.0) scale=(0.793846, 0.793846) position=(33.60001, 42.83077)
+REVIVE PASS revival menu pauses combat
+REVIVE PASS death rolls disk character data back to room entry
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+REVIVE PASS revival restores room-entry Gold
+REVIVE PASS revival fills restored upgraded max HP despite half-HP room snapshot
+REVIVE PASS revival uses authored checkpoint Spawn
+Player: changing from state Idle to Dead
+REVIVE PASS second death opens menu
+REVIVE PASS main-menu button reaches title
+REVIVE PASS main menu releases death pause
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+REVIVE PASS Continue keeps room-entry Gold
+REVIVE PASS Continue keeps room-entry health
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+REVIVE PASS old snapshot without health restores full HP
+REVIVE PASS old snapshot keeps authored checkpoint
+REVIVE_RESULT 19/19 failures=0
+ERROR: 53 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

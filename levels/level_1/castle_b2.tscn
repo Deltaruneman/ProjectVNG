@@ -1026,8 +1026,9 @@ data = {
 script = ExtResource("7_w8p7m")
 
 [node name="NinjaBaby" parent="Rooms/Sanctum" unique_id=1780037590 instance=ExtResource("20_w8p7m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.44886, 1.26, 9.954692)
-max_health = 30
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.63425, 1.26, -16.622597)
+attack_damage = 0.0
+max_health = 50
 
 [node name="SecretRooms" type="Node3D" parent="." unique_id=574537140]
 
