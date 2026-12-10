@@ -1044,8 +1044,10 @@ func _configure_rage_meter() -> void:
 		return
 	var health_control := _bar as Control
 	var health_size := health_control.size * health_control.scale if health_control != null else bar_size
-	meter.position = Vector2(margin.x, margin.y + health_size.y + 2.0)
-	meter.size = Vector2(health_size.x, 13.0)
+	# Inset from the health frame's side edges so the rage bar stays inside the gold border.
+	const RAGE_SIDE_INSET := 6.0
+	meter.position = Vector2(margin.x + RAGE_SIDE_INSET, margin.y + health_size.y + 2.0)
+	meter.size = Vector2(health_size.x - RAGE_SIDE_INSET * 2.0, 13.0)
 	_rage_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rage_bar.offset_left = 0.0
 	_rage_bar.offset_top = 0.0

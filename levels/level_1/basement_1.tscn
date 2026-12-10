@@ -23,11 +23,11 @@
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/slime_room.tscn" id="n189_room"]
 [ext_resource type="Script" uid="uid://bu14ahiytxobr" path="res://levels/level_1/basement_compact/route_guide.gd" id="n190_guide"]
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/mechanism_room.tscn" id="n190_puzzle"]
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_exit"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
 [ext_resource type="Resource" uid="uid://47apclig867j" path="res://levels/level_1/practice_wave.tres" id="n197_wave"]
-[ext_resource type="Script" path="res://levels/level_1/basement_expansion/arrival.gd" id="n203_arrival"]
+[ext_resource type="Script" uid="uid://c8fhix6ukxnq4" path="res://levels/level_1/basement_expansion/arrival.gd" id="n203_arrival"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_exit"]
 [ext_resource type="Script" uid="uid://dv4764plqsstb" path="res://levels/level_1/basement_expansion/fairy_seal.gd" id="n203_seal"]
 [ext_resource type="Script" uid="uid://71ugjf244aop" path="res://levels/level_1/basement_onboarding.gd" id="onboarding"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r_camera"]
@@ -736,14 +736,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 1, 43)
 id = "b1_annex_to_b3"
 target_stage = "res://levels/level_1/basement_3.tscn"
 target_spawn = "b3_annex_return"
-caption = "Trở về B3"
 required_clear_flag = "b1_secret_slime_clear"
+caption = "Trở về B3"
 
 [node name="SlimeArenaDoor" parent="B1/Expansion" unique_id=2105347192 node_paths=PackedStringArray("reveal_root") instance=ExtResource("n187_secret")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -32, 1, 43)
 flag = "b1_secret_slime_open"
 required_clear_flag = "b1_annex_2"
-additional_clear_flags = PackedStringArray("b1_annex_1")
 reveal_root = NodePath("../SlimeArena")
 
 [node name="ReturnAnchor" type="Marker3D" parent="B1/Expansion" unique_id=601672558]
@@ -754,15 +753,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 43)
 script = ExtResource("n203_arrival")
 id = "b1_annex_from_b2"
 
-[node name="Spawn" type="Marker3D" parent="B1/Expansion/AnnexArrival"]
-position = Vector3(3, 0.2, 0)
+[node name="Spawn" type="Marker3D" parent="B1/Expansion/AnnexArrival" unique_id=2005421892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.2, 0)
 
-[node name="Checkpoint_entry" parent="B1/Expansion" instance=ExtResource("r_checkpoint")]
-position = Vector3(10, 1, 42)
+[node name="Checkpoint_entry" parent="B1/Expansion" unique_id=1304113212 instance=ExtResource("r_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 42)
 id = "b1_annex_entry"
-
-[node name="Spawn" parent="B1/Expansion/Checkpoint_entry" index="2"]
-position = Vector3(1.5, 0.2, 0)
 
 [node name="FairySeal" parent="B1" unique_id=815472991 instance=ExtResource("r_gate")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13, 1, 42)
