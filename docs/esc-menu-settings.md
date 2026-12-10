@@ -63,3 +63,6 @@ Rendered focused44/44 and actual door regression73/73 PASS, both exit0; details,
 ## N41/N42 update — 2026-11-28
 Loading now waits for a normal game-processing callback before changing pause or swapping scenes, so editor suspension is respected. Its pause ownership begins before persistent menus close; their asynchronous resume requests cannot briefly release gameplay beneath the cover. Error Back safely restores the prior underlying pause after the editor resumes.
 In the opening possession timeline, Không now ends the dialogue and returns through the shared loading screen to main menu without recording acceptance. Có retains the user's revised narration and normal story save. Native suspension17/17, opening19/19, menu/loading44/44 and actual doors73/73 PASS; [evidence and limits](validation/suspension-opening-return-2026-11-28/results.json).
+
+## Current keyboard update — 2026-12-10
+Tab opens/toggles the pause menu; Escape remains back/cancel within open panels. K is a secondary dash beside Shift. Default carry moves from K to G to prevent overlap. Exact former defaults migrate when new keys are free; customized mappings keep their ownership. Controlled native actual Player/menu/settings fixture22/22,exit0; physical device/full-campaign/reviewer acceptance not claimed. Evidence: validation/tab-k-controls-2026-12-10/README.txt.

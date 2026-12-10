@@ -1,0 +1,58 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+F2 PASS suspended F2 decorations removed
+F2 PASS F1 and grounded F2 furniture retained
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=-5.5 collider=/root/Stage/F2/World/Stair-Wall final=(-5.5, 0.05, 1.101563)
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=-4.8 collider=/root/Stage/F2/World/Stair-Wall final=(-4.8, 0.05, 1.101563)
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=-4.2 collider=/root/Stage/F2/World/Stair-Wall final=(-4.2, 0.05, 1.101563)
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=-3.8 collider=/root/Stage/F2/World/Stair-Wall final=(-3.8, 0.05, 1.101563)
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=-3.0 collider=/root/Stage/F2/Rooms/RoomA/Gates/Entry/_Built/@StaticBody3D@140 final=(-3.0, 0.05, 0.820313)
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=0.0 collider=/root/Stage/F2/Rooms/RoomA/Gates/Entry/_Built/@StaticBody3D@140 final=(0.0, 0.05, 0.820313)
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=3.0 collider=/root/Stage/F2/Rooms/RoomA/Gates/Entry/_Built/@StaticBody3D@140 final=(3.0, 0.05, 0.820313)
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=3.8 collider=/root/Stage/F2/World/Stair-Wall final=(3.8, 0.05, 1.03125)
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=4.2 collider=/root/Stage/F2/World/Stair-Wall final=(4.2, 0.05, 1.101563)
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=4.8 collider=/root/Stage/F2/World/Stair-Wall final=(4.8, 0.05, 1.101563)
+DIAG F2/Rooms/RoomA/Gates/Entry lateral=5.5 collider=/root/Stage/F2/World/Stair-Wall final=(5.500001, 0.05, 1.101563)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=-5.5 collider=/root/Stage/F2/World/WallCollision final=(-5.5, 0.05, 1.007813)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=-4.8 collider=/root/Stage/F2/World/WallCollision final=(-4.799999, 0.05, 1.007813)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=-4.2 collider=/root/Stage/F2/World/WallCollision final=(-4.200001, 0.05, 1.007813)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=-3.8 collider=/root/Stage/F2/Rooms/RoomA/Gates/Exit/_Built/@StaticBody3D@148 final=(-3.799999, 0.05, 0.820313)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=-3.0 collider=/root/Stage/F2/Rooms/RoomA/Gates/Exit/_Built/@StaticBody3D@148 final=(-3.0, 0.05, 0.820313)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=0.0 collider=/root/Stage/F2/Rooms/RoomA/Gates/Exit/_Built/@StaticBody3D@148 final=(0.0, 0.05, 0.820313)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=3.0 collider=/root/Stage/F2/Rooms/RoomA/Gates/Exit/_Built/@StaticBody3D@148 final=(3.0, 0.05, 0.820313)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=3.8 collider=/root/Stage/F2/World/WallCollision final=(3.799999, 0.05, 1.007813)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=4.2 collider=/root/Stage/F2/World/WallCollision final=(4.200001, 0.05, 1.007813)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=4.8 collider=/root/Stage/F2/World/WallCollision final=(4.799999, 0.05, 1.007813)
+DIAG F2/Rooms/RoomA/Gates/Exit lateral=5.5 collider=/root/Stage/F2/World/WallCollision final=(5.5, 0.05, 1.007813)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=-5.5 collider=/root/Stage/F2/World/WallCollision final=(-5.5, 0.05, 1.007813)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=-4.8 collider=/root/Stage/F2/World/WallCollision final=(-4.799999, 0.05, 1.007813)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=-4.2 collider=/root/Stage/F2/World/WallCollision final=(-4.200001, 0.05, 1.007813)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=-3.8 collider=/root/Stage/F2/Rooms/RoomB/Gates/Exit/_Built/@StaticBody3D@157 final=(-3.799999, 0.05, 0.820313)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=-3.0 collider=/root/Stage/F2/Rooms/RoomB/Gates/Exit/_Built/@StaticBody3D@157 final=(-3.0, 0.05, 0.820313)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=0.0 collider=/root/Stage/F2/Rooms/RoomB/Gates/Exit/_Built/@StaticBody3D@157 final=(0.0, 0.05, 0.820313)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=3.0 collider=/root/Stage/F2/Rooms/RoomB/Gates/Exit/_Built/@StaticBody3D@157 final=(3.0, 0.05, 0.820313)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=3.8 collider=/root/Stage/F2/World/WallCollision final=(3.799999, 0.05, 1.007813)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=4.2 collider=/root/Stage/F2/World/WallCollision final=(4.200001, 0.05, 1.007813)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=4.8 collider=/root/Stage/F2/World/WallCollision final=(4.799999, 0.05, 1.007813)
+DIAG F2/Rooms/RoomB/Gates/Exit lateral=5.5 collider=/root/Stage/F2/World/WallCollision final=(5.5, 0.05, 1.007813)
+ERROR: 15 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

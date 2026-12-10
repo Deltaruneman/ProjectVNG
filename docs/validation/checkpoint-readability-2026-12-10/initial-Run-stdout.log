@@ -1,0 +1,238 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+CHECKPOINT PASS stock checkpoint mounts local readability helper
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+CHECKPOINT PASS original full-height solid retained
+CHECKPOINT PASS contact/F trigger extends outside foot clearance
+CHECKPOINT PASS trigger shape is instance-local
+CHECKPOINT PASS rune material is instance-local
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Player: changing from state Run to Idle
+CONTACT (-1.0, 0.0, 0.0) offset=(-1.575522, -0.056445, 0.0) distance=1.57552194595337 alpha=1.0 floor=true
+CHECKPOINT PASS actual movement stops at foot buffer (-1.0, 0.0, 0.0)
+CHECKPOINT PASS activation reachable outside buffer (-1.0, 0.0, 0.0)
+CHECKPOINT PASS contact saves checkpoint (-1.0, 0.0, 0.0)
+CHECKPOINT PASS real F saves from safe stance (-1.0, 0.0, 0.0)
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Player: changing from state Run to Idle
+CONTACT (1.0, 0.0, 0.0) offset=(1.575522, -0.057434, 0.0) distance=1.57552242279053 alpha=1.0 floor=true
+CHECKPOINT PASS actual movement stops at foot buffer (1.0, 0.0, 0.0)
+CHECKPOINT PASS activation reachable outside buffer (1.0, 0.0, 0.0)
+CHECKPOINT FAIL contact saves checkpoint (1.0, 0.0, 0.0)
+CHECKPOINT FAIL real F saves from safe stance (1.0, 0.0, 0.0)
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Player: changing from state Run to Idle
+CONTACT (0.0, 0.0, -1.0) offset=(0.0, -0.056445, -1.767449) distance=1.76744937896729 alpha=0.28 floor=true
+CHECKPOINT PASS actual movement stops at foot buffer (0.0, 0.0, -1.0)
+CHECKPOINT PASS activation reachable outside buffer (0.0, 0.0, -1.0)
+CHECKPOINT FAIL contact saves checkpoint (0.0, 0.0, -1.0)
+CHECKPOINT FAIL real F saves from safe stance (0.0, 0.0, -1.0)
+CHECKPOINT PASS stone fades28percent when occluding Player
+CHECKPOINT FAIL active rune fades without losing activation
+CHECKPOINT PASS nearby unrelated checkpoint remains opaque
+CHECKPOINT PASS pause keeps fade state stable
+CHECKPOINT PASS hidden checkpoint restores original material
+CHECKPOINT PASS camera targeting another subject restores opacity
+CHECKPOINT PASS inactive rune also fades
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Player: changing from state Run to Idle
+CONTACT (0.0, 0.0, 1.0) offset=(0.0, -0.056445, 1.282814) distance=1.28281402587891 alpha=1.0 floor=true
+CHECKPOINT FAIL actual movement stops at foot buffer (0.0, 0.0, 1.0)
+CHECKPOINT PASS activation reachable outside buffer (0.0, 0.0, 1.0)
+CHECKPOINT FAIL contact saves checkpoint (0.0, 0.0, 1.0)
+CHECKPOINT FAIL real F saves from safe stance (0.0, 0.0, 1.0)
+CHECKPOINT PASS checkpoint behind Player restores native opaque stone
+CHECKPOINT PASS native checkpoint save persists on disk
+CHECKPOINT PASS checkpoint ID survives save reload
+CHECKPOINT PASS authored respawn marker safe outside buffer
+CHECKPOINT PASS legacy hidden-pillar sprite gains no invisible buffer
+CHECKPOINT PASS legacy sprite trigger stays unchanged
+CHECKPOINT_GARDEN_DONE
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state

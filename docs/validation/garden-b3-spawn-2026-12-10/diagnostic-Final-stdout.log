@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+GARDEN_B3 PASS Garden targets dedicated portal arrival
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+GARDEN_B3 PASS actual Garden door/loader reaches B3
+ARRIVAL first player=(60.51569, 0.952999, 18.87354) marker=(60.51569, 1.0, 18.87354) portal=(63.31284, 1.0, 19.0) floor=true
+GARDEN_B3 PASS first spawn near portal2-4m
+GARDEN_B3 PASS first spawn centered in hallway
+GARDEN_B3 PASS first actual Player arrives at marker without fallback
+GARDEN_B3 PASS first Player grounded
+GARDEN_B3 PASS first remains stable without fall/checkpoint reset
+GARDEN_B3 PASS first no automatic return transition
+GARDEN_B3 PASS first portal remains active
+MOVE_DEBUG paused=true talk=false timeline=<null> state=Idle key=68 best=0.9989795088768 can=false
+MOVE_RESULT (0.0, 0.0, 0.0) input=(0.0, 0.0, 0.0)
+GARDEN_B3 FAIL first actual keyboard movement toward portal is unobstructed
+GARDEN_B3 FAIL B3 active portal returns to Garden
+GARDEN_B3_RESULT 9/11 FAILURES=2
+ERROR: 42 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

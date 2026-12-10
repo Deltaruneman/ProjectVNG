@@ -1,0 +1,240 @@
+[
+  {
+    "file": "Baseline-exit.txt",
+    "purpose": "Initial F2 hypothesis/exploratory history"
+  },
+  {
+    "file": "Baseline-f2-stair-lock.png",
+    "purpose": [
+      "Historical initial F2-entry diagnostic image, not final acceptance",
+      "Initial F2 hypothesis/exploratory history"
+    ]
+  },
+  {
+    "file": "Baseline-f2-wall-decor.png",
+    "purpose": [
+      "Historical initial F2 decoration image, not final acceptance",
+      "Initial F2 hypothesis/exploratory history"
+    ]
+  },
+  {
+    "file": "Baseline-native.log",
+    "purpose": "Initial F2 hypothesis/exploratory history"
+  },
+  {
+    "file": "Baseline-pid.txt",
+    "purpose": "Initial F2 hypothesis/exploratory history"
+  },
+  {
+    "file": "Baseline-stderr.log",
+    "purpose": "Initial F2 hypothesis/exploratory history"
+  },
+  {
+    "file": "Baseline-stdout.log",
+    "purpose": "Initial F2 hypothesis/exploratory history"
+  },
+  {
+    "file": "baseline.json",
+    "purpose": "Incoming config/cache hashes"
+  },
+  {
+    "file": "castle_b2-before.tscn.txt",
+    "purpose": "Exact pre-change source scene"
+  },
+  {
+    "file": "castle-before.tscn.txt",
+    "purpose": "Exact pre-change source scene"
+  },
+  {
+    "file": "Diagnostic-exit.txt",
+    "purpose": "Initial F2 gate/wall exploratory diagnosis"
+  },
+  {
+    "file": "Diagnostic-f2-stair-lock.png",
+    "purpose": [
+      "Historical initial F2-entry diagnostic image, not final acceptance",
+      "Initial F2 gate/wall exploratory diagnosis"
+    ]
+  },
+  {
+    "file": "Diagnostic-f2-wall-decor.png",
+    "purpose": [
+      "Historical initial F2 decoration image, not final acceptance",
+      "Initial F2 gate/wall exploratory diagnosis"
+    ]
+  },
+  {
+    "file": "Diagnostic-native.log",
+    "purpose": "Initial F2 gate/wall exploratory diagnosis"
+  },
+  {
+    "file": "Diagnostic-pid.txt",
+    "purpose": "Initial F2 gate/wall exploratory diagnosis"
+  },
+  {
+    "file": "Diagnostic-stderr.log",
+    "purpose": "Initial F2 gate/wall exploratory diagnosis"
+  },
+  {
+    "file": "Diagnostic-stdout.log",
+    "purpose": "Initial F2 gate/wall exploratory diagnosis"
+  },
+  {
+    "file": "Final-exit.txt",
+    "purpose": "Final89/89 native logs/process/exit evidence"
+  },
+  {
+    "file": "Final-f2-f2-decor-removed.png",
+    "purpose": [
+      "Inspected current F2 removal/heaven lock rendered capture",
+      "Final89/89 native logs/process/exit evidence"
+    ]
+  },
+  {
+    "file": "Final-f2-heaven-lock.png",
+    "purpose": [
+      "Inspected current F2 removal/heaven lock rendered capture",
+      "Final89/89 native logs/process/exit evidence"
+    ]
+  },
+  {
+    "file": "Final-f2-stair-lock.png",
+    "purpose": [
+      "Historical initial F2-entry diagnostic image, not final acceptance",
+      "Inspected current F2 removal/heaven lock rendered capture",
+      "Final89/89 native logs/process/exit evidence"
+    ]
+  },
+  {
+    "file": "Final-f2-wall-decor.png",
+    "purpose": [
+      "Historical initial F2 decoration image, not final acceptance",
+      "Inspected current F2 removal/heaven lock rendered capture",
+      "Final89/89 native logs/process/exit evidence"
+    ]
+  },
+  {
+    "file": "Final-native.log",
+    "purpose": "Final89/89 native logs/process/exit evidence"
+  },
+  {
+    "file": "Final-pid.txt",
+    "purpose": "Final89/89 native logs/process/exit evidence"
+  },
+  {
+    "file": "Final-stderr.log",
+    "purpose": "Final89/89 native logs/process/exit evidence"
+  },
+  {
+    "file": "Final-stdout.log",
+    "purpose": "Final89/89 native logs/process/exit evidence"
+  },
+  {
+    "file": "HeavenBaseline-exit.txt",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "HeavenBaseline-f2-f2-decor-removed.png",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "HeavenBaseline-f2-heaven-lock.png",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "HeavenBaseline-f2-stair-lock.png",
+    "purpose": [
+      "Historical initial F2-entry diagnostic image, not final acceptance",
+      "Original8m heaven lock bypass reproduction37/77"
+    ]
+  },
+  {
+    "file": "HeavenBaseline-f2-wall-decor.png",
+    "purpose": [
+      "Historical initial F2 decoration image, not final acceptance",
+      "Original8m heaven lock bypass reproduction37/77"
+    ]
+  },
+  {
+    "file": "HeavenBaseline-native.log",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "HeavenBaseline-pid.txt",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "HeavenBaseline-stderr.log",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "HeavenBaseline-stdout.log",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "initial-Final-exit.txt",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "initial-Final-f2-f2-decor-removed.png",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "initial-Final-f2-heaven-lock.png",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "initial-Final-f2-stair-lock.png",
+    "purpose": [
+      "Historical initial F2-entry diagnostic image, not final acceptance",
+      "Widened gate87/89, short-Dash sampling history"
+    ]
+  },
+  {
+    "file": "initial-Final-f2-wall-decor.png",
+    "purpose": [
+      "Historical initial F2 decoration image, not final acceptance",
+      "Widened gate87/89, short-Dash sampling history"
+    ]
+  },
+  {
+    "file": "initial-Final-native.log",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "initial-Final-pid.txt",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "initial-Final-stderr.log",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "initial-Final-stdout.log",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "preservation-results.json",
+    "purpose": "Incoming config/cache preservation"
+  },
+  {
+    "file": "README.txt",
+    "purpose": "Reproduction, verification and limitations"
+  },
+  {
+    "file": "results.json",
+    "purpose": "Final assertions, exit, script-error count and parity"
+  },
+  {
+    "file": "run-checks.ps1",
+    "purpose": "Private-user two-stage native runner"
+  },
+  {
+    "file": "source-hashes.json",
+    "purpose": "Seven source/trial hash comparisons"
+  },
+  {
+    "file": "trial-paths.json",
+    "purpose": "Exact engine/disposable project paths"
+  }
+]

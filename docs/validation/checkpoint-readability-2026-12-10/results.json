@@ -1,0 +1,13 @@
+{
+  "preservation": {
+    "projectUnchanged": true,
+    "cacheUnchanged": true
+  },
+  "gardenExit": "0",
+  "castleExit": "0",
+  "total": "38/38",
+  "scriptErrors": 0,
+  "garden": "36/36",
+  "castle": "2/2",
+  "matchingSources": 9
+}

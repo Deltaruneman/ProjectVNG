@@ -1,0 +1,97 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+F2 FAIL suspended F2 decorations removed
+F2 PASS F1 and grounded F2 furniture retained
+GATE position=(15.1, 9.0, 10.7) width=9.0 height=7.8
+F2 PASS closed sweep side-1.0 z4.0 y9.05
+F2 PASS closed sweep side-1.0 z4.0 y12.05
+F2 PASS closed sweep side-1.0 z4.0 y15.05
+F2 PASS closed sweep side-1.0 z6.0 y9.05
+F2 PASS closed sweep side-1.0 z6.0 y12.05
+F2 PASS closed sweep side-1.0 z6.0 y15.05
+F2 PASS closed sweep side-1.0 z10.0 y9.05
+F2 PASS closed sweep side-1.0 z10.0 y12.05
+F2 PASS closed sweep side-1.0 z10.0 y15.05
+F2 PASS closed sweep side-1.0 z14.0 y9.05
+F2 PASS closed sweep side-1.0 z14.0 y12.05
+F2 PASS closed sweep side-1.0 z14.0 y15.05
+F2 PASS closed sweep side-1.0 z18.0 y9.05
+F2 PASS closed sweep side-1.0 z18.0 y12.05
+F2 PASS closed sweep side-1.0 z18.0 y15.05
+F2 PASS closed sweep side-1.0 z22.0 y9.05
+F2 PASS closed sweep side-1.0 z22.0 y12.05
+F2 PASS closed sweep side-1.0 z22.0 y15.05
+F2 PASS closed sweep side-1.0 z25.0 y9.05
+F2 PASS closed sweep side-1.0 z25.0 y12.05
+F2 PASS closed sweep side-1.0 z25.0 y15.05
+F2 PASS closed sweep side1.0 z4.0 y9.05
+F2 PASS closed sweep side1.0 z4.0 y12.05
+F2 PASS closed sweep side1.0 z4.0 y15.05
+F2 PASS closed sweep side1.0 z6.0 y9.05
+F2 PASS closed sweep side1.0 z6.0 y12.05
+F2 PASS closed sweep side1.0 z6.0 y15.05
+F2 PASS closed sweep side1.0 z10.0 y9.05
+F2 PASS closed sweep side1.0 z10.0 y12.05
+F2 PASS closed sweep side1.0 z10.0 y15.05
+F2 PASS closed sweep side1.0 z14.0 y9.05
+F2 PASS closed sweep side1.0 z14.0 y12.05
+F2 PASS closed sweep side1.0 z14.0 y15.05
+F2 PASS closed sweep side1.0 z18.0 y9.05
+F2 PASS closed sweep side1.0 z18.0 y12.05
+F2 PASS closed sweep side1.0 z18.0 y15.05
+F2 PASS closed sweep side1.0 z22.0 y9.05
+F2 PASS closed sweep side1.0 z22.0 y12.05
+F2 PASS closed sweep side1.0 z22.0 y15.05
+F2 PASS closed sweep side1.0 z25.0 y9.05
+F2 PASS closed sweep side1.0 z25.0 y12.05
+F2 PASS closed sweep side1.0 z25.0 y15.05
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Player: changing from state Run to Dash
+F2 PASS native flank dash enters real DashState
+Player: changing from state Dash to Idle
+Player: changing from state Idle to Run
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+Warning: Trying to change to same state
+F2 PASS native flank dash cannot pass closed lock
+F2 PASS open lifecycle disables gate collision
+F2 FAIL open passage side-1.0 z6.0
+F2 FAIL open passage side1.0 z6.0
+F2 PASS open passage side-1.0 z10.0
+F2 PASS open passage side1.0 z10.0
+F2 PASS open passage side-1.0 z14.0
+F2 PASS open passage side1.0 z14.0
+F2 FAIL open passage side-1.0 z18.0
+F2 FAIL open passage side1.0 z18.0
+F2 FAIL open passage side-1.0 z22.0
+F2 FAIL open passage side1.0 z22.0
+F2 FAIL open passage side-1.0 z25.0
+F2 FAIL open passage side1.0 z25.0
+F2 PASS relock immediately restores solid barrier
+F2 PASS animated opening eventually clears collider
+F2_RESULT 52/61 FAILURES=9
+ERROR: 15 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

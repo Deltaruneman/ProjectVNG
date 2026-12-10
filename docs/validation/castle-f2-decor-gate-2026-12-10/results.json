@@ -1,0 +1,11 @@
+{
+  "failures": 0,
+  "scriptErrors": 0,
+  "sourceMatches": 7,
+  "assertions": "89/89",
+  "exit": "0",
+  "preservation": {
+    "cacheUnchanged": true,
+    "projectUnchanged": true
+  }
+}

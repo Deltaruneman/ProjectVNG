@@ -30,6 +30,9 @@ func _ready() -> void:
 	_feedback.font_size = 32
 	add_child(_feedback)
 	_refresh_marker(false)
+	var readability := preload("res://levels/objects/checkpoint/checkpoint_readability.gd").new()
+	readability.name = "CheckpointReadability"
+	add_child(readability)
 
 func _on_body_entered(body: Node3D) -> void:
 	if not (body is Player) or _is_current():

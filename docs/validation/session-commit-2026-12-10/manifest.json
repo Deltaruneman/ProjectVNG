@@ -1,0 +1,804 @@
+[
+  {
+    "file": "docs/esc-menu-settings.md",
+    "purpose": "Current Tab/K/G keyboard reference addendum"
+  },
+  {
+    "file": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Cumulative implementation, verification, limitations and pre-commit inventory record"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Baseline-exit.txt",
+    "purpose": "Initial F2 hypothesis/exploratory history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Baseline-f2-stair-lock.png",
+    "purpose": [
+      "Historical initial F2-entry diagnostic image, not final acceptance",
+      "Initial F2 hypothesis/exploratory history"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Baseline-f2-wall-decor.png",
+    "purpose": [
+      "Historical initial F2 decoration image, not final acceptance",
+      "Initial F2 hypothesis/exploratory history"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Baseline-native.log",
+    "purpose": "Initial F2 hypothesis/exploratory history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Baseline-pid.txt",
+    "purpose": "Initial F2 hypothesis/exploratory history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Baseline-stderr.log",
+    "purpose": "Initial F2 hypothesis/exploratory history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Baseline-stdout.log",
+    "purpose": "Initial F2 hypothesis/exploratory history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/baseline.json",
+    "purpose": "Incoming config/cache hashes"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/castle_b2-before.tscn.txt",
+    "purpose": "Exact pre-change source scene"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/castle-before.tscn.txt",
+    "purpose": "Exact pre-change source scene"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Diagnostic-exit.txt",
+    "purpose": "Initial F2 gate/wall exploratory diagnosis"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Diagnostic-f2-stair-lock.png",
+    "purpose": [
+      "Historical initial F2-entry diagnostic image, not final acceptance",
+      "Initial F2 gate/wall exploratory diagnosis"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Diagnostic-f2-wall-decor.png",
+    "purpose": [
+      "Historical initial F2 decoration image, not final acceptance",
+      "Initial F2 gate/wall exploratory diagnosis"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Diagnostic-native.log",
+    "purpose": "Initial F2 gate/wall exploratory diagnosis"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Diagnostic-pid.txt",
+    "purpose": "Initial F2 gate/wall exploratory diagnosis"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Diagnostic-stderr.log",
+    "purpose": "Initial F2 gate/wall exploratory diagnosis"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Diagnostic-stdout.log",
+    "purpose": "Initial F2 gate/wall exploratory diagnosis"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Final-exit.txt",
+    "purpose": "Final89/89 native logs/process/exit evidence"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Final-f2-f2-decor-removed.png",
+    "purpose": [
+      "Inspected current F2 removal/heaven lock rendered capture",
+      "Final89/89 native logs/process/exit evidence"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Final-f2-heaven-lock.png",
+    "purpose": [
+      "Inspected current F2 removal/heaven lock rendered capture",
+      "Final89/89 native logs/process/exit evidence"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Final-f2-stair-lock.png",
+    "purpose": [
+      "Historical initial F2-entry diagnostic image, not final acceptance",
+      "Inspected current F2 removal/heaven lock rendered capture",
+      "Final89/89 native logs/process/exit evidence"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Final-f2-wall-decor.png",
+    "purpose": [
+      "Historical initial F2 decoration image, not final acceptance",
+      "Inspected current F2 removal/heaven lock rendered capture",
+      "Final89/89 native logs/process/exit evidence"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Final-native.log",
+    "purpose": "Final89/89 native logs/process/exit evidence"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Final-pid.txt",
+    "purpose": "Final89/89 native logs/process/exit evidence"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Final-stderr.log",
+    "purpose": "Final89/89 native logs/process/exit evidence"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/Final-stdout.log",
+    "purpose": "Final89/89 native logs/process/exit evidence"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/HeavenBaseline-exit.txt",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/HeavenBaseline-f2-f2-decor-removed.png",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/HeavenBaseline-f2-heaven-lock.png",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/HeavenBaseline-f2-stair-lock.png",
+    "purpose": [
+      "Historical initial F2-entry diagnostic image, not final acceptance",
+      "Original8m heaven lock bypass reproduction37/77"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/HeavenBaseline-f2-wall-decor.png",
+    "purpose": [
+      "Historical initial F2 decoration image, not final acceptance",
+      "Original8m heaven lock bypass reproduction37/77"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/HeavenBaseline-native.log",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/HeavenBaseline-pid.txt",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/HeavenBaseline-stderr.log",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/HeavenBaseline-stdout.log",
+    "purpose": "Original8m heaven lock bypass reproduction37/77"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/initial-Final-exit.txt",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/initial-Final-f2-f2-decor-removed.png",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/initial-Final-f2-heaven-lock.png",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/initial-Final-f2-stair-lock.png",
+    "purpose": [
+      "Historical initial F2-entry diagnostic image, not final acceptance",
+      "Widened gate87/89, short-Dash sampling history"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/initial-Final-f2-wall-decor.png",
+    "purpose": [
+      "Historical initial F2 decoration image, not final acceptance",
+      "Widened gate87/89, short-Dash sampling history"
+    ]
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/initial-Final-native.log",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/initial-Final-pid.txt",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/initial-Final-stderr.log",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/initial-Final-stdout.log",
+    "purpose": "Widened gate87/89, short-Dash sampling history"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/manifest.json",
+    "purpose": "Complete evidence inventory and purpose mapping for this change group"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/preservation-results.json",
+    "purpose": "Incoming config/cache preservation"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/README.txt",
+    "purpose": "Reproduction, verification and limitations"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/results.json",
+    "purpose": "Final assertions, exit, script-error count and parity"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/run-checks.ps1",
+    "purpose": "Private-user two-stage native runner"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/source-hashes.json",
+    "purpose": "Seven source/trial hash comparisons"
+  },
+  {
+    "file": "docs/validation/castle-f2-decor-gate-2026-12-10/trial-paths.json",
+    "purpose": "Exact engine/disposable project paths"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/baseline.json",
+    "purpose": "Incoming config/cache/source hashes"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/before-label-Garden-checkpoint-faded-active.png",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/before-label-Garden-checkpoint-restored.png",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/before-label-Garden-exit.txt",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/before-label-Garden-native.log",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/before-label-Garden-pid.txt",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/before-label-Garden-stderr.log",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/before-label-Garden-stdout.log",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Castle-checkpoint-castle-f2.png",
+    "purpose": [
+      "Inspected final CastleF2 checkpoint",
+      "Final Castle2/2 logs/process/exit"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Castle-checkpoint-faded-active.png",
+    "purpose": [
+      "Duplicate Garden capture, not additional Castle acceptance",
+      "Inspected final CastleF2 checkpoint",
+      "Final Castle2/2 logs/process/exit"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Castle-checkpoint-restored.png",
+    "purpose": [
+      "Duplicate Garden capture, not additional Castle acceptance",
+      "Inspected final CastleF2 checkpoint",
+      "Final Castle2/2 logs/process/exit"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Castle-exit.txt",
+    "purpose": "Final Castle2/2 logs/process/exit"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Castle-native.log",
+    "purpose": "Final Castle2/2 logs/process/exit"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Castle-pid.txt",
+    "purpose": "Final Castle2/2 logs/process/exit"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Castle-stderr.log",
+    "purpose": "Final Castle2/2 logs/process/exit"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Castle-stdout.log",
+    "purpose": "Final Castle2/2 logs/process/exit"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/checkpoint-before.gd.txt",
+    "purpose": "Exact original source snapshot"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Garden-checkpoint-faded-active.png",
+    "purpose": [
+      "Inspected final Garden fade/restore/label presentation",
+      "Final Garden36/36 logs/process/exit"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Garden-checkpoint-restored.png",
+    "purpose": [
+      "Inspected final Garden fade/restore/label presentation",
+      "Final Garden36/36 logs/process/exit"
+    ]
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Garden-exit.txt",
+    "purpose": "Final Garden36/36 logs/process/exit"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Garden-native.log",
+    "purpose": "Final Garden36/36 logs/process/exit"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Garden-pid.txt",
+    "purpose": "Final Garden36/36 logs/process/exit"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Garden-stderr.log",
+    "purpose": "Final Garden36/36 logs/process/exit"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/Garden-stdout.log",
+    "purpose": "Final Garden36/36 logs/process/exit"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/initial-Run-native.log",
+    "purpose": "Combined watchdog and invalid test-ID setup history"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/initial-Run-pid.txt",
+    "purpose": "Combined watchdog and invalid test-ID setup history"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/initial-Run-stderr.log",
+    "purpose": "Combined watchdog and invalid test-ID setup history"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/initial-Run-stdout.log",
+    "purpose": "Combined watchdog and invalid test-ID setup history"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/manifest.json",
+    "purpose": "Complete evidence inventory and purpose mapping for this change group"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/parse-Run-exit.txt",
+    "purpose": "Fixture parse failure/process history"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/parse-Run-native.log",
+    "purpose": "Fixture parse failure/process history"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/parse-Run-pid.txt",
+    "purpose": "Fixture parse failure/process history"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/parse-Run-stderr.log",
+    "purpose": "Fixture parse failure/process history"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/parse-Run-stdout.log",
+    "purpose": "Fixture parse failure/process history"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/preservation-results.json",
+    "purpose": "Original config and cache preservation"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/README.txt",
+    "purpose": "Reproduction, observed behavior and limits"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/results.json",
+    "purpose": "38/38 native result/exit/script errors/parity"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/run-checks.ps1",
+    "purpose": "Reproducible native lanes/private data and capture filter"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/runes-before.gdshader.txt",
+    "purpose": "Exact original source snapshot"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/source-hashes.json",
+    "purpose": "Nine exact source/trial comparisons"
+  },
+  {
+    "file": "docs/validation/checkpoint-readability-2026-12-10/trial-paths.json",
+    "purpose": "Exact engine/disposable project paths"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Baseline-arrival.png",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Baseline-exit.txt",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Baseline-native.log",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Baseline-pid.txt",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Baseline-stderr.log",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Baseline-stdout.log",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/baseline.json",
+    "purpose": "Source config/cache baseline hashes"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/basement_3-before.tscn.txt",
+    "purpose": "Exact original scene before marker edit"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/buffered-Final-arrival.png",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/buffered-Final-exit.txt",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/buffered-Final-native.log",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/buffered-Final-pid.txt",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/buffered-Final-stderr.log",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/buffered-Final-stdout.log",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/diagnostic-Final-arrival.png",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/diagnostic-Final-exit.txt",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/diagnostic-Final-native.log",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/diagnostic-Final-pid.txt",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/diagnostic-Final-stderr.log",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/diagnostic-Final-stdout.log",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Final-arrival.png",
+    "purpose": [
+      "Inspected final rendered Player near B3 portal",
+      "Final19/19 native log/process/exit evidence"
+    ]
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Final-exit.txt",
+    "purpose": "Final19/19 native log/process/exit evidence"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Final-native.log",
+    "purpose": "Final19/19 native log/process/exit evidence"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Final-pid.txt",
+    "purpose": "Final19/19 native log/process/exit evidence"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Final-stderr.log",
+    "purpose": "Final19/19 native log/process/exit evidence"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/Final-stdout.log",
+    "purpose": "Final19/19 native log/process/exit evidence"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/first-Final-arrival.png",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/first-Final-exit.txt",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/first-Final-native.log",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/first-Final-pid.txt",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/first-Final-stderr.log",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/first-Final-stdout.log",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/manifest.json",
+    "purpose": "Complete evidence inventory and purpose mapping for this change group"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/preservation-results.json",
+    "purpose": "Source config and cache preservation"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/README.txt",
+    "purpose": "Reproduction, observed behavior and limitations"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/results.json",
+    "purpose": "Final assertions/exit/error/parity results"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/run-checks.ps1",
+    "purpose": "Private-data native runtime runner"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/source-hashes.json",
+    "purpose": "Eight exact source/trial comparisons"
+  },
+  {
+    "file": "docs/validation/garden-b3-spawn-2026-12-10/trial-paths.json",
+    "purpose": "Exact engine and disposable project paths"
+  },
+  {
+    "file": "docs/validation/session-commit-2026-12-10/manifest.json",
+    "purpose": "Exact committed-path inventory and per-file purpose for this user-authorized commit"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/cache-before.txt",
+    "purpose": "Pre-change cache SHA256"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/initial-Run-exit.txt",
+    "purpose": [
+      "Initial fixture failure/history",
+      "OS exit status"
+    ]
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/initial-Run-native.log",
+    "purpose": [
+      "Initial fixture failure/history",
+      "Godot native runtime log"
+    ]
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/initial-Run-pid.txt",
+    "purpose": [
+      "Initial fixture failure/history",
+      "Process identifier"
+    ]
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/initial-Run-stderr.log",
+    "purpose": [
+      "Initial fixture failure/history",
+      "Final runtime diagnostics"
+    ]
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/initial-Run-stdout.log",
+    "purpose": [
+      "Initial fixture failure/history",
+      "Final runtime assertions and engine diagnostics"
+    ]
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/manifest.json",
+    "purpose": "Complete evidence inventory and purpose mapping for this change group"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/preservation-results.json",
+    "purpose": "Incoming cache preservation"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/README.txt",
+    "purpose": "Reproduction, observed results and limits"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/results.json",
+    "purpose": "Final assertions and InputMap/cache comparisons"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/run-checks.ps1",
+    "purpose": "Private-user rendered runner"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/Run-exit.txt",
+    "purpose": "OS exit status"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/Run-native.log",
+    "purpose": "Godot native runtime log"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/Run-pid.txt",
+    "purpose": "Process identifier"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/Run-stderr.log",
+    "purpose": "Final runtime diagnostics"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/Run-stdout.log",
+    "purpose": "Final runtime assertions and engine diagnostics"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/source-hashes.json",
+    "purpose": "Exact source and trial parity"
+  },
+  {
+    "file": "docs/validation/tab-k-controls-2026-12-10/trial-paths.json",
+    "purpose": "Exact disposable project and engine paths"
+  },
+  {
+    "file": "levels/level_1/basement_3.tscn",
+    "purpose": "Garden return marker centered safely near B3 portal"
+  },
+  {
+    "file": "levels/level_1/castle_b2.tscn",
+    "purpose": "Widen second heaven-ascent lock across entire court"
+  },
+  {
+    "file": "levels/level_1/castle.tscn",
+    "purpose": "Remove elevated F2 WallDecor only"
+  },
+  {
+    "file": "levels/objects/checkpoint/checkpoint_pillar.gdshader",
+    "purpose": "Per-instance rune visibility alpha, retain activation state"
+  },
+  {
+    "file": "levels/objects/checkpoint/checkpoint_readability.gd",
+    "purpose": "Local occlusion fade, label elevation, foot clearance and reachable trigger"
+  },
+  {
+    "file": "levels/objects/checkpoint/checkpoint.gd",
+    "purpose": "Mount checkpoint-local readability helper"
+  },
+  {
+    "file": "project.godot",
+    "purpose": "Tab pause action, add K dash, move carry to G"
+  },
+  {
+    "file": "scripts/autoload/game_settings.gd",
+    "purpose": "Conflict-aware migration of exact legacy keyboard defaults"
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "Task scopes, user clarifications, acceptance criteria and final status"
+  },
+  {
+    "file": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Observed native evidence, diagnostics and explicitly unrun checks"
+  },
+  {
+    "file": "tests/basement_b3_check.gd",
+    "purpose": "Focused native regression or keyboard/visibility expectation synchronization"
+  },
+  {
+    "file": "tests/castle_f2_decor_gate_check.gd",
+    "purpose": "Focused native regression or keyboard/visibility expectation synchronization"
+  },
+  {
+    "file": "tests/castle_f2_decor_gate_check.tscn",
+    "purpose": "Scene entry for the corresponding guarded native regression fixture"
+  },
+  {
+    "file": "tests/checkpoint_readability_check.gd",
+    "purpose": "Focused native regression or keyboard/visibility expectation synchronization"
+  },
+  {
+    "file": "tests/checkpoint_readability_check.tscn",
+    "purpose": "Scene entry for the corresponding guarded native regression fixture"
+  },
+  {
+    "file": "tests/garden_b3_return_spawn_check.gd",
+    "purpose": "Focused native regression or keyboard/visibility expectation synchronization"
+  },
+  {
+    "file": "tests/garden_b3_return_spawn_check.gd.uid",
+    "purpose": "Editor-generated script UID metadata for the corresponding focused fixture"
+  },
+  {
+    "file": "tests/garden_b3_return_spawn_check.tscn",
+    "purpose": "Scene entry for the corresponding guarded native regression fixture"
+  },
+  {
+    "file": "tests/seal_vfx_solid_checkpoint_check.gd",
+    "purpose": "Focused native regression or keyboard/visibility expectation synchronization"
+  },
+  {
+    "file": "tests/settings_menu_check.gd",
+    "purpose": "Focused native regression or keyboard/visibility expectation synchronization"
+  },
+  {
+    "file": "tests/tab_k_controls_check.gd",
+    "purpose": "Focused native regression or keyboard/visibility expectation synchronization"
+  },
+  {
+    "file": "tests/tab_k_controls_check.gd.uid",
+    "purpose": "Editor-generated script UID metadata for the corresponding focused fixture"
+  },
+  {
+    "file": "tests/tab_k_controls_check.tscn",
+    "purpose": "Scene entry for the corresponding guarded native regression fixture"
+  },
+  {
+    "file": "ui/control_guide.gd",
+    "purpose": "Display Tab pause and both dash keys"
+  },
+  {
+    "file": "ui/pause_menu.gd",
+    "purpose": "Tab pause routing, preserve submenu/mobile/gamepad cancellation"
+  }
+]

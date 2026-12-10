@@ -241,7 +241,7 @@ metadata/note = "Cổng Garden: F kích hoạt, nhả rồi F lần nữa để 
 shape = SubResource("BoxShape3D_5")
 
 [node name="Spawn" type="Marker3D" parent="B3/ExitToGarden" unique_id=1395240161]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.979899, -1, 1.979899)
 
 [node name="MagicDoorway" parent="B3/ExitToGarden" unique_id=193151672 instance=ExtResource("mossy_portal")]
 transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, 0, -1, 0)

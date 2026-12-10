@@ -1,0 +1,85 @@
+[
+  {
+    "file": "cache-before.txt",
+    "purpose": "Pre-change cache SHA256"
+  },
+  {
+    "file": "initial-Run-exit.txt",
+    "purpose": [
+      "Initial fixture failure/history",
+      "OS exit status"
+    ]
+  },
+  {
+    "file": "initial-Run-native.log",
+    "purpose": [
+      "Initial fixture failure/history",
+      "Godot native runtime log"
+    ]
+  },
+  {
+    "file": "initial-Run-pid.txt",
+    "purpose": [
+      "Initial fixture failure/history",
+      "Process identifier"
+    ]
+  },
+  {
+    "file": "initial-Run-stderr.log",
+    "purpose": [
+      "Initial fixture failure/history",
+      "Final runtime diagnostics"
+    ]
+  },
+  {
+    "file": "initial-Run-stdout.log",
+    "purpose": [
+      "Initial fixture failure/history",
+      "Final runtime assertions and engine diagnostics"
+    ]
+  },
+  {
+    "file": "preservation-results.json",
+    "purpose": "Incoming cache preservation"
+  },
+  {
+    "file": "README.txt",
+    "purpose": "Reproduction, observed results and limits"
+  },
+  {
+    "file": "results.json",
+    "purpose": "Final assertions and InputMap/cache comparisons"
+  },
+  {
+    "file": "run-checks.ps1",
+    "purpose": "Private-user rendered runner"
+  },
+  {
+    "file": "Run-exit.txt",
+    "purpose": "OS exit status"
+  },
+  {
+    "file": "Run-native.log",
+    "purpose": "Godot native runtime log"
+  },
+  {
+    "file": "Run-pid.txt",
+    "purpose": "Process identifier"
+  },
+  {
+    "file": "Run-stderr.log",
+    "purpose": "Final runtime diagnostics"
+  },
+  {
+    "file": "Run-stdout.log",
+    "purpose": "Final runtime assertions and engine diagnostics"
+  },
+  {
+    "file": "source-hashes.json",
+    "purpose": "Exact source and trial parity"
+  },
+  {
+    "file": "trial-paths.json",
+    "purpose": "Exact disposable project and engine paths"
+  }
+]

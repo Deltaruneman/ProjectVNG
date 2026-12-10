@@ -1,0 +1,44 @@
+[
+  {
+    "file": "project.godot",
+    "source": "F842356AC06C97D81D54B5CEB925CADD2038550E4E50D63A26024051CFDDD00D",
+    "trial": "A420FFA5D9C0D95A45F4A1788B346B3184EB238B2D7B13DA6CA6238D7C57D7A1",
+    "match": false,
+    "note": "Trial changes only custom user directory/window mode/autoload UID text fallback via run_visual_trial.ps1"
+  },
+  {
+    "file": "scripts/autoload/game_settings.gd",
+    "source": "9790A40A66885F3FB96645BF7F95E68B1E6F40B1C03CDF5EB1C12CB65DD3D5E0",
+    "trial": "9790A40A66885F3FB96645BF7F95E68B1E6F40B1C03CDF5EB1C12CB65DD3D5E0",
+    "match": true,
+    "note": ""
+  },
+  {
+    "file": "ui/pause_menu.gd",
+    "source": "E5985ED0886C522A87E62AD7687CE31B83C327D3E88216B8250E0793D111C9C3",
+    "trial": "E5985ED0886C522A87E62AD7687CE31B83C327D3E88216B8250E0793D111C9C3",
+    "match": true,
+    "note": ""
+  },
+  {
+    "file": "ui/control_guide.gd",
+    "source": "E80703159C414F2F4A9581CCBA6F4D62BEF3252D117FD64B04810B3008611635",
+    "trial": "E80703159C414F2F4A9581CCBA6F4D62BEF3252D117FD64B04810B3008611635",
+    "match": true,
+    "note": ""
+  },
+  {
+    "file": "tests/tab_k_controls_check.gd",
+    "source": "1AD6E0143E4D811AC97C8BCF13817FA0308C652F20C8A54F81D3482A483F665F",
+    "trial": "1AD6E0143E4D811AC97C8BCF13817FA0308C652F20C8A54F81D3482A483F665F",
+    "match": true,
+    "note": ""
+  },
+  {
+    "file": "tests/tab_k_controls_check.tscn",
+    "source": "2E3FD8D17DEAF4DE4FEA53E05E530FE6057210AB052B62E49F8B15E0C9196752",
+    "trial": "2E3FD8D17DEAF4DE4FEA53E05E530FE6057210AB052B62E49F8B15E0C9196752",
+    "match": true,
+    "note": ""
+  }
+]

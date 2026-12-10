@@ -1,0 +1,157 @@
+[
+  {
+    "file": "Baseline-arrival.png",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "Baseline-exit.txt",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "Baseline-native.log",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "Baseline-pid.txt",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "Baseline-stderr.log",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "Baseline-stdout.log",
+    "purpose": "Original marker reproduction with reward-modal caveat"
+  },
+  {
+    "file": "baseline.json",
+    "purpose": "Source config/cache baseline hashes"
+  },
+  {
+    "file": "basement_3-before.tscn.txt",
+    "purpose": "Exact original scene before marker edit"
+  },
+  {
+    "file": "buffered-Final-arrival.png",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "buffered-Final-exit.txt",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "buffered-Final-native.log",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "buffered-Final-pid.txt",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "buffered-Final-stderr.log",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "buffered-Final-stdout.log",
+    "purpose": "Historical synthetic-input buffering failure"
+  },
+  {
+    "file": "diagnostic-Final-arrival.png",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "diagnostic-Final-exit.txt",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "diagnostic-Final-native.log",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "diagnostic-Final-pid.txt",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "diagnostic-Final-stderr.log",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "diagnostic-Final-stdout.log",
+    "purpose": "Historical reward-modal diagnosis"
+  },
+  {
+    "file": "Final-arrival.png",
+    "purpose": [
+      "Inspected final rendered Player near B3 portal",
+      "Final19/19 native log/process/exit evidence"
+    ]
+  },
+  {
+    "file": "Final-exit.txt",
+    "purpose": "Final19/19 native log/process/exit evidence"
+  },
+  {
+    "file": "Final-native.log",
+    "purpose": "Final19/19 native log/process/exit evidence"
+  },
+  {
+    "file": "Final-pid.txt",
+    "purpose": "Final19/19 native log/process/exit evidence"
+  },
+  {
+    "file": "Final-stderr.log",
+    "purpose": "Final19/19 native log/process/exit evidence"
+  },
+  {
+    "file": "Final-stdout.log",
+    "purpose": "Final19/19 native log/process/exit evidence"
+  },
+  {
+    "file": "first-Final-arrival.png",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "first-Final-exit.txt",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "first-Final-native.log",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "first-Final-pid.txt",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "first-Final-stderr.log",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "first-Final-stdout.log",
+    "purpose": "Historical reward-modal fixture failure"
+  },
+  {
+    "file": "preservation-results.json",
+    "purpose": "Source config and cache preservation"
+  },
+  {
+    "file": "README.txt",
+    "purpose": "Reproduction, observed behavior and limitations"
+  },
+  {
+    "file": "results.json",
+    "purpose": "Final assertions/exit/error/parity results"
+  },
+  {
+    "file": "run-checks.ps1",
+    "purpose": "Private-data native runtime runner"
+  },
+  {
+    "file": "source-hashes.json",
+    "purpose": "Eight exact source/trial comparisons"
+  },
+  {
+    "file": "trial-paths.json",
+    "purpose": "Exact engine and disposable project paths"
+  }
+]

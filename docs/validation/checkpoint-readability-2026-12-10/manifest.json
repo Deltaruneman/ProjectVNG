@@ -1,0 +1,200 @@
+[
+  {
+    "file": "baseline.json",
+    "purpose": "Incoming config/cache/source hashes"
+  },
+  {
+    "file": "before-label-Garden-checkpoint-faded-active.png",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "before-label-Garden-checkpoint-restored.png",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "before-label-Garden-exit.txt",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "before-label-Garden-native.log",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "before-label-Garden-pid.txt",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "before-label-Garden-stderr.log",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "before-label-Garden-stdout.log",
+    "purpose": [
+      "Earlier35/35 native proof before label refinement",
+      "Exact original source snapshot"
+    ]
+  },
+  {
+    "file": "Castle-checkpoint-castle-f2.png",
+    "purpose": [
+      "Inspected final CastleF2 checkpoint",
+      "Final Castle2/2 logs/process/exit"
+    ]
+  },
+  {
+    "file": "Castle-checkpoint-faded-active.png",
+    "purpose": [
+      "Duplicate Garden capture, not additional Castle acceptance",
+      "Inspected final CastleF2 checkpoint",
+      "Final Castle2/2 logs/process/exit"
+    ]
+  },
+  {
+    "file": "Castle-checkpoint-restored.png",
+    "purpose": [
+      "Duplicate Garden capture, not additional Castle acceptance",
+      "Inspected final CastleF2 checkpoint",
+      "Final Castle2/2 logs/process/exit"
+    ]
+  },
+  {
+    "file": "Castle-exit.txt",
+    "purpose": "Final Castle2/2 logs/process/exit"
+  },
+  {
+    "file": "Castle-native.log",
+    "purpose": "Final Castle2/2 logs/process/exit"
+  },
+  {
+    "file": "Castle-pid.txt",
+    "purpose": "Final Castle2/2 logs/process/exit"
+  },
+  {
+    "file": "Castle-stderr.log",
+    "purpose": "Final Castle2/2 logs/process/exit"
+  },
+  {
+    "file": "Castle-stdout.log",
+    "purpose": "Final Castle2/2 logs/process/exit"
+  },
+  {
+    "file": "checkpoint-before.gd.txt",
+    "purpose": "Exact original source snapshot"
+  },
+  {
+    "file": "Garden-checkpoint-faded-active.png",
+    "purpose": [
+      "Inspected final Garden fade/restore/label presentation",
+      "Final Garden36/36 logs/process/exit"
+    ]
+  },
+  {
+    "file": "Garden-checkpoint-restored.png",
+    "purpose": [
+      "Inspected final Garden fade/restore/label presentation",
+      "Final Garden36/36 logs/process/exit"
+    ]
+  },
+  {
+    "file": "Garden-exit.txt",
+    "purpose": "Final Garden36/36 logs/process/exit"
+  },
+  {
+    "file": "Garden-native.log",
+    "purpose": "Final Garden36/36 logs/process/exit"
+  },
+  {
+    "file": "Garden-pid.txt",
+    "purpose": "Final Garden36/36 logs/process/exit"
+  },
+  {
+    "file": "Garden-stderr.log",
+    "purpose": "Final Garden36/36 logs/process/exit"
+  },
+  {
+    "file": "Garden-stdout.log",
+    "purpose": "Final Garden36/36 logs/process/exit"
+  },
+  {
+    "file": "initial-Run-native.log",
+    "purpose": "Combined watchdog and invalid test-ID setup history"
+  },
+  {
+    "file": "initial-Run-pid.txt",
+    "purpose": "Combined watchdog and invalid test-ID setup history"
+  },
+  {
+    "file": "initial-Run-stderr.log",
+    "purpose": "Combined watchdog and invalid test-ID setup history"
+  },
+  {
+    "file": "initial-Run-stdout.log",
+    "purpose": "Combined watchdog and invalid test-ID setup history"
+  },
+  {
+    "file": "parse-Run-exit.txt",
+    "purpose": "Fixture parse failure/process history"
+  },
+  {
+    "file": "parse-Run-native.log",
+    "purpose": "Fixture parse failure/process history"
+  },
+  {
+    "file": "parse-Run-pid.txt",
+    "purpose": "Fixture parse failure/process history"
+  },
+  {
+    "file": "parse-Run-stderr.log",
+    "purpose": "Fixture parse failure/process history"
+  },
+  {
+    "file": "parse-Run-stdout.log",
+    "purpose": "Fixture parse failure/process history"
+  },
+  {
+    "file": "preservation-results.json",
+    "purpose": "Original config and cache preservation"
+  },
+  {
+    "file": "README.txt",
+    "purpose": "Reproduction, observed behavior and limits"
+  },
+  {
+    "file": "results.json",
+    "purpose": "38/38 native result/exit/script errors/parity"
+  },
+  {
+    "file": "run-checks.ps1",
+    "purpose": "Reproducible native lanes/private data and capture filter"
+  },
+  {
+    "file": "runes-before.gdshader.txt",
+    "purpose": "Exact original source snapshot"
+  },
+  {
+    "file": "source-hashes.json",
+    "purpose": "Nine exact source/trial comparisons"
+  },
+  {
+    "file": "trial-paths.json",
+    "purpose": "Exact engine/disposable project paths"
+  }
+]

@@ -127,6 +127,12 @@ func load_settings() -> void:
 	if candidate["dash"][0] == {"key": KEY_Q} and candidate["quick_item"][0] == {"key": KEY_SHIFT}:
 		candidate["dash"][0] = default_bindings["dash"][0].duplicate()
 		candidate["quick_item"][0] = default_bindings["quick_item"][0].duplicate()
+	# The new K dash replaces the old default K carry. Only migrate exact
+	# defaults when their new keys are free; retain unrelated custom maps.
+	if candidate["carry"] == [{"key": KEY_K}, {}] and not _binding_used(candidate, {"key": KEY_G}, "carry"):
+		candidate["carry"] = default_bindings["carry"].duplicate(true)
+	if candidate["dash"] == [{"key": KEY_SHIFT}, {}] and not _binding_used(candidate, {"key": KEY_K}, "dash"):
+		candidate["dash"] = default_bindings["dash"].duplicate(true)
 	# Reject the entire saved map on a conflict: no partially reset/unusable actions.
 	var seen: Array = []
 	for action: String in ACTIONS:
@@ -138,6 +144,12 @@ func load_settings() -> void:
 				return
 			seen.append(binding)
 	bindings = candidate
+
+func _binding_used(candidate: Dictionary, binding: Dictionary, except_action: String) -> bool:
+	for action: String in candidate:
+		if action != except_action and binding in candidate[action]:
+			return true
+	return false
 
 func _finite_clamp(value: float, low: float, high: float, fallback: float) -> float:
 	return clampf(value, low, high) if is_finite(value) else fallback

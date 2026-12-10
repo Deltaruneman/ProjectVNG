@@ -215,12 +215,13 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if not is_open:
-		if event.is_action_pressed("ui_cancel"):
+		# Touch pause still forwards ui_cancel; Escape only backs out of open menus.
+		if event.is_action_pressed("pause_menu") or ((event is InputEventAction or event is InputEventJoypadButton) and event.is_action_pressed("ui_cancel")):
 			if open_menu():
 				get_viewport().set_input_as_handled()
 		return
 	if not _binding_action.is_empty():
-		if event.is_action_pressed("ui_cancel"):
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause_menu"):
 			_cancel_binding()
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 			var error := GameSettings.bind_event(_binding_action, _binding_slot, event)
@@ -231,7 +232,7 @@ func _input(event: InputEvent) -> void:
 				_refresh_apply_button()
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause_menu"):
 		if not _confirmation.is_empty():
 			_cancel_confirmation()
 		elif _page == "settings":
@@ -314,7 +315,7 @@ func _show_home() -> void:
 	_content.add_child(subtitle)
 	for item in [["Tiếp tục hành trình", close_menu], ["Cài đặt", open_settings], ["Hướng dẫn điều khiển", _show_help], ["Về menu chính", _ask_main_menu]]:
 		_content.add_child(_button(item[0], item[1]))
-	_status.text = "Tiến trình được lưu tự động tại checkpoint.\nEsc để tiếp tục · Camera chéo cố định."
+	_status.text = "Tiến trình được lưu tự động tại checkpoint.\nTab để tiếp tục · Camera chéo cố định."
 	_footer.add_child(_label("DAY & NIGHT", 13))
 	(_content.get_child(1) as Button).grab_focus()
 	_layout.call_deferred()
