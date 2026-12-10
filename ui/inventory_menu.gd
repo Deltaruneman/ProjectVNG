@@ -32,7 +32,7 @@ var _list: VBoxContainer
 var _detail: VBoxContainer
 var _detail_actions: VBoxContainer
 var _detail_name: Label
-var _balance: Label
+var _chip_values: Dictionary = {}
 var _status: Label
 var _tabs: HBoxContainer
 var _title: Label
@@ -139,25 +139,36 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 10)
 	header_frame.add_child(header)
-	var header_icon := TextureRect.new()
-	header_icon.texture = ART.icon("inventory")
-	header_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	header_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	header_icon.custom_minimum_size = Vector2(30,30)
-	header_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	header.add_child(header_icon)
 	_title = _label("TÚI ĐỒ", 26)
 	_title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	_title.add_theme_color_override("font_color", GOLD)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	header.add_child(_title)
-	_balance = _label("", 15)
-	_balance.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	header.add_child(_balance)
-	var close_button := _button(header, "Đóng túi đồ", close_menu)
+	var stat_chips := HBoxContainer.new()
+	stat_chips.name = "HeaderStats"
+	stat_chips.add_theme_constant_override("separation", 8)
+	stat_chips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(stat_chips)
+	_stat_chip(stat_chips, "health", load("res://assets/ui/skill_stats_v1/stat_heart.png"))
+	_stat_chip(stat_chips, "armor", load("res://assets/ui/skill_stats_v1/stat_shield.png"))
+	_stat_chip(stat_chips, "gold", ART.icon("gold"))
+	_stat_chip(stat_chips, "sp", load("res://assets/ui/skill_stats_v1/stat_spark.png"))
+	var close_button := _button(header, "", close_menu)
+	close_button.tooltip_text = "Đóng túi đồ"
 	close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	close_button.custom_minimum_size.x = 176
+	close_button.custom_minimum_size = Vector2(52, 44)
+	var close_glyph := TextureRect.new()
+	close_glyph.texture = _close_icon()
+	close_glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	close_glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	close_glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	close_glyph.offset_left = 11.0
+	close_glyph.offset_right = -11.0
+	close_glyph.offset_top = 8.0
+	close_glyph.offset_bottom = -8.0
+	close_glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	close_button.add_child(close_glyph)
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", 12)
@@ -174,6 +185,9 @@ func _build() -> void:
 	shortcut_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	shortcut_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	footer.add_child(shortcut_hint)
+	var hint_margin := Control.new()
+	hint_margin.custom_minimum_size = Vector2(16, 0)
+	shortcut_hint.add_child(hint_margin)
 	for shortcut in [["B", "Túi đồ"], ["Esc", "Đóng túi"]]:
 		var group := HBoxContainer.new()
 		group.add_theme_constant_override("separation", 4)
@@ -249,7 +263,8 @@ func _button(parent: Control, value: String, action: Callable) -> Button:
 func _key_chip(parent: Control, value: String) -> void:
 	var chip := PanelContainer.new()
 	chip.add_theme_stylebox_override("panel", _skin("slot_normal", 6))
-	chip.custom_minimum_size = Vector2(26, 26)
+	# Longer keys such as "Esc" need a wider cap so the text stays inside the border.
+	chip.custom_minimum_size = Vector2(26 if value.length() <= 1 else 22 + value.length() * 10, 26)
 	parent.add_child(chip)
 	var key := _label(value, 11)
 	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -336,9 +351,56 @@ func _show_page(target: String) -> void:
 	page = target
 	_refresh()
 
+func _tab_icon(tab_id: String) -> Texture2D:
+	match tab_id:
+		"equipment": return ART.icon("combat")
+		"consumables": return ART.icon("potion")
+	var path := "res://assets/ui/inventory_tabs_v1/tab_farm.png"
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	return load(FARM_ICONS + "products/spinach.png") as Texture2D
+
+func _close_icon() -> Texture2D:
+	var path := "res://assets/ui/inventory_tabs_v1/close_red.png"
+	return load(path if ResourceLoader.exists(path) else "res://assets/ui/hud_symbols/close-v1.png") as Texture2D
+
+func _stat_chip(parent: Control, key: String, icon_texture: Texture2D) -> void:
+	var chip := PanelContainer.new()
+	chip.name = key.capitalize() + "Chip"
+	chip.add_theme_stylebox_override("panel", _skin("slot_normal", 6))
+	chip.custom_minimum_size = Vector2(0, 40)
+	parent.add_child(chip)
+	var pad := MarginContainer.new()
+	for side in ["left", "right"]:
+		pad.add_theme_constant_override("margin_" + side, 10)
+	chip.add_child(pad)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	pad.add_child(row)
+	var icon := TextureRect.new()
+	icon.texture = icon_texture
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(30, 30)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(icon)
+	var value := _label("", 16)
+	value.add_theme_color_override("font_color", GOLD)
+	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	value.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(value)
+	_chip_values[key] = value
+
 func _refresh_balance() -> void:
-	if _balance != null:
-		_balance.text = "%d Vàng · %d SP" % [GameManager.gold, GameManager.skill_points]
+	if _chip_values.is_empty():
+		return
+	var player := get_tree().get_first_node_in_group("player") as Player
+	var armor_bonus := int(GameManager.inventory.definition_for_slot("armor").get("health", 0))
+	_chip_values.health.text = "%s/%s" % [COMBAT_STATS.text(player.health), COMBAT_STATS.text(player.max_health)] if player != null else "-"
+	_chip_values.armor.text = "+%s" % COMBAT_STATS.text(armor_bonus)
+	_chip_values.gold.text = str(GameManager.gold)
+	_chip_values.sp.text = "%d SP" % GameManager.skill_points
 
 func _refresh() -> void:
 	if not is_open:
@@ -356,7 +418,14 @@ func _refresh() -> void:
 	_tabs.add_theme_constant_override("separation", 6)
 	_list.add_child(_tabs)
 	for entry in [["equipment", "Trang bị"], ["consumables", "Tiêu hao"], ["farm_items", "Nông sản"]]:
-		var tab := _button(_tabs, "%s  %d" % [entry[1], _tab_count(str(entry[0]))], _show_page.bind(entry[0]))
+		var tab := _button(_tabs, str(_tab_count(str(entry[0]))), _show_page.bind(entry[0]))
+		tab.icon = _tab_icon(str(entry[0]))
+		tab.tooltip_text = str(entry[1])
+		tab.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		tab.custom_minimum_size = Vector2(96, 46)
+		tab.add_theme_constant_override("icon_max_width", 32)
+		tab.add_theme_constant_override("h_separation", 8)
+		tab.add_theme_font_size_override("font_size", 18)
 		for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 			tab.add_theme_stylebox_override(state, _skin("tab_wood_active" if page == entry[0] else "tab_wood_inactive", 10))
 		tab.add_theme_color_override("font_disabled_color", GOLD)

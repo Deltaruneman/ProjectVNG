@@ -1008,8 +1008,14 @@ func _build_character_tree() -> void:
 			var tooltip := "%s\n%s\nNhánh %s · %s" % [node_data.name, node_data.desc, node_data.branch, "Đã tối đa" if rank >= int(node_data.max) else "Tốn %d SP" % cost]
 			var upgrade_callback := func() -> void:
 				GameManager.spend_skill_point(str(node_data.id))
-			_make_node(graph, position, str(node_data.icon), str(node_data.short), ("%d/%d" % [rank, node_data.max]) + (" · %d SP" % cost if rank < int(node_data.max) else ""), node_data.color, can_buy, rank > 0, false, tooltip, upgrade_callback, "", false, "NÂNG CẤP")
+			_make_node(graph, position, str(node_data.icon), str(node_data.short), ("%d/%d" % [rank, node_data.max]) + (" · %d SP" % cost if rank < int(node_data.max) else ""), node_data.color, can_buy, rank > 0, false, tooltip, upgrade_callback, _stat_icon_path(str(node_data.icon)), false, "NÂNG CẤP")
 
+
+const STAT_ICON_ROOT := "res://assets/ui/skill_stats_v1/"
+
+func _stat_icon_path(icon: String) -> String:
+	var path := STAT_ICON_ROOT + "stat_" + icon + ".png"
+	return path if ResourceLoader.exists(path) else ""
 
 func _make_node(graph: SkillTreeGraph, position: Vector2, icon: String, title: String, rank: String, accent: Color, available: bool, purchased: bool, selected: bool, tooltip: String, callback: Callable = Callable(), icon_path: String = "", prominent_icon: bool = false, action_label: String = "HỌC KỸ NĂNG", locked: bool = false) -> SkillTreeNode:
 	var node: SkillTreeNode = TREE_NODE.new()
