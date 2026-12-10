@@ -19,7 +19,12 @@ var _stage: Stage
 var _key := ""
 var _floors: Array[Dictionary] = []
 var _visuals: Dictionary = {}
-var _timer := 0.0
+# Only authored walls/decor are cached. Unknown visuals remain dynamic so new
+# projectile/effect types cannot accidentally inherit a static visibility policy.
+var _static_visuals: Dictionary = {}
+var _dynamic_visuals: Dictionary = {}
+var _annex_unlocked := false
+var _player_layer := 0
 var _scan_timer := 0.0
 var _save_timer := 0.0
 var _dirty := false
@@ -278,12 +283,52 @@ func _register_visual(instance_id: int) -> void:
 	var visual := instance_from_id(instance_id) as VisualInstance3D
 	if not is_instance_valid(visual) or not visual.is_inside_tree(): return
 	if is_ancestor_of(visual) or _stage.player.is_ancestor_of(visual) or bool(visual.get_meta("mentor_guide_visual",false)) or bool(visual.get_meta("mentor_route_direction",false)): return
-	if not _visuals.has(visual): _visuals[visual] = visual.layers
+	if _visuals.has(visual): return
+	_visuals[visual] = visual.layers
 	if visual is Light3D and not _lights.has(visual): _lights[visual] = visual.light_cull_mask
-	var shown := _visual_is_shown(visual)
-	visual.layers = int(_visuals[visual]) if shown else 0
-	if visual is Light3D: visual.light_cull_mask = int(_lights[visual]) if shown else 0
+	visual.tree_exiting.connect(_unregister_visual.bind(visual), CONNECT_ONE_SHOT)
+	if _is_static_visual(visual):
+		_static_visuals[visual] = visual.global_transform
+		visual.visibility_changed.connect(_invalidate_visibility)
+		_visibility_due = true
+	else:
+		_dynamic_visuals[visual] = true
+	_apply_visual_visibility(visual)
+
+func _is_static_visual(visual: VisualInstance3D) -> bool:
+	if bool(visual.get_meta("camera_wall_visual", false)): return true
+	var decor := false
+	var ancestor: Node = visual
+	while ancestor != null and ancestor != _stage:
+		if ancestor is CollisionObject3D: return false
+		if ancestor is DecorProp: decor = true
+		ancestor = ancestor.get_parent()
+	return decor
+
+func _invalidate_visibility() -> void:
 	_visibility_due = true
+
+func _unregister_visual(visual: VisualInstance3D) -> void:
+	if _static_visuals.has(visual): _visibility_due = true
+	# A node can leave and re-enter the tree during reparenting. Restore its
+	# authored masks before a later registration captures them again.
+	visual.layers = int(_visuals[visual])
+	if visual is Light3D: visual.light_cull_mask = int(_lights[visual])
+	if visual.visibility_changed.is_connected(_invalidate_visibility):
+		visual.visibility_changed.disconnect(_invalidate_visibility)
+	_static_visuals.erase(visual)
+	_dynamic_visuals.erase(visual)
+	_visuals.erase(visual)
+	_lights.erase(visual)
+
+func _apply_visual_visibility(visual: VisualInstance3D) -> bool:
+	var shown := _visual_is_shown(visual)
+	var wanted: int = int(_visuals[visual]) if shown else 0
+	if visual.layers != wanted: visual.layers = wanted
+	if visual is Light3D:
+		var mask: int = int(_lights[visual]) if shown else 0
+		if visual.light_cull_mask != mask: visual.light_cull_mask = mask
+	return shown
 
 func is_content_visible_at(point: Vector3) -> bool:
 	if _annex_locked(point): return false
@@ -291,10 +336,13 @@ func is_content_visible_at(point: Vector3) -> bool:
 
 func _scan_visuals() -> void:
 	for visual in _stage_visuals():
-		if is_ancestor_of(visual) or _stage.player.is_ancestor_of(visual) or bool(visual.get_meta("mentor_guide_visual", false)): continue
-		if bool(visual.get_meta("mentor_route_direction",false)): continue
-		if not _visuals.has(visual): _visuals[visual] = visual.layers
-		if visual is Light3D and not _lights.has(visual): _lights[visual] = visual.light_cull_mask
+		if not _visuals.has(visual): _register_visual(visual.get_instance_id())
+	# Runtime tools can reposition otherwise static decoration. Keep the existing
+	# half-second scan as a fallback without re-evaluating every room each frame.
+	for visual: VisualInstance3D in _static_visuals:
+		if visual.global_transform != _static_visuals[visual]:
+			_static_visuals[visual] = visual.global_transform
+			_visibility_due = true
 
 func _visual_is_shown(visual: VisualInstance3D) -> bool:
 	# The near-seal message belongs to the visible side of the locked boundary.
@@ -347,23 +395,23 @@ func _update_visuals(_delta: float) -> void:
 	# hiding generated art does not disable its physical barrier.
 	if is_instance_valid(_seal) and is_instance_valid(_seal._built):
 		_seal._built.hide()
-	if _visibility_due:
+	var refresh_static := _visibility_due
+	if refresh_static:
 		_visibility_due = false
 		_visible_wall_floor.clear()
 		for visual in _visuals.keys():
-			if not is_instance_valid(visual):
-				_visuals.erase(visual)
-				_lights.erase(visual)
-				continue
-			var shown := _visual_is_shown(visual)
-			var wanted: int = int(_visuals[visual]) if shown else 0
-			if visual.layers != wanted: visual.layers = wanted
-			if visual is Light3D: visual.light_cull_mask = int(_lights.get(visual,1)) if shown else 0
+			var shown := _apply_visual_visibility(visual)
 			if shown and visual.is_visible_in_tree(): _reveal_wall_support(visual)
-		# Target assistance uses the same visibility policy as the rendered content.
-		for enemy in get_tree().get_nodes_in_group("enemies"):
-			if not _stage.is_ancestor_of(enemy) or not enemy is EnemyCharacter: continue
-			enemy.set_meta("mentor_fog_hidden", not _visible_regions.has(_regions.region_at(enemy.global_position)))
+	else:
+		for visual: VisualInstance3D in _dynamic_visuals:
+			_apply_visual_visibility(visual)
+	# Moving enemies and projectiles retain per-frame visibility and targeting.
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not _stage.is_ancestor_of(enemy) or not enemy is EnemyCharacter: continue
+		enemy.set_meta("mentor_fog_hidden", not _visible_regions.has(_regions.region_at(enemy.global_position)))
+	if refresh_static: _update_floor_masks()
+
+func _update_floor_masks() -> void:
 	for floor: Dictionary in _floors:
 		floor.fog.hide()
 		var mask_changed := false
@@ -384,18 +432,18 @@ func _process(delta: float) -> void:
 	if _stage.player.health <= 0 or get_tree().paused: return
 	if _select_region():
 		_visibility_due = true
-		_update_discovery()
-	_timer -= delta
+	var unlocked := GameManager.is_door_unlocked("bsm3_boss")
+	var layer := floori(_stage.player.global_position.y / 4)
+	if unlocked != _annex_unlocked or layer != _player_layer:
+		_annex_unlocked = unlocked
+		_player_layer = layer
+		_visibility_due = true
 	_scan_timer -= delta
 	_save_timer += delta
-	if _timer <= 0:
-		_timer = 0.2
-		_visibility_due = true
-		_update_discovery()
 	if _scan_timer <= 0:
 		_scan_timer = 0.5
 		_scan_visuals()
-	_visibility_due = true
+	if _visibility_due: _update_discovery()
 	_update_visuals(delta)
 	if _dirty and _save_timer >= 4.0:
 		_save_timer = 0.0

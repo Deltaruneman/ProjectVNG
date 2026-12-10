@@ -36715,3 +36715,74 @@ Included records: specs/001-integrate-basement-stage/tasks.md records owner/scop
 Shared integration: original CastleDoorway logic controls the new gate's 4.86m hinge span, 7.12m apex, stationary passage blocker and occupied close area. Door leaf ornaments are children of their corresponding hinge panels. No teleport/unlock/save condition added. Existing Garden→Castle north-wall GridMap is continuous at x≈28,z0; integration after review needs a local opening and measured collision fit rather than merely placing this scene.
 Verification: private Godot4.7.2 Compatibility copy with isolated APPDATA/user://. Headless state/physics fixture12/12 exit0: symmetric intermediate swing, reverse/repeat, closed/open center ray, leaf collision, occupied close delay, restored collision and independent instance. Native render fixture exit0 captured five states at front and gameplay camera; all five PNGs inspected. Godot Movie Maker exit0 wrote 65frames/30FPS/2.17s clip. Four runtime source/trial hashes match. No final runtime Script/Parse Error. Isolated import exit0 logged a pre-existing KayKit OBJ missing floor_tile_small.mtl; this does not affect the Main Gate scene.
 Limits: actual Player movement/dash through installed Garden/Castle doorway, real production light/occlusion after placement, physical keyboard controls by a human and independent visual approval remain unverified. Sample is not integrated into Garden yet.
+
+## Fog update performance — 2026-12-10 (before implementation)
+Direct user approval: implement the first FPS suggestion (separate static fog updates from dynamic content). Map-owned local rendering policy, Lam/Quan review boundary: exploration_fog.gd only; no enemy AI/combat, camera, collision, scenes, region partition, save schema, generator or renderer edits. User authorizes this bounded map optimization; no independent owner/reviewer agreement inferred. Incoming build3 working tree clean.
+AC: unchanged visited/unknown room and floor masks, wall support, annex lock/unlock, hidden parents, cinematic reveal/release and save/reload. New/freed/moving enemy/projectile/light content follows visibility each frame; static walls/decor and floor masks refresh only when invalidated, with existing periodic scan as fallback. Idle repeated _process calls must have lower fog CPU cost than the same baseline scene; do not present this as total game FPS.
+Implementation files: levels/level_1/exploration_fog.gd (static/dynamic scheduling); tests/fog_performance_check.gd (controlled parity/lifecycle/benchmark); specs/001-integrate-basement-stage/tasks.md and validation.md (scope/status/results); docs/project-changes-2026-11-14.txt (cumulative record); docs/validation/fog-performance-2026-12-10/* (baseline, logs, timing, source parity and limitations). Checks planned: isolated private-save Godot Compatibility baseline/current microbenchmark, dedicated dynamic/annex/invalidation parity checks and existing native room_visibility_check B1-B3 including actual traversal and cinematics. Source cache read-only, no production save. Status: pending implementation/verification; no FPS gain or acceptance claimed.
+### Fog update performance — final 2026-12-10
+[x] Implemented local static/dynamic fog scheduling in exploration_fog.gd.483/669native B1 visuals cached; actors/projectiles/unknown visuals and targeting remain per-frame. Static mask/discovery refreshed on invalidation, annex lock/unlock/floor-layer changes; existing0.5s scan catches static transforms/new content. Authored light/layer masks preserved across reparent/free. No other runtime file changed.
+[x] Exact-source disposable private-save Godot4.7.2 Compatibility/ANGLE: optimized25/25 plus existing B1-B3 native room/traversal/secret/save/cinematic regression121/121,146final assertions, both OS exits0; baseline sanity1/1/exit0. No final Script/Parse/Compile/Shader Error. Six retained screenshots inspected. Same B1 benchmark1757floor cells/669visuals, median of7x120direct fog calls after30warmup: baseline8.9975917ms, optimized1.426275ms (84.15percent lower fog CPU cost). This is a controlled fog microbenchmark, not measured total-game FPS.
+[x] Four exact runtime/fixture source/trial hashes match;8preserved source file/cache hashes unchanged; scoped git diff --check passes before final documentation. Initial missing-file trial/import errors and first23/25test result retained: two annex assertions sampled whole connected region instead of annex-owned subset; fixture corrected, runtime unchanged. Existing UID/anchor/same-state/shutdown GL/ObjectDB/resource diagnostics remain.
+[ ] End-to-endFPS, natural full campaign/all edges, physical inputs/devices/mobile/Web/Safari/export and independent owner/reviewer/aesthetic agreement unverified. Static decoration moved at runtime uses up-to0.5s fallback; actors stay per-frame. User authorized bounded map optimization; no teammate sign-off claimed. No generator/production-save/source-cache hand edit/commit/push.
+Evidence/reproduction and per-file purposes: docs/validation/fog-performance-2026-12-10/README.txt, results.json, source-hashes.json, preservation-results.json, manifest.json, run-checks.ps1 and cumulative journal.
+Included files/purposes for fog optimization (all paths explicit; final native evidence distinguished above):
+- levels/level_1/exploration_fog.gd — Only runtime change: invalidate static fog/floor work while retaining per-frame dynamic visibility.
+- tests/fog_performance_check.gd — Guarded native B1 CPU benchmark and dynamic/static/annex/full-refresh parity regression.
+- tests/fog_performance_check.gd.uid — Native editor-generated UID metadata for new fixture.
+- specs/001-integrate-basement-stage/tasks.md — Append authorized scope, AC, implemented status, final verification and outstanding limits.
+- specs/001-integrate-basement-stage/validation.md — Append measured results, historical failures and explicit validation limits.
+- docs/project-changes-2026-11-14.txt — Cumulative task, integration, results, known issues and complete included-file inventory.
+- docs/validation/fog-performance-2026-12-10/baseline-exit.txt — Historical incomplete-copy baseline parse failure; not final runtime evidence.
+- docs/validation/fog-performance-2026-12-10/baseline-final-exit.txt — Authoritative original-fog native baseline timing/sanity log, metrics or OS exit.
+- docs/validation/fog-performance-2026-12-10/baseline-final-native.log — Authoritative original-fog native baseline timing/sanity log, metrics or OS exit.
+- docs/validation/fog-performance-2026-12-10/baseline-final-results.json — Authoritative original-fog native baseline timing/sanity log, metrics or OS exit.
+- docs/validation/fog-performance-2026-12-10/baseline-final-stderr.log — Authoritative original-fog native baseline timing/sanity log, metrics or OS exit.
+- docs/validation/fog-performance-2026-12-10/baseline-final-stdout.log — Authoritative original-fog native baseline timing/sanity log, metrics or OS exit.
+- docs/validation/fog-performance-2026-12-10/baseline-hashes.json — Initial runtime/resource/cache SHA256 preservation baseline.
+- docs/validation/fog-performance-2026-12-10/baseline-native.log — Historical incomplete-copy baseline parse failure; not final runtime evidence.
+- docs/validation/fog-performance-2026-12-10/baseline-repaired-exit.txt — Historical incomplete-copy baseline parse failure; not final runtime evidence.
+- docs/validation/fog-performance-2026-12-10/baseline-repaired-native.log — Historical incomplete-copy baseline parse failure; not final runtime evidence.
+- docs/validation/fog-performance-2026-12-10/baseline-repaired-stderr.log — Historical incomplete-copy baseline parse failure; not final runtime evidence.
+- docs/validation/fog-performance-2026-12-10/baseline-repaired-stdout.log — Historical incomplete-copy baseline parse failure; not final runtime evidence.
+- docs/validation/fog-performance-2026-12-10/baseline-stderr.log — Historical incomplete-copy baseline parse failure; not final runtime evidence.
+- docs/validation/fog-performance-2026-12-10/baseline-stdout.log — Historical incomplete-copy baseline parse failure; not final runtime evidence.
+- docs/validation/fog-performance-2026-12-10/copy-repair.log — Sequential copy repair evidence after incomplete initial trial copy.
+- docs/validation/fog-performance-2026-12-10/exploration-fog-before.gd.txt — Original fog source used for baseline timing and diff review.
+- docs/validation/fog-performance-2026-12-10/fog-performance-first-check.gd.txt — Historical first fixture; two whole-region annex assumptions later corrected.
+- docs/validation/fog-performance-2026-12-10/import-exit.txt — Historical incomplete-copy import evidence; not final gameplay acceptance.
+- docs/validation/fog-performance-2026-12-10/import-stderr.log — Historical incomplete-copy import evidence; not final gameplay acceptance.
+- docs/validation/fog-performance-2026-12-10/import-stdout.log — Historical incomplete-copy import evidence; not final gameplay acceptance.
+- docs/validation/fog-performance-2026-12-10/import.log — Historical incomplete-copy import evidence; not final gameplay acceptance.
+- docs/validation/fog-performance-2026-12-10/optimized-final-exit.txt — Authoritative final optimized native25/25 log, metrics or OS exit.
+- docs/validation/fog-performance-2026-12-10/optimized-final-native.log — Authoritative final optimized native25/25 log, metrics or OS exit.
+- docs/validation/fog-performance-2026-12-10/optimized-final-results.json — Authoritative final optimized native25/25 log, metrics or OS exit.
+- docs/validation/fog-performance-2026-12-10/optimized-final-stderr.log — Authoritative final optimized native25/25 log, metrics or OS exit.
+- docs/validation/fog-performance-2026-12-10/optimized-final-stdout.log — Authoritative final optimized native25/25 log, metrics or OS exit.
+- docs/validation/fog-performance-2026-12-10/optimized-first-exit.txt — Historical23/25 fixture result; annex sampling corrected without runtime change.
+- docs/validation/fog-performance-2026-12-10/optimized-first-native.log — Historical23/25 fixture result; annex sampling corrected without runtime change.
+- docs/validation/fog-performance-2026-12-10/optimized-first-results.json — Historical23/25 fixture result; annex sampling corrected without runtime change.
+- docs/validation/fog-performance-2026-12-10/optimized-first-stderr.log — Historical23/25 fixture result; annex sampling corrected without runtime change.
+- docs/validation/fog-performance-2026-12-10/optimized-first-stdout.log — Historical23/25 fixture result; annex sampling corrected without runtime change.
+- docs/validation/fog-performance-2026-12-10/preservation-results.json — Eight unchanged source runtime/resource/cache SHA256 comparisons.
+- docs/validation/fog-performance-2026-12-10/README.txt — Reproduction, implementation behavior, measured results, historical failures and limitations.
+- docs/validation/fog-performance-2026-12-10/repaired-import-exit.txt — Repaired disposable editor import evidence; archived-output/vendor diagnostics retained.
+- docs/validation/fog-performance-2026-12-10/repaired-import-stderr.log — Repaired disposable editor import evidence; archived-output/vendor diagnostics retained.
+- docs/validation/fog-performance-2026-12-10/repaired-import-stdout.log — Repaired disposable editor import evidence; archived-output/vendor diagnostics retained.
+- docs/validation/fog-performance-2026-12-10/repaired-import.log — Repaired disposable editor import evidence; archived-output/vendor diagnostics retained.
+- docs/validation/fog-performance-2026-12-10/results.json — Authoritative final verification counts, OS exits and scoped CPU comparison.
+- docs/validation/fog-performance-2026-12-10/room-regression-exit.txt — Authoritative existing native B1-B3 room/traversal/save/cinematic121/121 log or OS exit.
+- docs/validation/fog-performance-2026-12-10/room-regression-native.log — Authoritative existing native B1-B3 room/traversal/save/cinematic121/121 log or OS exit.
+- docs/validation/fog-performance-2026-12-10/room-regression-stderr.log — Authoritative existing native B1-B3 room/traversal/save/cinematic121/121 log or OS exit.
+- docs/validation/fog-performance-2026-12-10/room-regression-stdout.log — Authoritative existing native B1-B3 room/traversal/save/cinematic121/121 log or OS exit.
+- docs/validation/fog-performance-2026-12-10/run-checks.ps1 — Repeat baseline/optimized/native B1-B3 lanes in existing disposable private-save checkout.
+- docs/validation/fog-performance-2026-12-10/screenshots/n187-fog-optimized-B1.png — Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800.
+- docs/validation/fog-performance-2026-12-10/screenshots/n187-n230-B1-room.png — Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800.
+- docs/validation/fog-performance-2026-12-10/screenshots/n187-n230-B2-room.png — Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800.
+- docs/validation/fog-performance-2026-12-10/screenshots/n187-n230-B3-corridor.png — Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800.
+- docs/validation/fog-performance-2026-12-10/screenshots/n187-n230-boss-focus.png — Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800.
+- docs/validation/fog-performance-2026-12-10/screenshots/n187-n230-secret-room.png — Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800.
+- docs/validation/fog-performance-2026-12-10/source-hashes.json — Exact source/trial SHA256 pairs for final runtime/fixtures and generated UID metadata.
+- docs/validation/fog-performance-2026-12-10/trial-paths.json — Disposable project, private user directory and Godot executable paths.
+- docs/validation/fog-performance-2026-12-10/manifest.json — Complete included-file purposes; no teammate acceptance inferred.
+Shared integration: existing ExplorationFog APIs and GameManager history/targeting metadata retained; no new shared infrastructure/interface, scene or owner-system implementation changes. The only changed runtime file is the map fog helper. User authorized scope; independent Lam/Quan/Duy/Bao reviewer agreement is not recorded.

@@ -1,0 +1,42 @@
+[
+  {
+    "path": "levels/level_1/visibility_regions.gd",
+    "sha256": "2DCAC2BC5E95802B16DE4905610042A20C0BCD88290E9BBCE0288D47E7F6CA58",
+    "unchanged": true
+  },
+  {
+    "path": "levels/level_1/basement_1.tscn",
+    "sha256": "5264E14CB63E793A2677AED6CC2718EBBB500717E6E06610630730B22E9A9EBB",
+    "unchanged": true
+  },
+  {
+    "path": "levels/level_1/basement_2.tscn",
+    "sha256": "99543321B65790B3A7382E57B5DE1347818DE2CBA2EFB5AE1D7E7C6EAFE22F55",
+    "unchanged": true
+  },
+  {
+    "path": "levels/level_1/basement_3.tscn",
+    "sha256": "B072A454C9131E31A0BE61CA3F3DA44AA14ADB99FE937866F2C7929E1B009D5A",
+    "unchanged": true
+  },
+  {
+    "path": "scenes/camera/wall_occlusion.gd",
+    "sha256": "19097A35B0F7064C678A07D338BF0CC98346919DF3E06D090FA1C6826C9F3E9A",
+    "unchanged": true
+  },
+  {
+    "path": "scripts/enemy.gd",
+    "sha256": "6EA88175F2F7D6E6E3D9EF0D7540DCCBAB2C80D88B2BCEC820B8269B738AE6BA",
+    "unchanged": true
+  },
+  {
+    "path": "project.godot",
+    "sha256": "CAF080D077F47C9E83CE81867A8FB3990055AD41431D71707BC49144A78C7FAF",
+    "unchanged": true
+  },
+  {
+    "path": ".godot/uid_cache.bin",
+    "sha256": "18D59581AFB91787A71B8F103E8C5BC99E6842227FF19D48326EC4E4B87905BE",
+    "unchanged": true
+  }
+]

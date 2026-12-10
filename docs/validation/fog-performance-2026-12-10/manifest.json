@@ -1,0 +1,234 @@
+[
+  {
+    "path": "levels/level_1/exploration_fog.gd",
+    "purpose": "Only runtime change: invalidate static fog/floor work while retaining per-frame dynamic visibility."
+  },
+  {
+    "path": "tests/fog_performance_check.gd",
+    "purpose": "Guarded native B1 CPU benchmark and dynamic/static/annex/full-refresh parity regression."
+  },
+  {
+    "path": "tests/fog_performance_check.gd.uid",
+    "purpose": "Native editor-generated UID metadata for new fixture."
+  },
+  {
+    "path": "specs/001-integrate-basement-stage/tasks.md",
+    "purpose": "Append authorized scope, AC, implemented status, final verification and outstanding limits."
+  },
+  {
+    "path": "specs/001-integrate-basement-stage/validation.md",
+    "purpose": "Append measured results, historical failures and explicit validation limits."
+  },
+  {
+    "path": "docs/project-changes-2026-11-14.txt",
+    "purpose": "Cumulative task, integration, results, known issues and complete included-file inventory."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-exit.txt",
+    "purpose": "Historical incomplete-copy baseline parse failure; not final runtime evidence."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-final-exit.txt",
+    "purpose": "Authoritative original-fog native baseline timing/sanity log, metrics or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-final-native.log",
+    "purpose": "Authoritative original-fog native baseline timing/sanity log, metrics or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-final-results.json",
+    "purpose": "Authoritative original-fog native baseline timing/sanity log, metrics or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-final-stderr.log",
+    "purpose": "Authoritative original-fog native baseline timing/sanity log, metrics or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-final-stdout.log",
+    "purpose": "Authoritative original-fog native baseline timing/sanity log, metrics or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-hashes.json",
+    "purpose": "Initial runtime/resource/cache SHA256 preservation baseline."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-native.log",
+    "purpose": "Historical incomplete-copy baseline parse failure; not final runtime evidence."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-repaired-exit.txt",
+    "purpose": "Historical incomplete-copy baseline parse failure; not final runtime evidence."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-repaired-native.log",
+    "purpose": "Historical incomplete-copy baseline parse failure; not final runtime evidence."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-repaired-stderr.log",
+    "purpose": "Historical incomplete-copy baseline parse failure; not final runtime evidence."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-repaired-stdout.log",
+    "purpose": "Historical incomplete-copy baseline parse failure; not final runtime evidence."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-stderr.log",
+    "purpose": "Historical incomplete-copy baseline parse failure; not final runtime evidence."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/baseline-stdout.log",
+    "purpose": "Historical incomplete-copy baseline parse failure; not final runtime evidence."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/copy-repair.log",
+    "purpose": "Sequential copy repair evidence after incomplete initial trial copy."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/exploration-fog-before.gd.txt",
+    "purpose": "Original fog source used for baseline timing and diff review."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/fog-performance-first-check.gd.txt",
+    "purpose": "Historical first fixture; two whole-region annex assumptions later corrected."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/import-exit.txt",
+    "purpose": "Historical incomplete-copy import evidence; not final gameplay acceptance."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/import-stderr.log",
+    "purpose": "Historical incomplete-copy import evidence; not final gameplay acceptance."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/import-stdout.log",
+    "purpose": "Historical incomplete-copy import evidence; not final gameplay acceptance."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/import.log",
+    "purpose": "Historical incomplete-copy import evidence; not final gameplay acceptance."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/optimized-final-exit.txt",
+    "purpose": "Authoritative final optimized native25/25 log, metrics or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/optimized-final-native.log",
+    "purpose": "Authoritative final optimized native25/25 log, metrics or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/optimized-final-results.json",
+    "purpose": "Authoritative final optimized native25/25 log, metrics or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/optimized-final-stderr.log",
+    "purpose": "Authoritative final optimized native25/25 log, metrics or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/optimized-final-stdout.log",
+    "purpose": "Authoritative final optimized native25/25 log, metrics or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/optimized-first-exit.txt",
+    "purpose": "Historical23/25 fixture result; annex sampling corrected without runtime change."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/optimized-first-native.log",
+    "purpose": "Historical23/25 fixture result; annex sampling corrected without runtime change."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/optimized-first-results.json",
+    "purpose": "Historical23/25 fixture result; annex sampling corrected without runtime change."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/optimized-first-stderr.log",
+    "purpose": "Historical23/25 fixture result; annex sampling corrected without runtime change."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/optimized-first-stdout.log",
+    "purpose": "Historical23/25 fixture result; annex sampling corrected without runtime change."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/preservation-results.json",
+    "purpose": "Eight unchanged source runtime/resource/cache SHA256 comparisons."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/README.txt",
+    "purpose": "Reproduction, implementation behavior, measured results, historical failures and limitations."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/repaired-import-exit.txt",
+    "purpose": "Repaired disposable editor import evidence; archived-output/vendor diagnostics retained."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/repaired-import-stderr.log",
+    "purpose": "Repaired disposable editor import evidence; archived-output/vendor diagnostics retained."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/repaired-import-stdout.log",
+    "purpose": "Repaired disposable editor import evidence; archived-output/vendor diagnostics retained."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/repaired-import.log",
+    "purpose": "Repaired disposable editor import evidence; archived-output/vendor diagnostics retained."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/results.json",
+    "purpose": "Authoritative final verification counts, OS exits and scoped CPU comparison."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/room-regression-exit.txt",
+    "purpose": "Authoritative existing native B1-B3 room/traversal/save/cinematic121/121 log or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/room-regression-native.log",
+    "purpose": "Authoritative existing native B1-B3 room/traversal/save/cinematic121/121 log or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/room-regression-stderr.log",
+    "purpose": "Authoritative existing native B1-B3 room/traversal/save/cinematic121/121 log or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/room-regression-stdout.log",
+    "purpose": "Authoritative existing native B1-B3 room/traversal/save/cinematic121/121 log or OS exit."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/run-checks.ps1",
+    "purpose": "Repeat baseline/optimized/native B1-B3 lanes in existing disposable private-save checkout."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/screenshots/n187-fog-optimized-B1.png",
+    "purpose": "Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/screenshots/n187-n230-B1-room.png",
+    "purpose": "Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/screenshots/n187-n230-B2-room.png",
+    "purpose": "Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/screenshots/n187-n230-B3-corridor.png",
+    "purpose": "Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/screenshots/n187-n230-boss-focus.png",
+    "purpose": "Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/screenshots/n187-n230-secret-room.png",
+    "purpose": "Inspected final native fog/wall/room/cinematic screenshot; actual2880x1800."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/source-hashes.json",
+    "purpose": "Exact source/trial SHA256 pairs for final runtime/fixtures and generated UID metadata."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/trial-paths.json",
+    "purpose": "Disposable project, private user directory and Godot executable paths."
+  },
+  {
+    "path": "docs/validation/fog-performance-2026-12-10/manifest.json",
+    "purpose": "Complete included-file purposes; no teammate acceptance inferred."
+  }
+]

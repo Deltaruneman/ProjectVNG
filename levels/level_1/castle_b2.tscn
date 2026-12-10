@@ -1,52 +1,47 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://csctj3evy3hmv"]
 
-[ext_resource type="MeshLibrary" path="res://levels/level_1/castle_b2/sky_floor_tiles.tres" id="2_bic5c"]
-[ext_resource type="MeshLibrary" path="res://assets/meshes/MVP_library.tres" id="2_xbamp"]
-[ext_resource type="Script" path="res://levels/objects/decor/decor_prop.gd" id="3_dkjtc"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/pillar_decorated.gltf" id="4_3ah1y"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="5_uxv45"]
-[ext_resource type="MeshLibrary" path="res://levels/level_1/castle_b2/wall_tiles.tres" id="6_c2xf5"]
-[ext_resource type="MeshLibrary" path="res://levels/level_1/castle_b2/sky_wall_tiles.tres" id="6_ni68v"]
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/wall_gridmap.gd" id="7_w8p7m"]
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/painted_pathfinder.gd" id="8_oxrrk"]
-[ext_resource type="Script" path="res://levels/objects/room/basement_room.gd" id="9_dmmgu"]
-[ext_resource type="Script" path="res://levels/objects/room/room_wave_spawner.gd" id="10_bic5c"]
-[ext_resource type="Resource" path="res://levels/level_1/castle_b2/guard_waves.tres" id="11_ni68v"]
+[ext_resource type="MeshLibrary" uid="uid://dqaig1e07t6kk" path="res://levels/level_1/castle_b2/sky_floor_tiles.tres" id="2_bic5c"]
+[ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="2_xbamp"]
+[ext_resource type="Script" uid="uid://ba22qpqsy7om5" path="res://levels/objects/decor/decor_prop.gd" id="3_dkjtc"]
+[ext_resource type="PackedScene" uid="uid://bp7x8e1g3gxen" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/pillar_decorated.gltf" id="4_3ah1y"]
+[ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="5_uxv45"]
+[ext_resource type="MeshLibrary" uid="uid://crs6x85yebkbn" path="res://levels/level_1/castle_b2/wall_tiles.tres" id="6_c2xf5"]
+[ext_resource type="MeshLibrary" uid="uid://dtmfvbsbhemu0" path="res://levels/level_1/castle_b2/sky_wall_tiles.tres" id="6_ni68v"]
+[ext_resource type="Script" uid="uid://cmpssvy4kol3f" path="res://levels/level_1/castle_b2/wall_gridmap.gd" id="7_w8p7m"]
+[ext_resource type="Script" uid="uid://cxcxrbsa5al5a" path="res://levels/level_1/castle_b2/painted_pathfinder.gd" id="8_oxrrk"]
+[ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="9_dmmgu"]
+[ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="10_bic5c"]
+[ext_resource type="Resource" uid="uid://dckerd7mt56uf" path="res://levels/level_1/castle_b2/guard_waves.tres" id="11_ni68v"]
 [ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="12_01skg"]
-[ext_resource type="Script" path="res://levels/objects/room/room_gate.gd" id="13_jh7x4"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_shield_red.gltf" id="14_pwesd"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="15_mhwfo"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="16_1qy7b"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/sword_shield.gltf" id="17_vjifb"]
-[ext_resource type="Resource" path="res://levels/level_1/castle_b2/mystic_waves.tres" id="18_3cp6t"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/shelves.gltf" id="19_e2ecu"]
-[ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chest_gold.gltf" id="20_xdnyh"]
+[ext_resource type="PackedScene" uid="uid://cwgm1obmh0ell" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_shield_red.gltf" id="14_pwesd"]
+[ext_resource type="PackedScene" uid="uid://bkaqy2gncf158" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="15_mhwfo"]
+[ext_resource type="PackedScene" uid="uid://bvuea83ihdm3r" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="16_1qy7b"]
+[ext_resource type="PackedScene" uid="uid://ley4h21labwe" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/sword_shield.gltf" id="17_vjifb"]
+[ext_resource type="Resource" uid="uid://c62jeerffcqpx" path="res://levels/level_1/castle_b2/mystic_waves.tres" id="18_3cp6t"]
+[ext_resource type="PackedScene" uid="uid://ctwsls5lcmswr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/shelves.gltf" id="19_e2ecu"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ninja_baby/ninja_baby.tscn" id="20_w8p7m"]
+[ext_resource type="PackedScene" uid="uid://bbci3j6okt6t4" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chest_gold.gltf" id="20_xdnyh"]
 [ext_resource type="PackedScene" path="res://levels/objects/experience_point/floor_clear_chest.tscn" id="21_2cast"]
-[ext_resource type="Script" path="res://levels/objects/experience_point/floor_clear_chest.gd" id="22_xki3i"]
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/secret_passage.gd" id="23_oq2dd"]
-[ext_resource type="MeshLibrary" path="res://assets/meshes/KKD_library.tres" id="24_dwjhj"]
-[ext_resource type="PackedScene" path="res://levels/objects/door/door.tscn" id="25_3ny82"]
-[ext_resource type="Script" path="res://levels/objects/door/door.gd" id="26_ts5va"]
-[ext_resource type="PackedScene" path="res://levels/objects/checkpoint/checkpoint.tscn" id="27_m2c8v"]
-[ext_resource type="Script" path="res://levels/objects/checkpoint/checkpoint.gd" id="28_7f76l"]
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/spawn_anchor.gd" id="29_5tdek"]
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/tower_ascent.gd" id="31_oubjn"]
-[ext_resource type="MeshLibrary" path="res://levels/level_1/castle_b2/heaven_stair_tiles.tres" id="32_01skg"]
-[ext_resource type="Script" path="res://levels/objects/room/fall_zone.gd" id="32_lkavd"]
-[ext_resource type="MeshLibrary" path="res://levels/level_1/castle_b2/cloud_tiles.tres" id="33_jh7x4"]
-[ext_resource type="Script" path="res://scenes/player/player.gd" id="34_ij7bc"]
-[ext_resource type="Script" path="res://scenes/camera/camera_rig.gd" id="36_rv5b5"]
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/sky_ascent.gd" id="40_pwesd"]
-[ext_resource type="Sky" path="res://levels/level_1/castle_b2/sky_reflections.tres" id="41_mhwfo"]
-[ext_resource type="Shader" path="res://levels/level_1/castle_b2/cloud_material.gdshader" id="42_1qy7b"]
+[ext_resource type="Script" uid="uid://d4l3xv08b3an6" path="res://levels/level_1/castle_b2/secret_passage.gd" id="23_oq2dd"]
+[ext_resource type="MeshLibrary" uid="uid://6qsq1khaqva3" path="res://assets/meshes/KKD_library.tres" id="24_dwjhj"]
+[ext_resource type="PackedScene" uid="uid://nqnelqjpbqm7" path="res://levels/objects/door/door.tscn" id="25_3ny82"]
+[ext_resource type="PackedScene" uid="uid://crb65yxteq68h" path="res://levels/objects/checkpoint/checkpoint.tscn" id="27_m2c8v"]
+[ext_resource type="Script" uid="uid://dba02qkghtiti" path="res://levels/level_1/castle_b2/spawn_anchor.gd" id="29_5tdek"]
+[ext_resource type="Script" uid="uid://co0nligta0x6i" path="res://levels/level_1/castle_b2/tower_ascent.gd" id="31_oubjn"]
+[ext_resource type="MeshLibrary" uid="uid://caxdkww41rsxr" path="res://levels/level_1/castle_b2/heaven_stair_tiles.tres" id="32_01skg"]
+[ext_resource type="Script" uid="uid://du4gu6x46tb3g" path="res://levels/objects/room/fall_zone.gd" id="32_lkavd"]
+[ext_resource type="MeshLibrary" uid="uid://cycg634lwits7" path="res://levels/level_1/castle_b2/cloud_tiles.tres" id="33_jh7x4"]
+[ext_resource type="Script" uid="uid://73jprix1psd3" path="res://levels/level_1/castle_b2/sky_ascent.gd" id="40_pwesd"]
+[ext_resource type="Sky" uid="uid://dpergsjvlvk8a" path="res://levels/level_1/castle_b2/sky_reflections.tres" id="41_mhwfo"]
+[ext_resource type="Shader" uid="uid://ha0tpen30iud" path="res://levels/level_1/castle_b2/cloud_material.gdshader" id="42_1qy7b"]
 [ext_resource type="Material" path="res://levels/level_1/castle_b2/mist_veil.tres" id="43_vjifb"]
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/mist_gate.gd" id="44_3cp6t"]
+[ext_resource type="Script" uid="uid://dkjtvsncjohuc" path="res://levels/level_1/castle_b2/mist_gate.gd" id="44_3cp6t"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/castle_b2.gd" id="stage"]
-
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
-[ext_resource type="Script" path="res://ui/area_name_region.gd" id="n195_region"]
+[ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
+[ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://c3lb0bkrdhdlc" path="res://levels/level_1/castle_b2/castle_b2.gd" id="stage"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_d3k5k"]
 size = Vector3(22, 3, 22)
 
@@ -264,8 +259,8 @@ ring_segments = 6
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yxlyq"]
 render_priority = 0
 shader = ExtResource("42_1qy7b")
-shader_parameter/crest = null
-shader_parameter/belly = null
+shader_parameter/crest = Color(0.99, 0.99, 1, 1)
+shader_parameter/belly = Color(0.61, 0.73, 0.89, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_c77ij"]
 _surfaces = [{
@@ -283,8 +278,8 @@ _surfaces = [{
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ic2c"]
 render_priority = 0
 shader = ExtResource("42_1qy7b")
-shader_parameter/crest = null
-shader_parameter/belly = null
+shader_parameter/crest = Color(0.99, 0.99, 1, 1)
+shader_parameter/belly = Color(0.61, 0.73, 0.89, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_dpshw"]
 _surfaces = [{
@@ -302,8 +297,8 @@ _surfaces = [{
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_51ohx"]
 render_priority = 0
 shader = ExtResource("42_1qy7b")
-shader_parameter/crest = null
-shader_parameter/belly = null
+shader_parameter/crest = Color(0.99, 0.99, 1, 1)
+shader_parameter/belly = Color(0.61, 0.73, 0.89, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_c0krl"]
 _surfaces = [{
@@ -411,7 +406,6 @@ script = ExtResource("7_w8p7m")
 script = ExtResource("8_oxrrk")
 wall_maps = [NodePath("../World/WallsNorthSouth"), NodePath("../World/WallsEastWest"), NodePath("../Rooms/Hall/WallsNorthSouth"), NodePath("../Rooms/Hall/WallsEastWest"), NodePath("../Rooms/Armory/WallsNorthSouth"), NodePath("../Rooms/Armory/WallsEastWest"), NodePath("../Rooms/Archives/WallsNorthSouth"), NodePath("../Rooms/Archives/WallsEastWest"), NodePath("../Rooms/Observatory/WallsNorthSouth"), NodePath("../Rooms/Observatory/WallsEastWest"), NodePath("../Rooms/Sanctum/WallsNorthSouth"), NodePath("../Rooms/Sanctum/WallsEastWest"), NodePath("../SecretRooms/Reliquary/WallsNorthSouth"), NodePath("../SecretRooms/Reliquary/WallsEastWest"), NodePath("../SecretRooms/Scribe/WallsNorthSouth"), NodePath("../SecretRooms/Scribe/WallsEastWest"), NodePath("../SecretRooms/Alchemy/WallsNorthSouth"), NodePath("../SecretRooms/Alchemy/WallsEastWest"), NodePath("../SecretRooms/Treasury/WallsNorthSouth"), NodePath("../SecretRooms/Treasury/WallsEastWest")]
 floor_map = NodePath("../World/Floor")
-walkable_prefixes = PackedStringArray("Floor_", "floor_", "stair_")
 
 [node name="Rooms" type="Node3D" parent="." unique_id=780859484]
 
@@ -420,7 +414,6 @@ script = ExtResource("9_dmmgu")
 clear_flag = "castle_b2_hall"
 enemies = NodePath("Enemies")
 entry_gates = [NodePath("Gate_N"), NodePath("Gate_S"), NodePath("Gate_W"), NodePath("Gate_E")]
-extra_clear_flags = PackedStringArray()
 clear_reward = NodePath("ClearReward")
 clear_reward_chest_id = "castle_b2_hall"
 wave_spawner = NodePath("WaveSpawner")
@@ -458,24 +451,20 @@ enemies_container = NodePath("../Enemies")
 [node name="ClearReward" type="Marker3D" parent="Rooms/Hall" unique_id=1605805238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 48)
 
-[node name="Gate_N" type="Node3D" parent="Rooms/Hall" unique_id=1142755788 instance=ExtResource("12_01skg")]
+[node name="Gate_N" parent="Rooms/Hall" unique_id=1142755788 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 32)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
-[node name="Gate_S" type="Node3D" parent="Rooms/Hall" unique_id=1322186817 instance=ExtResource("12_01skg")]
+[node name="Gate_S" parent="Rooms/Hall" unique_id=1322186817 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 56)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
-[node name="Gate_W" type="Node3D" parent="Rooms/Hall" unique_id=221997962 instance=ExtResource("12_01skg")]
+[node name="Gate_W" parent="Rooms/Hall" unique_id=221997962 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 1, 44)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
-[node name="Gate_E" type="Node3D" parent="Rooms/Hall" unique_id=1780666120 instance=ExtResource("12_01skg")]
+[node name="Gate_E" parent="Rooms/Hall" unique_id=1780666120 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 32, 1, 44)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
 [node name="Decor05" type="Node3D" parent="Rooms/Hall" unique_id=772707032]
@@ -561,7 +550,6 @@ script = ExtResource("9_dmmgu")
 clear_flag = "castle_b2_armory"
 enemies = NodePath("Enemies")
 entry_gates = [NodePath("Gate_E")]
-extra_clear_flags = PackedStringArray()
 clear_reward = NodePath("ClearReward")
 clear_reward_chest_id = "castle_b2_armory"
 wave_spawner = NodePath("WaveSpawner")
@@ -599,9 +587,8 @@ enemies_container = NodePath("../Enemies")
 [node name="ClearReward" type="Marker3D" parent="Rooms/Armory" unique_id=1205485783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1, 48)
 
-[node name="Gate_E" type="Node3D" parent="Rooms/Armory" unique_id=1940793825 instance=ExtResource("12_01skg")]
+[node name="Gate_E" parent="Rooms/Armory" unique_id=1940793825 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1, 44)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
 [node name="Decor12" type="Node3D" parent="Rooms/Armory" unique_id=458212143]
@@ -682,7 +669,6 @@ script = ExtResource("9_dmmgu")
 clear_flag = "castle_b2_archives"
 enemies = NodePath("Enemies")
 entry_gates = [NodePath("Gate_W"), NodePath("Gate_N")]
-extra_clear_flags = PackedStringArray()
 clear_reward = NodePath("ClearReward")
 clear_reward_chest_id = "castle_b2_archives"
 wave_spawner = NodePath("WaveSpawner")
@@ -720,14 +706,12 @@ enemies_container = NodePath("../Enemies")
 [node name="ClearReward" type="Marker3D" parent="Rooms/Archives" unique_id=1247131271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, 48)
 
-[node name="Gate_W" type="Node3D" parent="Rooms/Archives" unique_id=1443925788 instance=ExtResource("12_01skg")]
+[node name="Gate_W" parent="Rooms/Archives" unique_id=1443925788 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 40, 1, 44)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
-[node name="Gate_N" type="Node3D" parent="Rooms/Archives" unique_id=783165997 instance=ExtResource("12_01skg")]
+[node name="Gate_N" parent="Rooms/Archives" unique_id=783165997 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, 32)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
 [node name="Decor19" type="Node3D" parent="Rooms/Archives" unique_id=1569343602]
@@ -803,7 +787,6 @@ script = ExtResource("9_dmmgu")
 clear_flag = "castle_b2_observatory"
 enemies = NodePath("Enemies")
 entry_gates = [NodePath("Gate_S"), NodePath("Gate_E")]
-extra_clear_flags = PackedStringArray()
 clear_reward = NodePath("ClearReward")
 clear_reward_chest_id = "castle_b2_observatory"
 wave_spawner = NodePath("WaveSpawner")
@@ -841,14 +824,12 @@ enemies_container = NodePath("../Enemies")
 [node name="ClearReward" type="Marker3D" parent="Rooms/Observatory" unique_id=1158641253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 16)
 
-[node name="Gate_S" type="Node3D" parent="Rooms/Observatory" unique_id=311577584 instance=ExtResource("12_01skg")]
+[node name="Gate_S" parent="Rooms/Observatory" unique_id=311577584 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 24)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
-[node name="Gate_E" type="Node3D" parent="Rooms/Observatory" unique_id=1992177182 instance=ExtResource("12_01skg")]
+[node name="Gate_E" parent="Rooms/Observatory" unique_id=1992177182 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 32, 1, 12)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
 [node name="Decor25" type="Node3D" parent="Rooms/Observatory" unique_id=523356352]
@@ -917,7 +898,6 @@ script = ExtResource("9_dmmgu")
 clear_flag = "castle_b2_sanctum"
 enemies = NodePath("Enemies")
 entry_gates = [NodePath("Gate_W"), NodePath("Gate_S"), NodePath("Gate_N")]
-extra_clear_flags = PackedStringArray()
 clear_reward = NodePath("ClearReward")
 clear_reward_chest_id = "castle_b2_sanctum"
 wave_spawner = NodePath("WaveSpawner")
@@ -955,19 +935,16 @@ enemies_container = NodePath("../Enemies")
 [node name="ClearReward" type="Marker3D" parent="Rooms/Sanctum" unique_id=1066215320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, 16)
 
-[node name="Gate_W" type="Node3D" parent="Rooms/Sanctum" unique_id=1393108198 instance=ExtResource("12_01skg")]
+[node name="Gate_W" parent="Rooms/Sanctum" unique_id=1393108198 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 40, 1, 12)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
-[node name="Gate_S" type="Node3D" parent="Rooms/Sanctum" unique_id=772115276 instance=ExtResource("12_01skg")]
+[node name="Gate_S" parent="Rooms/Sanctum" unique_id=772115276 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, 24)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
-[node name="Gate_N" type="Node3D" parent="Rooms/Sanctum" unique_id=1356455159 instance=ExtResource("12_01skg")]
+[node name="Gate_N" parent="Rooms/Sanctum" unique_id=1356455159 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, 0)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
 [node name="Decor29" type="Node3D" parent="Rooms/Sanctum" unique_id=569575435]
@@ -1048,6 +1025,10 @@ data = {
 }
 script = ExtResource("7_w8p7m")
 
+[node name="NinjaBaby" parent="Rooms/Sanctum" unique_id=1780037590 instance=ExtResource("20_w8p7m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.44886, 1.26, 9.954692)
+max_health = 30
+
 [node name="SecretRooms" type="Node3D" parent="." unique_id=574537140]
 
 [node name="Reliquary" type="Node3D" parent="SecretRooms" unique_id=1209385446]
@@ -1075,9 +1056,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 1, 40)
 script = ExtResource("3_dkjtc")
 model = ExtResource("20_xdnyh")
 
-[node name="Treasure" type="Node3D" parent="SecretRooms/Reliquary" unique_id=312005969 instance=ExtResource("21_2cast")]
+[node name="Treasure" parent="SecretRooms/Reliquary" unique_id=312005969 instance=ExtResource("21_2cast")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 1, 44)
-script = ExtResource("22_xki3i")
 chest_id = "castle_b2_secret_reliquary"
 guaranteed_weapon = false
 offscreen_indicator_enabled = false
@@ -1129,9 +1109,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 1, 40)
 script = ExtResource("3_dkjtc")
 model = ExtResource("19_e2ecu")
 
-[node name="Treasure" type="Node3D" parent="SecretRooms/Scribe" unique_id=1439799145 instance=ExtResource("21_2cast")]
+[node name="Treasure" parent="SecretRooms/Scribe" unique_id=1439799145 instance=ExtResource("21_2cast")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 44)
-script = ExtResource("22_xki3i")
 chest_id = "castle_b2_secret_scribe"
 guaranteed_weapon = false
 offscreen_indicator_enabled = false
@@ -1183,9 +1162,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 8)
 script = ExtResource("3_dkjtc")
 model = ExtResource("20_xdnyh")
 
-[node name="Treasure" type="Node3D" parent="SecretRooms/Alchemy" unique_id=1267003598 instance=ExtResource("21_2cast")]
+[node name="Treasure" parent="SecretRooms/Alchemy" unique_id=1267003598 instance=ExtResource("21_2cast")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 12)
-script = ExtResource("22_xki3i")
 chest_id = "castle_b2_secret_alchemy"
 guaranteed_weapon = false
 offscreen_indicator_enabled = false
@@ -1237,9 +1215,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 1, 8)
 script = ExtResource("3_dkjtc")
 model = ExtResource("20_xdnyh")
 
-[node name="Treasure" type="Node3D" parent="SecretRooms/Treasury" unique_id=900375086 instance=ExtResource("21_2cast")]
+[node name="Treasure" parent="SecretRooms/Treasury" unique_id=900375086 instance=ExtResource("21_2cast")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 12)
-script = ExtResource("22_xki3i")
 chest_id = "castle_b2_secret_treasury"
 guaranteed_weapon = false
 offscreen_indicator_enabled = false
@@ -1418,18 +1395,14 @@ omni_range = 3.0
 
 [node name="Transitions" type="Node3D" parent="." unique_id=145072112]
 
-[node name="Door_from_castle" type="Node3D" parent="Transitions" unique_id=41347947 instance=ExtResource("25_3ny82")]
+[node name="Door_from_castle" parent="Transitions" unique_id=41347947 instance=ExtResource("25_3ny82")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20, 1, 87)
-script = ExtResource("26_ts5va")
 id = "castle_b2_entry"
 target_stage = "res://levels/level_1/castle.tscn"
 target_door = "castle_to_next"
 
-[node name="Checkpoint_entry" type="Area3D" parent="Transitions" unique_id=360418892 instance=ExtResource("27_m2c8v")]
+[node name="Checkpoint_entry" parent="Transitions" unique_id=360418892 instance=ExtResource("27_m2c8v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, 80)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("28_7f76l")
 id = "castle_b2_start"
 
 [node name="FromSummit" type="Node3D" parent="Transitions" unique_id=2111000786]
@@ -1844,9 +1817,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 49, -68)
 [node name="Step23" type="Marker3D" parent="TowerAscent/RoutePoints" unique_id=1076840418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 49, -68)
 
-[node name="TowerGate" type="Node3D" parent="." unique_id=903097844 instance=ExtResource("12_01skg")]
+[node name="TowerGate" parent="." unique_id=903097844 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, -10)
-script = ExtResource("13_jh7x4")
 width = 8.0
 
 [node name="FallZone" type="Area3D" parent="." unique_id=1127203544]
@@ -1860,22 +1832,10 @@ environment = SubResource("environment")
 transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
 light_energy = 0.8
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=976988606 instance=ExtResource("player")]
+[node name="Player" parent="." unique_id=976988606 instance=ExtResource("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.2, 83.8)
-collision_layer = 2
-collision_mask = 9
-floor_max_angle = 0.87266463
-script = ExtResource("34_ij7bc")
-movement_speed = 8.0
-gravity = 26.0
-max_health = 5
-dash_speed = 15.0
-dash_cooldown = 1.5
-parry_window = 0.3
-has_weapon = true
 
-[node name="CameraRig" type="Node3D" parent="." unique_id=116556358 node_paths=PackedStringArray("target") instance=ExtResource("camera")]
-script = ExtResource("36_rv5b5")
+[node name="CameraRig" parent="." unique_id=116556358 node_paths=PackedStringArray("target") instance=ExtResource("camera")]
 target = NodePath("../Player")
 
 [node name="Bullets" type="Node3D" parent="." unique_id=1357075352]
@@ -2046,67 +2006,67 @@ text = "Tiến vào màn sương"
 font_size = 26
 outline_size = 5
 
-[node name="AreaNameHUD" parent="." instance=ExtResource("n195_hud")]
+[node name="AreaNameHUD" parent="." unique_id=888646525 instance=ExtResource("n195_hud")]
 stage_title = "LÂU ĐÀI · B2"
 fallback_name = "Nội điện"
 climbing_name = "Thiên lộ"
 
-[node name="AreaNames" type="Node3D" parent="."]
+[node name="AreaNames" type="Node3D" parent="." unique_id=1643737552]
 
-[node name="Hall" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+[node name="Hall" type="Node3D" parent="AreaNames" unique_id=1236281633 node_paths=PackedStringArray("source_bounds")]
 script = ExtResource("n195_region")
 display_name = "Đại sảnh vương miện"
 source_bounds = NodePath("../../Rooms/Hall/Trigger/CollisionShape3D")
 
-[node name="Armory" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+[node name="Armory" type="Node3D" parent="AreaNames" unique_id=1575064341 node_paths=PackedStringArray("source_bounds")]
 script = ExtResource("n195_region")
 display_name = "Kho binh khí"
 source_bounds = NodePath("../../Rooms/Armory/Trigger/CollisionShape3D")
 
-[node name="Archives" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+[node name="Archives" type="Node3D" parent="AreaNames" unique_id=359812628 node_paths=PackedStringArray("source_bounds")]
 script = ExtResource("n195_region")
 display_name = "Thư viện nội điện"
 source_bounds = NodePath("../../Rooms/Archives/Trigger/CollisionShape3D")
 
-[node name="Observatory" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+[node name="Observatory" type="Node3D" parent="AreaNames" unique_id=1146159416 node_paths=PackedStringArray("source_bounds")]
 script = ExtResource("n195_region")
 display_name = "Điện sao"
 source_bounds = NodePath("../../Rooms/Observatory/Trigger/CollisionShape3D")
 
-[node name="Sanctum" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+[node name="Sanctum" type="Node3D" parent="AreaNames" unique_id=628530244 node_paths=PackedStringArray("source_bounds")]
 script = ExtResource("n195_region")
 display_name = "Điện canh tháp"
 source_bounds = NodePath("../../Rooms/Sanctum/Trigger/CollisionShape3D")
 
-[node name="Reliquary" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("visible_with")]
+[node name="Reliquary" type="Node3D" parent="AreaNames" unique_id=764218561 node_paths=PackedStringArray("visible_with")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 2, 44)
 script = ExtResource("n195_region")
 display_name = "Kho thánh vật"
-position = Vector3(-38, 2, 44)
 region_size = Vector3(16, 4, 20)
 visible_with = NodePath("../../SecretRooms/Reliquary")
 
-[node name="Scribe" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("visible_with")]
+[node name="Scribe" type="Node3D" parent="AreaNames" unique_id=727725553 node_paths=PackedStringArray("visible_with")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 2, 44)
 script = ExtResource("n195_region")
 display_name = "Phòng thư tịch"
-position = Vector3(78, 2, 44)
 region_size = Vector3(16, 4, 20)
 visible_with = NodePath("../../SecretRooms/Scribe")
 
-[node name="Alchemy" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("visible_with")]
+[node name="Alchemy" type="Node3D" parent="AreaNames" unique_id=1233468484 node_paths=PackedStringArray("visible_with")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, 12)
 script = ExtResource("n195_region")
 display_name = "Phòng giả kim cũ"
-position = Vector3(-6, 2, 12)
 region_size = Vector3(16, 4, 20)
 visible_with = NodePath("../../SecretRooms/Alchemy")
 
-[node name="Treasury" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("visible_with")]
+[node name="Treasury" type="Node3D" parent="AreaNames" unique_id=698610937 node_paths=PackedStringArray("visible_with")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 2, 12)
 script = ExtResource("n195_region")
 display_name = "Kho báu hoàng gia"
-position = Vector3(78, 2, 12)
 region_size = Vector3(16, 4, 20)
 visible_with = NodePath("../../SecretRooms/Treasury")
 
-[node name="CloudGate" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+[node name="CloudGate" type="Node3D" parent="AreaNames" unique_id=354105798 node_paths=PackedStringArray("source_bounds")]
 script = ExtResource("n195_region")
 display_name = "Cổng biển mây"
 source_bounds = NodePath("../../SkyAscent/SummitSunArch/MistGate/Trigger")

@@ -1,0 +1,23 @@
+{
+	"baseline": false,
+	"checks": 25,
+	"failures": 2,
+	"measurements": {
+		"calls_per_batch": 120,
+		"dynamic_visuals": 186,
+		"floor_cells": 1757,
+		"median_usec_per_call": 1430.06666666667,
+		"samples_usec_per_call": [
+			1430.06666666667,
+			1414.55,
+			1455.24166666667,
+			1414.31666666667,
+			1459.58333333333,
+			1404.48333333333,
+			1445.49166666667
+		],
+		"scene": "res://levels/level_1/basement_1.tscn",
+		"static_visuals": 483,
+		"visuals": 669
+	}
+}

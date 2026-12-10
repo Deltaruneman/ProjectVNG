@@ -1,0 +1,239 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS low opaque walls retained B1
+PASS main doorway separates floor regions B1 /root/Stage/B1/Room1/Gates/Exit1
+PASS main doorway separates floor regions B1 /root/Stage/B1/Room2/Gates/Entry1
+PASS main doorway separates floor regions B1 /root/Stage/B1/Room2/Gates/Exit1
+PASS main doorway separates floor regions B1 /root/Stage/B1/Room3/Gates/Entry1
+PASS main doorway separates floor regions B1 /root/Stage/B1/Room3/Gates/Exit1
+PASS all main floor thresholds audited B1
+PASS whole room component active B1
+PASS room visible while corridor floor is concealed B1
+PASS whole current room visible beyond old15m radius B1
+PASS actual internal decorative prop in active room B1
+PASS real internal prop visible in room B1
+PASS actual room torch illuminates active room B1
+PASS new hidden-room enemy and targeting flag concealed B1
+PASS offscreen marker cannot reveal hidden target B1
+PASS projectile hidden in other region B1
+PASS moving projectile/enemy appear only on entering active area B1
+PASS airborne enemy retains its current floor region B1
+PASS B1 room to corridor native movement starts
+PASS B1 room to corridor physically arrives (17.0, 0.953594, 27.03333)
+PASS B1 room to corridor grounded on authored tiles
+PASS crossing doorway changes active area B1
+PASS entered room stays visible when corridor is entered B1
+PASS visited decoration remains visible after leaving room B1
+PASS visited room torch retains illumination B1
+HISTORY_DIAG B1 far=(37.0, 1.055, 3.0) history=true visible=true active=3
+PASS entered room remains visible from stored area vision B1
+PASS legacy cell reveal cannot unlock an unentered area B1
+PASS B1 corridor to room native movement starts
+PASS B1 corridor to room physically arrives (17.0, 0.953594, 22.9)
+PASS B1 corridor to room grounded on authored tiles
+PASS return keeps both entered regions visible B1
+PASS prop and torch restored on return B1
+PASS region visibility preserves authored hidden parent B1
+PASS pause does not reveal an unentered area B1
+PASS real disk file restores entered-region seeds after memory is cleared B1
+PASS live reload preserves entered areas and unknown masks B1
+PASS authored secret root remains hidden before wall breaks
+PASS breakable secret wall keeps independent room region
+PASS opening secret does not reveal it from neighboring room
+PASS entering secret unlocks it and retains visited outside room
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS new scene instance restores permanent entered-area vision B1
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS low opaque walls retained B2
+PASS main doorway separates floor regions B2 /root/Stage2/B2/Room1/Gates/Entry1
+PASS main doorway separates floor regions B2 /root/Stage2/B2/Room1/Gates/Exit1
+PASS main doorway separates floor regions B2 /root/Stage2/B2/Room2/Gates/Entry1
+PASS main doorway separates floor regions B2 /root/Stage2/B2/Room2/Gates/Exit1
+PASS main doorway separates floor regions B2 /root/Stage2/B2/Room3/Gates/Entry1
+PASS main doorway separates floor regions B2 /root/Stage2/B2/Room3/Gates/Exit1
+PASS all main floor thresholds audited B2
+PASS whole room component active B2
+PASS room visible while corridor floor is concealed B2
+PASS whole current room visible beyond old15m radius B2
+PASS actual internal decorative prop in active room B2
+PASS real internal prop visible in room B2
+PASS actual room torch illuminates active room B2
+PASS new hidden-room enemy and targeting flag concealed B2
+PASS offscreen marker cannot reveal hidden target B2
+PASS projectile hidden in other region B2
+PASS moving projectile/enemy appear only on entering active area B2
+PASS airborne enemy retains its current floor region B2
+PASS B2 room to corridor native movement starts
+PASS B2 room to corridor physically arrives (33.03334, 0.953594, 10.99959)
+PASS B2 room to corridor grounded on authored tiles
+PASS crossing doorway changes active area B2
+PASS entered room stays visible when corridor is entered B2
+PASS visited decoration remains visible after leaving room B2
+PASS visited room torch retains illumination B2
+HISTORY_DIAG B2 far=(3.0, 1.055, 23.0) history=true visible=true active=9
+PASS entered room remains visible from stored area vision B2
+PASS legacy cell reveal cannot unlock an unentered area B2
+PASS B2 corridor to room native movement starts
+PASS B2 corridor to room physically arrives (28.9, 0.953594, 11.00043)
+PASS B2 corridor to room grounded on authored tiles
+PASS return keeps both entered regions visible B2
+PASS prop and torch restored on return B2
+PASS region visibility preserves authored hidden parent B2
+PASS pause does not reveal an unentered area B2
+PASS real disk file restores entered-region seeds after memory is cleared B2
+PASS live reload preserves entered areas and unknown masks B2
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS new scene instance restores permanent entered-area vision B2
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS low opaque walls retained B3
+PASS main doorway separates floor regions B3 /root/Stage2/B3/BossRoom/Gates/Entry1
+PASS main doorway separates floor regions B3 /root/Stage2/B3/BossRoom/Gates/Exit1
+PASS all main floor thresholds audited B3
+PASS whole room component active B3
+PASS room visible while corridor floor is concealed B3
+PASS whole current room visible beyond old15m radius B3
+PASS actual internal decorative prop in active room B3
+PASS real internal prop visible in room B3
+PASS actual room torch illuminates active room B3
+PASS new hidden-room enemy and targeting flag concealed B3
+PASS offscreen marker cannot reveal hidden target B3
+PASS projectile hidden in other region B3
+PASS moving projectile/enemy appear only on entering active area B3
+PASS airborne enemy retains its current floor region B3
+PASS B3 room to corridor native movement starts
+PASS B3 room to corridor physically arrives (49.03339, 0.953594, 18.99959)
+PASS B3 room to corridor grounded on authored tiles
+PASS crossing doorway changes active area B3
+PASS entered room stays visible when corridor is entered B3
+PASS visited decoration remains visible after leaving room B3
+PASS visited room torch retains illumination B3
+HISTORY_DIAG B3 far=(3.0, 1.055, 37.0) history=true visible=true active=4
+PASS entered room remains visible from stored area vision B3
+PASS legacy cell reveal cannot unlock an unentered area B3
+PASS B3 corridor to room native movement starts
+PASS B3 corridor to room physically arrives (44.9, 0.953594, 19.00043)
+PASS B3 corridor to room grounded on authored tiles
+PASS return keeps both entered regions visible B3
+PASS prop and torch restored on return B3
+PASS region visibility preserves authored hidden parent B3
+PASS pause does not reveal an unentered area B3
+PASS real disk file restores entered-region seeds after memory is cleared B3
+PASS live reload preserves entered areas and unknown masks B3
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS new scene instance restores permanent entered-area vision B3
+PASS boss in adjacent room hidden before showcase
+PASS native showcase synchronously reveals focused boss before pause
+PASS cinematic focus cannot reveal unrelated regions
+PASS actual cinematic camera moves to the visible boss region
+PASS showcase releases focus without permanently visiting boss area
+PASS boss room concealed again after camera restores
+PASS abort case owns temporary cinematic region
+PASS boss removal releases focus without visiting boss area
+N230_ROOM_RESULT 121/121 FAILURES=0
+ERROR: 49 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

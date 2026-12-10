@@ -1,0 +1,821 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+ERROR: Could not create editor temporary directory: C:/Users/BaoHo/AppData/Local/Temp
+   at: EditorPaths (editor/file_system/editor_paths.cpp:248)
+
+ERROR: Attempt to open script 'res://addons/dialogic/Resources/CharacterResourceLoader.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://addons/dialogic/Resources/CharacterResourceLoader.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Condition "res.is_null()" is true. Returning: false
+   at: add_custom_resource_format_loader (core/io/resource_loader.cpp:1662)
+ERROR: Attempt to open script 'res://addons/dialogic/Resources/TimelineResourceLoader.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://addons/dialogic/Resources/TimelineResourceLoader.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Condition "res.is_null()" is true. Returning: false
+   at: add_custom_resource_format_loader (core/io/resource_loader.cpp:1662)
+ERROR: Attempt to open script 'res://addons/dialogic/Resources/CharacterResourceSaver.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://addons/dialogic/Resources/CharacterResourceSaver.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Condition "res.is_null()" is true. Returning: false
+   at: add_custom_resource_format_saver (core/io/resource_saver.cpp:236)
+ERROR: Attempt to open script 'res://addons/dialogic/Resources/TimelineResourceSaver.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://addons/dialogic/Resources/TimelineResourceSaver.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Condition "res.is_null()" is true. Returning: false
+   at: add_custom_resource_format_saver (core/io/resource_saver.cpp:236)
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/world_cycle.gd" does not exist.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:73)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "WORLD_CYCLE" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:73)
+SCRIPT ERROR: Parse Error: Preload file "res://scenes/objects/poison_potion.gd" does not exist.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:196)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "POISON_POTION" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:196)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:461)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1105)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "changed" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:81)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "player".
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:93)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:93)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1075)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1075)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1087)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1087)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "reason" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1090)
+ERROR: Failed to load script "res://scripts/autoload/game_manager.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://scripts/autoload/game_manager.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+ERROR: Attempt to open script 'res://addons/dialogic/Core/DialogicGameHandler.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://addons/dialogic/Core/DialogicGameHandler.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed to create an autoload, can't load from UID or path: res://addons/dialogic/Core/DialogicGameHandler.gd.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:336)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/inventory_menu.gd:303)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/inventory_menu.gd:303)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/inventory_menu.gd:465)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/inventory_menu.gd:465)
+ERROR: Failed loading resource: res://assets/ui/kenney_ui-pack/PNG/Red/Default/button_rectangle_border.png.
+   at: _load (core/io/resource_loader.cpp:317)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/status_icons.gd" does not exist.
+   at: GDScript::reload (res://ui/player_hud.gd:4)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "STATUS_ICONS" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:4)
+SCRIPT ERROR: Parse Error: Preload file "res://scenes/objects/poison_potion.gd" does not exist.
+   at: GDScript::reload (res://ui/player_hud.gd:5)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "POISON_POTION" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:5)
+SCRIPT ERROR: Parse Error: Preload file "res://ui/healthbar_empty.tres" does not exist.
+   at: GDScript::reload (res://ui/player_hud.gd:57)
+SCRIPT ERROR: Parse Error: Preload file "res://ui/healthbar_full.tres" does not exist.
+   at: GDScript::reload (res://ui/player_hud.gd:59)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:87)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:157)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:165)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:166)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:167)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:167)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:177)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:182)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:183)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:184)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:184)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:206)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:207)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:408)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:408)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:459)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:459)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "shield_active" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:460)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "poison_time" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:469)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:663)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:663)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "skill_id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:674)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "remaining" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:684)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ultimate_remaining" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:714)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:718)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ultimate_ready" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:718)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:757)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:757)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:757)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:945)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:945)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "statuses" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:948)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:1091)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:1091)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:1094)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ready" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:1094)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:1317)
+SCRIPT ERROR: Parse Error: Preload file "res://assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/64/Backpack.png" does not exist.
+   at: GDScript::reload (res://ui/player_hud.gd:1483)
+ERROR: Failed to load script "res://ui/player_hud.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed loading resource: res://assets/ui/kenney_ui-pack/PNG/Red/Default/button_rectangle_depth_gloss.png.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Attempt to open script 'res://ui/skill_tree.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://ui/skill_tree.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Cannot open file 'res://ui/mobile_controls.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1442)
+ERROR: Failed loading resource: res://ui/mobile_controls.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Attempt to open script 'res://ui/enemy_offscreen_indicators.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://ui/enemy_offscreen_indicators.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://levels/stage.gd:12)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://ui/pause_menu.gd:0)
+ERROR: Failed to load script "res://ui/pause_menu.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://ui/inventory_menu.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+[  66% ] first_scan_filesystem | Initializing plugins...
+WARNING: Addon 'res://addons/dialogic/plugin.cfg' failed to load. No directory found. Removing from enabled plugins.
+   at: set_addon_plugin_enabled (editor/editor_node.cpp:4464)
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/effects/pixelfx/arcane/rune-circle/rune-circle.png and res://assets/effects/pixelfx/arcane/rune-circle/rune-circle.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/fonts/Noto/NotoSans.ttf and res://assets/fonts/Noto/NotoSans.ttf.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/fonts/Noto/NotoSerif.ttf and res://assets/fonts/Noto/NotoSerif.ttf.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/monsters/arcane/evolved/wizard_grandlunar.png and res://assets/monsters/arcane/evolved/wizard_grandlunar.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/monsters/arcane/evolved/wizard_grandsolar.png and res://assets/monsters/arcane/evolved/wizard_grandsolar.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/monsters/skeleton/evolved/skeleton_grandmage.png and res://assets/monsters/skeleton/evolved/skeleton_grandmage.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/applypatch-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/applypatch-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/commit-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/commit-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/fsmonitor-watchman.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/fsmonitor-watchman.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/post-update.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/post-update.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-applypatch.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-applypatch.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-commit.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-commit.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-merge-commit.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-merge-commit.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-push.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-push.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-rebase.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-rebase.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-receive.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-receive.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/prepare-commit-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/prepare-commit-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/push-to-checkout.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/push-to-checkout.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/sendemail-validate.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/sendemail-validate.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/update.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/update.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+[   0% ] update_scripts_classes | Started Registering global classes... (243 steps)
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | MagicDoorwayVisual
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | MagicTile
+[  25% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | BasementRoom
+[  27% ] update_scripts_classes | RoomGate
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | Stage
+[  29% ] update_scripts_classes | CameraRig
+[  29% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | DashState
+[  39% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | BattleVFX
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | Player
+[  42% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | EnemyCharacter
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | PlayerHUD
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started Scanning actions... (245 steps)
+[   0% ] _update_scan_actions | ref_tier1_v5_magenta.png
+[   0% ] _update_scan_actions | ref_tier2_magenta.png
+[   0% ] _update_scan_actions | tier3_blazing_magenta.png
+[   1% ] _update_scan_actions | ice_t2_ref_sheet_v1.png
+[   1% ] _update_scan_actions | ice_v2.webp
+[   2% ] _update_scan_actions | tier2_ice_magenta.png
+[   2% ] _update_scan_actions | tier3_glacier_v2_magenta.png
+[   2% ] _update_scan_actions | tier2_lightning_magenta.png
+[   3% ] _update_scan_actions | tier3_thunderstorm_v2_magenta.png
+[   3% ] _update_scan_actions | compare_v2_top_v3_bottom_rows11-14.png
+[   4% ] _update_scan_actions | death_v3.png
+[   4% ] _update_scan_actions | ice_t2_ref_sheet_v3.png
+[   4% ] _update_scan_actions | ice_t2_ref_v3_sheet.png
+[   5% ] _update_scan_actions | live_v3.png
+[   5% ] _update_scan_actions | compare_ref_t2v3_t3v1.png
+[   6% ] _update_scan_actions | death_v1.png
+[   6% ] _update_scan_actions | ice_t3_ref_sheet_v1.png
+[   6% ] _update_scan_actions | ice_t3_ref_v1_sheet.png
+[   7% ] _update_scan_actions | live_v1.png
+[   7% ] _update_scan_actions | compare_v1_v2.png
+[   8% ] _update_scan_actions | death_v2.png
+[   8% ] _update_scan_actions | ice_t3_ref_sheet_v2.png
+[   8% ] _update_scan_actions | ice_t3_ref_v2_sheet.png
+[   9% ] _update_scan_actions | live_v2.png
+[   9% ] _update_scan_actions | death_v2.png
+[  10% ] _update_scan_actions | lightning_t2_ref_sheet_v2.png
+[  10% ] _update_scan_actions | lightning_t2_ref_v2_sheet.png
+[  10% ] _update_scan_actions | live_v2.png
+[  11% ] _update_scan_actions | attack_v4.png
+[  11% ] _update_scan_actions | compare_v3_v4.png
+[  12% ] _update_scan_actions | death_v4.png
+[  12% ] _update_scan_actions | lightning_t3_ref_sheet_v4.png
+[  13% ] _update_scan_actions | lightning_t3_ref_v4_sheet.png
+[  13% ] _update_scan_actions | live_v4.png
+[  13% ] _update_scan_actions | fire_t3_ref_sheet_v1.png
+[  14% ] _update_scan_actions | attack_v1.png
+[  14% ] _update_scan_actions | compare_ref_vs_v1.png
+[  15% ] _update_scan_actions | death_v1.png
+[  15% ] _update_scan_actions | hurt_v1.png
+[  15% ] _update_scan_actions | live_v1.png
+[  16% ] _update_scan_actions | wind_t2_ref_sheet_v1.png
+[  16% ] _update_scan_actions | wind_t2_ref_v1_sheet.png
+[  17% ] _update_scan_actions | attack_v5.png
+[  17% ] _update_scan_actions | compare_ref_vs_v5.png
+[  17% ] _update_scan_actions | death_v5.png
+[  18% ] _update_scan_actions | hurt_v5.png
+[  18% ] _update_scan_actions | live_v5.png
+[  19% ] _update_scan_actions | wind_t3_ref_sheet_v5.png
+[  19% ] _update_scan_actions | wind_t3_ref_v5_sheet.png
+[  19% ] _update_scan_actions | fire_t2_ref_sheet_v4.png
+[  20% ] _update_scan_actions | tier2_wind_magenta.png
+[  20% ] _update_scan_actions | tier3_tempest_magenta.png
+[  21% ] _update_scan_actions | default_tier1_v2.png
+[  21% ] _update_scan_actions | fire_tier2.png
+[  21% ] _update_scan_actions | fire_tier3.png
+[  22% ] _update_scan_actions | ice_tier2.png
+[  22% ] _update_scan_actions | ice_tier3.png
+[  23% ] _update_scan_actions | lightning_tier2.png
+[  23% ] _update_scan_actions | lightning_tier3.png
+[  23% ] _update_scan_actions | wind_tier2.png
+[  24% ] _update_scan_actions | wind_tier3.png
+[  24% ] _update_scan_actions | contact.png
+[  25% ] _update_scan_actions | mana-burst.png
+[  25% ] _update_scan_actions | rune-circle.png
+[  26% ] _update_scan_actions | ascent-runes.png
+[  26% ] _update_scan_actions | ascent-wind.png
+[  26% ] _update_scan_actions | fairy-seal-runes.png
+[  27% ] _update_scan_actions | plasma-explosion.png
+[  27% ] _update_scan_actions | respawn-beam.png
+[  28% ] _update_scan_actions | soul-rise.png
+[  28% ] _update_scan_actions | NotoSans.ttf
+[  28% ] _update_scan_actions | NotoSerif.ttf
+[  29% ] _update_scan_actions | NotoSansSymbols2-Regular.ttf
+[  29% ] _update_scan_actions | NotoSansSymbols.ttf
+[  30% ] _update_scan_actions | VT323-Regular.ttf
+[  30% ] _update_scan_actions | checkpoint_stone_pillar.png
+[  30% ] _update_scan_actions | full_lava.png
+[  31% ] _update_scan_actions | lava_tile.png
+[  31% ] _update_scan_actions | magic-tile.png
+[  32% ] _update_scan_actions | wizard_grandlunar.png
+[  32% ] _update_scan_actions | wizard_grandsolar.png
+[  32% ] _update_scan_actions | skeleton_grandmage.png
+[  33% ] _update_scan_actions | skeleton_grandwarrior.png
+[  33% ] _update_scan_actions | keys_to_the_keep.mp3
+[  34% ] _update_scan_actions | Porch_Swing_Morning.mp3
+[  34% ] _update_scan_actions | Through_the_Gilded_Vaults.mp3
+[  34% ] _update_scan_actions | prisoner.png
+[  35% ] _update_scan_actions | frame_01.png
+[  35% ] _update_scan_actions | frame_02.png
+[  36% ] _update_scan_actions | frame_03.png
+[  36% ] _update_scan_actions | frame_04.png
+[  36% ] _update_scan_actions | concerned.png
+[  37% ] _update_scan_actions | determined.png
+[  37% ] _update_scan_actions | happy.png
+[  38% ] _update_scan_actions | neutral.png
+[  38% ] _update_scan_actions | broken_cuff.png
+[  39% ] _update_scan_actions | escape_map.png
+[  39% ] _update_scan_actions | prison_key.png
+[  39% ] _update_scan_actions | supply_crate.png
+[  40% ] _update_scan_actions | back.png
+[  40% ] _update_scan_actions | front.png
+[  41% ] _update_scan_actions | left.png
+[  41% ] _update_scan_actions | right.png
+[  41% ] _update_scan_actions | sheet.png
+[  42% ] _update_scan_actions | frame_01.png
+[  42% ] _update_scan_actions | frame_02.png
+[  43% ] _update_scan_actions | frame_03.png
+[  43% ] _update_scan_actions | frame_04.png
+[  43% ] _update_scan_actions | concerned.png
+[  44% ] _update_scan_actions | determined.png
+[  44% ] _update_scan_actions | happy.png
+[  45% ] _update_scan_actions | neutral.png
+[  45% ] _update_scan_actions | healing_potion.png
+[  45% ] _update_scan_actions | herb_planter.png
+[  46% ] _update_scan_actions | medicinal_herbs.png
+[  46% ] _update_scan_actions | mortar_pestle.png
+[  47% ] _update_scan_actions | back.png
+[  47% ] _update_scan_actions | front.png
+[  47% ] _update_scan_actions | left.png
+[  48% ] _update_scan_actions | right.png
+[  48% ] _update_scan_actions | sheet.png
+[  49% ] _update_scan_actions | frame_01.png
+[  49% ] _update_scan_actions | frame_02.png
+[  50% ] _update_scan_actions | frame_03.png
+[  50% ] _update_scan_actions | frame_04.png
+[  50% ] _update_scan_actions | concerned.png
+[  51% ] _update_scan_actions | determined.png
+[  51% ] _update_scan_actions | happy.png
+[  52% ] _update_scan_actions | neutral.png
+[  52% ] _update_scan_actions | brass_lantern.png
+[  52% ] _update_scan_actions | lamp_oil.png
+[  53% ] _update_scan_actions | rune_tablet.png
+[  53% ] _update_scan_actions | unlit_torch.png
+[  54% ] _update_scan_actions | back.png
+[  54% ] _update_scan_actions | front.png
+[  54% ] _update_scan_actions | left.png
+[  55% ] _update_scan_actions | right.png
+[  55% ] _update_scan_actions | sheet.png
+[  56% ] _update_scan_actions | frame_01.png
+[  56% ] _update_scan_actions | frame_02.png
+[  56% ] _update_scan_actions | frame_03.png
+[  57% ] _update_scan_actions | frame_04.png
+[  57% ] _update_scan_actions | concerned.png
+[  58% ] _update_scan_actions | determined.png
+[  58% ] _update_scan_actions | happy.png
+[  58% ] _update_scan_actions | neutral.png
+[  59% ] _update_scan_actions | blank_signpost.png
+[  59% ] _update_scan_actions | delivery_scroll.png
+[  60% ] _update_scan_actions | messenger_satchel.png
+[  60% ] _update_scan_actions | sealed_letter.png
+[  60% ] _update_scan_actions | back.png
+[  61% ] _update_scan_actions | front.png
+[  61% ] _update_scan_actions | left.png
+[  62% ] _update_scan_actions | right.png
+[  62% ] _update_scan_actions | sheet.png
+[  63% ] _update_scan_actions | frame_01.png
+[  63% ] _update_scan_actions | frame_02.png
+[  63% ] _update_scan_actions | frame_03.png
+[  64% ] _update_scan_actions | frame_04.png
+[  64% ] _update_scan_actions | concerned.png
+[  65% ] _update_scan_actions | determined.png
+[  65% ] _update_scan_actions | happy.png
+[  65% ] _update_scan_actions | neutral.png
+[  66% ] _update_scan_actions | archive_chest.png
+[  66% ] _update_scan_actions | magnifying_glass.png
+[  67% ] _update_scan_actions | research_journal.png
+[  67% ] _update_scan_actions | torn_manuscript.png
+[  67% ] _update_scan_actions | back.png
+[  68% ] _update_scan_actions | front.png
+[  68% ] _update_scan_actions | left.png
+[  69% ] _update_scan_actions | right.png
+[  69% ] _update_scan_actions | sheet.png
+[  69% ] _update_scan_actions | frame_01.png
+[  70% ] _update_scan_actions | frame_02.png
+[  70% ] _update_scan_actions | frame_03.png
+[  71% ] _update_scan_actions | frame_04.png
+[  71% ] _update_scan_actions | concerned.png
+[  71% ] _update_scan_actions | determined.png
+[  72% ] _update_scan_actions | happy.png
+[  72% ] _update_scan_actions | neutral.png
+[  73% ] _update_scan_actions | practice_sword.png
+[  73% ] _update_scan_actions | training_dummy.png
+[  73% ] _update_scan_actions | training_medal.png
+[  74% ] _update_scan_actions | training_shield.png
+[  74% ] _update_scan_actions | back.png
+[  75% ] _update_scan_actions | front.png
+[  75% ] _update_scan_actions | left.png
+[  76% ] _update_scan_actions | right.png
+[  76% ] _update_scan_actions | sheet.png
+[  76% ] _update_scan_actions | red_hat_original.png
+[  77% ] _update_scan_actions | back-v1.png
+[  77% ] _update_scan_actions | check-v1.png
+[  78% ] _update_scan_actions | close-v1.png
+[  78% ] _update_scan_actions | empty-active-v1.png
+[  78% ] _update_scan_actions | empty-ultimate-v1.png
+[  79% ] _update_scan_actions | health-heart-v1.png
+[  79% ] _update_scan_actions | reset-v1.png
+[  80% ] _update_scan_actions | warning-v1.png
+[  80% ] _update_scan_actions | inscription-card-v1.png
+[  80% ] _update_scan_actions | inscription-emblems-v1.png
+[  81% ] _update_scan_actions | fox-archivist.png
+[  81% ] _update_scan_actions | button-normal.png
+[  82% ] _update_scan_actions | button-pressed.png
+[  82% ] _update_scan_actions | joystick-base.png
+[  82% ] _update_scan_actions | joystick-handle.png
+[  83% ] _update_scan_actions | contact.png
+[  83% ] _update_scan_actions | rune-circle.png
+[  84% ] _update_scan_actions | contact.png
+[  84% ] _update_scan_actions | spell-charge.png
+[  84% ] _update_scan_actions | contact.png
+[  85% ] _update_scan_actions | blessing.png
+[  85% ] _update_scan_actions | contact.png
+[  86% ] _update_scan_actions | contact.png
+[  86% ] _update_scan_actions | leaf-storm.png
+[  86% ] _update_scan_actions | cloud-billow.glb
+[  87% ] _update_scan_actions | cloud-soft.glb
+[  87% ] _update_scan_actions | cloud-wide.glb
+[  88% ] _update_scan_actions | checkpoint_runes.obj
+[  88% ] _update_scan_actions | checkpoint_stone.obj
+[  89% ] _update_scan_actions | lava_flagstone_crust.obj
+[  89% ] _update_scan_actions | lava_flagstone_frame.obj
+[  89% ] _update_scan_actions | magic_flagstone.obj
+[  90% ] _update_scan_actions | rune-circle.png
+[  90% ] _update_scan_actions | NotoSans.ttf
+[  91% ] _update_scan_actions | NotoSerif.ttf
+[  91% ] _update_scan_actions | wizard_grandlunar.png
+[  91% ] _update_scan_actions | wizard_grandsolar.png
+[  92% ] _update_scan_actions | skeleton_grandmage.png
+[  92% ] _update_scan_actions | skeleton_grandwarrior.png
+[  93% ] _update_scan_actions | fire_t2_ref_v4_sheet.png
+[  93% ] _update_scan_actions | fire_t3_ref_v1_sheet.png
+[  93% ] _update_scan_actions | ice_t2_ref_v1_sheet.png
+[  94% ] _update_scan_actions | ice_t2_ref_v3_sheet.png
+[  94% ] _update_scan_actions | ice_t2_sheet.png
+[  95% ] _update_scan_actions | ice_t3_ref_v1_sheet.png
+[  95% ] _update_scan_actions | ice_t3_ref_v2_sheet.png
+[  95% ] _update_scan_actions | ice_t3_sheet.png
+[  96% ] _update_scan_actions | lightning_t2_ref_v2_sheet.png
+[  96% ] _update_scan_actions | lightning_t2_sheet.png
+[  97% ] _update_scan_actions | lightning_t3_ref_v4_sheet.png
+[  97% ] _update_scan_actions | lightning_t3_sheet.png
+[  97% ] _update_scan_actions | wind_t2_ref_v1_sheet.png
+[  98% ] _update_scan_actions | wind_t2_sheet.png
+[  98% ] _update_scan_actions | wind_t3_ref_v5_sheet.png
+[  99% ] _update_scan_actions | wind_t3_sheet.png
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started (Re)Importing Assets (9 steps)
+[   0% ] reimport | Preparing files to reimport...
+[  10% ] reimport | Preparing files to reimport...
+[  20% ] reimport | Preparing files to reimport...
+[  30% ] reimport | Preparing files to reimport...
+[  40% ] reimport | Preparing files to reimport...
+[  50% ] reimport | Preparing files to reimport...
+[  60% ] reimport | Preparing files to reimport...
+[  70% ] reimport | Preparing files to reimport...
+[  80% ] reimport | Preparing files to reimport...
+[   0% ] reimport | Executing pre-reimport operations...
+[   0% ] reimport | contact.png
+[  10% ] reimport | rune-circle.png
+[  20% ] reimport | contact.png
+[  30% ] reimport | spell-charge.png
+[  40% ] reimport | contact.png
+[  50% ] reimport | blessing.png
+[  60% ] reimport | contact.png
+[  70% ] reimport | contact.png
+[  80% ] reimport | leaf-storm.png
+[  90% ] reimport | Finalizing Asset Import...
+[ DONE ] reimport
+
+[   0% ] reimport | Started (Re)Importing Assets (9 steps)
+[   0% ] reimport | Executing post-reimport operations...
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[ DONE ] loading_editor_layout
+
+WARNING: res://ui/main_menu.tscn:3 - ext_resource, invalid UID: uid://bnbh31ks0ursk - using text path instead: res://ui/main_menu.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:13)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:23)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "animator" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:67)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "anim_name" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:68)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "position" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:69)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "playing" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:70)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "anim" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:81)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://ui/the_unknow_visuals.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://ui/main_menu.gd:0)
+ERROR: Failed to load script "res://ui/main_menu.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+   at: save (core/io/resource_saver.cpp:108)
+ERROR: Error saving editor settings to 
+   at: save (editor/settings/editor_settings.cpp:1525)

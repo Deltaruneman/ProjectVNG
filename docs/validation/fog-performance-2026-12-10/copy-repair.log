@@ -1,0 +1,42 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Thursday, December 10, 2026 7:53:02 AM
+   Source = D:\VNG\ProjectVNG\
+     Dest : C:\Users\BaoHo\AppData\Local\Temp\ArcanaVisualTrial-45b58e3e28aa4de585859c4e34ec546b\
+
+    Files : *.*
+	    
+Exc Files : *.TMP
+	    
+ Exc Dirs : .git
+	    .godot
+	    .aws
+	    .codex
+	    .agents
+	    .specify
+	    specs
+	    docs
+	    exported
+	    output
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DA /COPY:DAT /NP /R:1 /W:1 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :      1258      1069       189         0         0         0
+   Files :      6689      5361      1328         0         0        13
+   Bytes :  267.35 m  147.78 m  119.57 m         0         0     9.1 k
+   Times :   0:00:08   0:00:07                       0:00:00   0:00:00
+
+
+   Speed :           21,321,585 Bytes/sec.
+   Speed :            1,220.031 MegaBytes/min.
+   Ended : Thursday, December 10, 2026 7:53:10 AM
+

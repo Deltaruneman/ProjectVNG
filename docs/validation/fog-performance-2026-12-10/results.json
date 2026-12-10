@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-10",
+  "status": "implemented and controlled native-runtime verified",
+  "runtime": "Godot 4.7.2 Compatibility/ANGLE, AMD Radeon 780M",
+  "baseline_ms_per_fog_call": 8.99759166666667,
+  "optimized_ms_per_fog_call": 1.4262750000000002,
+  "fog_cpu_reduction_percent": 84.14825819131231,
+  "benchmark_is_total_game_fps": false,
+  "scene": "res://levels/level_1/basement_1.tscn",
+  "floor_cells": 1757,
+  "visuals": 669,
+  "static_visuals": 483,
+  "dynamic_visuals": 186,
+  "optimized_checks": 25,
+  "room_regression_checks": 121,
+  "final_checks": 146,
+  "failures": 0,
+  "baseline_exit": 0,
+  "optimized_exit": 0,
+  "regression_exit": 0,
+  "independent_reviewer_agreement": false,
+  "limitations": [
+    "No end-to-end FPS measurement or physical mobile/Web/Safari/full-campaign acceptance.",
+    "Static decor moved at runtime is detected by the retained 0.5-second fallback scan.",
+    "Existing native shutdown resource/GL leak diagnostics and UID fallback warnings remain."
+  ],
+  "history": [
+    "Initial multithreaded trial copy missed runtime files; initial baseline parse failure is retained. Repaired sequential robocopy, source class cache resync and isolated APPDATA/LOCALAPPDATA/TEMP import restored runtime.",
+    "Import saw unrelated archived output/git hooks; copied output/.gdignore added, production output unchanged.",
+    "First optimized fixture 23/25: two annex assertions incorrectly required the whole connected region hidden although only annex-owned cells are locked. Forced full-refresh parity already passed. Only fixture sampling was corrected; runtime fog code unchanged for final 25/25 and room regression 121/121."
+  ]
+}

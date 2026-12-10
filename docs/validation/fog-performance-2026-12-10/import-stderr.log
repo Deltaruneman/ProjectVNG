@@ -1,0 +1,284 @@
+ERROR: Could not create editor temporary directory: C:/Users/BaoHo/AppData/Local/Temp
+   at: EditorPaths (editor/file_system/editor_paths.cpp:248)
+ERROR: Attempt to open script 'res://addons/dialogic/Resources/CharacterResourceLoader.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://addons/dialogic/Resources/CharacterResourceLoader.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Condition "res.is_null()" is true. Returning: false
+   at: add_custom_resource_format_loader (core/io/resource_loader.cpp:1662)
+ERROR: Attempt to open script 'res://addons/dialogic/Resources/TimelineResourceLoader.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://addons/dialogic/Resources/TimelineResourceLoader.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Condition "res.is_null()" is true. Returning: false
+   at: add_custom_resource_format_loader (core/io/resource_loader.cpp:1662)
+ERROR: Attempt to open script 'res://addons/dialogic/Resources/CharacterResourceSaver.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://addons/dialogic/Resources/CharacterResourceSaver.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Condition "res.is_null()" is true. Returning: false
+   at: add_custom_resource_format_saver (core/io/resource_saver.cpp:236)
+ERROR: Attempt to open script 'res://addons/dialogic/Resources/TimelineResourceSaver.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://addons/dialogic/Resources/TimelineResourceSaver.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Condition "res.is_null()" is true. Returning: false
+   at: add_custom_resource_format_saver (core/io/resource_saver.cpp:236)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/world_cycle.gd" does not exist.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:73)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "WORLD_CYCLE" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:73)
+SCRIPT ERROR: Parse Error: Preload file "res://scenes/objects/poison_potion.gd" does not exist.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:196)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "POISON_POTION" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:196)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:461)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1105)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "changed" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:81)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "player".
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:93)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:93)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1075)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1075)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1087)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1087)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "reason" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1090)
+ERROR: Failed to load script "res://scripts/autoload/game_manager.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://scripts/autoload/game_manager.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+ERROR: Attempt to open script 'res://addons/dialogic/Core/DialogicGameHandler.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://addons/dialogic/Core/DialogicGameHandler.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed to create an autoload, can't load from UID or path: res://addons/dialogic/Core/DialogicGameHandler.gd.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:336)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/inventory_menu.gd:303)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/inventory_menu.gd:303)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/inventory_menu.gd:465)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/inventory_menu.gd:465)
+ERROR: Failed loading resource: res://assets/ui/kenney_ui-pack/PNG/Red/Default/button_rectangle_border.png.
+   at: _load (core/io/resource_loader.cpp:317)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/status_icons.gd" does not exist.
+   at: GDScript::reload (res://ui/player_hud.gd:4)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "STATUS_ICONS" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:4)
+SCRIPT ERROR: Parse Error: Preload file "res://scenes/objects/poison_potion.gd" does not exist.
+   at: GDScript::reload (res://ui/player_hud.gd:5)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "POISON_POTION" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:5)
+SCRIPT ERROR: Parse Error: Preload file "res://ui/healthbar_empty.tres" does not exist.
+   at: GDScript::reload (res://ui/player_hud.gd:57)
+SCRIPT ERROR: Parse Error: Preload file "res://ui/healthbar_full.tres" does not exist.
+   at: GDScript::reload (res://ui/player_hud.gd:59)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:87)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:157)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:165)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:166)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:167)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:167)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:177)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:182)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:183)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:184)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:184)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:206)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:207)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:408)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:408)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:459)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:459)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "shield_active" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:460)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "poison_time" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:469)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:663)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:663)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "skill_id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:674)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "remaining" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:684)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ultimate_remaining" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:714)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:718)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ultimate_ready" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:718)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:757)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:757)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:757)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:945)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:945)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "statuses" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:948)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://ui/player_hud.gd:1091)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:1091)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:1094)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ready" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:1094)
+SCRIPT ERROR: Parse Error: Could not resolve class "Player", because of a parser error.
+   at: GDScript::reload (res://ui/player_hud.gd:1317)
+SCRIPT ERROR: Parse Error: Preload file "res://assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/64/Backpack.png" does not exist.
+   at: GDScript::reload (res://ui/player_hud.gd:1483)
+ERROR: Failed to load script "res://ui/player_hud.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed loading resource: res://assets/ui/kenney_ui-pack/PNG/Red/Default/button_rectangle_depth_gloss.png.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Attempt to open script 'res://ui/skill_tree.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://ui/skill_tree.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Cannot open file 'res://ui/mobile_controls.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1442)
+ERROR: Failed loading resource: res://ui/mobile_controls.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Attempt to open script 'res://ui/enemy_offscreen_indicators.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: res://ui/enemy_offscreen_indicators.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://levels/stage.gd:12)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://ui/pause_menu.gd:0)
+ERROR: Failed to load script "res://ui/pause_menu.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://ui/inventory_menu.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+WARNING: Addon 'res://addons/dialogic/plugin.cfg' failed to load. No directory found. Removing from enabled plugins.
+   at: set_addon_plugin_enabled (editor/editor_node.cpp:4464)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/effects/pixelfx/arcane/rune-circle/rune-circle.png and res://assets/effects/pixelfx/arcane/rune-circle/rune-circle.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/fonts/Noto/NotoSans.ttf and res://assets/fonts/Noto/NotoSans.ttf.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/fonts/Noto/NotoSerif.ttf and res://assets/fonts/Noto/NotoSerif.ttf.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/monsters/arcane/evolved/wizard_grandlunar.png and res://assets/monsters/arcane/evolved/wizard_grandlunar.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/monsters/arcane/evolved/wizard_grandsolar.png and res://assets/monsters/arcane/evolved/wizard_grandsolar.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://output/git-push-safety-2026-12-04/worktree/assets/monsters/skeleton/evolved/skeleton_grandmage.png and res://assets/monsters/skeleton/evolved/skeleton_grandmage.png.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/applypatch-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/applypatch-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/commit-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/commit-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/fsmonitor-watchman.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/fsmonitor-watchman.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/post-update.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/post-update.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-applypatch.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-applypatch.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-commit.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-commit.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-merge-commit.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-merge-commit.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-push.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-push.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-rebase.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-rebase.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-receive.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/pre-receive.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/prepare-commit-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/prepare-commit-msg.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/push-to-checkout.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/push-to-checkout.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/sendemail-validate.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/sendemail-validate.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/update.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+ERROR: Unrecognized binary resource file: 'res://output/git-remote-recovery-2026-12-04.git/hooks/update.sample'.
+   at: open (core/io/resource_format_binary.cpp:943)
+WARNING: res://ui/main_menu.tscn:3 - ext_resource, invalid UID: uid://bnbh31ks0ursk - using text path instead: res://ui/main_menu.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:13)
+SCRIPT ERROR: Parse Error: Could not parse global class "Player" from "res://scenes/player/player.gd".
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:23)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "animator" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:67)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "anim_name" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:68)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "position" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:69)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "playing" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:70)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "anim" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:81)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://ui/the_unknow_visuals.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://ui/main_menu.gd:0)
+ERROR: Failed to load script "res://ui/main_menu.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+   at: save (core/io/resource_saver.cpp:108)
+ERROR: Error saving editor settings to 
+   at: save (editor/settings/editor_settings.cpp:1525)
