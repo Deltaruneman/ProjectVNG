@@ -72,7 +72,13 @@ func _physics_process(delta: float) -> void:
 		return
 	if not _valid_target():
 		if state in [&"windup",&"attack",&"attack2",&"reposition"] or not _owned.is_empty():_cancel_action()
-		_play_idle()
+		if _motion.patrol():
+			if state!=&"walk":
+				state=&"walk"
+				anim_player.speed_scale=1.0
+				anim_player.play("walk")
+		else:
+			_play_idle()
 		_update_movement(delta)
 		return
 	if state==&"windup":

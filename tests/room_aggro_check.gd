@@ -36,7 +36,7 @@ func run_room_checks() -> void:
 	check(corner_distance > warrior.detect_player_area.get_node("CollisionShape3D").shape.radius, "authored spawn points are farther apart than melee sight")
 	check(warrior._combat_room == room and mage._combat_room == room, "actual enemies bind authored BasementRoom")
 	check(not warrior.detect_player_area.get_overlapping_bodies().has(player), "player is outside warrior local detection sphere")
-	check(warrior.found_player == null and warrior.state == &"idle", "melee remains idle outside its detector even inside the room")
+	check(warrior.found_player == null and warrior.state == &"walk", "melee patrols outside its detector even inside the room")
 	warrior.set_physics_process(false)
 	mage.set_physics_process(false)
 	player.position = warrior.position + Vector3(0, 0, -1)

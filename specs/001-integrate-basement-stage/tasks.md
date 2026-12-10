@@ -3574,3 +3574,7 @@ Owner boundary: Duy, enemy AI. User requests shorter detection and pursuit for o
 ## Heal on player kills (2026-12-10)
 - [x] When a living player's damage kills an enemy, restore 0.5 HP up to the player's current maximum. Use the existing damage attribution for melee, projectiles, periodic damage and reflected shots. Attribute thrown mushroom impacts to the thrower.
 - [x] Private Godot checks cover one heal per kill, full/near-full health, nonlethal hits, environmental kills, delayed damage and HUD updates.
+
+## Unengaged melee patrol (2026-12-10)
+- [x] Duy-owned enemy AI. Let ordinary skeletal warriors, Wizard 2 and Castle melee elites walk between nearby points while they have no combat target. Start the route at the first idle location, use existing collision and floor checks, and bound waypoints to the authored combat room. Reuse the existing movement, animation and targeting APIs. Bosses, existing ranged sentries and enemies with their own roaming behavior retain their roles.
+- [x] Verify local patrol before acquisition and after target loss, safe turns at obstacles and ledges, and retained stationary and boss roles in an isolated Godot project. Update the authored B1 room regression for the changed out-of-sight behavior.

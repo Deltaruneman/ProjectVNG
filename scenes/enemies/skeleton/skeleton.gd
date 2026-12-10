@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				_play(&"idle")
 		else:
-			_play(&"idle")
+			_play(&"walk" if tactics.patrol() else &"idle")
 	_update_movement(delta)
 
 

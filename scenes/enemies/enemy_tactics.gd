@@ -1,11 +1,15 @@
 extends RefCounted
 ## Per-enemy state: colliding movement with floor checks, no teleportation.
+const PATROL_OFFSETS := [Vector3.RIGHT * 2.0, Vector3.BACK * 2.0, Vector3.LEFT * 2.0, Vector3.FORWARD * 2.0]
+
 var actor: EnemyCharacter
 var warning: MeshInstance3D
 var windup := 0.0
 var dash := 0.0
 var direction := Vector3.ZERO
 var dash_speed := 0.0
+var _patrol_origin := Vector3.INF
+var _patrol_point := 0
 
 func _init(host: EnemyCharacter) -> void:
 	actor = host
@@ -22,6 +26,35 @@ func safe_direction(desired: Vector3, distance: float = 0.7) -> Vector3:
 	if floor_hit.is_empty() or absf(floor_hit.position.y - actor.global_position.y) > 0.45:
 		return Vector3.ZERO
 	return desired.normalized()
+
+func patrol() -> bool:
+	if is_instance_valid(actor.found_player) or actor.has_boss_pursuit() or actor.uses_ranged_detection():
+		return false
+	if not actor.is_on_floor() or not actor.is_visible_in_tree() or not actor.movement_enabled:
+		return false
+	if not _patrol_origin.is_finite():
+		_patrol_origin = actor.global_position
+	var room_trigger := actor._room_trigger
+	for attempt in PATROL_OFFSETS.size():
+		var point: Vector3 = _patrol_origin + PATROL_OFFSETS[_patrol_point]
+		var inside_room := true
+		if is_instance_valid(room_trigger):
+			var room_point := room_trigger.to_local(point)
+			var half_size := (room_trigger.shape as BoxShape3D).size * 0.5
+			inside_room = absf(room_point.x) <= half_size.x and absf(room_point.z) <= half_size.z
+		var offset := point - actor.global_position
+		offset.y = 0.0
+		if inside_room and offset.length_squared() > 0.04:
+			var step := safe_direction(offset, minf(0.7, offset.length()))
+			if not step.is_zero_approx():
+				var speed := actor.movement_speed * 0.5
+				actor.velocity.x = step.x * speed
+				actor.velocity.z = step.z * speed
+				if absf(step.x) > 0.01:
+					actor.sprite.flip_h = step.x < 0.0
+				return true
+		_patrol_point = (_patrol_point + 1) % PATROL_OFFSETS.size()
+	return false
 
 func spacing(offset: Vector3, preferred: float) -> Vector3:
 	var radial := offset.normalized()

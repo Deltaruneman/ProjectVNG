@@ -36836,3 +36836,21 @@ Integration: existing player HP, hurt delivery, enemy death effects, drops and r
 
 ### Feature branch publication (2026-12-10)
 Commit scope for features/ChangeEnemyVision combines the two implementation groups immediately above, including their shared enemy script, regression adjustments, task and validation records, and this cumulative journal. Runtime evidence and known Castle fixture failures are recorded in each group. Existing map, wave, project-settings and Godot-cache edits are outside this publication.
+
+## Unengaged melee patrol (2026-12-10)
+Status: implemented and runtime-checked under Duy's enemy AI scope. Ordinary skeletal warriors, Wizard 2 and Castle melee elites walk at half movement speed between nearby waypoints anchored to their first idle position. They use their normal combat behavior upon target acquisition and resume patrol after target loss. Existing sentries and bosses retain their roles. Enemies that already roam use their own AI.
+
+Included files and purposes:
+- scenes/enemies/enemy_tactics.gd — Choose one of four waypoints within 2 m, reject points outside an authored room trigger, and reuse the collision and floor probe before setting patrol movement and facing.
+- scenes/enemies/skeleton/skeleton.gd — Run patrol for unengaged skeletal warriors, with the existing ranged and mini-boss exclusions.
+- scenes/enemies/arcane/arcane_enemy.gd — Run patrol in Wizard 2's unengaged walking or idle branch.
+- scenes/enemies/evolved/castle_elite.gd — Run patrol with the existing walk animation for unengaged melee elites.
+- tests/room_aggro_check.gd — Verify that the warrior patrols outside its detector in authored B1 Room2.
+- specs/001-integrate-basement-stage/tasks.md and validation.md — Record patrol scope, completed checks and limits.
+- docs/project-changes-2026-11-14.txt — Cumulative implementation and verification record.
+
+Integration: patrol uses each enemy's existing walk animation, movement speed, collision and floor detection. Targeting, engagement slots, attacks, wave configuration and room-clear logic retain their existing contracts. No map, player, save or production cache changes are included.
+
+Verification: isolated Godot 4.7.2 private-user project, rendered actual-scene fixture 15/15 and authored B1 Room2 aggro 15/15, also 15/15 headless. Fixed 60 FPS headless enemy tactics 40/40 and stationary caster checks 48/48. Final runs exited 0. Source/trial hashes match for all four changed runtime scripts and the changed fixture. Initial incomplete disposable project failed on missing dependencies and was replaced. The uncapped tactics run missed the Executioner warning timing threshold (39/40). Existing resource/UID and shutdown diagnostics remain. Full campaign and independent teammate review remain unverified.
+
+Commit scope: the eight files listed above on features/ChangeEnemyVision. The user requested a local commit only. Existing scene, wave, project settings and cache edits remain outside this commit.
