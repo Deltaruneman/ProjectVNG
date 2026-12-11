@@ -34,7 +34,19 @@ emission_energy_multiplier = 0.12
 size = Vector3(1.76, 0.06, 1.71)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_step"]
-size = Vector3(2, 0.68, 1.95)
+size = Vector3(3.35, 1.15, 3.3)
+
+[sub_resource type="StandardMaterial3D" id="EmberMaterial"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="EmberMesh"]
+material = SubResource("EmberMaterial")
+size = Vector3(0.048, 0.07, 0.048)
+
+[sub_resource type="Gradient" id="EmberColors"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.66, 0.24, 1, 1, 0.29, 0.06, 1, 0.63, 0.07, 0.02, 1)
 
 [node name="LavaTile" type="Area3D"]
 collision_layer = 0
@@ -46,7 +58,7 @@ script = ExtResource("1_tile")
 material_override = ExtResource("2_stone")
 mesh = ExtResource("3_frame")
 
-[node name="Pool" type="MeshInstance3D" parent="."]
+[node name="DangerFootprint" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.012, 0)
 material_override = SubResource("Molten")
 mesh = SubResource("Pool")
@@ -58,3 +70,21 @@ mesh = ExtResource("4_crust")
 [node name="StepArea" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.28, 0)
 shape = SubResource("BoxShape3D_step")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+position = Vector3(0, 0.08, 0)
+emitting = false
+amount = 18
+lifetime = 0.68
+randomness = 0.48
+mesh = SubResource("EmberMesh")
+emission_shape = 3
+emission_box_extents = Vector3(0.71, 0.02, 0.68)
+direction = Vector3(0, 1, 0)
+spread = 47.0
+gravity = Vector3(0, -4.2, 0)
+initial_velocity_min = 1.35
+initial_velocity_max = 2.45
+scale_amount_min = 0.55
+scale_amount_max = 1.15
+color_ramp = SubResource("EmberColors")

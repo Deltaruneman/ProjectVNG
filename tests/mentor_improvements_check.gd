@@ -291,7 +291,7 @@ func run() -> void:
 			await ticks(90)
 			check(room._locked_in and room.wave_spawner._started, "native room trigger engages wave under fog")
 			stage.get_node("RouteGuide")._update_goal()
-			check(stage.get_node("RouteGuide")._label.text.contains("Wave") and stage.get_node("RouteGuide")._label.text.contains("quái"), "objective displays native wave and remaining enemy progress")
+			check(stage.get_node("RouteGuide")._objective._message.text.contains("Đợt") and stage.get_node("RouteGuide")._objective._message.text.contains("quái"), "objective displays native wave and remaining enemy progress")
 			var shown := true
 			for enemy in room.get_node("Enemies").get_children():
 				if enemy is CharacterBody3D: shown = shown and not bool(enemy.get_meta("mentor_fog_hidden",false))

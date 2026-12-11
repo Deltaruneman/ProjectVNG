@@ -7,7 +7,7 @@ var _stage: Stage
 var _sprite: AnimatedSprite3D
 var _speech_text := ""
 var _context_label: Label3D
-var _automatic_dialogue := true
+var _automatic_dialogue := false
 var _spoken_hints: Dictionary = {}
 var _name_label: Label3D
 var _replay_label: Label3D

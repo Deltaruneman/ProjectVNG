@@ -4875,3 +4875,56 @@ User screenshot follow-up: the Castle B2 entry still showed its wooden door, and
 Moved the Castle/Castle B2 route arrow from overhead to 3 m ahead at ground height. Increased the Basement compact guide radius from 2 m to 3 m, retaining its smoothed heading.
 
 Static checks: new script/resource paths and TSCN node references were inspected; `git diff --check` passed. Godot was not launched and tests were not run, so portal framing, orientation, shader appearance, door interaction after presentation change and arrow readability while playing remain unverified. Existing `.godot` cache edits and unrelated fixture UID are preserved. No commit/push.
+
+## Chronos final-boss ending (2026-12-11)
+
+Status: implemented; runtime unverified. User reports all affected work is approved; this is not recorded as independent reviewer agreement.
+
+Implementation: a scene-local controller connects to the existing Chronos `defeated` signal with deferred delivery so the existing Summit callback can save victory/reward state first. It keeps the defeated pose visible, disables Player input/physics processing for the cutscene, takes over only this scene's camera rig, cycles the Summit-local duplicated sky/environment and sun through three Day/Night passes while the Player rises, then fades to black and reveals the title treatment already used by the main menu. Chronos, Player, camera, save, reward, gate and door scripts were not modified.
+
+Static inspection: verified the controller is referenced by `castle_summit.tscn`, uses the existing Chronos signal and title font, and only mutates the duplicated Environment resource for this stage. Scoped-diff review and `git diff --check` passed; Git emitted only the existing CRLF-to-LF normalization warning for the cumulative log. Godot was not launched; the requested actual-defeat sequence, flight framing, sky cycle, fade, logo hold and cleared-Summit reentry are unverified. No runtime errors can be reported. Existing unrelated `.godot` and UID working-tree changes remain preserved. No commit/push.
+
+## Scene/test cleanup proposal — 2026-12-11
+Status: proposal prepared and isolated smoke verified; source deletion is NOT implemented. Automatic approval review rejected the 310-file deletion because the broad candidate set requires explicit approval of the exact manifest. Approval question submitted with whole-list/demo-only/report-only choices; no reply recorded yet. No split deletion or indirect modification of original scenes was attempted.
+
+Inventory: 109 proposed scene removals (92 tests, 17 demos/previews/unreferenced scenes), 310 total tracked files including exclusive script/UID pairs and the obsolete visual-trial launcher; 871448 bytes (~851 KiB). Exact paths, reasons and SHA256 are in docs/validation/scene-cleanup-2026-12-11/removal-manifest.json; readable complete list in cleanup-review.txt. Removing paired fixtures also removes their runnable regression coverage; standalone SceneTree checks remain. All proposed files are recoverable from the existing Git baseline.
+
+Static checks: retained path, UID, dynamic-directory, global-class and embedded binary scene-path references protect dependencies. Mossy B3 doorway and its base script/shader, Garden farm controller, EnemyZone script, Dialogic, authoring mesh-library scenes and player-sheet assets remain. Audit/runner JS syntax and scoped git diff --check pass. Retained source hashes, incoming dirty/cache hashes, and copied retained runtime source hashes all match. All 310 proposals still exist in the source; none exists in the isolated candidate copy.
+
+Godot 4.7.2 headless, unique temporary project and private APPDATA/LOCALAPPDATA/user directory: editor import exit0; load+instantiate+free all98 retained non-vendor/non-authoring scenes,98pass/0failure/exit0; main-menu startup20frames exit0. No Script/Parse/Compile/Failed-loading errors in the three lanes. Instantiation does not run scene _ready or simulate campaign play. No generators were invoked or source caches/production saves modified.
+
+Observed diagnostics: import reports28 unrecognized-resource errors for existing output/git-remote-recovery-2026-12-04.git/hooks/*.sample backup files; not a clean import log despite exit0. Retained vendor UID fallback warnings and cheat-menu anchor warning appear. Main-menu shutdown reports2 leaked ObjectDB instances and1 resource still in use. Scene-load lane has no ERROR lines. Full campaign, actual travel/combat/collision/cinematic behavior, rendered visuals, Web/native exports, file-size/FPS gains and independent owner/reviewer acceptance are unverified. Existing legacy missing references remain documented in the baseline audit. No commit/push.
+
+Evidence: docs/validation/scene-cleanup-2026-12-11/README.txt indexes every artifact, runner and limitation; verification.json records exact checks. Source deletion and post-deletion recheck remain pending approval.
+
+
+## B1 Tutorial pass A (2026-12-11)
+Rendered Godot 4.7.2 in an isolated copy with private saves. Focused coverage uses the actual MainMenu, dialogue, Player and B1: fresh inactive pillar, room-entry guard, death before F, explicit F, single wave, Continue, completion/Skip and physical traversal to the Room2 trigger. The existing practice-wave fixture additionally covers actual attack/dash/parry/Book/cast and native death after F. It returned 66/68 with the same two early MOVE/JUMP assertions as the pre-change audit. The fresh-menu focused MOVE case passes. Keycap pilot passes Native and HTTP Web. Exact final Chromium PC and Android-style emulated touch fixture checks use real Parry and Interact input, resized embedding, loaded textures and Vietnamese font. Release starts at the real menu over HTTP. See the cumulative record for fixture counts and diagnostics.
+
+Final focused fixture: 20/20. Movement uses actual input through Exit1 to the Room2 trigger after the sample is defeated through the real HurtArea. The sample setup positions the player and seeds known skill purchases. Captures and logs are under ignored exported/. Frame-timing-only feedback assertion was checked immediately on F in the final run.
+
+## Tutorial refinement and B1–B2 Web QA (2026-12-11)
+- Chromium PC through local HTTP, private origin and save, final QA debug export: 29/29 with no script errors. Actual New Game and possession, HUD X/reopen, real spike and lava damage, health emphasis, four-second safe recovery and hit reset, explicit checkpoint/sample, single full heal and Continue, native three-hit wall, F and actual item grant, movement through Exit1 to Room2, real floor transition with B2 environment/fog/wave nodes, then QA ending. Fixture positions the Player at some checkpoints and trap centers, seeds the learned skill and later floor-clear flags, and uses actual HurtArea for sample defeat. Full human gameplay and every individual B2 effect are unverified.
+- Released ZIP separately. Production release preset preserved. QA-only preset copy includes B1/B1.5/B2 and shared dependencies, drops the top-level B3/Garden/Castle scenes and dev previews, and keeps SHA/ZIP integrity evidence. Release reaches title via HTTP. Earlier initialization error from a not-yet-started Player state was fixed before final verification. The isolated exporter still reports its safe-save diagnostic.
+
+Native QA regression 20/20 in Godot 4.7.2 Compatibility/ANGLE, including separate Pause Skip, first checkpoint/death and physical Room2 traversal.
+
+## Test-Fix-1 B1–B2 Web QA (2026-12-11)
+
+Final Chromium PC debug smoke over HTTP passed 43/43 with an isolated save. It used actual player actions, damage signals, chest grants, checkpoint interactions, movement through Exit1 into Room2 and transitions into B2 and the QA ending. The fixture placed the player for selected interactions, seeded the skill purchase, a second chest item and late-floor flags, and used the enemy HurtArea to finish the sample wave. It verified legacy checkpoint migration, legacy completed Continue without a repeat heal and resuming with the loot already received. No script error was logged around the cast or Room2 attack. Final Native practice edges passed 8/8. The release archive starts at the menu over HTTP. Full manual play and each individual B2 effect remain unverified.
+
+## Test-Fix-2 B1–B2 Web QA (2026-12-11)
+
+Chromium PC over HTTP with an isolated save passed 50/50 on the diagnostic build. This includes both real traps, one group receipt for two chest items, native B open and close before F, reload at the bag step, early loot, old checkpoint migration, DONE and full Skip, Exit1 into Room2, B2 loading and the QA ending. Fixture positioning and seeded skill, loot and late-floor flags shorten the route. The sample enemy was defeated through its actual HurtArea. The discrete Z cast near the dummy and Room2 melee logged no script error. The release export reached the main menu over HTTP. Full manual play and individual B2 effects remain unverified.
+
+Rendered Native practice edges passed 8/8 in Godot 4.7.2 Compatibility/ANGLE after a headless stage-load timeout. The full native wave fixture was updated for B open/close and was not run this pass.
+
+## Test-Fix-3 Shared traps and B1.5 (2026-12-11)
+
+Rendered Native hazard coverage passed 24/24. Chromium Web PC diagnostic passed 68/68 with an isolated save from the real menu through Room2, B2 and the QA ending. Fixture positioning and seeded skill/floor flags shorten the route. Walking and dashing both hit spikes for 0.5 internal HP (5 HP on the HUD), with safe short Hurt motion and one-second configured repeat. The first/repeat lava contact ticks measured 61/120 physics frames and 0.5 internal HP each. Approach and the separate ember status left HP unchanged. Verified both Tutorial skip paths, 160 actual two-item B1.5 rolls, native chest/inventory collection and Continue, two Book reset actions, and the B2 shared hazard visuals. The isolated release reaches the main menu over HTTP and CRC passed for the nine root files including index.html. Full manual play and individual B2 effects remain unverified.
+
+## Test-Fix-4 HUD and B1–B2 QA (2026-12-11)
+
+Rendered Godot 4.7.2 objective fixture passed 36/36 using only the panel checks at 1280×720, 720×720 and 720×1280 on both B1 and B2. Final Chromium Web PC diagnostic passed 40/40 with a private save. Compared both panel states at 960×540 and resized to 720×440. Both edges matched the HP frame at 116.4 logical units, opening held the header fixed, an unreachable marker removed yellow guidance, and clearing the actual Room2 changed 0/2 to 1/2 and targeted the boss. Exercised real clicks and Escape for settings and modal priority, New Game confirmation and B2 load. The fixture used controlled positioning, tutorial state and enemy damage to accelerate the route.
+
+The hot edge at 0.99 m from the center on Z caused 5 HUD HP per hit at 61 and 120 physics frames. Warning-only, spark-only, outside and vertically separated positions caused no damage. The B1 Lava lesson waited for actual HP loss and advanced after exit. All 192 two-item B1.5 night draws were distinct, covered the 11 permitted IDs and omitted the night bonus. Release started on HTTP and all nine ZIP files passed CRC. Physical devices and manual full-campaign play remain unverified.

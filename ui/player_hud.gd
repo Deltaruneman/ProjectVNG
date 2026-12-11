@@ -123,6 +123,7 @@ var _level_notice: Label
 var _book_badge: Label
 var _notice_tween: Tween
 var _skill_bar_frame: Control
+var _settings_gear: Button
 var _menu_shortcuts: Control
 var _potion_hud: Control
 var _viewport_ui_scale := 1.0
@@ -173,6 +174,7 @@ func _ready() -> void:
 		_build_skill_bar()
 		_build_quick_item()
 		_build_potion_hud()
+		_build_settings_gear()
 		_apply_viewport_layout()
 		GameManager.inventory_changed.connect(_refresh_quick_item)
 		GameSettings.changed.connect(_refresh_quick_item)
@@ -207,6 +209,39 @@ func set_skill_tree_open(open: bool) -> void:
 		child.visible = show_child
 	if not open and _player is Player:
 		_on_stamina_changed((_player as Player).stamina, Player.MAX_STAMINA)
+
+func health_frame_bounds() -> Rect2:
+	return _bar.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _bar.size)
+
+
+func _build_settings_gear() -> void:
+	_settings_gear = Button.new()
+	_settings_gear.name = "SettingsGear"
+	_settings_gear.tooltip_text = "Cài đặt"
+	_settings_gear.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("201d26") if state == "hover" else Color("09080c")
+		style.border_color = Color("f1edf4")
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(4)
+		_settings_gear.add_theme_stylebox_override(state, style)
+	_settings_gear.pressed.connect(PauseMenu.open_gameplay_settings)
+	_settings_gear.draw.connect(_draw_settings_gear)
+	add_child(_settings_gear)
+
+
+func _draw_settings_gear() -> void:
+	var center := _settings_gear.size * 0.5
+	var outline := PackedVector2Array()
+	for tooth in 8:
+		for index in 4:
+			var angle := (tooth + 0.25 * index) * TAU / 8.0
+			var radius := 5.8 if index == 0 or index == 3 else 7.5
+			outline.append(center + Vector2.from_angle(angle) * radius)
+	outline.append(outline[0])
+	_settings_gear.draw_polyline(outline, Color.WHITE, 1.25, true)
+	_settings_gear.draw_arc(center, 2.65, 0.0, TAU, 16, Color.WHITE, 1.25, true)
 
 
 func _process(delta: float) -> void:
@@ -912,8 +947,8 @@ func _build_status_strip() -> void:
 	_status_strip.visible = false
 	_status_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_status_strip)
-	var border_colors := [Color("ffad66"), Color("8de7c1"), Color("89d9ff")]
-	for index in 3:
+	var border_colors := [Color("ffad66"), Color("8de7c1"), Color("89d9ff"), Color("ff9059")]
+	for index in border_colors.size():
 		var chip := PanelContainer.new()
 		chip.visible = false
 		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1121,6 +1156,11 @@ func _apply_viewport_layout() -> void:
 	var available_scale := (viewport_size.x - 24.0) / maxf(hud_width, 1.0)
 	_viewport_ui_scale = maxf(0.1, minf(reference_scale, available_scale))
 	transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
+	if _settings_gear != null:
+		# The attack circle reaches closest to this corner in landscape.
+		var beside_attack := _using_mobile_hud and viewport_size.x > viewport_size.y
+		_settings_gear.size = Vector2.ONE * (25.0 if beside_attack else 30.0)
+		_settings_gear.position = (viewport_size - Vector2.ONE * 3.0) / _viewport_ui_scale - _settings_gear.size
 	if _level_notice_canvas != null:
 		_level_notice_canvas.transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
 	if _experience_canvas != null:

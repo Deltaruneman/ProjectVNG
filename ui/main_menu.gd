@@ -392,6 +392,8 @@ func _build_confirmation() -> void:
 	confirmation_start.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ART.style_button(confirmation_back)
 	ART.style_button(confirmation_start)
+	_center_confirmation_caption(confirmation_back)
+	_center_confirmation_caption(confirmation_start)
 	actions.add_child(confirmation_back)
 	actions.add_child(confirmation_start)
 
@@ -533,6 +535,21 @@ func _button(value: String, action: Callable) -> Button:
 	button.mouse_entered.connect(func(): _play_ui_tone(620.0, 0.035))
 	return button
 
+
+func _center_confirmation_caption(button: Button) -> void:
+	var decoration := TextureRect.new()
+	decoration.texture = button.icon
+	decoration.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	decoration.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	decoration.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.icon = null
+	button.add_child(decoration)
+	decoration.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
+	decoration.offset_left = 20
+	decoration.offset_right = 40
+	decoration.offset_top = -10
+	decoration.offset_bottom = 10
+
 func _play_ui_tone(frequency: float, duration: float) -> void:
 	var audio := AudioStreamPlayer.new()
 	var wave := AudioStreamWAV.new()
@@ -631,7 +648,7 @@ func _set_confirmation_copy(title: String, message: String, action_text: String,
 	_confirmation_checkpoint.visible = show_checkpoint
 	confirmation_back.show()
 	confirmation_back.set_meta("base_text", "Quay lại")
-	confirmation_back.text = "    Quay lại"
+	confirmation_back.text = "Quay lại"
 	confirmation_start.set_meta("base_text", action_text)
 	confirmation_start.text = action_text
 	confirmation_panel.set_meta("action", "new_game")

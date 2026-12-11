@@ -18,7 +18,7 @@ func run() -> void:
 	check(lesson.step == 0 and lesson._hud.visible, "fresh run shows unavoidable current practice objective")
 	check(get_first_node_in_group("control_guide") == null and not player.get_node("Hud").has_node("GuideLayer"), "superseded guide/card/question button are absent while new practice guide remains")
 	check(not lesson._gate.is_open and not lesson._spawner._started, "no early wave and practice exit locked")
-	check(not stage.get_node("RouteGuide")._label.visible and not stage.get_node("RouteGuide")._arrow.visible, "main route cannot contradict the practice objective")
+	check(not stage.get_node("RouteGuide")._objective.visible and not stage.get_node("RouteGuide")._arrow.visible, "main route cannot contradict the practice objective")
 	await probe(lesson._gate, true, "before practice")
 	for size in [Vector2i(1280,720),Vector2i(720,720),Vector2i(720,1280),Vector2i(1280,720)]:
 		root.size = size
@@ -97,8 +97,25 @@ func run() -> void:
 	await action_key("active_skill_1")
 	for i in 120:
 		await ticks(1)
-		if lesson.step == 7: break
-	check(lesson.step == 7 and player.get_active_skill_cooldown_for_id("active_wind_1") > 0, "native successful bound-key spell cast completes step7")
+		if lesson.step == 10: break
+	check(lesson.step == 10 and player.get_active_skill_cooldown_for_id("active_wind_1") > 0, "native bound-key spell cast leads to spike trial")
+	# The wave fixture starts from a previously claimed chest and declines the two trap trials.
+	manager.flags["chest_loot:basement_b1_secret"] = {"items": ["healing_potion"], "claimed": ["0"]}
+	manager.flags["b1_secret_wall_broken"] = true
+	for trial in [10, 11]:
+		if lesson.step == trial:
+			await idle()
+			lesson.skip_trap_step()
+			await ticks(45)
+	for frame in 120:
+		if lesson.step == 13: break
+		await ticks(1)
+	check(lesson.step == 13, "previously claimed chest leads to inventory lesson")
+	await key(KEY_B)
+	await ticks(8)
+	check(InventoryMenu.is_open and lesson.step == 13, "native B opens inventory without advancing until closed")
+	await key(KEY_B)
+	await ticks(12)
 	if lesson.step != 7:
 		quit(1)
 		return
@@ -120,7 +137,7 @@ func run() -> void:
 	check(lesson._checkpoint.overlaps_body(player), "native walk arrives inside real checkpoint interaction")
 	await press_f()
 	await ticks(45)
-	check(lesson.step == 8 and lesson._spawner._started, "actual F at checkpoint begins exactly one sample wave after all7steps")
+	check(lesson.step == 8 and lesson._spawner._started, "actual F at checkpoint begins exactly one sample wave")
 	check(manager._checkpoint_progress.unlocked_skills.has("active_wind_1"), "checkpoint snapshots learned spell before combat retry")
 	check(not lesson._dummy.visible and not lesson._dummy.is_in_group("enemies"), "dummy removed from combat autoaim during wave")
 	var pending: int = lesson._spawner._pending_spawns
@@ -175,7 +192,7 @@ func run() -> void:
 	check(lesson._dummy.visible and lesson._dummy.is_in_group("enemies"), "practice dummy restored after encounter")
 	await probe(lesson._gate,false,"after completed sample")
 	await ticks(15)
-	check(stage.get_node("RouteGuide")._label.visible, "normal main objective resumes after practice")
+	check(stage.get_node("RouteGuide")._objective.visible, "normal main objective resumes after practice")
 	await capture("practice-complete")
 	await manager.save_game()
 	manager.flags["b1_practice_v2"] = {"step": 0}

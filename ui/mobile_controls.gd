@@ -9,6 +9,8 @@ const JOYSTICK_DIAMETER := 100.0
 const JOYSTICK_DEADZONE := 0.12
 const ATTACK_AIM_DEADZONE := 0.3
 const FARM_CONTROLLER_PATH := "res://levels/sketch/farm_controller.gd"
+const TUTORIAL_INTERACT_ICON := preload("res://assets/ui/hud_symbols/check-v1.png")
+const TUTORIAL_PARRY_ICON := preload("res://assets/ui/arcana/icon-shield.png")
 
 const ACTION_BUTTONS := [
 	{"action": "ui_cancel", "label": "DỪNG", "size": 34.0, "group": "utility", "column": 0},
@@ -54,6 +56,10 @@ var _base_texture: Texture2D
 var _handle_texture: Texture2D
 var _button_texture: Texture2D
 var _button_pressed_texture: Texture2D
+var _tutorial_action := ""
+var _tutorial_highlight: TextureRect
+var _tutorial_tween: Tween
+var _tutorial_pressed := false
 
 
 func _ready() -> void:
@@ -75,6 +81,14 @@ func _ready() -> void:
 	_handle_texture = _load_pack_texture(JOYSTICK_HANDLE_PATH)
 	_create_joystick()
 	_create_action_buttons()
+	_tutorial_highlight = TextureRect.new()
+	_tutorial_highlight.name = "TutorialHighlight"
+	_tutorial_highlight.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_tutorial_highlight.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tutorial_highlight.self_modulate = Color(1.0, 0.73, 0.22, 0.96)
+	_tutorial_highlight.z_index = -1
+	_tutorial_highlight.hide()
+	add_child(_tutorial_highlight)
 	get_viewport().size_changed.connect(_layout_controls)
 	_layout_controls()
 
@@ -269,7 +283,43 @@ func _toggle_more_controls() -> void:
 	_more_label.text = "−" if _more_expanded else "+"
 
 
+func set_tutorial_action(action: String) -> void:
+	_tutorial_action = action
+
+
+func _refresh_tutorial_highlight(available: bool) -> void:
+	if _tutorial_highlight == null:
+		return
+	var is_move := _tutorial_action == "move"
+	var button := _button_nodes.get(_tutorial_action) as TouchScreenButton
+	_tutorial_highlight.visible = available and (is_move or (button != null and button.visible))
+	if not _tutorial_highlight.visible:
+		return
+	var center: Vector2
+	var diameter: float
+	if is_move:
+		center = _joystick_zone.position + _joystick_zone.size * 0.5
+		diameter = _joystick_zone.size.x
+	else:
+		center = _button_centers[_tutorial_action]
+		diameter = _button_sizes[_tutorial_action]
+	_tutorial_highlight.texture = _base_texture if is_move else _button_texture
+	_tutorial_highlight.size = Vector2.ONE * diameter * 1.28
+	_tutorial_highlight.pivot_offset = _tutorial_highlight.size * 0.5
+	_tutorial_highlight.position = center - _tutorial_highlight.pivot_offset
+	var pressed := _joystick_touch_index != -1 if is_move else Input.is_action_pressed(_tutorial_action)
+	if pressed == _tutorial_pressed:
+		return
+	_tutorial_pressed = pressed
+	if _tutorial_tween != null:
+		_tutorial_tween.kill()
+	_tutorial_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tutorial_tween.tween_property(_tutorial_highlight, "scale", Vector2.ONE * (0.93 if pressed else 1.0), 0.1)
+
+
 func _is_primary_action(action: String) -> bool:
+	if action == "parry" and _tutorial_action == action:
+		return true
 	if action in ["ui_cancel", "inventory", "skill_tree", "quick_item", "attack", "dash", "interact", "active_skill_1"]:
 		return true
 	if action in ["active_skill_2", "ultimate"] and is_instance_valid(_presentation_hud):
@@ -361,6 +411,9 @@ func _refresh_button_visuals() -> void:
 		var diameter := float(_button_sizes[action])
 		var icon := _button_icons[action] as TextureRect
 		icon.texture = data.get("icon") as Texture2D
+		if icon.texture == null and action == _tutorial_action:
+			if action == "interact": icon.texture = TUTORIAL_INTERACT_ICON
+			if action == "parry": icon.texture = TUTORIAL_PARRY_ICON
 		icon.size = Vector2.ONE * diameter * 0.5
 		icon.position = center - icon.size * 0.5 - Vector2(0.0, diameter * 0.08)
 		var cooldown := str(data.get("cooldown", ""))
@@ -553,6 +606,7 @@ func _physics_process(delta: float) -> void:
 			_button_nodes[action].set_process_input(false)
 		_button_labels[action].visible = enabled
 	_refresh_button_visuals()
+	_refresh_tutorial_highlight(available)
 	if not available:
 		_cancel_touches()
 		return

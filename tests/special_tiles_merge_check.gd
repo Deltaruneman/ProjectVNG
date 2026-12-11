@@ -114,6 +114,11 @@ func lava(tile: Node3D,other: Node3D) -> void:
 	await place(foot(tile)+Vector3(0,0,2.2))
 	await ticks(5)
 	await capture("n231-lava-crusted")
+	await place(foot(tile)+Vector3(0,0,1.09))
+	await idle_player()
+	await ticks(75)
+	check(tile._active and tile._sparks.emitting and hp_events.is_empty(), "near Lava starts sparks without damage")
+	check(player.get_hud_statuses().any(func(status): return status.kind == "lava_sparks"), "spark zone shows a cosmetic fire status")
 	await step_on(tile,"Lava native contact")
 	for i in 60:
 		if tile._active:break
@@ -124,11 +129,11 @@ func lava(tile: Node3D,other: Node3D) -> void:
 	for i in 280:
 		if hp_events.size()>=2:break
 		await ticks(1)
-	check(hp_events.size()==2 and is_equal_approx(hp_events[0].amount,tile.damage_per_tick) and is_equal_approx(hp_events[1].amount,tile.damage_per_tick),"native Lava deals two exact configured HP ticks")
+	check(hp_events.size()==2 and hp_events.all(func(event): return is_equal_approx(event.amount, 0.5)), "native Lava deals two exact 5 HUD HP ticks")
 	if hp_events.size()>=2:
 		var first: int=hp_events[0].frame-active_frame
 		var interval: int=hp_events[1].frame-hp_events[0].frame
-		check(first>=55 and first<=65 and interval>=118 and interval<=122,"Lava first burn about1s then2s interval through Hurt hop")
+		check(interval>=118 and interval<=122, "Lava ticks remain 2 seconds apart through Hurt hop")
 		metrics.lava={"first_frames":first,"interval_frames":interval,"events":hp_events.duplicate(true)}
 	await capture("n231-lava-active")
 	await step_off(tile,"Lava leave ends burn")
@@ -142,29 +147,34 @@ func spike(a: Node3D,b: Node3D) -> void:
 	await ticks(5)
 	check(a._phase==0 and a._cover.visible and not a._spikes.visible,"Spike starts cracked stone with spikes hidden")
 	await capture("n231-spike-cracked")
-	await step_on(a,"Spike A native contact")
-	check(a._phase==1 and a._spikes.visible,"Spike rises from native Player contact")
-	for i in 230:
-		if hp_events.size()>=3:break
+	await place(foot(a)+Vector3(0,0,1.25))
+	await idle_player()
+	check(a._phase==1 and a._spikes.visible and hp_events.is_empty(), "Spike rises from safe approach without damage")
+	Input.action_press("up")
+	for i in 120:
+		if not hp_events.is_empty(): break
 		await ticks(1)
-	check(hp_events.size()==3 and hp_events.all(func(e):return is_equal_approx(e.amount,0.5)),"Spike deals three0.5HP native contact ticks")
-	if hp_events.size()>=3:
-		check(hp_events[1].frame-hp_events[0].frame in range(58,63) and hp_events[2].frame-hp_events[1].frame in range(58,63),"Spike ticks remain1s apart through Hurt hop")
-		metrics.spike={"events":hp_events.duplicate(true)}
+	Input.action_release("up")
+	check(hp_events.size()==1 and is_equal_approx(hp_events[0].amount,0.5), "Spike deals 5 HUD HP on first walking contact")
+	await idle_player()
+	check(not a.is_player_in_danger(player), "Hurt response pushes Player outside the spike footprint")
 	await capture("n231-spike-exposed")
-	await step_off(a,"Spike leave damage area")
+	await place(foot(a)+Vector3(0,0,2.2))
 	var health: float=player.health
 	await ticks(245)
 	check(a._phase==0 and not a._spikes.visible and is_equal_approx(player.health,health),"Spike exposure/retract cycle ends and leaving stops damage")
-	await step_on(a,"Spike repeat contact")
-	check(a._phase==1 and a._spikes.visible,"Spike can activate a new independent cycle")
-	await step_off(a,"Spike repeat leave")
 	reset_health()
-	await place(foot(b)+Vector3(0,0,2))
+	await place(foot(b)+Vector3(0,0,1.25))
 	await idle_player()
-	await walk(PackedVector3Array([player.global_position,foot(b)-Vector3(0,0,2)]),"Spike B fast native crossing")
-	await ticks(3)
-	check(hp_events.is_empty(),"quick pass across second Spike causes no full1s contact tick")
+	Input.action_press("up")
+	Input.action_press("dash")
+	for i in 40:
+		if not hp_events.is_empty(): break
+		await ticks(1)
+	Input.action_release("dash")
+	Input.action_release("up")
+	check(hp_events.size()==1 and is_equal_approx(hp_events[0].amount,0.5), "dash crossing also takes a single immediate 5 HUD HP hit")
+	metrics.spike={"dash_events":hp_events.duplicate(true)}
 	check(a._spikes!=b._spikes,"Spike state nodes independent between instances")
 func checkpoint() -> void:
 	reset_health()

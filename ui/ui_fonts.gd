@@ -2,8 +2,8 @@ extends RefCounted
 ## One bundled text family for headings/body; explicit symbol fallbacks work on Web.
 const SYMBOLS := preload("res://assets/fonts/NotoSymbols/NotoSansSymbols2-Regular.ttf")
 const SYMBOLS_TEXT := preload("res://assets/fonts/NotoSymbols/NotoSansSymbols.ttf")
-const BODY := preload("res://assets/fonts/Noto/NotoSans.ttf")
-const TITLE := BODY
+const BODY := preload("res://assets/fonts/BeVietnamPro/BeVietnamPro-Regular.ttf")
+const TITLE := preload("res://assets/fonts/Cormorant/cormorant_title.tres")
 
 static func install() -> void:
 	ThemeDB.fallback_font = BODY
@@ -18,3 +18,5 @@ static func install() -> void:
 			fallback.set_cache_ascent(0, size, body.get_ascent(size))
 			fallback.set_cache_descent(0, size, body.get_descent(size))
 	body.fallbacks = [SYMBOLS, SYMBOLS_TEXT]
+	var title: FontVariation = TITLE
+	title.fallbacks = [SYMBOLS, SYMBOLS_TEXT]

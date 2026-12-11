@@ -507,6 +507,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 [node name="Checkpoint_start" parent="B1" unique_id=1289772626 instance=ExtResource("r_checkpoint")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, 13)
 id = "f1_start"
+activate_on_contact = false
 
 [node name="Decor" parent="B1" unique_id=728979196 instance=ExtResource("n160_layout")]
 
@@ -835,6 +836,9 @@ transform = Transform3D(0.59598225, 0, -0.17089516, 0, 0.62, 0, 0.17089516, 0, 0
 script = ExtResource("dc_prop")
 model = ExtResource("n187_barrels")
 collision_size = Vector3(1.84, 1.72, 0.99)
+
+[node name="TutorialChestTarget" type="Marker3D" parent="B1_5" unique_id=1834932884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 1, 14)
 
 [node name="SecretChest" parent="B1_5" unique_id=1197432655 instance=ExtResource("n187_chest")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 1, 14)

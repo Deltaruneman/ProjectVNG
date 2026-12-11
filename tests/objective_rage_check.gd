@@ -19,12 +19,19 @@ func run() -> void:
 			route._update_goal()
 			await ticks(2)
 			var meter := stage.player.get_node("Hud/RageMeter") as Control
-			var label := route._label as Label
+			var panel := route._objective as PanelContainer
 			var rage_rect := shown(meter)
-			var objective_rect := shown(label)
-			check(label.visible and objective_rect.position.y > rage_rect.end.y, "B%d objective below HP/rage at %s" % [floor,size])
-			check(objective_rect.position.y - rage_rect.end.y <= 8.1 and absf(objective_rect.position.x-rage_rect.position.x)<0.5, "objective has close gap and matching HUD left inset")
+			var frame: Rect2 = stage.player.get_node("Hud").health_frame_bounds()
+			var objective_rect := shown(panel)
+			check(panel.visible and objective_rect.position.y > rage_rect.end.y, "B%d objective below HP/rage at %s" % [floor,size])
+			check(absf(objective_rect.position.x-frame.position.x)<0.5 and absf(objective_rect.end.x-frame.end.x)<0.5, "objective matches both outside HP edges")
 			check(not objective_rect.intersects(rage_rect) and Rect2(Vector2.ZERO,root.get_visible_rect().size).encloses(objective_rect), "wrapped objective fits viewport without rage overlap")
+			check(not panel._body.visible, "objective starts collapsed and stays collapsed across resize")
+			panel._header.button_pressed = true
+			await ticks(4)
+			var expanded_rect := shown(panel)
+			check(expanded_rect.position.is_equal_approx(objective_rect.position) and is_equal_approx(expanded_rect.size.x, objective_rect.size.x) and expanded_rect.size.y > objective_rect.size.y, "objective opens downward without moving or widening")
+			panel._header.button_pressed = false
 			check(get_first_node_in_group("control_guide") == null, "legacy guide stays absent")
 			await capture("n206-b%d-objective-%dx%d" % [floor,size.x,size.y])
 	root.size = Vector2i(1280,720)

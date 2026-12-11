@@ -156,3 +156,35 @@ AC/checks add: no context targets => both hidden even expanded; enter/exit/disab
 [x] MANG/DUNG hidden without valid context even expanded. Actual grab/held throw, enabled interaction areas, current farm actionable hints, recoverable weapons and stair cancel drive visibility. No map/enemy/player gameplay implementation edits.
 [x] Exact final disposable native Godot4.7.2 Compatibility/ANGLE Player/HUD/touch fixture152/152, five-size expanded geometry and actual bag/book/pause/carry/throw/area/farm/weapon/stair behavior. Final screenshots inspected. Seven runtime hashes match; fixture differs only in private-user guard. git diff --check completed before documentation finalization; final scoped check recorded in evidence.
 [ ] Physical devices/Safari/Web, safe areas/natural campaign/full export/performance and independent reviewer acceptance unverified. Existing warnings/shutdown diagnostics retained. Farm visibility reads current F: actionable-prompt contract. No commit/push; detailed historical failures/timing corrections and evidence inventory in docs/validation/mobile-moba-2026-12-10/.
+
+
+## B1 Tutorial pass A (2026-12-11)
+- [x] Highlight the real lesson action and expose Parry with the extended group closed during PARRY. Restore ordinary layout at the next step, on Skip, and outside practice.
+- [x] Validate the live Parry and DÙNG hit areas in an emulated Android Chromium Web session and resize the existing embedded canvas. Physical device review remains open.
+
+## Compact B1 Tutorial brief (2026-12-11)
+- [x] Pin the brief to the screen edge and preserve current touch-action highlighting. Full Skip moves to Pause.
+- [x] Check Android-style touch emulation in landscape and portrait. Physical device review remains open.
+
+## Test-Fix-1 Guide and spotlight (2026-12-11)
+- [x] Compact embedded Guide, separate melee count and single-line feedback.
+- [x] Move the Book spotlight Skip away from the fullscreen corner.
+- [ ] Physical iPhone/Safari verification remains open.
+
+## Test-Fix-2 Guide and Inventory (2026-12-11)
+
+- [x] Center the shared Guide and fit both existing Skip captions without moving or reskinning their controls. Use the existing highlighted TÚI action for the new lesson.
+- [x] Verify both embedded orientations, both Skip captions and a real touch on the Inventory HUD control in Chromium emulation.
+- [ ] Check iPhone/Safari layout and reported reloads on a physical device.
+
+## Test-Fix-3 Trial Skip and Book reset (2026-12-11)
+
+- [x] Center the existing trial Skip caption and use current HUD art and Noto Sans for the skill reset prompt.
+- [x] Validate both embedded Chromium orientations and tap Quay lại, Hoàn điểm and trial/whole Tutorial Skip in the isolated fixture.
+- [ ] Verify layout and reload behavior on a physical iPhone separately.
+
+## Test-Fix-4 Mobile HUD controls (2026-12-11)
+
+- [x] Keep objective edges aligned with HP and avoid the joystick, attack hit area and existing utility buttons when resizing.
+- [x] Check touch expansion and settings entry/exit on an embedded Chromium mobile viewport.
+- [ ] Physical iPhone/Safari verification remains separate.

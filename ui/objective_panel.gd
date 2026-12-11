@@ -1,0 +1,142 @@
+extends PanelContainer
+## Main route disclosure. The anchor is the displayed outer health frame.
+
+const FONT := preload("res://assets/fonts/Noto/NotoSans.ttf")
+const GOLD := Color("ffe8c0")
+const BORDER := Color("9e885f")
+const HEALTH_GAP := 72.0 # HUD design units below the outer HP frame.
+const HEADER_HEIGHT := 27.0
+
+var _header: Button
+var _body: VBoxContainer
+var _count: Label
+var _message: Label
+var _chevron: Line2D
+var _expanded := false
+
+
+func _ready() -> void:
+	name = "MainObjective"
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = Color("211b2df8")
+	panel.border_color = BORDER
+	panel.set_border_width_all(1)
+	panel.set_corner_radius_all(4)
+	panel.set_content_margin_all(1.0)
+	add_theme_stylebox_override("panel", panel)
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation", 0)
+	add_child(column)
+
+	_header = Button.new()
+	_header.name = "ObjectiveHeader"
+	_header.custom_minimum_size.y = HEADER_HEIGHT
+	_header.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_header.toggle_mode = true
+	_header.tooltip_text = "Mục tiêu"
+	for state in ["normal", "pressed", "hover", "hover_pressed", "focus"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("ffffff0c") if state in ["hover", "hover_pressed", "focus"] else Color.TRANSPARENT
+		style.set_corner_radius_all(3)
+		_header.add_theme_stylebox_override(state, style)
+	column.add_child(_header)
+	var title := _label("Mục tiêu", 13, GOLD, true)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_header.add_child(title)
+	title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	title.offset_left = 24.0
+	title.offset_right = -9.0
+	_chevron = Line2D.new()
+	_chevron.position = Vector2(11, HEADER_HEIGHT * 0.5)
+	_chevron.width = 1.6
+	_chevron.default_color = GOLD
+	_chevron.antialiased = true
+	_header.add_child(_chevron)
+	_header.toggled.connect(_set_expanded)
+
+	_body = VBoxContainer.new()
+	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_body.add_theme_constant_override("separation", 0)
+	column.add_child(_body)
+	var divider := ColorRect.new()
+	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	divider.color = Color("9e885f75")
+	divider.custom_minimum_size.y = 1
+	_body.add_child(divider)
+	var inset := MarginContainer.new()
+	inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for edge in ["left", "right", "top", "bottom"]:
+		inset.add_theme_constant_override("margin_" + edge, 9 if edge in ["left", "right"] else 5)
+	_body.add_child(inset)
+	var detail := VBoxContainer.new()
+	detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	detail.add_theme_constant_override("separation", 3)
+	inset.add_child(detail)
+	var progress := HBoxContainer.new()
+	progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	detail.add_child(progress)
+	var route := _label("Tuyến chính", 11, GOLD)
+	route.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	route.clip_text = true
+	progress.add_child(route)
+	_count = _label("", 11, GOLD, true)
+	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	progress.add_child(_count)
+	_message = _label("", 11, Color("e1d9eb"))
+	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail.add_child(_message)
+	_set_expanded(false)
+	hide()
+
+
+func _label(caption: String, font_size: int, color: Color, bold := false) -> Label:
+	var label := Label.new()
+	label.text = caption
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if bold:
+		var strong := FontVariation.new()
+		strong.base_font = FONT
+		strong.variation_embolden = 0.55
+		label.add_theme_font_override("font", strong)
+	else:
+		label.add_theme_font_override("font", FONT)
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+
+func _set_expanded(expanded: bool) -> void:
+	_expanded = expanded
+	_body.visible = expanded
+	_chevron.points = PackedVector2Array([Vector2(-4, -2), Vector2(0, 2), Vector2(4, -2)]) if expanded \
+		else PackedVector2Array([Vector2(-2, -4), Vector2(2, 0), Vector2(-2, 4)])
+	_fit_height.call_deferred()
+
+
+func present(completed: int, total: int, message: String) -> void:
+	var progress := "%d/%d phòng" % [completed, total]
+	if _count.text != progress:
+		_count.text = progress
+	if _message.text != message:
+		_message.text = message
+		_fit_height.call_deferred()
+
+
+func anchor_to(health_frame: Rect2, hud_scale: float) -> void:
+	var bounds := get_canvas_transform().affine_inverse() * health_frame
+	scale = Vector2.ONE * hud_scale
+	position = bounds.position + Vector2(0, bounds.size.y + HEALTH_GAP * hud_scale)
+	# Leave the bottom-left thumb zone clear with the larger mobile HUD.
+	var view := get_viewport_rect().size
+	if view.x > view.y:
+		position.y = minf(position.y, view.y * 0.235)
+	var width := bounds.size.x / hud_scale
+	if not is_equal_approx(size.x, width):
+		size.x = width
+		_fit_height.call_deferred()
+
+
+func _fit_height() -> void:
+	size.y = get_combined_minimum_size().y

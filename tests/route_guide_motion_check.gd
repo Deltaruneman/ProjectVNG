@@ -80,7 +80,7 @@ func run() -> void:
 	var room: Node = stage.get_node("B2/Room1")
 	room._locked_in = true
 	route._update_goal()
-	check(not route._arrow.visible and route._label.text.contains("Wave"), "engaged combat retains wave objective and hides arrow")
+	check(not route._arrow.visible and route._objective._message.text.contains("Đợt"), "engaged combat retains wave objective and hides arrow")
 	room._locked_in = false
 	route._update_goal()
 	check(route._arrow.visible, "leaving suppression restores marker")

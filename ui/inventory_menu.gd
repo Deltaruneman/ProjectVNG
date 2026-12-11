@@ -20,6 +20,9 @@ class InventorySlotGlyph extends Control:
 		var artwork: Texture2D = preload("res://ui/arcana_theme.gd").icon(str(names.get(kind,"inventory")))
 		draw_texture_rect(artwork,Rect2(Vector2(8,8),Vector2(48,48)),false,Color(1,1,1,0.65))
 
+signal menu_opened
+signal menu_closed
+
 var is_open := false
 var page := "equipment"
 var selected := ""
@@ -289,7 +292,8 @@ func _layout() -> void:
 func _reflow_grids() -> void:
 	for node in _list.get_children():
 		if node is GridContainer:
-			node.columns = clampi(int((_list.get_parent().size.x + 8) / 96.0), 1, 6)
+			var cell := (_farm_tile_size().x + 8.0) if node.name == "FarmItemsGrid" else 96.0
+			node.columns = clampi(int((_list.get_parent().size.x + 8) / cell), 1, 6)
 
 func _input(event: InputEvent) -> void:
 	if event.is_echo():
@@ -331,6 +335,7 @@ func open_menu(target: String = "equipment") -> bool:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.show()
 	_refresh()
+	menu_opened.emit()
 	return true
 
 func close_menu() -> void:
@@ -344,6 +349,7 @@ func close_menu() -> void:
 	is_open = false
 	_closing = false
 	Input.mouse_mode = _previous_mouse
+	menu_closed.emit()
 
 func _show_page(target: String) -> void:
 	if target == "trade":
@@ -608,11 +614,20 @@ func _tile_region(control: Control, tile: Control, left: float, top: float, righ
 	control.offset_top = top
 	control.offset_bottom = bottom
 
+# Tile sized to its longest caption so no label is trimmed and no space is wasted.
+func _farm_tile_size() -> Vector2:
+	var font: Font = preload("res://ui/ui_fonts.gd").BODY
+	var widest := 0.0
+	for crop: String in FARM_CROPS:
+		for prefix in ["Hạt · ", "Nông · "]:
+			widest = maxf(widest, font.get_string_size(prefix + str(FARM_CROPS[crop]), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x)
+	return Vector2(maxf(88.0, ceilf(widest) + 12.0 + 10.0), 92.0)
+
 func _farm_tile(parent: Control, kind: String, crop: String, count: int) -> void:
 	var id := "farm:%s:%s" % [kind, crop]
 	var tile := _button(parent, "", _select.bind(id))
 	tile.name = "Farm_%s_%s" % [kind, crop]
-	tile.custom_minimum_size = Vector2(88, 88)
+	tile.custom_minimum_size = _farm_tile_size()
 	tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		if count == 0:

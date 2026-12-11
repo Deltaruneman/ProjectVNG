@@ -47,6 +47,6 @@ func _collect(player: BaseCharacter) -> void:
 	GameManager.flags[reward_key] = state
 	if item_id.is_empty():
 		GameManager.award_experience(GameManager.PROGRESSION.EXP_PER_POINT, "%s:%d" % [reward_key, reward_index])
-	else:
-		GameManager.grant_item(item_id)
+	elif not GameManager.grant_item(item_id).is_empty():
+		GameManager.chest_item_received.emit(reward_key, item_id)
 	queue_free()
