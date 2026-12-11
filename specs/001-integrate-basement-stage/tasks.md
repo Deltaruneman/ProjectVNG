@@ -3759,3 +3759,43 @@ Acceptance: removed scenes have no incoming references from retained runtime/too
 - [x] Dependency inventory:109 scenes/310tracked files/871448bytes; exact removal-manifest.json and readable cleanup-review.txt.
 - [x] Isolated Godot4.7.2 headless import exit0, retained scene load/instantiate98/98 exit0, main-menu20frames exit0; source and incoming cache hashes unchanged. Diagnostics/limits in validation.md; no campaign/visual/FPS/export acceptance.
 - [ ] Delete approved manifest in source and perform post-deletion reference/diff/hash checks. Automatic approval review blocked the broad310-file deletion pending explicit confirmation of the concrete list; question submitted. All310files remain present. No independent teammate/reviewer agreement claimed.
+
+
+## B1 Tutorial pass A (2026-12-11)
+- [x] Replace automatic lesson dialogue with a visible brief, live input labels, a target arrow and context emphasis on the existing touch HUD. Keep opening story, Book spotlight, lesson predicates and Skip.
+- [x] Require explicit activation for B1's starter pillar, retain named fallback spawn, and prevent Room1 entry from creating an initial rollback snapshot.
+- [x] Export with the repository Web preset and check keyboard/touch accessibility in the embedded canvas. See validation and the cumulative change record.
+- [ ] Physical mobile/Safari, player review and pass B exploration are separate.
+
+## Tutorial refinement and B1–B2 Web QA (2026-12-11)
+- [x] Compact HUD, collapse and reopen, separate Pause Skip.
+- [x] Optional trap cues and verified damage feedback, local recovery and one-time full HP on wave completion.
+- [x] Post-wave B1.5 wall/chest cue, interaction priority and Inventory receipt confirmation.
+- [x] Local QA export and ZIP for B1/B1.5/B2 with a clear endpoint. Main release preset retained.
+- [ ] Physical iPhone/Safari, Mobile performance and independent player review remain separate.
+
+## Test-Fix-1 Tutorial (2026-12-11)
+- [x] Formal spike, lava and B1.5 steps, trap-only Skip and save compatibility.
+- [x] Compact Guide, stable Mini Map and bounded feedback.
+- [x] New isolated B1–B2 Web QA export and root-level ZIP.
+- [ ] Real iPhone reload, Safari and Mobile performance remain separate.
+
+## Test-Fix-2 Tutorial (2026-12-11)
+
+- [x] Group the B1.5 pickup into one receipt after saved item claims and add the Inventory open/close step before the checkpoint. Preserve numeric DONE and wave IDs and migrate earlier checkpoint saves.
+- [x] Center shared Guide contents within the existing art and fit the full cracked-wall caption.
+- [x] Verify isolated inputs through Room2 in Chromium and package a local QA archive for B1, B1.5 and B2.
+
+## Test-Fix-3 Shared traps and B1.5 (2026-12-11)
+
+- [x] Separate visual proximity warnings and actual trap contact, including short safe Hurt motion, dash contact, and cosmetic ember feedback.
+- [x] Keep B1 completion tied to damage and leaving the footprint, limit short Skip to its own trial, and use unique fresh draws for B1.5.
+- [x] Export and CRC-check the isolated B1–B2 release ZIP with the production preset settings.
+- [ ] Physical iPhone verification and performance remain separate.
+
+## Test-Fix-4 HUD and B1–B2 QA (2026-12-11)
+
+- [x] Anchor a collapsible route objective to the displayed HP frame and refresh from live combat/exit conditions.
+- [x] Route settings gear and gameplay Escape to one settings page, center New Game popup captions independently of their icons.
+- [x] Include the visible hot edge in shared Lava contact and restrict new B1.5 rolls to eligible current equipment and potions.
+- [x] Check isolated browser input, rendered geometry, chest draws and the separate Web ZIP.

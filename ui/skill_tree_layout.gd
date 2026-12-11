@@ -108,6 +108,7 @@ var _description_title: Label
 var _description_body: Label
 var _confirm_button: Button
 var _reset_shade: ColorRect
+var _reset_center: CenterContainer
 var _reset_dialog: PanelContainer
 var _reset_back_button: Button
 var _reset_confirm_button: Button
@@ -264,17 +265,17 @@ func _build_tutorial_spotlight() -> void:
 	_tutorial_overlay.add_child(_tutorial_frame)
 	_tutorial_hint = Label.new()
 	_tutorial_hint.name = "Instruction"
-	_tutorial_hint.anchor_left = 0.5
-	_tutorial_hint.anchor_right = 0.5
+	_tutorial_hint.anchor_left = 0.0
+	_tutorial_hint.anchor_right = 1.0
 	_tutorial_hint.anchor_top = 0.04
 	_tutorial_hint.anchor_bottom = 0.04
-	_tutorial_hint.offset_left = -350
-	_tutorial_hint.offset_right = 350
-	_tutorial_hint.offset_bottom = 74
+	_tutorial_hint.offset_left = 16
+	_tutorial_hint.offset_right = -16
+	_tutorial_hint.offset_bottom = 52
 	_tutorial_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tutorial_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_tutorial_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_tutorial_hint.add_theme_font_size_override("font_size", 21)
+	_tutorial_hint.add_theme_font_size_override("font_size", 16)
 	_tutorial_hint.add_theme_color_override("font_color", Color("fff2cf"))
 	_tutorial_hint.add_theme_color_override("font_outline_color", Color("17111c"))
 	_tutorial_hint.add_theme_constant_override("outline_size", 5)
@@ -283,11 +284,15 @@ func _build_tutorial_spotlight() -> void:
 	var skip := Button.new()
 	skip.name = "SkipTutorial"
 	skip.text = "Bỏ qua hướng dẫn"
-	skip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	skip.offset_left = -245
-	skip.offset_top = -65
-	skip.offset_right = -20
-	skip.offset_bottom = -20
+	skip.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	skip.add_theme_font_override("font", preload("res://assets/fonts/Noto/NotoSans.ttf"))
+	skip.add_theme_font_size_override("font_size", 8)
+	preload("res://ui/arcana_theme.gd").style_button(skip, 5)
+	skip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	skip.offset_left = 12
+	skip.offset_top = -45
+	skip.offset_right = 127
+	skip.offset_bottom = -12
 	skip.pressed.connect(_skip_practice)
 	_tutorial_overlay.add_child(skip)
 
@@ -1114,82 +1119,63 @@ func _build_reset_confirmation() -> void:
 	_reset_shade.z_index = 1
 	add_child(_reset_shade)
 
+	_reset_center = CenterContainer.new()
+	_reset_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_reset_center)
+
 	_reset_dialog = PanelContainer.new()
 	_reset_dialog.name = "SkillResetConfirmation"
 	_reset_dialog.mouse_filter = Control.MOUSE_FILTER_STOP
 	_reset_dialog.visible = false
 	_reset_dialog.z_index = 2
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color("27303a")
-	panel_style.border_color = Color("c3a875")
-	panel_style.set_border_width_all(2)
-	panel_style.set_corner_radius_all(4)
-	panel_style.content_margin_left = 24.0
-	panel_style.content_margin_right = 24.0
-	panel_style.content_margin_top = 18.0
-	panel_style.content_margin_bottom = 18.0
-	_reset_dialog.add_theme_stylebox_override("panel", panel_style)
-	add_child(_reset_dialog)
+	var reset_theme := Theme.new()
+	reset_theme.default_font = preload("res://assets/fonts/Noto/NotoSans.ttf")
+	_reset_dialog.theme = reset_theme
+	_reset_dialog.add_theme_stylebox_override("panel", ART.skin("panel-body", 17))
+	_reset_center.add_child(_reset_dialog)
 
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 12)
+	body.add_theme_constant_override("separation", 10)
 	_reset_dialog.add_child(body)
-	var title := _label("⚠  Hoàn điểm kỹ năng?", 21, Color("f1c56b"))
+	var title := _label("Hoàn điểm kỹ năng?", 17, ART.GOLD)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(title)
 	var separator := HSeparator.new()
-	separator.add_theme_color_override("color", Color("a78b5a"))
+	var rule := StyleBoxLine.new()
+	rule.color = Color("9b719f")
+	separator.add_theme_stylebox_override("separator", rule)
 	body.add_child(separator)
-	var message := _label("Tất cả điểm kỹ năng đã phân bổ sẽ được hoàn lại. Bạn có muốn tiếp tục không?", 16, Color("f0e8d8"))
+	var message := _label("Tất cả điểm kỹ năng đã phân bổ sẽ được hoàn lại. Bạn có muốn tiếp tục không?", 13, ART.LIGHT)
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	message.custom_minimum_size.y = 48.0
 	body.add_child(message)
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 12)
 	body.add_child(actions)
 	_reset_back_button = Button.new()
-	_reset_back_button.text = "▶  Quay lại"
-	_reset_back_button.custom_minimum_size = Vector2(0.0, 46.0)
-	_reset_back_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_reset_back_button.add_theme_font_size_override("font_size", 16)
-	_style_reset_confirmation_button(_reset_back_button, true)
+	_reset_back_button.text = "Quay lại"
+	_style_reset_confirmation_button(_reset_back_button)
 	_reset_back_button.pressed.connect(_close_skill_tree_reset)
 	actions.add_child(_reset_back_button)
 	_reset_confirm_button = Button.new()
 	_reset_confirm_button.text = "Hoàn điểm"
-	_reset_confirm_button.custom_minimum_size = Vector2(0.0, 46.0)
-	_reset_confirm_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_reset_confirm_button.add_theme_font_size_override("font_size", 16)
-	_style_reset_confirmation_button(_reset_confirm_button, false)
+	_style_reset_confirmation_button(_reset_confirm_button)
 	_reset_confirm_button.pressed.connect(_confirm_skill_tree_reset)
 	actions.add_child(_reset_confirm_button)
 
-func _style_reset_confirmation_button(button: Button, safe_action: bool) -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("d99b4e") if safe_action else Color("87483f")
-	style.border_color = Color("ffe0a0") if safe_action else Color("ad675b")
-	style.set_border_width_all(2 if safe_action else 1)
-	style.set_corner_radius_all(3)
-	var hover := style.duplicate() as StyleBoxFlat
-	hover.bg_color = Color("efad60") if safe_action else Color("a35b50")
-	var focus := style.duplicate() as StyleBoxFlat
-	focus.border_color = Color("fff0bb")
-	focus.set_border_width_all(3)
-	button.add_theme_stylebox_override("normal", style)
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_stylebox_override("pressed", style)
-	button.add_theme_stylebox_override("focus", focus)
-	button.add_theme_color_override("font_color", Color("27190e") if safe_action else Color("f2dfc3"))
-	button.add_theme_color_override("font_hover_color", Color("27190e") if safe_action else Color("fff0db"))
+func _style_reset_confirmation_button(button: Button) -> void:
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.custom_minimum_size.y = 38.0
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.add_theme_font_size_override("font_size", 13)
+	ART.style_button(button, 10)
 
 func _layout_reset_dialog() -> void:
 	if not is_instance_valid(_reset_dialog):
 		return
 	var viewport_size := get_viewport_rect().size
-	var dialog_size := Vector2(minf(500.0, viewport_size.x - 32.0), minf(250.0, viewport_size.y - 32.0))
-	_reset_dialog.size = dialog_size
-	_reset_dialog.position = (viewport_size - dialog_size) * 0.5
+	_reset_center.size = viewport_size
+	_reset_dialog.custom_minimum_size.x = minf(360.0, viewport_size.x - 32.0)
 
 func _request_skill_tree_reset() -> void:
 	if _transitioning or not is_instance_valid(_reset_dialog):

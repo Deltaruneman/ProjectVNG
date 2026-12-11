@@ -959,7 +959,14 @@ func get_hud_statuses() -> Array[Dictionary]:
 	var shield_time := float(_hud_status_time_remaining.get("shield", 0.0))
 	if shield_time > 0.0 and ice_shield > 0:
 		statuses.append({"label": "KHIÊN ×%d" % ice_shield, "remaining": shield_time, "kind": "shield"})
+	var spark_time := float(_hud_status_time_remaining.get("lava_sparks", 0.0))
+	if spark_time > 0.0:
+		statuses.append({"label": "TIA LỬA", "remaining": spark_time, "kind": "lava_sparks"})
 	return statuses
+
+
+func show_lava_sparks() -> void:
+	_track_hud_status("lava_sparks", 1.25, true)
 
 
 func _track_hud_status(status_id: String, duration: float, refresh: bool = false) -> void:

@@ -195,6 +195,7 @@ var skill_spending: Dictionary = {}
 const INVENTORY_STATE := preload("res://scripts/inventory_state.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
 signal inventory_changed
+signal chest_item_received(reward_key: String, item_id: String)
 signal healing_potion_used
 signal potion_use_rejected(reason: String)
 var inventory := INVENTORY_STATE.new()
@@ -370,6 +371,9 @@ func _save_room_entry(stage: Stage, room: BasementRoom) -> void:
 	if stage != current_stage or not is_instance_valid(stage.player) or stage.player.health <= 0.0 \
 			or is_changing() or has_checkpoint_conflict() or room.clear_flag.is_empty():
 		return
+	# Room triggers must not replace the initial rollback snapshot before the B1 pillar is used.
+	if stage.scene_file_path == NEW_GAME_STAGE and checkpoint_id.is_empty():
+		return
 	_checkpoint_progress = _capture_checkpoint_progress()
 	_checkpoint_progress["source"] = "room_entry"
 	save_game()
@@ -400,6 +404,7 @@ func save_nearest_checkpoint(stage: Stage) -> bool:
 	var nearest_distance := INF
 	for point: Node in get_tree().get_nodes_in_group("checkpoints"):
 		if not point is Node3D or not stage.is_ancestor_of(point) or str(point.get("id")).is_empty(): continue
+		if point.is_in_group("manual_checkpoints"): continue
 		var spawn := point.get_node_or_null("Spawn") as Marker3D
 		if spawn == null: continue
 		var ancestor := point.get_parent()
@@ -424,10 +429,9 @@ func save_nearest_checkpoint(stage: Stage) -> bool:
 	return bool(nearest.call("_is_current"))
 
 ## Split-floor arrivals use the authored checkpoint without requiring contact.
-## Legacy integrated Basement and Castle retain their existing activation rules.
+## B1 has an explicit starter interaction. A named spawn alone never activates it.
 func _checkpoint_basement_arrival(stage: Stage) -> void:
 	const FLOOR_CHECKPOINTS := {
-		"res://levels/level_1/basement_1.tscn": "f1_start",
 		"res://levels/level_1/basement_2.tscn": "f2_start",
 		"res://levels/level_1/basement_3.tscn": "f3_start",
 	}
@@ -497,7 +501,8 @@ func respawn() -> void:
 	if checkpoint_id != "":
 		change_stage(checkpoint_stage, checkpoint_id, false)
 	else:
-		change_stage(NEW_GAME_STAGE, "", false)
+		var fallback := "f1_start" if is_instance_valid(current_stage) and current_stage.scene_file_path == NEW_GAME_STAGE else ""
+		change_stage(NEW_GAME_STAGE, fallback, false)
 
 
 func save_death_menu_progress() -> void:

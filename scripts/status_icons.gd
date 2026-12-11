@@ -18,7 +18,7 @@ static func mark(form: String) -> Texture2D:
 	return TEXTURES.get("mark_" + form) as Texture2D
 
 static func skill(kind: String) -> Texture2D:
-	return TEXTURES.get({"attack": "buff_attack", "speed": "buff_speed", "shield": "buff_ice_shield"}.get(kind, "")) as Texture2D
+	return TEXTURES.get({"attack": "buff_attack", "speed": "buff_speed", "shield": "buff_ice_shield", "lava_sparks": "mark_fire"}.get(kind, "")) as Texture2D
 
 static func potion(definition: String) -> Texture2D:
 	return TEXTURES.get({"protection_potion": "buff_protection", "strength_potion": "buff_strength", "venom_potion": "debuff_poison", "healing_potion": "effect_healing"}.get(definition, "")) as Texture2D

@@ -135,3 +135,26 @@ Five rendered sizes480x270,844x390,720x720,390x844,540x960: all button circles i
 Earlier128/128 preceded context refinement; historical136/145,141/145 and146/147 were fixture state/animation waits, corrected without changing gameplay. Complete152/152 preceded final hide-carry-on-stairs guard, and final152/152 rechecked that exact source. See README.txt and native* logs.
 Farm adapter reads canonical current F: actionable prompt; future localization needs synchronization. Vendor UID fallback/cheat anchor/fixture same-state/shutdown GL texture/font/ObjectDB/resources-in-use diagnostics retained; no final Script/Parse/Shader Error. Physical phones/Safari/WebKit, safe-area/orientation on hardware, natural campaign usability, full-game Web export/performance and independent owner/aesthetic/reviewer acceptance remain unverified. No generator/production-save/source-cache hand edits, commit or push.
 Evidence and file inventory: docs/validation/mobile-moba-2026-12-10/README.txt, results.json, source-hashes.json, manifest.json and cumulative project record.
+
+
+## B1 Tutorial pass A (2026-12-11)
+Chromium checks used the actual B1/Player/HUD in a debug export made with the repository Web preset. The test runs at 480×270 within an iframe, then at 720×480 for PC and 390×650 for Android-style touch emulation. Both sessions verified fit, keycap texture and Vietnamese glyph availability. Keyboard L/F and touch ĐỠ/DÙNG advanced their lesson steps. Collapsed-group Parry showed during PARRY and hid again after the step. DÙNG used the context hit area and started a saved sample. Independent physical phone/Safari and teammate review remain unverified.
+
+## Compact B1 Tutorial brief (2026-12-11)
+Final Chromium with Android-style emulation checked an embedded 480×270 landscape canvas and resized it to 390×650 portrait while Parry was highlighted. Card geometry fit and did not intersect the projected Foxy position, health HUD or visible touch controls. Screenshots inspected. Real phone/Safari, crashes and performance are deferred.
+
+## Test-Fix-1 B1 Guide (2026-12-11)
+
+Final Chromium embedded mobile emulation at 480×270 and 480×799 verified that the Guide, melee counter and long inventory toast fit and clear Foxy, the health HUD and visible touch controls. The Book spotlight Skip stayed in frame in both sizes. A touch in the spotlight Skip hit area completed the tutorial via full Skip. iPhone/Safari layout, reloads and performance remain unverified.
+
+## Test-Fix-2 Guide and Inventory (2026-12-11)
+
+Final Chromium Mobile emulation passed 7/7 actions. Geometry checks and captures at 480×270 and 480×799 showed centered Guide contents, a readable single title/counter row and the full cracked-wall and both Skip captions. A touch at the real TÚI control opened Inventory and kept the lesson in place until the menu closed. A second touch verified spotlight Skip. The fixture selected intermediate steps for this test. iPhone/Safari layout, reloads and performance remain unverified.
+
+## Test-Fix-3 Trial Skip and Book reset (2026-12-11)
+
+Chromium Mobile emulation passed 15/15 actions. At embedded 480 × 270 and 480 × 799, both trap Skip and Book reset captions fit their controls, and the modal stayed centered on resize. Real emulated touch verified that trial Skip kept Tutorial active, spotlight Skip completed it, Quay lại retained spent points and Hoàn điểm refunded the actual allocation. The fixture set intermediate lesson states. Physical iPhone/Safari reload and performance remain unverified.
+
+## Test-Fix-4 Mobile HUD controls (2026-12-11)
+
+Final embedded Chromium with Android touch emulation passed 11/11. Landscape 480×270 and portrait 480×799 logical layouts both gave the objective and HP frame the same 164.9-unit width. Header geometry was stable when opened. An initial overlap with the attack circle was corrected by reducing the gear in mobile landscape. Final geometry cleared all visible button circles. Real emulated touch opened the header, closed it after resize, opened settings via the gear and returned to gameplay. No physical iPhone/Safari test.

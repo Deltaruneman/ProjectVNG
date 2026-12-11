@@ -283,7 +283,8 @@ static func scene_path(id: String) -> String:
 
 static func tutorial_complete() -> bool:
 	var progress: Variant = GameManager.flags.get("b1_practice_v2", {})
-	if progress is Dictionary and int(progress.get("step", -1)) >= 9:
+	# Step 9 is the persisted DONE ID. New intermediate lessons use IDs 10–12.
+	if progress is Dictionary and int(progress.get("step", -1)) == 9:
 		return true
 	return GameManager.is_door_unlocked("bsm1_room1") or GameManager.is_door_unlocked("bsm1_room2") \
 		or GameManager.is_door_unlocked("bsm1_room3") or bool(GameManager.flags.get("story_b1_clear", false))

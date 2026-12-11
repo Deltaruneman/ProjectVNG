@@ -68,7 +68,7 @@ func run() -> void:
 	stage = await loaded(PATH)
 	stage.get_node("ArcanaRewards").set_process(false)
 	lesson = stage.get_node("B1/Onboarding")
-	check(lesson.step == 6 and lesson._hud._hint.text.contains("E"), "practice instruction follows live E remap")
+	check(lesson.step == 6 and lesson._hud._cue._caption.text.contains("E"), "practice keycap follows live E remap")
 	for i in 90:
 		if stage.player.is_on_floor() and stage.player.fsm.current_state.name.to_lower() == "idle": break
 		await ticks(1)
@@ -80,7 +80,7 @@ func run() -> void:
 		Input.parse_input_event(key)
 		await ticks(3)
 	await ticks(70)
-	check(lesson.step == 7, "remapped E performs real native cast and advances lesson")
+	check(lesson.step == 10, "remapped E performs real native cast and advances to spikes")
 	check(not lesson._spawner._started, "remapped skill still cannot skip checkpoint F")
 	print("PRACTICE_EDGES_RESULT ", checks-failures,"/",checks," FAILURES=",failures)
 	quit(0 if failures == 0 else 1)

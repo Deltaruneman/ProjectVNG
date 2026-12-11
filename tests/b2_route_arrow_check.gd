@@ -23,7 +23,7 @@ func run() -> void:
 	var room1: Node = stage.get_node("B2/Room1")
 	room1._locked_in = true
 	route._update_goal()
-	check(not route._arrow.visible and not route._door.visible and route._label.text.contains("Wave"),"engaged room hides route and shows wave progress")
+	check(not route._arrow.visible and not route._door.visible and route._objective._message.text.contains("Đợt"),"engaged room hides route and shows wave progress")
 	room1._locked_in = false
 	room1._complete(false)
 	await ticks(3)
@@ -59,7 +59,7 @@ func run() -> void:
 	await goal(Vector3(75,1,91),"Exit","after-boss")
 	stage.player.is_talking = true
 	route._update_goal()
-	check(not route._arrow.visible and not route._door.visible and not route._label.visible,"dialogue suppresses all objective markers")
+	check(not route._arrow.visible and not route._door.visible and not route._objective.visible,"dialogue suppresses all objective markers")
 	stage.player.is_talking = false
 	stage.player.health = 0
 	route._update_goal()
@@ -78,7 +78,7 @@ func run() -> void:
 	await goal(Vector3(-13,1,13),"Exit","restored-exit")
 	manager.flags["bsm3_boss"] = true
 	route._update_goal()
-	check(not route._arrow.visible and route._label.text.contains("Khám phá khu mở rộng B2"),"completed campaign retains existing free exploration objective")
+	check(not route._arrow.visible and route._objective._message.text.contains("Khám phá khu mở rộng B2"),"completed campaign retains existing free exploration objective")
 	manager.flags.erase("bsm3_boss")
 	manager.flags["story_basement_practice"] = true
 	manager.flags["story_b1_clear"] = true
@@ -99,7 +99,7 @@ func goal(at: Vector3, expected: String, label: String) -> void:
 	route._update_goal()
 	check(route.current_target.name == expected,"target "+label+" -> "+expected)
 	check(route._arrow.visible and route._arrow.layers != 0,"yellow arrow visible "+label)
-	check(route._label.visible and not route._label.text.contains("bí mật"),"visible objective without secret spoilers "+label)
+	check(route._objective.visible and not route._objective._message.text.contains("bí mật"),"visible objective without secret spoilers "+label)
 	var path: PackedVector3Array = finder.find_path(at,route.current_target.global_position)
 	check(path.size()>1 and path[-1].distance_to(route.current_target.global_position)<2.1,"connected route reaches actual marker "+label)
 	var wall: GridMap = finder.obstacle_maps[0]

@@ -37,6 +37,7 @@ var _panel_tween: Tween
 var _resume_guard := 0
 var _closing := false
 var _from_title := false
+var _direct_gameplay_settings := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -215,7 +216,11 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if not is_open:
-		# Touch pause still forwards ui_cancel; Escape only backs out of open menus.
+		if event is InputEventKey and event.pressed and (event.keycode == KEY_ESCAPE or event.physical_keycode == KEY_ESCAPE):
+			if open_gameplay_settings():
+				get_viewport().set_input_as_handled()
+			return
+		# Tab and the mobile pause action keep access to the pause home.
 		if event.is_action_pressed("pause_menu") or ((event is InputEventAction or event is InputEventJoypadButton) and event.is_action_pressed("ui_cancel")):
 			if open_menu():
 				get_viewport().set_input_as_handled()
@@ -253,6 +258,7 @@ func open_menu() -> bool:
 		return false
 	is_open = true
 	_from_title = false
+	_direct_gameplay_settings = false
 	_previous_mouse = Input.mouse_mode
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -315,6 +321,15 @@ func _show_home() -> void:
 	_content.add_child(subtitle)
 	for item in [["Tiếp tục hành trình", close_menu], ["Cài đặt", open_settings], ["Hướng dẫn điều khiển", _show_help], ["Về menu chính", _ask_main_menu]]:
 		_content.add_child(_button(item[0], item[1]))
+	var stage := GameManager.current_stage
+	var practice := stage.get_node_or_null("B1/Onboarding") if is_instance_valid(stage) else null
+	if practice != null and practice.is_practice_active():
+		var skip := _button("Bỏ qua toàn bộ Tutorial", func() -> void:
+			practice.skip_tutorial()
+			close_menu()
+		)
+		skip.name = "SkipPractice"
+		_content.add_child(skip)
 	_status.text = "Tiến trình được lưu tự động tại checkpoint.\nTab để tiếp tục · Camera chéo cố định."
 	_footer.add_child(_label("DAY & NIGHT", 13))
 	(_content.get_child(1) as Button).grab_focus()
@@ -342,6 +357,19 @@ func open_title_settings() -> void:
 	if open_menu():
 		_from_title = true
 		open_settings()
+
+func open_gameplay_settings() -> bool:
+	var scene := GameManager.current_stage
+	if not is_instance_valid(scene) or not is_instance_valid(scene.player):
+		return false
+	var player: Player = scene.player
+	if player.health <= 0.0 or player.is_talking or player._is_gameplay_menu_open():
+		return false
+	if not open_menu():
+		return false
+	_direct_gameplay_settings = true
+	open_settings()
+	return true
 
 func open_settings() -> void:
 	_baseline = GameSettings.snapshot()
@@ -618,6 +646,13 @@ func _cancel_settings() -> void:
 		_show_confirmation("discard", "Có thay đổi chưa lưu. Bỏ toàn bộ thay đổi và quay lại?", "Bỏ thay đổi")
 	else:
 		GameSettings.restore(_baseline)
+		_leave_settings()
+
+func _leave_settings() -> void:
+	if _direct_gameplay_settings:
+		_baseline.clear() # The explicit cancel/discard path has already restored the snapshot.
+		close_menu()
+	else:
 		_show_home()
 
 func _apply_settings() -> void:
@@ -678,7 +713,7 @@ func _accept_confirmation() -> void:
 		"display": _save_settings()
 		"discard":
 			GameSettings.restore(_baseline)
-			_show_home()
+			_leave_settings()
 		"reset":
 			GameSettings.values = GameSettings.defaults.duplicate(true)
 			GameSettings.bindings = GameSettings.default_bindings.duplicate(true)

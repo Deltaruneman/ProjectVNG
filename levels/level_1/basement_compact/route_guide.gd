@@ -1,13 +1,16 @@
 extends Node3D
 ## Scene-local, actionable main objective. Never marks undiscovered secrets.
+const OBJECTIVE := preload("res://ui/objective_panel.gd")
 @export var floor_number := 1
+@export var exit_hint := ""
 var _stage: Node
-var _label: Label
+var _objective: PanelContainer
 var _timer := 0.0
 var current_target: Marker3D
 var _arrow: MeshInstance3D
 var _door: MeshInstance3D
 var _route_point := Vector3.ZERO
+var _rooms: Array[BasementRoom] = []
 const ARROW_TURN_RESPONSE := 12.0
 
 func _ready() -> void:
@@ -16,34 +19,25 @@ func _ready() -> void:
 	layer.name = "ObjectiveHUD"
 	layer.layer = 27
 	add_child(layer)
-	_label = Label.new()
-	_label.position = Vector2(12, 34)
-	_label.size = Vector2(235, 27)
-	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_label.add_theme_font_size_override("font_size", 8)
-	_label.add_theme_color_override("font_color", Color(1, 0.86, 0.5))
-	_label.add_theme_color_override("font_shadow_color", Color.BLACK)
-	_label.add_theme_constant_override("shadow_offset_x", 1)
-	_label.add_theme_constant_override("shadow_offset_y", 1)
-	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(_label)
+	_objective = OBJECTIVE.new()
+	layer.add_child(_objective)
 	get_viewport().size_changed.connect(_layout_objective.call_deferred)
-	_layout_objective.call_deferred()
 	_arrow = _marker(false)
 	_door = _marker(true)
-	for room in _stage.find_children("*", "Node3D", true, false):
-		if room is BasementRoom: room.cleared.connect(_invalidate)
+	for node in _stage.find_children("*", "Node3D", true, false):
+		if node is BasementRoom:
+			_rooms.append(node)
+			node.cleared.connect(_invalidate)
 	_update_goal.call_deferred()
 
+
 func _layout_objective() -> void:
-	if not is_instance_valid(_label) or not is_instance_valid(_stage.player): return
-	var meter := _stage.player.get_node_or_null("Hud/RageMeter") as Control
-	if meter == null: return
-	# Convert canonical HUD bounds into this scene-local objective canvas.
-	var shown := meter.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, meter.size)
-	var local := _label.get_canvas_transform().affine_inverse() * shown
-	_label.position = Vector2(local.position.x, local.end.y + 4.0)
-	_label.size.x = minf(235.0, maxf(1.0, _label.get_viewport_rect().size.x - _label.position.x - 8.0))
+	if not is_instance_valid(_stage.player):
+		return
+	var hud := _stage.player.get_node_or_null("Hud") as PlayerHUD
+	if hud != null and is_instance_valid(hud._bar):
+		_objective.anchor_to(hud.health_frame_bounds(), hud.transform.x.length())
+
 
 func _marker(ring: bool) -> MeshInstance3D:
 	var result := MeshInstance3D.new()
@@ -79,87 +73,109 @@ func _invalidate() -> void:
 
 func _update_goal() -> void:
 	_layout_objective()
-	# B1 practice owns the immediate objective until its sample wave is complete.
+	# The Practice Guide owns the immediate goal until the first sample is complete.
 	var practice := _stage.get_node_or_null("B1/Onboarding")
-	if practice != null and practice.has_method("is_practice_active") and practice.is_practice_active():
-		_label.hide()
+	if practice != null and practice.is_practice_active():
+		_objective.hide()
 		_arrow.hide()
 		_door.hide()
+		current_target = null
+		return
+	var actor: Player = _stage.player
+	var active := actor.health > 0 and not actor.is_talking and Dialogic.current_timeline == null \
+		and not GameManager.is_changing() and not get_tree().paused
+	var arrow_was_visible := _arrow.visible
+	_arrow.hide()
+	_door.hide()
+	_objective.visible = active
+	if not active:
 		return
 	if floor_number == 3:
-		_update_garden_route()
+		_update_garden_route(arrow_was_visible)
 		return
-	var prefix := "bsm%d_room" % floor_number
-	var completed := 0
-	var required_rooms := [2, 3] if floor_number == 1 else [1, 2, 3]
-	for number in required_rooms:
-		if GameManager.is_door_unlocked(prefix + str(number)): completed += 1
-	var progress := "Tuyến chính · %d/%d phòng\n" % [completed, required_rooms.size()]
-	var target := "Main1"
-	var text := "Mục tiêu: Theo dấu vàng tới phòng chiến đấu"
-	if floor_number == 2 and not GameManager.is_door_unlocked(prefix + "1"):
-		target = "Main1"
-	elif not GameManager.is_door_unlocked(prefix + "2"):
-		target = "Main2" if floor_number == 2 else "Main1"
-	elif not GameManager.is_door_unlocked(prefix + "3"):
-		target = "Boss"
-		text = "Mục tiêu: Hạ boss để mở lối xuống B%d" % (floor_number + 1)
-	else:
-		target = "Exit"
-		text = "Mục tiêu: Theo dấu vàng xuống B%d" % (floor_number + 1)
-	current_target = get_node(target)
-	var optional := ""
-	var mechanism = _stage.get_node("B%d/Expansion/%s" % [floor_number, "WardenStores" if floor_number == 1 else "RitualStudy"])
-	var near: Vector3 = mechanism.global_position - _stage.player.global_position
-	if GameManager.is_door_unlocked("bsm3_boss") and Vector2(near.x, near.z).length() < 10 and not mechanism.is_cleared:
-		optional = "\nTùy chọn: " + ("Kéo cần mở kho" if floor_number == 1 else "Kích hoạt hai ấn")
-	_label.text = progress + text + optional
-	var actor = _stage.player
-	var engaged := false
-	for room in _stage.find_children("*", "Node3D", true, false):
-		if room is BasementRoom and room._locked_in and not room.is_cleared and room.wave_spawner != null:
-			engaged = true
-			var provider: RoomWaveSpawner = room.wave_spawner
-			var remaining: int = provider._remaining.size() + provider._pending_spawns
-			var wave_count: int = provider.config.waves.size() if provider.config != null else 0
-			_label.text = "Wave %d/%d · Còn %d quái\n" % [provider._active_wave + 1, wave_count, remaining] + ("Phòng phụ — quay lại dấu vàng khi xong" if "Expansion" in str(_stage.get_path_to(room)) else "Tuyến chính — lối đi tiếp sáng sau trận")
-			break
-	var active: bool = actor.health > 0 and not actor.is_talking and Dialogic.current_timeline == null
-	var exploring := GameManager.is_door_unlocked("bsm3_boss")
-	if exploring and not engaged:
-		var annex_goal := "Cổng về B3 đã mở tại phòng boss" if GameManager.is_door_unlocked("b1_secret_slime_clear") else "Hạ boss bí mật để mở lối về B3"
-		if floor_number == 2:
-			annex_goal = "Cổng xuống B1 đã mở tại phòng boss" if GameManager.is_door_unlocked("b2_secret_warden_clear") else "Hạ boss bí mật để mở lối xuống B1"
-		_label.text = ("Khám phá khu mở rộng B%d · " % floor_number) + annex_goal + optional
-	_label.visible = active
-	_door.visible = active and not engaged and not exploring
-	var arrow_was_visible := _arrow.visible
-	_arrow.hide()
-	_door.global_position = current_target.global_position + Vector3.UP * 0.08
-	if not active or engaged or exploring: return
-	var finder = _stage.get_node("B%d/Pathfinder" % floor_number)
-	var path: PackedVector3Array = finder.find_path(actor.global_position, current_target.global_position)
-	_set_arrow_route(path, actor, arrow_was_visible)
 
-func _update_garden_route() -> void:
+	var prefix := "bsm%d_room" % floor_number
+	var required_rooms := [2, 3] if floor_number == 1 else [1, 2, 3]
+	var completed := 0
+	var target := "Exit"
+	for number in required_rooms:
+		if GameManager.is_door_unlocked(prefix + str(number)):
+			completed += 1
+		elif target == "Exit":
+			match number:
+				1: target = "Main1"
+				2: target = "Main2" if floor_number == 2 else "Main1"
+				3: target = "Boss"
+	current_target = get_node_or_null(target) as Marker3D
+	for room in _rooms:
+		if room._locked_in and not room.is_cleared and room.wave_spawner != null:
+			var provider: RoomWaveSpawner = room.wave_spawner
+			var remaining := provider._remaining.size() + provider._pending_spawns
+			var wave_count := provider.config.waves.size() if provider.config != null else 0
+			var instruction := "Hạ quái để mở lối tiếp."
+			if wave_count > 0:
+				instruction = "Đợt %d/%d · Còn %d quái." % [clampi(provider._active_wave + 1, 1, wave_count), wave_count, remaining]
+			_objective.present(completed, required_rooms.size(), instruction)
+			return
+
+	if GameManager.is_door_unlocked("bsm3_boss"):
+		var mechanism = _stage.get_node_or_null("B%d/Expansion/%s" % [floor_number, "WardenStores" if floor_number == 1 else "RitualStudy"])
+		var text := "Khám phá khu mở rộng B%d." % floor_number
+		if mechanism != null:
+			var near: Vector3 = mechanism.global_position - actor.global_position
+			if Vector2(near.x, near.z).length() < 10.0 and not mechanism.is_cleared:
+				text += "\nKéo cần để mở kho." if floor_number == 1 else "\nKích hoạt hai ấn để mở lối."
+		var annex_flag := "b1_secret_slime_clear" if floor_number == 1 else "b2_secret_warden_clear"
+		if GameManager.is_door_unlocked(annex_flag):
+			text += "\nCổng ở phòng boss đã mở."
+		_objective.present(completed, required_rooms.size(), text)
+		return
+
+	var has_route := _show_route(actor, arrow_was_visible)
+	var next_step := "Theo dấu vàng đến phòng chiến đấu." if has_route else "Tìm lối đến phòng chiến đấu."
+	if target == "Boss":
+		next_step = "Theo dấu vàng đến phòng boss." if has_route else "Tìm phòng boss để mở lối xuống."
+	elif target == "Exit":
+		next_step = "Tìm lối xuống tầng tiếp theo."
+		if has_route:
+			next_step = exit_hint if not exit_hint.is_empty() else "Theo dấu vàng xuống B%d." % (floor_number + 1)
+	_objective.present(completed, required_rooms.size(), next_step)
+
+
+func _update_garden_route(arrow_was_visible: bool) -> void:
 	current_target = $Exit
-	var actor = _stage.player
-	var active: bool = GameManager.is_door_unlocked("bsm3_boss") and actor.health > 0 and not actor.is_talking and Dialogic.current_timeline == null and not GameManager.is_changing() and not get_tree().paused
-	_label.text = "Mục tiêu: Theo dấu vàng tới lối lên Garden"
+	var cleared := GameManager.is_door_unlocked("bsm3_boss")
 	var quest := preload("res://scripts/b3_rescue_quest.gd").progress_text()
+	_objective.visible = cleared or not quest.is_empty()
+	var text := ""
+	if cleared:
+		text = "Theo dấu vàng tới lối lên Garden." if _show_route(_stage.player, arrow_was_visible) else "Tìm lối lên Garden."
 	if not quest.is_empty():
-		_label.text = (_label.text + "\n" if active else "") + "Giải cứu tù nhân · " + quest
-	var quest_visible: bool = not quest.is_empty() and actor.health > 0 and not actor.is_talking \
-		and Dialogic.current_timeline == null and not GameManager.is_changing() and not get_tree().paused
-	_label.visible = active or quest_visible
-	_door.visible = active
-	var arrow_was_visible := _arrow.visible
-	_arrow.hide()
-	_door.global_position = current_target.global_position + Vector3.UP * 0.08
-	if not active: return
-	var finder = _stage.get_node("B3/Pathfinder")
+		text += ("\n" if not text.is_empty() else "") + "Giải cứu tù nhân · " + quest
+	_objective.present(int(cleared), 1, text)
+
+
+func _show_route(actor: Node3D, arrow_was_visible: bool) -> bool:
+	if not is_instance_valid(current_target):
+		return false
+	if current_target.name == "Exit" and floor_number in [1, 2]:
+		var exit = _stage.get_node_or_null("B%d/ExitToB%d" % [floor_number, floor_number + 1])
+		if exit == null or not ResourceLoader.exists(exit.target_stage):
+			return false
+		if not exit.required_clear_flag.is_empty() and not GameManager.is_door_unlocked(exit.required_clear_flag):
+			return false
+	var finder = _stage.get_node_or_null("B%d/Pathfinder" % floor_number)
+	if finder == null:
+		return false
 	var path: PackedVector3Array = finder.find_path(actor.global_position, current_target.global_position)
+	# The pathfinder snaps both endpoints to the nearest grid cell.
+	if path.is_empty() or path[-1].distance_to(current_target.global_position) > 3.0:
+		return false
+	_door.global_position = current_target.global_position + Vector3.UP * 0.08
+	_door.show()
 	_set_arrow_route(path, actor, arrow_was_visible)
+	return true
+
 
 func _set_arrow_route(path: PackedVector3Array, actor: Node3D, was_visible: bool) -> void:
 	for point in path:

@@ -1,15 +1,32 @@
 extends CanvasLayer
 ## Scene-local practice objective; never consumes gameplay input or owns pause.
 const ART := preload("res://ui/arcana_theme.gd")
+const KEYCAP := preload("res://ui/tutorial_keycap.gd")
+const ARROW := preload("res://assets/ui/hud_symbols/back-v1.png")
+const CARD_WIDTH := 148.0
+const HEADER_EDGE := 18.0
 signal skip_requested
+signal skip_trial_requested
 var _skip: Button
 var _root: Control
 var _card: PanelContainer
-var _heading: Label
 var _task: Label
 var _hint: Label
 var _feedback: Label
-var _progress: ProgressBar
+var _cue: Control
+var _target_arrow: TextureRect
+var _hint_row: HBoxContainer
+var _mobile := false
+var _brief_visible := true
+var _collapsed := false
+var _lesson_visible := false
+var _practice_active := true
+var _collapse: Button
+var _reopen: Button
+var _counter: Label
+var _skip_trial: Button
+var _trial_available := false
+var minimap: Control
 
 func _ready() -> void:
 	layer = 40
@@ -17,70 +34,213 @@ func _ready() -> void:
 	_root = Control.new()
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
+	_target_arrow = TextureRect.new()
+	_target_arrow.name = "TargetArrow"
+	_target_arrow.texture = ARROW
+	_target_arrow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_target_arrow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_target_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_target_arrow.modulate = Color("ffd56b")
+	_target_arrow.size = Vector2(38, 31)
+	_target_arrow.pivot_offset = _target_arrow.size * 0.5
+	_target_arrow.hide()
+	_root.add_child(_target_arrow)
 	_card = PanelContainer.new()
 	_card.name = "PracticeObjective"
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_card.add_theme_stylebox_override("panel", ART.skin("panel-body", 16))
+	_card.add_theme_stylebox_override("panel", ART.skin("panel-body", 13))
 	var theme := Theme.new()
 	theme.default_font = preload("res://assets/fonts/Noto/NotoSans.ttf")
 	theme.default_font_size = 15
 	_card.theme = theme
+	_root.theme = theme
 	_root.add_child(_card)
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_theme_constant_override("separation", 8)
+	column.add_theme_constant_override("separation", 2)
 	_card.add_child(column)
-	_heading = _label(column, 13, ART.GOLD)
-	_task = _label(column, 17, Color.WHITE)
-	_hint = _label(column, 15, ART.LIGHT)
-	_progress = ProgressBar.new()
-	_progress.max_value = 8
-	_progress.show_percentage = false
-	_progress.custom_minimum_size.y = 6
-	_progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_child(_progress)
-	_feedback = _label(column, 13, Color("91efce"))
-	_skip = Button.new()
-	_skip.name = "SkipTutorial"
-	_skip.text = "Bỏ qua hướng dẫn"
-	_skip.custom_minimum_size.y = 38
+	var header := HBoxContainer.new()
+	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(header)
+	header.add_theme_constant_override("separation", 0)
+	var leading_space := Control.new()
+	leading_space.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	leading_space.custom_minimum_size.x = HEADER_EDGE
+	header.add_child(leading_space)
+	var title_row := HBoxContainer.new()
+	title_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	title_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_row.add_theme_constant_override("separation", 3)
+	header.add_child(title_row)
+	_task = _label(title_row, 10, Color.WHITE)
+	_one_line(_task)
+	_task.custom_minimum_size.x = 0
+	_task.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_counter = _label(title_row, 9, ART.GOLD)
+	_counter.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_counter.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_collapse = _icon_button(preload("res://assets/ui/hud_symbols/close-v1.png"), "Thu gọn hướng dẫn", "CollapseTutorial")
+	_collapse.custom_minimum_size = Vector2(HEADER_EDGE, HEADER_EDGE)
+	var trailing_space := CenterContainer.new()
+	trailing_space.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	trailing_space.custom_minimum_size.x = HEADER_EDGE
+	header.add_child(trailing_space)
+	trailing_space.add_child(_collapse)
+	_collapse.pressed.connect(_set_collapsed.bind(true))
+	_reopen = _icon_button(preload("res://assets/ui/arcana/icon-book.png"), "Mở hướng dẫn", "ReopenTutorial")
+	_root.add_child(_reopen)
+	_reopen.pressed.connect(_set_collapsed.bind(false))
+	_hint = _label(column, 10, ART.LIGHT)
+	_hint_row = HBoxContainer.new()
+	_hint_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hint_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_child(_hint_row)
+	_cue = KEYCAP.new()
+	_cue.compact = true
+	_cue.name = "ActionCue"
+	_hint_row.add_child(_cue)
+	_feedback = _label(column, 8, Color("91efce"))
+	_one_line(_feedback)
+	_skip_trial = _text_button("Bỏ qua bài thử", "SkipTrial")
+	_skip_trial.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_skip_trial.pressed.connect(func() -> void: skip_trial_requested.emit())
+	column.add_child(_skip_trial)
+	_skip_trial.custom_minimum_size = _skip_trial.get_combined_minimum_size()
+	_skip_trial.text = "Bỏ qua"
+	_skip = _text_button("Bỏ qua hướng dẫn", "SkipTutorial")
 	_skip.pressed.connect(func() -> void: skip_requested.emit())
-	column.add_child(_skip)
+	_root.add_child(_skip)
+	# Keep the dialogue Skip's previous button geometry after reducing its caption.
+	_skip.custom_minimum_size = _skip.get_combined_minimum_size()
+	_skip.add_theme_font_size_override("font_size", 8)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+
+func _icon_button(texture: Texture2D, description: String, node_name: String) -> Button:
+	var button := Button.new()
+	button.name = node_name
+	button.icon = texture
+	button.expand_icon = true
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.custom_minimum_size = Vector2(22, 22)
+	button.tooltip_text = description
+	ART.style_button(button, 3)
+	return button
+
+func _text_button(caption: String, node_name: String) -> Button:
+	var button := Button.new()
+	button.name = node_name
+	button.text = caption
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.add_theme_font_size_override("font_size", 10)
+	button.custom_minimum_size.y = 24
+	ART.style_button(button, 5)
+	return button
+
+func _one_line(label: Label) -> void:
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.clip_text = true
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
+func _set_collapsed(value: bool) -> void:
+	_collapsed = value
+	_refresh_visibility()
+	_layout()
+
+func _refresh_visibility() -> void:
+	_card.visible = _lesson_visible and _brief_visible and not _collapsed
+	_reopen.visible = _lesson_visible and _brief_visible and _collapsed and _practice_active
+	_collapse.visible = _practice_active
+	_skip_trial.visible = _trial_available
+	# During the Book introduction, Pause is unavailable.
+	_skip.visible = not _brief_visible and _practice_active
 
 func _label(parent: Control, font_size: int, color: Color) -> Label:
 	var label := Label.new()
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(label)
 	return label
 
-func present(index: int, title: String, hint: String, feedback: String) -> void:
-	var visible_index := index - 1 if index > 1 else index
-	_heading.text = "THỰC HÀNH · %d/7" % (visible_index + 1) if index < 8 else ("THỬ SỨC · WAVE MẪU 1/1" if index == 8 else "HOÀN THÀNH PHÒNG TẬP")
-	_task.text = title
+func present(practice_active: bool, title: String, hint: String, feedback: String, binding := "", pressed := false, mobile := false, lesson_visible := true, counter := "", trial_available := false) -> void:
+	_practice_active = practice_active
+	_lesson_visible = lesson_visible
+	_trial_available = trial_available
+	_mobile = mobile
+	if _task.text != title:
+		_task.text = title
+		_task.custom_minimum_size.x = ceilf(_task.get_theme_font("font").get_string_size(
+			title, HORIZONTAL_ALIGNMENT_LEFT, -1, _task.get_theme_font_size("font_size")).x)
+	_counter.text = counter
+	_counter.visible = not counter.is_empty()
 	_hint.text = hint
-	_hint.visible = false # The flying book speaks this; objective/progress stay on screen.
 	_feedback.text = feedback
-	_feedback.visible = not feedback.is_empty()
-	_progress.value = visible_index
-	_skip.visible = index < 9
+	_hint_row.visible = _brief_visible and not binding.is_empty()
+	if _hint_row.visible:
+		_cue.present(binding, pressed)
+	_feedback.visible = _brief_visible and not feedback.is_empty()
+	_refresh_visibility()
 	_layout()
 
 func set_dialogue_mode(active: bool) -> void:
 	# The shared Dialogic style captures clicks at layer 105.
 	layer = 106 if active else 40
-	for item in [_heading, _task, _progress, _feedback]: item.visible = not active
-	if not active: _feedback.visible = not _feedback.text.is_empty()
+	_brief_visible = not active
+	_refresh_visibility()
+
+func mark_target(camera: Camera3D, target: Vector3, enabled: bool) -> void:
+	_target_arrow.visible = enabled and camera != null and not camera.is_position_behind(target)
+	if not _target_arrow.visible:
+		return
+	var screen_point := camera.unproject_position(target) / _root.scale
+	var pad := Vector2(22.0, 22.0)
+	var edge := screen_point.clamp(pad, _root.size - pad)
+	var direction := screen_point - edge
+	if direction.length_squared() < 1.0:
+		direction = Vector2.DOWN
+		edge.y = clampf(edge.y - 22.0, pad.y, _root.size.y - pad.y)
+	for reserved in reserved_rects():
+		var bounds := reserved.grow(18.0)
+		if bounds.has_point(edge):
+			edge.x = maxf(pad.x, bounds.position.x)
+			direction = screen_point - edge
+	_target_arrow.position = edge - _target_arrow.size * 0.5
+	_target_arrow.rotation = Vector2.LEFT.angle_to(direction)
 
 func _layout() -> void:
 	if _root == null: return
 	var view := get_viewport().get_visible_rect().size
-	var factor := maxf(0.1, minf(view.x / 960.0, view.y / 540.0))
+	var factor := clampf(minf(view.x / 480.0, view.y / 270.0), 0.45, 1.05)
+	if _mobile:
+		factor = minf(factor, 0.93 if view.y > view.x else 0.82)
 	_root.scale = Vector2.ONE * factor
 	_root.size = view / factor
-	_card.size = Vector2(280, 0)
-	_card.position = Vector2(_root.size.x - 300, 22)
+	var margin := 9.0 if _mobile else 6.0
+	var right := _root.size.x - margin
+	var map_bounds := _map_bounds()
+	if map_bounds.has_area():
+		right = map_bounds.position.x - margin
+	_card.size = Vector2(CARD_WIDTH, 0)
+	_card.position = Vector2(maxf(margin, right - _card.size.x), margin)
+	_reopen.position = Vector2(right - _reopen.size.x, margin)
+	_skip.position = Vector2(right - _skip.size.x, margin)
+
+func _map_bounds() -> Rect2:
+	if not is_instance_valid(minimap) or not minimap.is_visible_in_tree():
+		return Rect2()
+	return _root.get_global_transform_with_canvas().affine_inverse() * (minimap.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, minimap.size))
+
+func reserved_rects() -> Array[Rect2]:
+	var bounds: Array[Rect2] = []
+	if _card.visible:
+		bounds.append(_card.get_rect())
+	elif _reopen.visible:
+		bounds.append(_reopen.get_rect())
+	var map_bounds := _map_bounds()
+	if map_bounds.has_area():
+		bounds.append(map_bounds)
+	return bounds

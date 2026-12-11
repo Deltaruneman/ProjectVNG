@@ -1,6 +1,11 @@
 extends Node3D
 
 const REWARD_ID := "floor_clear:basement_b1" # Preserve old opened chests.
+const B1_SECRET_CHEST := "basement_b1_secret"
+const B1_SECRET_POOL: Array[String] = [
+	"healing_potion", "protection_potion", "strength_potion", "venom_potion",
+	"sword", "axe", "spear", "dagger", "armor", "armor_light", "armor_heavy",
+]
 const CATALOG := preload("res://scripts/item_catalog.gd")
 const DROP := preload("res://levels/objects/experience_point/chest_pickup.tscn")
 const OFFSCREEN_INDICATOR := preload("res://ui/chest_offscreen_indicator.gd")
@@ -94,6 +99,23 @@ func _open() -> void:
 		return
 	_opening = true
 	# Roll and save before animation: a transition during opening cannot reroll loot.
+	GameManager.flags[_key()] = {"items": _roll_items(randi_range(1, 2)), "claimed": []}
+	GameManager.save_game()
+	_interaction.set_process_unhandled_input(false)
+	_interaction.get_node("Prompt").hide()
+	await _animate_open()
+	_show_open()
+	restore_pending(get_tree().current_scene, global_position + Vector3.UP * 0.8, _key())
+	queue_free()
+
+func _roll_items(count: int) -> Array[String]:
+	if chest_id == B1_SECRET_CHEST:
+		# Keep quest and world-cycle rewards out of this specific loot roll.
+		var eligible := B1_SECRET_POOL.duplicate()
+		var rewards: Array[String] = []
+		for index in mini(count, eligible.size()):
+			rewards.append(eligible.pop_at(randi_range(0, eligible.size() - 1)))
+		return rewards
 	var pool: Array[String] = []
 	var weapons: Array[String] = []
 	for id: String in CATALOG.definitions():
@@ -103,19 +125,15 @@ func _open() -> void:
 		if CATALOG.item(id).get("slot", "") == "main" and id != "starter_blade":
 			weapons.append(id)
 	var items: Array[String] = []
-	for index in randi_range(1, 2):
+	for index in count:
 		var choices := weapons if guaranteed_weapon and index == 0 else pool
-		items.append(choices.pick_random())
+		if choices.is_empty():
+			break
+		var item: String = choices.pick_random()
+		items.append(item)
 	if GameManager.chest_has_night_herb(chest_id):
 		items.append("moon_herb")
-	GameManager.flags[_key()] = {"items": items, "claimed": []}
-	GameManager.save_game()
-	_interaction.set_process_unhandled_input(false)
-	_interaction.get_node("Prompt").hide()
-	await _animate_open()
-	_show_open()
-	restore_pending(get_tree().current_scene, global_position + Vector3.UP * 0.8, _key())
-	queue_free()
+	return items
 
 func _animate_open() -> void:
 	if is_instance_valid(_kaykit_lid):

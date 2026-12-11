@@ -19,7 +19,7 @@ func run() -> void:
 	for size in [Vector2i(1280,720),Vector2i(720,1280)]:
 		root.size = size
 		await ticks(8)
-		check(lesson._hud._skip.is_visible_in_tree(), "skip visible " + str(size))
+		check(lesson._hud._collapse.is_visible_in_tree() and not lesson._hud._skip.is_visible_in_tree(), "compact card offers collapse apart from Skip " + str(size))
 		check(Rect2(Vector2.ZERO,lesson._hud._root.size).encloses(lesson._hud._card.get_rect()), "tutorial card fits " + str(size))
 		await capture("comfort-tutorial-%dx%d" % [size.x,size.y])
 	root.size = Vector2i(1280,720)
@@ -71,7 +71,7 @@ func run() -> void:
 		if lesson._advance_pending: break
 	check(lesson._advance_pending and lesson.step == 6, "successful real cast queues next lesson")
 	guide._automatic_dialogue = true
-	await next_dialogue(7,"spell")
+	await next_dialogue(10,"spell")
 	await finish_dialogue()
 	guide._automatic_dialogue = false
 	# Skip an owned tutorial dialogue using the actual UI button.
@@ -89,7 +89,7 @@ func run() -> void:
 	manager.flags.erase("bsm1_room1")
 	await boot()
 	check(lesson._spawner._started, "wave announcement started")
-	await click(lesson._hud._skip)
+	await skip_from_pause()
 	await ticks(220)
 	check(lesson._enemies.get_child_count() == 0, "skip cancels pending enemy spawn")
 	await check_done("pending wave")
@@ -105,7 +105,7 @@ func run() -> void:
 	check(enemies.size() == 1 and enemies[0].exp_point_drop == 0, "sample has no repeatable EXP")
 	var exp_before: int = manager.experience
 	var gold_before: int = manager.gold
-	await click(lesson._hud._skip)
+	await skip_from_pause()
 	await ticks(40)
 	check(lesson._enemies.get_child_count() == 0 and manager.experience == exp_before and manager.gold == gold_before, "live skip cleans actors without farming rewards")
 	await check_done("live wave")
@@ -229,6 +229,17 @@ func key_action(action: String) -> void:
 				Input.parse_input_event(key)
 				await ticks(2)
 			return
+
+func skip_from_pause() -> void:
+	var pause := root.get_node("PauseMenu")
+	if not pause.open_menu():
+		check(false, "cannot open Pause for Skip")
+		return
+	var button := pause.find_child("SkipPractice", true, false) as Button
+	if button == null:
+		check(false, "Pause is missing Skip")
+		return
+	button.pressed.emit()
 
 func click(button: Button) -> void:
 	await ticks(2)

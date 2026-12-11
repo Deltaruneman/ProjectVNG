@@ -20,6 +20,9 @@ class InventorySlotGlyph extends Control:
 		var artwork: Texture2D = preload("res://ui/arcana_theme.gd").icon(str(names.get(kind,"inventory")))
 		draw_texture_rect(artwork,Rect2(Vector2(8,8),Vector2(48,48)),false,Color(1,1,1,0.65))
 
+signal menu_opened
+signal menu_closed
+
 var is_open := false
 var page := "equipment"
 var selected := ""
@@ -331,6 +334,7 @@ func open_menu(target: String = "equipment") -> bool:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.show()
 	_refresh()
+	menu_opened.emit()
 	return true
 
 func close_menu() -> void:
@@ -344,6 +348,7 @@ func close_menu() -> void:
 	is_open = false
 	_closing = false
 	Input.mouse_mode = _previous_mouse
+	menu_closed.emit()
 
 func _show_page(target: String) -> void:
 	if target == "trade":

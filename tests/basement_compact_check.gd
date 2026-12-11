@@ -76,7 +76,7 @@ func run() -> void:
 		stage.player.set_physics_process(false)
 		check(manager.checkpoint_id == "f%d_start" % f, "automatic floor checkpoint retained")
 		var route = stage.get_node("RouteGuide")
-		check(route._label.text.begins_with("Mục tiêu:") and not route._label.text.contains("bí mật"), "main objective without secret spoilers")
+		check(not route._objective._message.text.is_empty() and not route._objective._message.text.contains("bí mật"), "main objective without secret spoilers")
 		await capture("b%d-objective" % f)
 		var z := 43 if f == 1 else 45
 		var combat := "Ossuary" if f == 1 else "SealedArchive"

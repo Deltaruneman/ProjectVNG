@@ -28,7 +28,6 @@ var _elapsed := 0.0
 var _fit := 1.0
 var _offset := Vector2.ZERO
 var _previous_mouse_mode := Input.MOUSE_MODE_VISIBLE
-var _tutorial_overlay_visible := false
 
 
 static func attach(stage: Node3D) -> void:
@@ -70,7 +69,6 @@ func _ready() -> void:
 	_heading = MODEL.flat(live_map.actor.forward()).normalized()
 	_live_view = _current_key()
 	_view = _live_view
-	_tutorial_overlay_visible = _tutorial_visible()
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	map.refresh(0.0)
@@ -183,10 +181,7 @@ func _layout() -> void:
 	else:
 		var wide: bool = live_map.map_id.begins_with("castle") or live_map.map_id == "garden"
 		size = Vector2(minf(viewport.x * 0.24, 68 if wide else 65), minf(viewport.y * 0.24, 54))
-		var top := 6.0
-		if _tutorial_overlay_visible:
-			top = 72.0
-		position = Vector2(viewport.x - size.x - 6, top)
+		position = Vector2(viewport.x - size.x - 6, 6.0)
 		toggle.text = "⌃"
 		header_label.text = str(CARD_NAMES[_live_view])
 		header.position = Vector2(3, 0)
@@ -208,11 +203,6 @@ func _layout() -> void:
 
 func _process(delta: float) -> void:
 	var actor: Player = live_map.actor
-	var overlay := _tutorial_visible()
-	if overlay != _tutorial_overlay_visible:
-		_tutorial_overlay_visible = overlay
-		if not expanded:
-			_layout()
 	visible = MODEL.tutorial_complete() and is_instance_valid(actor) and actor.health > 0.0 and not get_tree().paused \
 			and not GameManager.is_changing() and not GameManager.is_dialogue_active() and not actor.is_talking
 	if not visible:
@@ -233,11 +223,6 @@ func _process(delta: float) -> void:
 	if motion.length_squared() > 0.001:
 		_heading = motion.normalized()
 	_update_arrow()
-
-
-func _tutorial_visible() -> bool:
-	var onboarding: Node = live_map.stage.get_node_or_null("B1/Onboarding")
-	return onboarding != null and onboarding._hud != null and onboarding._hud.visible
 
 
 func _update_arrow() -> void:
