@@ -42,12 +42,15 @@ func measured_walk(points: PackedVector3Array, label: String) -> void:
 func vault(name: String, at: Vector3, approach: Vector3) -> void:
 	var door = annex().get_node(name + "Door")
 	await place(approach)
-	check(door._clue_ready and door._someone_can_interact(), name + " clue immediately eligible with host completion")
-	check(not door.reveal_root.visible and not door.reveal_root.get_node("Treasure").offscreen_indicator_enabled, name + " no secret spoiler")
-	await capture("b%d-%s-clue" % [floor_number(), name])
-	await press_f()
-	check(door.opened and door.reveal_root.visible, name + " real F opens passage")
-	await walk(PackedVector3Array([stage.player.global_position, at]), name + " short treasure walk")
+	if floor_number() == 1 and name == "RelicVault":
+		check(door.opened and door.reveal_root.visible, "Ossuary clear reveals vault without F")
+	else:
+		check(door._clue_ready and door._someone_can_interact(), name + " clue immediately eligible with host completion")
+		check(not door.reveal_root.visible and not door.reveal_root.get_node("Treasure").offscreen_indicator_enabled, name + " no secret spoiler")
+		await capture("b%d-%s-clue" % [floor_number(), name])
+		await press_f()
+		check(door.opened and door.reveal_root.visible, name + " real F opens passage")
+	await walk(PackedVector3Array([stage.player.global_position, at.move_toward(approach, 2.0)]), name + " short treasure walk")
 	var chest = door.reveal_root.get_node("Treasure")
 	chest._open()
 	var loot: Dictionary = manager.flags.get("chest_loot:" + chest.chest_id, {}).duplicate(true)

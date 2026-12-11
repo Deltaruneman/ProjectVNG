@@ -7,15 +7,14 @@ const GREY := Color("#969aa6")
 const BLUE := Color("#78b6ff")
 const GREEN := Color("#7cdc92")
 const CARD_NAMES := {"basement_1":"B1", "basement_2":"B2", "basement_3":"B3",
-	"garden":"Garden", "castle:0":"Castle F1", "castle:1":"Castle F2", "castle_b2":"Castle B2"}
+	"garden":"Garden", "castle:0":"Castle 1", "castle:1":"Castle 2", "castle_b2":"Castle B2"}
 const VIEW_ORDER := ["basement_1", "basement_2", "basement_3", "garden", "castle:0", "castle:1", "castle_b2"]
 
 var live_map = MODEL.new()
 var map = live_map
 var expanded := false
 var toggle := Button.new()
-var header := HBoxContainer.new()
-var header_label := Label.new()
+const MOBILE := preload("res://ui/mobile_controls.gd")
 var cards := HBoxContainer.new()
 var card_scroll := ScrollContainer.new()
 var _view := ""
@@ -47,16 +46,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = MODEL.tutorial_complete()
-	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	header.add_child(header_label)
-	header_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	header_label.add_theme_color_override("font_color", _theme()[0])
-	add_child(header)
 	toggle.name = "ToggleMap"
 	toggle.focus_mode = Control.FOCUS_NONE
 	toggle.pressed.connect(_toggle_map)
-	header.add_child(toggle)
+	toggle.draw.connect(_draw_header)
+	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+		toggle.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	add_child(toggle)
 	cards.name = "VisitedFloors"
 	cards.add_theme_constant_override("separation", 3)
 	add_child(card_scroll)
@@ -113,6 +109,7 @@ func _select_view(key: String) -> void:
 		map.setup(stage, key.get_slice(":", 1).to_int() if id == "castle" else 0)
 	map.refresh(0.0)
 	_update_cards()
+	toggle.queue_redraw()
 	_arrow.visible = map == live_map
 	queue_redraw()
 
@@ -170,35 +167,35 @@ func _layout() -> void:
 	if expanded:
 		size = Vector2(minf(viewport.x - 16, 428), minf(viewport.y - 12, 322))
 		position = (viewport - size) * 0.5
-		header_label.text = "Đang xem · " + map.title()
-		header.position = Vector2(7, 1)
-		header.size = Vector2(size.x - 14, 15)
-		toggle.text = "⌄  Thu gọn · M"
-		toggle.add_theme_font_size_override("font_size", 9)
-		header_label.add_theme_font_size_override("font_size", 9)
 		card_scroll.position = Vector2(8, size.y - 26)
 		card_scroll.size = Vector2(size.x - 16, 21)
 	else:
 		var wide: bool = live_map.map_id.begins_with("castle") or live_map.map_id == "garden"
 		size = Vector2(minf(viewport.x * 0.24, 68 if wide else 65), minf(viewport.y * 0.24, 54))
 		position = Vector2(viewport.x - size.x - 6, 6.0)
-		toggle.text = "⌃"
-		header_label.text = str(CARD_NAMES[_live_view])
-		header.position = Vector2(3, 0)
-		header.size = Vector2(size.x - 6, 11)
-		toggle.text = "⌃"
-		toggle.add_theme_font_size_override("font_size", 7)
-		header_label.add_theme_font_size_override("font_size", 7)
-	toggle.tooltip_text = ""
-	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
-		toggle.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	toggle.add_theme_color_override("font_color", _theme()[0])
-	toggle.add_theme_color_override("font_hover_color", GOLD)
-	toggle.add_theme_color_override("font_pressed_color", TEXT)
-	toggle.add_theme_color_override("font_focus_color", GOLD)
-	toggle.custom_minimum_size = Vector2(74, 14) if expanded else Vector2(12, 10)
-	header.queue_sort()
+	# A single hit target and baseline, independent of Button font minima and container sorting.
+	toggle.position = Vector2(3, 0)
+	toggle.size = Vector2(size.x - 6, 18 if expanded else 12)
+	toggle.queue_redraw()
 	_update_cards()
+
+
+func _draw_header() -> void:
+	var font := ThemeDB.fallback_font
+	var px := 9 if expanded else 7
+	var color: Color = _theme()[0]
+	var mid := toggle.size.y * 0.5
+	var baseline := roundf(mid + (font.get_ascent(px) - font.get_descent(px)) * 0.5)
+	var title := "Đang xem · " + str(map.title()) if expanded else str(CARD_NAMES[_live_view])
+	var cue := "Thu gọn" if expanded else ""
+	if not MOBILE.is_mobile_device():
+		cue += " · M" if expanded else "M"
+	var right := toggle.size.x - 1.0 - font.get_string_size(cue, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	toggle.draw_string(font, Vector2(1, baseline), title, HORIZONTAL_ALIGNMENT_LEFT, right - 11, px, color)
+	toggle.draw_string(font, Vector2(right, baseline), cue, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
+	var center := Vector2(right - 5, mid)
+	var dy := -1.3 if expanded else 1.3
+	toggle.draw_polyline(PackedVector2Array([center + Vector2(-2.6, dy), center - Vector2(0, dy), center + Vector2(2.6, dy)]), color, 1.0, true)
 
 
 func _process(delta: float) -> void:
@@ -382,7 +379,7 @@ func _draw_room(room: Dictionary) -> void:
 		draw_set_transform(rect.end - Vector2.ONE * symbol_width * 0.65, 0, Vector2.ONE * symbol_width / 6)
 		_lock(Vector2.ZERO)
 		draw_set_transform(Vector2.ZERO)
-	if expanded and rect.size.x >= 36 and not cleared:
+	if expanded and rect.size.x >= 36 and not cleared and room.node.name != &"Ossuary":
 		var caption := String(room.node.name).replace("Room", "Phòng ")
 		if room.boss != "":
 			caption = {"fairy":"Dark Fairy", "executioner":"Executioner", "necromancer":"Necromancer","slime":"Demon Slime"}[room.boss]

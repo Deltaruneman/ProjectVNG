@@ -99,7 +99,7 @@ func run() -> void:
 	GameManager.player_health=-1.0
 	var hud := player.get_node("Hud") as PlayerHUD
 	await seconds(0.25)
-	check(hud._bar is TextureProgressBar and hud._bar.texture_progress is AtlasTexture,"player HP uses supplied vendor atlas")
+	check(hud._bar is ProgressBar and hud._bar.has_node("MeterArt"),"player HP uses the dark HUD meter")
 	check(is_equal_approx(hud._bar.value,2.5),"HUD displays fractional HP")
 	for path in ["res://levels/level_1/basement_full.tscn","res://levels/level_1/basement_b3.tscn"]:
 		var stage := load(path).instantiate() as Stage

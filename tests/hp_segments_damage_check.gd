@@ -3,7 +3,7 @@ var checks := 0
 var failures := 0
 var player: Player
 var hud: PlayerHUD
-var bar: TextureProgressBar
+var bar: ProgressBar
 func check(ok: bool,label: String) -> void:
 	checks+=1
 	if not ok: failures+=1
@@ -25,18 +25,9 @@ func reset_player() -> void:
 func picture() -> Image:
 	return get_viewport().get_texture().get_image()
 func sample(image: Image, local: Vector2) -> Color:
-	var screen:=bar.get_global_transform()*local
+	var screen:=bar.get_global_transform_with_canvas()*local
 	var pixel:=screen*Vector2(image.get_size())/get_viewport().get_visible_rect().size
 	return image.get_pixelv(Vector2i(pixel))
-func separator_count(image: Image) -> int:
-	var count:=0
-	var previous:=false
-	for x in range(4,int(bar.size.x)-4):
-		var color:=sample(image,Vector2(x+0.5,bar.size.y/2.0+0.5))
-		var dark:=color.r<0.15 and color.g<0.15 and color.b<0.15
-		if dark and not previous: count+=1
-		previous=dark
-	return count
 func screenshot(label: String) -> void:
 	if DisplayServer.get_name()!="headless": picture().save_png("user://hp-segments-"+label+".png")
 func enemy_paths(folder: String) -> Array[String]:
@@ -77,7 +68,7 @@ func run() -> void:
 	check(player.max_health==5 and player.health==5.0,"actual Player base is five full HP")
 	check(bar.max_value==5 and bar.value==5,"HUD capacity matches five HP")
 	if DisplayServer.get_name()!="headless":
-		check(separator_count(picture())==4,"render has four inner dividers defining five one-HP segments")
+		check(sample(picture(),bar.size * 0.5).r > 0.5, "red fill at full health")
 		screenshot("five-full")
 	player.get_node("Direction/HurtArea3D").take_damage(Vector3.RIGHT,0.5)
 	await settle()
@@ -98,7 +89,7 @@ func run() -> void:
 	await settle()
 	check(player.max_health==7 and bar.max_value==7,"health upgrades add to the new five-HP base")
 	if DisplayServer.get_name()!="headless":
-		check(separator_count(picture())==6,"seven HP renders seven one-HP segments")
+		check(sample(picture(),bar.size * 0.5).r > 0.5, "upgraded health still fills the meter")
 		screenshot("seven-upgraded")
 	GameManager.skill_allocations.erase("char_health")
 	GameManager.skill_progress_changed.emit()

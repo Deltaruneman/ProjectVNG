@@ -35,7 +35,6 @@ var _scan_time := 0.0
 var _previous_mouse := Input.MOUSE_MODE_VISIBLE
 var _badge: Button
 var _toast: Label
-var _encounter: Label
 var _toast_time := 0.0
 var _auto_shown: Dictionary = {}
 var _effect_room := ""
@@ -97,15 +96,6 @@ func _process(delta: float) -> void:
 	_try_automatic_open(delta)
 
 func scan_rooms() -> void:
-	_encounter.hide()
-	for node: Node in get_tree().get_nodes_in_group("arcana_reward_rooms"):
-		if not get_parent().is_ancestor_of(node):
-			continue
-		var room := node as BasementRoom
-		if room._locked_in and not room.is_cleared and room.wave_spawner != null:
-			var wave := room.wave_spawner
-			_encounter.text = "Đợt %d/%d · Còn %d đối thủ" % [wave._active_wave + 1, wave.config.waves.size(), wave._remaining.size() + wave._pending_spawns]
-			_encounter.show()
 	for id: String in completed_floor_rewards():
 		if _seen.has(id): continue
 		_seen[id] = true
@@ -291,14 +281,6 @@ func _build_ui() -> void:
 	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_toast)
 	_toast.hide()
-	_encounter = Label.new()
-	_encounter.add_theme_font_size_override("font_size", 12)
-	_encounter.add_theme_color_override("font_outline_color", Color("101522"))
-	_encounter.add_theme_constant_override("outline_size", 3)
-	_encounter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_encounter.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_encounter)
-	_encounter.hide()
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 
@@ -308,8 +290,6 @@ func _layout() -> void:
 	_badge.size = Vector2(54.0, 24.0)
 	_toast.position = Vector2(10.0, maxf(94.0, size.y * 0.16))
 	_toast.size = Vector2(maxf(1.0, size.x - 20.0), 40.0)
-	_encounter.position = Vector2(4.0, 38.0)
-	_encounter.size = Vector2(maxf(1.0, size.x - 8.0), 20.0)
 
 func can_inscribe() -> bool:
 	var player := _player()

@@ -57,6 +57,7 @@ var shop_item_count: Label
 var shop_selection := ""
 var sell_modal: Control
 var sell_dialog: PanelContainer
+var harvest_result: Label
 var sell_question: Label
 var sell_no: Button
 var _sell_pending_uid := ""
@@ -151,6 +152,11 @@ func _make_ui() -> void:
 	box.add_child(shop_body)
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	shop_body.add_child(scroll)
+	harvest_result = _shop_label(shop_body, "", 22, ART.LIGHT)
+	harvest_result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	harvest_result.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	harvest_result.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	harvest_result.hide()
 	var content := VBoxContainer.new()
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 10)
@@ -241,6 +247,8 @@ func _layout_ui() -> void:
 	shop_detail.custom_minimum_size = Vector2(0, 210) if portrait else Vector2(232, 0)
 	shop_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL if portrait else Control.SIZE_FILL
 	shop_detail.size_flags_vertical = Control.SIZE_FILL if portrait else Control.SIZE_EXPAND_FILL
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if trading else HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 26 if trading else 22)
 	shop_wallet.visible = trading
 	shop_notice.visible = trading
 	panel.add_theme_stylebox_override("panel", ART.skin("panel-body" if trading else "panel", 18))
@@ -333,15 +341,18 @@ func _build_sell_modal() -> void:
 	ui_root.add_child(sell_modal)
 	sell_dialog = PanelContainer.new()
 	sell_dialog.name = "Dialog"
-	sell_dialog.add_theme_stylebox_override("panel", ART.skin("panel", 18))
+	sell_dialog.add_theme_stylebox_override("panel", ART.skin("panel-body", 18))
 	sell_modal.add_child(sell_dialog)
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 12)
 	sell_dialog.add_child(body)
 	sell_question = Label.new()
-	sell_question.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sell_question.text = "Bạn có xác nhận bán vật phẩm này không?"
+	sell_question.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sell_question.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	sell_question.autowrap_mode = TextServer.AUTOWRAP_OFF
 	sell_question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sell_question.add_theme_font_size_override("font_size", 20)
+	sell_question.add_theme_font_size_override("font_size", 18)
 	body.add_child(sell_question)
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -349,12 +360,14 @@ func _build_sell_modal() -> void:
 	body.add_child(buttons)
 	var yes := Button.new()
 	yes.text = "Có"
+	yes.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	yes.custom_minimum_size = Vector2(100, 38)
 	yes.pressed.connect(_accept_sell)
 	ART.style_button(yes)
 	buttons.add_child(yes)
 	sell_no = Button.new()
 	sell_no.text = "Không"
+	sell_no.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sell_no.custom_minimum_size = Vector2(100, 38)
 	sell_no.pressed.connect(_cancel_sell)
 	ART.style_button(sell_no)
@@ -364,9 +377,7 @@ func _build_sell_modal() -> void:
 func _request_sell(uid: String) -> void:
 	if sell_modal.visible or not GameManager.inventory.items.has(uid):
 		return
-	var item: Dictionary = GameManager.inventory.items[uid]
 	_sell_pending_uid = uid
-	sell_question.text = "Bạn có xác nhận bán vật phẩm ‘%s’ không?" % str(_equipment_data(str(item.definition)).name)
 	sell_modal.show()
 	sell_no.grab_focus.call_deferred()
 
@@ -583,6 +594,8 @@ func _exit_tree() -> void:
 	_close()
 
 func _refresh_menu() -> void:
+	harvest_result.hide()
+	scroll.show()
 	_layout_ui()
 	if is_instance_valid(timing):
 		timing.running = false
@@ -677,7 +690,10 @@ func _build_seed_choices() -> void:
 		button.disabled = GameManager.has_checkpoint_conflict()
 		button.pressed.connect(func(): _choose(index))
 	if available == 0:
-		var empty_label := _shop_label(choices, "Không có hạt giống.", 18, Color("a9b6c4"))
+		var padding := MarginContainer.new()
+		padding.add_theme_constant_override("margin_left", 12)
+		choices.add_child(padding)
+		var empty_label := _shop_label(padding, "Không có hạt giống.", 18, ART.GOLD)
 		empty_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 		empty_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		empty_label.custom_minimum_size.x = 220.0
@@ -954,7 +970,7 @@ func _on_harvest_attempt(success: bool) -> void:
 
 func _finish_harvest(record: Dictionary) -> void:
 	var crop := str(record.crop)
-	var amount := 2 if int(record.get("hits", 0)) == HARVEST_ROUNDS else 1
+	var before := _produce_count(crop)
 	if not _harvest(target_plot):
 		_close()
 		return
@@ -965,7 +981,10 @@ func _finish_harvest(record: Dictionary) -> void:
 		choices.remove_child(child)
 		child.queue_free()
 	timing = null
-	title.text = "Thu hoạch xong! +%d %s" % [amount, NAMES[CROPS.find(crop)]]
+	title.text = "Thông báo"
+	scroll.hide()
+	harvest_result.text = "Đã thu hoạch được +%d %s" % [_produce_count(crop) - before, NAMES[CROPS.find(crop)]]
+	harvest_result.show()
 	close_button.text = "Xong · Esc"
 	close_button.grab_focus()
 func _equipment_data(definition: String) -> Dictionary:

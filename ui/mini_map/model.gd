@@ -100,10 +100,7 @@ func setup(owner_stage: Node3D, selected_floor := -1) -> void:
 	match map_id:
 		"basement_1":
 			_marker(stage.get_node("B1/Traveler"), "traveler")
-			_marker(stage.get_node("B1/Expansion/WardenStores"), "annex_task", "Kéo cần")
 			_marker(stage.get_node("B1/HiddenGate_B1_5/HurtArea3D"), "crack")
-		"basement_2":
-			_marker(stage.get_node("B2/Expansion/RitualStudy"), "annex_task", "Hai ấn")
 		"basement_3":
 			_marker(stage.get_node("B3/PrisonerRescue"), "prisoner")
 		"garden":
@@ -162,6 +159,10 @@ func _read_floor(grid: GridMap) -> void:
 	var transform := _world(grid)
 	var secret := "/B1_5/" in path or "/RelicVault/" in path or "/ForgottenCache/" in path or "/SecretRooms/" in path
 	for cell: Vector3i in grid.get_used_cells():
+		# B1 shares a strip of support tiles with the concealed cache. Only
+		# the cache floor should draw that strip, after its own discovery.
+		if path == "/B1/World/Floor" and cell.x >= 0 and cell.x <= 6 and cell.z in range(30, 35):
+			continue
 		var world := transform * grid.map_to_local(cell)
 		var box := Rect2(flat(world) - tile_size * 0.5, tile_size)
 		var path_tile := map_id == "garden" and grid.mesh_library != null and "path" in grid.mesh_library.get_item_name(grid.get_cell_item(cell)).to_lower()

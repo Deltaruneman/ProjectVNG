@@ -1,35 +1,18 @@
-extends "res://levels/level_1/basement_expansion/hidden_passage.gd"
-
-const GateVisual := preload("res://levels/level_1/kaykit_gate_visual.gd")
-
+extends Node3D
+## Ossuary/NorthGate owns the frame, bars and collision from scene entry.
 @export var ossuary: BasementRoom
-var _gate_visual: GateVisual
-
+@export var reveal_root: Node3D
+@export var flag := "b1_annex_1"
+var opened := false
 
 func _ready() -> void:
-	super._ready()
-	_gate_visual = GateVisual.new()
-	add_child(_gate_visual)
-	_gate_visual.build(6.0)
-	$Doorway.visible = opened
-	_prompt.text = "F: Mở cổng Vault"
-	_clue.text = "Có vẻ cánh cổng này có thể mở được"
-	if not opened and GameManager.is_door_unlocked(required_clear_flag):
-		_show_gate(false)
-	ossuary.cleared.connect(_show_gate.bind(true))
+	ossuary.cleared.connect(_reveal)
+	reveal_root.hide()
+	if ossuary.is_cleared or GameManager.is_door_unlocked(flag):
+		_reveal()
 
-
-func _show_gate(animated: bool) -> void:
-	if opened:
-		return
-	$ConcealedWall.clear()
-	$LightLeak.hide()
-	$Doorway.show()
-	_gate_visual.set_barred(true, animated)
-
-
-func _apply_open() -> void:
-	super._apply_open()
-	$Doorway.show()
-	if is_instance_valid(_gate_visual):
-		_gate_visual.set_barred(false, true)
+func _reveal() -> void:
+	opened = true
+	reveal_root.show()
+	# Preserve the old discovery key for saves and consumers of secret history.
+	GameManager.flags["b1_annex_secret_1_open"] = true

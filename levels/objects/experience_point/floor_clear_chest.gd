@@ -21,6 +21,7 @@ const OPEN_FRAMES := [
 	OPEN_TEXTURE,
 ]
 @export var chest_id := "basement_b1_clear"
+@export var solid_body := false
 @export var guaranteed_weapon := true
 @export var offscreen_indicator_enabled := true
 var _opening := false
@@ -35,6 +36,20 @@ func _ready() -> void:
 		_show_open()
 		_remove_open_chest.call_deferred()
 	else:
+		if solid_body:
+			var reach := SphereShape3D.new()
+			reach.radius = 2.25
+			_interaction.get_node("CollisionShape3D").shape = reach
+			var body := StaticBody3D.new()
+			body.name = "ChestBody"
+			var collider := CollisionShape3D.new()
+			var box := BoxShape3D.new()
+			box.size = Vector3(1.65, 1.25, 1.35)
+			collider.shape = box
+			collider.position.y = 0.625
+			body.rotation_degrees.y = -25.0
+			body.add_child(collider)
+			add_child(body)
 		_create_offscreen_indicator()
 		_interaction.interacted.connect(_open)
 
@@ -119,10 +134,13 @@ func _roll_items(count: int) -> Array[String]:
 	var pool: Array[String] = []
 	var weapons: Array[String] = []
 	for id: String in CATALOG.definitions():
-		if CATALOG.item(id).get("night_only", false):
+		var definition := CATALOG.item(id)
+		if id in ["starter_blade", "blood_rune"] or definition.get("night_only", false):
+			continue
+		if definition.get("slot", "") not in ["main", "armor", "charm", "consumable"]:
 			continue
 		pool.append(id)
-		if CATALOG.item(id).get("slot", "") == "main" and id != "starter_blade":
+		if definition.get("slot", "") == "main":
 			weapons.append(id)
 	var items: Array[String] = []
 	for index in count:

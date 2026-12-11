@@ -47,7 +47,7 @@ func _run() -> void:
 	rewards.open_choice()
 	check(not rewards.is_open, "cannot select rewards during active encounter")
 	rewards.scan_rooms()
-	check(rewards._encounter.visible, "wave and remaining-enemy display visible in combat")
+	check(not "_encounter" in rewards, "reward HUD has no duplicate enemy counter")
 	next._locked_in = false
 	rewards.scan_rooms()
 	player.is_talking = true

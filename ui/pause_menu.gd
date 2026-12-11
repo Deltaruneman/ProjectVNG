@@ -37,7 +37,6 @@ var _panel_tween: Tween
 var _resume_guard := 0
 var _closing := false
 var _from_title := false
-var _direct_gameplay_settings := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -187,8 +186,20 @@ func _button(text: String, callback: Callable) -> Button:
 func _layout() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
 	_root.size = viewport_size
-	var design := Vector2(960, 650)
-	var fit := minf(viewport_size.x * 0.94 / design.x, viewport_size.y * 0.94 / design.y)
+	var home := _page == "home"
+	_body.get_node("PauseBrandFrame").visible = not home
+	_tabs.visible = not home
+	_footer.visible = not home
+	_body.add_theme_constant_override("separation", 8 if home else 16)
+	_content.add_theme_constant_override("separation", 6 if home else 12)
+	_content.get_parent().add_theme_constant_override("margin_right", 0 if home else 22)
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if home else HORIZONTAL_ALIGNMENT_LEFT
+	_status.horizontal_alignment = _title.horizontal_alignment
+	_status.add_theme_font_size_override("font_size", 15 if home else 18)
+	var design := Vector2(510, 424 if _content.get_child_count() > 4 else 374) if home else Vector2(960, 650)
+	var fit := minf(viewport_size.x * 0.94 / 960.0, viewport_size.y * 0.94 / 650.0)
+	if home and viewport_size.x < viewport_size.y:
+		fit = viewport_size.x * 0.9 / design.x
 	_panel.size = design
 	_panel.scale = Vector2.ONE * fit
 	_panel.position = (viewport_size - design * fit) / 2.0
@@ -217,7 +228,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if not is_open:
 		if event is InputEventKey and event.pressed and (event.keycode == KEY_ESCAPE or event.physical_keycode == KEY_ESCAPE):
-			if open_gameplay_settings():
+			if open_gameplay_pause():
 				get_viewport().set_input_as_handled()
 			return
 		# Tab and the mobile pause action keep access to the pause home.
@@ -258,7 +269,6 @@ func open_menu() -> bool:
 		return false
 	is_open = true
 	_from_title = false
-	_direct_gameplay_settings = false
 	_previous_mouse = Input.mouse_mode
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -300,7 +310,7 @@ func _process(delta: float) -> void:
 		_fps.text = "%d FPS" % Engine.get_frames_per_second()
 	if is_open:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		_scroll_fade.visible = _scroll.get_v_scroll_bar().max_value > 0.0
+		_scroll_fade.visible = _page != "home" and _scroll.get_v_scroll_bar().visible
 	if _confirmation == "display":
 		_display_seconds -= delta
 		_dialog_text.text = "Giữ chế độ màn hình này?\nTự khôi phục sau %d giây." % ceili(_display_seconds)
@@ -316,11 +326,11 @@ func _show_home() -> void:
 	_clear(_tabs)
 	_clear(_content)
 	_clear(_footer)
-	var subtitle := _label("Hành trình có thể đợi một chút.", 20)
-	subtitle.modulate = GOLD
-	_content.add_child(subtitle)
 	for item in [["Tiếp tục hành trình", close_menu], ["Cài đặt", open_settings], ["Hướng dẫn điều khiển", _show_help], ["Về menu chính", _ask_main_menu]]:
-		_content.add_child(_button(item[0], item[1]))
+		var button := _button(item[0], item[1])
+		button.icon = null
+		button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_content.add_child(button)
 	var stage := GameManager.current_stage
 	var practice := stage.get_node_or_null("B1/Onboarding") if is_instance_valid(stage) else null
 	if practice != null and practice.is_practice_active():
@@ -330,9 +340,9 @@ func _show_home() -> void:
 		)
 		skip.name = "SkipPractice"
 		_content.add_child(skip)
-	_status.text = "Tiến trình được lưu tự động tại checkpoint.\nTab để tiếp tục · Camera chéo cố định."
-	_footer.add_child(_label("DAY & NIGHT", 13))
-	(_content.get_child(1) as Button).grab_focus()
+	_status.text = "Tiến trình được lưu tự động tại checkpoint.\nEsc để tiếp tục · Camera chéo cố định."
+	_scroll.scroll_vertical = 0
+	(_content.get_child(0) as Button).grab_focus()
 	_layout.call_deferred()
 
 func _ask_main_menu() -> void:
@@ -358,18 +368,14 @@ func open_title_settings() -> void:
 		_from_title = true
 		open_settings()
 
-func open_gameplay_settings() -> bool:
+func open_gameplay_pause() -> bool:
 	var scene := GameManager.current_stage
 	if not is_instance_valid(scene) or not is_instance_valid(scene.player):
 		return false
 	var player: Player = scene.player
 	if player.health <= 0.0 or player.is_talking or player._is_gameplay_menu_open():
 		return false
-	if not open_menu():
-		return false
-	_direct_gameplay_settings = true
-	open_settings()
-	return true
+	return open_menu()
 
 func open_settings() -> void:
 	_baseline = GameSettings.snapshot()
@@ -382,7 +388,7 @@ func open_settings() -> void:
 		button.toggle_mode = true
 		_tabs.add_child(button)
 	_footer.add_child(_button("Mặc định · tất cả", func(): _show_confirmation("reset", "Khôi phục toàn bộ cài đặt và phím về mặc định? Bạn có thể Hủy để giữ cấu hình cũ.", "Khôi phục tất cả")))
-	_footer.add_child(_button("Hủy  ·  Esc", _cancel_settings))
+	_footer.add_child(_button("Quay lại  ·  Esc" if not _from_title else "Hủy  ·  Esc", _cancel_settings))
 	_apply_button = _button("Áp dụng  ·  Enter", _apply_settings)
 	_footer.add_child(_apply_button)
 	_show_tab(0)
@@ -659,11 +665,7 @@ func _cancel_settings() -> void:
 		_leave_settings()
 
 func _leave_settings() -> void:
-	if _direct_gameplay_settings:
-		_baseline.clear() # The explicit cancel/discard path has already restored the snapshot.
-		close_menu()
-	else:
-		_show_home()
+	_show_home()
 
 func _apply_settings() -> void:
 	if not _is_dirty(): return

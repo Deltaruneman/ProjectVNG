@@ -31,7 +31,8 @@ corner_radius_bottom_left = 3
 [node name="Hud" type="CanvasLayer" unique_id=1949566559]
 script = ExtResource("2_546lt")
 margin = Vector2(20, 17)
-bar_size = Vector2(194, 18)
+bar_size = Vector2(194, 22)
+texture_progress = null
 pixel_scale = 1.0
 show_label = true
 

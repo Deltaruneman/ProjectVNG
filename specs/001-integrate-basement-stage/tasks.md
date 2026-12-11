@@ -3799,3 +3799,14 @@ Acceptance: removed scenes have no incoming references from retained runtime/too
 - [x] Route settings gear and gameplay Escape to one settings page, center New Game popup captions independently of their icons.
 - [x] Include the visible hot edge in shared Lava contact and restrict new B1.5 rolls to eligible current equipment and potions.
 - [x] Check isolated browser input, rendered geometry, chest draws and the separate Web ZIP.
+
+## Test-Fix-5 · PC presentation (2026-12-11)
+Lam / map and UI integration. Initial build3 a9e2971 clean tracked diff, untracked tutorial-audit.md preserved. Review limited to HUD rendering, reward overlay and Garden controls. Preserve Bao's combat values and Duy's wave logic, trading UID and crop grants. No new gameplay rule or open design question. No independent sign-off recorded.
+- [x] Verify first, M round-trip and settings return headers on two Web floors, HP alignment, full rage, gear, inventory and real wave banner without counter.
+- [x] Verify Garden cancel and sale, narrow empty list and actual harvest delta in isolated Garden. Package separate B1–B2 Web release.
+
+## Fix-6 · native PC (2026-12-11)
+Lam/Quan Basement geometry and presentation integration. Preserve team B2 scene edits, Fix-5, project and cache changes. No edits to combat, player, enemies or quest awards. No separate reviewer approval recorded. User confirmed B1 vault is wave-gated and pause title stays. No open design decision.
+- [x] Verify post-Fairy seals, actual B2 Warden route, B1 arrival, gate/fog and reload with isolated native saves.
+- [x] Verify annex props, chest F, new random rolls and fixed quest grants.
+- [x] Check pause navigation, map projection and reference HUD in rendered PC play.

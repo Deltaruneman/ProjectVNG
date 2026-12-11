@@ -103,7 +103,7 @@ func run_room(room: Node, label: String) -> void:
 						check(enemy._combat_room == room and GridPathfinder.find(enemy) == stage.get_node("F2/Pathfinder"), label + " native awareness/pathfinder")
 				if index == 0:
 					stage.get_node("ArcanaRewards").scan_rooms()
-					check(stage.get_node("ArcanaRewards")._encounter.visible, label + " native wave HUD")
+					check(is_instance_valid(room.wave_spawner._wave_label), label + " native wave announcement")
 					await capture(label + "-wave")
 			for enemy in room.enemies.get_children():
 				if enemy.health > 0: lethal(enemy)

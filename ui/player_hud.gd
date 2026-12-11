@@ -5,6 +5,7 @@ const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
 
 const STATUS_ICONS := preload("res://scripts/status_icons.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
+const HUD_GOLD := Color("d8a75c")
 const MOBILE_ART := preload("res://ui/arcana_theme.gd")
 const HEALTH_ICON := preload("res://assets/ui/hud_symbols/health-heart-v1.png")
 const EMPTY_ACTIVE_ICON := preload("res://assets/ui/hud_symbols/empty-active-v1.png")
@@ -70,8 +71,6 @@ void fragment() {
 
 @export_group("Fallback (không dùng ảnh)")
 @export var bar_size: Vector2 = Vector2(240, 28)
-@export var fill_color: Color = Color("e0453c")
-@export var low_color: Color = Color("ff9d1f") ## Màu khi máu còn từ 1/3 trở xuống
 
 var _bar: Range
 var _quick_icon: TextureRect
@@ -84,7 +83,8 @@ var _potion_shield_bar: ProgressBar
 var _stamina_bar: ProgressBar
 var _label: Label
 var _health_icon: TextureRect
-var _fill: StyleBoxFlat ## chỉ có ở chế độ fallback
+const METER := preload("res://ui/arcana_meter.gd")
+var _rage_art: METER
 var _tween: Tween
 var _player: BaseCharacter
 var _rage_bar: ProgressBar
@@ -217,16 +217,16 @@ func health_frame_bounds() -> Rect2:
 func _build_settings_gear() -> void:
 	_settings_gear = Button.new()
 	_settings_gear.name = "SettingsGear"
-	_settings_gear.tooltip_text = "Cài đặt"
+	_settings_gear.tooltip_text = "Tạm dừng"
 	_settings_gear.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state in ["normal", "hover", "pressed", "focus"]:
 		var style := StyleBoxFlat.new()
 		style.bg_color = Color("201d26") if state == "hover" else Color("09080c")
-		style.border_color = Color("f1edf4")
+		style.border_color = HUD_GOLD
 		style.set_border_width_all(1)
 		style.set_corner_radius_all(4)
 		_settings_gear.add_theme_stylebox_override(state, style)
-	_settings_gear.pressed.connect(PauseMenu.open_gameplay_settings)
+	_settings_gear.pressed.connect(PauseMenu.open_gameplay_pause)
 	_settings_gear.draw.connect(_draw_settings_gear)
 	add_child(_settings_gear)
 
@@ -240,8 +240,8 @@ func _draw_settings_gear() -> void:
 			var radius := 5.8 if index == 0 or index == 3 else 7.5
 			outline.append(center + Vector2.from_angle(angle) * radius)
 	outline.append(outline[0])
-	_settings_gear.draw_polyline(outline, Color.WHITE, 1.25, true)
-	_settings_gear.draw_arc(center, 2.65, 0.0, TAU, 16, Color.WHITE, 1.25, true)
+	_settings_gear.draw_polyline(outline, HUD_GOLD, 1.25, true)
+	_settings_gear.draw_arc(center, 2.65, 0.0, TAU, 16, HUD_GOLD, 1.25, true)
 
 
 func _process(delta: float) -> void:
@@ -927,7 +927,7 @@ func _build_low_health_warning() -> void:
 	_low_health_warning = Label.new()
 	_low_health_warning.name = "LowHealthWarning"
 	_low_health_warning.text = "MÁU THẤP"
-	_low_health_warning.position = Vector2(margin.x, margin.y + 36.0)
+	_low_health_warning.position = Vector2(margin.x, margin.y + 47.0)
 	_low_health_warning.size = Vector2(100.0, 15.0)
 	_low_health_warning.visible = false
 	_low_health_warning.add_theme_font_size_override("font_size", 9)
@@ -1083,68 +1083,29 @@ func _configure_rage_meter() -> void:
 	var meter := get_node_or_null("RageMeter") as Control
 	if meter == null or _rage_bar == null or _rage_label == null:
 		return
-	var health_control := _bar as Control
-	var health_size := health_control.size * health_control.scale if health_control != null else bar_size
-	# Inset from the health frame's side edges so the rage bar stays inside the gold border.
-	const RAGE_SIDE_INSET := 6.0
-	meter.position = Vector2(margin.x + RAGE_SIDE_INSET, margin.y + health_size.y + 2.0)
-	meter.size = Vector2(health_size.x - RAGE_SIDE_INSET * 2.0, 13.0)
+	meter.position = margin + Vector2(0, _bar.size.y * _bar.scale.y + 3)
+	meter.size = _bar.size * _bar.scale
 	_rage_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_rage_bar.offset_left = 0.0
-	_rage_bar.offset_top = 0.0
-	_rage_bar.offset_right = 0.0
-	_rage_bar.offset_bottom = 0.0
-	var track := StyleBoxFlat.new()
-	track.bg_color = Color("121820")
-	track.border_color = Color("687780")
-	track.set_border_width_all(1)
-	track.set_corner_radius_all(2)
-	var rage_fill := StyleBoxFlat.new()
-	rage_fill.bg_color = Color("a66bf2")
-	rage_fill.set_corner_radius_all(2)
-	_rage_bar.add_theme_stylebox_override("background", track)
-	_rage_bar.add_theme_stylebox_override("fill", rage_fill)
+	_rage_art = _meter_art(_rage_bar, true)
 	_rage_label.reparent(_rage_bar)
-	_rage_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_rage_label.offset_left = 7.0
-	_rage_label.offset_right = -80.0
-	_rage_label.offset_top = 0.0
-	_rage_label.offset_bottom = 0.0
-	_rage_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_rage_label.add_theme_font_size_override("font_size", 9)
-	_rage_label.add_theme_color_override("font_outline_color", Color("10131a"))
-	_rage_label.add_theme_constant_override("outline_size", 2)
+	_meter_text(_rage_label, false)
 	_rage_value_label = Label.new()
 	_rage_value_label.name = "RageValue"
-	_rage_value_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_rage_value_label.offset_left = 0.0
-	_rage_value_label.offset_right = -7.0
-	_rage_value_label.offset_top = 0.0
-	_rage_value_label.offset_bottom = 0.0
-	_rage_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_rage_value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_rage_value_label.add_theme_font_size_override("font_size", 9)
-	_rage_value_label.add_theme_color_override("font_color", Color.WHITE)
-	_rage_value_label.add_theme_color_override("font_outline_color", Color("10131a"))
-	_rage_value_label.add_theme_constant_override("outline_size", 2)
-	_rage_value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rage_bar.add_child(_rage_value_label)
-	_rage_bar.move_child(_rage_label, _rage_bar.get_child_count() - 1)
+	_meter_text(_rage_value_label, true)
 
 
 func _refresh_rage_label() -> void:
 	var player := _player as Player
 	if _rage_label == null or player == null:
 		return
-	var ready := GameManager.selected_ultimate_skill != "" and player.rage >= Player.MAX_RAGE and player.get_ultimate_cooldown_remaining() <= 0.0
+	var ready := player._is_ultimate_ready(GameManager.selected_ultimate_skill)
 	if _rage_ready_state == int(ready):
 		return
 	_rage_ready_state = int(ready)
 	_rage_label.text = "TUYỆT KỸ SẴN SÀNG" if ready else "NỘ KHÍ"
-	_rage_label.add_theme_color_override("font_color", Color("ffe173") if ready else Color("d1c7ff"))
-	var fill_style := _rage_bar.get_theme_stylebox("fill") as StyleBoxFlat
-	if fill_style != null:
-		fill_style.bg_color = Color("f0ad42") if ready else Color("a66bf2")
+	_rage_label.add_theme_font_size_override("font_size", 8 if ready else 9)
+	_rage_art.charged = ready
 
 
 func _apply_viewport_layout() -> void:
@@ -1212,7 +1173,7 @@ func _apply_viewport_layout() -> void:
 		# Keep status information near health, clear of both thumb control clusters.
 		if _stamina_bar != null:
 			_stamina_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-			_stamina_bar.position = Vector2(margin.x, margin.y + 36.0)
+			_stamina_bar.position = Vector2(margin.x, margin.y + 47.0)
 			_stamina_bar.size = Vector2(bar_size.x, 6.0)
 			_stamina_bar.custom_minimum_size = _stamina_bar.size
 		if _potion_hud != null:
@@ -1298,39 +1259,48 @@ func _build_flat_bar() -> void:
 	bar.size = bar_size
 	bar.custom_minimum_size = bar_size
 
-	var background := StyleBoxFlat.new()
-	background.bg_color = Color(0, 0, 0, 0.6)
-	background.border_color = Color(1, 1, 1, 0.8)
-	background.set_border_width_all(1)
-	background.set_corner_radius_all(2)
-
-	_fill = StyleBoxFlat.new()
-	_fill.bg_color = fill_color
-	_fill.set_corner_radius_all(2)
-
-	bar.add_theme_stylebox_override("background", background)
-	bar.add_theme_stylebox_override("fill", _fill)
+	bar.step = 0.01
+	bar.scale = Vector2.ONE * pixel_scale
 	add_child(bar)
 	_bar = bar
+	_meter_art(bar, false)
+
+
+func _meter_art(bar: ProgressBar, rage: bool) -> METER:
+	bar.add_theme_stylebox_override("background", StyleBoxEmpty.new())
+	bar.add_theme_stylebox_override("fill", StyleBoxEmpty.new())
+	var art := METER.new()
+	art.name = "MeterArt"
+	art.rage = rage
+	bar.add_child(art)
+	return art
+
+
+func _meter_text(label: Label, value: bool) -> void:
+	var font := FontVariation.new()
+	font.base_font = preload("res://ui/ui_fonts.gd").BODY
+	font.variation_embolden = 0.65
+	label.add_theme_font_override("font", font)
+	label.add_theme_font_size_override("font_size", 10 if value else 9)
+	label.add_theme_color_override("font_color", Color("fff4df"))
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label.offset_left = bar_size.x - 66 if value else 34
+	label.offset_right = -14 if value else -70
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if value else HORIZONTAL_ALIGNMENT_LEFT
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 func _build_label() -> void:
 	if not show_label:
 		return
-	# Chế độ fallback luôn hiện chữ; chế độ ảnh chỉ hiện khi bật show_label
-	if texture_progress != null and not show_label:
-		return
+	var title := Label.new()
+	title.text = "MÁU"
+	_bar.add_child(title)
+	_meter_text(title, false)
 	_label = Label.new()
-	_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_label.offset_left = 14.0
-	_label.offset_right = -5.0
-	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_label.add_theme_font_size_override("font_size", 12)
-	_label.add_theme_color_override("font_color", Color.WHITE)
-	_label.add_theme_color_override("font_outline_color", Color("1b1012"))
-	_label.add_theme_constant_override("outline_size", 2)
 	_bar.add_child(_label)
+	_meter_text(_label, true)
 	_health_icon = TextureRect.new()
 	_health_icon.name = "HealthIcon"
 	_health_icon.texture = HEALTH_ICON
@@ -1339,8 +1309,8 @@ func _build_label() -> void:
 	_health_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_health_icon.anchor_top = 0.0
 	_health_icon.anchor_bottom = 1.0
-	_health_icon.offset_left = 3.0
-	_health_icon.offset_right = 17.0
+	_health_icon.offset_left = 10.0
+	_health_icon.offset_right = 27.0
 	_health_icon.offset_top = 0.0
 	_health_icon.offset_bottom = 0.0
 	_health_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1397,8 +1367,6 @@ func _refresh(current: float, maximum: int, animate: bool) -> void:
 		_low_health_warning.visible = _critical_health_active and not _skill_tree_is_open
 	if _low_health_vignette_layer != null:
 		_low_health_vignette_layer.visible = _critical_health_active and not _skill_tree_is_open
-	if _fill != null:
-		_fill.bg_color = low_color if current * 3 <= maximum else fill_color
 	if _tween != null:
 		_tween.kill()
 	if animate:
@@ -1530,7 +1498,7 @@ func _build_inventory_shortcut(row: HBoxContainer) -> void:
 	button.pressed.connect(func() -> void: InventoryMenu.open_menu())
 	row.add_child(button)
 	var icon := TextureRect.new()
-	icon.texture = preload("res://assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/64/Backpack.png")
+	icon.texture = MOBILE_ART.icon("inventory")
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.position = Vector2(4, 4)
 	icon.size = Vector2(SLOT_W - 8, SLOT_H - 8)

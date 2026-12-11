@@ -213,6 +213,10 @@ func _select_region() -> bool:
 	var visible: Dictionary = {}
 	for region in _regions.seeds.size():
 		if bool(_visited_seeds.get(_regions.seed_key(region),false)): visible[region] = true
+	# The B1 north vault opens with the room. No extra threshold crossing or F.
+	var vault := _stage.get_node_or_null("B1/Expansion/RelicVaultDoor")
+	if vault != null and vault.opened and GameManager.is_door_unlocked("bsm3_boss"):
+		visible[_regions.region_at(vault.global_position + Vector3.FORWARD * 5.0)] = true
 	if _cinematic_actor != null:
 		var actor: Node3D = _cinematic_actor.get_ref() as Node3D
 		if is_instance_valid(actor) and actor.is_inside_tree():
@@ -284,6 +288,13 @@ func _register_visual(instance_id: int) -> void:
 	if not is_instance_valid(visual) or not visual.is_inside_tree(): return
 	if is_ancestor_of(visual) or _stage.player.is_ancestor_of(visual) or bool(visual.get_meta("mentor_guide_visual",false)) or bool(visual.get_meta("mentor_route_direction",false)): return
 	if _visuals.has(visual): return
+	# A threshold can belong to the unseen neighbour. Let its gate root own
+	# visibility of both the stone frame and the generated ironwork.
+	var owner_node := visual.get_parent()
+	while owner_node != null and owner_node != _stage:
+		if _annex_gates.has(owner_node):
+			return
+		owner_node = owner_node.get_parent()
 	_visuals[visual] = visual.layers
 	if visual is Light3D and not _lights.has(visual): _lights[visual] = visual.light_cull_mask
 	visual.tree_exiting.connect(_unregister_visual.bind(visual), CONNECT_ONE_SHOT)
@@ -390,7 +401,7 @@ func _update_visuals(_delta: float) -> void:
 		if not is_instance_valid(gate):
 			_annex_gates.erase(gate)
 			continue
-		gate.visible = bool(_annex_gates[gate]) and GameManager.is_door_unlocked("bsm3_boss") and is_content_visible_at(gate.global_position)
+		gate.visible = bool(_annex_gates[gate]) and GameManager.is_door_unlocked("bsm3_boss") and (is_visible_at(gate.global_position) or is_content_visible_at(gate.get_parent().global_position))
 	# The seal sits on the public boundary. Keep only its separate warning;
 	# hiding generated art does not disable its physical barrier.
 	if is_instance_valid(_seal) and is_instance_valid(_seal._built):

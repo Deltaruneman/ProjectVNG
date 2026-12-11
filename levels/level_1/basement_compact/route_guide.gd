@@ -128,6 +128,15 @@ func _update_goal() -> void:
 		var annex_flag := "b1_secret_slime_clear" if floor_number == 1 else "b2_secret_warden_clear"
 		if GameManager.is_door_unlocked(annex_flag):
 			text += "\nCổng ở phòng boss đã mở."
+		elif floor_number == 2:
+			if not GameManager.is_door_unlocked("b2_annex_1"):
+				text += "\nĐi về trái, dọn phòng chiến đấu."
+			elif not GameManager.is_door_unlocked("b2_annex_2"):
+				text = "Kích hoạt hai ấn ở phòng phía dưới."
+			elif not GameManager.is_door_unlocked("b2_secret_warden_open"):
+				text = "Mở vách cuối hành lang trái phòng chiến đấu."
+			else:
+				text = "Hạ Warden để mở lối xuống B1."
 		_objective.present(completed, required_rooms.size(), text)
 		return
 

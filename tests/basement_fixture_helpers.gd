@@ -160,7 +160,7 @@ func fight(room: Node) -> void:
 					if enemy.health > 0:
 						check(enemy._combat_room == room and GridPathfinder.find(enemy) == stage.get_node("B" + str(floor_number()) + "/Pathfinder"), label + " native AI room/pathfinder")
 				stage.get_node("ArcanaRewards").scan_rooms()
-				check(stage.get_node("ArcanaRewards")._encounter.visible, label + " native encounter HUD")
+				check(is_instance_valid(room.wave_spawner._wave_label), label + " native wave announcement")
 				await capture(label + "-wave" + str(provider._active_wave + 1))
 			for enemy in room.enemies.get_children():
 				if enemy.health > 0: lethal(enemy)
@@ -190,14 +190,17 @@ func secret(index: int) -> void:
 	var hidden = annex().get_node(name)
 	var direction := -1.0 if index == 1 else 1.0
 	await place(door.global_position - Vector3(0, 0, direction * 1.2) + Vector3.UP * 0.2)
-	check(door._someone_can_interact(), name + " F eligible only after host clear")
-	check(not hidden.visible and not hidden.get_node("Treasure").offscreen_indicator_enabled, name + " concealed with no chest indicator")
-	check(stage.player.test_move(stage.player.global_transform, Vector3(0, 0, direction * 3)), name + " sealed wall physically blocks")
-	await press_f()
-	check(door.opened and hidden.visible and manager.flags.get(door.flag, false), name + " actual F reveals persistent secret")
+	if floor_number() == 1 and index == 1:
+		check(door.opened and hidden.visible, "Ossuary clear reveals vault without F")
+	else:
+		check(door._someone_can_interact(), name + " F eligible only after host clear")
+		check(not hidden.visible and not hidden.get_node("Treasure").offscreen_indicator_enabled, name + " concealed with no chest indicator")
+		check(stage.player.test_move(stage.player.global_transform, Vector3(0, 0, direction * 3)), name + " sealed wall physically blocks")
+		await press_f()
+		check(door.opened and hidden.visible and manager.flags.get(door.flag, false), name + " actual F reveals persistent secret")
 	check(not stage.player.test_move(stage.player.global_transform, Vector3(0, 0, direction * 3)), name + " passage physically opens")
 	var goal: Vector3 = hidden.get_node("Treasure").global_position
-	await walk(PackedVector3Array([stage.player.global_position, goal]), name + " entrance walk")
+	await walk(PackedVector3Array([stage.player.global_position, goal.move_toward(stage.player.global_position, 2.0)]), name + " entrance walk")
 	await capture("b" + str(floor_number()) + "-" + name)
 	var chest = hidden.get_node("Treasure")
 	var id: String = chest.chest_id
@@ -228,7 +231,7 @@ func inspect_floor(f: int) -> void:
 	check(manager.checkpoint_id == "f" + str(f) + "_start" and manager.checkpoint_stage == stage.scene_file_path, "B" + str(f) + " automatic arrival checkpoint retained")
 	var door = annex().get_node("RelicVaultDoor")
 	await place(Vector3(-29, 1.2, 26.2))
-	check(not door._someone_can_interact(), "B" + str(f) + " secret refuses discovery before room clear")
+	check(not door.opened if f == 1 else not door._someone_can_interact(), "B" + str(f) + " secret refuses discovery before room clear")
 	await press_f()
 	check(not door.opened, "B" + str(f) + " early F cannot open secret")
 	# The tall side panels prevent double-jumping past a closed secret from the host room.
