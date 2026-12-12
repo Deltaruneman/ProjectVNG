@@ -34,6 +34,7 @@ var _remaining: Array[EnemyCharacter] = []
 var _had_enemies := false
 var _boss_encounter := false
 var _locked_in := false
+var _battle_music := false
 var night_at_entry := false
 
 
@@ -88,6 +89,9 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 	night_at_entry = GameManager.capture_room_phase(clear_reward_chest_id)
 	_locked_in = true
+	if _had_enemies or wave_spawner != null:
+		_battle_music = true
+		BackgroundMusic.enter_battle(_boss_encounter)
 	_set_gates_open(entry_gates,false)
 	if wave_spawner != null:
 		_set_gates_open(exit_gates,false)
@@ -134,6 +138,7 @@ func _complete(animated: bool) -> void:
 	if is_cleared:
 		return
 	is_cleared = true
+	_end_battle_music()
 	# Phòng trống (chưa đặt quái) chỉ mở rào, KHÔNG ghi cờ vào save: nếu ghi, quái đặt sau này
 	# sẽ bị coi như đã chết sẵn.
 	if _had_enemies and not GameManager.is_door_unlocked(clear_flag):
@@ -163,3 +168,13 @@ func _set_gates_open(gates: Array[RoomGate], opened: bool, animated: bool = true
 		if not is_instance_valid(gate): continue
 		if opened: gate.open(animated)
 		else: gate.close(animated)
+
+
+func _end_battle_music() -> void:
+	if _battle_music:
+		_battle_music = false
+		BackgroundMusic.exit_battle()
+
+
+func _exit_tree() -> void:
+	_end_battle_music()
