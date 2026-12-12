@@ -11,16 +11,6 @@ const EVOLUTION_NAMES := {
 	"spear": ["Thương Hồng Diệm", "Thương Nhật Viêm"],
 	"dagger": ["Dao Phong Vũ", "Dao Thiên Phong"],
 }
-const ENCHANTS := {
-	"sharpness": {"name": "Sắc bén", "text": "+10 sát thương mỗi cấp", "max": 3},
-	"critical": {"name": "Chí mạng", "text": "+10% tỉ lệ chí mạng mỗi cấp", "max": 3},
-	"vampirism": {"name": "Hút máu", "text": "20% mỗi cấp hồi 10 HP khi trúng địch", "max": 3},
-	"haste": {"name": "Nhanh nhẹn", "text": "Giảm 1 giây hồi chiêu skill mỗi cấp", "max": 3},
-	"reach": {"name": "Vươn xa", "text": "+10% tầm đánh/bắn mỗi cấp", "max": 3},
-	"impact": {"name": "Chấn động", "text": "Đòn vũ khí làm khựng 0.1 giây mỗi cấp", "max": 3},
-	"resonance": {"name": "Cường hóa cộng hưởng", "text": "+10 sát thương skill cùng hệ mỗi cấp", "max": 3, "elemental": true},
-	"affliction": {"name": "Dư âm nguyên tố", "text": "+1 giây hiệu ứng nguyên tố mỗi cấp", "max": 3, "elemental": true},
-}
 const SLOTS := {"main": "Vũ khí", "consumable": "Tiêu hao", "armor": "Giáp", "charm": "Bùa", "material": "Nguyên liệu", "quest": "Nhiệm vụ"}
 const WEAPON_ELEMENTS := {"sword": "lightning", "axe": "ice", "spear": "fire", "dagger": "wind"}
 const ELEMENTS := {"wind": "Phong", "fire": "Hỏa", "ice": "Băng", "lightning": "Lôi"}
@@ -34,7 +24,7 @@ static func definitions() -> Dictionary:
 		"dark_fairy_cell_key": {"name": "Chìa khóa phòng giam", "slot": "quest", "sellable": false,
 			"texture_path": "res://assets/npc/expansion_v1/escaped_prisoner/props/prison_key.png", "description": "Mở lồng tù nhân ở phòng spawn Basement 3."},
 		"moon_herb": {"name": "Nguyệt thảo", "slot": "material", "night_only": true, "texture_path": "res://assets/vendor/free_pixel_farm_crops/crops/x1/spinach/spinach_stage4_harvest.png", "description": "Nguyên liệu trong rương của phòng vào lần đầu ban đêm. Kết hợp 1 Dứa tại bàn chế thuốc để nhận 2 Bình hồi phục; có thể bán cho thương nhân."},
-		"starter_blade": {"name": "Kiếm cũ", "slot": "main", "legacy": true, "unlimited_enchants": true, "texture_path": "res://assets/models/objects/item4.png", "description": "Kiếm khởi đầu với hình gốc. Không có hệ riêng. Không giới hạn số dòng hay cấp enchant; vẫn tiêu SP theo cấp."},
+		"starter_blade": {"name": "Kiếm cũ", "slot": "main", "legacy": true, "texture_path": "res://assets/models/objects/item4.png", "description": "Kiếm khởi đầu với hình gốc. Không có hệ riêng."},
 		"bow": {"name": "Cung săn", "slot": "offhand", "icon": "BowT1", "projectile_icon": "SpearT1", "description": "Bắn một mũi tên theo tâm ngắm. Không có hệ riêng; nâng cấp skill 1 truyền nguyên tố đang dùng."},
 		"throwing_knife": {"name": "Dao ném", "slot": "offhand", "icon": "DaggerT1", "projectile_icon": "DaggerT1", "description": "Ném dao theo tâm ngắm. Không có hệ riêng; nâng cấp skill 1 truyền nguyên tố đang dùng."},
 		"armor": {"name": "Giáp Hộ Vệ", "short_name": "Hộ Vệ", "slot": "armor", "health": 2, "cooldown_reduction": 0.25, "short_stats": "+20 HP · Hồi chiêu -0,25s", "texture_path": EVOLVED_ART + "armor_guard.png", "description": "+20 HP tối đa, giảm 0,25 giây hồi kỹ năng. Trang bị không hồi HP."},
@@ -97,7 +87,7 @@ static func item(id: String, evolution_tier: int = 0) -> Dictionary:
 	data.bonus = int(base.get("bonus", 0)) + tier
 	data.evolution_tier = tier
 	data.texture_path = EVOLVED_ART + canonical + "_evolution_%d.png" % tier
-	data.description = str(base.description) + "\nTiến hóa %d/2 theo số tuyệt kỹ đã học: +%d sát thương so với dạng gốc. Hoàn SP đưa về bậc tương ứng; giữ nguyên enchant." % [tier, tier * 10]
+	data.description = str(base.description) + "\nTiến hóa %d/2 theo số tuyệt kỹ đã học: +%d sát thương so với dạng gốc. Hoàn SP đưa về bậc tương ứng." % [tier, tier * 10]
 	return data
 
 static func texture(id: String, glow: bool = false, evolution_tier: int = 0) -> Texture2D:

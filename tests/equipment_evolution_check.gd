@@ -71,7 +71,6 @@ func _run() -> void:
 	for armor in ["armor_light", "armor", "armor_heavy"]:
 		var image := CATALOG.texture(armor)
 		check(image != null and image.get_image().get_width() == 128, armor + " generated armor art imports128px")
-	GameManager.inventory.items[weapons.sword].enchants = {"sharpness": 2}
 	await equip("sword")
 	var original_damage := player.attack_damage
 	var original_count: int = GameManager.inventory.items.size()
@@ -83,7 +82,7 @@ func _run() -> void:
 	check(GameManager.weapon_evolution_tier() == 0, "learning ordinary skills alone never evolves weapons")
 	await buy("ultimate_wind_1")
 	check(GameManager.weapon_evolution_tier() == 1 and GameManager.inventory.weapon_evolution_tier == 1 and player.attack_damage == original_damage + 1, "first ultimate immediately updates derived inventory tier and equipped damage")
-	check(GameManager.inventory.items.size() == original_count and GameManager.inventory.items[weapons.sword].enchants.sharpness == 2, "evolution retains same items/UIDs/enchant with no duplicate grants")
+	check(GameManager.inventory.items.size() == original_count and GameManager.inventory.items[weapons.sword].definition == "sword", "evolution retains same items/UIDs with no duplicate grants")
 	for kind in weapons:
 		await equip(kind)
 		var sprite := player.get_node("Direction/Blade/Sprite3D") as Sprite3D
@@ -139,7 +138,7 @@ func _run() -> void:
 	var disk := SaveSystem.load_data()
 	check(disk.inventory.items[weapons.sword].definition == "sword" and not disk.inventory.has("weapon_evolution_tier"), "save stores original item identity, not derived evolution duplicates")
 	GameManager.reset_skill_tree()
-	check(GameManager.weapon_evolution_tier() == 0 and player.attack_damage == original_damage and GameManager.inventory.items[weapons.sword].enchants.sharpness == 2, "respec reverses tier/art/damage while retaining weapon/enchant")
+	check(GameManager.weapon_evolution_tier() == 0 and player.attack_damage == original_damage and GameManager.inventory.items[weapons.sword].definition == "sword", "respec reverses tier/art/damage while retaining weapon identity")
 	SaveSystem.save_data(disk)
 	GameManager.reset()
 	GameManager.load_game()

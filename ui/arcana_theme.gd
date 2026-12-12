@@ -71,7 +71,7 @@ static func button_icon(button: Button, name: String) -> void:
 	button.expand_icon = true
 	button.add_theme_constant_override("icon_max_width",20)
 static func infer_icon(button: Button, label: String) -> void:
-	for entry in [["Cài đặt","settings"],["Thành tựu","trophy"],["Thoát","exit"],["Rời đi","exit"],["Đóng","exit"],["Quay lại","exit"],["Tiếp tục","map"],["Chơi mới","combat"],["Túi","inventory"],["Chế","craft"]]:
+	for entry in [["Cài đặt","settings"],["Thoát","exit"],["Rời đi","exit"],["Đóng","exit"],["Quay lại","exit"],["Tiếp tục","map"],["Chơi mới","combat"],["Túi","inventory"],["Chế","craft"]]:
 		if label.contains(entry[0]):
 			button_icon(button,entry[1])
 			return

@@ -1,3 +1,5 @@
+> Historical record: enchanting and the title achievements screen were removed by user request on 2026-12-12. Rules and screenshots below describe earlier builds; see the cumulative change record and feature-removal validation for current behavior.
+
 # Inventory, offhand resonance and enchanting — 2026-11-17
 
 Current confirmed rules: original neutral Blade starts the game; sword/lightning (yellow outline), axe/ice (blue), spear/fire (red), dagger/wind (green). Bow/throwing knife have no intrinsic element; every first-skill cast displays the equipped offhand. Non-Blade weapons allow three active enchant types; original Blade has unbounded type/rank purchases with normal eligibility/SP costs. Historical prototype notes below are superseded by C01/C02/C03 results at the end.

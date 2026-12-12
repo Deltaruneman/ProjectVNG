@@ -945,7 +945,7 @@ func get_ultimate_cooldown_duration(skill_id: String) -> float:
 
 
 func _flat_skill_cooldown_reduction() -> float:
-	return float(GameManager.inventory.enchant_rank("main", "haste")) + float(GameManager.inventory.definition_for_slot("charm").get("cooldown_reduction", 0.0)) + float(GameManager.inventory.definition_for_slot("armor").get("cooldown_reduction", 0.0))
+	return float(GameManager.inventory.definition_for_slot("charm").get("cooldown_reduction", 0.0)) + float(GameManager.inventory.definition_for_slot("armor").get("cooldown_reduction", 0.0))
 
 
 func get_hud_statuses() -> Array[Dictionary]:
@@ -1178,7 +1178,7 @@ func _apply_skill_bonuses() -> void:
 		health = max_health
 		_equipment_initialized = true
 	health = minf(health, max_health)
-	attack_damage = _base_attack_damage + int(ranks.get("char_attack", 0)) + _temp_attack_bonus + int(GameManager.inventory.definition_for_slot("main").get("bonus", 0)) + GameManager.inventory.enchant_rank("main", "sharpness")
+	attack_damage = _base_attack_damage + int(ranks.get("char_attack", 0)) + _temp_attack_bonus + int(GameManager.inventory.definition_for_slot("main").get("bonus", 0))
 	_refresh_equipment_art()
 	movement_speed = _base_movement_speed + 0.5 * float(ranks.get("char_speed", 0)) + float(GameManager.inventory.definition_for_slot("charm").get("movement_speed_bonus", 0.0)) + float(GameManager.inventory.definition_for_slot("armor").get("movement_speed_bonus", 0.0)) + _temp_speed_bonus
 	dash_cooldown = maxf(0.1, _base_dash_cooldown - 0.1 * float(ranks.get("char_dash", 0)))
@@ -1965,9 +1965,8 @@ func cast_offhand() -> bool:
 		projectile.max_distance = 10.0
 	projectile.elemental_form = GameManager.weapon_form
 	projectile.thrower = self
-	projectile.damage = scaled_skill_damage(attack_damage + GameManager.inventory.enchant_rank("offhand", "sharpness") + int(GameManager.skill_allocations.get("char_element", 0)) + int(GameManager.skill_allocations.get("char_crit", 0)))
+	projectile.damage = scaled_skill_damage(attack_damage + int(GameManager.skill_allocations.get("char_element", 0)) + int(GameManager.skill_allocations.get("char_crit", 0)))
 	projectile.damage = roll_weapon_damage(projectile.damage, "offhand")
-	projectile.max_distance *= 1.0 + 0.1 * GameManager.inventory.enchant_rank("offhand", "reach")
 	var origin := global_position + Vector3.UP * 0.8 + get_skill_aim_direction() * 0.5
 	var projectile_aim := get_projectile_aim_direction(origin)
 	if projectile.definition.begins_with("bow"):
@@ -2004,7 +2003,7 @@ func _refresh_equipment_art() -> void:
 	blade_sprite.pixel_size = _original_blade_pixel_size if data.get("legacy", false) else ITEM_CATALOG.weapon_pixel_size(id, GameManager.inventory.weapon_evolution_tier)
 
 func roll_weapon_damage(base: int, slot: String = "main") -> int:
-	var chance := float(GameManager.inventory.definition_for_slot(slot).get("crit", 0.0)) + 0.1 * GameManager.inventory.enchant_rank(slot, "critical")
+	var chance := float(GameManager.inventory.definition_for_slot(slot).get("crit", 0.0))
 	return base * 2 if randf() < chance else base
 
 func _weapon_hit_effect(area: Area3D, slot: String) -> void:
@@ -2018,12 +2017,6 @@ func _weapon_hit_effect(area: Area3D, slot: String) -> void:
 			push = push.normalized() * 4.0
 			enemy.velocity.x += push.x
 			enemy.velocity.z += push.z
-	var drain := GameManager.inventory.enchant_rank(slot, "vampirism")
-	if health > 0 and drain > 0 and randf() < 0.2 * drain:
-		health += 1
-	var impact := GameManager.inventory.enchant_rank(slot, "impact")
-	if impact > 0:
-		enemy.apply_skill_freeze(0.1 * impact)
 
 func scaled_skill_damage(base: int, form: String = "") -> int:
 	if form == "":
@@ -2033,13 +2026,11 @@ func scaled_skill_damage(base: int, form: String = "") -> int:
 	var bonus := int(GameManager.inventory.definition_for_slot("charm").get("skill_damage_bonus", 0))
 	var main_weapon: Dictionary = GameManager.inventory.definition_for_slot("main")
 	if main_weapon.get("resonance", "") == form:
-		bonus += 2 + GameManager.inventory.enchant_rank("main", "resonance")
+		bonus += 2
 	return maxi(1, base + bonus)
 
 func elemental_status_duration_bonus(include_control: bool = false) -> float:
 	var bonus := 0.0
-	if GameManager.weapon_form != "" and GameManager.inventory.definition_for_slot("main").get("resonance", "") == GameManager.weapon_form:
-		bonus += float(GameManager.inventory.enchant_rank("main", "affliction"))
 	if include_control:
 		bonus += float(GameManager.inventory.definition_for_slot("charm").get("control_duration_bonus", 0.0))
 	return bonus
@@ -2171,7 +2162,6 @@ func _melee_direction_from_screen(camera: Camera3D, screen: Vector2) -> Vector3:
 
 func _find_melee_aim_target(aim: Vector3, pointer: bool) -> EnemyCharacter:
 	var reach := float(GameManager.inventory.definition_for_slot("main").get("reach", 1.0))
-	reach *= 1.0 + 0.1 * GameManager.inventory.enchant_rank("main", "reach")
 	var radius := clampf(1.8 * reach * NORMAL_MELEE_RANGE_SCALE + 0.65, 3.75, 8.25)
 	return _find_auto_aim_target(radius, aim, pointer)
 

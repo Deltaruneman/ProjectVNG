@@ -1,0 +1,12 @@
+extends Node
+func _ready() -> void:
+	var failures := 0
+	for path: String in ["res://tests/equipment_evolution_check.gd","res://tests/inventory_check.gd","res://tests/inventory_footer_check.gd","res://tests/layout_refresh_check.gd","res://tests/melee_alignment_check.gd","res://tests/melee_range_check.gd","res://tests/progression_economy_combo_check.gd","res://tests/quick_item_hud_check.gd"]:
+		var script: Script = load(path)
+		if script == null or not script.can_instantiate():
+			failures += 1
+			print("FAIL ", path)
+		else:
+			print("PASS ", path)
+	print("REMOVAL_PARSE_RESULT 8 scripts FAILURES=", failures)
+	get_tree().quit(0 if failures == 0 else 1)

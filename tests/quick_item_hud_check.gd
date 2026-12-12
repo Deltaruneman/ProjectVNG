@@ -138,9 +138,7 @@ func _ready() -> void:
 	check(not GameManager.equip_item(bow), "retired offhand cannot be equipped")
 	# Build an actual legacy payload with paid ranks and equipped bow.
 	GameManager.inventory.equipped.offhand = bow
-	GameManager.inventory.items[bow].enchants.haste = 3
 	GameManager.inventory.resonance_upgrades.fire = true
-	GameManager.inventory.enchant_spent = 6
 	GameManager.skill_allocations["offhand_fire"] = 1
 	GameManager.skill_spending["offhand_fire"] = 2
 	GameManager.save_game()
@@ -151,9 +149,7 @@ func _ready() -> void:
 	var restored := INVENTORY.new()
 	restored.restore(JSON.parse_string(JSON.stringify(snapshot)))
 	check(restored.equipped.consumable == potion, "quick slot survives JSON save roundtrip")
-	check(restored.equipped.offhand == bow and restored.items[bow].enchants.haste == 3 and restored.enchant_spent == 6, "legacy offhand and spending retained")
-	check(restored.enchant_rank("offhand", "haste") == 0, "legacy offhand stats inactive")
-	check(restored.eligible_enchants(bow).is_empty(), "retired offhand cannot buy enchants")
+	check(restored.equipped.offhand == bow and restored.items[bow].definition == "bow", "legacy offhand identity retained")
 	var old_snapshot := snapshot.duplicate(true)
 	old_snapshot.equipped.erase("consumable")
 	restored.restore(old_snapshot)

@@ -112,23 +112,22 @@ func run_range_checks() -> void:
 				await capture("range-sword-" + facing)
 			elif facing == "right":
 				await capture("range-" + kind)
-	# Changing reach enchant before entry must stretch the same real footprint.
+	# The spear footprint and animation follow its intrinsic reach.
 	await fresh("spear")
 	rig.target = player
 	rig.snap_to_target()
-	GameManager.inventory.items[GameManager.inventory.equipped.main].enchants["reach"] = 3
 	player._melee_pointer_input = false
 	player.face_movement(Vector3.RIGHT)
 	await frames(2)
 	Input.action_press("attack")
 	await frames(2)
 	Input.action_release("attack")
-	check(await active_window(), "enchanted spear reaches active window")
+	check(await active_window(), "intrinsic spear reaches active window")
 	var shape := player.get_node("Direction/HitArea3D/CollisionShape3D") as CollisionShape3D
 	var visual := shape.get_node("MeleeRangeFX") as Node3D
 	var mesh := visual.get_node("RangeSlash") as MeshInstance3D
-	check(footprint_matches(shape, mesh) and shape.scale.z > 1.3, "range enchant automatically expands slash with real hitbox")
-	await capture("range-enchanted-spear")
+	check(footprint_matches(shape, mesh) and shape.scale.z > 1.3, "intrinsic spear reach matches slash and real hitbox")
+	await capture("range-intrinsic-spear")
 	var shader_material := mesh.material_override as ShaderMaterial
 	var frame_before: Vector4 = shader_material.get_shader_parameter("frame_rect")
 	await frames(2)

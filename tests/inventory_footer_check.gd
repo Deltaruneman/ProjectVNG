@@ -114,33 +114,16 @@ func _run() -> void:
 	cheat.call("_open_menu")
 	await frames()
 	check(bool(cheat.get("is_open")), "cheat menu opens")
-	await click(button_in(cheat.get("_actions"), "Mở bàn enchant"))
+	check(button_in(cheat.get("_actions"), "Mở bàn enchant") == null, "retired action absent from cheat menu")
+	await cheat.close_menu()
+	check(InventoryMenu.open_menu("consumables"), "inventory reopens after cheat")
+	InventoryMenu._select(potion)
 	await frames()
-	check(InventoryMenu.is_open and InventoryMenu.page == "enchant" and not bool(cheat.get("is_open")),
-		"actual cheat button opens enchant table and keeps pause ownership")
-	var weapon: String = GameManager.inventory.equipped.main
-	InventoryMenu._select(weapon)
-	await frames()
-	for i in 3:
-		var offer_button: Button
-		for child in InventoryMenu._detail.get_children():
-			if child is Button and not child.disabled and child.text.contains("Vàng"):
-				offer_button = child
-				break
-		var gold_before := GameManager.gold
-		await click(offer_button)
-		check(GameManager.gold < gold_before and InventoryMenu._status.text == "Đã enchant vũ khí.",
-			"actual enchant click spends gold and refreshes choices " + str(i))
-		geometry("enchant success " + str(i))
-	await capture("enchant-success")
-	InventoryMenu._enchant(weapon, 0, -1)
-	await frames()
-	check(InventoryMenu._status.text == "Lựa chọn hết hạn hoặc không đủ Vàng.", "stale enchant reports rejection")
 	for size in [Vector2i(1280, 720), Vector2i(720, 720), Vector2i(720, 1280), Vector2i(1280, 720)]:
 		get_window().size = size
 		await frames()
-		geometry("enchant rejection " + str(size))
-		await capture("enchant-" + str(size.x) + "x" + str(size.y))
+		geometry("potion feedback " + str(size))
+		await capture("potion-layout-" + str(size.x) + "x" + str(size.y))
 	var esc := InputEventKey.new()
 	esc.keycode = KEY_ESCAPE
 	esc.pressed = true

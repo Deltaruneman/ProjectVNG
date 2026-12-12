@@ -18,14 +18,8 @@ var _confirmation_title: Label
 var _confirmation_icon: TextureRect
 var _confirmation_message: Label
 var _confirmation_scroll: ScrollContainer
-var _achievement_scroll_frame: Control
-var _achievement_fade: ColorRect
-var _achievement_list: VBoxContainer
-var _achievement_progress_label: Label
-var _achievement_progress_bar: ProgressBar
-var _achievement_percentage_label: Label
+var _confirmation_message_frame: Control
 var _confirmation_checkpoint: Label
-var _modal_tall := false
 var _starting := false
 var _form_caption: Label
 var _form_flash: ColorRect
@@ -195,9 +189,6 @@ func _ready() -> void:
 	settings_button.name = "Settings"
 	settings_button.custom_minimum_size.y = 44
 	box.add_child(settings_button)
-	var achievements := _button("Thành tựu", _show_achievements)
-	achievements.custom_minimum_size.y = 40
-	box.add_child(achievements)
 	if not OS.has_feature("web"):
 		var divider := DashedDivider.new()
 		divider.custom_minimum_size.y = 10
@@ -273,50 +264,17 @@ func _build_confirmation() -> void:
 	_confirmation_icon = heading.get_child(0)
 	body.add_child(heading)
 	body.add_child(HSeparator.new())
-	var achievement_progress_margin := MarginContainer.new()
-	achievement_progress_margin.add_theme_constant_override("margin_left", 4)
-	achievement_progress_margin.add_theme_constant_override("margin_right", 44)
-	achievement_progress_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_child(achievement_progress_margin)
-	var achievement_progress_row := HBoxContainer.new()
-	achievement_progress_row.name = "AchievementProgressRow"
-	achievement_progress_row.add_theme_constant_override("separation", 8)
-	achievement_progress_margin.add_child(achievement_progress_row)
-	_achievement_progress_label = _label("0 / 12 đã mở", 14, Color("e4c487"))
-	_achievement_progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_achievement_progress_label.custom_minimum_size.x = 98
-	_achievement_progress_label.hide()
-	achievement_progress_row.add_child(_achievement_progress_label)
-	_achievement_progress_bar = ProgressBar.new()
-	_achievement_progress_bar.show_percentage = false
-	_achievement_progress_bar.custom_minimum_size.y = 14
-	_achievement_progress_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var progress_track := StyleBoxFlat.new()
-	progress_track.bg_color = Color("262b39")
-	progress_track.border_color = Color("737b89")
-	progress_track.set_border_width_all(1)
-	progress_track.set_corner_radius_all(0)
-	_achievement_progress_bar.add_theme_stylebox_override("background", progress_track)
-	var progress_fill := StyleBoxFlat.new()
-	progress_fill.bg_color = Color("d9a253")
-	progress_fill.set_corner_radius_all(0)
-	_achievement_progress_bar.add_theme_stylebox_override("fill", progress_fill)
-	_achievement_progress_bar.hide()
-	achievement_progress_row.add_child(_achievement_progress_bar)
-	_achievement_percentage_label = _label("0%", 12, Color("e4c487"))
-	_achievement_percentage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_achievement_percentage_label.custom_minimum_size.x = 34
-	_achievement_percentage_label.hide()
-	achievement_progress_row.add_child(_achievement_percentage_label)
-	_achievement_scroll_frame = Control.new()
-	_achievement_scroll_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_achievement_scroll_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_child(_achievement_scroll_frame)
+	# Isolate wrapped message minimum size so first-frame layout cannot push actions offscreen.
+	_confirmation_message_frame = Control.new()
+	_confirmation_message_frame.custom_minimum_size.y = 54.0
+	_confirmation_message_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_confirmation_message_frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	body.add_child(_confirmation_message_frame)
 	_confirmation_scroll = ScrollContainer.new()
 	_confirmation_scroll.name = "ConfirmationScroll"
 	_confirmation_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_confirmation_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_confirmation_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_confirmation_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_confirmation_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_confirmation_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_confirmation_scroll.follow_focus = true
@@ -335,7 +293,7 @@ func _build_confirmation() -> void:
 	scroll_thumb_hover.set_border_width_all(1)
 	scroll_thumb_hover.set_corner_radius_all(0)
 	_confirmation_scroll.get_v_scroll_bar().add_theme_stylebox_override("grabber_highlight", scroll_thumb_hover)
-	_achievement_scroll_frame.add_child(_confirmation_scroll)
+	_confirmation_message_frame.add_child(_confirmation_scroll)
 	var scroll_margin := MarginContainer.new()
 	scroll_margin.add_theme_constant_override("margin_left", 4)
 	scroll_margin.add_theme_constant_override("margin_right", 26)
@@ -356,26 +314,6 @@ func _build_confirmation() -> void:
 	_confirmation_message.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_confirmation_message.custom_minimum_size.y = 44
 	scroll_content.add_child(_confirmation_message)
-	_achievement_list = VBoxContainer.new()
-	_achievement_list.add_theme_constant_override("separation", 4)
-	_achievement_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_achievement_list.hide()
-	scroll_content.add_child(_achievement_list)
-	_achievement_fade = ColorRect.new()
-	_achievement_fade.name = "AchievementScrollFade"
-	_achievement_fade.anchor_left = 0.0
-	_achievement_fade.anchor_right = 1.0
-	_achievement_fade.anchor_top = 0.82
-	_achievement_fade.anchor_bottom = 1.0
-	_achievement_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_achievement_fade.z_index = 2
-	var fade_shader := Shader.new()
-	fade_shader.code = "shader_type canvas_item; void fragment() { float fade = smoothstep(0.0, 1.0, UV.y) * 0.46; COLOR = vec4(0.035, 0.045, 0.075, fade); }"
-	var fade_material := ShaderMaterial.new()
-	fade_material.shader = fade_shader
-	_achievement_fade.material = fade_material
-	_achievement_fade.hide()
-	_achievement_scroll_frame.add_child(_achievement_fade)
 	_confirmation_checkpoint = _label(_checkpoint_description(), 12, Color("bcc3d4"))
 	_confirmation_checkpoint.name = "CheckpointDescription"
 	_confirmation_checkpoint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -425,7 +363,7 @@ func _layout_for_viewport(viewport: Vector2) -> void:
 	var factor := minf(viewport.x / 1000.0, viewport.y / 580.0)
 	_content_root.scale = Vector2.ONE * factor
 	_content_root.position = (viewport - Vector2(960, 540) * factor) * 0.5
-	var modal_height := 520.0 if _modal_tall else 238.0
+	var modal_height := 238.0
 	var modal_size := Vector2(minf(470.0, viewport.x - 28.0), minf(modal_height, viewport.y - 28.0))
 	confirmation_panel.size = modal_size
 	confirmation_panel.position = (viewport - modal_size) * 0.5
@@ -449,11 +387,6 @@ func _process(delta: float) -> void:
 		var selected := _showcase_index > 0 and i == (_showcase_index - 1) / 2
 		_element_icons[i].modulate = Color.WHITE if selected else Color(0.65, 0.65, 0.75, 0.65)
 		_element_icons[i].scale = Vector2.ONE * (1.18 if selected else 0.85)
-	if is_instance_valid(_achievement_fade) and is_instance_valid(_confirmation_scroll) and is_instance_valid(_achievement_list):
-		var can_scroll := _modal_tall and is_instance_valid(confirmation_panel) and confirmation_panel.visible
-		var vertical_bar := _confirmation_scroll.get_v_scroll_bar()
-		var remaining_scroll := maxf(0.0, vertical_bar.max_value - vertical_bar.page - _confirmation_scroll.scroll_vertical)
-		_achievement_fade.visible = can_scroll and _achievement_list.visible and remaining_scroll > 1.0
 	queue_redraw()
 
 func _update_showcase() -> void:
@@ -487,15 +420,6 @@ func _ensure_menu_navigation() -> void:
 		if not InputMap.action_has_event(action, dpad_event): InputMap.action_add_event(action, dpad_event)
 
 func _input(event: InputEvent) -> void:
-	if _modal_tall and is_instance_valid(confirmation_panel) and confirmation_panel.visible and is_instance_valid(_confirmation_scroll) and _confirmation_scroll.get_v_scroll_bar().max_value > 0.0:
-		if event.is_action_pressed("ui_down"):
-			_confirmation_scroll.scroll_vertical += 42
-			get_viewport().set_input_as_handled()
-			return
-		if event.is_action_pressed("ui_up"):
-			_confirmation_scroll.scroll_vertical -= 42
-			get_viewport().set_input_as_handled()
-			return
 	if event is InputEventMouseMotion:
 		var view_size := get_viewport().get_visible_rect().size
 		_pointer_parallax = (event.position / view_size - Vector2(0.5, 0.5)) * Vector2(2.0, 2.0)
@@ -623,25 +547,13 @@ func _confirm_new_game() -> void:
 		"quit": get_tree().quit()
 		"new_game": _begin_transition(_new_game)
 
-func _set_confirmation_copy(title: String, message: String, action_text: String, show_checkpoint: bool, tall: bool = false) -> void:
-	if not is_instance_valid(confirmation_panel) or not is_instance_valid(_confirmation_title) or not is_instance_valid(_confirmation_message) or not is_instance_valid(_confirmation_checkpoint) or not is_instance_valid(_confirmation_scroll) or not is_instance_valid(_achievement_list) or not is_instance_valid(_achievement_fade) or not is_instance_valid(_achievement_scroll_frame) or not is_instance_valid(_achievement_progress_label) or not is_instance_valid(_achievement_progress_bar) or not is_instance_valid(_achievement_percentage_label) or not is_instance_valid(confirmation_back) or not is_instance_valid(confirmation_start):
+func _set_confirmation_copy(title: String, message: String, action_text: String, show_checkpoint: bool) -> void:
+	if not is_instance_valid(confirmation_panel) or not is_instance_valid(_confirmation_title) or not is_instance_valid(_confirmation_message) or not is_instance_valid(_confirmation_checkpoint) or not is_instance_valid(_confirmation_scroll) or not is_instance_valid(confirmation_back) or not is_instance_valid(confirmation_start):
 		push_error("Title menu confirmation controls were not initialized.")
 		return
-	_modal_tall = tall
-	# A short confirmation gets a fixed message viewport so its action row stays
-	# inside the dialog. Long achievement content expands into the available area.
-	_achievement_scroll_frame.custom_minimum_size.y = 0.0 if tall else 54.0
-	_achievement_scroll_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL if tall else Control.SIZE_SHRINK_BEGIN
-	_confirmation_message.show()
-	_achievement_list.hide()
-	_achievement_progress_label.hide()
-	_achievement_progress_bar.hide()
-	_achievement_percentage_label.hide()
-	_achievement_fade.hide()
-	_confirmation_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if tall else ScrollContainer.SCROLL_MODE_DISABLED
 	_confirmation_scroll.scroll_vertical = 0
 	_confirmation_title.text = title
-	_confirmation_icon.texture = SYMBOLS.texture("trophy" if tall else "warning")
+	_confirmation_icon.texture = SYMBOLS.texture("warning")
 	_confirmation_message.text = message
 	_confirmation_message.custom_minimum_size.y = 44.0
 	_confirmation_message.add_theme_font_size_override("font_size", 16)
@@ -662,132 +574,6 @@ func _ask_quit() -> void:
 	confirmation_back.grab_focus()
 	_layout()
 
-func _achievement_entries() -> Array[Dictionary]:
-	var checkpoint_id := str(GameManager.checkpoint_id)
-	var flags: Dictionary = GameManager.flags
-	var reached_b1 := checkpoint_id in ["b1_start", "b2_start", "b3_start", "f1_start", "f2_start", "f3_start"]
-	var cleared_b1 := bool(flags.get("story_b1_clear", false))
-	var reached_b2 := checkpoint_id in ["b2_start", "b3_start", "f2_start", "f3_start"] or bool(flags.get("b2_cleared", false))
-	var cleared_b2 := bool(flags.get("b2_cleared", false)) or bool(flags.get("bsm2_room3", false))
-	var reached_b3 := checkpoint_id in ["b3_start", "f3_start"]
-	var skill_count := GameManager.unlocked_skills.size()
-	var spent_ranks := 0
-	for raw_rank: Variant in GameManager.skill_allocations.values():
-		spent_ranks += int(raw_rank)
-	var level := int(GameManager.player_level)
-	var exp_count := GameManager.collected_exp_points.size()
-	var chose_form := not str(GameManager.weapon_form).is_empty()
-	var entries: Array[Dictionary] = [
-		{"icon": "⌖", "name": "Dấu chân đầu tiên", "unlocked": reached_b1, "done": "Đã kích hoạt checkpoint Tầng 1.", "hint": "Gợi ý: Kích hoạt checkpoint ở Tầng 1."},
-		{"icon": "✦", "name": "Hoàn thành Tầng 1", "unlocked": cleared_b1, "done": "Đã hoàn thành mục tiêu chính ở Tầng 1.", "hint": "Gợi ý: Hoàn thành mục tiêu chính tại Tầng 1."},
-		{"icon": "⇣", "name": "Tầng hầm sâu", "unlocked": reached_b2, "done": "Đã tới checkpoint Tầng 2.", "hint": "Gợi ý: Tìm và kích hoạt checkpoint ở Tầng 2."},
-		{"icon": "✧", "name": "Kẻ canh cổng", "unlocked": cleared_b2, "done": "Đã mở lối đi tiếp từ Tầng 2.", "hint": "Gợi ý: Hoàn thành mục tiêu chính tại Tầng 2."},
-		{"icon": "⇧", "name": "Đường tới Tầng 3", "unlocked": reached_b3, "done": "Đã kích hoạt checkpoint Tầng 3.", "hint": "Gợi ý: Mở lối từ Tầng 2 rồi kích hoạt checkpoint Tầng 3."},
-		{"icon": "❖", "name": "Chọn nguyên tố", "unlocked": chose_form, "done": "Đã chọn một nguyên tố cho vũ khí.", "hint": "Gợi ý: Mở Cây kỹ năng và chọn nguyên tố cho vũ khí."},
-		{"icon": "✶", "name": "Thức tỉnh Arcana", "unlocked": skill_count >= 1, "done": "Đã mở khóa kỹ năng đầu tiên.", "hint": "Gợi ý: Dùng điểm kỹ năng để mở khóa một kỹ năng."},
-		{"icon": "✚", "name": "Đầu tư nghiêm túc", "unlocked": spent_ranks >= 5, "done": "Đã phân bổ 5 điểm vào kỹ năng.", "hint": "Gợi ý: Phân bổ tổng cộng 5 điểm trong Cây kỹ năng."},
-		{"icon": "Ⅲ", "name": "Vươn lên", "unlocked": level >= 3, "done": "Đã đạt Cấp 3.", "hint": "Gợi ý: Tích lũy kinh nghiệm để đạt Cấp 3."},
-		{"icon": "Ⅴ", "name": "Chạm mốc mới", "unlocked": level >= 5, "done": "Đã đạt Cấp 5.", "hint": "Gợi ý: Tiếp tục tích lũy kinh nghiệm đến Cấp 5."},
-		{"icon": "✷", "name": "Nhặt ký ức", "unlocked": exp_count >= 3, "done": "Đã ghi nhận 3 mốc kinh nghiệm.", "hint": "Gợi ý: Thu thập 3 mốc kinh nghiệm trong hành trình."},
-		{"icon": "✹", "name": "Sưu tầm ký ức", "unlocked": exp_count >= 10, "done": "Đã ghi nhận 10 mốc kinh nghiệm.", "hint": "Gợi ý: Tiếp tục tìm các mốc kinh nghiệm ẩn."}
-	]
-	return entries
-
-func _clear_achievement_cards() -> void:
-	while _achievement_list.get_child_count() > 0:
-		var child := _achievement_list.get_child(0)
-		_achievement_list.remove_child(child)
-		child.queue_free()
-
-func _add_achievement_card(achievement: Dictionary) -> void:
-	var unlocked := bool(achievement.get("unlocked", false))
-	var card := PanelContainer.new()
-	card.custom_minimum_size.y = 60
-	var card_style := StyleBoxFlat.new()
-	card_style.bg_color = Color("222333") if unlocked else Color("151823")
-	card_style.border_color = Color("b88749") if unlocked else Color("303440")
-	card_style.set_border_width_all(1)
-	card_style.set_corner_radius_all(0)
-	card.add_theme_stylebox_override("panel", card_style)
-	_achievement_list.add_child(card)
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 8)
-	margin.add_theme_constant_override("margin_right", 8)
-	margin.add_theme_constant_override("margin_top", 2)
-	margin.add_theme_constant_override("margin_bottom", 2)
-	card.add_child(margin)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	margin.add_child(row)
-	var icon := SYMBOLS.view(str(achievement.get("icon", "trophy")), Vector2(30, 30))
-	icon.name = "AchievementIcon"
-	icon.modulate = Color.WHITE if unlocked else Color(0.52, 0.55, 0.64, 0.8)
-	row.add_child(icon)
-	var detail := RichTextLabel.new()
-	detail.bbcode_enabled = true
-	detail.fit_content = true
-	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	detail.scroll_active = false
-	detail.selection_enabled = false
-	detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	detail.custom_minimum_size.y = 44
-	detail.add_theme_font_size_override("normal_font_size", 14)
-	var title_color := "#f4d28f" if unlocked else "#a0a5b0"
-	var hint_color := "#cbc4b7" if unlocked else "#858b98"
-	var description := str(achievement.get("done", "")) if unlocked else str(achievement.get("hint", ""))
-	detail.text = "[b][color=%s]%s[/color][/b]\n[color=%s]%s[/color]" % [title_color, str(achievement.get("name", "")), hint_color, description]
-	row.add_child(detail)
-	if unlocked:
-		var badge := PanelContainer.new()
-		badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var badge_style := StyleBoxFlat.new()
-		badge_style.bg_color = Color("59432a")
-		badge_style.border_color = Color("c38c48")
-		badge_style.set_border_width_all(1)
-		badge_style.set_corner_radius_all(0)
-		badge_style.content_margin_left = 4
-		badge_style.content_margin_right = 4
-		badge_style.content_margin_top = 2
-		badge_style.content_margin_bottom = 2
-		badge.add_theme_stylebox_override("panel", badge_style)
-		row.add_child(badge)
-		var badge_label := Label.new()
-		badge_label.text = "ĐÃ MỞ"
-		badge_label.add_theme_font_size_override("font_size", 9)
-		badge_label.add_theme_color_override("font_color", Color("f2d28e"))
-		var badge_row := HBoxContainer.new()
-		badge_row.add_child(SYMBOLS.view("check", Vector2(14, 14)))
-		badge_row.add_child(badge_label)
-		badge.add_child(badge_row)
-
-func _show_achievements() -> void:
-	_return_focus = get_viewport().gui_get_focus_owner()
-	_set_confirmation_copy("Thành tựu", "", "Đóng", false, true)
-	confirmation_panel.set_meta("action", "info")
-	var achievements := _achievement_entries()
-	_clear_achievement_cards()
-	var unlocked_count := 0
-	for achievement: Dictionary in achievements:
-		if bool(achievement.get("unlocked", false)):
-			unlocked_count += 1
-		_add_achievement_card(achievement)
-	_achievement_progress_label.text = "%d / %d đã mở" % [unlocked_count, achievements.size()]
-	_achievement_progress_bar.max_value = achievements.size()
-	_achievement_progress_bar.value = unlocked_count
-	_achievement_percentage_label.text = "%d%%" % roundi(float(unlocked_count) / float(achievements.size()) * 100.0)
-	_achievement_progress_label.show()
-	_achievement_progress_bar.show()
-	_achievement_percentage_label.show()
-	_confirmation_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
-	_achievement_list.show()
-	_confirmation_message.hide()
-	_confirmation_scroll.scroll_vertical = 0
-	confirmation_shade.show()
-	confirmation_panel.show()
-	confirmation_back.hide()
-	confirmation_start.grab_focus()
-	_layout()
 func _begin_transition(action: Callable) -> void:
 	if _starting: return
 	_starting = true

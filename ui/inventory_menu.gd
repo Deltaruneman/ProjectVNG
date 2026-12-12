@@ -317,7 +317,7 @@ func _open_after_cheat(target: String) -> void:
 	open_menu(target)
 
 func open_menu(target: String = "equipment") -> bool:
-	if target == "trade":
+	if target not in ["equipment", "consumables", "farm_items"]:
 		return false
 	if is_open or _closing or get_tree().paused or GameManager.is_changing():
 		return false
@@ -352,8 +352,8 @@ func close_menu() -> void:
 	menu_closed.emit()
 
 func _show_page(target: String) -> void:
-	if target == "trade":
-		return # Trading belongs to the Garden NPC.
+	if target not in ["equipment", "consumables", "farm_items"]:
+		return # Only current inventory tabs are supported.
 	page = target
 	_refresh()
 
@@ -418,7 +418,7 @@ func _refresh() -> void:
 	_clear(_detail)
 	_clear(_detail_actions)
 	_detail_name.text = ""
-	_title.text = "BÀN ENCHANT" if page == "enchant" else "TÚI ĐỒ"
+	_title.text = "TÚI ĐỒ"
 	_build_loadout()
 	_tabs = HBoxContainer.new()
 	_tabs.add_theme_constant_override("separation", 6)
@@ -437,9 +437,6 @@ func _refresh() -> void:
 		tab.add_theme_color_override("font_disabled_color", GOLD)
 		tab.disabled = page == entry[0]
 		ART.style_tab(tab, page == entry[0], 10)
-	if page == "enchant":
-		_build_enchant()
-		return
 	var rescue := RESCUE_QUEST.progress_text()
 	if not rescue.is_empty():
 		_paragraph(_list, "Giải cứu tù nhân · " + rescue)
@@ -743,10 +740,6 @@ func _item_details(uid: String) -> void:
 		return
 	if GameManager.inventory.equipped.values().has(uid):
 		_paragraph(_detail, "ĐANG DÙNG")
-	for enchant: String in entry.enchants:
-		_paragraph(_detail, "%s %d" % [CATALOG.ENCHANTS.get(enchant, {}).get("name", enchant), entry.enchants[enchant]])
-	for enchant: String in entry.get("inactive_enchants", {}):
-		_paragraph(_detail, "%s %d · Được giữ lại, không hoạt động" % [CATALOG.ENCHANTS.get(enchant, {}).get("name", enchant), entry.inactive_enchants[enchant]])
 	if data.slot == "consumable":
 		if GameManager.inventory.equipped.get("consumable", "") == uid:
 			_button(_detail_actions, "Bỏ khỏi ô dùng nhanh", func() -> void: GameManager.unequip_item("consumable"))
@@ -768,39 +761,6 @@ func _show_potion_rejection(reason: String) -> void:
 	if is_open:
 		_status.text = reason
 
-
-func _build_enchant() -> void:
-	_paragraph(_list, "Chọn một vũ khí trong túi.")
-	for uid: String in GameManager.inventory.items:
-		var data := _equipment_data(GameManager.inventory.items[uid].definition)
-		if data.slot == "main":
-			_button(_list, str(data.name), _select.bind(uid))
-	if not GameManager.inventory.items.has(selected) or str(_equipment_data(GameManager.inventory.items[selected].definition).slot) != "main":
-		_paragraph(_detail, "Chọn vũ khí để xem 3 lựa chọn ngẫu nhiên.")
-		return
-	var definition := _equipment_data(GameManager.inventory.items[selected].definition)
-	_paragraph(_detail, str(definition.name))
-	var unlimited: bool = definition.get("unlimited_enchants", false)
-	var line_count: int = GameManager.inventory.items[selected].enchants.size()
-	_paragraph(_detail, "Blade: vô hạn dòng/cấp · 20 Vàng mỗi cấp" if unlimited else "Đã có %d / 3 dòng · Cấp I / II / III: 20 / 40 / 60 Vàng" % line_count)
-	var choices := GameManager.prepare_enchants(selected)
-	if choices.is_empty():
-		_paragraph(_detail, "Đã tối đa 3 dòng và cấp enchant cho vũ khí này.")
-		return
-	for index in 3:
-		if index >= choices.size():
-			var unavailable := _button(_detail, "Không còn lựa chọn", func() -> void: pass)
-			unavailable.disabled = true
-			continue
-		var offer: Dictionary = choices[index]
-		var enchant: Dictionary = CATALOG.ENCHANTS[offer.id]
-		var button := _button(_detail, "%s %d · %d Vàng" % [enchant.name, offer.rank, offer.cost], _enchant.bind(selected, index, GameManager.inventory.offer_epoch))
-		button.disabled = GameManager.gold < int(offer.cost)
-		_paragraph(_detail, str(enchant.text))
-	_paragraph(_detail, "Chỉ vũ khí có cộng hưởng mới nhận enchant nguyên tố.")
-
-func _enchant(uid: String, index: int, epoch: int) -> void:
-	_status.text = "Đã enchant vũ khí." if GameManager.enchant_weapon(uid, index, epoch) else "Lựa chọn hết hạn hoặc không đủ Vàng."
 
 func _equipment_data(definition: String) -> Dictionary:
 	return CATALOG.item(definition, GameManager.weapon_evolution_tier())

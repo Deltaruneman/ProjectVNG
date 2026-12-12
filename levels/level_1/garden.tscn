@@ -563,14 +563,9 @@ plots_path = NodePath("../FarmZone/Plots")
 plot_key_prefix = "garden/"
 merchant_position = Vector3(32, 1, 18)
 
-[node name="EnchantTable" type="Node3D" parent="." unique_id=1514493241]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 1, 17)
-script = ExtResource("garden_station")
-
 [node name="BrewingTable" type="Node3D" parent="." unique_id=566726407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 1, 17)
 script = ExtResource("garden_station")
-service = "brew"
 
 [node name="RestPoint" type="Node3D" parent="." unique_id=2113796534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1, 17)

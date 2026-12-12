@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-12",
+  "engine": "Godot 4.7.2 Compatibility / ANGLE Direct3D11, Dummy audio",
+  "trial": "C:\\Users\\BaoHo\\AppData\\Local\\Temp\\ArcanaVisualTrial-Removal-fa09c7e7746643e6aedf41a636b31111",
+  "userDir": "C:\\Users\\BaoHo\\AppData\\Roaming\\ArcanaVisualTrial-Removal-fa09c7e7746643e6aedf41a636b31111",
+  "files": [
+    {
+      "file": "levels/level_1/garden.tscn",
+      "source": "452a6b65e52623428b393cbe1cd10a93c5a7325bfc875bfbbdc4a544ea9294c2",
+      "trial": "452a6b65e52623428b393cbe1cd10a93c5a7325bfc875bfbbdc4a544ea9294c2"
+    },
+    {
+      "file": "levels/objects/garden_station.gd",
+      "source": "815aaaf274288e6740de33273da6d1305bc4eec8167f952ad48c8044c95bafca",
+      "trial": "815aaaf274288e6740de33273da6d1305bc4eec8167f952ad48c8044c95bafca"
+    },
+    {
+      "file": "scenes/player/player.gd",
+      "source": "4b3bae206f62554afd4ba6db3012f3a7af72f0dba516927ac86dadde1f28e6c8",
+      "trial": "4b3bae206f62554afd4ba6db3012f3a7af72f0dba516927ac86dadde1f28e6c8"
+    },
+    {
+      "file": "scenes/player/states/weapon_attack.gd",
+      "source": "08ba418528361928ac706b6b5d0271a1ba56165d525f84a8155d64c952a9a602",
+      "trial": "08ba418528361928ac706b6b5d0271a1ba56165d525f84a8155d64c952a9a602"
+    },
+    {
+      "file": "scripts/autoload/game_manager.gd",
+      "source": "b1a6aab43058cc1fed74fa8be41a57a7879c58e4de28c2a5dc52ef7d210afe5a",
+      "trial": "b1a6aab43058cc1fed74fa8be41a57a7879c58e4de28c2a5dc52ef7d210afe5a"
+    },
+    {
+      "file": "scripts/inventory_state.gd",
+      "source": "9300105a60a0f5e565727b7e322e07723ef19690bc6c5ed6b98c10cbff4834ba",
+      "trial": "9300105a60a0f5e565727b7e322e07723ef19690bc6c5ed6b98c10cbff4834ba"
+    },
+    {
+      "file": "scripts/item_catalog.gd",
+      "source": "3c76f640a4f7a7c333c692bce5f3b5ea61b4c5bea98cc30f65fb263382ce4abd",
+      "trial": "3c76f640a4f7a7c333c692bce5f3b5ea61b4c5bea98cc30f65fb263382ce4abd"
+    },
+    {
+      "file": "ui/arcana_theme.gd",
+      "source": "266a0a283a2b55b8c9c125f878327daf80b49cbff455930d109bdec83bdeb9ac",
+      "trial": "266a0a283a2b55b8c9c125f878327daf80b49cbff455930d109bdec83bdeb9ac"
+    },
+    {
+      "file": "ui/cheat_menu.gd",
+      "source": "543d75b23e69d29308cbada2da99dad5eeac5bb9f27bdd83027e5983aaa497ec",
+      "trial": "543d75b23e69d29308cbada2da99dad5eeac5bb9f27bdd83027e5983aaa497ec"
+    },
+    {
+      "file": "ui/inventory_menu.gd",
+      "source": "d41ee7b2f1d19dbeac85f0eb4b7ea40252afd6f86b8070f9dce41eb69f7a6737",
+      "trial": "d41ee7b2f1d19dbeac85f0eb4b7ea40252afd6f86b8070f9dce41eb69f7a6737"
+    },
+    {
+      "file": "ui/main_menu.gd",
+      "source": "00e83c56413a9d190f79fbe2a58549fae99072778594ae832dc3f0d61a1fc8df",
+      "trial": "00e83c56413a9d190f79fbe2a58549fae99072778594ae832dc3f0d61a1fc8df"
+    },
+    {
+      "file": "tests/feature_removal_check.gd",
+      "source": "b3c6874c21d134038360b0270cf83942c8d0f37181c7da35b678e64d7b949631",
+      "trial": "b3c6874c21d134038360b0270cf83942c8d0f37181c7da35b678e64d7b949631"
+    },
+    {
+      "file": "tests/feature_removal_check.tscn",
+      "source": "a53a54879b247d2c98bafd3a8d6b3dd279ba36178056dcf797611b6068463b7b",
+      "trial": "a53a54879b247d2c98bafd3a8d6b3dd279ba36178056dcf797611b6068463b7b"
+    },
+    {
+      "file": "tests/inventory_footer_check.gd",
+      "source": "3227f417deef0c0f895ce43fbc8a2caacc201438f4d5a37d76de60293e14d66e",
+      "trial": "3227f417deef0c0f895ce43fbc8a2caacc201438f4d5a37d76de60293e14d66e"
+    }
+  ]
+}

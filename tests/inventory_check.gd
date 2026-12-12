@@ -63,42 +63,17 @@ func _ready() -> void:
 	GameManager.load_game()
 	check(GameManager.inventory.serialize().items == snapshot.items and GameManager.inventory.equipped == snapshot.equipped, "inventory persists across save/load")
 	check(SaveSystem.load_data().sentinel.keep == 42, "unrelated payload preserved")
-	check(not GameManager.inventory.eligible_enchants(bow).has("resonance") and not GameManager.inventory.eligible_enchants(bow).has("affliction"), "neutral offhand excludes elemental enchants")
-	check(GameManager.inventory.eligible_enchants(fire).has("resonance") and GameManager.inventory.eligible_enchants(fire).has("affliction"), "resonant weapon allows elemental enchants")
-	check(GameManager.prepare_enchants(armor).is_empty() and GameManager.prepare_enchants("invalid").is_empty(), "enchant rejects armor and unowned items")
-	var offers := GameManager.prepare_enchants(sword)
-	check(offers.size() == 3 and offers[0].id != offers[1].id and offers[1].id != offers[2].id and offers[0].id != offers[2].id, "three distinct eligible enchant choices")
-	check(GameManager.prepare_enchants(sword) == offers, "same selected weapon keeps offers")
-	var epoch: int = GameManager.inventory.offer_epoch
-	GameManager.skill_points = 0
-	check(not GameManager.enchant_weapon(sword, 0, epoch), "insufficient SP cannot enchant")
-	GameManager.skill_points = 20
-	check(not GameManager.enchant_weapon(sword, -1, epoch) and not GameManager.enchant_weapon(sword, 3, epoch) and not GameManager.enchant_weapon(fire, 0, epoch), "invalid choice and wrong weapon rejected")
-	check(GameManager.enchant_weapon(sword, 0, epoch) and GameManager.skill_points == 19, "one choice consumes exactly its quoted SP")
-	check(not GameManager.enchant_weapon(sword, 0, epoch), "duplicate consumed offer rejected")
-	GameManager.prepare_enchants(sword)
-	check(not GameManager.enchant_weapon(sword, 0, epoch), "stale UI offer epoch rejected after reroll")
-	GameManager.save_game()
-	GameManager.load_game()
-	check(GameManager.inventory.offers.size() == 3 and GameManager.inventory.enchant_spent == 1, "pending offers and spent enchant SP persist")
-	var before := GameManager.skill_points
-	GameManager.reset_skill_tree()
-	check(GameManager.skill_points == before and GameManager.total_skill_points() == 20, "tree reset does not refund enchant or reduce earned-SP gates")
 	var state := INVENTORY.new()
 	state.restore({"items": {"item_99": {"definition": "bow_fire", "enchants": {"resonance": 99, "sharpness": 99, "bogus": 2}}}, "equipped": {"main": "item_99"}})
-	check(state.id_for_slot("main") == "starter_blade" and state.items.item_99.definition == "bow" and not state.items.item_99.enchants.has("resonance") and state.items.item_99.inactive_enchants.resonance == 3 and state.items.item_99.enchants.sharpness == 3, "load rejects wrong slots, equips fallback Blade, and retains clamped inactive elemental rank")
+	check(state.id_for_slot("main") == "starter_blade" and state.items.item_99.definition == "bow" and not state.items.item_99.has("enchants"), "load rejects wrong slots and drops retired ranks")
 	var empty_main := INVENTORY.new()
 	empty_main.restore({"items": {"item_7": {"definition": "starter_blade"}}, "equipped": {"main": ""}})
 	check(empty_main.id_for_slot("main") == "starter_blade", "saved inventory with empty main slot equips the original Blade")
 	check(state.grant("bow") == "item_101", "load reconstructs unique instance counter")
-	for id: String in CATALOG.ENCHANTS:
-		GameManager.inventory.items[sword].enchants[id] = 3
-	check(GameManager.prepare_enchants(sword).is_empty(), "maxed weapon does not offer impossible upgrades")
-	GameManager.inventory.items[sword].enchants.clear()
 	for id: String in CATALOG.definitions():
 		check(CATALOG.texture(id) != null, "supplied art loads " + id)
 	_catalog_migration_checks()
-	_enchant_limit_checks()
+	_weapon_art_checks()
 	await _player_checks(sword, fire, bow, armor, charm, potion)
 	await _starter_visual_checks()
 	# Retired cast cases replaced by quick_item_hud_check and elemental_orb_test.
@@ -206,10 +181,6 @@ func _player_checks(sword: String, fire: String, bow: String, armor: String, cha
 	await ticks()
 	check(InventoryMenu.is_open and InventoryMenu.page == "cheat", "P opens cheat menu")
 	await capture("cheat")
-	InventoryMenu._show_page("enchant")
-	InventoryMenu._select(fire)
-	await ticks()
-	await capture("enchant")
 	InventoryMenu.close_menu()
 	await ticks()
 	check(PauseMenu.open_menu() and not InventoryMenu.open_menu(), "inventory cannot take pause owned by settings")
@@ -238,26 +209,6 @@ func _projectile_checks() -> void:
 	player._on_attack_hit(pushed.get_node("Direction/HurtArea3D"))
 	check(pushed.velocity.x > 3.9, "axe applies additional horizontal knockback")
 	pushed.queue_free()
-	var enchanted := GameManager.grant_item("spear")
-	GameManager.inventory.items[enchanted].enchants = {"sharpness": 2, "critical": 3, "vampirism": 3, "haste": 1, "reach": 1, "impact": 1, "resonance": 1, "affliction": 1}
-	GameManager.equip_item(enchanted)
-	GameManager.weapon_form = "fire"
-	check(player.attack_damage == player._base_attack_damage + 3, "sharpness enchant increases actual attack damage")
-	check(is_equal_approx(player.get_active_skill_cooldown_duration("basic_dagger"), float(player.ACTIVE_SKILL_COOLDOWNS.basic_dagger) * 0.9), "haste enchant reduces actual skill cooldown")
-	check(player.scaled_skill_damage(10) == 16 and is_equal_approx(player.elemental_status_multiplier(), 1.25), "resonance and affliction enchants buff matching skill damage and status duration")
-	var enchant_target := _enemy(Vector3(2, 0, 0))
-	player.health = 1
-	seed(12345)
-	var critical_hits := 0
-	for index in 30:
-		player._weapon_hit_effect(enchant_target.get_node("Direction/HurtArea3D"), "main")
-		if index == 0:
-			check(enchant_target.is_skill_frozen(), "impact enchant staggers existing enemy through public status API")
-		if player.roll_weapon_damage(2) == 4:
-			critical_hits += 1
-	check(player.health == player.max_health, "lifesteal enchant heals live Player on seeded weapon contacts")
-	check(critical_hits > 0 and critical_hits < 30, "critical enchant produces seeded double damage alongside normal hits")
-	enchant_target.queue_free()
 	await ticks()
 
 
@@ -274,7 +225,7 @@ func _isolate_stage(stage: Stage) -> void:
 			timer.stop()
 
 func _check_stage_inventory(label: String) -> void:
-	check(GameManager.inventory.serialize() == _stage_inventory and GameManager.skill_points == _stage_sp, "inventory/quick slot/enchants/inactive legacy data/SP retained " + label)
+	check(GameManager.inventory.serialize() == _stage_inventory and GameManager.skill_points == _stage_sp, "inventory/quick slot/SP retained " + label)
 	var data := SaveSystem.load_data()
 	var expected_saved: Variant = JSON.parse_string(JSON.stringify(_stage_inventory))
 	check(data.get("inventory", {}) == expected_saved and data.get("sentinel", {}).get("keep", 0) == 42, "saved inventory and unrelated payload retained " + label)
@@ -294,10 +245,6 @@ func _stage_flow() -> void:
 	# Simulate a legacy equipped offhand while carrying the new quick slot.
 	GameManager.inventory.equipped.offhand = GameManager.grant_item("bow")
 	GameManager.inventory.resonance_upgrades.fire = true
-	var main_uid: String = GameManager.inventory.equipped.main
-	GameManager.prepare_enchants(main_uid)
-	GameManager.enchant_weapon(main_uid, 0, GameManager.inventory.offer_epoch)
-	GameManager.prepare_enchants(main_uid)
 	GameManager.flags.b2_cleared = true
 	GameManager.checkpoint_stage = GameManager.FIRST_STAGE
 	GameManager.checkpoint_id = "b2_start"
@@ -356,21 +303,16 @@ func _catalog_migration_checks() -> void:
 			index += 1
 	var state := INVENTORY.new()
 	state.restore({"items": old_items, "equipped": {"main": "item_1", "offhand": "item_17"}, "enchant_spent": 47})
-	check(state.items.size() == 25 and state.equipped.main == "item_1" and state.equipped.offhand == "item_17" and state.enchant_spent == 47, "migration preserves all separate owned instances, equipped UIDs and spent SP")
+	check(state.items.size() == 25 and state.equipped.main == "item_1" and state.equipped.offhand == "item_17", "migration preserves all separate owned instances and equipped UIDs")
 	check(state.id_for_slot("main") == "sword" and state.definition_for_slot("main").resonance == "lightning" and state.id_for_slot("offhand") == "bow", "legacy wrong-element variants receive confirmed canonical identities")
 	for uid: String in state.items:
 		if state.items[uid].definition == "starter_blade":
 			continue
 		var entry: Dictionary = state.items[uid]
-		var data := CATALOG.item(entry.definition)
-		if data.slot == "offhand":
-			check(entry.enchants.sharpness == 1 and not entry.enchants.has("resonance") and entry.inactive_enchants.resonance == 2 and entry.inactive_enchants.affliction == 1, "neutral migration retains old elemental ranks inactive " + uid)
-		else:
-			check(entry.enchants.resonance == 2 and entry.enchants.affliction == 1, "main migration retains active paid elemental ranks " + uid)
-	check(state.enchant_rank("offhand", "resonance") == 0 and not state.eligible_enchants("item_17").has("resonance"), "inactive offhand elemental enchant cannot apply or reappear in pool")
+		check(not entry.has("enchants") and not entry.has("inactive_enchants"), "migration drops retired ranks " + uid)
 	var snapshot := state.serialize()
 	state.restore(snapshot)
-	check(state.serialize() == snapshot, "canonical migration and inactive ranks remain stable on repeated restore")
+	check(state.serialize() == snapshot, "canonical migration remains stable on repeated restore")
 	check(state.grant("sword_fire") == "item_26" and state.items.item_26.definition == "sword", "legacy grant cannot recreate a removed variant")
 	check(CATALOG.canonical_id("sword_unknown") == "" and CATALOG.canonical_id("bowfire") == "", "unknown/lookalike IDs are not migrated")
 	state.restore({})
@@ -415,67 +357,12 @@ func _boss_drop_check() -> void:
 	await ticks(3)
 
 
-func _enchant_limit_checks() -> void:
+func _weapon_art_checks() -> void:
 	var expected_cells := {"sword": Vector2i(0, 3), "axe": Vector2i(1, 1), "spear": Vector2i(5, 0), "dagger": Vector2i(3, 2)}
 	for id: String in expected_cells:
 		var art := CATALOG.texture(id) as AtlasTexture
 		check(art != null and art.region == Rect2(Vector2(expected_cells[id]) * 32.0, Vector2(32, 32)) and art.atlas.resource_path == CATALOG.GLOW_SHEET, "outlined atlas row matches requested element in inventory/world " + id)
 	check(CATALOG.texture("starter_blade").resource_path == "res://assets/models/objects/item4.png" and str(CATALOG.item("starter_blade").get("resonance", "")) == "", "starter uses original Blade art and no elemental affinity")
-	var state := INVENTORY.new()
-	var uid := state.grant("sword")
-	state.items[uid].enchants = {"sharpness": 1, "critical": 1, "haste": 1}
-	var pool := state.eligible_enchants(uid)
-	check(pool.size() == 3 and pool.has("sharpness") and pool.has("critical") and pool.has("haste"), "three-line weapon can upgrade only its existing enchant types")
-	var choices := state.roll_enchants(uid)
-	var cost := state.apply_enchant(uid, 0, 100, state.offer_epoch)
-	check(cost == 2 and state.items[uid].enchants.size() == 3, "existing line upgrade consumes SP without adding a fourth line")
-	# A choice generated before a third type was added must be rejected transactionally.
-	state.offers.clear()
-	state.items[uid].enchants.clear()
-	choices = state.roll_enchants(uid)
-	var stale_id: String = choices[0].id
-	for id: String in CATALOG.ENCHANTS:
-		if id != stale_id and state.items[uid].enchants.size() < 3:
-			state.items[uid].enchants[id] = 1
-	check(state.apply_enchant(uid, 0, 100, state.offer_epoch) == 0 and state.items[uid].enchants.size() == 3, "backend rejects stale fourth-type choice even after a valid roll")
-	state.offers.clear()
-	state.items[uid].enchants = {"sharpness": 3, "critical": 3, "haste": 1}
-	choices = state.roll_enchants(uid)
-	check(choices.size() == 1 and choices[0].id == "haste", "one remaining valid upgrade is offered rather than blocked for lacking three")
-	var saved := state.serialize()
-	state.restore(saved)
-	check(state.offers.size() == 1 and state.serialize() == saved, "one-choice pending offer survives save/load")
-	state.apply_enchant(uid, 0, 100, state.offer_epoch)
-	state.roll_enchants(uid)
-	state.apply_enchant(uid, 0, 100, state.offer_epoch)
-	check(state.items[uid].enchants.haste == 3 and state.roll_enchants(uid).is_empty(), "normal weapon stops after all three existing lines reach rank III")
-	var blade: String = state.equipped.main
-	for id: String in state.eligible_enchants(blade):
-		state.items[blade].enchants[id] = 3
-	check(state.items[blade].enchants.size() == 6 and state.eligible_enchants(blade).size() == 6, "original Blade accepts more than three non-elemental types and offers ranks above III")
-	var expected_spent := state.enchant_spent
-	for index in 50:
-		choices = state.roll_enchants(blade)
-		var quote: int = choices[0].cost
-		cost = state.apply_enchant(blade, 0, 1000000, state.offer_epoch)
-		expected_spent += quote
-		if cost != quote:
-			check(false, "unlimited Blade quote and transaction differ")
-			return
-	var highest := 0
-	for rank: int in state.items[blade].enchants.values():
-		highest = maxi(highest, rank)
-	check(highest > 10 and state.enchant_spent == expected_spent and state.items[blade].enchants.size() == 6, "Blade keeps purchasing 50 times beyond rank ten with exact quoted SP spending")
-	saved = state.serialize()
-	state.restore(saved)
-	check(state.serialize() == saved and state.eligible_enchants(blade).size() == 6, "unbounded Blade ranks and spending persist without clamping")
-	var old_enchants := {"sharpness": 3, "critical": 2, "vampirism": 1, "haste": 2, "resonance": 3}
-	state.restore({"items": {"item_9": {"definition": "sword_fire", "enchants": old_enchants}}, "equipped": {"main": "item_9"}, "enchant_spent": 27})
-	check(state.items.item_9.enchants.size() == 3 and state.items.item_9.inactive_enchants.size() == 2 and state.enchant_spent == 27 and state.equipped.main == "item_9", "old excess lines retained inactive with spent SP and saved equipment intact")
-	check(state.items.size() == 2 and CATALOG.item(state.items.item_10.definition).get("legacy", false), "old prototype inventory gains missing original Blade without overwriting equipped weapon")
-	saved = state.serialize()
-	state.restore(saved)
-	check(state.serialize() == saved, "overflow migration and starter grant are idempotent")
 
 func _starter_visual_checks() -> void:
 	var saved_main: String = GameManager.inventory.equipped.main
@@ -488,10 +375,10 @@ func _starter_visual_checks() -> void:
 	check(art.texture == player._original_blade_texture and is_equal_approx(art.pixel_size, player._original_blade_pixel_size), "equipped original Blade restores exact legacy world art and pixel size")
 	await capture("original-blade")
 	GameManager.skill_points = maxi(GameManager.skill_points, 100)
-	InventoryMenu.open_menu("enchant")
+	InventoryMenu.open_menu()
 	InventoryMenu._select(blade_uid)
 	await ticks(3)
-	await capture("blade-enchant")
+	await capture("blade-inventory")
 	InventoryMenu.close_menu()
 	await ticks(3)
 	GameManager.equip_item(saved_main)

@@ -60,7 +60,7 @@ func _run() -> void:
 	check(GameManager._checkpoint_progress.skill_points == 7 and GameManager._checkpoint_progress.gold == 50, "checkpoint commerce refund migrated")
 	GameManager.save_game()
 	GameManager.load_game()
-	check(GameManager.skill_points == 9 and GameManager.inventory.enchant_spent == 0, "save roundtrip does not repeat refund")
+	check(GameManager.skill_points == 9 and not GameManager.inventory.serialize().has("enchant_spent"), "save roundtrip does not repeat refund")
 	GameManager.reset()
 	GameManager.skill_points = 7
 	check(not GameManager.buy_trade_item("invalid") and not GameManager.buy_trade_item("sword"), "invalid and unaffordable trade rejected")
@@ -79,20 +79,15 @@ func _run() -> void:
 			sword = uid
 	GameManager.inventory.equip(sword)
 	check(not GameManager.sell_trade_item(sword), "equipped purchased weapon protected")
-	var offers := GameManager.prepare_enchants(sword)
-	check(not offers.is_empty() and offers[0].cost == 20, "first enchant costs 20 Gold")
-	var epoch := GameManager.inventory.offer_epoch
 	GameManager.save_game()
 	GameManager.load_game()
-	check(GameManager.inventory.offers == offers and GameManager.inventory.offer_epoch == epoch, "enchant quotes survive reload at Gold prices")
-	check(not GameManager.enchant_weapon(sword, 0, epoch - 1) and GameManager.gold == 120, "stale enchant rejected without payment")
-	check(GameManager.enchant_weapon(sword, 0, epoch) and GameManager.gold == 100 and GameManager.skill_points == 7, "enchant spends Gold only")
+	check(GameManager.gold == 120 and GameManager.inventory.id_for_slot("main") == "sword", "purchased equipment and Gold survive reload")
 	GameManager.flags["garden_farm_v1"] = {"seeds": {"broccoli": 2}, "produce": {}, "plots": {}}
 	GameManager._checkpoint_progress = GameManager._capture_checkpoint_progress()
 	GameManager.buy_trade_item("healing_potion")
 	GameManager.flags.garden_farm_v1.seeds.broccoli = 9
 	GameManager._restore_checkpoint_progress()
-	check(GameManager.gold == 100 and GameManager.flags.garden_farm_v1.seeds.broccoli == 2, "checkpoint restores Gold and farm atomically")
+	check(GameManager.gold == 120 and GameManager.flags.garden_farm_v1.seeds.broccoli == 2, "checkpoint restores Gold and farm atomically")
 	var has_potion := false
 	for item: Dictionary in GameManager.inventory.items.values():
 		has_potion = has_potion or item.definition == "healing_potion"

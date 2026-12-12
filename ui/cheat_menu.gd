@@ -92,7 +92,6 @@ func _build() -> void:
 	body.add_child(_actions)
 	_add_button(_actions, "Nhận bộ vật phẩm", _grant_test_items)
 	_add_button(_actions, "+20 SP để thử", _grant_test_points)
-	_add_button(_actions, "Mở bàn enchant", _open_enchant)
 	_add_button(_actions, "Trở về không nguyên tố", GameManager.reset_skill_tree)
 	_actions.add_child(HSeparator.new())
 	for form: String in CATALOG.ELEMENTS:
@@ -186,10 +185,3 @@ func _test_element(form: String) -> void:
 	GameManager.skill_points = maxi(GameManager.skill_points, 3)
 	GameManager.spend_skill_point("form_" + form, form)
 	GameManager.spend_skill_point("active_%s_1" % form)
-
-
-func _open_enchant() -> void:
-	var inventory_menu := get_node_or_null("/root/InventoryMenu")
-	await close_menu()
-	if inventory_menu != null:
-		inventory_menu.call("open_menu", "enchant")

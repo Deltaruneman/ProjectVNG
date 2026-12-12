@@ -10,8 +10,8 @@ func _migrate_economy(data: Dictionary) -> void:
 	var seed_refund := maxi(0, int(old_flags.get("farm_seed_spent", 0)))
 	var refund := maxi(0, int(old_inventory.get("enchant_spent", 0))) + maxi(0, int(old_flags.get("farm_seed_spent", 0)))
 	data["skill_points"] = int(data.get("skill_points", 0)) + refund
-	old_inventory["enchant_spent"] = 0
-	old_inventory["offers"] = []
+	old_inventory.erase("enchant_spent")
+	old_inventory.erase("offers")
 	old_flags["farm_seed_spent"] = 0
 	data["inventory"] = old_inventory
 	data["flags"] = old_flags
@@ -21,8 +21,8 @@ func _migrate_economy(data: Dictionary) -> void:
 	if not checkpoint.is_empty():
 		var snapshot_inventory: Dictionary = checkpoint.get("inventory", {})
 		checkpoint["skill_points"] = int(checkpoint.get("skill_points", 0)) + maxi(0, int(snapshot_inventory.get("enchant_spent", 0))) + seed_refund
-		snapshot_inventory["enchant_spent"] = 0
-		snapshot_inventory["offers"] = []
+		snapshot_inventory.erase("enchant_spent")
+		snapshot_inventory.erase("offers")
 		checkpoint["inventory"] = snapshot_inventory
 		checkpoint["gold"] = 50
 		checkpoint["garden_farm_v1"] = old_flags.get("garden_farm_v1", {}).duplicate(true)
@@ -972,6 +972,9 @@ func load_game() -> void:
 	var saved_checkpoint_progress: Variant = data.get("checkpoint_progress", {})
 	if saved_checkpoint_progress is Dictionary and saved_checkpoint_progress.has("inventory"):
 		_checkpoint_progress = saved_checkpoint_progress.duplicate(true)
+		var checkpoint_inventory := INVENTORY_STATE.new()
+		checkpoint_inventory.restore(_checkpoint_progress["inventory"])
+		_checkpoint_progress["inventory"] = checkpoint_inventory.serialize()
 		# Older checkpoint snapshots did not store skill-tree or chest-claim data. Preserve the
 		# currently loaded values as their baseline rather than inventing a rollback for old saves.
 		var current_progress := _capture_checkpoint_progress()
@@ -1123,20 +1126,6 @@ func _throw_poison_potion(player: Player) -> String:
 		return "Không tìm thấy điểm đáp cho bình độc."
 	return ""
 
-
-func enchant_weapon(uid: String, choice: int, epoch: int) -> bool:
-	var cost := inventory.apply_enchant(uid, choice, gold, epoch)
-	if cost <= 0:
-		return false
-	gold -= cost
-	notify_inventory_changed()
-	return true
-
-func prepare_enchants(uid: String) -> Array[Dictionary]:
-	var result := inventory.roll_enchants(uid)
-	if not result.is_empty():
-		save_game()
-	return result
 
 func buy_offhand_resonance(_form: String) -> bool:
 	return false
