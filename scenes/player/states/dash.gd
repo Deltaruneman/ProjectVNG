@@ -26,6 +26,7 @@ func _enter() -> void:
 		obj.change_animation("run")
 	_trail_timer = 0.0
 	BattleFX.dash_trail_start(obj, _dash_dir)
+	BattleFX.play_skill_sound(obj, "dash")
 
 func _update(delta: float) -> void:
 	_timer -= delta

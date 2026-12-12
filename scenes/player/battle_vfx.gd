@@ -11,6 +11,8 @@ const WORLD_VFX_ANCHOR = preload("res://scenes/player/world_vfx_anchor.gd")
 const ATTACK_FX_AXIS_OFFSET := -PI / 2.0
 const SKILL_VFX_SPEED_SCALE := 1.2
 const SOUND_ROOT := "res://assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/"
+## Cộng thêm cho mọi hiệu ứng combat: slider SFX tối đa là 100% nên phải tăng ở đây.
+const SFX_BOOST_DB := 6.0
 static var _pixel_frames_cache: Dictionary = {}
 static var _pvfx_frames_cache: Dictionary = {}
 static var _sound_cache: Dictionary = {}
@@ -326,6 +328,19 @@ static func play_skill_sound(parent: Node3D, skill_id: String) -> void:
 		"parry_success":
 			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Parry 1.ogg"
 			volume_db = -2.0
+		"dash":
+			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Unsheath 2.ogg"
+			pitch_scale = 1.1
+			volume_db = -2.0
+		"active_wind_4":
+			relative_path = "Spells/Wave Attack 1.ogg"
+			volume_db = -4.0
+		"active_fire_4":
+			relative_path = "Spells/Rock Meteor Swarm 1.ogg"
+			volume_db = -3.0
+		"active_ice_4":
+			relative_path = "Spells/Ice Barrage 1.ogg"
+			volume_db = -4.0
 		"", "dagger", "active_wind_1": relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg"
 		"active_wind_2": relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg"
 		"active_wind_3", "ultimate_wind_1", "ultimate_wind_2": relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 3.ogg"
@@ -373,7 +388,7 @@ static func play_skill_sound(parent: Node3D, skill_id: String) -> void:
 		return
 	var audio := AudioStreamPlayer.new()
 	audio.stream = stream
-	audio.volume_db = volume_db
+	audio.volume_db = volume_db + SFX_BOOST_DB
 	audio.pitch_scale = pitch_scale
 	audio.bus = "SFX" if AudioServer.get_bus_index("SFX") >= 0 else "Master"
 	parent.add_child(audio)

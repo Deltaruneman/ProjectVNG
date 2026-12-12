@@ -1,21 +1,21 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cqs8t1cvjhx4g"]
 
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/summit_landing.gd" id="stage"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="area_hud"]
-[ext_resource type="Script" path="res://ui/area_name_region.gd" id="area_region"]
-[ext_resource type="PackedScene" path="res://levels/objects/checkpoint/checkpoint.tscn" id="checkpoint"]
-[ext_resource type="PackedScene" path="res://levels/objects/door/door.tscn" id="door"]
+[ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="area_region"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
+[ext_resource type="PackedScene" uid="uid://crb65yxteq68h" path="res://levels/objects/checkpoint/checkpoint.tscn" id="checkpoint"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/chronos/chronos.tscn" id="chronos"]
-[ext_resource type="Shader" path="res://levels/level_1/castle_b2/summit_dial.gdshader" id="dial_surface"]
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/summit_ending.gd" id="ending"]
+[ext_resource type="Shader" uid="uid://dbojmsg6505oh" path="res://levels/level_1/castle_b2/summit_dial.gdshader" id="dial_surface"]
+[ext_resource type="PackedScene" uid="uid://nqnelqjpbqm7" path="res://levels/objects/door/door.tscn" id="door"]
+[ext_resource type="Script" uid="uid://dqolwfeq41clq" path="res://levels/level_1/castle_b2/summit_ending.gd" id="ending"]
+[ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://r5ha3y07e5ok" path="res://levels/level_1/castle_b2/summit_landing.gd" id="stage"]
 
 [sub_resource type="ProceduralSkyMaterial" id="dawn"]
 sky_top_color = Color(0.25, 0.43, 0.69, 1)
 sky_horizon_color = Color(0.86, 0.71, 0.61, 1)
-ground_horizon_color = Color(0.71, 0.67, 0.77, 1)
 ground_bottom_color = Color(0.26, 0.26, 0.43, 1)
+ground_horizon_color = Color(0.71, 0.67, 0.77, 1)
 
 [sub_resource type="Sky" id="sky"]
 sky_material = SubResource("dawn")
@@ -27,8 +27,17 @@ ambient_light_source = 2
 ambient_light_color = Color(0.77, 0.81, 1, 1)
 ambient_light_energy = 0.8
 
+[sub_resource type="BoxShape3D" id="landing_collision"]
+size = Vector3(8, 0.55, 8.05)
+
 [sub_resource type="ShaderMaterial" id="court_stone"]
+render_priority = 0
 shader = ExtResource("dial_surface")
+shader_parameter/stone_tint = Color(0.49, 0.41, 0.34, 1)
+shader_parameter/day_tint = Color(0.47, 0.39, 0.33, 1)
+shader_parameter/night_tint = Color(0.25, 0.27, 0.41, 1)
+shader_parameter/clock_normal = Vector2(1, 0)
+shader_parameter/chaos_amount = 0.0
 
 [sub_resource type="CylinderMesh" id="court_mesh"]
 material = SubResource("court_stone")
@@ -37,8 +46,8 @@ bottom_radius = 10.72
 height = 0.62
 
 [sub_resource type="CylinderShape3D" id="court_collision"]
-radius = 10.72
 height = 0.62
+radius = 10.72
 
 [sub_resource type="StandardMaterial3D" id="dial_brass"]
 albedo_color = Color(0.62, 0.43, 0.25, 1)
@@ -54,109 +63,104 @@ material = SubResource("dial_brass")
 inner_radius = 2.25
 outer_radius = 2.4
 
-[sub_resource type="BoxShape3D" id="seal_collision"]
-size = Vector3(6.4, 5, 0.45)
-
 [sub_resource type="BoxShape3D" id="region_bounds"]
 size = Vector3(22, 6, 21)
 
-[sub_resource type="BoxShape3D" id="landing_collision"]
-size = Vector3(8, 0.55, 8.05)
+[sub_resource type="BoxShape3D" id="seal_collision"]
+size = Vector3(6.4, 5, 0.45)
 
-[node name="Stage" type="Node3D"]
+[node name="Stage" type="Node3D" unique_id=1758280537]
 script = ExtResource("stage")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1206568262]
 environment = SubResource("environment")
 
-[node name="FinalEnding" type="Node" parent="."]
+[node name="FinalEnding" type="Node" parent="." unique_id=413324791]
 script = ExtResource("ending")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-55, -30, 0)
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1551389254]
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
 light_energy = 0.8
 
-[node name="Player" parent="." instance=ExtResource("player")]
-position = Vector3(0, 1.2, -3.8)
+[node name="Player" parent="." unique_id=1424469322 instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -3.8)
 
-[node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("camera")]
+[node name="CameraRig" parent="." unique_id=1407384008 node_paths=PackedStringArray("target") instance=ExtResource("camera")]
 target = NodePath("../Player")
 
-[node name="Bullets" type="Node3D" parent="."]
+[node name="Bullets" type="Node3D" parent="." unique_id=460510830]
 
-[node name="AreaNameHUD" parent="." instance=ExtResource("area_hud")]
+[node name="AreaNameHUD" parent="." unique_id=1840547941 instance=ExtResource("area_hud")]
 stage_title = "LÂU ĐÀI"
 fallback_name = "Đỉnh tháp"
 
-[node name="AreaNames" type="Node3D" parent="."]
+[node name="AreaNames" type="Node3D" parent="." unique_id=945938195]
 
-[node name="ThienDongDai" type="Node3D" parent="AreaNames" node_paths=PackedStringArray("source_bounds")]
+[node name="ThienDongDai" type="Node3D" parent="AreaNames" unique_id=1924975509 node_paths=PackedStringArray("source_bounds")]
 script = ExtResource("area_region")
 display_name = "Thiên Đồng Đài"
 source_bounds = NodePath("../../Arena/AreaBounds")
 
-[node name="ArrivalCheckpoint" parent="." instance=ExtResource("checkpoint")]
-position = Vector3(3, 1, -4)
+[node name="ArrivalCheckpoint" parent="." unique_id=2052223574 instance=ExtResource("checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -4)
 id = "castle_summit_start"
 
-[node name="Door_to_b2" parent="." instance=ExtResource("door")]
-position = Vector3(0, 1, -7)
+[node name="Door_to_b2" parent="." unique_id=2044708893 instance=ExtResource("door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7)
 id = "summit_from_b2"
 target_stage = "res://levels/level_1/castle_b2.tscn"
 target_door = "castle_b2_from_summit"
 
-[node name="Terrace" type="Node3D" parent="."]
+[node name="Terrace" type="Node3D" parent="." unique_id=1704387557]
 
-[node name="LandingBody" type="StaticBody3D" parent="Terrace"]
-position = Vector3(0, 0.725, -4)
+[node name="LandingBody" type="StaticBody3D" parent="Terrace" unique_id=1123977473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, -4)
 collision_mask = 0
 
-[node name="Floor" type="CollisionShape3D" parent="Terrace/LandingBody"]
+[node name="Floor" type="CollisionShape3D" parent="Terrace/LandingBody" unique_id=275102418]
 shape = SubResource("landing_collision")
 
-[node name="Arena" type="Node3D" parent="."]
-position = Vector3(0, 1, 8.5)
+[node name="Arena" type="Node3D" parent="." unique_id=872309287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 8.5)
 
-[node name="Platform" type="StaticBody3D" parent="Arena"]
-position = Vector3(0, -0.31, 0)
+[node name="Platform" type="StaticBody3D" parent="Arena" unique_id=1359552640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.31, 0)
 collision_mask = 0
 
-[node name="Surface" type="MeshInstance3D" parent="Arena/Platform"]
+[node name="Surface" type="MeshInstance3D" parent="Arena/Platform" unique_id=1540644975]
 mesh = SubResource("court_mesh")
 
-[node name="Floor" type="CollisionShape3D" parent="Arena/Platform"]
+[node name="Floor" type="CollisionShape3D" parent="Arena/Platform" unique_id=1321012254]
 shape = SubResource("court_collision")
 
-[node name="OuterDial" type="MeshInstance3D" parent="Arena"]
-position = Vector3(0, 0.04, 0)
-scale = Vector3(1, 0.18, 1)
+[node name="OuterDial" type="MeshInstance3D" parent="Arena" unique_id=1285946307]
+transform = Transform3D(1, 0, 0, 0, 0.18, 0, 0, 0, 1, 0, 0.04, 0)
 mesh = SubResource("dial_outer")
 
-[node name="InnerDial" type="MeshInstance3D" parent="Arena"]
-position = Vector3(0, 0.05, 0)
-scale = Vector3(1, 0.23, 1)
+[node name="InnerDial" type="MeshInstance3D" parent="Arena" unique_id=1094395519]
+transform = Transform3D(1, 0, 0, 0, 0.23, 0, 0, 0, 1, 0, 0.05, 0)
 mesh = SubResource("dial_inner")
 
-[node name="AreaBounds" type="CollisionShape3D" parent="Arena"]
+[node name="AreaBounds" type="CollisionShape3D" parent="Arena" unique_id=721678692]
 shape = SubResource("region_bounds")
 disabled = true
 
-[node name="EntryGate" type="StaticBody3D" parent="Arena"]
-position = Vector3(0, 0, -9.55)
-collision_mask = 0
+[node name="EntryGate" type="StaticBody3D" parent="Arena" unique_id=1969126717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.55)
 visible = false
+collision_mask = 0
 
-[node name="Barrier" type="CollisionShape3D" parent="Arena/EntryGate"]
-position = Vector3(0, 2.5, 0)
+[node name="Barrier" type="CollisionShape3D" parent="Arena/EntryGate" unique_id=1113593173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("seal_collision")
 disabled = true
 
-[node name="Chronos" parent="Arena" instance=ExtResource("chronos")]
+[node name="Chronos" parent="Arena" unique_id=929760396 instance=ExtResource("chronos")]
 
-[node name="EncounterHUD" type="CanvasLayer" parent="."]
+[node name="EncounterHUD" type="CanvasLayer" parent="." unique_id=1253931627]
 layer = 28
 
-[node name="Message" type="Label" parent="EncounterHUD"]
+[node name="Message" type="Label" parent="EncounterHUD" unique_id=1591944032]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -164,17 +168,18 @@ offset_left = -160.0
 offset_top = 75.0
 offset_right = 160.0
 offset_bottom = 100.0
-horizontal_alignment = 1
 theme_override_colors/font_shadow_color = Color(0.08, 0.08, 0.12, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
 
-[node name="Victory" type="Label3D" parent="."]
-position = Vector3(0, 2.7, 8.5)
+[node name="Victory" type="Label3D" parent="." unique_id=325747387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 8.5)
 visible = false
+pixel_size = 0.011
 billboard = 1
-text = "THIÊN ĐỒNG ĐÀI\nĐã chỉnh lại nhịp ngày đêm"
+text = "THIÊN ĐỒNG ĐÀI
+Đã chỉnh lại nhịp ngày đêm"
 font_size = 38
 outline_size = 9
-pixel_size = 0.011

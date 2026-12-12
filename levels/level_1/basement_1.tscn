@@ -49,7 +49,7 @@
 [ext_resource type="PackedScene" path="res://levels/objects/npc/basement_side_npc.tscn" id="side_room_npc"]
 [ext_resource type="PackedScene" path="res://levels/objects/spike_tile/spike_tile.tscn" id="spike_tile"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="training_dummy"]
-[ext_resource type="Texture2D" uid="uid://dq6g2oucijypw" path="res://assets/npc/Traveler.png" id="traveler_texture"]
+[ext_resource type="Texture2D" path="res://assets/npc/traveler_cheer_v1.png" id="traveler_texture"]
 [ext_resource type="Script" uid="uid://dsos6ucy8emxv" path="res://levels/level_1/basement_wall_collision_buffer.gd" id="wall_collision_buffer"]
 [ext_resource type="PackedScene" path="res://levels/level_1/b12_wide_doorway.tscn" id="wide_doorway"]
 
@@ -543,6 +543,11 @@ reward_flag = "b1_side_room_research_reward"
 reward_item = "healing_potion"
 body_color = Color(0.74, 0.56, 0.29, 1)
 npc_texture = ExtResource("traveler_texture")
+sheet_hframes = 8
+idle_frames = 2
+cheer_from = 2
+cheer_to = 7
+sprite_scale = 1.4
 
 [node name="Onboarding" type="Node3D" parent="B1" unique_id=96930033]
 script = ExtResource("onboarding")

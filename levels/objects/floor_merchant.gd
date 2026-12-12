@@ -7,15 +7,36 @@ func _ready() -> void:
 	data = {"seeds": {}, "produce": {}, "plots": {}}
 	merchant_position = Vector3.ZERO
 	_make_merchant()
+	_apply_table_sprite()
 	_make_ui()
 	var sign := Sprite3D.new()
 	sign.name = "TradeSign"
 	sign.texture = preload("res://assets/ui/arcana/icon-gold.png")
 	sign.pixel_size = 0.009
-	sign.position.y = 2.15
+	sign.position.y = 3.5
 	sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sign.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	$SeedMerchant.add_child(sign)
+const TABLE_SHEET := preload("res://assets/npc/merchant_table_v1.png")
+const TABLE_FRAMES := 4
+const TABLE_PIXEL_SIZE := 0.045
+var _table_sprite: Sprite3D
+var _table_time := 0.0
+func _apply_table_sprite() -> void:
+	var merchant := $SeedMerchant
+	for child in merchant.get_children():
+		if child is Sprite3D:
+			_table_sprite = child
+		elif child is Label3D:
+			child.position.y = 3.0
+	if _table_sprite == null:
+		return
+	_table_sprite.texture = TABLE_SHEET
+	_table_sprite.hframes = TABLE_FRAMES
+	_table_sprite.vframes = 1
+	_table_sprite.frame = 0
+	_table_sprite.pixel_size = TABLE_PIXEL_SIZE
+	_table_sprite.position.y = 64.0 * TABLE_PIXEL_SIZE * 0.5
 func offers_trading() -> bool:
 	return get_parent() != null and get_parent().scene_file_path in FLOORS
 func offers_brewing() -> bool:
@@ -67,6 +88,9 @@ func _finish_interaction() -> void:
 	else:
 		Input.mouse_mode = old_mouse
 func _process(delta: float) -> void:
+	if _table_sprite != null:
+		_table_time += delta
+		_table_sprite.frame = int(_table_time * 3.0) % TABLE_FRAMES
 	if not is_instance_valid(player) or not player.is_inside_tree():
 		return
 	if opened and not _shop_is_safe():
