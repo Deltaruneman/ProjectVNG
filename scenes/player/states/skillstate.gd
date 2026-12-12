@@ -97,6 +97,9 @@ func _enter() -> void:
 	obj.start_active_skill_cooldown(selected_skill_id)
 	var flat_dir: Vector3 = obj.get_skill_aim_direction()
 	var spawn_position: Vector3 = obj.global_position + Vector3.UP * spawn_height + flat_dir * spawn_forward
+	var hand_position: Vector3 = obj.global_position + Vector3.UP * spawn_height
+	if not obj.attack_path_clear(hand_position, spawn_position):
+		spawn_position = hand_position
 	var dir: Vector3 = obj.get_projectile_aim_direction(spawn_position)
 	_play_one_shot("throw")
 	var elemental_form: String = GameManager.weapon_form if obj.selected_active_slot == 1 else ""

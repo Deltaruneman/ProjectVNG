@@ -1,0 +1,382 @@
+extends Node3D
+var player: Player
+var checks := 0
+var failures := 0
+var wall: StaticBody3D
+var actors: Array[Node] = []
+var baseline := false
+func check(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok: failures += 1
+	print("PASS " if ok else "FAIL ", label)
+func frames(n: int = 3) -> void:
+	for i in n:
+		await get_tree().physics_frame
+		await get_tree().process_frame
+func _ready() -> void:
+	if not "ArcanaAttackObstacles-20261212" in OS.get_user_data_dir():
+		get_tree().quit(3)
+		return
+	baseline = OS.get_cmdline_user_args().has("--baseline")
+	run.call_deferred()
+func dummy(at: Vector3) -> EnemyCharacter:
+	var actor = load("res://scenes/enemies/training_dummy.tscn").instantiate()
+	actor.position = at
+	add_child(actor)
+	actor.set_physics_process(false)
+	actor.max_health = 1000
+	actor.health = 1000
+	actors.append(actor)
+	return actor
+func barrier(kind: String = "wall", at: float = 0.9) -> void:
+	wall = StaticBody3D.new()
+	wall.name = "Representative" + kind
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.12, 3, 2.0)
+	shape.shape = box
+	wall.position = Vector3(at, 1.5, 0)
+	if kind == "pillar":
+		var cylinder := CylinderShape3D.new()
+		cylinder.radius = 0.25
+		cylinder.height = 3
+		shape.shape = cylinder
+	elif kind == "statue":
+		var capsule := CapsuleShape3D.new()
+		capsule.radius = 0.3
+		capsule.height = 3
+		shape.shape = capsule
+	elif kind == "solid_decor":
+		box.size = Vector3(0.5, 1.2, 1)
+		wall.position.y = 0.6
+	wall.add_child(shape)
+	add_child(wall)
+func cleanup() -> void:
+	for actor in actors:
+		if is_instance_valid(actor): actor.queue_free()
+	actors.clear()
+	if is_instance_valid(wall): wall.queue_free()
+	player._lightning_storm_contacts.clear()
+	player._lightning_storm_active = false
+	player._finish_ultimate_presentation()
+	player.position = Vector3.ZERO
+	player.stop_move()
+	await frames(4)
+func aim_right() -> void:
+	player._cast_aim_point_valid = true
+	player._skill_aim_point = Vector3(100, 0.8, 0)
+	player._skill_aim_is_auto = true
+	player._melee_pointer_input = false
+	player.face_movement(Vector3.RIGHT)
+func normal_strike(kind: String) -> void:
+	player.fsm.change_state(player.fsm.states.idle)
+	player.fsm._update(0)
+	GameManager.equip_item(GameManager.grant_item(kind))
+	GameManager.weapon_form = ""
+	aim_right()
+	player.attack_input_cooldown = 0
+	player.fsm.change_state(player.fsm.states.attack)
+	player.fsm._update(0)
+	for i in 65:
+		player.fsm._update(1.0 / 60.0)
+		await frames(1)
+	player.fsm.change_state(player.fsm.states.idle)
+	player.fsm._update(0)
+func run() -> void:
+	SaveSystem.save_path = "user://attack-obstacles-fixture.json"
+	GameManager.reset()
+	GameManager._booted = true
+	GameManager.flags["story_possession"] = true
+	GameManager.flags["story_basement_practice"] = true
+	var ground := StaticBody3D.new()
+	var ground_shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(60, 0.2, 60)
+	ground_shape.shape = box
+	ground.add_child(ground_shape)
+	ground.position.y = -0.1
+	add_child(ground)
+	var camera := Camera3D.new()
+	add_child(camera)
+	camera.position = Vector3(4, 10, 12)
+	camera.look_at(Vector3.ZERO)
+	camera.make_current()
+	player = load("res://scenes/player/player.tscn").instantiate()
+	add_child(player)
+	player.invincible = true
+	await frames(8)
+	player.set_physics_process(false)
+	var guide := get_tree().get_first_node_in_group("control_guide")
+	if guide != null: guide._close.pressed.emit()
+	for kind in ["sword", "axe", "spear", "dagger", "starter_blade"]:
+		var target := dummy(Vector3(1.8, 0, 0))
+		barrier()
+		await frames()
+		await normal_strike(kind)
+		check(target.health == 1000, kind + " actual normal hitbox cannot damage through wall")
+		wall.queue_free()
+		await frames()
+		await normal_strike(kind)
+		check(target.health < 1000, kind + " same strike hits on open path")
+		await cleanup()
+	for kind in ["wall", "pillar", "statue", "solid_decor"]:
+		var target := dummy(Vector3(2, 0, 0))
+		barrier(kind)
+		await frames()
+		for shape in ["line", "box", "cone", "circle"]:
+			var hits := player._damage_enemies_in_shape(Vector3.ZERO, Vector3.RIGHT, shape, 4, 2, 35, 10, 1, 1, 0, 1, 1)
+			check(hits == 0 and target.health == 1000 and not target.is_skill_frozen() and not target.is_skill_slowed() and not target._skill_burn_running, kind + " blocks " + shape + " damage and statuses")
+		wall.queue_free()
+		await frames()
+		var open_hits := player._damage_enemies_in_shape(Vector3.ZERO, Vector3.RIGHT, "line", 4, 2, 0, 10)
+		check(open_hits == 1 and target.health < 1000, kind + " removal restores damage")
+		await cleanup()
+	# A real gap beside a wall must remain a valid line and area target.
+	var gap_target := dummy(Vector3(2, 0, 0))
+	barrier()
+	wall.position.z = 1.5
+	await frames()
+	check(player._damage_enemies_in_shape(Vector3.ZERO, Vector3.RIGHT, "cone", 4, 0, 35, 10) == 1 and gap_target.health < 1000, "target through open gap beside collider is hit")
+	await cleanup()
+	if baseline:
+		print("ATTACK_OBSTACLES_BASELINE checks=", checks, " failures=", failures)
+		get_tree().quit(1 if failures else 0)
+		return
+	for id in ["active_wind_3", "active_wind_4", "active_fire_2", "active_fire_3", "active_fire_4", "active_ice_2", "active_ice_4", "active_lightning_2", "active_lightning_4"]:
+		for blocked in [true, false]:
+			player.position = Vector3.ZERO
+			player.health = player.max_health
+			GameManager.weapon_form = id.get_slice("_", 1)
+			var target := dummy(Vector3(2, 0, 0))
+			if blocked: barrier()
+			aim_right()
+			await frames()
+			check(player.cast_active_skill(id), id + " cast accepted")
+			await frames(190 if id == "active_fire_3" else (85 if id == "active_fire_2" else 4))
+			check(target.health == 1000 if blocked else target.health < 1000, id + (" blocked target retains HP" if blocked else " open target loses HP"))
+			if id == "active_wind_3": check(player.position.x < 0.9 if blocked else player.position.x > 1.0, "Wind dash respects obstacle while open dash advances")
+			if blocked:
+				check(not target.is_skill_frozen() and not target.is_skill_slowed() and not target._skill_burn_running, id + " blocked target receives no status")
+			await cleanup()
+	# Both approved global ultimates keep their world-piercing behavior.
+	for id in ["ultimate_ice_2", "ultimate_lightning_2"]:
+		var target := dummy(Vector3(2, 0, 0))
+		barrier()
+		GameManager.weapon_form = id.get_slice("_", 1)
+		if not GameManager.unlocked_skills.has(id): GameManager.unlocked_skills.append(id)
+		player.rage = Player.MAX_RAGE
+		player._ultimate_cooldown_remaining = 0
+		aim_right()
+		await frames()
+		check(player.cast_ultimate(id) and target.health < 1000, id + " intentionally damages through wall")
+		await cleanup()
+	for blocked in [true, false]:
+		var target := dummy(Vector3(2, 0, 0))
+		if blocked: barrier()
+		await frames()
+		player._lightning_storm_total_damage = 80
+		player._apply_lightning_storm_pulse()
+		check(target.health == 1000 if blocked else target.health < 1000, "periodic lightning pulse " + ("blocked" if blocked else "open"))
+		check(player._lightning_storm_contacts.is_empty() if blocked else not player._lightning_storm_contacts.is_empty(), "blocked pulse does not reserve combo/first contact")
+		await cleanup()
+	for blocked in [true, false]:
+		var target := dummy(Vector3(2, 0, 0))
+		if blocked: barrier()
+		player.position = Vector3(-8, 0, 0)
+		var clone = load("res://scenes/player/lightning_clone.gd").new()
+		clone.configure(player, 10, 0, 1.2, 6, player.sprite)
+		add_child(clone)
+		clone.position = Vector3.ZERO
+		clone.set_physics_process(false)
+		clone._target = target
+		await frames()
+		clone._perform_basic_attack()
+		check(target.health == 1000 if blocked else target.health < 1000, "clone basic attack checks its own origin " + ("blocked" if blocked else "open"))
+		target.health = 1000
+		clone._detonate()
+		check(target.health == 1000 if blocked else target.health < 1000, "clone detonation checks its own origin " + ("blocked" if blocked else "open"))
+		await cleanup()
+	# Native broad projectile contact cannot leak through a thin barrier.
+	for form in ["fire", "ice", "lightning", "wind"]:
+		for blocked in [true, false]:
+			var target := dummy(Vector3(1.2, 0, 0))
+			if blocked: barrier("wall", 0.7)
+			var orb = load("res://scenes/objects/phidao.tscn" if form == "wind" else "res://scenes/objects/elemental_orb.tscn").instantiate()
+			add_child(orb)
+			orb.position = Vector3(0.4, 0.8, 0)
+			if form != "wind": orb.elemental_form = form
+			orb.setup(player, Vector3.RIGHT)
+			orb.set_physics_process(false)
+			orb.get_node("HitArea3D").damage = 10
+			await frames(5)
+			check(target.health == 1000 if blocked else target.health < 1000, form + " broad projectile overlap " + ("cannot cross thin wall" if blocked else "damages with clear path"))
+			orb._finish()
+			await cleanup()
+	# Flight keeps Wind multi-enemy piercing, but not world piercing.
+	var first := dummy(Vector3(1.6, 0, 0))
+	var second := dummy(Vector3(3, 0, 0))
+	var behind := dummy(Vector3(5.2, 0, 0))
+	barrier("wall", 4)
+	var dagger = load("res://scenes/objects/phidao.tscn").instantiate()
+	add_child(dagger)
+	dagger.position = Vector3(0.1, 0.8, 0)
+	dagger.setup(player, Vector3.RIGHT)
+	dagger.get_node("HitArea3D").damage = 10
+	await frames(40)
+	check(first.health < 1000 and second.health < 1000, "actual Wind flight pierces two open enemies")
+	check(behind.health == 1000, "same Wind flight cannot damage enemy past wall")
+	if is_instance_valid(dagger): dagger._finish()
+	await cleanup()
+	# Actual cast state cannot put the projectile's muzzle beyond a close wall.
+	GameManager.weapon_form = "fire"
+	player.selected_active_slot = 1
+	if not GameManager.unlocked_skills.has("active_fire_1"): GameManager.unlocked_skills.append("active_fire_1")
+	player._active_skill_cooldowns.clear()
+	var muzzle_target := dummy(Vector3(1.2, 0, 0))
+	barrier("wall", 0.45)
+	wall.get_child(0).shape.size.x = 0.06
+	aim_right()
+	await frames()
+	player.fsm.change_state(player.fsm.states.skill)
+	player.fsm._update(0)
+	var cast_state = player.fsm.states.skill
+	var launch: Vector3 = cast_state.active.global_position if is_instance_valid(cast_state.active) else Vector3.INF
+	check(launch.x < 0.42, "real skill state spawns at hand rather than beyond thin close wall")
+	await frames(15)
+	check(muzzle_target.health == 1000, "close-wall muzzle cast leaves target HP unchanged")
+	player.fsm.change_state(player.fsm.states.idle)
+	player.fsm._update(0)
+	await cleanup()
+	# Existing offhand and thrown weapon checks stay effective.
+	for blocked in [true, false]:
+		var target := dummy(Vector3(2, 0, 0))
+		if blocked: barrier()
+		await frames()
+		var offhand = load("res://scenes/objects/offhand_projectile.gd").new()
+		offhand.thrower = player
+		offhand.direction = Vector3.RIGHT
+		offhand.damage = 10
+		add_child(offhand)
+		offhand.position = Vector3(0, 0.8, 0)
+		offhand.set_physics_process(false)
+		offhand._physics_process(0.2)
+		check(target.health == 1000 if blocked else target.health < 1000, "existing offhand sweep " + ("blocked" if blocked else "open"))
+		if is_instance_valid(offhand): offhand.queue_free()
+		target.health = 1000
+		var thrown = load("res://scenes/player/thrown_weapon.gd").new()
+		thrown.thrower = player
+		thrown.damage = 10
+		add_child(thrown)
+		thrown.set_physics_process(false)
+		thrown._damage_sweep(Vector3(0, 0.8, 0), Vector3(3, 0.8, 0))
+		check(target.health == 1000 if blocked else target.health < 1000, "existing physical weapon sweep " + ("blocked" if blocked else "open"))
+		thrown.queue_free()
+		await cleanup()
+	# Preserve Wind dash travel through living enemies on a clear route.
+	var dash_first := dummy(Vector3(1.1, 0, 0))
+	var dash_second := dummy(Vector3(2.2, 0, 0))
+	GameManager.weapon_form = "wind"
+	aim_right()
+	await frames()
+	player.cast_active_skill("active_wind_3")
+	check(is_equal_approx(player.position.x, 2.5) and dash_first.health < 1000 and dash_second.health < 1000, "Wind dash keeps full open reach through multiple enemy bodies")
+	await cleanup()
+	# Blocked hits must not consume combo marks or grant resource rewards.
+	GameManager.weapon_form = "fire"
+	if not GameManager.unlocked_skills.has("active_fire_1"): GameManager.unlocked_skills.append("active_fire_1")
+	var marked := dummy(Vector3(2, 0, 0))
+	player._prime_combo(marked, "fire")
+	barrier()
+	player.rage = 0
+	player.stamina = 50
+	await frames()
+	var blocked_hits := player._damage_enemies_in_shape(Vector3.ZERO, Vector3.RIGHT, "circle", 4, 0, 360, 10, 1)
+	check(blocked_hits == 0 and marked.health == 1000 and not marked.get_node("ArcanaComboMark").is_stopped(), "wall-blocked skill leaves enemy combo mark intact")
+	check(player.rage == 0 and player.stamina == 50, "wall-blocked skill grants no rage or combo stamina")
+	await cleanup()
+	# Legacy enemy bodies using world layer1 are still not world obstacles.
+	var front := dummy(Vector3(1, 0, 0))
+	front.collision_layer = 1
+	var rear := dummy(Vector3(2.4, 0, 0))
+	await frames()
+	check(player._damage_enemies_in_shape(Vector3.ZERO, Vector3.RIGHT, "line", 4, 2, 0, 10) == 2 and rear.health < 1000, "enemy on default world layer does not obstruct open multi-hit skill")
+	await cleanup()
+	# Check one actual game prop, not only representative primitive colliders.
+	var checkpoint = load("res://levels/objects/checkpoint/checkpoint.tscn").instantiate()
+	checkpoint.position = Vector3(1.5, 0, 0)
+	add_child(checkpoint)
+	var prop_target := dummy(Vector3(3, 0, 0))
+	await frames()
+	check(player._damage_enemies_in_shape(Vector3.ZERO, Vector3.RIGHT, "line", 4, 2, 0, 10) == 0 and prop_target.health == 1000, "actual checkpoint solid pillar blocks skill damage")
+	checkpoint.queue_free()
+	await frames()
+	check(player._damage_enemies_in_shape(Vector3.ZERO, Vector3.RIGHT, "line", 4, 2, 0, 10) == 1, "same target is reachable after actual pillar removal")
+	await cleanup()
+	for id in ["ultimate_wind_1", "ultimate_fire_1", "ultimate_fire_2", "ultimate_ice_1"]:
+		for blocked in [true, false]:
+			var target := dummy(Vector3(2, 0, 0))
+			if blocked: barrier()
+			GameManager.weapon_form = id.get_slice("_", 1)
+			if not GameManager.unlocked_skills.has(id): GameManager.unlocked_skills.append(id)
+			player.rage = Player.MAX_RAGE
+			player._ultimate_cooldown_remaining = 0
+			player.health = player.max_health
+			aim_right()
+			await frames()
+			check(player.cast_ultimate(id), id + " cast accepted")
+			await frames(135 if id == "ultimate_ice_1" else 4)
+			check(target.health == 1000 if blocked else target.health < 1000, id + (" blocked" if blocked else " open"))
+			await cleanup()
+	for blocked in [true, false]:
+		var target := dummy(Vector3(2, 0, 0))
+		if blocked: barrier()
+		await frames()
+		player._apply_wind_ultimate_pulse(Vector3.RIGHT)
+		check(target.health == 1000 if blocked else target.health < 1000, "Wind orbit ultimate pulse " + ("blocked" if blocked else "open"))
+		await cleanup()
+	# Returning Wind must stop without dealing queued contact damage through the wall.
+	barrier()
+	var returning = load("res://scenes/objects/phidao.tscn").instantiate()
+	add_child(returning)
+	returning.position = Vector3(2.2, 0.8, 0)
+	returning.setup(player, Vector3.RIGHT)
+	returning.set_physics_process(false)
+	returning._returning = true
+	await frames()
+	returning._physics_process(0.1)
+	check(returning.is_queued_for_deletion() and returning.get_node("HitArea3D").projectile_consumed, "return path stops and disarms Wind at wall")
+	check(player._blade_suppress_count == 0, "blocked return releases its blade suppression")
+	await cleanup()
+	# Actual secret-wall script still receives native normal and skill contacts.
+	var secret = load("res://levels/level_1/secret_wall.gd").new()
+	secret.hits_required = 99
+	var secret_hurt := HurtArea3D.new()
+	secret_hurt.name = "HurtArea3D"
+	secret_hurt.position = Vector3(1.8, 0.8, 0)
+	secret_hurt.collision_layer = 16
+	secret_hurt.collision_mask = 0
+	var secret_shape := CollisionShape3D.new()
+	var secret_box := BoxShape3D.new()
+	secret_box.size = Vector3(0.8, 1.5, 1.5)
+	secret_shape.shape = secret_box
+	secret_hurt.add_child(secret_shape)
+	secret.add_child(secret_hurt)
+	add_child(secret)
+	barrier("wall", 1.8)
+	await frames()
+	await normal_strike("sword")
+	check(secret.hits > 0, "native normal contact still damages directly targeted secret wall")
+	await frames(15)
+	var before: int = secret.hits
+	var secret_orb = load("res://scenes/objects/elemental_orb.tscn").instantiate()
+	add_child(secret_orb)
+	secret_orb.position = Vector3(1.1, 0.8, 0)
+	secret_orb.setup(player, Vector3.RIGHT)
+	secret_orb.set_physics_process(false)
+	await frames(5)
+	check(secret.hits > before, "native projectile contact still damages directly targeted secret wall")
+	secret_orb._finish()
+	secret.queue_free()
+	await cleanup()
+	print("ATTACK_OBSTACLES_RESULT checks=", checks, " failures=", failures)
+	get_tree().quit(1 if failures else 0)

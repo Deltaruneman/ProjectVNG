@@ -29,9 +29,28 @@ func setup(thrower_node: Node3D, dir: Vector3) -> void:
 	thrower = thrower_node
 	direction = dir.normalized()
 	_start = global_position
+	_configure_hit_area()
 	# Ném đi -> ẩn blade trên người player
 	if thrower != null and thrower.has_method("suppress_blade"):
 		thrower.suppress_blade(true)
+
+
+func _configure_hit_area() -> void:
+	if _hit_area is HitArea3D:
+		(_hit_area as HitArea3D).attacker = thrower
+		(_hit_area as HitArea3D).contact_filter = _accept_skill_contact
+
+
+func _accept_skill_contact(area: Area3D) -> bool:
+	if is_queued_for_deletion() or (_hit_area is HitArea3D and (_hit_area as HitArea3D).projectile_consumed):
+		return false
+	if not is_instance_valid(thrower) or not thrower.has_method("attack_path_clear"):
+		return false
+	var enemy := thrower.call("_get_enemy_from_hurt_area", area) as EnemyCharacter
+	# Keep the existing direct-hit contract for breakable secret walls.
+	if enemy == null:
+		return area is HurtArea3D
+	return enemy.health > 0.0 and thrower.attack_path_clear(global_position, enemy.global_position + Vector3.UP * 0.75, _get_wall_mask())
 
 
 func _physics_process(delta: float) -> void:
@@ -57,11 +76,17 @@ func _physics_process(delta: float) -> void:
 	if to_target.length() <= catch_distance:
 		_finish()
 		return
-	global_position += to_target.normalized() * return_speed * delta
+	var next_position := global_position + to_target.normalized() * minf(return_speed * delta, to_target.length())
+	if _blocked(global_position, next_position):
+		_finish()
+		return
+	global_position = next_position
 
 
 ## Skill đã quay về tay player: hiện lại blade rồi tự hủy.
 func _finish() -> void:
+	if _hit_area is HitArea3D:
+		(_hit_area as HitArea3D).projectile_consumed = true
 	if is_instance_valid(thrower) and thrower.has_method("suppress_blade"):
 		thrower.suppress_blade(false)
 	queue_free()
@@ -85,9 +110,13 @@ func _blocked(from: Vector3, to: Vector3) -> bool:
 	var mask := _get_wall_mask()
 	if mask == 0:
 		return false
-	var query := PhysicsRayQueryParameters3D.create(from, to + direction * wall_check_margin, mask)
+	var endpoint := to + from.direction_to(to) * wall_check_margin
+	if is_instance_valid(thrower) and thrower.has_method("attack_path_clear"):
+		return not thrower.attack_path_clear(from, endpoint, mask)
+	var query := PhysicsRayQueryParameters3D.create(from, endpoint, mask)
 	if thrower is CollisionObject3D:
-		query.exclude = [(thrower as CollisionObject3D).get_rid()] # không tự va vào player
+		query.exclude = [(thrower as CollisionObject3D).get_rid()]
+	query.hit_from_inside = true
 	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 

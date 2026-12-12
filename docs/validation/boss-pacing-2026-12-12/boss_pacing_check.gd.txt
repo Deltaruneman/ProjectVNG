@@ -1,0 +1,251 @@
+extends Node3D
+var player: Player
+var boss: EnemyCharacter
+var checks := 0
+var failures := 0
+var clock := 0.0
+var hits: Array[float] = []
+var projectiles: Array[float] = []
+var baseline := false
+func check(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok: failures += 1
+	print("PASS " if ok else "FAIL ", label)
+func frames(n: int = 3) -> void:
+	for i in n:
+		await get_tree().physics_frame
+		await get_tree().process_frame
+func ticks(n: int) -> void:
+	for i in n:
+		clock += 1.0 / 60.0
+		if is_instance_valid(boss):
+			boss._physics_process(1.0 / 60.0)
+			if boss.anim_player.is_playing(): boss.anim_player.advance(1.0 / 60.0)
+		await frames(1)
+func spawn(kind: String) -> void:
+	clock = 0
+	hits.clear()
+	projectiles.clear()
+	player.position = Vector3(2, 0, 0)
+	player.health = 1000
+	boss = load("res://scenes/enemies/arcane/" + ("necromancer" if kind == "necromancer" else "undead_executioner") + ".tscn").instantiate()
+	add_child(boss)
+	boss.set_physics_process(false)
+	boss.anim_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	boss.found_player = player
+	boss.summon_timer = 99
+	await frames()
+func clear() -> void:
+	if is_instance_valid(boss): boss.queue_free()
+	for child in get_children():
+		if child is RigidBody3D: child.queue_free()
+	await frames(4)
+func capture(label: String) -> void:
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("user://" + label + ".png")
+func barrier(at: Vector3, size: Vector3) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	body.add_child(shape)
+	body.position = at
+	add_child(body)
+	return body
+func _ready() -> void:
+	if not "ArcanaBossPacing-20261212" in OS.get_user_data_dir():
+		get_tree().quit(3)
+		return
+	baseline = OS.get_cmdline_user_args().has("--baseline")
+	run.call_deferred()
+func run() -> void:
+	SaveSystem.save_path = "user://boss-pacing-fixture.json"
+	GameManager.reset()
+	GameManager._booted = true
+	GameManager.flags["story_possession"] = true
+	GameManager.flags["story_basement_practice"] = true
+	var floor_body := barrier(Vector3(0, -0.1, 0), Vector3(40, 0.2, 40))
+	var mesh := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(40, 0.2, 40)
+	mesh.mesh = box
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("293146")
+	mesh.material_override = material
+	floor_body.add_child(mesh)
+	var env := WorldEnvironment.new()
+	env.environment = Environment.new()
+	env.environment.background_mode = Environment.BG_COLOR
+	env.environment.background_color = Color("171f32")
+	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.environment.ambient_light_color = Color.WHITE
+	env.environment.ambient_light_energy = 0.8
+	add_child(env)
+	var camera := Camera3D.new()
+	add_child(camera)
+	camera.position = Vector3(5, 10, 12)
+	camera.look_at(Vector3(1, 0, 0))
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 13
+	camera.make_current()
+	player = load("res://scenes/player/player.tscn").instantiate()
+	add_child(player)
+	player.max_health = 1000
+	player.health = 1000
+	player.invincible = false
+	await frames(8)
+	player.set_physics_process(false)
+	player.get_node("Direction/HurtArea3D").hurt.connect(func(_d, _damage): hits.append(clock))
+	child_entered_tree.connect(func(node):
+		if node is RigidBody3D: projectiles.append(clock))
+	var guide := get_tree().get_first_node_in_group("control_guide")
+	if guide != null: guide._close.pressed.emit()
+	# A real normal animation still hits at authored keys, after visible preparation.
+	await spawn("executioner")
+	boss._begin_attack(Vector3.RIGHT)
+	check(is_instance_valid(boss.attack_warning), "Executioner danger sector visible at attack decision")
+	check(boss.state == &"prepare", "Executioner shows warning before attack animation begins")
+	if not baseline: await capture("executioner-early-sector")
+	await ticks(17)
+	check(hits.is_empty() and player.health == 1000, "no early damage during warning preparation")
+	await ticks(65)
+	print("EXECUTIONER_TIMING ", hits)
+	check(hits.size() == 2 and hits[0] >= 0.54 and hits[0] <= 0.60 and hits[1] - hits[0] >= 0.48, "Executioner first impact follows >=0.55s warning and second keeps authored half-second gap")
+	check(player.health < 1000, "standing inside actual attack receives HP damage")
+	check(is_equal_approx(boss.attack_cooldown, 1.3 * 0.8), "Executioner authored1.3s cooldown retains existing0.8 global scale (effective1.04s)")
+	await clear()
+	await spawn("necromancer")
+	player.position = Vector3(4, 0, 0)
+	boss._begin_attack(Vector3.RIGHT)
+	check(is_instance_valid(boss.attack_warning), "Necromancer projectile lane visible before release")
+	check(boss.state == &"prepare", "Necromancer prepares before cast animation")
+	if not baseline: await capture("necromancer-early-lane")
+	await ticks(18)
+	check(projectiles.is_empty(), "no projectile released during early warning")
+	await ticks(65)
+	print("NECROMANCER_RELEASE_TIMING ", projectiles)
+	check(projectiles.size() == 1 and projectiles[0] >= 1.08 and projectiles[0] <= 1.15, "projectile release follows0.35s preparation plus original0.75s animation key")
+	check(is_equal_approx(boss.attack_cooldown, 1.5 * 0.8), "Necromancer authored1.5s cooldown retains existing0.8 global scale (effective1.2s)")
+	await clear()
+	if baseline:
+		print("BOSS_PACING_BASELINE checks=", checks, " failures=", failures)
+		get_tree().quit(1 if failures else 0)
+		return
+	# The skill ring is visible before either strike and moving out is a real dodge.
+	await spawn("executioner")
+	boss.attack_count = 2
+	boss._begin_attack(Vector3.RIGHT)
+	check(boss._pending_attack == &"skill" and is_instance_valid(boss.attack_warning), "third committed attack prepares the radial skill warning")
+	player.position = Vector3(6, 0, 0)
+	await ticks(95)
+	check(hits.is_empty() and player.health == 1000, "moving beyond radial warning avoids actual skill impact")
+	await clear()
+	await spawn("executioner")
+	boss._begin_attack(Vector3.RIGHT)
+	player.position = Vector3(-2, 0, 0)
+	await ticks(83)
+	check(hits.is_empty() and player.health == 1000, "moving behind committed sector dodges both actual swings")
+	await clear()
+	await spawn("necromancer")
+	boss.attack_count = 1
+	var target := player.global_position
+	boss._begin_attack(Vector3.RIGHT)
+	check(is_instance_valid(boss.attack_warning) and boss.attack_warning.global_position.distance_to(target + Vector3.UP * 0.06) < 0.01, "Necromancer ground warning starts at committed target position")
+	await capture("necromancer-early-ring")
+	player.position = Vector3(5, 0, 3)
+	await ticks(110)
+	check(hits.is_empty() and player.health == 1000, "leaving locked ground ring avoids actual spell impact")
+	check(boss.zones.size() == 1 and is_instance_valid(boss.zones[0]) and boss.zones[0].global_position.distance_to(target) < 0.01, "ground spell remains at warning position instead of tracking dodge")
+	await clear()
+	for kind in ["executioner", "necromancer"]:
+		await spawn(kind)
+		boss._on_animation_finished(&"attack")
+		var hold: float = boss.recovery_hold
+		var at: Vector3 = boss.global_position
+		await ticks(int(hold * 60) - 2)
+		check(boss.state == &"idle" and boss.global_position.distance_to(at) < 0.02 and hits.is_empty(), kind + " holds still for post-attack counterattack opening")
+		check(boss.cooldown > 0 and boss._recovery_remaining > 0, kind + " cannot attack again during recovery hold")
+		# Outside the hold, Necromancer should approach instead of endlessly orbiting at5.5m.
+		player.position = Vector3(5.5, 0, 0)
+		boss._recovery_remaining = 0
+		boss.cooldown = 10
+		var before: float = boss.global_position.distance_to(player.global_position)
+		await ticks(16)
+		check(boss.global_position.distance_to(player.global_position) < before - 0.3, kind + " closes distance after recovery with physical movement")
+		await clear()
+	# Lunge telegraph already existed; its extra lead is boss-local.
+	await spawn("executioner")
+	player.position = Vector3(3.5, 0, 0)
+	boss.cooldown = 0
+	boss._physics_process(0.0)
+	check(boss.state == &"windup" and is_instance_valid(boss.tactics.warning) and is_equal_approx(boss.tactics.windup, 0.70), "Executioner lunge exposes0.70s warning before movement")
+	var lunging_at: Vector3 = boss.global_position
+	await ticks(40)
+	check(boss.global_position.distance_to(lunging_at) < 0.02 and hits.is_empty(), "lunge neither moves nor damages before its warning finishes")
+	await ticks(15)
+	check(boss.global_position.x > lunging_at.x + 0.2, "lunge physically closes distance after warning")
+	await clear()
+	# A body in the direct approach gets a safe forward sidestep rather than a pile-up.
+	await spawn("executioner")
+	player.position = Vector3(8, 0, 0)
+	var ally = load("res://scenes/enemies/arcane/necromancer.tscn").instantiate()
+	ally.position = Vector3(1.35, 0, 0)
+	ally.collision_layer = 1 # Legacy/default-layer body actually obstructs the boss's world mask.
+	add_child(ally)
+	ally.set_physics_process(false)
+	await frames()
+	var step: Vector3 = boss._approach_direction(1.0 / 60)
+	check(not step.is_zero_approx() and absf(step.z) > 0.1 and not boss.test_move(boss.global_transform, step * 0.55), "boss takes clear forward sidestep around an obstructing world-layer body")
+	ally.queue_free()
+	await frames()
+	var wall := barrier(Vector3(1.6, 1.5, 0), Vector3(0.4, 3, 8))
+	await frames()
+	var start: Vector3 = boss.global_position
+	await ticks(40)
+	check(boss.global_position.x < 0.8 and boss.global_position.distance_to(start) < 0.1, "blocked line without pathfinder cannot chase through solid wall")
+	wall.queue_free()
+	await clear()
+	await spawn("executioner")
+	boss.position = Vector3(19.9, 0, 0)
+	player.position = Vector3(25, 0, 0)
+	await frames()
+	check(boss._approach_direction(1.0 / 60).is_zero_approx(), "approach refuses forward/sidestep directions without supporting floor")
+	await clear()
+	# Freeze and pause hold preparation/visual charge; interruption removes pending attacks.
+	await spawn("executioner")
+	boss._begin_attack(Vector3.RIGHT)
+	var lead: float = boss._prepare_remaining
+	var charge: float = boss.attack_warning._charge_elapsed
+	boss.apply_skill_freeze(0.3)
+	boss._physics_process(0.1)
+	check(is_equal_approx(lead, boss._prepare_remaining) and is_equal_approx(charge, boss.attack_warning._charge_elapsed), "freeze holds preparation clock and warning charge together")
+	get_tree().paused = true
+	await get_tree().create_timer(0.1, true).timeout
+	check(is_equal_approx(lead, boss._prepare_remaining) and is_equal_approx(charge, boss.attack_warning._charge_elapsed), "pause holds preparation and warning")
+	get_tree().paused = false
+	boss.on_parried(Vector3.LEFT)
+	check(boss.state == &"hurt" and boss._pending_attack == &"" and not is_instance_valid(boss.attack_warning), "parry clears early warning and pending attack immediately")
+	await clear()
+	await spawn("necromancer")
+	boss._begin_attack(Vector3.RIGHT)
+	boss._die()
+	check(boss._pending_attack == &"" and not is_instance_valid(boss.attack_warning), "death clears preparation and warning without a delayed cast")
+	await clear()
+	await spawn("executioner")
+	boss._begin_attack(Vector3.RIGHT)
+	player.health = 0
+	await ticks(1)
+	check(boss.state == &"idle" and not is_instance_valid(boss.attack_warning), "target death cancels preparation")
+	await clear()
+	# Other Arcane enemies retain their original immediate animation path.
+	var wizard = load("res://scenes/enemies/arcane/evil_wizard_1.tscn").instantiate()
+	add_child(wizard)
+	wizard.set_physics_process(false)
+	wizard.found_player = player
+	player.health = 1000
+	wizard._begin_attack(Vector3.RIGHT)
+	check(wizard.state == &"attack" and wizard.attack_warning == null and wizard.attack_warning_lead == 0, "ordinary wizard has no boss preparation or telegraph change")
+	wizard.queue_free()
+	print("BOSS_PACING_RESULT checks=", checks, " failures=", failures)
+	get_tree().quit(1 if failures else 0)

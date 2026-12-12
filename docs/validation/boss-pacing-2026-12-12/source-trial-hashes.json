@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-12",
+  "trial": "C:\\Users\\BaoHo\\AppData\\Local\\Temp\\ArcanaBossPacing-20261212",
+  "userDir": "C:\\Users\\BaoHo\\AppData\\Roaming\\ArcanaBossPacing-20261212",
+  "files": [
+    {
+      "file": "scenes/enemies/arcane/arcane_enemy.gd",
+      "source": "38CA708AFDEAD1697FF8BC90FB1A4FD9D62DBACAF901B5F760E297F6283BBE00",
+      "trial": "38CA708AFDEAD1697FF8BC90FB1A4FD9D62DBACAF901B5F760E297F6283BBE00"
+    },
+    {
+      "file": "scenes/enemies/arcane/undead_executioner.tscn",
+      "source": "E1932B4DDCB6824C01B02ADAE4BA243C04DDA30D2656F8D3068957574D23A6C6",
+      "trial": "E1932B4DDCB6824C01B02ADAE4BA243C04DDA30D2656F8D3068957574D23A6C6"
+    },
+    {
+      "file": "scenes/enemies/arcane/necromancer.tscn",
+      "source": "97624FD910A2CCBDFAB5097C4641EE9279215C6F7E49DD4DB4C5E07E82861C57",
+      "trial": "97624FD910A2CCBDFAB5097C4641EE9279215C6F7E49DD4DB4C5E07E82861C57"
+    },
+    {
+      "file": "scenes/enemies/arcane/undead_executioner_anims.tres",
+      "source": "958EF4D38EF83AC2939CC02D3F10B5A0480EE9B32294B524F74AC9FD54CBEC6B",
+      "trial": "958EF4D38EF83AC2939CC02D3F10B5A0480EE9B32294B524F74AC9FD54CBEC6B"
+    },
+    {
+      "file": "scenes/enemies/arcane/necromancer_anims.tres",
+      "source": "BB261F4071096640D4A1C655F16471C92F741B4C933E207D06EC1B1AE7ACAEB0",
+      "trial": "BB261F4071096640D4A1C655F16471C92F741B4C933E207D06EC1B1AE7ACAEB0"
+    }
+  ]
+}

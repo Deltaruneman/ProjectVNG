@@ -1,0 +1,122 @@
+extends Node3D
+var checks := 0
+var failures := 0
+func check(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok: failures += 1
+	print("PASS " if ok else "FAIL ", label)
+func frames(n: int = 3) -> void:
+	for i in n:
+		await get_tree().physics_frame
+		await get_tree().process_frame
+func _ready() -> void:
+	if not "ArcanaNecroCap-20261212" in OS.get_user_data_dir():
+		get_tree().quit(3)
+		return
+	run.call_deferred()
+func run() -> void:
+	SaveSystem.save_path = "user://necro-cap-fixture.json"
+	GameManager.reset()
+	seed(20261212)
+	var floor_body := StaticBody3D.new()
+	var collider := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(40, 0.2, 40)
+	collider.shape = box
+	floor_body.add_child(collider)
+	floor_body.position.y = -0.1
+	add_child(floor_body)
+	var camera := Camera3D.new()
+	add_child(camera)
+	camera.position = Vector3(4, 10, 12)
+	camera.look_at(Vector3.ZERO)
+	camera.make_current()
+	var player = load("res://scenes/player/player.tscn").instantiate()
+	player.position = Vector3(7, 0, 0)
+	add_child(player)
+	player.invincible = true
+	player.set_physics_process(false)
+	var boss = load("res://scenes/enemies/arcane/necromancer.tscn").instantiate()
+	add_child(boss)
+	boss.set_physics_process(false)
+	boss.found_player = player
+	await frames(5)
+	check(boss.summon_limit == 3 and boss.summon_batch_size == 3, "authored Necromancer cap and batch are three")
+	boss._play(&"summon")
+	await frames(50)
+	boss.anim_player.stop()
+	for unit in boss.summons: unit.set_physics_process(false)
+	check(boss.summons.size() == 3, "actual summon animation impact creates three units on open floor")
+	var original: Array = boss.summons.duplicate()
+	for cast in 8: boss._spawn_summon()
+	check(boss.summons == original, "eight repeated callbacks preserve exactly the same three living units")
+	boss.summon_timer = 0
+	boss.state = &"idle"
+	boss._begin_attack(Vector3.RIGHT)
+	boss.anim_player.stop()
+	check(boss.state == &"attack", "full cap selects ordinary attack instead of summon")
+	var killed = boss.summons[0]
+	killed._on_hurt_area_3d_hurt(Vector3.RIGHT, killed.health + 100)
+	boss._spawn_summon()
+	for unit in boss.summons: unit.set_physics_process(false)
+	check(boss.summons.size() == 3 and not boss.summons.has(killed), "dead unit releases exactly one living slot before its corpse disappears")
+	boss.summons[0].queue_free()
+	await frames()
+	boss._spawn_summon()
+	for unit in boss.summons: unit.set_physics_process(false)
+	check(boss.summons.size() == 3, "freed reference permits refill only to three")
+	var blockers := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var blocked_box := BoxShape3D.new()
+	blocked_box.size = Vector3(10, 4, 10)
+	shape.shape = blocked_box
+	blockers.add_child(shape)
+	blockers.position = Vector3(0, 2, 0)
+	add_child(blockers)
+	boss.summons[0].queue_free()
+	await frames()
+	boss._spawn_summon()
+	check(boss.summons.size() == 2, "blocked body/floor candidates cannot create replacement")
+	blockers.queue_free()
+	await frames()
+	boss._spawn_summon()
+	check(boss.summons.size() == 3, "removing blocker restores missing slot")
+	var variants := {}
+	var sequences := {}
+	var duplicates := false
+	var allowed := ["skeleton_warrior.tscn", "skeleton_mage.tscn", "skeleton_grandwarrior.tscn", "skeleton_grandmage.tscn"]
+	var valid := true
+	for cast in 24:
+		boss._clear_summons()
+		await frames()
+		boss._spawn_summon()
+		var sequence: Array[String] = []
+		var batch := {}
+		for unit in boss.summons:
+			unit.set_physics_process(false)
+			var type: String = unit.scene_file_path.get_file()
+			sequence.append(type)
+			batch[type] = true
+			variants[type] = true
+			valid = valid and type in allowed and unit.exp_point_drop == 0 and absf(unit.position.y) < 0.2
+		sequences[",".join(sequence)] = true
+		duplicates = duplicates or batch.size() < boss.summons.size()
+		check(boss.summons.size() == 3, "random batch %d remains capped at three" % cast)
+	check(valid and variants.size() == 4, "72 summons cover all four allowed types, retain floor placement and zero XP")
+	check(sequences.size() > 4 and duplicates, "random batches vary and permit duplicate types instead of fixed round robin")
+	var live: Array = boss.summons.duplicate()
+	boss._die()
+	await frames()
+	check(boss.summons.is_empty() and live.all(func(unit): return not is_instance_valid(unit)), "boss death clears all summoned units")
+	var executioner = load("res://scenes/enemies/arcane/undead_executioner.tscn").instantiate()
+	executioner.position = Vector3(-8, 0, 0)
+	add_child(executioner)
+	executioner.set_physics_process(false)
+	await frames()
+	executioner._spawn_summon()
+	check(executioner.summon_limit == 2 and executioner.summons.size() == 1 and executioner.summons[0].scene_file_path.ends_with("executioner_summon.tscn"), "Executioner keeps its two-unit cap and authored single summon")
+	executioner.queue_free()
+	var revised_test = load("res://tests/player_arcane_readability_check.gd")
+	check(revised_test != null and revised_test.can_instantiate(), "updated broader readability fixture loads")
+	print("NECRO_CAP_RESULT checks=", checks, " failures=", failures, " types=", variants.keys(), " sequences=", sequences.size())
+	get_tree().quit(1 if failures else 0)

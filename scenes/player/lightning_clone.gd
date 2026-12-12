@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var target_offset := _target.global_position - global_position
 	var target_distance := Vector2(target_offset.x, target_offset.z).length()
-	if target_distance <= ATTACK_REACH and absf(target_offset.y) <= 2.5:
+	if target_distance <= ATTACK_REACH and absf(target_offset.y) <= 2.5 and _caster.attack_path_clear(global_position + Vector3.UP * 0.75, _target.global_position + Vector3.UP * 0.75):
 		if _attack_timer <= 0.0:
 			_perform_basic_attack()
 			_attack_timer = _attack_interval

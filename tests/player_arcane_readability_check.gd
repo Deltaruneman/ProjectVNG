@@ -117,16 +117,16 @@ func run() -> void:
 		necro._spawn_summon()
 		await frames(2)
 		for unit in necro.summons: unit.set_physics_process(false)
-	check(necro.summons.size() == 12, "four casts reach twelve live summons")
+	check(necro.summons.size() == 3, "repeated casts stay at three live summons")
 	var variants := {}
 	var valid := true
 	for unit in necro.summons:
 		variants[unit.scene_file_path] = true
 		valid = valid and unit.exp_point_drop == 0 and absf(unit.position.y) < 0.2
-	check(variants.size() == 4, "summons include warrior mage grandwarrior and grandmage")
+	check(variants.keys().all(func(path): return path in necro.SUMMON_VARIANTS.map(func(scene): return scene.resource_path)), "random summons use only existing skeleton variants")
 	check(valid, "summons placed on floor and yield no XP")
 	necro._spawn_summon()
-	check(necro.summons.size() == 12 and is_equal_approx(necro.summon_timer,1), "live cap and faster cooldown enforced")
+	check(necro.summons.size() == 3 and is_equal_approx(necro.summon_timer,1), "live cap and faster cooldown enforced")
 	await capture("necro-army")
 	var blockers := StaticBody3D.new()
 	var block_shape := CollisionShape3D.new()
@@ -140,14 +140,14 @@ func run() -> void:
 	old.queue_free()
 	await frames(3)
 	necro._spawn_summon()
-	check(necro.summons.size() == 11, "blocked floor/body probes reject invalid summon positions")
+	check(necro.summons.size() == 2, "blocked floor/body probes reject invalid summon positions")
 	blockers.queue_free()
 	await frames(3)
 	old = necro.summons[0]
 	old.queue_free()
 	await frames(2)
 	necro._spawn_summon()
-	check(necro.summons.size() == 12, "freed reference releases a summon slot")
+	check(necro.summons.size() == 3, "freed reference releases a summon slot")
 	var live: Array = necro.summons.duplicate()
 	necro._die()
 	await frames(3)

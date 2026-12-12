@@ -14,8 +14,7 @@ func setup(thrower_node: Node3D, dir: Vector3) -> void:
 	_visual = BattleFX.elemental_orb(self, elemental_form, direction)
 	process_priority = 200
 	_update_visual_transform()
-	if _hit_area is HitArea3D:
-		(_hit_area as HitArea3D).attacker = thrower
+	_configure_hit_area()
 
 
 func _physics_process(delta: float) -> void:
@@ -36,6 +35,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _finish() -> void:
+	if _hit_area is HitArea3D:
+		(_hit_area as HitArea3D).projectile_consumed = true
 	# No blade suppression or catch: this projectile is magic, not the equipped weapon.
 	queue_free()
 

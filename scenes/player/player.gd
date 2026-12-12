@@ -1212,7 +1212,7 @@ func cast_active_skill(active_id: String) -> bool:
 			BattleFX.slash(self, skill_effect_position(aim, 1.25, 0.7), "wind", aim, 0.8 + 0.16 * float(gale_rank))
 			_damage_enemies_in_shape(dash_origin, aim, "line", dash_reach, 1.6, 0.0, damage * 2 + 2 * gale_rank, 0.0, 0.0, 0, 0.0, 0.0, "frozen", kill_state)
 			_wind_dash_cooldown_reset_pending = bool(kill_state.get("any", false))
-			global_position += aim * dash_reach
+			_move_wind_skill_dash(aim * dash_reach)
 		"active_wind_4":
 			var tornado_rank := int(GameManager.skill_allocations.get("evo_wind_tornado", 0))
 			var tornado_radius := 4.0 + 0.5 * float(tornado_rank)
@@ -1237,6 +1237,9 @@ func cast_active_skill(active_id: String) -> bool:
 		"active_fire_4":
 			var meteor_rank := int(GameManager.skill_allocations.get("evo_fire_meteor", 0))
 			var meteor_center := global_position + aim * 4.5
+			var meteor_block := attack_obstruction(global_position + Vector3.UP * 0.75, meteor_center + Vector3.UP * 0.75)
+			if not meteor_block.is_empty():
+				meteor_center = meteor_block.position + meteor_block.normal * 0.05 - Vector3.UP * 0.75
 			BattleFX.meteor(self, meteor_center + Vector3.UP * 0.5, aim, 3.5)
 			_damage_enemies_in_shape(meteor_center, aim, "circle", 3.5, 0.0, 360.0, damage * (2 + meteor_rank), 0.0, 0.0, 0.0, 2.0, maxi(1, damage / 2))
 		"active_ice_2":
@@ -1293,6 +1296,8 @@ func cast_active_skill(active_id: String) -> bool:
 					continue
 				if lightning_target_area.get_node_or_null("Direction/HurtArea3D") == null:
 					continue
+				if not attack_path_clear(storm_center + Vector3.UP * 0.75, lightning_target_area.global_position + Vector3.UP * 0.75):
+					continue
 				BattleFX.play_pvfx(self, "lightning/lightning-strike", lightning_target_area.global_position + Vector3.UP * 0.35, 2.7, Color("f4fdff"))
 			_damage_enemies_in_shape(global_position, aim, "circle", 5.0, 0.0, 360.0, damage * (2 + storm_lightning_rank), 0.8, 0.0, 0.0, 0.0, 0, "electrified")
 	return true
@@ -1304,6 +1309,10 @@ func _cast_lightning_beam(aim: Vector3, skill_damage: int, reach: float, chain_r
 		beam_direction = Vector2(forward().x, forward().z).normalized()
 	var target := _find_lightning_beam_target(beam_direction, reach)
 	var target_position := target.global_position if is_instance_valid(target) else global_position + Vector3(beam_direction.x, 0.0, beam_direction.y) * reach
+	if not is_instance_valid(target):
+		var beam_block := attack_obstruction(global_position + Vector3.UP * 0.75, target_position + Vector3.UP * 0.75)
+		if not beam_block.is_empty():
+			target_position = beam_block.position - Vector3.UP * 0.75
 	var beam_offset := target_position - global_position
 	var beam_length := Vector2(beam_offset.x, beam_offset.z).length()
 	var beam_center := global_position + Vector3.UP * 1.35 + Vector3(beam_direction.x, 0.0, beam_direction.y) * (beam_length * 0.5)
@@ -1346,6 +1355,8 @@ func _find_lightning_beam_target(beam_direction: Vector2, reach: float) -> Enemy
 		var forward_distance := offset.dot(beam_direction)
 		var lateral_distance := absf(offset.dot(right_direction))
 		if forward_distance <= 0.0 or forward_distance > reach or lateral_distance > LIGHTNING_BEAM_WIDTH * 0.5:
+			continue
+		if not attack_path_clear(global_position + Vector3.UP * 0.75, enemy.global_position + Vector3.UP * 0.75):
 			continue
 		if forward_distance < closest_forward_distance:
 			closest_forward_distance = forward_distance
@@ -1409,6 +1420,39 @@ func _apply_timed_buff(attack_bonus: int, speed_bonus: float, duration: float) -
 			_apply_skill_bonuses())
 
 
+## World geometry blocks attacks; enemy movement bodies do not block other targets.
+func _attack_world_query(from: Vector3, to: Vector3, world_mask: int = -1) -> PhysicsRayQueryParameters3D:
+	var query := PhysicsRayQueryParameters3D.create(from, to, collision_mask if world_mask < 0 else world_mask)
+	var exclusions: Array[RID] = [get_rid()]
+	for body: Node in get_tree().get_nodes_in_group("enemies"):
+		if body is CollisionObject3D:
+			exclusions.append(body.get_rid())
+	query.exclude = exclusions
+	query.hit_from_inside = true
+	return query
+
+
+func attack_obstruction(from: Vector3, to: Vector3, world_mask: int = -1) -> Dictionary:
+	return get_world_3d().direct_space_state.intersect_ray(_attack_world_query(from, to, world_mask))
+
+
+func attack_path_clear(from: Vector3, to: Vector3, world_mask: int = -1) -> bool:
+	return attack_obstruction(from, to, world_mask).is_empty()
+
+
+## Keep the authored dash through enemies while sweeping the Player body against the world.
+func _move_wind_skill_dash(motion: Vector3) -> void:
+	var body := get_node("CollisionShape3D") as CollisionShape3D
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = body.shape
+	query.transform = body.global_transform
+	query.motion = motion
+	query.collision_mask = collision_mask
+	query.exclude = _attack_world_query(global_position, global_position + motion).exclude
+	var fraction := get_world_3d().direct_space_state.cast_motion(query)[0]
+	global_position += motion * fraction
+
+
 func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reach: float, width: float, half_angle: float, damage: int, freeze_duration: float = 0.0, slow_duration: float = 0.0, bonus_vs_frozen: int = 0, burn_duration: float = 0.0, burn_damage: float = 0.0, freeze_status_id: String = "frozen", kill_state: Variant = null) -> int:
 	if freeze_duration > 0.0:
 		freeze_duration += elemental_status_duration_bonus(true)
@@ -1443,7 +1487,10 @@ func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reac
 				hits = forward_distance >= 0.0 and forward_distance <= reach and lateral_distance <= width * 0.5
 			"cone":
 				hits = distance <= reach and (distance <= 0.001 or offset.normalized().dot(aim_2d) >= cos(deg_to_rad(half_angle)))
-		if not hits:
+		if not hits or enemy.health <= 0.0:
+			continue
+		# Global ultimates intentionally reach the whole area; all local shapes need a clear path.
+		if shape != "global" and not attack_path_clear(center + Vector3.UP * 0.75, enemy.global_position + Vector3.UP * 0.75):
 			continue
 		var hurt_area := enemy.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
 		if hurt_area != null:
@@ -1688,6 +1735,8 @@ func _apply_lightning_storm_pulse() -> void:
 			continue
 		var offset := enemy.global_position - global_position
 		if absf(offset.y) > 2.5 or Vector2(offset.x, offset.z).length() > LIGHTNING_STORM_RADIUS:
+			continue
+		if not attack_path_clear(global_position + Vector3.UP * 0.75, enemy.global_position + Vector3.UP * 0.75):
 			continue
 		var id := enemy.get_instance_id()
 		var first := not _lightning_storm_contacts.has(id)

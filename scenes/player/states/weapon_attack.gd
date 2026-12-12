@@ -395,6 +395,10 @@ func accept_melee_contact(area: Area3D) -> bool:
 	var target: Node = enemy if enemy != null else area
 	if target.is_queued_for_deletion() or (enemy != null and enemy.health <= 0):
 		return false
+	var target_position: Vector3 = enemy.global_position + Vector3.UP * 0.75 if enemy != null else area.global_position
+	# Destructible secret walls remain valid direct targets; only enemies need occlusion.
+	if enemy != null and not obj.attack_path_clear(obj.global_position + Vector3.UP * 0.75, target_position):
+		return false
 	var id := target.get_instance_id()
 	if _swing_contacts.has(id):
 		return false
@@ -430,6 +434,8 @@ func _on_projectile_body(body: Node3D) -> void:
 	if not is_instance_valid(body) or body.is_queued_for_deletion() or not body.has_method("destroy_by_melee"):
 		return
 	var at := body.global_position
+	if not obj.attack_path_clear(obj.global_position + Vector3.UP * 0.75, at):
+		return
 	if body.destroy_by_melee():
 		BattleFX.melee_contact(obj, at, _element, obj.forward(), false)
 

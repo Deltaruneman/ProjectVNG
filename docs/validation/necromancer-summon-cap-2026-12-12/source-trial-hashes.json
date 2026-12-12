@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "trial": "C:\\Users\\BaoHo\\AppData\\Local\\Temp\\ArcanaNecroCap-20261212",
+  "userDir": "C:\\Users\\BaoHo\\AppData\\Roaming\\ArcanaNecroCap-20261212",
+  "files": [
+    {
+      "file": "scenes/enemies/arcane/arcane_enemy.gd",
+      "source": "E2CEDCD0D86E4F8233919FBA209297DFEBA8B6AE4F4ACB12B9E429B978F00762",
+      "trial": "E2CEDCD0D86E4F8233919FBA209297DFEBA8B6AE4F4ACB12B9E429B978F00762"
+    },
+    {
+      "file": "scenes/enemies/arcane/necromancer.tscn",
+      "source": "7084721AD5EBA1C05BA6636E1001C090285037B7266189957C8667952129AD2C",
+      "trial": "7084721AD5EBA1C05BA6636E1001C090285037B7266189957C8667952129AD2C"
+    },
+    {
+      "file": "tests/player_arcane_readability_check.gd",
+      "source": "92502827C10A808EC01350A77B34261F2BE82AEC29B7E47E2452B507071C05AC",
+      "trial": "92502827C10A808EC01350A77B34261F2BE82AEC29B7E47E2452B507071C05AC"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:116)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:58)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS sword actual normal hitbox cannot damage through wall
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS sword same strike hits on open path
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS axe actual normal hitbox cannot damage through wall
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS axe same strike hits on open path
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS spear actual normal hitbox cannot damage through wall
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS spear same strike hits on open path
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS dagger actual normal hitbox cannot damage through wall
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS dagger same strike hits on open path
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS starter_blade actual normal hitbox cannot damage through wall
+Warning: Trying to change to same state
+Player: changing from state Idle to Attack
+Player: changing from state Attack to Idle
+Warning: Trying to change to same state
+PASS starter_blade same strike hits on open path
+PASS wall blocks line damage and statuses
+PASS wall blocks box damage and statuses
+PASS wall blocks cone damage and statuses
+PASS wall blocks circle damage and statuses
+PASS wall removal restores damage
+PASS pillar blocks line damage and statuses
+PASS pillar blocks box damage and statuses
+PASS pillar blocks cone damage and statuses
+PASS pillar blocks circle damage and statuses
+PASS pillar removal restores damage
+PASS statue blocks line damage and statuses
+PASS statue blocks box damage and statuses
+PASS statue blocks cone damage and statuses
+PASS statue blocks circle damage and statuses
+PASS statue removal restores damage
+PASS solid_decor blocks line damage and statuses
+PASS solid_decor blocks box damage and statuses
+PASS solid_decor blocks cone damage and statuses
+PASS solid_decor blocks circle damage and statuses
+PASS solid_decor removal restores damage
+PASS target through open gap beside collider is hit
+PASS active_wind_3 cast accepted
+PASS active_wind_3 blocked target retains HP
+PASS Wind dash respects obstacle while open dash advances
+PASS active_wind_3 blocked target receives no status
+PASS active_wind_3 cast accepted
+PASS active_wind_3 open target loses HP
+PASS Wind dash respects obstacle while open dash advances
+PASS active_wind_4 cast accepted
+PASS active_wind_4 blocked target retains HP
+PASS active_wind_4 blocked target receives no status
+PASS active_wind_4 cast accepted
+PASS active_wind_4 open target loses HP
+PASS active_fire_2 cast accepted
+PASS active_fire_2 blocked target retains HP
+PASS active_fire_2 blocked target receives no status
+PASS active_fire_2 cast accepted
+PASS active_fire_2 open target loses HP
+PASS active_fire_3 cast accepted
+PASS active_fire_3 blocked target retains HP
+PASS active_fire_3 blocked target receives no status
+PASS active_fire_3 cast accepted
+PASS active_fire_3 open target loses HP
+PASS active_fire_4 cast accepted
+PASS active_fire_4 blocked target retains HP
+PASS active_fire_4 blocked target receives no status
+PASS active_fire_4 cast accepted
+PASS active_fire_4 open target loses HP
+PASS active_ice_2 cast accepted
+PASS active_ice_2 blocked target retains HP
+PASS active_ice_2 blocked target receives no status
+PASS active_ice_2 cast accepted
+PASS active_ice_2 open target loses HP
+PASS active_ice_4 cast accepted
+PASS active_ice_4 blocked target retains HP
+PASS active_ice_4 blocked target receives no status
+PASS active_ice_4 cast accepted
+PASS active_ice_4 open target loses HP
+PASS active_lightning_2 cast accepted
+PASS active_lightning_2 blocked target retains HP
+PASS active_lightning_2 blocked target receives no status
+PASS active_lightning_2 cast accepted
+PASS active_lightning_2 open target loses HP
+PASS active_lightning_4 cast accepted
+PASS active_lightning_4 blocked target retains HP
+PASS active_lightning_4 blocked target receives no status
+PASS active_lightning_4 cast accepted
+PASS active_lightning_4 open target loses HP
+PASS ultimate_ice_2 intentionally damages through wall
+PASS ultimate_lightning_2 intentionally damages through wall
+PASS periodic lightning pulse blocked
+PASS blocked pulse does not reserve combo/first contact
+PASS periodic lightning pulse open
+PASS blocked pulse does not reserve combo/first contact
+PASS clone basic attack checks its own origin blocked
+PASS clone detonation checks its own origin blocked
+PASS clone basic attack checks its own origin open
+PASS clone detonation checks its own origin open
+PASS fire broad projectile overlap cannot cross thin wall
+PASS fire broad projectile overlap damages with clear path
+PASS ice broad projectile overlap cannot cross thin wall
+PASS ice broad projectile overlap damages with clear path
+PASS lightning broad projectile overlap cannot cross thin wall
+PASS lightning broad projectile overlap damages with clear path
+PASS wind broad projectile overlap cannot cross thin wall
+PASS wind broad projectile overlap damages with clear path
+PASS actual Wind flight pierces two open enemies
+PASS same Wind flight cannot damage enemy past wall
+Player: changing from state Idle to Skill
+PASS real skill state spawns at hand rather than beyond thin close wall
+PASS close-wall muzzle cast leaves target HP unchanged
+Player: changing from state Skill to Idle
+PASS existing offhand sweep blocked
+PASS existing physical weapon sweep blocked
+PASS existing offhand sweep open
+PASS existing physical weapon sweep open
+ATTACK_OBSTACLES_RESULT checks=104 failures=0
