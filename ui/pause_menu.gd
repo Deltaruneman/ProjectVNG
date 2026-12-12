@@ -26,6 +26,8 @@ var _status: Label
 var _title: Label
 var _dialog: PanelContainer
 var _modal_shade: ColorRect
+var _dialog_title: Label
+var _dialog_heading: PanelContainer
 var _dialog_text: Label
 var _dialog_accept: Button
 var _dialog_cancel: Button
@@ -133,10 +135,17 @@ func _build_shell() -> void:
 	_dialog.theme = theme
 	_root.add_child(_dialog)
 	var dialog_body := VBoxContainer.new()
-	dialog_body.add_theme_constant_override("separation", 22)
+	dialog_body.add_theme_constant_override("separation", ART.CONFIRMATION_SPACING)
 	_dialog.add_child(dialog_body)
-	_dialog_text = _label("", 20)
+	_dialog_title = _label("Về Menu Chính?", ART.CONFIRMATION_FONT_SIZE)
+	_dialog_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_dialog_heading = ART.heading(_dialog_title)
+	_dialog_title.add_theme_font_override("font", theme.default_font)
+	dialog_body.add_child(_dialog_heading)
+	_dialog_heading.hide()
+	_dialog_text = _label("", ART.CONFIRMATION_FONT_SIZE)
 	_dialog_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_dialog_text.custom_minimum_size.x = 480
 	dialog_body.add_child(_dialog_text)
 	var actions := HBoxContainer.new()
 	dialog_body.add_child(actions)
@@ -148,6 +157,7 @@ func _build_shell() -> void:
 	_dialog_cancel.focus_previous = _dialog_accept.get_path()
 	_dialog_accept.focus_next = _dialog_cancel.get_path()
 	_dialog_accept.focus_previous = _dialog_cancel.get_path()
+	_dialog.minimum_size_changed.connect(_fit_main_menu_confirmation.call_deferred)
 	_dialog.hide()
 	_fps = _label("", 9)
 	_fps.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -203,9 +213,17 @@ func _layout() -> void:
 	_panel.size = design
 	_panel.scale = Vector2.ONE * fit
 	_panel.position = (viewport_size - design * fit) / 2.0
-	_dialog.size = Vector2(600, 240)
-	_dialog.scale = Vector2.ONE * fit
-	_dialog.position = (viewport_size - _dialog.size * fit) / 2.0
+	if _confirmation == "main_menu":
+		_fit_main_menu_confirmation()
+	else:
+		_dialog.size = Vector2(ART.CONFIRMATION_WIDTH, 240)
+		_dialog.scale = Vector2.ONE * fit
+		_dialog.position = (viewport_size - _dialog.size * fit) / 2.0
+
+
+func _fit_main_menu_confirmation() -> void:
+	if _confirmation == "main_menu":
+		ART.fit_confirmation(_dialog, get_viewport().get_visible_rect().size)
 
 func _clear(container: Node) -> void:
 	for child in container.get_children():
@@ -346,7 +364,7 @@ func _show_home() -> void:
 	_layout.call_deferred()
 
 func _ask_main_menu() -> void:
-	_show_confirmation("main_menu", "Về menu chính?\nBạn có thể tiếp tục từ checkpoint đã lưu. Tiến trình chưa lưu sau checkpoint có thể mất.", "Về menu chính")
+	_show_confirmation("main_menu", "Bạn có thể tiếp tục từ checkpoint đã lưu. Tiến trình chưa lưu sau checkpoint có thể mất.", "Về menu chính")
 
 func _show_help() -> void:
 	_page = "help"
@@ -689,11 +707,16 @@ func _save_settings() -> void:
 
 func _show_confirmation(kind: String, text: String, accept_text: String) -> void:
 	_confirmation = kind
+	_dialog_heading.visible = kind == "main_menu"
+	var style := ART.skin("panel-body", ART.CONFIRMATION_PADDING) if _dialog_heading.visible \
+			else InventoryMenu._skin("panel_stone", ART.CONFIRMATION_PADDING)
+	_dialog.add_theme_stylebox_override("panel", style)
 	_dialog_text.text = text
 	_dialog_accept.text = accept_text
 	_panel.modulate = Color(0.45, 0.45, 0.45)
 	_panel.process_mode = Node.PROCESS_MODE_DISABLED
 	_dialog.show()
+	_layout()
 	_dialog_cancel.grab_focus()
 	_modal_shade.show()
 

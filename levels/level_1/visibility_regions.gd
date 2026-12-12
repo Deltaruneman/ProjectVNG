@@ -1,5 +1,6 @@
 extends RefCounted
 ## Floor components split at authored walls and door thresholds. No physics/nav mutation.
+const HIDDEN_PASSAGE := preload("res://levels/level_1/basement_expansion/hidden_passage.gd")
 const STEPS := [Vector3i.RIGHT, Vector3i.LEFT, Vector3i.FORWARD, Vector3i.BACK]
 var points: Dictionary[Vector3i, Vector3] = {}
 var regions: Dictionary[Vector3i, int] = {}
@@ -21,6 +22,11 @@ func build(stage: Node, floors: Array[Dictionary]) -> void:
 	for candidate in stage.find_children("*", "GridMap", true, false):
 		var grid := candidate as GridMap
 		if not str(grid.name).to_lower().contains("wall") or grid.mesh_library == null: continue
+		# These corridor doors have a persistent threshold. The temporary stone
+		# face is cleared on open and must not change region IDs across reloads.
+		var passage := grid.get_parent() as HIDDEN_PASSAGE
+		if passage != null and passage.reveal_connector and grid.name == &"ConcealedWall":
+			continue
 		for at: Vector3i in grid.get_used_cells():
 			var key := cell(grid.to_global(grid.map_to_local(at)))
 			if not points.has(key): continue
@@ -44,9 +50,10 @@ func build(stage: Node, floors: Array[Dictionary]) -> void:
 						if at.x >= bounds.position.x and at.x <= bounds.end.x and at.z >= bounds.position.z and at.z <= bounds.end.z: seams[key] = true
 		if not node is RoomGate and not ("reveal_root" in node and "opened" in node): continue
 		var width: float = node.width if node is RoomGate else 6.0
+		var depth := 1.05 if node is HIDDEN_PASSAGE and node.reveal_connector else 0.95
 		for key: Vector3i in points:
 			var local: Vector3 = node.to_local(points[key])
-			if absf(local.y) < 2 and absf(local.z) < 0.95 and absf(local.x) < width / 2:
+			if absf(local.y) < 2 and absf(local.z) < depth and absf(local.x) < width / 2:
 				seams[key] = true
 	for key: Vector3i in points:
 		if regions.has(key) or walls.has(key) or seams.has(key): continue

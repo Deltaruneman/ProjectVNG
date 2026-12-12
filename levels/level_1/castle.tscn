@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cjsjys8su473f"]
 
+[ext_resource type="PackedScene" path="res://levels/objects/doorway_samples/castle_main_gate.tscn" id="main_gate"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/castle/bringer_of_death.tscn" id="41_a311w"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/castle/nightborne.tscn" id="42_0saqi"]
 [ext_resource type="Script" uid="uid://do0nuuqmiq7k5" path="res://levels/level_1/castle_arena_gate.gd" id="arena_gate_bars"]
@@ -1243,6 +1244,10 @@ target_door = "castle_b2_entry"
 locked = true
 unlock_flag = "castle_f2_cleared"
 metadata/note = "Cửa sang Castle B2. Mở sau khi hoàn thành các phòng và boss F2."
+
+[node name="CastleMainGate" parent="F2/Transitions/Door_to_next" instance=ExtResource("main_gate")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0, 0)
+swing_sign = -1.0
 
 [node name="Rooms" type="Node3D" parent="F2" unique_id=1342996668]
 

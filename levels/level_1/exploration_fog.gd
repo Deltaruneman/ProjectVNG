@@ -8,10 +8,16 @@ var _seal: Node3D
 var _annex_regions: Dictionary = {}
 var _annex_cells: Dictionary = {}
 var _visible_regions: Dictionary = {}
+const HIDDEN_PASSAGE := preload("res://levels/level_1/basement_expansion/hidden_passage.gd")
+var _connector_doors: Array[HIDDEN_PASSAGE] = []
+var _visible_connectors: Array[HIDDEN_PASSAGE] = []
+var _connector_room_regions: Dictionary = {}
 var _visited_seeds: Dictionary = {}
 var _visited_key := ""
 var _lights: Dictionary = {}
 # Gate roots also own GridMaps, which are not VisualInstance3D nodes.
+var _room3_gates: Node3D
+var _room3_threshold: Node3D
 var _annex_gates: Dictionary = {}
 var _cinematic_actor: WeakRef
 var discovered: Dictionary = {}
@@ -107,7 +113,20 @@ func setup() -> void:
 			candidate.entered.connect(reveal_room.bind(candidate))
 	_regions.build(_stage, _floors)
 	_build_annex_regions()
+	_room3_gates = _stage.get_node_or_null("B1/Room3/Gates")
+	_room3_threshold = _stage.get_node_or_null("B1/Room3/Trigger")
 	for candidate in _stage.find_children("*", "Node3D", true, false):
+		if candidate is HIDDEN_PASSAGE and candidate.reveal_connector:
+			_connector_doors.append(candidate)
+			var owned: Dictionary = {}
+			for floor in _floors:
+				if floor.grid.get_parent() != candidate.reveal_root:
+					continue
+				for point: Vector3 in floor.points:
+					var region: int = _regions.regions.get(_regions.cell(point), -1)
+					if region >= 0:
+						owned[region] = true
+			_connector_room_regions[candidate] = owned
 		if candidate is RoomGate and "/Expansion/" in str(_stage.get_path_to(candidate)):
 			_annex_gates[candidate] = candidate.visible
 	_update_discovery()
@@ -192,6 +211,8 @@ func _annex_locked(point: Vector3) -> bool:
 
 func is_visible_at(point: Vector3) -> bool:
 	if _annex_locked(point): return false
+	if _connector_contains(point, 3.1):
+		return true
 	var key: Vector3i = _regions.cell(point)
 	if _regions.regions.has(key): return _visible_regions.has(_regions.regions[key])
 	if _regions.seams.has(key):
@@ -223,10 +244,33 @@ func _select_region() -> bool:
 			var focus: int = _regions.region_at(actor.global_position)
 			if focus >= 0 and not _annex_locked(actor.global_position): visible[focus] = true
 		else: _cinematic_actor = null
-	var changed := next != _active_region or visible != _visible_regions
+	var connectors: Array[HIDDEN_PASSAGE] = []
+	for door in _connector_doors:
+		if not door.opened:
+			continue
+		var host := _regions.region_at(door.to_global(Vector3(0, 0, 3)))
+		var owned: Dictionary = _connector_room_regions[door]
+		var local := door.to_local(_stage.player.global_position)
+		var at_threshold := absf(local.x) < 4.0 and absf(local.z) < 4.0 and absf(local.y) < 2.0
+		if not visible.has(host) and not owned.has(next) and not at_threshold:
+			continue
+		# Reveal only the floor components authored under this open door's
+		# destination, and the short threshold between them and the cleared host.
+		visible.merge(owned)
+		connectors.append(door)
+	var changed := next != _active_region or visible != _visible_regions or connectors != _visible_connectors
+	_visible_connectors = connectors
 	_active_region = next
 	_visible_regions = visible
 	return changed
+
+func _connector_contains(point: Vector3, half_width: float) -> bool:
+	for door in _visible_connectors:
+		var local := door.to_local(point)
+		if absf(local.x) <= half_width and absf(local.z) <= 3.1 and absf(local.y) < 2.0:
+			return true
+	return false
+
 
 ## The showcase focuses only its boss region and releases it on the existing finished signal.
 func reveal_encounter(actor: Node3D) -> void:
@@ -362,11 +406,16 @@ func _visual_is_shown(visual: VisualInstance3D) -> bool:
 	if _annex_locked(_visibility_point(visual)): return false
 	if bool(visual.get_meta("camera_wall_visual",false)):
 		return _wall_borders_visible_floor(visual)
+	# Room 3 gates straddle a region boundary. Show their ironwork from
+	# the encounter side, while RoomGate still owns open/closed visibility.
+	if _room3_gates != null and _room3_gates.is_ancestor_of(visual):
+		return is_visible_at(visual.global_position) or is_content_visible_at(_room3_threshold.global_position)
 	return is_content_visible_at(_visibility_point(visual))
 
 ## Wall visibility uses its authored cell faces, never a nearest-room fallback.
 func _wall_borders_visible_floor(visual: VisualInstance3D) -> bool:
 	var center: Vector3 = visual.get_meta("camera_wall_cell_center",visual.global_position)
+	if _connector_contains(center, 5.1): return true
 	for owner: int in _regions.wall_owners(_regions.cell(center)):
 		if _visible_regions.has(owner): return true
 	return false

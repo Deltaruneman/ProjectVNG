@@ -1,4 +1,5 @@
 extends Control
+const RESCUE_KEY_ICON := preload("res://assets/npc/expansion_v1/escaped_prisoner/props/prison_key.png")
 const MODEL := preload("res://ui/mini_map/model.gd")
 const PANEL := Color("#171922")
 const TEXT := Color("#eee2c6")
@@ -400,6 +401,9 @@ func _draw_marker(marker: Dictionary) -> void:
 		"traveler", "prisoner":
 			draw_circle(Vector2.ZERO, 5, PANEL)
 			_center(Vector2(0, 4), "?" if marker.kind == "traveler" else "!", 13, GREY if done else GREEN)
+		"rescue_key":
+			draw_circle(Vector2.ZERO, 5.4, PANEL)
+			draw_texture_rect(RESCUE_KEY_ICON, Rect2(-5, -5, 10, 10), false)
 		"chest", "reward_chest":
 			_chest(Vector2.ZERO, done)
 			if marker.info == "basement_b1_secret":

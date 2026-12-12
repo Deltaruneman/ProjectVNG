@@ -7,6 +7,9 @@
 [sub_resource type="BoxShape3D" id="trigger"]
 size = Vector3(24, 3, 22)
 
+[sub_resource type="BoxShape3D" id="PillarBody"]
+size = Vector3(1.6, 4.0, 1.6)
+
 [node name="SealedWarden" node_paths=PackedStringArray("entry_gates") instance=ExtResource("room")]
 entry_gates = [NodePath("EastGate")]
 
@@ -40,3 +43,19 @@ scale = Vector3(1.5, 1.5, 1.5)
 [node name="SouthPillar" parent="." instance=ExtResource("pillar")]
 position = Vector3(13, 1, 12)
 scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="Collision" type="StaticBody3D" parent="NorthPillar" groups=["path_blockers"]]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="NorthPillar/Collision"]
+position = Vector3(0, 2, 0)
+shape = SubResource("PillarBody")
+
+[node name="Collision" type="StaticBody3D" parent="SouthPillar" groups=["path_blockers"]]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="SouthPillar/Collision"]
+position = Vector3(0, 2, 0)
+shape = SubResource("PillarBody")

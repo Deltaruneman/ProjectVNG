@@ -3859,3 +3859,32 @@ Boss pacing ownership update (2026-12-12): automatic approval review rejected th
 - [x] Executioner preparation0.30s, measured first/second impacts0.55/1.05s; lunge0.70s warning; stationary recovery0.45s, authored cooldown1.3s/effective1.04s under existing0.8 multiplier, authored speed3.4/effective3.74m/s. Necromancer preparation0.35s, release1.10s, early lane/locked ground ring, hold0.55s, cooldown1.5/effective1.2s, speed2.6/effective2.86m/s; approach beyond4.4m and near spacing. Shared scale/navigation/tactics unchanged.
 - [x] Native controlled pacing35/35 and summon regression37/37, both exit0; source/copy5/5 hashes including two unchanged animation libraries. Early outline captures inspected. Existing summon3/random and Player-obstacle work preserved. Evidence docs/validation/boss-pacing-2026-12-12/.
 - [ ] Natural full fights/all-room navigation/full campaign/chest duplication/Web/mobile/performance/full suite and independent Duy balance acceptance remain unverified. Baseline3/11, initial31/34 and intermediate34/35 failures retained and explained; final no SCRIPT ERROR/parse/compile error, existing UID/anchor/shutdown retained-resource diagnostics remain. No production-save/cache/generator/export/staging/commit/push.
+
+## Fix-7 · native PC (2026-12-13)
+Lam/Quan map and player-facing integration. Trade uses the existing economy API across floor merchants and Garden. The melee contact fix is scoped to destructible object contact and preserves enemy hit rules. Record runtime results separately from owner review. Preserve the existing unmerged UID cache and staged/unstaged project settings.
+- [x] Confirm B2/Garden merchant cancellation, exactly one purchase or sale, stale and insufficient-fund failures, rapid F and last stack item using isolated saves.
+- [x] Confirm that normal attacks break each B3 web, passage activation still requires the current boss progression, and F reaches Garden directly and after an annex return.
+- [x] Check Room3 Gate during active waves and after clear, pending key marker and pickup, referenced B2 prop, prisoner dialogue and pause confirmation. Check HUD default, per-bar hover, real ultimate readiness and outer width alignment.
+
+## Fix-8 · Godot PC
+Lam/Quan map and objective integration. Keep current F-based annex door conditions and investigate fog, placement and collision in those scenes. Combat contact is Bao-owned. Validate native HP deltas and inspect Castle cover before considering any shared damage change. No new skill penetration rule or teammate approval inferred.
+- [x] Check both annex doors locked, eligible, opened and restored against actual flags, floor mask and traversal.
+- [x] Check solid wall and prop collision near the annex connections plus the same normal strike near Castle cover, recording HP rather than effects.
+- [x] Bind the existing objective panel to the Castle route and validate entry, clear, floor transition and saved progress.
+
+## Fix-9 · Godot PC
+Lam/Quan map and objective integration. Scope includes Castle B2 scene, its existing room-clear gate wiring, both main route guides, shared Objective panel and title Quit layout. Preserve attack, wave/enemy behavior, HUD and save ownership. No independent teammate approval recorded.
+- [x] Observe route markers before/during/between/after waves and after restoring, including the staircase gate.
+- [x] Verify objective sizing across wrapped content, pause, toggling, resizing and transitions. Verify both title Quit buttons.
+- [x] Verify Castle B2 native five-room progression, gated collision and load, stair traversal, no stair Ninja, and décor/overlay layout.
+
+## PC confirmation popup layout
+Lam UI layout. Match Quit to the current gameplay return confirmation scale, padding and type. Confirm button labels, native focus and existing actions at reference PC and smaller viewports. Keep New Game and settings confirmations out of scope. No separate reviewer sign-off.
+- [x] Measure and capture both panels at the same two viewports. Verify centering, button spacing, focus and native accept/cancel.
+
+## Fix-10 · Godot PC
+Lam/Quan map and Lam loot/UI integration. Keep encounter requirements, transition targets and spawn IDs, chest grant state, and approved HUD. Reuse the existing doorway hinge and Basement gate art without a shared art or combat change. No separate owner review recorded.
+- [x] Check Castle B2 thresholds and collision on each gate, one multi-wave encounter, the final-room stair unlock and partial/full revisit.
+- [x] Check both forward interactions, unchanged destination spawns, tween completion, clearance and repeated presses.
+- [x] Check actual chest receipts for single and multiple items, re-open and rejected receipt, and right-side layout at a smaller PC window.
+- [x] Check New Game and Quit at matching PC viewports, cancellation preserving the save, and confirmation with isolated data.

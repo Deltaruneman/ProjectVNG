@@ -433,8 +433,11 @@ func _on_projectile_body(body: Node3D) -> void:
 		return
 	if not is_instance_valid(body) or body.is_queued_for_deletion() or not body.has_method("destroy_by_melee"):
 		return
-	var at := body.global_position
-	if not obj.attack_path_clear(obj.global_position + Vector3.UP * 0.75, at):
+	var origin := obj.global_position + Vector3.UP * 0.75
+	var at := Vector3(body.global_position.x, origin.y, body.global_position.z)
+	var obstruction: Dictionary = obj.attack_obstruction(origin, at)
+	# Solid destructibles can be both the overlap target and the first surface hit by the ray.
+	if not obstruction.is_empty() and obstruction.get("collider") != body:
 		return
 	if body.destroy_by_melee():
 		BattleFX.melee_contact(obj, at, _element, obj.forward(), false)

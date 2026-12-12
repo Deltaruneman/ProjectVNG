@@ -36,14 +36,13 @@
 [ext_resource type="Material" path="res://levels/level_1/castle_b2/mist_veil.tres" id="43_vjifb"]
 [ext_resource type="Script" uid="uid://dkjtvsncjohuc" path="res://levels/level_1/castle_b2/mist_gate.gd" id="44_3cp6t"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
+[ext_resource type="Script" path="res://levels/level_1/castle_b2/castle_b2_gate.gd" id="basement_gate"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
+[ext_resource type="Script" uid="uid://dyvwoew7w8ckm" path="res://levels/level_1/castle_route_guide.gd" id="n232_route"]
+[ext_resource type="Script" uid="uid://dddpi40ocy4qs" path="res://levels/level_1/castle_b2/castle_entry_portal.gd" id="n233_portal"]
 [ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="Script" uid="uid://c3lb0bkrdhdlc" path="res://levels/level_1/castle_b2/castle_b2.gd" id="stage"]
-[ext_resource type="Script" path="res://levels/objects/room/basement_room.gd" id="n232_room"]
-[ext_resource type="Resource" path="res://levels/level_1/castle_b2/stair_ninja_waves.tres" id="n232_waves"]
-[ext_resource type="Script" path="res://levels/level_1/castle_route_guide.gd" id="n232_route"]
-[ext_resource type="Script" path="res://levels/level_1/castle_b2/castle_entry_portal.gd" id="n233_portal"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d3k5k"]
 size = Vector3(22, 3, 22)
@@ -153,9 +152,6 @@ ring_segments = 6
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_guw15"]
 size = Vector3(42, 58, 78)
-
-[sub_resource type="BoxShape3D" id="StairWaveTrigger"]
-size = Vector3(28, 8, 20)
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 1
@@ -351,15 +347,15 @@ model = ExtResource("4_3ah1y")
 collision_size = Vector3(1.4, 2.8, 1.4)
 
 [node name="Decor02" type="Node3D" parent="World" unique_id=98266386]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2, 68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.45, 64.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight01" type="OmniLight3D" parent="World" unique_id=1907966013]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, 68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.03, 64.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 10.0
 
 [node name="Decor03" type="Node3D" parent="World" unique_id=1920952217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1, 80)
@@ -368,15 +364,15 @@ model = ExtResource("4_3ah1y")
 collision_size = Vector3(1.4, 2.8, 1.4)
 
 [node name="Decor04" type="Node3D" parent="World" unique_id=386178676]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2, 68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2.45, 64.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight02" type="OmniLight3D" parent="World" unique_id=732502837]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.5, 68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.03, 64.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 10.0
 
 [node name="Sign04" type="Label3D" parent="World" unique_id=1445885868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 3, -20)
@@ -459,41 +455,49 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 48)
 
 [node name="Gate_N" parent="Rooms/Hall" unique_id=1142755788 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 32)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Gate_S" parent="Rooms/Hall" unique_id=1322186817 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 56)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Gate_W" parent="Rooms/Hall" unique_id=221997962 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 1, 44)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Gate_E" parent="Rooms/Hall" unique_id=1780666120 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 32, 1, 44)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Decor05" type="Node3D" parent="Rooms/Hall" unique_id=772707032]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.65, 32.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight03" type="OmniLight3D" parent="Rooms/Hall" unique_id=1471915587]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.5, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.23, 32.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 11.0
 
 [node name="Decor06" type="Node3D" parent="Rooms/Hall" unique_id=1536225819]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2.65, 32.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight04" type="OmniLight3D" parent="Rooms/Hall" unique_id=1556987627]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 4.5, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.23, 32.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 11.0
 
 [node name="Decor07" type="Node3D" parent="Rooms/Hall" unique_id=843632727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, 37)
@@ -525,9 +529,31 @@ cast_shadow = 0
 mesh = SubResource("BoxMesh_hbcyo")
 
 [node name="Decor11" type="Node3D" parent="Rooms/Hall" unique_id=1382334084]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2, 33)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.35, 31.94)
 script = ExtResource("3_dkjtc")
 model = ExtResource("14_pwesd")
+
+[node name="SouthTorch1" type="Node3D" parent="Rooms/Hall" unique_id=2136462938]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12, 2.45, 55.77)
+script = ExtResource("3_dkjtc")
+model = ExtResource("5_uxv45")
+
+[node name="SouthTorchLight1" type="OmniLight3D" parent="Rooms/Hall" unique_id=1229020713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.03, 55.19)
+light_color = Color(1, 0.64, 0.28, 1)
+light_energy = 1.15
+omni_range = 10.0
+
+[node name="SouthTorch2" type="Node3D" parent="Rooms/Hall" unique_id=1508601981]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28, 2.45, 55.77)
+script = ExtResource("3_dkjtc")
+model = ExtResource("5_uxv45")
+
+[node name="SouthTorchLight2" type="OmniLight3D" parent="Rooms/Hall" unique_id=1245469874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.03, 55.19)
+light_color = Color(1, 0.64, 0.28, 1)
+light_energy = 1.15
+omni_range = 10.0
 
 [node name="WallsNorthSouth" type="GridMap" parent="Rooms/Hall" unique_id=1009312088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
@@ -595,26 +621,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1, 48)
 
 [node name="Gate_E" parent="Rooms/Armory" unique_id=1940793825 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1, 44)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Decor12" type="Node3D" parent="Rooms/Armory" unique_id=458212143]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 3, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.5, 32.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight05" type="OmniLight3D" parent="Rooms/Armory" unique_id=907675443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4.5, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 3.08, 32.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
 omni_range = 9.0
 
 [node name="Decor13" type="Node3D" parent="Rooms/Armory" unique_id=631790028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3, 34)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 2.5, 55.77)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight06" type="OmniLight3D" parent="Rooms/Armory" unique_id=1031201536]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.5, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.08, 55.19)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
 omni_range = 9.0
@@ -714,33 +742,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, 48)
 
 [node name="Gate_W" parent="Rooms/Archives" unique_id=1443925788 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 40, 1, 44)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Gate_N" parent="Rooms/Archives" unique_id=783165997 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, 32)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Decor19" type="Node3D" parent="Rooms/Archives" unique_id=1569343602]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 3, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 2.55, 32.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight07" type="OmniLight3D" parent="Rooms/Archives" unique_id=398024988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 4.5, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 3.13, 32.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 10.0
 
 [node name="Decor20" type="Node3D" parent="Rooms/Archives" unique_id=1376291322]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 3, 34)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 60, 2.55, 55.77)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight08" type="OmniLight3D" parent="Rooms/Archives" unique_id=1164801329]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 4.5, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 3.13, 55.19)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 10.0
 
 [node name="Decor21" type="Node3D" parent="Rooms/Archives" unique_id=1953303190]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 45, 1, 37)
@@ -832,33 +864,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 16)
 
 [node name="Gate_S" parent="Rooms/Observatory" unique_id=311577584 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 24)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Gate_E" parent="Rooms/Observatory" unique_id=1992177182 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 32, 1, 12)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Decor25" type="Node3D" parent="Rooms/Observatory" unique_id=523356352]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, 0.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight09" type="OmniLight3D" parent="Rooms/Observatory" unique_id=155273952]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.5, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.08, 0.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 10.0
 
 [node name="Decor26" type="Node3D" parent="Rooms/Observatory" unique_id=156437768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3, 2)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28, 2.5, 23.77)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight10" type="OmniLight3D" parent="Rooms/Observatory" unique_id=578246728]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 4.5, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.08, 23.19)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 10.0
 
 [node name="Decor27" type="Node3D" parent="Rooms/Observatory" unique_id=1431410838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, 12)
@@ -943,37 +979,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, 16)
 
 [node name="Gate_W" parent="Rooms/Sanctum" unique_id=1393108198 instance=ExtResource("12_01skg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 40, 1, 12)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Gate_S" parent="Rooms/Sanctum" unique_id=772115276 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, 24)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Gate_N" parent="Rooms/Sanctum" unique_id=1356455159 instance=ExtResource("12_01skg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, 0)
+script = ExtResource("basement_gate")
 width = 8.0
+height = 7.8
 
 [node name="Decor29" type="Node3D" parent="Rooms/Sanctum" unique_id=569575435]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 3, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 2.65, 0.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight11" type="OmniLight3D" parent="Rooms/Sanctum" unique_id=2015656924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 4.5, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 3.23, 0.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 11.0
 
 [node name="Decor30" type="Node3D" parent="Rooms/Sanctum" unique_id=337961944]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 3, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 2.65, 0.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight12" type="OmniLight3D" parent="Rooms/Sanctum" unique_id=335885586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 4.5, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 3.23, 0.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 11.0
 
 [node name="Decor31" type="Node3D" parent="Rooms/Sanctum" unique_id=475448182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 1, 5)
@@ -1005,9 +1047,31 @@ cast_shadow = 0
 mesh = SubResource("BoxMesh_4cw6c")
 
 [node name="Decor35" type="Node3D" parent="Rooms/Sanctum" unique_id=561050465]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 2, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 1.35, -0.06)
 script = ExtResource("3_dkjtc")
 model = ExtResource("14_pwesd")
+
+[node name="SouthTorch1" type="Node3D" parent="Rooms/Sanctum" unique_id=1526661547]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 44, 2.45, 23.77)
+script = ExtResource("3_dkjtc")
+model = ExtResource("5_uxv45")
+
+[node name="SouthTorchLight1" type="OmniLight3D" parent="Rooms/Sanctum" unique_id=1166483611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 3.03, 23.19)
+light_color = Color(1, 0.64, 0.28, 1)
+light_energy = 1.15
+omni_range = 10.0
+
+[node name="SouthTorch2" type="Node3D" parent="Rooms/Sanctum" unique_id=1066522437]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 60, 2.45, 23.77)
+script = ExtResource("3_dkjtc")
+model = ExtResource("5_uxv45")
+
+[node name="SouthTorchLight2" type="OmniLight3D" parent="Rooms/Sanctum" unique_id=42128022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 3.03, 23.19)
+light_color = Color(1, 0.64, 0.28, 1)
+light_energy = 1.15
+omni_range = 10.0
 
 [node name="WallsNorthSouth" type="GridMap" parent="Rooms/Sanctum" unique_id=1809669342]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
@@ -1043,15 +1107,15 @@ data = {
 }
 
 [node name="Decor36" type="Node3D" parent="SecretRooms/Reliquary" unique_id=2135408825]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 3, 39)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 2.5, 36.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight13" type="OmniLight3D" parent="SecretRooms/Reliquary" unique_id=186766082]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 4.5, 39)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 3.08, 36.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 8.0
 
 [node name="Decor37" type="Node3D" parent="SecretRooms/Reliquary" unique_id=266431026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 1, 40)
@@ -1096,15 +1160,15 @@ data = {
 }
 
 [node name="Decor38" type="Node3D" parent="SecretRooms/Scribe" unique_id=1249818140]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 3, 39)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 2.5, 36.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight14" type="OmniLight3D" parent="SecretRooms/Scribe" unique_id=1154725102]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 4.5, 39)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 3.08, 36.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 8.0
 
 [node name="Decor39" type="Node3D" parent="SecretRooms/Scribe" unique_id=853512275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 1, 40)
@@ -1149,15 +1213,15 @@ data = {
 }
 
 [node name="Decor40" type="Node3D" parent="SecretRooms/Alchemy" unique_id=590983999]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.5, 4.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight15" type="OmniLight3D" parent="SecretRooms/Alchemy" unique_id=195974297]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 4.5, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.08, 4.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 8.0
 
 [node name="Decor41" type="Node3D" parent="SecretRooms/Alchemy" unique_id=360837818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 8)
@@ -1202,15 +1266,15 @@ data = {
 }
 
 [node name="Decor42" type="Node3D" parent="SecretRooms/Treasury" unique_id=662726827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 3, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 2.5, 4.23)
 script = ExtResource("3_dkjtc")
 model = ExtResource("5_uxv45")
 
 [node name="TorchLight16" type="OmniLight3D" parent="SecretRooms/Treasury" unique_id=1230889085]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 4.5, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 3.08, 4.81)
 light_color = Color(1, 0.64, 0.28, 1)
 light_energy = 1.3
-omni_range = 9.0
+omni_range = 8.0
 
 [node name="Decor43" type="Node3D" parent="SecretRooms/Treasury" unique_id=173511822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 1, 8)
@@ -1403,7 +1467,7 @@ id = "castle_b2_entry"
 target_stage = "res://levels/level_1/castle.tscn"
 target_door = "castle_to_next"
 
-[node name="SkyGateVisual" type="Node3D" parent="Transitions/Door_from_castle"]
+[node name="SkyGateVisual" type="Node3D" parent="Transitions/Door_from_castle" unique_id=2048000666]
 script = ExtResource("n233_portal")
 
 [node name="Checkpoint_entry" parent="Transitions" unique_id=360418892 instance=ExtResource("27_m2c8v")]
@@ -1823,8 +1887,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 49, -68)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 49, -68)
 
 [node name="TowerGate" parent="." unique_id=903097844 instance=ExtResource("12_01skg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, -10)
-width = 36.4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1, -4)
+script = ExtResource("basement_gate")
+width = 8.0
+height = 7.8
 
 [node name="FallZone" type="Area3D" parent="." unique_id=1127203544]
 script = ExtResource("32_lkavd")
@@ -2077,45 +2143,6 @@ display_name = "Cổng biển mây"
 source_bounds = NodePath("../../SkyAscent/SummitSunArch/MistGate/Trigger")
 bounds_padding = Vector3(4, 3, 4)
 
-[node name="TowerBabyRoom" type="Node3D" parent="." node_paths=PackedStringArray("enemies", "wave_spawner")]
-script = ExtResource("n232_room")
-clear_flag = "castle_b2_tower_baby_ninja"
-enemies = NodePath("Enemies")
-wave_spawner = NodePath("WaveSpawner")
-
-[node name="Trigger" type="Area3D" parent="TowerBabyRoom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 2, -20)
-collision_layer = 0
-collision_mask = 2
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TowerBabyRoom/Trigger"]
-shape = SubResource("StairWaveTrigger")
-
-[node name="Enemies" type="Node3D" parent="TowerBabyRoom"]
-
-[node name="SpawnPoints" type="Node3D" parent="TowerBabyRoom"]
-
-[node name="SpawnWest" type="Marker3D" parent="TowerBabyRoom/SpawnPoints"]
-position = Vector3(36, 1, -18)
-
-[node name="SpawnEast" type="Marker3D" parent="TowerBabyRoom/SpawnPoints"]
-position = Vector3(68, 1, -18)
-
-[node name="SpawnOriginalAnchor" type="Marker3D" parent="TowerBabyRoom/SpawnPoints"]
-position = Vector3(65.63425, 1.26, -16.622597)
-
-[node name="SpawnWestNorth" type="Marker3D" parent="TowerBabyRoom/SpawnPoints"]
-position = Vector3(36, 1, -24)
-
-[node name="SpawnEastNorth" type="Marker3D" parent="TowerBabyRoom/SpawnPoints"]
-position = Vector3(68, 1, -24)
-
-[node name="WaveSpawner" type="Node" parent="TowerBabyRoom" node_paths=PackedStringArray("spawn_points", "enemies_container")]
-script = ExtResource("10_bic5c")
-config = ExtResource("n232_waves")
-spawn_points = NodePath("../SpawnPoints")
-enemies_container = NodePath("../Enemies")
-
-[node name="RouteGuide" type="Node3D" parent="."]
+[node name="RouteGuide" type="Node3D" parent="." unique_id=1806507181]
 script = ExtResource("n232_route")
 castle_b2 = true

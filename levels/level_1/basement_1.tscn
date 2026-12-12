@@ -740,6 +740,7 @@ caption = "Trở về B3"
 [node name="SlimeArenaDoor" parent="B1/Expansion" unique_id=2105347192 node_paths=PackedStringArray("reveal_root") instance=ExtResource("n187_secret")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -32, 1, 43)
 flag = "b1_secret_slime_open"
+reveal_connector = true
 required_clear_flag = "b1_annex_2"
 reveal_root = NodePath("../SlimeArena")
 

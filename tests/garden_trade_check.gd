@@ -69,9 +69,12 @@ func run() -> void:
 	await capture("npc-shop")
 	var buy := farm.choices.get_node("Buy_healing_potion") as Button
 	buy.pressed.emit()
+	check(farm.sell_no.has_focus() and GameManager.gold == 200, "buy confirms with No focused before spending")
+	farm._accept_trade()
 	await frames(2)
 	check(GameManager.gold == 160 and farm.shop_wallet.text.contains("160"), "actual buy button charges existing40 Gold and refreshes balance")
 	(farm.choices.get_node("Buy_healing_potion") as Button).pressed.emit()
+	farm._accept_trade()
 	await frames(2)
 	var uid := ""
 	for key: String in GameManager.inventory.items:
@@ -82,6 +85,7 @@ func run() -> void:
 	await frames(2)
 	check(farm.trade_mode == "sell" and not farm.choices.has_node("Buy_healing_potion"), "Sell subtab hides purchase list")
 	farm._trade_item("buy", "healing_potion")
+	farm._accept_trade()
 	check(GameManager.gold == 120, "stale hidden Buy callback cannot trade on Sell subtab")
 	await capture("sell-tab")
 	var starter: String = GameManager.inventory.equipped.main
@@ -112,6 +116,7 @@ func run() -> void:
 	farm._refresh_menu()
 	check((farm.choices.get_node("Buy_healing_potion") as Button).disabled, "insufficient Gold disables purchase")
 	farm._trade_item("buy", "healing_potion")
+	farm._accept_trade()
 	check(GameManager.gold == 0, "purchase handler rechecks affordability")
 	GameManager.gold = 200
 	var checkpoint_stage: String = GameManager.checkpoint_stage
@@ -121,6 +126,7 @@ func run() -> void:
 	farm._refresh_menu()
 	check((farm.choices.get_node("Buy_healing_potion") as Button).disabled, "checkpoint conflict disables shop")
 	farm._trade_item("buy", "healing_potion")
+	farm._accept_trade()
 	check(GameManager.gold == 200, "checkpoint guard prevents merchant mutation")
 	GameManager.checkpoint_stage = checkpoint_stage
 	GameManager.checkpoint_id = checkpoint_id

@@ -64,7 +64,10 @@ func _remaining_route(actor: Player) -> PackedVector3Array:
 
 func _someone_can_interact() -> bool:
 	var actor := _player()
-	return actor != null and not GameManager.is_changing() and actor.health > 0 and actor.can_interact() and actor.is_on_floor() and GameManager.is_door_unlocked(required_clear_flag) and not _remaining_route(actor).is_empty()
+	var stage := get_parent()
+	return actor != null and not GameManager.is_changing() and actor.health > 0 \
+			and actor.can_interact() and actor.is_on_floor() and GameManager.is_door_unlocked(required_clear_flag) \
+			and stage.tower_passage_open() and not _remaining_route(actor).is_empty()
 
 func _process(_delta: float) -> void:
 	var eligible := _someone_can_interact()

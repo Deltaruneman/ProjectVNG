@@ -414,6 +414,12 @@ func refresh(delta: float) -> void:
 			if marker.node is FAIRY_PASSAGE and not marker.node.is_unlocked():
 				continue
 		current_markers.append(marker)
+	if map_id == "basement_3" and RESCUE.key_pending() and RESCUE.state().has("key_landing"):
+		# Persisted landing comes from the live drop or its restored fallback.
+		# No item node reference survives collection or a scene change.
+		var landing := RESCUE.saved_landing(Vector3.ZERO)
+		if not live or position.distance_to(landing) > 2.8:
+			current_markers.append({"kind": "rescue_key", "point": landing, "info": ""})
 	if _dirty:
 		_seconds += delta
 		if _seconds >= 1.0:
@@ -487,6 +493,8 @@ func _reward_exists(marker: Dictionary) -> bool:
 
 func marker_done(marker: Dictionary) -> bool:
 	match marker.kind:
+		"rescue_key":
+			return false
 		"checkpoint":
 			if preview_floor < 0:
 				return marker.node.call("_is_current")

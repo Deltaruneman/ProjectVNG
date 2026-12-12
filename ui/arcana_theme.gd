@@ -4,6 +4,10 @@ const ROOT := "res://assets/ui/arcana/"
 const GOLD := Color("f4dfac")
 const LIGHT := Color("f4ecff")
 const DARK := Color("30203e")
+const CONFIRMATION_WIDTH := 600.0
+const CONFIRMATION_PADDING := 24.0
+const CONFIRMATION_SPACING := 22
+const CONFIRMATION_FONT_SIZE := 20
 static var _styles: Dictionary = {}
 static var _textures: Dictionary = {}
 static func texture(name: String) -> Texture2D:
@@ -110,3 +114,10 @@ static func heading(label: Label, minimum_height: float = 40.0) -> PanelContaine
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	frame.add_child(label)
 	return frame
+## Both confirmations use the same design width and PC scale as the pause dialog.
+static func fit_confirmation(panel: PanelContainer, viewport: Vector2) -> void:
+	panel.size = Vector2(CONFIRMATION_WIDTH, 0)
+	var fit := minf(viewport.x * 0.94 / 960.0, viewport.y * 0.94 / 650.0)
+	fit = minf(fit, viewport.y * 0.94 / panel.size.y)
+	panel.scale = Vector2.ONE * fit
+	panel.position = (viewport - panel.size * fit) * 0.5

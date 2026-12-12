@@ -11,9 +11,12 @@ var _arrow: MeshInstance3D
 var _door: MeshInstance3D
 var _route_point := Vector3.ZERO
 var _rooms: Array[BasementRoom] = []
+var _active_encounter: BasementRoom
 const ARROW_TURN_RESPONSE := 12.0
 
 func _ready() -> void:
+	# Boss showcases pause gameplay on entry. Hide route art on that same pause.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_stage = get_parent()
 	var layer := CanvasLayer.new()
 	layer.name = "ObjectiveHUD"
@@ -91,6 +94,10 @@ func _update_goal() -> void:
 	if not active:
 		return
 	if floor_number == 3:
+		if _active_encounter != null:
+			current_target = null
+			_objective.present(0, 1, "Hạ Dark Fairy để mở lối lên Garden.")
+			return
 		_update_garden_route(arrow_was_visible)
 		return
 
@@ -107,16 +114,16 @@ func _update_goal() -> void:
 				2: target = "Main2" if floor_number == 2 else "Main1"
 				3: target = "Boss"
 	current_target = get_node_or_null(target) as Marker3D
-	for room in _rooms:
-		if room._locked_in and not room.is_cleared and room.wave_spawner != null:
-			var provider: RoomWaveSpawner = room.wave_spawner
+	if _active_encounter != null:
+		current_target = null
+		var provider := _active_encounter.wave_spawner
+		var instruction := "Hạ quái để mở lối tiếp."
+		if provider != null and provider.config != null and not provider.config.waves.is_empty():
+			var total := provider.config.waves.size()
 			var remaining := provider._remaining.size() + provider._pending_spawns
-			var wave_count := provider.config.waves.size() if provider.config != null else 0
-			var instruction := "Hạ quái để mở lối tiếp."
-			if wave_count > 0:
-				instruction = "Đợt %d/%d · Còn %d quái." % [clampi(provider._active_wave + 1, 1, wave_count), wave_count, remaining]
-			_objective.present(completed, required_rooms.size(), instruction)
-			return
+			instruction = "Đợt %d/%d · Còn %d quái." % [clampi(provider._active_wave + 1, 1, total), total, remaining]
+		_objective.present(completed, required_rooms.size(), instruction)
+		return
 
 	if GameManager.is_door_unlocked("bsm3_boss"):
 		var mechanism = _stage.get_node_or_null("B%d/Expansion/%s" % [floor_number, "WardenStores" if floor_number == 1 else "RitualStudy"])
@@ -210,6 +217,19 @@ func _update_arrow(delta: float) -> void:
 	var direction := Vector3(sin(_arrow.rotation.y), 0.0, cos(_arrow.rotation.y))
 	_arrow.global_position = actor.global_position + direction * 3.0 + Vector3.UP * 0.05
 func _process(delta: float) -> void:
+	if get_tree().paused:
+		_arrow.hide()
+		_door.hide()
+		_timer = 0.0
+		return
+	var encounter: BasementRoom
+	for room in _rooms:
+		if is_instance_valid(room) and room._locked_in and not room.is_cleared:
+			encounter = room
+			break
+	if encounter != _active_encounter:
+		_active_encounter = encounter
+		_timer = 0.0
 	_timer -= delta
 	if _timer <= 0:
 		_timer = 0.2

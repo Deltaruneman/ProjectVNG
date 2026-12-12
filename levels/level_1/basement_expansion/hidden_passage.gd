@@ -4,13 +4,15 @@ extends InteractiveArea3D
 @export var required_clear_flag := ""
 @export var additional_clear_flags: PackedStringArray = []
 @export var reveal_root: Node3D
+## Authored boss corridor that remains divided from the next room by fog.
+@export var reveal_connector := false
 var opened := false
 var _clue_ready := false
 var _clue: Label3D
 
 func _ready() -> void:
 	super._ready()
-	_prompt.text = "Ấn F để phá tường"
+	_prompt.text = "F: Mở lối" if reveal_connector else "Ấn F để phá tường"
 	_prompt.font_size = 26
 	_prompt.position = Vector3(0, 2.4, 2.0)
 	interacted.connect(_discover)
@@ -52,7 +54,20 @@ func _process(_delta: float) -> void:
 	var eligible := _someone_can_interact()
 	_prompt.visible = eligible
 	set_process_unhandled_input(eligible)
+	if reveal_connector:
+		_clue.text = _connector_hint()
 	_clue.visible = not opened and not eligible and _player_near()
+
+func _connector_hint() -> String:
+	if _requirements_met():
+		return "Đến gần để mở lối."
+	for prerequisite in additional_clear_flags:
+		if not GameManager.is_door_unlocked(prerequisite):
+			return "Dọn phòng chiến đấu trước."
+	var mechanism := get_parent().get_node_or_null("RitualStudy" if not additional_clear_flags.is_empty() else "WardenStores")
+	if mechanism != null and int(mechanism.seal_count) > 1:
+		return "Kích hoạt đủ hai ấn (%d/%d)." % [mechanism.activated.size(), mechanism.seal_count]
+	return "Kéo cần trong kho để mở lối."
 
 func _player_near() -> bool:
 	var stage = GameManager.current_stage

@@ -60,8 +60,10 @@ var sell_dialog: PanelContainer
 var harvest_result: Label
 var sell_question: Label
 var sell_no: Button
+var _trade_confirmation := ""
+var _buy_pending_id := ""
 var _sell_pending_uid := ""
-var _sell_busy := false
+var _trade_busy := false
 @onready var player: Player = get_parent().get_node("Player")
 
 func _ready() -> void:
@@ -350,7 +352,8 @@ func _build_sell_modal() -> void:
 	sell_question.text = "Bạn có xác nhận bán vật phẩm này không?"
 	sell_question.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sell_question.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	sell_question.autowrap_mode = TextServer.AUTOWRAP_OFF
+	sell_question.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sell_question.custom_minimum_size.x = 406
 	sell_question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sell_question.add_theme_font_size_override("font_size", 18)
 	body.add_child(sell_question)
@@ -362,7 +365,7 @@ func _build_sell_modal() -> void:
 	yes.text = "Có"
 	yes.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	yes.custom_minimum_size = Vector2(100, 38)
-	yes.pressed.connect(_accept_sell)
+	yes.pressed.connect(_accept_trade)
 	ART.style_button(yes)
 	buttons.add_child(yes)
 	sell_no = Button.new()
@@ -372,36 +375,71 @@ func _build_sell_modal() -> void:
 	sell_no.pressed.connect(_cancel_sell)
 	ART.style_button(sell_no)
 	buttons.add_child(sell_no)
+	for button in [yes, sell_no]:
+		var other: NodePath = button.get_path_to(sell_no if button == yes else yes)
+		button.focus_next = other
+		button.focus_previous = other
+		button.focus_neighbor_left = other
+		button.focus_neighbor_right = other
+		button.focus_neighbor_top = other
+		button.focus_neighbor_bottom = other
 	sell_modal.hide()
+
+func _open_trade_confirmation(mode: String, question: String) -> void:
+	_trade_confirmation = mode
+	sell_question.text = question
+	sell_modal.show()
+	sell_no.grab_focus()
 
 func _request_sell(uid: String) -> void:
 	if sell_modal.visible or not GameManager.inventory.items.has(uid):
 		return
 	_sell_pending_uid = uid
-	sell_modal.show()
-	sell_no.grab_focus.call_deferred()
+	_open_trade_confirmation("sell", "Bạn có xác nhận bán vật phẩm này không?")
+
+func _request_buy(id: String) -> void:
+	if sell_modal.visible or not GameManager.TRADE_PRICES.has(id):
+		return
+	_buy_pending_id = id
+	_open_trade_confirmation("buy", "Mua %s với %d Vàng?" % [
+		_equipment_data(id).name, int(GameManager.TRADE_PRICES[id])])
 
 func _cancel_sell() -> void:
+	_trade_confirmation = ""
 	_sell_pending_uid = ""
+	_buy_pending_id = ""
 	sell_modal.hide()
 	if opened and is_instance_valid(close_button):
-		close_button.grab_focus.call_deferred()
+		close_button.grab_focus()
+
+func _accept_trade() -> void:
+	if _trade_confirmation == "sell":
+		_accept_sell()
+	elif _trade_confirmation == "buy":
+		_confirm_trade("buy", _buy_pending_id)
 
 func _accept_sell() -> void:
-	if _sell_busy or not sell_modal.visible:
+	_confirm_trade("sell", _sell_pending_uid)
+
+func _confirm_trade(mode: String, id: String) -> void:
+	if _trade_busy or not sell_modal.visible or mode != _trade_confirmation:
 		return
-	_sell_busy = true
-	var uid := _sell_pending_uid
-	_sell_pending_uid = ""
-	sell_modal.hide()
-	# The transaction API rechecks existence, equipment, sellability and checkpoint state.
+	_trade_busy = true
+	_cancel_sell()
 	var safe := not has_method("_shop_is_safe") or bool(call("_shop_is_safe"))
-	var accepted := opened and menu_page == "trade" and trade_mode == "sell" and offers_trading() \
-			and safe and not GameManager.is_changing() and GameManager.sell_trade_item(uid)
-	if accepted and not GameManager.inventory.items.has(uid):
-		shop_selection = ""
-	trade_notice = "Đã bán." if accepted else "Không thể bán vật phẩm này."
-	_sell_busy = false
+	var accepted := false
+	if opened and menu_page == "trade" and trade_mode == mode and offers_trading() and safe and not GameManager.is_changing():
+		if mode == "sell":
+			accepted = GameManager.sell_trade_item(id)
+			if accepted and not GameManager.inventory.items.has(id):
+				shop_selection = ""
+		else:
+			accepted = GameManager.buy_trade_item(id)
+	if mode == "sell":
+		trade_notice = "Đã bán." if accepted else "Không thể bán vật phẩm này."
+	else:
+		trade_notice = "Đã mua." if accepted else "Không thể giao dịch. Kiểm tra Vàng hoặc vật phẩm."
+	_trade_busy = false
 	if opened:
 		_refresh_menu()
 
@@ -439,6 +477,10 @@ func _nearest() -> Node3D:
 	return nearest
 
 func _input(event: InputEvent) -> void:
+	# F opens the merchant. Once the shop is up, selection uses click or ui_accept.
+	if opened and menu_page == "trade" and event.is_action("interact"):
+		get_viewport().set_input_as_handled()
+		return
 	if opened and menu_page == "harvest" and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")) and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		if is_instance_valid(timing):
@@ -469,11 +511,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if opened:
 		if sell_modal.visible:
-			if event.is_action_pressed("interact") and not event.is_echo():
-				var modal_focus := get_viewport().gui_get_focus_owner() as Button
-				if modal_focus != null and sell_modal.is_ancestor_of(modal_focus):
-					modal_focus.pressed.emit()
-				get_viewport().set_input_as_handled()
 			return
 		if event.is_action_pressed("interact") and not event.is_echo():
 			var focused := get_viewport().gui_get_focus_owner() as Button
@@ -658,7 +695,7 @@ func _build_item_trade() -> void:
 			shop_item_count.text = ""
 
 func _select_trade_tab(mode: String) -> void:
-	if not opened or menu_page != "trade" or mode not in ["buy", "sell"]:
+	if not opened or menu_page != "trade" or sell_modal.visible or mode not in ["buy", "sell"]:
 		return
 	trade_mode = mode
 	trade_notice = ""
@@ -673,9 +710,7 @@ func _trade_item(action: String, id: String) -> void:
 	if action == "sell":
 		_request_sell(id)
 		return
-	var accepted := GameManager.buy_trade_item(id)
-	trade_notice = "Đã mua." if accepted else "Không thể giao dịch. Kiểm tra Vàng hoặc vật phẩm."
-	_refresh_menu()
+	_request_buy(id)
 
 func _build_seed_choices() -> void:
 	title.text = "Chọn hạt để trồng"
@@ -843,7 +878,7 @@ func _brew_moon() -> void:
 	_refresh_brew_recipes()
 
 func _focus_first() -> void:
-	if not opened:
+	if not opened or sell_modal.visible:
 		return
 	for button in choices.get_children():
 		if button is Button and not button.disabled and button.get_meta("service_id", "") == shop_selection and not shop_selection.is_empty():

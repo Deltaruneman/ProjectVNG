@@ -2,50 +2,145 @@ extends Node3D
 ## Scene-local gold guidance for Castle and Castle B2.
 @export var castle_b2 := false
 
+const OBJECTIVE_PANEL := preload("res://ui/objective_panel.gd")
 const GOLD := Color(1.0, 0.78, 0.2)
 const ARROW_LEAD_DISTANCE := 3.0
 const B2_ROOMS := ["Hall", "Armory", "Archives", "Observatory", "Sanctum"]
 const CASTLE_F2_ROOMS := [
-	["RoomA", "castle_f2_room_a"],
-	["RoomB", "castle_f2_room_b"],
-	["RoomC", "castle_f2_room_c"],
+	["RoomA", "castle_f2_room_a", "UpperA"],
+	["RoomB", "castle_f2_room_b", "UpperB"],
+	["RoomC", "castle_f2_room_c", "UpperC"],
 ]
 
 var _stage: Stage
+var _panel: PanelContainer
 var _arrow: MeshInstance3D
 var _ring: MeshInstance3D
 var _phase := 0.0
+var _encounters: Array[BasementRoom] = []
 
 
 func _ready() -> void:
+	# Boss showcases pause gameplay on entry. Hide route art on that same pause.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_stage = get_parent() as Stage
+	for node in _stage.find_children("*", "Node3D", true, false):
+		if node is BasementRoom:
+			_encounters.append(node)
 	_arrow = _make_marker(false)
 	_ring = _make_marker(true)
+	var layer := CanvasLayer.new()
+	layer.name = "ObjectiveHUD"
+	layer.layer = 27
+	add_child(layer)
+	_panel = OBJECTIVE_PANEL.new()
+	layer.add_child(_panel)
+	get_viewport().size_changed.connect(_layout_panel.call_deferred)
+	_layout_panel.call_deferred()
 
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(_stage) or not is_instance_valid(_stage.player):
 		_set_visible(false)
+		_panel.hide()
 		return
 	var actor := _stage.player
-	var target := _objective()
-	var active := target != null and not get_tree().paused and actor.health > 0 \
+	var active := not get_tree().paused and actor.health > 0 \
 			and not actor.is_talking and Dialogic.current_timeline == null \
 			and not GameManager.is_changing()
-	_set_visible(active)
-	if not active:
+
+	_panel.visible = active
+	if active:
+		_update_panel()
+	if not active or _encounter_blocks_route():
+		_set_visible(false)
+		return
+	var target := _objective()
+	if target == null:
+		_set_visible(false)
 		return
 	_phase += delta
 	var destination := target.global_position
 	var direction := destination - actor.global_position
 	direction.y = 0.0
 	if direction.length_squared() < 0.01:
+		_set_visible(false)
 		return
 	_arrow.global_position = actor.global_position + direction.normalized() * ARROW_LEAD_DISTANCE \
 			+ Vector3.UP * (0.08 + sin(_phase * 3.2) * 0.05)
 	_arrow.global_rotation = Vector3(0.0, atan2(direction.x, direction.z), 0.0)
 	_ring.global_position = destination + Vector3.UP * 0.12
 	_ring.rotation.y += delta * 0.6
+	_set_visible(true)
+
+
+func _encounter_blocks_route() -> bool:
+	for room in _encounters:
+		if not is_instance_valid(room):
+			continue
+		if room._locked_in and not room.is_cleared:
+			return true
+		if room.is_cleared:
+			for gate in room.entry_gates + room.exit_gates:
+				if is_instance_valid(gate) and gate.is_open and is_instance_valid(gate._shape) and not gate._shape.disabled:
+					return true
+	return false
+
+
+func _layout_panel() -> void:
+	if not is_instance_valid(_stage.player):
+		return
+	var hud := _stage.player.get_node_or_null("Hud") as PlayerHUD
+	if hud != null and is_instance_valid(hud._bar):
+		_panel.anchor_to(hud.health_frame_bounds(), hud.transform.x.length())
+
+
+func _update_panel() -> void:
+	if castle_b2:
+		_present_rooms(B2_ROOMS.size(), "Tiến lên phía bắc, theo lối lên tháp.")
+	elif _castle_level() == 0:
+		var cleared := GameManager.is_door_unlocked("castle_executioner_defeated")
+		_panel.present(int(cleared), 1, "Lên cầu thang tới lầu trên." if cleared else "Hạ Tử Thần để mở cầu thang.")
+	else:
+		_present_rooms(CASTLE_F2_ROOMS.size(), "Qua cửa phía đông sang Castle B2.")
+
+
+func _present_rooms(total: int, exit_text: String) -> void:
+	var completed := 0
+	var next := ""
+	var encounter := ""
+	var entries := _room_entries()
+	for entry in entries:
+		var room := _stage.get_node_or_null(entry[0]) as BasementRoom
+		if room == null:
+			continue
+		if room.is_cleared or GameManager.is_door_unlocked(room.clear_flag):
+			completed += 1
+		else:
+			if next.is_empty():
+				var area := _node("AreaNames/" + entry[1])
+				next = str(area.get("display_name")) if area != null else "phòng chiến đấu tiếp theo"
+			if room._locked_in and room.wave_spawner != null:
+				encounter = "Hạ hết quái trong phòng để mở lối."
+	var message := encounter
+	if message.is_empty():
+		message = exit_text if next.is_empty() else "Tiến tới %s." % next
+	_panel.present(completed, total, message)
+
+
+func _room_entries() -> Array:
+	var entries := []
+	if castle_b2:
+		for room_name in B2_ROOMS:
+			entries.append(["Rooms/" + room_name, room_name])
+	else:
+		for entry in CASTLE_F2_ROOMS:
+			entries.append(["F2/Rooms/" + entry[0], entry[2]])
+	return entries
+
+
+func _castle_level() -> int:
+	return int(_stage.call("current_level")) if _stage.has_method("current_level") else 0
 
 
 func _objective() -> Node3D:
@@ -53,15 +148,15 @@ func _objective() -> Node3D:
 
 
 func _castle_objective() -> Node3D:
-	var level := int(_stage.call("current_level")) if _stage.has_method("current_level") else 0
-	if level == 0:
+	if _castle_level() == 0:
 		if not GameManager.is_door_unlocked("castle_executioner_defeated"):
 			return _node("UndeadExecutionerEncounter/UndeadExecutioner")
 		return _node("F1/ArenaGates/Stairs")
 	for objective in CASTLE_F2_ROOMS:
 		if not GameManager.is_door_unlocked(objective[1]):
 			return _node("F2/Rooms/%s/Trigger" % objective[0])
-	return _node("F2/Transitions/Door_to_next")
+	var exit := _node("F2/Transitions/Door_to_next")
+	return exit if exit != null and not exit.call("is_locked") else null
 
 
 func _b2_objective() -> Node3D:
@@ -69,6 +164,8 @@ func _b2_objective() -> Node3D:
 		var room := _stage.get_node_or_null("Rooms/%s" % room_name) as BasementRoom
 		if is_instance_valid(room) and not room.is_cleared:
 			return room.get_node_or_null("Trigger") as Node3D
+	if not _stage.call("tower_passage_open"):
+		return null
 	var points_root := _stage.get_node_or_null("TowerAscent/RoutePoints") as Node3D
 	if points_root == null:
 		return null
@@ -119,6 +216,7 @@ func _make_marker(ring: bool) -> MeshInstance3D:
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	material.no_depth_test = not ring
 	marker.material_override = material
+	marker.hide()
 	add_child(marker)
 	return marker
 
