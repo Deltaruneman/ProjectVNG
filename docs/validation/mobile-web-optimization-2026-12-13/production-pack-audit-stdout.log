@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PACK_AUDIT { "pack": "C:\\Users\\BaoHo\\AppData\\Local\\Temp\\ArcanaMobilePerf-20261213-addecaeda3c140cd9e904da0a864c435\\ExportProduction\\index.pck", "bytes": 159170396, "entries": 5694, "excluded_folder_entries": [], "required": { "ui/combat_warmup.gd": true, "ui/scene_loading.gd": true, "scripts/autoload/game_settings.gd": true, "scenes/player/battle_vfx.gd": true, "assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.json": true, "assets/effects/pixelfx/ice/frost-nova/frost-nova.json": true } }

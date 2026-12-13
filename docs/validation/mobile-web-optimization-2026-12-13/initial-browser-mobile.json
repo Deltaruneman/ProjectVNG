@@ -1,0 +1,11 @@
+{
+  "mobileEmulation": true,
+  "browser": "158.0.4370.61",
+  "viewport": "390x844",
+  "result": "TIMEOUT",
+  "passed": false,
+  "errors": [
+    "DataCloneError: Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated."
+  ],
+  "messages": []
+}

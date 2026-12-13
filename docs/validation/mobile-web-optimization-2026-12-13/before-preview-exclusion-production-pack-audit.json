@@ -1,0 +1,14 @@
+{
+  "bytes": 159824916,
+  "entries": 5729,
+  "excluded_folder_entries": [],
+  "pack": "C:\\Users\\BaoHo\\AppData\\Local\\Temp\\ArcanaMobilePerf-20261213-addecaeda3c140cd9e904da0a864c435\\ExportProduction\\index.pck",
+  "required": {
+    "assets/effects/pixelfx/ice/frost-nova/frost-nova.json": true,
+    "assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.json": true,
+    "scenes/player/battle_vfx.gd": true,
+    "scripts/autoload/game_settings.gd": true,
+    "ui/combat_warmup.gd": true,
+    "ui/scene_loading.gd": true
+  }
+}

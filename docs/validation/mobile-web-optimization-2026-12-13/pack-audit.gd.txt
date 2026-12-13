@@ -1,0 +1,36 @@
+extends SceneTree
+var files: Array[String] = []
+func scan(path: String) -> void:
+	var dir := DirAccess.open(path)
+	if dir == null: return
+	dir.include_hidden = true
+	dir.list_dir_begin()
+	var name := dir.get_next()
+	while name != "":
+		if name != "." and name != "..":
+			var child := path.path_join(name)
+			if dir.current_is_dir(): scan(child)
+			else: files.append(child)
+		name = dir.get_next()
+	dir.list_dir_end()
+func _initialize() -> void:
+	var args := OS.get_cmdline_user_args()
+	if not ProjectSettings.load_resource_pack(args[0]):
+		quit(2)
+		return
+	scan("res://")
+	# The audit tool directory is overlaid beneath the pack; exclude its own files.
+	files.erase("res://pack_audit.gd")
+	files.erase("res://project.godot")
+	var forbidden: Array[String] = []
+	for file in files:
+		for folder in ["output", "art_work", "scenes/dev_preview", "docs", "tests", "specs", "tools"]:
+			if file.begins_with("res://" + folder + "/"): forbidden.append(file)
+	var required := {}
+	for file in ["ui/combat_warmup.gd", "ui/scene_loading.gd", "scripts/autoload/game_settings.gd", "scenes/player/battle_vfx.gd", "assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.json", "assets/effects/pixelfx/ice/frost-nova/frost-nova.json"]:
+		required[file] = FileAccess.file_exists("res://" + file) or FileAccess.file_exists("res://" + file + ".remap")
+	var pack := FileAccess.open(args[0], FileAccess.READ)
+	var report := {"pack": args[0], "bytes": pack.get_length(), "entries": files.size(), "excluded_folder_entries": forbidden, "required": required}
+	FileAccess.open(args[1], FileAccess.WRITE).store_string(JSON.stringify(report, "  "))
+	print("PACK_AUDIT ", report)
+	quit()

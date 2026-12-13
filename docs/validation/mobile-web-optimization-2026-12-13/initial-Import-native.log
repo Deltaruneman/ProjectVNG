@@ -1,0 +1,851 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+SCRIPT ERROR: Parse Error: Cannot infer the type of "data" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:924)
+ERROR: Failed to load script "res://scripts/autoload/game_manager.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://scripts/autoload/game_manager.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "stage" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/pause_menu.gd:334)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "practice" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/pause_menu.gd:335)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "scene" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/pause_menu.gd:372)
+ERROR: Failed to load script "res://ui/pause_menu.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://ui/pause_menu.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "is_equipped" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/inventory_menu.gd:664)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+   at: GDScript::reload (res://ui/inventory_menu.gd:670)
+ERROR: Failed to load script "res://ui/inventory_menu.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://ui/inventory_menu.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+[  66% ] first_scan_filesystem | Initializing plugins...
+ERROR: Failed to create an autoload, script 'uid://but3duylrbgtw' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Condition "!info->node" is true. Continuing.
+   at: update_autoload (editor/settings/editor_autoload_settings.cpp:566)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Failed to create an autoload, script 'uid://87fctanpvjuv' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Condition "!info->node" is true. Continuing.
+   at: update_autoload (editor/settings/editor_autoload_settings.cpp:566)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Failed to create an autoload, script 'uid://dwy25l8wa0ekl' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Condition "!info->node" is true. Continuing.
+   at: update_autoload (editor/settings/editor_autoload_settings.cpp:566)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+Timeline contains varying indentation. Found 	 instead of expected 		.
+[   0% ] update_scripts_classes | Started Registering global classes... (427 steps)
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | HiddenRoomReveal
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | DecorProp
+[  14% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | MagicDoorwayVisual
+[  16% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | EnemyZone
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | ExpPointPickup
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | MagicTile
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | BasementRoom
+[  20% ] update_scripts_classes | FallZone
+[  20% ] update_scripts_classes | FloorBoundary
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | RoomGate
+[  21% ] update_scripts_classes | RoomWaveConfig
+[  21% ] update_scripts_classes | RoomWaveSpawner
+[  21% ] update_scripts_classes | WaveData
+[  21% ] update_scripts_classes | WaveEnemyEntry
+[  21% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | Stage
+[  23% ] update_scripts_classes | CameraRig
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | MushroomCarriedState
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | MushroomThrownState
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | Pelican
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | EnemyState
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | ZoneCrab
+[  34% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | Skill
+[  36% ] update_scripts_classes | PlayerCarryState
+[  36% ] update_scripts_classes | DashState
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | PlayerState
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | PlayerSkillState
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | PlayerThrowState
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | WindUltimateState
+[  39% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | BattleVFX
+[  39% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | Player
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | FSM
+[  44% ] update_scripts_classes | FSMState
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | BaseCharacter
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | Conversation
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | EnemyCharacter
+[  47% ] update_scripts_classes | GridPathfinder
+[  47% ] update_scripts_classes | HitArea3D
+[  47% ] update_scripts_classes | HurtArea3D
+[  47% ] update_scripts_classes | InteractiveArea3D
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | Node3DFactory
+[  48% ] update_scripts_classes | PathAgent
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | PlayerHUD
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | SkillTreeUI
+[  97% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | SkillTreeGraph
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | SkillTreeNode
+[  98% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started Scanning actions... (56 steps)
+[   0% ] _update_scan_actions | sprite-sheet.png
+[   1% ] _update_scan_actions | sprite-sheet.png
+[   3% ] _update_scan_actions | sprite-sheet.png
+[   5% ] _update_scan_actions | sprite-sheet.png
+[   7% ] _update_scan_actions | sprite-sheet.png
+[   8% ] _update_scan_actions | sprite-sheet.png
+[  10% ] _update_scan_actions | sprite-sheet.png
+[  12% ] _update_scan_actions | sprite-sheet.png
+[  14% ] _update_scan_actions | sprite-sheet.png
+[  15% ] _update_scan_actions | sprite-sheet.png
+[  17% ] _update_scan_actions | sprite-sheet.png
+[  19% ] _update_scan_actions | sprite-sheet.png
+[  21% ] _update_scan_actions | sprite-sheet.png
+[  22% ] _update_scan_actions | sprite-sheet.png
+[  24% ] _update_scan_actions | sprite-sheet.png
+[  26% ] _update_scan_actions | sprite-sheet.png
+[  28% ] _update_scan_actions | sprite-sheet.png
+[  29% ] _update_scan_actions | sprite-sheet.png
+[  31% ] _update_scan_actions | sprite-sheet.png
+[  33% ] _update_scan_actions | sprite-sheet.png
+[  35% ] _update_scan_actions | sprite-sheet.png
+[  36% ] _update_scan_actions | sprite-sheet.png
+[  38% ] _update_scan_actions | sprite-sheet.png
+[  40% ] _update_scan_actions | sprite-sheet.png
+[  42% ] _update_scan_actions | sprite-sheet.png
+[  43% ] _update_scan_actions | sprite-sheet.png
+[  45% ] _update_scan_actions | sprite-sheet.png
+[  47% ] _update_scan_actions | sprite-sheet.png
+[  49% ] _update_scan_actions | sprite-sheet.png
+[  50% ] _update_scan_actions | sprite-sheet.png
+[  52% ] _update_scan_actions | sprite-sheet.png
+[  54% ] _update_scan_actions | sprite-sheet.png
+[  56% ] _update_scan_actions | cloud-billow.glb
+[  57% ] _update_scan_actions | cloud-soft.glb
+[  59% ] _update_scan_actions | cloud-wide.glb
+[  61% ] _update_scan_actions | checkpoint_runes.obj
+[  63% ] _update_scan_actions | checkpoint_stone.obj
+[  64% ] _update_scan_actions | lava_flagstone_crust.obj
+[  66% ] _update_scan_actions | lava_flagstone_frame.obj
+[  68% ] _update_scan_actions | magic_flagstone.obj
+[  70% ] _update_scan_actions | fire_t2_ref_v4_sheet.png
+[  71% ] _update_scan_actions | fire_t3_ref_v1_sheet.png
+[  73% ] _update_scan_actions | ice_t2_ref_v1_sheet.png
+[  75% ] _update_scan_actions | ice_t2_ref_v3_sheet.png
+[  77% ] _update_scan_actions | ice_t2_sheet.png
+[  78% ] _update_scan_actions | ice_t3_ref_v1_sheet.png
+[  80% ] _update_scan_actions | ice_t3_ref_v2_sheet.png
+[  82% ] _update_scan_actions | ice_t3_sheet.png
+[  84% ] _update_scan_actions | lightning_t2_ref_v2_sheet.png
+[  85% ] _update_scan_actions | lightning_t2_sheet.png
+[  87% ] _update_scan_actions | lightning_t3_ref_v4_sheet.png
+[  89% ] _update_scan_actions | lightning_t3_sheet.png
+[  91% ] _update_scan_actions | wind_t2_ref_v1_sheet.png
+[  92% ] _update_scan_actions | wind_t2_sheet.png
+[  94% ] _update_scan_actions | wind_t3_ref_v5_sheet.png
+[  96% ] _update_scan_actions | wind_t3_sheet.png
+[ DONE ] _update_scan_actions
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[  33% ] loading_editor_layout | Reopening scenes...
+SCRIPT ERROR: Compile Error: Identifier not found: InventoryMenu
+   at: GDScript::reload (res://ui/main_menu.gd:55)
+ERROR: Failed to load script "res://ui/main_menu.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "form" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/player.gd:59)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/player.gd:2048)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "data" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/player.gd:2049)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "definition" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/player.gd:2091)
+ERROR: Failed to load script "res://scenes/player/player.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://scenes/player/states/player_state.gd:52)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scenes/player/states/idle.gd:0)
+ERROR: Failed to load script "res://scenes/player/states/idle.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://scenes/player/states/weapon_attack.gd:73)
+ERROR: Failed to load script "res://scenes/player/states/weapon_attack.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://scenes/player/dead.gd:7)
+ERROR: Failed to load script "res://scenes/player/dead.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/experience_point/exp_point.gd:21)
+ERROR: Failed to load script "res://levels/objects/experience_point/exp_point.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://scripts/enemy.gd:106)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scenes/objects/skill.gd:0)
+ERROR: Failed to load script "res://scenes/objects/skill.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://scenes/player/states/skillstate.gd:51)
+ERROR: Failed to load script "res://scenes/player/states/skillstate.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://scenes/player/weapon/floating_blade.gd:98)
+ERROR: Failed to load script "res://scenes/player/weapon/floating_blade.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ultimate_id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:743)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ultimate_ready" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:754)
+ERROR: Failed to load script "res://ui/player_hud.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://ui/skill_tree_layout.gd".
+   at: GDScript::reload (res://ui/skill_tree.gd:1)
+ERROR: Failed to load script "res://ui/skill_tree.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://ui/mobile_controls.gd:581)
+ERROR: Failed to load script "res://ui/mobile_controls.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "stage" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/chest_offscreen_indicator.gd:29)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "fog" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/chest_offscreen_indicator.gd:31)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/stage.gd:22)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://ui/enemy_offscreen_indicators.gd:0)
+ERROR: Failed to load script "res://ui/enemy_offscreen_indicators.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "element" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:61)
+ERROR: Failed to load script "res://scenes/player/elemental_appearance.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/experience_point/chest_pickup.gd:15)
+ERROR: Failed to load script "res://levels/objects/experience_point/chest_pickup.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/experience_point/floor_clear_chest.gd:87)
+ERROR: Failed to load script "res://levels/objects/experience_point/floor_clear_chest.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "restored" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:48)
+ERROR: Failed to load script "res://levels/objects/room/basement_room.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/castle_b2/secret_passage.gd:19)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/secret_passage.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "arriving" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/door/door.gd:29)
+ERROR: Failed to load script "res://levels/objects/door/door.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/checkpoint/checkpoint.gd:54)
+ERROR: Failed to load script "res://levels/objects/checkpoint/checkpoint.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/castle_b2/tower_ascent.gd:67)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/tower_ascent.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "stage" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/room/fall_zone.gd:37)
+ERROR: Failed to load script "res://levels/objects/room/fall_zone.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/castle_b2/mist_gate.gd:28)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/mist_gate.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://ui/area_name_hud.gd:79)
+ERROR: Failed to load script "res://ui/area_name_hud.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/castle_b2/castle_b2.gd:19)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/castle_b2.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "active" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_route_guide.gd:32)
+ERROR: Failed to load script "res://levels/level_1/castle_route_guide.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to get property 'entry_gates' from node 'Hall'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'Armory'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'Archives'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'Observatory'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'Sanctum'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://ui/boss_health_hud.gd:74)
+ERROR: Failed to load script "res://ui/boss_health_hud.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "active" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:85)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cleared" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:156)
+ERROR: Failed to load script "res://levels/level_1/basement_compact/route_guide.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/tile_art/floor_hazard.gd:34)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://levels/objects/lava_tile/lava_tile.gd:0)
+ERROR: Failed to load script "res://levels/objects/lava_tile/lava_tile.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/b3_garden_magic_exit.gd:12)
+ERROR: Failed to load script "res://levels/level_1/b3_garden_magic_exit.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://levels/sketch/farm_controller.gd".
+   at: GDScript::reload (res://levels/objects/floor_merchant.gd:1)
+ERROR: Failed to load script "res://levels/objects/floor_merchant.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/basement_expansion/fairy_passage.gd:21)
+ERROR: Failed to load script "res://levels/level_1/basement_expansion/fairy_passage.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_key.gd:37)
+ERROR: Failed to load script "res://levels/objects/npc/b3_rescue/rescue_key.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "uid" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/b3_rescue_quest.gd:48)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "uid" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/b3_rescue_quest.gd:78)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_drop.gd:0)
+ERROR: Failed to load script "res://levels/objects/npc/b3_rescue/rescue_drop.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:26)
+ERROR: Failed to load script "res://levels/objects/npc/b3_rescue/rescue_prisoner.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/basement_story.gd:23)
+ERROR: Failed to load script "res://levels/level_1/basement_story.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/basement_expansion/hidden_passage.gd:28)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:0)
+ERROR: Failed to load script "res://levels/level_1/basement_wall_collision_buffer.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/room/floor_exit.gd:30)
+ERROR: Failed to get property 'entry_gates' from node 'BossRoom'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'exit_gates' from node 'BossRoom'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "accepted" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/sketch/farm_controller.gd:399)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "accepted" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/sketch/farm_controller.gd:676)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "available" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/sketch/farm_controller.gd:725)
+ERROR: Failed to load script "res://levels/sketch/farm_controller.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/garden_station.gd:43)
+ERROR: Failed to load script "res://levels/objects/garden_station.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/garden_story.gd:14)
+ERROR: Failed to load script "res://levels/level_1/garden_story.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/rest_station.gd:29)
+ERROR: Failed to load script "res://levels/objects/rest_station.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "restored_clear" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:32)
+ERROR: Failed to load script "res://levels/objects/door/clear_portal.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/castle_boss_stairs.gd:8)
+ERROR: Failed to load script "res://levels/level_1/castle_boss_stairs.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/castle_boss_stair_gate.gd:7)
+ERROR: Failed to load script "res://levels/level_1/castle_boss_stair_gate.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/castle_story.gd:23)
+ERROR: Failed to load script "res://levels/level_1/castle_story.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/castle_f2_progress.gd:16)
+ERROR: Failed to load script "res://levels/level_1/castle_f2_progress.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "prior_cleared" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_f2_shared_gate.gd:33)
+ERROR: Failed to load script "res://levels/level_1/castle_f2_shared_gate.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "BasementRoom".
+   at: GDScript::reload (res://levels/level_1/castle_boss_room.gd:1)
+ERROR: Failed to load script "res://levels/level_1/castle_boss_room.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/castle_floors.gd:21)
+ERROR: Failed to load script "res://levels/level_1/castle_floors.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to get property 'entry_gates' from node 'RoomA'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'exit_gates' from node 'RoomA'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'RoomB'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'exit_gates' from node 'RoomB'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'RoomC'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'UndeadExecutionerReward'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'exit_gates' from node 'UndeadExecutionerReward'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'AnnexRoom'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'SealedWarden'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+[  50% ] loading_editor_layout | Loading central editor layout...
+[  66% ] loading_editor_layout | Loading plugin window layout...
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cleared" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/mini_map/mini_map.gd:367)
+ERROR: Failed to load script "res://ui/mini_map/mini_map.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "annex_open" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/mini_map/model.gd:363)
+ERROR: Failed to load script "res://ui/mini_map/model.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/level_1/castle_b2/summit_ending.gd:247)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/summit_ending.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "data" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:130)
+ERROR: Failed to load script "res://scripts/world_cycle_stage.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+[  83% ] loading_editor_layout | Editor layout ready.
+[ DONE ] loading_editor_layout
+

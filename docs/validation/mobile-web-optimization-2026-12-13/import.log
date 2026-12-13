@@ -1,0 +1,966 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Cannot open file 'res://ui/readable_theme.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1442)
+ERROR: Failed loading resource: res://ui/readable_theme.tres.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Error loading custom project theme 'res://ui/readable_theme.tres'
+   at: initialize_theme (scene/theme/theme_db.cpp:74)
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:67)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:173)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:330)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:370)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:370)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:399)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:433)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:465)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1115)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1133)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:93)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:129)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:335)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:336)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "room" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:336)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:459)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1085)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1085)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1097)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1097)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "reason" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1100)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "effects" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/autoload/game_manager.gd:1120)
+ERROR: Failed to load script "res://scripts/autoload/game_manager.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://scripts/autoload/game_manager.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "current_stage".
+   at: GDScript::reload (res://ui/pause_menu.gd:218)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "stage" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/pause_menu.gd:334)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "practice" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/pause_menu.gd:335)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "scene" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/pause_menu.gd:372)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/pause_menu.gd:375)
+ERROR: Failed to load script "res://ui/pause_menu.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://ui/pause_menu.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/inventory_menu.gd:324)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/inventory_menu.gd:324)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/inventory_menu.gd:404)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/inventory_menu.gd:404)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/inventory_menu.gd:539)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/inventory_menu.gd:539)
+ERROR: Failed to load script "res://ui/inventory_menu.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to create an autoload, script 'res://ui/inventory_menu.gd' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+[  66% ] first_scan_filesystem | Initializing plugins...
+ERROR: Failed to create an autoload, script 'uid://but3duylrbgtw' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Condition "!info->node" is true. Continuing.
+   at: update_autoload (editor/settings/editor_autoload_settings.cpp:566)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Failed to create an autoload, script 'uid://87fctanpvjuv' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Condition "!info->node" is true. Continuing.
+   at: update_autoload (editor/settings/editor_autoload_settings.cpp:566)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Failed to create an autoload, script 'uid://dwy25l8wa0ekl' is not compiling.
+   at: _create_autoload (editor/settings/editor_autoload_settings.cpp:340)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+ERROR: Condition "!info->node" is true. Continuing.
+   at: update_autoload (editor/settings/editor_autoload_settings.cpp:566)
+   GDScript backtrace (most recent call first):
+       [0] _enter_tree (res://addons/dialogic/plugin.gd:35)
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[  33% ] loading_editor_layout | Reopening scenes...
+SCRIPT ERROR: Compile Error: Identifier not found: InventoryMenu
+   at: GDScript::reload (res://ui/main_menu.gd:55)
+ERROR: Failed to load script "res://ui/main_menu.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "FSM" in the current scope.
+   at: GDScript::reload (res://scripts/base_character.gd:80)
+ERROR: Failed to load script "res://scripts/base_character.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "BaseCharacter".
+   at: GDScript::reload (res://scenes/player/player.gd:2)
+ERROR: Failed to load script "res://scenes/player/player.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/idle.gd:1)
+ERROR: Failed to load script "res://scenes/player/states/idle.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://scripts/hit_area_3d.gd:54)
+ERROR: Failed to load script "res://scripts/hit_area_3d.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/run.gd:1)
+ERROR: Failed to load script "res://scenes/player/states/run.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/jump.gd:1)
+ERROR: Failed to load script "res://scenes/player/states/jump.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/fall.gd:1)
+ERROR: Failed to load script "res://scenes/player/states/fall.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/weapon_attack.gd:1)
+ERROR: Failed to load script "res://scenes/player/states/weapon_attack.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/hurt.gd:1)
+ERROR: Failed to load script "res://scenes/player/hurt.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/dead.gd:1)
+ERROR: Failed to load script "res://scenes/player/dead.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/carry.gd:2)
+ERROR: Failed to load script "res://scenes/player/states/carry.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/throw.gd:2)
+ERROR: Failed to load script "res://scenes/player/states/throw.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/skillstate.gd:2)
+ERROR: Failed to load script "res://scenes/player/states/skillstate.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "HitArea3D" in the current scope.
+   at: GDScript::reload (res://scenes/objects/skill.gd:39)
+SCRIPT ERROR: Parse Error: Could not find type "HitArea3D" in the current scope.
+   at: GDScript::reload (res://scenes/objects/skill.gd:40)
+SCRIPT ERROR: Parse Error: Could not find type "HitArea3D" in the current scope.
+   at: GDScript::reload (res://scenes/objects/skill.gd:41)
+SCRIPT ERROR: Parse Error: Could not find type "HitArea3D" in the current scope.
+   at: GDScript::reload (res://scenes/objects/skill.gd:45)
+SCRIPT ERROR: Parse Error: Could not find type "HitArea3D" in the current scope.
+   at: GDScript::reload (res://scenes/objects/skill.gd:45)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://scenes/objects/skill.gd:49)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "enemy" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/objects/skill.gd:49)
+SCRIPT ERROR: Parse Error: Could not find type "HurtArea3D" in the current scope.
+   at: GDScript::reload (res://scenes/objects/skill.gd:52)
+SCRIPT ERROR: Parse Error: Could not find type "HitArea3D" in the current scope.
+   at: GDScript::reload (res://scenes/objects/skill.gd:88)
+SCRIPT ERROR: Parse Error: Could not find type "HitArea3D" in the current scope.
+   at: GDScript::reload (res://scenes/objects/skill.gd:89)
+ERROR: Failed to load script "res://scenes/objects/skill.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/dash.gd:2)
+ERROR: Failed to load script "res://scenes/player/states/dash.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/parry.gd:1)
+ERROR: Failed to load script "res://scenes/player/parry.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://scenes/player/weapon/floating_blade.gd:98)
+ERROR: Failed to load script "res://scenes/player/weapon/floating_blade.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:89)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:160)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:168)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:169)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:170)
+SCRIPT ERROR: Parse Error: Identifier "Player" not declared in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:170)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:181)
+SCRIPT ERROR: Parse Error: Identifier "Player" not declared in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:186)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:187)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:188)
+SCRIPT ERROR: Parse Error: Identifier "Player" not declared in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:188)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:210)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:211)
+SCRIPT ERROR: Parse Error: Identifier "Player" not declared in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:211)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:445)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:445)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:496)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:496)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "shield_active" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:497)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:699)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:699)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "skill_id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:710)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "remaining" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:720)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ultimate_remaining" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:750)
+SCRIPT ERROR: Parse Error: Identifier "Player" not declared in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:754)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ultimate_ready" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:754)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:793)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:793)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:793)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:985)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:985)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "statuses" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:988)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:1099)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:1099)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ready" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/player_hud.gd:1102)
+SCRIPT ERROR: Parse Error: Identifier "Player" not declared in the current scope.
+   at: GDScript::reload (res://ui/player_hud.gd:1337)
+ERROR: Failed to load script "res://ui/player_hud.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://ui/skill_tree_layout.gd".
+   at: GDScript::reload (res://ui/skill_tree.gd:1)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://ui/skill_tree_layout.gd".
+   at: GDScript::reload (res://ui/skill_tree.gd:1)
+ERROR: Failed to load script "res://ui/skill_tree.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "CameraRig" in the current scope.
+   at: GDScript::reload (res://ui/mobile_controls.gd:488)
+SCRIPT ERROR: Parse Error: Could not find type "CameraRig" in the current scope.
+   at: GDScript::reload (res://ui/mobile_controls.gd:489)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/mobile_controls.gd:505)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "actor" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/mobile_controls.gd:505)
+SCRIPT ERROR: Parse Error: Could not find type "InteractiveArea3D" in the current scope.
+   at: GDScript::reload (res://ui/mobile_controls.gd:543)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/mobile_controls.gd:549)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "actor" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/mobile_controls.gd:549)
+SCRIPT ERROR: Parse Error: Could not find type "PlayerCarryState" in the current scope.
+   at: GDScript::reload (res://ui/mobile_controls.gd:552)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "carry_state" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/mobile_controls.gd:552)
+SCRIPT ERROR: Parse Error: Could not find type "InteractiveArea3D" in the current scope.
+   at: GDScript::reload (res://ui/mobile_controls.gd:568)
+SCRIPT ERROR: Parse Error: Could not find type "InteractiveArea3D" in the current scope.
+   at: GDScript::reload (res://ui/mobile_controls.gd:569)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "area" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/mobile_controls.gd:569)
+ERROR: Failed to load script "res://ui/mobile_controls.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://ui/enemy_offscreen_indicators.gd:12)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/enemy_offscreen_indicators.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/enemy_offscreen_indicators.gd:17)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://ui/enemy_offscreen_indicators.gd:27)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "enemy" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/enemy_offscreen_indicators.gd:27)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scenes/enemies/training_dummy.gd".
+   at: GDScript::reload (res://ui/enemy_offscreen_indicators.gd:32)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/enemy_offscreen_indicators.gd:34)
+ERROR: Failed to load script "res://ui/enemy_offscreen_indicators.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/wind_ultimate.gd:2)
+ERROR: Failed to load script "res://scenes/player/states/wind_ultimate.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "PlayerState".
+   at: GDScript::reload (res://scenes/player/states/stamina_exhausted.gd:1)
+ERROR: Failed to load script "res://scenes/player/states/stamina_exhausted.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:13)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:23)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "animator" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:67)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "anim_name" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:68)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "position" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:69)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "playing" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:70)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "anim" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:81)
+SCRIPT ERROR: Parse Error: Identifier "BattleVFX" not declared in the current scope.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:93)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "frames" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scenes/player/elemental_appearance.gd:93)
+ERROR: Failed to load script "res://scenes/player/elemental_appearance.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "GridPathfinder".
+   at: GDScript::reload (res://levels/level_1/castle_b2/painted_pathfinder.gd:1)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/painted_pathfinder.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/experience_point/exp_point.gd:14)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/experience_point/exp_point.gd:49)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/experience_point/exp_point.gd:32)
+SCRIPT ERROR: Parse Error: Could not find type "BaseCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/experience_point/exp_point.gd:46)
+ERROR: Failed to load script "res://levels/objects/experience_point/exp_point.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "ExpPointPickup".
+   at: GDScript::reload (res://levels/objects/experience_point/chest_pickup.gd:1)
+ERROR: Failed to load script "res://levels/objects/experience_point/chest_pickup.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "InteractiveArea3D" in the current scope.
+   at: GDScript::reload (res://levels/objects/experience_point/floor_clear_chest.gd:28)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/objects/experience_point/floor_clear_chest.gd:58)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/objects/experience_point/floor_clear_chest.gd:179)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/experience_point/floor_clear_chest.gd:179)
+ERROR: Failed to load script "res://levels/objects/experience_point/floor_clear_chest.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:18)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:19)
+SCRIPT ERROR: Parse Error: Could not find type "RoomWaveSpawner" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:26)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:33)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:110)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:115)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:122)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:159)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:62)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/basement_room.gd:84)
+ERROR: Failed to load script "res://levels/objects/room/basement_room.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "RoomWaveConfig" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:8)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "wave" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:76)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:205)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:209)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "enemy" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:209)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:217)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:219)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "enemy" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:219)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "instance_id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:220)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:245)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "enemy" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:245)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/room_wave_spawner.gd:391)
+ERROR: Failed to load script "res://levels/objects/room/room_wave_spawner.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "WaveData" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/room_wave_config.gd:4)
+ERROR: Failed to load script "res://levels/objects/room/room_wave_config.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "EnemyCharacter".
+   at: GDScript::reload (res://scenes/enemies/arcane/arcane_enemy.gd:1)
+ERROR: Failed to load script "res://scenes/enemies/arcane/arcane_enemy.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "EnemyCharacter".
+   at: GDScript::reload (res://scenes/enemies/evolved/castle_elite.gd:1)
+ERROR: Failed to load script "res://scenes/enemies/evolved/castle_elite.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "EnemyCharacter".
+   at: GDScript::reload (res://scenes/enemies/skeleton/skeleton.gd:1)
+ERROR: Failed to load script "res://scenes/enemies/skeleton/skeleton.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "WaveEnemyEntry" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/wave_data.gd:4)
+ERROR: Failed to load script "res://levels/objects/room/wave_data.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "InteractiveArea3D".
+   at: GDScript::reload (res://levels/level_1/castle_b2/secret_passage.gd:1)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/secret_passage.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/door.gd:64)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/door/door.gd:51)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "play".
+   at: GDScript::reload (res://levels/objects/door/door.gd:54)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/door.gd:66)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/door.gd:76)
+ERROR: Failed to load script "res://levels/objects/door/door.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "InteractiveArea3D".
+   at: GDScript::reload (res://levels/objects/checkpoint/checkpoint.gd:1)
+ERROR: Failed to load script "res://levels/objects/checkpoint/checkpoint.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "InteractiveArea3D".
+   at: GDScript::reload (res://levels/level_1/castle_b2/tower_ascent.gd:1)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/tower_ascent.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/fall_zone.gd:36)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/objects/room/fall_zone.gd:31)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "current_stage".
+   at: GDScript::reload (res://levels/objects/room/fall_zone.gd:37)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "stage" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/room/fall_zone.gd:37)
+ERROR: Failed to load script "res://levels/objects/room/fall_zone.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_b2/sky_ascent.gd:12)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_b2/sky_ascent.gd:18)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "at" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_b2/sky_ascent.gd:30)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/sky_ascent.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_b2/mist_gate.gd:11)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_b2/mist_gate.gd:27)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_b2/mist_gate.gd:16)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_b2/mist_gate.gd:17)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_b2/mist_gate.gd:24)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_b2/mist_gate.gd:26)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "current_stage".
+   at: GDScript::reload (res://levels/level_1/castle_b2/mist_gate.gd:28)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "play".
+   at: GDScript::reload (res://levels/level_1/castle_b2/mist_gate.gd:33)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/mist_gate.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Identifier "BattleVFX" not declared in the current scope.
+   at: GDScript::reload (res://scenes/camera/stair_cinematic.gd:98)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scenes/camera/camera_rig.gd:0)
+ERROR: Failed to load script "res://scenes/camera/camera_rig.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://ui/area_name_hud.gd:79)
+ERROR: Failed to load script "res://ui/area_name_hud.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "Stage".
+   at: GDScript::reload (res://levels/level_1/castle_b2/castle_b2.gd:1)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/castle_b2.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve super class inheritance from "res://scenes/enemies/skeleton/skeleton.gd".
+   at: GDScript::reload (res://scenes/enemies/ninja_baby/ninja_baby.gd:1)
+ERROR: Failed to load script "res://scenes/enemies/ninja_baby/ninja_baby.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_route_guide.gd:14)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_route_guide.gd:21)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "actor" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_route_guide.gd:30)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "active" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_route_guide.gd:32)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "direction" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_route_guide.gd:40)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_route_guide.gd:69)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "room" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_route_guide.gd:69)
+ERROR: Failed to load script "res://levels/level_1/castle_route_guide.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to get property 'wall_maps' from node 'Pathfinder'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'Hall'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'Armory'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'Archives'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'Observatory'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'Sanctum'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'drift_layers' from node 'SkyAscent'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+SCRIPT ERROR: Parse Error: Could not find base class "EnemyCharacter".
+   at: GDScript::reload (res://scenes/enemies/darkfairy/darkfairy.gd:1)
+ERROR: Failed to load script "res://scenes/enemies/darkfairy/darkfairy.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://ui/boss_health_hud.gd:6)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://ui/boss_health_hud.gd:12)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "current_stage".
+   at: GDScript::reload (res://ui/boss_health_hud.gd:74)
+ERROR: Failed to load script "res://ui/boss_health_hud.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "RoomGate".
+   at: GDScript::reload (res://levels/level_1/b1_room_gate.gd:2)
+ERROR: Failed to load script "res://levels/level_1/b1_room_gate.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:13)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:28)
+SCRIPT ERROR: Parse Error: Could not find type "PlayerHUD" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:37)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "hud" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:37)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:84)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "active" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:85)
+SCRIPT ERROR: Parse Error: Could not find type "RoomWaveSpawner" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:112)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "remaining" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:113)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "wave_count" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/basement_compact/route_guide.gd:114)
+ERROR: Failed to load script "res://levels/level_1/basement_compact/route_guide.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://levels/objects/tile_art/floor_hazard.gd".
+   at: GDScript::reload (res://levels/objects/lava_tile/lava_tile.gd:1)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://levels/objects/tile_art/floor_hazard.gd".
+   at: GDScript::reload (res://levels/objects/lava_tile/lava_tile.gd:1)
+ERROR: Failed to load script "res://levels/objects/lava_tile/lava_tile.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "MagicDoorwayVisual" in the current scope.
+   at: GDScript::reload (res://levels/level_1/b3_garden_magic_exit.gd:5)
+SCRIPT ERROR: Parse Error: Could not find type "InteractiveArea3D" in the current scope.
+   at: GDScript::reload (res://levels/level_1/b3_garden_magic_exit.gd:6)
+ERROR: Failed to load script "res://levels/level_1/b3_garden_magic_exit.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "DecorProp" in the current scope.
+   at: GDScript::reload (res://levels/objects/layouts/layout_navigation.gd:11)
+SCRIPT ERROR: Parse Error: Could not find type "DecorProp" in the current scope.
+   at: GDScript::reload (res://levels/objects/layouts/layout_navigation.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "prop" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/layouts/layout_navigation.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "dimensions" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/layouts/layout_navigation.gd:13)
+ERROR: Failed to load script "res://levels/objects/layouts/layout_navigation.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://levels/sketch/farm_controller.gd".
+   at: GDScript::reload (res://levels/objects/floor_merchant.gd:1)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://levels/sketch/farm_controller.gd".
+   at: GDScript::reload (res://levels/objects/floor_merchant.gd:1)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "current_stage".
+   at: GDScript::reload (res://levels/objects/floor_merchant.gd:30)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://levels/objects/floor_merchant.gd:37)
+ERROR: Failed to load script "res://levels/objects/floor_merchant.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "InteractiveArea3D".
+   at: GDScript::reload (res://levels/level_1/basement_expansion/fairy_passage.gd:1)
+ERROR: Failed to load script "res://levels/level_1/basement_expansion/fairy_passage.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: GameManager
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_key.gd:37)
+ERROR: Failed to load script "res://levels/objects/npc/b3_rescue/rescue_key.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_drop.gd:7)
+ERROR: Failed to load script "res://levels/objects/npc/b3_rescue/rescue_drop.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "InteractiveArea3D" in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:12)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:62)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:62)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:81)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:81)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:25)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "stage" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:25)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "fox" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:28)
+SCRIPT ERROR: Parse Error: Identifier "Conversation" not declared in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:46)
+SCRIPT ERROR: Parse Error: Identifier "Conversation" not declared in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:49)
+SCRIPT ERROR: Parse Error: Identifier "Conversation" not declared in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:65)
+SCRIPT ERROR: Parse Error: Identifier "Conversation" not declared in the current scope.
+   at: GDScript::reload (res://levels/objects/npc/b3_rescue/rescue_prisoner.gd:73)
+ERROR: Failed to load script "res://levels/objects/npc/b3_rescue/rescue_prisoner.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "GridPathfinder".
+   at: GDScript::reload (res://levels/level_1/basement_expansion/navigation.gd:1)
+ERROR: Failed to load script "res://levels/level_1/basement_expansion/navigation.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/stage.gd:12)
+SCRIPT ERROR: Parse Error: Could not find type "CameraRig" in the current scope.
+   at: GDScript::reload (res://levels/stage.gd:13)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "register_stage".
+   at: GDScript::reload (res://levels/stage.gd:22)
+ERROR: Failed to load script "res://levels/stage.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_story.gd:6)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_story.gd:22)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "current_stage".
+   at: GDScript::reload (res://levels/level_1/basement_story.gd:27)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "zones" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/basement_story.gd:51)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyZone" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_story.gd:56)
+ERROR: Failed to load script "res://levels/level_1/basement_story.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://levels/objects/tile_art/floor_hazard.gd".
+   at: GDScript::reload (res://levels/objects/spike_tile/spike_tile.gd:1)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://levels/objects/tile_art/floor_hazard.gd".
+   at: GDScript::reload (res://levels/objects/spike_tile/spike_tile.gd:1)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "before" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/spike_tile/spike_tile.gd:69)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "start" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/spike_tile/spike_tile.gd:108)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "landing" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/spike_tile/spike_tile.gd:109)
+ERROR: Failed to load script "res://levels/objects/spike_tile/spike_tile.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://levels/level_1/basement_expansion/hidden_passage.gd".
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:5)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HiddenPassage" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:5)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:68)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:105)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:24)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:27)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:28)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "local_transform" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:109)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "basis" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:110)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://levels/level_1/basement_expansion/hidden_passage.gd".
+   at: GDScript::reload (res://levels/level_1/basement_wall_collision_buffer.gd:153)
+ERROR: Failed to load script "res://levels/level_1/basement_wall_collision_buffer.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to get property 'obstacle_maps' from node 'Pathfinder'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'BossRoom'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'exit_gates' from node 'BossRoom'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/sketch/farm_controller.gd:65)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "p" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/sketch/farm_controller.gd:434)
+ERROR: Failed to load script "res://levels/sketch/farm_controller.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Identifier "InteractiveArea3D" not declared in the current scope.
+   at: GDScript::reload (res://levels/objects/garden_station.gd:30)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "area" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/garden_station.gd:30)
+ERROR: Failed to load script "res://levels/objects/garden_station.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/level_1/garden_story.gd:7)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/level_1/garden_story.gd:7)
+SCRIPT ERROR: Parse Error: Could not find type "CameraRig" in the current scope.
+   at: GDScript::reload (res://levels/level_1/garden_story.gd:8)
+SCRIPT ERROR: Parse Error: Could not find type "CameraRig" in the current scope.
+   at: GDScript::reload (res://levels/level_1/garden_story.gd:8)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "play".
+   at: GDScript::reload (res://levels/level_1/garden_story.gd:22)
+ERROR: Failed to load script "res://levels/level_1/garden_story.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Identifier "InteractiveArea3D" not declared in the current scope.
+   at: GDScript::reload (res://levels/objects/rest_station.gd:18)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "area" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/rest_station.gd:18)
+ERROR: Failed to load script "res://levels/objects/rest_station.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "EnemyCharacter".
+   at: GDScript::reload (res://scenes/enemies/castle/castle_boss.gd:1)
+ERROR: Failed to load script "res://scenes/enemies/castle/castle_boss.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "RoomGate".
+   at: GDScript::reload (res://levels/level_1/castle_arena_gate.gd:2)
+ERROR: Failed to load script "res://levels/level_1/castle_arena_gate.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "InteractiveArea3D".
+   at: GDScript::reload (res://levels/objects/automatic_stairs.gd:1)
+ERROR: Failed to load script "res://levels/objects/automatic_stairs.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:15)
+SCRIPT ERROR: Parse Error: Could not find type "InteractiveArea3D" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:18)
+SCRIPT ERROR: Parse Error: Could not find type "InteractiveArea3D" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:19)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_interaction" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:19)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:57)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:60)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:64)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:70)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:37)
+SCRIPT ERROR: Parse Error: Identifier "InteractiveArea3D" not declared in the current scope.
+   at: GDScript::reload (res://levels/objects/door/clear_portal.gd:109)
+ERROR: Failed to load script "res://levels/objects/door/clear_portal.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve super class inheritance from "res://levels/objects/automatic_stairs.gd".
+   at: GDScript::reload (res://levels/level_1/castle_boss_stairs.gd:1)
+ERROR: Failed to load script "res://levels/level_1/castle_boss_stairs.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve super class inheritance from "res://levels/level_1/castle_arena_gate.gd".
+   at: GDScript::reload (res://levels/level_1/castle_boss_stair_gate.gd:2)
+ERROR: Failed to load script "res://levels/level_1/castle_boss_stair_gate.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve super class inheritance from "res://levels/level_1/castle_arena_gate.gd".
+   at: GDScript::reload (res://levels/level_1/castle_stair_east_decor.gd:2)
+ERROR: Failed to load script "res://levels/level_1/castle_stair_east_decor.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_story.gd:14)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_story.gd:14)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_story.gd:55)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "play".
+   at: GDScript::reload (res://levels/level_1/castle_story.gd:26)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_story.gd:38)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "boss" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_story.gd:38)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_story.gd:56)
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_story.gd:58)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "player" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_story.gd:58)
+ERROR: Failed to load script "res://levels/level_1/castle_story.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve super class inheritance from "res://levels/level_1/castle_arena_gate.gd".
+   at: GDScript::reload (res://levels/level_1/castle_f2_gate.gd:2)
+ERROR: Failed to load script "res://levels/level_1/castle_f2_gate.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_f2_progress.gd:8)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_f2_progress.gd:13)
+ERROR: Failed to load script "res://levels/level_1/castle_f2_progress.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve super class inheritance from "res://levels/level_1/castle_f2_gate.gd".
+   at: GDScript::reload (res://levels/level_1/castle_f2_shared_gate.gd:2)
+ERROR: Failed to load script "res://levels/level_1/castle_f2_shared_gate.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://levels/level_1/basement_wall_collision_buffer.gd".
+   at: GDScript::reload (res://levels/level_1/castle_wall_foot_boxes.gd:1)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_wall_foot_boxes.gd:45)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://levels/level_1/basement_wall_collision_buffer.gd".
+   at: GDScript::reload (res://levels/level_1/castle_wall_foot_boxes.gd:1)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_wall_foot_boxes.gd:12)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_wall_foot_boxes.gd:14)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_wall_foot_boxes.gd:15)
+ERROR: Failed to load script "res://levels/level_1/castle_wall_foot_boxes.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "BasementRoom".
+   at: GDScript::reload (res://levels/level_1/castle_boss_room.gd:1)
+SCRIPT ERROR: Parse Error: Could not find type "EnemyCharacter" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_boss_room.gd:5)
+SCRIPT ERROR: Parse Error: Could not resolve class "BasementRoom".
+   at: GDScript::reload (res://levels/level_1/castle_boss_room.gd:1)
+ERROR: Failed to load script "res://levels/level_1/castle_boss_room.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find base class "Stage".
+   at: GDScript::reload (res://levels/level_1/castle_floors.gd:1)
+ERROR: Failed to load script "res://levels/level_1/castle_floors.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to get property 'entry_gates' from node 'RoomA'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'exit_gates' from node 'RoomA'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'RoomB'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'exit_gates' from node 'RoomB'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'RoomC'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'UndeadExecutionerReward'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'exit_gates' from node 'UndeadExecutionerReward'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'AnnexRoom'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+ERROR: Failed to get property 'entry_gates' from node 'SealedWarden'.
+   at: instantiate (scene/resources/packed_scene.cpp:606)
+[  50% ] loading_editor_layout | Loading central editor layout...
+[  66% ] loading_editor_layout | Loading plugin window layout...
+SCRIPT ERROR: Parse Error: Could not find type "Player" in the current scope.
+   at: GDScript::reload (res://ui/mini_map/mini_map.gd:202)
+ERROR: Failed to load script "res://ui/mini_map/mini_map.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://levels/level_1/basement_expansion/fairy_passage.gd".
+   at: GDScript::reload (res://ui/mini_map/model.gd:9)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "FAIRY_PASSAGE" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/mini_map/model.gd:9)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://ui/mini_map/model.gd:237)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://ui/mini_map/model.gd:454)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://ui/mini_map/model.gd:469)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://ui/mini_map/model.gd:84)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://ui/mini_map/model.gd:238)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://levels/level_1/basement_expansion/fairy_passage.gd".
+   at: GDScript::reload (res://ui/mini_map/model.gd:414)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "current_stage".
+   at: GDScript::reload (res://ui/mini_map/model.gd:444)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://ui/mini_map/model.gd:462)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "gate" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/mini_map/model.gd:462)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://levels/level_1/basement_expansion/fairy_passage.gd".
+   at: GDScript::reload (res://ui/mini_map/model.gd:505)
+SCRIPT ERROR: Parse Error: Could not find type "RoomGate" in the current scope.
+   at: GDScript::reload (res://ui/mini_map/model.gd:510)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "gate" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://ui/mini_map/model.gd:510)
+ERROR: Failed to load script "res://ui/mini_map/model.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scenes/enemies/chronos/chronos.gd".
+   at: GDScript::reload (res://levels/level_1/castle_b2/summit_ending.gd:4)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "CHRONOS" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_b2/summit_ending.gd:4)
+SCRIPT ERROR: Parse Error: Could not find type "CameraRig" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_b2/summit_ending.gd:39)
+SCRIPT ERROR: Parse Error: Could not find type "CameraRig" in the current scope.
+   at: GDScript::reload (res://levels/level_1/castle_b2/summit_ending.gd:62)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scenes/enemies/chronos/chronos.gd".
+   at: GDScript::reload (res://levels/level_1/castle_b2/summit_ending.gd:69)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "boss" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://levels/level_1/castle_b2/summit_ending.gd:69)
+ERROR: Failed to load script "res://levels/level_1/castle_b2/summit_ending.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:29)
+SCRIPT ERROR: Parse Error: Could not find type "Stage" in the current scope.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:48)
+SCRIPT ERROR: Parse Error: Could not find type "PlayerHUD" in the current scope.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:92)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "hud" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:92)
+SCRIPT ERROR: Parse Error: Could not find type "PlayerHUD" in the current scope.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:94)
+SCRIPT ERROR: Parse Error: Could not find type "BasementRoom" in the current scope.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:123)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "outside" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:143)
+SCRIPT ERROR: Parse Error: Could not find type "PlayerHUD" in the current scope.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:177)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "hud" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:177)
+SCRIPT ERROR: Parse Error: Could not find type "PlayerHUD" in the current scope.
+   at: GDScript::reload (res://scripts/world_cycle_stage.gd:179)
+ERROR: Failed to load script "res://scripts/world_cycle_stage.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+[  83% ] loading_editor_layout | Editor layout ready.
+[ DONE ] loading_editor_layout
+

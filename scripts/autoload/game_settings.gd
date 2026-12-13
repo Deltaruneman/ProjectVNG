@@ -31,6 +31,9 @@ func _ready() -> void:
 	preload("res://ui/ui_fonts.gd").install()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	defaults = BASE.duplicate(true)
+	# Runtime Web tags distinguish phones from desktop touchscreens.
+	if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		defaults.render_scale = 0.5
 	for action: String in ACTIONS:
 		var slots: Array = []
 		for event in InputMap.action_get_events(action):

@@ -1,0 +1,574 @@
+{
+  "kind": "static estimates; excludes mipmaps, overhead, audio, and GPU format/driver effects",
+  "warmup": {
+    "count": 36,
+    "rgbaBytes": 85756160,
+    "largeSheets": [
+      {
+        "file": "assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.png",
+        "width": 2176,
+        "height": 2250,
+        "rgbaBytes": 19584000,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/ice/frost-nova/frost-nova.png",
+        "width": 2592,
+        "height": 2304,
+        "rgbaBytes": 23887872,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      }
+    ],
+    "sheets": [
+      {
+        "file": "assets/effects/pixelfx/melee/sword-slash/sword-slash.png",
+        "width": 680,
+        "height": 520,
+        "rgbaBytes": 1414400,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/melee/spear-sweep/spear-sweep.png",
+        "width": 1080,
+        "height": 840,
+        "rgbaBytes": 3628800,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/impacts/hit-spark/hit-spark.png",
+        "width": 544,
+        "height": 320,
+        "rgbaBytes": 696320,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/impacts/impact-frame/impact-frame.png",
+        "width": 960,
+        "height": 720,
+        "rgbaBytes": 2764800,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/impacts/parry/parry.png",
+        "width": 1000,
+        "height": 784,
+        "rgbaBytes": 3136000,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/spawn/poof/poof.png",
+        "width": 784,
+        "height": 644,
+        "rgbaBytes": 2019584,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/spawn/soul-rise/soul-rise.png",
+        "width": 1152,
+        "height": 1260,
+        "rgbaBytes": 5806080,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.png",
+        "width": 2176,
+        "height": 2250,
+        "rgbaBytes": 19584000,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/pickups/collect-burst/collect-burst.png",
+        "width": 784,
+        "height": 648,
+        "rgbaBytes": 2032128,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/arcane/spell-charge/spell-charge.png",
+        "width": 720,
+        "height": 688,
+        "rgbaBytes": 1981440,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/ice/frost-nova/frost-nova.png",
+        "width": 2592,
+        "height": 2304,
+        "rgbaBytes": 23887872,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/lightning/electrified/electrified.png",
+        "width": 864,
+        "height": 736,
+        "rgbaBytes": 2543616,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/status/slowed/slowed.png",
+        "width": 640,
+        "height": 608,
+        "rgbaBytes": 1556480,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/projectiles/orb-white/orb-white.png",
+        "width": 576,
+        "height": 360,
+        "rgbaBytes": 829440,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/projectiles/orb-fire/orb-fire.png",
+        "width": 576,
+        "height": 360,
+        "rgbaBytes": 829440,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/projectiles/orb-ice/orb-ice.png",
+        "width": 576,
+        "height": 360,
+        "rgbaBytes": 829440,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/effects/pixelfx/projectiles/orb-lightning/orb-lightning.png",
+        "width": 576,
+        "height": 360,
+        "rgbaBytes": 829440,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/smoke/dash-dust/lit/grid/sprite-sheet.png",
+        "width": 544,
+        "height": 64,
+        "rgbaBytes": 139264,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/status/burning-aura/lit/grid/sprite-sheet.png",
+        "width": 384,
+        "height": 128,
+        "rgbaBytes": 196608,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/status/frozen-chill/lit/grid/sprite-sheet.png",
+        "width": 320,
+        "height": 96,
+        "rgbaBytes": 122880,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/ice/freeze-encase/lit/grid/sprite-sheet.png",
+        "width": 448,
+        "height": 192,
+        "rgbaBytes": 344064,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/wind/wind-blade/lit/grid/sprite-sheet.png",
+        "width": 768,
+        "height": 88,
+        "rgbaBytes": 270336,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/wind/whirlwind/lit/grid/sprite-sheet.png",
+        "width": 384,
+        "height": 144,
+        "rgbaBytes": 221184,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/wind/wind-gust/lit/grid/sprite-sheet.png",
+        "width": 768,
+        "height": 96,
+        "rgbaBytes": 294912,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/explosions/fire-nova/lit/grid/sprite-sheet.png",
+        "width": 768,
+        "height": 192,
+        "rgbaBytes": 589824,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/explosions/big-explosion/lit/grid/sprite-sheet.png",
+        "width": 1024,
+        "height": 384,
+        "rgbaBytes": 1572864,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/fire/lava-burst/lit/grid/sprite-sheet.png",
+        "width": 512,
+        "height": 216,
+        "rgbaBytes": 442368,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/fire/fire-pillar/lit/grid/sprite-sheet.png",
+        "width": 512,
+        "height": 336,
+        "rgbaBytes": 688128,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/fire/meteor-strike/lit/grid/sprite-sheet.png",
+        "width": 768,
+        "height": 384,
+        "rgbaBytes": 1179648,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/ice/frost-breath/lit/grid/sprite-sheet.png",
+        "width": 768,
+        "height": 80,
+        "rgbaBytes": 245760,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/ice/ice-spike/lit/grid/sprite-sheet.png",
+        "width": 768,
+        "height": 320,
+        "rgbaBytes": 983040,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/lightning/static-burst/lit/grid/sprite-sheet.png",
+        "width": 896,
+        "height": 224,
+        "rgbaBytes": 802816,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/lightning/lightning-strike/lit/grid/sprite-sheet.png",
+        "width": 768,
+        "height": 384,
+        "rgbaBytes": 1179648,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/lightning/chain-lightning/lit/grid/sprite-sheet.png",
+        "width": 1440,
+        "height": 144,
+        "rgbaBytes": 829440,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/impacts/shockwave-ring/lit/grid/sprite-sheet.png",
+        "width": 960,
+        "height": 104,
+        "rgbaBytes": 399360,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/shadow/void-implosion/lit/grid/sprite-sheet.png",
+        "width": 768,
+        "height": 288,
+        "rgbaBytes": 884736,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      }
+    ]
+  },
+  "megakit": {
+    "count": 22,
+    "rgbaBytes": 325058560,
+    "textures": [
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Brick_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Brick_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Brick_Roughness.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Plaster_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Plaster_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Plaster_ORM.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RedBrick_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RockTrim_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RockTrim_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RockTrim_ORM.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RoundTiles_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RoundTiles_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RoundTiles_Roughness.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_Roughness.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_WoodTrim_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_WoodTrim_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_WoodTrim_Roughness.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_MetalOrnaments_BaseColor.png",
+        "width": 1024,
+        "height": 1024,
+        "rgbaBytes": 4194304,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_MetalOrnaments_Roughness.png",
+        "width": 512,
+        "height": 512,
+        "rgbaBytes": 1048576,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_VineLeaf_png.png",
+        "width": 512,
+        "height": 512,
+        "rgbaBytes": 1048576,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      }
+    ]
+  },
+  "development": [
+    {
+      "dir": "output",
+      "files": 69,
+      "sourceBytes": 72240825
+    },
+    {
+      "dir": "art_work",
+      "files": 127,
+      "sourceBytes": 11119323
+    },
+    {
+      "dir": "scenes/dev_preview",
+      "files": 39,
+      "sourceBytes": 1379721
+    }
+  ]
+}

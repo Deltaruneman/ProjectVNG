@@ -32,6 +32,20 @@ func wait_loading() -> void:
 func run() -> void:
 	SaveSystem.save_path = "user://web-perf-fixture.json"
 	GameManager.reset()
+	var mobile := OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+	check(is_equal_approx(GameSettings.defaults.render_scale, 0.5 if mobile else 1.0), "device-specific fresh render scale")
+	check(ProjectSettings.get_setting("display/window/stretch/mode") == "canvas_items", "2D HUD retains native resolution")
+	check(is_equal_approx(get_viewport().scaling_3d_scale, 0.5 if mobile else 1.0), "fresh device render scale applied to viewport")
+	print("PERF device_mobile=", mobile, " default_render_scale=", GameSettings.defaults.render_scale, " applied_render_scale=", get_viewport().scaling_3d_scale)
+	var previous_settings := GameSettings.snapshot()
+	var previous_path: String = GameSettings.settings_path
+	GameSettings.settings_path = "user://render-scale-fixture.cfg"
+	GameSettings.values.render_scale = 0.75
+	check(GameSettings.save_settings() == OK, "save explicit render preference")
+	GameSettings.load_settings()
+	check(is_equal_approx(GameSettings.values.render_scale, 0.75), "saved render preference survives mobile defaults")
+	GameSettings.settings_path = previous_path
+	GameSettings.restore(previous_settings)
 	GameManager.flags["story_possession"] = true
 	GameManager.stage_changed.connect(func(stage: Stage) -> void:
 		stage.player.invincible = true)
@@ -45,7 +59,7 @@ func run() -> void:
 	await wait_loading()
 	print("PERF entry_ms=", Time.get_ticks_msec() - started, " warmup_steps=", preparation_steps)
 	check(loader._combat_warmup.prepared, "combat warmup completes before gameplay")
-	check(preparation_steps == WARMUP.PIXEL_EFFECTS.size() + WARMUP.PVFX_EFFECTS.size() + WARMUP.SOUNDS.size(), "every curated resource prepared")
+	check(preparation_steps == WARMUP.PIXEL_EFFECTS.size() + WARMUP.PVFX_EFFECTS.size() + WARMUP.SOUNDS.size() + WARMUP.SHADER_STEPS, "every curated resource and custom shader prepared")
 	check(covered_steps == preparation_steps, "all preparation happens paused behind visible loading cover")
 	check(not get_tree().paused and not loader.busy and not loader._root.visible, "loading releases pause and cover")
 	check(loader._combat_warmup.get_child_count() == 0, "temporary render viewport freed")

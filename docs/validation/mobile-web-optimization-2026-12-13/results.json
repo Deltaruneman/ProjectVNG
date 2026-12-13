@@ -1,0 +1,28 @@
+{
+  "normalizedProductionPresetMatches": true,
+  "reductionPercent": 7.329348266516428,
+  "scopeHashes": 10,
+  "note": "Isolated local single-thread Web releases with same final runtime source; final prune output/art_work/scenes/dev_preview. Functional fixtures are not full-game FPS, memory residency or physical-phone stutter measurements.",
+  "productionExportExit": 0,
+  "optimizedBytes": 159170396,
+  "date": "2026-12-13",
+  "native": "73/73",
+  "baselineBytes": 171759228,
+  "androidEmulatedWeb": "73/73",
+  "browser": "Edge159.0.4402.55",
+  "reductionBytes": 12588832,
+  "warmupSteps": 60,
+  "excludedEntries": 0,
+  "requiredResources": {
+    "assets/effects/pixelfx/ice/frost-nova/frost-nova.json": true,
+    "assets/effects/pixelfx/spawn/respawn-beam/respawn-beam.json": true,
+    "scenes/player/battle_vfx.gd": true,
+    "scripts/autoload/game_settings.gd": true,
+    "ui/combat_warmup.gd": true,
+    "ui/scene_loading.gd": true
+  },
+  "packAuditExits": [
+    0,
+    0
+  ]
+}

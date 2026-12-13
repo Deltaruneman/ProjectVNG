@@ -1,0 +1,319 @@
+{
+  "independentAcceptance": false,
+  "date": "2026-12-13",
+  "implemented": true,
+  "files": [
+    {
+      "purpose": "Fresh mobile/Web phone render-scale default0.5 before saved preference load; PC and existing display APIs preserved.",
+      "file": "scripts/autoload/game_settings.gd"
+    },
+    {
+      "purpose": "Warm actual normal sword-slash atlas and representative omitted custom/vendor/Ember shaders under isolated loading viewport; strip vendor audio/game scripts and free temporary render nodes.",
+      "file": "ui/combat_warmup.gd"
+    },
+    {
+      "purpose": "Web-only output/art_work/dev_preview exclusions; retain dynamic runtime assets and other export targets.",
+      "file": "export_presets.cfg"
+    },
+    {
+      "purpose": "Actual Stage loading/cache/progress/HUD/reentry/error and fresh-device/saved-preference regressions;60warmup steps.",
+      "file": "tests/web_performance_check.gd"
+    },
+    {
+      "purpose": "Recorded owner/scope/AC before implementation and final main-feature task state, including deferred cross-owner texture work.",
+      "file": "specs/001-integrate-basement-stage/tasks.md"
+    },
+    {
+      "purpose": "Main feature evidence classification, final results, diagnostics and unverified phone/combat/campaign checks.",
+      "file": "specs/001-integrate-basement-stage/validation.md"
+    },
+    {
+      "purpose": "Synchronized mobile display/loading optimization task and unchanged input/HUD ownership boundaries.",
+      "file": "specs/002-mobile-controls/tasks.md"
+    },
+    {
+      "purpose": "Mobile Android-emulation evidence and remaining hardware/Safari limitations.",
+      "file": "specs/002-mobile-controls/validation.md"
+    },
+    {
+      "purpose": "Cumulative implementation/verification/ownership/integration/limitations record and every included file purpose.",
+      "file": "docs/project-changes-2026-11-14.txt"
+    },
+    {
+      "purpose": "Static texture dimensions/compression settings/RGBA estimates and development-folder source inventory; not GPU residency.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/asset-audit.json"
+    },
+    {
+      "purpose": "Static texture dimensions/compression settings/RGBA estimates and development-folder source inventory; not GPU residency.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/audit-summary.log"
+    },
+    {
+      "purpose": "Reproducible read-only PNG header/import-mode/folder audit; no source mutations.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/audit.cjs"
+    },
+    {
+      "purpose": "Original-filter package virtual resource inventory/probes/logs and audit process exit for size comparison.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/baseline-pack-audit-exit.txt"
+    },
+    {
+      "purpose": "Original-filter package virtual resource inventory/probes/logs and audit process exit for size comparison.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/baseline-pack-audit-stderr.log"
+    },
+    {
+      "purpose": "Original-filter package virtual resource inventory/probes/logs and audit process exit for size comparison.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/baseline-pack-audit-stdout.log"
+    },
+    {
+      "purpose": "Original-filter package virtual resource inventory/probes/logs and audit process exit for size comparison.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/baseline-pack-audit.json"
+    },
+    {
+      "purpose": "Historical production release diagnostics/audit/title evidence before final unused-preview packaging refinement; superseded by final results.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/before-preview-exclusion-ExportProduction-exit.txt"
+    },
+    {
+      "purpose": "Historical production release diagnostics/audit/title evidence before final unused-preview packaging refinement; superseded by final results.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/before-preview-exclusion-ExportProduction-native.log"
+    },
+    {
+      "purpose": "Historical production release diagnostics/audit/title evidence before final unused-preview packaging refinement; superseded by final results.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/before-preview-exclusion-ExportProduction-stderr.log"
+    },
+    {
+      "purpose": "Historical production release diagnostics/audit/title evidence before final unused-preview packaging refinement; superseded by final results.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/before-preview-exclusion-ExportProduction-stdout.log"
+    },
+    {
+      "purpose": "Historical production release diagnostics/audit/title evidence before final unused-preview packaging refinement; superseded by final results.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/before-preview-exclusion-production-pack-audit.json"
+    },
+    {
+      "purpose": "Historical production release diagnostics/audit/title evidence before final unused-preview packaging refinement; superseded by final results.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/before-preview-exclusion-production-startup.json"
+    },
+    {
+      "purpose": "Historical production release diagnostics/audit/title evidence before final unused-preview packaging refinement; superseded by final results.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/before-preview-exclusion-production-startup.png"
+    },
+    {
+      "purpose": "Loopback-only Web test/title runner with fresh Android UA/touch context, diagnostics and cleanup.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/browser-check.cjs"
+    },
+    {
+      "purpose": "Console-triggered transition capture showing loading; not gameplay visual-quality/FPS evidence.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/browser-mobile-game.png"
+    },
+    {
+      "purpose": "Final Edge159 Android UA/touch portrait actual-Stage Web73/73, render-scale/coverage/cache diagnostics; errors[] plus shutdown logs.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/browser-mobile.json"
+    },
+    {
+      "purpose": "Disposable-copy setup history, including interrupted unnecessary editor-cache copy and successful targeted runtime overlay.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/copy-runtime.log"
+    },
+    {
+      "purpose": "Disposable-copy setup history, including interrupted unnecessary editor-cache copy and successful targeted runtime overlay.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/copy.log"
+    },
+    {
+      "purpose": "Original-filter same-final-runtime-source local release comparison logs/PID; retains development assets/obsolete preview diagnostic.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportBaseline-native.log"
+    },
+    {
+      "purpose": "Original-filter same-final-runtime-source local release comparison logs/PID; retains development assets/obsolete preview diagnostic.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportBaseline-pid.txt"
+    },
+    {
+      "purpose": "Original-filter same-final-runtime-source local release comparison logs/PID; retains development assets/obsolete preview diagnostic.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportBaseline-stderr.log"
+    },
+    {
+      "purpose": "Original-filter same-final-runtime-source local release comparison logs/PID; retains development assets/obsolete preview diagnostic.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportBaseline-stdout.log"
+    },
+    {
+      "purpose": "Actual performance-scene single-thread Web release export diagnostics/PID; unused legacy preview fixture diagnostics recorded separately from runtime pass.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportFixture-native.log"
+    },
+    {
+      "purpose": "Actual performance-scene single-thread Web release export diagnostics/PID; unused legacy preview fixture diagnostics recorded separately from runtime pass.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportFixture-pid.txt"
+    },
+    {
+      "purpose": "Actual performance-scene single-thread Web release export diagnostics/PID; unused legacy preview fixture diagnostics recorded separately from runtime pass.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportFixture-stderr.log"
+    },
+    {
+      "purpose": "Actual performance-scene single-thread Web release export diagnostics/PID; unused legacy preview fixture diagnostics recorded separately from runtime pass.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportFixture-stdout.log"
+    },
+    {
+      "purpose": "Final optimized title-main-scene single-thread Web release export logs/PID and observed OS exit0.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportProduction-exit.txt"
+    },
+    {
+      "purpose": "Final optimized title-main-scene single-thread Web release export logs/PID and observed OS exit0.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportProduction-native.log"
+    },
+    {
+      "purpose": "Final optimized title-main-scene single-thread Web release export logs/PID and observed OS exit0.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportProduction-pid.txt"
+    },
+    {
+      "purpose": "Final optimized title-main-scene single-thread Web release export logs/PID and observed OS exit0.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportProduction-stderr.log"
+    },
+    {
+      "purpose": "Final optimized title-main-scene single-thread Web release export logs/PID and observed OS exit0.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/ExportProduction-stdout.log"
+    },
+    {
+      "purpose": "Historical first native71/71run before viewport assertion and normal-atlas refinement; not final source acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/first-Native-native.log"
+    },
+    {
+      "purpose": "Historical first native71/71run before viewport assertion and normal-atlas refinement; not final source acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/first-Native-stderr.log"
+    },
+    {
+      "purpose": "Historical first native71/71run before viewport assertion and normal-atlas refinement; not final source acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/first-Native-stdout.log"
+    },
+    {
+      "purpose": "Corrected isolated-project import diagnostics/PID; no separately captured process-exit claim.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/Import-native.log"
+    },
+    {
+      "purpose": "Corrected isolated-project import diagnostics/PID; no separately captured process-exit claim.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/Import-pid.txt"
+    },
+    {
+      "purpose": "Corrected isolated-project import diagnostics/PID; no separately captured process-exit claim.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/import-stderr.log"
+    },
+    {
+      "purpose": "Corrected isolated-project import diagnostics/PID; no separately captured process-exit claim.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/import-stdout.log"
+    },
+    {
+      "purpose": "Observed supporting evidence for the scoped mobile Web optimization review.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/import.log"
+    },
+    {
+      "purpose": "Historical initial import/template/browser/export setup diagnostic; excluded from final acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/initial-browser-mobile.json"
+    },
+    {
+      "purpose": "Historical initial import/template/browser/export setup diagnostic; excluded from final acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/initial-ExportFixture-native.log"
+    },
+    {
+      "purpose": "Historical initial import/template/browser/export setup diagnostic; excluded from final acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/initial-ExportFixture-stderr.log"
+    },
+    {
+      "purpose": "Historical initial import/template/browser/export setup diagnostic; excluded from final acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/initial-ExportFixture-stdout.log"
+    },
+    {
+      "purpose": "Historical initial import/template/browser/export setup diagnostic; excluded from final acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/initial-Import-native.log"
+    },
+    {
+      "purpose": "Historical initial import/template/browser/export setup diagnostic; excluded from final acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/initial-Import-stderr.log"
+    },
+    {
+      "purpose": "Historical initial import/template/browser/export setup diagnostic; excluded from final acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/initial-Import-stdout.log"
+    },
+    {
+      "purpose": "Historical72/72native/browser result/capture before actual normal sword-slash atlas addition.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/intermediate-browser-mobile-game.png"
+    },
+    {
+      "purpose": "Historical72/72native/browser result/capture before actual normal sword-slash atlas addition.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/intermediate-browser-mobile.json"
+    },
+    {
+      "purpose": "Historical72/72native/browser result/capture before actual normal sword-slash atlas addition.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/intermediate-Native-native.log"
+    },
+    {
+      "purpose": "Historical72/72native/browser result/capture before actual normal sword-slash atlas addition.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/intermediate-Native-stderr.log"
+    },
+    {
+      "purpose": "Historical72/72native/browser result/capture before actual normal sword-slash atlas addition.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/intermediate-Native-stdout.log"
+    },
+    {
+      "purpose": "Final rendered actual-Stage native73/73assertions/metrics/diagnostics/PID; native OS exit not separately captured.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/Native-native.log"
+    },
+    {
+      "purpose": "Final rendered actual-Stage native73/73assertions/metrics/diagnostics/PID; native OS exit not separately captured.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/Native-pid.txt"
+    },
+    {
+      "purpose": "Final rendered actual-Stage native73/73assertions/metrics/diagnostics/PID; native OS exit not separately captured.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/Native-stderr.log"
+    },
+    {
+      "purpose": "Final rendered actual-Stage native73/73assertions/metrics/diagnostics/PID; native OS exit not separately captured.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/Native-stdout.log"
+    },
+    {
+      "purpose": "Independent minimal-project resource-pack inventory/required-resource probes; does not instantiate gameplay/autoloads.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/pack-audit.gd.txt"
+    },
+    {
+      "purpose": "Final optimized pack inventory: development/preview entries0, required probes6/6; audit logs/exit.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/production-pack-audit-exit.txt"
+    },
+    {
+      "purpose": "Final optimized pack inventory: development/preview entries0, required probes6/6; audit logs/exit.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/production-pack-audit-stderr.log"
+    },
+    {
+      "purpose": "Final optimized pack inventory: development/preview entries0, required probes6/6; audit logs/exit.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/production-pack-audit-stdout.log"
+    },
+    {
+      "purpose": "Final optimized pack inventory: development/preview entries0, required probes6/6; audit logs/exit.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/production-pack-audit.json"
+    },
+    {
+      "purpose": "Fresh Android-emulated final title startup report/capture; manually inspected title layout, not full gameplay.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/production-startup.json"
+    },
+    {
+      "purpose": "Fresh Android-emulated final title startup report/capture; manually inspected title layout, not full gameplay.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/production-startup.png"
+    },
+    {
+      "purpose": "Review of four recommendations, exact conditions, implementation, results, reproduction and limitations.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/README.md"
+    },
+    {
+      "purpose": "Final observed73/73functional results,60preparations, package delta, required probes, normalized preset and explicit limits.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/results.json"
+    },
+    {
+      "purpose": "Reproducible named private-project/import/native/export lanes, environment and observed trial/executable paths.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/run-checks.ps1"
+    },
+    {
+      "purpose": "Exact SHA256 equality for10final runtime/test and preserved integration files.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/source-trial-hashes.json"
+    },
+    {
+      "purpose": "Reproducible named private-project/import/native/export lanes, environment and observed trial/executable paths.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/trial-paths.json"
+    },
+    {
+      "purpose": "Complete included-file purpose inventory, without teammate acceptance.",
+      "file": "docs/validation/mobile-web-optimization-2026-12-13/manifest.json"
+    }
+  ]
+}

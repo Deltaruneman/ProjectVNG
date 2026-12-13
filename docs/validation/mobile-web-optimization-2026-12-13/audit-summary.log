@@ -1,0 +1,225 @@
+{
+  "warmupBytes": 85756160,
+  "warmupLarge": 2,
+  "megakit": {
+    "count": 22,
+    "rgbaBytes": 325058560,
+    "textures": [
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Brick_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Brick_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Brick_Roughness.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Plaster_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Plaster_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_Plaster_ORM.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RedBrick_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RockTrim_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RockTrim_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RockTrim_ORM.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RoundTiles_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RoundTiles_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_RoundTiles_Roughness.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_UnevenBrick_Roughness.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_WoodTrim_BaseColor.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_WoodTrim_Normal.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_WoodTrim_Roughness.png",
+        "width": 2048,
+        "height": 2048,
+        "rgbaBytes": 16777216,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_MetalOrnaments_BaseColor.png",
+        "width": 1024,
+        "height": 1024,
+        "rgbaBytes": 4194304,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_MetalOrnaments_Roughness.png",
+        "width": 512,
+        "height": 512,
+        "rgbaBytes": 1048576,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      },
+      {
+        "file": "assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/T_VineLeaf_png.png",
+        "width": 512,
+        "height": 512,
+        "rgbaBytes": 1048576,
+        "compressionMode": 0,
+        "sizeLimit": 0,
+        "mipmaps": false
+      }
+    ]
+  },
+  "development": [
+    {
+      "dir": "output",
+      "files": 69,
+      "sourceBytes": 72240825
+    },
+    {
+      "dir": "art_work",
+      "files": 127,
+      "sourceBytes": 11119323
+    },
+    {
+      "dir": "scenes/dev_preview",
+      "files": 39,
+      "sourceBytes": 1379721
+    }
+  ]
+}
