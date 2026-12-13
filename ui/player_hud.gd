@@ -128,7 +128,9 @@ var _notice_tween: Tween
 var _skill_bar_frame: Control
 var _settings_gear: Button
 var _chest_toasts: VBoxContainer
-var _pending_chest_items: Array[String] = []
+var _pending_chest_items: Array[Dictionary] = []
+var _pending_item_rewards: Array[Dictionary] = []
+var _reward_delay := 0.0
 var _menu_shortcuts: Control
 var _potion_hud: Control
 var _viewport_ui_scale := 1.0
@@ -245,18 +247,61 @@ func _build_chest_toasts() -> void:
 	add_child(_chest_toasts)
 	_chest_toasts.resized.connect(_layout_chest_toasts)
 	GameManager.chest_item_received.connect(_on_chest_item_received)
+	GameManager.item_reward_received.connect(_on_item_reward_received)
 
 
 func _on_chest_item_received(_reward_key: String, item_id: String) -> void:
-	_pending_chest_items.append(item_id)
+	var tier := GameManager.weapon_evolution_tier()
+	var item := ITEM_CATALOG.item(item_id, tier)
+	_pending_chest_items.append({"label": str(item.get("name", item_id)), "icon": ITEM_CATALOG.texture(item_id, false, tier)})
 	_show_chest_receipts()
+
+
+func _on_item_reward_received(display_name: String, icon: Texture2D, count: int, origin: Vector3) -> void:
+	var label := display_name if count == 1 else "%s ×%d" % [display_name, count]
+	_pending_item_rewards.append({"label": label, "icon": icon, "origin": origin})
+	_reward_delay = 0.15
+
+
+func _flush_item_rewards(delta: float) -> void:
+	# Shop and dialogue cover the gameplay HUD. Play committed receipts on return.
+	if _pending_item_rewards.is_empty() or not is_instance_valid(_player) or (_player as Player).is_talking:
+		return
+	_reward_delay -= delta
+	if _reward_delay > 0.0:
+		return
+	for reward: Dictionary in _pending_item_rewards:
+		if reward.icon != null:
+			_play_item_flight(reward.icon, reward.origin)
+		_pending_chest_items.append(reward)
+	_pending_item_rewards.clear()
+	_show_chest_receipts()
+
+
+func _play_item_flight(texture: Texture2D, origin: Vector3) -> void:
+	var sprite := Sprite3D.new()
+	sprite.name = "RewardItemFlight"
+	sprite.texture = texture
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	sprite.pixel_size = 0.022 if texture.get_width() <= 64 else 0.006
+	_player.add_child(sprite)
+	sprite.top_level = true
+	var source := origin + Vector3.UP
+	if not source.is_finite():
+		source = _player.global_position + Vector3(1, 1, 0)
+	sprite.global_position = source
+	var flight := sprite.create_tween()
+	flight.tween_method(func(progress: float) -> void:
+		var goal := _player.global_position + Vector3.UP * 0.85
+		sprite.global_position = source.lerp(goal, progress) + Vector3.UP * sin(progress * PI) * 0.75,
+		0.0, 1.0, 0.58).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	flight.tween_callback(sprite.queue_free)
 
 
 func _show_chest_receipts() -> void:
 	while _chest_toasts.get_child_count() < CHEST_TOAST_LIMIT and not _pending_chest_items.is_empty():
-		var item_id: String = _pending_chest_items.pop_front()
-		var tier := GameManager.weapon_evolution_tier()
-		var item := ITEM_CATALOG.item(item_id, tier)
+		var receipt: Dictionary = _pending_chest_items.pop_front()
 		var panel := PanelContainer.new()
 		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var skin := StyleBoxFlat.new()
@@ -274,7 +319,7 @@ func _show_chest_receipts() -> void:
 		row.add_theme_constant_override("separation", 5)
 		panel.add_child(row)
 		var icon := TextureRect.new()
-		icon.texture = ITEM_CATALOG.texture(item_id, false, tier)
+		icon.texture = receipt.icon
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.custom_minimum_size = Vector2(15, 15)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -282,7 +327,7 @@ func _show_chest_receipts() -> void:
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(icon)
 		var caption := Label.new()
-		caption.text = str(item.get("name", item_id))
+		caption.text = receipt.label
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		caption.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
@@ -328,6 +373,7 @@ func _draw_settings_gear() -> void:
 
 
 func _process(delta: float) -> void:
+	_flush_item_rewards(delta)
 	_apply_mobile_hud()
 	_skill_slot_highlight_remaining = maxf(0.0, _skill_slot_highlight_remaining - delta)
 	_refresh_skill_bar()

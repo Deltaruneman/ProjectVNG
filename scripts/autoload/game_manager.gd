@@ -28,14 +28,16 @@ func _migrate_economy(data: Dictionary) -> void:
 		checkpoint["garden_farm_v1"] = old_flags.get("garden_farm_v1", {}).duplicate(true)
 		data["checkpoint_progress"] = checkpoint
 
-func buy_trade_item(id: String) -> bool:
-	if has_checkpoint_conflict() or not TRADE_PRICES.has(id) or gold < int(TRADE_PRICES[id]):
+func buy_trade_item(id: String, offers: Dictionary = TRADE_PRICES, origin := Vector3.INF) -> bool:
+	var cost := int(offers.get(id, 0))
+	if has_checkpoint_conflict() or cost <= 0 or gold < cost:
 		return false
 	var uid := inventory.grant(id)
 	if uid.is_empty():
 		return false
-	gold -= int(TRADE_PRICES[id])
+	gold -= cost
 	notify_inventory_changed()
+	present_item_receipt(id, 1, origin)
 	return true
 
 func sell_trade_item(uid: String) -> bool:
@@ -197,6 +199,7 @@ const INVENTORY_STATE := preload("res://scripts/inventory_state.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
 signal inventory_changed
 signal chest_item_received(reward_key: String, item_id: String)
+signal item_reward_received(display_name: String, icon: Texture2D, count: int, origin: Vector3)
 signal healing_potion_used
 signal potion_use_rejected(reason: String)
 var inventory := INVENTORY_STATE.new()
@@ -1064,6 +1067,14 @@ func grant_item(definition: String, count: int = 1) -> String:
 	if uid != "":
 		notify_inventory_changed()
 	return uid
+
+## Call after a successful grant and any accompanying save transaction.
+func present_item_receipt(definition: String, count: int, origin: Vector3) -> void:
+	var tier := weapon_evolution_tier()
+	var item := INVENTORY_STATE.CATALOG.item(definition, tier)
+	if not item.is_empty():
+		item_reward_received.emit(str(item.name), INVENTORY_STATE.CATALOG.texture(definition, false, tier), count, origin)
+
 
 func equip_item(uid: String) -> bool:
 	if not flags.get("thrown_main_weapon", {}).is_empty() and inventory.items.has(uid) and str(INVENTORY_STATE.CATALOG.item(inventory.items[uid].definition).get("slot", "")) == "main":

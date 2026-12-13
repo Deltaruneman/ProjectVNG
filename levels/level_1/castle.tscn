@@ -905,6 +905,10 @@ target_stage = "res://levels/level_1/garden.tscn"
 target_door = "garden_to_castle"
 metadata/note = "Cửa về Garden."
 
+[node name="CastleMainGate" parent="F1/Transitions/Door_from_garden" instance=ExtResource("main_gate")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0, 0)
+swing_sign = -1.0
+
 [node name="Checkpoint_castle" parent="F1/Transitions" unique_id=101300061 instance=ExtResource("checkpoint")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 10)
 id = "castle_start"

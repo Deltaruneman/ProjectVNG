@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 	_panel.visible = active
 	if active:
 		_update_panel()
-	if not active or _encounter_blocks_route():
+	if not active or _encounter_blocks_route() or (castle_b2 and actor.is_climbing_stairs()):
 		_set_visible(false)
 		return
 	var target := _objective()

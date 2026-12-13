@@ -3,6 +3,7 @@ mushroom: Chào bạn! Bạn cần trợ giúp gì cho khu vườn?
 - Bắt chuyện
     foxy: Có ai vừa đánh quái vừa làm vườn thật hả bác?
     mushroom: Có. Cháu đang đứng trên luống của bác đấy.
+- Trò chuyện
     foxy: Tôi muốn trồng cây. Bạn chỉ tôi cách chăm vườn nhé!
     mushroom: Mỗi ô đất nhỏ trồng được một cây. Đến gần ô đất rồi nhấn F để gieo hạt.
     mushroom: Cây lớn sau 90 giây. Khi cây chín, canh ba nhịp để thu hoạch; đúng cả ba nhịp được thêm nông sản. Hạt và nông sản nằm trong túi Vật phẩm.
@@ -10,11 +11,8 @@ mushroom: Chào bạn! Bạn cần trợ giúp gì cho khu vườn?
 - Mua hạt giống
     [signal arg="seed_shop"]
     [end_timeline]
-- Điều chế Thuốc | [if GameManager.current_stage.get_node("Farm").offers_brewing()]
-    [signal arg="brew"]
-    [end_timeline]
-- Mua bán vật phẩm | [if GameManager.current_stage.get_node("Farm").offers_trading()]
-    [signal arg="item_trade"]
+- Hướng dẫn | [if GameManager.current_stage.get_node("Farm").offers_brewing()]
+    [signal arg="garden_tutorial"]
     [end_timeline]
 - Rời đi
     [end_timeline]

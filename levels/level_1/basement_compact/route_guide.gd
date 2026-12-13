@@ -6,12 +6,14 @@ const OBJECTIVE := preload("res://ui/objective_panel.gd")
 var _stage: Node
 var _objective: PanelContainer
 var _timer := 0.0
-var current_target: Marker3D
+var current_target: Node3D
 var _arrow: MeshInstance3D
 var _door: MeshInstance3D
 var _route_point := Vector3.ZERO
+var _route_lead := 3.0
 var _rooms: Array[BasementRoom] = []
 var _active_encounter: BasementRoom
+var _annex_door: Node3D
 const ARROW_TURN_RESPONSE := 12.0
 
 func _ready() -> void:
@@ -31,6 +33,12 @@ func _ready() -> void:
 		if node is BasementRoom:
 			_rooms.append(node)
 			node.cleared.connect(_invalidate)
+	if floor_number in [1, 2]:
+		var annex := _stage.get_node_or_null("B%d/Expansion" % floor_number)
+		if annex != null:
+			_annex_door = annex.get_node_or_null("SlimeArenaDoor" if floor_number == 1 else "SealedArenaDoor")
+			if _annex_door != null:
+				_annex_door.passage_opened.connect(_invalidate)
 	_update_goal.call_deferred()
 
 
@@ -125,26 +133,8 @@ func _update_goal() -> void:
 		_objective.present(completed, required_rooms.size(), instruction)
 		return
 
-	if GameManager.is_door_unlocked("bsm3_boss"):
-		var mechanism = _stage.get_node_or_null("B%d/Expansion/%s" % [floor_number, "WardenStores" if floor_number == 1 else "RitualStudy"])
-		var text := "Khám phá khu mở rộng B%d." % floor_number
-		if mechanism != null:
-			var near: Vector3 = mechanism.global_position - actor.global_position
-			if Vector2(near.x, near.z).length() < 10.0 and not mechanism.is_cleared:
-				text += "\nKéo cần để mở kho." if floor_number == 1 else "\nKích hoạt hai ấn để mở lối."
-		var annex_flag := "b1_secret_slime_clear" if floor_number == 1 else "b2_secret_warden_clear"
-		if GameManager.is_door_unlocked(annex_flag):
-			text += "\nCổng ở phòng boss đã mở."
-		elif floor_number == 2:
-			if not GameManager.is_door_unlocked("b2_annex_1"):
-				text += "\nĐi về trái, dọn phòng chiến đấu."
-			elif not GameManager.is_door_unlocked("b2_annex_2"):
-				text = "Kích hoạt hai ấn ở phòng phía dưới."
-			elif not GameManager.is_door_unlocked("b2_secret_warden_open"):
-				text = "Mở vách cuối hành lang trái phòng chiến đấu."
-			else:
-				text = "Hạ Warden để mở lối xuống B1."
-		_objective.present(completed, required_rooms.size(), text)
+	if _in_annex(actor):
+		_update_annex(actor, arrow_was_visible)
 		return
 
 	var has_route := _show_route(actor, arrow_was_visible)
@@ -156,6 +146,51 @@ func _update_goal() -> void:
 		if has_route:
 			next_step = exit_hint if not exit_hint.is_empty() else "Theo dấu vàng xuống B%d." % (floor_number + 1)
 	_objective.present(completed, required_rooms.size(), next_step)
+
+
+func _in_annex(actor: Player) -> bool:
+	if not is_instance_valid(_annex_door) or not GameManager.is_door_unlocked("bsm3_boss"):
+		return false
+	var seal := _stage.get_node_or_null("B%d/FairySeal" % floor_number) as Node3D
+	return seal != null and actor.global_position.x < seal.global_position.x \
+			and actor.global_position.z >= seal.global_position.z - 5.0 \
+			and actor.global_position.z < seal.global_position.z + 35.0
+
+
+func _update_annex(actor: Player, arrow_was_visible: bool) -> void:
+	var annex := _annex_door.get_parent()
+	var first: BasementRoom = annex.get_node("Ossuary" if floor_number == 1 else "SealedArchive")
+	var mechanism := annex.get_node("WardenStores" if floor_number == 1 else "RitualStudy")
+	var boss: BasementRoom = _annex_door.reveal_root.get_node("DemonSlime" if floor_number == 1 else "Warden")
+	var instruction := ""
+	var destination := Vector3.INF
+	if not first.is_cleared:
+		current_target = first.get_node("Trigger")
+		destination = first.global_position + Vector3.UP
+		instruction = "Đến phòng chiến đấu khu mở rộng."
+	elif not _annex_door.opened and not mechanism.is_cleared:
+		current_target = null
+		for index in mechanism.seal_count:
+			if not mechanism.activated.has(index):
+				current_target = mechanism.get_node("Control%d" % (index + 1))
+				break
+		instruction = "Tìm Ấn còn thiếu (%d/%d)." % [mechanism.activated.size(), mechanism.seal_count]
+	elif not _annex_door.opened:
+		current_target = _annex_door
+		destination = _annex_door.connector_approach()
+		instruction = "Quay lại vách phong ấn."
+	elif not boss.is_cleared:
+		current_target = boss.get_node("Trigger")
+		destination = boss.global_position + Vector3.UP
+		instruction = "Đến phòng chiến đấu tiếp theo."
+	else:
+		current_target = (_annex_door.reveal_root.get_node("ExitToB3") if floor_number == 1
+			else annex.get_node("ToAnnexB1"))
+		instruction = "Quay về B3." if floor_number == 1 else "Xuống B1 mở rộng."
+	var has_route := _show_route(actor, arrow_was_visible, destination, true)
+	if has_route:
+		instruction = "Theo dấu vàng. " + instruction
+	_objective.present(int(first.is_cleared) + int(boss.is_cleared), 2, instruction)
 
 
 func _update_garden_route(arrow_was_visible: bool) -> void:
@@ -171,7 +206,7 @@ func _update_garden_route(arrow_was_visible: bool) -> void:
 	_objective.present(int(cleared), 1, text)
 
 
-func _show_route(actor: Node3D, arrow_was_visible: bool) -> bool:
+func _show_route(actor: Node3D, arrow_was_visible: bool, destination := Vector3.INF, annex_route := false) -> bool:
 	if not is_instance_valid(current_target):
 		return false
 	if current_target.name == "Exit" and floor_number in [1, 2]:
@@ -183,22 +218,27 @@ func _show_route(actor: Node3D, arrow_was_visible: bool) -> bool:
 	var finder = _stage.get_node_or_null("B%d/Pathfinder" % floor_number)
 	if finder == null:
 		return false
-	var path: PackedVector3Array = finder.find_path(actor.global_position, current_target.global_position)
+	if not destination.is_finite():
+		destination = current_target.global_position
+	var path: PackedVector3Array = finder.find_path(actor.global_position, destination)
 	# The pathfinder snaps both endpoints to the nearest grid cell.
-	if path.is_empty() or path[-1].distance_to(current_target.global_position) > 3.0:
+	if path.is_empty() or path[-1].distance_to(destination) > 3.0:
 		return false
-	_door.global_position = current_target.global_position + Vector3.UP * 0.08
+	_door.global_position = destination + Vector3.UP * 0.08
 	_door.show()
-	_set_arrow_route(path, actor, arrow_was_visible)
+	_set_arrow_route(path, actor, arrow_was_visible, annex_route)
 	return true
 
 
-func _set_arrow_route(path: PackedVector3Array, actor: Node3D, was_visible: bool) -> void:
+func _set_arrow_route(path: PackedVector3Array, actor: Node3D, was_visible: bool, annex_route: bool) -> void:
+	# In the annex take the next nearby node, stopping at bends around walls.
+	var lead := 1.3 if annex_route else 3.0
 	for point in path:
 		var offset := point - actor.global_position
 		offset.y = 0.0
-		if offset.length() >= 3.0:
+		if offset.length() >= lead:
 			_route_point = point
+			_route_lead = minf(3.0, offset.length()) if annex_route else 3.0
 			if not was_visible:
 				_arrow.rotation.y = atan2(offset.x, offset.z)
 			_arrow.show()
@@ -215,7 +255,7 @@ func _update_arrow(delta: float) -> void:
 		_arrow.rotation.y = lerp_angle(_arrow.rotation.y, target_yaw, 1.0 - exp(-ARROW_TURN_RESPONSE * delta))
 # Position and heading share one smoothed angle; keep the marker a little farther ahead.
 	var direction := Vector3(sin(_arrow.rotation.y), 0.0, cos(_arrow.rotation.y))
-	_arrow.global_position = actor.global_position + direction * 3.0 + Vector3.UP * 0.05
+	_arrow.global_position = actor.global_position + direction * _route_lead + Vector3.UP * 0.05
 func _process(delta: float) -> void:
 	if get_tree().paused:
 		_arrow.hide()

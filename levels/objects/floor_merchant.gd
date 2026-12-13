@@ -1,6 +1,8 @@
 extends "res://levels/sketch/farm_controller.gd"
 ## Trade-only reuse of Garden's native shop. No crop state or additional collision bodies.
 const FLOORS := ["res://levels/level_1/basement_1.tscn", "res://levels/level_1/basement_2.tscn", "res://levels/level_1/basement_3.tscn"]
+@export var local_charm_price := 0
+@export var garden_vendor := false
 var _owns_interaction := false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -38,7 +40,20 @@ func _apply_table_sprite() -> void:
 	_table_sprite.pixel_size = TABLE_PIXEL_SIZE
 	_table_sprite.position.y = 64.0 * TABLE_PIXEL_SIZE * 0.5
 func offers_trading() -> bool:
-	return get_parent() != null and get_parent().scene_file_path in FLOORS
+	return get_parent() != null and (get_parent().scene_file_path in FLOORS \
+		or (garden_vendor and get_parent().scene_file_path == GARDEN_SCENE) \
+		or (local_charm_price > 0 and get_parent().scene_file_path == "res://levels/level_1/castle_b2.tscn"))
+func trade_offers() -> Dictionary:
+	if local_charm_price <= 0:
+		return super.trade_offers()
+	var offers := super.trade_offers().duplicate()
+	for id: String in ITEM_CATALOG.definitions():
+		var item := ITEM_CATALOG.item(id)
+		# Blood Rune is the fixed reward of the B3 prisoner quest.
+		if id != "blood_rune" and item.get("slot") == "charm" and not item.get("quest_only", false):
+			offers[id] = local_charm_price
+	return offers
+
 func offers_brewing() -> bool:
 	return false
 func _nearest() -> Node3D:

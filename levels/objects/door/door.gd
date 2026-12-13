@@ -8,6 +8,7 @@ const COMING_SOON_OVERLAY := preload("res://ui/coming_soon_overlay.gd")
 @export_file("*.tscn") var target_stage := ""
 @export var target_door := ""
 @export var transition_enabled := true
+@export var show_door_sprite := true
 ## A locked door opens only once GameManager has the flag `unlock_flag`
 ## (see unlock_door()).
 @export var locked := false
@@ -22,6 +23,8 @@ var _opening := false
 
 func _ready() -> void:
 	add_to_group("spawn_points")
+	if not show_door_sprite:
+		_sprite.hide()
 	if not transition_enabled:
 		# Keep the gate and its solid collision, remove only the unusable interaction.
 		$InteractiveArea3D.queue_free()

@@ -3915,3 +3915,18 @@ Known diagnostics retained: vendor UID/anchor/duplicate snapshot UID warnings; n
 
 ## 2026-12-13 · Elemental sprite continuation
 - [x] Replace draft art in VN 06–39 with game sprites following the approved opening. Retain timeline IDs, choices and progress. Visual review of the new scenes pending.
+
+## Fix-11 · Garden, item receipts and Castle B2 merchant
+Lam/Quan Garden and map integration, Lam crafting/loot and related UI. Reuse trade and Inventory APIs. No changes to combat, enemy AI, skill trees, original charm definitions, quest grants or shared sale prices. No previous Fix-11 handoff or runtime record found at 4cdfd721. Blood Rune remains a scripted prisoner reward pending explicit shop approval.
+- [x] PC check Mushroom dialogue, separate Garden trade and brewing entries, modal focus, accept/cancel/Esc, stale funds/ingredients and repeated acceptance.
+- [x] PC check three Garden lesson stages, cancellation and replay, normal 90 s crops and target-aligned Space at multiple positions. Preserve timed input, rewards and saved older crop logic.
+- [x] PC check grants, animation and item receipts across NPC, farm services and B1.5. Confirm no receipt on aborted or rejected grants.
+- [x] PC check Castle B2 merchant placement, catalog and G100/G99/cancel; compare a Basement merchant and check both tab states and five visible craft cards.
+
+## Fix-12 · Basement/castle map and navigation
+Lam/Quan map integration. Preserve geometry outside the identified issues, progression flags, save compatibility and the HUD. Existing player automatic-stairs state is read by the Castle guide. No independent teammate review.
+- [x] Capture the Basement floor defect in the Executioner dialogue, identify scene/cells/visibility and verify the same shot plus collision on return.
+- [x] Verify local annex seals at B1 0/1 and 1/1 and B2 0/2, 1/2, 2/2. Check F, routing through walkable connections, wave suppression and reload.
+- [x] Verify Castle F1 main gate and Summit round arch, including original F destinations and return spawn. Keep Castle B2 tower gate progression.
+- [x] Verify tower ascent and descent, interruption and restart, B1 Tutorial without the two tiles, and grounded Castle B2 Archives décor.
+- [ ] Optional acceptance on the reporter's original save and camera for DOCX image 2. Full unseeded playthrough of the two annex encounters and all Tutorial activities remains open.

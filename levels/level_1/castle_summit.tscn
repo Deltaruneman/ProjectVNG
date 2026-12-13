@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cqs8t1cvjhx4g"]
 
+[ext_resource type="PackedScene" path="res://levels/objects/doorway_samples/summit_sun_arch.tscn" id="fix12_sun_arch"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="area_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="area_region"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
@@ -110,6 +111,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7)
 id = "summit_from_b2"
 target_stage = "res://levels/level_1/castle_b2.tscn"
 target_door = "castle_b2_from_summit"
+show_door_sprite = false
+
+[node name="SunArch" parent="Door_to_b2" instance=ExtResource("fix12_sun_arch")]
+transform = Transform3D(0.68, 0, 0, 0, 0, -0.68, 0, 0.68, 0, 0, 2.5, 0)
 
 [node name="Terrace" type="Node3D" parent="." unique_id=1704387557]
 

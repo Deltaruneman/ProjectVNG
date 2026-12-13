@@ -39,13 +39,14 @@ func run() -> void:
 	get_tree().current_scene = stage
 	await frames(4)
 	var player := stage.player as Player
-	var farm = stage.get_node("Farm")
+	var seeds = stage.get_node("Farm")
+	var farm = stage.get_node("ItemMerchant")
 	GameManager.gold = 200
 	player.invincible = true
-	player.global_position = farm.get_node("SeedMerchant").global_position + Vector3(0, 0, 1)
+	player.global_position = seeds.get_node("SeedMerchant").global_position + Vector3(0, 0, 1)
 	player.stop_move()
 	await frames(8)
-	check(farm.offers_trading() and farm.offers_brewing(), "actual Garden NPC offers item trade plus existing brewing")
+	check(farm.offers_trading() and not seeds.offers_trading() and seeds.offers_brewing(), "separate Garden trade and crafting entries")
 	check(not InventoryMenu.open_menu("trade"), "backpack cannot open the removed trade page")
 	var action := InputEventAction.new()
 	action.action = "interact"
@@ -57,11 +58,18 @@ func run() -> void:
 	action.pressed = false
 	get_viewport().push_input(action, true)
 	check(await dialogue_choices(), "actual near-NPC interact reaches merchant dialogue choices")
-	check(Dialogic.Choices.get_choice_button(2).text == "Mua hạt giống" and Dialogic.Choices.get_choice_button(3).text == "Điều chế Thuốc", "existing seed/brew choice order retained")
-	check(Dialogic.Choices.get_choice_button(4).text == "Mua bán vật phẩm", "Garden dialogue exposes item trade choice")
+	check(Dialogic.Choices.get_choice_button(1).text == "Trò chuyện" and Dialogic.Choices.get_choice_button(2).text == "Mua hạt giống", "Garden NPC keeps chat and seed shop")
+	check(Dialogic.Choices.get_choice_button(3).text == "Hướng dẫn" and Dialogic.Choices.get_choice_button(4).text == "Rời đi", "Garden NPC offers tutorial and exit")
 	Dialogic.Choices.select_choice(4)
 	await frames(20)
-	check(farm.opened and farm.menu_page == "trade" and player.is_talking and Dialogic.current_timeline == null, "real dialogue hands interaction directly to merchant item shop")
+	player.global_position = farm.get_node("SeedMerchant").global_position + Vector3(0, 0, 1)
+	await frames(4)
+	action = InputEventAction.new()
+	action.action = "interact"
+	action.pressed = true
+	get_viewport().push_input(action, true)
+	await frames(2)
+	check(farm.opened and farm.menu_page == "trade" and player.is_talking and Dialogic.current_timeline == null, "F opens the separate item merchant")
 	check(farm.shop_wallet.text.contains("200") and farm.choices.has_node("Buy_healing_potion"), "merchant displays current Gold and priced items")
 	farm.scroll.scroll_vertical = 10000
 	await frames(2)
@@ -131,19 +139,23 @@ func run() -> void:
 	GameManager.checkpoint_stage = checkpoint_stage
 	GameManager.checkpoint_id = checkpoint_id
 	farm._back()
-	check(await dialogue_choices(), "back from trade returns to the merchant conversation")
+	check(not farm.opened, "back from the item merchant returns to gameplay")
+	player.global_position = seeds.get_node("SeedMerchant").global_position + Vector3(0, 0, 1)
+	await frames(4)
+	seeds._talk()
+	check(await dialogue_choices(), "Mushroom can still open its seed shop")
 	Dialogic.Choices.select_choice(2)
 	await frames(18)
-	check(farm.opened and farm.menu_page == "shop", "seed shop remains available from the same NPC")
-	var seeds_before := int(farm.data.seeds.get("broccoli", 0))
-	(farm.choices.get_child(0) as Button).pressed.emit()
-	check(int(farm.data.seeds.broccoli) == seeds_before + 1 and GameManager.gold == 190, "seed shop retains10 Gold purchase")
-	farm._back()
-	check(await dialogue_choices(), "back from seeds returns to merchant")
-	Dialogic.Choices.select_choice(3)
+	check(seeds.opened and seeds.menu_page == "shop", "seed shop remains available from Mushroom")
+	var seeds_before := int(seeds.data.seeds.get("broccoli", 0))
+	(seeds.choices.get_child(0) as Button).pressed.emit()
+	seeds._accept_trade()
+	check(int(seeds.data.seeds.broccoli) == seeds_before + 1 and GameManager.gold == 190, "seed shop retains 10 Gold purchase")
+	seeds._close()
+	stage.get_node("BrewingTable")._interact()
 	await frames(18)
-	check(farm.opened and farm.menu_page == "brew", "existing brewing choice still opens recipes")
-	farm._close()
+	check(seeds.opened and seeds.menu_page == "brew", "brewing table opens recipes directly")
+	seeds._close()
 	var gold_before: int = GameManager.gold
 	farm._trade_item("buy", "sword")
 	check(not player.is_talking and not farm.opened and GameManager.gold == gold_before, "close releases movement and stale closed-shop callbacks cannot trade")

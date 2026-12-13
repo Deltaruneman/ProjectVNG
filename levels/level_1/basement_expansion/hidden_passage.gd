@@ -1,5 +1,6 @@
 extends InteractiveArea3D
 ## Optional annex secrets use their own persistent flags, independent of old rooms.
+signal passage_opened
 @export var flag := ""
 @export var required_clear_flag := ""
 @export var additional_clear_flags: PackedStringArray = []
@@ -12,9 +13,12 @@ var _clue: Label3D
 
 func _ready() -> void:
 	super._ready()
-	_prompt.text = "F: Mở lối" if reveal_connector else "Ấn F để phá tường"
+	_prompt.text = "Phong ấn đã mở. Nhấn F để phá tường." if reveal_connector else "Ấn F để phá tường"
+	if reveal_connector:
+		_prompt.width = 450.0
+		_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_prompt.font_size = 26
-	_prompt.position = Vector3(0, 2.4, 2.0)
+	_prompt.position = Vector3(0, 2.4, -2.0 if reveal_connector else 2.0)
 	interacted.connect(_discover)
 	_clue = Label3D.new()
 	_clue.font_size = 22
@@ -56,18 +60,21 @@ func _process(_delta: float) -> void:
 	set_process_unhandled_input(eligible)
 	if reveal_connector:
 		_clue.text = _connector_hint()
-	_clue.visible = not opened and not eligible and _player_near()
+	_clue.visible = not opened and not eligible and not _clue.text.is_empty() and _player_near()
+
+# Both annex connectors face their hidden arena on local +Z.
+func connector_approach(distance := 2.2) -> Vector3:
+	return to_global(Vector3(0, 0, -distance))
+
 
 func _connector_hint() -> String:
 	if _requirements_met():
-		return "Đến gần để mở lối."
+		return ""
 	for prerequisite in additional_clear_flags:
 		if not GameManager.is_door_unlocked(prerequisite):
-			return "Dọn phòng chiến đấu trước."
-	var mechanism := get_parent().get_node_or_null("RitualStudy" if not additional_clear_flags.is_empty() else "WardenStores")
-	if mechanism != null and int(mechanism.seal_count) > 1:
-		return "Kích hoạt đủ hai ấn (%d/%d)." % [mechanism.activated.size(), mechanism.seal_count]
-	return "Kéo cần trong kho để mở lối."
+			return ""
+	return "Phong ấn vẫn còn. Hãy tìm cách giải phong ấn."
+
 
 func _player_near() -> bool:
 	var stage = GameManager.current_stage
@@ -84,6 +91,7 @@ func _discover() -> void:
 	GameManager.flags[flag] = true
 	GameManager.save_game()
 	_apply_open()
+	passage_opened.emit()
 
 func _apply_open() -> void:
 	opened = true

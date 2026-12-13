@@ -68,6 +68,8 @@ func _offer(stage: Stage, fox: Player) -> void:
 	if not _offer_selected or not _can_continue(stage, fox):
 		return
 	var donated := QUEST.donate()
+	if donated:
+		GameManager.present_item_receipt(QUEST.REWARD, 1, global_position)
 	await get_tree().process_frame
 	if _can_continue(stage, fox):
 		await Conversation.play(DIALOGUE + ("thanks.dtl" if donated else "missing.dtl"), fox)

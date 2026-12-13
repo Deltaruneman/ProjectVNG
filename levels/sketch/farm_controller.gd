@@ -5,6 +5,14 @@ const NAMES := ["Bông cải", "Dưa leo", "Rau bina", "Dứa"]
 const HARVEST_TIMING := preload("res://ui/harvest_timing.gd")
 const HARVEST_ROUNDS := 3
 const GROW_SECONDS := 90.0
+const TUTORIAL_GROW_SECONDS := 8.0
+const SEED_OFFER := {"count": 1, "gold": 10}
+enum GardenLesson { OFF, BUY, PLANT, HARVEST }
+var _lesson := GardenLesson.OFF
+var _tutorial_crop := ""
+var _tutorial_plot := ""
+var _lesson_overlay: PanelContainer
+var _lesson_label: Label
 const FARM_KEY := "garden_farm_v1"
 const CROP_ROOT := "res://assets/vendor/free_pixel_farm_crops/crops/x1/"
 const GARDEN_SCENE := "res://levels/level_1/garden.tscn"
@@ -63,6 +71,7 @@ var sell_no: Button
 var _trade_confirmation := ""
 var _buy_pending_id := ""
 var _sell_pending_uid := ""
+var _pending_service := ""
 var _trade_busy := false
 @onready var player: Player = get_parent().get_node("Player")
 
@@ -84,7 +93,66 @@ func _ready() -> void:
 			sprites[_plot_key(child)] = sprite
 	_make_merchant()
 	_make_ui()
+	if get_parent().scene_file_path == GARDEN_SCENE:
+		_build_lesson_overlay()
 	_update_crops()
+
+func _build_lesson_overlay() -> void:
+	_lesson_overlay = PanelContainer.new()
+	_lesson_overlay.add_theme_stylebox_override("panel", ART.skin("panel-body", 8))
+	ui_root.add_child(_lesson_overlay)
+	_lesson_overlay.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	_lesson_overlay.add_child(row)
+	_lesson_label = _shop_label(row, "", 16, ART.GOLD)
+	var leave := Button.new()
+	leave.text = "Rời hướng dẫn"
+	ART.style_button(leave)
+	leave.pressed.connect(_cancel_garden_lesson)
+	row.add_child(leave)
+	_lesson_overlay.resized.connect(_center_lesson_overlay)
+	_update_lesson_overlay()
+
+
+func _center_lesson_overlay() -> void:
+	_lesson_overlay.position = Vector2((ui_root.size.x - _lesson_overlay.size.x) * 0.5, 84)
+
+
+func _lesson_message() -> String:
+	match _lesson:
+		GardenLesson.BUY: return "1/3  Mua một hạt giống."
+		GardenLesson.PLANT: return "2/3  Đến ô đất trống, nhấn F và gieo hạt %s." % NAMES[CROPS.find(_tutorial_crop)]
+		GardenLesson.HARVEST: return "3/3  Chờ cây lớn, nhấn F để thu hoạch."
+	return ""
+
+
+func _update_lesson_overlay() -> void:
+	if _lesson_overlay == null:
+		return
+	_lesson_overlay.visible = not opened and _lesson != GardenLesson.OFF
+	_lesson_label.text = _lesson_message()
+	var font := _lesson_label.get_theme_font("font")
+	var measured := font.get_string_size(_lesson_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+		_lesson_label.get_theme_font_size("font_size")).x + 2
+	_lesson_label.custom_minimum_size.x = minf(measured, maxf(80.0, ui_root.size.x - 188.0))
+	_lesson_overlay.reset_size()
+	_center_lesson_overlay()
+
+
+func _start_garden_lesson() -> void:
+	_cancel_garden_lesson()
+	_lesson = GardenLesson.BUY
+	_update_lesson_overlay()
+
+
+func _cancel_garden_lesson() -> void:
+	_lesson = GardenLesson.OFF
+	_tutorial_crop = ""
+	_tutorial_plot = ""
+	_update_lesson_overlay()
+	_update_crops()
+
 
 func _make_merchant() -> void:
 	var merchant := Node3D.new()
@@ -102,7 +170,7 @@ func _make_merchant() -> void:
 	body.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	merchant.add_child(body)
 	var label := Label3D.new()
-	label.text = merchant_title if offers_trading() else "Người làm vườn"
+	label.text = merchant_title if offers_trading() else "Mushroom"
 	label.position.y = 1.65
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 40
@@ -234,6 +302,7 @@ func _layout_ui() -> void:
 	var factor := maxf(0.1, minf(viewport_size.x / design.x, viewport_size.y / design.y))
 	ui_root.scale = Vector2.ONE * factor
 	ui_root.size = viewport_size / factor
+	_update_lesson_overlay()
 	var trading := menu_page in ["trade", "shop", "brew"]
 	panel.size = ui_root.size - Vector2(32, 32) if trading else Vector2(minf(560, ui_root.size.x - 32), minf(480, ui_root.size.y - 32))
 	panel.position = (ui_root.size - panel.size) * 0.5
@@ -251,7 +320,7 @@ func _layout_ui() -> void:
 	shop_detail.size_flags_vertical = Control.SIZE_FILL if portrait else Control.SIZE_EXPAND_FILL
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if trading else HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 26 if trading else 22)
-	shop_wallet.visible = trading
+	shop_wallet.visible = trading and menu_page != "brew"
 	shop_notice.visible = trading
 	panel.add_theme_stylebox_override("panel", ART.skin("panel-body" if trading else "panel", 18))
 
@@ -387,6 +456,7 @@ func _build_sell_modal() -> void:
 
 func _open_trade_confirmation(mode: String, question: String) -> void:
 	_trade_confirmation = mode
+	panel.process_mode = Node.PROCESS_MODE_DISABLED
 	sell_question.text = question
 	sell_modal.show()
 	sell_no.grab_focus()
@@ -398,17 +468,19 @@ func _request_sell(uid: String) -> void:
 	_open_trade_confirmation("sell", "Bạn có xác nhận bán vật phẩm này không?")
 
 func _request_buy(id: String) -> void:
-	if sell_modal.visible or not GameManager.TRADE_PRICES.has(id):
+	if sell_modal.visible or not trade_offers().has(id):
 		return
 	_buy_pending_id = id
 	_open_trade_confirmation("buy", "Mua %s với %d Vàng?" % [
-		_equipment_data(id).name, int(GameManager.TRADE_PRICES[id])])
+		_equipment_data(id).name, int(trade_offers()[id])])
 
 func _cancel_sell() -> void:
 	_trade_confirmation = ""
 	_sell_pending_uid = ""
 	_buy_pending_id = ""
+	_pending_service = ""
 	sell_modal.hide()
+	panel.process_mode = Node.PROCESS_MODE_INHERIT
 	if opened and is_instance_valid(close_button):
 		close_button.grab_focus()
 
@@ -417,6 +489,8 @@ func _accept_trade() -> void:
 		_accept_sell()
 	elif _trade_confirmation == "buy":
 		_confirm_trade("buy", _buy_pending_id)
+	elif _trade_confirmation in ["seed", "brew"]:
+		_confirm_service()
 
 func _accept_sell() -> void:
 	_confirm_trade("sell", _sell_pending_uid)
@@ -434,7 +508,7 @@ func _confirm_trade(mode: String, id: String) -> void:
 			if accepted and not GameManager.inventory.items.has(id):
 				shop_selection = ""
 		else:
-			accepted = GameManager.buy_trade_item(id)
+			accepted = GameManager.buy_trade_item(id, trade_offers(), $SeedMerchant.global_position)
 	if mode == "sell":
 		trade_notice = "Đã bán." if accepted else "Không thể bán vật phẩm này."
 	else:
@@ -463,7 +537,9 @@ func _process(delta: float) -> void:
 		if planted.is_empty():
 			hint.text = "F: Chọn hạt và trồng"
 		else:
-			hint.text = "F: Thu hoạch · 3 nhịp" if _crop_ready(planted) else "Đang lớn: %ds" % ceili(maxf(0.0, GROW_SECONDS - _crop_age(planted)))
+			hint.text = "F: Thu hoạch · 3 nhịp" if _crop_ready(planted) else "Đang lớn: %ds" % ceili(maxf(0.0, _crop_grow_seconds(planted) - _crop_age(planted)))
+			if _lesson == GardenLesson.HARVEST and _plot_key(near) == _tutorial_plot:
+				hint.text = "Cây hướng dẫn · " + hint.text
 
 func _nearest() -> Node3D:
 	var nearest: Node3D = null
@@ -478,7 +554,7 @@ func _nearest() -> Node3D:
 
 func _input(event: InputEvent) -> void:
 	# F opens the merchant. Once the shop is up, selection uses click or ui_accept.
-	if opened and menu_page == "trade" and event.is_action("interact"):
+	if opened and (menu_page == "trade" or sell_modal.visible) and event.is_action("interact"):
 		get_viewport().set_input_as_handled()
 		return
 	if opened and menu_page == "harvest" and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")) and not event.is_echo():
@@ -557,15 +633,17 @@ func _talk() -> void:
 func _on_merchant_signal(argument: Variant) -> void:
 	if not talking:
 		return
-	if argument == "item_trade" and offers_trading():
-		requested_merchant_page = "trade"
-	elif argument == "seed_shop":
+	if argument == "seed_shop":
 		requested_merchant_page = "shop"
-	elif argument == "brew" and offers_brewing():
-		requested_merchant_page = "brew"
+	elif argument == "garden_tutorial" and _lesson_overlay != null:
+		_start_garden_lesson()
+		requested_merchant_page = "shop"
 
 func offers_trading() -> bool:
-	return get_parent().scene_file_path == GARDEN_SCENE
+	return false
+
+func trade_offers() -> Dictionary:
+	return GameManager.TRADE_PRICES
 
 func offers_brewing() -> bool:
 	return get_parent().scene_file_path == GARDEN_SCENE
@@ -592,6 +670,7 @@ func _show_panel(plot: Node3D, page: String) -> void:
 	menu_page = page
 	opened = true
 	panel.show()
+	_update_lesson_overlay()
 	_refresh_menu()
 
 func _start_interaction() -> void:
@@ -608,7 +687,7 @@ func _plot_key(plot: Node3D) -> String:
 	return plot_key_prefix + str(plot.name)
 
 func _back() -> void:
-	var return_to_merchant := menu_page in ["shop", "trade", "brew"]
+	var return_to_merchant := menu_page == "shop" and _lesson == GardenLesson.OFF
 	_close()
 	if return_to_merchant:
 		_talk.call_deferred()
@@ -622,6 +701,7 @@ func _close() -> void:
 		timing.running = false
 	panel.hide()
 	_finish_interaction()
+	_update_lesson_overlay()
 
 func _exit_tree() -> void:
 	requested_merchant_page = ""
@@ -643,14 +723,15 @@ func _refresh_menu() -> void:
 	for child in choices.get_children():
 		choices.remove_child(child)
 		child.queue_free()
-	close_button.text = "Quay lại · Esc" if menu_page in ["shop", "trade", "brew"] else "Đóng · Esc"
+	close_button.text = "Quay lại · Esc" if menu_page in ["shop", "trade"] else "Đóng · Esc"
 	close_button.focus_neighbor_top = NodePath()
 	close_button.focus_neighbor_bottom = NodePath()
 	scroll.scroll_vertical = 0
 	trade_tabs.visible = menu_page == "trade"
 	for tab: Button in trade_tabs.get_children():
 		tab.button_pressed = (tab.name == "BuyTab") == (trade_mode == "buy")
-		preload("res://ui/arcana_theme.gd").style_tab(tab,tab.button_pressed)
+		ART.style_tab(tab, tab.button_pressed)
+		(tab.get_node("CenteredText") as Label).add_theme_color_override("font_color", ART.DARK if tab.button_pressed else ART.LIGHT)
 	if menu_page == "harvest":
 		_build_harvesting()
 	elif menu_page == "brew":
@@ -673,8 +754,9 @@ func _build_item_trade() -> void:
 	shop_notice.add_theme_color_override("font_color", Color("b5d6b5") if not trade_notice.is_empty() else Color("a9b6c4"))
 	shop_item_name.text = ""
 	if trade_mode == "buy":
-		for id: String in GameManager.TRADE_PRICES:
-			var cost := int(GameManager.TRADE_PRICES[id])
+		var offers := trade_offers()
+		for id: String in offers:
+			var cost := int(offers[id])
 			_shop_card(id, id, cost, false, 1, not GameManager.has_checkpoint_conflict() and GameManager.gold >= cost)
 	else:
 		var count := 0
@@ -754,17 +836,17 @@ func _service_header(caption: String, instructions: String) -> void:
 	shop_item_name.text = ""
 
 func _build_seed_shop() -> void:
-	_service_header("MUA HẠT GIỐNG", "Chọn thẻ để mua 1 hạt · Rê chuột / phím hướng để xem")
+	_service_header("MUA HẠT GIỐNG", _lesson_message() if _lesson != GardenLesson.OFF else "Chọn hạt để xem giá và mua.")
 	for index in CROPS.size():
 		var crop: String = CROPS[index]
-		var available := not GameManager.has_checkpoint_conflict() and not GameManager.is_changing() and GameManager.gold >= 10
-		var card := _service_card(crop, "Hạt " + NAMES[index], InventoryMenu._farm_icon("seeds", crop), "Hạt giống", "Có %d hạt · Lớn sau 90 giây" % int(data.seeds.get(crop, 0)), available, "10 Vàng", "MUA 1 HẠT" if available else ("THIẾU VÀNG" if GameManager.gold < 10 else "TẠM KHÓA"))
+		var available := not GameManager.has_checkpoint_conflict() and not GameManager.is_changing() and GameManager.gold >= SEED_OFFER.gold
+		var card := _service_card(crop, "Hạt " + NAMES[index], InventoryMenu._farm_icon("seeds", crop), "Hạt giống", "Có %d hạt · Lớn sau 90 giây" % int(data.seeds.get(crop, 0)), available, "%d Vàng" % SEED_OFFER.gold, "MUA %d HẠT" % SEED_OFFER.count if available else ("THIẾU VÀNG" if GameManager.gold < SEED_OFFER.gold else "TẠM KHÓA"))
 		card.name = "Seed_" + crop
 		card.pressed.connect(_choose.bind(index))
 
 func _service_card(id: String, caption: String, icon: Texture2D, category: String, summary: String, available: bool, cost: String, action: String) -> Button:
 	var card := MERCHANT_CARD.new()
-	card.configure(caption, icon, category, summary, 0, false, available, 1, cost, action)
+	card.configure(caption, icon, category, summary, 0, false, available, 1, cost, action, menu_page == "brew")
 	card.set_meta("service_id", id)
 	card.disabled = not available
 	card.focus_mode = Control.FOCUS_ALL if available else Control.FOCUS_NONE
@@ -799,8 +881,8 @@ func _preview_service(id: String) -> void:
 		shop_item_icon.texture = InventoryMenu._farm_icon("seeds", id)
 		shop_item_type.text = "HẠT GIỐNG"
 		shop_item_name.text = "Hạt " + NAMES[index]
-		shop_item_price.text = "Mua: 10 Vàng / hạt"
-		shop_item_price.add_theme_color_override("font_color", ART.GOLD if GameManager.gold >= 10 else Color("f49186"))
+		shop_item_price.text = "Mua: %d Vàng / %d hạt" % [SEED_OFFER.gold, SEED_OFFER.count]
+		shop_item_price.add_theme_color_override("font_color", ART.GOLD if GameManager.gold >= SEED_OFFER.gold else Color("f49186"))
 		shop_item_count.text = "Trong túi: %d hạt\nĐã thu hoạch: %d" % [int(data.seeds.get(id, 0)), _produce_count(id)]
 		shop_item_description.text = "Gieo trên một ô đất trống. Cây lớn sau 90 giây. Thu hoạch nhận 1 nông sản; đúng cả 3 nhịp nhận 2."
 	elif menu_page == "brew":
@@ -822,11 +904,81 @@ func _build_brew_recipes() -> void:
 		var available := _can_brew(potion)
 		var card := _service_card(potion, str(_equipment_data(potion).name), _equipment_texture(potion), "Thuốc", _recipe_ingredients(potion), available, "Nhận 1 bình", "ĐIỀU CHẾ" if available else ("TẠM KHÓA" if GameManager.has_checkpoint_conflict() else "THIẾU NGUYÊN LIỆU"))
 		card.name = potion
-		card.pressed.connect(_brew.bind(potion))
+		card.pressed.connect(_request_brew.bind(potion))
 	var available := _can_brew_moon()
 	var moon_card := _service_card("moon_brew", "Bình hồi phục ×2", _equipment_texture("healing_potion"), "Ánh trăng", _recipe_ingredients("moon_brew"), available, "Nhận 2 bình", "ĐIỀU CHẾ" if available else ("TẠM KHÓA" if GameManager.has_checkpoint_conflict() else "THIẾU NGUYÊN LIỆU"))
 	moon_card.name = "moon_brew"
-	moon_card.pressed.connect(_brew_moon)
+	moon_card.pressed.connect(_request_brew.bind("moon_brew"))
+
+func _request_brew(recipe: String) -> void:
+	if sell_modal.visible or not opened or menu_page != "brew":
+		return
+	var ingredients := PackedStringArray()
+	var potion := recipe
+	var count := 1
+	if recipe == "moon_brew":
+		if not _can_brew_moon():
+			return
+		ingredients.append("1 Nguyệt thảo")
+		ingredients.append("1 Dứa")
+		potion = "healing_potion"
+		count = 2
+	elif _can_brew(recipe):
+		for crop: String in RECIPES[recipe]:
+			ingredients.append("1 " + NAMES[CROPS.find(crop)])
+	else:
+		return
+	_pending_service = recipe
+	_open_trade_confirmation("brew", "Dùng %s để nhận %d %s?" % [
+		" + ".join(ingredients), count, _equipment_data(potion).name])
+
+
+func _confirm_service() -> void:
+	if _trade_busy or not sell_modal.visible:
+		return
+	var mode := _trade_confirmation
+	var entry := _pending_service
+	_trade_busy = true
+	_cancel_sell()
+	if opened and not GameManager.has_checkpoint_conflict() and not GameManager.is_changing():
+		if mode == "seed" and menu_page == "shop":
+			_buy_seed(entry)
+		elif mode == "brew" and menu_page == "brew":
+			if not (_can_brew_moon() if entry == "moon_brew" else _can_brew(entry)):
+				trade_notice = "Thiếu nguyên liệu để điều chế."
+				_refresh_menu()
+			elif entry == "moon_brew":
+				_brew_moon()
+			else:
+				_brew(entry)
+	_trade_busy = false
+
+
+func _buy_seed(crop: String) -> void:
+	if crop not in CROPS or GameManager.gold < SEED_OFFER.gold:
+		trade_notice = "Không đủ vàng để mua hạt."
+		_refresh_menu()
+		return
+	var index := CROPS.find(crop)
+	shop_selection = crop
+	trade_notice = "Đã mua %d hạt %s." % [SEED_OFFER.count, NAMES[index]]
+	GameManager.gold -= SEED_OFFER.gold
+	data.seeds[crop] = int(data.seeds.get(crop, 0)) + SEED_OFFER.count
+	_save()
+	GameManager.skill_progress_changed.emit()
+	_present_farm_reward("seeds", crop, SEED_OFFER.count, $SeedMerchant.global_position)
+	if _lesson == GardenLesson.BUY:
+		_lesson = GardenLesson.PLANT
+		_tutorial_crop = crop
+	_refresh_menu()
+
+
+func _present_farm_reward(category: String, crop: String, count: int, origin: Vector3) -> void:
+	var label: String = NAMES[CROPS.find(crop)]
+	if category == "seeds":
+		label = "Hạt " + label
+	GameManager.item_reward_received.emit(label, InventoryMenu._farm_icon(category, crop), count, origin)
+
 
 func _refresh_brew_recipes() -> void:
 	_refresh_menu()
@@ -853,6 +1005,7 @@ func _brew(potion: String) -> void:
 	shop_selection = potion
 	trade_notice = "Đã điều chế 1 %s." % str(_equipment_data(potion).name)
 	_save(true)
+	GameManager.present_item_receipt(potion, 1, _brewing_origin())
 	_refresh_brew_recipes()
 
 func _moon_herb_uid() -> String:
@@ -875,7 +1028,13 @@ func _brew_moon() -> void:
 	shop_selection = "moon_brew"
 	trade_notice = "Đã điều chế 2 Bình hồi phục."
 	_save(true) # Farm and inventory commit in the same existing save transaction.
+	GameManager.present_item_receipt("healing_potion", 2, _brewing_origin())
 	_refresh_brew_recipes()
+
+func _brewing_origin() -> Vector3:
+	var table := get_parent().get_node_or_null("BrewingTable") as Node3D
+	return table.global_position if table != null else player.global_position
+
 
 func _focus_first() -> void:
 	if not opened or sell_modal.visible:
@@ -895,19 +1054,19 @@ func _choose(index: int) -> void:
 		return
 	var crop: String = CROPS[index]
 	if menu_page == "shop":
-		if GameManager.gold < 10:
+		if sell_modal.visible or GameManager.gold < SEED_OFFER.gold:
 			return
-		shop_selection = crop
-		trade_notice = "Đã mua 1 hạt %s." % NAMES[index]
-		GameManager.gold -= 10
-		data.seeds[crop] = int(data.seeds.get(crop, 0)) + 1
-		_save()
-		GameManager.skill_progress_changed.emit()
-		_refresh_menu()
+		_pending_service = crop
+		_open_trade_confirmation("seed", "Mua %d hạt %s với %d Vàng?" % [
+			SEED_OFFER.count, NAMES[index], SEED_OFFER.gold])
 	elif menu_page == "plant" and is_instance_valid(target_plot) and not target_plot.is_queued_for_deletion() \
 			and plots.has(target_plot) and not data.plots.has(_plot_key(target_plot)) and int(data.seeds.get(crop, 0)) > 0:
 		data.seeds[crop] = int(data.seeds[crop]) - 1
-		data.plots[_plot_key(target_plot)] = {"crop": crop, "planted_at": Time.get_unix_time_from_system(), "timing_version": 2, "attempts": 0, "hits": 0}
+		var key := _plot_key(target_plot)
+		data.plots[key] = {"crop": crop, "planted_at": Time.get_unix_time_from_system(), "timing_version": 2, "attempts": 0, "hits": 0}
+		if _lesson == GardenLesson.PLANT and crop == _tutorial_crop:
+			_lesson = GardenLesson.HARVEST
+			_tutorial_plot = key
 		_save()
 		_update_crops()
 		_close()
@@ -919,10 +1078,15 @@ func _harvest(plot: Node3D) -> bool:
 	var crop := str(record.get("crop", ""))
 	if crop not in CROPS or not _crop_ready(record) or int(record.get("attempts", 0)) < HARVEST_ROUNDS:
 		return false
-	data.produce[crop] = int(data.produce.get(crop, 0)) + (2 if int(record.get("hits", 0)) == HARVEST_ROUNDS else 1)
-	data.plots.erase(_plot_key(plot))
+	var count := 2 if int(record.get("hits", 0)) == HARVEST_ROUNDS else 1
+	var key := _plot_key(plot)
+	data.produce[crop] = _produce_count(crop) + count
+	data.plots.erase(key)
+	if _lesson == GardenLesson.HARVEST and key == _tutorial_plot:
+		_cancel_garden_lesson()
 	_save()
 	_update_crops()
+	_present_farm_reward("produce", crop, count, plot.global_position)
 	return true
 
 func _save(inventory_changed: bool = false) -> void:
@@ -940,7 +1104,7 @@ func _update_crops() -> void:
 		if crop not in CROPS:
 			sprite.texture = null
 			continue
-		var stage := "stage4_harvest" if _crop_ready(record) else str(["stage0_seed", "stage1_sprout", "stage2_growing", "stage3_mature"][clampi(int(_crop_age(record) / GROW_SECONDS * 4.0), 0, 3)])
+		var stage := "stage4_harvest" if _crop_ready(record) else str(["stage0_seed", "stage1_sprout", "stage2_growing", "stage3_mature"][clampi(int(_crop_age(record) / _crop_grow_seconds(record) * 4.0), 0, 3)])
 		var path := CROP_ROOT + crop + "/" + crop + "_" + stage + ".png"
 		if sprite.texture == null or sprite.texture.resource_path != path:
 			sprite.texture = load(path)
@@ -955,7 +1119,13 @@ func _crop_ready(record: Dictionary) -> bool:
 	# Existing active-tending crops keep their progress and are ready for harvest.
 	if int(record.get("timing_version", 0)) == 1:
 		return true
-	return _crop_age(record) >= GROW_SECONDS
+	return _crop_age(record) >= _crop_grow_seconds(record)
+
+
+func _crop_grow_seconds(record: Dictionary) -> float:
+	if _lesson == GardenLesson.HARVEST and is_same(record, data.plots.get(_tutorial_plot)):
+		return TUTORIAL_GROW_SECONDS
+	return GROW_SECONDS
 
 func _build_harvesting() -> void:
 	if not is_instance_valid(target_plot):

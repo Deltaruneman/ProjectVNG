@@ -78,7 +78,7 @@ func _talk() -> void:
 		GameManager.save_game()
 		if reward_experience > 0:
 			GameManager.award_experience(GameManager.PROGRESSION.EXP_PER_POINT * reward_experience, reward_flag)
-		if not reward_item.is_empty():
-			GameManager.grant_item(reward_item)
+		if not reward_item.is_empty() and not GameManager.grant_item(reward_item).is_empty():
+			GameManager.present_item_receipt(reward_item, 1, global_position)
 			_cheer()
 	_talking = false

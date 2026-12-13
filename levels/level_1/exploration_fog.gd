@@ -12,6 +12,7 @@ const HIDDEN_PASSAGE := preload("res://levels/level_1/basement_expansion/hidden_
 var _connector_doors: Array[HIDDEN_PASSAGE] = []
 var _visible_connectors: Array[HIDDEN_PASSAGE] = []
 var _connector_room_regions: Dictionary = {}
+var _edge_floor_owners: Dictionary[Vector3i, int] = {}
 var _visited_seeds: Dictionary = {}
 var _visited_key := ""
 var _lights: Dictionary = {}
@@ -112,6 +113,12 @@ func setup() -> void:
 			_rooms.append(candidate)
 			candidate.entered.connect(reveal_room.bind(candidate))
 	_regions.build(_stage, _floors)
+	for floor: Dictionary in _floors:
+		var edges: Dictionary = floor.grid.get_meta("fog_edge_owners", {})
+		for edge: Vector3i in edges:
+			var region: int = _regions.regions.get(edges[edge], -1)
+			if _regions.points.has(edge) and region >= 0:
+				_edge_floor_owners[edge] = region
 	_build_annex_regions()
 	_room3_gates = _stage.get_node_or_null("B1/Room3/Gates")
 	_room3_threshold = _stage.get_node_or_null("B1/Room3/Trigger")
@@ -214,6 +221,9 @@ func is_visible_at(point: Vector3) -> bool:
 	if _connector_contains(point, 3.1):
 		return true
 	var key: Vector3i = _regions.cell(point)
+	# Some wall-end floor cells are cut out of the flood fill by a wall corner.
+	# Only authored edge cells inherit visibility from the named room.
+	if _edge_floor_owners.has(key): return _visible_regions.has(_edge_floor_owners[key])
 	if _regions.regions.has(key): return _visible_regions.has(_regions.regions[key])
 	if _regions.seams.has(key):
 		for step: Vector3i in _regions.STEPS:
@@ -248,7 +258,7 @@ func _select_region() -> bool:
 	for door in _connector_doors:
 		if not door.opened:
 			continue
-		var host := _regions.region_at(door.to_global(Vector3(0, 0, 3)))
+		var host := _regions.region_at(door.connector_approach(3.0))
 		var owned: Dictionary = _connector_room_regions[door]
 		var local := door.to_local(_stage.player.global_position)
 		var at_threshold := absf(local.x) < 4.0 and absf(local.z) < 4.0 and absf(local.y) < 2.0

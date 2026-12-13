@@ -29,3 +29,38 @@ Lưu ý working tree
 - Bản sao thử `.alpha-ui-trial` đã được xóa sau khi đối chiếu hash ba file source trùng bản chạy; ảnh/log cần giữ đã chép sang docs/validation.
 - Bản sao thử `.mini-map-lifetime-trial` đã được xóa sau đối chiếu hash source trùng bản chạy; không sửa save thật.
 - Chưa có xác nhận độc lập của mentor/đồng đội. Quota không thể đọc từ công cụ; khi người dùng báo dưới 10% thì dừng và bàn giao.
+
+
+2026-12-13 ICT — Fix-10 · Castle B2, doorway, rương và popup Chơi mới
+Branch build3, HEAD 5cc82574. Giữ diff có sẵn, gồm staged/unstaged project.godot và cache. Dùng Godot PC Compatibility/ANGLE trên bản sao và user:// cách ly. Không có xác nhận độc lập của đồng đội.
+
+- Castle B2: 12 Gate phòng giữ đúng miệng hallway, thay lưới bằng song sắt KayKit kiểu Basement. TowerGate từ mảng rộng 36,4 m chuyển về khe 8 m tại (52, 1, -4). 49 kiểm tra gameplay qua đủ năm phòng và hai wave mỗi phòng. Gate cầu thang giữ collision tới khi nâng xong sau Sanctum. Foxy đi qua được trên sàn. Continue 8/8 với tiến độ 1/5 và 5/5.
+- Rương: PlayerHUD chỉ nhận sự kiện chest_item_received sau khi cấp đồ thành công, hiện tối đa ba dòng đồng thời. Giữ item homing và điều kiện bài mở Túi. Loại toast xác nhận cũ trùng với thông báo mới của B1.5.
+- Popup Chơi mới dùng chung khung và hàng nút với Thoát. Bộ kiểm rương và menu 24/24. Ảnh ở cửa sổ 1918×1199 và 680×410. Quay lại giữ nguyên file save. Chơi mới nạp Basement 1 và reset save cách ly.
+- Chưa kiểm cả campaign hay leo hết Stair-Way-To-Heaven theo chơi tay. Các fixture dùng tiến độ chuẩn bị sẵn và hỗ trợ damage qua HurtArea. Godot vẫn có cảnh báo UID asset vendor, anchor Cheat Menu và dọn tài nguyên khi tắt. Ảnh/log lưu trong Fix-10-PC. Chi tiết ở specs/001-integrate-basement-stage/validation.md và docs/project-changes-2026-11-14.txt.
+
+- Scene Castle B2: Rooms/Hall/Gate_N,S,W,E; Rooms/Armory/Gate_E; Rooms/Archives/Gate_W,N; Rooms/Observatory/Gate_S,E; Rooms/Sanctum/Gate_W,S,N; và TowerGate. Script hình/va chạm mới nằm ở levels/level_1/castle_b2/castle_b2_gate.gd.
+- Hai doorway thay hình: garden.tscn → Transitions/Door_to_castle và castle.tscn → F2/Transitions/Door_to_next. Castle Main Gate dùng tween góc bản lề đối xứng 98° trong 0,78 s, giữ tư thế mở thêm 0,18 s trước khi gọi chuyển scene. Khi quay về, đóng sau khi hệ thống đã đặt Foxy ở Spawn.
+- Hai lối đi xuôi PASS 15/15. Garden tới Castle ở Spawn (90, 1.2, 6.157551). Castle tới B2 ở Spawn (20, 1.2, 83.8). Mỗi lối bấm F ba lần chỉ mở và chuyển đúng một lần. Kiểm khi Foxy đứng ở vùng tương tác. Dùng cờ tiến độ có sẵn trong fixture để tập trung vào cửa.
+- Chiều B2 về Castle F2 rồi đi lại B2 PASS 4/4 bằng F. Khi có thưởng Arcana chưa nhận, Sách tự mở và tạm dừng theo luồng cũ. Đóng Sách thì cổng đóng hết và dùng lại được. Chưa chạy chiều Castle về Garden.
+
+
+2026-12-13 ICT — Fix-11 · Garden và Merchant Castle B2
+Branch build3, HEAD 4cdfd721. Index sạch trước phiên. Giữ mục Fix-10 đang sửa trong Session-Handoff và .fix7-reference đã có. Không tìm thấy mục hoặc log Fix-11 cũ trong workspace. Ảnh và log mới ở Fix-11-PC.
+
+- Mushroom còn bốn lựa chọn Trò chuyện, Mua hạt giống, Hướng dẫn và Rời đi. Garden/ItemMerchant tiếp nhận mua bán đồ và Garden/BrewingTable vẫn mở điều chế. farm_controller.gd dùng chung modal, focus Không, kiểm tiền/nguyên liệu khi Có và chặn xử lý lặp. Hạt giữ giá 10 vàng/hạt. Bàn thuốc hiển thị đủ 5 công thức ở 1280×720.
+- Hướng dẫn có ba mốc mua, trồng và thu hoạch. Chỉ cây được chọn trong lượt học lớn sau 8 giây. Hủy làm cây trở về thời gian 90 giây. ui/harvest_timing.gd cập nhật Space tại tâm vùng xanh, giữ nguyên ba mốc 35%, 65%, 50% của source.
+- Castle B2/FloorMerchant đặt tại (29, 1, 78), dùng floor_merchant.gd::trade_offers. Sáu Bùa hợp lệ giá 100 vàng. Bùa Xích Huyết giữ riêng cho quest Tù nhân, chờ xác nhận nếu muốn đưa vào shop. Offer thường, giá thu mua và các shop khác giữ nguyên.
+- GameManager.present_item_receipt và PlayerHUD thêm item bay và toast sau cấp đồ. Nhận từ Traveler, Tù nhân, hạt, thu hoạch, mua đồ và điều chế. Khi UI giao dịch hay thoại che gameplay, phản hồi phát sau khi đóng. Rương B1.5 vẫn dùng tín hiệu riêng của pickup.
+- Godot PC với dữ liệu cách ly: 60/60 bộ Garden/Castle/B1, 13/13 kiểm bổ sung banner và HP, 38/38 Garden mua/bán, 10/10 NPC/rương. Các bộ có ca trùng nhau. Ca kiểm cây thường dùng mốc thời gian 89 giây trong fixture rồi đặt cây qua 90 giây. Ca NPC dùng tiến độ chuẩn bị sẵn. Chưa chơi toàn chiến dịch và chưa kiểm trên thiết bị Mobile. Còn cảnh báo UID asset vendor và anchor Cheat Menu. Không có sign-off độc lập.
+
+2026-12-13 ICT — Fix-12 · Sàn B1, phong ấn Annex và Castle
+Branch build3, HEAD 4cdfd721a18b. Index sạch trước lượt này. Giữ diff Fix-11 và .fix7-reference. Godot 4.7.2 PC Compatibility/ANGLE chạy trong bản sao với user:// Arcana-Fix12-PC riêng.
+
+- Basement_1/B1/World/Floor: cell (28,0,51) đã có item 26 và collider trong game. exploration_fog.gd phân nó vào vùng kín 8 ở góc tây nam Room3. Thoại thật Undead Executioner giữ cùng mask trước/trong/sau. Gán riêng cell đó cho vùng reveal của cell (30,0,50) thuộc Room3. Ảnh đối chứng cùng camera chẩn đoán trong Fix-12-PC. Không có tọa độ/camera từ save trong ảnh 2.
+- B1/Expansion/Ossuary → WardenStores (b1_annex_2, 1 control) → SlimeArenaDoor → SlimeArena/DemonSlime. B2/Expansion/SealedArchive → RitualStudy (b2_annex_2, 2 controls) → SealedArenaDoor → SealedArena/Warden. hidden_passage.gd giữ F sau đủ Ấn và clear phòng 1. RouteGuide chuyển Control1/2 → mặt tiếp cận đúng phía hành lang → phòng 2. Fog dùng cùng phía phòng chủ. B1.5 giữ tường phá bằng đòn đánh.
+- Castle F1/Transitions/Door_from_garden dùng castle_main_gate.tscn và tween bản lề như đầu Garden. Summit/Door_to_b2 dùng summit_sun_arch.tscn, tách từ vòm tròn hiện có ở Castle B2. Summit giữ trigger, collider, thời gian chuyển và điểm đáp gốc. castle_route_guide.gd chặn riêng vòng vàng/mũi tên lúc Player.is_climbing_stairs().
+- B1/Room1 bỏ đúng MagicTileA và MagicTileB, giữ bẫy và B1.5. Castle B2/Rooms/Archives dời Decor21–24 vào hai tường và xoay kệ hướng vào phòng, giữ kích thước collider.
+- Kết quả và ca chuẩn bị tiến độ ở specs/001-integrate-basement-stage/validation.md. Ảnh/log Fix-12-PC. Không có review độc lập.
+- Godot PC đã qua 8/8 đối chứng sàn mỗi cấu hình, 53/53 phong ấn gồm Continue hai tầng và ca đã đủ Ấn khi clear. Cửa 17/17, thang và kệ Archives 39/39, Chơi mới tập trung 9/9. Bộ hồi quy Tutorial chuẩn bị sẵn 70/72. Hai assertion di chuyển đầu hụt trong fixture, nhưng ca Chơi mới từ menu chuyển sang bài chém thành công. Chưa tự chơi tất cả wave Annex hoặc toàn bộ Tutorial từ đầu đến cuối.
+- Kiểm bổ sung Chơi mới → F lưu → wave mẫu → Exit1 → Room2 đạt 13/13, với phần bài giữa được chuẩn bị trong fixture. Hai ca đánh thường vào vách khóa đạt 2/2 trên Godot headless PC. Lượt bộ kiểm cũ đổi cách đặt Foxy thất bại ở các bước nối tiếp, log tutorial-rerun.log. Không dùng lượt đó để nghiệm thu.
