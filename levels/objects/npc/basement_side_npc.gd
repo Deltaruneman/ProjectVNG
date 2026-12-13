@@ -11,6 +11,20 @@ const FOXY_PIXEL_SIZE := 0.0625
 @export var npc_name := "Traveler"
 @export var body_color := Color(0.42, 0.58, 0.78, 1)
 @export var npc_texture: Texture2D
+## Optional animated sheet: npc_texture is a horizontal strip of `sheet_hframes` frames.
+## Frames [0, idle_frames) loop at rest; [cheer_from, cheer_to] play once after the reward is given.
+@export var sheet_hframes := 1
+@export var idle_frames := 2
+@export var cheer_from := 2
+@export var cheer_to := 7
+## Multiplies the sprite size (1.0 = old size).
+@export var sprite_scale := 1.0
+
+const IDLE_FPS := 2.0
+const CHEER_FPS := 6.0
+
+var _anim_time := 0.0
+var _cheer_time := -1.0
 
 var _talking := false
 
@@ -18,7 +32,9 @@ func _ready() -> void:
 	$InteractiveArea3D.interacted.connect(_talk)
 	if npc_texture != null:
 		$Sprite3D.texture = npc_texture
-		$Sprite3D.pixel_size = FOXY_PIXEL_SIZE * FOXY_FRAME_SIZE / float(npc_texture.get_height())
+		$Sprite3D.hframes = maxi(sheet_hframes, 1)
+		set_process(sheet_hframes > 1)
+		$Sprite3D.pixel_size = FOXY_PIXEL_SIZE * FOXY_FRAME_SIZE / float(npc_texture.get_height()) * sprite_scale
 		$Sprite3D.show()
 		$Body.hide()
 		$Head.hide()
@@ -27,6 +43,24 @@ func _ready() -> void:
 		$Body.material_override.albedo_color = body_color
 		$Name.position.y = 2.25
 	$Name.text = npc_name
+	if sheet_hframes <= 1:
+		set_process(false)
+
+func _process(delta: float) -> void:
+	if _cheer_time >= 0.0:
+		_cheer_time += delta
+		var cheer_frame := cheer_from + int(_cheer_time * CHEER_FPS)
+		if cheer_frame <= cheer_to:
+			$Sprite3D.frame = cheer_frame
+			return
+		_cheer_time = -1.0
+		_anim_time = 0.0
+	_anim_time += delta
+	$Sprite3D.frame = int(_anim_time * IDLE_FPS) % maxi(idle_frames, 1)
+
+func _cheer() -> void:
+	if sheet_hframes > 1:
+		_cheer_time = 0.0
 
 func _talk() -> void:
 	if _talking or GameManager.is_changing() or Dialogic.current_timeline != null:
@@ -46,4 +80,5 @@ func _talk() -> void:
 			GameManager.award_experience(GameManager.PROGRESSION.EXP_PER_POINT * reward_experience, reward_flag)
 		if not reward_item.is_empty():
 			GameManager.grant_item(reward_item)
+			_cheer()
 	_talking = false

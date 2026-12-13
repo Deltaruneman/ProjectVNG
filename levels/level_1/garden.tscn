@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://cthn57qbkick8" path="res://levels/sketch/farm_controller.gd" id="12_farm"]
 [ext_resource type="Script" uid="uid://dn8lc877ut356" path="res://levels/objects/garden_station.gd" id="garden_station"]
 [ext_resource type="Script" uid="uid://6fajoii5eic2" path="res://levels/level_1/garden_story.gd" id="garden_story"]
+[ext_resource type="PackedScene" path="res://levels/objects/doorway_samples/castle_main_gate.tscn" id="main_gate"]
 [ext_resource type="Script" uid="uid://8xf8xdvdqd3g" path="res://levels/objects/rest_station.gd" id="n160_rest"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
@@ -105,6 +106,10 @@ target_door = "castle_from_garden"
 before_transition_timeline = "res://dialog/timelines/garden_before_castle.dtl"
 before_transition_flag = "story_garden_castle_door_seen"
 metadata/note = "Cửa sang Castle: phòng chiến đấu và boss."
+
+[node name="CastleMainGate" parent="Transitions/Door_to_castle" unique_id=961251982 instance=ExtResource("main_gate")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0, 0)
+swing_sign = -1.0
 
 [node name="Checkpoint_garden" parent="Transitions" unique_id=884083768 instance=ExtResource("6_checkpoint")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 11)
@@ -531,7 +536,7 @@ font_size = 64
 outline_size = 16
 
 [node name="ToCastle" type="Label3D" parent="Signs" unique_id=911271395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 6.2, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 6.8347483, 1.5)
 billboard = 1
 modulate = Color(1, 0.95, 0.75, 1)
 text = "Castle →"

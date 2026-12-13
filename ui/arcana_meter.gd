@@ -40,13 +40,6 @@ func _draw() -> void:
 		var shade := top.lerp(bottom,0.42)
 		draw_polygon(points, PackedColorArray([shade,shade,shade,bottom,bottom,bottom,bottom,shade]))
 		draw_line(points[0], points[1], top, 1.0)
-	for x in [5.0,w-5]:
-		draw_colored_polygon(PackedVector2Array([Vector2(x-3,mid),Vector2(x,mid-3),Vector2(x+3,mid),Vector2(x,mid+3)]),rim)
-	var plate := StyleBoxFlat.new()
-	plate.set_corner_radius_all(2)
-	plate.bg_color = Color("140d19",0.78)
-	draw_style_box(plate, Rect2(29,mid-6,95 if charged else 49,12))
-	draw_style_box(plate, Rect2(w-66,mid-6,56,12))
 	if rage:
 		var bolt := PackedVector2Array([Vector2(19,mid-7),Vector2(25,mid-7),Vector2(21,mid-1),Vector2(25,mid-1),Vector2(14,mid+8),Vector2(17,mid+1),Vector2(12,mid+1)])
 		draw_colored_polygon(bolt,Color("ffe3ac") if charged else Color("e5c3ff"))

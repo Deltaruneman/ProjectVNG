@@ -186,6 +186,7 @@ func _run() -> void:
 			await capture("armor-merchant")
 		var before := GameManager.gold
 		button.pressed.emit()
+		farm._accept_trade()
 		check(GameManager.gold == before - int(GameManager.TRADE_PRICES[armor]), "native Garden button purchase atomically grants " + armor)
 		farm._finish_interaction()
 		await frames(3)

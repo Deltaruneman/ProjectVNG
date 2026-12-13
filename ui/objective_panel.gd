@@ -11,6 +11,8 @@ var _header: Button
 var _body: VBoxContainer
 var _count: Label
 var _message: Label
+var _message_frame: Control
+var _frame_width := 194.0
 var _chevron: Line2D
 var _expanded := false
 
@@ -86,7 +88,13 @@ func _ready() -> void:
 	progress.add_child(_count)
 	_message = _label("", 11, Color("e1d9eb"))
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	detail.add_child(_message)
+	# A wrapping Label reports a height for its current laid-out width.
+	# Keep that provisional minimum from resizing the parent before layout.
+	_message_frame = Control.new()
+	_message_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	detail.add_child(_message_frame)
+	_message_frame.add_child(_message)
+	_message.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_set_expanded(false)
 	hide()
 
@@ -112,16 +120,16 @@ func _set_expanded(expanded: bool) -> void:
 	_body.visible = expanded
 	_chevron.points = PackedVector2Array([Vector2(-4, -2), Vector2(0, 2), Vector2(4, -2)]) if expanded \
 		else PackedVector2Array([Vector2(-2, -4), Vector2(2, 0), Vector2(-2, 4)])
-	_fit_height.call_deferred()
+	_fit_height()
 
 
 func present(completed: int, total: int, message: String) -> void:
 	var progress := "%d/%d phòng" % [completed, total]
-	if _count.text != progress:
-		_count.text = progress
-	if _message.text != message:
-		_message.text = message
-		_fit_height.call_deferred()
+	if _count.text == progress and _message.text == message:
+		return
+	_count.text = progress
+	_message.text = message
+	_fit_height()
 
 
 func anchor_to(health_frame: Rect2, hud_scale: float) -> void:
@@ -133,10 +141,25 @@ func anchor_to(health_frame: Rect2, hud_scale: float) -> void:
 	if view.x > view.y:
 		position.y = minf(position.y, view.y * 0.235)
 	var width := bounds.size.x / hud_scale
-	if not is_equal_approx(size.x, width):
-		size.x = width
-		_fit_height.call_deferred()
+	if not is_equal_approx(_frame_width, width):
+		_frame_width = width
+		_fit_height()
 
 
 func _fit_height() -> void:
-	size.y = get_combined_minimum_size().y
+	if _expanded:
+		# Panel insets (1 + 9 px on either side) are the same ones used by
+		# the MarginContainer above.
+		var font := _message.get_theme_font("font")
+		var font_size := _message.get_theme_font_size("font_size")
+		var text_width := maxf(1.0, _frame_width - 20.0)
+		var wrapped := font.get_multiline_string_size(_message.text, HORIZONTAL_ALIGNMENT_LEFT,
+				text_width, font_size, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE)
+		_message_frame.custom_minimum_size.y = ceilf(wrapped.y) + maxi(0, ceili(wrapped.y / font.get_height(font_size)) - 1) * _message.get_theme_constant("line_spacing")
+	# Compute from the content minimum after the message frame has its width-derived height.
+	set_size(Vector2(_frame_width, 0.0))
+	_fit_after_sort.call_deferred()
+
+
+func _fit_after_sort() -> void:
+	set_size(Vector2(_frame_width, get_combined_minimum_size().y))

@@ -11,6 +11,14 @@ var _origin := Vector3.ZERO
 
 func _ready() -> void:
 	model.mesh = KIT.get_item_mesh(KEY_MESH)
+	var gold := StandardMaterial3D.new()
+	gold.albedo_color = Color("efbe55")
+	gold.metallic = 0.35
+	gold.roughness = 0.65
+	gold.emission_enabled = true
+	gold.emission = Color("805113")
+	gold.emission_energy_multiplier = 0.35
+	model.material_override = gold
 	$Interact.interacted.connect(_collect)
 
 

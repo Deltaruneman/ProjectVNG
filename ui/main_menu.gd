@@ -15,11 +15,7 @@ var confirmation_panel: PanelContainer
 var confirmation_back: Button
 var confirmation_start: Button
 var _confirmation_title: Label
-var _confirmation_icon: TextureRect
 var _confirmation_message: Label
-var _confirmation_scroll: ScrollContainer
-var _confirmation_message_frame: Control
-var _confirmation_checkpoint: Label
 var _starting := false
 var _form_caption: Label
 var _form_flash: ColorRect
@@ -250,76 +246,35 @@ func _build_confirmation() -> void:
 	confirmation_panel = PanelContainer.new()
 	confirmation_panel.name = "NewGameConfirmation"
 	confirmation_panel.z_index = 101
-	confirmation_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 22))
+	confirmation_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", ART.CONFIRMATION_PADDING))
 	confirmation_panel.hide()
 	add_child(confirmation_panel)
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 6)
+	body.add_theme_constant_override("separation", ART.CONFIRMATION_SPACING)
 	confirmation_panel.add_child(body)
-	_confirmation_title = _label("Bắt đầu hành trình mới?", 20, Color("f6bf55"))
-	_confirmation_title.name = "DialogTitle"
+	_confirmation_title = _label("", ART.CONFIRMATION_FONT_SIZE, ART.GOLD)
 	_confirmation_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_confirmation_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var heading := SYMBOLS.heading(_confirmation_title, "warning")
-	_confirmation_icon = heading.get_child(0)
+	var heading := ART.heading(_confirmation_title)
+	_confirmation_title.add_theme_font_override("font", theme.default_font)
+	_confirmation_title.remove_theme_color_override("font_shadow_color")
+	heading.remove_child(_confirmation_title)
+	var heading_row := SYMBOLS.heading(_confirmation_title, "warning")
+	var balance := Control.new()
+	balance.custom_minimum_size.x = heading_row.get_child(0).custom_minimum_size.x
+	balance.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	heading_row.add_child(balance)
+	heading.add_child(heading_row)
 	body.add_child(heading)
-	body.add_child(HSeparator.new())
-	# Isolate wrapped message minimum size so first-frame layout cannot push actions offscreen.
-	_confirmation_message_frame = Control.new()
-	_confirmation_message_frame.custom_minimum_size.y = 54.0
-	_confirmation_message_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_confirmation_message_frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	body.add_child(_confirmation_message_frame)
-	_confirmation_scroll = ScrollContainer.new()
-	_confirmation_scroll.name = "ConfirmationScroll"
-	_confirmation_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_confirmation_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_confirmation_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_confirmation_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_confirmation_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_confirmation_scroll.follow_focus = true
-	_confirmation_scroll.get_v_scroll_bar().custom_minimum_size.x = 18
-	var scroll_track := StyleBoxEmpty.new()
-	_confirmation_scroll.get_v_scroll_bar().add_theme_stylebox_override("scroll", scroll_track)
-	var scroll_thumb := StyleBoxFlat.new()
-	scroll_thumb.bg_color = Color("bd8c4e")
-	scroll_thumb.border_color = Color("e4bb75")
-	scroll_thumb.set_border_width_all(1)
-	scroll_thumb.set_corner_radius_all(0)
-	_confirmation_scroll.get_v_scroll_bar().add_theme_stylebox_override("grabber", scroll_thumb)
-	var scroll_thumb_hover := StyleBoxFlat.new()
-	scroll_thumb_hover.bg_color = Color("e1ae61")
-	scroll_thumb_hover.border_color = Color("ffe0a0")
-	scroll_thumb_hover.set_border_width_all(1)
-	scroll_thumb_hover.set_corner_radius_all(0)
-	_confirmation_scroll.get_v_scroll_bar().add_theme_stylebox_override("grabber_highlight", scroll_thumb_hover)
-	_confirmation_message_frame.add_child(_confirmation_scroll)
-	var scroll_margin := MarginContainer.new()
-	scroll_margin.add_theme_constant_override("margin_left", 4)
-	scroll_margin.add_theme_constant_override("margin_right", 26)
-	scroll_margin.add_theme_constant_override("margin_top", 0)
-	scroll_margin.add_theme_constant_override("margin_bottom", 10)
-	scroll_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_confirmation_scroll.add_child(scroll_margin)
-	var scroll_content := VBoxContainer.new()
-	scroll_content.add_theme_constant_override("separation", 6)
-	scroll_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll_content.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	scroll_margin.add_child(scroll_content)
-	_confirmation_message = _label("Tiến trình hiện tại của The Unknown sẽ bị xóa vĩnh viễn và không thể khôi phục.", 16, Color("f5e6c4"))
-	_confirmation_message.name = "DialogMessage"
+	_confirmation_message = _label("", ART.CONFIRMATION_FONT_SIZE, ART.LIGHT)
+	_confirmation_message.remove_theme_color_override("font_shadow_color")
+	_confirmation_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_confirmation_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_confirmation_message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_confirmation_message.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	_confirmation_message.custom_minimum_size.y = 44
-	scroll_content.add_child(_confirmation_message)
-	_confirmation_checkpoint = _label(_checkpoint_description(), 12, Color("bcc3d4"))
-	_confirmation_checkpoint.name = "CheckpointDescription"
-	_confirmation_checkpoint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(_confirmation_checkpoint)
+	body.add_child(_confirmation_message)
+	confirmation_panel.minimum_size_changed.connect(_fit_confirmation.call_deferred)
+
 	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 10)
+	actions.add_theme_constant_override("separation", 8)
 	body.add_child(actions)
 	confirmation_back = _button("Quay lại", _close_confirmation)
 	confirmation_back.custom_minimum_size = Vector2(0, 44)
@@ -334,19 +289,6 @@ func _build_confirmation() -> void:
 	_center_confirmation_caption(confirmation_start)
 	actions.add_child(confirmation_back)
 	actions.add_child(confirmation_start)
-
-func _checkpoint_description() -> String:
-	if not SaveSystem.has_save():
-		return "Checkpoint: chưa có tiến trình đã lưu."
-	var checkpoint_id := str(GameManager.checkpoint_id)
-	if checkpoint_id.is_empty():
-		return "Checkpoint: điểm bắt đầu hành trình."
-	var checkpoint_name := checkpoint_id.replace("_", " ")
-	if checkpoint_id == "b1_start":
-		checkpoint_name = "B1 · Lối vào tầng hầm"
-	elif checkpoint_id == "b2_start":
-		checkpoint_name = "B2 · Tầng hầm sâu"
-	return "Checkpoint gần nhất: %s" % checkpoint_name
 
 func _layout() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
@@ -363,14 +305,19 @@ func _layout_for_viewport(viewport: Vector2) -> void:
 	var factor := minf(viewport.x / 1000.0, viewport.y / 580.0)
 	_content_root.scale = Vector2.ONE * factor
 	_content_root.position = (viewport - Vector2(960, 540) * factor) * 0.5
-	var modal_height := 238.0
-	var modal_size := Vector2(minf(470.0, viewport.x - 28.0), minf(modal_height, viewport.y - 28.0))
-	confirmation_panel.size = modal_size
-	confirmation_panel.position = (viewport - modal_size) * 0.5
+	_fit_confirmation()
 	queue_redraw()
+
+
+func _fit_confirmation() -> void:
+	ART.fit_confirmation(confirmation_panel, get_viewport().get_visible_rect().size)
+
 
 func _process(delta: float) -> void:
 	_elapsed += delta
+	if confirmation_panel.visible:
+		_update_confirmation_caption(confirmation_back)
+		_update_confirmation_caption(confirmation_start)
 	if is_instance_valid(_logo_title):
 		_logo_title.modulate = Color(1.0, 0.96 + sin(_elapsed * 0.8) * 0.035, 0.88 + sin(_elapsed * 0.8) * 0.06)
 	var atlas := _portrait.texture as AtlasTexture
@@ -461,18 +408,35 @@ func _button(value: String, action: Callable) -> Button:
 
 
 func _center_confirmation_caption(button: Button) -> void:
-	var decoration := TextureRect.new()
-	decoration.texture = button.icon
-	decoration.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	decoration.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	decoration.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row := HBoxContainer.new()
+	row.name = "ConfirmationCaption"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 10)
+	var icon := SYMBOLS.view("exit", Vector2(24, 24))
+	icon.texture = button.icon
+	row.add_child(icon)
+	var caption := Label.new()
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(caption)
+	button.add_child(row)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	button.icon = null
-	button.add_child(decoration)
-	decoration.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
-	decoration.offset_left = 20
-	decoration.offset_right = 40
-	decoration.offset_top = -10
-	decoration.offset_bottom = 10
+	for color_name in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(color_name, Color.TRANSPARENT)
+	button.add_theme_constant_override("outline_size", 0)
+
+
+func _update_confirmation_caption(button: Button) -> void:
+	var caption := button.get_node("ConfirmationCaption").get_child(1) as Label
+	var color := ART.GOLD
+	match button.get_draw_mode():
+		BaseButton.DRAW_HOVER: color = Color.WHITE
+		BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED: color = ART.LIGHT
+		_:
+			if button.has_focus(): color = ART.LIGHT
+	caption.add_theme_color_override("font_color", color)
 
 func _play_ui_tone(frequency: float, duration: float) -> void:
 	var audio := AudioStreamPlayer.new()
@@ -524,11 +488,8 @@ func _ask_new_game() -> void:
 	if _starting: return
 	_return_focus = get_viewport().gui_get_focus_owner()
 	if SaveSystem.has_save():
-		_set_confirmation_copy("Bắt đầu hành trình mới?", "Tiến trình hiện tại của The Unknown sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới", false)
-		confirmation_shade.show()
-		confirmation_panel.show()
-		(confirmation_back as Button).grab_focus()
-		_layout()
+		_set_confirmation_copy("Bắt đầu hành trình mới?", "Tiến trình hiện tại của The Unknown sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới")
+		_show_confirmation("new_game")
 	else:
 		_begin_transition(_new_game)
 
@@ -547,32 +508,33 @@ func _confirm_new_game() -> void:
 		"quit": get_tree().quit()
 		"new_game": _begin_transition(_new_game)
 
-func _set_confirmation_copy(title: String, message: String, action_text: String, show_checkpoint: bool) -> void:
-	if not is_instance_valid(confirmation_panel) or not is_instance_valid(_confirmation_title) or not is_instance_valid(_confirmation_message) or not is_instance_valid(_confirmation_checkpoint) or not is_instance_valid(_confirmation_scroll) or not is_instance_valid(confirmation_back) or not is_instance_valid(confirmation_start):
-		push_error("Title menu confirmation controls were not initialized.")
-		return
-	_confirmation_scroll.scroll_vertical = 0
+func _set_confirmation_copy(title: String, message: String, action_text: String) -> void:
 	_confirmation_title.text = title
-	_confirmation_icon.texture = SYMBOLS.texture("warning")
 	_confirmation_message.text = message
-	_confirmation_message.custom_minimum_size.y = 44.0
-	_confirmation_message.add_theme_font_size_override("font_size", 16)
-	_confirmation_checkpoint.visible = show_checkpoint
-	confirmation_back.show()
 	confirmation_back.set_meta("base_text", "Quay lại")
 	confirmation_back.text = "Quay lại"
 	confirmation_start.set_meta("base_text", action_text)
 	confirmation_start.text = action_text
-	confirmation_panel.set_meta("action", "new_game")
-func _ask_quit() -> void:
-	if _starting or OS.has_feature("web"): return
-	_return_focus = get_viewport().gui_get_focus_owner()
-	_set_confirmation_copy("Thoát trò chơi?", "Bạn có thể quay lại hành trình bất cứ lúc nào.", "Thoát", false)
-	confirmation_panel.set_meta("action", "quit")
+	for button: Button in [confirmation_back, confirmation_start]:
+		var caption := button.get_node("ConfirmationCaption").get_child(1) as Label
+		caption.text = button.text
+
+
+func _show_confirmation(action: String) -> void:
+	confirmation_panel.set_meta("action", action)
 	confirmation_shade.show()
 	confirmation_panel.show()
 	confirmation_back.grab_focus()
-	_layout()
+	_fit_confirmation()
+	_fit_confirmation.call_deferred()
+
+
+func _ask_quit() -> void:
+	if _starting or OS.has_feature("web"): return
+	_return_focus = get_viewport().gui_get_focus_owner()
+	_set_confirmation_copy("Thoát trò chơi?", "Bạn có thể quay lại hành trình bất cứ lúc nào.", "Thoát")
+	_show_confirmation("quit")
+
 
 func _begin_transition(action: Callable) -> void:
 	if _starting: return

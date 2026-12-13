@@ -23,8 +23,6 @@ var _active_trial := ""
 var _hit_trial := ""
 var _damage_text := ""
 var _damage_left := 0.0
-var _item_left := 0.0
-var _receipt_pending := false
 
 func setup(stage: Stage, hud: CanvasLayer) -> void:
 	_stage = stage
@@ -41,7 +39,6 @@ func setup(stage: Stage, hud: CanvasLayer) -> void:
 		tile.connect("damage_landed", _on_trap_damage.bind(tile))
 	_previous_health = _actor.health
 	_actor.health_changed.connect(_health_changed)
-	GameManager.chest_item_received.connect(_on_chest_item)
 	_cues = CUES.new()
 	_hud._root.add_child(_cues)
 
@@ -68,10 +65,6 @@ func trap_hit(kind: String) -> bool:
 
 func trap_finished(kind: String) -> bool:
 	return trap_hit(kind) and not _trial_tile(kind).is_player_in_danger(_actor)
-
-func _on_chest_item(reward_key: String, _item_id: String) -> void:
-	if reward_key == SECRET_REWARD and GameManager.current_stage == _stage:
-		_receipt_pending = true
 
 func wall_open() -> bool:
 	return GameManager.flags.get("b1_secret_wall_broken", false)
@@ -140,18 +133,12 @@ func update(delta: float, playable: bool, practicing: bool, in_wave: bool, kind:
 				caption = "Đánh vào vết nứt"
 	var position: Vector3 = target + Vector3.UP * 0.6 if target is Vector3 else Vector3.ZERO
 	_cues.mark(get_viewport().get_camera_3d(), position, caption if target is Vector3 else "", icon, color, _hud.reserved_rects())
-	return target is Vector3 or _damage_left > 0.0 or _item_left > 0.0 or _cues.gain_active()
+	return target is Vector3 or _damage_left > 0.0 or _cues.gain_active()
 
 func _update_notice(delta: float) -> void:
-	if _receipt_pending and secret_loot_received():
-		_receipt_pending = false
-		_item_left = 2.2
 	_damage_left = maxf(0.0, _damage_left - delta)
-	if _damage_left > 0.0:
-		_cues.notice(_damage_text, false)
-		return
-	_item_left = maxf(0.0, _item_left - delta)
-	_cues.notice("Đã nhận vào túi đồ" if _item_left > 0.0 else "", true)
+	_cues.notice(_damage_text if _damage_left > 0.0 else "", false)
+
 
 func _update_recovery(delta: float, safe: bool) -> void:
 	if not safe or _actor.health >= _actor.max_health or _actor.fsm.current_state == null \

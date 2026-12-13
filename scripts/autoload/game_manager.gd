@@ -42,16 +42,17 @@ func sell_trade_item(uid: String) -> bool:
 	if has_checkpoint_conflict() or not inventory.items.has(uid) or uid in inventory.equipped.values():
 		return false
 	var item: Dictionary = inventory.items[uid]
-	if str(item.definition) == "starter_blade" or not INVENTORY_STATE.CATALOG.item(item.definition).get("sellable", true) \
+	var definition := str(item.get("definition", ""))
+	var info := INVENTORY_STATE.CATALOG.item(definition)
+	if int(item.get("count", 1)) <= 0 or info.is_empty() or definition == "starter_blade" or not info.get("sellable", true) \
 			or not flags.get("thrown_main_weapon", {}).is_empty():
 		return false
-	gold += maxi(1, int(TRADE_PRICES.get(str(item.definition), 40)) / 4)
+	var value := maxi(1, int(TRADE_PRICES.get(definition, 40)) / 4)
 	if int(item.get("count", 1)) > 1:
 		item.count -= 1
 	else:
 		inventory.items.erase(uid)
-	inventory.offers.clear()
-	inventory.offer_weapon = ""
+	gold += value
 	notify_inventory_changed()
 	return true
 

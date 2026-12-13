@@ -1,0 +1,5 @@
+merchant_chibi.png, traveler_chibi.png
+Derived from "16x16 Chibi RPG character builder v3" (human-townsfolk-premade) by Emcee Flesher
+https://opengameart.org/content/16x16-chibi-rpg-character-builder-v3
+License: CC-BY 4.0. Cropped and scaled 16x (nearest-neighbor).
+Contains some work by BilouMaster: https://opengameart.org/content/rpg-asset-pack

@@ -1,6 +1,8 @@
 class_name PlayerHUD
 extends CanvasLayer
 
+const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
+const CHEST_TOAST_LIMIT := 3
 const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
 
 const STATUS_ICONS := preload("res://scripts/status_icons.gd")
@@ -88,6 +90,7 @@ var _rage_art: METER
 var _tween: Tween
 var _player: BaseCharacter
 var _rage_bar: ProgressBar
+var _rage_ready_label: Label
 var _rage_label: Label
 var _rage_value_label: Label
 var _skill_points_label: Label
@@ -124,6 +127,8 @@ var _book_badge: Label
 var _notice_tween: Tween
 var _skill_bar_frame: Control
 var _settings_gear: Button
+var _chest_toasts: VBoxContainer
+var _pending_chest_items: Array[String] = []
 var _menu_shortcuts: Control
 var _potion_hud: Control
 var _viewport_ui_scale := 1.0
@@ -175,6 +180,7 @@ func _ready() -> void:
 		_build_quick_item()
 		_build_potion_hud()
 		_build_settings_gear()
+		_build_chest_toasts()
 		_apply_viewport_layout()
 		GameManager.inventory_changed.connect(_refresh_quick_item)
 		GameSettings.changed.connect(_refresh_quick_item)
@@ -229,6 +235,83 @@ func _build_settings_gear() -> void:
 	_settings_gear.pressed.connect(PauseMenu.open_gameplay_pause)
 	_settings_gear.draw.connect(_draw_settings_gear)
 	add_child(_settings_gear)
+
+
+func _build_chest_toasts() -> void:
+	_chest_toasts = VBoxContainer.new()
+	_chest_toasts.name = "ChestReceipts"
+	_chest_toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_chest_toasts.add_theme_constant_override("separation", 3)
+	add_child(_chest_toasts)
+	_chest_toasts.resized.connect(_layout_chest_toasts)
+	GameManager.chest_item_received.connect(_on_chest_item_received)
+
+
+func _on_chest_item_received(_reward_key: String, item_id: String) -> void:
+	_pending_chest_items.append(item_id)
+	_show_chest_receipts()
+
+
+func _show_chest_receipts() -> void:
+	while _chest_toasts.get_child_count() < CHEST_TOAST_LIMIT and not _pending_chest_items.is_empty():
+		var item_id: String = _pending_chest_items.pop_front()
+		var tier := GameManager.weapon_evolution_tier()
+		var item := ITEM_CATALOG.item(item_id, tier)
+		var panel := PanelContainer.new()
+		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var skin := StyleBoxFlat.new()
+		skin.bg_color = Color("242032ee")
+		skin.border_color = HUD_GOLD
+		skin.set_border_width_all(1)
+		skin.set_corner_radius_all(3)
+		skin.content_margin_left = 6
+		skin.content_margin_right = 6
+		skin.content_margin_top = 3
+		skin.content_margin_bottom = 3
+		panel.add_theme_stylebox_override("panel", skin)
+		var row := HBoxContainer.new()
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_theme_constant_override("separation", 5)
+		panel.add_child(row)
+		var icon := TextureRect.new()
+		icon.texture = ITEM_CATALOG.texture(item_id, false, tier)
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.custom_minimum_size = Vector2(15, 15)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(icon)
+		var caption := Label.new()
+		caption.text = str(item.get("name", item_id))
+		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		caption.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
+		caption.add_theme_font_size_override("font_size", 14)
+		caption.add_theme_color_override("font_color", MOBILE_ART.GOLD)
+		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(caption)
+		_chest_toasts.add_child(panel)
+		var fade := panel.create_tween()
+		fade.tween_interval(2.3)
+		fade.tween_property(panel, "modulate:a", 0.0, 0.35)
+		fade.tween_callback(_dismiss_chest_receipt.bind(panel))
+
+
+func _dismiss_chest_receipt(panel: PanelContainer) -> void:
+	_chest_toasts.remove_child(panel)
+	panel.queue_free()
+	_show_chest_receipts()
+
+
+func _layout_chest_toasts() -> void:
+	if _chest_toasts == null:
+		return
+	var viewport := get_viewport().get_visible_rect().size / _viewport_ui_scale
+	var width := minf(172.0, viewport.x * 0.29)
+	_chest_toasts.custom_minimum_size.x = width
+	_chest_toasts.size = Vector2(width, _chest_toasts.get_combined_minimum_size().y)
+	var clearance := viewport.y * 0.35 if _using_mobile_hud else 36.0
+	_chest_toasts.position = Vector2(viewport.x - width - 12.0, _settings_gear.position.y - clearance - _chest_toasts.size.y)
 
 
 func _draw_settings_gear() -> void:
@@ -1093,6 +1176,18 @@ func _configure_rage_meter() -> void:
 	_rage_value_label.name = "RageValue"
 	_rage_bar.add_child(_rage_value_label)
 	_meter_text(_rage_value_label, true)
+	_bind_meter_hover(_rage_bar, _rage_label, _rage_value_label)
+	_rage_ready_label = Label.new()
+	_rage_ready_label.text = "✦ Tuyệt kỹ sẵn sàng"
+	_rage_ready_label.position = Vector2(3, meter.size.y + 2)
+	_rage_ready_label.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
+	_rage_ready_label.add_theme_font_size_override("font_size", 9)
+	_rage_ready_label.add_theme_color_override("font_color", Color("ffe2a0"))
+	_rage_ready_label.add_theme_color_override("font_outline_color", Color("171019"))
+	_rage_ready_label.add_theme_constant_override("outline_size", 2)
+	_rage_ready_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rage_ready_label.hide()
+	meter.add_child(_rage_ready_label)
 
 
 func _refresh_rage_label() -> void:
@@ -1103,8 +1198,7 @@ func _refresh_rage_label() -> void:
 	if _rage_ready_state == int(ready):
 		return
 	_rage_ready_state = int(ready)
-	_rage_label.text = "TUYỆT KỸ SẴN SÀNG" if ready else "NỘ KHÍ"
-	_rage_label.add_theme_font_size_override("font_size", 8 if ready else 9)
+	_rage_ready_label.visible = ready
 	_rage_art.charged = ready
 
 
@@ -1122,6 +1216,7 @@ func _apply_viewport_layout() -> void:
 		var beside_attack := _using_mobile_hud and viewport_size.x > viewport_size.y
 		_settings_gear.size = Vector2.ONE * (25.0 if beside_attack else 30.0)
 		_settings_gear.position = (viewport_size - Vector2.ONE * 3.0) / _viewport_ui_scale - _settings_gear.size
+	_layout_chest_toasts()
 	if _level_notice_canvas != null:
 		_level_notice_canvas.transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
 	if _experience_canvas != null:
@@ -1283,12 +1378,28 @@ func _meter_text(label: Label, value: bool) -> void:
 	label.add_theme_font_override("font", font)
 	label.add_theme_font_size_override("font_size", 10 if value else 9)
 	label.add_theme_color_override("font_color", Color("fff4df"))
+	label.add_theme_color_override("font_outline_color", Color("191020"))
+	label.add_theme_constant_override("outline_size", 2)
 	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	label.offset_left = bar_size.x - 66 if value else 34
 	label.offset_right = -14 if value else -70
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if value else HORIZONTAL_ALIGNMENT_LEFT
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _bind_meter_hover(bar: Control, title: Label, value: Label) -> void:
+	title.hide()
+	value.hide()
+	bar.mouse_filter = Control.MOUSE_FILTER_PASS
+	bar.mouse_entered.connect(func() -> void:
+		title.show()
+		value.show()
+	)
+	bar.mouse_exited.connect(func() -> void:
+		title.hide()
+		value.hide()
+	)
 
 
 func _build_label() -> void:
@@ -1301,6 +1412,7 @@ func _build_label() -> void:
 	_label = Label.new()
 	_bar.add_child(_label)
 	_meter_text(_label, true)
+	_bind_meter_hover(_bar, title, _label)
 	_health_icon = TextureRect.new()
 	_health_icon.name = "HealthIcon"
 	_health_icon.texture = HEALTH_ICON
