@@ -23,6 +23,9 @@ func _ready() -> void:
 	arcana.name = "ArcanaRewards"
 	add_child(arcana)
 	GameManager.register_stage(self)
+	var cracks := preload("res://levels/objects/floor_cracks.gd").new()
+	cracks.name = "FloorCracks"
+	add_child(cracks)
 	var mentor := preload("res://ui/mentor_guide.gd").new()
 	mentor.name = "MentorGuide"
 	add_child(mentor)

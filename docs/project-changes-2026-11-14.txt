@@ -38225,3 +38225,14 @@ Baseline build3 at 4cdfd721a18b, empty index. Preserved uncommitted Fix-11 work,
 - Native Godot PC in a separate project/user directory with prepared progression as noted in validation. Existing vendor UID and Cheat Menu anchor warnings observed. No Web/export/deploy or changes to real saves, Git index, commits or push.
 - Verification: matched floor diagnostics 8/8 per mask variant, annex 53/53 including Continue and pre-existing seals, doorways 17/17, tower stairs and shelves 39/39, isolated New Game opening 9/9. The older prepared Tutorial fixture passes 70/72 with two initial movement assertions failing. The real menu-start fixture observes movement correctly. Logs and additional limitations are recorded in the same feature validation file.
 - Follow-up: native menu-start → sample checkpoint/wave → physical Exit1 → active Room2 passed 13/13. Mid-tutorial state was prepared. Locked walls resisted normal melee on B1 and B2 in two headless PC checks. An alternate repositioning run of the older practice fixture failed and is retained as tutorial-rerun.log. No Tutorial rules were changed to satisfy that fixture.
+
+2026-12-13 | Garden: cổng Basement và hàng rào cây | build3 cbe4a42 (chưa commit)
+- levels/level_1/garden.tscn: ẩn hình cửa phẳng của Door_from_basement (show_door_sprite = false), thêm MossyGate (mossy_magic_doorway, start_active) làm node con; logic chuyển màn giữ nguyên. Xóa toàn bộ ô GridMap World/Wall; thêm World/Hedge (168 bụi scenes/objects/bush.tscn) và World/HedgeBoundary (4 khối va chạm vô hình cao 6 m).
+- Ảnh hưởng chung: tường Garden không còn là GridMap nên không còn đi qua cơ chế làm mờ tường của camera.
+- Kiểm tra: Godot 4.7 trên bản sao import và render Garden, chụp ảnh tại output/garden-preview/. Chưa chơi thử (va chạm, bấm F qua cổng) và chưa chạy test. Chưa có người khác review.
+
+2026-12-13 | Vết nứt sàn cho Basement, Castle | build3 cbe4a42 (chưa commit)
+- levels/objects/floor_cracks.gd (mới): lúc màn chạy rải ảnh nứt lên sàn, khoảng 1 vết / 6 ô, seed cố định; bỏ qua tường, đồ vật có va chạm, ô lava/gai/magic. Đã bỏ mảng đất ở Garden theo yêu cầu (đã xóa ảnh dirt_*.png). Chỉ để nhìn, không va chạm.
+- assets/effects/floor_cracks/*.png (mới): 5 vết nứt, 2 lỗ vỡ, 32x32.
+- levels/stage.gd (dùng chung): thêm node FloorCracks. Áp dụng cho basement_1/2/3, castle, castle_b2, castle_summit.
+- Kiểm tra: Godot 4.7 trên bản sao, các màn nạp không lỗi script, đã xem ảnh chụp. Chưa chơi thử, chưa đo hiệu năng, chưa chạy test, chưa có người khác review.
