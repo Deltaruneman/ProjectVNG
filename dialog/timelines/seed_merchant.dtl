@@ -1,6 +1,8 @@
 label Greeting
 mushroom: Chào bạn! Bạn cần trợ giúp gì cho khu vườn?
 - Bắt chuyện
+    foxy: Có ai vừa đánh quái vừa làm vườn thật hả bác?
+    mushroom: Có. Cháu đang đứng trên luống của bác đấy.
     foxy: Tôi muốn trồng cây. Bạn chỉ tôi cách chăm vườn nhé!
     mushroom: Mỗi ô đất nhỏ trồng được một cây. Đến gần ô đất rồi nhấn F để gieo hạt.
     mushroom: Cây lớn sau 90 giây. Khi cây chín, canh ba nhịp để thu hoạch; đúng cả ba nhịp được thêm nông sản. Hạt và nông sản nằm trong túi Vật phẩm.

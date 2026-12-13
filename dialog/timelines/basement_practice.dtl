@@ -1,3 +1,4 @@
-mentor_book: Ta là Người Giữ Sách. Hãy làm theo hướng dẫn trên màn hình để mở cửa phòng tập.
+Elemental giơ Cuốn Sổ lên che mặt.
+mentor_book: Tôi chỉ dày bốn trang. Né sang bên.
 [signal arg="story_done"]
 [end_timeline]

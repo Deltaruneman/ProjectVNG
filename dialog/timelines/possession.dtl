@@ -1,11 +1,27 @@
-Bạn tỉnh dậy ở một nơi sâu thẳm. Cơ thể rã rời, bạn chỉ nhớ bản thân đang tìm kiếm thứ kho báu của hiền giả mà quyển sách ma thuật dẫn lối.
-label Offer
-Bạn có muốn tiếp tục hành trình không.
-- Có
+[signal arg="vn_01"]
+Elemental đang trên đường về nhà.
+[signal arg="vn_02"]
+Tấm biển ghi “ĐỪNG BƯỚC QUA”.
+[signal arg="vn_03"]
+Elemental đi vòng qua tấm biển.
+[signal arg="vn_04"]
+Rắc.
+[signal arg="vn_05"]
+Cái hố rộng hơn tấm biển.
+[signal arg="vn_06"]
+mentor_book: Cậu còn cử động được không?
+foxy: Còn.
+[signal arg="vn_07"]
+mentor_book: Tốt. Bên trái có con dao.
+[signal arg="vn_08"]
+foxy: Bên phải có con gì kìa.
+mentor_book: Ừ. Thế nên bên trái mới có con dao.
+[signal arg="vn_hide"]
+- Có — Đứng dậy
     [signal arg="story_accept"]
-    Lấy lại sự bình tĩnh, bạn bắt đầu khám phá tòa tháp này.
     [signal arg="story_done"]
     [end_timeline]
-- Không
+- Không — Nằm thêm
+    mentor_book: Nằm dịch sang trái một chút. Cái bên phải cũng biết đi.
     [signal arg="story_decline"]
     [end_timeline]

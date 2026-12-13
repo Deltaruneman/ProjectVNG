@@ -1,7 +1,7 @@
 {
 "@path": "res://addons/dialogic/Resources/character.gd",
 "@subpath": NodePath(""),
-&"display_name": "Người Giữ Sách",
+&"display_name": "Cuốn Sổ",
 &"description": "Flying tutorial guide using the existing boss and NPC dialogue flow.",
 &"color": Color(1, 0.88, 0.63, 1),
 &"default_portrait": "normal",

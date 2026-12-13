@@ -1,5 +1,9 @@
-foxy: Đây là...?
-foxy: Khu vườn của Đại Hiền Giả ư? Cây cối ở đây phát triển thật kỳ dị.
-foxy: Có ai đang chăm sóc khu vườn này sao?
 [signal arg="focus_gardener"]
+[signal arg="vn_12"]
+Bác làm vườn — Hạ dao xuống. Cải này bác mới trồng.
+[signal arg="vn_13"]
+foxy: Cháu ra ngoài rồi à?
+Bác làm vườn — Cháu ra vườn rồi. Hai việc ấy ở đây cách nhau một lâu đài.
+[signal arg="vn_14"]
+Bác làm vườn — Gặp tên cầm lưỡi hái thì lấy giúp bác cái xẻng. Cán có vạch đỏ.
 [end_timeline]

@@ -1,5 +1,5 @@
-necromancer: Đã lâu rồi không có ai vượt qua được đội quân của ta.
-necromancer: Chừng nào ta còn đứng đây, ngươi sẽ không bước qua cánh cửa kia.
-foxy: Vậy thì ta sẽ tự mình hạ ngươi và mở nó.
+foxy: Sao ông nhiều nét hơn nguyên đội lính cộng lại vậy?
+necromancer: Để ngươi biết ai chỉ huy.
+foxy: Biết rồi. Tôi đánh ông trước.
 [signal arg="story_done"]
 [end_timeline]

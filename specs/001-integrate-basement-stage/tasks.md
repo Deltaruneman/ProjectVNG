@@ -3902,3 +3902,16 @@ Final Web packaging refinement before edit: production export revealed scenes/de
 [x] Static diagnosis: normal attack used sword-slash absent from oldwarmup; source deliberately holds pose/movement45ms ordinary/65ms finisher after hits. No timing tuning; distinguish intentional feedback from actual dropped frames.22uncompressed MegaKit textures (entire-library RGBA estimate310MiB, not live memory) and2warmup sheets>2000px justify further asset work; blind Import Size Limit would invalidate pixel atlas rectangles/pivots.
 [ ] Physical Android/iPhone/Safari, cold/warm sustained combat frame-time, actual VRAM/RAM, natural campaign/legacy basement routing and independent owner/reviewer acceptance remain unverified. Texture/material changes with Lam/Quan and atlas/cache-budget work deferred; no invented sign-off or guaranteed4xFPS/memory-saving claim.
 Known diagnostics retained: vendor UID/anchor/duplicate snapshot UID warnings; native/browser shutdown GL/font/texture/RID/ObjectDB/retained-resource diagnostics. Earlier obsolete dev-preview inheritance export error absent after final preview exclusion. Legacy FIRST_STAGE/basement_b3 references unchanged; no unrelated map fix. Earlier setup import/template failures and71/72results retained as historical; final selected runtime no Script/Parse/Compile/Shader Error. No production save/settings/cache hand edit/discard, generator, staging/commit/push or publication. Full file inventory/purposes and conditions: docs/validation/mobile-web-optimization-2026-12-13/manifest.json and README.md. Final whitespace check follows final docs.
+
+## 2026-12-13 · Main 9 visual novel
+- [x] User-requested dialogue and four illustrated scenes. Presentation integration spans Lam/Quan stage progression, Bao player dialogue and Duy boss events. Check original choices, release artwork and retain the build3 ending. Full campaign and independent review pending.
+
+## 2026-12-13 · Elemental VN 39
+- [x] Wire 39 dialogue frames across nine scenes.
+- [ ] Art revision pending. User requested a pause to review consistency and consider original game sprites or single-frame generation.
+
+## 2026-12-13 · Sprite opening trial
+- [x] Render VN 01–05 with the original neutral Elemental sheet. Leave 06–39 unchanged pending feedback.
+
+## 2026-12-13 · Elemental sprite continuation
+- [x] Replace draft art in VN 06–39 with game sprites following the approved opening. Retain timeline IDs, choices and progress. Visual review of the new scenes pending.

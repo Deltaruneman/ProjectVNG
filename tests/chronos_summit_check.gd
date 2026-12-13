@@ -8,6 +8,20 @@ var boss
 var hero
 
 
+func finish_story(flag: String) -> void:
+	var dialogue := root.get_node("Dialogic")
+	for i in 600:
+		if manager.flags.get(flag, false):
+			break
+		if dialogue.current_timeline != null:
+			if dialogue.current_state == 1:
+				dialogue.Text.skip_text_reveal()
+			elif dialogue.current_state == 0:
+				dialogue.handle_next_event()
+		await ticks(2)
+	check(manager.flags.get(flag, false) and stage.get_node("ArcanaStory").picture == null, flag + " completes and releases artwork")
+
+
 func run() -> void:
 	if not OS.has_environment("CHRONOS_TRIAL"):
 		quit(3)
@@ -36,10 +50,13 @@ func run() -> void:
 	for i in 360:
 		var choice = dialogue.Choices.get_choice_button(1)
 		if choice != null and choice.is_visible_in_tree() and not choice.disabled:
-			await ticks(10)
+			await ticks(30)
 			dialogue.Choices.select_choice(1)
-			chose = true
-			break
+			await ticks(3)
+			if mist._accepted:
+				chose = true
+				break
+			continue
 		if dialogue.current_state == 1:
 			dialogue.Text.skip_text_reveal()
 		elif dialogue.current_state == 0 and dialogue.current_timeline != null:
@@ -62,6 +79,7 @@ func run() -> void:
 	await capture("chronos-landing")
 	await walk(PackedVector3Array([hero.global_position, Vector3(0, 1.1, 4.4)]), "physical terrace-to-arena route")
 	hero.set_physics_process(true)
+	await finish_story("story_chronos_arrival")
 	await ticks(3)
 	check(boss.active and not stage.gate.get_node("Barrier").disabled, "arena activates boss and seals entry")
 	check(boss.sprite.texture != null and boss.has_node("BossHUD"), "approved sprite and native health HUD")
@@ -180,6 +198,18 @@ func run() -> void:
 	check(save.flags.get(CLEAR, false) and manager.collected_exp_points.has("floor_clear:castle_summit"), "victory and unique floor reward persist")
 	check(save.checkpoint_progress.collected_exp_points.has("floor_clear:castle_summit"), "checkpoint rewind retains the earned reward")
 	await capture("chronos-victory")
+	await finish_story("story_chronos_ending")
+	var ending := stage.get_node("FinalEnding")
+	for i in 1000:
+		if ending._exit_button.visible:
+			break
+		await ticks(1)
+	check(ending._exit_button.visible, "ending reaches the exit button")
+	manager.change_stage(SUMMIT, "summit_from_b2", true)
+	stage = await loaded(SUMMIT)
+	if not is_instance_valid(stage):
+		return
+	check(not is_instance_valid(stage.boss) and stage.get_node("Victory").visible, "victory reload does not respawn boss")
 	await place(stage.get_node("Door_to_b2").global_position + Vector3(0, 0.1, 1.25))
 	await ticks(10)
 	await press_f()
@@ -187,9 +217,6 @@ func run() -> void:
 	if not is_instance_valid(stage):
 		return
 	check(stage.scene_file_path == B2, "native F return reaches Castle B2")
-	manager.change_stage(SUMMIT, "summit_from_b2", true)
-	stage = await loaded(SUMMIT)
-	check(not is_instance_valid(stage.boss) and stage.get_node("Victory").visible, "victory reload does not respawn boss")
 	print("CHRONOS SUMMIT ", checks - failures, "/", checks)
 	quit(1 if failures else 0)
 

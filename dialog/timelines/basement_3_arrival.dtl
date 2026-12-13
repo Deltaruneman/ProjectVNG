@@ -1,4 +1,5 @@
-foxy: Yên tĩnh quá. Chỉ có một nguồn ma lực ở giữa căn phòng kia.
-foxy: Hẳn đây là kẻ canh giữ lối ra. Ta nên chuẩn bị trước khi bước vào.
+mentor_book: Cổng sang Garden nằm sau phòng này.
+foxy: Garden. Có cây à?
+mentor_book: Có. Tôi đề nghị cậu lấy đó làm động lực.
 [signal arg="story_done"]
 [end_timeline]

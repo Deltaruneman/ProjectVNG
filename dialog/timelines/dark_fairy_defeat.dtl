@@ -1,6 +1,3 @@
-dark_fairy: Chết tiệt.
-dark_fairy: Ta đã không thể hoàn thành sứ mệnh của mình.
-dark_fairy: Linh hồn này sẽ được hiến tế. Cầu mong "Ngài" sẽ ban phước.
-Dark Fairy tan biến.
+Dark Fairy tan biến. Phong ấn dưới hầm cũng tan theo.
 [signal arg="story_done"]
 [end_timeline]

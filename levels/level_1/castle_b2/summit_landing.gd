@@ -66,12 +66,17 @@ func _physics_process(delta: float) -> void:
 	if not boss.active and offset.z > -7.1 and Vector2(offset.x, offset.z).length() < RADIUS - 0.5 \
 			and absf(offset.y) < 1.0 and player.is_on_floor() and player.health > 0 \
 			and not GameManager.is_changing() and not player.is_talking:
+		if not GameManager.flags.get("story_chronos_arrival", false):
+			$ArcanaStory.queue_scene("chronos_arrival")
+			return
 		_update_gate(true)
 		boss.begin_encounter(player)
 		$MentorGuide.set_process(false)
 		$MentorGuide.hide()
 	if not boss.active:
 		return
+	if boss.night and boss._transition_type == &"":
+		$ArcanaStory.say("night", "Elemental — Khoan. Sao ông ấy henshin được?\nCuốn Sổ — Ông ấy có sách riêng.")
 	_court_tint = _court_tint.lerp(NIGHT_STONE if boss.night else DAY_STONE, minf(1.0, delta * 3.0))
 	_court_material.set_shader_parameter("stone_tint", _court_tint)
 	var hour_angle := boss.hour_angle()

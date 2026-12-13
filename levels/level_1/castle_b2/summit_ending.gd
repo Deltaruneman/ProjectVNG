@@ -109,6 +109,13 @@ func _begin_ending() -> void:
 	await flight.finished
 	_sky_cycle_active = false
 	await get_tree().create_timer(0.55).timeout
+	# This finale already owns the player lock through the credits.
+	Dialogic.start("res://dialog/timelines/chronos_ending.dtl")
+	await Dialogic.timeline_ended
+	if not is_inside_tree():
+		return
+	GameManager.flags["story_chronos_ending"] = true
+	GameManager.save_game()
 	await _fade_to_night()
 	await _show_thanks()
 	await _show_logo()

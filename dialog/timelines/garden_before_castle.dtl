@@ -1,2 +1,18 @@
-foxy: Cánh cửa này sẽ đưa mình đến đâu nhỉ?
+[signal arg="vn_15"]
+foxy: Này, cậu là sách phép mà. Có phép nào cho tôi henshin được không?
+[signal arg="vn_16"]
+mentor_book: Cậu biết tạo dáng chưa?
+[signal arg="vn_17"]
+Elemental lập tức vào thế.
+[signal arg="vn_18"]
+Người làm vườn ngừng tưới cây.
+mentor_book: Cậu tập lâu chưa?
+foxy: Từ lớp ba. Có phép đấy không?
+[signal arg="vn_19"]
+mentor_book: Không.
+[signal arg="vn_20"]
+Người làm vườn tưới tiếp.
+[signal arg="vn_hide"]
+mentor_book: Cứ yên tâm. Trong lâu đài có biển chỉ đường.
+foxy: Tôi cũng bắt đầu ngày hôm nay bằng một tấm biển.
 [end_timeline]

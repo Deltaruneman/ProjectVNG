@@ -14,6 +14,9 @@ extends Node3D
 
 
 func _ready() -> void:
+	var story := preload("res://dialog/arcana_story.gd").new()
+	story.name = "ArcanaStory"
+	add_child(story)
 	if get_node_or_null("Hud") == null:
 		add_child(preload("res://ui/hud.tscn").instantiate())
 	var arcana := preload("res://ui/arcana_rewards.gd").new()
