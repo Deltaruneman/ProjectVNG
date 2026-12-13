@@ -58,6 +58,7 @@ func run() -> void:
 	action.pressed = false
 	get_viewport().push_input(action, true)
 	check(await dialogue_choices(), "actual near-NPC interact reaches merchant dialogue choices")
+	check(Dialogic.Choices.get_current_question_info().choices.size() == 4, "Garden NPC shows four choices without a duplicate chat")
 	check(Dialogic.Choices.get_choice_button(1).text == "Trò chuyện" and Dialogic.Choices.get_choice_button(2).text == "Mua hạt giống", "Garden NPC keeps chat and seed shop")
 	check(Dialogic.Choices.get_choice_button(3).text == "Hướng dẫn" and Dialogic.Choices.get_choice_button(4).text == "Rời đi", "Garden NPC offers tutorial and exit")
 	Dialogic.Choices.select_choice(4)

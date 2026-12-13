@@ -179,6 +179,10 @@ directories/dch_directory={
 "undead_executioner": "res://dialog/characters/undead_executioner.dch"
 }
 directories/dtl_directory={
+"aside_art": "res://dialog/timelines/aside_art.dtl",
+"aside_portal": "res://dialog/timelines/aside_portal.dtl",
+"aside_slime": "res://dialog/timelines/aside_slime.dtl",
+"aside_web": "res://dialog/timelines/aside_web.dtl",
 "b1_clear": "res://dialog/timelines/b1_clear.dtl",
 "b1_recovery_npc": "res://dialog/timelines/b1_recovery_npc.dtl",
 "b1_recovery_npc_repeat": "res://dialog/timelines/b1_recovery_npc_repeat.dtl",

@@ -25,13 +25,13 @@ func _ready() -> void:
 	set_process(false)
 	match stage.scene_file_path.get_file():
 		"basement_1.tscn":
-			stage.get_node("B1/Expansion/SlimeArena/DemonSlime").entered.connect(say.bind("slime", "Cuốn Sổ — Demon Slime từng được dùng để vệ sinh sàn.\nElemental — Nó đang vệ sinh luôn cả viên gạch.\nCuốn Sổ — Đó là lý do sàn ở đây thấp hơn một bậc."))
-			stage.get_node("B1/Room2").entered.connect(say.bind("art", "Elemental — Sao hai đứa cùng phe mà vẽ khác hẳn nhau?\nCuốn Sổ — Dev bảo nhìn là phân biệt được.\nElemental — Tôi tưởng tụi nó sắp đánh nhau."))
+			stage.get_node("B1/Expansion/SlimeArena/DemonSlime").set_meta(&"story_before_wave", "aside_slime")
+			stage.get_node("B1/Room2").set_meta(&"story_before_wave", "aside_art")
 		"basement_2.tscn":
 			stage.get_node("B2/Expansion/SealedArena/Warden").entered.connect(say.bind("warden", "Cuốn Sổ — Thấy lưỡi hái thì cúi. Cái xẻng thì hỏi ông bên lâu đài."))
 		"basement_3.tscn":
 			stage.get_node("B3/OvergrownPassage/BlockingWeb2").tree_exiting.connect(_web_removed)
-			stage.get_node("B3/ExitToGarden/MagicDoorway").activated.connect(say.bind("portal", "Cuốn Sổ — Lần đầu là bật. Lần hai là đi.\nElemental — Nãy giờ tôi chém cửa có tiến bộ nhanh hơn."))
+			stage.get_node("B3/ExitToGarden/MagicDoorway").activated.connect(queue_scene.bind("aside_portal"))
 		"castle.tscn":
 			stage.get_node("UndeadExecutionerReward").cleared.connect(queue_scene.bind("castle_shovel"))
 			stage.get_node("F2/Rooms/RoomC").cleared.connect(queue_scene.bind("castle_map"))
@@ -57,7 +57,26 @@ func _stairs() -> void:
 
 func _web_removed() -> void:
 	if is_inside_tree() and not GameManager.is_changing() and stage.get_node("B3/OvergrownPassage/BlockingWeb2").broken:
-		say("web", "Elemental — May mà con nhện chưa học làm cửa.")
+		queue_scene("aside_web")
+
+func before_wave(key: String) -> bool:
+	while is_inside_tree() and not GameManager.is_changing() and stage.player.health > 0.0:
+		if GameManager.flags.get("story_" + key, false):
+			return true
+		if Dialogic.current_timeline == null and stage.player.can_interact() and not get_tree().paused:
+			await _play_aside(key)
+			return is_inside_tree() and not GameManager.is_changing() and stage.player.health > 0.0
+		await get_tree().process_frame
+	return false
+
+func _play_aside(key: String) -> void:
+	var flag := "story_" + key
+	if GameManager.flags.get(flag, false):
+		return
+	# The original asides were consumed at presentation, including a skipped line.
+	GameManager.flags[flag] = true
+	GameManager.save_game()
+	await Conversation.play("res://dialog/timelines/" + key + ".dtl", stage.player)
 
 func say(key: String, text: String) -> void:
 	var flag := "story_aside_" + key
@@ -96,10 +115,14 @@ func _process(_delta: float) -> void:
 		return
 	set_process(false)
 	var key: String = pending.pop_front()
-	await Conversation.play("res://dialog/timelines/" + key + ".dtl", stage.player)
+	if key.begins_with("aside_"):
+		await _play_aside(key)
+	else:
+		await Conversation.play("res://dialog/timelines/" + key + ".dtl", stage.player)
+		if is_inside_tree():
+			GameManager.flags["story_" + key] = true
+			GameManager.save_game()
 	if is_inside_tree():
-		GameManager.flags["story_" + key] = true
-		GameManager.save_game()
 		set_process(not pending.is_empty())
 
 func _clear_picture() -> void:

@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://csctj3evy3hmv"]
 
+[ext_resource type="PackedScene" path="res://levels/objects/spike_tile/spike_tile.tscn" id="fix13_spike"]
+[ext_resource type="PackedScene" path="res://levels/objects/lava_tile/lava_tile.tscn" id="fix13_lava"]
 [ext_resource type="PackedScene" path="res://levels/objects/doorway_samples/summit_sun_arch.tscn" id="fix12_sun_arch"]
 [ext_resource type="PackedScene" path="res://levels/objects/floor_merchant.tscn" id="fix11_merchant"]
 [ext_resource type="MeshLibrary" uid="uid://dqaig1e07t6kk" path="res://levels/level_1/castle_b2/sky_floor_tiles.tres" id="2_bic5c"]
@@ -2144,3 +2146,48 @@ bounds_padding = Vector3(4, 3, 4)
 [node name="RouteGuide" type="Node3D" parent="." unique_id=1806507181]
 script = ExtResource("n232_route")
 castle_b2 = true
+
+[node name="FloorHazards" type="Node3D" parent="Rooms/Hall"]
+
+[node name="LavaWest" parent="Rooms/Hall/FloorHazards" instance=ExtResource("fix13_lava")]
+position = Vector3(15, 1.02, 44)
+
+[node name="SpikeEast" parent="Rooms/Hall/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(25, 1.02, 45)
+
+[node name="FloorHazards" type="Node3D" parent="Rooms/Armory"]
+
+[node name="SpikeWest" parent="Rooms/Armory/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(-15, 1.02, 43)
+
+[node name="LavaNorth" parent="Rooms/Armory/FloorHazards" instance=ExtResource("fix13_lava")]
+position = Vector3(-12, 1.02, 37)
+
+[node name="FloorHazards" type="Node3D" parent="Rooms/Archives"]
+
+[node name="LavaWest" parent="Rooms/Archives/FloorHazards" instance=ExtResource("fix13_lava")]
+position = Vector3(45, 1.02, 44)
+
+[node name="SpikeEast" parent="Rooms/Archives/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(58, 1.02, 44)
+
+[node name="FloorHazards" type="Node3D" parent="Rooms/Observatory"]
+
+[node name="LavaWest" parent="Rooms/Observatory/FloorHazards" instance=ExtResource("fix13_lava")]
+position = Vector3(16, 1.02, 11)
+
+[node name="SpikeSouth" parent="Rooms/Observatory/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(20, 1.02, 20)
+
+[node name="FloorHazards" type="Node3D" parent="Rooms/Sanctum"]
+
+[node name="SpikeWest" parent="Rooms/Sanctum/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(47, 1.02, 12)
+
+[node name="LavaEast" parent="Rooms/Sanctum/FloorHazards" instance=ExtResource("fix13_lava")]
+position = Vector3(57, 1.02, 15)
+
+[node name="FloorHazards" type="Node3D" parent="."]
+
+[node name="LavaEntryHallway" parent="FloorHazards" instance=ExtResource("fix13_lava")]
+position = Vector3(17, 1.02, 65)

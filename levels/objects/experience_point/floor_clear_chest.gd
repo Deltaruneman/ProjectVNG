@@ -10,6 +10,7 @@ const CATALOG := preload("res://scripts/item_catalog.gd")
 const DROP := preload("res://levels/objects/experience_point/chest_pickup.tscn")
 const OFFSCREEN_INDICATOR := preload("res://ui/chest_offscreen_indicator.gd")
 const KAYKIT_CHEST := preload("res://assets/vendor/KayKit_Dungeon/Assets/gltf/chest_gold.gltf")
+const REWARD_FINISH := preload("res://levels/objects/experience_point/reward_chest.gdshader")
 const OPEN_LID_ANGLE := -76.0
 const OPEN_FRAME_SECONDS := 0.09
 const OPEN_TEXTURE := preload("res://assets/sprites/object/chest/chest_gold_open_05.png")
@@ -58,17 +59,32 @@ func _setup_visual() -> void:
 	while stage != null and not stage is Stage:
 		stage = stage.get_parent()
 	if stage == null or not stage.get_meta(&"kaykit_reward_chest", false):
+		_apply_gold_finish($Visual/Model)
 		return
 	var model := KAYKIT_CHEST.instantiate() as Node3D
 	_kaykit_lid = model.find_child("chest_gold_lid", true, false) as Node3D
 	if _kaykit_lid == null:
 		model.free()
+		_apply_gold_finish($Visual/Model)
 		return
 	model.name = "KayKitChest"
 	model.rotation_degrees.y = -25.0
 	add_child(model)
+	_apply_gold_finish(model)
 	$Sprite3D.hide()
 	$Visual.hide()
+
+func _apply_gold_finish(model: Node3D) -> void:
+	for mesh_node in model.find_children("*", "MeshInstance3D", true, false):
+		var part := mesh_node as MeshInstance3D
+		for surface in part.mesh.get_surface_count():
+			var original := part.get_active_material(surface) as StandardMaterial3D
+			if original == null or original.albedo_texture == null:
+				continue
+			var finish := ShaderMaterial.new()
+			finish.shader = REWARD_FINISH
+			finish.set_shader_parameter("chest_texture", original.albedo_texture)
+			part.set_surface_override_material(surface, finish)
 
 func _key() -> String:
 	return "chest_loot:" + chest_id

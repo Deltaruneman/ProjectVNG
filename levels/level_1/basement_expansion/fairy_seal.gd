@@ -10,9 +10,12 @@ func _ready() -> void:
 	$SealLabel.font = preload("res://ui/ui_fonts.gd").BODY
 	$SealLabel.font_size = 28
 	$SealLabel.width = 420.0
-	$SealLabel.position.y = 5.0
+	# Both annex entrances face the public approach on the +X side.
+	$SealLabel.position = to_local(global_position + Vector3(3.3, 4.6, 0))
 	$SealLabel.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	$SealLabel.no_depth_test = true
+	$SealLabel.render_priority = 8
+	$SealLabel.outline_render_priority = 7
 	_build_seal_effect()
 	_sync()
 

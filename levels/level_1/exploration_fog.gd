@@ -13,6 +13,7 @@ var _connector_doors: Array[HIDDEN_PASSAGE] = []
 var _visible_connectors: Array[HIDDEN_PASSAGE] = []
 var _connector_room_regions: Dictionary = {}
 var _edge_floor_owners: Dictionary[Vector3i, int] = {}
+var _corner_floor_owners: Dictionary[Vector3i, int] = {}
 var _visited_seeds: Dictionary = {}
 var _visited_key := ""
 var _lights: Dictionary = {}
@@ -119,6 +120,14 @@ func setup() -> void:
 			var region: int = _regions.regions.get(edges[edge], -1)
 			if _regions.points.has(edge) and region >= 0:
 				_edge_floor_owners[edge] = region
+		var walls := floor.grid.get_parent().get_node_or_null("Wall") as GridMap
+		if walls == null or floor.grid.get_parent().name != &"World":
+			continue
+		for point: Vector3 in floor.points:
+			var key: Vector3i = _regions.cell(point)
+			var owner: int = _regions.corner_floor_owner(key, walls)
+			if owner >= 0:
+				_corner_floor_owners[key] = owner
 	_build_annex_regions()
 	_room3_gates = _stage.get_node_or_null("B1/Room3/Gates")
 	_room3_threshold = _stage.get_node_or_null("B1/Room3/Trigger")
@@ -361,7 +370,7 @@ func _register_visual(instance_id: int) -> void:
 	_apply_visual_visibility(visual)
 
 func _is_static_visual(visual: VisualInstance3D) -> bool:
-	if bool(visual.get_meta("camera_wall_visual", false)): return true
+	if bool(visual.get_meta("camera_wall_visual", false)) or visual.is_in_group(&"floor_cracks"): return true
 	var decor := false
 	var ancestor: Node = visual
 	while ancestor != null and ancestor != _stage:
@@ -398,6 +407,11 @@ func _apply_visual_visibility(visual: VisualInstance3D) -> bool:
 func is_content_visible_at(point: Vector3) -> bool:
 	if _annex_locked(point): return false
 	return _visible_regions.has(_regions.region_at(point))
+
+func floor_decoration_region(point: Vector3) -> Vector2i:
+	# Points with this same key can share a draw batch before and after Fairy.
+	var annex := _annex_side(point) or _annex_cells.has(_regions.cell(point))
+	return Vector2i(_regions.region_at(point), int(annex))
 
 func _scan_visuals() -> void:
 	for visual in _stage_visuals():
@@ -469,6 +483,22 @@ func _update_visuals(_delta: float) -> void:
 	if refresh_static:
 		_visibility_due = false
 		_visible_wall_floor.clear()
+		# Physics may be paused through arrival dialogue before the camera has
+		# built its wall visuals. Resolve the authored wall footprint immediately.
+		for key: Vector3i in _regions.world_walls:
+			var wall: GridMap = _regions.world_walls[key]
+			if not (wall.get_parent() as Node3D).is_visible_in_tree():
+				continue
+			var point: Vector3 = _regions.points[key]
+			if _annex_locked(point):
+				continue
+			if _connector_contains(point, 5.1):
+				_visible_wall_floor[_cell_key(point)] = true
+				continue
+			for owner: int in _regions.wall_owners(key):
+				if _visible_regions.has(owner):
+					_visible_wall_floor[_cell_key(point)] = true
+					break
 		for visual in _visuals.keys():
 			var shown := _apply_visual_visibility(visual)
 			if shown and visual.is_visible_in_tree(): _reveal_wall_support(visual)
@@ -487,8 +517,14 @@ func _update_floor_masks() -> void:
 		var mask_changed := false
 		if floor.alpha.is_empty(): floor.alpha.resize(floor.points.size()); floor.alpha.fill(1.0)
 		for i in floor.points.size():
-			# Only entered areas and their exact wall footprint may clear the floor mask.
-			var next_alpha := 0.0 if not _annex_locked(floor.points[i]) and (is_visible_at(floor.points[i]) or _visible_wall_floor.has(_cell_key(floor.points[i]))) else 1.0
+			var point: Vector3 = floor.points[i]
+			var key: Vector3i = _regions.cell(point)
+			var corner_owner: int = _corner_floor_owners.get(key, -1)
+			var show_corner := corner_owner >= 0 and not _edge_floor_owners.has(key) \
+				and _visible_regions.has(corner_owner)
+			var shown := not _annex_locked(point) and (is_visible_at(point) \
+				or _visible_wall_floor.has(_cell_key(point)) or show_corner)
+			var next_alpha := 0.0 if shown else 1.0
 			if next_alpha == floor.alpha[i]: continue
 			floor.alpha[i] = next_alpha
 			floor.fog.multimesh.set_instance_color(i, Color(1,1,1,floor.alpha[i]))

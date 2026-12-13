@@ -5065,3 +5065,321 @@ Godot 4.7.2 Compatibility (ANGLE/Radeon 780M), copy of the working tree and per-
 - **Results.** Floor comparison 8/8 in both fog variants. Annex 53/53 includes reopening from both saved annex checkpoints, no premature F prompt with both sets ready, then opening after the first-wave clear method. Doors 17/17 includes the B2 mist choice back to Summit. Stair/Archives 39/39 includes invalid F, native up/down, stop and restart in both directions. The stairs objective panel and stop prompt remain visible during travel. The actual new-game opening 9/9 passed. The older prepared practice suite scored 70/72 with two initial movement assertions failing, then passed melee, dash, parry, Book, early claimed chest, Inventory, sample, death retry, Exit1 and completed-state reload. The fixture seeds chest receipt, skips both optional trap trials and uses the real HurtArea API to defeat the sample warrior.
 - **Boundaries.** Native scripts drive the PC game through isolated fixtures. No full human playthrough of both annex wave rooms or all Tutor steps. The precise viewpoint from DOCX image 2 is unverified. Existing vendor UID and Cheat Menu anchor warnings were present. No reviewer approval is recorded.
 - Follow-up: native menu-start → sample checkpoint/wave → physical Exit1 → active Room2 passed 13/13. Mid-tutorial state was prepared. Locked walls resisted normal melee on B1 and B2 in two headless PC checks. An alternate repositioning run of the older practice fixture failed and is retained as tutorial-rerun.log. No Tutorial rules were changed to satisfy that fixture.
+
+## Test-Fix-13 · A, C, D (2026-12-14 ICT)
+
+Windows Godot 4.7.2 Compatibility with ANGLE on a copy and a separate user
+directory for each run. Fixtures use authored stages, the native camera,
+input and physics. Earlier progression and the initial approach positions were
+prepared. Exit results and screenshots are in the session's `Fix-13-PC`
+directory. The DOCX supplies the symptoms and reference angles. The original
+save and exact camera positions were unavailable.
+
+### A · Floor render mask
+
+- **Arrival and dialogue.** `basement_2.tscn` → `B2/World/Floor` had 1,355
+  authored runtime cells across the first spawn sample, the actual arrival
+  timeline and the sample after it. It remained visible in the tree. Cells
+  including `(-4,0,3)` and `(-8,0,6)` retain item 26 and hit the Floor
+  collider once physics has synchronized. The baseline mask concealed the
+  wall footprint until the camera's physics pass created wall visuals
+  (0 supporting cells while speaking, 17 after). The fixed mask has 17
+  from the first sample. B3's actual arrival line from figure 12 shows the
+  same cause at `B3/World/Floor`, including `(10,0,-9)` and
+  `(11,0,-9)`. The fixed B3 sample has 26 supporting cells during the line.
+- **Persistent corners.** `B2/World/Floor` at `(-8,0,3)` and
+  `(-8,0,9)` in the lobby and `(14,0,15)` in the prison, and
+  `B1/World/Floor` at `(4,0,0)` and `(4,0,12)` have floor meshes and
+  collision. The wall-separated corner islands did not inherit the visible
+  room's mask. The floor-only rule clears those corners while keeping the
+  disconnected region IDs and saved discovery seeds. The authored B1 Room3
+  override keeps priority. Before visiting the B2 prison, its sampled corner
+  still had mask alpha 1. The locked annex remained fully concealed in the
+  fixture. Grounded native movement in the prison and B2 reload after visiting
+  B3 and B1 passed. The comparison verdict is 4/10 at baseline, 10/10 with the
+  change. See `A-san-truoc-sau.jpg`, `a-extended-before.log`, and
+  `a-verified.log`. The alternate first-sample render and earlier counts
+  are additionally in `a-before.log` and `a-after.log`.
+
+### C · Manual checkpoints
+
+- The baseline wrote `garden_start` on Garden arrival and later
+  `castle_start` on Castle arrival without F. These were genuine respawn
+  changes, and the Activated label was correctly reflecting that wrong
+  saved selection. There were separate auto-selection paths for contact
+  and nearest arrival. Garden and Castle use distinct authored IDs and the
+  rune material was already local per scene instance.
+- The updated fixture exercises the New Game API, waits for a usable
+  game state, travels via the normal stage loader, sends F to the actual
+  overlap area and invokes the game's Continue and respawn methods. It checks
+  the prompt and disk JSON before and after F at Garden and Castle F1 and
+  verifies real spawn positions. Garden retains its active label after
+  Continue and remains the respawn until Castle is chosen with F. Legacy
+  checkpoint matching and room-entry snapshot handling are unchanged in
+  source. The focused native result is 11/11. See `c-before.log` and
+  `c-verified.log`. The fixture prepares the early B1 tutorial state.
+
+### D · Directional ground clearance
+
+| Approach | Walk stop before → after, world Z | Native observations |
+| --- | ---: | --- |
+| Garden north, X 30 | 2.473 → 3.908 | The hedge stopped walk and dash before the fix while covering most of the sprite. The new ground band has the same new stop with both inputs. Also tested near the northwest corner. |
+| Garden south and north exterior | 37.258 → 37.258, −0.958 → −0.958 | The reference south edge and the outer face of the north hedge retain the original collision. The moss door's F area is reachable. The Castle door overlap and actual F transition passed 2/2. |
+| B1 south wall east of the doorway, X 25 | 22.705 → 21.558 | The original collision stopped the feet while the wall covered the lower sprite. The low band applies only to wall cells X 11–18 at grid Z 12. It also stops a near-edge approach. Both directions through the neighboring doorway at world X 17 crossed the wall line using walk and dash. |
+| Castle F1 south arena gate, exterior X 64 | 46.558 → 48.308 | The bars previously crossed the rendered sprite while the capsule was blocked. Walk and dash now stop in front of the bars at X 64 and near the corner at X 66.7. The open gate allowed both inputs through. |
+| Castle F1 south arena gate, interior X 64 | 44.957 → 44.957 | Both inputs still stop at the closed primary collider. An inside area makes the tall bars translucent while the actor is directly behind the gate, and the original material returns on exit. No extension reduces the arena's playable width. |
+
+See `D-va-cham-truoc-sau.jpg`, `d-before.log`,
+`d-before-basement-castle.log`, `d-after.log`, and the focused
+`d-final-arena.log`. The gate check passed 5/5, including opacity from outside,
+inside transparency with both colliders active, opaque restore on exit and the
+animated opening. The first D probe attempted to call the Door root instead of
+its F area. Castle movement probes also logged null physics space diagnostics
+from the existing boss presentation during scene startup and an enemy overlap
+callback getting a transform during shutdown. Both occur in the earlier probes.
+The final isolated gate fixture disables the boss presentation once the stage
+has loaded while testing the real animated gate.
+The reverse face of the solid B1 span has no supported local approach at
+the sampled X. The reverse doorway is tested. The rest of the arena gates
+and the full boss encounter were outside this verification. Vendor UID, Cheat
+Menu anchors and existing Player same-state warnings appeared. No real save,
+export, Git commit or push. No independent review is recorded.
+
+## Test-Fix-13 · B and E (2026-12-14 ICT)
+
+Windows Godot 4.7.2 Compatibility/ANGLE on a disposable project copy. Separate
+user directories and fixture saves per run. Captures, raw logs and the scratch
+fixtures are in the session's `Fix-13-PC/BE` folder.
+
+### B · HP and Rage HUD at arrival
+
+The Player-owned HUD enters the tree before Player initialization and the
+stage's arrival HP restoration. It receives health signals, but the prior
+handler used the gameplay fill tween for initialization and restoration too.
+The Basement arrival story disables stage processing before that tween can
+run. At B2, source HP was 5.7/10 and the label already held 57/100, while the
+visible fill stayed 3/10 during the timeline. B3 showed 3/10 with source 3.7/10
+and label 37/100. Rage was 37.5 departing B1 and 100 departing B2. Both loads
+started the new Player at zero Rage under the existing gameplay rule, and the
+HUD's zero fill matched the source. No change to Player stats, persistence,
+respawn, meter art or formatting.
+
+The HUD binds to its owning Player where available. It snaps to the stage and
+timeline snapshots, preserves the normal HP tween during gameplay, and applies
+changes immediately while processing is disabled. Dialogic's fullscreen UI
+owns the GUI hover target. During dialogue a passive observer updates only
+the meter labels from the pointer position and leaves input delivery alone.
+
+The rendered PC comparison passed 17/27 before the change and 27/27 after
+with the same fixture. At the stage registration sample and
+during both original dialogues the fills match 5.7/10 (57/100) and 3.7/10
+(37/100). Hover enters both bars during and after each timeline. A controlled
+local Rage gain during B2 dialogue shows 27.5/100 immediately. The Continue
+path restores 37/100 HP and zero Rage from the test checkpoint. A subsequent
+HP change displays 25/100 and the full Rage meter displays and hovers at
+100/100. Loadout and ultimate readiness keep their existing rules. The fixture
+prepares early progression and sets HP to isolate the presentation.
+See `B-hud-truoc-sau.jpg`, `b-comparison.log` and `b-complete.log`.
+
+### E · B1 Annex geometry in Compact and Expanded
+
+The baseline logged six unpaired B1 corner support cells near grid Z 9–10 even
+on a locked Annex. After Dark Fairy it drew another 67 detached support cells
+as a three-sided outline in the western footprint of `B1/World/Floor`.
+Some carry a wall-style color through projected wall keys. The renderer
+draws all of these rectangles from Floor cell data.
+Preview and live map use the same transforms, world boxes and key generation.
+The baseline had no duplicate current tile keys.
+
+Authored Mini Map exclusion rectangles on the B1 Floor GridMap remove exactly
+those 73 cells from the UI model before bounds calculation. The six valid
+western corridor cells at grid X -17/-16 and Z 20–22 remain gated by Dark
+Fairy. No Floor cell, collider, world reveal, door unlock or marker rule
+changed. B1/B2 public Annex counts before the boss are 0/0. From B3 after
+victory, B1 changes from 397 to 330 Annex cells and B2 stays 358. The same
+counts are seen in live Compact/Expanded after entering both areas.
+
+The native PC fixture passed 45/45. It uses the actual Fairy encounter,
+showcase, terminal damage through HurtArea, room clear and unlock. It opens
+both floor cards from B3 before travel, sends native F to enter B2 and again
+to enter B1, and verifies live Compact/Expanded in each Annex. It prepares the
+Warden-clear flag, skips unrelated Arcana reward selection and tests a secret
+with its own flag, without replaying the entire campaign or fighting Warden.
+See `E-mini-map-truoc-sau.jpg`, `e-baseline.log` and `e-final.log`.
+
+Early scratch B attempts exposed a direct SceneTree test using a typed Player
+reference before autoload registration, a baseline assertion comparing Rage
+with the HP formatter, and a missing explicit mouse-event cast under strict
+GDScript inference. These were corrected before the final runs. The first E
+baseline's unrelated reward UI paused Annex entry. The corrected fixture
+prepared the reward choice. Selected final logs have no script errors. The
+three changed runtime files match the trial copy by SHA-256.
+Existing vendor UID and Cheat Menu anchor diagnostics appear. No independent
+owner sign-off, real save writes, export, staging, commit or push.
+
+## Test-Fix-13 · F (2026-12-14 ICT)
+
+Windows Godot 4.7.2 Compatibility/ANGLE, separate project copy and user data.
+Figures 2 and 18 show the old duplicate Mushroom choice and the fourth seed
+card clipped by the list. The fixed dialogue keeps the original short chat
+under “Trò chuyện” and returns to the four-choice menu. Both shops lay out the
+four seed cards in two rows. The Tutorial arrow follows an available card.
+After confirmation the Garden marks one vacant plot and offers F in range.
+The fixture walks the player through the existing fence opening to the plot,
+then drives the real plot F prompt and Space rounds.
+
+The practice seed, plant record and yield belong to the current lesson.
+The wallet holds the exact price in play. Saved wallet and checkpoint
+snapshots record the post-lesson balance so Continue and scene exit cannot
+turn the practice charge into a lasting loss. The result shows the actual
+practice yield while regular Inventory, brewing and commerce see the original
+farm stock. Cancellation and completion clear lesson resources and release the
+hold once. The default plant grows in 90 seconds with 2.0-second timing
+rounds. Only practice uses 8 seconds and 3.2-second rounds. Targets, window
+width, Space keycap, F/Enter shortcuts and the three-hit bonus remain intact.
+
+| Isolated PC case | Available Gold before / during / after | Durable Garden stock and observed result |
+| --- | --- | --- |
+| Cannot afford, including a stale confirmation | 9 / 9 / 9 | No debit, seed or plant. Cards disabled and no purchase arrow at 9 Gold. |
+| Cancel with unplanted practice seed | 10 / 0 / 10 | Repeated cancel does not refund a second time. 3 broccoli seeds, 7 broccoli produce and the existing ordinary crop remain. |
+| Cancel while the practice plant grows | 20 / 10 / 20 | Only the practice plot is cleared. Existing ordinary crop record remains. |
+| Miss a harvest beat / hit all three | 24 / 14 / 24 in each run | Results show +1 and +2 Bông cải respectively. The original 7 produce and 3 seeds are unchanged throughout both runs. |
+| Continue with the practice plant active | 24 / 14 / 24 | Top-level and checkpoint gold are 24 on disk during the hold. Continue clears the practice plant and restores the original stock. |
+| Leave Garden through the Castle door while a practice plant grows | 20 / 10 / 20 | Native F travels to Castle. The new scene has the refunded balance, and the saved farm keeps 3 seeds, 7 produce and the original crop. |
+| Plant normally after the lesson | 24 / 24 / 24 | Ordinary seed stock 3 → 2. The fixture measures 90-second growth and the normal 2-second timing UI. |
+
+The 1280×720 rendered fixture passed 81/81. It waits for one practice plant
+to grow in real time and advances the fixture's planting timestamp for the
+second harvest. The 960×540 focused shop test passed 13/13 with both ordinary
+and Tutorial seed pages. The Garden-to-Castle exit check passed 18/18.
+The Garden trade regression passed 39/39, including
+the normal seed purchase, regular merchant and brewing entry points. The
+first working fixture used a zero-based choice index and later compared the
+whole crop dictionary before and after JSON converted integral values to
+floats. The final check compares the record fields, counts and timestamp.
+An earlier small-window run also tried to focus a button while closing its
+scene. Closing now clears the open flag before cancelling the modal.
+
+Evidence, saved fixture data and screenshots are in `Fix-13-PC/F`. See
+`f-release.log`, `f-small-release.log`, `f-exit-release.log` and
+`f-trade.log`. Vendor
+UID, Cheat Menu anchor and existing player same-state diagnostics can appear.
+The fixture prepares Gold and stock and does not cover a full campaign or
+physical mobile input. Original saves, export configuration and Git index
+were not changed. No independent review or sign-off.
+
+## Test-Fix-13 · H, I, J
+
+References are figures 14 and 26 for H, 9–10 for I, and 11 for J. The
+Windows Godot 4.7.2 Compatibility/ANGLE run uses a disposable project and
+fresh user directory. Evidence and the fixture are in `Fix-13-PC/HIJ`.
+
+| Case | Runtime evidence |
+| --- | --- |
+| H · Basement B3 | Real wave and boss introduction, then controlled terminal damage to Dark Fairy. The dropped key uses the local pointer in the room and the directional marker from the checkpoint. Continue restores the same landing. Native F grants exactly one key and removes the in-world cue and Mini Map marker. |
+| H · Basement B2 Forgotten Cache | The fixture prepares the existing Annex and secret flags. Same camera and room, with TreasureLight at its authored 1.8 energy for the brighter pair and 0.1 for the dimmer pair. Each before image uses the original atlas material and each after image uses the reward finish. Foxy presses F, the lid plays and the saved loot entry contains the original item roll. |
+| I · 1280×720 native Windows viewport | Real EXP took level 4 / 2 skill points to level 5 / 5 skill points. The banner showed LÊN CẤP 5 and +3 ĐIỂM KỸ NĂNG, and Foxy moved during the notice. A desktop presentation fixture also exercises Wave and the queued notice. |
+| I · 800×720 simulated narrow viewport on the same PC | Logical canvas 360×323. The real configured Wave 3/3 has display priority over a simultaneous level award. Level 6 and its real +3 follow, with the subtitle inside the viewport. A synthetic zero-delta UI event verifies that the subtitle is hidden. |
+| J · Basement B2 Room3 | Enter the authored final Wave with the first two bypassed, finish the native boss intro, observe spawn and walk, skill telegraph, nonlethal hit and death clearing Room3. Original body radius 0.35, hurtbox radius 0.75. Effective speed 2.86, cooldown 1.20 s and summon cap 3 in this fixture. Sprite pixel size 0.034 → 0.051. The comparison restores the original visual transform for the before shot at the same actor and camera position. The mint disc is a fixture-only floor reference. Floor ray y=1.01, actor origin y=1.02. |
+
+Two older headless suites could not complete. `exp_progression_check`
+expects the retired `spend_exp_point` API and older EXP thresholds.
+`quick_item_hud_check` reaches the banner call with its fixture HUD
+already freed. The dedicated Windows fixture covers the current level
+signal and game HUD. Vendor UID fallback and Cheat Menu anchor warnings
+remain. Earlier scratch runs included a fixture parse error and checks
+made before the existing boss, banner or Mini Map timing conditions were
+ready. The fixture prepares unrelated progression and is not a full
+campaign replay or a physical mobile test. No independent review,
+original save writes, export or Git index changes.
+
+`pc-d.log` completed 35/35 across H/I/J. `pc-final.log` then checked
+the Wave interruption/restart change and the key cue immediately after
+Continue. It passed 38/40, with two dependent walk assertions missing
+because that fixture placed Foxy inside the boss's casting range. The
+same run logged a Dialogic Choice error during a rapid Garden transition
+while all of its key assertions still passed. The dedicated
+`pc-encounter.log` used an approach position outside cast range and
+passed 23/23, including both walk assertions with the final HUD code.
+
+`pc-walk.log` passed 16/16. In the prepared post-Fairy B3 save, Foxy
+physically traveled from the checkpoint to the key, back to the
+checkpoint and back within F range along the existing corridor and
+room. The cue changed between the edge arrow and the local pointer,
+and F collected the key. This run also verified a normal real EXP
+award in the narrow viewport (level 7/12 points → 8/15) and a
+desktop real award queued behind the native Wave presentation
+(level 8/15 points → 9/18).
+
+## Test-Fix-13 · G, K, L, M
+
+Windows Godot 4.7.2 Compatibility/ANGLE with disposable user data. Review
+figures 1, 4, 13, 15, 16, 22, 23 and 28. Fixture source and captures are
+in `Fix-13-PC/GKLM`.
+
+| Timeline | Authoring hook | Speakers and runtime case |
+| --- | --- | --- |
+| `aside_art.dtl` | B1 Room2 entry, after the gate cue and before Wave 1 | Elemental, Cuốn Sổ, Elemental. Entered the native trigger, completed the dialogue and observed the wave and restored control. |
+| `aside_slime.dtl` | B1 SlimeArena entry before Wave 1/2 | Cuốn Sổ, Elemental, Cuốn Sổ. With the Annex open, entered the trigger, skipped through Dialogic's end handler and observed the first live wave. |
+| `aside_web.dtl` | B3 second blocking web breaks | Elemental. Native melee opened the web and started the dialogue once; the third web stayed independently breakable. |
+| `aside_portal.dtl` | B3 mossy portal first activation | Cuốn Sổ, Elemental. Native F activated the gate and kept the Mini Map marker. The next F after finishing the timeline reached Garden. |
+
+Elemental uses `foxy.dch` with `portraits/foxy.tres`. Cuốn Sổ uses
+`mentor_book.dch` with `portraits/mentor_book.tres`. The existing
+`story_aside_*` keys are consumed once at presentation, including skip.
+
+K uses QuandaLima's original `assets/effects/floor_cracks` artwork from
+`dac5e356`. The baseline generated zero marks in the three Basements
+in this native transition harness. Subsequent floor rays found the
+authored surfaces, so the revised pass waits for the loader to release
+stage collisions. The pass creates one batch per floor owner, texture
+and fog region/Annex side where needed. The dungeon layout and seed
+determine positions rather than the Player's current position. The
+decoration pass has no per-frame update.
+
+The B1 playtest entered and cleared Room2 through the real waves with
+assisted terminal damage. Foxy followed a playable route between the
+traps during the encounter with HP 10.0 → 10.0 and zero trap hits. Foxy
+subsequently traversed the hallway side lane at x≈72–73 past one Lava
+at (75, 1.02, 65), again with zero trap hits. Both trap types activated
+through proximity. The B1 opening Tutorial keeps its existing traps.
+
+| Map | Decorative cracks | Spike + Lava tiles | Hazard share |
+| --- | ---: | ---: | ---: |
+| Basement B1 | 85 | 13 | 13.27% |
+| Basement B2 | 99 | 14 | 12.39% |
+| Basement B3 (reference) | 30 | 2 | 6.25% |
+| Castle F1/F2 | 90 | 10 | 10.00% |
+| Castle B2 | 76 | 11 | 12.64% |
+| Summit | 12 | 0 | 0.00% |
+
+The denominator includes decorative and hazard cracks. B3 keeps its
+original hazard count and Summit has no added traps. Room boundaries,
+floor coverage and safe approach points take priority over an exact
+percentage. The 31 new tiles passed downward floor probes in all four
+edited scenes. The batched fixture found no instances assigned to a fog
+region or Annex side different from their batch anchor. Walking and
+combat coverage was focused on B1.
+
+The B1 Room2 sample used the same PC, 1280×720, camera and position
+for both 90-frame samples. Median frame interval was 41.943 ms before
+and 43.142 ms after. The 95th percentile was 47.579 and 49.164 ms.
+These are local rendered frame intervals and include more than GPU
+drawing time. See `k-before.log` and `k-batched.log`. The baseline
+and patched Castle path both logged existing shutdown physics-space
+diagnostics. Early fixture variants also used a merchant position
+outside F range or scored an EXP pickup as an enemy. The final gameplay
+run completed without those fixture errors.
+
+L was rendered at 1280×720 and 960×540. The seal caption appeared on
+the public side in front of the active rings. Native F opened the Garden
+shop, the tabs had equal compact widths and no icons, and keyboard
+selection switched from Buy to Sell. The display dialog used centered
+header and timer labels, and the fixture checked accept, cancel and
+timer rollback. The combined G/K/L gameplay fixture completed 47/47.
+
+M: `.fix7-reference/save-check-floor_merchant_check/FairyN203-Fix7/logs/godot.log`
+has no index entry or staged diff and no matching ignore rule. The file
+has real B2 Buy/Sell assertions followed by the old `evolution_tier`
+failure. This matches the broader Fix-7 regression entry above. Keep it
+as local diagnostic evidence, outside the index.

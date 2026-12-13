@@ -301,6 +301,7 @@ func _show_announcement(text: String) -> void:
 		get_tree().current_scene.add_child(_ui_layer)
 		_wave_label = Label.new()
 		_wave_label.name = "WaveAnnouncement"
+		_wave_label.add_to_group(&"wave_announcements")
 		_wave_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 		_wave_label.custom_minimum_size = Vector2(360, 70)
 		_wave_label.position = Vector2(-180, -35)

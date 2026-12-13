@@ -6,13 +6,19 @@ const HARVEST_TIMING := preload("res://ui/harvest_timing.gd")
 const HARVEST_ROUNDS := 3
 const GROW_SECONDS := 90.0
 const TUTORIAL_GROW_SECONDS := 8.0
+const TUTORIAL_ROUND_SECONDS := 3.2
 const SEED_OFFER := {"count": 1, "gold": 10}
-enum GardenLesson { OFF, BUY, PLANT, HARVEST }
+const INTERACTION_DISTANCE := 1.55
+enum GardenLesson { OFF, BUY, PLANT, GROW, HARVEST, TIMING, RESULT }
 var _lesson := GardenLesson.OFF
 var _tutorial_crop := ""
-var _tutorial_plot := ""
+var _tutorial_plot: Node3D
+# A practice seed and its harvest stay in this lesson, outside farm stock.
+var _tutorial_plant: Dictionary = {}
+var _tutorial_produce := 0
 var _lesson_overlay: PanelContainer
 var _lesson_label: Label
+var _lesson_marker: Label3D
 const FARM_KEY := "garden_farm_v1"
 const CROP_ROOT := "res://assets/vendor/free_pixel_farm_crops/crops/x1/"
 const GARDEN_SCENE := "res://levels/level_1/garden.tscn"
@@ -94,10 +100,20 @@ func _ready() -> void:
 	_make_merchant()
 	_make_ui()
 	if get_parent().scene_file_path == GARDEN_SCENE:
+		player.died.connect(_cancel_garden_lesson)
 		_build_lesson_overlay()
 	_update_crops()
 
 func _build_lesson_overlay() -> void:
+	_lesson_marker = Label3D.new()
+	_lesson_marker.name = "LessonPlotMarker"
+	_lesson_marker.text = "▼"
+	_lesson_marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_lesson_marker.no_depth_test = true
+	_lesson_marker.font_size = 56
+	_lesson_marker.outline_size = 10
+	_lesson_marker.modulate = ART.GOLD
+	add_child(_lesson_marker)
 	_lesson_overlay = PanelContainer.new()
 	_lesson_overlay.add_theme_stylebox_override("panel", ART.skin("panel-body", 8))
 	ui_root.add_child(_lesson_overlay)
@@ -121,17 +137,22 @@ func _center_lesson_overlay() -> void:
 
 func _lesson_message() -> String:
 	match _lesson:
-		GardenLesson.BUY: return "1/3  Mua một hạt giống."
-		GardenLesson.PLANT: return "2/3  Đến ô đất trống, nhấn F và gieo hạt %s." % NAMES[CROPS.find(_tutorial_crop)]
-		GardenLesson.HARVEST: return "3/3  Chờ cây lớn, nhấn F để thu hoạch."
+		GardenLesson.BUY: return "1/6  Chọn một thẻ hạt giống và xác nhận mua."
+		GardenLesson.PLANT: return "2/6  Theo mũi tên đến ô đất. Nhấn F để chọn hạt."
+		GardenLesson.GROW: return "4/6  Chờ cây hướng dẫn lớn."
+		GardenLesson.HARVEST: return "4/6  Cây đã chín. Đến ô có mũi tên và nhấn F."
 	return ""
 
 
 func _update_lesson_overlay() -> void:
 	if _lesson_overlay == null:
 		return
-	_lesson_overlay.visible = not opened and _lesson != GardenLesson.OFF
-	_lesson_label.text = _lesson_message()
+	var message := _lesson_message()
+	_lesson_overlay.visible = not opened and not message.is_empty()
+	_lesson_label.text = message
+	_lesson_marker.visible = _lesson_overlay.visible and _lesson != GardenLesson.BUY and is_instance_valid(_tutorial_plot)
+	if _lesson_marker.visible:
+		_lesson_marker.global_position = _tutorial_plot.global_position + Vector3.UP * 1.6
 	var font := _lesson_label.get_theme_font("font")
 	var measured := font.get_string_size(_lesson_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
 		_lesson_label.get_theme_font_size("font_size")).x + 2
@@ -147,11 +168,44 @@ func _start_garden_lesson() -> void:
 
 
 func _cancel_garden_lesson() -> void:
-	_lesson = GardenLesson.OFF
-	_tutorial_crop = ""
-	_tutorial_plot = ""
+	var close_lesson_panel := opened and _lesson != GardenLesson.OFF and (
+		(_lesson == GardenLesson.BUY and menu_page == "shop")
+		or (target_plot != null and target_plot == _tutorial_plot))
+	_clear_garden_lesson()
+	if close_lesson_panel:
+		_close()
 	_update_lesson_overlay()
 	_update_crops()
+
+
+func _clear_garden_lesson() -> void:
+	if _lesson != GardenLesson.OFF:
+		GameManager.release_garden_lesson_gold(self)
+	_lesson = GardenLesson.OFF
+	_tutorial_crop = ""
+	_tutorial_plot = null
+	_tutorial_plant.clear()
+	_tutorial_produce = 0
+
+
+func _nearest_empty_plot() -> Node3D:
+	var nearest: Node3D
+	var distance := INF
+	var origin := player.global_position
+	for plot in plots:
+		if not is_instance_valid(plot) or plot.is_queued_for_deletion() or data.plots.has(_plot_key(plot)):
+			continue
+		var candidate := origin.distance_squared_to(plot.global_position)
+		if candidate < distance:
+			distance = candidate
+			nearest = plot
+	return nearest
+
+
+func _plot_record(plot: Node3D) -> Dictionary:
+	if plot == _tutorial_plot and not _tutorial_plant.is_empty():
+		return _tutorial_plant
+	return data.plots.get(_plot_key(plot), {})
 
 
 func _make_merchant() -> void:
@@ -240,6 +294,7 @@ func _make_ui() -> void:
 	box.move_child(title, 0) # Keep merchant name/Gold visible while item rows scroll.
 	trade_tabs = HBoxContainer.new()
 	trade_tabs.name = "TradeTabs"
+	trade_tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_child(trade_tabs)
 	box.move_child(trade_tabs, 1)
 	for mode: String in ["buy", "sell"]:
@@ -248,11 +303,9 @@ func _make_ui() -> void:
 		var tab_caption := "Mua" if mode == "buy" else "Bán"
 		tab.text = ""
 		tab.toggle_mode = true
-		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tab.custom_minimum_size.y = 42
+		tab.custom_minimum_size = Vector2(172, 42)
 		tab.pressed.connect(_select_trade_tab.bind(mode))
 		trade_tabs.add_child(tab)
-		preload("res://ui/arcana_theme.gd").button_icon(tab,"gold" if mode == "sell" else "inventory")
 		var centered_text := Label.new()
 		centered_text.name = "CenteredText"
 		centered_text.text = tab_caption
@@ -311,7 +364,8 @@ func _layout_ui() -> void:
 		sell_dialog.size = Vector2(minf(480, ui_root.size.x - 48), 156)
 		sell_dialog.position = (ui_root.size - sell_dialog.size) * 0.5
 	shop_body.vertical = not trading or portrait
-	choices.columns = (2 if portrait else 3) if trading else 1
+	choices.columns = (2 if portrait or menu_page == "shop" else 3) if trading else 1
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER if menu_page == "shop" else ScrollContainer.SCROLL_MODE_AUTO
 	# ScrollContainer must reserve actual width for the one-column plot menu.
 	choices.custom_minimum_size.x = 0.0 if trading else maxf(220.0, minf(440.0, panel.size.x - 72.0))
 	shop_detail.visible = trading
@@ -522,6 +576,9 @@ func _process(delta: float) -> void:
 	if refresh_timer >= 0.5:
 		refresh_timer = 0.0
 		_update_crops()
+		if _lesson == GardenLesson.GROW and _crop_ready(_tutorial_plant):
+			_lesson = GardenLesson.HARVEST
+			_update_lesson_overlay()
 	if opened or talking or not player.can_interact():
 		hint.text = ""
 		return
@@ -533,17 +590,21 @@ func _process(delta: float) -> void:
 	elif near == $SeedMerchant:
 		hint.text = "F: Nói chuyện với thương nhân" if offers_trading() else "F: Nói chuyện với người làm vườn"
 	else:
-		var planted: Dictionary = data.plots.get(_plot_key(near), {})
+		var planted := _plot_record(near)
 		if planted.is_empty():
-			hint.text = "F: Chọn hạt và trồng"
+			hint.text = "F: Trồng hạt hướng dẫn" if near == _tutorial_plot else "F: Chọn hạt và trồng"
 		else:
 			hint.text = "F: Thu hoạch · 3 nhịp" if _crop_ready(planted) else "Đang lớn: %ds" % ceili(maxf(0.0, _crop_grow_seconds(planted) - _crop_age(planted)))
-			if _lesson == GardenLesson.HARVEST and _plot_key(near) == _tutorial_plot:
+			if near == _tutorial_plot:
 				hint.text = "Cây hướng dẫn · " + hint.text
 
 func _nearest() -> Node3D:
+	if is_instance_valid(_tutorial_plot):
+		var offset := _tutorial_plot.global_position - player.global_position
+		if Vector2(offset.x, offset.z).length() < INTERACTION_DISTANCE:
+			return _tutorial_plot
 	var nearest: Node3D = null
-	var best := 1.55
+	var best := INTERACTION_DISTANCE
 	for node: Node3D in plots + [$SeedMerchant]:
 		var p := node.global_position - player.global_position
 		var distance := Vector2(p.x, p.z).length()
@@ -603,10 +664,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if near == $SeedMerchant:
 		_open(null)
 	else:
-		var planted: Dictionary = data.plots.get(_plot_key(near), {})
+		var planted := _plot_record(near)
 		if planted.is_empty():
 			_open(near)
 		elif _crop_ready(planted):
+			if near == _tutorial_plot:
+				_lesson = GardenLesson.TIMING
 			_start_interaction()
 			_show_panel(near, "harvest")
 
@@ -688,6 +751,9 @@ func _plot_key(plot: Node3D) -> String:
 
 func _back() -> void:
 	var return_to_merchant := menu_page == "shop" and _lesson == GardenLesson.OFF
+	if menu_page == "shop" and _lesson == GardenLesson.BUY:
+		_cancel_garden_lesson()
+		return
 	_close()
 	if return_to_merchant:
 		_talk.call_deferred()
@@ -695,16 +761,21 @@ func _back() -> void:
 func _close() -> void:
 	if not opened:
 		return
-	_cancel_sell()
 	opened = false
+	_cancel_sell()
 	if is_instance_valid(timing):
 		timing.running = false
+	if _lesson == GardenLesson.RESULT:
+		_clear_garden_lesson()
+	elif _lesson == GardenLesson.TIMING and target_plot == _tutorial_plot:
+		_lesson = GardenLesson.HARVEST
 	panel.hide()
 	_finish_interaction()
 	_update_lesson_overlay()
 
 func _exit_tree() -> void:
 	requested_merchant_page = ""
+	_clear_garden_lesson()
 	if talking:
 		Dialogic.end_timeline(true)
 		_finish_interaction()
@@ -795,6 +866,13 @@ func _trade_item(action: String, id: String) -> void:
 	_request_buy(id)
 
 func _build_seed_choices() -> void:
+	if _lesson == GardenLesson.PLANT and target_plot == _tutorial_plot:
+		title.text = "3/6  Chọn hạt hướng dẫn"
+		var index := CROPS.find(_tutorial_crop)
+		var button := _panel_button("Hạt %s · 1" % NAMES[index], InventoryMenu._farm_icon("seeds", _tutorial_crop))
+		button.disabled = GameManager.has_checkpoint_conflict()
+		button.pressed.connect(_choose.bind(index))
+		return
 	title.text = "Chọn hạt để trồng"
 	var available := 0
 	for i in range(CROPS.size()):
@@ -836,17 +914,38 @@ func _service_header(caption: String, instructions: String) -> void:
 	shop_item_name.text = ""
 
 func _build_seed_shop() -> void:
-	_service_header("MUA HẠT GIỐNG", _lesson_message() if _lesson != GardenLesson.OFF else "Chọn hạt để xem giá và mua.")
+	var tutorial := _lesson == GardenLesson.BUY
+	_service_header("MUA HẠT GIỐNG", _lesson_message() if tutorial else "Chọn hạt để xem giá và mua.")
 	for index in CROPS.size():
 		var crop: String = CROPS[index]
 		var available := not GameManager.has_checkpoint_conflict() and not GameManager.is_changing() and GameManager.gold >= SEED_OFFER.gold
-		var card := _service_card(crop, "Hạt " + NAMES[index], InventoryMenu._farm_icon("seeds", crop), "Hạt giống", "Có %d hạt · Lớn sau 90 giây" % int(data.seeds.get(crop, 0)), available, "%d Vàng" % SEED_OFFER.gold, "MUA %d HẠT" % SEED_OFFER.count if available else ("THIẾU VÀNG" if GameManager.gold < SEED_OFFER.gold else "TẠM KHÓA"))
+		var summary := "Hạt hướng dẫn · Lớn sau %d giây" % TUTORIAL_GROW_SECONDS if tutorial else "Có %d hạt · Lớn sau 90 giây" % int(data.seeds.get(crop, 0))
+		var card := _service_card(crop, "Hạt " + NAMES[index], InventoryMenu._farm_icon("seeds", crop), "Hạt giống", summary, available, "%d Vàng" % SEED_OFFER.gold, "MUA %d HẠT" % SEED_OFFER.count if available else ("THIẾU VÀNG" if GameManager.gold < SEED_OFFER.gold else "TẠM KHÓA"))
 		card.name = "Seed_" + crop
 		card.pressed.connect(_choose.bind(index))
+		if tutorial and available:
+			var arrow := Label.new()
+			arrow.name = "LessonArrow"
+			arrow.text = "➜"
+			arrow.position = Vector2(10, 6)
+			arrow.add_theme_font_size_override("font_size", 23)
+			arrow.add_theme_color_override("font_color", ART.GOLD)
+			arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			card.add_child(arrow)
+	_update_seed_arrow()
+
+
+func _update_seed_arrow() -> void:
+	if _lesson != GardenLesson.BUY or menu_page != "shop":
+		return
+	for card in choices.get_children():
+		var arrow := card.get_node_or_null("LessonArrow") as Label
+		if arrow != null:
+			arrow.visible = card.get_meta("service_id") == shop_selection and not card.disabled
 
 func _service_card(id: String, caption: String, icon: Texture2D, category: String, summary: String, available: bool, cost: String, action: String) -> Button:
 	var card := MERCHANT_CARD.new()
-	card.configure(caption, icon, category, summary, 0, false, available, 1, cost, action, menu_page == "brew")
+	card.configure(caption, icon, category, summary, 0, false, available, 1, cost, action, menu_page in ["shop", "brew"])
 	card.set_meta("service_id", id)
 	card.disabled = not available
 	card.focus_mode = Control.FOCUS_ALL if available else Control.FOCUS_NONE
@@ -884,7 +983,8 @@ func _preview_service(id: String) -> void:
 		shop_item_price.text = "Mua: %d Vàng / %d hạt" % [SEED_OFFER.gold, SEED_OFFER.count]
 		shop_item_price.add_theme_color_override("font_color", ART.GOLD if GameManager.gold >= SEED_OFFER.gold else Color("f49186"))
 		shop_item_count.text = "Trong túi: %d hạt\nĐã thu hoạch: %d" % [int(data.seeds.get(id, 0)), _produce_count(id)]
-		shop_item_description.text = "Gieo trên một ô đất trống. Cây lớn sau 90 giây. Thu hoạch nhận 1 nông sản; đúng cả 3 nhịp nhận 2."
+		shop_item_description.text = "Hạt dành cho lượt hướng dẫn. Vàng được hoàn khi kết thúc." if _lesson == GardenLesson.BUY else "Gieo trên một ô đất trống. Cây lớn sau 90 giây. Thu hoạch nhận 1 nông sản; đúng cả 3 nhịp nhận 2."
+		_update_seed_arrow()
 	elif menu_page == "brew":
 		var definition := "healing_potion" if id == "moon_brew" else id
 		var info := _equipment_data(definition)
@@ -959,6 +1059,19 @@ func _buy_seed(crop: String) -> void:
 		trade_notice = "Không đủ vàng để mua hạt."
 		_refresh_menu()
 		return
+	if _lesson == GardenLesson.BUY:
+		var plot := _nearest_empty_plot()
+		if plot == null:
+			trade_notice = "Cần một ô đất trống để thực hành."
+			_refresh_menu()
+			return
+		if not GameManager.hold_garden_lesson_gold(self, SEED_OFFER.gold):
+			return
+		_tutorial_crop = crop
+		_tutorial_plot = plot
+		_lesson = GardenLesson.PLANT
+		_close()
+		return
 	var index := CROPS.find(crop)
 	shop_selection = crop
 	trade_notice = "Đã mua %d hạt %s." % [SEED_OFFER.count, NAMES[index]]
@@ -967,9 +1080,6 @@ func _buy_seed(crop: String) -> void:
 	_save()
 	GameManager.skill_progress_changed.emit()
 	_present_farm_reward("seeds", crop, SEED_OFFER.count, $SeedMerchant.global_position)
-	if _lesson == GardenLesson.BUY:
-		_lesson = GardenLesson.PLANT
-		_tutorial_crop = crop
 	_refresh_menu()
 
 
@@ -1059,35 +1169,54 @@ func _choose(index: int) -> void:
 		_pending_service = crop
 		_open_trade_confirmation("seed", "Mua %d hạt %s với %d Vàng?" % [
 			SEED_OFFER.count, NAMES[index], SEED_OFFER.gold])
-	elif menu_page == "plant" and is_instance_valid(target_plot) and not target_plot.is_queued_for_deletion() \
-			and plots.has(target_plot) and not data.plots.has(_plot_key(target_plot)) and int(data.seeds.get(crop, 0)) > 0:
+	elif menu_page == "plant":
+		_plant_seed(crop)
+
+
+func _plant_seed(crop: String) -> void:
+	if not is_instance_valid(target_plot) or target_plot.is_queued_for_deletion() \
+			or not plots.has(target_plot) or not _plot_record(target_plot).is_empty():
+		return
+	var record := {"crop": crop, "planted_at": Time.get_unix_time_from_system(), "timing_version": 2, "attempts": 0, "hits": 0}
+	if target_plot == _tutorial_plot:
+		if _lesson != GardenLesson.PLANT or crop != _tutorial_crop:
+			return
+		_tutorial_plant = record
+		_lesson = GardenLesson.GROW
+	else:
+		if int(data.seeds.get(crop, 0)) <= 0:
+			return
 		data.seeds[crop] = int(data.seeds[crop]) - 1
-		var key := _plot_key(target_plot)
-		data.plots[key] = {"crop": crop, "planted_at": Time.get_unix_time_from_system(), "timing_version": 2, "attempts": 0, "hits": 0}
-		if _lesson == GardenLesson.PLANT and crop == _tutorial_crop:
-			_lesson = GardenLesson.HARVEST
-			_tutorial_plot = key
+		data.plots[_plot_key(target_plot)] = record
 		_save()
-		_update_crops()
-		_close()
+	_update_crops()
+	_close()
 
 func _harvest(plot: Node3D) -> bool:
 	if not is_instance_valid(plot) or GameManager.has_checkpoint_conflict():
 		return false
-	var record: Dictionary = data.plots.get(_plot_key(plot), {})
+	var record := _plot_record(plot)
 	var crop := str(record.get("crop", ""))
 	if crop not in CROPS or not _crop_ready(record) or int(record.get("attempts", 0)) < HARVEST_ROUNDS:
 		return false
-	var count := 2 if int(record.get("hits", 0)) == HARVEST_ROUNDS else 1
+	var count := _harvest_yield(record)
+	if plot == _tutorial_plot:
+		_tutorial_produce = count
+		_tutorial_plant.clear()
+		_lesson = GardenLesson.RESULT
+		_update_crops()
+		return true
 	var key := _plot_key(plot)
 	data.produce[crop] = _produce_count(crop) + count
 	data.plots.erase(key)
-	if _lesson == GardenLesson.HARVEST and key == _tutorial_plot:
-		_cancel_garden_lesson()
 	_save()
 	_update_crops()
 	_present_farm_reward("produce", crop, count, plot.global_position)
 	return true
+
+
+func _harvest_yield(record: Dictionary) -> int:
+	return 2 if int(record.get("hits", 0)) == HARVEST_ROUNDS else 1
 
 func _save(inventory_changed: bool = false) -> void:
 	GameManager.flags[FARM_KEY] = data.duplicate(true)
@@ -1099,7 +1228,7 @@ func _save(inventory_changed: bool = false) -> void:
 func _update_crops() -> void:
 	for plot in plots:
 		var sprite: Sprite3D = sprites[_plot_key(plot)]
-		var record: Dictionary = data.plots.get(_plot_key(plot), {})
+		var record := _plot_record(plot)
 		var crop := str(record.get("crop", ""))
 		if crop not in CROPS:
 			sprite.texture = null
@@ -1123,7 +1252,7 @@ func _crop_ready(record: Dictionary) -> bool:
 
 
 func _crop_grow_seconds(record: Dictionary) -> float:
-	if _lesson == GardenLesson.HARVEST and is_same(record, data.plots.get(_tutorial_plot)):
+	if not _tutorial_plant.is_empty() and is_same(record, _tutorial_plant):
 		return TUTORIAL_GROW_SECONDS
 	return GROW_SECONDS
 
@@ -1131,7 +1260,7 @@ func _build_harvesting() -> void:
 	if not is_instance_valid(target_plot):
 		_close()
 		return
-	var record: Dictionary = data.plots.get(_plot_key(target_plot), {})
+	var record := _plot_record(target_plot)
 	var crop := str(record.get("crop", ""))
 	if crop not in CROPS or not _crop_ready(record):
 		_close()
@@ -1139,7 +1268,8 @@ func _build_harvesting() -> void:
 	if int(record.get("attempts", 0)) >= HARVEST_ROUNDS:
 		_finish_harvest(record)
 		return
-	title.text = "Thu hoạch %s · 3 nhịp" % NAMES[CROPS.find(crop)]
+	var tutorial := target_plot == _tutorial_plot
+	title.text = "%sThu hoạch %s · 3 nhịp" % ["5/6  " if tutorial else "", NAMES[CROPS.find(crop)]]
 	var instructions := Label.new()
 	instructions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	instructions.text = "Bấm khi vạch sáng vào vùng xanh. Luôn nhận 1 nguyên liệu; đúng cả 3 nhịp nhận 2. Có thể đóng và tiếp tục sau."
@@ -1148,6 +1278,8 @@ func _build_harvesting() -> void:
 	timing_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	choices.add_child(timing_status)
 	timing = HARVEST_TIMING.new()
+	if tutorial:
+		timing.round_seconds = TUTORIAL_ROUND_SECONDS
 	choices.add_child(timing)
 	timing.attempted.connect(_on_harvest_attempt)
 	var button := _panel_button("Canh nhịp · F / Enter / Space", InventoryMenu._farm_icon("produce", crop))
@@ -1161,7 +1293,7 @@ func _update_harvest_status(record: Dictionary, feedback: String = "") -> void:
 func _on_harvest_attempt(success: bool) -> void:
 	if not opened or menu_page != "harvest" or not is_instance_valid(target_plot) or GameManager.has_checkpoint_conflict() or not is_instance_valid(timing) or timing.running:
 		return
-	var record: Dictionary = data.plots.get(_plot_key(target_plot), {})
+	var record := _plot_record(target_plot)
 	if record.is_empty() or not _crop_ready(record) or int(record.get("attempts", 0)) >= HARVEST_ROUNDS:
 		return
 	record["attempts"] = int(record.get("attempts", 0)) + 1
@@ -1169,13 +1301,15 @@ func _on_harvest_attempt(success: bool) -> void:
 	if int(record.attempts) >= HARVEST_ROUNDS:
 		_finish_harvest(record)
 	else:
-		_save()
+		if target_plot != _tutorial_plot:
+			_save()
 		_update_harvest_status(record, "Đúng nhịp! · " if success else "Tiếp tục nhé · ")
 		timing.start_round(int(record.attempts))
 
 func _finish_harvest(record: Dictionary) -> void:
 	var crop := str(record.crop)
-	var before := _produce_count(crop)
+	var count := _harvest_yield(record)
+	var tutorial := target_plot == _tutorial_plot
 	if not _harvest(target_plot):
 		_close()
 		return
@@ -1186,9 +1320,11 @@ func _finish_harvest(record: Dictionary) -> void:
 		choices.remove_child(child)
 		child.queue_free()
 	timing = null
-	title.text = "Thông báo"
+	title.text = "6/6  Kết quả hướng dẫn" if tutorial else "Thông báo"
 	scroll.hide()
-	harvest_result.text = "Đã thu hoạch được +%d %s" % [_produce_count(crop) - before, NAMES[CROPS.find(crop)]]
+	harvest_result.text = "Đã thu hoạch được +%d %s" % [_tutorial_produce if tutorial else count, NAMES[CROPS.find(crop)]]
+	if tutorial:
+		harvest_result.text += "\nXong để hoàn vàng và thu lại nông sản hướng dẫn."
 	harvest_result.show()
 	close_button.text = "Xong · Esc"
 	close_button.grab_focus()

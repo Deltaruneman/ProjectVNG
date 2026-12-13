@@ -41,6 +41,7 @@
 [ext_resource type="Script" uid="uid://dsos6ucy8emxv" path="res://levels/level_1/basement_wall_collision_buffer.gd" id="wall_collision_buffer"]
 [ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="wave_spawner"]
 [ext_resource type="PackedScene" path="res://levels/level_1/b12_wide_doorway.tscn" id="wide_doorway"]
+[ext_resource type="Script" path="res://levels/level_1/b2_necromancer_visual.gd" id="necromancer_visual"]
 
 [sub_resource type="Environment" id="Env_basement"]
 background_mode = 1
@@ -338,6 +339,7 @@ monitorable = false
 shape = SubResource("BoxShape3D_6")
 
 [node name="Enemies" type="Node3D" parent="B2/Room3" unique_id=1573056064]
+script = ExtResource("necromancer_visual")
 metadata/note = "Đặt quái của phòng vào đây. Giết hết thì rào đỏ mở."
 
 [node name="SpawnPoints" type="Node3D" parent="B2/Room3" unique_id=744418579]
@@ -731,3 +733,27 @@ visible_with = NodePath("../../B2/Expansion/ForgottenCache")
 script = ExtResource("n195_region")
 display_name = "Đấu trường ngục quan"
 source_bounds = NodePath("../../B2/Expansion/SealedArena/Warden/Trigger/CollisionShape3D")
+
+[node name="FloorHazards" type="Node3D" parent="B2/Room1"]
+
+[node name="SpikeWest" parent="B2/Room1/FloorHazards" instance=ExtResource("spike_tile")]
+position = Vector3(11, 1.02, 11)
+
+[node name="LavaSouthEast" parent="B2/Room1/FloorHazards" instance=ExtResource("lava_tile")]
+position = Vector3(21, 1.02, 17)
+
+[node name="SpikeNorth" parent="B2/Room1/FloorHazards" instance=ExtResource("spike_tile")]
+position = Vector3(17, 1.02, 7)
+
+[node name="FloorHazards" type="Node3D" parent="B2/Room3"]
+
+[node name="LavaWest" parent="B2/Room3/FloorHazards" instance=ExtResource("lava_tile")]
+position = Vector3(71, 1.02, 81)
+
+[node name="SpikeEast" parent="B2/Room3/FloorHazards" instance=ExtResource("spike_tile")]
+position = Vector3(85, 1.02, 83)
+
+[node name="FloorHazards" type="Node3D" parent="B2"]
+
+[node name="SpikeHallway" parent="B2/FloorHazards" instance=ExtResource("spike_tile")]
+position = Vector3(43, 1.02, 25)

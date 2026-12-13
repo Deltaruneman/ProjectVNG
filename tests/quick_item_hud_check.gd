@@ -118,7 +118,7 @@ func _ready() -> void:
 	add_child(hud)
 	await frames(8)
 	await capture("baseline")
-	hud._on_level_gained(2)
+	hud._on_level_gained(2, 3)
 	await frames(2)
 	check(hud._level_notice.is_visible_in_tree() and hud._level_notice.modulate.a > 0.0, "level-up notice appears on its own visible canvas")
 	var initial_rage := hud._rage_bar.value

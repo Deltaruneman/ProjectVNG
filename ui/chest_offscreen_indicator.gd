@@ -7,6 +7,10 @@ var active := true
 var enemy_marker := false
 var marker_scale := 1.0
 var marker_color := Color("ffcf66")
+var marker_icon: Texture2D = CHEST_ICON
+var show_on_screen := false
+var marker_height := 0.9
+var require_visible_region := true
 var _edge_position := Vector2.ZERO
 var _direction := Vector2.UP
 
@@ -27,7 +31,7 @@ func _process(_delta: float) -> void:
 		visible = false
 		return
 	var stage := GameManager.current_stage
-	if is_instance_valid(stage) and stage.is_ancestor_of(target):
+	if require_visible_region and is_instance_valid(stage) and stage.is_ancestor_of(target):
 		var fog := stage.get_node_or_null("ExplorationFog")
 		if fog != null and not fog.is_content_visible_at(target.global_position):
 			visible = false
@@ -36,7 +40,7 @@ func _process(_delta: float) -> void:
 	if camera == null:
 		visible = false
 		return
-	var point := target.global_position + Vector3.UP * 0.9
+	var point := target.global_position + Vector3.UP * marker_height
 	var projected: Vector2 = camera.unproject_position(point)
 	var view_size: Vector2 = get_viewport_rect().size
 	var center: Vector2 = view_size * 0.5
@@ -44,8 +48,12 @@ func _process(_delta: float) -> void:
 	var safe_margin: Vector2 = Vector2(52.0, 58.0)
 	var safe_rect: Rect2 = Rect2(safe_margin, view_size - safe_margin * 2.0)
 	var on_screen := not behind and safe_rect.has_point(projected)
-	visible = not on_screen
+	visible = not on_screen or show_on_screen
 	if on_screen:
+		if show_on_screen:
+			_edge_position = projected
+			_direction = Vector2.DOWN
+			queue_redraw()
 		return
 	_direction = projected - center
 	if behind:
@@ -73,7 +81,7 @@ func _draw() -> void:
 		draw_line(Vector2(0, -6), Vector2(0, 2), marker_color, 3.0)
 		draw_circle(Vector2(0, 6), 1.6, marker_color)
 	else:
-		draw_texture_rect(CHEST_ICON, icon_rect, false)
+		draw_texture_rect(marker_icon, icon_rect, false)
 	var tip := direction * 22.0
 	var tail := direction * 12.0
 	var arrow := PackedVector2Array([

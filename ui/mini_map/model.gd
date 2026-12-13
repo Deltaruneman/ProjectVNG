@@ -158,7 +158,12 @@ func _read_floor(grid: GridMap) -> void:
 	var path := "/" + String(stage.get_path_to(grid))
 	var transform := _world(grid)
 	var secret := "/B1_5/" in path or "/RelicVault/" in path or "/ForgottenCache/" in path or "/SecretRooms/" in path
+	var excluded: Array = grid.get_meta("mini_map_floor_exclusions", [])
 	for cell: Vector3i in grid.get_used_cells():
+		# Authored floor support outside the playable footprint can be omitted
+		# from the map in GridMap coordinates, for both live and browsed stages.
+		if excluded.any(func(rect: Rect2i) -> bool: return rect.has_point(Vector2i(cell.x, cell.z))):
+			continue
 		# B1 shares a strip of support tiles with the concealed cache. Only
 		# the cache floor should draw that strip, after its own discovery.
 		if path == "/B1/World/Floor" and cell.x >= 0 and cell.x <= 6 and cell.z in range(30, 35):

@@ -4,6 +4,7 @@
 [ext_resource type="Material" path="res://levels/objects/tile_art/uneven_flagstone.tres" id="2_stone"]
 [ext_resource type="ArrayMesh" path="res://levels/objects/lava_tile/lava_flagstone_frame.obj" id="3_frame"]
 [ext_resource type="ArrayMesh" path="res://levels/objects/lava_tile/lava_flagstone_crust.obj" id="4_crust"]
+[ext_resource type="PackedScene" path="res://levels/objects/tile_art/hazard_crack.tscn" id="5_crack"]
 
 [sub_resource type="Gradient" id="LavaShades"]
 offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
@@ -66,6 +67,8 @@ mesh = SubResource("Pool")
 [node name="Crust" type="MeshInstance3D" parent="."]
 material_override = ExtResource("2_stone")
 mesh = ExtResource("4_crust")
+
+[node name="HazardCrack" parent="Crust" instance=ExtResource("5_crack")]
 
 [node name="StepArea" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.28, 0)

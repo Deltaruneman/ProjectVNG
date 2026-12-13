@@ -6,6 +6,7 @@ var points: Dictionary[Vector3i, Vector3] = {}
 var regions: Dictionary[Vector3i, int] = {}
 var seams: Dictionary[Vector3i, bool] = {}
 var walls: Dictionary[Vector3i, bool] = {}
+var world_walls: Dictionary[Vector3i, GridMap] = {}
 var counts: Array[int] = []
 var seeds: Array[Vector3i] = []
 var _wall_owners: Dictionary = {}
@@ -33,7 +34,10 @@ func build(stage: Node, floors: Array[Dictionary]) -> void:
 			var item := grid.get_cell_item(at)
 			if grid.mesh_library.get_item_name(item).begins_with("wall_doorway_"):
 				seams[key] = true
-			else: walls[key] = true
+			else:
+				walls[key] = true
+				if grid.name == &"Wall" and grid.get_parent().name == &"World":
+					world_walls[key] = grid
 	# A gate can be wider than one floor tile, including optional annex entries.
 	# Open/closed states never merge regions: visibility changes at the threshold.
 	for node in stage.find_children("*", "Node3D", true, false):
@@ -96,6 +100,26 @@ func region_at(point: Vector3, previous := -1) -> int:
 func seed_key(region: int) -> String:
 	var at := seeds[region]
 	return "%d:%d:%d" % [at.x,at.y,at.z]
+
+## An outer corner can be a one-cell island because both adjacent wall cells
+## were excluded from the flood fill. Keep its owner for floor rendering only.
+func corner_floor_owner(key: Vector3i, grid: GridMap) -> int:
+	var island: int = regions.get(key, -1)
+	if island < 0 or counts[island] != 1:
+		return -1
+	var owner := -1
+	for dx in [-1, 1]:
+		for dz in [-1, 1]:
+			if world_walls.get(key + Vector3i(dx, 0, 0)) != grid \
+					or world_walls.get(key + Vector3i(0, 0, dz)) != grid:
+				continue
+			var diagonal: int = regions.get(key + Vector3i(dx, 0, dz), -1)
+			if diagonal < 0 or counts[diagonal] == 1:
+				continue
+			if owner >= 0 and owner != diagonal:
+				return -1
+			owner = diagonal
+	return owner
 
 func wall_owners(key: Vector3i) -> Array[int]:
 	if _wall_owners.has(key): return _wall_owners[key]

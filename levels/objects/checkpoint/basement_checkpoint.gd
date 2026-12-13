@@ -1,6 +1,6 @@
 extends InteractiveArea3D
 
-## Basement-only explicit interaction: the stock contact checkpoint stays unchanged.
+## Explicit interaction for the legacy ranked Basement checkpoints.
 @export var id := ""
 const ACTIVE_TINT := Color(0.45, 1.0, 0.65)
 var _feedback_seconds := 0.0

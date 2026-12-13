@@ -7,6 +7,7 @@ const HALF_WINDOW := 0.12
 var elapsed := 0.0
 var round_index := 0
 var running := false
+var round_seconds := ROUND_SECONDS
 var _space_key: Label
 
 
@@ -36,15 +37,15 @@ func start_round(index: int) -> void:
 func _process(delta: float) -> void:
 	if not running:
 		return
-	elapsed = minf(ROUND_SECONDS, elapsed + delta)
+	elapsed = minf(round_seconds, elapsed + delta)
 	queue_redraw()
-	if elapsed >= ROUND_SECONDS:
+	if elapsed >= round_seconds:
 		_resolve(false)
 
 func attempt() -> void:
 	if not running or elapsed < 0.18:
 		return
-	var position_on_track := elapsed / ROUND_SECONDS
+	var position_on_track := elapsed / round_seconds
 	_resolve(absf(position_on_track - TARGETS[round_index]) <= HALF_WINDOW)
 
 func _resolve(success: bool) -> void:
@@ -58,7 +59,7 @@ func _draw() -> void:
 	draw_style_box(_track_style(), track)
 	var zone := Rect2(Vector2(_target_center() - HALF_WINDOW * track.size.x, track.position.y + 3), Vector2(HALF_WINDOW * 2 * track.size.x, track.size.y - 6))
 	draw_rect(zone, Color("72d5a2"))
-	var x := track.position.x + clampf(elapsed / ROUND_SECONDS, 0, 1) * track.size.x
+	var x := track.position.x + clampf(elapsed / round_seconds, 0, 1) * track.size.x
 	draw_line(Vector2(x, track.position.y - 4), Vector2(x, track.end.y + 9), Color("fff4c2"), 5)
 	draw_circle(Vector2(x, track.position.y - 4), 5, Color("fff4c2"))
 

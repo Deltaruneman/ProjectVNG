@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c0maox0ycrraf"]
 
-[ext_resource type="PackedScene" path="res://levels/objects/floor_merchant.tscn" id="fix11_merchant"]
 [ext_resource type="Script" uid="uid://d2g47jkbtln4" path="res://levels/stage.gd" id="1_stage"]
 [ext_resource type="PackedScene" uid="uid://dp10o3xl1y7fw" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="3_camera"]
@@ -12,11 +11,13 @@
 [ext_resource type="PackedScene" uid="uid://b2ldhvifgu2o7" path="res://assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/Prop_Crate.gltf" id="10_crate"]
 [ext_resource type="PackedScene" uid="uid://ekdrygupkwbd" path="res://assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/Prop_Wagon.gltf" id="11_wagon"]
 [ext_resource type="Script" uid="uid://cthn57qbkick8" path="res://levels/sketch/farm_controller.gd" id="12_farm"]
+[ext_resource type="PackedScene" path="res://levels/objects/floor_merchant.tscn" id="fix11_merchant"]
 [ext_resource type="Script" uid="uid://dn8lc877ut356" path="res://levels/objects/garden_station.gd" id="garden_station"]
 [ext_resource type="Script" uid="uid://6fajoii5eic2" path="res://levels/level_1/garden_story.gd" id="garden_story"]
 [ext_resource type="PackedScene" path="res://levels/objects/doorway_samples/castle_main_gate.tscn" id="main_gate"]
-[ext_resource type="Script" uid="uid://8xf8xdvdqd3g" path="res://levels/objects/rest_station.gd" id="n160_rest"]
 [ext_resource type="PackedScene" uid="uid://b5xkxbsl00g8x" path="res://levels/objects/doorway_samples/mossy_magic_doorway.tscn" id="moss_gate"]
+[ext_resource type="Script" uid="uid://8xf8xdvdqd3g" path="res://levels/objects/rest_station.gd" id="n160_rest"]
+[ext_resource type="Script" path="res://levels/objects/approach_clearance.gd" id="hedge_clearance"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.36, 0.58, 0.85, 1)
@@ -32,6 +33,21 @@ sky = SubResource("Sky_garden")
 ambient_light_source = 3
 ambient_light_color = Color(0.956, 0.956, 0.956, 1)
 ambient_light_energy = 0.56
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hedge_ns"]
+size = Vector3(64, 6, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hedge_we"]
+size = Vector3(1, 6, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_north_hedge_west"]
+size = Vector3(4.5, 1.6, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_north_hedge_center"]
+size = Vector3(43, 1.6, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_north_hedge_east"]
+size = Vector3(4, 1.6, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_outside"]
 albedo_color = Color(0.22, 0.33, 0.2, 1)
@@ -53,12 +69,6 @@ albedo_color = Color(0.36, 0.22, 0.12, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wagon"]
 size = Vector3(2, 1.6, 4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_hedge_ns"]
-size = Vector3(64, 6, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_hedge_we"]
-size = Vector3(1, 6, 40)
 
 [node name="Stage" type="Node3D" unique_id=1231076529]
 script = ExtResource("1_stage")
@@ -85,532 +95,553 @@ metadata/note = "Đường đất: 2 ô rộng, ô cạnh dùng floor_path_0 (m�
 [node name="Wall" type="GridMap" parent="World" unique_id=610594714]
 mesh_library = ExtResource("4_forest")
 cell_center_y = false
-data = {
-"cells": PackedInt32Array()
-}
 metadata/note = "Đã bỏ tường đất; ranh giới là hàng rào cây World/Hedge."
 
-[node name="Hedge" type="Node3D" parent="World"]
+[node name="Hedge" type="Node3D" parent="World" unique_id=73458800]
 
-[node name="HedgeN00" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN00" parent="World/Hedge" unique_id=219630305 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.2772, 0, -0.9253, 0, 1.5771, 0, 0.9253, 0, -1.2772, 1, 1, 1)
 
-[node name="HedgeS00" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS00" parent="World/Hedge" unique_id=159172782 instance=ExtResource("7_bush")]
 transform = Transform3D(1.034, 0, 0.0568, 0, 1.0355, 0, -0.0568, 0, 1.034, 1, 1, 39)
 
-[node name="HedgeN01" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN01" parent="World/Hedge" unique_id=894451260 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.1195, 0, -1.5304, 0, 1.5351, 0, 1.5304, 0, -0.1195, 2.1923, 1, 1)
 
-[node name="HedgeS01" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS01" parent="World/Hedge" unique_id=1473732350 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9918, 0, 0.1012, 0, 0.9969, 0, -0.1012, 0, -0.9918, 2.1923, 1, 39)
 
-[node name="HedgeN02" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN02" parent="World/Hedge" unique_id=1139100417 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.2044, 0, 0.7875, 0, 1.439, 0, -0.7875, 0, -1.2044, 3.3846, 1, 1)
 
-[node name="HedgeS02" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS02" parent="World/Hedge" unique_id=364772270 instance=ExtResource("7_bush")]
 transform = Transform3D(0.6715, 0, -0.759, 0, 1.0134, 0, 0.759, 0, 0.6715, 3.3846, 1, 39)
 
-[node name="HedgeN03" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN03" parent="World/Hedge" unique_id=2002907760 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.4488, 0, 0.4513, 0, 1.5175, 0, -0.4513, 0, -1.4488, 4.5769, 1, 1)
 
-[node name="HedgeS03" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS03" parent="World/Hedge" unique_id=163280259 instance=ExtResource("7_bush")]
 transform = Transform3D(0.0571, 0, -0.9687, 0, 0.9704, 0, 0.9687, 0, 0.0571, 4.5769, 1, 39)
 
-[node name="HedgeN04" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN04" parent="World/Hedge" unique_id=1490227924 instance=ExtResource("7_bush")]
 transform = Transform3D(1.3646, 0, 0.5114, 0, 1.4573, 0, -0.5114, 0, 1.3646, 5.7692, 1, 0)
 
-[node name="HedgeS04" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS04" parent="World/Hedge" unique_id=488127617 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.0023, 0, -0.1144, 0, 1.0088, 0, 0.1144, 0, -1.0023, 5.7692, 1, 39)
 
-[node name="HedgeN05" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN05" parent="World/Hedge" unique_id=1510166331 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.4648, 0, 0.5892, 0, 1.5788, 0, -0.5892, 0, -1.4648, 6.9615, 1, 0)
 
-[node name="HedgeS05" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS05" parent="World/Hedge" unique_id=1768522974 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.6759, 0, 0.7764, 0, 1.0294, 0, -0.7764, 0, -0.6759, 6.9615, 1, 39)
 
-[node name="HedgeN06" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN06" parent="World/Hedge" unique_id=157195606 instance=ExtResource("7_bush")]
 transform = Transform3D(1.3164, 0, 0.7147, 0, 1.4979, 0, -0.7147, 0, 1.3164, 8.1538, 1, 0)
 
-[node name="HedgeS06" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS06" parent="World/Hedge" unique_id=1659796449 instance=ExtResource("7_bush")]
 transform = Transform3D(0.2608, 0, 0.9591, 0, 0.994, 0, -0.9591, 0, 0.2608, 8.1538, 1, 39)
 
-[node name="HedgeN07" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN07" parent="World/Hedge" unique_id=203172658 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.1447, 0, 1.4702, 0, 1.4773, 0, -1.4702, 0, -0.1447, 9.3462, 1, 0)
 
-[node name="HedgeS07" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS07" parent="World/Hedge" unique_id=1624774310 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.7273, 0, 0.7342, 0, 1.0334, 0, -0.7342, 0, -0.7273, 9.3462, 1, 39)
 
-[node name="HedgeN08" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN08" parent="World/Hedge" unique_id=1995603097 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.3054, 0, 0.691, 0, 1.477, 0, -0.691, 0, -1.3054, 10.5385, 1, 0)
 
-[node name="HedgeS08" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS08" parent="World/Hedge" unique_id=246505941 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.8117, 0, 0.6193, 0, 1.021, 0, -0.6193, 0, -0.8117, 10.5385, 1, 39)
 
-[node name="HedgeN09" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN09" parent="World/Hedge" unique_id=543369887 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.4842, 0, -1.4855, 0, 1.5624, 0, 1.4855, 0, -0.4842, 11.7308, 1, 1)
 
-[node name="HedgeS09" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS09" parent="World/Hedge" unique_id=1463856487 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.8784, 0, -0.4212, 0, 0.9741, 0, 0.4212, 0, -0.8784, 11.7308, 1, 39)
 
-[node name="HedgeN10" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN10" parent="World/Hedge" unique_id=479590129 instance=ExtResource("7_bush")]
 transform = Transform3D(1.5193, 0, 0.1977, 0, 1.5321, 0, -0.1977, 0, 1.5193, 12.9231, 1, 1)
 
-[node name="HedgeS10" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS10" parent="World/Hedge" unique_id=1683016295 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.2242, 0, 0.96, 0, 0.9858, 0, -0.96, 0, -0.2242, 12.9231, 1, 39)
 
-[node name="HedgeN11" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN11" parent="World/Hedge" unique_id=1129884503 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.2215, 0, 0.8108, 0, 1.4661, 0, -0.8108, 0, -1.2215, 14.1154, 1, 1)
 
-[node name="HedgeS11" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS11" parent="World/Hedge" unique_id=2076228817 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.0029, 0, -1.0735, 0, 1.0735, 0, 1.0735, 0, -0.0029, 14.1154, 1, 39)
 
-[node name="HedgeN12" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN12" parent="World/Hedge" unique_id=1675447675 instance=ExtResource("7_bush")]
 transform = Transform3D(1.4091, 0, 0.3512, 0, 1.4522, 0, -0.3512, 0, 1.4091, 15.3077, 1, 1)
 
-[node name="HedgeS12" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS12" parent="World/Hedge" unique_id=1975498366 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.7711, 0, 0.6959, 0, 1.0387, 0, -0.6959, 0, -0.7711, 15.3077, 1, 39)
 
-[node name="HedgeN13" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN13" parent="World/Hedge" unique_id=1096547828 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.3634, 0, 1.3407, 0, 1.3891, 0, -1.3407, 0, -0.3634, 16.5, 1, 1)
 
-[node name="HedgeS13" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS13" parent="World/Hedge" unique_id=985194324 instance=ExtResource("7_bush")]
 transform = Transform3D(0.9453, 0, -0.0303, 0, 0.9458, 0, 0.0303, 0, 0.9453, 16.5, 1, 39)
 
-[node name="HedgeN14" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN14" parent="World/Hedge" unique_id=1613249875 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.4381, 0, 0.0741, 0, 1.44, 0, -0.0741, 0, -1.4381, 17.6923, 1, 1)
 
-[node name="HedgeS14" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS14" parent="World/Hedge" unique_id=211737061 instance=ExtResource("7_bush")]
 transform = Transform3D(0.6208, 0, -0.6871, 0, 0.9261, 0, 0.6871, 0, 0.6208, 17.6923, 1, 39)
 
-[node name="HedgeN15" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN15" parent="World/Hedge" unique_id=10125147 instance=ExtResource("7_bush")]
 transform = Transform3D(1.4908, 0, 0.1763, 0, 1.5012, 0, -0.1763, 0, 1.4908, 18.8846, 1, 1)
 
-[node name="HedgeS15" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS15" parent="World/Hedge" unique_id=112240819 instance=ExtResource("7_bush")]
 transform = Transform3D(0.6257, 0, -0.8006, 0, 1.0161, 0, 0.8006, 0, 0.6257, 18.8846, 1, 39)
 
-[node name="HedgeN16" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN16" parent="World/Hedge" unique_id=1222430551 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.4211, 0, -0.4606, 0, 1.4939, 0, 0.4606, 0, -1.4211, 20.0769, 1, 1)
 
-[node name="HedgeS16" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS16" parent="World/Hedge" unique_id=2017386245 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9311, 0, 0.5261, 0, 1.0694, 0, -0.5261, 0, -0.9311, 20.0769, 1, 39)
 
-[node name="HedgeN17" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN17" parent="World/Hedge" unique_id=1001442652 instance=ExtResource("7_bush")]
 transform = Transform3D(1.1171, 0, -1.0227, 0, 1.5145, 0, 1.0227, 0, 1.1171, 21.2692, 1, 1)
 
-[node name="HedgeS17" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS17" parent="World/Hedge" unique_id=1370946542 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.0234, 0, -0.082, 0, 1.0266, 0, 0.082, 0, -1.0234, 21.2692, 1, 39)
 
-[node name="HedgeN18" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN18" parent="World/Hedge" unique_id=1762890916 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.0879, 0, -0.975, 0, 1.4609, 0, 0.975, 0, -1.0879, 22.4615, 1, 1)
 
-[node name="HedgeS18" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS18" parent="World/Hedge" unique_id=55504040 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.0976, 0, -1.0378, 0, 1.0423, 0, 1.0378, 0, -0.0976, 22.4615, 1, 39)
 
-[node name="HedgeN19" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN19" parent="World/Hedge" unique_id=1937616665 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.4537, 0, 1.3564, 0, 1.4303, 0, -1.3564, 0, -0.4537, 23.6538, 1, 1)
 
-[node name="HedgeS19" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS19" parent="World/Hedge" unique_id=431464065 instance=ExtResource("7_bush")]
 transform = Transform3D(0.7602, 0, 0.6577, 0, 1.0052, 0, -0.6577, 0, 0.7602, 23.6538, 1, 39)
 
-[node name="HedgeN20" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN20" parent="World/Hedge" unique_id=2019036776 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.166, 0, 1.5564, 0, 1.5653, 0, -1.5564, 0, -0.166, 24.8462, 1, 1)
 
-[node name="HedgeS20" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS20" parent="World/Hedge" unique_id=433752038 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.1373, 0, 0.9567, 0, 0.9665, 0, -0.9567, 0, -0.1373, 24.8462, 1, 39)
 
-[node name="HedgeN21" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN21" parent="World/Hedge" unique_id=66315386 instance=ExtResource("7_bush")]
 transform = Transform3D(0.7463, 0, -1.2224, 0, 1.4322, 0, 1.2224, 0, 0.7463, 26.0385, 1, 1)
 
-[node name="HedgeS21" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS21" parent="World/Hedge" unique_id=1144738562 instance=ExtResource("7_bush")]
 transform = Transform3D(0.8384, 0, 0.5069, 0, 0.9797, 0, -0.5069, 0, 0.8384, 26.0385, 1, 39)
 
-[node name="HedgeN22" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN22" parent="World/Hedge" unique_id=1267124074 instance=ExtResource("7_bush")]
 transform = Transform3D(0.3501, 0, -1.5323, 0, 1.5718, 0, 1.5323, 0, 0.3501, 27.2308, 1, 1)
 
-[node name="HedgeS22" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS22" parent="World/Hedge" unique_id=480701461 instance=ExtResource("7_bush")]
 transform = Transform3D(0.6075, 0, 0.7037, 0, 0.9297, 0, -0.7037, 0, 0.6075, 27.2308, 1, 39)
 
-[node name="HedgeN23" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN23" parent="World/Hedge" unique_id=531579735 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.3891, 0, -0.0609, 0, 1.3905, 0, 0.0609, 0, -1.3891, 28.4231, 1, 1)
 
-[node name="HedgeS23" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS23" parent="World/Hedge" unique_id=1194196639 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.0668, 0, 1.0206, 0, 1.0228, 0, -1.0206, 0, -0.0668, 28.4231, 1, 39)
 
-[node name="HedgeN24" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN24" parent="World/Hedge" unique_id=1374517458 instance=ExtResource("7_bush")]
 transform = Transform3D(0.8284, 0, 1.3363, 0, 1.5722, 0, -1.3363, 0, 0.8284, 29.6154, 1, 1)
 
-[node name="HedgeS24" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS24" parent="World/Hedge" unique_id=928332194 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.8576, 0, 0.4613, 0, 0.9738, 0, -0.4613, 0, -0.8576, 29.6154, 1, 39)
 
-[node name="HedgeN25" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN25" parent="World/Hedge" unique_id=1487467115 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.4083, 0, -0.4626, 0, 1.4824, 0, 0.4626, 0, -1.4083, 30.8077, 1, 1)
 
-[node name="HedgeS25" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS25" parent="World/Hedge" unique_id=1803973144 instance=ExtResource("7_bush")]
 transform = Transform3D(0.4696, 0, 0.8928, 0, 1.0088, 0, -0.8928, 0, 0.4696, 30.8077, 1, 39)
 
-[node name="HedgeN26" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN26" parent="World/Hedge" unique_id=584604946 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9868, 0, 0.9784, 0, 1.3896, 0, -0.9784, 0, -0.9868, 32, 1, 1)
 
-[node name="HedgeS26" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS26" parent="World/Hedge" unique_id=349646186 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.907, 0, 0.3663, 0, 0.9782, 0, -0.3663, 0, -0.907, 32, 1, 39)
 
-[node name="HedgeN27" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN27" parent="World/Hedge" unique_id=521434140 instance=ExtResource("7_bush")]
 transform = Transform3D(0.9353, 0, -1.0313, 0, 1.3922, 0, 1.0313, 0, 0.9353, 33.1923, 1, 1)
 
-[node name="HedgeS27" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS27" parent="World/Hedge" unique_id=1063548515 instance=ExtResource("7_bush")]
 transform = Transform3D(0.6649, 0, 0.6575, 0, 0.9351, 0, -0.6575, 0, 0.6649, 33.1923, 1, 39)
 
-[node name="HedgeN28" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN28" parent="World/Hedge" unique_id=1098490408 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.2956, 0, -0.7301, 0, 1.4871, 0, 0.7301, 0, -1.2956, 34.3846, 1, 1)
 
-[node name="HedgeS28" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS28" parent="World/Hedge" unique_id=1928107292 instance=ExtResource("7_bush")]
 transform = Transform3D(0.4756, 0, -0.8054, 0, 0.9354, 0, 0.8054, 0, 0.4756, 34.3846, 1, 39)
 
-[node name="HedgeN29" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN29" parent="World/Hedge" unique_id=805276435 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.4628, 0, -1.4225, 0, 1.4959, 0, 1.4225, 0, -0.4628, 35.5769, 1, 1)
 
-[node name="HedgeS29" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS29" parent="World/Hedge" unique_id=1941483613 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9538, 0, 0.2646, 0, 0.9899, 0, -0.2646, 0, -0.9538, 35.5769, 1, 39)
 
-[node name="HedgeN30" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN30" parent="World/Hedge" unique_id=1963053713 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.1052, 0, 0.9783, 0, 1.476, 0, -0.9783, 0, -1.1052, 36.7692, 1, 1)
 
-[node name="HedgeS30" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS30" parent="World/Hedge" unique_id=1074156553 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.6022, 0, -0.7827, 0, 0.9875, 0, 0.7827, 0, -0.6022, 36.7692, 1, 39)
 
-[node name="HedgeN31" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN31" parent="World/Hedge" unique_id=133768772 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.4069, 0, -0.6505, 0, 1.55, 0, 0.6505, 0, -1.4069, 37.9615, 1, 1)
 
-[node name="HedgeS31" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS31" parent="World/Hedge" unique_id=1042692620 instance=ExtResource("7_bush")]
 transform = Transform3D(0.375, 0, 0.8638, 0, 0.9417, 0, -0.8638, 0, 0.375, 37.9615, 1, 39)
 
-[node name="HedgeN32" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN32" parent="World/Hedge" unique_id=2032708 instance=ExtResource("7_bush")]
 transform = Transform3D(0.1835, 0, 1.4908, 0, 1.502, 0, -1.4908, 0, 0.1835, 39.1538, 1, 1)
 
-[node name="HedgeS32" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS32" parent="World/Hedge" unique_id=1994664421 instance=ExtResource("7_bush")]
 transform = Transform3D(0.0249, 0, -0.9786, 0, 0.9789, 0, 0.9786, 0, 0.0249, 39.1538, 1, 39)
 
-[node name="HedgeN33" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN33" parent="World/Hedge" unique_id=1937021965 instance=ExtResource("7_bush")]
 transform = Transform3D(1.2857, 0, 0.9546, 0, 1.6013, 0, -0.9546, 0, 1.2857, 40.3462, 1, 1)
 
-[node name="HedgeS33" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS33" parent="World/Hedge" unique_id=1443705043 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9325, 0, 0.2389, 0, 0.9627, 0, -0.2389, 0, -0.9325, 40.3462, 1, 39)
 
-[node name="HedgeN34" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN34" parent="World/Hedge" unique_id=148240875 instance=ExtResource("7_bush")]
 transform = Transform3D(0.5495, 0, -1.3001, 0, 1.4115, 0, 1.3001, 0, 0.5495, 41.5385, 1, 1)
 
-[node name="HedgeS34" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS34" parent="World/Hedge" unique_id=1220639653 instance=ExtResource("7_bush")]
 transform = Transform3D(0.0875, 0, -1.0726, 0, 1.0762, 0, 1.0726, 0, 0.0875, 41.5385, 1, 39)
 
-[node name="HedgeN35" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN35" parent="World/Hedge" unique_id=477238745 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.3125, 0, 1.5431, 0, 1.5744, 0, -1.5431, 0, -0.3125, 42.7308, 1, 1)
 
-[node name="HedgeS35" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS35" parent="World/Hedge" unique_id=1281540272 instance=ExtResource("7_bush")]
 transform = Transform3D(0.8581, 0, 0.4215, 0, 0.956, 0, -0.4215, 0, 0.8581, 42.7308, 1, 39)
 
-[node name="HedgeN36" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN36" parent="World/Hedge" unique_id=1624600228 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.1936, 0, 0.8912, 0, 1.4895, 0, -0.8912, 0, -1.1936, 43.9231, 1, 1)
 
-[node name="HedgeS36" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS36" parent="World/Hedge" unique_id=186665990 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.3306, 0, -0.8759, 0, 0.9362, 0, 0.8759, 0, -0.3306, 43.9231, 1, 39)
 
-[node name="HedgeN37" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN37" parent="World/Hedge" unique_id=1154503270 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.7645, 0, -1.2536, 0, 1.4683, 0, 1.2536, 0, -0.7645, 45.1154, 1, 1)
 
-[node name="HedgeS37" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS37" parent="World/Hedge" unique_id=66422854 instance=ExtResource("7_bush")]
 transform = Transform3D(0.8561, 0, 0.6282, 0, 1.0618, 0, -0.6282, 0, 0.8561, 45.1154, 1, 39)
 
-[node name="HedgeN38" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN38" parent="World/Hedge" unique_id=167924206 instance=ExtResource("7_bush")]
 transform = Transform3D(0.2457, 0, -1.4804, 0, 1.5006, 0, 1.4804, 0, 0.2457, 46.3077, 1, 1)
 
-[node name="HedgeS38" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS38" parent="World/Hedge" unique_id=1241714075 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.5817, 0, 0.8554, 0, 1.0345, 0, -0.8554, 0, -0.5817, 46.3077, 1, 39)
 
-[node name="HedgeN39" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN39" parent="World/Hedge" unique_id=1318055583 instance=ExtResource("7_bush")]
 transform = Transform3D(0.5935, 0, 1.368, 0, 1.4911, 0, -1.368, 0, 0.5935, 47.5, 1, 1)
 
-[node name="HedgeS39" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS39" parent="World/Hedge" unique_id=1118557352 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.0006, 0, 0.9542, 0, 0.9542, 0, -0.9542, 0, -0.0006, 47.5, 1, 39)
 
-[node name="HedgeN40" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN40" parent="World/Hedge" unique_id=1247958983 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.014, 0, -0.953, 0, 1.3915, 0, 0.953, 0, -1.014, 48.6923, 1, 1)
 
-[node name="HedgeS40" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS40" parent="World/Hedge" unique_id=1695720687 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.8501, 0, -0.3593, 0, 0.9229, 0, 0.3593, 0, -0.8501, 48.6923, 1, 39)
 
-[node name="HedgeN41" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN41" parent="World/Hedge" unique_id=1955264545 instance=ExtResource("7_bush")]
 transform = Transform3D(0.9206, 0, -1.2437, 0, 1.5473, 0, 1.2437, 0, 0.9206, 49.8846, 1, 1)
 
-[node name="HedgeS41" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS41" parent="World/Hedge" unique_id=1012056953 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.0265, 0, 0.1821, 0, 1.0425, 0, -0.1821, 0, -1.0265, 49.8846, 1, 39)
 
-[node name="HedgeN42" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN42" parent="World/Hedge" unique_id=76454695 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.3354, 0, -1.4545, 0, 1.4927, 0, 1.4545, 0, -0.3354, 51.0769, 1, 1)
 
-[node name="HedgeS42" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS42" parent="World/Hedge" unique_id=847204627 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.132, 0, 0.9855, 0, 0.9943, 0, -0.9855, 0, -0.132, 51.0769, 1, 39)
 
-[node name="HedgeN43" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN43" parent="World/Hedge" unique_id=1487366675 instance=ExtResource("7_bush")]
 transform = Transform3D(0.7964, 0, 1.15, 0, 1.3989, 0, -1.15, 0, 0.7964, 52.2692, 1, 1)
 
-[node name="HedgeS43" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS43" parent="World/Hedge" unique_id=1711257057 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.7734, 0, -0.582, 0, 0.9679, 0, 0.582, 0, -0.7734, 52.2692, 1, 39)
 
-[node name="HedgeN44" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN44" parent="World/Hedge" unique_id=155692322 instance=ExtResource("7_bush")]
 transform = Transform3D(0.3105, 0, 1.4108, 0, 1.4445, 0, -1.4108, 0, 0.3105, 53.4615, 1, 0)
+visible = false
 
-[node name="HedgeS44" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS44" parent="World/Hedge" unique_id=1256167739 instance=ExtResource("7_bush")]
 transform = Transform3D(0.9439, 0, 0.3308, 0, 1.0002, 0, -0.3308, 0, 0.9439, 53.4615, 1, 39)
 
-[node name="HedgeN45" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN45" parent="World/Hedge" unique_id=1839648692 instance=ExtResource("7_bush")]
 transform = Transform3D(1.3958, 0, -0.4156, 0, 1.4563, 0, 0.4156, 0, 1.3958, 54.6538, 1, 0)
+visible = false
 
-[node name="HedgeS45" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS45" parent="World/Hedge" unique_id=193148234 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9496, 0, 0.0727, 0, 0.9524, 0, -0.0727, 0, -0.9496, 54.6538, 1, 39)
 
-[node name="HedgeN46" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN46" parent="World/Hedge" unique_id=2061622248 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.1288, 0, 1.447, 0, 1.4527, 0, -1.447, 0, -0.1288, 55.8462, 1, 0)
+visible = false
 
-[node name="HedgeS46" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS46" parent="World/Hedge" unique_id=1464305117 instance=ExtResource("7_bush")]
 transform = Transform3D(0.9284, 0, 0.041, 0, 0.9293, 0, -0.041, 0, 0.9284, 55.8462, 1, 39)
 
-[node name="HedgeN47" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN47" parent="World/Hedge" unique_id=170324697 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.1795, 0, 0.727, 0, 1.3856, 0, -0.727, 0, -1.1795, 57.0385, 1, 0)
+visible = false
 
-[node name="HedgeS47" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS47" parent="World/Hedge" unique_id=423551050 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9107, 0, -0.3907, 0, 0.991, 0, 0.3907, 0, -0.9107, 57.0385, 1, 39)
 
-[node name="HedgeN48" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN48" parent="World/Hedge" unique_id=1480850606 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.4746, 0, -0.0807, 0, 1.4768, 0, 0.0807, 0, -1.4746, 58.2308, 1, 0)
+visible = false
 
-[node name="HedgeS48" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS48" parent="World/Hedge" unique_id=1057838519 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.8413, 0, -0.5911, 0, 1.0282, 0, 0.5911, 0, -0.8413, 58.2308, 1, 39)
 
-[node name="HedgeN49" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN49" parent="World/Hedge" unique_id=1989361423 instance=ExtResource("7_bush")]
 transform = Transform3D(1.2851, 0, 0.8371, 0, 1.5337, 0, -0.8371, 0, 1.2851, 59.4231, 1, 0)
+visible = false
 
-[node name="HedgeS49" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS49" parent="World/Hedge" unique_id=1968432204 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.0348, 0, -0.2104, 0, 1.0559, 0, 0.2104, 0, -1.0348, 59.4231, 1, 39)
 
-[node name="HedgeN50" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN50" parent="World/Hedge" unique_id=1248685450 instance=ExtResource("7_bush")]
 transform = Transform3D(0.087, 0, -1.5842, 0, 1.5866, 0, 1.5842, 0, 0.087, 60.6154, 1, 1)
 
-[node name="HedgeS50" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS50" parent="World/Hedge" unique_id=1210626447 instance=ExtResource("7_bush")]
 transform = Transform3D(0.2157, 0, -0.9161, 0, 0.9411, 0, 0.9161, 0, 0.2157, 60.6154, 1, 39)
 
-[node name="HedgeN51" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN51" parent="World/Hedge" unique_id=1668460048 instance=ExtResource("7_bush")]
 transform = Transform3D(0.2286, 0, -1.3684, 0, 1.3874, 0, 1.3684, 0, 0.2286, 61.8077, 1, 1)
 
-[node name="HedgeS51" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS51" parent="World/Hedge" unique_id=1401597239 instance=ExtResource("7_bush")]
 transform = Transform3D(0.9909, 0, 0.3494, 0, 1.0507, 0, -0.3494, 0, 0.9909, 61.8077, 1, 39)
 
-[node name="HedgeN52" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeN52" parent="World/Hedge" unique_id=491850240 instance=ExtResource("7_bush")]
 transform = Transform3D(0.7092, 0, 1.3609, 0, 1.5346, 0, -1.3609, 0, 0.7092, 63, 1, 1)
 
-[node name="HedgeS52" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeS52" parent="World/Hedge" unique_id=1909163883 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.478, 0, -0.9313, 0, 1.0468, 0, 0.9313, 0, -0.478, 63, 1, 39)
 
-[node name="HedgeW00" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW00" parent="World/Hedge" unique_id=892521127 instance=ExtResource("7_bush")]
 transform = Transform3D(0.0401, 0, 1.4393, 0, 1.4398, 0, -1.4393, 0, 0.0401, 1, 1, 2.2)
 
-[node name="HedgeE00" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE00" parent="World/Hedge" unique_id=2098411351 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.24, 0, 0.4383, 0, 1.3152, 0, -0.4383, 0, -1.24, 63, 1, 2.2)
 
-[node name="HedgeW01" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW01" parent="World/Hedge" unique_id=943716297 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.2026, 0, 0.3216, 0, 1.2449, 0, -0.3216, 0, -1.2026, 1, 1, 3.3867)
 
-[node name="HedgeE01" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE01" parent="World/Hedge" unique_id=831068188 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.7029, 0, 1.1167, 0, 1.3195, 0, -1.1167, 0, -0.7029, 63, 1, 3.3867)
 
-[node name="HedgeW02" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW02" parent="World/Hedge" unique_id=1358974660 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.3403, 0, 1.2317, 0, 1.2778, 0, -1.2317, 0, -0.3403, 1, 1, 4.5733)
 
-[node name="HedgeE02" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE02" parent="World/Hedge" unique_id=1080156609 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.0079, 0, 0.9989, 0, 1.419, 0, -0.9989, 0, -1.0079, 63, 1, 4.5733)
 
-[node name="HedgeW03" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW03" parent="World/Hedge" unique_id=39000549 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.1912, 0, 1.3049, 0, 1.3188, 0, -1.3049, 0, -0.1912, 1, 1, 5.76)
 
-[node name="HedgeE03" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE03" parent="World/Hedge" unique_id=1310668824 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.8739, 0, -1.116, 0, 1.4175, 0, 1.116, 0, -0.8739, 63, 1, 5.76)
 
-[node name="HedgeW04" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW04" parent="World/Hedge" unique_id=731520199 instance=ExtResource("7_bush")]
 transform = Transform3D(0.8086, 0, 0.9695, 0, 1.2624, 0, -0.9695, 0, 0.8086, 1, 1, 6.9467)
 
-[node name="HedgeE04" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE04" parent="World/Hedge" unique_id=13019659 instance=ExtResource("7_bush")]
 transform = Transform3D(1.1406, 0, 0.5184, 0, 1.2529, 0, -0.5184, 0, 1.1406, 63, 1, 6.9467)
 
-[node name="HedgeW05" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW05" parent="World/Hedge" unique_id=1080010118 instance=ExtResource("7_bush")]
 transform = Transform3D(1.1724, 0, 0.8464, 0, 1.446, 0, -0.8464, 0, 1.1724, 1, 1, 8.1333)
 
-[node name="HedgeE05" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE05" parent="World/Hedge" unique_id=846200575 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.3293, 0, -0.2033, 0, 1.3448, 0, 0.2033, 0, -1.3293, 63, 1, 8.1333)
 
-[node name="HedgeW06" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW06" parent="World/Hedge" unique_id=1584393215 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.1113, 0, 1.3061, 0, 1.3108, 0, -1.3061, 0, -0.1113, 1, 1, 9.32)
 
-[node name="HedgeE06" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE06" parent="World/Hedge" unique_id=236272900 instance=ExtResource("7_bush")]
 transform = Transform3D(0.5036, 0, 1.1832, 0, 1.2859, 0, -1.1832, 0, 0.5036, 63, 1, 9.32)
 
-[node name="HedgeW07" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW07" parent="World/Hedge" unique_id=453398946 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.7425, 0, -1.0724, 0, 1.3044, 0, 1.0724, 0, -0.7425, 1, 1, 10.5067)
 
-[node name="HedgeE07" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE07" parent="World/Hedge" unique_id=945583576 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.0343, 0, 1.3952, 0, 1.3956, 0, -1.3952, 0, -0.0343, 63, 1, 10.5067)
 
-[node name="HedgeW08" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW08" parent="World/Hedge" unique_id=2103324207 instance=ExtResource("7_bush")]
 transform = Transform3D(0.6986, 0, 1.1078, 0, 1.3097, 0, -1.1078, 0, 0.6986, 1, 1, 11.6933)
 
-[node name="HedgeE08" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE08" parent="World/Hedge" unique_id=907583723 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9827, 0, 0.8298, 0, 1.2862, 0, -0.8298, 0, -0.9827, 63, 1, 11.6933)
 
-[node name="HedgeW09" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW09" parent="World/Hedge" unique_id=149187155 instance=ExtResource("7_bush")]
 transform = Transform3D(1.3725, 0, 0.0955, 0, 1.3758, 0, -0.0955, 0, 1.3725, 1, 1, 12.88)
 
-[node name="HedgeE09" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE09" parent="World/Hedge" unique_id=1091266960 instance=ExtResource("7_bush")]
 transform = Transform3D(0.7489, 0, 1.0099, 0, 1.2573, 0, -1.0099, 0, 0.7489, 63, 1, 12.88)
 
-[node name="HedgeW10" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW10" parent="World/Hedge" unique_id=1889840203 instance=ExtResource("7_bush")]
 transform = Transform3D(0.6427, 0, -1.2491, 0, 1.4047, 0, 1.2491, 0, 0.6427, 1, 1, 14.0667)
 
-[node name="HedgeE10" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE10" parent="World/Hedge" unique_id=286312 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.086, 0, -1.3196, 0, 1.3224, 0, 1.3196, 0, -0.086, 63, 1, 14.0667)
 
-[node name="HedgeW11" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW11" parent="World/Hedge" unique_id=851084321 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.4189, 0, -1.1779, 0, 1.2502, 0, 1.1779, 0, -0.4189, 1, 1, 15.2533)
 
-[node name="HedgeE11" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE11" parent="World/Hedge" unique_id=1159764281 instance=ExtResource("7_bush")]
 transform = Transform3D(1.2545, 0, 0.1492, 0, 1.2633, 0, -0.1492, 0, 1.2545, 63, 1, 15.2533)
 
-[node name="HedgeW12" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW12" parent="World/Hedge" unique_id=1554581659 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.2626, 0, -1.2481, 0, 1.2754, 0, 1.2481, 0, -0.2626, 1, 1, 16.44)
 
-[node name="HedgeE12" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE12" parent="World/Hedge" unique_id=1161185765 instance=ExtResource("7_bush")]
 transform = Transform3D(1.2331, 0, 0.75, 0, 1.4433, 0, -0.75, 0, 1.2331, 63, 1, 16.44)
 
-[node name="HedgeW13" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW13" parent="World/Hedge" unique_id=106281135 instance=ExtResource("7_bush")]
 transform = Transform3D(1.291, 0, 0.5386, 0, 1.3988, 0, -0.5386, 0, 1.291, 1, 1, 17.6267)
 
-[node name="HedgeE13" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE13" parent="World/Hedge" unique_id=2109213970 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.2077, 0, 1.2546, 0, 1.2717, 0, -1.2546, 0, -0.2077, 63, 1, 17.6267)
 
-[node name="HedgeW14" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW14" parent="World/Hedge" unique_id=1876776434 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9506, 0, -1.073, 0, 1.4335, 0, 1.073, 0, -0.9506, 1, 1, 18.8133)
 
-[node name="HedgeE14" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE14" parent="World/Hedge" unique_id=1516262475 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9698, 0, 1.0243, 0, 1.4106, 0, -1.0243, 0, -0.9698, 63, 1, 18.8133)
 
-[node name="HedgeW15" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW15" parent="World/Hedge" unique_id=1302888488 instance=ExtResource("7_bush")]
 transform = Transform3D(1.1144, 0, 0.8131, 0, 1.3795, 0, -0.8131, 0, 1.1144, 1, 1, 20)
 
-[node name="HedgeE15" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE15" parent="World/Hedge" unique_id=1914421893 instance=ExtResource("7_bush")]
 transform = Transform3D(1.4039, 0, 0.1549, 0, 1.4125, 0, -0.1549, 0, 1.4039, 63, 1, 20)
 
-[node name="HedgeW16" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW16" parent="World/Hedge" unique_id=950447836 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.0208, 0, 1.2795, 0, 1.2797, 0, -1.2795, 0, -0.0208, 1, 1, 21.1867)
 
-[node name="HedgeE16" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE16" parent="World/Hedge" unique_id=533096306 instance=ExtResource("7_bush")]
 transform = Transform3D(0.4756, 0, 1.148, 0, 1.2426, 0, -1.148, 0, 0.4756, 63, 1, 21.1867)
 
-[node name="HedgeW17" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW17" parent="World/Hedge" unique_id=1086912709 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.3298, 0, -0.0567, 0, 1.331, 0, 0.0567, 0, -1.3298, 1, 1, 22.3733)
 
-[node name="HedgeE17" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE17" parent="World/Hedge" unique_id=1755030630 instance=ExtResource("7_bush")]
 transform = Transform3D(0.3871, 0, -1.3795, 0, 1.4328, 0, 1.3795, 0, 0.3871, 63, 1, 22.3733)
 
-[node name="HedgeW18" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW18" parent="World/Hedge" unique_id=281435697 instance=ExtResource("7_bush")]
 transform = Transform3D(1.2442, 0, 0.3946, 0, 1.3053, 0, -0.3946, 0, 1.2442, 1, 1, 23.56)
 
-[node name="HedgeE18" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE18" parent="World/Hedge" unique_id=1418287929 instance=ExtResource("7_bush")]
 transform = Transform3D(0.4861, 0, -1.3523, 0, 1.437, 0, 1.3523, 0, 0.4861, 63, 1, 23.56)
 
-[node name="HedgeW19" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW19" parent="World/Hedge" unique_id=1224706080 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.3209, 0, 0.2355, 0, 1.3418, 0, -0.2355, 0, -1.3209, 1, 1, 24.7467)
 
-[node name="HedgeE19" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE19" parent="World/Hedge" unique_id=257192424 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.1265, 0, 0.7218, 0, 1.3379, 0, -0.7218, 0, -1.1265, 63, 1, 24.7467)
 
-[node name="HedgeW20" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW20" parent="World/Hedge" unique_id=1282796226 instance=ExtResource("7_bush")]
 transform = Transform3D(0.7846, 0, 0.99, 0, 1.2632, 0, -0.99, 0, 0.7846, 1, 1, 25.9333)
 
-[node name="HedgeE20" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE20" parent="World/Hedge" unique_id=1834731956 instance=ExtResource("7_bush")]
 transform = Transform3D(0.2809, 0, -1.2647, 0, 1.2955, 0, 1.2647, 0, 0.2809, 63, 1, 25.9333)
 
-[node name="HedgeW21" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW21" parent="World/Hedge" unique_id=1320894909 instance=ExtResource("7_bush")]
 transform = Transform3D(1.1733, 0, -0.534, 0, 1.2891, 0, 0.534, 0, 1.1733, 1, 1, 27.12)
 
-[node name="HedgeE21" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE21" parent="World/Hedge" unique_id=1197377058 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.1891, 0, 1.3042, 0, 1.3178, 0, -1.3042, 0, -0.1891, 63, 1, 27.12)
 
-[node name="HedgeW22" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW22" parent="World/Hedge" unique_id=570964099 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.186, 0, 1.3749, 0, 1.3874, 0, -1.3749, 0, -0.186, 1, 1, 28.3067)
 
-[node name="HedgeE22" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE22" parent="World/Hedge" unique_id=1669656269 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.9002, 0, -1.0024, 0, 1.3473, 0, 1.0024, 0, -0.9002, 63, 1, 28.3067)
 
-[node name="HedgeW23" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW23" parent="World/Hedge" unique_id=740770238 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.0069, 0, 1.424, 0, 1.4241, 0, -1.424, 0, -0.0069, 1, 1, 29.4933)
 
-[node name="HedgeE23" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE23" parent="World/Hedge" unique_id=1410815769 instance=ExtResource("7_bush")]
 transform = Transform3D(1.3907, 0, -0.2322, 0, 1.41, 0, 0.2322, 0, 1.3907, 63, 1, 29.4933)
 
-[node name="HedgeW24" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW24" parent="World/Hedge" unique_id=1584530388 instance=ExtResource("7_bush")]
 transform = Transform3D(1.3646, 0, -0.0892, 0, 1.3675, 0, 0.0892, 0, 1.3646, 1, 1, 30.68)
 
-[node name="HedgeE24" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE24" parent="World/Hedge" unique_id=499215814 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.2432, 0, 0.7534, 0, 1.4537, 0, -0.7534, 0, -1.2432, 63, 1, 30.68)
 
-[node name="HedgeW25" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW25" parent="World/Hedge" unique_id=1871821945 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.4264, 0, -0.2356, 0, 1.4457, 0, 0.2356, 0, -1.4264, 1, 1, 31.8667)
 
-[node name="HedgeE25" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE25" parent="World/Hedge" unique_id=1507205693 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.1653, 0, -0.4697, 0, 1.2564, 0, 0.4697, 0, -1.1653, 63, 1, 31.8667)
 
-[node name="HedgeW26" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW26" parent="World/Hedge" unique_id=915413138 instance=ExtResource("7_bush")]
 transform = Transform3D(1.0049, 0, -0.8533, 0, 1.3183, 0, 0.8533, 0, 1.0049, 1, 1, 33.0533)
 
-[node name="HedgeE26" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE26" parent="World/Hedge" unique_id=1296389272 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.2696, 0, 0.242, 0, 1.2924, 0, -0.242, 0, -1.2696, 63, 1, 33.0533)
 
-[node name="HedgeW27" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW27" parent="World/Hedge" unique_id=1795320724 instance=ExtResource("7_bush")]
 transform = Transform3D(-0.8896, 0, 0.8975, 0, 1.2637, 0, -0.8975, 0, -0.8896, 1, 1, 34.24)
 
-[node name="HedgeE27" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE27" parent="World/Hedge" unique_id=1178813517 instance=ExtResource("7_bush")]
 transform = Transform3D(0.5205, 0, 1.2565, 0, 1.36, 0, -1.2565, 0, 0.5205, 63, 1, 34.24)
 
-[node name="HedgeW28" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW28" parent="World/Hedge" unique_id=490631186 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.083, 0, 0.6181, 0, 1.247, 0, -0.6181, 0, -1.083, 1, 1, 35.4267)
 
-[node name="HedgeE28" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE28" parent="World/Hedge" unique_id=419761831 instance=ExtResource("7_bush")]
 transform = Transform3D(1.3291, 0, 0.5322, 0, 1.4317, 0, -0.5322, 0, 1.3291, 63, 1, 35.4267)
 
-[node name="HedgeW29" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW29" parent="World/Hedge" unique_id=1982453595 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.2112, 0, 0.4888, 0, 1.3061, 0, -0.4888, 0, -1.2112, 1, 1, 36.6133)
 
-[node name="HedgeE29" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE29" parent="World/Hedge" unique_id=1694405077 instance=ExtResource("7_bush")]
 transform = Transform3D(0.0488, 0, -1.4055, 0, 1.4063, 0, 1.4055, 0, 0.0488, 63, 1, 36.6133)
 
-[node name="HedgeW30" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeW30" parent="World/Hedge" unique_id=2030414907 instance=ExtResource("7_bush")]
 transform = Transform3D(-1.2021, 0, 0.7665, 0, 1.4257, 0, -0.7665, 0, -1.2021, 1, 1, 37.8)
 
-[node name="HedgeE30" parent="World/Hedge" instance=ExtResource("7_bush")]
+[node name="HedgeE30" parent="World/Hedge" unique_id=1675842263 instance=ExtResource("7_bush")]
 transform = Transform3D(0.8855, 0, -1.0168, 0, 1.3483, 0, 1.0168, 0, 0.8855, 63, 1, 37.8)
 
-[node name="HedgeBoundary" type="StaticBody3D" parent="World"]
+[node name="HedgeBoundary" type="StaticBody3D" parent="World" unique_id=1582285869]
 
-[node name="North" type="CollisionShape3D" parent="World/HedgeBoundary"]
+[node name="North" type="CollisionShape3D" parent="World/HedgeBoundary" unique_id=2015663773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 4, 1.5)
 shape = SubResource("BoxShape3D_hedge_ns")
 
-[node name="South" type="CollisionShape3D" parent="World/HedgeBoundary"]
+[node name="NorthWestClearance" type="CollisionShape3D" parent="World/HedgeBoundary"]
+position = Vector3(3.25, 1.8, 1.95)
+shape = SubResource("BoxShape3D_north_hedge_west")
+script = ExtResource("hedge_clearance")
+stop_offset = 1.65
+
+[node name="NorthCenterClearance" type="CollisionShape3D" parent="World/HedgeBoundary"]
+position = Vector3(32, 1.8, 1.95)
+shape = SubResource("BoxShape3D_north_hedge_center")
+script = ExtResource("hedge_clearance")
+stop_offset = 1.65
+
+[node name="NorthEastClearance" type="CollisionShape3D" parent="World/HedgeBoundary"]
+position = Vector3(61, 1.8, 1.95)
+shape = SubResource("BoxShape3D_north_hedge_east")
+script = ExtResource("hedge_clearance")
+stop_offset = 1.65
+
+[node name="South" type="CollisionShape3D" parent="World/HedgeBoundary" unique_id=48335859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 4, 38.5)
 shape = SubResource("BoxShape3D_hedge_ns")
 
-[node name="West" type="CollisionShape3D" parent="World/HedgeBoundary"]
+[node name="West" type="CollisionShape3D" parent="World/HedgeBoundary" unique_id=1930790165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4, 20)
 shape = SubResource("BoxShape3D_hedge_we")
 
-[node name="East" type="CollisionShape3D" parent="World/HedgeBoundary"]
+[node name="East" type="CollisionShape3D" parent="World/HedgeBoundary" unique_id=767368604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.5, 4, 20)
 shape = SubResource("BoxShape3D_hedge_we")
 
@@ -623,19 +654,21 @@ metadata/note = "Nền thấp bên ngoài (mặt Y = 0.5) để lỡ nhảy qua 
 
 [node name="Transitions" type="Node3D" parent="." unique_id=1318207427]
 
+[node name="MossyGate" parent="Transitions" unique_id=1898462645 instance=ExtResource("moss_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 1.4189188)
+start_active = true
+
 [node name="Door_from_basement" parent="Transitions" unique_id=176660308 instance=ExtResource("5_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 1.4189188)
+visible = false
 id = "garden_from_basement"
 target_stage = "res://levels/level_1/basement_3.tscn"
 target_door = "b3_from_garden"
 show_door_sprite = false
 metadata/note = "Cửa về Basement 3 (phòng boss). Bên basement_3, B3/ExitToGarden có id = b3_from_garden."
 
-[node name="MossyGate" parent="Transitions/Door_from_basement" instance=ExtResource("moss_gate")]
-start_active = true
-
 [node name="Door_to_castle" parent="Transitions" unique_id=1212154949 instance=ExtResource("5_door")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 1, 1.3521802)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.334637, 1, 1.3521802)
 id = "garden_to_castle"
 target_stage = "res://levels/level_1/castle.tscn"
 target_door = "castle_from_garden"
@@ -1072,7 +1105,7 @@ font_size = 64
 outline_size = 16
 
 [node name="ToCastle" type="Label3D" parent="Signs" unique_id=911271395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 6.8347483, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.49584, 6.8347483, 1.5)
 billboard = 1
 modulate = Color(1, 0.95, 0.75, 1)
 text = "Castle →"
@@ -1104,10 +1137,10 @@ plots_path = NodePath("../FarmZone/Plots")
 plot_key_prefix = "garden/"
 merchant_position = Vector3(32, 1, 18)
 
-[node name="ItemMerchant" parent="." instance=ExtResource("fix11_merchant")]
+[node name="ItemMerchant" parent="." unique_id=682800257 instance=ExtResource("fix11_merchant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 1, 17)
-merchant_title = "Thương nhân Garden"
 garden_vendor = true
+merchant_title = "Thương nhân Garden"
 
 [node name="BrewingTable" type="Node3D" parent="." unique_id=566726407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 1, 17)

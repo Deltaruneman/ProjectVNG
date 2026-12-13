@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/floor_cracks/crack_3.png" id="1_crack"]
+
+[sub_resource type="StandardMaterial3D" id="CrackMaterial"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("1_crack")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="CrackPlane"]
+material = SubResource("CrackMaterial")
+size = Vector2(1.64, 1.64)
+
+[node name="HazardCrack" type="MeshInstance3D"]
+position = Vector3(0, 0.086, 0)
+cast_shadow = 0
+mesh = SubResource("CrackPlane")

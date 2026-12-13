@@ -3930,3 +3930,69 @@ Lam/Quan map integration. Preserve geometry outside the identified issues, progr
 - [x] Verify Castle F1 main gate and Summit round arch, including original F destinations and return spawn. Keep Castle B2 tower gate progression.
 - [x] Verify tower ascent and descent, interruption and restart, B1 Tutorial without the two tiles, and grounded Castle B2 Archives décor.
 - [ ] Optional acceptance on the reporter's original save and camera for DOCX image 2. Full unseeded playthrough of the two annex encounters and all Tutorial activities remains open.
+
+## Test-Fix-13 · A, C, D
+
+Lam/Quan map integration, including Basement fog, checkpoint selection and authored
+map collision. Keep Player movement, enemy AI, dialogue triggers, HUD and Mini Map
+outside the edit boundary. Review the shared fog and checkpoint entry points with
+map owners. Independent teammate review is pending.
+
+- [x] A. Compare live Floor cells, mask and collision before, during and after B2
+  arrival dialogue. Compare persistent corner cells in multiple Basement areas,
+  then verify movement, revisit, and concealed areas with the PC renderer.
+- [x] C. Compare New Game and Continue on isolated data. Garden and another
+  checkpoint must preserve the existing respawn until F. Check the prompt, disk
+  ID and actual respawn before and after selection, including an older valid save.
+- [x] D. Compare Garden north and south hedges, a Basement wall and Castle F1
+  arena gate with native movement and dash. Verify corners, nearby F prompts,
+  doorway clearance and open gate traversal. Limit new clearance to checked faces.
+- [x] Verify the view from inside the locked Castle arena and check that the
+  closed gate still blocks movement while its bars are translucent.
+- [ ] Check the original report camera/save and play through the full Castle
+  encounter during ordinary progression.
+
+## Test-Fix-13 · B and E
+
+PlayerHUD presentation reads Bao's Player stats at the stage boundary. Mini Map
+is a read-only projection of Lam/Quan's map geometry and progress flags. Limit
+the edits to these UI consumers. Review stats and map integration with their
+owners. Independent review is pending.
+
+- [x] B. Compare native Player, bars and hover at B2/B3 arrival, during the
+  original dialogue and afterward. Exercise Continue, low HP, partial/full
+  rage and a later health update without changing gameplay or save rules.
+- [x] E. Trace the B1 outline and dots to authored cells, verify the B2 reference,
+  and compare locked/unlocked B1/B2 previews from B3 plus live Compact/Expanded.
+  Confirm secrets and markers still follow their own flags.
+
+## Test-Fix-13 · F
+
+Lam/Quan Garden and Lam's farm economy. Scope is Mushroom's dialogue, the
+existing seed shop, farm prompts, the harvest timing view and the temporary
+Gold boundary in GameManager. Keep normal crop/inventory rules and shared
+merchant cards, preserve the prior working-tree changes, and record ownership
+review separately from verification.
+
+- [x] Mushroom exposes four choices and uses the original opening chat.
+  Check all four seed cards and the pointer at the target PC viewport.
+- [x] Walk through the six lesson steps using the native shop confirmation,
+  plot F and harvest input. Verify both yields and the original normal timer.
+- [x] Compare available and durable gold, seeds, produce and plots with a
+  same-crop stack present. Check insufficient gold, repeat, cancellation,
+  Garden exit/Continue and a normal crop afterward on isolated PC saves.
+
+## Test-Fix-13 · H, I, J
+
+- [x] H: Verify Dark Fairy prison key world/edge cue, Continue and pickup; compare reward chest in both light conditions and open using F.
+- [x] I: Verify actual level and new skill points in the HUD, Wave ordering and narrow layout on Godot PC.
+- [x] J: Verify the B2 Room3 Necromancer visual scale and ground contact; compare the same camera and exercise the existing combat path.
+
+## Test-Fix-13 · G, K, L, M
+
+Lam/Quan map, story and presentation scope. Preserve Bao/Duy combat, damage and AI rules. Independent ownership review has not been recorded.
+
+- [x] G: Check all four existing hooks, existing speaker portraits, single playback, skip and completion. Check the two waves begin after the entrance lines. Verify the B3 web and gate path.
+- [x] K: Count deterministic floor cracks and active hazard cells by scene. Check clean corridor sections, bypass routes, normal and active tile visuals, and compare matched PC samples.
+- [x] L: Check the seal approach, Buy/Sell and display confirmation layouts in two PC sizes, including existing controls and restoration.
+- [x] M: Verify the exact path in the index, ignore rules and validation record before any single-file cleanup. Retain the local Fix-7 diagnostic.

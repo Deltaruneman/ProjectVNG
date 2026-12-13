@@ -64,3 +64,40 @@ Branch build3, HEAD 4cdfd721a18b. Index sạch trước lượt này. Giữ diff
 - Kết quả và ca chuẩn bị tiến độ ở specs/001-integrate-basement-stage/validation.md. Ảnh/log Fix-12-PC. Không có review độc lập.
 - Godot PC đã qua 8/8 đối chứng sàn mỗi cấu hình, 53/53 phong ấn gồm Continue hai tầng và ca đã đủ Ấn khi clear. Cửa 17/17, thang và kệ Archives 39/39, Chơi mới tập trung 9/9. Bộ hồi quy Tutorial chuẩn bị sẵn 70/72. Hai assertion di chuyển đầu hụt trong fixture, nhưng ca Chơi mới từ menu chuyển sang bài chém thành công. Chưa tự chơi tất cả wave Annex hoặc toàn bộ Tutorial từ đầu đến cuối.
 - Kiểm bổ sung Chơi mới → F lưu → wave mẫu → Exit1 → Room2 đạt 13/13, với phần bài giữa được chuẩn bị trong fixture. Hai ca đánh thường vào vách khóa đạt 2/2 trên Godot headless PC. Lượt bộ kiểm cũ đổi cách đặt Foxy thất bại ở các bước nối tiếp, log tutorial-rerun.log. Không dùng lượt đó để nghiệm thu.
+
+2026-12-14 ICT — Test-Fix-13 · A → C → D
+Branch build3, HEAD dac5e356. Giữ diff có sẵn của Garden, Castle, cache và các sidecar vết nứt. Đối chiếu DOCX trong phạm vi A, C, D. Ảnh và log Godot PC ở Fix-13-PC, chi tiết trong validation.md.
+
+- A. Hai lỗi mask sàn đã tái hiện. Khi spawn, phần sàn dưới tường chờ bản hiển thị tường do camera dựng từ physics. Fog nay dựa vào ô tường đã đặt trong scene. Sau thoại, các ô góc đơn lẻ khuyết vì bị tách khỏi vùng reveal. Sàn kế thừa vùng ở đường chéo khi hai ô tường xác nhận cùng góc. Các ô có collider trong lượt trước và sau. So B2/B3 lúc thoại, góc sảnh B1/B2, Nhà giam B2, di chuyển, Annex khóa và quay lại. Baseline 4/10, sau sửa 10/10.
+- C. Lỗi làm đổi cả bản ghi điểm hồi sinh. Bỏ auto-select theo đổi map, đổi tầng, chạm trạm và clear Summit. F ở trạm Garden và Castle F1 ghi đúng ID. Continue và hồi sinh theo trạm đã chọn. Godot PC 11/11. Giữ tương thích ID đã lưu. Fixture có chuẩn bị bước Tutorial.
+- D. Rào bắc Garden, đoạn tường nam B1 bên phải doorway và mặt ngoài cổng nam đấu trường Castle F1 có biên dừng một phía. Các collider cũ đã chặn đi bộ và dash ở vị trí mẫu dù sprite bị che. Cổng Castle làm mờ riêng song sắt ở vùng nhìn từ bên trong và giữ vị trí dừng cũ trong đấu trường. Kiểm cổng 5/5 gồm mở bằng tween và đi qua. Đã đi hai chiều qua doorway B1 và dùng F sang Castle từ Garden. Chưa kiểm toàn trận boss.
+- Chưa có góc máy/save gốc của người báo lỗi, chưa chơi lại toàn campaign, chưa có xác nhận độc lập của đồng đội. Không sửa save thật, export, stage, commit hoặc push.
+
+2026-12-14 ICT — Test-Fix-13 · B → E
+
+- B. HUD giữ tween cũ ở gameplay và đồng bộ ngay khi Player được khởi tạo, đăng ký map và bắt đầu thoại. Trước sửa, fill đứng ở 3/10 trong thoại, dù HP nguồn là 5.7/10 tại B2 và 3.7/10 tại B3. Nhãn đã dùng đúng đổi đơn vị 57/100 và 37/100. Nộ về 0 trên Player mới theo luật hiện có. Kiểm PC 27/27, gồm hover trong/sau thoại, Nộ một phần/đầy, Continue và đổi HP sau thoại.
+- E. B1 chỉ bỏ khỏi Mini Map 67 ô tạo khung cũ và 6 ô chấm góc. Giữ 6 ô hành lang phía tây, các phòng bí mật và marker theo cờ gốc. Kiểm PC 45/45, từ B3 xem trước/sau khi Dark Fairy gục, rồi bấm F vào B2 và B1 để kiểm Compact/Expanded. Fixture đặt tiến độ Warden và lựa chọn Arcana, dùng sát thương có hỗ trợ để kết thúc Dark Fairy.
+- Ảnh, log và fixture cách ly ở Fix-13-PC/BE. Chưa có save gốc, lượt chơi toàn tuyến hoặc xác nhận độc lập. Không sửa save thật, export, stage, commit hoặc push.
+
+2026-12-14 ICT — Test-Fix-13 · F
+
+- Mushroom còn Trò chuyện (giữ đoạn Bắt chuyện), Mua hạt giống, Hướng dẫn và Rời đi. Shop gọn bốn thẻ. Tutorial đi qua mua, chỉ ô trống, F chọn hạt, chờ cây chín, canh nhịp và xem kết quả.
+- Hạt, cây và nông sản thử nằm riêng theo lượt. Giữ đúng 10 Vàng khi mua, hoàn một lần khi thoát. Save và checkpoint giữ số dư sau hoàn. Cây thử 8 giây và thanh 3,2 giây mỗi nhịp. Cây thường 90 giây và thanh 2 giây.
+- Fixture PC tại Fix-13-PC/F. Kiểm 81/81 ở 1280×720, 13/13 ở 960×540 và hồi quy cửa hàng 39/39. Thiếu vàng, hủy, Continue, thu 1/2 Bông cải và trồng thường đều được kiểm. Có sẵn 3 hạt, 7 nông sản cùng loại và một cây thường trong ca so sánh. Không sửa save thật, export, stage, commit hoặc push.
+- Kiểm thêm 18/18 khi bấm F sang Castle lúc cây hướng dẫn đang lớn. Ví đổi 20 → 10 → 20 Vàng, kho và cây thường giữ đúng dữ liệu ban đầu. Ảnh, mã fixture và log cuối được lưu cùng thư mục.
+
+2026-12-14 ICT — Test-Fix-13 · H → I → J
+
+- H. Chìa phòng giam rơi sau Dark Fairy dùng biểu tượng chìa sẵn có. Khi ở xa có mũi tên mép màn hình, khi đến gần có dấu trên chìa. Continue giữ tọa độ rơi, F cấp đúng một chìa và xóa cả dấu trong gameplay lẫn marker Mini Map. Rương thưởng có material vàng riêng. Đã so Forgotten Cache B2 ở hai mức đèn và mở bằng F để kiểm loot.
+- I. Level Up dùng cấp mới và điểm kỹ năng thực nhận trong hai dòng. Banner phóng nhẹ rồi mờ trong khoảng 1,05 giây. Wave lên trước, các thông báo cấp chờ theo thứ tự. Kiểm bằng Godot Windows ở 1280×720 và khung mô phỏng 800×720. Điểm nguồn và ảnh được ghi trong validation.md.
+- J. Chỉ B2/Room3/Enemies áp dụng. Necromancer hiển thị 1,5× và căn chân theo frame idle/walk. Giữ prefab và vùng trúng đòn. Kiểm wave cuối, đi, telegraph, trúng đòn và chết; ảnh đối chứng lưu cùng camera với chấm mốc sàn của fixture.
+- Fixture, ảnh và log ở Fix-13-PC/HIJ. Thử nghiệm có chuẩn bị tiến độ và sát thương có hỗ trợ. Chưa có xác nhận độc lập. Không sửa save thật, export, stage, commit hoặc push.
+- Lượt riêng encounter đạt 23/23. Lượt bổ sung 16/16 đi bộ qua lại giữa checkpoint B3 và chìa, nhấn F sau khi quay lại, rồi kiểm EXP thật ở khung hẹp và trên PC khi có Wave. Chi tiết lỗi fixture và lượt Dialogic báo lỗi khi chuyển Garden nhanh được ghi trong validation.md.
+
+2026-12-14 ICT — Test-Fix-13 · G → K → L → M
+
+- G. B1 Room2 và Demon Slime phát Dialogic trước wave. B3 phát câu Elemental sau mạng nhện 2 và đoạn Cuốn Sổ/Elemental khi bật cổng Garden. Bốn đoạn giữ cờ đã xem và portrait gốc. Đã kiểm kết thúc, skip, Wave, marker và F lần hai sang Garden.
+- K. Dùng lại crack của Quân ở B3. Rải theo seed sau khi bộ nạp trả va chạm sàn, chia theo vùng fog, giữ các đoạn hành lang sạch. Kiểm đi qua Room2 và hành lang B1, HP 10 → 10 qua phòng và không dính bẫy ở cả hai đoạn. Godot probe xác nhận mặt sàn dưới 31 bẫy mới. Số và tỷ lệ từng map trong validation.md. Frame time trung vị tại Room2 cùng máy, camera và 1280×720 là 41,94 → 43,14 ms.
+- L. Dời chữ vào phía tiếp cận trước phong ấn, bỏ icon và thu đều nút Mua/Bán, căn giữa tiêu đề và đếm ngược xác nhận màn hình. Đã kiểm focus, giữ thay đổi, hủy và tự khôi phục. Bộ Godot PC G/K/L đạt 47/47 ở 1280×720 và 960×540.
+- M. Log Fix-7 vẫn là chứng cứ chẩn đoán cục bộ cho lượt merchant có lỗi progression cũ. File chưa tracked, chưa staged và chưa ignored. Giữ nguyên file và index.
+- Ảnh, log, fixture trong Fix-13-PC/GKLM. Ca combat dùng sát thương có hỗ trợ. Chưa chơi toàn campaign hoặc có review độc lập. Không sửa save thật, export, stage, commit hoặc push.

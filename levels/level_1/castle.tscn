@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cjsjys8su473f"]
 
-[ext_resource type="PackedScene" path="res://levels/objects/doorway_samples/castle_main_gate.tscn" id="main_gate"]
+[ext_resource type="PackedScene" path="res://levels/objects/spike_tile/spike_tile.tscn" id="fix13_spike"]
+[ext_resource type="PackedScene" path="res://levels/objects/lava_tile/lava_tile.tscn" id="fix13_lava"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/castle/bringer_of_death.tscn" id="41_a311w"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/castle/nightborne.tscn" id="42_0saqi"]
 [ext_resource type="Script" uid="uid://do0nuuqmiq7k5" path="res://levels/level_1/castle_arena_gate.gd" id="arena_gate_bars"]
@@ -15,7 +16,6 @@
 [ext_resource type="Script" uid="uid://dfxa6l7kn5dt7" path="res://levels/objects/door/clear_portal.gd" id="boss_clear"]
 [ext_resource type="Script" uid="uid://dx6jg276vgvdf" path="res://levels/level_1/castle_boss_stairs.gd" id="boss_stairs"]
 [ext_resource type="Script" uid="uid://ctpb3uqvjgbly" path="res://levels/level_1/castle_boss_stair_gate.gd" id="boss_stair_gate"]
-[ext_resource type="Script" path="res://levels/level_1/castle_stair_east_decor.gd" id="east_decor"]
 [ext_resource type="PackedScene" uid="uid://5xfo56cbr5k8" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/box_stacked.gltf" id="boxes"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
 [ext_resource type="Script" uid="uid://cqjxa106mwvnr" path="res://levels/level_1/castle_story.gd" id="castle_story"]
@@ -24,21 +24,23 @@
 [ext_resource type="PackedScene" uid="uid://bbci3j6okt6t4" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chest_gold.gltf" id="chest_gold"]
 [ext_resource type="PackedScene" uid="uid://bkaqy2gncf158" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="crates"]
 [ext_resource type="PackedScene" uid="uid://nqnelqjpbqm7" path="res://levels/objects/door/door.tscn" id="door"]
+[ext_resource type="Script" uid="uid://bisrx2p1k6atm" path="res://levels/level_1/castle_stair_east_decor.gd" id="east_decor"]
 [ext_resource type="Script" uid="uid://bxf63inrjq3ya" path="res://levels/level_1/castle_f2_gate.gd" id="f2_gate"]
 [ext_resource type="Script" uid="uid://dkhatamvsdsgf" path="res://levels/level_1/castle_f2_progress.gd" id="f2_progress"]
 [ext_resource type="Script" uid="uid://c8gba441oxxvn" path="res://levels/level_1/castle_f2_shared_gate.gd" id="f2_shared_gate"]
 [ext_resource type="PackedScene" uid="uid://cduartu6sw4kx" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/keg_decorated.gltf" id="keg"]
-[ext_resource type="Script" path="res://levels/level_1/castle_wall_foot_boxes.gd" id="wall_foot_boxes"]
 [ext_resource type="MeshLibrary" uid="uid://6qsq1khaqva3" path="res://assets/meshes/KKD_library.tres" id="kkd"]
+[ext_resource type="PackedScene" path="res://levels/objects/doorway_samples/castle_main_gate.tscn" id="main_gate"]
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="mvp"]
 [ext_resource type="Script" uid="uid://bcyi0xktcec04" path="res://levels/level_1/castle_boss_room.gd" id="n180_boss_room"]
 [ext_resource type="PackedScene" path="res://levels/objects/room/room_gate.tscn" id="n180_gate"]
-[ext_resource type="Resource" path="res://levels/level_1/castle_guard_waves.tres" id="n180_guard_waves"]
-[ext_resource type="Resource" path="res://levels/level_1/castle_mixed_waves.tres" id="n180_mixed_waves"]
+[ext_resource type="Resource" uid="uid://3nwukuk4dqst" path="res://levels/level_1/castle_guard_waves.tres" id="n180_guard_waves"]
+[ext_resource type="Resource" uid="uid://co48l276uxp58" path="res://levels/level_1/castle_mixed_waves.tres" id="n180_mixed_waves"]
 [ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="n180_room"]
 [ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="n180_wave"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
+[ext_resource type="Script" uid="uid://dyvwoew7w8ckm" path="res://levels/level_1/castle_route_guide.gd" id="n232_route"]
 [ext_resource type="Script" uid="uid://ddrqk72ngkeg7" path="res://scripts/grid_pathfinder.gd" id="pathfinder"]
 [ext_resource type="PackedScene" uid="uid://bu10q7g03u32i" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/pillar.gltf" id="pillar"]
 [ext_resource type="PackedScene" uid="uid://bp7x8e1g3gxen" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/pillar_decorated.gltf" id="pillar_deco"]
@@ -48,7 +50,6 @@
 [ext_resource type="PackedScene" uid="uid://dlvkr70bk3b3u" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/rubble_half.gltf" id="rubble_half"]
 [ext_resource type="PackedScene" uid="uid://ctwsls5lcmswr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/shelves.gltf" id="shelves"]
 [ext_resource type="Script" uid="uid://b4nyuxbjm1tl3" path="res://levels/level_1/castle_floors.gd" id="stage"]
-[ext_resource type="Script" path="res://levels/level_1/castle_route_guide.gd" id="n232_route"]
 [ext_resource type="PackedScene" uid="uid://cmuqipu6xx4eb" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/stairs_long.gltf" id="stairs_long"]
 [ext_resource type="Script" uid="uid://c7c7omrjdwwi7" path="res://levels/level_1/castle_stair_rear_wall.gd" id="stair_rear_wall"]
 [ext_resource type="PackedScene" uid="uid://c0oulfu6sje6g" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/stool.gltf" id="stool"]
@@ -57,6 +58,7 @@
 [ext_resource type="PackedScene" uid="uid://c6k78c6ugnnho" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/table_medium.gltf" id="table_medium"]
 [ext_resource type="PackedScene" uid="uid://bt1qk11hd5k2k" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/table_long_decorated_A.gltf" id="table_plain"]
 [ext_resource type="PackedScene" uid="uid://um3uq7u4uax1" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/torch_mounted.gltf" id="torch"]
+[ext_resource type="Script" uid="uid://byflg735hsfl" path="res://levels/level_1/castle_wall_foot_boxes.gd" id="wall_foot_boxes"]
 [ext_resource type="Script" uid="uid://d3vh3324x5sf8" path="res://levels/level_1/castle_wide_stairs.gd" id="wide_stairs"]
 
 [sub_resource type="Environment" id="Environment_castle"]
@@ -137,7 +139,7 @@ script = ExtResource("stage")
 metadata/kaykit_reward_chest = true
 metadata/note = "Castle 2 tầng. F1 (sàn Y = 1): vào từ Garden, đấu Mini Boss, cầu thang lên ở góc tây. F2 (sàn Y = 9): 3 phòng có bãi quái, dọn hết thì mở cửa lên tầng sau. Ô sàn 2 m, ô tường 4 m, mỗi tầng cao 8 m."
 
-[node name="WallFootBoxes" type="Node" parent="."]
+[node name="WallFootBoxes" type="Node" parent="." unique_id=915935819]
 script = ExtResource("wall_foot_boxes")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1246364590]
@@ -183,9 +185,10 @@ mesh_library = ExtResource("kkd")
 cell_size = Vector3(4, 4, 4)
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(0, 0, 1048764, 0, 1, 1048758, 0, 2, 1048768, 0, 3, 1048758, 0, 4, 1048782, 0, 5, 1048758, 0, 6, 1048768, 0, 7, 1048758, 0, 8, 1048782, 0, 9, 1048758, 0, 10, 1048758, 0, 11, 1048758, 0, 12, 1048782, 0, 13, 1048758, 0, 14, 1048758, 0, 15, 655548, 1, 0, 192, 1, 15, 182, 2, 0, 182, 2, 15, 182, 3, 0, 182, 3, 15, 182, 4, 0, 206, 4, 15, 206, 5, 0, 192, 5, 15, 182, 6, 0, 182, 6, 15, 182, 7, 0, 182, 7, 15, 182, 8, 0, 206, 8, 15, 206, 9, 0, 192, 9, 15, 192, 10, 0, 182, 10, 15, 182, 11, 0, 182, 11, 15, 182, 12, 0, 206, 12, 15, 206, 13, 0, 182, 13, 15, 182, 14, 0, 182, 14, 15, 192, 15, 0, 182, 15, 15, 182, 16, 0, 206, 16, 15, 206, 17, 0, 182, 17, 15, 182, 18, 0, 182, 18, 15, 182, 19, 0, 182, 19, 15, 192, 20, 0, 206, 20, 15, 206, 21, 0, 182, 21, 15, 182, 22, 0, 182, 22, 15, 182, 23, 0, 182, 23, 15, 182, 24, 0, 206, 24, 15, 206, 25, 0, 182, 25, 15, 182, 26, 0, 188, 26, 1, 1048758, 26, 2, 1048758, 26, 3, 1048758, 26, 4, 1048782, 26, 5, 1048758, 26, 6, 1048758, 26, 7, 1048758, 26, 8, 1048782, 26, 9, 1048758, 26, 10, 1048758, 26, 11, 1048758, 26, 12, 1048782, 26, 13, 1048768, 26, 14, 1048758, 26, 15, 1441980, 65536, 0, 1048764, 65536, 1, 1048758, 65536, 2, 1048760, 65536, 3, 1048758, 65536, 4, 1048782, 65536, 5, 1048758, 65536, 6, 1048760, 65536, 7, 1048758, 65536, 8, 1048782, 65536, 9, 1048758, 65536, 10, 1048760, 65536, 11, 1048758, 65536, 12, 1048782, 65536, 13, 1048758, 65536, 14, 1048760, 65536, 15, 655548, 65537, 0, 182, 65537, 15, 182, 65538, 0, 184, 65538, 15, 184, 65539, 0, 182, 65539, 15, 182, 65540, 0, 206, 65540, 15, 206, 65541, 0, 182, 65541, 15, 182, 65542, 0, 184, 65542, 15, 184, 65543, 0, 182, 65543, 15, 182, 65544, 0, 206, 65544, 15, 206, 65545, 0, 182, 65545, 15, 182, 65546, 0, 184, 65546, 15, 184, 65547, 0, 182, 65547, 15, 182, 65548, 0, 206, 65548, 15, 206, 65549, 0, 182, 65549, 15, 182, 65550, 0, 184, 65550, 15, 184, 65551, 0, 182, 65551, 15, 182, 65552, 0, 206, 65552, 15, 206, 65553, 0, 182, 65553, 15, 182, 65554, 0, 184, 65554, 15, 184, 65555, 0, 182, 65555, 15, 182, 65556, 0, 206, 65556, 15, 206, 65557, 0, 182, 65557, 15, 182, 65558, 0, 184, 65558, 15, 184, 65559, 0, 182, 65559, 15, 182, 65560, 0, 206, 65560, 15, 206, 65561, 0, 182, 65561, 15, 182, 65562, 0, 188, 65562, 1, 1048758, 65562, 2, 1048760, 65562, 3, 1048758, 65562, 4, 1048782, 65562, 5, 1048758, 65562, 6, 1048760, 65562, 7, 1048758, 65562, 8, 1048782, 65562, 9, 1048758, 65562, 10, 1048760, 65562, 11, 1048758, 65562, 12, 1048782, 65562, 13, 1048758, 65562, 14, 1048760, 65562, 15, 1441980)
+"cells": PackedInt32Array(0, 0, 1048764, 0, 1, 1048758, 0, 2, 1048768, 0, 3, 1048758, 0, 4, 1048782, 0, 5, 1048758, 0, 6, 1048768, 0, 7, 1048758, 0, 8, 1048782, 0, 9, 1048758, 0, 10, 1048758, 0, 11, 1048758, 0, 12, 1048782, 0, 13, 1048758, 0, 14, 1048758, 0, 15, 655548, 1, 0, 192, 1, 15, 182, 2, 0, 182, 2, 15, 182, 3, 0, 182, 3, 15, 182, 4, 0, 206, 4, 15, 206, 5, 0, 192, 5, 15, 182, 6, 0, 182, 6, 15, 182, 7, 0, 182, 7, 15, 182, 8, 0, 206, 8, 15, 206, 9, 0, 192, 9, 15, 192, 10, 0, 182, 10, 15, 182, 11, 0, 182, 11, 15, 182, 12, 0, 206, 12, 15, 206, 13, 0, 182, 13, 15, 182, 14, 0, 182, 14, 15, 192, 15, 0, 182, 15, 15, 182, 16, 0, 206, 16, 15, 206, 17, 0, 182, 17, 15, 182, 18, 0, 182, 18, 15, 182, 19, 0, 182, 19, 15, 192, 20, 0, 206, 20, 15, 206, 21, 0, 182, 21, 15, 182, 22, 15, 182, 23, 0, 182, 23, 15, 182, 24, 0, 206, 24, 15, 206, 25, 0, 182, 25, 15, 182, 26, 0, 188, 26, 1, 1048758, 26, 2, 1048758, 26, 3, 1048758, 26, 4, 1048782, 26, 5, 1048758, 26, 6, 1048758, 26, 7, 1048758, 26, 8, 1048782, 26, 9, 1048758, 26, 10, 1048758, 26, 11, 1048758, 26, 12, 1048782, 26, 13, 1048768, 26, 14, 1048758, 26, 15, 1441980, 65536, 0, 1048764, 65536, 1, 1048758, 65536, 2, 1048760, 65536, 3, 1048758, 65536, 4, 1048782, 65536, 5, 1048758, 65536, 6, 1048760, 65536, 7, 1048758, 65536, 8, 1048782, 65536, 9, 1048758, 65536, 10, 1048760, 65536, 11, 1048758, 65536, 12, 1048782, 65536, 13, 1048758, 65536, 14, 1048760, 65536, 15, 655548, 65537, 0, 182, 65537, 15, 182, 65538, 0, 184, 65538, 15, 184, 65539, 0, 182, 65539, 15, 182, 65540, 0, 206, 65540, 15, 206, 65541, 0, 182, 65541, 15, 182, 65542, 0, 184, 65542, 15, 184, 65543, 0, 182, 65543, 15, 182, 65544, 0, 206, 65544, 15, 206, 65545, 0, 182, 65545, 15, 182, 65546, 0, 184, 65546, 15, 184, 65547, 0, 182, 65547, 15, 182, 65548, 0, 206, 65548, 15, 206, 65549, 0, 182, 65549, 15, 182, 65550, 0, 184, 65550, 15, 184, 65551, 0, 182, 65551, 15, 182, 65552, 0, 206, 65552, 15, 206, 65553, 0, 182, 65553, 15, 182, 65554, 0, 184, 65554, 15, 184, 65555, 0, 182, 65555, 15, 182, 65556, 0, 206, 65556, 15, 206, 65557, 15, 182, 65558, 15, 184, 65559, 15, 182, 65560, 15, 206, 65561, 0, 182, 65561, 15, 182, 65562, 0, 188, 65562, 1, 1048758, 65562, 2, 1048760, 65562, 3, 1048758, 65562, 4, 1048782, 65562, 5, 1048758, 65562, 6, 1048760, 65562, 7, 1048758, 65562, 8, 1048782, 65562, 9, 1048758, 65562, 10, 1048760, 65562, 11, 1048758, 65562, 12, 1048782, 65562, 13, 1048758, 65562, 14, 1048760, 65562, 15, 1441980, 65558, 0, 182, 65560, 0, 206, 65557, 0, 616, 65559, 0, 616)
 }
 metadata/note = "Tường KayKit 2 hàng (cao 8 m). Va chạm nằm ở WallCollision."
+metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="WallCollision" type="StaticBody3D" parent="F1/World" unique_id=949406127]
 
@@ -898,16 +901,17 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 64, 
 
 [node name="Transitions" type="Node3D" parent="F1" unique_id=237987850]
 
+[node name="CastleMainGate" parent="F1/Transitions" unique_id=47384555 instance=ExtResource("main_gate")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 90, 1, 3.020403)
+swing_sign = -1.0
+
 [node name="Door_from_garden" parent="F1/Transitions" unique_id=1522144624 instance=ExtResource("door")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 2.9575512)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 2.8774617)
+visible = false
 id = "castle_from_garden"
 target_stage = "res://levels/level_1/garden.tscn"
 target_door = "garden_to_castle"
 metadata/note = "Cửa về Garden."
-
-[node name="CastleMainGate" parent="F1/Transitions/Door_from_garden" instance=ExtResource("main_gate")]
-transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0, 0)
-swing_sign = -1.0
 
 [node name="Checkpoint_castle" parent="F1/Transitions" unique_id=101300061 instance=ExtResource("checkpoint")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 10)
@@ -934,6 +938,8 @@ module_count = 8
 width = 28.0
 height = 7.8
 start_open = true
+exterior_stop_offset = 1.75
+interior_sight_depth = 6.5
 
 [node name="West" parent="F1/ArenaGates" unique_id=199145758 instance=ExtResource("n180_gate")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 40, 1, 32)
@@ -1249,7 +1255,7 @@ locked = true
 unlock_flag = "castle_f2_cleared"
 metadata/note = "Cửa sang Castle B2. Mở sau khi hoàn thành các phòng và boss F2."
 
-[node name="CastleMainGate" parent="F2/Transitions/Door_to_next" instance=ExtResource("main_gate")]
+[node name="CastleMainGate" parent="F2/Transitions/Door_to_next" unique_id=1424425777 instance=ExtResource("main_gate")]
 transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0, 0)
 swing_sign = -1.0
 
@@ -1542,5 +1548,45 @@ script = ExtResource("n195_region")
 display_name = "Điện NightBorne"
 source_bounds = NodePath("../../F2/Rooms/RoomC/Trigger/CollisionShape3D")
 
-[node name="RouteGuide" type="Node3D" parent="."]
+[node name="RouteGuide" type="Node3D" parent="." unique_id=1250160784]
 script = ExtResource("n232_route")
+
+[node name="FloorHazards" type="Node3D" parent="F1"]
+
+[node name="LavaArenaWest" parent="F1/FloorHazards" instance=ExtResource("fix13_lava")]
+position = Vector3(47, 1.02, 25)
+
+[node name="SpikeArenaEast" parent="F1/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(63, 1.02, 39)
+
+[node name="SpikeArenaWest" parent="F1/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(46, 1.02, 37)
+
+[node name="FloorHazards" type="Node3D" parent="F2/Rooms/RoomA"]
+
+[node name="SpikeWest" parent="F2/Rooms/RoomA/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(21, 1.02, 23)
+
+[node name="LavaEast" parent="F2/Rooms/RoomA/FloorHazards" instance=ExtResource("fix13_lava")]
+position = Vector3(27, 1.02, 43)
+
+[node name="FloorHazards" type="Node3D" parent="F2/Rooms/RoomB"]
+
+[node name="LavaWest" parent="F2/Rooms/RoomB/FloorHazards" instance=ExtResource("fix13_lava")]
+position = Vector3(47, 1.02, 25)
+
+[node name="SpikeEast" parent="F2/Rooms/RoomB/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(63, 1.02, 39)
+
+[node name="FloorHazards" type="Node3D" parent="F2/Rooms/RoomC"]
+
+[node name="SpikeWest" parent="F2/Rooms/RoomC/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(85, 1.02, 25)
+
+[node name="LavaEast" parent="F2/Rooms/RoomC/FloorHazards" instance=ExtResource("fix13_lava")]
+position = Vector3(95, 1.02, 43)
+
+[node name="FloorHazards" type="Node3D" parent="F2"]
+
+[node name="SpikeHallway" parent="F2/FloorHazards" instance=ExtResource("fix13_spike")]
+position = Vector3(9, 1.02, 19)

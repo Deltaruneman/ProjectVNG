@@ -4,6 +4,7 @@
 [ext_resource type="Material" path="res://levels/objects/tile_art/uneven_flagstone.tres" id="2_stone"]
 [ext_resource type="ArrayMesh" path="res://levels/objects/lava_tile/lava_flagstone_frame.obj" id="3_frame"]
 [ext_resource type="ArrayMesh" path="res://levels/objects/lava_tile/lava_flagstone_crust.obj" id="4_cover"]
+[ext_resource type="PackedScene" path="res://levels/objects/tile_art/hazard_crack.tscn" id="5_crack"]
 
 [sub_resource type="StandardMaterial3D" id="DarkStone"]
 albedo_color = Color(0.14, 0.125, 0.11, 1)
@@ -33,6 +34,8 @@ mesh = SubResource("Recess")
 [node name="CrackedCover" type="MeshInstance3D" parent="."]
 material_override = ExtResource("2_stone")
 mesh = ExtResource("4_cover")
+
+[node name="HazardCrack" parent="CrackedCover" instance=ExtResource("5_crack")]
 
 [node name="Spikes" type="MultiMeshInstance3D" parent="."]
 position = Vector3(0, -0.49, 0)

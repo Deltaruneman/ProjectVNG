@@ -100,6 +100,10 @@ func _on_body_entered(body: Node3D) -> void:
 			await get_tree().create_timer(wave_gate_drop_delay).timeout
 			if not is_inside_tree() or is_cleared:
 				return
+		if has_meta(&"story_before_wave"):
+			var story := get_tree().current_scene.get_node("ArcanaStory")
+			if not await story.before_wave(get_meta(&"story_before_wave")):
+				return
 		wave_spawner.start_waves()
 
 

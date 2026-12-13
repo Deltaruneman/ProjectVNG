@@ -169,7 +169,6 @@ func _on_chronos_defeated() -> void:
 	GameManager.flags[CLEAR_FLAG] = true
 	if not GameManager.reward_floor_clear("castle_summit"):
 		GameManager.save_game()
-	GameManager.save_nearest_checkpoint(self)
 	message.text = "Thiên Đồng Đài đã trở lại đúng nhịp"
 	message.show()
 	$Victory.show()

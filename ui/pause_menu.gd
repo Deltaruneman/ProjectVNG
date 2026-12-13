@@ -331,7 +331,7 @@ func _process(delta: float) -> void:
 		_scroll_fade.visible = _page != "home" and _scroll.get_v_scroll_bar().visible
 	if _confirmation == "display":
 		_display_seconds -= delta
-		_dialog_text.text = "Giữ chế độ màn hình này?\nTự khôi phục sau %d giây." % ceili(_display_seconds)
+		_update_display_countdown()
 		if _display_seconds <= 0.0:
 			_cancel_confirmation()
 
@@ -707,11 +707,17 @@ func _save_settings() -> void:
 
 func _show_confirmation(kind: String, text: String, accept_text: String) -> void:
 	_confirmation = kind
-	_dialog_heading.visible = kind == "main_menu"
-	var style := ART.skin("panel-body", ART.CONFIRMATION_PADDING) if _dialog_heading.visible \
+	var display := kind == "display"
+	_dialog_heading.visible = kind == "main_menu" or display
+	_dialog_title.text = text if display else "Về Menu Chính?"
+	_dialog_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if display else HORIZONTAL_ALIGNMENT_LEFT
+	var style := ART.skin("panel-body", ART.CONFIRMATION_PADDING) if kind == "main_menu" \
 			else InventoryMenu._skin("panel_stone", ART.CONFIRMATION_PADDING)
 	_dialog.add_theme_stylebox_override("panel", style)
-	_dialog_text.text = text
+	if display:
+		_update_display_countdown()
+	else:
+		_dialog_text.text = text
 	_dialog_accept.text = accept_text
 	_panel.modulate = Color(0.45, 0.45, 0.45)
 	_panel.process_mode = Node.PROCESS_MODE_DISABLED
@@ -719,6 +725,9 @@ func _show_confirmation(kind: String, text: String, accept_text: String) -> void
 	_layout()
 	_dialog_cancel.grab_focus()
 	_modal_shade.show()
+
+func _update_display_countdown() -> void:
+	_dialog_text.text = "Tự khôi phục sau %d giây." % maxi(0, ceili(_display_seconds))
 
 func _hide_confirmation() -> void:
 	_confirmation = ""

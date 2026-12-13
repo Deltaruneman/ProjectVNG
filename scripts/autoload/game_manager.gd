@@ -177,9 +177,7 @@ var current_stage: Stage = null
 ## Where the next stage puts the fox: a door id or a checkpoint id. "" = the stage's default spot
 ## (wherever the Player node sits in the scene).
 var pending_spawn := ""
-## Source of a live door arrival; empty for death/Continue/new game.
-var _arrival_from_stage := ""
-## The last checkpoint the fox touched. Both "" = none yet.
+## The last checkpoint the fox selected. Both "" = none yet.
 var checkpoint_stage := ""
 var checkpoint_id := ""
 ## World flags that survive stage changes and go into the save file, e.g. {"gate": true}.
@@ -190,10 +188,13 @@ var player_health := -1.0
 ## every spent point without changing the number earned from the world.
 const PROGRESSION := preload("res://scripts/skill_progression.gd")
 signal level_gained(level: int)
+signal level_rewarded(level: int, skill_points_awarded: int)
 signal skill_progress_changed
 var player_level := 1
 var experience := 0
 var gold := 50
+var _garden_lesson_gold := 0
+var _garden_lesson_owner: Node
 var skill_spending: Dictionary = {}
 const INVENTORY_STATE := preload("res://scripts/inventory_state.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
@@ -260,7 +261,6 @@ func change_stage(stage_path: String, spawn_name: String = "", keep_health: bool
 		health = current_stage.player.health
 		if health <= 0:
 			return    # a dead fox goes nowhere: respawn() takes it from here, with full health
-	_arrival_from_stage = current_stage.scene_file_path if keep_health and is_instance_valid(current_stage) else ""
 	_end_dialogue()
 	_changing = true
 	pending_spawn = spawn_name
@@ -303,7 +303,6 @@ func _begin_scene_change(path: String) -> void:
 func _scene_load_finished(success: bool) -> void:
 	_changing = false
 	if not success:
-		_arrival_from_stage = ""
 		pending_spawn = ""
 		player_health = -1.0
 		scene_change_failed.emit()
@@ -356,17 +355,9 @@ func register_stage(stage: Stage) -> void:
 				pending_spawn = checkpoint_id
 	if player_health > 0:
 		stage.player.health = player_health
-	var arrival_valid := true
 	if pending_spawn != "":
-		arrival_valid = stage.place_player_at(pending_spawn)
+		stage.place_player_at(pending_spawn)
 		pending_spawn = ""
-	if arrival_valid:
-		if not _arrival_from_stage.is_empty() and _arrival_from_stage != stage.scene_file_path:
-			# Wait until the derived Stage has initialized its authored floor metadata.
-			save_nearest_checkpoint.call_deferred(stage)
-		else:
-			_checkpoint_basement_arrival(stage)
-	_arrival_from_stage = ""
 	stage_changed.emit(stage)
 	_restore_thrown_weapon.call_deferred(stage)
 
@@ -396,65 +387,6 @@ func _show_revive_menu() -> void:
 	var menu := preload("res://ui/revive_menu.gd").new()
 	menu.name = "ReviveMenu"
 	current_stage.add_child(menu)
-
-
-## New-floor arrivals save the nearest real checkpoint, never a doorway Spawn.
-## Called after placement/Stage ready, and by Castle after a grounded floor change.
-func save_nearest_checkpoint(stage: Stage) -> bool:
-	if not is_instance_valid(stage) or stage != current_stage or _changing or has_checkpoint_conflict() or stage.player.health <= 0.0:
-		return false
-	var floor_level := int(stage.call("current_level")) if stage.has_method("current_level") else -1
-	var nearest: Node3D
-	var nearest_distance := INF
-	for point: Node in get_tree().get_nodes_in_group("checkpoints"):
-		if not point is Node3D or not stage.is_ancestor_of(point) or str(point.get("id")).is_empty(): continue
-		if point.is_in_group("manual_checkpoints"): continue
-		var spawn := point.get_node_or_null("Spawn") as Marker3D
-		if spawn == null: continue
-		var ancestor := point.get_parent()
-		var point_floor := -1
-		while ancestor != null and ancestor != stage:
-			if ancestor.has_meta("floor_level"):
-				point_floor = int(ancestor.get_meta("floor_level"))
-				break
-			ancestor = ancestor.get_parent()
-		if floor_level >= 0 and point_floor >= 0 and point_floor != floor_level: continue
-		var distance := spawn.global_position.distance_squared_to(stage.player.global_position)
-		if distance < nearest_distance:
-			nearest = point as Node3D
-			nearest_distance = distance
-	if nearest == null: return false
-	var declared := 0
-	for point: Node in get_tree().get_nodes_in_group("spawn_points"):
-		if stage.is_ancestor_of(point) and point.get("id") == nearest.get("id") and point.get_node_or_null("Spawn") is Marker3D:
-			declared += 1
-	if declared != 1: return false
-	nearest.call("_save_checkpoint")
-	return bool(nearest.call("_is_current"))
-
-## Split-floor arrivals use the authored checkpoint without requiring contact.
-## B1 has an explicit starter interaction. A named spawn alone never activates it.
-func _checkpoint_basement_arrival(stage: Stage) -> void:
-	const FLOOR_CHECKPOINTS := {
-		"res://levels/level_1/basement_2.tscn": "f2_start",
-		"res://levels/level_1/basement_3.tscn": "f3_start",
-	}
-	var id: String = FLOOR_CHECKPOINTS.get(stage.scene_file_path, "")
-	if id.is_empty() or has_checkpoint_conflict() or stage.player.health <= 0.0:
-		return
-	if checkpoint_stage == stage.scene_file_path \
-			and (_arrival_from_stage.is_empty() or _arrival_from_stage == stage.scene_file_path):
-		# Reload/respawn must retain a valid authored checkpoint, including annex entries.
-		for point: Node in get_tree().get_nodes_in_group("checkpoints"):
-			if stage.is_ancestor_of(point) and point.get("id") == checkpoint_id:
-				return
-	var declared := 0
-	for point: Node in get_tree().get_nodes_in_group("spawn_points"):
-		if stage.is_ancestor_of(point) and point.get("id") == id \
-				and point.get_node_or_null("Spawn") is Marker3D:
-			declared += 1
-	if declared == 1:
-		set_checkpoint(stage.scene_file_path, id)
 
 
 ## A scene that isn't a Stage (the test yard, a menu) never calls register_stage(), so nothing else
@@ -515,7 +447,7 @@ func save_death_menu_progress() -> void:
 	save_game()
 
 
-## A checkpoint was touched: remember it and save the game right away.
+## A checkpoint was selected: remember it and save the game right away.
 func set_checkpoint(stage_path: String, id: String) -> void:
 	if is_basement_reference(stage_path) or stage_path in B3_REFERENCES:
 		activate_basement_checkpoint(stage_path, id)
@@ -651,8 +583,28 @@ func record_enemy_zone_defeat(zone_key: String, slot: int) -> void:
 	save_game()
 
 
-## Writes everything to disk. Starts from _loaded_payload so unknown fields in the save file are
-## kept, then overwrites the fields this script owns.
+## Practice gold stays unavailable to regular purchases until the lesson ends.
+func hold_garden_lesson_gold(owner: Node, amount: int) -> bool:
+	if _garden_lesson_gold != 0 or amount <= 0 or amount > gold or has_checkpoint_conflict() or is_changing():
+		return false
+	_garden_lesson_owner = owner
+	_garden_lesson_gold = amount
+	gold -= amount
+	return true
+
+
+func release_garden_lesson_gold(owner: Node) -> void:
+	if _garden_lesson_owner == owner:
+		gold += _garden_lesson_gold
+		_clear_garden_lesson_hold()
+
+
+func _clear_garden_lesson_hold() -> void:
+	_garden_lesson_gold = 0
+	_garden_lesson_owner = null
+
+
+## Preserve unknown save fields and persist the balance available after practice.
 func save_game() -> void:
 	if has_checkpoint_conflict():
 		push_warning("Save held: unresolved checkpoint reference; existing file preserved.")
@@ -667,7 +619,7 @@ func save_game() -> void:
 	payload["flags"] = merged_flags
 	payload["player_level"] = player_level
 	payload["experience"] = experience
-	payload["gold"] = gold
+	payload["gold"] = gold + _garden_lesson_gold
 	payload["economy_version"] = 2
 	payload["skill_spending"] = skill_spending
 	payload["skill_points"] = skill_points
@@ -697,7 +649,9 @@ func award_experience(amount: int, source_id: String = "") -> bool:
 	while experience >= exp_to_next_level():
 		experience -= exp_to_next_level()
 		player_level += 1
+		var previous_points := skill_points
 		skill_points += PROGRESSION.SKILL_POINTS_PER_LEVEL
+		level_rewarded.emit(player_level, skill_points - previous_points)
 		level_gained.emit(player_level)
 	_publish_skill_progress()
 	save_game()
@@ -716,7 +670,7 @@ func _capture_checkpoint_progress() -> Dictionary:
 		"health": current_stage.player.health if is_instance_valid(current_stage) and is_instance_valid(current_stage.player) else -1.0,
 		"player_level": player_level,
 		"experience": experience,
-		"gold": gold,
+		"gold": gold + _garden_lesson_gold,
 		"garden_farm_v1": flags.get("garden_farm_v1", {}).duplicate(true),
 		"collected_exp_points": collected_exp_points.duplicate(),
 		"skill_points": skill_points,
@@ -732,6 +686,8 @@ func _capture_checkpoint_progress() -> Dictionary:
 
 
 func _restore_checkpoint_progress() -> void:
+	gold += _garden_lesson_gold
+	_clear_garden_lesson_hold()
 	if _checkpoint_progress.is_empty():
 		_checkpoint_progress = _capture_checkpoint_progress()
 	player_level = maxi(1, int(_checkpoint_progress.get("player_level", player_level)))
@@ -925,6 +881,7 @@ func total_skill_points() -> int:
 ## first stage of the session. Known old B1/B2 pairs retain their checkpoint identity.
 ## Unsupported references are retained for review, not deleted or redirected.
 func load_game() -> void:
+	_clear_garden_lesson_hold()
 	var data := SaveSystem.load_data()
 	_migrate_economy(data)
 	_loaded_payload = data.duplicate(true)
@@ -1007,7 +964,7 @@ func new_game() -> void:
 
 ## Forgets everything held in memory, as if the game had just started without a save file.
 func reset() -> void:
-	_arrival_from_stage = ""
+	_clear_garden_lesson_hold()
 	_cycle_save_elapsed = 0.0
 	current_stage = null
 	pending_spawn = ""

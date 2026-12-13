@@ -2,47 +2,98 @@ extends Node3D
 ## Rải vết nứt lên sàn lúc màn chạy. Chỉ để nhìn, không có va chạm.
 ## Vị trí cố định theo seed. Stage tự thêm node này.
 
-const STAGES := ["basement_1.tscn", "basement_2.tscn", "basement_3.tscn",
-		"castle.tscn", "castle_b2.tscn", "castle_summit.tscn"]
+const ROOM_BUDGET := {
+	"basement_1.tscn": 114, "basement_2.tscn": 123, "basement_3.tscn": 28,
+	"castle.tscn": 87, "castle_b2.tscn": 78, "castle_summit.tscn": 12,
+}
+# Short, deliberately separated patches. All other connecting floors stay clean.
+const HALL_PATCHES := {
+	"basement_1.tscn": [Rect2(68, 60, 9, 9), Rect2(38, 10, 8, 8)],
+	"basement_2.tscn": [Rect2(42, 21, 7, 9), Rect2(75, 59, 9, 8)],
+	"basement_3.tscn": [Rect2(19, -5, 9, 7)],
+	"castle.tscn": [Rect2(6, 16, 7, 12), Rect2(83, 24, 8, 8)],
+	"castle_b2.tscn": [Rect2(16, 61, 9, 11), Rect2(33, 40, 6, 8)],
+}
 const DIR := "res://assets/effects/floor_cracks/"
 const STONE := ["crack_0", "crack_1", "crack_2", "crack_3", "crack_4", "pit_0", "pit_1"]
-const CELLS_PER_MARK := 6
 const HALF := 0.95
 
 var _avoid: Array[Vector3] = []
+var _room_shapes: Array[CollisionShape3D] = []
 var _meshes := {}
+var _batches := {}
+var _placed: Array[Vector3] = []
+var _rng := RandomNumberGenerator.new()
+var _fog: Node
 
 
 func _ready() -> void:
 	var stage := get_parent()
-	if not stage.scene_file_path.get_file() in STAGES:
+	var filename: String = stage.scene_file_path.get_file()
+	if not ROOM_BUDGET.has(filename):
 		return
-	# Đợi va chạm của GridMap vào physics space.
+	# The loader suspends stage collisions while warming up the incoming scene.
+	while is_inside_tree() and GameManager.is_changing():
+		await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	# Wait for the GridMap and its fog materials to finish updating physics.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	if not is_inside_tree():
 		return
-	_collect_avoid(stage)
+	_rng.seed = hash(stage.scene_file_path)
+	_fog = stage.get_node_or_null("ExplorationFog")
+	_collect_layout(stage)
+	var room_points: Array[Dictionary] = []
+	var hall_points: Array[Dictionary] = []
+	var patches: Array = HALL_PATCHES.get(filename, [])
 	for grid: GridMap in stage.find_children("*", "GridMap", true, false):
-		if str(grid.name).contains("Floor") and grid.mesh_library != null:
-			_scatter(grid, _grid_points(grid), STONE)
+		if not str(grid.name).contains("Floor") or grid.mesh_library == null:
+			continue
+		var cells := grid.get_used_cells()
+		cells.sort()
+		var separate_room := grid.get_parent().get_parent().name in [&"SecretRooms", &"Expansion"]
+		for cell in cells:
+			var point := grid.to_global(grid.map_to_local(cell))
+			var candidate := {"owner": grid, "point": point}
+			if separate_room or _inside_room(point):
+				room_points.append(candidate)
+			elif patches.any(func(patch: Rect2): return patch.has_point(Vector2(point.x, point.z))):
+				hall_points.append(candidate)
 	for shape: CollisionShape3D in stage.find_children("Floor", "CollisionShape3D", true, false):
-		_scatter(shape.get_parent(), _shape_points(shape), STONE)
+		for point in _shape_points(shape):
+			room_points.append({"owner": shape.get_parent(), "point": point})
+	_scatter(room_points, ROOM_BUDGET[filename])
+	_scatter(hall_points, 2 if filename == "basement_3.tscn" else 3)
+	_build_batches()
 
 
-func _collect_avoid(node: Node) -> void:
-	if node is Node3D and (node.scene_file_path.contains("_tile")
-			or str(node.name).contains("MagicTile")):
-		_avoid.append((node as Node3D).global_position)
+func _collect_layout(node: Node) -> void:
+	if node is BasementRoom:
+		var trigger := node.get_node_or_null("Trigger/CollisionShape3D") as CollisionShape3D
+		if trigger != null and trigger.shape is BoxShape3D:
+			_room_shapes.append(trigger)
+		for gate in node.entry_gates + node.exit_gates:
+			if is_instance_valid(gate):
+				_avoid.append(gate.global_position)
+	if node is Node3D and (node.is_in_group("floor_hazards") or node.is_in_group("spawn_points")
+			or node is InteractiveArea3D or node is RoomGate
+			or node.name in [&"ClearReward", &"TowerAscent", &"Treasure", &"Spawn"]
+			or str(node.name).begins_with("MagicTile") or str(node.name).ends_with("Merchant")
+			or (node is Marker3D and node.get_parent().name == &"SpawnPoints")):
+		_avoid.append(node.global_position)
 	for child in node.get_children():
-		_collect_avoid(child)
+		_collect_layout(child)
 
 
-func _grid_points(grid: GridMap) -> Array[Vector3]:
-	var points: Array[Vector3] = []
-	for cell in grid.get_used_cells():
-		points.append(grid.to_global(grid.map_to_local(cell)))
-	return points
+func _inside_room(point: Vector3) -> bool:
+	for trigger in _room_shapes:
+		var half := (trigger.shape as BoxShape3D).size * 0.5
+		var local := trigger.to_local(point)
+		if absf(local.x) < half.x - 1.0 and absf(local.z) < half.z - 1.0 and absf(local.y) < half.y + 2.0:
+			return true
+	return false
 
 
 func _shape_points(shape: CollisionShape3D) -> Array[Vector3]:
@@ -63,52 +114,79 @@ func _shape_points(shape: CollisionShape3D) -> Array[Vector3]:
 
 ## Độ cao mặt sàn tại điểm, hoặc NAN nếu chỗ đó là tường, đồ vật hay khoảng trống.
 func _floor_y(owner_node: Node, point: Vector3) -> float:
-	var query := PhysicsRayQueryParameters3D.create(point + Vector3.UP * 3.0, point + Vector3.DOWN * 1.5)
+	var query := PhysicsRayQueryParameters3D.create(point + Vector3.UP * 3.0, point + Vector3.DOWN * 1.5, 1)
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty() or hit.collider != owner_node or hit.normal.y < 0.95:
 		return NAN
 	return hit.position.y
 
 
-func _scatter(owner_node: Node3D, points: Array[Vector3], textures: Array) -> void:
-	var valid: Array[Vector3] = []
-	for point in points:
-		if _avoid.any(func(a: Vector3): return absf(a.y - point.y) < 3.0 and Vector2(a.x - point.x, a.z - point.z).length() < 2.6):
+func _scatter(candidates: Array[Dictionary], budget: int) -> void:
+	for index in range(candidates.size() - 1, 0, -1):
+		var swap := _rng.randi_range(0, index)
+		var candidate := candidates[index]
+		candidates[index] = candidates[swap]
+		candidates[swap] = candidate
+	var count := 0
+	for candidate in candidates:
+		if count >= budget:
+			return
+		var point: Vector3 = candidate.point
+		var floor_node: Node3D = candidate.owner
+		if _avoid.any(func(a: Vector3): return absf(a.y - point.y) < 3.0 and Vector2(a.x - point.x, a.z - point.z).length_squared() < 11.56):
 			continue
-		var y := _floor_y(owner_node, point)
+		if _placed.any(func(other: Vector3): return other.distance_squared_to(point) < 9.0):
+			continue
+		var y := _floor_y(floor_node, point)
 		if is_nan(y):
 			continue
 		var flat := true
 		for corner in [Vector3(HALF, 0, HALF), Vector3(HALF, 0, -HALF), Vector3(-HALF, 0, HALF), Vector3(-HALF, 0, -HALF)]:
-			flat = flat and absf(_floor_y(owner_node, Vector3(point.x, y, point.z) + corner) - y) < 0.05
-		if flat:
-			valid.append(Vector3(point.x, y, point.z))
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(str(owner_node.get_parent().name) + str(owner_node.name))
-	for i in range(valid.size() - 1, 0, -1):
-		var j := rng.randi_range(0, i)
-		var swap := valid[i]
-		valid[i] = valid[j]
-		valid[j] = swap
-	var chosen: Array[Vector3] = []
-	var wanted := roundi(valid.size() / float(CELLS_PER_MARK))
-	for point in valid:
-		if chosen.size() >= wanted:
-			break
-		if chosen.all(func(other: Vector3): return other.distance_to(point) > 2.9):
-			chosen.append(point)
-	# Mỗi vết là một node riêng: sương khám phá ẩn/hiện theo từng node, gộp MultiMesh sẽ bị ẩn cả cụm.
-	var inverse := owner_node.global_transform.affine_inverse()
-	for point in chosen:
-		var basis := Basis(Vector3.UP, rng.randi_range(0, 3) * PI / 2.0)
-		var view := MeshInstance3D.new()
-		view.name = "Crack"
-		view.mesh = _mesh(textures[rng.randi_range(0, textures.size() - 1)])
-		view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		# Đặt làm con của sàn để ẩn/hiện cùng tầng.
-		view.transform = inverse * Transform3D(basis, point + Vector3.UP * 0.015)
-		view.add_to_group("floor_cracks")
-		owner_node.add_child(view, true)
+			flat = flat and absf(_floor_y(floor_node, Vector3(point.x, y, point.z) + corner) - y) < 0.05
+		if not flat:
+			continue
+		count += 1
+		_placed.append(point)
+		var basis := Basis(Vector3.UP, _rng.randi_range(0, 3) * PI / 2.0)
+		var transform_on_floor := floor_node.global_transform.affine_inverse() * Transform3D(basis, Vector3(point.x, y + 0.015, point.z))
+		_add_mark(floor_node, STONE[_rng.randi_range(0, STONE.size() - 1)], transform_on_floor)
+
+
+func _add_mark(floor_node: Node3D, key: String, pose: Transform3D) -> void:
+	var region := Vector2i.ZERO
+	if _fog != null:
+		region = _fog.floor_decoration_region(floor_node.to_global(pose.origin))
+	var floor_regions: Dictionary = _batches.get_or_add(floor_node, {})
+	var textures: Dictionary = floor_regions.get_or_add(region, {})
+	var poses: Array = textures.get_or_add(key, [])
+	poses.append(pose)
+
+
+func _build_batches() -> void:
+	for floor_node in _batches:
+		for textures: Dictionary in _batches[floor_node].values():
+			for key: String in textures:
+				_attach_batch(floor_node, key, textures[key])
+	_batches.clear()
+
+
+func _attach_batch(floor_node: Node3D, key: String, poses: Array) -> void:
+	var anchor: Vector3 = poses[0].origin
+	var batch := MultiMesh.new()
+	batch.transform_format = MultiMesh.TRANSFORM_3D
+	batch.mesh = _mesh(key)
+	batch.instance_count = poses.size()
+	for index in poses.size():
+		var relative: Transform3D = poses[index]
+		relative.origin -= anchor
+		batch.set_instance_transform(index, relative)
+	var marks := MultiMeshInstance3D.new()
+	marks.name = "Crack"
+	marks.position = anchor
+	marks.multimesh = batch
+	marks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	marks.add_to_group("floor_cracks")
+	floor_node.add_child(marks, true)
 
 
 func _mesh(key: String) -> PlaneMesh:

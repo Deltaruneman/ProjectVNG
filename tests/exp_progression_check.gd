@@ -155,7 +155,7 @@ func _ready() -> void:
 	check(GameManager.player_level == 2 and GameManager.experience == 20 and GameManager.exp_points == 3, "five-unit boss pickup converts to 100 EXP with overflow")
 	await ticks(3)
 	check(hud._book_badge.visible and hud._book_badge.text == "3" and hud._level_label.text == "LV. 2" and hud._experience_bar.value == 20, "level EXP and red SP badge refresh after pickup")
-	check(hud._level_notice.text.contains("+3 SP") and hud._level_notice.modulate.a > 0.0, "level-up notice shows +3 SP")
+	check(hud._level_notice.text == "LÊN CẤP 2" and hud._level_points_notice.text == "+3 ĐIỂM KỸ NĂNG" and hud._level_notice.is_visible_in_tree(), "level-up notice shows the awarded level and skill points")
 	var duplicate = load("res://levels/objects/experience_point/exp_point.tscn").instantiate()
 	duplicate.pickup_id = "boss-fixture"
 	duplicate.points = 5

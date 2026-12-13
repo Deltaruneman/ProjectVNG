@@ -123,6 +123,9 @@ var _level_notice_canvas: CanvasLayer
 var _experience_label: Label
 var _level_label: Label
 var _level_notice: Label
+var _level_points_notice: Label
+var _level_notice_banner: VBoxContainer
+var _pending_level_notices: Array[Vector2i] = []
 var _book_badge: Label
 var _notice_tween: Tween
 var _skill_bar_frame: Control
@@ -142,7 +145,11 @@ func _ready() -> void:
 	# Legacy Stage._ready also mounts a HUD at the level root. The Player scene
 	# already owns one: keep a single HUD/input source instead of two overlapping
 	# touch surfaces where the last receives input and the first is read by Player.
-	var actor := get_tree().get_first_node_in_group("player")
+	var actor := get_parent() as BaseCharacter
+	if get_parent() is Stage:
+		actor = get_parent().get_node_or_null("Player") as BaseCharacter
+	if actor == null:
+		actor = get_tree().get_first_node_in_group("player") as BaseCharacter
 	if actor != null and not actor.is_ancestor_of(self) and actor.has_node("Hud"):
 		queue_free()
 		return
@@ -161,15 +168,16 @@ func _ready() -> void:
 	_build_low_health_warning()
 	_build_status_strip()
 	_build_experience_bar()
-	GameManager.level_gained.connect(_on_level_gained)
+	GameManager.level_rewarded.connect(_on_level_gained)
 	_skill_tree_layer = get_node_or_null("SkillTreeLayer") as CanvasLayer
 
-	_player = get_tree().get_first_node_in_group("player") as BaseCharacter
+	_player = actor
 	if _player == null:
 		push_warning("PlayerHUD: không tìm thấy node nào thuộc group 'player'")
 		return
 	_player.health_changed.connect(_on_health_changed)
-	_refresh(_player.health, _player.max_health, false)
+	GameManager.stage_changed.connect(_on_stage_changed)
+	Dialogic.timeline_started.connect(_sync_meters)
 	GameManager.skill_progress_changed.connect(_refresh_skill_points)
 	_refresh_skill_points()
 	if _player is Player:
@@ -193,7 +201,20 @@ func _ready() -> void:
 		if _rage_bar != null and _rage_label != null:
 			_rage_bar.max_value = Player.MAX_RAGE
 			(_player as Player).rage_changed.connect(_on_rage_changed)
-			_on_rage_changed((_player as Player).rage, Player.MAX_RAGE)
+	_sync_meters()
+
+
+func _on_stage_changed(stage: Stage) -> void:
+	if stage.player == _player:
+		_sync_meters()
+
+
+func _sync_meters() -> void:
+	if not is_instance_valid(_player):
+		return
+	_refresh(_player.health, _player.max_health, false)
+	if _player is Player:
+		_on_rage_changed((_player as Player).rage, Player.MAX_RAGE)
 
 
 ## Gọi từ skill tree menu: hud.set_skill_bar_visible(false) khi mở, true khi đóng
@@ -373,6 +394,7 @@ func _draw_settings_gear() -> void:
 
 
 func _process(delta: float) -> void:
+	_advance_level_notices()
 	_flush_item_rewards(delta)
 	_apply_mobile_hud()
 	_skill_slot_highlight_remaining = maxf(0.0, _skill_slot_highlight_remaining - delta)
@@ -1263,8 +1285,8 @@ func _apply_viewport_layout() -> void:
 		_settings_gear.size = Vector2.ONE * (25.0 if beside_attack else 30.0)
 		_settings_gear.position = (viewport_size - Vector2.ONE * 3.0) / _viewport_ui_scale - _settings_gear.size
 	_layout_chest_toasts()
-	if _level_notice_canvas != null:
-		_level_notice_canvas.transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
+	if _level_notice_banner != null:
+		_layout_level_notice(viewport_size)
 	if _experience_canvas != null:
 		_layout_experience_bar(viewport_size)
 	if _potion_hud != null:
@@ -1366,10 +1388,6 @@ func _layout_experience_bar(viewport_size: Vector2) -> void:
 	_experience_label.offset_top = -20.0 * label_scale
 	_experience_label.offset_bottom = -14.0 * label_scale
 	_experience_label.add_theme_font_size_override("font_size", maxi(5, roundi(7.0 * label_scale)))
-	if _level_notice != null:
-		var notice_center_anchor_x := 0.5 / _viewport_ui_scale
-		_level_notice.anchor_left = notice_center_anchor_x
-		_level_notice.anchor_right = notice_center_anchor_x
 
 
 func _build_texture_bar() -> void:
@@ -1438,14 +1456,56 @@ func _bind_meter_hover(bar: Control, title: Label, value: Label) -> void:
 	title.hide()
 	value.hide()
 	bar.mouse_filter = Control.MOUSE_FILTER_PASS
+	var dialogue_hover := DialogueMeterHover.new()
+	dialogue_hover.title = title
+	dialogue_hover.value = value
+	bar.add_child(dialogue_hover)
 	bar.mouse_entered.connect(func() -> void:
-		title.show()
-		value.show()
+		if not dialogue_hover.is_processing_input():
+			title.show()
+			value.show()
 	)
 	bar.mouse_exited.connect(func() -> void:
-		title.hide()
-		value.hide()
+		if not dialogue_hover.is_processing_input():
+			title.hide()
+			value.hide()
 	)
+
+
+class DialogueMeterHover extends Node:
+	var title: Label
+	var value: Label
+	@onready var bar := get_parent() as Control
+
+	func _ready() -> void:
+		# Dialogic's full-screen layer owns GUI hover during the timeline.
+		# Observe pointer movement without taking input away from the dialogue.
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		set_process_input(false)
+		Dialogic.timeline_started.connect(_start)
+		Dialogic.timeline_ended.connect(_stop)
+		get_window().mouse_exited.connect(_show.bind(false))
+
+	func _start() -> void:
+		set_process_input(true)
+		_update(bar.get_local_mouse_position())
+
+	func _stop() -> void:
+		set_process_input(false)
+		_show(false)
+
+	func _input(event: InputEvent) -> void:
+		var motion := event as InputEventMouseMotion
+		if motion != null:
+			var local := bar.get_global_transform_with_canvas().affine_inverse() * motion.position
+			_update(local)
+
+	func _update(local: Vector2) -> void:
+		_show(bar.is_visible_in_tree() and Rect2(Vector2.ZERO, bar.size).has_point(local))
+
+	func _show(visible: bool) -> void:
+		title.visible = visible
+		value.visible = visible
 
 
 func _build_label() -> void:
@@ -1476,7 +1536,8 @@ func _build_label() -> void:
 
 
 func _on_health_changed(current: float, maximum: int) -> void:
-	_refresh(current, maximum, true)
+	var animate := _player.is_node_ready() and can_process() and not GameManager.is_changing()
+	_refresh(current, maximum, animate)
 	if current <= 0 and _potion_badges.has("venom_potion"):
 		_potion_badges["venom_potion"].hide()
 
@@ -1606,39 +1667,80 @@ func _build_experience_bar() -> void:
 	_level_notice_canvas = CanvasLayer.new()
 	_level_notice_canvas.name = "LevelNoticeLayer"
 	_level_notice_canvas.layer = layer + 3
-	_level_notice_canvas.transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
 	add_child(_level_notice_canvas)
-	var notice_frame := Control.new()
-	notice_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	notice_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_level_notice_canvas.add_child(notice_frame)
-	_level_notice = Label.new()
-	_level_notice.name = "LevelUpNotice"
-	_level_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_level_notice.offset_left = -220
-	_level_notice.offset_right = 220
-	_level_notice.offset_top = 76
-	_level_notice.offset_bottom = 106
-	_level_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_level_notice.add_theme_font_size_override("font_size", 13)
-	_level_notice.add_theme_color_override("font_color", Color("ffe19a"))
-	_level_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_level_notice.modulate.a = 0.0
-	notice_frame.add_child(_level_notice)
+	_level_notice_banner = VBoxContainer.new()
+	_level_notice_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_level_notice_banner.add_theme_constant_override("separation", 0)
+	_level_notice_canvas.add_child(_level_notice_banner)
+	_level_notice = _make_level_notice_label("LevelUpNotice", Color("79ffd4"), 8)
+	_level_points_notice = _make_level_notice_label("SkillPointsNotice", Color("e3fff5"), 5)
+	_level_notice_banner.resized.connect(_center_level_notice_pivot)
+	_level_notice_banner.hide()
+	_layout_level_notice(viewport_size)
 	_layout_experience_bar(viewport_size)
 	_refresh_skill_points()
 
 
-func _on_level_gained(level: int) -> void:
-	if _level_notice == null:
+func _make_level_notice_label(label_name: String, text_color: Color, outline: int) -> Label:
+	var notice := Label.new()
+	notice.name = label_name
+	notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	notice.add_theme_color_override("font_color", text_color)
+	notice.add_theme_color_override("font_outline_color", Color("0c242b"))
+	notice.add_theme_constant_override("outline_size", outline)
+	_level_notice_banner.add_child(notice)
+	return notice
+
+
+func _layout_level_notice(viewport_size: Vector2) -> void:
+	var width := minf(480.0, viewport_size.x * 0.92)
+	var font_size := clampi(roundi(minf(viewport_size.x / 12.0, viewport_size.y / 6.5)), 18, 42)
+	_level_notice.add_theme_font_size_override("font_size", font_size)
+	_level_points_notice.add_theme_font_size_override("font_size", roundi(font_size * 0.48))
+	_level_notice_banner.size.x = width
+	_level_notice_banner.position = Vector2((viewport_size.x - width) / 2.0, viewport_size.y * 0.39)
+	_center_level_notice_pivot()
+
+
+func _center_level_notice_pivot() -> void:
+	_level_notice_banner.pivot_offset = Vector2(_level_notice_banner.size.x / 2.0, 0.0)
+
+
+func _on_level_gained(level: int, points: int) -> void:
+	_pending_level_notices.append(Vector2i(level, points))
+
+
+func _advance_level_notices() -> void:
+	if _pending_level_notices.is_empty():
 		return
-	if _notice_tween != null and _notice_tween.is_valid():
-		_notice_tween.kill()
-	_level_notice.text = "LÊN CẤP %d  ·  +%d ĐIỂM KỸ NĂNG" % [level, GameManager.PROGRESSION.SKILL_POINTS_PER_LEVEL]
-	_level_notice.modulate.a = 1.0
+	for banner in get_tree().get_nodes_in_group(&"wave_announcements"):
+		if banner.is_visible_in_tree():
+			if _notice_tween != null:
+				_notice_tween.kill()
+				_notice_tween = null
+				_level_notice_banner.hide()
+			return
+	if _notice_tween != null:
+		return
+	var reward: Vector2i = _pending_level_notices.front()
+	_level_notice.text = "LÊN CẤP %d" % reward.x
+	_level_points_notice.text = "+%d ĐIỂM KỸ NĂNG" % reward.y
+	_level_points_notice.visible = reward.y > 0
+	_level_notice_banner.modulate.a = 1.0
+	_level_notice_banner.scale = Vector2.ONE * 0.88
+	_level_notice_banner.show()
 	_notice_tween = create_tween()
-	_notice_tween.tween_interval(2.0)
-	_notice_tween.tween_property(_level_notice, "modulate:a", 0.0, 0.6)
+	_notice_tween.tween_property(_level_notice_banner, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_notice_tween.tween_interval(0.52)
+	_notice_tween.tween_property(_level_notice_banner, "modulate:a", 0.0, 0.35)
+	_notice_tween.finished.connect(_finish_level_notice)
+
+
+func _finish_level_notice() -> void:
+	_level_notice_banner.hide()
+	_pending_level_notices.pop_front()
+	_notice_tween = null
 
 
 func _build_inventory_shortcut(row: HBoxContainer) -> void:
