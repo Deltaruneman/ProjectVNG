@@ -16,11 +16,16 @@ const RAY_COUNT := 14
 ## Camera sits this far in front of the player, so the sprite reads as a small figure in the sky.
 const SHOT_OFFSET := Vector3(0.0, 2.4, 15.0)
 const THANKS_TEXT := "Thanks for playing"
+const CREDIT_TEXT := "Game by Team 7, UIT X VNG"
+const DEATH_PAN_SECONDS := 0.6
 const THANKS_FADE_IN := 1.8
 const THANKS_HOLD := 3.4
 const THANKS_FADE_OUT := 1.4
 const LOGO_FADE_IN := 1.7
 const LOGO_HOLD := 1.4
+const LOGO_FADE_OUT := 1.2
+const CREDIT_FADE_IN := 1.4
+const CREDIT_HOLD := 1.2
 const BUTTON_FADE_IN := 0.9
 const GOLD := Color("d9bb82")
 const CREAM := Color("fff0c9")
@@ -45,9 +50,11 @@ var _darkness: ColorRect
 var _logo: Control
 var _thanks: Control
 var _thanks_label: Label
+var _credit: Control
 var _exit_button: Button
 var _fx_root: Control
 var _sequence_started := false
+var _shot_active := false
 var _sky_cycle_active := false
 var _cycle_elapsed := 0.0
 var _camera_shot_elapsed := 0.0
@@ -76,7 +83,7 @@ func _process(delta: float) -> void:
 	if _sky_cycle_active:
 		_cycle_elapsed += delta
 		_update_sky_cycle()
-	if _sequence_started:
+	if _shot_active:
 		_update_camera_shot(delta)
 
 
@@ -94,11 +101,16 @@ func _begin_ending() -> void:
 		_player.call("start_talk")
 	if _player.has_method("suppress_blade"):
 		_player.call("suppress_blade", true)
-	_face_camera()
 	_camera_rig.process_mode = Node.PROCESS_MODE_DISABLED
+	# Let Chronos' death play out before any victory effect starts.
+	await _watch_boss_death()
+	if not is_inside_tree():
+		return
+	_face_camera()
 	_camera_start_position = _camera.global_position
 	_camera_start_basis = _camera.global_basis
 	_camera_shot_elapsed = 0.0
+	_shot_active = true
 	_play_victory_burst()
 	await get_tree().create_timer(HOLD_BEFORE_ASCENT).timeout
 	_sky_cycle_active = true
@@ -120,7 +132,23 @@ func _begin_ending() -> void:
 	await _show_thanks()
 	await _show_logo()
 	await get_tree().create_timer(LOGO_HOLD).timeout
+	await _show_credit()
+	await get_tree().create_timer(CREDIT_HOLD).timeout
 	await _show_exit_button()
+
+
+## Slides the gameplay shot onto Chronos (it may be off-centre) and waits for the death effect.
+func _watch_boss_death() -> void:
+	var boss := _stage.get_node_or_null("Arena/Chronos") as CHRONOS
+	if boss == null:
+		return
+	var offset := boss.global_position - _player.global_position
+	offset.y = 0.0
+	# The rig already leans up to 3 m towards the arena centre during the fight.
+	var pan := offset - offset.limit_length(3.0)
+	create_tween().tween_property(_camera, "global_position", _camera.global_position + pan, DEATH_PAN_SECONDS) \
+		.set_trans(Tween.TRANS_SINE)
+	await boss.death_finished
 
 
 ## Chronos' clock breaks: white flash, rotating light rays and (if present) a fanfare.
@@ -239,6 +267,17 @@ func _show_logo() -> void:
 	await tween.finished
 
 
+func _show_credit() -> void:
+	var fade_out := create_tween()
+	fade_out.tween_property(_logo, "modulate:a", 0.0, LOGO_FADE_OUT).set_trans(Tween.TRANS_SINE)
+	await fade_out.finished
+	_logo.visible = false
+	_credit.visible = true
+	var fade_in := create_tween()
+	fade_in.tween_property(_credit, "modulate:a", 1.0, CREDIT_FADE_IN).set_trans(Tween.TRANS_SINE)
+	await fade_in.finished
+
+
 func _show_exit_button() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_exit_button.visible = true
@@ -301,6 +340,16 @@ func _build_overlay() -> void:
 	_add_logo_line(stack, "T O W E R   O F", 20, Color("d9bb82"))
 	_add_logo_line(stack, "ARCANA", 68, Color("fff0c9"))
 	_add_logo_line(stack, "D A Y   &   N I G H T", 16, Color("bfabd9"))
+	var credit := VBoxContainer.new()
+	credit.name = "TeamCredit"
+	credit.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	credit.alignment = BoxContainer.ALIGNMENT_CENTER
+	credit.visible = false
+	credit.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	credit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	full_screen.add_child(credit)
+	_credit = credit
+	_add_logo_line(credit, CREDIT_TEXT, 26, CREAM)
 	_build_exit_button(full_screen)
 
 

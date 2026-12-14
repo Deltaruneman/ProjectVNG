@@ -193,6 +193,9 @@ func run() -> void:
 	await place(Vector3(2.8, 1.2, 5.0))
 	area.take_damage(Vector3.RIGHT, 999.0, hero)
 	await ticks(90)
+	check(boss.health == 0 and boss.visible and not stage.get_node("FinalEnding/FinaleOverlay").find_child("VictoryFx", true, false).get_child_count(), "death effect plays before any victory effect")
+	await capture("chronos-death")
+	await ticks(150)
 	check(boss.health == 0 and not boss.visible and stage.gate.get_node("Barrier").disabled, "defeat clip plays and gate opens")
 	var save: Dictionary = root.get_node("SaveSystem").load_data()
 	check(save.flags.get(CLEAR, false) and manager.collected_exp_points.has("floor_clear:castle_summit"), "victory and unique floor reward persist")
@@ -200,7 +203,7 @@ func run() -> void:
 	await capture("chronos-victory")
 	await finish_story("story_chronos_ending")
 	var ending := stage.get_node("FinalEnding")
-	for i in 1000:
+	for i in 1500:
 		if ending._exit_button.visible:
 			break
 		await ticks(1)

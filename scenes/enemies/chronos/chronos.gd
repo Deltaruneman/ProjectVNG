@@ -1,6 +1,7 @@
 extends EnemyCharacter
 
 signal defeated
+signal death_finished
 
 const FX := preload("res://scenes/enemies/chronos/chronos_effects.gd")
 const DAY_ATTACKS := [&"solar", &"meteor"]
@@ -217,9 +218,8 @@ func _name_for(clip: StringName) -> StringName:
 
 
 func _on_pose_finished(_animation: StringName) -> void:
-	if health <= 0:
-		hide()
-	elif _transition <= 0.0:
+	# The death effect owns the body once health is gone, and hides it when it ends.
+	if health > 0 and _transition <= 0.0:
 		_pose(&"idle")
 
 
@@ -462,7 +462,79 @@ func _defeat() -> void:
 	_effects.clear()
 	_reset_statuses()
 	_pose(&"defeat")
+	_play_death_effect()
 	defeated.emit()
+
+
+## The clock breaks apart: shake and red flicker, a chain of bursts, then the body shatters.
+func _play_death_effect() -> void:
+	var body := $Sprite3D as Sprite3D
+	var rest := body.position
+	var shake := create_tween()
+	shake.tween_method(func(t: float) -> void:
+		var strength := 0.04 + 0.2 * t
+		body.position = rest + Vector3(randf_range(-strength, strength), randf_range(-strength, strength) * 0.5, 0.0)
+		body.modulate = Color(1.0, 0.4, 0.35) if int(t * 24.0) % 2 == 0 else Color.WHITE
+	, 0.0, 1.0, 2.2)
+	var bursts := create_tween()
+	for step in [[&"synchronize", Vector3(-0.9, 2.3, 0.3), 0.035], [&"time_chaos", Vector3(0.8, 1.1, 0.3), 0.04],
+			[&"synchronize", Vector3(0.7, 2.6, 0.3), 0.045], [&"last_hour_burst", Vector3(-0.6, 0.9, 0.3), 0.05],
+			[&"synchronize", Vector3(0.0, 1.7, 0.4), 0.06]]:
+		bursts.tween_callback(_death_burst.bind(step[0], step[1], step[2]))
+		bursts.tween_interval(0.44)
+	bursts.tween_callback(func() -> void:
+		shake.kill()
+		body.position = rest
+		body.modulate = Color(3.0, 2.6, 1.8)
+		# Alpha cut would drop the whole sprite halfway through the fade.
+		body.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		_death_burst(&"last_hour_burst", Vector3(0.0, 1.5, 0.5), 0.12)
+		_spawn_shards())
+	bursts.tween_property(body, "modulate", Color(3.0, 2.6, 1.8, 0.0), 0.35)
+	bursts.tween_interval(0.65)
+	bursts.tween_callback(func() -> void:
+		hide()
+		death_finished.emit())
+
+
+func _death_burst(animation: StringName, offset: Vector3, pixel: float) -> void:
+	if not is_instance_valid(_effects):
+		return
+	var burst := _effects._new_fx(animation, pixel, true)
+	burst.position = offset
+	_sound("enemy_attack")
+	get_tree().create_timer(0.55, false).timeout.connect(func() -> void:
+		if is_instance_valid(burst):
+			burst.queue_free())
+
+
+## Gold clock fragments thrown outwards. Parented to the stage so hiding the boss keeps them falling.
+func _spawn_shards() -> void:
+	var shards := CPUParticles3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(0.28, 0.28, 0.06)
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_color = Color("f2c768")
+	mesh.material = material
+	shards.mesh = mesh
+	shards.one_shot = true
+	shards.explosiveness = 1.0
+	shards.amount = 60
+	shards.lifetime = 1.3
+	shards.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	shards.emission_sphere_radius = 0.7
+	shards.direction = Vector3.UP
+	shards.spread = 180.0
+	shards.initial_velocity_min = 3.0
+	shards.initial_velocity_max = 8.0
+	shards.gravity = Vector3(0.0, -7.0, 0.0)
+	shards.angle_min = -180.0
+	shards.angle_max = 180.0
+	get_parent().add_child(shards)
+	shards.global_position = global_position + Vector3.UP * 1.55
+	shards.emitting = true
+	shards.finished.connect(shards.queue_free)
 
 
 func _exit_tree() -> void:
