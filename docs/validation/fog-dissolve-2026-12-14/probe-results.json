@@ -1,0 +1,10 @@
+{
+  "checks": 8,
+  "duration_seconds": 1.2,
+  "failures": 0,
+  "reveal_samples": [
+    0.152941182255745,
+    0.498039215803146,
+    1.0
+  ]
+}

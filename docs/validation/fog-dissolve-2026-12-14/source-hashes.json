@@ -1,0 +1,27 @@
+[
+  {
+    "path": "levels/level_1/exploration_fog.gd",
+    "source": "803ee31e8b352f447b84fa7b18ba1796a0c5dc119c47e7327185046f125ccffa",
+    "trial": "803ee31e8b352f447b84fa7b18ba1796a0c5dc119c47e7327185046f125ccffa"
+  },
+  {
+    "path": "levels/level_1/floor_visibility.gdshader",
+    "source": "2694e72b929a157e2d0fe8998fdf238bfe92563e0bfe34ed5c155e4053dcc3e1",
+    "trial": "2694e72b929a157e2d0fe8998fdf238bfe92563e0bfe34ed5c155e4053dcc3e1"
+  },
+  {
+    "path": "levels/level_1/exploration_mist.gdshader",
+    "source": "d7845e0ffc8d178f9ee6674796a71e552ddcea34b2d2b45a2750032ec2ba6039",
+    "trial": "d7845e0ffc8d178f9ee6674796a71e552ddcea34b2d2b45a2750032ec2ba6039"
+  },
+  {
+    "path": "levels/level_1/exploration_mist.gdshaderinc",
+    "source": "0eda266bcea8b3eb219d0f8631385f393cef712a4f5c71605ffb3e0b48d510f1",
+    "trial": "0eda266bcea8b3eb219d0f8631385f393cef712a4f5c71605ffb3e0b48d510f1"
+  },
+  {
+    "path": "tests/fog_dissolve_check.gd",
+    "source": "064f411f3ee1dc8bced9adf7204b096abfa7ddcbd2d720b3f54953ee38fea001",
+    "trial": "064f411f3ee1dc8bced9adf7204b096abfa7ddcbd2d720b3f54953ee38fea001"
+  }
+]

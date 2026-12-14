@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS benchmark runs with game unpaused
+FOG_BENCHMARK {"calls_per_batch":120,"dynamic_visuals":151,"floor_cells":0,"median_usec_per_call":0.141666666666667,"samples_usec_per_call":[0.141666666666667,0.141666666666667,0.133333333333333,0.141666666666667,0.141666666666667,0.141666666666667,0.141666666666667],"scene":"res://levels/level_1/basement_1.tscn","static_visuals":0,"visuals":151}
+FAIL authored walls/decor use static cache
+FAIL unentered unlocked region exists
+PASS deferred spawn registration hides unseen mesh/light/enemy
+FAIL moving content and targeting update before next static scan
+PASS moving content matches forced full visibility/floor-mask refresh
+PASS moving content and targeting update before next static scan
+PASS moving content matches forced full visibility/floor-mask refresh
+PASS moving content and targeting update before next static scan
+PASS moving content matches forced full visibility/floor-mask refresh
+FAIL hidden content reparent preserves original render/light masks
+PASS static decoration registered separately
+PASS hidden parent invalidates static wall support
+PASS fog does not show authored hidden parent
+PASS fallback scan detects repositioned static decoration
+PASS repositioned static decoration matches forced full visibility/floor-mask refresh
+FAIL freed content removed and static invalidation consumed
+PASS content removal matches forced full visibility/floor-mask refresh
+FAIL annex region exists
+FAIL visited cleared room has its original reward
+FAIL far room and reward sleep
+FAIL sleep masks floor without forgetting discovery
+FAIL room wakes before gate
+PASS gate and enemies unchanged on return
+FAIL same single reward resumes on return
+FAIL far room and reward sleep
+FAIL sleep masks floor without forgetting discovery
+FAIL room wakes before gate
+PASS gate and enemies unchanged on return
+FAIL same single reward resumes on return
+FOG_PERFORMANCE_RESULT 15/30 FAILURES=15
+ERROR: 30 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

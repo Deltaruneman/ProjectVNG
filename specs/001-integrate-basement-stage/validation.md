@@ -5455,3 +5455,32 @@ Rendered native isolated mobile_mentor_check with private fixture user directory
 
 ## 2026-12-14 · Castle boss physics
 Isolated Godot 4.7.2 ANGLE, private save, fixed 60. Short pre-fix Castle probe logged 18 body->get_space() errors and failed the disabled motion assertion. Final tests/boss_presentation_check.gd 133 checks, zero failures, no script or physics errors. RoomC boss stayed still for 12 ticks disabled and reached the floor after simulated final wave signal with AI still held. Castle B2 transition, shared showcases, HUD, camera and abort restoration exercised. Chronos overrides presenter setup, so checked pending summit ownership separately and used Nightborne for abort. No natural wave playthrough, full Chronos battle, mobile or performance measurement.
+
+
+## 2026-12-14 · Restored translucent cloud dissolve (FOG-R1/R2)
+
+User authorizes restoring clouds and a gradual 1.2s dissolve on current optimized
+fog. Two sheets and subtle floor haze share a separate animated presentation mask.
+Logical discovery remains immediate. Loaded vision/cinematic focus are immediately
+clear; conceal is immediately covered. Existing sleep/wake and actor/region code
+compare unchanged (eight methods). No independent owner sign-off.
+
+Runtime verified: standalone Godot 4.7.2 Compatibility shader/transition probe 8/8,
+exit 0, no stderr errors. Exact shipped _advance_mist method extracted verbatim;
+production floor/cloud/include shaders on a synthetic checkerboard. Reveal values
+0.15294/0.49804/1 at 0.3/0.6/1.2s; final frame visibly clear. Partial restart,
+long-frame clamp and no work after completion checked. Five source/full-trial hashes
+match and probe extraction matches current method; diff --check passes.
+
+Actual-map validation incomplete: B2 fixture cannot find unexplored sample; full
+fog/sleep fixture 15/30, same 15 failed labels as original HEAD in the same trial.
+Missing imported element mark/pixelfx/map resources cause dependent preload errors;
+shutdown RID/texture/resource leaks persist. These full-project runs are NOT accepted
+and do not establish integration correctness or a new regression. Initial/cinematic,
+pause, normal doorway and sleep/reload behavior remain unverified at actual-map level.
+
+Evidence/inventory/reproduction: docs/validation/fog-dissolve-2026-12-14/README.md,
+probe-results.json, comparison.json, source-hashes.json, accepted probe frames/logs,
+separately labeled incomplete and baseline/new full-project logs. Preserved initial
+project.godot edits. No source cache writes/import, generators, production save writes,
+staging/commit/push, physical mobile/Web or full campaign verification.

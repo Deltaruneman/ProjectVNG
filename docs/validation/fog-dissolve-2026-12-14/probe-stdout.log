@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 24.10.39.05.241016 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon 760M Graphics
+
+PASS quarter-time reveal is partial with easing
+PASS half-time reveal reaches halfway
+PASS clouds clear at 1.2 seconds
+PASS all completed fades stop updating
+PASS rendered clouds differ from completely clear floor
+PASS idle/large delta cannot restart or overshoot
+PASS restarted dissolve continues from existing coverage
+PASS long frame completes transition exactly
+MIST_PROBE_RESULT 8/8 FAILURES=0

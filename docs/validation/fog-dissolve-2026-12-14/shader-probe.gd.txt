@@ -1,0 +1,84 @@
+extends SceneTree
+var checks := 0
+var failures := 0
+var values: Array = []
+var frames: Array[Image] = []
+func _initialize() -> void:
+	run.call_deferred()
+func check(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok: failures += 1
+	print("PASS " if ok else "FAIL ", label)
+func run() -> void:
+	var world := Node3D.new()
+	root.add_child(world)
+	var camera := Camera3D.new()
+	world.add_child(camera)
+	camera.position = Vector3(0, 8, 8)
+	camera.look_at(Vector3.ZERO)
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 11
+	camera.current = true
+	var light := DirectionalLight3D.new()
+	world.add_child(light)
+	light.rotation_degrees = Vector3(-65, -25, 0)
+	var mask := Image.create(4, 4, false, Image.FORMAT_R8)
+	mask.fill(Color.BLACK)
+	var texture := ImageTexture.create_from_image(mask)
+	var material := ShaderMaterial.new()
+	material.shader = load("res://levels/level_1/exploration_mist.gdshader")
+	material.set_shader_parameter("visibility_mask", texture)
+	material.set_shader_parameter("mask_origin", Vector2(-2,-2))
+	material.set_shader_parameter("mask_size", Vector2(4,4))
+	var pattern := Image.create(64,64,false,Image.FORMAT_RGB8)
+	for x in 64:
+		for y in 64:
+			pattern.set_pixel(x,y, Color(0.26,0.29,0.31) if (x / 8 + y / 8) % 2 == 0 else Color(0.45,0.48,0.5))
+	var floor_material := ShaderMaterial.new()
+	floor_material.shader = load("res://levels/level_1/floor_visibility.gdshader")
+	floor_material.set_shader_parameter("visibility_mask", texture)
+	floor_material.set_shader_parameter("mask_origin", Vector2(-2,-2))
+	floor_material.set_shader_parameter("mask_size", Vector2(4,4))
+	floor_material.set_shader_parameter("has_floor_texture", true)
+	floor_material.set_shader_parameter("floor_texture", ImageTexture.create_from_image(pattern))
+	for height in [0.0,0.65,1.2]:
+		var plane := MeshInstance3D.new()
+		var mesh := PlaneMesh.new()
+		mesh.size = Vector2(8,8)
+		mesh.material = floor_material if height == 0.0 else material
+		plane.mesh = mesh
+		plane.position.y = height
+		plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		world.add_child(plane)
+	var controller: Node = load("res://transition.gd").new()
+	world.add_child(controller)
+	var fades: Dictionary = {}
+	for x in 4:
+		for y in 4: fades[Vector2i(x,y)] = Vector2.ZERO
+	controller._floors.append({"mist_image":mask,"mist_texture":texture,"mist_fades":fades})
+	await capture("covered")
+	for delta in [0.3, 0.3, 0.6]:
+		controller._advance_mist(delta)
+		values.append(mask.get_pixel(1,1).r)
+		await capture("step-%d" % values.size())
+	check(float(values[0]) > 0.1 and float(values[0]) < 0.2, "quarter-time reveal is partial with easing")
+	check(float(values[1]) > 0.45 and float(values[1]) < 0.55, "half-time reveal reaches halfway")
+	check(float(values[2]) == 1.0, "clouds clear at 1.2 seconds")
+	check(fades.is_empty(), "all completed fades stop updating")
+	check(frames[0].get_data() != frames[3].get_data(), "rendered clouds differ from completely clear floor")
+	controller._advance_mist(10.0)
+	check(mask.get_pixel(1,1).r == 1.0, "idle/large delta cannot restart or overshoot")
+	fades[Vector2i(1,1)] = Vector2(0.4,0.0)
+	controller._advance_mist(0.3)
+	check(mask.get_pixel(1,1).r > 0.4 and mask.get_pixel(1,1).r < 0.7, "restarted dissolve continues from existing coverage")
+	controller._advance_mist(10.0)
+	check(mask.get_pixel(1,1).r == 1.0 and fades.is_empty(), "long frame completes transition exactly")
+	FileAccess.open("user://probe-results.json",FileAccess.WRITE).store_string(JSON.stringify({"checks":checks,"failures":failures,"reveal_samples":values,"duration_seconds":1.2},"  "))
+	print("MIST_PROBE_RESULT ", checks - failures,"/",checks," FAILURES=",failures)
+	quit(1 if failures else 0)
+func capture(label: String) -> void:
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var frame := root.get_texture().get_image()
+	frames.append(frame)
+	frame.save_png("user://" + label + ".png")

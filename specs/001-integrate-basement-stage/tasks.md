@@ -4037,3 +4037,24 @@ Lam/Quan map, story and presentation scope. Preserve Bao/Duy combat, damage and 
 ## 2026-12-14 · Castle boss physics
 - [ ] Duy boss presentation scope, scripts/boss_presentation.gd and tests/boss_presentation_check.gd. Reproduce RoomC inactive boss movement and null physics space in isolated Castle, verify no motion while disabled, landing after final wave activation and existing showcase checks. Preserve map, dialogue, AI and base movement ownership. No independent review recorded.
 - [x] Reproduced null space, guarded boss landing with effective processing eligibility, verified RoomC and boss presentation regression. Full natural campaign and independent review pending.
+
+
+## 2026-12-14 · Restore translucent clouds and dissolve
+
+User requests restoring the cloud effect after branch changes, including gradual
+fade. Lam/Quan presentation authorization; no independent owner agreement recorded.
+Preserve current distant-room sleep/wake and static/dynamic visibility optimizations,
+current project.godot edits, actors/targeting, discovery/save keys and map geometry.
+
+- [x] FOG-R1: Restore two translucent drifting white cloud sheets over visible
+  authored floor; explored clouds smoothly dissolve over 1.2 seconds. Share visual
+  mask between sheets and floor haze, independent of immediate logical masks.
+  Loaded visited regions start clear; conceal/locks and cinematic focus stay immediate.
+- [ ] FOG-R2: Rendered isolated temporal check at start, quarter, half, complete,
+  pause, refresh, reconceal and restored history; existing 36-check fog/sleep regression.
+  Record actual evidence and failures separately from independent owner acceptance.
+
+FOG-R1 implemented. FOG-R2 partial: minimal renderer/actual-method probe 8/8;
+full B2 fixture blocked by incomplete resources, fog/sleep 15/30 in both HEAD and
+modified trial with identical failed labels. Actual-map acceptance remains open.
+See docs/validation/fog-dissolve-2026-12-14/README.md.

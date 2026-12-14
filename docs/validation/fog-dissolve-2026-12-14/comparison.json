@@ -1,0 +1,58 @@
+{
+  "baseline": "15/30; 15 failures in incomplete-resource trial",
+  "modified": "15/30; 15 failures in same trial",
+  "sameFailureLabels": true,
+  "failedLabels": [
+    "FAIL authored walls/decor use static cache",
+    "FAIL unentered unlocked region exists",
+    "FAIL moving content and targeting update before next static scan",
+    "FAIL hidden content reparent preserves original render/light masks",
+    "FAIL freed content removed and static invalidation consumed",
+    "FAIL annex region exists",
+    "FAIL visited cleared room has its original reward",
+    "FAIL far room and reward sleep",
+    "FAIL sleep masks floor without forgetting discovery",
+    "FAIL room wakes before gate",
+    "FAIL same single reward resumes on return",
+    "FAIL far room and reward sleep",
+    "FAIL sleep masks floor without forgetting discovery",
+    "FAIL room wakes before gate",
+    "FAIL same single reward resumes on return"
+  ],
+  "unchangedMethods": [
+    {
+      "name": "_wake_room",
+      "unchanged": true
+    },
+    {
+      "name": "_update_rooms",
+      "unchanged": true
+    },
+    {
+      "name": "_select_region",
+      "unchanged": true
+    },
+    {
+      "name": "_update_discovery",
+      "unchanged": true
+    },
+    {
+      "name": "_apply_visual_visibility",
+      "unchanged": true
+    },
+    {
+      "name": "_visual_is_shown",
+      "unchanged": true
+    },
+    {
+      "name": "_update_visuals",
+      "unchanged": true
+    },
+    {
+      "name": "_exit_tree",
+      "unchanged": true
+    }
+  ],
+  "sourceTrialMatches": 5,
+  "probeFunctionMatchesCurrentSource": true
+}

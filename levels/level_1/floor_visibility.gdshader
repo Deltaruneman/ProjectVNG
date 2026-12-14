@@ -1,7 +1,9 @@
 shader_type spatial;
 render_mode depth_prepass_alpha;
 
-uniform sampler2D visibility_mask : filter_nearest, repeat_disable;
+#include "res://levels/level_1/exploration_mist.gdshaderinc"
+
+uniform sampler2D visibility_mask : filter_linear, repeat_disable;
 uniform vec2 mask_origin;
 uniform vec2 mask_size;
 uniform sampler2D floor_texture : source_color, filter_nearest, repeat_enable;
@@ -20,7 +22,7 @@ void vertex() {
 
 void fragment() {
 	vec2 cell = floor(world_position.xz / 2.0) - mask_origin;
-	vec2 sample_uv = (cell + vec2(0.5)) / mask_size;
+	vec2 sample_uv = (world_position.xz / 2.0 - mask_origin) / mask_size;
 	bool inside = all(greaterThanEqual(cell, vec2(0.0))) && all(lessThan(cell, mask_size));
 	float shown = inside ? texture(visibility_mask, sample_uv).r : 0.0;
 	vec4 surface = floor_tint;
@@ -30,9 +32,13 @@ void fragment() {
 	if (use_vertex_color) {
 		surface *= COLOR;
 	}
-	ALBEDO = surface.rgb;
+	float covered = 1.0 - smoothstep(0.05, 0.95, shown);
+	float cloud = exploration_cloud(world_position.xz);
+	vec3 mist = vec3(0.94, 0.97, 1.0);
+	ALBEDO = mix(surface.rgb, mist, covered * cloud * 0.08);
+	EMISSION = mist * covered * cloud * 0.035;
 	ROUGHNESS = floor_roughness;
 	METALLIC = floor_metallic;
-	ALPHA = shown > 0.5 ? surface.a : 0.0;
+	ALPHA = surface.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 }

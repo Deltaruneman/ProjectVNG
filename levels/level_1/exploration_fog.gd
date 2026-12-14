@@ -2,6 +2,9 @@ extends Node3D
 ## Discovery persists even while distant cleared rooms sleep.
 const REGIONS := preload("res://levels/level_1/visibility_regions.gd")
 const FLOOR_CLIP_SHADER := preload("res://levels/level_1/floor_visibility.gdshader")
+const MIST_SHADER := preload("res://levels/level_1/exploration_mist.gdshader")
+const MIST_DISSOLVE_SECONDS := 1.2
+var _mist_initialized := false
 var _regions = REGIONS.new()
 var _active_region := -1
 var _seal: Node3D
@@ -90,12 +93,9 @@ func setup() -> void:
 		fog.name = "UnexploredFloor"
 		fog.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var plane := PlaneMesh.new()
-		plane.size = Vector2(grid.cell_size.x + 0.02, grid.cell_size.z + 0.02)
-		var material := StandardMaterial3D.new()
-		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		material.vertex_color_use_as_albedo = true
-		material.albedo_color = Color.WHITE
+		plane.size = Vector2(grid.cell_size.x, grid.cell_size.z)
+		var material := ShaderMaterial.new()
+		material.shader = MIST_SHADER
 		plane.material = material
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D
@@ -109,8 +109,18 @@ func setup() -> void:
 			multi.set_instance_color(i,Color.WHITE)
 		fog.multimesh = multi
 		add_child(fog)
-		fog.hide() # Logical mask bookkeeping only; no opaque black cover is rendered.
+		# Offset translucent sheets add depth without changing floor collision.
+		fog.position.y = 0.65
+		var canopy := MultiMeshInstance3D.new()
+		canopy.name = "MistCanopy"
+		canopy.multimesh = multi
+		canopy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		canopy.position.y = 0.55
+		fog.add_child(canopy)
 		var floor_data := _clip_floor(grid, centers)
+		material.set_shader_parameter("visibility_mask", floor_data.mist_texture)
+		material.set_shader_parameter("mask_origin", Vector2(floor_data.mask_origin))
+		material.set_shader_parameter("mask_size", Vector2(floor_data.mist_image.get_size()))
 		floor_data.merge({"grid":grid, "fog":fog, "points":centers, "alpha":[]})
 		_floors.append(floor_data)
 	_regions.build(_stage, _floors)
@@ -166,11 +176,12 @@ func setup() -> void:
 	_update_discovery()
 	_scan_visuals()
 	_update_visuals(1.0)
+	_mist_initialized = true
 
 
 func _clip_floor(grid: GridMap, points: Array[Vector3]) -> Dictionary:
 	# Private render copies retain every item ID/name/shape/transform and parent.
-	# Clip hidden floor fragments so the existing BG_CANVAS paint shows through.
+	# Preserve authored floor beneath the translucent exploration clouds.
 	var minimum := Vector2i(floori(points[0].x / 2), floori(points[0].z / 2))
 	var maximum := minimum
 	for point in points:
@@ -181,6 +192,9 @@ func _clip_floor(grid: GridMap, points: Array[Vector3]) -> Dictionary:
 	var image := Image.create(size.x, size.y, false, Image.FORMAT_R8)
 	image.fill(Color.BLACK)
 	var texture := ImageTexture.create_from_image(image)
+	# Animation never delays logical discovery, actor visibility or save state.
+	var mist_image := image.duplicate() as Image
+	var mist_texture := ImageTexture.create_from_image(mist_image)
 	var source: MeshLibrary = grid.mesh_library
 	var copy := source.duplicate() as MeshLibrary
 	var used: Dictionary = {}
@@ -193,7 +207,7 @@ func _clip_floor(grid: GridMap, points: Array[Vector3]) -> Dictionary:
 			var prior := original.surface_get_material(surface) as BaseMaterial3D
 			var material := ShaderMaterial.new()
 			material.shader = FLOOR_CLIP_SHADER
-			material.set_shader_parameter("visibility_mask", texture)
+			material.set_shader_parameter("visibility_mask", mist_texture)
 			material.set_shader_parameter("mask_origin", Vector2(minimum))
 			material.set_shader_parameter("mask_size", Vector2(size))
 			if prior != null:
@@ -208,7 +222,8 @@ func _clip_floor(grid: GridMap, points: Array[Vector3]) -> Dictionary:
 			mesh.surface_set_material(surface, material)
 		copy.set_item_mesh(item, mesh)
 	grid.mesh_library = copy
-	return {"library":source,"clipped_library":copy,"mask_image":image,"mask_texture":texture,"mask_origin":minimum}
+	return {"library":source,"clipped_library":copy,"mask_image":image,"mask_texture":texture,"mask_origin":minimum,
+		"mist_image":mist_image,"mist_texture":mist_texture,"mist_fades":{}}
 
 func reveal_room(_room: BasementRoom) -> void:
 	# Encounter triggers must not reveal an adjacent room before the threshold.
@@ -569,8 +584,9 @@ func _update_visuals(_delta: float) -> void:
 
 func _update_floor_masks() -> void:
 	for floor: Dictionary in _floors:
-		floor.fog.hide()
+		floor.fog.visible = floor.grid.is_visible_in_tree()
 		var mask_changed := false
+		var mist_changed := false
 		if floor.alpha.is_empty(): floor.alpha.resize(floor.points.size()); floor.alpha.fill(1.0)
 		for i in floor.points.size():
 			var point: Vector3 = floor.points[i]
@@ -587,7 +603,33 @@ func _update_floor_masks() -> void:
 			var cell := Vector2i(floori(floor.points[i].x / 2), floori(floor.points[i].z / 2)) - (floor.mask_origin as Vector2i)
 			(floor.mask_image as Image).set_pixelv(cell, Color.WHITE if next_alpha == 0.0 else Color.BLACK)
 			mask_changed = true
+			# Loaded vision/cinematic focus must be ready immediately. Restore cover
+			# at once on relock; only ordinary discovery dissolves the cloud sheets.
+			if not shown or not _mist_initialized or _cinematic_actor != null or get_tree().paused:
+				floor.mist_fades.erase(cell)
+				(floor.mist_image as Image).set_pixelv(cell, Color.WHITE if shown else Color.BLACK)
+				mist_changed = true
+			else:
+				var current := (floor.mist_image as Image).get_pixelv(cell).r
+				floor.mist_fades[cell] = Vector2(current, 0.0)
 		if mask_changed: (floor.mask_texture as ImageTexture).update(floor.mask_image)
+		if mist_changed: (floor.mist_texture as ImageTexture).update(floor.mist_image)
+
+func _advance_mist(delta: float) -> void:
+	if delta <= 0.0: return
+	for floor: Dictionary in _floors:
+		if floor.mist_fades.is_empty(): continue
+		for cell: Vector2i in floor.mist_fades.keys():
+			var fade: Vector2 = floor.mist_fades[cell]
+			fade.y = minf(fade.y + delta, MIST_DISSOLVE_SECONDS)
+			var weight := smoothstep(0.0, MIST_DISSOLVE_SECONDS, fade.y)
+			var shown := lerpf(fade.x, 1.0, weight)
+			(floor.mist_image as Image).set_pixelv(cell, Color(shown, shown, shown))
+			if fade.y >= MIST_DISSOLVE_SECONDS:
+				floor.mist_fades.erase(cell)
+			else:
+				floor.mist_fades[cell] = fade
+		(floor.mist_texture as ImageTexture).update(floor.mist_image)
 
 func _process(delta: float) -> void:
 	if _floors.is_empty() or not is_instance_valid(_stage.player) or GameManager.current_stage != _stage: return
@@ -608,6 +650,7 @@ func _process(delta: float) -> void:
 		_scan_visuals()
 	if _visibility_due: _update_discovery()
 	_update_visuals(delta)
+	_advance_mist(delta)
 	if _dirty and _save_timer >= 4.0:
 		_save_timer = 0.0
 		_dirty = false

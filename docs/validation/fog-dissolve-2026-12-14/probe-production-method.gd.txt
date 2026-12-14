@@ -1,0 +1,20 @@
+extends Node
+const MIST_DISSOLVE_SECONDS := 1.2
+var _floors: Array[Dictionary] = []
+
+func _advance_mist(delta: float) -> void:
+	if delta <= 0.0: return
+	for floor: Dictionary in _floors:
+		if floor.mist_fades.is_empty(): continue
+		for cell: Vector2i in floor.mist_fades.keys():
+			var fade: Vector2 = floor.mist_fades[cell]
+			fade.y = minf(fade.y + delta, MIST_DISSOLVE_SECONDS)
+			var weight := smoothstep(0.0, MIST_DISSOLVE_SECONDS, fade.y)
+			var shown := lerpf(fade.x, 1.0, weight)
+			(floor.mist_image as Image).set_pixelv(cell, Color(shown, shown, shown))
+			if fade.y >= MIST_DISSOLVE_SECONDS:
+				floor.mist_fades.erase(cell)
+			else:
+				floor.mist_fades[cell] = fade
+		(floor.mist_texture as ImageTexture).update(floor.mist_image)
+
