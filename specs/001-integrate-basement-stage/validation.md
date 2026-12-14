@@ -5484,3 +5484,31 @@ probe-results.json, comparison.json, source-hashes.json, accepted probe frames/l
 separately labeled incomplete and baseline/new full-project logs. Preserved initial
 project.godot edits. No source cache writes/import, generators, production save writes,
 staging/commit/push, physical mobile/Web or full campaign verification.
+
+
+## 2026-12-14 · Smaller damage popups and regular Basement mob balance
+
+User selected HP/ATK -20%, bosses excluded. MOB-N1..N4 implemented: 15px damage font,
+3px outline, per-instance x0.8 for seven regular wave archetypes only in B1/B2/B3.
+Boss catalog/groups, mini-boss groups, dummies and boss-specific summons excluded.
+Player/outside-stage values and wave/reward/attack timing policies unchanged.
+Max HP and signal consumers support float so 2 ->1.6 HP remains exact. Existing
+phase HP rounding occurs before the multiplier; bars follow fractional capacities.
+User authorizes this bounded Bao/Duy slice and necessary room signal compatibility;
+no teammate sign-off recorded.
+
+Isolated Godot 4.7.2 Compatibility, actual health/FSM/phase/profile/UI code plus a
+lightweight EnemyCharacter field adapter: 162/162 PASS, exit 0; import/run stderr
+empty. Seven scenes x three stages, repeat/phase/no-heal, five outside stages,
+seven catalog bosses, boss/mini groups, dummy and summon exclusions, real Base health
+signals/hurt numbers, size/colors and bar capacity changes. Yellow/red 15px popup
+frames inspected. Hash parity 10/10; seven boss scene files byte-identical to HEAD;
+static inherited-scene census and all scanned Basement wave entries classified;
+profile initialization order and float callbacks reviewed; diff --check passes.
+
+Evidence/reproduction/complete inventories in docs/validation/basement-mob-nerf-2026-12-14/README.md,
+balance-results.json, source-hashes.json, roster-and-static-checks.json, logs and
+frames. Pre-existing three mist/test UID sidecars retained. No production cache
+imports, saves, generators, commit/push. No actual Enemy AI/Stage pipeline, natural
+campaign/boss combat, physical mobile/Web, sustained performance or independent
+owner acceptance claimed. No known failures in the focused fixture.

@@ -1,0 +1,15 @@
+{
+  "project": "C:\\Users\\BaoHo\\AppData\\Local\\Temp\\ArcanaBasementBalance-20261214",
+  "sources": [
+    "scripts/base_character.gd",
+    "scripts/fsm/fsm.gd",
+    "scripts/fsm/state.gd",
+    "scripts/boss_catalog.gd",
+    "scripts/basement_mob_balance.gd",
+    "scripts/day_night_enemy.gd",
+    "scripts/combat_stats.gd",
+    "ui/combat_damage_number.gd",
+    "scenes/ui/enemy_health_bar.gd",
+    "tests/basement_mob_balance_check.gd"
+  ]
+}

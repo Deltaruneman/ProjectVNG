@@ -204,7 +204,7 @@ var _offhand_cast_suppressed_blade := false
 var _original_blade_texture: Texture2D
 var _original_blade_pixel_size := 0.0625
 var _base_attack_damage := 1
-var _base_max_health := 3
+var _base_max_health := 3.0
 var _equipment_initialized := false
 var _base_movement_speed := 100.0
 var _base_dash_cooldown := 0.75
@@ -412,7 +412,7 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 
 
-func _on_regeneration_health_changed(current: float, maximum: int) -> void:
+func _on_regeneration_health_changed(current: float, maximum: float) -> void:
 	# Full-health time cannot be banked for the next hit, and death never revives.
 	if current <= 0 or current >= maximum:
 		_health_regen_elapsed = 0.0
@@ -628,7 +628,7 @@ func _clear_potion_shield() -> void:
 	potion_shield_remaining = 0.0
 
 
-func _clear_potion_effects_on_death(current: float, _maximum: int) -> void:
+func _clear_potion_effects_on_death(current: float, _maximum: float) -> void:
 	if current == 0 and (potion_shield_health > 0 or potion_strength_remaining > 0.0):
 		_clear_potion_shield()
 		potion_strength_remaining = 0.0

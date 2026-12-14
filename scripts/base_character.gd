@@ -30,10 +30,10 @@ const OPPOSITE_DIRECTION: Dictionary = {
 @export var direction: String = "down"
 
 @export var attack_damage: float = 1.0
-@export var max_health: int = 3
+@export var max_health: float = 3.0
 
 ## Phát ra mỗi khi máu thay đổi (HUD lắng nghe tín hiệu này).
-signal health_changed(current: float, maximum: int)
+signal health_changed(current: float, maximum: float)
 
 var health: float = max_health:
 	set(value):

@@ -42,7 +42,7 @@ func setup(stage: Stage, hud: CanvasLayer) -> void:
 	_cues = CUES.new()
 	_hud._root.add_child(_cues)
 
-func _health_changed(current: float, _maximum: int) -> void:
+func _health_changed(current: float, _maximum: float) -> void:
 	if current < _previous_health:
 		_recovery_left = RECOVERY_DELAY
 	elif current > _previous_health and _previous_health > 0.0 and _room.overlaps_body(_actor):

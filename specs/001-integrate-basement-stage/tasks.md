@@ -4058,3 +4058,29 @@ FOG-R1 implemented. FOG-R2 partial: minimal renderer/actual-method probe 8/8;
 full B2 fixture blocked by incomplete resources, fog/sleep 15/30 in both HEAD and
 modified trial with identical failed labels. Actual-map acceptance remains open.
 See docs/validation/fog-dissolve-2026-12-14/README.md.
+
+
+## 2026-12-14 · Smaller damage numbers and Basement regular-mob nerf
+
+User requests smaller damage popups and explicitly selects -20% HP and attack
+for regular Basement enemies, excluding bosses. Bounded Bao UI/health + Duy enemy
+balance scope; Lam/Quan room signal consumers only for fractional-HP compatibility.
+No independent owner sign-off is recorded. Preserve the three pre-existing untracked
+mist/test UID sidecars and all prior work. No other map, roster, EXP/drop or boss edits.
+
+- [x] MOB-N1: Popup font 19 -> 15 and outline 4 -> 3; retain actual damage values,
+  lifetime, colors, projection, pause and label cap.
+- [x] MOB-N2: Apply HP/ATK x0.8 once per instance, only seven regular wave archetypes
+  in basement_1/2/3; exclude boss catalog/groups, mini-bosses, dummies and boss-specific
+  summons. Preserve outside-stage values, rewards and attack/AI timing.
+- [x] MOB-N3: Support fractional max HP and callback values so low-HP casters go
+  2 -> 1.6 (20 -> 16 displayed). Keep original day/night max-HP rounding BEFORE the
+  Basement multiplier, preserve phase no-heal behavior and health-bar capacity.
+- [x] MOB-N4: Focused Godot checks for all eligible paths/stages, bosses/non-Basement,
+  repeat application, low-HP/day-night health and actual damage labels. Static
+  shared-interface/roster checks; record actual-map/runtime limits separately.
+
+MOB-N1..N4 implemented and focused verified: isolated real health/phase/UI scripts
+with lightweight Enemy adapter, 162/162; ten source/probe hashes and seven boss scene
+parity checks pass. Actual AI/map/campaign/mobile verification and independent owner
+review are not claimed. See docs/validation/basement-mob-nerf-2026-12-14/README.md.

@@ -4,12 +4,14 @@ extends TextureProgressBar
 
 
 func _ready() -> void:
+	step = 0.01
 	max_value = enemy.max_health
 	value = enemy.health
 	_update_position()
 
 
 func _process(_delta: float) -> void:
+	max_value = enemy.max_health
 	value = enemy.health
 	_update_position()
 

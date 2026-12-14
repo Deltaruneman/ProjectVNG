@@ -248,7 +248,7 @@ func _on_enemy_entered(node: Node) -> void:
 	enemy.tree_exited.connect(_on_enemy_tree_exited.bind(instance_id, weakref(enemy)))
 
 
-func _on_enemy_health_changed(current: float, _maximum: int, instance_id: int) -> void:
+func _on_enemy_health_changed(current: float, _maximum: float, instance_id: int) -> void:
 	if current <= 0.0:
 		_mark_enemy_removed(instance_id)
 

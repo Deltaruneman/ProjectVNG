@@ -1,0 +1,11 @@
+class_name EnemyCharacter
+extends BaseCharacter
+## Test adapter only: real health/damage/UI, no Enemy AI, map or external art.
+var _combat_room: Variant = null
+var found_player: Node3D = null
+var attack_cooldown := 1.0
+var kind := ""
+var _skill_slow_base_speed := -1.0
+var _skill_slow_factor := 1.0
+func is_skill_slowed() -> bool:
+	return false

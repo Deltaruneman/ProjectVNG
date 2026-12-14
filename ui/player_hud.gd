@@ -1535,7 +1535,7 @@ func _build_label() -> void:
 	_bar.add_child(_health_icon)
 
 
-func _on_health_changed(current: float, maximum: int) -> void:
+func _on_health_changed(current: float, maximum: float) -> void:
 	var animate := _player.is_node_ready() and can_process() and not GameManager.is_changing()
 	_refresh(current, maximum, animate)
 	if current <= 0 and _potion_badges.has("venom_potion"):
@@ -1577,7 +1577,7 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 	_stamina_bar.visible = current < maximum - 0.01 and not _skill_tree_is_open
 
 
-func _refresh(current: float, maximum: int, animate: bool) -> void:
+func _refresh(current: float, maximum: float, animate: bool) -> void:
 	_bar.max_value = maximum
 	if _label != null:
 		_label.text = "%s / %s" % [COMBAT_STATS.text(current), COMBAT_STATS.text(maximum)]

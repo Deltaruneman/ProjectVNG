@@ -1,0 +1,126 @@
+{
+  "roster": [
+    {
+      "scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+      "hp_before": 10,
+      "hp_after": 8,
+      "attack_before": 1,
+      "attack_after": 0.8,
+      "display_hp_before": 100,
+      "display_hp_after": 80
+    },
+    {
+      "scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+      "hp_before": 2,
+      "hp_after": 1.6,
+      "attack_before": 1,
+      "attack_after": 0.8,
+      "display_hp_before": 20,
+      "display_hp_after": 16
+    },
+    {
+      "scene": "res://scenes/enemies/skeleton/skeleton_grandwarrior.tscn",
+      "hp_before": 10,
+      "hp_after": 8,
+      "attack_before": 1,
+      "attack_after": 0.8,
+      "display_hp_before": 100,
+      "display_hp_after": 80
+    },
+    {
+      "scene": "res://scenes/enemies/skeleton/skeleton_grandmage.tscn",
+      "hp_before": 2,
+      "hp_after": 1.6,
+      "attack_before": 1,
+      "attack_after": 0.8,
+      "display_hp_before": 20,
+      "display_hp_after": 16
+    },
+    {
+      "scene": "res://scenes/enemies/arcane/evil_wizard_1.tscn",
+      "hp_before": 2,
+      "hp_after": 1.6,
+      "attack_before": 1,
+      "attack_after": 0.8,
+      "display_hp_before": 20,
+      "display_hp_after": 16
+    },
+    {
+      "scene": "res://scenes/enemies/arcane/evil_wizard_2.tscn",
+      "hp_before": 25,
+      "hp_after": 20,
+      "attack_before": 1,
+      "attack_after": 0.8,
+      "display_hp_before": 250,
+      "display_hp_after": 200
+    },
+    {
+      "scene": "res://scenes/enemies/arcane/wizard_grandlunar.tscn",
+      "hp_before": 25,
+      "hp_after": 20,
+      "attack_before": 1,
+      "attack_after": 0.8,
+      "display_hp_before": 250,
+      "display_hp_after": 200
+    }
+  ],
+  "allWaveScenesClassified": true,
+  "referencedWaveScenes": [
+    "res://scenes/enemies/arcane/evil_wizard_1.tscn",
+    "res://scenes/enemies/arcane/evil_wizard_2.tscn",
+    "res://scenes/enemies/arcane/necromancer.tscn",
+    "res://scenes/enemies/arcane/undead_executioner.tscn",
+    "res://scenes/enemies/arcane/wizard_grandlunar.tscn",
+    "res://scenes/enemies/darkfairy/darkfairy.tscn",
+    "res://scenes/enemies/demon_slime/demon_slime.tscn",
+    "res://scenes/enemies/skeleton/skeleton_grandmage.tscn",
+    "res://scenes/enemies/skeleton/skeleton_grandwarrior.tscn",
+    "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+    "res://scenes/enemies/skeleton/skeleton_warrior.tscn"
+  ],
+  "waveResources": [
+    "levels/level_1/room_1_waves.tres",
+    "levels/level_1/room_2_waves.tres",
+    "levels/level_1/b2_regular_waves.tres",
+    "levels/level_1/b2_final_waves.tres",
+    "levels/level_1/b3_boss_waves.tres",
+    "levels/level_1/basement_compact/b1_skirmish.tres",
+    "levels/level_1/basement_compact/b2_skirmish.tres",
+    "levels/level_1/basement_expansion/slime_waves.tres",
+    "levels/level_1/basement_expansion/b2_waves.tres",
+    "levels/level_1/basement_expansion/b1_waves.tres",
+    "levels/level_1/basement_expansion/boss_waves.tres"
+  ],
+  "bossResourceIntegrity": [
+    {
+      "scene": "res://scenes/enemies/chronos/chronos.tscn",
+      "unchanged": true
+    },
+    {
+      "scene": "res://scenes/enemies/castle/bringer_of_death.tscn",
+      "unchanged": true
+    },
+    {
+      "scene": "res://scenes/enemies/castle/nightborne.tscn",
+      "unchanged": true
+    },
+    {
+      "scene": "res://scenes/enemies/demon_slime/demon_slime.tscn",
+      "unchanged": true
+    },
+    {
+      "scene": "res://scenes/enemies/darkfairy/darkfairy.tscn",
+      "unchanged": true
+    },
+    {
+      "scene": "res://scenes/enemies/arcane/undead_executioner.tscn",
+      "unchanged": true
+    },
+    {
+      "scene": "res://scenes/enemies/arcane/necromancer.tscn",
+      "unchanged": true
+    }
+  ],
+  "profileAppliedBeforePhaseAndHealthInitialization": true,
+  "sourceProbeMatches": 10
+}

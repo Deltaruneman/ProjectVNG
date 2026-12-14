@@ -38,10 +38,10 @@ static func show_hit(actor: Node3D, lost_health: float) -> void:
 	label.lane = float(layer.get_meta("hit_sequence", 0) % 3 - 1) * 12.0
 	layer.set_meta("hit_sequence", int(layer.get_meta("hit_sequence", 0)) + 1)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", 19)
+	label.add_theme_font_size_override("font_size", 15)
 	label.add_theme_color_override("font_color", Color("ff625a") if actor.is_in_group("player") else Color("ffe08a"))
 	label.add_theme_color_override("font_outline_color", Color("21121d"))
-	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_constant_override("outline_size", 3)
 	label.set_meta("lost_health", lost_health)
 	layer.add_child(label)
 	label.add_to_group(GROUP)

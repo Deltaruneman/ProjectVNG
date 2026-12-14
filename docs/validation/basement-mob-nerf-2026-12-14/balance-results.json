@@ -1,0 +1,55 @@
+{
+  "checks": 162,
+  "failures": 0,
+  "rows": [
+    {
+      "balanced_atk": 0.8,
+      "balanced_hp": 8.0,
+      "base_atk": 1.0,
+      "base_hp": 10.0,
+      "scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn"
+    },
+    {
+      "balanced_atk": 0.8,
+      "balanced_hp": 1.6,
+      "base_atk": 1.0,
+      "base_hp": 2.0,
+      "scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn"
+    },
+    {
+      "balanced_atk": 0.8,
+      "balanced_hp": 8.0,
+      "base_atk": 1.0,
+      "base_hp": 10.0,
+      "scene": "res://scenes/enemies/skeleton/skeleton_grandwarrior.tscn"
+    },
+    {
+      "balanced_atk": 0.8,
+      "balanced_hp": 1.6,
+      "base_atk": 1.0,
+      "base_hp": 2.0,
+      "scene": "res://scenes/enemies/skeleton/skeleton_grandmage.tscn"
+    },
+    {
+      "balanced_atk": 0.8,
+      "balanced_hp": 1.6,
+      "base_atk": 1.0,
+      "base_hp": 2.0,
+      "scene": "res://scenes/enemies/arcane/evil_wizard_1.tscn"
+    },
+    {
+      "balanced_atk": 0.8,
+      "balanced_hp": 20.0,
+      "base_atk": 1.0,
+      "base_hp": 25.0,
+      "scene": "res://scenes/enemies/arcane/evil_wizard_2.tscn"
+    },
+    {
+      "balanced_atk": 0.8,
+      "balanced_hp": 20.0,
+      "base_atk": 1.0,
+      "base_hp": 25.0,
+      "scene": "res://scenes/enemies/arcane/wizard_grandlunar.tscn"
+    }
+  ]
+}

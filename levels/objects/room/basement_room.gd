@@ -115,7 +115,7 @@ func _defeat_key(enemy: Node) -> String:
 	return "encounter_defeated:%s:%s" % [clear_flag, enemies.get_path_to(enemy)]
 
 
-func _on_health_changed(current: int, _maximum: int, enemy: EnemyCharacter) -> void:
+func _on_health_changed(current: float, _maximum: float, enemy: EnemyCharacter) -> void:
 	if current <= 0:
 		_record_defeat(enemy)
 

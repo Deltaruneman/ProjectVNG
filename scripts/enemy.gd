@@ -22,6 +22,7 @@ var _death_feedback_played := false
 var projectile_speed_scale := 1.4
 const DAY_NIGHT_PROFILE := preload("res://scripts/day_night_enemy.gd")
 const BOSS_CATALOG := preload("res://scripts/boss_catalog.gd")
+const BASEMENT_MOB_BALANCE := preload("res://scripts/basement_mob_balance.gd")
 const MOB_DETECTION_SCALE := 1.25
 const RANGED_DETECTION_SCALE := 1.5
 const BOSS_DETECTION_SCALE := 1.75
@@ -103,6 +104,7 @@ func _ready() -> void:
 	while stage != null and not stage is Stage:
 		stage = stage.get_parent()
 	if stage is Stage:
+		BASEMENT_MOB_BALANCE.apply(self, stage.scene_file_path)
 		projectile_speed_scale = stage.enemy_projectile_speed_scale * 1.4
 		# Instance values only: never mutate shared scenes/resources or Castle defaults.
 		for property in ["attack_cooldown", "cooldown"]:
@@ -130,7 +132,7 @@ func _refresh_world_phase() -> void:
 	DAY_NIGHT_PROFILE.apply(self, GameManager.is_night())
 
 
-func _on_feedback_health_changed(current: float, _maximum: int) -> void:
+func _on_feedback_health_changed(current: float, _maximum: float) -> void:
 	var previous := _feedback_health
 	_feedback_health = current
 	if current <= 0.0 and previous > 0.0 and not _death_feedback_played:
@@ -162,7 +164,7 @@ func _on_enemy_animation_started(animation_name: StringName) -> void:
 		BattleFX.play_skill_sound(self, "enemy_attack")
 
 
-func _on_exp_point_health_changed(current: float, _maximum: int) -> void:
+func _on_exp_point_health_changed(current: float, _maximum: float) -> void:
 	if current == 0:
 		_drop_exp_points_on_death.call_deferred()
 

@@ -1,0 +1,166 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 24.10.39.05.241016 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon 760M Graphics
+
+PASS eligible regular mob in basement_1.tscn: skeleton_warrior.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_1.tscn: skeleton_mage.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_1.tscn: skeleton_grandwarrior.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_1.tscn: skeleton_grandmage.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_1.tscn: evil_wizard_1.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_1.tscn: evil_wizard_2.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_1.tscn: wizard_grandlunar.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_2.tscn: skeleton_warrior.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_2.tscn: skeleton_mage.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_2.tscn: skeleton_grandwarrior.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_2.tscn: skeleton_grandmage.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_2.tscn: evil_wizard_1.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_2.tscn: evil_wizard_2.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_2.tscn: wizard_grandlunar.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_3.tscn: skeleton_warrior.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_3.tscn: skeleton_mage.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_3.tscn: skeleton_grandwarrior.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_3.tscn: skeleton_grandmage.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_3.tscn: evil_wizard_1.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_3.tscn: evil_wizard_2.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS eligible regular mob in basement_3.tscn: wizard_grandlunar.tscn
+PASS exact 80 percent HP/ATK, starts full
+PASS profile cannot stack on repeat initialization
+PASS night HP remains exactly 80 percent of original night HP
+PASS day transition preserves damage and does not heal
+PASS outside Basement unchanged: tutorial.tscn/skeleton_warrior.tscn
+PASS outside Basement unchanged: tutorial.tscn/skeleton_mage.tscn
+PASS outside Basement unchanged: tutorial.tscn/skeleton_grandwarrior.tscn
+PASS outside Basement unchanged: tutorial.tscn/skeleton_grandmage.tscn
+PASS outside Basement unchanged: tutorial.tscn/evil_wizard_1.tscn
+PASS outside Basement unchanged: tutorial.tscn/evil_wizard_2.tscn
+PASS outside Basement unchanged: tutorial.tscn/wizard_grandlunar.tscn
+PASS outside Basement unchanged: garden.tscn/skeleton_warrior.tscn
+PASS outside Basement unchanged: garden.tscn/skeleton_mage.tscn
+PASS outside Basement unchanged: garden.tscn/skeleton_grandwarrior.tscn
+PASS outside Basement unchanged: garden.tscn/skeleton_grandmage.tscn
+PASS outside Basement unchanged: garden.tscn/evil_wizard_1.tscn
+PASS outside Basement unchanged: garden.tscn/evil_wizard_2.tscn
+PASS outside Basement unchanged: garden.tscn/wizard_grandlunar.tscn
+PASS outside Basement unchanged: castle.tscn/skeleton_warrior.tscn
+PASS outside Basement unchanged: castle.tscn/skeleton_mage.tscn
+PASS outside Basement unchanged: castle.tscn/skeleton_grandwarrior.tscn
+PASS outside Basement unchanged: castle.tscn/skeleton_grandmage.tscn
+PASS outside Basement unchanged: castle.tscn/evil_wizard_1.tscn
+PASS outside Basement unchanged: castle.tscn/evil_wizard_2.tscn
+PASS outside Basement unchanged: castle.tscn/wizard_grandlunar.tscn
+PASS outside Basement unchanged: castle_b2.tscn/skeleton_warrior.tscn
+PASS outside Basement unchanged: castle_b2.tscn/skeleton_mage.tscn
+PASS outside Basement unchanged: castle_b2.tscn/skeleton_grandwarrior.tscn
+PASS outside Basement unchanged: castle_b2.tscn/skeleton_grandmage.tscn
+PASS outside Basement unchanged: castle_b2.tscn/evil_wizard_1.tscn
+PASS outside Basement unchanged: castle_b2.tscn/evil_wizard_2.tscn
+PASS outside Basement unchanged: castle_b2.tscn/wizard_grandlunar.tscn
+PASS outside Basement unchanged: castle_summit.tscn/skeleton_warrior.tscn
+PASS outside Basement unchanged: castle_summit.tscn/skeleton_mage.tscn
+PASS outside Basement unchanged: castle_summit.tscn/skeleton_grandwarrior.tscn
+PASS outside Basement unchanged: castle_summit.tscn/skeleton_grandmage.tscn
+PASS outside Basement unchanged: castle_summit.tscn/evil_wizard_1.tscn
+PASS outside Basement unchanged: castle_summit.tscn/evil_wizard_2.tscn
+PASS outside Basement unchanged: castle_summit.tscn/wizard_grandlunar.tscn
+PASS catalog boss unchanged: chronos.tscn
+PASS catalog boss unchanged: bringer_of_death.tscn
+PASS catalog boss unchanged: nightborne.tscn
+PASS catalog boss unchanged: demon_slime.tscn
+PASS catalog boss unchanged: darkfairy.tscn
+PASS catalog boss unchanged: undead_executioner.tscn
+PASS catalog boss unchanged: necromancer.tscn
+PASS group-marked boss excluded even with regular scene: bosses
+PASS group-marked boss excluded even with regular scene: mini_bosses
+PASS dummy/boss-specific summon excluded: training_dummy.tscn
+PASS dummy/boss-specific summon excluded: barrel.tscn
+PASS dummy/boss-specific summon excluded: executioner_summon.tscn
+PASS dummy/boss-specific summon excluded: darkfairy_spirit.tscn
+PASS low-HP caster is 16 displayed HP and 8 attack
+PASS real BaseCharacter carries fractional current/maximum through signal
+PASS actual popup displays confirmed damage without scale change
+PASS actual damage number uses smaller 15px font and 3px outline
+PASS enemy number stays gold
+PASS player damage color and fractional text unchanged
+PASS health setter clamps to reduced fractional capacity
+PASS real enemy health bar keeps fractional capacity/current value
+PASS health bar follows capacity changes after initialization
+BASEMENT_MOB_BALANCE_RESULT 162/162 FAILURES=0
