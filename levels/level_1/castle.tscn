@@ -82,6 +82,9 @@ size = Vector3(106, 8, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_2"]
 size = Vector3(1, 8, 62)
 
+[sub_resource type="BoxShape3D" id="SouthEastWallApproach"]
+size = Vector3(16, 2.5, 6.4)
+
 [sub_resource type="BoxShape3D" id="StairEntranceShape"]
 size = Vector3(9.5, 2, 3)
 
@@ -204,6 +207,10 @@ shape = SubResource("BoxShape3D_1")
 [node name="South" type="CollisionShape3D" parent="F1/World/WallCollision" unique_id=158846906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 5, 62)
 shape = SubResource("BoxShape3D_1")
+
+[node name="SouthEastCameraStop" type="CollisionShape3D" parent="F1/World/WallCollision"]
+position = Vector3(98, 2.25, 58.8)
+shape = SubResource("SouthEastWallApproach")
 
 [node name="West" type="CollisionShape3D" parent="F1/World/WallCollision" unique_id=1840710030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5, 32)
@@ -889,6 +896,12 @@ shape = SubResource("BoxShape3D_7")
 [node name="TablePlain9" parent="F1/Storage" unique_id=1714004819 instance=ExtResource("table_plain")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16, 1, 51)
 
+[node name="Collision" type="StaticBody3D" parent="F1/Storage/TablePlain9"]
+
+[node name="Shape" type="CollisionShape3D" parent="F1/Storage/TablePlain9/Collision"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("BoxShape3D_6")
+
 [node name="Stool10" parent="F1/Storage" unique_id=1735448357 instance=ExtResource("stool")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, 49.2)
 
@@ -935,17 +948,18 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 64, 
 
 [node name="Transitions" type="Node3D" parent="F1" unique_id=237987850]
 
-[node name="CastleMainGate" parent="F1/Transitions" unique_id=47384555 instance=ExtResource("main_gate")]
-transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 90, 1, 3.020403)
-swing_sign = -1.0
-
 [node name="Door_from_garden" parent="F1/Transitions" unique_id=1522144624 instance=ExtResource("door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 2.8774617)
-visible = false
 id = "castle_from_garden"
 target_stage = "res://levels/level_1/garden.tscn"
 target_door = "garden_to_castle"
+show_door_sprite = false
+destination_prompt = "F: Đến Garden"
 metadata/note = "Cửa về Garden."
+
+[node name="CastleMainGate" parent="F1/Transitions/Door_from_garden" unique_id=47384555 instance=ExtResource("main_gate")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0, 0.1429413)
+swing_sign = -1.0
 
 [node name="Checkpoint_castle" parent="F1/Transitions" unique_id=101300061 instance=ExtResource("checkpoint")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 10)

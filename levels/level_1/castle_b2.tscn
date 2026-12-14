@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://levels/objects/doorway_samples/summit_sun_arch.tscn" id="fix12_sun_arch"]
 [ext_resource type="PackedScene" path="res://levels/objects/floor_merchant.tscn" id="fix11_merchant"]
 [ext_resource type="MeshLibrary" uid="uid://dqaig1e07t6kk" path="res://levels/level_1/castle_b2/sky_floor_tiles.tres" id="2_bic5c"]
+[ext_resource type="MeshLibrary" path="res://levels/level_1/castle_b2/secret_floor_tiles.tres" id="fix14_secret_floor"]
 [ext_resource type="MeshLibrary" uid="uid://uavljtls5sk3" path="res://assets/meshes/MVP_library.tres" id="2_xbamp"]
 [ext_resource type="Script" uid="uid://ba22qpqsy7om5" path="res://levels/objects/decor/decor_prop.gd" id="3_dkjtc"]
 [ext_resource type="PackedScene" uid="uid://bp7x8e1g3gxen" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/pillar_decorated.gltf" id="4_3ah1y"]
@@ -1098,8 +1099,7 @@ script = ExtResource("7_w8p7m")
 [node name="Reliquary" type="Node3D" parent="SecretRooms" unique_id=1209385446]
 
 [node name="Floor" type="GridMap" parent="SecretRooms/Reliquary" unique_id=1246975272]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-mesh_library = ExtResource("2_xbamp")
+mesh_library = ExtResource("fix14_secret_floor")
 data = {
 "cells": PackedInt32Array(65514, 18, 24, 65514, 19, 24, 65514, 20, 24, 65514, 21, 24, 65514, 22, 24, 65514, 23, 24, 65514, 24, 24, 65514, 25, 24, 65515, 18, 24, 65515, 19, 24, 65515, 20, 24, 65515, 21, 24, 65515, 22, 24, 65515, 23, 24, 65515, 24, 24, 65515, 25, 24, 65516, 18, 24, 65516, 19, 24, 65516, 20, 24, 65516, 21, 24, 65516, 22, 24, 65516, 23, 24, 65516, 24, 24, 65516, 25, 24, 65517, 18, 24, 65517, 19, 24, 65517, 20, 24, 65517, 21, 24, 65517, 22, 24, 65517, 23, 24, 65517, 24, 24, 65517, 25, 24, 65518, 18, 24, 65518, 19, 24, 65518, 20, 24, 65518, 21, 24, 65518, 22, 24, 65518, 23, 24, 65518, 24, 24, 65518, 25, 24, 65519, 18, 24, 65519, 19, 24, 65519, 20, 24, 65519, 21, 24, 65519, 22, 24, 65519, 23, 24, 65519, 24, 24, 65519, 25, 24, 65520, 20, 24, 65520, 21, 24, 65520, 22, 24, 65520, 23, 24, 65521, 20, 24, 65521, 21, 24, 65521, 22, 24, 65521, 23, 24, 65522, 20, 24, 65522, 21, 24, 65522, 22, 24, 65522, 23, 24, 65523, 20, 24, 65523, 21, 24, 65523, 22, 24, 65523, 23, 24)
 }
@@ -1151,8 +1151,7 @@ script = ExtResource("7_w8p7m")
 [node name="Scribe" type="Node3D" parent="SecretRooms" unique_id=1002087781]
 
 [node name="Floor" type="GridMap" parent="SecretRooms/Scribe" unique_id=1885853229]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-mesh_library = ExtResource("2_xbamp")
+mesh_library = ExtResource("fix14_secret_floor")
 data = {
 "cells": PackedInt32Array(36, 18, 24, 36, 19, 24, 36, 20, 24, 36, 21, 24, 36, 22, 24, 36, 23, 24, 36, 24, 24, 36, 25, 24, 37, 18, 24, 37, 19, 24, 37, 20, 24, 37, 21, 24, 37, 22, 24, 37, 23, 24, 37, 24, 24, 37, 25, 24, 38, 18, 24, 38, 19, 24, 38, 20, 24, 38, 21, 24, 38, 22, 24, 38, 23, 24, 38, 24, 24, 38, 25, 24, 39, 18, 24, 39, 19, 24, 39, 20, 24, 39, 21, 24, 39, 22, 24, 39, 23, 24, 39, 24, 24, 39, 25, 24, 40, 18, 24, 40, 19, 24, 40, 20, 24, 40, 21, 24, 40, 22, 24, 40, 23, 24, 40, 24, 24, 40, 25, 24, 41, 18, 24, 41, 19, 24, 41, 20, 24, 41, 21, 24, 41, 22, 24, 41, 23, 24, 41, 24, 24, 41, 25, 24, 32, 20, 24, 32, 21, 24, 32, 22, 24, 32, 23, 24, 33, 20, 24, 33, 21, 24, 33, 22, 24, 33, 23, 24, 34, 20, 24, 34, 21, 24, 34, 22, 24, 34, 23, 24, 35, 20, 24, 35, 21, 24, 35, 22, 24, 35, 23, 24)
 }

@@ -9,6 +9,7 @@ const JOYSTICK_DIAMETER := 100.0
 const JOYSTICK_DEADZONE := 0.12
 const ATTACK_AIM_DEADZONE := 0.3
 const FARM_CONTROLLER_PATH := "res://levels/sketch/farm_controller.gd"
+const FLOOR_MERCHANT_PATH := "res://levels/objects/floor_merchant.gd"
 const TUTORIAL_INTERACT_ICON := preload("res://assets/ui/hud_symbols/check-v1.png")
 const TUTORIAL_PARRY_ICON := preload("res://assets/ui/arcana/icon-shield.png")
 
@@ -547,7 +548,7 @@ func _index_context_subtree(node: Node) -> void:
 
 func _track_context_source(node: Node) -> void:
 	var script := node.get_script() as Script
-	if node is InteractiveArea3D or (script != null and script.resource_path == FARM_CONTROLLER_PATH):
+	if node is InteractiveArea3D or (script != null and script.resource_path in [FARM_CONTROLLER_PATH, FLOOR_MERCHANT_PATH]):
 		_context_sources.append(weakref(node))
 
 

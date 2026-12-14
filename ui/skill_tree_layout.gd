@@ -132,6 +132,7 @@ var _book_animation: Tween
 var _opening_burst: Node2D
 var _book_body: Control
 var _book_art: TextureRect
+var _book_close: Button
 var _page_content: Control
 var _transition: TextureRect
 var _transition_atlas: AtlasTexture
@@ -146,6 +147,7 @@ var _transitioning := false:
 		_transitioning = value
 		if is_instance_valid(_input_shield):
 			_input_shield.visible = value
+		_sync_book_close()
 var _pause_before_open := false
 var _owns_pause := false
 var _mouse_mode_before_open := Input.MOUSE_MODE_VISIBLE
@@ -162,7 +164,10 @@ var _confirm_home: Node
 var _confirm_home_index := 0
 var _sheet_cache: Dictionary = {}
 var _sheet_bounds: Dictionary = {}
-var _guided_tutorial_active := false
+var _guided_tutorial_active := false:
+	set(value):
+		_guided_tutorial_active = value
+		_sync_book_close()
 var _guided_tutorial_step := ""
 var _guided_skill_id := ""
 var _tutorial_overlay: Control
@@ -772,6 +777,8 @@ func _build() -> void:
 	_transition.texture = _transition_atlas
 	_transition.visible = false
 	_book_body.add_child(_transition)
+	_book_close = ART.close_button(set_open.bind(false), "Đóng sách kỹ năng")
+	add_child(_book_close)
 	_input_shield = Control.new()
 	_input_shield.name = "MovingPageInputShield"
 	_input_shield.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -780,6 +787,8 @@ func _build() -> void:
 	add_child(_input_shield)
 	_build_reward_panel()
 	_build_reset_confirmation()
+	_reset_shade.visibility_changed.connect(_sync_book_close)
+	_sync_book_close()
 	_layout_book()
 
 
@@ -823,10 +832,20 @@ func _layout_book() -> void:
 	if not is_instance_valid(_book_body):
 		return
 	var viewport_size := get_viewport_rect().size
+	var safe := get_viewport_rect()
+	if OS.has_feature("mobile"):
+		var screen_to_view := get_viewport().get_screen_transform().affine_inverse()
+		var device_safe := screen_to_view * Rect2(DisplayServer.get_display_safe_area())
+		if safe.intersects(device_safe):
+			safe = safe.intersection(device_safe)
+	safe = safe.grow(-8.0)
+	var close_size := _book_close.get_combined_minimum_size()
+	var gutter := close_size.x + 8.0
 	var fit := minf(viewport_size.x * 0.94 / BOOK_ART_SIZE.x, viewport_size.y * 0.92 / BOOK_ART_SIZE.y)
 	# Fit upright leaves too, without cropping the cover or changing frame geometry.
 	fit = minf(fit, viewport_size.y * 0.92 / maxf(_frame_bounds.size.y, 1.0))
 	fit = minf(fit, viewport_size.x * 0.94 / maxf(_frame_bounds.size.x, 1.0))
+	fit = minf(fit, (safe.size.x - gutter) / maxf(_frame_bounds.size.x, 1.0))
 	_book_body.scale = Vector2.ONE * fit * _presentation
 	var top := viewport_size.y * 0.5 + (_frame_bounds.position.y - BOOK_PIVOT.y) * _book_body.scale.y
 	var bottom := top + _frame_bounds.size.y * _book_body.scale.y
@@ -841,7 +860,20 @@ func _layout_book() -> void:
 	_book_offset.x = clampf(_book_offset.x, 8.0 - handle_bounds.position.x, viewport_size.x - 8.0 - handle_bounds.end.x)
 	_book_offset.y = clampf(_book_offset.y, 8.0 - handle_bounds.position.y, viewport_size.y - 16.0 - handle_bounds.end.y)
 	_book_body.position = centered + _book_offset
+	var book_bounds := _book_body.get_transform() * _frame_bounds
+	_book_body.position.x -= maxf(0.0, book_bounds.end.x + gutter - safe.end.x)
+	book_bounds = _book_body.get_transform() * _frame_bounds
+	_book_close.size = close_size
+	_book_close.position = Vector2(
+		maxf(safe.position.x, book_bounds.end.x + 8.0),
+		clampf(book_bounds.position.y + 12.0, safe.position.y, safe.end.y - close_size.y))
 	_layout_reward()
+
+
+func _sync_book_close() -> void:
+	if is_instance_valid(_book_close):
+		_book_close.visible = _is_open and not _transitioning and not _guided_tutorial_active \
+			and _tab != "arcana" and not _reset_shade.visible
 
 
 func _refresh() -> void:

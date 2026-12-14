@@ -4112,3 +4112,36 @@ flag state, not natural campaign progression. Headless diagnostic 125/126 (one
 camera-dependent mage attack); rendered attacks all pass. Shutdown resource leaks,
 vendor UID/anchor warnings and an import MTL error remain recorded. No physical
 mobile/Web, natural B2/Summit boss playthrough or independent owner acceptance.
+
+## Test-Fix-14 · A
+
+Lam/Quan Castle B2 scene geometry. Verify the two flanking hidden rooms on the
+document's marked Mini Map row. Compare rendered and physical floor heights at
+both seams before changing source, then test authored walls, normal two-way
+walking, secret state, chest reach and the existing checkpoint return.
+Keep the existing save schema and unrelated working-tree changes.
+
+- [x] Baseline reproduction, scene-only repair and native PC checks for both
+  passages, chest access, edge walking, reload and checkpoint recovery.
+- [x] Verify the Fix-7 log's Git status and its existing validation references.
+
+## Test-Fix-14 · D and E
+
+Lam/Quan scene, door and Garden UI ownership. Keep gameplay controls, gate
+destination/spawn and shared callers, and the existing lesson economy.
+- [x] D: Verify prompt range/modal/transition visibility, hinged opening before
+  Garden load, repeated input, both travel directions and existing anchors.
+- [x] E: Verify four sequenced markers along traversable Garden paths, target
+  replacement and cleanup, both yields, unchanged durable stock and one refund.
+
+## Test-Fix-14 · H and B
+
+- [x] H: Lam's trade and brewing UI and Bao's skill book presentation. Reuse
+  the Inventory close control and each panel's existing close handler. Verify
+  pointer and touchscreen input, safe bounds, focus, back and confirmation
+  priority. Skill effects, purchases and inventory rules stay in their
+  existing ownership. Independent owner review is pending.
+- [x] B: Lam/Quan Castle F1 collision. Locate the report's southeastern wall
+  and storage furniture, measure original contacts, then validate walking,
+  dashing, edge bypass and the surrounding doors in an isolated PC run.
+  Keep changes scene-local and preserve Fix-13D gate behavior.

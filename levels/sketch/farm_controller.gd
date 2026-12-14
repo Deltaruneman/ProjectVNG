@@ -3,6 +3,7 @@ extends Node3D
 const CROPS := ["broccoli", "cucumber", "spinach", "pineapple"]
 const NAMES := ["Bông cải", "Dưa leo", "Rau bina", "Dứa"]
 const HARVEST_TIMING := preload("res://ui/harvest_timing.gd")
+const LESSON_TRAIL := preload("res://levels/sketch/garden_lesson_trail.gd")
 const HARVEST_ROUNDS := 3
 const GROW_SECONDS := 90.0
 const TUTORIAL_GROW_SECONDS := 8.0
@@ -19,6 +20,8 @@ var _tutorial_produce := 0
 var _lesson_overlay: PanelContainer
 var _lesson_label: Label
 var _lesson_marker: Label3D
+var _lesson_trail: Node3D
+var _lesson_aisle: Node3D
 const FARM_KEY := "garden_farm_v1"
 const CROP_ROOT := "res://assets/vendor/free_pixel_farm_crops/crops/x1/"
 const GARDEN_SCENE := "res://levels/level_1/garden.tscn"
@@ -43,6 +46,7 @@ var trade_mode := "buy"
 var trade_tabs: HBoxContainer
 var scroll: ScrollContainer
 var close_button: Button
+var shop_close: Button
 var data: Dictionary
 var plots: Array[Node3D] = []
 var sprites: Dictionary = {}
@@ -105,6 +109,10 @@ func _ready() -> void:
 	_update_crops()
 
 func _build_lesson_overlay() -> void:
+	_lesson_aisle = get_parent().get_node("FarmZone/LessonAisle")
+	_lesson_trail = LESSON_TRAIL.new()
+	_lesson_trail.name = "LessonTrail"
+	add_child(_lesson_trail)
 	_lesson_marker = Label3D.new()
 	_lesson_marker.name = "LessonPlotMarker"
 	_lesson_marker.text = "▼"
@@ -149,6 +157,8 @@ func _update_lesson_overlay() -> void:
 		return
 	var message := _lesson_message()
 	_lesson_overlay.visible = not opened and not message.is_empty()
+	if opened or _lesson != GardenLesson.PLANT:
+		_lesson_trail.clear()
 	_lesson_label.text = message
 	_lesson_marker.visible = _lesson_overlay.visible and _lesson != GardenLesson.BUY and is_instance_valid(_tutorial_plot)
 	if _lesson_marker.visible:
@@ -186,6 +196,8 @@ func _clear_garden_lesson() -> void:
 	_tutorial_plot = null
 	_tutorial_plant.clear()
 	_tutorial_produce = 0
+	if is_instance_valid(_lesson_trail):
+		_lesson_trail.clear()
 
 
 func _nearest_empty_plot() -> Node3D:
@@ -193,13 +205,39 @@ func _nearest_empty_plot() -> Node3D:
 	var distance := INF
 	var origin := player.global_position
 	for plot in plots:
-		if not is_instance_valid(plot) or plot.is_queued_for_deletion() or data.plots.has(_plot_key(plot)):
+		if not _lesson_plot_is_empty(plot):
 			continue
 		var candidate := origin.distance_squared_to(plot.global_position)
 		if candidate < distance:
 			distance = candidate
 			nearest = plot
 	return nearest
+
+
+func _lesson_plot_is_empty(plot: Node3D) -> bool:
+	return is_instance_valid(plot) and not plot.is_queued_for_deletion() \
+		and plot.is_visible_in_tree() and not data.plots.has(_plot_key(plot))
+
+
+func _update_lesson_trail(delta: float) -> void:
+	if opened or talking or not player.can_interact() or GameManager.is_changing():
+		_lesson_trail.clear()
+		return
+	if not _lesson_plot_is_empty(_tutorial_plot):
+		_tutorial_plot = _nearest_empty_plot()
+		if _tutorial_plot == null:
+			_cancel_garden_lesson()
+			return
+		_update_lesson_overlay()
+	var offset := _tutorial_plot.global_position - player.global_position
+	if Vector2(offset.x, offset.z).length() < INTERACTION_DISTANCE:
+		_lesson_trail.clear()
+		return
+	var occupied: Array[Vector3] = []
+	for plot in plots:
+		if is_instance_valid(plot) and data.plots.has(_plot_key(plot)):
+			occupied.append(plot.global_position)
+	_lesson_trail.update_trail(delta, player, _tutorial_plot, _lesson_aisle, occupied)
 
 
 func _plot_record(plot: Node3D) -> Dictionary:
@@ -335,6 +373,8 @@ func _make_ui() -> void:
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	shop_wallet.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	shop_header.add_child(shop_wallet)
+	shop_close = ART.close_button(_back, "Đóng bảng")
+	shop_header.add_child(shop_close)
 	shop_notice = Label.new()
 	shop_notice.name = "ShopNotice"
 	shop_notice.add_theme_font_size_override("font_size", 14)
@@ -375,6 +415,7 @@ func _layout_ui() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if trading else HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 26 if trading else 22)
 	shop_wallet.visible = trading and menu_page != "brew"
+	shop_close.visible = trading
 	shop_notice.visible = trading
 	panel.add_theme_stylebox_override("panel", ART.skin("panel-body" if trading else "panel", 18))
 
@@ -459,9 +500,11 @@ func _build_sell_modal() -> void:
 	sell_modal.color = Color(0, 0, 0, 0.72)
 	sell_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	sell_modal.gui_input.connect(func(event: InputEvent) -> void:
-		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			_cancel_sell()
-			get_viewport().set_input_as_handled()
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+			sell_modal.accept_event()
+			# Keep the backdrop in place for the whole tap, including touch-emulated mouse input.
+			if not event.pressed:
+				_cancel_sell.call_deferred()
 	)
 	ui_root.add_child(sell_modal)
 	sell_dialog = PanelContainer.new()
@@ -510,6 +553,7 @@ func _build_sell_modal() -> void:
 
 func _open_trade_confirmation(mode: String, question: String) -> void:
 	_trade_confirmation = mode
+	shop_close.disabled = true
 	panel.process_mode = Node.PROCESS_MODE_DISABLED
 	sell_question.text = question
 	sell_modal.show()
@@ -534,6 +578,7 @@ func _cancel_sell() -> void:
 	_buy_pending_id = ""
 	_pending_service = ""
 	sell_modal.hide()
+	shop_close.disabled = false
 	panel.process_mode = Node.PROCESS_MODE_INHERIT
 	if opened and is_instance_valid(close_button):
 		close_button.grab_focus()
@@ -572,6 +617,8 @@ func _confirm_trade(mode: String, id: String) -> void:
 		_refresh_menu()
 
 func _process(delta: float) -> void:
+	if _lesson_trail != null and _lesson == GardenLesson.PLANT:
+		_update_lesson_trail(delta)
 	refresh_timer += delta
 	if refresh_timer >= 0.5:
 		refresh_timer = 0.0
@@ -1324,7 +1371,7 @@ func _finish_harvest(record: Dictionary) -> void:
 	scroll.hide()
 	harvest_result.text = "Đã thu hoạch được +%d %s" % [_tutorial_produce if tutorial else count, NAMES[CROPS.find(crop)]]
 	if tutorial:
-		harvest_result.text += "\nXong để hoàn vàng và thu lại nông sản hướng dẫn."
+		harvest_result.text += "\nBạn đã hoàn thành bài Hướng dẫn trồng vườn!"
 	harvest_result.show()
 	close_button.text = "Xong · Esc"
 	close_button.grab_focus()

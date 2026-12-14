@@ -9,6 +9,7 @@ const COMING_SOON_OVERLAY := preload("res://ui/coming_soon_overlay.gd")
 @export var target_door := ""
 @export var transition_enabled := true
 @export var show_door_sprite := true
+@export var destination_prompt := ""
 ## A locked door opens only once GameManager has the flag `unlock_flag`
 ## (see unlock_door()).
 @export var locked := false
@@ -31,6 +32,14 @@ func _ready() -> void:
 		_sprite.play("idle")
 		return
 	$InteractiveArea3D.interacted.connect(_on_interacted)
+	if not destination_prompt.is_empty():
+		var prompt: Label3D = $InteractiveArea3D/Prompt
+		prompt.text = destination_prompt
+		prompt.modulate = Color.WHITE
+		prompt.font_size = 40
+		prompt.outline_size = 10
+		# SceneTree still updates the hint while a gameplay modal pauses the door.
+		get_tree().process_frame.connect(_refresh_destination_prompt)
 	var arriving := id != "" and GameManager.pending_spawn == id
 	if _hinged_gate == null:
 		_sprite.play("closing" if arriving else "idle")
@@ -42,6 +51,15 @@ func _ready() -> void:
 	if arriving:
 		_hinged_gate.set_open_immediate(true)
 		_close_arrival_gate.call_deferred()
+
+func _refresh_destination_prompt() -> void:
+	var stage := get_tree().current_scene
+	var rewards := stage.get_node_or_null("ArcanaRewards") if stage != null else null
+	var map := stage.get_node_or_null("MiniMapHUD") if stage != null else null
+	var modal: bool = Dialogic.current_timeline != null or (rewards != null and rewards.is_open) \
+		or (map != null and map.get_child_count() > 0 and map.get_child(0).expanded)
+	$InteractiveArea3D/Prompt.visible = is_visible_in_tree() and not _opening and not is_locked() \
+		and not GameManager.is_changing() and not modal and $InteractiveArea3D._someone_can_interact()
 
 func _close_arrival_gate() -> void:
 	# Check the sweep once the destination has placed the party at Spawn.
@@ -56,6 +74,10 @@ func is_locked() -> bool:
 func _on_interacted() -> void:
 	if not transition_enabled or _opening or GameManager.is_changing():
 		return
+	if not destination_prompt.is_empty():
+		_refresh_destination_prompt()
+		if not $InteractiveArea3D/Prompt.visible:
+			return
 	if coming_soon:
 		var overlay := COMING_SOON_OVERLAY.new()
 		get_tree().current_scene.add_child(overlay)
@@ -78,6 +100,8 @@ func _on_interacted() -> void:
 		GameManager.flags[before_transition_flag] = true
 		GameManager.save_game()
 	_opening = true
+	if not destination_prompt.is_empty():
+		$InteractiveArea3D/Prompt.hide()
 	if _hinged_gate == null:
 		_sprite.play("opening")
 		await _sprite.animation_finished

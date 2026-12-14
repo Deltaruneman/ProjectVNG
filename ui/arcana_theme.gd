@@ -68,6 +68,30 @@ static func style_tab(button: Button, active: bool, inset: float = 8.0) -> void:
 	for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color","font_hover_pressed_color","font_disabled_color"]:
 		button.add_theme_color_override(state,DARK if active else LIGHT)
 	button.add_theme_constant_override("outline_size",0)
+
+static func close_button(action: Callable, description: String) -> Button:
+	var button := Button.new()
+	button.name = "CloseButton"
+	button.tooltip_text = description
+	button.custom_minimum_size = Vector2(52, 44)
+	button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	style_button(button, 10)
+	button.pressed.connect(action)
+	var glyph := TextureRect.new()
+	glyph.texture = preload("res://assets/ui/inventory_tabs_v1/close_red.png")
+	glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	glyph.offset_left = 11.0
+	glyph.offset_right = -11.0
+	glyph.offset_top = 8.0
+	glyph.offset_bottom = -8.0
+	glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(glyph)
+	return button
+
 static func icon(name: String) -> Texture2D:
 	return texture("icon-"+name)
 static func button_icon(button: Button, name: String) -> void:

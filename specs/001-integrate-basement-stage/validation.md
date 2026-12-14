@@ -5546,3 +5546,164 @@ B2/Summit combat playthrough, physical mobile/Web or sustained-performance claim
 No source imports/cache writes, generators, production saves, staging/commit/push.
 Initial cache diff and two untracked Basement UID sidecars preserved.
 Evidence/inventory/reproduction: docs/validation/castle-banquet-balance-2026-12-14/README.md.
+
+## Test-Fix-14 · A · Castle B2 secret floor seams
+
+Figure 14 shows the right end of the three-chamber Mini Map row running
+through Armory, Hall and Archives. Its breakable wall leads from Archives
+to Scribe. Reliquary is the other marked end and is reached from Armory.
+Both use the same F reveal script and their original host-clear flags.
+
+| Passage | Main → secret cell at z=44 | Before | After |
+| --- | --- | --- | --- |
+| Armory → Reliquary at x=-24 | (-12,0,22) → (-13,0,22) | Main rendered and collider Y=1.01. Secret rendered Y=0.01; no floor ray hit along z=44 after crossing. | Both rendered and collision Y=1.01. |
+| Archives → Scribe at x=64 | (31,0,22) → (32,0,22) | Main rendered and collider Y=1.01. Secret rendered Y=0.01; no floor ray hit along z=44 after crossing. | Both rendered and collision Y=1.01. |
+
+The authored floor footprints met in X/Z. The secret display gap follows
+from the GridMaps' local/world Y=-1 and an independent collision problem:
+the original MVP brick item's default 1×1×1 shape covered only the center
+of a 2×2 cell. Its visible mesh covered the full cell. Raising just the
+two floor grids and using the original brick art with a full-cell collider
+corrects both defects. Main and room floor footprints and parents remain
+aligned, and the room shell, décor and chest anchors are already based
+at the original Y=1. There is no per-secret return marker. The checkpoint
+marker is (23, 1.2, 82). Existing FallZone recovery can also use the map
+entry when there is no selected checkpoint.
+
+The render harness used Windows Godot 4.7.2 Compatibility/ANGLE, 1280×720,
+and an isolated APPDATA. It places Foxy near the walls and supplies the
+authored host-clear flags. It uses native F and held movement actions for
+each traversal. The Mini Map concealed each room before its flag and
+showed the respective room following F. Both chests accepted native F and
+saved one roll. Ray samples on the two sides of each threshold at z=41.25,
+44 and 46.75 found a contiguous top at Y=1.01. Before the fix Foxy fell
+through the old floor and could return via FallZone to the map entrance
+(near 20, 0.95, 83.8); the baseline did not reproduce an infinite loop.
+
+The save fixture reused discovery flags generated with the old geometry
+and seeded the existing checkpoint ID for compatibility testing. The game
+save stores stage and checkpoint IDs, with no world position to migrate.
+Continue placed Foxy grounded at (23, 0.95309, 82), opened both discovered
+rooms and preserved the discovery on real death and revive. A separately
+induced fall reached the same checkpoint. The legacy fixture passed 8/8.
+No player save from the report was supplied. Alchemy and Treasury on the
+separate z=12 row show the same old construction in baseline probes and
+were outside the two fixed locations. No campaign playthrough or
+independent reviewer sign-off.
+
+The Fix-7 `godot.log` is untracked, unstaged and unignored. No game or
+test dependency was found. The exact path is cited as local diagnostic
+evidence in the Fix-13 M validation and cumulative log. Retained the
+file outside Git.
+
+The final rendered run `verified.log` passed 61/61. It included walking
+both ways next to both threshold edges, north/south wall collision in
+both rooms, actual F checkpoint selection, and both chest records and
+secret flags after reload. `legacy.log` passed 8/8. The before/after
+comparison restores the original transforms and MeshLibrary temporarily
+in the isolated running scene to match camera and light. Prior fixture
+attempts stood outside checkpoint interaction range and referenced a
+freed chest after opening. Those fixture issues were corrected for
+`verified.log`. Known vendor UID, UI anchor and same-state warnings
+remain. Trial files and logs are in `Fix-14-A`.
+
+## Test-Fix-14 · D and E · 2026-12-15 ICT
+
+- D ran in rendered Windows Godot 4.7.2 at 1280×720 with isolated APPDATA.
+  The fixture prepared arrival-story flags and placed Foxy near the authored
+  interaction area. Native F was ignored outside, rendered the exact white
+  prompt inside and started the visible hinge tween from the closed pose.
+  Pause hid the hint and closing pause restored it. The hint hid when opening.
+  Echo events and repeated taps produced one opening event, one fully open
+  event before travel and one Garden arrival at (56.33464, 0.943103, 4.55218).
+  The reverse gate still animated and returned to (90, 0.95309, 6.077462).
+  The initial repeat-input fixture sampled the completed pose too late. The
+  final fixture checks it directly in the hinge completion event.
+- E passed 98/98 rendered checks in `e-verified.log`. From Mushroom, native
+  movement followed the entry and farm aisle to F range. Four chevrons
+  faded in sequence with matching outlines, turned along the route and were
+  reused when a prepared occupied plot forced the target to change. Verified
+  arrival, planting, insufficient funds, cancellation, restarting, Continue
+  and ordinary planting at its original growth time. The fixture used native
+  interaction input, activated the shop/seed UI and shortened the second
+  growth wait by setting the practice planting timestamp. It drove the
+  existing timing minigame to both results.
+- Both harvest result screens displayed the completion sentence and the actual
+  yield of 1 or 2 Bông cải. Closing with Xong or Esc restored 24 → 14 → 24
+  gold and cleared the practice stock, keeping 3 existing seeds, 7 produce
+  and one ordinary planted plot. `e-exit.log` passed 16/16, including leaving
+  Garden while the step-2 trail was active, marker cleanup, and a 20 → 10 →
+  20 refund with existing stock preserved.
+- Screenshots, replay scripts and logs are in `Fix-14-DE`. Vendor effect UID
+  fallback and existing Control anchor warnings appeared. Verification used
+  prepared isolated data and targeted Windows cases. No campaign playthrough
+  or independent reviewer sign-off.
+
+## Test-Fix-14 · H and B · 2026-12-15 ICT
+
+H reused the Inventory's red X, theme and 52×44 design hit target. The
+shared Garden trade panel covers the dungeon and Garden merchants, Mushroom
+seed shop, and brewing. Close goes through the active panel's existing Back
+action. The book uses its existing closing animation and pause owner, and the
+button follows the upper-right outside the artwork, with an inset from the
+connected display's reported safe area on native mobile. It stays behind
+confirmation and transition layers, and the guided upgrade keeps its
+existing close lock.
+
+The final rendered Windows mouse fixture at 1280×720 passed 30/30
+(`h-mouse-final.log`). Simulated touch on Windows passed 32/32
+(`h-touch-final.log`) at 844×390, with the book's placement also checked
+at 390×744. Checked
+Inventory, Skill Book, Garden and B2 merchants, Mushroom, and the brewing
+table. The existing trade backdrop cancels the confirmation alone. Verified no
+click-through, Escape's restored focus, a purchase and one recipe confirmation.
+At Mushroom, X follows Back into the existing dialogue. The fixtures use a
+prepared wallet, recipe stock and arrival story state.
+
+The earlier touch run exposed a pointer release reaching the table behind
+the confirmation. Holding the backdrop until the gesture ends fixed the
+reproduction on both input paths. The final fixtures found no script errors.
+Native phone safe-area values, device Back and physical hardware were not
+exercised. The desktop simulation used Escape for Back and the viewport
+intersection fallback in the book's safe-area layout.
+
+The contextual Mobile action initially recognized Farm and InteractiveArea3D
+only. It missed the FloorMerchant script used by Garden and B2 merchants,
+even though their nearby hints were visible. After registering that script,
+the supplementary mobile-controls fixture passed 38/38. Real TouchScreenButton
+events open Inventory, Skill Book, both merchants, Mushroom and the brewing
+table. ScreenTouch closes the panels through X. The fixture enables the
+mobile-controls branch in the disposable Windows project and leaves the
+production device predicate intact. See `h-mobile-final.log`.
+
+B matched the first image to the southeast corner of Castle F1, with the
+shielded Pillar07 at (96, 1, 52) to the left. At X=102, Foxy already collided
+at Z=59.705 but was hidden by the south wall. Camera samples from Z=54.5 to
+60 isolated the visibility threshold. `F1/World/WallCollision/SouthEastCameraStop`
+fills only the floor-side strip at X=90–106, with the front plane at Z=55.6.
+The rendered walkthrough stopped at approximately Z=54.857 with the whole
+sprite visible. The existing wall, WallFootBoxes and camera are retained.
+
+The second image matches `F1/Storage/TablePlain9` at (16, 1, 51). The
+baseline crossed from X=11.5 to X=22.7 at Z=51 because this imported instance
+had no physics body. The scene instance now reuses the banquet tabletop shape
+at the same orientation as the visual asset. The long body spans approximately
+X=14–18. Walk contacts at Z=51 are X=13.500 and X=18.501. The surrounding
+storage barrels, crates, keg and stacks already authored collision. All six
+F1 banquet tables and the F2 barracks table have authored collision; runtime
+structure inspections sampled Banquet/Table1 and the barracks table. The
+storage stools, banquet chairs and floor details keep their intended clearance.
+The archive chamber uses the same art in a separate prefab, outside the
+Castle F1/F2 review and edit.
+
+Final Castle Windows run `b-release.log` passed 18/18 in isolated Godot 4.7.2
+at 1280×720. Checked walk and dash from east and west, walking around the
+north edge of the table, a north-to-south wall dash and a lateral approach to
+the east corner. One storage stool remained traversable and the F2 barracks
+table still blocked walking. Walk and reverse dash passed through the open
+F1 arena boundary. The fixture suppressed the encounter trigger for that
+test. The Castle return prompt remained reachable and native F reached
+Garden. Before/after captures use the normal gameplay camera. The dash fixture
+reset its cooldown between independent starting positions. An earlier
+fixture with a pre-cleared Executioner was discarded after it prevented
+movement. No full campaign or independent playback review.

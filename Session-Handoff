@@ -101,3 +101,23 @@ Branch build3, HEAD dac5e356. Giữ diff có sẵn của Garden, Castle, cache v
 - L. Dời chữ vào phía tiếp cận trước phong ấn, bỏ icon và thu đều nút Mua/Bán, căn giữa tiêu đề và đếm ngược xác nhận màn hình. Đã kiểm focus, giữ thay đổi, hủy và tự khôi phục. Bộ Godot PC G/K/L đạt 47/47 ở 1280×720 và 960×540.
 - M. Log Fix-7 vẫn là chứng cứ chẩn đoán cục bộ cho lượt merchant có lỗi progression cũ. File chưa tracked, chưa staged và chưa ignored. Giữ nguyên file và index.
 - Ảnh, log, fixture trong Fix-13-PC/GKLM. Ca combat dùng sát thương có hỗ trợ. Chưa chơi toàn campaign hoặc có review độc lập. Không sửa save thật, export, stage, commit hoặc push.
+
+2026-12-15 ICT — Test-Fix-14 · A
+
+- Xác định hai lối trong hàng được khoanh ở Mini Map Castle B2. Kho thánh vật qua vách Armory tại (-24, 1, 44). Phòng thư tịch qua vách Archives tại (64, 1, 44).
+- Sàn phòng trước sửa ở Y=0,01 trong khi hành lang và mép công cộng ở Y=1,01. Collider gạch cũ chỉ phủ giữa ô 2×2. Căn lại riêng hai GridMap sàn và giữ hình gạch, rương, prop, tường và các mốc có sẵn. Sau sửa hình và collider trên tuyến vào/ra đều ở Y=1,01. Alchemy và Treasury ở hàng z=12 cũng có lỗi gốc qua probe, ngoài hai lối sửa lần này.
+- Đã kiểm Godot Windows save cách ly với F mở vách và rương, Mini Map, đi bộ hai chiều, cờ mở lại sau Continue, rơi và chết/hồi sinh ở checkpoint (23, 0,95309, 82). Kịch bản có chuẩn bị cờ dọn phòng. Không có save gốc hoặc lượt chơi xuyên campaign. Ảnh và log nằm trong Fix-14-A.
+- Log Fix-7 vẫn được hai hồ sơ validation và cumulative ledger dẫn đích danh làm chứng cứ cục bộ. File chưa tracked, staged hoặc ignored. Giữ file và Git index. Không export, commit hoặc push.
+
+2026-12-15 ICT — Test-Fix-14 · D → E
+
+- D. Cửa Castle F1 dùng cổng bản lề có sẵn, prompt “F: Đến Garden” màu trắng và tín hiệu mở xong trước khi đổi cảnh. Kiểm trong/ngoài tầm, menu Pause, lặp F, animation và hai điểm đến gốc trên Godot Windows 1280×720 với dữ liệu cách ly.
+- E. Bốn dấu vàng bước 2/6 tái dùng node, chạy fade theo đoạn đường qua lối trồng, đổi ô khi ô đích bị chiếm, dọn khi đến nơi, hủy, chuyển bước hoặc rời Garden. Màn 6/6 giữ kết quả thật và dùng câu hoàn thành mới. Ca chính 98/98, ca hủy khi rời Garden 16/16. Kiểm kết quả 1/2 Bông cải, Xong/Esc, hoàn đúng 10 vàng và giữ nguyên 3 hạt, 7 nông sản cùng cây thường có sẵn.
+- Ảnh, fixture và log nằm trong Fix-14-DE. Kịch bản dùng cờ thoại đã xem và thiết lập trước dữ liệu thử. Ca thu hoạch thứ hai rút ngắn thời gian chờ bằng timestamp. Chưa có lượt chơi xuyên campaign hoặc review độc lập. Không export, stage, commit hoặc push.
+
+2026-12-15 ICT — Test-Fix-14 · H → B
+
+- H. Dùng dấu X và vùng chạm của Túi đồ cho Thương nhân B2/Garden, shop hạt Mushroom, Điều chế và Skill Book. Dấu X của sách nằm bên ngoài mép phải, theo góc trên và giữ biên viewport. Lớp xác nhận giữ toàn bộ lần nhấn/chạm rồi mới xử lý hủy để tránh bấm xuyên. Windows chuột 30/30, touch mô phỏng 32/32 ở 844×390 và thêm kiểm vị trí sách ở 390×744. Chưa kiểm điện thoại thật.
+- H bổ sung. Nút tương tác Mobile lấy prompt của cả FloorMerchant tại Garden và B2. Lượt bật lớp nút Mobile trên Windows đạt 38/38, dùng nút Túi, Sách và Dùng để mở các bảng, rồi chạm X để đóng.
+- B. Castle F1 có biên dừng riêng ở tường góc đông nam X=90–106. Tại X=102, Foxy dừng ở Z=54,857 thay vì Z=59,705 và còn thấy toàn thân. Bàn F1/Storage/TablePlain9 tại (16, 1, 51) nay có collider theo bàn tiệc cùng kích thước. Chạy PC cách ly 18/18, gồm đi/dash hai đầu bàn, lách cạnh, ghế thấp, bàn F2, đi qua cổng đấu trường mở và F về Garden. Ca cổng đấu trường cô lập trigger giao chiến.
+- Ảnh, log và fixture ở Fix-14-HB. Chưa có review độc lập. Không export, stage, commit hoặc push.

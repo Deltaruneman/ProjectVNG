@@ -14,10 +14,10 @@
 [ext_resource type="PackedScene" path="res://levels/objects/floor_merchant.tscn" id="fix11_merchant"]
 [ext_resource type="Script" uid="uid://dn8lc877ut356" path="res://levels/objects/garden_station.gd" id="garden_station"]
 [ext_resource type="Script" uid="uid://6fajoii5eic2" path="res://levels/level_1/garden_story.gd" id="garden_story"]
+[ext_resource type="Script" uid="uid://c4qjp84naioah" path="res://levels/objects/approach_clearance.gd" id="hedge_clearance"]
 [ext_resource type="PackedScene" path="res://levels/objects/doorway_samples/castle_main_gate.tscn" id="main_gate"]
 [ext_resource type="PackedScene" uid="uid://b5xkxbsl00g8x" path="res://levels/objects/doorway_samples/mossy_magic_doorway.tscn" id="moss_gate"]
 [ext_resource type="Script" uid="uid://8xf8xdvdqd3g" path="res://levels/objects/rest_station.gd" id="n160_rest"]
-[ext_resource type="Script" path="res://levels/objects/approach_clearance.gd" id="hedge_clearance"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.36, 0.58, 0.85, 1)
@@ -37,9 +37,6 @@ ambient_light_energy = 0.56
 [sub_resource type="BoxShape3D" id="BoxShape3D_hedge_ns"]
 size = Vector3(64, 6, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_hedge_we"]
-size = Vector3(1, 6, 40)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_north_hedge_west"]
 size = Vector3(4.5, 1.6, 0.1)
 
@@ -48,6 +45,9 @@ size = Vector3(43, 1.6, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_north_hedge_east"]
 size = Vector3(4, 1.6, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hedge_we"]
+size = Vector3(1, 6, 40)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_outside"]
 albedo_color = Color(0.22, 0.33, 0.2, 1)
@@ -615,20 +615,20 @@ transform = Transform3D(0.8855, 0, -1.0168, 0, 1.3483, 0, 1.0168, 0, 0.8855, 63,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 4, 1.5)
 shape = SubResource("BoxShape3D_hedge_ns")
 
-[node name="NorthWestClearance" type="CollisionShape3D" parent="World/HedgeBoundary"]
-position = Vector3(3.25, 1.8, 1.95)
+[node name="NorthWestClearance" type="CollisionShape3D" parent="World/HedgeBoundary" unique_id=648158642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 1.8, 1.95)
 shape = SubResource("BoxShape3D_north_hedge_west")
 script = ExtResource("hedge_clearance")
 stop_offset = 1.65
 
-[node name="NorthCenterClearance" type="CollisionShape3D" parent="World/HedgeBoundary"]
-position = Vector3(32, 1.8, 1.95)
+[node name="NorthCenterClearance" type="CollisionShape3D" parent="World/HedgeBoundary" unique_id=923940918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.8, 1.95)
 shape = SubResource("BoxShape3D_north_hedge_center")
 script = ExtResource("hedge_clearance")
 stop_offset = 1.65
 
-[node name="NorthEastClearance" type="CollisionShape3D" parent="World/HedgeBoundary"]
-position = Vector3(61, 1.8, 1.95)
+[node name="NorthEastClearance" type="CollisionShape3D" parent="World/HedgeBoundary" unique_id=2064829212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 1.8, 1.95)
 shape = SubResource("BoxShape3D_north_hedge_east")
 script = ExtResource("hedge_clearance")
 stop_offset = 1.65
@@ -686,6 +686,20 @@ id = "garden_start"
 
 [node name="FarmZone" type="Node3D" parent="." unique_id=1621731881]
 metadata/note = "Khu trồng cây: hàng rào x 18..46, z 20..36, cổng rộng 4 m ở giữa cạnh bắc. F để chọn hạt, trồng và thu hoạch."
+
+[node name="LessonAisle" type="Node3D" parent="FarmZone" unique_id=1535251564]
+
+[node name="PathApproach" type="Marker3D" parent="FarmZone/LessonAisle" unique_id=647955492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.14, 18.6)
+
+[node name="FrontRow" type="Marker3D" parent="FarmZone/LessonAisle" unique_id=1391601316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.14, 21.45)
+
+[node name="MiddleRow" type="Marker3D" parent="FarmZone/LessonAisle" unique_id=875163648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.14, 27.5)
+
+[node name="BackRow" type="Marker3D" parent="FarmZone/LessonAisle" unique_id=1684644858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.14, 33.65)
 
 [node name="FarmArea" type="Area3D" parent="FarmZone" unique_id=413210071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.5, 28)

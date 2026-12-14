@@ -157,21 +157,7 @@ func _build() -> void:
 	_stat_chip(stat_chips, "armor", load("res://assets/ui/skill_stats_v1/stat_shield.png"))
 	_stat_chip(stat_chips, "gold", ART.icon("gold"))
 	_stat_chip(stat_chips, "sp", load("res://assets/ui/skill_stats_v1/stat_spark.png"))
-	var close_button := _button(header, "", close_menu)
-	close_button.tooltip_text = "Đóng túi đồ"
-	close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	close_button.custom_minimum_size = Vector2(52, 44)
-	var close_glyph := TextureRect.new()
-	close_glyph.texture = _close_icon()
-	close_glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	close_glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	close_glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	close_glyph.offset_left = 11.0
-	close_glyph.offset_right = -11.0
-	close_glyph.offset_top = 8.0
-	close_glyph.offset_bottom = -8.0
-	close_glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	close_button.add_child(close_glyph)
+	header.add_child(ART.close_button(close_menu, "Đóng túi đồ"))
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", 12)
@@ -365,10 +351,6 @@ func _tab_icon(tab_id: String) -> Texture2D:
 	if ResourceLoader.exists(path):
 		return load(path) as Texture2D
 	return load(FARM_ICONS + "products/spinach.png") as Texture2D
-
-func _close_icon() -> Texture2D:
-	var path := "res://assets/ui/inventory_tabs_v1/close_red.png"
-	return load(path if ResourceLoader.exists(path) else "res://assets/ui/hud_symbols/close-v1.png") as Texture2D
 
 func _stat_chip(parent: Control, key: String, icon_texture: Texture2D) -> void:
 	var chip := PanelContainer.new()
