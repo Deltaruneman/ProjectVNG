@@ -22,6 +22,8 @@ signal cleared
 ## Nơi rơi rương khi clear (để trống = không có rương).
 @export var clear_reward: Marker3D
 @export var clear_reward_chest_id := ""
+## Opt-in room-wide awareness for authored enemies, without waves or spawn effects.
+@export var preplaced_pursuit := false
 ## Optional finite waves. Rooms without a provider keep the existing static-enemy flow.
 @export var wave_spawner: RoomWaveSpawner
 ## Optional local gate-drop lead-in; zero keeps the established Basement timing.

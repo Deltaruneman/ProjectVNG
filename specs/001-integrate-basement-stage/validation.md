@@ -5512,3 +5512,37 @@ frames. Pre-existing three mist/test UID sidecars retained. No production cache
 imports, saves, generators, commit/push. No actual Enemy AI/Stage pipeline, natural
 campaign/boss combat, physical mobile/Web, sustained performance or independent
 owner acceptance claimed. No known failures in the focused fixture.
+
+## 2026-12-14 · Castle preplaced banquet and +20% HP/ATK (CAS-1..3)
+
+Implemented the user's corrected scope including bosses: four existing elites
+(two warriors/two mages) authored around F1 banquet, no wave provider/reveal/HUD;
+local static-room pursuit on entry and existing per-enemy/clear persistence.
+Only that encounter changes placement. All EnemyCharacter instances in Castle,
+Castle B2 and Summit get HP/ATK x1.2 once, including bosses/summons. Original phase
+rounding precedes the factor, with no healing/stacking. Chronos percent strikes
+also scale x1.2. Existing waves, rewards, timing, Basement nerf and save schema
+retain their rules. Four additional mobs retain 1 EXP each. User authorization
+covers this bounded Lam/Quan/Duy work; no independent owner acceptance recorded.
+
+Godot 4.7.2 PC Compatibility/ANGLE, disposable full-resource project and private
+user data: center arrival 126/126 and entrance-edge arrival 126/126, both exit0.
+Actual authored visibility/collider clearance, all-four native approach/attack,
+Player.HurtArea contacts, floor/room release, same actors, partial/full scene-reload
+persistence, unchanged upstairs scheduling, real ready/phase stats, 12 loaded
+regular/boss/summon types in three stage guards, no stacking/healing, outside-stage
+isolation and real Chronos 20% ->24% emitted strike checked. Earlier focused
+Basement fixture rerun with the updated phase/profile scripts 162/162, exit0.
+Source/trial hashes 8/8 match; diff --check passes. Both final screenshots inspected.
+
+Limits/errors: headless camera diagnostic125/126 (MageSouth attack), not accepted
+as clean; rendered attacks pass. Rendered runs have no SCRIPT ERROR or assertion
+failures, but shutdown texture/font RID, ObjectDB/CanvasItem/resource leaks remain.
+Import exits0 with missing vendor floor_tile_small.mtl and ObjectDB warnings.
+Earlier older-trial missing-asset run abandoned. Controlled stationary/invulnerable
+hero, accelerated simulation and unrelated disabled bosses; persistence reuses
+saved flags across scene reload, not disk Continue. No natural full campaign,
+B2/Summit combat playthrough, physical mobile/Web or sustained-performance claim.
+No source imports/cache writes, generators, production saves, staging/commit/push.
+Initial cache diff and two untracked Basement UID sidecars preserved.
+Evidence/inventory/reproduction: docs/validation/castle-banquet-balance-2026-12-14/README.md.

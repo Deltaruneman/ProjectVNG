@@ -1,0 +1,28 @@
+{
+  "project": "C:\\Users\\BaoHo\\AppData\\Local\\Temp\\ArcanaVisualTrial-ffedc74a31874c58a2439992426461b3",
+  "userDir": "C:\\Users\\BaoHo\\AppData\\Roaming\\ArcanaVisualTrial-CastleBanquet-20261214",
+  "godot": "4.7.2",
+  "renderer": "Compatibility ANGLE AMD Radeon 780M",
+  "renderedCenter": {
+    "passed": 126,
+    "exit": 0,
+    "total": 126
+  },
+  "renderedArrival": {
+    "passed": 126,
+    "exit": 0,
+    "total": 126
+  },
+  "basementRegression": {
+    "passed": 162,
+    "exit": 0,
+    "total": 162
+  },
+  "headlessDiagnostic": {
+    "passed": 125,
+    "failed": "MageSouth attack animation at headless camera/viewport",
+    "exit": 1,
+    "total": 126
+  },
+  "sourceHashesMatch": true
+}

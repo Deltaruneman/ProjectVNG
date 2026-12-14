@@ -4084,3 +4084,31 @@ MOB-N1..N4 implemented and focused verified: isolated real health/phase/UI scrip
 with lightweight Enemy adapter, 162/162; ten source/probe hashes and seven boss scene
 parity checks pass. Actual AI/map/campaign/mobile verification and independent owner
 review are not claimed. See docs/validation/basement-mob-nerf-2026-12-14/README.md.
+
+## 2026-12-14 · Castle preplaced banquet and +20% HP/ATK
+
+Direct user instruction authorizes this bounded Lam/Quan map and Duy encounter/
+balance slice, explicitly including bosses after the user's correction. No owner
+review or teammate agreement claimed. Preserve initial .godot/uid_cache.bin diff
+and two untracked Basement balance UID sidecars. No generators or production saves.
+
+- [x] CAS-1: Author four existing Castle elites (two warriors/two mages) around F1
+  banquet tables, visible from scene load, no spawn reveal or wave provider. On
+  entering their local bounds all pursue/attack, release on exit/death/floor change.
+  Use existing static-room per-enemy persistence; no new gate or progression lock.
+- [x] CAS-2: Exact HP/ATK x1.2 once per instance throughout castle/castle_b2/
+  castle_summit, including all bosses and summons. Preserve original phase rounding
+  before multiplier, no healing/stacking; Chronos percent-based strikes also x1.2.
+  Basement/outside stages, rewards, timing and existing waves retain their rules.
+- [x] CAS-3: Isolated Godot actual-map checks: pre-entry visibility/placement, all
+  four approach/attack, room exit, partial kill/reload/full clear, no spawn/wave UI;
+  regular/boss/Chronos stats and damage, phase and outside-stage regressions.
+  Record actual results/limits in validation and cumulative change log.
+
+CAS-1..3 implemented and focused verified: rendered actual Castle at banquet center
+and entrance edge, 126/126 each; Basement regression 162/162; source/trial hashes 8/8.
+Checks use controlled player placement/invulnerability and scene reload with saved
+flag state, not natural campaign progression. Headless diagnostic 125/126 (one
+camera-dependent mage attack); rendered attacks all pass. Shutdown resource leaks,
+vendor UID/anchor warnings and an import MTL error remain recorded. No physical
+mobile/Web, natural B2/Summit boss playthrough or independent owner acceptance.

@@ -391,7 +391,7 @@ func strike(percent: float, status: StringName = &"", grounded := true) -> bool:
 		return false
 	var previous := _hero.health
 	var hurt := _hero.get_node("Direction/HurtArea3D") as HurtArea3D
-	hurt.take_damage((_hero.global_position - global_position).normalized(), _hero.max_health * percent, self)
+	hurt.take_damage((_hero.global_position - global_position).normalized(), _hero.max_health * percent * CASTLE_MOB_BALANCE.multiplier(self), self)
 	if _hero.health >= previous:
 		return false
 	match status:

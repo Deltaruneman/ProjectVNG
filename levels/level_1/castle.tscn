@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://levels/objects/lava_tile/lava_tile.tscn" id="fix13_lava"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/castle/bringer_of_death.tscn" id="41_a311w"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/castle/nightborne.tscn" id="42_0saqi"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/evolved/castle_grandwarrior.tscn" id="banquet_warrior"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/evolved/castle_grandmage.tscn" id="banquet_mage"]
 [ext_resource type="Script" uid="uid://do0nuuqmiq7k5" path="res://levels/level_1/castle_arena_gate.gd" id="arena_gate_bars"]
 [ext_resource type="Script" uid="uid://dlhp1k1nbtcl2" path="res://levels/objects/automatic_stairs.gd" id="auto_stairs"]
 [ext_resource type="PackedScene" uid="uid://b88utee7jpgcg" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/banner_patternA_red.gltf" id="banner_a"]
@@ -70,6 +72,9 @@ ambient_light_energy = 0.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_outside"]
 albedo_color = Color(0.12, 0.12, 0.14, 1)
+
+[sub_resource type="BoxShape3D" id="BanquetBounds"]
+size = Vector3(30, 4, 26)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(106, 8, 1)
@@ -776,6 +781,35 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 95.6
 
 [node name="Chair30" parent="F1/Banquet" unique_id=439591719 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 95.6, 1, 37)
+
+[node name="BanquetEncounter" type="Node3D" parent="F1" node_paths=PackedStringArray("enemies")]
+script = ExtResource("n180_room")
+clear_flag = "castle_f1_banquet_cleared"
+enemies = NodePath("Enemies")
+clear_reward_chest_id = "castle_f1_banquet"
+preplaced_pursuit = true
+
+[node name="Trigger" type="Area3D" parent="F1/BanquetEncounter"]
+position = Vector3(87, 2, 32)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="F1/BanquetEncounter/Trigger"]
+shape = SubResource("BanquetBounds")
+
+[node name="Enemies" type="Node3D" parent="F1/BanquetEncounter"]
+
+[node name="GuardNorth" parent="F1/BanquetEncounter/Enemies" instance=ExtResource("banquet_warrior")]
+position = Vector3(85, 1.04, 26)
+
+[node name="GuardSouth" parent="F1/BanquetEncounter/Enemies" instance=ExtResource("banquet_warrior")]
+position = Vector3(89, 1.04, 38)
+
+[node name="MageNorth" parent="F1/BanquetEncounter/Enemies" instance=ExtResource("banquet_mage")]
+position = Vector3(89, 1.04, 26)
+
+[node name="MageSouth" parent="F1/BanquetEncounter/Enemies" instance=ExtResource("banquet_mage")]
+position = Vector3(85, 1.04, 38)
 
 [node name="Storage" type="Node3D" parent="F1" unique_id=1939282454]
 metadata/note = "Kho phía tây nam."

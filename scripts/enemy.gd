@@ -23,6 +23,7 @@ var projectile_speed_scale := 1.4
 const DAY_NIGHT_PROFILE := preload("res://scripts/day_night_enemy.gd")
 const BOSS_CATALOG := preload("res://scripts/boss_catalog.gd")
 const BASEMENT_MOB_BALANCE := preload("res://scripts/basement_mob_balance.gd")
+const CASTLE_MOB_BALANCE := preload("res://scripts/castle_mob_balance.gd")
 const MOB_DETECTION_SCALE := 1.25
 const RANGED_DETECTION_SCALE := 1.5
 const BOSS_DETECTION_SCALE := 1.75
@@ -105,6 +106,7 @@ func _ready() -> void:
 		stage = stage.get_parent()
 	if stage is Stage:
 		BASEMENT_MOB_BALANCE.apply(self, stage.scene_file_path)
+		CASTLE_MOB_BALANCE.apply(self, stage.scene_file_path)
 		projectile_speed_scale = stage.enemy_projectile_speed_scale * 1.4
 		# Instance values only: never mutate shared scenes/resources or Castle defaults.
 		for property in ["attack_cooldown", "cooldown"]:
@@ -340,6 +342,9 @@ func has_boss_pursuit() -> bool:
 func has_wave_pursuit() -> bool:
 	if not is_instance_valid(_combat_room) or _combat_room.is_cleared:
 		return false
+	# Preplaced banquet actors share room pursuit without spawning or a wave HUD.
+	if _combat_room.preplaced_pursuit:
+		return _combat_room._locked_in
 	# Tutorial's provider lives under Onboarding, outside the enemy's room.
 	var provider := _combat_wave_spawner if is_instance_valid(_combat_wave_spawner) else _combat_room.wave_spawner
 	return is_instance_valid(provider) and provider._started and not provider._completed

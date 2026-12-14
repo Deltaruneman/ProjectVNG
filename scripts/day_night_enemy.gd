@@ -1,5 +1,6 @@
 extends RefCounted
 const BASEMENT_MOB_BALANCE := preload("res://scripts/basement_mob_balance.gd")
+const CASTLE_MOB_BALANCE := preload("res://scripts/castle_mob_balance.gd")
 ## Per-instance phase profiles. Existing telegraphs, impacts and boss patterns stay native.
 static func role(actor: EnemyCharacter) -> String:
 	if "evolved_phase_role" in actor:
@@ -32,7 +33,7 @@ static func apply(actor: EnemyCharacter, night: bool) -> void:
 		return # Preserve an already engaged non-room enemy's attack/stats as well.
 	var original: Dictionary = actor.get_meta("phase_baseline", {})
 	if original.is_empty():
-		original = {"speed": actor.movement_speed, "health": BASEMENT_MOB_BALANCE.unscaled_health(actor), "interval": float(actor.get("attack_cooldown"))}
+		original = {"speed": actor.movement_speed, "health": CASTLE_MOB_BALANCE.unscaled_health(actor, BASEMENT_MOB_BALANCE.unscaled_health(actor)), "interval": float(actor.get("attack_cooldown"))}
 		actor.set_meta("phase_baseline", original)
 	var speed_scale := 1.0
 	var interval_scale := 1.0
@@ -59,6 +60,6 @@ static func apply(actor: EnemyCharacter, night: bool) -> void:
 	actor.set("attack_cooldown", float(original.interval) * interval_scale)
 	actor.set_meta("phase_dash_scale", dash_scale)
 	actor.set_meta("phase_profile", archetype + ("_night" if night else "_day"))
-	# Round the original phase profile first; retain exactly 20% off its HP.
-	actor.max_health = BASEMENT_MOB_BALANCE.phase_health(actor, maxi(1, roundi(float(original.health) * health_scale)))
+	# Round the original phase first, then apply the stage-specific stat factor.
+	actor.max_health = BASEMENT_MOB_BALANCE.phase_health(actor, maxi(1, roundi(float(original.health) * health_scale))) * CASTLE_MOB_BALANCE.multiplier(actor)
 	actor.health = minf(actor.health, actor.max_health) # A phase flip never heals an existing enemy.

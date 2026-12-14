@@ -1,0 +1,187 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS preplaced banquet has no wave provider and waits for arrival
+PASS four authored enemies exist before entry
+PASS GuardNorth visible without spawn reveal
+PASS GuardNorth waits in its own room
+PASS GuardNorth exact HP/ATK x1.2 at ready and phase init
+PASS GuardNorth body clears tables and floor
+PASS GuardSouth visible without spawn reveal
+PASS GuardSouth waits in its own room
+PASS GuardSouth exact HP/ATK x1.2 at ready and phase init
+PASS GuardSouth body clears tables and floor
+PASS MageNorth visible without spawn reveal
+PASS MageNorth waits in its own room
+PASS MageNorth exact HP/ATK x1.2 at ready and phase init
+PASS MageNorth body clears tables and floor
+PASS MageSouth visible without spawn reveal
+PASS MageSouth waits in its own room
+PASS MageSouth exact HP/ATK x1.2 at ready and phase init
+PASS MageSouth body clears tables and floor
+PASS UndeadExecutionerEncounter/UndeadExecutioner boss HP 150 to 180
+PASS NecromancerEncounter/Necromancer boss HP 150 to 180
+PASS F2/Rooms/RoomA existing wave scheduling retained
+PASS F2/Rooms/RoomB existing wave scheduling retained
+PASS F2/Rooms/RoomC existing wave scheduling retained
+Nhan sat thuong
+PASS real Area3D arrival starts preplaced encounter immediately
+PASS GuardNorth acquires arriving player without two-mob cap
+PASS GuardSouth acquires arriving player without two-mob cap
+PASS MageNorth acquires arriving player without two-mob cap
+PASS MageSouth acquires arriving player without two-mob cap
+Nhan sat thuong
+Nhan sat thuong
+Nhan sat thuong
+BANQUET_ACTOR GuardNorth pos=(85.84772, 1.010928, 21.84304) target=true state=attack action=cleave cooldown=0.0 player=(87.0, 1.04, 20.0)
+PASS GuardNorth approaches and performs native attack
+BANQUET_ACTOR GuardSouth pos=(86.99882, 1.009922, 19.96064) target=true state=attack action=cleave cooldown=0.0 player=(87.0, 1.04, 20.0)
+PASS GuardSouth approaches and performs native attack
+BANQUET_ACTOR MageNorth pos=(89.0, 1.009609, 26.0) target=true state=idle action=bone_fan cooldown=0.0 player=(87.0, 1.04, 20.0)
+PASS MageNorth approaches and performs native attack
+BANQUET_ACTOR MageSouth pos=(86.23299, 1.009922, 26.9033) target=true state=idle action=bone_fan cooldown=0.55 player=(87.0, 1.04, 20.0)
+PASS MageSouth approaches and performs native attack
+PASS native banquet attack reaches actual Player HurtArea
+BANQUET_CONTACTS { "GuardNorth": 2.4, "@RigidBody3D@706": 2.4, "@RigidBody3D@714": 2.4 }
+PASS GuardNorth releases target on another floor
+PASS GuardSouth releases target on another floor
+PASS MageNorth releases target on another floor
+PASS MageSouth releases target on another floor
+PASS GuardNorth same preplaced actor releases on leaving room
+PASS GuardSouth same preplaced actor releases on leaving room
+PASS MageNorth same preplaced actor releases on leaving room
+PASS MageSouth same preplaced actor releases on leaving room
+PASS partial defeat records one static enemy only
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS reload removes defeated actor and preserves three survivors
+PASS all preplaced enemies defeated persists local clear
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS cleared banquet never respawns on reload
+PASS castle.tscn/castle_grandwarrior.tscn regular/boss/summon exact stats
+PASS castle_grandwarrior.tscn no stacking
+PASS castle_b2.tscn/castle_grandwarrior.tscn regular/boss/summon exact stats
+PASS castle_grandwarrior.tscn no stacking
+PASS castle_summit.tscn/castle_grandwarrior.tscn regular/boss/summon exact stats
+PASS castle_grandwarrior.tscn no stacking
+PASS castle.tscn/castle_grandmage.tscn regular/boss/summon exact stats
+PASS castle_grandmage.tscn no stacking
+PASS castle_b2.tscn/castle_grandmage.tscn regular/boss/summon exact stats
+PASS castle_grandmage.tscn no stacking
+PASS castle_summit.tscn/castle_grandmage.tscn regular/boss/summon exact stats
+PASS castle_grandmage.tscn no stacking
+PASS castle.tscn/castle_solar.tscn regular/boss/summon exact stats
+PASS castle_solar.tscn no stacking
+PASS castle_b2.tscn/castle_solar.tscn regular/boss/summon exact stats
+PASS castle_solar.tscn no stacking
+PASS castle_summit.tscn/castle_solar.tscn regular/boss/summon exact stats
+PASS castle_solar.tscn no stacking
+PASS castle.tscn/castle_lunar.tscn regular/boss/summon exact stats
+PASS castle_lunar.tscn no stacking
+PASS castle_b2.tscn/castle_lunar.tscn regular/boss/summon exact stats
+PASS castle_lunar.tscn no stacking
+PASS castle_summit.tscn/castle_lunar.tscn regular/boss/summon exact stats
+PASS castle_lunar.tscn no stacking
+PASS castle.tscn/bringer_of_death.tscn regular/boss/summon exact stats
+PASS bringer_of_death.tscn no stacking
+PASS castle_b2.tscn/bringer_of_death.tscn regular/boss/summon exact stats
+PASS bringer_of_death.tscn no stacking
+PASS castle_summit.tscn/bringer_of_death.tscn regular/boss/summon exact stats
+PASS bringer_of_death.tscn no stacking
+PASS castle.tscn/nightborne.tscn regular/boss/summon exact stats
+PASS nightborne.tscn no stacking
+PASS castle_b2.tscn/nightborne.tscn regular/boss/summon exact stats
+PASS nightborne.tscn no stacking
+PASS castle_summit.tscn/nightborne.tscn regular/boss/summon exact stats
+PASS nightborne.tscn no stacking
+PASS castle.tscn/chronos.tscn regular/boss/summon exact stats
+PASS chronos.tscn no stacking
+PASS castle_b2.tscn/chronos.tscn regular/boss/summon exact stats
+PASS chronos.tscn no stacking
+PASS castle_summit.tscn/chronos.tscn regular/boss/summon exact stats
+PASS chronos.tscn no stacking
+PASS castle.tscn/undead_executioner.tscn regular/boss/summon exact stats
+PASS undead_executioner.tscn no stacking
+PASS castle_b2.tscn/undead_executioner.tscn regular/boss/summon exact stats
+PASS undead_executioner.tscn no stacking
+PASS castle_summit.tscn/undead_executioner.tscn regular/boss/summon exact stats
+PASS undead_executioner.tscn no stacking
+PASS castle.tscn/necromancer.tscn regular/boss/summon exact stats
+PASS necromancer.tscn no stacking
+PASS castle_b2.tscn/necromancer.tscn regular/boss/summon exact stats
+PASS necromancer.tscn no stacking
+PASS castle_summit.tscn/necromancer.tscn regular/boss/summon exact stats
+PASS necromancer.tscn no stacking
+PASS castle.tscn/darkfairy.tscn regular/boss/summon exact stats
+PASS darkfairy.tscn no stacking
+PASS castle_b2.tscn/darkfairy.tscn regular/boss/summon exact stats
+PASS darkfairy.tscn no stacking
+PASS castle_summit.tscn/darkfairy.tscn regular/boss/summon exact stats
+PASS darkfairy.tscn no stacking
+PASS castle.tscn/demon_slime.tscn regular/boss/summon exact stats
+PASS demon_slime.tscn no stacking
+PASS castle_b2.tscn/demon_slime.tscn regular/boss/summon exact stats
+PASS demon_slime.tscn no stacking
+PASS castle_summit.tscn/demon_slime.tscn regular/boss/summon exact stats
+PASS demon_slime.tscn no stacking
+PASS castle.tscn/skeleton_warrior.tscn regular/boss/summon exact stats
+PASS skeleton_warrior.tscn no stacking
+PASS castle_b2.tscn/skeleton_warrior.tscn regular/boss/summon exact stats
+PASS skeleton_warrior.tscn no stacking
+PASS castle_summit.tscn/skeleton_warrior.tscn regular/boss/summon exact stats
+PASS skeleton_warrior.tscn no stacking
+PASS lunar night original round(45x0.75)=34 then x1.2
+PASS day return does not heal or stack buff
+PASS basement_1 Castle profile excluded
+PASS basement_2 Castle profile excluded
+PASS basement_3 Castle profile excluded
+PASS garden Castle profile excluded
+PASS tutorial Castle profile excluded
+PASS Chronos actual ready HP 180 to 216
+Nhan sat thuong
+PASS Chronos real strike delivers 20% to 24% max HP damage
+CASTLE_BANQUET_BALANCE_RESULT 126/126 FAILURES=0
+ERROR: 12 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 4 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
