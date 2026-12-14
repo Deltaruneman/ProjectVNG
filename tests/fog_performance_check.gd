@@ -28,9 +28,35 @@ func run() -> void:
 	if not baseline:
 		await dynamic_and_static_checks()
 		await annex_checks()
+		await distant_room_checks()
 	FileAccess.open("user://fog-performance-results.json", FileAccess.WRITE).store_string(JSON.stringify({"baseline": baseline, "checks": checks, "failures": failures, "measurements": measurements}, "\t"))
 	print("FOG_PERFORMANCE_RESULT ", checks - failures, "/", checks, " FAILURES=", failures)
 	quit(1 if failures else 0)
+
+func distant_room_checks() -> void:
+	var room: Node = stage.get_node("B1/Room3")
+	var start: Vector3 = stage.player.global_position
+	var inside: Vector3 = room.get_node("Trigger").global_position
+	await place(inside)
+	fog._process(0.0)
+	var mode := room.process_mode
+	var gate: Node3D = room.entry_gates[0]
+	var opened: bool = gate.is_open
+	var chest: Node = room.clear_reward.get_child(0)
+	var count: int = room.enemies.get_child_count()
+	check(room.is_cleared and fog.is_visible_at(inside) and chest != null, "visited cleared room has its original reward")
+	for cycle in 2:
+		await place(start)
+		fog._process(0.0)
+		check(not room.visible and not room.can_process() and not chest.can_process(), "far room and reward sleep")
+		check(fog.is_discovered(inside) and not fog.is_visible_at(inside), "sleep masks floor without forgetting discovery")
+		await place(gate.global_position + gate.global_position.direction_to(start) * 10.0)
+		fog._process(0.0)
+		check(room.visible and room.process_mode == mode and room.can_process() and fog.is_visible_at(inside), "room wakes before gate")
+		await place(inside)
+		fog._process(0.0)
+		check(room.is_cleared and gate.is_open == opened and room.enemies.get_child_count() == count, "gate and enemies unchanged on return")
+		check(room.clear_reward.get_child_count() == 1 and room.clear_reward.get_child(0) == chest and chest.can_process(), "same single reward resumes on return")
 
 func benchmark() -> void:
 	for i in 30: fog._process(1.0 / 60.0)

@@ -7,6 +7,7 @@ var rig: Node3D
 var _grids: Dictionary = {}
 var _meshes: Dictionary = {}
 var _scan_timer := 0.0
+var _fade_was_enabled := false
 
 func _ready() -> void:
 	process_physics_priority = 110
@@ -24,11 +25,13 @@ func _physics_process(delta: float) -> void:
 		_scan_timer = 0.25
 		_scan()
 	var camera: Camera3D = rig.camera
-	var target: Node3D = rig.target
-	var anchors: Array[Vector3] = [target.global_position + Vector3.UP * 0.35,
-		target.global_position + Vector3.UP * 1.15]
-	var sprite := target.get_node_or_null("Sprite3D") as Sprite3D
-	anchors.append(sprite.global_position + camera.global_basis.y * 1.6 if sprite else target.global_position + Vector3.UP * 2.0)
+	var anchors: Array[Vector3] = []
+	if rig.wall_occlusion_fade_enabled:
+		var target: Node3D = rig.target
+		anchors.append(target.global_position + Vector3.UP * 0.35)
+		anchors.append(target.global_position + Vector3.UP * 1.15)
+		var sprite := target.get_node_or_null("Sprite3D") as Sprite3D
+		anchors.append(sprite.global_position + camera.global_basis.y * 1.6 if sprite else target.global_position + Vector3.UP * 2.0)
 	# Keep fade rays on the Player's centerline. Lateral edge rays also catch
 	# neighboring side walls, even when those walls do not cover Foxy.
 	for map in _grids.keys():
@@ -38,6 +41,9 @@ func _physics_process(delta: float) -> void:
 			_grids.erase(map)
 			continue
 		_update_grid(map, camera.global_position, anchors, delta)
+	if not rig.wall_occlusion_fade_enabled and not _fade_was_enabled:
+		return
+	_fade_was_enabled = rig.wall_occlusion_fade_enabled
 	for mesh in _meshes.keys():
 		if not is_instance_valid(mesh):
 			_meshes.erase(mesh)
@@ -111,6 +117,12 @@ func _blocks(transform: Transform3D, bounds: AABB, origin: Vector3, anchors: Arr
 
 func _update_grid(map: GridMap, origin: Vector3, anchors: Array[Vector3], delta: float) -> void:
 	var state: Dictionary = _grids[map]
+	var low_wall: bool = rig.waist_high_dungeon_walls and map.name == &"Wall"
+	# Keep one final pass to restore materials when fading is switched off.
+	var update_fade: bool = rig.wall_occlusion_fade_enabled or _fade_was_enabled
+	if not low_wall and not update_fade:
+		if state.active: _restore_grid(map, state)
+		return
 	state.poll -= delta
 	var cells: Array[Vector3i] = []
 	var signature: int = state.signature
@@ -136,7 +148,7 @@ func _update_grid(map: GridMap, origin: Vector3, anchors: Array[Vector3], delta:
 					continue
 				var local := Transform3D(map.get_cell_item_basis(cell).scaled(Vector3.ONE * map.cell_scale), map.map_to_local(cell)) * map.mesh_library.get_item_mesh_transform(item)
 				state.records.append({"cell":cell,"mesh":mesh,"local":local,"blend":0.0,"node":null,"material":{}})
-	if rig.waist_high_dungeon_walls and str(map.name) == "Wall":
+	if low_wall:
 		if not is_instance_valid(state.visuals): _build_visuals(map, state)
 		if not state.active:
 			state.visible = map.visible
@@ -144,6 +156,7 @@ func _update_grid(map: GridMap, origin: Vector3, anchors: Array[Vector3], delta:
 			state.active = true
 		state.visuals.transform = map.transform
 		state.visuals.visible = bool(state.visible)
+		if not update_fade: return
 		# Persistent low wall copies retain native opaque materials when fade is disabled.
 		# Fog still controls render layers and supporting-floor visibility.
 		for record: Dictionary in state.records:

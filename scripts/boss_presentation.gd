@@ -48,6 +48,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Authored Castle bosses can start above the floor. Hold AI, not their native landing.
 	if completed or active or _tree.paused or not is_instance_valid(actor) or actor.health <= 0: return
+	# This presenter runs ALWAYS, even when the room disables the boss and removes its body from physics.
+	if not actor.can_process(): return
 	if is_instance_valid(stage.player) and stage.player.is_talking: return
 	if actor._skill_stun_running or actor.is_skill_frozen(): return
 	actor.stop_horizontal()

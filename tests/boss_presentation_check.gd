@@ -7,6 +7,7 @@ func run() -> void:
 	manager.stage_changed.connect(_quiet_mentor)
 	root.get_node("SaveSystem").save_path = "user://n199-presentation.json"
 	manager.reset()
+	await castle_landing()
 	manager.flags["castle_b2_sanctum"] = true
 	manager.change_stage("res://levels/level_1/castle_b2.tscn","castle_b2_entry",false)
 	stage = await loaded("res://levels/level_1/castle_b2.tscn")
@@ -20,7 +21,7 @@ func run() -> void:
 	for path in CATALOG.PROFILES:
 		await exercise(path,room)
 	# Abort while world is paused; no camera/control/pause lease may survive removal.
-	var actor = load(CATALOG.PROFILES.keys()[0]).instantiate()
+	var actor = load("res://scenes/enemies/castle/nightborne.tscn").instantiate()
 	room.enemies.add_child(actor)
 	actor.global_position = Vector3(52,1,12)
 	var presenter: Node
@@ -29,6 +30,9 @@ func run() -> void:
 		if presenter != null and presenter.active: break
 		await process_frame
 	check(presenter != null and presenter.active and paused,"abort fixture enters real cinematic")
+	if presenter == null:
+		quit(1)
+		return
 	var saved = presenter._camera_transform
 	actor.queue_free()
 	await ticks(4)
@@ -38,10 +42,35 @@ func run() -> void:
 	file.store_string(JSON.stringify(observations,"  "))
 	print("N199_PRESENTATION_CHECKS=",checks," FAILURES=",failures)
 	quit(0 if failures == 0 else 1)
+
+func castle_landing() -> void:
+	manager.flags["story_castle_first_arrival_seen"] = true
+	var path := "res://levels/level_1/castle.tscn"
+	manager.change_stage(path, "", false)
+	stage = await loaded(path)
+	var room := stage.get_node("F2/Rooms/RoomC")
+	var boss: CharacterBody3D = room.boss
+	var start := boss.global_position
+	var velocity := boss.velocity
+	await ticks(12)
+	check(not paused and not boss.can_process() and boss.has_node("BossPresentation"), "RoomC holds boss before final wave")
+	check(boss.global_position == start and boss.velocity == velocity, "disabled Castle boss accumulates no movement")
+	var total: int = room.wave_spawner.config.waves.size()
+	room.wave_spawner.wave_changed.emit(total, total)
+	await ticks(90)
+	check(boss.can_process() and boss.is_on_floor() and not boss.is_physics_processing(), "enabled Castle boss lands while intro holds AI")
+
 func exercise(path: String,room: Node) -> void:
 	var actor = load(path).instantiate()
 	room.enemies.add_child(actor)
 	actor.global_position = Vector3(52,1,12)
+	if path.ends_with("/chronos.tscn"):
+		# The summit owns this encounter instead of the shared BossPresentation.
+		await ticks(2)
+		check(actor.has_node("BossHUD") and not actor.has_node("BossPresentation") and actor.get_meta("boss_intro_pending", false) and not actor.active, "Chronos waits for the summit encounter")
+		actor.queue_free()
+		await ticks()
+		return
 	var label: String = CATALOG.PROFILES[path][0]
 	var hp: float = stage.player.health
 	var presenter: Node

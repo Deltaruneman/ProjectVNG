@@ -4025,3 +4025,15 @@ Lam/Quan map, story and presentation scope. Preserve Bao/Duy combat, damage and 
 - [x] K: Count deterministic floor cracks and active hazard cells by scene. Check clean corridor sections, bypass routes, normal and active tile visuals, and compare matched PC samples.
 - [x] L: Check the seal approach, Buy/Sell and display confirmation layouts in two PC sizes, including existing controls and restoration.
 - [x] M: Verify the exact path in the index, ignore rules and validation record before any single-file cleanup. Retain the local Fix-7 diagnostic.
+
+## 2026-12-14 · Distant discovered rooms
+- [ ] Map/Fog (Lam + Quan review, no sign-off recorded). Limit changes to exploration_fog.gd and fog fixture. Preserve existing room/spawner edits, saves, AI and combat ownership. Verify in isolated rendered Godot that cleared, visited distant rooms hide and suspend inherited processing, wake on approach with identical nodes, gates, enemies and reward state, and retain fog history. Keep active combat and cinematic focus awake. Tune distance against camera and check masks and annex regressions.
+- [x] Implement room sleep/wake and verify repeated B1 returns in rendered Godot. Broader mask failures also present on baseline. Physical mobile, wide camera tuning and owner review pending.
+
+## 2026-12-14 · Mobile controls and camera wall cost
+- [ ] Scope limited to ui/mobile_controls.gd and scenes/camera/wall_occlusion.gd plus focused checks and records. Preserve player/combat inputs (Bao), map geometry (Lam/Quan), enemy behavior (Duy), Fog and saves. Verify touch state, resize, opaque/dynamic wall and fade transitions in isolated Godot. Compare same Web B1, 4× throttling, 60 physics Hz before/after. No independent approval recorded.
+- [x] Implemented and checked once-per-frame touch refresh with immediate relayout, cached presentation and opaque wall fast path. Verified isolated B1 Chrome 4× A/B, native mobile fixture and focused B1–B3 wall checks. Device testing and independent review pending.
+
+## 2026-12-14 · Castle boss physics
+- [ ] Duy boss presentation scope, scripts/boss_presentation.gd and tests/boss_presentation_check.gd. Reproduce RoomC inactive boss movement and null physics space in isolated Castle, verify no motion while disabled, landing after final wave activation and existing showcase checks. Preserve map, dialogue, AI and base movement ownership. No independent review recorded.
+- [x] Reproduced null space, guarded boss landing with effective processing eligibility, verified RoomC and boss presentation regression. Full natural campaign and independent review pending.

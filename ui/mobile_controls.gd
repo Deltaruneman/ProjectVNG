@@ -43,6 +43,8 @@ var _joystick_touch_index := -1
 var _aim_touch_index := -1
 var _button_nodes: Dictionary = {}
 var _button_labels: Dictionary = {}
+var _button_presentations: Dictionary = {}
+var _last_controls_frame := -1
 var _button_icons: Dictionary = {}
 var _button_badges: Dictionary = {}
 var _button_cooldowns: Dictionary = {}
@@ -330,6 +332,7 @@ func _is_primary_action(action: String) -> bool:
 func _layout_controls() -> void:
 	if _joystick_zone == null:
 		return
+	_button_presentations.clear()
 	# A rotated/resized viewport must not leave native skill/item actions held.
 	_cancel_touches()
 	for button: TouchScreenButton in _button_nodes.values():
@@ -390,7 +393,7 @@ func _layout_controls() -> void:
 	_more_label.add_theme_font_size_override("font_size", roundi(22.0 * ui_scale))
 	# Restore availability immediately after hiding native buttons to release
 	# their touch ownership. Desktop controls are still created only on mobile.
-	_physics_process(0.0)
+	_refresh_controls()
 
 func _refresh_button_visuals() -> void:
 	if not is_instance_valid(_presentation_hud):
@@ -407,6 +410,10 @@ func _refresh_button_visuals() -> void:
 		if not _button_centers.has(action):
 			continue
 		var data: Dictionary = _presentation_hud.call("get_mobile_action_presentation", action)
+		var presentation := [data, _button_nodes[action].visible, _tutorial_action == action]
+		if _button_presentations.get(action) == presentation:
+			continue
+		_button_presentations[action] = presentation
 		var center: Vector2 = _button_centers[action]
 		var diameter := float(_button_sizes[action])
 		var icon := _button_icons[action] as TextureRect
@@ -588,7 +595,15 @@ func _context_actions_available() -> Dictionary:
 				break
 	return result
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
+	# Keep input availability in the physics phase without repeating HUD work on catch-up steps.
+	var frame := Engine.get_process_frames()
+	if _joystick_zone == null or frame == _last_controls_frame:
+		return
+	_last_controls_frame = frame
+	_refresh_controls()
+
+func _refresh_controls() -> void:
 	var available := _mobile_combat_available()
 	var context := _context_actions_available() if available else {"interact": false, "carry": false}
 	if _joystick_zone != null:
@@ -604,7 +619,7 @@ func _physics_process(delta: float) -> void:
 		_button_nodes[action].visible = enabled
 		if action == "attack":
 			_button_nodes[action].set_process_input(false)
-		_button_labels[action].visible = enabled
+		_button_labels[action].visible = enabled and action not in ["inventory", "skill_tree"]
 	_refresh_button_visuals()
 	_refresh_tutorial_highlight(available)
 	if not available:

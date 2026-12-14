@@ -261,7 +261,8 @@ func mobile_checks() -> void:
 	GameManager.weapon_form = "ice"
 	GameManager.unlocked_skills.append("active_ice_1")
 	await frames(3)
-	check(controls._button_icons.active_skill_1.texture == hud._load_skill_icon("ice_shard"), "changing equipped element refreshes the mobile icon")
+	var ice_icon := preload("res://assets/ui/skill_icons_v1/active_ice_1.png")
+	check(controls._button_icons.active_skill_1.texture == ice_icon, "changing equipped element refreshes the mobile icon")
 	await capture("mobile-hud-icons")
 	GameManager.weapon_form = saved_form
 	GameManager.unlocked_skills.assign(saved_skills)

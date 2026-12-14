@@ -1,5 +1,5 @@
 extends Node3D
-## Room discovery: entering an area reveals it permanently; unknown areas stay concealed.
+## Discovery persists even while distant cleared rooms sleep.
 const REGIONS := preload("res://levels/level_1/visibility_regions.gd")
 const FLOOR_CLIP_SHADER := preload("res://levels/level_1/floor_visibility.gdshader")
 var _regions = REGIONS.new()
@@ -36,7 +36,11 @@ var _player_layer := 0
 var _scan_timer := 0.0
 var _save_timer := 0.0
 var _dirty := false
-var _rooms: Array[BasementRoom] = []
+const SLEEP_MARGIN := 32.0
+const WAKE_MARGIN := 24.0
+var _room_regions: Dictionary[BasementRoom, int] = {}
+var _room_bounds: Dictionary[int, AABB] = {}
+var _sleeping: Dictionary = {}
 var _visibility_due := true
 # Derived render mask only; never saved as exploration or used to reveal actors.
 var _visible_wall_floor: Dictionary = {}
@@ -109,11 +113,25 @@ func setup() -> void:
 		var floor_data := _clip_floor(grid, centers)
 		floor_data.merge({"grid":grid, "fog":fog, "points":centers, "alpha":[]})
 		_floors.append(floor_data)
+	_regions.build(_stage, _floors)
 	for candidate in _stage.find_children("*", "Node3D", true, false):
 		if candidate is BasementRoom:
-			_rooms.append(candidate)
 			candidate.entered.connect(reveal_room.bind(candidate))
-	_regions.build(_stage, _floors)
+			var trigger := candidate.get_node_or_null("Trigger") as Area3D
+			if trigger == null: continue
+			var region: int = _regions.region_at(trigger.global_position)
+			if region < 0: continue
+			_room_regions[candidate as BasementRoom] = region
+			_room_bounds[region] = AABB(trigger.global_position, Vector3.ZERO)
+	# Use the whole floor footprint, not the room origin (often the map origin).
+	for key: Vector3i in _regions.regions:
+		var region: int = _regions.regions[key]
+		if _room_bounds.has(region):
+			_room_bounds[region] = _room_bounds[region].expand(_regions.points[key])
+	for room in _room_regions:
+		var region := _room_regions[room]
+		for gate in room.entry_gates + room.exit_gates:
+			_room_bounds[region] = _room_bounds[region].expand(gate.global_position)
 	for floor: Dictionary in _floors:
 		var edges: Dictionary = floor.grid.get_meta("fog_edge_owners", {})
 		for edge: Vector3i in edges:
@@ -239,6 +257,37 @@ func is_visible_at(point: Vector3) -> bool:
 			if _regions.regions.has(key+step) and _visible_regions.has(_regions.regions[key+step]): return true
 	return false
 
+func _wake_room(room: BasementRoom) -> void:
+	var state: Dictionary = _sleeping[room]
+	_sleeping.erase(room)
+	room.process_mode = state.mode
+	room.visible = state.visible
+	for layer in state.layers:
+		if is_instance_valid(layer): layer.show()
+	_visibility_due = true
+
+func _update_rooms() -> void:
+	var player_pos := _stage.player.global_position
+	for room in _room_regions:
+		var region := _room_regions[room]
+		var asleep := _sleeping.has(room)
+		# Keep encounters, camera showcases and approaching players active.
+		var bounds := _room_bounds[region].grow(WAKE_MARGIN if asleep else SLEEP_MARGIN)
+		if not room.is_cleared or _cinematic_actor != null or bounds.has_point(player_pos):
+			if asleep: _wake_room(room)
+			continue
+		if asleep or not _visited_seeds.has(_regions.seed_key(region)): continue
+		# CanvasLayer indicators do not inherit Node3D visibility.
+		var layers: Array[CanvasLayer] = []
+		for layer: CanvasLayer in room.find_children("*", "CanvasLayer", true, false):
+			if layer.visible:
+				layers.append(layer)
+				layer.hide()
+		_sleeping[room] = {"mode":room.process_mode, "visible":room.visible, "layers":layers}
+		room.hide()
+		room.process_mode = Node.PROCESS_MODE_DISABLED
+		_visibility_due = true
+
 func _select_region() -> bool:
 	var next: int = _regions.region_at(_stage.player.global_position, _active_region)
 	# Separate entered-area seeds from old radial/reveal/cinematic history.
@@ -277,6 +326,8 @@ func _select_region() -> bool:
 		# destination, and the short threshold between them and the cleared host.
 		visible.merge(owned)
 		connectors.append(door)
+	for room in _sleeping:
+		visible.erase(_room_regions[room])
 	var changed := next != _active_region or visible != _visible_regions or connectors != _visible_connectors
 	_visible_connectors = connectors
 	_active_region = next
@@ -293,6 +344,7 @@ func _connector_contains(point: Vector3, half_width: float) -> bool:
 
 ## The showcase focuses only its boss region and releases it on the existing finished signal.
 func reveal_encounter(actor: Node3D) -> void:
+	for room in _sleeping.keys(): _wake_room(room)
 	var presenter := actor.get_node_or_null("BossPresentation")
 	if presenter != null and not presenter.finished.is_connected(_end_encounter):
 		_cinematic_actor = weakref(actor)
@@ -354,7 +406,9 @@ func _register_visual(instance_id: int) -> void:
 	# A threshold can belong to the unseen neighbour. Let its gate root own
 	# visibility of both the stone frame and the generated ironwork.
 	var owner_node := visual.get_parent()
+	var room: BasementRoom
 	while owner_node != null and owner_node != _stage:
+		if owner_node is BasementRoom: room = owner_node
 		if _annex_gates.has(owner_node):
 			return
 		owner_node = owner_node.get_parent()
@@ -366,7 +420,7 @@ func _register_visual(instance_id: int) -> void:
 		visual.visibility_changed.connect(_invalidate_visibility)
 		_visibility_due = true
 	else:
-		_dynamic_visuals[visual] = true
+		_dynamic_visuals[visual] = room
 	_apply_visual_visibility(visual)
 
 func _is_static_visual(visual: VisualInstance3D) -> bool:
@@ -427,14 +481,15 @@ func _visual_is_shown(visual: VisualInstance3D) -> bool:
 	# The near-seal message belongs to the visible side of the locked boundary.
 	if is_instance_valid(_seal) and visual == _seal.get_node("SealLabel"): return true
 	if is_instance_valid(_seal) and _seal.is_ancestor_of(visual) and bool(visual.get_meta("fairy_seal_effect",false)): return true
-	if _annex_locked(_visibility_point(visual)): return false
+	var point := _visibility_point(visual)
+	if _annex_locked(point): return false
 	if bool(visual.get_meta("camera_wall_visual",false)):
 		return _wall_borders_visible_floor(visual)
 	# Room 3 gates straddle a region boundary. Show their ironwork from
 	# the encounter side, while RoomGate still owns open/closed visibility.
 	if _room3_gates != null and _room3_gates.is_ancestor_of(visual):
 		return is_visible_at(visual.global_position) or is_content_visible_at(_room3_threshold.global_position)
-	return is_content_visible_at(_visibility_point(visual))
+	return _visible_regions.has(_regions.region_at(point))
 
 ## Wall visibility uses its authored cell faces, never a nearest-room fallback.
 func _wall_borders_visible_floor(visual: VisualInstance3D) -> bool:
@@ -504,6 +559,7 @@ func _update_visuals(_delta: float) -> void:
 			if shown and visual.is_visible_in_tree(): _reveal_wall_support(visual)
 	else:
 		for visual: VisualInstance3D in _dynamic_visuals:
+			if not _sleeping.is_empty() and _sleeping.has(_dynamic_visuals[visual]): continue
 			_apply_visual_visibility(visual)
 	# Moving enemies and projectiles retain per-frame visibility and targeting.
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -536,6 +592,7 @@ func _update_floor_masks() -> void:
 func _process(delta: float) -> void:
 	if _floors.is_empty() or not is_instance_valid(_stage.player) or GameManager.current_stage != _stage: return
 	if _stage.player.health <= 0 or get_tree().paused: return
+	_update_rooms()
 	if _select_region():
 		_visibility_due = true
 	var unlocked := GameManager.is_door_unlocked("bsm3_boss")
@@ -557,6 +614,8 @@ func _process(delta: float) -> void:
 		GameManager.save_game()
 
 func _exit_tree() -> void:
+	for room in _sleeping.keys():
+		if is_instance_valid(room) and room.is_inside_tree(): _wake_room(room)
 	for floor: Dictionary in _floors:
 		if is_instance_valid(floor.grid) and floor.grid.mesh_library == floor.clipped_library:
 			floor.grid.mesh_library = floor.library
