@@ -39,6 +39,7 @@
 [ext_resource type="Resource" uid="uid://3nwukuk4dqst" path="res://levels/level_1/castle_guard_waves.tres" id="n180_guard_waves"]
 [ext_resource type="Resource" uid="uid://co48l276uxp58" path="res://levels/level_1/castle_mixed_waves.tres" id="n180_mixed_waves"]
 [ext_resource type="Script" uid="uid://daygbmmdww4vh" path="res://levels/objects/room/basement_room.gd" id="n180_room"]
+[ext_resource type="Script" path="res://levels/level_1/castle_banquet_ambush.gd" id="banquet_ambush"]
 [ext_resource type="Script" uid="uid://kxsqwgqg3s4c" path="res://levels/objects/room/room_wave_spawner.gd" id="n180_wave"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
@@ -803,6 +804,9 @@ collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="F1/BanquetEncounter/Trigger"]
 shape = SubResource("BanquetBounds")
+
+[node name="Ambush" type="Node" parent="F1/BanquetEncounter"]
+script = ExtResource("banquet_ambush")
 
 [node name="Enemies" type="Node3D" parent="F1/BanquetEncounter"]
 
