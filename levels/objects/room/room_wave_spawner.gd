@@ -25,9 +25,14 @@ var _remaining: Dictionary = {}
 var _sound: AudioStreamPlayer3D
 var _wave_label: Label
 var _ui_layer: CanvasLayer
+var _spawn_clearance: CapsuleShape3D
 
 
 func _ready() -> void:
+	_spawn_clearance = CapsuleShape3D.new()
+	_spawn_clearance.radius = 0.75
+	_spawn_clearance.height = 3.0
+	_spawn_clearance.get_rid()
 	_sound = AudioStreamPlayer3D.new()
 	_sound.name = "EncounterSound"
 	add_child(_sound)
@@ -160,15 +165,27 @@ func _find_spawn_positions(count: int) -> Array[Vector3]:
 	if candidates.is_empty():
 		push_error("%s has no Marker3D spawn points." % spawn_points.get_path())
 		return []
-	var clearance := CapsuleShape3D.new()
-	clearance.radius = 0.75
-	clearance.height = 3.0
+	# A newly created physics shape can return zero overlaps until its first sync.
+	# Reuse the ready-time shape and wait before testing this batch against cover.
+	var clearance := _spawn_clearance
+	await get_tree().physics_frame
+	if _exiting or not is_inside_tree() or _completed: return []
+	# Offset rings can otherwise land beyond the room and across a closed gate.
+	var room_node: Node = enemies_container
+	while room_node != null and not room_node is BasementRoom:
+		room_node = room_node.get_parent()
+	var bounds := room_node.get_node_or_null("Trigger/CollisionShape3D") as CollisionShape3D if room_node != null else null
 	while is_inside_tree() and not _exiting and not _completed:
 		candidates.shuffle()
 		var selected: Array[Vector3] = []
 		var player := get_tree().get_first_node_in_group("player") as Node3D
 		var space := spawn_points.get_world_3d().direct_space_state
 		for candidate in candidates:
+			if bounds != null and bounds.shape is BoxShape3D:
+				var local := bounds.to_local(candidate)
+				var half := (bounds.shape as BoxShape3D).size * 0.5
+				if absf(local.x) > half.x - clearance.radius or absf(local.z) > half.z - clearance.radius:
+					continue
 			if player != null and _flat_distance(player.global_position, candidate) < min_player_distance:
 				continue
 			var separated := true
@@ -186,7 +203,7 @@ func _find_spawn_positions(count: int) -> Array[Vector3]:
 			var query := PhysicsShapeQueryParameters3D.new()
 			query.shape = clearance
 			query.collision_mask = 1
-			query.transform = Transform3D(Basis.IDENTITY, position + Vector3.UP * 1.55)
+			query.transform = Transform3D(Basis.IDENTITY, position + Vector3.UP * 1.5)
 			query.margin = 0.01
 			if not space.intersect_shape(query, 1).is_empty():
 				continue
@@ -207,6 +224,7 @@ func _spawn_enemy(scene: PackedScene, position: Vector3) -> bool:
 		instance.free()
 		return false
 	var enemy := instance as EnemyCharacter
+	enemy._combat_wave_spawner = self
 	# Boss _ready() must see the final position, never the scene origin.
 	enemy.position = enemies_container.to_local(position)
 	enemies_container.add_child(enemy)

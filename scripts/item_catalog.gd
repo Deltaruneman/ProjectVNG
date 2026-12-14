@@ -50,7 +50,7 @@ static func definitions() -> Dictionary:
 	var archetypes := {
 		"sword": {"name": "Kiếm", "cell": Vector2i(0, 3), "bonus": 0, "tempo": 1.0, "reach": 1.0, "width": 1.0, "crit": 0.15, "effect": "Cân bằng; 15% chí mạng."},
 		"axe": {"name": "Rìu", "cell": Vector2i(1, 1), "bonus": 2, "tempo": 0.7, "reach": 1.2, "width": 1.5, "crit": 0.0, "effect": "+20 sát thương; vung chậm, vùng đánh rộng, đẩy lùi mạnh."},
-		"spear": {"name": "Thương", "cell": Vector2i(5, 0), "bonus": 1, "tempo": 0.9, "reach": 1.9, "width": 0.7, "crit": 0.0, "effect": "+10 sát thương; đâm xa, vùng đánh hẹp."},
+		"spear": {"name": "Thương", "cell": Vector2i(5, 0), "bonus": 1, "tempo": 0.9, "reach": 1.71, "width": 0.7, "crit": 0.0, "effect": "+10 sát thương; đâm xa, vùng đánh hẹp."},
 		"dagger": {"name": "Dao găm", "cell": Vector2i(3, 2), "bonus": 0, "tempo": 1.6, "reach": 0.8, "width": 0.8, "crit": 0.25, "effect": "Đánh nhanh; 25% chí mạng, tầm ngắn."},
 	}
 	for kind: String in archetypes:

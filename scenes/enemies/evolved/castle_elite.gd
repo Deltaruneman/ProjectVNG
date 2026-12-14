@@ -131,7 +131,7 @@ func _decide(delta: float) -> void:
 			elif archetype=="solar":begin_action("nova" if distance<3.0 else ("solar_marks" if action_count%2==1 else "sun_lance"))
 			else:begin_action("lunar_sweep" if distance<=attack_range else ("crescent_wave" if action_count%2==1 else "lunar_lunge"))
 			return
-	if ranged:
+	if ranged and (not has_wave_pursuit() or (in_view and can_cast_at(found_player, attack_range))):
 		_play_idle()
 		return
 	if _escape_cooldown<=0 and archetype=="lunar" and distance>3.5 and distance<7.5:

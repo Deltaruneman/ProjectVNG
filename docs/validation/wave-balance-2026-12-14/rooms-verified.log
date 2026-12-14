@@ -1,0 +1,301 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.11039.5001)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:116)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:58)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS basement_1/Room2 largest wave fits inside room with original clearance/spacing
+PASS basement_1/Room2 player placement is outside static props
+NAV_DETAIL basement_1/Room2/skeleton_warrior.tscn from=(62.26071, 1.01085, 44.22281) to=(64.72721, 1.05, 42.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_1/Room2/skeleton_warrior.tscn stationary player approached/attacked 5.82m -> 2.88m
+PASS basement_1/Room2 player placement is outside static props
+Nhan sat thuong
+NAV_DETAIL basement_1/Room2/skeleton_mage.tscn from=(59.0, 1.01, 46.2) to=(64.72721, 1.05, 42.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_1/Room2/skeleton_mage.tscn stationary player approached/attacked 6.70m -> 6.70m
+PASS basement_1/Room2 player placement is outside static props
+NAV_DETAIL basement_1/Room2/evil_wizard_1.tscn from=(59.62706, 1.010824, 45.81977) to=(64.72721, 1.05, 42.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_1/Room2/evil_wizard_1.tscn stationary player approached/attacked 6.26m -> 5.96m
+PASS basement_1/Room3 largest wave fits inside room with original clearance/spacing
+PASS basement_1/Room3 player placement is outside static props
+NAV_DETAIL basement_1/Room3/skeleton_warrior.tscn from=(81.38219, 1.010812, 97.58398) to=(83.45441, 1.05, 99.54559) target=true state=attack sight=true attacks=1 physics=true path=5
+PASS basement_1/Room3/skeleton_warrior.tscn stationary player approached/attacked 29.71m -> 2.85m
+PASS basement_1/Room3 player placement is outside static props
+NAV_DETAIL basement_1/Room3/skeleton_mage.tscn from=(77.45895, 1.010799, 93.24489) to=(83.45441, 1.05, 99.54559) target=true state=attack sight=true attacks=1 physics=true path=15
+PASS basement_1/Room3/skeleton_mage.tscn stationary player approached/attacked 29.43m -> 8.70m
+PASS basement_1/Room3 player placement is outside static props
+NAV_DETAIL basement_1/Room3/undead_executioner.tscn from=(80.62701, 1.010417, 97.28308) to=(83.45441, 1.05, 99.54559) target=true state=attack sight=true attacks=1 physics=true path=4
+PASS basement_1/Room3/undead_executioner.tscn stationary player approached/attacked 30.27m -> 3.62m
+PASS basement_1/Ossuary largest wave fits inside room with original clearance/spacing
+PASS basement_1/Ossuary player placement is outside static props
+NAV_DETAIL basement_1/Ossuary/skeleton_warrior.tscn from=(-7.794834, 1.010843, 46.87514) to=(-5.6, 1.05, 48.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_1/Ossuary/skeleton_warrior.tscn stationary player approached/attacked 14.05m -> 2.47m
+PASS basement_1/Ossuary player placement is outside static props
+NAV_DETAIL basement_1/Ossuary/skeleton_mage.tscn from=(-13.53193, 1.010831, 43.93484) to=(-5.6, 1.05, 48.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_1/Ossuary/skeleton_mage.tscn stationary player approached/attacked 13.75m -> 8.91m
+PASS basement_1/DemonSlime largest wave fits inside room with original clearance/spacing
+PASS basement_1/DemonSlime player placement is outside static props
+NAV_DETAIL basement_1/DemonSlime/skeleton_warrior.tscn from=(-55.23732, 1.010831, 42.09239) to=(-54.67403, 1.05, 39.37766) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_1/DemonSlime/skeleton_warrior.tscn stationary player approached/attacked 9.52m -> 2.77m
+PASS basement_1/DemonSlime player placement is outside static props
+NAV_DETAIL basement_1/DemonSlime/demon_slime.tscn from=(-55.63552, 1.010417, 44.01148) to=(-54.67403, 1.05, 39.37766) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_1/DemonSlime/demon_slime.tscn stationary player approached/attacked 10.11m -> 4.73m
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS basement_2/Room1 largest wave fits inside room with original clearance/spacing
+PASS basement_2/Room1 player placement is outside static props
+NAV_DETAIL basement_2/Room1/skeleton_warrior.tscn from=(9.336336, 1.010186, 16.74767) to=(7.0, 1.05, 18.2) target=true state=attack sight=true attacks=1 physics=true path=4
+PASS basement_2/Room1/skeleton_warrior.tscn stationary player approached/attacked 23.56m -> 2.75m
+PASS basement_2/Room1 player placement is outside static props
+NAV_DETAIL basement_2/Room1/skeleton_mage.tscn from=(14.69492, 1.010186, 13.74287) to=(7.0, 1.05, 18.2) target=true state=attack sight=true attacks=1 physics=true path=16
+PASS basement_2/Room1/skeleton_mage.tscn stationary player approached/attacked 23.41m -> 8.89m
+PASS basement_2/Room1 player placement is outside static props
+NAV_DETAIL basement_2/Room1/evil_wizard_2.tscn from=(9.634873, 1.010186, 16.60192) to=(7.0, 1.05, 18.2) target=true state=attack sight=true attacks=1 physics=true path=4
+PASS basement_2/Room1/evil_wizard_2.tscn stationary player approached/attacked 23.66m -> 3.08m
+PASS basement_2/Room1 player placement is outside static props
+NAV_DETAIL basement_2/Room1/evil_wizard_1.tscn from=(12.15669, 1.010186, 15.21308) to=(7.0, 1.05, 18.2) target=true state=attack sight=true attacks=1 physics=true path=16
+PASS basement_2/Room1/evil_wizard_1.tscn stationary player approached/attacked 23.71m -> 5.96m
+PASS basement_2/Room2 largest wave fits inside room with original clearance/spacing
+PASS basement_2/Room2 player placement is outside static props
+NAV_DETAIL basement_2/Room2/skeleton_warrior.tscn from=(37.13612, 1.010843, 37.72894) to=(35.0, 1.05, 36.0) target=true state=attack sight=true attacks=1 physics=true path=5
+PASS basement_2/Room2/skeleton_warrior.tscn stationary player approached/attacked 25.76m -> 2.75m
+PASS basement_2/Room2 player placement is outside static props
+NAV_DETAIL basement_2/Room2/skeleton_mage.tscn from=(41.94979, 1.010843, 41.19072) to=(35.0, 1.05, 36.0) target=true state=attack sight=true attacks=1 physics=true path=8
+PASS basement_2/Room2/skeleton_mage.tscn stationary player approached/attacked 25.76m -> 8.67m
+PASS basement_2/Room2 player placement is outside static props
+NAV_DETAIL basement_2/Room2/evil_wizard_2.tscn from=(37.38103, 1.010843, 37.9656) to=(35.0, 1.05, 36.0) target=true state=attack sight=true attacks=1 physics=true path=6
+PASS basement_2/Room2/evil_wizard_2.tscn stationary player approached/attacked 26.26m -> 3.09m
+PASS basement_2/Room2 player placement is outside static props
+NAV_DETAIL basement_2/Room2/evil_wizard_1.tscn from=(39.60663, 1.010843, 39.6384) to=(35.0, 1.05, 36.0) target=true state=attack sight=true attacks=1 physics=true path=4
+PASS basement_2/Room2/evil_wizard_1.tscn stationary player approached/attacked 26.34m -> 5.87m
+PASS basement_2/Room3 largest wave fits inside room with original clearance/spacing
+PASS basement_2/Room3 player placement is outside static props
+NAV_DETAIL basement_2/Room3/skeleton_warrior.tscn from=(84.66264, 1.010818, 74.23193) to=(86.72721, 1.05, 72.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_2/Room3/skeleton_warrior.tscn stationary player approached/attacked 27.04m -> 2.56m
+PASS basement_2/Room3 player placement is outside static props
+NAV_DETAIL basement_2/Room3/skeleton_mage.tscn from=(79.68986, 1.010831, 77.85629) to=(86.72721, 1.05, 72.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_2/Room3/skeleton_mage.tscn stationary player approached/attacked 26.31m -> 8.71m
+PASS basement_2/Room3 player placement is outside static props
+NAV_DETAIL basement_2/Room3/evil_wizard_2.tscn from=(84.27674, 1.010824, 74.51317) to=(86.72721, 1.05, 72.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_2/Room3/evil_wizard_2.tscn stationary player approached/attacked 27.25m -> 3.03m
+PASS basement_2/Room3 player placement is outside static props
+NAV_DETAIL basement_2/Room3/evil_wizard_1.tscn from=(81.94229, 1.010843, 76.21463) to=(86.72721, 1.05, 72.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_2/Room3/evil_wizard_1.tscn stationary player approached/attacked 27.33m -> 5.92m
+PASS basement_2/Room3 player placement is outside static props
+NAV_DETAIL basement_2/Room3/necromancer.tscn from=(83.13639, 1.010417, 75.21452) to=(86.72721, 1.05, 72.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_2/Room3/necromancer.tscn stationary player approached/attacked 27.63m -> 4.37m
+PASS basement_2/SealedArchive largest wave fits inside room with original clearance/spacing
+PASS basement_2/SealedArchive player placement is outside static props
+NAV_DETAIL basement_2/SealedArchive/skeleton_warrior.tscn from=(-4.468283, 1.010843, 47.02896) to=(-2.0, 1.05, 48.2) target=true state=attack sight=true attacks=1 physics=true path=13
+PASS basement_2/SealedArchive/skeleton_warrior.tscn stationary player approached/attacked 17.60m -> 2.73m
+PASS basement_2/SealedArchive player placement is outside static props
+NAV_DETAIL basement_2/SealedArchive/skeleton_mage.tscn from=(-9.749428, 1.010843, 44.50756) to=(-2.0, 1.05, 48.2) target=true state=attack sight=true attacks=1 physics=true path=13
+PASS basement_2/SealedArchive/skeleton_mage.tscn stationary player approached/attacked 16.94m -> 8.58m
+PASS basement_2/SealedArchive player placement is outside static props
+NAV_DETAIL basement_2/SealedArchive/evil_wizard_1.tscn from=(-7.390033, 1.010843, 45.64737) to=(-2.0, 1.05, 48.2) target=true state=attack sight=true attacks=1 physics=true path=13
+PASS basement_2/SealedArchive/evil_wizard_1.tscn stationary player approached/attacked 17.88m -> 5.96m
+PASS basement_2/SealedArchive player placement is outside static props
+NAV_DETAIL basement_2/SealedArchive/evil_wizard_2.tscn from=(-4.749716, 1.010843, 46.90466) to=(-2.0, 1.05, 48.2) target=true state=attack sight=true attacks=1 physics=true path=13
+PASS basement_2/SealedArchive/evil_wizard_2.tscn stationary player approached/attacked 17.60m -> 3.04m
+PASS basement_2/Warden largest wave fits inside room with original clearance/spacing
+PASS basement_2/Warden player placement is outside static props
+NAV_DETAIL basement_2/Warden/skeleton_warrior.tscn from=(-41.03244, 1.010843, 47.27093) to=(-41.8, 1.05, 50.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_2/Warden/skeleton_warrior.tscn stationary player approached/attacked 6.06m -> 2.84m
+PASS basement_2/Warden player placement is outside static props
+NAV_DETAIL basement_2/Warden/undead_executioner.tscn from=(-40.81006, 1.010417, 46.48025) to=(-41.8, 1.05, 50.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS basement_2/Warden/undead_executioner.tscn stationary player approached/attacked 6.65m -> 3.66m
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS basement_3/BossRoom largest wave fits inside room with original clearance/spacing
+PASS basement_3/BossRoom player placement is outside static props
+NAV_DETAIL basement_3/BossRoom/darkfairy.tscn from=(36.54559, 1.05, 10.45442) to=(30.67403, 1.05, 14.37766) target=true state=castspell sight=true attacks=1 physics=true path=0
+PASS basement_3/BossRoom/darkfairy.tscn stationary player approached/attacked 7.06m -> 7.06m
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS castle/RoomA largest wave fits inside room with original clearance/spacing
+PASS castle/RoomA player placement is outside static props
+NAV_DETAIL castle/RoomA/castle_grandwarrior.tscn from=(19.54694, 9.010844, 44.34566) to=(18.0, 9.05, 50.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle/RoomA/castle_grandwarrior.tscn stationary player approached/attacked 38.50m -> 5.86m
+PASS castle/RoomA player placement is outside static props
+NAV_DETAIL castle/RoomA/castle_grandmage.tscn from=(20.82416, 9.010806, 39.67725) to=(18.0, 9.05, 50.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle/RoomA/castle_grandmage.tscn stationary player approached/attacked 37.91m -> 10.70m
+PASS castle/RoomB largest wave fits inside room with original clearance/spacing
+PASS castle/RoomB player placement is outside static props
+NAV_DETAIL castle/RoomB/castle_grandwarrior.tscn from=(60.72385, 9.010844, 15.32093) to=(62.72721, 9.05, 10.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle/RoomB/castle_grandwarrior.tscn stationary player approached/attacked 41.38m -> 5.01m
+PASS castle/RoomB player placement is outside static props
+NAV_DETAIL castle/RoomB/castle_grandmage.tscn from=(59.75908, 9.010844, 17.53312) to=(62.72721, 9.05, 10.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle/RoomB/castle_grandmage.tscn stationary player approached/attacked 40.79m -> 7.43m
+PASS castle/RoomB player placement is outside static props
+NAV_DETAIL castle/RoomB/castle_lunar.tscn from=(61.20087, 9.010844, 16.49858) to=(62.72721, 9.05, 10.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle/RoomB/castle_lunar.tscn stationary player approached/attacked 42.05m -> 5.97m
+PASS castle/RoomB player placement is outside static props
+NAV_DETAIL castle/RoomB/castle_solar.tscn from=(59.67104, 9.010844, 17.73491) to=(62.72721, 9.05, 10.72721) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle/RoomB/castle_solar.tscn stationary player approached/attacked 41.97m -> 7.65m
+PASS castle/RoomC largest wave fits inside room with original clearance/spacing
+PASS castle/RoomC player placement is outside static props
+NAV_DETAIL castle/RoomC/castle_grandwarrior.tscn from=(85.21967, 9.010926, 48.38046) to=(85.37766, 9.05, 53.32597) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle/RoomC/castle_grandwarrior.tscn stationary player approached/attacked 42.05m -> 4.95m
+PASS castle/RoomC player placement is outside static props
+NAV_DETAIL castle/RoomC/castle_grandmage.tscn from=(85.03255, 9.010917, 42.52353) to=(85.37766, 9.05, 53.32597) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle/RoomC/castle_grandmage.tscn stationary player approached/attacked 41.09m -> 10.81m
+PASS castle/RoomC player placement is outside static props
+NAV_DETAIL castle/RoomC/castle_lunar.tscn from=(84.42078, 9.010932, 48.3361) to=(85.37766, 9.05, 53.32597) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle/RoomC/castle_lunar.tscn stationary player approached/attacked 42.36m -> 5.08m
+PASS castle/RoomC player placement is outside static props
+NAV_DETAIL castle/RoomC/castle_solar.tscn from=(85.09586, 9.010934, 44.5025) to=(85.37766, 9.05, 53.32597) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle/RoomC/castle_solar.tscn stationary player approached/attacked 42.27m -> 8.83m
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS castle_b2/Hall largest wave fits inside room with original clearance/spacing
+PASS castle_b2/Hall player placement is outside static props
+NAV_DETAIL castle_b2/Hall/castle_grandwarrior.tscn from=(14.98604, 1.010831, 46.49) to=(16.37766, 1.05, 52.32597) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Hall/castle_grandwarrior.tscn stationary player approached/attacked 12.97m -> 6.00m
+PASS castle_b2/Hall player placement is outside static props
+NAV_DETAIL castle_b2/Hall/castle_grandmage.tscn from=(13.91442, 1.010824, 41.99599) to=(16.37766, 1.05, 52.32597) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Hall/castle_grandmage.tscn stationary player approached/attacked 12.67m -> 10.62m
+PASS castle_b2/Hall player placement is outside static props
+NAV_DETAIL castle_b2/Hall/castle_lunar.tscn from=(14.15298, 1.010831, 46.89861) to=(16.37766, 1.05, 52.32597) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Hall/castle_lunar.tscn stationary player approached/attacked 13.17m -> 5.87m
+PASS castle_b2/Armory largest wave fits inside room with original clearance/spacing
+PASS castle_b2/Armory player placement is outside static props
+NAV_DETAIL castle_b2/Armory/castle_grandwarrior.tscn from=(-8.160233, 1.010843, 43.28196) to=(-7.0, 1.05, 49.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Armory/castle_grandwarrior.tscn stationary player approached/attacked 12.07m -> 5.83m
+PASS castle_b2/Armory player placement is outside static props
+NAV_DETAIL castle_b2/Armory/castle_grandmage.tscn from=(-9.137269, 1.010831, 38.46674) to=(-7.0, 1.05, 49.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Armory/castle_grandmage.tscn stationary player approached/attacked 11.77m -> 10.75m
+PASS castle_b2/Armory player placement is outside static props
+NAV_DETAIL castle_b2/Armory/castle_lunar.tscn from=(-9.015456, 1.010843, 43.6035) to=(-7.0, 1.05, 49.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Armory/castle_lunar.tscn stationary player approached/attacked 12.27m -> 5.76m
+PASS castle_b2/Archives largest wave fits inside room with original clearance/spacing
+PASS castle_b2/Archives player placement is outside static props
+NAV_DETAIL castle_b2/Archives/castle_grandmage.tscn from=(53.76224, 1.010843, 42.55954) to=(45.2, 1.05, 49.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Archives/castle_grandmage.tscn stationary player approached/attacked 17.90m -> 10.71m
+PASS castle_b2/Archives player placement is outside static props
+NAV_DETAIL castle_b2/Archives/castle_grandwarrior.tscn from=(49.77703, 1.010843, 45.55718) to=(45.2, 1.05, 49.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Archives/castle_grandwarrior.tscn stationary player approached/attacked 18.19m -> 5.73m
+PASS castle_b2/Archives player placement is outside static props
+NAV_DETAIL castle_b2/Archives/castle_solar.tscn from=(52.23845, 1.010843, 43.70575) to=(45.2, 1.05, 49.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Archives/castle_solar.tscn stationary player approached/attacked 18.49m -> 8.81m
+PASS castle_b2/Archives player placement is outside static props
+NAV_DETAIL castle_b2/Archives/castle_lunar.tscn from=(49.24674, 1.010843, 44.82532) to=(45.2, 1.05, 49.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Archives/castle_lunar.tscn stationary player approached/attacked 18.40m -> 5.81m
+PASS castle_b2/Observatory largest wave fits inside room with original clearance/spacing
+PASS castle_b2/Observatory player placement is outside static props
+NAV_DETAIL castle_b2/Observatory/castle_grandmage.tscn from=(25.58499, 1.010812, 12.54263) to=(23.72721, 1.05, 5.727208) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Observatory/castle_grandmage.tscn stationary player approached/attacked 10.66m -> 7.06m
+PASS castle_b2/Observatory player placement is outside static props
+NAV_DETAIL castle_b2/Observatory/castle_grandwarrior.tscn from=(25.25712, 1.010843, 11.33985) to=(23.72721, 1.05, 5.727208) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Observatory/castle_grandwarrior.tscn stationary player approached/attacked 10.95m -> 5.82m
+PASS castle_b2/Observatory player placement is outside static props
+NAV_DETAIL castle_b2/Observatory/castle_solar.tscn from=(25.58499, 1.010837, 12.54263) to=(23.72721, 1.05, 5.727208) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Observatory/castle_solar.tscn stationary player approached/attacked 11.24m -> 7.06m
+PASS castle_b2/Observatory player placement is outside static props
+NAV_DETAIL castle_b2/Observatory/castle_lunar.tscn from=(25.27255, 1.010837, 11.39645) to=(23.72721, 1.05, 5.727208) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Observatory/castle_lunar.tscn stationary player approached/attacked 10.89m -> 5.88m
+PASS castle_b2/Sanctum largest wave fits inside room with original clearance/spacing
+PASS castle_b2/Sanctum player placement is outside static props
+NAV_DETAIL castle_b2/Sanctum/castle_grandwarrior.tscn from=(46.51287, 1.010843, 12.11365) to=(43.4, 1.05, 7.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Sanctum/castle_grandwarrior.tscn stationary player approached/attacked 12.59m -> 5.99m
+PASS castle_b2/Sanctum player placement is outside static props
+NAV_DETAIL castle_b2/Sanctum/castle_grandmage.tscn from=(47.65678, 1.010843, 13.99285) to=(43.4, 1.05, 7.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Sanctum/castle_grandmage.tscn stationary player approached/attacked 12.29m -> 8.19m
+PASS castle_b2/Sanctum player placement is outside static props
+NAV_DETAIL castle_b2/Sanctum/castle_lunar.tscn from=(47.1239, 1.010843, 11.38306) to=(43.4, 1.05, 7.0) target=true state=attack sight=true attacks=1 physics=true path=0
+PASS castle_b2/Sanctum/castle_lunar.tscn stationary player approached/attacked 12.79m -> 5.75m
+WAVE_ROOM_NAVIGATION_RESULT 132/132 FAILURES=0

@@ -4,6 +4,35 @@ description: "Reviewable tasks for continuous B1/B2 integration in existing Prot
 
 # Tasks: Continuous B1/B2 Basement Stage Integration
 
+## 2026-12-14 · Wave pursuit and balance (user-requested slice)
+
+User explicitly requests room-wide enemy pursuit, spear reach -10%, Attack rank +5
+display damage, and a separate Tutorial-to-final-map Skill Point ledger. This is
+authorization for these bounded Duy AI/Bao combat changes, not teammate sign-off.
+Shared boundary: EnemyCharacter room awareness; Skeleton/Arcane/Castle ranged
+approach; item catalog, player rank application and skill tooltip. Preserve maps,
+wave rosters, outside-wave detection, attack telegraphs/cooldowns and save schema.
+
+- [x] W1: All mobile enemies in a started wave acquire a stationary player across
+  that room, approach until their own attack can reach, retain target beyond local
+  detector, and release outside the room/on another floor/death. Test all authored
+  wave enemy types, more than two mobs, obstacles and representative actual rooms
+  in isolated Godot; preserve intentional stationary bosses and attack-slot limits.
+- [x] W2: Spear reach 1.9 -> 1.71 for all tiers; Attack ranks 0..3 add 0/5/10/15
+  display damage (0/0.5/1/1.5 internal), with matching tooltip. Check actual hit shape
+  and fractional hurt delivery, all ranks and unchanged other weapon reach.
+- [x] W3: Separate reproducible Skill Point report from live resources: Tutorial,
+  each room/wave, optional encounters, EXP/level thresholds, initial/granted/spent
+  points and route/order assumptions. Do not claim random/summoned kills have fixed
+  counts. Verification and reviewer acceptance recorded separately in validation.
+
+W1-W3 implementation and focused verification complete: 141/141 physics/AI/balance,
+132/132 rendered checks across 18 actual wave rooms, 15/15 outside-wave regression;
+report checked against real EXP grant API. Scope includes room-local physical
+navigation and synchronized spawn clearance/provider linkage. See
+`docs/validation/wave-balance-2026-12-14/README.md`. Natural campaign/mobile/performance
+and independent owner review remain unverified; no teammate acceptance claimed.
+
 **Input**: Approved spec.md, plan.md, research.md, data-model.md,
 contracts/stage-progress.md, quickstart.md, and constitution v1.0.0.
 **Branch**: `basement-split-floors` | **Created**: 2026-11-05

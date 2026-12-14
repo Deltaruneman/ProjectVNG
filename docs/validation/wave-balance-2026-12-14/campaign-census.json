@@ -1,0 +1,1773 @@
+[
+	{
+		"map": "basement_1",
+		"other": [
+			{
+				"path": "B1/Room2/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "B1/Room3/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"exp_point_drop": 0,
+				"path": "B1/TrainingDummy",
+				"scene": "res://scenes/enemies/training_dummy.tscn",
+				"script": "res://scenes/enemies/training_dummy.gd"
+			},
+			{
+				"path": "B1/Traveler",
+				"reward_experience": 0,
+				"scene": "res://levels/objects/npc/basement_side_npc.tscn",
+				"script": "res://levels/objects/npc/basement_side_npc.gd"
+			},
+			{
+				"path": "B1/Onboarding/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "B1/Expansion/Ossuary/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "B1/Expansion/SlimeArena/DemonSlime/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "FallZone",
+				"scene": "",
+				"script": "res://levels/objects/room/fall_zone.gd"
+			}
+		],
+		"rooms": [
+			{
+				"flag": "bsm1_room1",
+				"path": "B1/Room1",
+				"points": [],
+				"static_enemies": [],
+				"waves": []
+			},
+			{
+				"config": "res://levels/level_1/room_1_waves.tres",
+				"flag": "bsm1_room2",
+				"path": "B1/Room2",
+				"points": [
+					{
+						"path": "SpawnPoints/Point1",
+						"position": [
+							59.0,
+							1.0,
+							40.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point2",
+						"position": [
+							73.0,
+							1.0,
+							40.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point3",
+						"position": [
+							59.0,
+							1.0,
+							48.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point4",
+						"position": [
+							73.0,
+							1.0,
+							48.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point5",
+						"position": [
+							66.0,
+							1.0,
+							44.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 3,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						}
+					],
+					[
+						{
+							"count": 4,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_1.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.0
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/room_2_waves.tres",
+				"flag": "bsm1_room3",
+				"path": "B1/Room3",
+				"points": [
+					{
+						"path": "SpawnPoints/Point1",
+						"position": [
+							62.0,
+							1.0,
+							83.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point2",
+						"position": [
+							86.0,
+							1.0,
+							83.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point3",
+						"position": [
+							62.0,
+							1.0,
+							97.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point4",
+						"position": [
+							86.0,
+							1.0,
+							97.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point5",
+						"position": [
+							74.0,
+							1.0,
+							90.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 4,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						}
+					],
+					[
+						{
+							"count": 3,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 3,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						}
+					],
+					[
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/arcane/undead_executioner.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 3.4
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/basement_expansion/b1_waves.tres",
+				"flag": "b1_annex_1",
+				"path": "B1/Expansion/Ossuary",
+				"points": [
+					{
+						"path": "SpawnPoints/NorthWest",
+						"position": [
+							-9.0,
+							1.0,
+							-5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/NorthEast",
+						"position": [
+							9.0,
+							1.0,
+							-5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/SouthWest",
+						"position": [
+							-9.0,
+							1.0,
+							5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/SouthEast",
+						"position": [
+							9.0,
+							1.0,
+							5.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 3,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						}
+					]
+				]
+			},
+			{
+				"flag": "b1_annex_2",
+				"path": "B1/Expansion/WardenStores",
+				"points": [],
+				"static_enemies": [],
+				"waves": []
+			},
+			{
+				"config": "res://levels/level_1/basement_expansion/slime_waves.tres",
+				"flag": "b1_secret_slime_clear",
+				"path": "B1/Expansion/SlimeArena/DemonSlime",
+				"points": [
+					{
+						"path": "SpawnPoints/NorthWest",
+						"position": [
+							-9.0,
+							1.0,
+							-5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/NorthEast",
+						"position": [
+							9.0,
+							1.0,
+							-5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/SouthWest",
+						"position": [
+							-9.0,
+							1.0,
+							5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/SouthEast",
+						"position": [
+							9.0,
+							1.0,
+							5.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 3,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						}
+					],
+					[
+						{
+							"count": 1,
+							"drop": 0,
+							"scene": "res://scenes/enemies/demon_slime/demon_slime.tscn",
+							"script": "res://scenes/enemies/demon_slime/demon_slime.gd",
+							"speed": 2.6
+						}
+					]
+				]
+			}
+		]
+	},
+	{
+		"map": "basement_2",
+		"other": [
+			{
+				"path": "B2/Room1/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "B2/Room2/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "B2/Room3/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "B2/Expansion/SealedArchive/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "B2/Expansion/SealedArena/Warden/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "FallZone",
+				"scene": "",
+				"script": "res://levels/objects/room/fall_zone.gd"
+			}
+		],
+		"rooms": [
+			{
+				"config": "res://levels/level_1/b2_regular_waves.tres",
+				"flag": "bsm2_room1",
+				"path": "B2/Room1",
+				"points": [
+					{
+						"path": "SpawnPoints/Point1",
+						"position": [
+							7.0,
+							1.0,
+							6.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point2",
+						"position": [
+							24.0,
+							1.0,
+							6.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point3",
+						"position": [
+							7.0,
+							1.0,
+							20.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point4",
+						"position": [
+							24.0,
+							1.0,
+							20.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						}
+					],
+					[
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_2.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.6
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_1.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_2.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.6
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/b2_regular_waves.tres",
+				"flag": "bsm2_room2",
+				"path": "B2/Room2",
+				"points": [
+					{
+						"path": "SpawnPoints/Point1",
+						"position": [
+							35.0,
+							1.0,
+							36.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point2",
+						"position": [
+							56.0,
+							1.0,
+							36.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point3",
+						"position": [
+							35.0,
+							1.0,
+							51.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point4",
+						"position": [
+							56.0,
+							1.0,
+							51.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						}
+					],
+					[
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_2.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.6
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_1.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_2.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.6
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/b2_final_waves.tres",
+				"flag": "bsm2_room3",
+				"path": "B2/Room3",
+				"points": [
+					{
+						"path": "SpawnPoints/Point1",
+						"position": [
+							68.0,
+							1.0,
+							74.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point2",
+						"position": [
+							88.0,
+							1.0,
+							74.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point3",
+						"position": [
+							68.0,
+							1.0,
+							89.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point4",
+						"position": [
+							88.0,
+							1.0,
+							89.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_2.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.6
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_1.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_2.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.6
+						}
+					],
+					[
+						{
+							"count": 1,
+							"drop": 10,
+							"scene": "res://scenes/enemies/arcane/necromancer.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.6
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/basement_expansion/b2_waves.tres",
+				"flag": "b2_annex_1",
+				"path": "B2/Expansion/SealedArchive",
+				"points": [
+					{
+						"path": "SpawnPoints/NorthWest",
+						"position": [
+							-9.0,
+							1.0,
+							-5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/NorthEast",
+						"position": [
+							9.0,
+							1.0,
+							-5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/SouthWest",
+						"position": [
+							-9.0,
+							1.0,
+							5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/SouthEast",
+						"position": [
+							9.0,
+							1.0,
+							5.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_mage.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 6.0
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_1.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/arcane/evil_wizard_2.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 2.6
+						}
+					]
+				]
+			},
+			{
+				"flag": "b2_annex_2",
+				"path": "B2/Expansion/RitualStudy",
+				"points": [],
+				"static_enemies": [],
+				"waves": []
+			},
+			{
+				"config": "res://levels/level_1/basement_expansion/boss_waves.tres",
+				"flag": "b2_secret_warden_clear",
+				"path": "B2/Expansion/SealedArena/Warden",
+				"points": [
+					{
+						"path": "SpawnPoints/NorthWest",
+						"position": [
+							-9.0,
+							1.0,
+							-5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/NorthEast",
+						"position": [
+							9.0,
+							1.0,
+							-5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/SouthWest",
+						"position": [
+							-9.0,
+							1.0,
+							5.0
+						]
+					},
+					{
+						"path": "SpawnPoints/SouthEast",
+						"position": [
+							9.0,
+							1.0,
+							5.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 3,
+							"drop": 1,
+							"scene": "res://scenes/enemies/skeleton/skeleton_warrior.tscn",
+							"script": "res://scenes/enemies/skeleton/skeleton.gd",
+							"speed": 4.0
+						}
+					],
+					[
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/arcane/undead_executioner.tscn",
+							"script": "res://scenes/enemies/arcane/arcane_enemy.gd",
+							"speed": 3.4
+						}
+					]
+				]
+			}
+		]
+	},
+	{
+		"map": "basement_3",
+		"other": [
+			{
+				"path": "B3/BossRoom/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "FallZone",
+				"scene": "",
+				"script": "res://levels/objects/room/fall_zone.gd"
+			}
+		],
+		"rooms": [
+			{
+				"config": "res://levels/level_1/b3_boss_waves.tres",
+				"flag": "bsm3_boss",
+				"path": "B3/BossRoom",
+				"points": [
+					{
+						"path": "SpawnPoints/Point1",
+						"position": [
+							14.0,
+							1.0,
+							13.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point2",
+						"position": [
+							34.0,
+							1.0,
+							13.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point3",
+						"position": [
+							14.0,
+							1.0,
+							27.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point4",
+						"position": [
+							34.0,
+							1.0,
+							27.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point5",
+						"position": [
+							24.0,
+							1.0,
+							20.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 1,
+							"drop": 0,
+							"scene": "res://scenes/enemies/darkfairy/darkfairy.tscn",
+							"script": "res://scenes/enemies/darkfairy/darkfairy.gd",
+							"speed": 6.0
+						}
+					]
+				]
+			}
+		]
+	},
+	{
+		"map": "garden",
+		"other": [],
+		"rooms": []
+	},
+	{
+		"map": "castle",
+		"other": [
+			{
+				"path": "F2/Rooms/RoomA/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "F2/Rooms/RoomB/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "F2/Rooms/RoomC/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"exp_point_drop": 10,
+				"path": "UndeadExecutionerEncounter/UndeadExecutioner",
+				"scene": "res://scenes/enemies/castle/bringer_of_death.tscn",
+				"script": "res://scenes/enemies/castle/castle_boss.gd"
+			},
+			{
+				"exp_point_drop": 10,
+				"path": "NecromancerEncounter/Necromancer",
+				"scene": "res://scenes/enemies/castle/nightborne.tscn",
+				"script": "res://scenes/enemies/castle/castle_boss.gd"
+			}
+		],
+		"rooms": [
+			{
+				"config": "res://levels/level_1/castle_guard_waves.tres",
+				"flag": "castle_f2_room_a",
+				"path": "F2/Rooms/RoomA",
+				"points": [
+					{
+						"path": "SpawnPoints/Point1",
+						"position": [
+							18.0,
+							1.0,
+							10.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point2",
+						"position": [
+							26.0,
+							1.0,
+							14.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point3",
+						"position": [
+							18.0,
+							1.0,
+							50.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point4",
+						"position": [
+							28.0,
+							1.0,
+							52.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 3,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						}
+					],
+					[
+						{
+							"count": 4,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/castle_mixed_waves.tres",
+				"flag": "castle_f2_room_b",
+				"path": "F2/Rooms/RoomB",
+				"points": [
+					{
+						"path": "SpawnPoints/Point1",
+						"position": [
+							42.0,
+							1.0,
+							10.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point2",
+						"position": [
+							64.0,
+							1.0,
+							12.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point3",
+						"position": [
+							42.0,
+							1.0,
+							50.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point4",
+						"position": [
+							66.0,
+							1.0,
+							48.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						}
+					],
+					[
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_lunar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.6
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_solar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_lunar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.6
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/castle_mixed_waves.tres",
+				"flag": "castle_f2_room_c",
+				"path": "F2/Rooms/RoomC",
+				"points": [
+					{
+						"path": "SpawnPoints/Point1",
+						"position": [
+							84.0,
+							1.0,
+							12.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point2",
+						"position": [
+							98.0,
+							1.0,
+							20.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point3",
+						"position": [
+							84.0,
+							1.0,
+							50.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Point4",
+						"position": [
+							98.0,
+							1.0,
+							52.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						}
+					],
+					[
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_lunar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.6
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_solar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_lunar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.6
+						}
+					]
+				]
+			},
+			{
+				"flag": "castle_executioner_defeated",
+				"path": "UndeadExecutionerReward",
+				"points": [],
+				"static_enemies": [
+					{
+						"drop": 10,
+						"scene": "res://scenes/enemies/castle/bringer_of_death.tscn",
+						"script": "res://scenes/enemies/castle/castle_boss.gd",
+						"speed": 2.8
+					}
+				],
+				"waves": []
+			}
+		]
+	},
+	{
+		"map": "castle_b2",
+		"other": [
+			{
+				"path": "Rooms/Hall/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "Rooms/Armory/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "Rooms/Archives/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "Rooms/Observatory/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "Rooms/Sanctum/WaveSpawner",
+				"scene": "",
+				"script": "res://levels/objects/room/room_wave_spawner.gd"
+			},
+			{
+				"path": "FallZone",
+				"scene": "",
+				"script": "res://levels/objects/room/fall_zone.gd"
+			}
+		],
+		"rooms": [
+			{
+				"config": "res://levels/level_1/castle_b2/guard_waves.tres",
+				"flag": "castle_b2_hall",
+				"path": "Rooms/Hall",
+				"points": [
+					{
+						"path": "SpawnPoints/Spawn01",
+						"position": [
+							15.0,
+							1.0,
+							39.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn02",
+						"position": [
+							25.0,
+							1.0,
+							39.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn03",
+						"position": [
+							15.0,
+							1.0,
+							49.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn04",
+						"position": [
+							25.0,
+							1.0,
+							49.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_lunar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.6
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/castle_b2/guard_waves.tres",
+				"flag": "castle_b2_armory",
+				"path": "Rooms/Armory",
+				"points": [
+					{
+						"path": "SpawnPoints/Spawn05",
+						"position": [
+							-17.0,
+							1.0,
+							39.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn06",
+						"position": [
+							-7.0,
+							1.0,
+							39.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn07",
+						"position": [
+							-17.0,
+							1.0,
+							49.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn08",
+						"position": [
+							-7.0,
+							1.0,
+							49.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_lunar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.6
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/castle_b2/mystic_waves.tres",
+				"flag": "castle_b2_archives",
+				"path": "Rooms/Archives",
+				"points": [
+					{
+						"path": "SpawnPoints/Spawn09",
+						"position": [
+							47.0,
+							1.0,
+							39.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn10",
+						"position": [
+							57.0,
+							1.0,
+							39.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn11",
+						"position": [
+							47.0,
+							1.0,
+							49.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn12",
+						"position": [
+							57.0,
+							1.0,
+							49.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						}
+					],
+					[
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_solar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_lunar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.6
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/castle_b2/mystic_waves.tres",
+				"flag": "castle_b2_observatory",
+				"path": "Rooms/Observatory",
+				"points": [
+					{
+						"path": "SpawnPoints/Spawn13",
+						"position": [
+							15.0,
+							1.0,
+							7.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn14",
+						"position": [
+							25.0,
+							1.0,
+							7.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn15",
+						"position": [
+							15.0,
+							1.0,
+							17.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn16",
+						"position": [
+							25.0,
+							1.0,
+							17.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						}
+					],
+					[
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_solar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_lunar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.6
+						},
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						}
+					]
+				]
+			},
+			{
+				"config": "res://levels/level_1/castle_b2/guard_waves.tres",
+				"flag": "castle_b2_sanctum",
+				"path": "Rooms/Sanctum",
+				"points": [
+					{
+						"path": "SpawnPoints/Spawn17",
+						"position": [
+							47.0,
+							1.0,
+							7.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn18",
+						"position": [
+							57.0,
+							1.0,
+							7.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn19",
+						"position": [
+							47.0,
+							1.0,
+							17.0
+						]
+					},
+					{
+						"path": "SpawnPoints/Spawn20",
+						"position": [
+							57.0,
+							1.0,
+							17.0
+						]
+					}
+				],
+				"static_enemies": [],
+				"waves": [
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						}
+					],
+					[
+						{
+							"count": 2,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandwarrior.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 5.0
+						},
+						{
+							"count": 1,
+							"drop": 3,
+							"scene": "res://scenes/enemies/evolved/castle_lunar.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 3.6
+						},
+						{
+							"count": 1,
+							"drop": 1,
+							"scene": "res://scenes/enemies/evolved/castle_grandmage.tscn",
+							"script": "res://scenes/enemies/evolved/castle_elite.gd",
+							"speed": 7.0
+						}
+					]
+				]
+			}
+		]
+	},
+	{
+		"map": "castle_summit",
+		"other": [
+			{
+				"exp_point_drop": 0,
+				"path": "Arena/Chronos",
+				"scene": "res://scenes/enemies/chronos/chronos.tscn",
+				"script": "res://scenes/enemies/chronos/chronos.gd"
+			}
+		],
+		"rooms": []
+	}
+]

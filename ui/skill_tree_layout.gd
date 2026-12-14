@@ -91,7 +91,7 @@ const NORMAL_ATTACK_TRAITS := {
 	"wind": "Đòn thường và nhịp nghỉ cuối combo nhanh hơn 25%.",
 }
 const CHARACTER_NODES := [
-		{"id": "char_attack", "name": "Tấn Công", "short": "Tấn Công", "icon": "sword", "desc": "+10 sát thương đòn đánh thường mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 0},
+		{"id": "char_attack", "name": "Tấn Công", "short": "Tấn Công", "icon": "sword", "desc": "+5 sát thương đòn đánh thường mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 0},
 		{"id": "char_crit", "name": "Sắc Bén", "short": "Sắc Bén", "icon": "spark", "desc": "+10 sát thương chiêu Z mỗi bậc", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 1},
 		{"id": "char_element", "name": "Cộng Hưởng", "short": "Cộng Hưởng", "icon": "spark", "desc": "Mỗi bậc: +10 sát thương chiêu Z; +20 sát thương chiêu X gây sát thương. Không tăng sát thương ultimate.", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 2},
 		{"id": "char_health", "name": "Sinh Lực", "short": "Sinh Lực", "icon": "heart", "desc": "+10 HP tối đa mỗi cấp. Giữ nguyên HP hiện tại khi nâng cấp.", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 0},

@@ -58,8 +58,8 @@ func _physics_process(delta: float) -> void:
 						tactics.begin(offset)
 				else:
 					_play(&"idle")
-			elif not ranged:
-				if absf(found_player.global_position.y - global_position.y) < 1.5 and cooldown <= 0.0 and offset.length() <= attack_range + 1.0 and combat_line_clear(found_player.global_position):
+			elif not ranged or has_wave_pursuit():
+				if not ranged and absf(found_player.global_position.y - global_position.y) < 1.5 and cooldown <= 0.0 and offset.length() <= attack_range + 1.0 and combat_line_clear(found_player.global_position):
 					attack_direction = offset.normalized()
 					attack_target = found_player.global_position
 					tactics.begin(offset)

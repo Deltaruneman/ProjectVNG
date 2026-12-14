@@ -46,7 +46,7 @@ func _prime_combo(enemy: EnemyCharacter, form: String) -> void:
 	label.show()
 	BattleFX.impact(enemy, enemy.global_position + Vector3.UP * 1.5, form, Vector3.ZERO, 0.24)
 
-func _consume_combo(enemy: EnemyCharacter, base_damage: int) -> int:
+func _consume_combo(enemy: EnemyCharacter, base_damage: float) -> int:
 	if enemy.health <= 0 or not GameManager.unlocked_skills.has("active_%s_1" % GameManager.weapon_form):
 		return 0
 	var mark := enemy.get_node_or_null("ArcanaComboMark") as Timer
@@ -188,7 +188,7 @@ const LIGHTNING_STORM_RADIUS := 7.0
 var _lightning_storm_active := false
 var _lightning_storm_elapsed := 0.0
 var _lightning_storm_tick := 0
-var _lightning_storm_total_damage := 0
+var _lightning_storm_total_damage := 0.0
 var _lightning_storm_contacts: Dictionary = {}
 var _ultimate_cooldown_remaining := 0.0
 var _ultimate_cinematic_running := false
@@ -1178,7 +1178,7 @@ func _apply_skill_bonuses() -> void:
 		health = max_health
 		_equipment_initialized = true
 	health = minf(health, max_health)
-	attack_damage = _base_attack_damage + int(ranks.get("char_attack", 0)) + _temp_attack_bonus + int(GameManager.inventory.definition_for_slot("main").get("bonus", 0))
+	attack_damage = _base_attack_damage + 0.5 * int(ranks.get("char_attack", 0)) + _temp_attack_bonus + int(GameManager.inventory.definition_for_slot("main").get("bonus", 0))
 	_refresh_equipment_art()
 	movement_speed = _base_movement_speed + 0.5 * float(ranks.get("char_speed", 0)) + float(GameManager.inventory.definition_for_slot("charm").get("movement_speed_bonus", 0.0)) + float(GameManager.inventory.definition_for_slot("armor").get("movement_speed_bonus", 0.0)) + _temp_speed_bonus
 	dash_cooldown = maxf(0.1, _base_dash_cooldown - 0.1 * float(ranks.get("char_dash", 0)))
@@ -1303,7 +1303,7 @@ func cast_active_skill(active_id: String) -> bool:
 	return true
 
 
-func _cast_lightning_beam(aim: Vector3, skill_damage: int, reach: float, chain_rank: int) -> void:
+func _cast_lightning_beam(aim: Vector3, skill_damage: float, reach: float, chain_rank: int) -> void:
 	var beam_direction := Vector2(aim.x, aim.z).normalized()
 	if beam_direction.length_squared() < 0.001:
 		beam_direction = Vector2(forward().x, forward().z).normalized()
@@ -1396,7 +1396,7 @@ func _is_lightning_teleport_position_safe(candidate_position: Vector3, body_shap
 	return not space.intersect_ray(floor_query).is_empty()
 
 
-func _fire_rage_sequence(damage: int, aim: Vector3) -> void:
+func _fire_rage_sequence(damage: float, aim: Vector3) -> void:
 	var radius := 3.5 + float(GameManager.skill_allocations.get("evo_fire_inferno", 0))
 	for tick in 3:
 		BattleFX.play_pvfx(self, "fire/lava-burst", global_position + Vector3.UP * 0.55, radius, Color("fff3df"))
@@ -1453,7 +1453,7 @@ func _move_wind_skill_dash(motion: Vector3) -> void:
 	global_position += motion * fraction
 
 
-func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reach: float, width: float, half_angle: float, damage: int, freeze_duration: float = 0.0, slow_duration: float = 0.0, bonus_vs_frozen: int = 0, burn_duration: float = 0.0, burn_damage: float = 0.0, freeze_status_id: String = "frozen", kill_state: Variant = null) -> int:
+func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reach: float, width: float, half_angle: float, damage: float, freeze_duration: float = 0.0, slow_duration: float = 0.0, bonus_vs_frozen: int = 0, burn_duration: float = 0.0, burn_damage: float = 0.0, freeze_status_id: String = "frozen", kill_state: Variant = null) -> int:
 	if freeze_duration > 0.0:
 		freeze_duration += elemental_status_duration_bonus(true)
 	if slow_duration > 0.0:
@@ -1704,7 +1704,7 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 	return true
 
 
-func _start_lightning_storm(total_damage: int) -> void:
+func _start_lightning_storm(total_damage: float) -> void:
 	_lightning_storm_active = true
 	_lightning_storm_elapsed = 0.0
 	_lightning_storm_tick = 0
@@ -1935,7 +1935,7 @@ func _wind_ultimate_tangent(angle: float) -> Vector3:
 
 
 func _apply_wind_ultimate_pulse(tangent: Vector3) -> void:
-	var damage := scaled_skill_damage(maxi(1, attack_damage), "wind")
+	var damage := scaled_skill_damage(maxf(1.0, attack_damage), "wind")
 	BattleFX.ultimate_impact(self, "wind/wind-blade", global_position + Vector3.UP * 0.62, 2.8, Color("c6fff5"), tangent)
 	BattleFX.slash(self, global_position + Vector3.UP * 0.82, "wind", tangent, 0.95)
 	_damage_enemies_in_shape(global_position, tangent, "circle", WIND_ULTIMATE_DAMAGE_RADIUS, 0.0, 360.0, damage, 0.0, WIND_ULTIMATE_SLOW_DURATION)
@@ -1965,7 +1965,7 @@ func _finish_wind_ultimate() -> void:
 		active_skill_slot_changed.emit(selected_active_slot, get_selected_active_skill_id())
 
 
-func _ice_pillar_pulses(damage: int) -> void:
+func _ice_pillar_pulses(damage: float) -> void:
 	for pulse in 3:
 		if not is_inside_tree():
 			return
@@ -2051,7 +2051,7 @@ func _refresh_equipment_art() -> void:
 	blade_sprite.texture = _original_blade_texture if data.get("legacy", false) or id == "" else GameManager.inventory.texture_for_slot("main")
 	blade_sprite.pixel_size = _original_blade_pixel_size if data.get("legacy", false) else ITEM_CATALOG.weapon_pixel_size(id, GameManager.inventory.weapon_evolution_tier)
 
-func roll_weapon_damage(base: int, slot: String = "main") -> int:
+func roll_weapon_damage(base: float, slot: String = "main") -> float:
 	var chance := float(GameManager.inventory.definition_for_slot(slot).get("crit", 0.0))
 	return base * 2 if randf() < chance else base
 
@@ -2067,7 +2067,7 @@ func _weapon_hit_effect(area: Area3D, slot: String) -> void:
 			enemy.velocity.x += push.x
 			enemy.velocity.z += push.z
 
-func scaled_skill_damage(base: int, form: String = "") -> int:
+func scaled_skill_damage(base: float, form: String = "") -> float:
 	if form == "":
 		form = GameManager.weapon_form
 	if form == "":
@@ -2076,7 +2076,7 @@ func scaled_skill_damage(base: int, form: String = "") -> int:
 	var main_weapon: Dictionary = GameManager.inventory.definition_for_slot("main")
 	if main_weapon.get("resonance", "") == form:
 		bonus += 2
-	return maxi(1, base + bonus)
+	return maxf(1.0, base + bonus)
 
 func elemental_status_duration_bonus(include_control: bool = false) -> float:
 	var bonus := 0.0

@@ -5383,3 +5383,64 @@ has no index entry or staged diff and no matching ignore rule. The file
 has real B2 Buy/Sell assertions followed by the old `evolution_tier`
 failure. This matches the broader Fix-7 regression entry above. Keep it
 as local diagnostic evidence, outside the index.
+
+## 2026-12-14 · Wave pursuit/balance — pre-verification
+User requested the bounded enemy/player balance slice recorded as W1-W3 in tasks.md.
+Baseline clean build3. No teammate agreement claimed. Source findings: local detector,
+two-mob engagement cap, ranged target gated by can_cast_at and ranged idle branches
+prevent distant wave actors from approaching. Active-wave-only acquisition/approach
+patch prepared. Acceptance checks: stationary player beyond detection, >2 enemies,
+melee/ranged approach and actual attacks, local detector exit retention, correct room/
+floor/death release, outside-wave regression, obstacle movement, spear hit geometry,
+all Attack ranks and fractional damage. Use disposable ArcanaVisualTrial and custom
+user data, never production saves/caches. Resource-derived progression report must
+identify route assumptions, Tutorial zero drops, optional and non-finite summons.
+All execution results pending; implementation is not runtime-verified yet.
+
+## 2026-12-14 · W1–W3 Wave pursuit and balance — completed focused verification
+
+Direct user-requested slice on clean baseline b9eaee62. Duy AI / Bao player systems;
+the named request authorizes this bounded work, not teammate review or agreement.
+Shared scope includes active-wave awareness, physical room navigation, synchronized
+spawn clearance and Tutorial provider linkage. No map, roster, generator, save schema,
+EXP curve or reward amount edits.
+
+Implemented: all mobile wave actors acquire/pursue the stationary in-room player;
+ranged actors close from outside range/cover and Castle casters continue into camera
+view. Room-local cached physics paths consider body clearance and reachable attack
+positions. Normal detector/cap/rest behavior remains outside active waves. Offset
+spawn rings stay in bounds and use a ready-time physics-synchronized capsule.
+Spear reach is 1.71 at all tiers; Attack adds +5 display damage per rank with float
+roll/skill/description paths preserving the half internal unit.
+
+Executed on disposable Godot 4.7.2 PC with separate user data:
+- 141/141 PASS: 12 authored enemy types, actual attacks reaching Player.HurtArea,
+  obstacle detours, five concurrent targets, Tutorial provider, room/floor/death/
+  unstarted boundaries, Attack ranks/fractional enemy hurt delivery, actual spear
+  combo hitbox, and actual award_experience totals.
+- 132/132 PASS rendered: 18 actual wave rooms; 57 enemy-type/room approach/attack
+  cases, 57 player placement checks and 18 largest-wave capacity checks. Scheduling
+  held and boss intros restored/ended by fixture; not a natural wave/campaign run.
+- Existing outside-wave awareness regression 15/15 PASS. Only its user-directory
+  guard is adapted in the trial. Production fixture unchanged.
+- Resource report PASS: full-clear assumed route 2500 EXP, Lv8, 400/540 EXP, 24 SP
+  (3 initial + 21 earned). Main route without Expansion: 2150 EXP, Lv8, 50/540 EXP,
+  24 SP. Tutorial kill EXP is zero. The 3 initial points belong to new_game(), not
+  reset() alone; fixture setup explicitly follows that distinction.
+- All four accepted execution logs have zero SCRIPT ERROR/ERROR/FAIL lines.
+  Source/trial SHA-256 matches 20/20; git diff --check passes, with existing line-
+  ending normalization notices. Source maps, tracked cache and other files unchanged.
+
+Evidence/inventory/reproduction: docs/validation/wave-balance-2026-12-14/README.md,
+source-hashes.json, campaign-census.json and the accepted logs. Separate negative
+spawn-shape-diagnostic.log proves fresh capsule 0 overlaps versus synced capsule 1
+on the exact ArchiveBoxes target. That diagnostic intentionally continues with an
+inside-prop target and is not an accepted gameplay run. Intermediate fixture errors
+are described in the README and excluded from final results. Existing vendor UID
+fallback and Cheat Menu anchor warnings remain in accepted runs.
+
+W1-W3 focused implementation/verification complete, independent owner review still
+pending. No natural full-campaign replay, physical mobile/Web export or crowded-wave
+performance profiling. Static graphs are cached while a fight runs; changing static
+cover afterward requires invalidation. Dark Fairy retains intentional stationary
+casting. No commit, staging, push, deployment or original save writes.

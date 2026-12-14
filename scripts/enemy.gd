@@ -53,10 +53,15 @@ var down_ray_cast: RayCast3D
 var detect_player_area: Area3D
 var found_player: Node3D = null
 var _combat_room: BasementRoom
+var _combat_wave_spawner: RoomWaveSpawner
 var _room_trigger: CollisionShape3D
 var _room_awareness_remaining := 0.0
 var _last_chase_frame := -2
 var _chase_elapsed := 0.0
+var _pursuit_path := PackedVector3Array()
+var _pursuit_index := 1
+var _pursuit_refresh := 0.0
+var _pursuit_goal := Vector3.INF
 var _heavy_attack_enabled := false
 var _heavy_attack_remaining := HEAVY_ATTACK_INTERVAL
 var _heavy_attack_windup := false
@@ -329,6 +334,15 @@ func has_boss_pursuit() -> bool:
 	return BOSS_CATALOG.is_boss(self) or is_in_group("mini_bosses")
 
 
+## A started, uncleared wave alerts its own room, regardless of local sight radius.
+func has_wave_pursuit() -> bool:
+	if not is_instance_valid(_combat_room) or _combat_room.is_cleared:
+		return false
+	# Tutorial's provider lives under Onboarding, outside the enemy's room.
+	var provider := _combat_wave_spawner if is_instance_valid(_combat_wave_spawner) else _combat_room.wave_spawner
+	return is_instance_valid(provider) and provider._started and not provider._completed
+
+
 func uses_ranged_detection() -> bool:
 	return "ranged" in self and get("ranged")
 
@@ -452,7 +466,7 @@ func _update_player_awareness(delta: float) -> void:
 		if not boss:
 			release_player()
 		return
-	if (boss and not in_room) or (not boss and detect_player_area == null):
+	if (boss and not in_room) or (not boss and not has_wave_pursuit() and detect_player_area == null):
 		return
 	_room_awareness_remaining -= delta
 	if _room_awareness_remaining > 0.0:
@@ -460,7 +474,7 @@ func _update_player_awareness(delta: float) -> void:
 	_room_awareness_remaining = 0.15
 	var player := get_tree().get_first_node_in_group("player") as Player
 	if player != null and player.health > 0 and (not in_room or is_player_in_combat_room(player)) and (
-		boss or detect_player_area.overlaps_body(player)
+		boss or has_wave_pursuit() or detect_player_area.overlaps_body(player)
 	):
 		try_engage_player(player)
 	else:
@@ -470,7 +484,9 @@ func _update_player_awareness(delta: float) -> void:
 func try_engage_player(player: Player) -> bool:
 	if not is_instance_valid(player) or player.health <= 0:
 		return false
-	if uses_ranged_detection() and "attack_range" in self and not has_boss_pursuit():
+	if is_instance_valid(_combat_room) and not is_player_in_combat_room(player):
+		return false
+	if uses_ranged_detection() and "attack_range" in self and not has_boss_pursuit() and not has_wave_pursuit():
 		if not can_cast_at(player, float(get("attack_range"))):
 			if found_player == player:
 				release_player()
@@ -480,12 +496,13 @@ func try_engage_player(player: Player) -> bool:
 	if not has_boss_pursuit():
 		if not is_visible_in_tree() or health <= 0 or is_queued_for_deletion():
 			return false
-		var engaged := 0
-		for enemy: EnemyCharacter in get_tree().get_nodes_in_group("engaged_mobs"):
-			if enemy.found_player == player and enemy.health > 0 and enemy.is_visible_in_tree() and not enemy.is_queued_for_deletion():
-				engaged += 1
-		if engaged >= MAX_ENGAGED_MOBS:
-			return false
+		if not has_wave_pursuit():
+			var engaged := 0
+			for enemy: EnemyCharacter in get_tree().get_nodes_in_group("engaged_mobs"):
+				if not enemy.has_wave_pursuit() and enemy.found_player == player and enemy.health > 0 and enemy.is_visible_in_tree() and not enemy.is_queued_for_deletion():
+					engaged += 1
+			if engaged >= MAX_ENGAGED_MOBS:
+				return false
 		add_to_group("engaged_mobs")
 	found_player = player
 	_on_player_in_sight(player.global_position)
@@ -567,7 +584,7 @@ func _on_body_entered(body: Node3D) -> void:
 func _on_body_exited(body: Node3D) -> void:
 	if body != found_player:
 		return
-	if has_boss_pursuit() and is_player_in_combat_room(body):
+	if (has_boss_pursuit() or has_wave_pursuit()) and is_player_in_combat_room(body):
 		return
 	release_player()
 
@@ -694,7 +711,7 @@ func can_cast_at(target: Node3D, reach: float) -> bool:
 
 ## Break up sustained approaches while leaving attacks and repositioning available.
 func can_continue_chase(delta: float) -> bool:
-	if has_boss_pursuit():
+	if has_boss_pursuit() or has_wave_pursuit():
 		return true
 	var frame := Engine.get_physics_frames()
 	if frame > _last_chase_frame + 1 or _chase_elapsed >= MOB_CHASE_DURATION + MOB_CHASE_REST:
@@ -710,6 +727,8 @@ func combat_approach_direction(target_position: Vector3, delta: float) -> Vector
 		return Vector3.ZERO
 	var offset := target_position - global_position
 	offset.y = 0.0
+	if has_wave_pursuit():
+		return _wave_approach_direction(target_position, offset, delta)
 	if combat_line_clear(target_position):
 		return offset.normalized()
 	var finder := GridPathfinder.find(self)
@@ -722,6 +741,28 @@ func combat_approach_direction(target_position: Vector3, delta: float) -> Vector
 			step.y = 0.0
 			if step.length() > 0.65:
 				return step.normalized()
+	return Vector3.ZERO
+
+
+func _wave_approach_direction(target_position: Vector3, offset: Vector3, delta: float) -> Vector3:
+	var step := offset.normalized() * minf(0.8, offset.length())
+	var floor_ray := PhysicsRayQueryParameters3D.create(global_position + step + Vector3.UP * 0.5, global_position + step - Vector3.UP * 0.7, 1)
+	var floor_hit := get_world_3d().direct_space_state.intersect_ray(floor_ray)
+	if combat_line_clear(target_position) and not test_move(global_transform, step) \
+		and not floor_hit.is_empty() and absf(floor_hit.position.y - global_position.y) < 0.45:
+		return offset.normalized()
+	_pursuit_refresh -= delta
+	if _pursuit_refresh <= 0.0 or _pursuit_goal.distance_squared_to(target_position) > 1.0:
+		var navigation := preload("res://scripts/room_pursuit_navigation.gd").for_actor(self)
+		_pursuit_path = navigation.path(global_position, target_position, self) if navigation != null else PackedVector3Array()
+		_pursuit_index = 1
+		_pursuit_goal = target_position
+		_pursuit_refresh = 0.45
+	while _pursuit_index < _pursuit_path.size():
+		var direction := _pursuit_path[_pursuit_index] - global_position
+		direction.y = 0.0
+		if direction.length() > 0.25: return direction.normalized()
+		_pursuit_index += 1
 	return Vector3.ZERO
 
 

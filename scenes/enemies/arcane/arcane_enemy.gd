@@ -121,7 +121,7 @@ func _physics_process(delta: float) -> void:
 						_play(&"idle" if step.is_zero_approx() else &"walk")
 					else:
 						_play(&"idle")
-			elif kind != "wizard_1":
+			elif kind != "wizard_1" or has_wave_pursuit():
 				if kind in ["executioner", "wizard_2"] and cooldown <= 0.0 and offset.length() <= attack_range + 1.0 and _has_line_of_sight():
 					attack_target = found_player.global_position
 					attack_direction = offset.normalized()
