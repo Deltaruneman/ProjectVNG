@@ -38,7 +38,6 @@ func _ready() -> void:
 			stage.get_node("F2/Rooms/RoomA").entered.connect(say.bind("team", "Elemental — Nhìn màu để biết ai cùng đội được không?\nCuốn Sổ — Đội của cậu có màu của cậu."))
 			stage.get_node("F2/Rooms/RoomB").entered.connect(say.bind("spell", "Elemental — Tôi vừa mất dạng sau một đòn phép.\nCuốn Sổ — Kệ. Nó cũng mất dấu cậu."))
 		"castle_b2.tscn":
-			stage.get_node("TowerAscent").interacted.connect(_stairs)
 			for secret in stage.get_node("SecretRooms").get_children():
 				var interaction := secret.get_node_or_null("Treasure/InteractiveArea3D") as InteractiveArea3D
 				if interaction:
@@ -46,14 +45,6 @@ func _ready() -> void:
 			for room in stage.get_node("Rooms").get_children():
 				room.cleared.connect(say.bind(str(room.name), CHAMBERS[str(room.name)]))
 			say("castle_b2", "Elemental — B2 nữa à?\nCuốn Sổ — B2 của lâu đài.\nElemental — Ừ, thấy rồi. Ở dưới kia lính còn đi lọt cửa.")
-
-func _stairs() -> void:
-	if not stage.player.is_climbing_stairs() or GameManager.flags.get("story_aside_ninja", false):
-		return
-	say("ninja", "Elemental — Ninja này không biết Rasengan à?\nCuốn Sổ — Cậu thấy nó đâu mà biết?")
-	await get_tree().create_timer(4.0, false).timeout
-	if is_inside_tree() and stage.player.is_climbing_stairs():
-		say("invisible", "Elemental — Tôi có thấy đâu.\nCuốn Sổ — Thế là nó giỏi rồi.")
 
 func _web_removed() -> void:
 	if is_inside_tree() and not GameManager.is_changing() and stage.get_node("B3/OvergrownPassage/BlockingWeb2").broken:
@@ -98,8 +89,6 @@ func say(key: String, text: String) -> void:
 	subtitle.anchor_left = 0.12
 	subtitle.anchor_right = 0.88
 	subtitle.position.y = 54
-	if key in ["ninja", "invisible"]:
-		subtitle.position.y = 100
 	var tween := subtitle.create_tween()
 	tween.tween_interval(5.0)
 	tween.tween_property(subtitle, "modulate:a", 0.0, 0.3)

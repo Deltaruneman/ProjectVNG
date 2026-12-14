@@ -14,7 +14,6 @@ const TUTORIAL_INTERACT_ICON := preload("res://assets/ui/hud_symbols/check-v1.pn
 const TUTORIAL_PARRY_ICON := preload("res://assets/ui/arcana/icon-shield.png")
 
 const ACTION_BUTTONS := [
-	{"action": "ui_cancel", "label": "DỪNG", "size": 34.0, "group": "utility", "column": 0},
 	{"action": "inventory", "label": "TÚI", "size": 34.0, "group": "utility", "column": 1},
 	{"action": "skill_tree", "label": "SÁCH", "size": 34.0, "group": "utility", "column": 2},
 	{"action": "quick_item", "label": "ĐỒ", "size": 34.0, "group": "utility", "column": 3},
@@ -30,6 +29,7 @@ const ACTION_BUTTONS := [
 ]
 
 var _context_sources: Array[WeakRef] = []
+var _map_captures_touch := false
 var _repeat_attack_held := false
 var _attack_touch_index := -1
 var _attack_vector := Vector2.ZERO
@@ -157,6 +157,28 @@ static func is_mobile_device() -> bool:
 	# Web exports do not inherit the native "mobile" feature tag.
 	# A touchscreen laptop is still a desktop: touch capability alone is insufficient.
 	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+
+
+static func safe_viewport_rect(viewport: Viewport) -> Rect2:
+	var view := viewport.get_visible_rect()
+	if OS.has_feature("mobile"):
+		var device_safe := viewport.get_screen_transform().affine_inverse() * Rect2(DisplayServer.get_display_safe_area())
+		if view.intersects(device_safe):
+			return view.intersection(device_safe)
+	return view
+
+
+func set_map_touch_capture(captured: bool) -> void:
+	if _map_captures_touch == captured:
+		return
+	_map_captures_touch = captured
+	# Hide native TouchScreenButtons synchronously. They handle raw touch
+	# before Control nodes receive the emulated mouse event.
+	_refresh_controls()
+
+
+func map_captures_touch() -> bool:
+	return _map_captures_touch
 
 
 func _load_pack_texture(path: String) -> Texture2D:
@@ -323,7 +345,7 @@ func _refresh_tutorial_highlight(available: bool) -> void:
 func _is_primary_action(action: String) -> bool:
 	if action == "parry" and _tutorial_action == action:
 		return true
-	if action in ["ui_cancel", "inventory", "skill_tree", "quick_item", "attack", "dash", "interact", "active_skill_1"]:
+	if action in ["inventory", "skill_tree", "quick_item", "attack", "dash", "interact", "active_skill_1"]:
 		return true
 	if action in ["active_skill_2", "ultimate"] and is_instance_valid(_presentation_hud):
 		var data: Dictionary = _presentation_hud.call("get_mobile_action_presentation", action)
@@ -508,7 +530,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _mobile_combat_available() -> bool:
-	if not _has_focus or not is_visible_in_tree() or get_tree().paused:
+	if _map_captures_touch or not _has_focus or not is_visible_in_tree() or get_tree().paused:
 		return false
 	var actor := get_tree().get_first_node_in_group("player") as Player
 	return actor != null and actor.health > 0 and not actor.is_talking and not actor._is_gameplay_menu_open()
@@ -613,8 +635,9 @@ func _refresh_controls() -> void:
 		_more_button.visible = available
 		_more_label.visible = available
 	for action: String in _button_nodes:
-		# Utility panels and pause remain tappable while gameplay is blocked.
-		var enabled := (available and (_more_expanded or _is_primary_action(action))) or (is_visible_in_tree() and _has_focus and action in ["ui_cancel", "inventory", "skill_tree"])
+		# Utility panels remain tappable while gameplay is blocked, except under the map.
+		var utility := not _map_captures_touch and is_visible_in_tree() and _has_focus and action in ["inventory", "skill_tree"]
+		var enabled := (available and (_more_expanded or _is_primary_action(action))) or utility
 		if action in ["interact", "carry"]:
 			enabled = available and bool(context[action])
 		_button_nodes[action].visible = enabled

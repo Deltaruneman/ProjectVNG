@@ -130,6 +130,7 @@ var _book_badge: Label
 var _notice_tween: Tween
 var _skill_bar_frame: Control
 var _settings_gear: Button
+var _mobile_map_bounds := Rect2()
 var _chest_toasts: VBoxContainer
 var _pending_chest_items: Array[Dictionary] = []
 var _pending_item_rewards: Array[Dictionary] = []
@@ -239,8 +240,15 @@ func set_skill_tree_open(open: bool) -> void:
 	if not open and _player is Player:
 		_on_stamina_changed((_player as Player).stamina, Player.MAX_STAMINA)
 
+signal objective_anchor_changed
+
 func health_frame_bounds() -> Rect2:
 	return _bar.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _bar.size)
+
+func active_effects_bottom() -> float:
+	if _using_mobile_hud or not is_instance_valid(_status_strip) or not _status_strip.visible:
+		return 0.0
+	return (_status_strip.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _status_strip.size)).end.y
 
 
 func _build_settings_gear() -> void:
@@ -258,6 +266,27 @@ func _build_settings_gear() -> void:
 	_settings_gear.pressed.connect(PauseMenu.open_gameplay_pause)
 	_settings_gear.draw.connect(_draw_settings_gear)
 	add_child(_settings_gear)
+
+
+func set_mobile_map_layout(bounds: Rect2, expanded: bool) -> void:
+	_mobile_map_bounds = bounds
+	if _using_mobile_hud and is_instance_valid(_settings_gear):
+		_settings_gear.visible = not expanded
+		_layout_settings_gear()
+
+
+func _layout_settings_gear() -> void:
+	var viewport := get_viewport().get_visible_rect().size
+	_settings_gear.size = Vector2.ONE * (25.0 if _using_mobile_hud and viewport.x > viewport.y else 30.0)
+	var screen_size := _settings_gear.size * _viewport_ui_scale
+	if _using_mobile_hud:
+		var safe := preload("res://ui/mobile_controls.gd").safe_viewport_rect(get_viewport())
+		var anchor := _mobile_map_bounds.position if _mobile_map_bounds.has_area() else Vector2(safe.end.x, safe.position.y + 6.0)
+		_settings_gear.position = Vector2(
+			maxf(safe.position.x + 6.0, anchor.x - screen_size.x - 6.0),
+			maxf(safe.position.y + 6.0, anchor.y)) / _viewport_ui_scale
+	else:
+		_settings_gear.position = (viewport - Vector2.ONE * 3.0) / _viewport_ui_scale - _settings_gear.size
 
 
 func _build_chest_toasts() -> void:
@@ -377,7 +406,8 @@ func _layout_chest_toasts() -> void:
 	_chest_toasts.custom_minimum_size.x = width
 	_chest_toasts.size = Vector2(width, _chest_toasts.get_combined_minimum_size().y)
 	var clearance := viewport.y * 0.35 if _using_mobile_hud else 36.0
-	_chest_toasts.position = Vector2(viewport.x - width - 12.0, _settings_gear.position.y - clearance - _chest_toasts.size.y)
+	var bottom_gear_y := viewport.y - 3.0 / _viewport_ui_scale - _settings_gear.size.y
+	_chest_toasts.position = Vector2(viewport.x - width - 12.0, bottom_gear_y - clearance - _chest_toasts.size.y)
 
 
 func _draw_settings_gear() -> void:
@@ -553,21 +583,23 @@ func _build_potion_hud() -> void:
 	stack.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	stack.grow_vertical = Control.GROW_DIRECTION_END
 
-	var row := HFlowContainer.new()
-	row.name = "PotionBadges"
-	row.alignment = FlowContainer.ALIGNMENT_END
-	row.add_theme_constant_override("h_separation", 4)
-	row.add_theme_constant_override("v_separation", 4)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stack.add_child(row)
+	var row := _status_strip
+	if _using_mobile_hud:
+		row = HFlowContainer.new()
+		row.name = "PotionBadges"
+		row.alignment = FlowContainer.ALIGNMENT_END
+		row.add_theme_constant_override("h_separation", 4)
+		row.add_theme_constant_override("v_separation", 4)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stack.add_child(row)
 	var shield := _add_potion_badge(row, "protection_potion")
 	_add_potion_badge(row, "strength_potion")
 	_add_potion_badge(row, "venom_potion")
 	_build_healing_potion_feedback(row)
 
-	# Skill buffs share the potion corner; containers wrap long labels safely.
-	_status_strip.reparent(stack)
-	_status_strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if _using_mobile_hud:
+		_status_strip.reparent(stack)
+		_status_strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	_potion_shield_bar = ProgressBar.new()
 	_potion_shield_bar.name = "PotionShieldBar"
@@ -1092,12 +1124,16 @@ func _build_low_health_warning() -> void:
 func _build_status_strip() -> void:
 	_status_strip = HFlowContainer.new()
 	_status_strip.name = "ActiveStatusStrip"
-	_status_strip.alignment = FlowContainer.ALIGNMENT_END
+	_status_strip.alignment = FlowContainer.ALIGNMENT_END if _using_mobile_hud else FlowContainer.ALIGNMENT_BEGIN
 	_status_strip.add_theme_constant_override("h_separation", 4)
 	_status_strip.add_theme_constant_override("v_separation", 4)
 	_status_strip.visible = false
 	_status_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_status_strip)
+	if not _using_mobile_hud:
+		_status_strip.minimum_size_changed.connect(_fit_desktop_effects.call_deferred)
+		_status_strip.resized.connect(objective_anchor_changed.emit)
+		_status_strip.visibility_changed.connect(objective_anchor_changed.emit)
 	var border_colors := [Color("ffad66"), Color("8de7c1"), Color("89d9ff"), Color("ff9059")]
 	for index in border_colors.size():
 		var chip := PanelContainer.new()
@@ -1147,7 +1183,23 @@ func _refresh_status_strip() -> void:
 		_status_chip_icons[index].texture = STATUS_ICONS.skill(str(status.get("kind", "")))
 		var remaining := maxi(1, ceili(float(status.get("remaining", 0.0))))
 		_status_chip_labels[index].text = "%s · %ds" % [str(status.get("label", "")), remaining]
-	_status_strip.visible = visible_count > 0
+	if _using_mobile_hud:
+		_status_strip.visible = visible_count > 0
+	else:
+		# Include potions and the brief healing feedback in the same wrapping row.
+		_status_strip.visible = _status_strip.get_children().any(func(chip: Control) -> bool: return chip.visible)
+
+
+func _fit_desktop_effects() -> void:
+	var meter := get_node_or_null("RageMeter") as Control
+	if meter == null or _rage_ready_label == null or not is_instance_valid(_status_strip):
+		return
+	var ready_gap := _rage_ready_label.get_combined_minimum_size().y + 2.0 if _rage_ready_label.visible else 0.0
+	_status_strip.position = Vector2(meter.position.x, meter.position.y + meter.size.y + ready_gap + 5.0)
+	var view_width := get_viewport().get_visible_rect().size.x / _viewport_ui_scale
+	var width := minf(meter.size.x, view_width - meter.position.x - margin.x)
+	_status_strip.size = Vector2(width, 0.0)
+	objective_anchor_changed.emit()
 
 
 func _on_skill_tree_slot_input(event: InputEvent) -> void:
@@ -1268,6 +1320,8 @@ func _refresh_rage_label() -> void:
 	_rage_ready_state = int(ready)
 	_rage_ready_label.visible = ready
 	_rage_art.charged = ready
+	if not _using_mobile_hud:
+		_fit_desktop_effects()
 
 
 func _apply_viewport_layout() -> void:
@@ -1280,10 +1334,7 @@ func _apply_viewport_layout() -> void:
 	_viewport_ui_scale = maxf(0.1, minf(reference_scale, available_scale))
 	transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
 	if _settings_gear != null:
-		# The attack circle reaches closest to this corner in landscape.
-		var beside_attack := _using_mobile_hud and viewport_size.x > viewport_size.y
-		_settings_gear.size = Vector2.ONE * (25.0 if beside_attack else 30.0)
-		_settings_gear.position = (viewport_size - Vector2.ONE * 3.0) / _viewport_ui_scale - _settings_gear.size
+		_layout_settings_gear()
 	_layout_chest_toasts()
 	if _level_notice_banner != null:
 		_layout_level_notice(viewport_size)
@@ -1298,6 +1349,8 @@ func _apply_viewport_layout() -> void:
 		_potion_hud.size.x = buff_width
 		_potion_hud.offset_left = -margin.x - buff_width
 		_potion_hud.offset_right = -margin.x
+	if not _using_mobile_hud:
+		_fit_desktop_effects()
 	if _skill_bar_frame != null:
 		var local_center_x := transform.affine_inverse() * Vector2(viewport_size.x * 0.5 + 65.0 * _viewport_ui_scale, 0.0)
 		var center_anchor_x := local_center_x.x / maxf(viewport_size.x, 1.0)

@@ -4145,3 +4145,24 @@ destination/spawn and shared callers, and the existing lesson economy.
   and storage furniture, measure original contacts, then validate walking,
   dashing, edge bypass and the surrounding doors in an isolated PC run.
   Keep changes scene-local and preserve Fix-13D gate behavior.
+
+## Test-Fix-14 · C, G and K
+
+- [x] C: Lam/Quan Annex B2. Identify the west portal seam in scene data and
+  compare authored cells, runtime fog and collision before editing. Verify
+  locked, revealed and return states with an isolated PC save.
+- [x] G: Castle B2 map and dialogue. Preserve the timed ascent and stop input.
+  Verify the landing dialogue and one deliberate trip through the mist.
+- [x] K: Desktop HUD placement. Preserve combat and Mobile presentation.
+  Verify the active effect row against the rage bar and objective panel.
+  Independent owner review remains pending.
+
+## Test-Fix-14 · J and L
+
+- [x] J: Mobile HUD and map input. Verify the map receives touch over the
+  gameplay controls, gear access replaces the separate pause action, and
+  portrait, landscape, tutorial-hidden map and desktop preserve their
+  appropriate layout. Input ownership stays scoped to Mobile map display.
+- [x] L: Lam/Quan B3 world guide. Trace the Garden goal and Annex gate, keep
+  separate route state per colour and verify the existing gates, combat
+  suppression and saved progress. Independent review remains pending.

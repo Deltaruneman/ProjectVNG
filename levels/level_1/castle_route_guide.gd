@@ -92,7 +92,9 @@ func _layout_panel() -> void:
 		return
 	var hud := _stage.player.get_node_or_null("Hud") as PlayerHUD
 	if hud != null and is_instance_valid(hud._bar):
-		_panel.anchor_to(hud.health_frame_bounds(), hud.transform.x.length())
+		if not hud.objective_anchor_changed.is_connected(_layout_panel):
+			hud.objective_anchor_changed.connect(_layout_panel)
+		_panel.anchor_to(hud.health_frame_bounds(), hud.transform.x.length(), hud.active_effects_bottom())
 
 
 func _update_panel() -> void:

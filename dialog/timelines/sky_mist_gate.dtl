@@ -1,8 +1,3 @@
-Vượt màn sương để lên đỉnh tháp?
-- Có
-    [signal arg="sky_mist_confirm"]
-    [end_timeline]
-- Không
-    Elemental thả một viên sỏi xuống mây. Không nghe tiếng chạm đất.
-    mentor_book: Ừ, đứng thêm một lát. Biết đâu hòn sỏi kêu.
-    [end_timeline]
+foxy: Vòng này… có điềm
+mentor_book: Bước vào đi. Sợ gì!
+[end_timeline]

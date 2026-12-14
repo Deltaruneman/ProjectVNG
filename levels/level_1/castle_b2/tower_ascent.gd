@@ -113,5 +113,5 @@ func _physics_process(delta: float) -> void:
 	_was_climbing = false
 	_status.hide()
 	if _trip_ascending and _actor.health > 0 and _actor.global_position.distance_to(route[-1]) < 0.9 and not GameManager.is_changing():
-		# The cloud-ring dialogue owns travel; finishing the route only reaches the landing.
+		# Finishing the route only reaches the landing.
 		_status.text = "Đã tới cổng mây · Tiến vào màn sương"

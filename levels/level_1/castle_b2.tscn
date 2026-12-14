@@ -318,7 +318,7 @@ _surfaces = [{
 size = Vector2(6.6, 6.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hbcyo"]
-size = Vector3(6.1, 4.5, 2.4)
+size = Vector3(6.1, 4.5, 3.8)
 
 [node name="Stage" type="Node3D" unique_id=1294481435]
 script = ExtResource("stage")
@@ -2065,7 +2065,7 @@ script = ExtResource("44_3cp6t")
 veil = NodePath("../MistVeil")
 
 [node name="Trigger" type="CollisionShape3D" parent="SkyAscent/SummitSunArch/MistGate" unique_id=1572245275]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0.7)
 shape = SubResource("BoxShape3D_hbcyo")
 
 [node name="MistHint" type="Label3D" parent="SkyAscent/SummitSunArch" unique_id=1915963110]

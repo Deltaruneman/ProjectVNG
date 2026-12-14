@@ -349,4 +349,7 @@ script = ExtResource("garden_route")
 floor_number = 3
 
 [node name="Exit" type="Marker3D" parent="RouteGuide" unique_id=1610429813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 1, 19)
+position = Vector3(61.8, 1, 19)
+
+[node name="Annex" type="Marker3D" parent="RouteGuide"]
+position = Vector3(39, 1, 33)

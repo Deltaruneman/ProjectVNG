@@ -5707,3 +5707,91 @@ Garden. Before/after captures use the normal gameplay camera. The dash fixture
 reset its cooldown between independent starting positions. An earlier
 fixture with a pre-cleared Executioner was discarded after it prevented
 movement. No full campaign or independent playback review.
+
+## Test-Fix-14 · C, G and K · 2026-12-15 ICT
+
+All runs used Godot 4.7.2 Compatibility/ANGLE on a disposable Windows project
+and isolated saves.
+
+**C.** The image matches `basement_2.tscn/B2/Expansion/SealedArena/Floor`
+beside `ToAnnexB1`. The authored GridMap has identity world transform and
+still contains item 26 at (-34, 0, 22), centered at (-67, 1, 45). Baseline
+physics hit the original Floor, with alpha 1 in the floor fog mask even
+after reveal. The cell belongs to the west wall footprint and the three
+adjacent east cells are classified as doorway seams by the wider trigger.
+The wall surface shows from its neighbouring cells, but those seam cells
+cannot supply an owner to the middle support cell. One authored edge entry
+uses the floor component of (-32, 0, 22). Its alpha is 0 after reveal and 1
+when locked. The other masks and collider stay intact.
+
+Final C run 12/12 checks the initial lock, the revealed cell, both neighbouring
+west wall cells, the traversable lane, two closed optional secrets, and a
+return through the normal stage loader using the Annex spawn ID. The fixture
+sets encounter and secret flags and skips previously seen floor stories.
+Its earlier run left the arrival story running and could not move the player.
+Before/after images use the same normal camera and approach position.
+
+**G.** Full timed ascent run 9/9. F started the stair motion, stopped it
+mid-flight, and resumed without either old aside. It ended at approximately
+(36.07, 48.94, -68) without dialogue or travel. Walking toward the ring started
+the two-line timeline. Read and end restored control. Turning back and
+approaching again did not replay the dialogue or change stage. Walking
+through loaded Summit once with the existing landing (0, 0.943, -3.8).
+The separate skip/descent run passed 7/7 and the uncleared run passed 2/2.
+The skip test uses Dialogic's end-timeline API, and the completed routes use
+prepared clear flags.
+
+**K.** Final desktop HUD fixture 15/15. Native X cast the Wind buff. Strength
+potion plus both Wind badges and the existing lava sparks badge share the
+flow row while a real lava tick still reduces HP. The row wraps at 1280×720
+and 800×650 and stays above the objective panel when expanded or folded.
+Compact Mini Map stays visible with the effects; Expanded opens and closes
+normally. After stepping off lava, the Wind and lava badges expire while the
+potion stays. When the last badge expires, the objective returns to its
+original position. Earlier test positions overlapped additional hot tiles.
+Skill unlocks and Room2 completion were prepared to isolate the HUD. No
+physical Mobile validation or campaign playthrough in this group.
+
+## Test-Fix-14 · J and L · 2026-12-15 ICT
+
+**J.** Godot 4.7.2 Windows, isolated save, simulated ScreenTouch in 844×390
+landscape and 390×744 portrait. A disposable project enabled the actual
+Mobile touch controls. Final Mobile run passed 23/23. The Expanded Map owned
+floor card and collapse taps, including taps over the former Inventory, Book
+and attack areas. Closing restored touch to the underlying controls. The
+gear remained reachable next to the Mini Map and remained available while
+Tutorial hid the map. The PC run passed 2/2 for the lower-right gear and
+existing M behavior. Earlier fixture caught that placing the input surface
+ahead of MiniMapHUD's first child broke consumers of that panel; final
+structure keeps the input surface inside the existing map. Native device
+safe-area insets were not exercised on a physical phone.
+
+The rotation fixture passed 7/7. It resized from landscape to portrait while
+Expanded was open, selected another floor after the resize and collapsed it
+with touch with capture correctly restored to gameplay.
+
+**L.** The original Garden marker at (68, 1, 19) snapped to the last
+walkable cell around (63, 2, 19). The gap exceeded the route guide's 3 m
+tolerance. Garden now uses the F approach at (61.8, 1, 19). The purple
+Annex guide uses (39, 1, 33), within the existing B3 stair trigger. Both
+use the existing GridPathfinder, with separate near-arrow positions and
+goal rings. The test at (37, 23) shows Garden pointing east and Annex
+pointing south. At an intact web the affected route stops at the near
+side, then advances after the same normal melee break action.
+
+The runtime fixture checks both markers hidden before and during the
+encounter, advances the live Dark Fairy to its defeatable phase and
+uses the HurtArea to finish it. Actual clearing sets the unlock. The
+fixture then tests both guide colours and endpoints, F from B3 to Annex
+B2 and via B1 back to B3, all three webs with real melee, the first F
+activating Garden and the second F travelling, the reverse Garden
+route and Continue at the stored B3 checkpoint. Lead-up Annex progress
+was prepared. Early validation incorrectly skipped a repeatable arrival
+timeline before its seen flag was written. A later run found the web
+group also contains the OldPath décor node; the final route filter
+selects only props with the web melee behavior. Final rendered route
+and transition run passed 21/21. No independent review.
+
+The separate movement run passed 3/3. Walking east and south from the
+fork moved the appropriate arrow along its route while both coloured
+destinations retained their assignments.

@@ -28,6 +28,9 @@ var _elapsed := 0.0
 var _fit := 1.0
 var _offset := Vector2.ZERO
 var _previous_mouse_mode := Input.MOUSE_MODE_VISIBLE
+var _touch_shield: Control
+var _mobile_controls: Control
+var _player_hud: PlayerHUD
 
 
 static func attach(stage: Node3D) -> void:
@@ -40,6 +43,15 @@ static func attach(stage: Node3D) -> void:
 	stage.add_child(layer)
 	var panel := new()
 	panel.map.setup(stage)
+	if MOBILE.is_mobile_device():
+		var shield := Control.new()
+		shield.name = "ExpandedMapTouchShield"
+		shield.mouse_filter = Control.MOUSE_FILTER_STOP
+		shield.hide()
+		panel._touch_shield = shield
+		panel._player_hud = stage.get_node_or_null("Player/Hud") as PlayerHUD
+		if panel._player_hud != null:
+			panel._mobile_controls = panel._player_hud.get_node_or_null("MobileLayer/MobileControls")
 	layer.add_child(panel)
 
 
@@ -47,6 +59,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = MODEL.tutorial_complete()
+	if _touch_shield != null:
+		add_child(_touch_shield)
 	toggle.name = "ToggleMap"
 	toggle.focus_mode = Control.FOCUS_NONE
 	toggle.pressed.connect(_toggle_map)
@@ -73,6 +87,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if is_instance_valid(_mobile_controls):
+		_mobile_controls.set_map_touch_capture(false)
 	if expanded:
 		Input.mouse_mode = _previous_mouse_mode
 	_release_preview()
@@ -127,6 +143,18 @@ func _toggle_map() -> void:
 	queue_redraw()
 
 
+func _sync_mobile_touch() -> void:
+	if not is_instance_valid(_touch_shield):
+		return
+	var captured := expanded and visible
+	_touch_shield.visible = captured
+	mouse_filter = Control.MOUSE_FILTER_STOP if captured else Control.MOUSE_FILTER_IGNORE
+	if is_instance_valid(_mobile_controls):
+		_mobile_controls.set_map_touch_capture(captured)
+	if is_instance_valid(_player_hud):
+		_player_hud.set_mobile_map_layout(_compact_bounds(), captured)
+
+
 func _update_cards() -> void:
 	card_scroll.visible = expanded
 	if not expanded:
@@ -163,22 +191,36 @@ func _update_cards() -> void:
 			button.add_theme_color_override(color_name, GOLD if key == _view else TEXT if unlocked else GREY)
 
 
-func _layout() -> void:
+func _compact_bounds() -> Rect2:
 	var viewport := get_viewport_rect().size
+	var safe := MOBILE.safe_viewport_rect(get_viewport()) if _touch_shield != null else Rect2(Vector2.ZERO, viewport)
+	var wide: bool = live_map.map_id.begins_with("castle") or live_map.map_id == "garden"
+	var bounds := Vector2(minf(viewport.x * 0.24, 68 if wide else 65), minf(viewport.y * 0.24, 54))
+	return Rect2(Vector2(safe.end.x - bounds.x - 6.0, safe.position.y + 6.0), bounds)
+
+
+func _layout() -> void:
+	var viewport := get_viewport_rect()
 	if expanded:
-		size = Vector2(minf(viewport.x - 16, 428), minf(viewport.y - 12, 322))
-		position = (viewport - size) * 0.5
+		if _touch_shield != null:
+			viewport = MOBILE.safe_viewport_rect(get_viewport())
+		size = Vector2(minf(viewport.size.x - 16, 428), minf(viewport.size.y - 12, 322))
+		position = viewport.position + (viewport.size - size) * 0.5
 		card_scroll.position = Vector2(8, size.y - 26)
 		card_scroll.size = Vector2(size.x - 16, 21)
 	else:
-		var wide: bool = live_map.map_id.begins_with("castle") or live_map.map_id == "garden"
-		size = Vector2(minf(viewport.x * 0.24, 68 if wide else 65), minf(viewport.y * 0.24, 54))
-		position = Vector2(viewport.x - size.x - 6, 6.0)
+		var bounds := _compact_bounds()
+		size = bounds.size
+		position = bounds.position
 	# A single hit target and baseline, independent of Button font minima and container sorting.
 	toggle.position = Vector2(3, 0)
 	toggle.size = Vector2(size.x - 6, 18 if expanded else 12)
 	toggle.queue_redraw()
 	_update_cards()
+	if _touch_shield != null:
+		_touch_shield.position = -position
+		_touch_shield.size = get_viewport_rect().size
+	_sync_mobile_touch()
 
 
 func _draw_header() -> void:
@@ -204,6 +246,8 @@ func _process(delta: float) -> void:
 	visible = MODEL.tutorial_complete() and is_instance_valid(actor) and actor.health > 0.0 and not get_tree().paused \
 			and not GameManager.is_changing() and not GameManager.is_dialogue_active() and not actor.is_talking
 	if not visible:
+		if expanded and _touch_shield != null:
+			_toggle_map()
 		return
 	if _live_view != _current_key():
 		var following := _view == _live_view

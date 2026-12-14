@@ -132,7 +132,7 @@ func present(completed: int, total: int, message: String) -> void:
 	_fit_height()
 
 
-func anchor_to(health_frame: Rect2, hud_scale: float) -> void:
+func anchor_to(health_frame: Rect2, hud_scale: float, effects_bottom := 0.0) -> void:
 	var bounds := get_canvas_transform().affine_inverse() * health_frame
 	scale = Vector2.ONE * hud_scale
 	position = bounds.position + Vector2(0, bounds.size.y + HEALTH_GAP * hud_scale)
@@ -140,6 +140,9 @@ func anchor_to(health_frame: Rect2, hud_scale: float) -> void:
 	var view := get_viewport_rect().size
 	if view.x > view.y:
 		position.y = minf(position.y, view.y * 0.235)
+	if effects_bottom > 0.0:
+		var bottom := get_canvas_transform().affine_inverse() * Vector2(0.0, effects_bottom)
+		position.y = maxf(position.y, bottom.y + 6.0 * hud_scale)
 	var width := bounds.size.x / hud_scale
 	if not is_equal_approx(_frame_width, width):
 		_frame_width = width

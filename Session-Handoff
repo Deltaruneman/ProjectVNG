@@ -121,3 +121,15 @@ Branch build3, HEAD dac5e356. Giữ diff có sẵn của Garden, Castle, cache v
 - H bổ sung. Nút tương tác Mobile lấy prompt của cả FloorMerchant tại Garden và B2. Lượt bật lớp nút Mobile trên Windows đạt 38/38, dùng nút Túi, Sách và Dùng để mở các bảng, rồi chạm X để đóng.
 - B. Castle F1 có biên dừng riêng ở tường góc đông nam X=90–106. Tại X=102, Foxy dừng ở Z=54,857 thay vì Z=59,705 và còn thấy toàn thân. Bàn F1/Storage/TablePlain9 tại (16, 1, 51) nay có collider theo bàn tiệc cùng kích thước. Chạy PC cách ly 18/18, gồm đi/dash hai đầu bàn, lách cạnh, ghế thấp, bàn F2, đi qua cổng đấu trường mở và F về Garden. Ca cổng đấu trường cô lập trigger giao chiến.
 - Ảnh, log và fixture ở Fix-14-HB. Chưa có review độc lập. Không export, stage, commit hoặc push.
+
+2026-12-15 ICT — Test-Fix-14 · C → G → K
+
+- C. Ô (-34,0,22) của Floor trong SealedArena Annex B2 vẫn có gạch và collider; fog che vì ô dựa vào vùng cửa bị tách. Gán ô này theo vùng sàn của (-32,0,22). PC 12/12, gồm lúc khóa, reveal, mép liền kề, đi ngang, hai phòng bí mật và tải lại Annex.
+- G. Giữ F và motion lên/xuống thang, bỏ hai aside. Sau motion, bước đến gần vòng mới phát Elemental/Cuốn Sổ. Thoại xong, chỉ đi xuyên vòng mới nạp Summit. PC 9/9 ca đầy đủ, 7/7 ca skip và đi xuống, 2/2 khi Castle B2 chưa clear.
+- K. Hàng Phong, potion và lava nằm dưới Nộ khí, trên Mục tiêu. Khi hết hiệu ứng, Mục tiêu trở về vị trí cũ. PC 15/15 với Mini Map, panel mở/thu và khung 1280×720, 800×650. Bố cục Mobile theo nhánh cũ.
+- Ảnh, log và fixture ở Fix-14-CGK. Dùng dữ liệu chuẩn bị sẵn để kiểm từng ca. Chưa có review độc lập. Không export, stage, commit hoặc push.
+
+2026-12-15 ICT — Test-Fix-14 · J → L
+
+- J. Expanded Mini Map Mobile chặn touch nền, kể cả touch qua nút gameplay tạo mouse event. Bỏ nút Dừng riêng. Bánh răng chuyển sát bên trái Mini Map và vẫn mở Pause khi Tutorial ẩn map. Kiểm touch mô phỏng 23/23 ở ngang 844×390 và dọc 390×744, PC 2/2. Chưa kiểm vùng khuyết màn hình trên thiết bị thật.
+- L. Mốc Garden cũ nằm ngoài sàn A*. Dời về vị trí F và thêm marker tím tới bậc Annex B2. Hai tuyến giữ màu riêng, đi theo ô sàn và chỉ tới mặt gần của mạng nhện còn nguyên. PC 21/21 cho Dark Fairy với sát thương có hỗ trợ, khứ hồi Annex qua B1, hai lần F qua Garden và Continue ở B3. Lượt đi bộ từ ngã rẽ 3/3. Ảnh và log trong Fix-14-JL.

@@ -9,6 +9,9 @@ var _timer := 0.0
 var current_target: Node3D
 var _arrow: MeshInstance3D
 var _door: MeshInstance3D
+var _annex_arrow: MeshInstance3D
+var _annex_ring: MeshInstance3D
+const ANNEX_PURPLE := Color("ca92ff")
 var _route_point := Vector3.ZERO
 var _route_lead := 3.0
 var _rooms: Array[BasementRoom] = []
@@ -29,6 +32,11 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout_objective.call_deferred)
 	_arrow = _marker(false)
 	_door = _marker(true)
+	if floor_number == 3:
+		_annex_arrow = _marker(false, ANNEX_PURPLE)
+		_annex_ring = _marker(true, ANNEX_PURPLE)
+		_annex_arrow.hide()
+		_annex_ring.hide()
 	for node in _stage.find_children("*", "Node3D", true, false):
 		if node is BasementRoom:
 			_rooms.append(node)
@@ -47,10 +55,12 @@ func _layout_objective() -> void:
 		return
 	var hud := _stage.player.get_node_or_null("Hud") as PlayerHUD
 	if hud != null and is_instance_valid(hud._bar):
-		_objective.anchor_to(hud.health_frame_bounds(), hud.transform.x.length())
+		if not hud.objective_anchor_changed.is_connected(_layout_objective):
+			hud.objective_anchor_changed.connect(_layout_objective)
+		_objective.anchor_to(hud.health_frame_bounds(), hud.transform.x.length(), hud.active_effects_bottom())
 
 
-func _marker(ring: bool) -> MeshInstance3D:
+func _marker(ring: bool, color := Color(1, 0.78, 0.2)) -> MeshInstance3D:
 	var result := MeshInstance3D.new()
 	if ring:
 		var shape := TorusMesh.new()
@@ -65,7 +75,7 @@ func _marker(ring: bool) -> MeshInstance3D:
 		result.mesh = shape
 	var material := StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = Color(1, 0.78, 0.2)
+	material.albedo_color = color
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	# Keep the nearby direction readable through doorway lintels/cover.
 	# The distant goal ring retains normal world occlusion.
@@ -98,6 +108,7 @@ func _update_goal() -> void:
 	var arrow_was_visible := _arrow.visible
 	_arrow.hide()
 	_door.hide()
+	_hide_b3_annex_route()
 	_objective.visible = active
 	if not active:
 		return
@@ -106,7 +117,7 @@ func _update_goal() -> void:
 			current_target = null
 			_objective.present(0, 1, "Hạ Dark Fairy để mở lối lên Garden.")
 			return
-		_update_garden_route(arrow_was_visible)
+		_update_b3_routes(actor)
 		return
 
 	var prefix := "bsm%d_room" % floor_number
@@ -193,17 +204,69 @@ func _update_annex(actor: Player, arrow_was_visible: bool) -> void:
 	_objective.present(int(first.is_cleared) + int(boss.is_cleared), 2, instruction)
 
 
-func _update_garden_route(arrow_was_visible: bool) -> void:
-	current_target = $Exit
+func _update_b3_routes(actor: Player) -> void:
+	current_target = null
 	var cleared := GameManager.is_door_unlocked("bsm3_boss")
 	var quest := preload("res://scripts/b3_rescue_quest.gd").progress_text()
 	_objective.visible = cleared or not quest.is_empty()
 	var text := ""
 	if cleared:
-		text = "Theo dấu vàng tới lối lên Garden." if _show_route(_stage.player, arrow_was_visible) else "Tìm lối lên Garden."
+		var garden := _stage.get_node("B3/ExitToGarden")
+		if ResourceLoader.exists(garden.target_stage) and GameManager.is_door_unlocked(garden.required_clear_flag):
+			current_target = $Exit
+			var reachable := _draw_b3_route(actor, $Exit.global_position, _arrow, _door, 3.0)
+			text = "Theo dấu vàng tới lối lên Garden." if reachable else "Tìm lối lên Garden."
+		var annex := _stage.get_node("B3/ToAnnexB2")
+		if annex.is_unlocked() and ResourceLoader.exists(annex.target_stage):
+			_draw_b3_route(actor, $Annex.global_position, _annex_arrow, _annex_ring, 1.55)
 	if not quest.is_empty():
 		text += ("\n" if not text.is_empty() else "") + "Giải cứu tù nhân · " + quest
 	_objective.present(int(cleared), 1, text)
+
+
+func _hide_b3_annex_route() -> void:
+	if _annex_arrow != null:
+		_annex_arrow.hide()
+		_annex_ring.hide()
+
+
+func _draw_b3_route(actor: Player, destination: Vector3, arrow: MeshInstance3D, ring: MeshInstance3D, lead: float) -> bool:
+	var finder := _stage.get_node("B3/Pathfinder") as GridPathfinder
+	var path := finder.find_path(actor.global_position, destination)
+	if path.is_empty() or path[-1].distance_to(destination) > 2.0:
+		return false
+	var webs := _stage.get_node("B3/OvergrownPassage").get_children().filter(
+		func(node: Node) -> bool: return node.has_method("destroy_by_melee") and node.blocking and not node.broken)
+	for index in path.size():
+		var point := path[index]
+		if webs.any(func(web: Node3D) -> bool:
+			return absf(web.global_position.x - point.x) < 1.0 \
+				and absf(web.global_position.z - point.z) < web.half_width):
+			# Guide as far as the next intact web. Normal melee opens the
+			# rest of this route, including when coming back from Garden.
+			if index == 0:
+				return false
+			path.resize(index)
+			destination = Vector3(path[-1].x, destination.y, path[-1].z)
+			break
+	ring.global_position = destination + Vector3.UP * 0.08
+	ring.show()
+	var heading := Vector3.ZERO
+	for point in path:
+		var offset := point - actor.global_position
+		offset.y = 0.0
+		var distance := offset.length()
+		if distance < 0.65:
+			continue
+		if distance > lead + 2.0 or actor.test_move(actor.global_transform, offset):
+			break
+		heading = offset
+	if not heading.is_zero_approx():
+		var direction := heading.normalized()
+		arrow.rotation.y = atan2(direction.x, direction.z)
+		arrow.global_position = actor.global_position + direction * minf(lead, heading.length() * lead / 3.5) + Vector3.UP * 0.08
+		arrow.show()
+	return true
 
 
 func _show_route(actor: Node3D, arrow_was_visible: bool, destination := Vector3.INF, annex_route := false) -> bool:
@@ -260,6 +323,7 @@ func _process(delta: float) -> void:
 	if get_tree().paused:
 		_arrow.hide()
 		_door.hide()
+		_hide_b3_annex_route()
 		_timer = 0.0
 		return
 	var encounter: BasementRoom
@@ -274,4 +338,5 @@ func _process(delta: float) -> void:
 	if _timer <= 0:
 		_timer = 0.2
 		_update_goal()
-	_update_arrow(delta)
+	if floor_number != 3:
+		_update_arrow(delta)
