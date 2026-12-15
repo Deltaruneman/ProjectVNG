@@ -13,6 +13,13 @@ const ACTIONS := {
 }
 const SIZES := [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440)]
 const LIMITS := [0, 30, 60, 90, 120, 144, 165, 240]
+## Mức hạ cố định của từng bus, cộng thêm vào thanh trượt của người chơi (không lưu vào
+## settings.cfg nên mọi mức đã lưu vẫn giữ nguyên). Nhạc nền đo được to hơn SFX chiến đấu
+## khoảng 8-12 LU nên hạ 8 dB để nghe rõ tiếng đánh, trúng đòn và kỹ năng.
+const BUS_TRIM_DB := {"Music": -8.0}
+## Giới hạn đỉnh trên bus Master: nhiều SFX cộng +6 dB (SFX_BOOST_DB) chồng nhau không còn
+## làm méo tiếng.
+const LIMITER_CEILING_DB := -1.0
 const BASE := {
 	"master": 1.0, "music": 0.8, "sfx": 1.0, "ui": 0.8,
 	"mute": false, "music_muted": false, "sfx_muted": false, "ui_muted": false,
@@ -49,6 +56,7 @@ func _ready() -> void:
 			var index := AudioServer.bus_count - 1
 			AudioServer.set_bus_name(index, bus)
 			AudioServer.set_bus_send(index, "Master")
+	_install_master_limiter()
 	load_settings()
 	apply()
 
@@ -251,10 +259,18 @@ func apply() -> void:
 	apply_display()
 	changed.emit()
 
+func _install_master_limiter() -> void:
+	for index in AudioServer.get_bus_effect_count(0):
+		if AudioServer.get_bus_effect(0, index) is AudioEffectHardLimiter:
+			return
+	var limiter := AudioEffectHardLimiter.new()
+	limiter.ceiling_db = LIMITER_CEILING_DB
+	AudioServer.add_bus_effect(0, limiter)
+
 func apply_audio() -> void:
 	for pair in [["Master", "master"], ["Music", "music"], ["SFX", "sfx"], ["UI", "ui"]]:
 		var index := AudioServer.get_bus_index(pair[0])
-		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(0.0001, values[pair[1]])))
+		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(0.0001, values[pair[1]])) + float(BUS_TRIM_DB.get(pair[0], 0.0)))
 		AudioServer.set_bus_mute(index, values[pair[1]] <= 0.0 or values.get(pair[1] + "_muted", false))
 	AudioServer.set_bus_mute(0, values.mute or values.master <= 0.0 or (values.background_mute and not _focused))
 

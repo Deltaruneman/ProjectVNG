@@ -27,6 +27,10 @@ const SOUNDS := [
 	"Spells/Spell Impact 1.ogg", "Spells/Spell Impact 2.ogg", "Spells/Spell Impact 3.ogg",
 	"Spells/Fireball 1.ogg", "Spells/Fireball 3.ogg", "Spells/Firespray 1.ogg",
 	"Spells/Ice Throw 1.ogg", "Spells/Ice Freeze 1.ogg", "Spells/Ice Wall 1.ogg",
+	# Còn lại các SFX mà BattleFX.play_skill_sound gọi: nạp sẵn để lần dùng đầu
+	# (lướt, tuyệt kỹ gió/lửa/băng) không phải giải mã OGG giữa trận.
+	"Attacks/Sword Attacks Hits and Blocks/Sword Unsheath 2.ogg",
+	"Spells/Wave Attack 1.ogg", "Spells/Rock Meteor Swarm 1.ogg", "Spells/Ice Barrage 1.ogg",
 ]
 # Compile the real combat shaders too; a generic sprite draw cannot cover them.
 const CUSTOM_SHADERS := [
