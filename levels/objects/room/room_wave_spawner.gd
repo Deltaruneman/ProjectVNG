@@ -210,7 +210,7 @@ func _find_spawn_positions(count: int) -> Array[Vector3]:
 			selected.append(position)
 			if selected.size() == count:
 				return selected
-		await get_tree().create_timer(0.25).timeout
+		await get_tree().create_timer(0.25, false).timeout
 	return []
 
 
@@ -291,7 +291,7 @@ func _advance_wave() -> void:
 		_finish_encounter()
 		return
 	var next_wave := _active_wave + 1
-	await get_tree().create_timer(inter_wave_delay).timeout
+	await get_tree().create_timer(inter_wave_delay, false).timeout
 	_advancing_wave = false
 	if is_inside_tree() and not _completed:
 		_run_wave(next_wave)

@@ -213,6 +213,8 @@ var selected_ultimate_skill := ""
 
 var _changing := false
 var _booted := false
+var _dialogue_owns_pause := false
+var _dialogue_backdrop: CanvasLayer
 ## Retain unknown fields; SaveSystem's version-1 serializer remains unchanged.
 var _loaded_payload: Dictionary = {}
 ## Player progression, reward claims and inventory copied at the most recent checkpoint.
@@ -222,6 +224,42 @@ var _checkpoint_progress: Dictionary = {}
 func _ready() -> void:
 	load_game()
 	get_tree().scene_changed.connect(_on_scene_changed)
+	_connect_dialogue_pause.call_deferred()
+
+
+func _connect_dialogue_pause() -> void:
+	# Dialogic is added after GameManager in the autoload order.
+	Dialogic.process_mode = Node.PROCESS_MODE_ALWAYS
+	Dialogic.timeline_started.connect(_pause_for_dialogue)
+	Dialogic.timeline_ended.connect(_resume_after_dialogue)
+
+
+func _pause_for_dialogue() -> void:
+	var layout: Node = Dialogic.Styles.get_layout_node()
+	if layout != null:
+		layout.process_mode = Node.PROCESS_MODE_ALWAYS
+	if _dialogue_backdrop == null:
+		_dialogue_backdrop = CanvasLayer.new()
+		_dialogue_backdrop.layer = 103 # Story artwork is on 104 and the dialogue UI on 105.
+		_dialogue_backdrop.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(_dialogue_backdrop)
+		var shade := ColorRect.new()
+		shade.color = Color(0.0, 0.0, 0.0, 0.58)
+		_dialogue_backdrop.add_child(shade)
+		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if not get_tree().paused:
+		_dialogue_owns_pause = true
+		get_tree().paused = true
+
+
+func _resume_after_dialogue() -> void:
+	if _dialogue_backdrop != null:
+		_dialogue_backdrop.hide()
+		_dialogue_backdrop.queue_free()
+		_dialogue_backdrop = null
+	if _dialogue_owns_pause:
+		_dialogue_owns_pause = false
+		get_tree().paused = false
 
 
 func _unhandled_input(event: InputEvent) -> void:

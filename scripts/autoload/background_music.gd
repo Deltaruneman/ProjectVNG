@@ -69,6 +69,10 @@ func _on_scene_changed() -> void:
 	_update_music()
 
 
+func is_in_battle() -> bool:
+	return _battle_depth > 0
+
+
 func enter_battle(is_boss := false) -> void:
 	_battle_depth += 1
 	_log("enter_battle depth=%d boss=%s" % [_battle_depth, is_boss])

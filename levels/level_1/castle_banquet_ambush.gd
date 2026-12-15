@@ -66,7 +66,7 @@ func _run_ambush() -> void:
 		gather.tween_property(guard, "global_position", target, GATHER_SECONDS) \
 			.set_delay(flinch_total).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await gather.finished
-	await get_tree().create_timer(PAUSE_AFTER_GATHER).timeout
+	await get_tree().create_timer(PAUSE_AFTER_GATHER, false).timeout
 
 	for i in guards.size():
 		var guard := guards[i]

@@ -233,7 +233,7 @@ func apply_skill_freeze(duration: float) -> void:
 func _finish_skill_freeze() -> void:
 	while is_inside_tree() and health > 0 and Time.get_ticks_msec() < _skill_freeze_until_msec:
 		var remaining := maxf(0.01, float(_skill_freeze_until_msec - Time.get_ticks_msec()) / 1000.0)
-		await get_tree().create_timer(remaining).timeout
+		await get_tree().create_timer(remaining, false).timeout
 	if is_inside_tree() and health > 0:
 		movement_enabled = true
 	_skill_freeze_running = false

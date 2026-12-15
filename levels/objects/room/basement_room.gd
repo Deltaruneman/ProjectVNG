@@ -99,7 +99,7 @@ func _on_body_entered(body: Node3D) -> void:
 		_set_gates_open(exit_gates,false)
 		wave_spawner.play_gate_sound(true)
 		if wave_gate_drop_delay > 0.0:
-			await get_tree().create_timer(wave_gate_drop_delay).timeout
+			await get_tree().create_timer(wave_gate_drop_delay, false).timeout
 			if not is_inside_tree() or is_cleared:
 				return
 		if has_meta(&"story_before_wave"):

@@ -76,7 +76,7 @@ func _physics_process(delta: float) -> void:
 	if not boss.active:
 		return
 	if boss.night and boss._transition_type == &"":
-		$ArcanaStory.say("night", "Elemental — Khoan. Sao ông ấy henshin được?\nCuốn Sổ — Ông ấy có sách riêng.")
+		$ArcanaStory.queue_scene("night")
 	_court_tint = _court_tint.lerp(NIGHT_STONE if boss.night else DAY_STONE, minf(1.0, delta * 3.0))
 	_court_material.set_shader_parameter("stone_tint", _court_tint)
 	var hour_angle := boss.hour_angle()

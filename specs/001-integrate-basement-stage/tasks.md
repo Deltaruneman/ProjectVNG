@@ -4166,3 +4166,8 @@ destination/spawn and shared callers, and the existing lesson economy.
 - [x] L: Lam/Quan B3 world guide. Trace the Garden goal and Annex gate, keep
   separate route state per colour and verify the existing gates, combat
   suppression and saved progress. Independent review remains pending.
+
+# Fix-14F and shared dialogue pause (2026-12-15)
+
+- Scope requested by the user: Castle dialogue hooks and speaker presentation (Duy narrative and Lam/Quan stage integration), plus the shared Dialogic lifecycle against gameplay and menu input (Bao integration). The direct request covers the bounded integration. Independent owner review is pending.
+- Acceptance: Castle F2 room asides play outside waves, the locked Room 3 exit gives Nightborne's response under its existing lock, and Castle B2 arrival, chamber clears and treasure use the shared portrait box with existing progress rules. All Dialogic sessions pause gameplay and release their pause at normal completion, skip or stage cleanup. Verify gates, waves, saved one-shot flags and the existing mist crossing against the updated build.

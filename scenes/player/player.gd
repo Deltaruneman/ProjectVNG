@@ -1260,7 +1260,7 @@ func cast_active_skill(active_id: String) -> bool:
 			_track_hud_status("shield", 8.0, true)
 			_ice_shield_visual = BattleFX.shield(self, global_position, "ice", 8.0, 0.25)
 			BattleFX.emberline_ring(self, global_position, "ice", aim, 1.25)
-			get_tree().create_timer(8.0).timeout.connect(func() -> void:
+			get_tree().create_timer(8.0, false).timeout.connect(func() -> void:
 				if shield_generation != _ice_shield_generation:
 					return
 				ice_shield = 0
@@ -1405,7 +1405,7 @@ func _fire_rage_sequence(damage: float, aim: Vector3) -> void:
 		BattleFX.play_pvfx(self, "fire/lava-burst", global_position + Vector3.UP * 0.55, radius, Color("fff3df"))
 		_damage_enemies_in_shape(global_position, aim, "circle", radius, 0.0, 360.0, damage)
 		if tick < 2:
-			await get_tree().create_timer(1.0).timeout
+			await get_tree().create_timer(1.0, false).timeout
 
 
 func _apply_timed_buff(attack_bonus: int, speed_bonus: float, duration: float) -> void:
@@ -1416,7 +1416,7 @@ func _apply_timed_buff(attack_bonus: int, speed_bonus: float, duration: float) -
 	if speed_bonus > 0.0:
 		_track_hud_status("speed", duration)
 	_apply_skill_bonuses()
-	get_tree().create_timer(duration).timeout.connect(func() -> void:
+	get_tree().create_timer(duration, false).timeout.connect(func() -> void:
 		if is_inside_tree():
 			_temp_attack_bonus -= attack_bonus
 			_temp_speed_bonus -= speed_bonus
@@ -1686,7 +1686,7 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 	if skill_id == "ultimate_wind_1":
 		movement_speed *= 1.5
 		_track_hud_status("speed", 4.0)
-		get_tree().create_timer(4.0).timeout.connect(func() -> void:
+		get_tree().create_timer(4.0, false).timeout.connect(func() -> void:
 			if is_inside_tree():
 				_apply_skill_bonuses())
 	if skill_id == "ultimate_ice_1":
@@ -1975,7 +1975,7 @@ func _ice_pillar_pulses(damage: float) -> void:
 		BattleFX.shield(self, global_position, "ice", 0.7, 1.0)
 		_damage_enemies_in_shape(global_position, Vector3.ZERO, "circle", 4.0, 0.0, 360.0, damage, 0.5)
 		if pulse < 2:
-			await get_tree().create_timer(0.7).timeout
+			await get_tree().create_timer(0.7, false).timeout
 
 
 ## Every state of the fox can take damage, so this calls straight into the current state; whichever

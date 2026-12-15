@@ -5795,3 +5795,17 @@ and transition run passed 21/21. No independent review.
 The separate movement run passed 3/3. Walking east and south from the
 fork moved the appropriate arrow along its route while both coloured
 destinations retained their assignments.
+
+### Fix-14F and shared dialogue pause (2026-12-15)
+
+Implemented on build3 at `96d3b299`. Windows Godot 4.7.2 Mono, GL Compatibility/ANGLE, Dummy audio, isolated project and private save. The rendered confirmation fixture passed 30/30, exit 0. Native mouse advanced through the dim layer. Direction input, the player's position and health, and a pausable gameplay timer held during reading. Both ordinary completion and the Dialogic end-timeline API restored controls, and closing a timeline preserved a pause held before the timeline opened.
+
+The Castle fixture confirmed Room A's post-clear box, immediate locked feedback during an active encounter, Nightborne's line and portrait at the safe moment, and the opened hinged door's actual transfer to Castle B2. Castle B2 showed its new first-arrival line, five room-clear boxes and the treasure box. The tower gate opened after the five clears. Reloading the isolated save retained the previous one-shot flags. The fixture seeded progression and simulated completion of rooms to isolate these hooks. Final screenshot inspection confirmed the Nightborne name, portrait, readable text, dim background and hidden door prompt while reading.
+
+The run had no script errors. It reported existing vendor UID fallbacks, a Control anchor warning, and renderer/resource diagnostics on fixture shutdown. Physical mobile, Web, a full campaign and independent owner review are pending.
+
+A separate rendered fixture passed 7/7, exit 0. An actual Hall wave stayed in its announcement for 2.2 seconds of dialogue without spawning an enemy, then spawned after reading. With the Castle B2 clears seeded, a physical Area overlap on the Fix-14G approach opened the existing mist conversation. The player stayed in Castle B2 while reading, regained control on completion, and crossed to Summit after walking into the ring with the movement input. All 20 runtime source and timeline files matched the isolated trial copies. The trial project settings used a private save path and the editor normalized the Dialogic registry.
+
+Windows release check on the 24-file patch against 96d3b299 passed 32/32 in the rendered Castle fixture. Both F2 room dialogue hooks, the locked door before the final clear, the automatic unlock after it, and the real Castle B2 transition were exercised. The isolated project had the published Basement wave triggers and omitted unrelated local map and HUD edits.
+
+The exact-patch wave, mist and Basement fixture passed 9/9 on Windows. The combined release run finished at 41/41 and exit 0 for both fixtures, with no script errors.

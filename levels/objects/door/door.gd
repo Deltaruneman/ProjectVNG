@@ -14,11 +14,13 @@ const COMING_SOON_OVERLAY := preload("res://ui/coming_soon_overlay.gd")
 ## (see unlock_door()).
 @export var locked := false
 @export var unlock_flag := ""
+@export_file("*.dtl") var locked_timeline := ""
 @export var coming_soon := false
 @export var before_transition_timeline := ""
 @export var before_transition_flag := ""
 
 var _opening := false
+var _locked_dialogue_pending := false
 @onready var _hinged_gate := get_node_or_null("CastleMainGate")
 @onready var _sprite: AnimatedSprite3D = $AnimatedSprite3D
 
@@ -122,6 +124,11 @@ func _get_interacting_player() -> Player:
 	return null
 
 func _tell_locked() -> void:
+	if not locked_timeline.is_empty():
+		var player := _get_interacting_player()
+		if player != null and not _locked_dialogue_pending:
+			_tell_locked_when_safe(player)
+		return
 	var story := get_tree().current_scene.get_node_or_null("BasementStory")
 	if unlock_flag == "b2_cleared" and story != null:
 		story.play_event("b2_locked")
@@ -130,3 +137,21 @@ func _tell_locked() -> void:
 		if body is Player:
 			Conversation.play("door_locked", body)
 			return
+
+
+func _tell_locked_when_safe(player: Player) -> void:
+	_locked_dialogue_pending = true
+	var prompt: Label3D = $InteractiveArea3D/Prompt
+	var previous_text := prompt.text
+	prompt.text = "Cửa đang khóa"
+	while is_inside_tree() and is_locked() and not GameManager.is_changing() and player.health > 0.0:
+		if not get_tree().paused and not BackgroundMusic.is_in_battle() \
+				and Dialogic.current_timeline == null and player.can_interact():
+			prompt.hide()
+			await Conversation.play(locked_timeline, player)
+			break
+		await get_tree().process_frame
+	if is_instance_valid(prompt):
+		prompt.text = previous_text
+		prompt.visible = is_visible_in_tree() and _get_interacting_player() != null
+	_locked_dialogue_pending = false

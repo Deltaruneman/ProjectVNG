@@ -1305,6 +1305,7 @@ target_stage = "res://levels/level_1/castle_b2.tscn"
 target_door = "castle_b2_entry"
 locked = true
 unlock_flag = "castle_f2_cleared"
+locked_timeline = "res://dialog/timelines/castle_f2_locked.dtl"
 metadata/note = "Cửa sang Castle B2. Mở sau khi hoàn thành các phòng và boss F2."
 
 [node name="CastleMainGate" parent="F2/Transitions/Door_to_next" unique_id=1424425777 instance=ExtResource("main_gate")]

@@ -4,18 +4,13 @@ const StorySprites := preload("res://dialog/story_sprites.gd")
 
 const Conversation := preload("res://scripts/conversation.gd")
 const PICTURE_HEIGHT := 0.69 # Leave the lower third for Dialogic.
-const CHAMBERS := {
-	"Hall": "Cuốn Sổ — Cậu cũng mới đổi tạo hình. Có đứa nào nói gì đâu.",
-	"Armory": "Elemental — Cái xẻng vừa tay quá. Chắc lúc vẽ, họ nghĩ tới người làm vườn.",
-	"Archives": "Cuốn Sổ — Tôi biết cậu đang nghĩ gì. Đừng để tôi lên kệ.",
-	"Observatory": "Elemental — Còn cái nào đang rơi hay đó là hình nền?",
-	"Sanctum": "Elemental — Đợi tí. Lần này để cửa tự làm việc của nó.",
-}
+const BOXED_ASIDES := "res://dialog/timelines/boxed_asides.dtl"
+const ASIDE_LABELS := ["warden", "team", "spell", "castle_b2", "Hall", "Armory",
+	"Archives", "Observatory", "Sanctum", "treasure", "night"]
 
 @onready var stage: Stage = get_parent()
 var picture: TextureRect
 var sprites: StorySprites
-var subtitle: Label
 var pending: Array[String] = []
 
 func _ready() -> void:
@@ -28,23 +23,23 @@ func _ready() -> void:
 			stage.get_node("B1/Expansion/SlimeArena/DemonSlime").set_meta(&"story_before_wave", "aside_slime")
 			stage.get_node("B1/Room2").set_meta(&"story_before_wave", "aside_art")
 		"basement_2.tscn":
-			stage.get_node("B2/Expansion/SealedArena/Warden").entered.connect(say.bind("warden", "Cuốn Sổ — Thấy lưỡi hái thì cúi. Cái xẻng thì hỏi ông bên lâu đài."))
+			stage.get_node("B2/Expansion/SealedArena/Warden").entered.connect(queue_scene.bind("warden"))
 		"basement_3.tscn":
 			stage.get_node("B3/OvergrownPassage/BlockingWeb2").tree_exiting.connect(_web_removed)
 			stage.get_node("B3/ExitToGarden/MagicDoorway").activated.connect(queue_scene.bind("aside_portal"))
 		"castle.tscn":
 			stage.get_node("UndeadExecutionerReward").cleared.connect(queue_scene.bind("castle_shovel"))
 			stage.get_node("F2/Rooms/RoomC").cleared.connect(queue_scene.bind("castle_map"))
-			stage.get_node("F2/Rooms/RoomA").entered.connect(say.bind("team", "Elemental — Nhìn màu để biết ai cùng đội được không?\nCuốn Sổ — Đội của cậu có màu của cậu."))
-			stage.get_node("F2/Rooms/RoomB").entered.connect(say.bind("spell", "Elemental — Tôi vừa mất dạng sau một đòn phép.\nCuốn Sổ — Kệ. Nó cũng mất dấu cậu."))
+			stage.get_node("F2/Rooms/RoomA").cleared.connect(queue_scene.bind("team"))
+			stage.get_node("F2/Rooms/RoomB").cleared.connect(queue_scene.bind("spell"))
 		"castle_b2.tscn":
 			for secret in stage.get_node("SecretRooms").get_children():
 				var interaction := secret.get_node_or_null("Treasure/InteractiveArea3D") as InteractiveArea3D
 				if interaction:
-					interaction.interacted.connect(say.bind("treasure", "Cuốn Sổ — Đồ thưởng đấy.\nElemental — Cho tôi một nhịp. Ở dưới hầm cũng có đồ sáng, nhưng nó bắn lại."))
+					interaction.interacted.connect(queue_scene.bind("treasure"))
 			for room in stage.get_node("Rooms").get_children():
-				room.cleared.connect(say.bind(str(room.name), CHAMBERS[str(room.name)]))
-			say("castle_b2", "Elemental — B2 nữa à?\nCuốn Sổ — B2 của lâu đài.\nElemental — Ừ, thấy rồi. Ở dưới kia lính còn đi lọt cửa.")
+				room.cleared.connect(queue_scene.bind(str(room.name)))
+			queue_scene("castle_b2")
 
 func _web_removed() -> void:
 	if is_inside_tree() and not GameManager.is_changing() and stage.get_node("B3/OvergrownPassage/BlockingWeb2").broken:
@@ -69,33 +64,11 @@ func _play_aside(key: String) -> void:
 	GameManager.save_game()
 	await Conversation.play("res://dialog/timelines/" + key + ".dtl", stage.player)
 
-func say(key: String, text: String) -> void:
-	var flag := "story_aside_" + key
-	if GameManager.flags.get(flag, false):
-		return
-	GameManager.flags[flag] = true
-	if is_instance_valid(subtitle):
-		subtitle.queue_free()
-	subtitle = Label.new()
-	subtitle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	subtitle.add_theme_color_override("font_outline_color", Color.BLACK)
-	subtitle.add_theme_constant_override("outline_size", 5)
-	subtitle.add_theme_font_size_override("font_size", 14)
-	subtitle.text = text
-	add_child(subtitle)
-	subtitle.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	subtitle.anchor_left = 0.12
-	subtitle.anchor_right = 0.88
-	subtitle.position.y = 54
-	var tween := subtitle.create_tween()
-	tween.tween_interval(5.0)
-	tween.tween_property(subtitle, "modulate:a", 0.0, 0.3)
-	tween.tween_callback(subtitle.queue_free)
+func _seen_flag(key: String) -> String:
+	return ("story_aside_" if key in ASIDE_LABELS else "story_") + key
 
 func queue_scene(key: String) -> void:
-	if not GameManager.flags.get("story_" + key, false) and not pending.has(key):
+	if not GameManager.flags.get(_seen_flag(key), false) and not pending.has(key):
 		pending.append(key)
 		set_process(true)
 
@@ -106,6 +79,10 @@ func _process(_delta: float) -> void:
 	var key: String = pending.pop_front()
 	if key.begins_with("aside_"):
 		await _play_aside(key)
+	elif key in ASIDE_LABELS:
+		GameManager.flags[_seen_flag(key)] = true
+		GameManager.save_game()
+		await Conversation.play(BOXED_ASIDES, stage.player, null, key)
 	else:
 		await Conversation.play("res://dialog/timelines/" + key + ".dtl", stage.player)
 		if is_inside_tree():
