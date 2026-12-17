@@ -303,10 +303,6 @@ func break_hand() -> void:
 		_sound("parry_success")
 
 
-func shadow_visible() -> bool:
-	return active and is_instance_valid(_effects) and _effects.cast_name == &"noon"
-
-
 func mark_state(index: int) -> StringName:
 	if _final_mark >= 0:
 		return &"switch_active" if index == _final_mark else &"switch_cooldown"

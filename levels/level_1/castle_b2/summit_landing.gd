@@ -20,7 +20,6 @@ var marks: Array[Sprite3D] = []
 var hour_hand: Node3D
 var minute_hand: Node3D
 var hand_target: HurtArea3D
-var hand_shadow: Node3D
 var _cleared := false
 var _court_material: ShaderMaterial
 var _court_tint := DAY_STONE
@@ -83,8 +82,6 @@ func _physics_process(delta: float) -> void:
 	_court_material.set_shader_parameter("chaos_amount", 1.0 if boss.phase == 3 else 0.0)
 	_court_material.set_shader_parameter("clock_normal", Vector2(cos(hour_angle), sin(hour_angle)))
 	hour_hand.rotation.y = PI / 2.0 - hour_angle
-	hand_shadow.rotation.y = hour_hand.rotation.y
-	hand_shadow.visible = boss.shadow_visible()
 	minute_hand.visible = boss.phase >= 2 and boss._transition_type != &"install"
 	minute_hand.rotation.y = PI / 2.0 - boss.minute_angle()
 	# The hour hand remains breakable after the minute hand arrives.
@@ -165,7 +162,6 @@ func _on_chronos_defeated() -> void:
 	_court_material.set_shader_parameter("chaos_amount", 0.0)
 	_court_material.set_shader_parameter("stone_tint", DAY_STONE)
 	minute_hand.hide()
-	hand_shadow.hide()
 	GameManager.flags[CLEAR_FLAG] = true
 	if not GameManager.reward_floor_clear("castle_summit"):
 		GameManager.save_game()
@@ -218,8 +214,6 @@ func _build_courtyard() -> void:
 	hour_hand = _make_hand("HourHand", &"hour_hand", 0.12, Vector2(6, 3), 0.13)
 	minute_hand = _make_hand("MinuteHand", &"minute_hand", 0.14, Vector2(11, 3), 0.19)
 	minute_hand.hide()
-	hand_shadow = _make_hand("HourShadow", &"hand_shadow", 0.048, Vector2(31, 3), 0.17)
-	hand_shadow.hide()
 	hand_target = HurtArea3D.new()
 	hand_target.name = "BreakableHourGear"
 	hand_target.position = Vector3(5.1, 0.5, 0)
@@ -235,7 +229,6 @@ func _build_courtyard() -> void:
 	hand_target.hurt.connect(_on_hand_hit)
 	_make_hand_tip(hour_hand)
 	hour_hand.rotation.y = PI / 2.0
-	hand_shadow.rotation.y = PI / 2.0
 
 
 func _make_hand(label: String, texture: StringName, elevation: float, pivot: Vector2, pixel: float) -> Node3D:
@@ -244,8 +237,7 @@ func _make_hand(label: String, texture: StringName, elevation: float, pivot: Vec
 	arena.add_child(mount)
 	mount.position.y = elevation
 	var hand := _floor_art(texture, mount, pixel, pivot)
-	if texture != &"hand_shadow":
-		hand.scale.y = 0.65
+	hand.scale.y = 0.65
 	return mount
 
 

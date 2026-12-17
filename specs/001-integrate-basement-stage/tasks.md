@@ -4171,3 +4171,8 @@ destination/spawn and shared callers, and the existing lesson economy.
 
 - Scope requested by the user: Castle dialogue hooks and speaker presentation (Duy narrative and Lam/Quan stage integration), plus the shared Dialogic lifecycle against gameplay and menu input (Bao integration). The direct request covers the bounded integration. Independent owner review is pending.
 - Acceptance: Castle F2 room asides play outside waves, the locked Room 3 exit gives Nightborne's response under its existing lock, and Castle B2 arrival, chamber clears and treasure use the shared portrait box with existing progress rules. All Dialogic sessions pause gameplay and release their pause at normal completion, skip or stage cleanup. Verify gates, waves, saved one-shot flags and the existing mist crossing against the updated build.
+
+## Chronos High Noon shadow coverage (2026-12-17)
+
+- [x] Duy-owned, requested boss fix. Centered the shadow tip on the hour-hand pivot, widened the silhouette by 30% and used the same rotating shadow for High Noon's safe footprint. Rendered Summit checks passed 16/16. The dark-edge samples took no damage at two angles, while adjacent lit ground and the opposite side took the existing scaled strike. The exact pivot passed a footprint query. No cross-owner system changes or independent sign-off.
+- [ ] Full Summit progression fixture stops at its older Castle B2 mist-dialogue expectation. The High Noon check was run directly in the real Summit scene with arrival dialogue seeded.

@@ -93,6 +93,7 @@ func run() -> void:
 	area.take_damage(Vector3.RIGHT, 5.0, hero)
 	check(is_equal_approx(boss.health, before - 5.0), "native hurt-area contact damages Chronos")
 	await _check_heavy()
+	await _check_noon()
 
 	var frozen_hour: float = boss.hour_angle()
 	stage.hand_target.take_damage(Vector3.RIGHT, 1.0, hero)
@@ -222,6 +223,66 @@ func run() -> void:
 	check(stage.scene_file_path == B2, "native F return reaches Castle B2")
 	print("CHRONOS SUMMIT ", checks - failures, "/", checks)
 	quit(1 if failures else 0)
+
+
+func _check_noon() -> void:
+	boss._effects.clear()
+	var previous_wait: float = boss._attack_wait
+	var previous_heavy_cooldown: float = boss._heavy_cooldown
+	boss._hand_pause = 60.0
+	boss._attack_wait = 60.0
+	boss._heavy_cooldown = 60.0
+	var health_before: float = hero.health
+	var expected_damage: float = hero.max_health * 0.4 * boss.CASTLE_MOB_BALANCE.multiplier(boss)
+	# Authored silhouette pixels after the pivot and width adjustment.
+	var cases := [
+		[0, Vector2(48.5, 51.5), true, "centerline of the shadow"],
+		[0, Vector2(29, 51.5), true, "near the pivot on the shadow centerline"],
+		[0, Vector2(66.5, 64.5), true, "dark edge beyond the old sector"],
+		[0, Vector2(66.5, 65.5), false, "lit ground one pixel across the edge"],
+		[3, Vector2(50.5, 38.5), false, "lit ground on the other side of the shadow"],
+		[3, Vector2(66.5, 64.5), true, "rotated dark edge"],
+		[3, Vector2(-12.5, 51.5), false, "opposite side of the arena"],
+	]
+	for sample in cases:
+		boss.hour = sample[0]
+		boss._clock = 0.0
+		var angle: float = boss.hour_angle()
+		var offset: Vector2 = (sample[1] - Vector2(18.5, 51.5)) * Vector2(0.17, 0.17 * 1.3)
+		var along := Vector3(sin(angle), 0.0, -cos(angle))
+		var across := Vector3(cos(angle), 0.0, sin(angle))
+		await place(boss.global_position + along * offset.x + across * offset.y + Vector3.UP * 0.1)
+		await ticks(15)
+		check(hero.is_on_floor(), "High Noon probe grounded: " + sample[3])
+		hero.invincible = false
+		boss._effects.start_attack(&"noon", angle, 0.0)
+		await ticks(12)
+		if sample[0] == 0 and sample[1] == Vector2(66.5, 64.5):
+			await capture("chronos-noon-shadow-edge")
+		for i in 190:
+			if not boss._effects.is_casting():
+				break
+			await ticks(1)
+		var damage: float = health_before - hero.health
+		check(is_zero_approx(damage) if sample[2] else is_equal_approx(damage, expected_damage),
+			"High Noon %s (damage %.2f)" % [sample[3], damage])
+		await ticks(2)
+		for i in 90:
+			if hero.fsm.current_state == hero.fsm.states.idle:
+				break
+			await ticks(1)
+		hero.invincible = true
+		hero.health = health_before
+		boss._effects.clear()
+	boss._effects.start_attack(&"noon", boss.hour_angle(), 0.0)
+	check(boss._effects.noon_safe(boss.global_position), "High Noon shadow covers the exact arena pivot")
+	boss._effects.clear()
+	boss.hour = 0
+	boss._clock = 0.0
+	boss._close_pressure = 0.0
+	boss._hand_pause = 0.0
+	boss._attack_wait = previous_wait
+	boss._heavy_cooldown = previous_heavy_cooldown
 
 
 func _check_heavy() -> void:

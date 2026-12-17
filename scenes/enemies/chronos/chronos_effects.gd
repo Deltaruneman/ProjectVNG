@@ -24,11 +24,28 @@ var _targets: Array[Vector3] = []
 var _warnings: Array[MeshInstance3D] = []
 var _hazards: Array[Dictionary] = []
 var _visuals: Array[Dictionary] = []
+var _hour_shadow: Sprite3D
+var _hour_shadow_image: Image
 
 
 func configure(actor: EnemyCharacter, player: Player) -> void:
 	boss = actor
 	hero = player
+	var shadow_frame := SPRITES.get_frame_texture(&"hand_shadow", 0) as AtlasTexture
+	_hour_shadow_image = shadow_frame.atlas.get_image().get_region(Rect2i(shadow_frame.region))
+	_hour_shadow = Sprite3D.new()
+	_hour_shadow.name = "HourShadow"
+	_hour_shadow.texture = shadow_frame
+	_hour_shadow.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_hour_shadow.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	_hour_shadow.pixel_size = 0.17
+	# Place the center of the tip pixel at the pivot and widen across the hand.
+	_hour_shadow.offset = Vector2(29.5, -3.5)
+	_hour_shadow.position.y = 0.048
+	_hour_shadow.rotation.x = -PI / 2.0
+	_hour_shadow.scale.y = 1.3
+	add_child(_hour_shadow)
+	_hour_shadow.hide()
 
 
 func is_casting() -> bool:
@@ -70,6 +87,8 @@ func start_attack(action: StringName, hour: float, minute: float) -> String:
 			_windup = 3.0
 			_ring(global_position, RADIUS, DAY)
 			_ring(global_position, 8.4, DAY)
+			_hour_shadow.rotation.y = PI / 2.0 - hour
+			_hour_shadow.show()
 			caption = "Chính Ngọ · Đứng trong bóng của kim giờ"
 		&"freeze":
 			_windup = 1.0
@@ -135,6 +154,8 @@ func advance(delta: float) -> void:
 		_cast_angle = boss.hour_angle()
 		_warnings[0].rotation.y = PI - _cast_angle - PI / 2.0
 		_warnings[1].rotation.y = PI - _cast_angle + PI / 2.0
+	elif cast_name == &"noon":
+		_hour_shadow.rotation.y = PI / 2.0 - boss.hour_angle()
 	_windup -= delta
 	for warning in _warnings:
 		warning.advance(delta)
@@ -175,7 +196,7 @@ func _resolve_cast() -> void:
 			var effect := spawn_fx(&"high_noon", global_position, 0.325, 0.73)
 			effect.rotation.y = -direction + PI * 0.75
 			effect.set_frame_and_progress(1, 0.0)
-			if not noon_safe(hero.global_position, direction):
+			if not noon_safe(hero.global_position):
 				boss.strike(0.4)
 		&"freeze":
 			var ring := _make_ring(global_position, RADIUS, NIGHT)
@@ -333,6 +354,7 @@ func _add_sector_marks(outline: MeshInstance3D, tint: Color) -> void:
 
 
 func _clear_warnings() -> void:
+	_hour_shadow.hide()
 	for warning in _warnings:
 		warning.queue_free()
 	_warnings.clear()
@@ -362,8 +384,13 @@ func angle_to(point: Vector3) -> float:
 	return atan2(offset.x, -offset.z)
 
 
-func noon_safe(point: Vector3, angle: float) -> bool:
-	return flat_distance(point, global_position) > 1.35 and absf(angle_difference(angle_to(point), angle)) < 0.27
+func noon_safe(point: Vector3) -> bool:
+	var local := _hour_shadow.to_local(point)
+	# Sample the same opaque texel the ground sprite draws with nearest filtering.
+	var pixel := Vector2(local.x, -local.y) / _hour_shadow.pixel_size - _hour_shadow.get_item_rect().position
+	var texel := Vector2i(pixel.floor())
+	return Rect2i(Vector2i.ZERO, _hour_shadow_image.get_size()).has_point(texel) \
+		and _hour_shadow_image.get_pixelv(texel).a >= _hour_shadow.alpha_scissor_threshold
 
 
 static func flat_distance(a: Vector3, b: Vector3) -> float:
