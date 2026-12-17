@@ -1,131 +1,108 @@
-# ProjectVNG
+# Tower of Arcana
 
-Game 3D dùng sprite billboard và camera chéo cố định từ trái sang phải được xây dựng bằng **Godot 4.7.2**. Người chơi điều khiển
-Foxy khám phá màn chơi, chiến đấu với kẻ địch, nhảy qua địa hình, nhặt và ném
-đối tượng trong các màn chơi, hiện khởi động ở basement liên tục B1/B2.
+**Tower of Arcana** là game nhập vai hành động kết hợp nhân vật pixel art với bản đồ 3D.
+Bạn điều khiển **The Unknown** vượt qua các tầng hầm, khám phá khu vườn và tiến vào
+lâu đài để đối đầu với Chronos trên đỉnh tháp.
 
-> Đây là project thực hành đang được phát triển. Scene khởi động hiện tại là
-> `levels/level_1/basement_full.tscn`.
+![Menu chính của Tower of Arcana với nhân vật The Unknown và các lựa chọn chơi](docs/validation/feature-removal-2026-12-12/main-menu.png)
 
-## Hiện trạng và kiểm chứng
+## Chạy game
 
-Snapshot audit ngày 2026-11-13: [hệ thống hiện tại](docs/project-current-state.md), [bug có bằng chứng](docs/implementation-bugs.md), [test và manual checklist](docs/project-audit-validation.md). Có lỗi map/visibility, navigation, Pelican damage và duplicate HUD còn mở; danh sách tính năng bên dưới không phải nghiệm thu. Test cần chạy trong bản sao có user data riêng, xác minh trước autoload; không dùng save thật. F5 continuation và F6 explicit-scene có semantics khác nhau được mô tả trong audit.
+Dùng **Godot 4.7.2** để khớp với phiên bản nhóm đã kiểm thử. Dự án dùng
+**GL Compatibility** và đã kèm plugin [Dialogic](addons/dialogic/).
 
-## Tính năng
+1. Trên GitHub, chọn **Code → Download ZIP** rồi giải nén vào thư mục `Tower of Arcana`. Nếu dùng Git, sao chép URL trong **Code → HTTPS** và chạy `git clone "<URL>" "Tower of Arcana"` với URL vừa sao chép.
+2. Trong Godot Project Manager, chọn **Import**, mở [project.godot](project.godot) và chờ Godot nhập tài nguyên.
+3. Nhấn **F5** để mở [menu chính](ui/main_menu.tscn).
+4. Chọn **Chơi mới** để bắt đầu tại [Basement B1](levels/level_1/basement_1.tscn), hoặc **Tiếp tục** để trở lại checkpoint đã lưu. Nếu chưa có bản lưu hoặc checkpoint không tương thích, nút **Tiếp tục** sẽ bị khóa.
 
-- Điều khiển nhân vật theo bốn hướng với hệ thống state machine.
-- Di chuyển, nhảy, tấn công và sử dụng kỹ năng.
-- Nhặt và ném các đối tượng có thể tương tác.
-- Hệ thống máu, sát thương, vùng gây sát thương và vùng nhận sát thương.
-- Nhiều loại kẻ địch: Crab, Barrel, Mushroom, Starfish và Pelican.
-- Màn chơi 3D dạng GridMap với cây cối, bẫy, nước và các vật thể môi trường.
-- Animation dùng `AnimationPlayer` và sprite sheet.
+> [!WARNING]
+> **Chơi mới** sẽ xóa tiến trình cũ sau khi bạn xác nhận ở menu. Trong màn chơi,
+> **F9** có thể bắt đầu lại ngay, bỏ qua bước xác nhận. Sao lưu `user://save.json`
+> trước khi thử. Cài đặt cá nhân nằm riêng trong `user://settings.cfg`.
 
-## Yêu cầu
+## Hành trình
 
-- [Godot Engine 4.7](https://godotengine.org/download/archive/4.7-stable/)
-- Renderer tương thích OpenGL 3.3 hoặc thiết bị hỗ trợ Godot Compatibility
+**Basement B1 → B2 → B3 → Garden → Castle F1 và F2 → Castle B2 → Summit**
 
-Project sử dụng renderer `gl_compatibility`, vì vậy không bắt buộc GPU hiện đại.
+- **Basement** có các phòng chiến đấu theo đợt, bẫy và rương thưởng. Từ B3, bạn có thể đi qua nhánh Annex ở B2 và B1 rồi trở lại B3. Sau khi hạ boss B3, nhấn `F` tại cổng Garden để kích hoạt, thả phím và nhấn lại khi cổng sẵn sàng.
+- **Garden** có điểm nghỉ để chuyển giữa ngày và đêm. Một số loại quái thay đổi tốc độ và nhịp tấn công theo thời điểm bạn vào phòng.
+- **Castle** có hai tầng trong cùng một scene. Hoàn thành các phòng ở tầng trên để mở đường xuống Castle B2. Sau khi vượt qua các phòng ở B2, đi qua cổng sương để lên [Summit](levels/level_1/castle_summit.tscn).
 
-## Chạy project
-
-1. Clone repository:
-
-   ```bash
-   git clone https://github.com/Deltaruneman/ProjectVNG.git
-   cd ProjectVNG
-   ```
-
-2. Mở Godot Project Manager và chọn **Import**.
-3. Chọn file `project.godot` trong thư mục project.
-4. Mở project bằng Godot 4.7.
-5. Nhấn **F6** để chạy scene hiện tại hoặc **F5** để chạy project từ scene chính.
-
-Scene chính được cấu hình tại:
-
-```text
-levels/level_1/basement_full.tscn
-```
+Bạn bắt đầu với **3 điểm kỹ năng** và nhận thêm **3 điểm mỗi lần lên cấp**.
+Mở sách kỹ năng để nâng chỉ số và học chiêu theo bốn hệ **Gió, Lửa, Băng, Sét**.
+Các chiêu đã học tự gắn vào hai ô `Z` và `X` theo hệ vũ khí đang dùng.
 
 ## Điều khiển
 
-Đây là defaults trong `project.godot`; GameSettings có thể nạp phím tùy chỉnh từ settings riêng.
+Đây là phím mặc định trong [project.godot](project.godot). Để xem hoặc đổi phím,
+vào **Cài đặt → Điều khiển** rồi chọn **Áp dụng** để lưu.
 
-| Hành động | Phím |
-|---|---|
-| Di chuyển | `W` `A` `S` `D` hoặc phím mũi tên |
-| Nhảy | `Space` |
-| Tấn công | `J` hoặc chuột trái |
-| Nhặt / giữ đối tượng | `K` |
-| Thi triển kỹ năng 1–4 | `Z` `X` `C` `V`; nhấn để chọn và thi triển, giữ để ngắm chuột rồi thả |
-| Thi triển ô kỹ năng đang chọn (phím phụ) | `U` |
-| Ném vũ khí chính ở dạng thường | `E`; ngắm theo chuột, tối đa 7 m |
-| Thi triển tuyệt kỹ đã chọn khi Nộ đầy | `R` |
-| Mở cây kỹ năng | `T` |
-| Dash / parry | `Shift` / `L` hoặc chuột phải |
+| Hành động | Phím hoặc chuột |
+| --- | --- |
+| Di chuyển | `W` `A` `S` `D` hoặc các phím mũi tên |
+| Tấn công liên tục | Giữ `J` hoặc chuột trái |
+| Lướt | `Shift` hoặc `K` |
+| Đỡ đòn | `L` hoặc chuột phải |
+| Dùng kỹ năng | `Z` hoặc `X` cho từng ô, `U` cho ô đang chọn |
+| Dùng tuyệt kỹ đã mở khóa | `C` khi đầy Nộ và chiêu đã hồi |
+| Ném vũ khí chính ở dạng thường | `E` |
+| Nhấc hoặc ném vật thể | `G` |
 | Tương tác | `F` |
-| Camera / thả con trỏ | Chuột + wheel / giữ `Alt` |
-| Pause và settings | `Esc` |
+| Dùng vật phẩm nhanh | `Q` |
+| Mở túi đồ hoặc sách kỹ năng | `B` mở túi, `T` mở sách |
+| Mở rộng hoặc thu gọn bản đồ sau phần hướng dẫn | `M` |
+| Tạm dừng khi đang chơi | `Tab` hoặc `Esc` |
+| Chuyển tiếp hội thoại | `Enter`, `Space`, `X` hoặc chuột trái |
 
-## Cấu trúc thư mục
+**Khi dùng kỹ năng**, nhấn nhanh để tự ngắm mục tiêu gần nhất hoặc giữ phím
+để ngắm bằng chuột rồi thả. Trong hội thoại, game tạm dừng và `X` dùng để đọc tiếp.
 
-```text
-.
-├── assets/                 # Runtime art, audio, effects, mesh và animation
-│   ├── vendor/             # Nguồn các gói bên thứ ba
-│   └── effects/            # Hiệu ứng tích hợp và sprite hiệu ứng
-├── levels/                 # Các màn chơi
-├── scenes/
-│   ├── player/             # Scene, animation và state của Foxy
-│   ├── enemies/            # Scene và logic của kẻ địch
-│   ├── objects/            # Vật thể tương tác và môi trường
-│   └── camera/             # Camera của màn chơi
-├── scripts/
-│   ├── fsm/                # Finite State Machine dùng chung
-│   └── *.gd                # Character, collision area và tiện ích
-├── tools/                  # Script hỗ trợ tạo dữ liệu trong editor
-├── project.godot          # Cấu hình project và input
-└── run.res                # Tài nguyên chạy thử
+**Trên màn hình cảm ứng**, dùng cần điều khiển bên trái để di chuyển. Giữ **ĐÁNH**
+để tấn công liên tục, kéo để chỉnh hướng. Các nút **DÙNG** và **MANG** xuất hiện
+theo ngữ cảnh.
+
+## Dành cho người phát triển
+
+| Thư mục | Nội dung |
+| --- | --- |
+| [levels/level_1/](levels/level_1/) và [levels/objects/](levels/objects/) | Bản đồ, phòng, cửa, checkpoint và cơ chế chuyển tầng |
+| [scenes/player/](scenes/player/) và [scenes/enemies/](scenes/enemies/) | Nhân vật, trạng thái chiến đấu, quái và boss |
+| [scripts/](scripts/) và [scripts/autoload/](scripts/autoload/) | Logic dùng chung, tiến trình, lưu game, cài đặt và nhạc nền |
+| [ui/](ui/) và [dialog/](dialog/) | Menu, HUD, bản đồ, điều khiển cảm ứng và hội thoại |
+| [assets/](assets/) | Đồ họa, âm thanh, hiệu ứng và tài nguyên bên thứ ba |
+| [tests/](tests/) và [tools/](tools/) | Scene kiểm thử và công cụ hỗ trợ phát triển |
+
+### Chạy thử và xuất game
+
+**F6** chạy scene đang mở. Khi chạy trực tiếp một màn bằng `--scene`,
+[GameManager](scripts/autoload/game_manager.gd) bỏ qua việc khôi phục vị trí checkpoint
+lúc khởi động. Game vẫn có thể ghi tiến trình. Dùng **F5** để kiểm tra luồng từ menu.
+
+Trên Windows, chạy lệnh sau từ thư mục gốc để tạo bản sao có dữ liệu người dùng riêng.
+Thay đường dẫn mẫu bằng đường dẫn đến Godot trên máy của bạn.
+
+```powershell
+.\tools\run_visual_trial.ps1 -PrepareOnly -GodotPath "C:\Godot\Godot_v4.7.2-stable_win64.exe"
 ```
 
-## Kiến trúc gameplay
+Với `-PrepareOnly`, [script](tools/run_visual_trial.ps1) chỉ tạo bản sao.
+Tìm đường dẫn trong trường `project` của kết quả rồi mở `project.godot` tại đó.
 
-Nhân vật và kẻ địch kế thừa từ các lớp dùng chung trong `scripts/`:
+Để xuất game, vào **Project → Export** và chọn một trong bốn [preset](export_presets.cfg)
+cho Web, Linux, Windows Desktop hoặc Android. Chọn lại đường dẫn đầu ra trên máy của bạn.
 
-- `BaseCharacter`: chuyển hướng, di chuyển, trọng lực, animation và tương tác
-  cơ bản.
-- `EnemyCharacter`: hành vi chung của kẻ địch.
-- `FSM` / `State`: quản lý các trạng thái như idle, run, jump, attack, hurt và
-  dead.
-- `HitArea3D` / `HurtArea3D`: tách vùng tấn công và vùng nhận sát thương.
+### Phạm vi đã kiểm thử
 
-Khi thêm một trạng thái mới, nên đặt script trong thư mục `states/` tương ứng
-và đăng ký node state trong scene nhân vật.
+- [Kiểm thử màn chơi và hội thoại](specs/001-integrate-basement-stage/validation.md) ghi nhận 41/41 kiểm tra đạt trên Windows ngày 15/12/2026 cho các tình huống hội thoại, tạm dừng đợt quái và chuyển cảnh.
+- [Kiểm thử cảm ứng và Web](specs/002-mobile-controls/validation.md) ghi nhận các lần chạy trên Windows và Edge giả lập Android. Các kết quả này chưa bao phủ toàn bộ hành trình từ đầu đến cuối hay trải nghiệm trên thiết bị Android và iPhone thật.
 
-## Tài liệu asset
+### Đóng góp và giấy phép
 
-- [Hướng dẫn animation chung](assets/sprites/ANIMATION_GUIDE.md)
-- [Animation của Pelican](assets/monsters/pelican/ANIMATION.md)
+Đọc [quy ước dự án](.specify/memory/constitution.md) và [hướng dẫn làm việc](AGENTS.md)
+trước khi sửa. Trao đổi với người phụ trách hệ thống liên quan, ghi lại thay đổi và
+kết quả kiểm thử trong [nhật ký dự án](docs/project-changes-2026-11-14.txt).
 
-- [Animation của Foxy](assets/foxy/fox_hat/README.md)
-
-## Đóng góp
-
-1. Tạo một branch mới cho thay đổi của bạn.
-2. Giữ đúng quy ước thư mục và naming hiện có.
-3. Mở project bằng Godot và chạy scene chính để kiểm tra.
-4. Gửi pull request kèm mô tả thay đổi và cách kiểm thử.
-
-## Giấy phép
-
-Project chưa khai báo giấy phép phân phối. Không sử dụng lại code hoặc asset
-cho mục đích khác nếu chưa được chủ project cho phép.
- 
-
-
-## Phạm vi gameplay hiện tại — 2026-11-26
-
-Tuyến đang giữ: `basement_full.tscn` ↔ `basement_b3.tscn` ↔ `garden.tscn` ↔ `castle.tscn`. B3 được giữ theo xác nhận của chủ dự án vì đang nối với Garden. Các scene khởi đầu/bản phác thảo cũ ngoài tuyến được dọn theo manifest trong `docs/validation/gameplay-cleanup-2026-11-26/`.
-
-Nhân vật quay theo hướng di chuyển; kỹ năng nhắm bằng chuột khi nhấn nhanh hoặc giữ rồi thả. Kỹ năng mặc định ném vũ khí thẳng theo chuột tối đa 7 m, dừng ở vật cản hoặc địch rồi rơi cắm xuống đất; F để nhặt lại. Cửa sổ cài đặt không còn lựa chọn góc camera. Bản sao phục hồi cho phần dọn file nằm ở đường dẫn ghi trong `cleanup-manifest.json`, ngoài project.
+Kho mã chưa có giấy phép chung cho toàn dự án. Một số gói trong [assets/vendor/](assets/vendor/)
+có giấy phép riêng. Hãy kiểm tra điều khoản của từng gói và xin phép chủ sở hữu
+trước khi sử dụng lại nội dung chưa được cấp phép.
