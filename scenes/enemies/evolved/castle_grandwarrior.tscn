@@ -7,7 +7,7 @@
 script = ExtResource("combat")
 archetype = "warrior"
 evolved_phase_role = "knight"
-max_health = 30
+max_health = 27
 attack_damage = 2.0
 movement_speed = 5
 attack_range = 3

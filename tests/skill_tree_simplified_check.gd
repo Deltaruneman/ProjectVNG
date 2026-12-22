@@ -69,11 +69,11 @@ func run() -> void:
 		menu._refresh()
 		var short_name: String = menu._form_data(form).short
 		await choose(short_name)
-		check(GameManager.weapon_form == form and GameManager.skill_points == 19, form + " form chosen via book costs1SP")
+		check(GameManager.weapon_form == form and GameManager.skill_points == 20, form + " form chosen via book is free")
 		check(GameManager.weapon_evolution_tier() == 1 and GameManager.inventory.weapon_evolution_tier == 1 and player.sprite.texture == VISUALS.sheet(form,1), form + " form immediately changes Player/weapon to tier2")
 		check(GameManager.selected_ultimate_skill == "" and GameManager.active_skill_loadout() == ["", ""], form + " selection does not invent learned skills")
 		var nodes := skill_nodes()
-		check(nodes.size() == 3 and menu._active_graph._nodes.size() == 5, form + " book has exactly3 skills without side purchases")
+		check(nodes.size() == 3 and menu._active_graph._nodes.size() == 7, form + " book shows the element, three active skills and three passives")
 		check(not nodes[0].locked and nodes[1].locked and nodes[2].locked, form + " prerequisite locks follow three-skill chain")
 		for id in ["active_%s_3" % form, "active_%s_4" % form, "ultimate_%s_1" % form]:
 			check(not GameManager.can_purchase_skill(id) and not GameManager.spend_skill_point(id), id + " retired purchase rejected")
@@ -81,17 +81,17 @@ func run() -> void:
 		var first := "active_%s_1" % form
 		var second := "active_%s_2" % form
 		var ultimate := "ultimate_%s_2" % form
-		check(GameManager.skill_points == 18 and GameManager.active_skill_loadout() == [first,""], form + " first skill auto equipsZ with exact cost")
+		check(GameManager.skill_points == 19 and GameManager.active_skill_loadout() == [first,""], form + " first skill auto equipsZ with exact cost")
 		check(player.get_active_skill_id_for_slot(1) == first and player.get_active_skill_id_for_slot(2) == "", form + " actual Player routesZ without slot picker")
 		await choose(menu.ACTIVE_SHORT_NAMES[form][1])
-		check(GameManager.skill_points == 17 and GameManager.active_skill_loadout() == [first,second], form + " second skill auto equipsX")
+		check(GameManager.skill_points == 18 and GameManager.active_skill_loadout() == [first,second], form + " second skill auto equipsX")
 		check(player.get_active_skill_id_for_slot(2) == second and not GameManager.equip_active_skill(first,1), form + " actual Player routesX and refuses swapping")
-		GameManager.skill_points = 3
-		check(not GameManager.spend_skill_point(ultimate), form + " ultimate still needs4SP")
-		GameManager.skill_points = 17
+		GameManager.skill_points = 1
+		check(not GameManager.spend_skill_point(ultimate), form + " ultimate needs 2 SP")
+		GameManager.skill_points = 18
 		menu._refresh()
 		await choose(menu.ULTIMATE_SHORT_NAMES[form][1])
-		check(GameManager.skill_points == 13 and GameManager.selected_ultimate_skill == ultimate, form + " ultimate auto equipsC with exact cost")
+		check(GameManager.skill_points == 16 and GameManager.selected_ultimate_skill == ultimate, form + " ultimate auto equipsC with exact cost")
 		check(GameManager.weapon_evolution_tier() == 2 and player.sprite.texture == VISUALS.sheet(form,2), form + " ultimate immediately changes Player to tier3")
 		check(not GameManager.can_purchase_skill(ultimate) and not GameManager.select_ultimate_skill("ultimate_" + form + "_1"), form + " no repeat spend or retired ultimate selection")
 		player.rage = player.MAX_RAGE
@@ -99,31 +99,38 @@ func run() -> void:
 		check(player._is_ultimate_ready(ultimate), form + " retainedC is ready with existing rage/cooldown rules")
 		GameManager.save_game()
 		GameManager.load_game()
-		check(GameManager.skill_points == 13 and GameManager.selected_ultimate_skill == ultimate and GameManager.active_skill_loadout() == [first,second] and GameManager.weapon_evolution_tier() == 2, form + " save/load retains all three fixed slots/tier")
+		check(GameManager.skill_points == 16 and GameManager.selected_ultimate_skill == ultimate and GameManager.active_skill_loadout() == [first,second] and GameManager.weapon_evolution_tier() == 2, form + " save/load retains all three fixed slots/tier")
 		# Deliberately nonzero ranks/equipment/buff distinguish each scaling formula.
-		GameManager.skill_allocations["char_element"] = 2
-		GameManager.skill_allocations["char_crit"] = 3
+		var focus_id := "passive_%s_focus" % form
+		for node in menu._active_graph._nodes:
+			if node.get_meta("passive_id", "") == focus_id:
+				menu._on_skill_node_activated(node)
+				menu._confirm_selected_node_action()
+				break
+		await frames()
+		check(GameManager.passive_rank(form, "focus") == 1 and GameManager.skill_points == 15, form + " buys projectile passive via book")
+		var original_weapon: String = GameManager.inventory.equipped.main
+		check(GameManager.equip_item(GameManager.grant_item("sword")), form + " equip fractional tier 2 weapon")
 		var charm_uid := GameManager.inventory.grant("charm")
 		check(GameManager.inventory.equip(charm_uid), form + " equip +1 elemental damage charm")
 		player._temp_attack_bonus += 2
 		player._apply_skill_bonuses()
-		var attack: int = player.attack_damage
+		var attack := player.skill_attack_power()
 		var first_text := DESCRIPTIONS.describe(first,player)
 		var second_text := DESCRIPTIONS.describe(second,player)
 		var ultimate_text := DESCRIPTIONS.describe(ultimate,player)
-		check(first_text.contains("Sát thương: %d (" % (10*player.scaled_skill_damage(attack+5,form))) and first_text.contains("Sắc Bén"), form + " projectile description includes actual ATK/element/sharpness/equipment/buff scale")
+		check(first_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(player.scaled_skill_damage(attack + (0.2 if form == "wind" else 0.3), form))) and first_text.contains("nội tại Z"), form + " projectile description includes actual ATK/element/sharpness/equipment/buff scale")
 		if form == "wind":
 			check(second_text.contains("Tăng 10 Tấn công") and not second_text.contains("Sát thương:"), "Wind buff described as buff, not damage")
 		else:
-			check(second_text.contains("Sát thương: %d (" % (20*player.scaled_skill_damage(attack+2,form))) and not second_text.contains("Sắc Bén"), form + " X description multiplies rank/gear bonus in correct order")
+			check(second_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(2 * player.scaled_skill_damage(attack, form))) and not second_text.contains("Sắc Bén"), form + " X description multiplies rank/gear bonus in correct order")
 		var multiplier := 4 if form == "fire" else (1 if form == "wind" else 2)
-		check(ultimate_text.contains("Sát thương: %d (" % (10*player.scaled_skill_damage(attack*multiplier,form))) and not ultimate_text.contains("Cộng Hưởng") and ultimate_text.contains("100 Nộ"), form + " C description uses actual ultimate multiplier/flat bonus without character element rank")
+		check(ultimate_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(player.scaled_skill_damage(attack*multiplier, form))) and not ultimate_text.contains("Cộng Hưởng") and ultimate_text.contains("100 Nộ"), form + " C description uses actual ultimate multiplier/flat bonus without character element rank")
 		for id in [first,second,ultimate]:
 			check(DESCRIPTIONS.describe(id,player).contains("Hồi chiêu:") and DESCRIPTIONS.describe(id,player).length() < 500, id + " concise numeric cooldown description")
 		# Restore test-only ranks/buff/equipment without affecting recorded SP expectations.
-		GameManager.skill_allocations.erase("char_element")
-		GameManager.skill_allocations.erase("char_crit")
 		GameManager.unequip_item("charm")
+		GameManager.equip_item(original_weapon)
 		player._temp_attack_bonus -= 2
 		player._temp_speed_bonus = 0.0
 		player._apply_skill_bonuses()
@@ -134,19 +141,25 @@ func run() -> void:
 				get_viewport().size = viewport_size
 				menu._layout_book()
 				await frames(12)
-				for node in skill_nodes():
+				for node in menu._active_graph._nodes:
 					check(get_viewport().get_visible_rect().encloses(node.get_global_rect()), "book skill in bounds " + str(viewport_size) + " " + node.title_text)
 				get_viewport().get_texture().get_image().save_png("user://tree-" + str(viewport_size.x) + ".png")
 				for node in skill_nodes():
 					if str(node.get_meta("guided_skill_id", "")) == ultimate:
 						menu._on_skill_node_activated(node)
-						check(menu._description_body.text.contains("4 × Tấn công") and menu._description_body.text.contains("100 HP"), "selected fire ultimate shows readable scaling/cost at " + str(viewport_size))
+						check(menu._description_body.text.contains("4 × Công kỹ năng") and menu._description_body.text.contains("100 HP"), "selected fire ultimate shows readable scaling/cost at " + str(viewport_size))
 				await frames()
 				get_viewport().get_texture().get_image().save_png("user://description-" + str(viewport_size.x) + ".png")
 				menu._refresh()
 			get_viewport().size = Vector2i(1280,720)
 		GameManager.reset_skill_tree()
-		check(GameManager.skill_points == 20 and player.sprite.texture == VISUALS.DEFAULT and GameManager.selected_ultimate_skill == "", form + " respec refunds exact7SP and restores neutral")
+		check(GameManager.skill_points == 20 and player.sprite.texture == VISUALS.DEFAULT and GameManager.selected_ultimate_skill == "", form + " respec refunds 5 SP and restores neutral")
+	menu._turn_to_tab("character")
+	await frames(45)
+	check(menu._active_graph == null and not menu._confirm_button.visible and menu._description_body.text.contains("1 SP"), "read-only character stats replace the purchasing graph")
+	get_viewport().get_texture().get_image().save_png("user://growth-character.png")
+	menu._turn_to_tab("weapon")
+	await frames(45)
 	# Authored old-save fixture: two removed actives, old ultimate and one side evolution.
 	GameManager.weapon_form = "fire"
 	GameManager.skill_points = 10
@@ -159,17 +172,17 @@ func run() -> void:
 	GameManager._checkpoint_progress = GameManager._capture_checkpoint_progress()
 	GameManager.save_game()
 	GameManager.load_game()
-	check(GameManager.skill_points == 19 and GameManager.total_skill_points() == 27, "old save refunds exactly9SP and retains total27")
-	check(GameManager.skill_allocations.size() == 5 and GameManager.skill_allocations.has("char_health") and GameManager.unlocked_skills.size() == 3, "old save preserves character/retained skills and removes retired purchases")
+	check(GameManager.skill_points == 23 and GameManager.total_skill_points() == 27, "old save refunds 13 SP and retains total27")
+	check(GameManager.skill_allocations.size() == 4 and not GameManager.skill_allocations.has("char_health") and GameManager.unlocked_skills.size() == 3, "old save preserves active skills and removes retired purchases")
 	check(GameManager.selected_ultimate_skill == "ultimate_fire_2" and GameManager.active_skill_loadout() == ["active_fire_1","active_fire_2"], "old swapped slots/ultimate normalize toZXC")
 	check(GameManager.flags.get("unrelated_fixture_flag",false), "unrelated save flags preserved")
 	GameManager.save_game()
 	GameManager.load_game()
-	check(GameManager.skill_points == 19 and GameManager.total_skill_points() == 27, "saved migration cannot refund twice")
+	check(GameManager.skill_points == 23 and GameManager.total_skill_points() == 27, "saved migration cannot refund twice")
 	GameManager._restore_checkpoint_progress()
-	check(GameManager.skill_points == 19 and GameManager.total_skill_points() == 27 and player.sprite.texture == VISUALS.sheet("fire",2), "old room-entry snapshot normalizes/refunds exact once and publishes appearance")
+	check(GameManager.skill_points == 23 and GameManager.total_skill_points() == 27 and player.sprite.texture == VISUALS.sheet("fire",2), "old room-entry snapshot normalizes/refunds exact once and publishes appearance")
 	GameManager._restore_checkpoint_progress()
-	check(GameManager.skill_points == 19 and GameManager.total_skill_points() == 27, "repeated checkpoint restore cannot accumulate refunds")
+	check(GameManager.skill_points == 23 and GameManager.total_skill_points() == 27, "repeated checkpoint restore cannot accumulate refunds")
 	GameManager.reset_skill_tree()
 	check(GameManager.skill_points == 27, "respec after migration returns retained spending without double refund")
 	GameManager.skill_points = 4

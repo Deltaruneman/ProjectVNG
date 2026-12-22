@@ -379,7 +379,7 @@ func _update_final_hour(delta: float) -> void:
 		var safe: bool = _hero.is_on_floor() and _effects.flat_distance(_hero.global_position, mark_position(_final_mark)) <= 1.6
 		_effects.spawn_fx(&"last_hour_burst", global_position, 0.29, 1.1)
 		if not safe:
-			strike(0.86, &"", false)
+			_strike_max_health(0.86, &"", false)
 		_touching = _occupied_mark()
 		_final_mark = -1
 		_attack_wait = 2.0
@@ -387,11 +387,16 @@ func _update_final_hour(delta: float) -> void:
 
 
 func strike(percent: float, status: StringName = &"", grounded := true) -> bool:
+	return _strike_max_health(percent * CASTLE_MOB_BALANCE.multiplier(self), status, grounded)
+
+
+# Final Hour already specifies its final fraction of max HP.
+func _strike_max_health(percent: float, status: StringName, grounded: bool) -> bool:
 	if not active or _hero.health <= 0.0 or (grounded and not _hero.is_on_floor()):
 		return false
 	var previous := _hero.health
 	var hurt := _hero.get_node("Direction/HurtArea3D") as HurtArea3D
-	hurt.take_damage((_hero.global_position - global_position).normalized(), _hero.max_health * percent * CASTLE_MOB_BALANCE.multiplier(self), self)
+	hurt.take_damage((_hero.global_position - global_position).normalized(), _hero.max_health * percent, self)
 	if _hero.health >= previous:
 		return false
 	match status:

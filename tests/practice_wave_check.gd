@@ -11,7 +11,7 @@ func run() -> void:
 	manager.stage_changed.connect(_quiet_mentor)
 	root.get_node("SaveSystem").save_path = "user://n197-practice.json"
 	manager.reset()
-	manager.skill_points = 3
+	manager.skill_points = manager.PROGRESSION.INITIAL_SKILL_POINTS
 	manager.flags["story_possession"] = true
 	manager.flags["story_basement_practice"] = true
 	await boot()
@@ -31,6 +31,14 @@ func run() -> void:
 	await key(KEY_J)
 	await ticks(60)
 	check(lesson.step == 0 and not lesson._spawner._started, "out-of-order input and empty attack cannot skip steps or spawn enemies")
+	# The nearby NPC can answer the out-of-order F input. Finish the dialogue
+	# before measuring travel, because Dialogic owns movement while speaking.
+	for i in 12:
+		if root.get_node("Dialogic").current_timeline == null:
+			break
+		await key(KEY_SPACE)
+		await ticks(10)
+	check(lesson._playable(), "dialogue returned movement control")
 	Input.action_press("right")
 	for i in 180:
 		await ticks(1)
@@ -87,7 +95,7 @@ func run() -> void:
 	check(lesson.step == 5 and not lesson._hud.visible and not lesson._spawner._started, "book opening alone is insufficient and never starts wave")
 	await buy(book,"Kiếm Gió")
 	await buy(book,"Phi Dao Gió")
-	check(manager.weapon_form == "wind" and manager.unlocked_skills.has("active_wind_1"), "native book confirmation learns form and first spell using existing SP")
+	check(manager.skill_points == 0 and manager.weapon_form == "wind" and manager.unlocked_skills.has("active_wind_1"), "native book confirmation learns form and first spell using existing SP")
 	await key(KEY_T)
 	for i in 150:
 		await ticks(1)
@@ -113,7 +121,7 @@ func run() -> void:
 	check(lesson.step == 13, "previously claimed chest leads to inventory lesson")
 	await key(KEY_B)
 	await ticks(8)
-	check(InventoryMenu.is_open and lesson.step == 13, "native B opens inventory without advancing until closed")
+	check(root.get_node("InventoryMenu").is_open and lesson.step == 13, "native B opens inventory without advancing until closed")
 	await key(KEY_B)
 	await ticks(12)
 	if lesson.step != 7:
@@ -218,10 +226,10 @@ func run() -> void:
 	manager.weapon_form = ""
 	await manager.change_stage(PATH,"f1_start",false)
 	await boot(false)
-	check(lesson.step == 5 and manager.total_skill_points() == 2, "legacy missing-SP save receives only2point learning minimum")
+	check(lesson.step == 5 and manager.total_skill_points() == 1, "legacy missing-SP save receives only one point as the learning minimum")
 	await manager.change_stage(PATH,"f1_start",false)
 	await boot(false)
-	check(manager.total_skill_points() == 2, "legacy learning repair cannot accumulate SP on reload")
+	check(manager.total_skill_points() == 1, "legacy learning repair cannot accumulate SP on reload")
 	await key(KEY_T)
 	await ticks(30)
 	await key(KEY_T)

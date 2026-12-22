@@ -314,7 +314,7 @@ func _update_hud() -> void:
 		Lesson.BOOK:
 			title = "Mở Sách"
 			hint = "Học phép theo ô sáng, rồi đóng sách."
-			if _first_skill().is_empty() and GameManager.skill_points < (2 if GameManager.weapon_form.is_empty() else 1):
+			if _first_skill().is_empty() and GameManager.skill_points < 1:
 				hint = "Hoàn điểm trong Sách để học phép."
 			action = "skill_tree"
 		Lesson.CAST:
@@ -371,8 +371,8 @@ func _process(delta: float) -> void:
 				if skill_tree.has_method("begin_guided_upgrade_tutorial"):
 					_guided_book_tutorial_started = skill_tree.call("begin_guided_upgrade_tutorial")
 		# Preserve the existing starting budget; repair only old unprogressed saves
-		# missing the minimum two total points required for form + first spell.
-		var missing := maxi(0, 2 - GameManager.total_skill_points())
+		# missing the point required for the first spell.
+		var missing := maxi(0, GameManager.PROGRESSION.INITIAL_SKILL_POINTS - GameManager.total_skill_points())
 		if missing > 0:
 			GameManager.skill_points += missing
 			GameManager.skill_progress_changed.emit()

@@ -62,7 +62,6 @@ func mobile_checks() -> void:
 		check(controls.get_movement_vector() == Vector2.ZERO and Vector2(player.velocity.x,player.velocity.z).length() < 0.01,"touch-only release stops actual Player")
 	player.position = initial_position
 	await frames(3)
-	player._melee_pointer_input = false
 	var dummy := preload("res://scenes/enemies/training_dummy.tscn").instantiate() as EnemyCharacter
 	dummy.position = Vector3(0,0,-1.7)
 	add_child(dummy)

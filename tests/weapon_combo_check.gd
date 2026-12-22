@@ -163,7 +163,7 @@ func _ready() -> void:
 		return
 	for kind: String in ["sword", "axe", "spear", "dagger"]:
 		await fresh(kind)
-		var count: int = {"sword":3,"axe":3,"spear":4,"dagger":1}[kind]
+		var count: int = {"sword":3,"axe":3,"spear":4,"dagger":3}[kind]
 		await click()
 		var first_phase := 7 if count > 1 else 6
 		check(await phase(first_phase), kind + " first click completes one strike")
@@ -360,14 +360,11 @@ func _spear_fx_direction_check() -> void:
 
 func _stamina_checks() -> void:
 	await fresh("sword")
-	for existing_hud: Node in get_tree().get_nodes_in_group("hud"):
-		existing_hud.hide()
-	var hud := preload("res://ui/hud.tscn").instantiate() as PlayerHUD
-	add_child(hud)
+	var hud := player.get_node("Hud") as PlayerHUD
 	await frames(2)
 	var bar := hud.get_node("StaminaBar") as ProgressBar
 	check(bar.max_value == Player.MAX_STAMINA and bar.value == Player.MAX_STAMINA and not bar.visible, "full stamina bar hides beside health")
-	var skill_bar := hud.get_node("SkillBar") as Control
+	var skill_bar := hud._skill_bar_frame
 	check(bar.offset_bottom < skill_bar.offset_top and is_equal_approx(bar.offset_left, skill_bar.offset_left), "stamina bar sits directly above centered skill bar")
 	Input.action_press("dash")
 	await frames(3)
@@ -376,18 +373,18 @@ func _stamina_checks() -> void:
 	check(player.fsm.current_state == player.fsm.states.dash, "dash state starts")
 	check(bar.visible and bar.value <= 80.0, "spent stamina appears below health")
 	await capture("stamina-dash-hud")
-	hud.queue_free()
-	await frames(2)
-	await fresh("sword")
+	await frames(50)
+	player.stamina = Player.MAX_STAMINA
 	player.parry_cooldown_timer = 0.0
 	Input.action_press("parry")
 	await frames(3)
 	Input.action_release("parry")
 	check(is_equal_approx(player.stamina, 85.0) and player.fsm.current_state == player.fsm.states.parry, "parry spends 15 stamina")
-	await fresh("sword")
+	await frames(45)
+	player.stamina = Player.MAX_STAMINA
 	await _charge()
-	check(state.get("_phase") == 2 and is_equal_approx(player.stamina, 75.0), "charged attack spends 25 stamina")
-	await fresh("sword")
+	check(is_equal_approx(player.stamina, 100.0), "held normal attacks do not consume stamina")
+	await frames(80)
 	player.stamina = 10.0
 	player._stamina_regen_delay = 5.0
 	player.dash_cooldown_timer = 0.0
@@ -401,7 +398,7 @@ func _stamina_checks() -> void:
 	Input.action_release("parry")
 	check(player.fsm.current_state != player.fsm.states.parry and is_equal_approx(player.stamina, 10.0), "insufficient stamina blocks parry")
 	await _charge()
-	check(state.get("_phase") == 1 and is_equal_approx(player.stamina, 10.0), "insufficient stamina turns charge hold into normal strike")
+	check(player.fsm.current_state == state and is_equal_approx(player.stamina, 10.0), "normal attacks work at low stamina")
 	player.stamina = 50.0
 	player._stamina_regen_delay = Player.STAMINA_REGEN_DELAY
 	player._update_stamina(1.19)
@@ -409,13 +406,15 @@ func _stamina_checks() -> void:
 	player._stamina_regen_delay = 0.0
 	player._update_stamina(0.4)
 	check(is_equal_approx(player.stamina, 55.0), "stamina regenerates at 12.5 per second")
-	await frames(2)
-	await fresh("sword")
+	await frames(80)
+	player.invincible = false
 	player.stamina = Player.STAMINA_DASH_COST
-	var paid_last_stamina := player.try_spend_stamina(Player.STAMINA_DASH_COST)
-	player._stamina_regen_delay = 2.0
-	check(not paid_last_stamina and player.stamina == 0.0 and player.stamina_exhausted, "spending to zero triggers exhaustion and refuses final action")
-	await frames(2)
+	player._stamina_regen_delay = 1.0
+	Input.action_press("dash")
+	await frames(3)
+	Input.action_release("dash")
+	check(player.fsm.current_state == player.fsm.states.dash and player.stamina == 0.0 and player.invincible, "last 20 stamina buys a real dash")
+	await frames(13)
 	var exhausted_state: Node = player.fsm.states.staminaexhausted
 	check(player.fsm.current_state == exhausted_state and not player._can_start_skill_cast() and not player.can_interact(), "exhaustion enters locked state and blocks skill/interact")
 	var start_position := player.global_position

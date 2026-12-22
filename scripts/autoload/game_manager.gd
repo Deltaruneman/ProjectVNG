@@ -794,6 +794,12 @@ func reward_hidden_chest(chest_id: String) -> bool:
 	return award_experience(PROGRESSION.EXP_PER_POINT, "hidden_chest:%s" % chest_id)
 
 
+func passive_rank(form: String, key: String) -> int:
+	if form != weapon_form or form not in PROGRESSION.FORMS:
+		return 0
+	return clampi(int(skill_allocations.get("passive_%s_%s" % [form, key], 0)), 0, PROGRESSION.PASSIVE_RANKS)
+
+
 func skill_point_cost(node_id: String) -> int:
 	var data := PROGRESSION.definition(node_id)
 	if data.is_empty():
@@ -877,6 +883,13 @@ func _normalize_elemental_progress() -> void:
 	for raw_id: Variant in skill_allocations.keys():
 		var id := str(raw_id)
 		if not PROGRESSION.is_retired(id):
+			# Old saves paid for the element and a more expensive ultimate.
+			if id.begins_with("form_") or id.begins_with("ultimate_"):
+				var paid := int(skill_spending.get(id, skill_allocations[raw_id]))
+				var price := skill_point_cost(id)
+				if paid > price:
+					skill_points += paid - price
+					skill_spending[id] = price
 			continue
 		skill_points += maxi(0, int(skill_spending.get(id, skill_allocations[raw_id])))
 		skill_allocations.erase(raw_id)
@@ -992,7 +1005,7 @@ func new_game() -> void:
 	SaveSystem.delete_save()
 	reset()
 	_booted = true    # nothing left to continue
-	# A fresh level-1 run starts with the three points awarded for its first level.
+	# A fresh level-1 run starts with one point for the first spell.
 	skill_points = PROGRESSION.INITIAL_SKILL_POINTS
 	_checkpoint_progress = _capture_checkpoint_progress()
 	_publish_skill_progress()

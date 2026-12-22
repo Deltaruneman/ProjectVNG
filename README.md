@@ -29,9 +29,11 @@ Dùng **Godot 4.7.2** để khớp với phiên bản nhóm đã kiểm thử. D
 - **Garden** có điểm nghỉ để chuyển giữa ngày và đêm. Một số loại quái thay đổi tốc độ và nhịp tấn công theo thời điểm bạn vào phòng.
 - **Castle** có hai tầng trong cùng một scene. Hoàn thành các phòng ở tầng trên để mở đường xuống Castle B2. Sau khi vượt qua các phòng ở B2, đi qua cổng sương để lên [Summit](levels/level_1/castle_summit.tscn).
 
-Bạn bắt đầu với **3 điểm kỹ năng** và nhận thêm **3 điểm mỗi lần lên cấp**.
-Mở sách kỹ năng để nâng chỉ số và học chiêu theo bốn hệ **Gió, Lửa, Băng, Sét**.
-Các chiêu đã học tự gắn vào hai ô `Z` và `X` theo hệ vũ khí đang dùng.
+Bạn bắt đầu với **1 SP** và nhận **1 SP mỗi lần lên cấp**. Chọn hệ miễn phí trong Sách rồi dùng điểm đầu tiên học `Z`. Sau đó bạn có thể mua nội tại hoặc học `X` với 1 SP. Tuyệt kỹ `C` cần `X` và 2 SP. Các chiêu tự trang bị khi học.
+
+Mỗi hệ có ba nội tại, mỗi nội tại có ba bậc giá 1 SP mỗi bậc. Ngoài nâng sát thương Z, Gió tăng tốc chạy và giúp hồi lướt khi kích dấu, Lửa tăng sát thương đòn thường lên mục tiêu cháy hoặc ít máu, Băng tăng thời gian đỡ và tạo giáp khi kích dấu, Sét tăng chí mạng và giúp hồi Z/X khi đánh chí mạng. Kích dấu bằng cách đánh trúng với Z rồi dùng đòn thường hoặc kỹ năng gây sát thương trong 4 giây.
+
+Từ cấp 2 đến 9, mỗi cấp tự cộng 5 HP tối đa và 1,5 sức đánh. Xem chỉ số ở trang Nhân vật. Hoàn điểm để đổi hệ vẫn giữ phần tăng theo cấp.
 
 ## Điều khiển
 
@@ -55,8 +57,18 @@ vào **Cài đặt → Điều khiển** rồi chọn **Áp dụng** để lưu.
 | Tạm dừng khi đang chơi | `Tab` hoặc `Esc` |
 | Chuyển tiếp hội thoại | `Enter`, `Space`, `X` hoặc chuột trái |
 
+**Khi đánh thường**, `J` và chuột trái đều tự nhắm. Nhân vật ưu tiên quái theo
+hướng di chuyển, rồi mới chọn quái gần nhất. Khi đứng yên, nhân vật chọn quái
+gần nhất trong tầm. Di chuột không đổi hướng chém.
+
+**Khi phòng thủ**, lướt để ngắt đòn đánh ngay hoặc nhấn đỡ khi nhát chém sắp kết thúc.
+Lướt tốn 20 thể lực, đỡ tốn 15. Nếu dùng hết thể lực, bạn vẫn hoàn thành động tác
+rồi mới kiệt sức trong một giây.
+
 **Khi dùng kỹ năng**, nhấn nhanh để tự ngắm mục tiêu gần nhất hoặc giữ phím
 để ngắm bằng chuột rồi thả. Trong hội thoại, game tạm dừng và `X` dùng để đọc tiếp.
+Khi thấy dấu nguyên tố trên đầu quái, hãy đánh thường vào quái đó trước khi dấu
+biến mất để gây thêm sát thương và hồi thể lực.
 
 **Trên màn hình cảm ứng**, dùng cần điều khiển bên trái để di chuyển. Giữ **ĐÁNH**
 để tấn công liên tục, kéo để chỉnh hướng. Các nút **DÙNG** và **MANG** xuất hiện

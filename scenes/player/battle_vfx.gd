@@ -99,6 +99,24 @@ static func melee_contact(player: Node3D, position: Vector3, form: String, direc
 	return effect
 
 
+static func critical_hit(player: Node3D, at: Vector3) -> void:
+	var fx := _spawn_pixelfx(player, "impacts/parry", at, "", Vector3.ZERO, 1.65)
+	if fx:
+		fx.name = "CriticalFlash"
+		var star := fx.get_child(0) as AnimatedSprite2D
+		star.offset.y += 32.0
+		star.speed_scale = 3.0
+
+
+static func combo_burst(player: Node3D, at: Vector3, form: String) -> void:
+	var fx := _spawn_pixelfx(player, "pickups/collect-burst", at, form, Vector3.ZERO, 1.35)
+	if fx:
+		fx.name = "ComboBurst"
+		var ring := fx.get_child(0) as AnimatedSprite2D
+		ring.modulate = {"wind": Color("66ffcc"), "ice": Color("77ceff"), "fire": Color("ff904c"), "lightning": Color("fff56c")}.get(form, Color.WHITE)
+		ring.speed_scale = 3.5
+
+
 static func enemy_death(enemy: Node3D) -> Node2D:
 	# Overlay owns this world anchor, so an enemy's queue_free never cuts it off.
 	var magical := "arcane/" in enemy.scene_file_path or "mage" in enemy.scene_file_path

@@ -90,16 +90,7 @@ const NORMAL_ATTACK_TRAITS := {
 	"lightning": "Đòn thường làm choáng 0,2 giây, tạm dừng hành động trong thời gian choáng.",
 	"wind": "Đòn thường và nhịp nghỉ cuối combo nhanh hơn 25%.",
 }
-const CHARACTER_NODES := [
-		{"id": "char_attack", "name": "Tấn Công", "short": "Tấn Công", "icon": "sword", "desc": "+5 sát thương đòn đánh thường mỗi cấp", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 0},
-		{"id": "char_crit", "name": "Sắc Bén", "short": "Sắc Bén", "icon": "spark", "desc": "+10 sát thương chiêu Z mỗi bậc", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 1},
-		{"id": "char_element", "name": "Cộng Hưởng", "short": "Cộng Hưởng", "icon": "spark", "desc": "Mỗi bậc: +10 sát thương chiêu Z; +20 sát thương chiêu X gây sát thương. Không tăng sát thương ultimate.", "branch": "Tấn công", "color": Color("ff9c73"), "max": 3, "req": 2},
-		{"id": "char_health", "name": "Sinh Lực", "short": "Sinh Lực", "icon": "heart", "desc": "+10 HP tối đa mỗi cấp. Giữ nguyên HP hiện tại khi nâng cấp.", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 0},
-		{"id": "char_heal", "name": "Hồi Phục", "short": "Hồi Phục", "icon": "leaf", "desc": "Tự hồi 10 máu sau mỗi 60 / 40 / 20 giây khi đang chơi, theo bậc 1 / 2 / 3.", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 3, "req": 1},
-		{"id": "char_parry", "name": "Phản Đòn", "short": "Phản Đòn", "icon": "shield", "desc": "Tăng 0,05 giây thời gian đỡ đòn mỗi cấp", "branch": "Phòng thủ", "color": Color("73d6c0"), "max": 2, "req": 2},
-		{"id": "char_dash", "name": "Bước Gió", "short": "Bước Gió", "icon": "boot", "desc": "Giảm 0,1 giây hồi chiêu lướt mỗi cấp", "branch": "Cơ động", "color": Color("e4cb78"), "max": 3, "req": 0},
-		{"id": "char_speed", "name": "Nhanh Nhẹn", "short": "Nhanh Nhẹn", "icon": "wing", "desc": "+0,5 m/s tốc độ di chuyển mỗi cấp", "branch": "Cơ động", "color": Color("e4cb78"), "max": 3, "req": 1},
-]
+const STATS := preload("res://scripts/combat_stats.gd")
 
 var _balance_label: Label
 var _progress: ProgressBar
@@ -213,7 +204,7 @@ func begin_guided_upgrade_tutorial() -> bool:
 	if _tab != "weapon":
 		_turn_to_tab("weapon")
 		return false
-	var required_points := 2 if GameManager.weapon_form.is_empty() else 1
+	var required_points := 1
 	if GameManager.skill_points < required_points:
 		return false
 	_guided_tutorial_active = true
@@ -930,18 +921,13 @@ func _refresh() -> void:
 
 func _build_weapon_tree() -> void:
 	var current_form: String = GameManager.weapon_form
-	if current_form == "":
-		_description_title.text = "DAO GĂM CƠ BẢN · CHỌN NGUYÊN TỐ"
-		_description_body.text = "Chọn nguyên tố để đổi ngay sang dạng tier 2. Mỗi nguyên tố có hai chiêu và một ultimate; chọn nguyên tố tốn 1 SP.\n\nCuộn để thu/phóng; chuột trái hoặc giữa để kéo cây."
-	else:
-		_description_title.text = "DAO GĂM · %s" % str(_form_data(current_form).short).to_upper()
-		_description_body.text = "Học lần lượt: chiêu 1 · Z (1 SP), chiêu 2 · X (1 SP), ultimate · C (4 SP). Tự trang bị khi học. Chọn nguyên tố đổi dạng tier 2; học ultimate đổi dạng tier 3. Không yêu cầu cấp nhân vật."
+	_reset_skill_description()
 	var graph: SkillTreeGraph = TREE_GRAPH.new()
 	_prepare_graph(graph)
 	var root_color := Color("e5d08d")
 	var root_position := Vector2(0.5, 0.84)
-	_make_node(graph, root_position, "sword", "Dao Găm", "VŨ KHÍ GỐC", root_color, false, true, false, "Dao Găm Cơ Bản · vũ khí hiện tại", Callable(), _stat_icon_path("sword"), true)
 	if current_form == "":
+		_make_node(graph, root_position, "sword", "Khởi đầu", "CHỌN HỆ", root_color, false, true, false, "Chọn nguyên tố miễn phí", Callable(), _stat_icon_path("sword"))
 		var form_positions: Array[Vector2] = [Vector2(0.27, 0.65), Vector2(0.73, 0.65), Vector2(0.27, 0.35), Vector2(0.73, 0.35)]
 		for index in FORMS.size():
 			var form_data: Dictionary = FORMS[index]
@@ -953,29 +939,47 @@ func _build_weapon_tree() -> void:
 			graph.add_link(root_position, position, form_color.darkened(0.15), already_chosen)
 			var form_callback := func() -> void:
 				GameManager.spend_skill_point("form_" + form_id, form_id)
-			var form_tooltip := "%s\nĐổi ngay sang dạng tier 2 và mở nhánh ba kỹ năng. Tốn 1 SP.\n%s" % [str(form_data["name"]), str(NORMAL_ATTACK_TRAITS.get(form_id, ""))]
-			_make_node(graph, position, form_id.substr(0, 1).to_upper(), str(form_data["short"]), "0/1 · 1 SP", form_color, can_choose, already_chosen, false, form_tooltip, form_callback, _skill_icon_path("form_" + form_id), true, "CHỌN NGUYÊN TỐ", GameManager.weapon_form != "")
+			var form_tooltip := "%s\nChọn miễn phí. Dùng 1 SP học Z để mở các nội tại.\n%s" % [str(form_data["name"]), str(NORMAL_ATTACK_TRAITS.get(form_id, ""))]
+			_make_node(graph, position, form_id.substr(0, 1).to_upper(), str(form_data["short"]), "MIỄN PHÍ", form_color, can_choose, already_chosen, false, form_tooltip, form_callback, _skill_icon_path("form_" + form_id), true, "CHỌN NGUYÊN TỐ", GameManager.weapon_form != "")
 		return
 
 	var selected_form: Dictionary = _form_data(current_form)
 	var form_color: Color = selected_form.color
-	var form_position := Vector2(0.5, 0.67)
-	graph.add_link(root_position, form_position, form_color, true)
+	var form_position := Vector2(0.50, 0.81)
 	_make_node(graph, form_position, current_form.substr(0, 1).to_upper(), str(selected_form.short), "ĐÃ CHỌN", form_color, false, true, true, str(selected_form.name), Callable(), _skill_icon_path("form_" + current_form))
 	var active_names: Array = ACTIVE_SKILLS[current_form]
 	var short_names: Array = ACTIVE_SHORT_NAMES[current_form]
-	var active_positions: Array[Vector2] = [Vector2(0.27, 0.44), Vector2(0.50, 0.44)]
+	var active_positions: Array[Vector2] = [Vector2(0.50, 0.50), Vector2(0.80, 0.50)]
 	for index in 2:
 		var skill_id := "active_%s_%d" % [current_form, index + 1]
 		var position: Vector2 = active_positions[index]
 		graph.add_link(form_position if index == 0 else active_positions[index - 1], position, form_color.darkened(0.3), GameManager.unlocked_skills.has(skill_id))
 		_add_skill_node(graph, position, skill_id, str(active_names[index]), str(short_names[index]), "Z" if index == 0 else "X", str(SKILL_DESCRIPTIONS.get(active_names[index], "Kỹ năng vũ khí.")), false, form_color)
 
-	var ultimate_position := Vector2(0.73, 0.44)
+	var ultimate_position := Vector2(0.80, 0.19)
 	var ultimate_id := "ultimate_%s_2" % current_form
 	var ultimate_name: String = ULTIMATE_SKILLS[current_form][1]
 	graph.add_link(active_positions[1], ultimate_position, form_color.darkened(0.3), GameManager.unlocked_skills.has(ultimate_id))
 	_add_skill_node(graph, ultimate_position, ultimate_id, ultimate_name, str(ULTIMATE_SHORT_NAMES[current_form][1]), "C", str(SKILL_DESCRIPTIONS.get(ultimate_name, "Tuyệt kỹ.")), true, form_color)
+
+	var passives: Dictionary = GameManager.PROGRESSION.PASSIVES[current_form]
+	var points := [Vector2(0.20, 0.50), Vector2(0.20, 0.19), Vector2(0.50, 0.19)]
+	for index in passives.size():
+		var key: String = passives.keys()[index]
+		var info: Array = passives[key]
+		var id := "passive_%s_%s" % [current_form, key]
+		var rank := GameManager.passive_rank(current_form, key)
+		var cap := GameManager.PROGRESSION.PASSIVE_RANKS
+		var locked := not GameManager.skill_allocations.has(GameManager.PROGRESSION.definition(id).requires)
+		var cost := "Tối đa" if rank >= cap else "1 SP mỗi bậc"
+		var hint := "%s · %d/%d\n%s\n%s" % [info[0], rank, cap, info[2], cost]
+		if locked and key != "surge":
+			hint += "\nCần học Z."
+		var parent: Vector2 = points[0] if key == "surge" else active_positions[0]
+		graph.add_link(parent, points[index], form_color, rank > 0)
+		var buy := func() -> void: GameManager.spend_skill_point(id)
+		var node := _make_node(graph, points[index], "", info[0], "%d/%d" % [rank, cap], form_color, GameManager.can_purchase_skill(id), rank > 0, false, hint, buy, _stat_icon_path(info[1]), false, "NÂNG NỘI TẠI · 1 SP", locked)
+		node.set_meta("passive_id", id)
 
 
 func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String, skill_name: String, short_name: String, icon: String, description: String, ultimate: bool, color: Color) -> void:
@@ -1007,46 +1011,29 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 
 
 func _build_character_tree() -> void:
-	_description_title.text = "NHÂN VẬT · 3 SP MỖI LẦN LÊN CẤP"
-	_description_body.text = "Mỗi lần nhân vật lên cấp, nhận 3 điểm kỹ năng (SP). Mỗi bậc chỉ số tốn 1 SP; Vàng dùng riêng cho giao dịch. Rê chuột hoặc chọn kỹ năng để xem hiệu ứng, điều kiện và giá nâng cấp."
-	var branch_header := HBoxContainer.new()
-	for data in [
-		{"name": "TẤN CÔNG", "color": Color("ff9c73")},
-		{"name": "PHÒNG THỦ", "color": Color("73d6c0")},
-		{"name": "CƠ ĐỘNG", "color": Color("e4cb78")},
-	]:
-		var label := Label.new()
-		label.text = str(data.name)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		label.add_theme_font_size_override("font_size", 14)
-		label.add_theme_color_override("font_color", Color("49321f"))
-		branch_header.add_child(label)
-	_content.add_child(branch_header)
-
-	var graph: SkillTreeGraph = TREE_GRAPH.new()
-	_prepare_graph(graph)
-	var branches := ["Tấn công", "Phòng thủ", "Cơ động"]
-	var columns := [0.17, 0.5, 0.83]
-	for column in branches.size():
-		var branch_nodes: Array[Dictionary] = []
-		for node_data: Dictionary in CHARACTER_NODES:
-			if node_data.branch == branches[column]:
-				branch_nodes.append(node_data)
-		var row_positions: Array = [0.16, 0.50, 0.84] if branch_nodes.size() == 3 else [0.31, 0.69]
-		for row in branch_nodes.size():
-			var node_data: Dictionary = branch_nodes[row]
-			var position := Vector2(columns[column], float(row_positions[row]))
-			if row > 0:
-				var previous_id := str(branch_nodes[row - 1].id)
-				graph.add_link(Vector2(columns[column], float(row_positions[row - 1])), position, node_data.color.darkened(0.3), int(GameManager.skill_allocations.get(previous_id, 0)) > 0)
-			var rank := int(GameManager.skill_allocations.get(node_data.id, 0))
-			var cost := GameManager.skill_point_cost(str(node_data.id))
-			var can_buy := GameManager.can_purchase_skill(str(node_data.id))
-			var tooltip := "%s\n%s\nNhánh %s · %s" % [node_data.name, node_data.desc, node_data.branch, "Đã tối đa" if rank >= int(node_data.max) else "Tốn %d SP" % cost]
-			var upgrade_callback := func() -> void:
-				GameManager.spend_skill_point(str(node_data.id))
-			_make_node(graph, position, str(node_data.icon), str(node_data.short), ("%d/%d" % [rank, node_data.max]) + (" · %d SP" % cost if rank < int(node_data.max) else ""), node_data.color, can_buy, rank > 0, false, tooltip, upgrade_callback, _stat_icon_path(str(node_data.icon)), false, "NÂNG CẤP")
+	_active_graph = null
+	_folio_hint.text = "Chỉ số hiện tại gồm trang bị và hiệu ứng"
+	_confirm_button.hide()
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player == null:
+		return
+	var rows := [
+		["Sinh lực tối đa", STATS.text(player.max_health)],
+		["Sức đánh", STATS.text(player.attack_damage)],
+		["Công kỹ năng", STATS.text(player.skill_attack_power())],
+		["Chí mạng đòn thường", "%d%%" % roundi(player.melee_crit_chance() * 100)],
+		["Tốc chạy", "%.1f m/s" % player.movement_speed],
+		["Hồi lướt", "%.2f s" % player.dash_cooldown],
+		["Thời gian đỡ", "%.2f s" % player.parry_window],
+	]
+	for pair in rows:
+		var row := HBoxContainer.new()
+		row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		var title := _label(pair[0], 16, INK)
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(title)
+		row.add_child(_label(str(pair[1]).replace(".", ","), 17, Color("824020")))
+		_content.add_child(row)
 
 
 const STAT_ICON_ROOT := "res://assets/ui/skill_stats_v1/"
@@ -1250,14 +1237,15 @@ func _reset_skill_description() -> void:
 		_confirm_button.text = "CHỌN KỸ NĂNG"
 	_description_title.add_theme_color_override("font_color", INK)
 	if _tab == "character":
-		_description_title.text = "NHÂN VẬT"
-		_description_body.text = "Điểm kỹ năng dùng chung cho các nhánh. Chọn một nút để xem hiệu ứng, điều kiện và giá nâng cấp; nút xác nhận sẽ sáng khi có thể mua."
+		var level := GameManager.player_level
+		_description_title.text = "NHÂN VẬT · CẤP %d" % level
+		_description_body.text = "Từ cấp 2 đến 9, mỗi cấp tăng 5 HP tối đa và 1,5 sức đánh.\n\nĐã nhận từ cấp nhân vật\n+%s HP tối đa\n+%s sức đánh\n\nMỗi cấp nhận 1 SP để học chiêu hoặc nội tại. Hoàn SP vẫn giữ chỉ số theo cấp." % [STATS.text(GameManager.PROGRESSION.health_growth(level)), STATS.text(GameManager.PROGRESSION.attack_growth(level)).replace(".", ",")]
 	elif GameManager.weapon_form == "":
-		_description_title.text = "DAO GĂM CƠ BẢN · CHỌN NGUYÊN TỐ"
-		_description_body.text = "Chọn nguyên tố: 1 SP, đổi ngay sang dạng tier 2. Mỗi nhánh có hai chiêu và một ultimate."
+		_description_title.text = "CHỌN NGUYÊN TỐ"
+		_description_body.text = "Chọn miễn phí một hệ, sau đó dùng 1 SP học Z.\n\nMỗi hệ có ba chiêu và ba nội tại. Hoàn điểm để chọn lại hệ."
 	else:
-		_description_title.text = "DAO GĂM · %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
-		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nHai chiêu cố định Z / X, ultimate dùng C; tự trang bị khi học. Chọn nguyên tố đổi dạng tier 2; học ultimate đổi dạng tier 3. Học lần lượt với giá 1 / 1 / 4 SP, không yêu cầu cấp nhân vật."
+		_description_title.text = "HỆ %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
+		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nZ và X mỗi chiêu 1 SP. Tuyệt kỹ C cần 2 SP và mở dạng cuối.\n\nHọc Z để mở nội tại. Mỗi bậc tốn 1 SP."
 
 
 func _show_skill_description(source: Control, title: String, description: String, color: Color) -> void:

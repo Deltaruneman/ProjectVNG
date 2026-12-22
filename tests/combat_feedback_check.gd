@@ -49,7 +49,6 @@ func run_feedback_checks() -> void:
 		await fresh(kind)
 		rig.target = player
 		rig.snap_to_target()
-		player._melee_pointer_input = false
 		var stamina_before := player.stamina
 		Input.action_press("attack")
 		await frames(2)
@@ -80,7 +79,6 @@ func run_feedback_checks() -> void:
 	await fresh("sword")
 	rig.target = player
 	rig.snap_to_target()
-	player._melee_pointer_input = false
 	await click()
 	check(await phase(7), "tap reaches link without a second strike")
 	check(int(state.get("_strike_index")) == 0, "tap does not buffer itself")
@@ -95,13 +93,14 @@ func run_feedback_checks() -> void:
 	await frames(70)
 	player.position = Vector3.ZERO
 	player.stop_move()
-	rig.snap_to_target()
+	# Let the body land before snapping so vertical follow isn't measured as shake.
 	await frames(4)
+	rig.snap_to_target()
 	# Camera is rendered and sampled across time, with a fixed real world aim point.
 	var point := camera.unproject_position(player.global_position + Vector3(2, 0.75, 0))
 	rig.set_touch_aim_screen_point(point)
 	var aim_before := rig.top_down_aim_point()
-	var melee_before: Vector3 = player._melee_direction_from_screen(camera, point)
+	var melee_before := player.get_melee_attack_direction()
 	var basis_before := camera.global_basis
 	var peak := 0.0
 	var aim_error := 0.0
@@ -111,7 +110,7 @@ func run_feedback_checks() -> void:
 		await frames(1)
 		peak = maxf(peak, rig._shake_offset.length())
 		aim_error = maxf(aim_error, rig.top_down_aim_point().distance_to(aim_before))
-		melee_error = maxf(melee_error, player._melee_direction_from_screen(camera, point).distance_to(melee_before))
+		melee_error = maxf(melee_error, player.get_melee_attack_direction().distance_to(melee_before))
 	check(peak > 0.01 and peak <= 0.181, "rendered camera translates with a hard amplitude cap")
 	check(camera.global_basis.is_equal_approx(basis_before), "shake never rotates the camera")
 	check(aim_error < 0.005 and melee_error < 0.005, "skill and melee aim stay stable while camera visibly shakes")

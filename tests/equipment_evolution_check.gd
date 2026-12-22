@@ -27,8 +27,7 @@ func load_stage(scene: String) -> void:
 		await frames(4)
 	GameManager.player_health = -1
 	stage = (load(scene) as PackedScene).instantiate() as Stage
-	for node in stage.find_children("*", "Node3D", true, false):
-		if node is BasementRoom: GameManager.flags[node.clear_flag] = true
+	# Marking the floor cleared would open the Arcana book and pause combat.
 	get_tree().root.add_child(stage)
 	get_tree().current_scene = stage
 	for name in ["BasementStory", "GardenStory"]:
@@ -39,9 +38,6 @@ func load_stage(scene: String) -> void:
 	await frames(12)
 	for guide in get_tree().get_nodes_in_group("control_guide"):
 		guide._close.pressed.emit()
-	var arcana := stage.get_node("ArcanaRewards")
-	arcana._toast.hide()
-	arcana._toast_time = 0.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if not str(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")).begins_with("ArcanaVisualTrial-N163-"):
@@ -53,9 +49,9 @@ func _run() -> void:
 	GameManager.reset()
 	GameManager.set_process(false)
 	GameManager._booted = true
-	for flag in ["story_possession", "story_basement_practice", "story_b1_executioner_intro", "story_garden_first_arrival_seen", "story_garden_before_castle"]:
+	for flag in ["story_possession", "story_basement_practice", "story_b1_executioner_intro", "story_b2_arrival", "story_b1_clear", "story_b2_executioner_intro", "story_b2_necromancer_intro_seen", "story_garden_first_arrival_seen", "story_garden_before_castle"]:
 		GameManager.flags[flag] = true
-	await load_stage("res://levels/level_1/basement_1.tscn")
+	await load_stage("res://levels/level_1/basement_2.tscn")
 	var legacy := str(GameManager.inventory.equipped.main)
 	var legacy_image := (player.get_node("Direction/Blade/Sprite3D") as Sprite3D).texture
 	for kind in ["sword", "axe", "spear", "dagger"]:
@@ -64,7 +60,7 @@ func _run() -> void:
 		for tier in [1, 2]:
 			var evolved := CATALOG.item(kind, tier)
 			var texture := CATALOG.texture(kind, false, tier)
-			check(evolved.bonus == int(base.bonus) + tier and evolved.tempo == base.tempo and evolved.reach == base.reach and evolved.width == base.width, kind + " evolution adds only the accepted damage bonus at tier" + str(tier))
+			check(is_equal_approx(evolved.bonus, float(base.bonus) + tier) and evolved.tempo == base.tempo and evolved.reach == base.reach and evolved.width == base.width, kind + " evolution adds only the accepted damage bonus at tier" + str(tier))
 			check(texture != null and texture.get_image().get_width() == 128 and texture.get_image().get_pixel(0, 0).a < 0.01, kind + " tier" + str(tier) + " generated referenced art imports128px/alpha")
 		check(not base.has("evolution_tier") and not base.has("texture_path"), kind + " base catalog remains immutable")
 	check(CATALOG.item("starter_blade", 2) == CATALOG.item("starter_blade") and CATALOG.texture("starter_blade", false, 2) == CATALOG.texture("starter_blade"), "Kiếm cũ catalog art/stats never evolve")
@@ -74,14 +70,12 @@ func _run() -> void:
 	await equip("sword")
 	var original_damage := player.attack_damage
 	var original_count: int = GameManager.inventory.items.size()
-	GameManager.player_level = 10
 	GameManager.skill_points = 100
 	await buy("form_wind")
 	await buy("active_wind_1")
 	await buy("active_wind_2")
-	check(GameManager.weapon_evolution_tier() == 0, "learning ordinary skills alone never evolves weapons")
-	await buy("ultimate_wind_1")
-	check(GameManager.weapon_evolution_tier() == 1 and GameManager.inventory.weapon_evolution_tier == 1 and player.attack_damage == original_damage + 1, "first ultimate immediately updates derived inventory tier and equipped damage")
+	check(not GameManager.spend_skill_point("ultimate_wind_1"), "retired ultimate cannot advance evolution")
+	check(GameManager.weapon_evolution_tier() == 1 and GameManager.inventory.weapon_evolution_tier == 1 and is_equal_approx(player.attack_damage, original_damage + 1), "opening Wind immediately updates derived inventory tier and equipped damage")
 	check(GameManager.inventory.items.size() == original_count and GameManager.inventory.items[weapons.sword].definition == "sword", "evolution retains same items/UIDs with no duplicate grants")
 	for kind in weapons:
 		await equip(kind)
@@ -96,11 +90,9 @@ func _run() -> void:
 	var light := GameManager.grant_item("armor_light")
 	GameManager.equip_item(light)
 	GameManager._checkpoint_progress = GameManager._capture_checkpoint_progress()
-	await buy("active_wind_3")
-	await buy("active_wind_4")
 	await buy("ultimate_wind_2")
-	check(GameManager.weapon_evolution_tier() == 2 and player.attack_damage == original_damage + 2, "second ultimate applies final+2damage without stacking prior bonus")
-	player.position = Vector3(65, 1, 44)
+	check(GameManager.weapon_evolution_tier() == 2 and is_equal_approx(player.attack_damage, original_damage + 2), "Wind ultimate applies final+2damage without stacking prior bonus")
+	# Stay in the entry area to keep story triggers out of the combat fixture.
 	stage.camera_rig.snap_to_target()
 	await frames(12)
 	for kind in weapons:
@@ -108,7 +100,7 @@ func _run() -> void:
 		check((player.get_node("Direction/Blade/Sprite3D") as Sprite3D).texture == CATALOG.texture(kind, false, 2), kind + " final evolution refreshes actual held art")
 		var dummy := preload("res://scenes/enemies/training_dummy.tscn").instantiate() as EnemyCharacter
 		stage.add_child(dummy)
-		dummy.position = player.position + Vector3(2, 0, 0)
+		dummy.position = player.position + Vector3.BACK * 1.6
 		dummy.max_health = 10000
 		dummy.health = 10000
 		await frames(3)
@@ -119,7 +111,7 @@ func _run() -> void:
 			await frames()
 			if dummy.health < 10000: break
 		var dealt := 10000.0 - dummy.health
-		check(dealt == player.attack_damage or dealt == player.attack_damage * 2, kind + " evolved normal attack lands native damage or native critical on real target")
+		check(is_equal_approx(dealt, player.attack_damage) or is_equal_approx(dealt, player.attack_damage * 2), kind + " evolved normal attack lands native damage or native critical on real target")
 		await capture(kind + "-tier2-swing")
 		player.fsm.change_state(player.fsm.states.idle)
 		dummy.queue_free()
@@ -129,8 +121,7 @@ func _run() -> void:
 			for direction in [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT]:
 				player.face_movement(direction)
 				await capture("sword-final-facing-" + str(direction))
-	GameManager.select_ultimate_skill("ultimate_wind_1")
-	check(GameManager.weapon_evolution_tier() == 2, "selecting first ultimate does not downgrade two unlocked ultimates")
+	check(not GameManager.select_ultimate_skill("ultimate_wind_1") and GameManager.weapon_evolution_tier() == 2, "retired ultimate selection cannot change evolution")
 	GameManager.equip_item(legacy)
 	check((player.get_node("Direction/Blade/Sprite3D") as Sprite3D).texture == legacy_image and not GameManager.inventory.definition_for_slot("main").has("evolution_tier"), "actual equipped Kiếm cũ keeps its original sprite at tier2")
 	await equip("sword")
@@ -143,11 +134,9 @@ func _run() -> void:
 	GameManager.reset()
 	GameManager.load_game()
 	GameManager._publish_skill_progress()
-	check(GameManager.weapon_evolution_tier() == 2 and GameManager.inventory.definition_for_slot("main").evolution_tier == 2, "real save/load restores derived final evolution from unlocked ultimates")
+	check(GameManager.weapon_evolution_tier() == 2 and GameManager.inventory.definition_for_slot("main").evolution_tier == 2, "real save/load restores derived final evolution from the unlocked ultimate")
 	GameManager._restore_checkpoint_progress()
-	check(GameManager.weapon_evolution_tier() == 1 and GameManager.inventory.definition_for_slot("main").evolution_tier == 1 and GameManager.inventory.id_for_slot("armor") == "armor_light", "native checkpoint rollback restores matching ultimate tier and armor inventory")
-	await buy("active_wind_3")
-	await buy("active_wind_4")
+	check(GameManager.weapon_evolution_tier() == 1 and GameManager.inventory.definition_for_slot("main").evolution_tier == 1 and GameManager.inventory.id_for_slot("armor") == "armor_light", "native checkpoint rollback restores matching form tier and armor inventory")
 	await buy("ultimate_wind_2")
 	await equip("spear")
 	var thrown_uid: String = weapons.spear
@@ -162,33 +151,36 @@ func _run() -> void:
 	check(drop.visual.texture.get_image().get_data() == CATALOG.texture("spear").get_image().get_data() and drop.item_uid == thrown_uid, "respec updates the existing floor weapon instead of replacing its UID")
 	check(drop.pickup() and GameManager.inventory.equipped.main == thrown_uid, "native floor pickup recovers exactly the same evolved-family weapon")
 	await frames(3)
-	GameManager.player_level = 10
 	GameManager.skill_points = 100
 	await buy("form_fire")
-	for id in ["active_fire_1", "active_fire_2", "active_fire_3", "active_fire_4"]: await buy(id)
+	for id in ["active_fire_1", "active_fire_2"]: await buy(id)
+	check(GameManager.weapon_evolution_tier() == 1, "Fire without ultimate gives tier 1")
 	await buy("ultimate_fire_2")
-	check(GameManager.weapon_evolution_tier() == 1, "buying ultimate slot2 first still means exactly one learned ultimate")
-	await buy("ultimate_fire_1")
-	check(GameManager.weapon_evolution_tier() == 2, "two learned ultimates in a different element give tier2 to every weapon family")
-	await load_stage("res://levels/level_1/garden.tscn")
-	var farm := stage.get_node("Farm")
-	player.position = farm.get_node("SeedMerchant").position + Vector3(0, 0, 1)
+	check(GameManager.weapon_evolution_tier() == 2, "Fire ultimate gives tier 2 to every weapon family")
+	# Reset/load cleared current_stage. Register the real merchant stage again.
+	await load_stage("res://levels/level_1/basement_2.tscn")
+	var farm := stage.get_node("FloorMerchant")
+	player.global_position = farm.get_node("SeedMerchant").global_position + Vector3.LEFT
 	player.stop_move()
 	await frames(6)
 	GameManager.gold = 1000
 	for armor in ["armor_light", "armor", "armor_heavy"]:
-		farm._show_panel(null, "trade")
+		farm._talk()
 		await frames(3)
-		var button := farm.choices.get_node("Buy_" + armor) as Button
-		check(not button.disabled and button.text.contains(str(CATALOG.item(armor).short_stats)), armor + " real merchant button shows its stats before purchase")
+		var button := farm.choices.get_node_or_null("Buy_" + armor) as Button
+		if not button:
+			check(false, "missing merchant card for " + armor)
+			break
+		var stats_visible := button.find_children("*", "Label", true, false).any(func(label): return label.text == CATALOG.item(armor).short_stats)
+		check(not button.disabled and stats_visible, armor + " real merchant button shows its stats before purchase")
 		if armor == "armor_heavy":
 			farm.scroll.scroll_vertical = 10000
 			await capture("armor-merchant")
 		var before := GameManager.gold
 		button.pressed.emit()
 		farm._accept_trade()
-		check(GameManager.gold == before - int(GameManager.TRADE_PRICES[armor]), "native Garden button purchase atomically grants " + armor)
-		farm._finish_interaction()
+		check(GameManager.gold == before - int(GameManager.TRADE_PRICES[armor]), "native floor merchant button purchase atomically grants " + armor)
+		farm._close()
 		await frames(3)
 		var uid := ""
 		for owned: String in GameManager.inventory.items:
@@ -206,10 +198,10 @@ func _run() -> void:
 		check(InventoryMenu.open_menu("equipment"), "actual inventory opens for " + armor)
 		InventoryMenu._select(uid)
 		await capture(armor + "-inventory")
-		InventoryMenu.close_menu()
+		await InventoryMenu.close_menu()
 		await frames(5)
 	GameManager._publish_skill_progress()
-	check(farm._equipment_data("sword").evolution_tier == 2 and farm._equipment_texture("sword") == CATALOG.texture("sword", false, 2), "Garden buy/sell resolves current evolved weapon name/art")
+	check(farm._equipment_data("sword").evolution_tier == 2 and farm._equipment_texture("sword") == CATALOG.texture("sword", false, 2), "Floor merchant resolves current evolved weapon name/art")
 	GameManager.unequip_item("armor")
 	check(player.max_health == player._base_max_health and is_equal_approx(player.movement_speed, player._base_movement_speed) and is_zero_approx(player._flat_skill_cooldown_reduction()), "unequipping armor removes all secondary bonuses once")
 	GameManager.save_game()

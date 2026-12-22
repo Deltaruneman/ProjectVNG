@@ -43,13 +43,13 @@ func _update(delta: float) -> void:
 				timer = RECOVERY_TIME
 		Phase.RECOVERY:
 			if update_timer(delta):
-				change_state(fsm.states.idle)
+				finish_defense()
 				return
 		Phase.SUCCESS:
-			if control_attack():
+			if obj.stamina > 0.0001 and control_attack():
 				return
 			if update_timer(delta):
-				change_state(fsm.states.idle)
+				finish_defense()
 				return
 	_update_pose()
 

@@ -49,7 +49,6 @@ func run_checks() -> void:
 	camera.current = true
 	await fresh("sword")
 	player.fsm.debug = false
-	player._melee_pointer_input = false
 	player.face_movement(Vector3.BACK)
 	var dummy := dummy_at(Vector3(0, 0, 1.6))
 	var area := dummy.get_node("Direction/HurtArea3D") as HurtArea3D
@@ -132,7 +131,6 @@ func run_checks() -> void:
 	await frames(3)
 	await fresh("sword")
 	player.fsm.debug = false
-	player._melee_pointer_input = false
 	player.set_physics_process(false)
 	player.face_movement(Vector3.BACK)
 	hit = arm_contact()
@@ -179,7 +177,7 @@ func run_checks() -> void:
 	state.set("_strike_index", 2)
 	state.set("_buffered", true)
 	state.call("_update_combo", 1.0)
-	check(player.attack_input_cooldown >= 0.49 and player.fsm._next_state == player.fsm.states.idle, "final combo retains half-second attack cooldown and releases movement")
+	check(is_equal_approx(player.attack_input_cooldown, 0.35) and player.fsm._next_state == player.fsm.states.idle, "sword finisher locks attack for 0.35s and releases movement")
 	check(not bool(state.get("_buffered")), "surplus final-strike click stays discarded")
 	await aiming_checks()
 	print("MELEE_N124_RESULT ", checks - failures, "/", checks, " FAILURES=", failures)
@@ -197,19 +195,22 @@ func aiming_checks() -> void:
 			camera.look_at(Vector3(0, 0.75, 0))
 			for direction: Vector3 in [Vector3.RIGHT, Vector3.LEFT, Vector3.FORWARD, Vector3.BACK]:
 				var screen := camera.unproject_position(direction * 2.0 + Vector3.UP * 0.75)
-				var aimed := player._melee_direction_from_screen(camera, screen)
-				check(aimed.dot(direction) > 0.999, "mouse projects onto attack plane " + str(projection) + "/" + str(yaw) + "/" + str(direction))
-	check(player._melee_direction_from_screen(camera, Vector2(-20, -20)) == Vector3.ZERO, "off-viewport pointer has safe fallback")
+				var motion := InputEventMouseMotion.new()
+				motion.position = screen
+				motion.relative = Vector2(10, 5)
+				player.face_movement(-direction)
+				get_viewport().push_input(motion, true)
+				check(player.get_melee_attack_direction().dot(-direction) > 0.999, "cursor cannot steer melee " + str(projection) + "/" + str(yaw) + "/" + str(direction))
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.position = Vector3(0, 6, 8)
 	camera.look_at(Vector3(0, 0.75, 0))
 	var front := dummy_at(Vector3(0, 0, 2))
 	var side := dummy_at(Vector3(1.4, 0, 0.7))
 	await frames(3)
-	check(player._find_melee_aim_target(Vector3.BACK, true) == front, "mouse assist selects nearby enemy in aim cone")
+	check(player._find_melee_aim_target(Vector3.BACK, true) == front, "movement assist selects nearby enemy in aim cone")
 	front.position = Vector3(0, 0, -2)
-	check(player._find_melee_aim_target(Vector3.BACK, true) == null, "mouse assist rejects behind and outside narrow cone")
-	check(player._find_melee_aim_target(Vector3.BACK, false) == side, "controller auto-target uses wider forward cone")
+	check(player._find_melee_aim_target(Vector3.BACK, true) == null, "movement assist rejects behind and outside narrow cone")
+	check(player._find_melee_aim_target(Vector3.BACK, false) == side, "stationary auto-target chooses the closest eligible enemy")
 	side.visible = false
 	check(player._find_melee_aim_target(Vector3.BACK, false) == front, "auto mode can turn to nearby enemy behind when forward target disappears")
 	front.visible = false
@@ -225,7 +226,7 @@ func aiming_checks() -> void:
 	front.visible = true
 	front.position = Vector3(0, 0, 2)
 	side.position = Vector3(sin(deg_to_rad(20.0)), 0, cos(deg_to_rad(20.0))) * 1.5
-	check(player._find_melee_aim_target(Vector3.BACK, true) == front, "pointer alignment beats a closer off-axis enemy")
+	check(player._find_melee_aim_target(Vector3.BACK, true) == front, "movement alignment beats a closer off-axis enemy")
 	side.position = Vector3(-8, 0, 8)
 	var wall := _obstacle(Vector3(0, 1, 1), Vector3(2, 2, 0.2))
 	await frames(3)
@@ -233,7 +234,6 @@ func aiming_checks() -> void:
 	wall.queue_free()
 	await frames(3)
 	check(player._find_melee_aim_target(Vector3.BACK, true) == front, "target becomes eligible after wall removal")
-	player._melee_pointer_input = false
 	player.face_movement(Vector3.BACK)
 	check(player.get_melee_attack_direction().dot(Vector3.BACK) > 0.999, "auto mode returns direction toward selected enemy")
 	front.queue_free()
@@ -241,39 +241,22 @@ func aiming_checks() -> void:
 	await frames(3)
 	player.face_movement(Vector3.LEFT)
 	check(player.get_melee_attack_direction().dot(Vector3.LEFT) > 0.999, "no target preserves current forward direction")
-	var pad := InputEventJoypadButton.new()
-	pad.button_index = JOY_BUTTON_A
-	player._unhandled_input(pad)
-	check(not player._melee_pointer_input, "controller event selects automatic aiming")
-	var mouse_event := InputEventMouseMotion.new()
-	mouse_event.relative = Vector2(10, 0)
-	player._unhandled_input(mouse_event)
-	check(player._melee_pointer_input, "mouse motion restores pointer aiming")
-	var touch := InputEventScreenTouch.new()
-	player._unhandled_input(touch)
-	check(not player._melee_pointer_input, "touch event selects automatic aiming")
-	# Headless has no OS cursor; physical pointer checks run only in the rendered fixture.
 	if DisplayServer.get_name() == "headless":
-		print("SKIP four OS-pointer checks: headless cursor is fixed at zero")
+		print("SKIP physical cursor checks in headless")
 		return
-	# Exercise actual pointer state, then the real strike entry.
-	var pointer := camera.unproject_position(Vector3.RIGHT * 2.0 + Vector3.UP * 0.75)
-	mouse_event.position = pointer
-	mouse_event.global_position = pointer
-	get_viewport().warp_mouse(mouse_event.position)
+	var original := get_viewport().get_mouse_position()
+	var right := camera.unproject_position(Vector3.RIGHT * 2.0 + Vector3.UP * 0.75)
+	get_viewport().warp_mouse(right)
 	await frames(3)
-	player._melee_pointer_input = true
-	var aimed := player.get_melee_attack_direction()
-	check(aimed.dot(Vector3.RIGHT) > 0.99, "viewport mouse position controls actual melee aim")
+	check(get_viewport().get_mouse_position().distance_to(right) < 3.0, "physical cursor moves opposite facing")
+	check(player.get_melee_attack_direction().dot(Vector3.LEFT) > 0.99, "empty-space cursor preserves facing")
 	arm_contact()
-	check(player.forward().dot(Vector3.RIGHT) > 0.99, "normal strike commits actual mouse direction")
-	mouse_event.position = camera.unproject_position(Vector3.LEFT * 2.0 + Vector3.UP * 0.75)
-	mouse_event.global_position = mouse_event.position
-	get_viewport().warp_mouse(mouse_event.position)
+	check(player.forward().dot(Vector3.LEFT) > 0.99, "normal strike commits facing without a target")
+	get_viewport().warp_mouse(camera.unproject_position(Vector3.FORWARD * 2.0 + Vector3.UP * 0.75))
 	await frames(3)
 	state.call("_update_combo", 0.01)
-	check(player.forward().dot(Vector3.RIGHT) > 0.99, "moving mouse cannot rotate an already committed swing")
+	check(player.forward().dot(Vector3.LEFT) > 0.99, "moving mouse cannot rotate an already committed swing")
 	state.set("_next_strike", 1)
 	state.call("_start_combo")
-	check(player.forward().dot(Vector3.LEFT) > 0.99, "next combo strike reacquires new mouse direction")
-
+	check(player.forward().dot(Vector3.LEFT) > 0.99, "next combo strike still ignores mouse")
+	get_viewport().warp_mouse(original)

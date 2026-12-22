@@ -24,6 +24,17 @@ func _verify_batch(current: int, total: int, provider: RoomWaveSpawner) -> void:
 	for i in actors.size():
 		for j in range(i + 1, actors.size()):
 			check(provider._flat_distance(actors[i].global_position, actors[j].global_position) >= 1.59, "batch positions do not overlap")
+	if provider.get_parent().clear_flag == "bsm2_room2":
+		var expected := [
+			{"skeleton_mage": 2, "evil_wizard_2": 1},
+			{"skeleton_warrior": 3, "evil_wizard_1": 1},
+			{"skeleton_warrior": 2, "skeleton_mage": 3, "evil_wizard_2": 1},
+		]
+		var composition := {}
+		for actor in actors:
+			var kind := actor.scene_file_path.get_file().get_basename()
+			composition[kind] = composition.get(kind, 0) + 1
+		check(provider.config.waves.size() == expected.size() and current in [1, 2, 3] and composition == expected[current - 1], "B2 Room2 wave %d composition %s" % [current, composition])
 	if provider.get_parent().get_path() == NodePath("/root/Stage/B1/Room2") and current == 2:
 		var warriors := 0
 		var mages := 0

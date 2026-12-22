@@ -125,8 +125,11 @@ func _draw() -> void:
 		draw_string(font, Vector2(0.0, center.y + 7.0), icon_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, icon_font_size, element_ink)
 	if locked:
 		_draw_lock(center + Vector2(28.0, 27.0))
-	var rank_y := 109.0 if prominent_icon else 93.0
-	var title_y := 125.0 if prominent_icon else 111.0
+	var rank_y := 109.0 if prominent_icon else 97.0
+	var title_y := 127.0 if prominent_icon else 115.0
+	# Keep graph lines from crossing the two lines of text below the icon.
+	for line in [[rank_y, rank_text, 16], [title_y, title_text, 18]]:
+		draw_string_outline(font, Vector2(0, line[0]), line[1], HORIZONTAL_ALIGNMENT_CENTER, size.x, line[2], 3, Color("ead9ab"))
 	draw_string(font, Vector2(0.0, rank_y), rank_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, 16, Color("604326"))
 	draw_string(font, Vector2(0.0, title_y), title_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, 18, Color("382619") if reachable or purchased else Color("6f5940"))
 

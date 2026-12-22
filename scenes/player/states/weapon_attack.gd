@@ -4,14 +4,17 @@ const BattleFX := preload("res://scenes/player/battle_vfx.gd")
 const RANGE_VFX := preload("res://scenes/player/melee_range_vfx.gd")
 const BODY_ROWS_WITH_SWORD := 24 # Original Foxy body sheet: its attack rows already contain the sword.
 const COMBO_END_RECOVERY := 0.5
+const SWORD_END_RECOVERY := 0.35
 const STRIKE_RECOVERY := 0.2
-const COMBO_COUNTS := {"sword": 3, "axe": 3, "spear": 4, "dagger": 1}
+const COMBO_COUNTS := {"sword": 3, "axe": 3, "spear": 4, "dagger": 3}
 const COMBO_BEATS := {"sword": 0.25, "axe": 0.32, "spear": 0.2, "dagger": 0.2}
 
 const PHASE_COMBO := 1
 const PHASE_RECOVER := 6
 const PHASE_LINK := 7
 const COMBO_LINK_TIME := 0.3
+const PARRY_BUFFER_SECONDS := 0.15
+const HIT_WINDOW_END := 0.66
 const LIGHT_IMPACT_HOLD := 0.045
 const HEAVY_IMPACT_HOLD := 0.065
 
@@ -19,6 +22,7 @@ var _swing_contacts: Dictionary = {}
 var _contact_health: Dictionary = {}
 var _impact_remaining := 0.0
 var _impact_played := false
+var _critical := false
 
 var _phase := PHASE_COMBO
 var _kind := "sword"
@@ -43,12 +47,14 @@ var _hit_area: HitArea3D
 var _previous_hit_mask := 16
 var _combo_beat := 0.25
 var _combo_count := 1
+var _combo_recovery := COMBO_END_RECOVERY
 var _sprite: Sprite3D
 var _home_transform := Transform3D.IDENTITY
 var _sprite_transform := Transform3D.IDENTITY
 var _sprite_offset := Vector2.ZERO
 var _weapon_processing := true
 var _buffered := false
+var _parry_buffer := 0.0
 var _attack_was_pressed := false
 var _pose_origin := Vector3.ZERO
 var _pose_tip_origin := Vector3.FORWARD
@@ -117,7 +123,6 @@ func _enter() -> void:
 	_range_vfx.configure(_hit_shape, BattleFX._load_pixelfx_frames("melee/sword-slash"), RANGE_VFX.color_for_element(_element))
 	_previous_shape_scale = _hit_shape.scale
 	_previous_shape_position = _hit_shape.position
-	_hit_area.damage = obj.roll_weapon_damage(obj.attack_damage)
 	_pose_origin = _home_position
 	_elapsed = 0.0
 	_strike_index = -1
@@ -135,6 +140,13 @@ func _update(delta: float) -> void:
 	# Dash is an immediate movement cancel: discard the current attack phase/buffer by exiting this state.
 	if control_dash():
 		return
+	_parry_buffer = maxf(0.0, _parry_buffer - delta)
+	if Input.is_action_just_pressed("parry"):
+		_parry_buffer = PARRY_BUFFER_SECONDS
+	if _parry_buffer > 0.0 and (_phase != PHASE_COMBO or _elapsed > _combo_beat * HIT_WINDOW_END):
+		_parry_buffer = 0.0
+		if control_parry(true):
+			return
 	if _phase in [PHASE_COMBO, PHASE_LINK]:
 		_capture_next_click(delta)
 	if _impact_remaining > 0.0:
@@ -172,16 +184,18 @@ func _update_link(delta: float) -> void:
 	if _consume_next_click():
 		return
 	_elapsed += delta
-	if control_dash() or control_moving():
+	if control_moving():
 		return
 	if _elapsed >= COMBO_LINK_TIME:
-		_finish_attacking(true)
+		change_state(fsm.states.idle)
 
 func _start_combo() -> void:
 	if is_instance_valid(_range_vfx):
 		_range_vfx.cancel()
 	_prepare_swing(true)
 	BattleFX.play_skill_sound(obj, "weapon_attack_" + _kind)
+	_critical = randf() < obj.melee_crit_chance()
+	_hit_area.damage = obj.attack_damage * (2.0 if _critical else 1.0)
 	_hit_area.damage_modifier = obj.potion_normal_attack_damage
 	_phase = PHASE_COMBO
 	_elapsed = 0.0
@@ -201,12 +215,13 @@ func _start_combo() -> void:
 	_set_hit_active(false)
 	_combo_beat = float(COMBO_BEATS[_kind]) / tempo
 	_combo_count = int(COMBO_COUNTS[_kind])
+	_combo_recovery = SWORD_END_RECOVERY if equipment.get("kind", "") == "sword" else COMBO_END_RECOVERY
 
 
 func _update_combo(delta: float) -> void:
 	_elapsed += delta
 	var progress := clampf(_elapsed / _combo_beat, 0.0, 1.0)
-	var hit_window := progress >= 0.34 and progress <= 0.66
+	var hit_window := progress >= 0.34 and progress <= HIT_WINDOW_END
 	_apply_combo_pose(progress, _strike_index)
 	_set_hit_active(hit_window)
 	if is_instance_valid(_range_vfx):
@@ -315,7 +330,7 @@ func _apply_combo_movement() -> void:
 	if input.length() <= 0.1:
 		obj.stop_horizontal()
 		return
-	var drift := input.normalized() * obj.movement_speed * 0.45
+	var drift: Vector3 = input * obj.movement_speed * 0.45 * obj.encounter_move_multiplier
 	obj.velocity.x = drift.x
 	obj.velocity.z = drift.z
 
@@ -338,7 +353,7 @@ func _finish_attacking(combo_finished: bool = false) -> void:
 		# Only attack input is locked after the full combo; other states handle movement and dash.
 		var player := obj as Player
 		if player != null:
-			player.attack_input_cooldown = maxf(player.attack_input_cooldown, COMBO_END_RECOVERY / _normal_speed_multiplier)
+			player.attack_input_cooldown = maxf(player.attack_input_cooldown, _combo_recovery / _normal_speed_multiplier)
 		obj.anim_player.speed_scale = _old_anim_speed
 		(obj.get_node("Sprite3D") as Sprite3D).offset = _body_offset
 		if _legacy_blade_suppressed:
@@ -422,6 +437,8 @@ func on_melee_contact(area: Area3D) -> void:
 	if _impact_played:
 		return
 	_impact_played = true
+	if _critical:
+		obj.on_melee_critical(enemy.global_position + Vector3.UP * 0.85)
 	var strong := _combo_count > 1 and _strike_index == _combo_count - 1
 	_impact_remaining = HEAVY_IMPACT_HOLD if strong else LIGHT_IMPACT_HOLD
 	BattleFX.melee_contact(obj, enemy.global_position + Vector3.UP * 0.8, _element, obj.forward(), strong)
@@ -497,7 +514,14 @@ func _ease_out(value: float) -> float:
 	return 1.0 - pow(1.0 - t, 3.0)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_parry_buffer = 0.0
+		_buffered = false
+
+
 func _exit() -> void:
+	_parry_buffer = 0.0
 	if is_instance_valid(_hit_area):
 		_hit_area.collision_mask = _previous_hit_mask
 		if _hit_area.body_entered.is_connected(_on_projectile_body):

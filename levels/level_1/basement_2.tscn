@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
 [ext_resource type="Script" uid="uid://dv4764plqsstb" path="res://levels/level_1/basement_expansion/fairy_seal.gd" id="n203_seal"]
 [ext_resource type="Resource" uid="uid://cii7uxc2ox50k" path="res://levels/level_1/b2_regular_waves.tres" id="regular"]
+[ext_resource type="Resource" path="res://levels/level_1/b2_room_2_waves.tres" id="room2_waves"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r_camera"]
 [ext_resource type="PackedScene" uid="uid://crb65yxteq68h" path="res://levels/objects/checkpoint/checkpoint.tscn" id="r_checkpoint"]
 [ext_resource type="Script" uid="uid://dmn6rhtdbdtnp" path="res://levels/objects/room/floor_exit.gd" id="r_exit"]
@@ -235,7 +236,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 1, 51)
 
 [node name="WaveSpawner" type="Node" parent="B2/Room2" unique_id=1970252696 node_paths=PackedStringArray("spawn_points", "enemies_container")]
 script = ExtResource("wave_spawner")
-config = ExtResource("regular")
+config = ExtResource("room2_waves")
 spawn_points = NodePath("../SpawnPoints")
 enemies_container = NodePath("../Enemies")
 

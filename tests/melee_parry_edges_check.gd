@@ -31,7 +31,6 @@ func run() -> void:
 	await ticks(120)
 	for kind in ["starter_blade","sword","axe","spear","dagger"]:
 		manager.equip_item(manager.grant_item(kind))
-		stage.player._melee_pointer_input = false
 		stage.player.face_movement(Vector3.RIGHT)
 		await ticks(6)
 		Input.action_press("attack")

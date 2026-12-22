@@ -4171,3 +4171,36 @@ destination/spawn and shared callers, and the existing lesson economy.
 
 - Scope requested by the user: Castle dialogue hooks and speaker presentation (Duy narrative and Lam/Quan stage integration), plus the shared Dialogic lifecycle against gameplay and menu input (Bao integration). The direct request covers the bounded integration. Independent owner review is pending.
 - Acceptance: Castle F2 room asides play outside waves, the locked Room 3 exit gives Nightborne's response under its existing lock, and Castle B2 arrival, chamber clears and treasure use the shared portrait box with existing progress rules. All Dialogic sessions pause gameplay and release their pause at normal completion, skip or stage cleanup. Verify gates, waves, saved one-shot flags and the existing mist crossing against the updated build.
+
+
+## 2026-12-22 | Player control follow-up
+- Direct user request following the gameplay review. Bao player combat scope. Player, idle/run controls, melee, dash/parry and focused Godot checks only. No change to shared FSM, saves, skill rules, camera, assets or AI. Preserve the existing class art plan. No independent review claimed. Map tuning outside this group.
+- Accept when isolated Godot probes show no single-tap penalty at 40/55 ticks standing or moving, one short buffered press at the real finisher cooldown, late parry with dash priority, and exact-cost defense before exhaustion. Mouse assistance should respect a 25 degree cone and keyboard movement priority, retain visibility and obstruction checks, fixed swing aim, touch auto vs drag, and analog speed. Check using rendered and fixed-rate tests. Tuning within the recommendations is provisional for playtest.
+
+
+## 2026-12-22 | B2 Room2 combat variety
+- User reports Lam/Quan approval for changing B2 waves with existing enemies. Change only B2/Room2/WaveSpawner in levels/level_1/basement_2.tscn, add levels/level_1/b2_room_2_waves.tres and check the composition via tests/basement_wave_check.gd. No independent sign-off, Duy AI, spawn locations, room IDs, rewards or shared spawner changes.
+- Acceptance: different pressure each wave, retain 3/4/6 and aggregate 5 warriors, 5 mages, 2 duelists and 1 caster. Verify actual batches, gate close/reopen, completion and reload in isolated Godot. No unresolved decision on the agreed scope.
+
+
+- [x] Both player and B2 groups implemented and checked in isolation. See 2026-12-22 results in validation.md for test conditions, failures resolved and limitations. User reports Lam/Quan approval for the B2 scope only. Independent playtest and review pending.
+
+
+## 2026-12-22 | Cursor-independent normal attacks and balance review
+- User request in Bao player scope. Use movement priority and nearest fallback for both desktop attack bindings. Remove mouse selection from normal attacks. Retain aimed skill holds, throws, touch drag, strike commitment and existing tuning. README.md and affected test references must follow the new behavior. No enemy, map or progression edits. No independent approval claimed.
+- Check with actual mouse events, auto/keyboard, no target, committed swings, mobile controls and combat regressions in an isolated copy. Assess balance via Godot measurements and source, label hypotheses and tuning proposals separately. Preserve earlier work, existing .godot/uid_cache.bin change and untracked UID files.
+
+
+- [x] Normal attacks ignore the mouse position, verified with actual cursor movement and left-button events. Balance assessment in docs/game-balance-2026-12-22.md. Experimental tuning remains outside the game. See validation.md for scope and limitations.
+
+
+## 2026-12-22 | Combat balance follow-up
+- [x] Bao player scope per user request. Tune base weapons, dagger chain, sword recovery, Attack ranks and skill contribution. Keep starter, cursor-independent normal aim, touch and save compatibility. Compare contacts and expected DPS at 0 and 3 Attack ranks and check skill values and inputs in isolated Godot.
+- [x] Duy enemy scope. User reports Duy agreed to 86% maximum HP for missed Final Hour and 10–15% less HP for Castle Grand Warrior. Use 10%, verify scaled HP and safe/unsafe Summit outcomes. No other enemy or map scope. See validation.md for isolated results. Independent review and full playtest pending.
+
+
+## 2026-12-22 | Level growth, elemental skills and roll
+- [ ] Bao player, skill book and combat presentation. User requests automatic stats, elemental purchases and distinct passives, combat VFX and a generated roll. Verify level/SP limits, refunds and old snapshots, active slots, branch locks, effects, roll timing, cleanup and two layouts in isolated Godot. Save readers and HUD are integration points. No change to enemy, level design or shared FSM contracts. No independent review claimed.
+
+
+- [x] User revised scope to 1 starting SP, 1 per level and cancelled the roll. Kept dash. Automatic growth, free form, Z/X/C and passive purchases, player tutorial SP minimum, legacy refunds, read-only character page, critical and combo feedback implemented. See validation.md for private Godot evidence, caps and remaining playtest risks.

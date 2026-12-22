@@ -78,7 +78,7 @@ func run() -> void:
 	key.physical_keycode = KEY_J
 	key.keycode = KEY_J
 	Input.parse_input_event(key)
-	check(hits[0] >= 2 and not player._melee_pointer_input, "actual heldJ repeats multiple contacts with keyboard auto aim")
+	check(hits[0] >= 2 and player.forward().dot(Vector3.RIGHT) > 0.99, "actual heldJ repeats multiple contacts with keyboard auto aim")
 	check(feedback[0], "native hit feedback is triggered by real contact")
 	await capture("keyboard-held-combat")
 	dummy.queue_free()

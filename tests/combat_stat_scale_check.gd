@@ -154,7 +154,7 @@ func run() -> void:
 	hud._refresh_potion_buffs()
 	check(hud._potion_seconds["protection_potion"].text.contains("15/20"), "shield current/capacity use same scale")
 	player.potion_shield_health = 0
-	GameManager.skill_allocations["char_health"] = 1
+	GameManager.player_level = 3
 	player._apply_skill_bonuses()
 	check(player.health == 9.5 and hud._label.text == "95 / 110", "maxHP upgrade adds10 without healing")
 	check(DESCRIPTIONS.describe("active_fire_1",player).contains("Cháy: 5 HP"), "burn description uses five damage and keeps one second")
@@ -179,7 +179,7 @@ func run() -> void:
 	await get_tree().process_frame
 	var summary_text := ""
 	for label in InventoryMenu._loadout.find_children("*", "Label", true, false): summary_text += label.text + "\n"
-	check(summary_text.contains("HP tối đa  110") and summary_text.contains("Sát thương  10"), "native equipment summary displays HP/ATK in same units")
+	check(summary_text.contains("HP tối đa  110") and summary_text.contains("Sát thương  13"), "native equipment summary displays HP/ATK in same units")
 	InventoryMenu._select(armor_uid)
 	var detail_text := ""
 	for label in InventoryMenu._detail.find_children("*", "Label", true, false): detail_text += label.text + "\n"

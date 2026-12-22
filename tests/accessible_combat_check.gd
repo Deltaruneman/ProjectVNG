@@ -48,8 +48,7 @@ func run_accessible() -> void:
 		var target := dummy_at(heading * 4.0)
 		await frames(3)
 		player.face_movement(-heading)
-		player._melee_pointer_input = true
-		check(player.get_melee_attack_direction().dot(heading) > 0.999, "nearest auto aim ignores opposite facing/cursor heading " + str(index))
+		check(player.get_melee_attack_direction().dot(heading) > 0.999, "stationary keyboard auto aim ignores opposite facing " + str(index))
 		var hp := target.health
 		Input.action_press("attack")
 		await frames(2)
@@ -125,11 +124,11 @@ func run_accessible() -> void:
 	player.position = Vector3.ZERO
 	var warrior_scene := preload("res://scenes/enemies/skeleton/skeleton_warrior.tscn")
 	var warrior := warrior_scene.instantiate() as EnemyCharacter
-	warrior.position = Vector3(13, 0, 0)
+	warrior.position = Vector3(10, 0, 0)
 	add_child(warrior)
 	await frames(8)
-	check(warrior.found_player == player, "real detection acquires player thirteen meters away")
-	check(is_equal_approx(warrior.detect_player_area.get_node("CollisionShape3D").shape.radius, 15.75), "warrior sight increased seventy-five percent")
+	check(warrior.found_player == player, "ordinary warrior acquires player at ten meters")
+	check(is_equal_approx(warrior.detect_player_area.get_node("CollisionShape3D").shape.radius, 11.25), "ordinary warrior uses the 25 percent mob sight bonus")
 	check(is_equal_approx(warrior.movement_speed, 4.4) and is_equal_approx(warrior.attack_cooldown, 0.4), "warrior moves faster and attacks more often")
 	var start := warrior.position.x
 	await frames(30)

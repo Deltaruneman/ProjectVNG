@@ -117,7 +117,7 @@ func _enter() -> void:
 	obj.get_parent().add_child(active)
 	var hit_area := active.get_node_or_null("HitArea3D") as HitArea3D
 	if hit_area != null:
-		hit_area.damage = obj.scaled_skill_damage(obj.attack_damage + int(GameManager.skill_allocations.get("char_element", 0)) + int(GameManager.skill_allocations.get("char_crit", 0)))
+		hit_area.damage = obj.scaled_skill_damage(obj.skill_attack_power() + obj.projectile_bonus(elemental_form))
 		hit_area.hitted.connect(obj._on_skill_hit.bind(elemental_form))
 	active.global_position = spawn_position
 	active.setup(obj, dir)

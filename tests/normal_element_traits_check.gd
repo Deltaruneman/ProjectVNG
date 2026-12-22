@@ -34,7 +34,6 @@ func choose(element: String, kind: String = "sword") -> void:
 	await fresh(kind)
 	rig.target = player
 	rig.snap_to_target()
-	player._melee_pointer_input = false
 	player.face_movement(Vector3.BACK)
 	await frames(3)
 func hit_target(actor: EnemyCharacter) -> bool:
@@ -143,12 +142,12 @@ func run_traits() -> void:
 	await choose("wind")
 	Input.action_press("attack")
 	await frames(3)
-	Input.action_release("attack")
 	check(is_equal_approx(float(state.get("_combo_beat")), base_beat / 1.25), "Wind increases same-weapon normal swing speed25 percent even on a miss")
 	for i in 120:
 		if player.attack_input_cooldown > 0.0: break
 		await frames(1)
-	check(player.attack_input_cooldown > 0.3 and player.attack_input_cooldown <= 0.401, "Wind also shortens end-combo attack recovery from0.5 to0.4s")
+	Input.action_release("attack")
+	check(state.get("_strike_index") == 2 and is_equal_approx(player.attack_input_cooldown, 0.28), "Wind shortens completed sword combo recovery from 0.35 to 0.28s")
 	await idle_ready()
 	GameManager.weapon_form = ""
 	Input.action_press("attack")

@@ -90,7 +90,6 @@ func run_range_checks() -> void:
 			await fresh(kind)
 			rig.target = player
 			rig.snap_to_target()
-			player._melee_pointer_input = false
 			player.face_movement(directions[facing])
 			await frames(2)
 			Input.action_press("attack")
@@ -116,7 +115,6 @@ func run_range_checks() -> void:
 	await fresh("spear")
 	rig.target = player
 	rig.snap_to_target()
-	player._melee_pointer_input = false
 	player.face_movement(Vector3.RIGHT)
 	await frames(2)
 	Input.action_press("attack")
@@ -145,7 +143,6 @@ func run_range_checks() -> void:
 	await fresh("sword")
 	rig.target = player
 	rig.snap_to_target()
-	player._melee_pointer_input = false
 	Input.action_press("attack")
 	var idle_visible := false
 	var max_nodes := 0

@@ -1778,7 +1778,7 @@ func _advance_level_notices() -> void:
 		return
 	var reward: Vector2i = _pending_level_notices.front()
 	_level_notice.text = "LÊN CẤP %d" % reward.x
-	_level_points_notice.text = "+%d ĐIỂM KỸ NĂNG" % reward.y
+	_level_points_notice.text = "+%d SP" % reward.y + ("   ·   +5 HP tối đa   ·   +1,5 công" if reward.x <= GameManager.PROGRESSION.GROWTH_STEPS + 1 else "")
 	_level_points_notice.visible = reward.y > 0
 	_level_notice_banner.modulate.a = 1.0
 	_level_notice_banner.scale = Vector2.ONE * 0.88

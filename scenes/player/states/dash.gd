@@ -40,10 +40,7 @@ func _update(delta: float) -> void:
 
 	if _timer <= 0.0:
 		obj.stop_horizontal()
-		if obj.is_on_floor():
-			change_state(fsm.states.idle)
-		else:
-			change_state(fsm.states.fall)
+		finish_defense()
 
 func _exit() -> void:
 	obj.invincible = false

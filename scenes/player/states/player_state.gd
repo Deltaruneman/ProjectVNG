@@ -46,9 +46,9 @@ func control_jump() -> bool:
 #Return true if attacking
 func control_attack() -> bool:
 	var player := obj as Player
-	if Input.is_action_pressed("attack") and not Input.is_action_just_pressed("dash") \
+	if not Input.is_action_just_pressed("dash") and not Input.is_action_just_pressed("parry") \
 			and player != null and player.health > 0 and not player.is_talking \
-			and not player._is_gameplay_menu_open() and player.attack_input_cooldown <= 0.0 \
+			and player.wants_normal_attack() and not player._is_gameplay_menu_open() \
 			and GameManager.inventory.id_for_slot("main") != "":
 		change_state(fsm.states.attack)
 		return true
@@ -59,7 +59,7 @@ func control_attack() -> bool:
 func control_dash() -> bool:
 	if Input.is_action_just_pressed("dash") and obj.dash_cooldown_timer <= 0.0 and obj.encounter_move_multiplier > 0.0:
 		if not obj.try_spend_stamina(Player.STAMINA_DASH_COST):
-			return obj.stamina_exhausted
+			return false
 		obj._cancel_skill_aim()
 		change_state(fsm.states.dash)
 		return true
@@ -73,7 +73,7 @@ func take_damage(damage: float = 1.0) -> void:
 		return
 	if damage > 0:
 		PLAYER_HIT_FX.play_skill_sound(obj, "player_hit")
-	var hp_damage: float = obj.absorb_potion_damage(damage)
+	var hp_damage: float = obj.absorb_potion_damage(obj.absorb_passive_ward(damage))
 	if damage > 0 and hp_damage == 0:
 		return
 	if hp_damage > 0:
@@ -86,13 +86,21 @@ func take_damage(damage: float = 1.0) -> void:
 
 #Control parry
 #Return true if parrying
-func control_parry() -> bool:
-	if Input.is_action_just_pressed("parry") and obj.parry_cooldown_timer <= 0.0 and obj.is_on_floor():
+func control_parry(queued: bool = false) -> bool:
+	if (queued or Input.is_action_just_pressed("parry")) and obj.parry_cooldown_timer <= 0.0 and obj.is_on_floor():
 		if not obj.try_spend_stamina(Player.STAMINA_PARRY_COST):
-			return obj.stamina_exhausted
+			return false
+		obj._cancel_skill_aim()
 		change_state(fsm.states.parry)
 		return true
 	return false
+
+func finish_defense() -> void:
+	# A fully paid dodge or guard completes before the exhaustion penalty.
+	if obj.stamina <= 0.0001:
+		obj._begin_stamina_exhaustion()
+	else:
+		change_state(fsm.states.idle if obj.is_on_floor() else fsm.states.fall)
 
 func control_carry() -> bool:
 	if Input.is_action_just_pressed("carry"):

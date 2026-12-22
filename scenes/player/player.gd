@@ -70,6 +70,15 @@ func _consume_combo(enemy: EnemyCharacter, base_damage: float) -> int:
 		add_child(lock)
 	if lock.is_stopped():
 		lock.start(0.3)
+		BattleFX.combo_burst(self, enemy.global_position + Vector3.UP * 0.8, form)
+		if form == "wind":
+			dash_cooldown_timer = maxf(0.0, dash_cooldown_timer - 0.15 * GameManager.passive_rank("wind", "dash"))
+		elif form == "ice" and _ward_lock <= 0.0:
+			var ward := GameManager.passive_rank("ice", "ward")
+			if ward > 0:
+				_ward_hp = 0.4 * ward
+				_ward_time = 2.0
+				_ward_lock = 5.0
 		stamina = minf(MAX_STAMINA, stamina + (16.0 if form == "wind" else 8.0))
 		stamina_changed.emit(stamina, MAX_STAMINA)
 		if form == "lightning":
@@ -90,7 +99,16 @@ func _arm_combo() -> void:
 
 func _combo_contact_damage(area: Node, damage: float) -> float:
 	var enemy := _get_enemy_from_hurt_area(area as Area3D)
-	return damage + float(_consume_combo(enemy, ceili(damage))) if enemy != null else damage
+	if enemy == null:
+		return damage
+	if GameManager.weapon_form == "fire":
+		var bonus := 0.0
+		if enemy._skill_burn_running:
+			bonus += 0.04 * GameManager.passive_rank("fire", "scorch")
+		if enemy.health <= 0.3 * enemy.max_health:
+			bonus += 0.06 * GameManager.passive_rank("fire", "finish")
+		damage *= 1.0 + bonus
+	return damage + float(_consume_combo(enemy, ceili(damage)))
 
 func _melee_combo(area: Area3D) -> void:
 	var enemy := _get_enemy_from_hurt_area(area)
@@ -130,10 +148,10 @@ const WIND_ULTIMATE_SLOW_DURATION := 0.55
 const LIGHTNING_BEAM_WIDTH := 1.6
 const MAX_STAMINA := 100.0
 const STAMINA_DASH_COST := 20.0
+const ATTACK_BUFFER_SECONDS := 0.13
 const BASE_DASH_COOLDOWN_SECONDS := 2.0
 const STAMINA_PARRY_COST := 15.0
 const STAMINA_CHARGE_COST := 25.0
-const HEALTH_REGEN_INTERVALS := [60.0, 40.0, 20.0]
 const STAMINA_REGEN_RATE := 12.5
 const STAMINA_REGEN_DELAY := 1.2
 const STAMINA_EXHAUSTION_DURATION := 1.0
@@ -154,10 +172,12 @@ signal active_skill_slot_changed(slot: int, skill_id: String)
 var rage := 0.0
 var stamina := MAX_STAMINA
 var attack_input_cooldown := 0.0
-var _melee_pointer_input := true
+var _attack_queued := false
 var _stamina_regen_delay := 0.0
-var _health_regen_elapsed := 0.0
-var _health_regen_rank := 0
+var _ward_hp := 0.0
+var _ward_time := 0.0
+var _ward_lock := 0.0
+var _surge_lock := 0.0
 var stamina_exhausted := false
 const MAX_RAGE := 100.0
 const NORMAL_HIT_RAGE := 10.0
@@ -203,7 +223,7 @@ var _offhand_cast_sprite: Sprite3D
 var _offhand_cast_suppressed_blade := false
 var _original_blade_texture: Texture2D
 var _original_blade_pixel_size := 0.0625
-var _base_attack_damage := 1
+var _base_attack_damage := 1.0
 var _base_max_health := 3.0
 var _equipment_initialized := false
 var _base_movement_speed := 100.0
@@ -271,7 +291,6 @@ func _ready() -> void:
 		if blade_sprite != null:
 			_original_blade_texture = blade_sprite.texture
 			_original_blade_pixel_size = blade_sprite.pixel_size
-	health_changed.connect(_on_regeneration_health_changed)
 	health_changed.connect(_clear_potion_effects_on_death)
 	GameManager.skill_progress_changed.connect(_apply_skill_bonuses)
 	_apply_skill_bonuses()
@@ -397,9 +416,13 @@ func _update_automatic_stairs(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	attack_input_cooldown = maxf(0.0, attack_input_cooldown - delta)
+	if _attack_queued and (not can_interact() or fsm._next_state not in [fsm.states.idle, fsm.states.run] \
+			or Input.is_action_just_pressed("dash") or Input.is_action_just_pressed("parry")):
+		_attack_queued = false
 	_brimstone_grace_remaining = maxf(0.0, _brimstone_grace_remaining - delta)
 	_update_lightning_storm(delta)
-	_update_health_regeneration(delta)
+	_tick_passives(delta)
 	_update_stamina(delta)
 	if is_climbing_stairs():
 		_update_automatic_stairs(delta)
@@ -412,23 +435,27 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 
 
-func _on_regeneration_health_changed(current: float, maximum: float) -> void:
-	# Full-health time cannot be banked for the next hit, and death never revives.
-	if current <= 0 or current >= maximum:
-		_health_regen_elapsed = 0.0
+func _tick_passives(delta: float) -> void:
+	_surge_lock = maxf(_surge_lock - delta, 0.0)
+	_ward_lock = maxf(_ward_lock - delta, 0.0)
+	_ward_time = maxf(_ward_time - delta, 0.0)
+	if _ward_time == 0.0:
+		_ward_hp = 0.0
 
 
-func _update_health_regeneration(delta: float) -> void:
-	if _health_regen_rank <= 0 or health <= 0 or health >= max_health:
-		_health_regen_elapsed = 0.0
-		return
-	if get_tree().paused:
-		return
-	_health_regen_elapsed += maxf(delta, 0.0)
-	var interval: float = HEALTH_REGEN_INTERVALS[_health_regen_rank - 1]
-	while _health_regen_elapsed >= interval and health > 0 and health < max_health:
-		_health_regen_elapsed -= interval
-		health += 1
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_attack_queued = false
+
+
+func wants_normal_attack() -> bool:
+	if attack_input_cooldown > 0.0:
+		if attack_input_cooldown <= ATTACK_BUFFER_SECONDS and Input.is_action_just_pressed("attack") and can_interact():
+			_attack_queued = true
+		return false
+	var requested := _attack_queued or Input.is_action_pressed("attack")
+	_attack_queued = false
+	return requested
 
 
 func try_spend_stamina(amount: float) -> bool:
@@ -439,9 +466,6 @@ func try_spend_stamina(amount: float) -> bool:
 	stamina = maxf(0.0, stamina - amount)
 	_stamina_regen_delay = STAMINA_REGEN_DELAY
 	stamina_changed.emit(stamina, MAX_STAMINA)
-	if stamina <= 0.0001:
-		_begin_stamina_exhaustion()
-		return false
 	return true
 
 
@@ -524,7 +548,6 @@ func _try_step_up(horizontal_motion: Vector3) -> bool:
 
 
 func _process(delta: float) -> void:
-	attack_input_cooldown = maxf(0.0, attack_input_cooldown - delta)
 	_tick_potion_effects(delta)
 	_update_offhand_cast_pose()
 	if _skill_button_held:
@@ -591,6 +614,12 @@ func apply_potion(definition: String) -> String:
 		_:
 			return "Vật phẩm này không dùng được."
 	return ""
+
+
+func absorb_passive_ward(damage: float) -> float:
+	var blocked := minf(maxf(damage, 0.0), _ward_hp)
+	_ward_hp -= blocked
+	return damage - blocked
 
 
 func absorb_potion_damage(damage: float) -> float:
@@ -671,14 +700,6 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.is_action_pressed("attack"):
-		_melee_pointer_input = false
-	elif event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.25):
-		_melee_pointer_input = false
-	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
-		_melee_pointer_input = false
-	elif event is InputEventMouseButton or (event is InputEventMouseMotion and event.relative.length_squared() > 0.0):
-		_melee_pointer_input = true
 	if _is_gameplay_menu_open() or is_talking:
 		return
 	if is_climbing_stairs():
@@ -777,6 +798,8 @@ func finish_talk() -> void:
 
 func _can_use_skills() -> bool:
 	if fsm == null or fsm.current_state == null:
+		return false
+	if stamina <= 0.0001 and fsm.current_state in [fsm.states.dash, fsm.states.parry]:
 		return false
 	return not stamina_exhausted and not _wind_ultimate_active and not ["dead", "hurt", "carry", "throw", "skill", "staminaexhausted"].has(fsm.current_state.name.to_lower())
 
@@ -953,6 +976,8 @@ func _flat_skill_cooldown_reduction() -> float:
 
 func get_hud_statuses() -> Array[Dictionary]:
 	var statuses: Array[Dictionary] = []
+	if _ward_hp > 0.0:
+		statuses.append({"label": "GIÁP BĂNG %d" % roundi(_ward_hp * 10), "remaining": _ward_time, "kind": "shield"})
 	var attack_time := float(_hud_status_time_remaining.get("attack", 0.0))
 	if attack_time > 0.0 and _temp_attack_bonus > 0:
 		statuses.append({"label": "ATK +%d" % _temp_attack_bonus, "remaining": attack_time, "kind": "attack"})
@@ -1167,12 +1192,10 @@ func _gain_rage(amount: float) -> void:
 
 
 func _apply_skill_bonuses() -> void:
-	var ranks: Dictionary = GameManager.skill_allocations
-	var regen_rank := clampi(int(ranks.get("char_heal", 0)), 0, HEALTH_REGEN_INTERVALS.size())
-	if regen_rank != _health_regen_rank:
-		_health_regen_rank = regen_rank
-		_health_regen_elapsed = 0.0
-	var extra_health := int(ranks.get("char_health", 0))
+	if GameManager.passive_rank("ice", "ward") == 0:
+		_ward_hp = 0.0
+		_ward_time = 0.0
+	var extra_health := GameManager.PROGRESSION.health_growth(GameManager.player_level)
 	var armor_health := int(GameManager.inventory.definition_for_slot("armor").get("health", 0))
 	max_health = _base_max_health + extra_health + armor_health
 	# Capacity upgrades and equipment changes preserve current HP; only a new
@@ -1181,11 +1204,11 @@ func _apply_skill_bonuses() -> void:
 		health = max_health
 		_equipment_initialized = true
 	health = minf(health, max_health)
-	attack_damage = _base_attack_damage + 0.5 * int(ranks.get("char_attack", 0)) + _temp_attack_bonus + int(GameManager.inventory.definition_for_slot("main").get("bonus", 0))
+	attack_damage = _base_attack_damage + GameManager.PROGRESSION.attack_growth(GameManager.player_level) + _temp_attack_bonus + float(GameManager.inventory.definition_for_slot("main").get("bonus", 0.0))
 	_refresh_equipment_art()
-	movement_speed = _base_movement_speed + 0.5 * float(ranks.get("char_speed", 0)) + float(GameManager.inventory.definition_for_slot("charm").get("movement_speed_bonus", 0.0)) + float(GameManager.inventory.definition_for_slot("armor").get("movement_speed_bonus", 0.0)) + _temp_speed_bonus
-	dash_cooldown = maxf(0.1, _base_dash_cooldown - 0.1 * float(ranks.get("char_dash", 0)))
-	parry_window = _base_parry_window + 0.05 * float(ranks.get("char_parry", 0))
+	movement_speed = _base_movement_speed + 0.3 * GameManager.passive_rank("wind", "stride") + float(GameManager.inventory.definition_for_slot("charm").get("movement_speed_bonus", 0.0)) + float(GameManager.inventory.definition_for_slot("armor").get("movement_speed_bonus", 0.0)) + _temp_speed_bonus
+	dash_cooldown = _base_dash_cooldown
+	parry_window = _base_parry_window + 0.03 * GameManager.passive_rank("ice", "guard")
 	maxjump = 1 # Retired movement upgrades cannot restore aerial jumps.
 	active_skill_slot_changed.emit(selected_active_slot, get_selected_active_skill_id())
 
@@ -1198,7 +1221,7 @@ func cast_active_skill(active_id: String) -> bool:
 	if active_id in ["", "active_wind_1", "active_fire_1", "active_ice_1", "active_lightning_1"]:
 		return false
 	var aim := get_skill_aim_direction()
-	var damage := scaled_skill_damage(attack_damage + int(GameManager.skill_allocations.get("char_element", 0)))
+	var damage := scaled_skill_damage(skill_attack_power())
 	var effect_position := skill_effect_position(aim)
 	match active_id:
 		"active_wind_2":
@@ -1641,7 +1664,7 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 	var radius := 18.0 if skill_id in ["ultimate_ice_2", "ultimate_lightning_2"] else 7.0
 	if skill_id == "ultimate_fire_2":
 		radius += float(GameManager.skill_allocations.get("evo_fire_inferno", 0))
-	var damage := scaled_skill_damage(attack_damage * (4 if radius < 10.0 else 2))
+	var damage := scaled_skill_damage(skill_attack_power() * (4 if radius < 10.0 else 2))
 	var vfx_position := global_position + Vector3.UP * 0.6
 	if skill_id == "ultimate_wind_1":
 		BattleFX.ultimate_impact(self, "wind/wind-gust", vfx_position, 5.8, Color("d2fff9"), aim)
@@ -1938,7 +1961,7 @@ func _wind_ultimate_tangent(angle: float) -> Vector3:
 
 
 func _apply_wind_ultimate_pulse(tangent: Vector3) -> void:
-	var damage := scaled_skill_damage(maxf(1.0, attack_damage), "wind")
+	var damage := scaled_skill_damage(maxf(1.0, skill_attack_power()), "wind")
 	BattleFX.ultimate_impact(self, "wind/wind-blade", global_position + Vector3.UP * 0.62, 2.8, Color("c6fff5"), tangent)
 	BattleFX.slash(self, global_position + Vector3.UP * 0.82, "wind", tangent, 0.95)
 	_damage_enemies_in_shape(global_position, tangent, "circle", WIND_ULTIMATE_DAMAGE_RADIUS, 0.0, 360.0, damage, 0.0, WIND_ULTIMATE_SLOW_DURATION)
@@ -2017,7 +2040,7 @@ func cast_offhand() -> bool:
 		projectile.max_distance = 10.0
 	projectile.elemental_form = GameManager.weapon_form
 	projectile.thrower = self
-	projectile.damage = scaled_skill_damage(attack_damage + int(GameManager.skill_allocations.get("char_element", 0)) + int(GameManager.skill_allocations.get("char_crit", 0)))
+	projectile.damage = scaled_skill_damage(skill_attack_power() + projectile_bonus(GameManager.weapon_form))
 	projectile.damage = roll_weapon_damage(projectile.damage, "offhand")
 	var origin := global_position + Vector3.UP * 0.8 + get_skill_aim_direction() * 0.5
 	var projectile_aim := get_projectile_aim_direction(origin)
@@ -2054,6 +2077,26 @@ func _refresh_equipment_art() -> void:
 	blade_sprite.texture = _original_blade_texture if data.get("legacy", false) or id == "" else GameManager.inventory.texture_for_slot("main")
 	blade_sprite.pixel_size = _original_blade_pixel_size if data.get("legacy", false) else ITEM_CATALOG.weapon_pixel_size(id, GameManager.inventory.weapon_evolution_tier)
 
+func projectile_bonus(form: String) -> float:
+	return (0.2 if form == "wind" else 0.3) * GameManager.passive_rank(form, "focus")
+
+
+func melee_crit_chance() -> float:
+	var native := float(GameManager.inventory.definition_for_slot("main").get("crit", 0.0))
+	return minf(0.35, native + 0.04 * GameManager.passive_rank("lightning", "crit"))
+
+
+func on_melee_critical(position_hit: Vector3) -> void:
+	BattleFX.critical_hit(self, position_hit)
+	var rank := GameManager.passive_rank("lightning", "surge")
+	if rank <= 0 or _surge_lock > 0.0:
+		return
+	for id in GameManager.active_skill_loadout():
+		if id != "" and _active_skill_cooldowns.get(id, 0.0) > 0.0:
+			_active_skill_cooldowns[id] = maxf(0.0, float(_active_skill_cooldowns[id]) - 0.2 * rank)
+			_surge_lock = 2.0
+
+
 func roll_weapon_damage(base: float, slot: String = "main") -> float:
 	var chance := float(GameManager.inventory.definition_for_slot(slot).get("crit", 0.0))
 	return base * 2 if randf() < chance else base
@@ -2069,6 +2112,13 @@ func _weapon_hit_effect(area: Area3D, slot: String) -> void:
 			push = push.normalized() * 4.0
 			enemy.velocity.x += push.x
 			enemy.velocity.z += push.z
+
+# Apply half the weapon bonus (including evolution) before skill multipliers.
+# Character ranks, buffs, charms and resonance retain their full contribution.
+func skill_attack_power() -> float:
+	var weapon_bonus := float(GameManager.inventory.definition_for_slot("main").get("bonus", 0.0))
+	return attack_damage - 0.5 * weapon_bonus
+
 
 func scaled_skill_damage(base: float, form: String = "") -> float:
 	if form == "":
@@ -2169,10 +2219,9 @@ func _place_sprite_at_body_depth(sprite: SpriteBase3D, depth_offset: float, body
 func get_melee_attack_direction() -> Vector3:
 	var movement := get_camera_movement_input()
 	var aim := movement.normalized() if movement.length() > 0.1 else forward().normalized()
-	var pointer := _melee_pointer_input
 	var controls := get_tree().get_first_node_in_group("mobile_controls") as Control
-	if controls != null and controls.is_visible_in_tree():
-		pointer = false
+	var touch := controls != null and controls.is_visible_in_tree()
+	if touch:
 		if controls.has_method("get_attack_vector"):
 			var stick: Vector2 = controls.call("get_attack_vector")
 			if stick.length_squared() > 0.01:
@@ -2180,15 +2229,12 @@ func get_melee_attack_direction() -> Vector3:
 				if active_camera != null and active_camera.get_parent() is CameraRig:
 					return (active_camera.get_parent() as CameraRig).movement_vector(stick).normalized()
 				return Vector3(stick.x, 0.0, stick.y).normalized()
-	var camera := get_viewport().get_camera_3d()
-	if pointer and camera != null:
-		var screen := get_viewport().get_mouse_position()
-		if camera.get_parent() is CameraRig:
-			screen = camera.get_parent().get_aim_screen_point()
-		var pointed := _melee_direction_from_screen(camera, screen)
-		if pointed.length_squared() > 0.001:
-			aim = pointed
-	var target := _find_melee_aim_target(aim, false)
+	# Both desktop attack bindings use movement priority, then nearest enemy.
+	var target: EnemyCharacter
+	if not touch and movement.length() > 0.1:
+		target = _find_melee_aim_target(aim, true)
+	if target == null:
+		target = _find_melee_aim_target(aim, false)
 	if target != null:
 		var offset := target.global_position - global_position
 		offset.y = 0.0
@@ -2196,30 +2242,14 @@ func get_melee_attack_direction() -> Vector3:
 	return aim
 
 
-func _melee_direction_from_screen(camera: Camera3D, screen: Vector2) -> Vector3:
-	if not get_viewport().get_visible_rect().has_point(screen):
-		return Vector3.ZERO
-	# Aim through torso height, on the player's floor, rather than picking a roof.
-	var plane := Plane(Vector3.UP, global_position.y + 0.75)
-	var ray_origin := camera.project_ray_origin(screen)
-	if camera.get_parent() is CameraRig:
-		ray_origin = (camera.get_parent() as CameraRig).project_aim_ray_origin(screen)
-	var point: Variant = plane.intersects_ray(ray_origin, camera.project_ray_normal(screen))
-	if not point is Vector3:
-		return Vector3.ZERO
-	var offset: Vector3 = point - global_position
-	offset.y = 0.0
-	return offset.normalized() if offset.length_squared() > 0.04 else Vector3.ZERO
-
-
-func _find_melee_aim_target(aim: Vector3, pointer: bool) -> EnemyCharacter:
+func _find_melee_aim_target(aim: Vector3, directional: bool) -> EnemyCharacter:
 	var reach := float(GameManager.inventory.definition_for_slot("main").get("reach", 1.0))
 	var radius := clampf(1.8 * reach * NORMAL_MELEE_RANGE_SCALE + 0.65, 3.75, 8.25)
-	return _find_auto_aim_target(radius, aim, pointer)
+	return _find_auto_aim_target(radius, aim, directional)
 
 
-func _find_auto_aim_target(radius: float, aim: Vector3 = Vector3.ZERO, pointer: bool = false) -> EnemyCharacter:
-	var min_alignment := cos(deg_to_rad(25.0)) if pointer else -1.0
+func _find_auto_aim_target(radius: float, aim: Vector3 = Vector3.ZERO, directional: bool = false) -> EnemyCharacter:
+	var min_alignment := cos(deg_to_rad(25.0)) if directional else -1.0
 	var best: EnemyCharacter
 	var best_score := INF
 	for node: Node in get_tree().get_nodes_in_group("enemies"):
@@ -2236,15 +2266,14 @@ func _find_auto_aim_target(radius: float, aim: Vector3 = Vector3.ZERO, pointer: 
 		if distance < 0.05 or distance > radius:
 			continue
 		var alignment := aim.dot(offset / distance)
-		if alignment < min_alignment:
+		if directional and alignment < min_alignment:
 			continue
 		var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.75, enemy.global_position + Vector3.UP * 0.75, collision_mask)
 		query.exclude = [get_rid(), enemy.get_rid()]
 		if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 			continue
 		# Automatic mode always selects the closest eligible enemy.
-		var angle_weight := 2.0 if pointer else 0.65
-		var score := (1.0 - alignment) / (1.0 - min_alignment) * angle_weight + distance / radius if pointer else distance
+		var score := (1.0 - alignment) / (1.0 - min_alignment) * 2.0 + distance / radius if directional else distance
 		if score < best_score:
 			best_score = score
 			best = enemy
