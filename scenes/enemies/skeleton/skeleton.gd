@@ -95,7 +95,7 @@ func attack() -> void:
 		get_tree().current_scene.add_child(bullet)
 		bullet.global_position = global_position + Vector3.UP * 0.7
 		bullet.linear_velocity = bullet.global_position.direction_to(attack_target) * 7.0 * projectile_speed_scale
-		bullet.get_node("HitArea3D").damage = attack_damage
+		bullet.get_node("HitArea3D").damage = basic_attack_damage()
 		register_projectile(bullet)
 	else:
 		var offset := found_player.global_position - global_position
@@ -103,7 +103,7 @@ func attack() -> void:
 			var hurt_area := found_player.get_node_or_null("Direction/HurtArea3D")
 			if hurt_area != null:
 				offset.y = 0.0
-				hurt_area.take_damage(offset.normalized(), attack_damage, self)
+				hurt_area.take_damage(offset.normalized(), basic_attack_damage(), self)
 
 
 func _can_stagger_from_damage() -> bool:

@@ -62,7 +62,9 @@ func _enter() -> void:
 		thrown.visual_pixel_size = equipped_sprite.pixel_size
 		thrown.visual_scale = equipped_sprite.global_basis.get_scale()
 		thrown.item_uid = str(GameManager.inventory.equipped.main)
-		thrown.damage = obj.roll_weapon_damage(obj.attack_damage)
+		var rolled_damage: float = obj.roll_weapon_damage(obj.attack_damage)
+		thrown.is_critical = rolled_damage > obj.attack_damage
+		thrown.damage = rolled_damage
 		thrown.origin = obj.global_position + Vector3.UP * spawn_height
 		thrown.target = thrown.origin + obj.get_skill_aim_direction() * thrown.MAX_DISTANCE
 		thrown.duration = thrown.MAX_DISTANCE / thrown.FLIGHT_SPEED

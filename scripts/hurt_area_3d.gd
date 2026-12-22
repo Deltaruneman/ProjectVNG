@@ -5,6 +5,7 @@ class_name HurtArea3D
 signal hurt(direction: Vector3, damage: float)
 
 var _attacker: Variant = null
+var is_critical := false
 var attacker: Node3D:
 	get:
 		return _live_source(_attacker)
@@ -20,11 +21,14 @@ func _live_source(source: Variant) -> Node3D:
 	return source
 
 
-func take_damage(direction: Vector3, damage: float, source: Variant = null) -> void:
+func take_damage(direction: Vector3, damage: float, source: Variant = null, critical := false) -> void:
 	# A Node3D parameter would reject freed sources before a validity guard can run.
 	var previous_attacker: Variant = _attacker
+	var previous_critical := is_critical
 	_attacker = _live_source(source)
+	is_critical = critical
 	hurt.emit(direction, damage)
 	# Listeners may destroy either source or the receiver, including in nested hits.
 	if is_instance_valid(self):
 		_attacker = _live_source(previous_attacker)
+		is_critical = previous_critical

@@ -223,7 +223,7 @@ func attack() -> void:
 		get_parent().add_child(bullet)
 		bullet.global_position = global_position + Vector3.UP * 0.7
 		bullet.linear_velocity = bullet.global_position.direction_to(attack_target) * 7.0 * projectile_speed_scale
-		bullet.get_node("HitArea3D").damage = attack_damage
+		bullet.get_node("HitArea3D").damage = basic_attack_damage()
 		register_projectile(bullet)
 	elif _has_target() and _has_line_of_sight():
 		var offset := found_player.global_position - global_position
@@ -235,7 +235,7 @@ func attack() -> void:
 			return
 		var hurt := found_player.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
 		if hurt != null:
-			hurt.take_damage(offset.normalized(), attack_damage, self)
+			hurt.take_damage(offset.normalized(), basic_attack_damage() if state == &"attack" else attack_damage, self)
 
 func _prune_summons() -> void:
 	for index in range(summons.size() - 1, -1, -1):

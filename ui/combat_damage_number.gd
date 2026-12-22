@@ -7,8 +7,9 @@ const GROUP := &"combat_damage_numbers"
 var anchor := Vector3.ZERO
 var age := 0.0
 var lane := 0.0
+var is_critical := false
 
-static func show_hit(actor: Node3D, lost_health: float) -> void:
+static func show_hit(actor: Node3D, lost_health: float, critical := false) -> void:
 	if lost_health <= 0.0 or not actor.is_inside_tree() or not actor.is_visible_in_tree():
 		return
 	var scene := actor.get_tree().current_scene
@@ -33,15 +34,17 @@ static func show_hit(actor: Node3D, lost_health: float) -> void:
 		live[0].free()
 	var label := new()
 	label.name = "DamageNumber"
-	label.text = STATS.text(lost_health)
+	label.is_critical = critical
+	label.text = STATS.text(lost_health) + ("!" if critical else "")
 	label.anchor = point
 	label.lane = float(layer.get_meta("hit_sequence", 0) % 3 - 1) * 12.0
 	layer.set_meta("hit_sequence", int(layer.get_meta("hit_sequence", 0)) + 1)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", 15)
-	label.add_theme_color_override("font_color", Color("ff625a") if actor.is_in_group("player") else Color("ffe08a"))
-	label.add_theme_color_override("font_outline_color", Color("21121d"))
-	label.add_theme_constant_override("outline_size", 3)
+	label.add_theme_font_size_override("font_size", 14 if critical else 12)
+	var color := Color("ff625a") if actor.is_in_group("player") else Color("ffe08a")
+	label.add_theme_color_override("font_color", Color("ffad32") if critical else color)
+	label.add_theme_color_override("font_outline_color", Color("561b16") if critical else Color("21121d"))
+	label.add_theme_constant_override("outline_size", 3 if critical else 2)
 	label.set_meta("lost_health", lost_health)
 	layer.add_child(label)
 	label.add_to_group(GROUP)
@@ -57,5 +60,12 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	var screen := camera.unproject_position(anchor)
-	position = (screen + Vector2(lane - size.x * 0.5, -size.y - age * 42.0)).round()
+	var lift := age * 42.0
+	if is_critical:
+		var burst := 1.0 - clampf(age / 0.2, 0.0, 1.0)
+		pivot_offset = size * 0.5
+		scale = Vector2.ONE * (1.0 + 0.42 * burst * burst)
+		self_modulate = Color.WHITE.lerp(Color(1.0, 1.6, 3.5), burst)
+		lift += 4.0 + 12.0 * (1.0 - burst * burst)
+	position = (screen + Vector2(lane - size.x * 0.5, -size.y - lift)).round()
 	modulate.a = clampf((LIFETIME - age) / 0.3, 0.0, 1.0)

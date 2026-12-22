@@ -66,38 +66,39 @@ func run() -> void:
 	player.invincible = true
 	await frames(140)
 	var hud := player.get_node("Hud") as PlayerHUD
-	check(player.health == 10 and hud._label.text == "100 / 100", "fresh actual Player/HUD100HP")
+	check(player.health == 5 and hud._label.text == "50 / 50", "fresh actual Player/HUD50HP")
 	check(hud._input_key_labels[hud.DASH_SLOT].text == "Shift", "default dash key is legible")
 	check(hud._skill_slot_panels[0].modulate.a < hud._skill_slot_panels[hud.DASH_SLOT].modulate.a, "unlearned slot is dimmer than dash")
 	check(numbers().is_empty(), "initialization emits no damage")
 	check(STATS.text(1) == "10" and STATS.text(0.5) == "5" and STATS.text(0.125) == "1.25", "whole/fractional damage use same scale without truncation")
 	player.invincible = false
 	player.get_node("Direction/HurtArea3D").take_damage(Vector3.RIGHT, 0.5)
-	check(player.health == 9.5 and hud._label.text == "95 / 100", "actual received half-unit hit removes five displayed HP")
+	check(player.health == 4.5 and hud._label.text == "45 / 50", "actual received half-unit hit removes five displayed HP")
 	check(numbers().size() == 1 and numbers()[0].text == "5", "received actual damage appears exactly once")
 	check(numbers()[0].get_theme_color("font_color") == Color("ff625a"), "Player damage red")
+	check(numbers()[0].get_theme_font_size("font_size") == 12, "normal hits use compact text")
 	await capture("received")
 	clear_numbers()
 	player.invincible = true
 	player.take_damage(1)
-	check(player.health == 9.5 and numbers().is_empty(), "invincibility produces no false damage number")
+	check(player.health == 4.5 and numbers().is_empty(), "invincibility produces no false damage number")
 	player.health += 0.5
-	check(numbers().is_empty() and hud._label.text == "100 / 100", "healing updates scaled HUD without damage number")
+	check(numbers().is_empty() and hud._label.text == "50 / 50", "healing updates scaled HUD without damage number")
 	player.invincible = false
 	player.potion_shield_health = 2
 	player.potion_shield_capacity = 2
 	player.potion_shield_remaining = 8
 	player.fsm.states.idle.take_damage(1)
-	check(player.health == 10 and numbers().is_empty(), "full potion absorption emits no HP damage")
+	check(player.health == 5 and numbers().is_empty(), "full potion absorption emits no HP damage")
 	player.potion_shield_health = 0.5
 	player.fsm.states.idle.take_damage(1)
-	check(player.health == 9.5 and numbers().size() == 1 and numbers()[0].text == "5", "partial absorption displays only HP actually lost")
+	check(player.health == 4.5 and numbers().size() == 1 and numbers()[0].text == "5", "partial absorption displays only HP actually lost")
 	clear_numbers()
 	player.fsm.change_state(player.fsm.states.parry)
 	await frames(2)
 	player.invincible = false
 	player.fsm.current_state.take_damage(1)
-	check(player.health == 9.5 and numbers().is_empty(), "successful native parry emits no damage number")
+	check(player.health == 4.5 and numbers().is_empty(), "successful native parry emits no damage number")
 	player.fsm.change_state(player.fsm.states.idle)
 	await frames(2)
 	player.invincible = true
@@ -116,6 +117,28 @@ func run() -> void:
 	check(numbers().size() == 1 and numbers()[0].text == STATS.text(before - dummy.health), "dealt popup matches actual confirmed melee HP loss")
 	check(numbers().size() == 1 and numbers()[0].get_theme_color("font_color") == Color("ffe08a"), "enemy damage gold")
 	await capture("dealt")
+	clear_numbers()
+	var hit := HitArea3D.new()
+	add_child(hit)
+	hit.attacker = player
+	hit.is_critical = true
+	hit.damage = 2.6
+	var hurt := dummy.get_node("Direction/HurtArea3D") as HurtArea3D
+	dummy.invincible = true
+	hit.hit(hurt)
+	check(numbers().is_empty() and not hurt.is_critical, "blocked crit produces no feedback or stale flag")
+	dummy.invincible = false
+	hit.hit(hurt)
+	check(numbers().size() == 1 and numbers()[0].text == "26!" and not hurt.is_critical, "crit marks confirmed loss once and restores context")
+	var crit := numbers()[0] as Label
+	check(crit.scale.x > 1.3 and crit.get_theme_color("font_color") == Color("ffad32"), "crit pops in orange")
+	await capture("critical")
+	await frames(15)
+	check(crit.scale == Vector2.ONE and crit.get_theme_font_size("font_size") == 14, "crit settles after 0.2 s")
+	hit.is_critical = false
+	hit.hit(hurt)
+	check(numbers().size() == 2 and numbers()[1].text == "26", "equal noncritical damage stays plain")
+	hit.free()
 	clear_numbers()
 	dummy.take_damage(0.5)
 	var number := numbers()[0] as Label
@@ -158,7 +181,7 @@ func run() -> void:
 	player.potion_shield_health = 0
 	GameManager.player_level = 3
 	player._apply_skill_bonuses()
-	check(player.health == 9.5 and hud._label.text == "95 / 110", "maxHP upgrade adds10 without healing")
+	check(player.health == 4.5 and hud._label.text == "45 / 60", "maxHP upgrade adds10 without healing")
 	check(DESCRIPTIONS.describe("active_fire_1",player).contains("Cháy: 5 HP"), "burn description uses five damage and keeps one second")
 	check(DESCRIPTIONS.describe("ultimate_fire_2",player).contains("100 HP") and DESCRIPTIONS.describe("ultimate_fire_2",player).contains("100 Nộ"), "HP cost scaled; rage unchanged")
 	var catalog := preload("res://scripts/item_catalog.gd")
@@ -169,19 +192,19 @@ func run() -> void:
 	poison.infection_until = 1.0
 	poison.next_infection_hit = 0.0
 	poison._tick_player_infection()
-	check(player.health == 8.5 and numbers().size() == 1 and numbers()[0].text == "10", "direct actual poison tick emits10damage without changing its rules")
+	check(player.health == 3.5 and numbers().size() == 1 and numbers()[0].text == "10", "direct actual poison tick emits10damage without changing its rules")
 	poison.free()
 	clear_numbers()
 	player.health = 2.5
 	player._apply_skill_bonuses()
-	check(hud._label.text == "25 / 110" and numbers().is_empty(), "legacy normalized2.5HP displays25 without healing or false hit")
+	check(hud._label.text == "25 / 60" and numbers().is_empty(), "legacy normalized2.5HP displays25 without healing or false hit")
 	await capture("hud")
 	var armor_uid := GameManager.grant_item("armor")
 	check(InventoryMenu.open_menu(), "open native inventory")
 	await get_tree().process_frame
 	var summary_text := ""
 	for label in InventoryMenu._loadout.find_children("*", "Label", true, false): summary_text += label.text + "\n"
-	check(summary_text.contains("HP tối đa  110") and summary_text.contains("Sát thương  13"), "native equipment summary displays HP/ATK in same units")
+	check(summary_text.contains("HP tối đa  60") and summary_text.contains("Sát thương  13"), "native equipment summary displays HP/ATK in same units")
 	InventoryMenu._select(armor_uid)
 	var detail_text := ""
 	for label in InventoryMenu._detail.find_children("*", "Label", true, false): detail_text += label.text + "\n"
@@ -195,7 +218,7 @@ func run() -> void:
 	GameManager.save_game()
 	check(float(SaveSystem.load_data().checkpoint_progress.health) == 2.5, "actual saved checkpoint retains normalized HP2.5")
 	GameManager.load_game()
-	check(float(GameManager._checkpoint_progress.health) == 2.5 and player.health == 2.5 and hud._label.text == "25 / 110", "actual save/load does not multiply saved health or heal")
+	check(float(GameManager._checkpoint_progress.health) == 2.5 and player.health == 2.5 and hud._label.text == "25 / 60", "actual save/load does not multiply saved health or heal")
 	GameManager.current_stage = null
 	checkpoint_stage.free()
 	var light_uid := GameManager.grant_item("armor_light")
@@ -209,5 +232,69 @@ func run() -> void:
 	check(comparison.has("Tốc độ · +0,5 → +0 m/s") and comparison.has("Giảm hồi chiêu · +0 → +0,25 giây"), "show lost speed and gained cooldown reduction without HP scaling")
 	check(GameManager.inventory.equipped.armor == light_uid, "preview does not equip item")
 	await InventoryMenu.close_menu()
+	check_stage_hits()
 	print("COMBAT_STAT_SCALE_RESULT ",checks-failures,"/",checks," FAILURES=",failures)
 	get_tree().quit(0 if failures == 0 else 1)
+
+# Keep the native Stage ancestry and combat nodes without starting the story.
+class CombatStage extends Stage:
+	func _ready() -> void:
+		pass
+
+func check_stage_hits() -> void:
+	var stage := CombatStage.new()
+	player.reparent(stage, false)
+	stage.add_child(preload("res://scenes/camera/camera_rig.tscn").instantiate())
+	add_child(stage)
+	player.invincible = false
+	player.is_invulnerable = false
+	player.health = player.max_health
+	for file: String in ["basement_1", "garden", "castle"]:
+		stage.scene_file_path = "res://levels/level_1/%s.tscn" % file
+		var mob = preload("res://scenes/enemies/skeleton/skeleton_warrior.tscn").instantiate()
+		stage.add_child(mob)
+		mob.global_position = player.global_position + Vector3.BACK
+		mob.found_player = player
+		mob.attack_direction = Vector3.FORWARD
+		mob.state = &"attack"
+		var hp := player.health
+		mob.attack()
+		var expected: int = {"basement_1": 12, "garden": 15, "castle": 18}[file]
+		check(is_equal_approx(STATS.amount(hp - player.health), expected), file + " skeleton strike loses " + str(expected) + " HP")
+		mob.free()
+	var elite = preload("res://scenes/enemies/evolved/castle_grandwarrior.tscn").instantiate()
+	stage.add_child(elite)
+	elite.global_position = player.global_position + Vector3.BACK
+	elite.found_player = player
+	elite.locked_direction = Vector3.FORWARD
+	elite._cast_origin = elite.global_position
+	for action: String in ["cleave", "charge"]:
+		player.health = player.max_health
+		elite.action = action
+		elite.state = &"attack"
+		elite._impact_fired = false
+		elite.attack()
+		check(is_equal_approx(STATS.amount(player.max_health - player.health), 18.0 if action == "cleave" else 24.0), "Castle Grand Warrior " + action)
+	elite.free()
+	stage.scene_file_path = "res://levels/level_1/basement_2.tscn"
+	var wizard = preload("res://scenes/enemies/arcane/evil_wizard_2.tscn").instantiate()
+	stage.add_child(wizard)
+	wizard.global_position = player.global_position + Vector3.BACK
+	wizard.found_player = player
+	wizard.attack_direction = Vector3.FORWARD
+	for action: StringName in [&"attack", &"attack2"]:
+		player.health = player.max_health
+		wizard.state = action
+		wizard.attack()
+		check(is_equal_approx(STATS.amount(player.max_health - player.health), 12.0 if action == &"attack" else 8.0), "B2 wizard " + str(action))
+	wizard.free()
+	var caster = preload("res://scenes/enemies/arcane/evil_wizard_1.tscn").instantiate()
+	stage.add_child(caster)
+	caster.global_position = player.global_position + Vector3.BACK * 3
+	caster.found_player = player
+	caster.attack_target = player.global_position + Vector3.UP * 0.7
+	caster.state = &"attack"
+	caster.attack_count = 1
+	caster.attack()
+	var bullet := stage.get_child(-1).get_node_or_null("HitArea3D") as HitArea3D
+	check(bullet != null and is_equal_approx(STATS.amount(bullet.damage), 12.0), "B2 wizard projectile carries 12")

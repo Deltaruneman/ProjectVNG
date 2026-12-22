@@ -7,6 +7,7 @@ var item_uid := ""
 var target := Vector3.ZERO
 var origin := Vector3.ZERO
 var damage := 1
+var is_critical := false
 const MAX_DISTANCE := 7.0
 const FLIGHT_SPEED := 14.0
 var falling := false
@@ -170,7 +171,7 @@ func _damage_sweep(from: Vector3, to: Vector3) -> Dictionary:
 	if first_area == null:
 		return {}
 	hit_ids[first_enemy.get_instance_id()] = true
-	first_area.take_damage(axis, damage, thrower)
+	first_area.take_damage(axis, damage, thrower, is_critical)
 	thrower._on_skill_hit(first_area, "")
 	return {"point": first_point}
 

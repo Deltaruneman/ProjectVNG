@@ -5,6 +5,7 @@ var thrower: Player
 var direction := Vector3.FORWARD
 var elemental_form := ""
 var damage := 1
+var is_critical := false
 var speed := 19.6
 var max_distance := 7.0
 var travelled := 0.0
@@ -80,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		if not space.intersect_ray(sight).is_empty():
 			continue
 		hit_ids[enemy.get_instance_id()] = true
-		area.take_damage(direction, damage, thrower)
+		area.take_damage(direction, damage, thrower, is_critical)
 		thrower._weapon_hit_effect(area, "offhand")
 		thrower._on_skill_hit(area, elemental_form)
 		if elemental_form != "wind":

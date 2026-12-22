@@ -100,14 +100,14 @@ func run() -> void:
 	var caster := actor_for(BALANCE.REGULAR_MOBS[1],2.0)
 	BALANCE.apply(caster,BALANCE.STAGES[0])
 	caster.health = caster.max_health
-	check(STATS.text(caster.max_health) == "16" and STATS.text(caster.attack_damage) == "8", "low-HP caster is 16 displayed HP and 8 attack")
+	check(STATS.text(caster.max_health) == "16" and STATS.text(caster.attack_damage) == "8", "low-HP caster is 16 displayed HP and 8 stage-scaled attack before basic override")
 	var latest: Array[float] = []
 	caster.health_changed.connect(func(current: float, maximum: float) -> void: latest.assign([current,maximum]))
 	caster.take_damage(0.8)
 	check(is_equal_approx(caster.health,0.8) and latest.size() == 2 and is_equal_approx(latest[0],0.8) and is_equal_approx(latest[1],1.6), "real BaseCharacter carries fractional current/maximum through signal")
 	var numbers := get_nodes_in_group(NUMBERS.GROUP)
 	check(numbers.size() == 1 and numbers[0].text == "8", "actual popup displays confirmed damage without scale change")
-	check(numbers.size() == 1 and numbers[0].get_theme_font_size("font_size") == 15 and numbers[0].get_theme_constant("outline_size") == 3, "actual damage number uses smaller 15px font and 3px outline")
+	check(numbers.size() == 1 and numbers[0].get_theme_font_size("font_size") == 12 and numbers[0].get_theme_constant("outline_size") == 2, "actual damage number uses smaller 12px font and 2px outline")
 	check(numbers.size() == 1 and numbers[0].get_theme_color("font_color") == Color("ffe08a"), "enemy number stays gold")
 	await capture("smaller-enemy-hit")
 	for label in get_nodes_in_group(NUMBERS.GROUP): label.free()

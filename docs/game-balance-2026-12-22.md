@@ -1,17 +1,31 @@
 # Tower of Arcana — Đánh giá cân bằng ngày 22/12/2026
 
+## Máu khởi đầu và đòn thường của quái
+
+Nhân vật bắt đầu với **50 HP**, tăng 5 HP tối đa mỗi cấp từ cấp 2 đến 9. Khi chưa có giáp, khiên hoặc hồi máu, bốn đòn thường ở Basement để lại 2 HP. Đòn thứ năm hạ nhân vật.
+
+| Khu vực | Sát thương đòn thường | Số đòn để hạ nhân vật có 50 HP | Số đòn để hạ nhân vật có 90 HP |
+|---|---:|---:|---:|
+| Basement | 12 | 5 | 8 |
+| Garden | 15 | 4 | 6 |
+| Castle | 18 | 3 | 5 |
+
+Số đòn trong bảng tính theo máu đầy, cùng một loại đòn và không hồi phục giữa các lần trúng. [Bài thử Godot](../tests/combat_stat_scale_check.gd) đo lượng máu mất khi Skeleton đánh trong cảnh thử mang đường dẫn từng khu. Garden chưa có đợt quái thường. Không thêm quái vào bản đồ.
+
+Đòn thường ở Basement tăng từ 8 lên 12. Ở Castle, đòn chém của Grand Warrior giảm từ 24 xuống 18, đòn lao vẫn gây 24. Các đòn cơ bản khác của nhóm tinh nhuệ là Bone Fan, Sun Lance và Lunar Sweep. Giữ nguyên chiêu đặc biệt, đòn nặng và công thức của boss. Số thường giảm từ 15 xuống 12 px. Số chí mạng có dấu **!**, lóe sáng rồi thu về 14 px màu cam sau 0,2 giây.
+
 ## Tiến trình mới với 1 SP mỗi cấp
 
 Chơi mới có 1 SP. Chọn hệ miễn phí. Z tốn 1 SP và mở X cùng các nội tại. X tốn 1 SP, C tốn 2 SP sau X. Mỗi hệ có 3 nội tại, mỗi nội tại tối đa 3 bậc và mỗi bậc tốn 1 SP. Dẫn Điện cần Chí Mạng bậc 1. Có thể hoàn SP để đổi hệ. Các bảng về ba điểm đầu bên dưới là số liệu trước đợt thay đổi này.
 
 | Cấp | EXP tích lũy cần đạt | Tổng SP từ chơi mới | HP tối đa cơ bản | Sức đánh cơ bản | Ví dụ lựa chọn |
 |---|---:|---:|---:|---:|---|
-| 1 | 0 | 1 | 100 | 10 | Học Z |
-| 2 | 120 | 2 | 105 | 11,5 | Học X hoặc một nội tại |
-| 3 | 300 | 3 | 110 | 13 | Để dành điểm hoặc nâng nội tại |
-| 4 | 540 | 4 | 115 | 14,5 | Đủ Z/X/C nếu chưa mua nội tại |
-| 9 | 2.640 | 9 | 140 | 22 | Ba chiêu và năm bậc nội tại |
-| 13 | 5.400 | 13 | 140 | 22 | Đủ cả cây của một hệ |
+| 1 | 0 | 1 | 50 | 10 | Học Z |
+| 2 | 120 | 2 | 55 | 11,5 | Học X hoặc một nội tại |
+| 3 | 300 | 3 | 60 | 13 | Để dành điểm hoặc nâng nội tại |
+| 4 | 540 | 4 | 65 | 14,5 | Đủ Z/X/C nếu chưa mua nội tại |
+| 9 | 2.640 | 9 | 90 | 22 | Ba chiêu và năm bậc nội tại |
+| 13 | 5.400 | 13 | 90 | 22 | Đủ cả cây của một hệ |
 
 EXP được tính từ [cấu hình cấp](../scripts/skill_progression.gd). Các mốc không bao gồm trang bị, bùa, buff hay điểm hoàn từ bản cũ. Tăng HP tối đa giữ nguyên HP hiện tại. Điểm dư vẫn được giữ. Khi tải bản cũ, hoàn chi phí các node nhân vật đã bỏ, phần mua hệ và phần chênh của C theo số điểm ghi nhận. Điều này cho phép nhân vật cũ hoàn thiện cây sớm hơn.
 

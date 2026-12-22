@@ -88,11 +88,15 @@ func run_tuning() -> void:
 func measure(dummy: EnemyCharacter, kind: String, rank: int) -> void:
 	var hits := 0
 	var valid := true
+	var valid_numbers := true
+	var crits := 0
 	var first_chain_hits := 0
 	var base := player.attack_damage
 	var crit := float(GameManager.inventory.definition_for_slot("main").get("crit", 0.0))
 	Input.action_press("attack")
 	for i in TICKS:
+		# Follow the repeated spear lunges so the target stays on screen.
+		camera.position = player.global_position + Vector3(0, 8, 8)
 		dummy.global_position = player.global_position + Vector3.BACK * 1.6
 		var hp := dummy.health
 		await frames()
@@ -101,6 +105,13 @@ func measure(dummy: EnemyCharacter, kind: String, rank: int) -> void:
 		var dealt := hp - dummy.health
 		if dealt > 0:
 			hits += 1
+			var critical := is_equal_approx(dealt, base * 2)
+			if critical:
+				crits += 1
+			var labels := get_tree().get_nodes_in_group(&"combat_damage_numbers")
+			var expected := STATS.text(dealt) + ("!" if critical else "")
+			if labels.is_empty() or labels.back().text != expected:
+				valid_numbers = false
 			if not (is_equal_approx(dealt, base) or (crit > 0 and is_equal_approx(dealt, base * 2))):
 				valid = false
 	Input.action_release("attack")
@@ -109,10 +120,12 @@ func measure(dummy: EnemyCharacter, kind: String, rank: int) -> void:
 	if kind == "dagger":
 		check(first_chain_hits == 3, "dagger hits three times before first finisher cooldown")
 	check(hits > 0 and valid, kind + " contacts deal normal or critical damage")
+	check(valid_numbers, "%s popups match actual attacks including %d crits" % [kind, crits])
 	if rank == 0 and kind != "starter_blade":
 		check(dps >= 32 and dps <= 39, kind + " base single-target DPS in tuning range")
 	await frames(60)
 	player.position = Vector3.ZERO
+	camera.position = Vector3(0, 8, 8)
 	dummy.position = Vector3.BACK * 1.6
 	await frames(8)
 
@@ -120,7 +133,7 @@ func measure(dummy: EnemyCharacter, kind: String, rank: int) -> void:
 func check_castle() -> void:
 	var warrior := preload("res://scenes/enemies/evolved/castle_grandwarrior.tscn").instantiate() as EnemyCharacter
 	preload("res://scripts/castle_mob_balance.gd").apply(warrior, "res://levels/level_1/castle.tscn")
-	check(is_equal_approx(STATS.amount(warrior.max_health), 324.0) and is_equal_approx(STATS.amount(warrior.attack_damage), 24.0), "Castle Grand Warrior HP and damage")
+	check(is_equal_approx(STATS.amount(warrior.max_health), 324.0) and is_equal_approx(STATS.amount(warrior.attack_damage), 24.0), "Castle Grand Warrior HP and special damage")
 	warrior.free()
 	GameManager.reset()
 	GameManager._booted = true

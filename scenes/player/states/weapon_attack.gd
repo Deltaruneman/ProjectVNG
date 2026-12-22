@@ -22,7 +22,6 @@ var _swing_contacts: Dictionary = {}
 var _contact_health: Dictionary = {}
 var _impact_remaining := 0.0
 var _impact_played := false
-var _critical := false
 
 var _phase := PHASE_COMBO
 var _kind := "sword"
@@ -194,8 +193,8 @@ func _start_combo() -> void:
 		_range_vfx.cancel()
 	_prepare_swing(true)
 	BattleFX.play_skill_sound(obj, "weapon_attack_" + _kind)
-	_critical = randf() < obj.melee_crit_chance()
-	_hit_area.damage = obj.attack_damage * (2.0 if _critical else 1.0)
+	_hit_area.is_critical = randf() < obj.melee_crit_chance()
+	_hit_area.damage = obj.attack_damage * (2.0 if _hit_area.is_critical else 1.0)
 	_hit_area.damage_modifier = obj.potion_normal_attack_damage
 	_phase = PHASE_COMBO
 	_elapsed = 0.0
@@ -437,7 +436,7 @@ func on_melee_contact(area: Area3D) -> void:
 	if _impact_played:
 		return
 	_impact_played = true
-	if _critical:
+	if _hit_area.is_critical:
 		obj.on_melee_critical(enemy.global_position + Vector3.UP * 0.85)
 	var strong := _combo_count > 1 and _strike_index == _combo_count - 1
 	_impact_remaining = HEAVY_IMPACT_HOLD if strong else LIGHT_IMPACT_HOLD
@@ -531,6 +530,7 @@ func _exit() -> void:
 	_reset_swing_contacts()
 	if is_instance_valid(_hit_area):
 		_hit_area.damage_modifier = Callable()
+		_hit_area.is_critical = false
 	if is_instance_valid(_hit_shape):
 		_hit_shape.set_deferred("disabled", true)
 		_hit_shape.scale = _previous_shape_scale

@@ -248,7 +248,9 @@ func _hit_shape(shape: String,reach: float,width_or_dot: float) -> void:
 		var along:=offset.dot(locked_direction)
 		inside=along>=0 and along<=reach and absf(offset.dot(Vector3(-locked_direction.z,0,locked_direction.x)))<=width_or_dot*0.5
 	elif shape=="cone":inside=inside and (distance<0.01 or locked_direction.dot(offset.normalized())>=width_or_dot)
-	if inside:found_player.get_node("Direction/HurtArea3D").take_damage(offset.normalized(),attack_damage,self)
+	if inside:
+		var damage := basic_attack_damage() if action in ["cleave", "sun_lance", "lunar_sweep"] else attack_damage
+		found_player.get_node("Direction/HurtArea3D").take_damage(offset.normalized(),damage,self)
 
 func _fan(count: int,degrees: float,speed: float) -> void:
 	_owned=_owned.filter(func(child):return is_instance_valid(child))
@@ -263,7 +265,7 @@ func _fan(count: int,degrees: float,speed: float) -> void:
 		bullet.global_position=global_position+Vector3.UP*0.7
 		bullet.linear_velocity=direction*speed*projectile_speed_scale
 		var hit:=bullet.get_node("HitArea3D") as HitArea3D
-		hit.damage=attack_damage
+		hit.damage = basic_attack_damage() if action == "bone_fan" else attack_damage
 		hit.contact_filter=func(area: Area3D) -> bool:
 			var id:=area.get_instance_id()
 			if volley_contacts.has(id):

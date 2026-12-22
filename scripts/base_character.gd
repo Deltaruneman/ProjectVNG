@@ -228,7 +228,8 @@ func take_damage(damage: float) -> void:
 	show_damage_number(previous_health - health)
 
 func show_damage_number(lost_health: float) -> void:
-	DAMAGE_NUMBERS.show_hit(self, lost_health)
+	var hurt := get_node_or_null("Direction/HurtArea3D") as HurtArea3D
+	DAMAGE_NUMBERS.show_hit(self, lost_health, hurt != null and hurt.is_critical)
 
 ## The facing vector, in the XZ plane.
 func forward() -> Vector3:

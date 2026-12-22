@@ -2041,7 +2041,9 @@ func cast_offhand() -> bool:
 	projectile.elemental_form = GameManager.weapon_form
 	projectile.thrower = self
 	projectile.damage = scaled_skill_damage(skill_attack_power() + projectile_bonus(GameManager.weapon_form))
-	projectile.damage = roll_weapon_damage(projectile.damage, "offhand")
+	var rolled_damage := roll_weapon_damage(projectile.damage, "offhand")
+	projectile.is_critical = rolled_damage > projectile.damage
+	projectile.damage = rolled_damage
 	var origin := global_position + Vector3.UP * 0.8 + get_skill_aim_direction() * 0.5
 	var projectile_aim := get_projectile_aim_direction(origin)
 	if projectile.definition.begins_with("bow"):

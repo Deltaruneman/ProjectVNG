@@ -22,6 +22,7 @@ var _exp_point_dropped := false
 var _feedback_health := 0.0
 var _death_feedback_played := false
 var projectile_speed_scale := 1.4
+var _basic_damage_override := 0.0
 const DAY_NIGHT_PROFILE := preload("res://scripts/day_night_enemy.gd")
 const BOSS_CATALOG := preload("res://scripts/boss_catalog.gd")
 const BASEMENT_MOB_BALANCE := preload("res://scripts/basement_mob_balance.gd")
@@ -93,6 +94,25 @@ var _skill_burn_source: Node3D = null
 var _skill_burn_running := false
 
 
+## Only ordinary strikes use the stage target. Heavy attacks, spells and
+## boss patterns still read their authored, stage-scaled attack_damage.
+func basic_attack_damage() -> float:
+	return _basic_damage_override if _basic_damage_override > 0.0 else attack_damage
+
+
+func _configure_basic_damage(stage_path: String) -> void:
+	if attack_damage <= 0.0 or BOSS_CATALOG.is_boss(self) or is_in_group("mini_bosses"):
+		return
+	if scene_file_path not in BASEMENT_MOB_BALANCE.REGULAR_MOBS and not "evolved_phase_role" in self:
+		return
+	if stage_path in BASEMENT_MOB_BALANCE.STAGES:
+		_basic_damage_override = 1.2
+	elif stage_path == "res://levels/level_1/garden.tscn":
+		_basic_damage_override = 1.5
+	elif stage_path in CASTLE_MOB_BALANCE.STAGES:
+		_basic_damage_override = 1.8
+
+
 func _ready() -> void:
 	var ancestor := get_parent()
 	while ancestor != null and not ancestor is Stage:
@@ -109,6 +129,7 @@ func _ready() -> void:
 	if stage is Stage:
 		BASEMENT_MOB_BALANCE.apply(self, stage.scene_file_path)
 		CASTLE_MOB_BALANCE.apply(self, stage.scene_file_path)
+		_configure_basic_damage(stage.scene_file_path)
 		projectile_speed_scale = stage.enemy_projectile_speed_scale * 1.4
 		# Instance values only: never mutate shared scenes/resources or Castle defaults.
 		for property in ["attack_cooldown", "cooldown"]:
