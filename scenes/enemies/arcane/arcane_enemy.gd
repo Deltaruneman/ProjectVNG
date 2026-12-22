@@ -314,14 +314,19 @@ func _spawn_single_summon() -> void:
 	summon_timer = summon_cooldown
 
 
+func _can_stagger_from_damage() -> bool:
+	# Summons use the base fallback pause, so gate that path as well.
+	return super._can_stagger_from_damage() and not _fallback_hurt_running and state not in [&"hurt", &"attack", &"attack2"]
+
+
 func _on_hurt_area_3d_hurt(_hit_direction: Vector3, damage: float) -> void:
 	if invincible or is_heavy_attack_winding_up() or state in [&"death", &"appear"] or damage <= 0.0:
 		return
-	var recovering := state == &"hurt" or _fallback_hurt_running
-	if not _skill_burn_applying and damage_stagger_enabled and not recovering:
+	var stagger := _can_stagger_from_damage()
+	if stagger:
 		tactics.cancel()
 	take_damage(damage)
-	if _skill_burn_applying or not damage_stagger_enabled or recovering:
+	if not stagger:
 		if health <= 0:
 			_die()
 		elif kind == "executioner" and health * 2 <= max_health:
@@ -335,7 +340,7 @@ func _on_hurt_area_3d_hurt(_hit_direction: Vector3, damage: float) -> void:
 			enraged = true
 		state = &"hurt"
 		if has_hurt_animation():
-			anim_player.play("hurt")
+			_play_damage_flinch()
 
 
 func _enter_parry_hurt(_hit_direction: Vector3) -> void:

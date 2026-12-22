@@ -7,6 +7,14 @@ extends EnemyState
 var _charging: bool = false
 var _charge_direction: Vector3 = Vector3.ZERO
 
+func take_damage(damage_dir: Vector3, damage: float) -> void:
+	if not _charging:
+		super.take_damage(damage_dir, damage)
+		return
+	obj.take_damage(damage)
+	if obj.health <= 0:
+		change_state(fsm.states.dead)
+
 func _enter() -> void:
 	obj.change_animation("attack")
 	obj.stop_horizontal()

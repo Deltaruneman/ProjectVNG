@@ -365,19 +365,23 @@ func _cancel_action() -> void:
 	for child in _owned:
 		if is_instance_valid(child) and child.is_in_group("castle_elite_hazards"):child.queue_free()
 
+func _can_stagger_from_damage() -> bool:
+	if state in [&"hurt", &"attack", &"attack2"] or (state == &"windup" and retaliation > 0.0):
+		return false
+	return super._can_stagger_from_damage()
+
 func _on_hurt_area_3d_hurt(direction: Vector3,damage: float) -> void:
 	if state==&"death" or is_heavy_attack_winding_up():return
-	var recovering:=state==&"hurt"
-	var resisting:=retaliation>0 and state in [&"windup",&"attack",&"attack2"]
+	var stagger:=_can_stagger_from_damage()
 	take_damage(damage)
 	if health<=0:_die();return
-	if _skill_burn_applying or recovering or resisting:return
+	if not stagger:return
 	_cancel_action()
 	state=&"hurt"
 	velocity.x=direction.x*2.0
 	velocity.z=direction.z*2.0
 	anim_player.speed_scale=1.0
-	anim_player.play("hurt")
+	_play_damage_flinch()
 
 func _enter_parry_hurt(direction: Vector3) -> void:
 	retaliation=0.0

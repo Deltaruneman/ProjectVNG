@@ -3,6 +3,8 @@ extends BaseCharacter
 
 signal fallback_hurt_finished
 
+const DAMAGE_FLINCH_SECONDS := 0.20
+
 var _fallback_hurt_running := false
 var _fallback_previous_physics := true
 var _fallback_animation_playing := false
@@ -624,6 +626,16 @@ func has_hurt_animation() -> bool:
 	return false
 
 
+func _can_stagger_from_damage() -> bool:
+	return damage_stagger_enabled and not _skill_burn_applying
+
+
+## Speed up this playback only. Parry and stun keep the authored animation.
+func _play_damage_flinch() -> void:
+	var length := anim_player.get_animation(&"hurt").length
+	anim_player.play(&"hurt", -1.0, maxf(1.0, length / DAMAGE_FLINCH_SECONDS))
+
+
 func take_damage(damage: float) -> void:
 	if is_heavy_attack_winding_up():
 		return
@@ -639,7 +651,7 @@ func take_damage(damage: float) -> void:
 		set_physics_process(_stun_previous_physics)
 	if health < previous_health:
 		BattleFX.play_skill_sound(self, "enemy_hit")
-	if health > 0 and health < previous_health and damage_stagger_enabled and not _skill_burn_applying and not has_hurt_animation():
+	if health > 0 and health < previous_health and _can_stagger_from_damage() and not has_hurt_animation():
 		_play_fallback_hurt()
 
 
@@ -659,7 +671,7 @@ func _play_fallback_hurt() -> void:
 	set_physics_process(false)
 	stop_move()
 	sprite.modulate = Color(1.0, 0.15, 0.15, previous_color.a)
-	await get_tree().create_timer(0.2, false).timeout
+	await get_tree().create_timer(DAMAGE_FLINCH_SECONDS, false).timeout
 	sprite.modulate = previous_color
 	_fallback_hurt_running = false
 	if health > 0 and not _skill_stun_running:

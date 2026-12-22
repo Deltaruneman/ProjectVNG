@@ -175,3 +175,7 @@ Known diagnostics retained: vendor UID/anchor/duplicate snapshot UID warnings; n
 
 ### 2026-12-22 | Player control follow-up results
 - [x] Player-side changes in scenes/player/player.gd and scenes/player/states/weapon_attack.gd preserve touch auto and drag priority and use analog movement strength. No edits to touch layout or device selection. tests/player_responsiveness_check.gd and .tscn used the real controls with injected concurrent screen touches, 20% and full stick, left attack drag and cancellation. Fixed 60 fps Godot 4.7.2 private Windows copy passed 37/37 headless and 37/37 ANGLE including these cases. Running 1.6/8 m/s, striking 0.72/3.6 m/s. Legacy full mobile_mentor_check has a stale ui_cancel assertion outside this scope. Physical devices, Web and full playthrough pending. No reviewer sign-off.
+
+
+### 2026-12-22 | UI clarity — results
+- [x] Bao presentation only. Godot 4.7.2 Windows ANGLE B1, forced mobile detection only in a disposable copy. Tested 844x390, 540x960 and 1280x720. Area title cleared stick, XP level cleared rage, tutorial cleared pause at all three sizes. Armor comparison and guided book launch passed, 11/11 including nine geometry assertions. Portrait menu and book screenshots inspected separately. No native touch hardware, Web, notch or full campaign validation, independent review pending. See 001 validation for related UI scope.

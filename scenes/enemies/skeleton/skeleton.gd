@@ -106,28 +106,31 @@ func attack() -> void:
 				hurt_area.take_damage(offset.normalized(), attack_damage, self)
 
 
+func _can_stagger_from_damage() -> bool:
+	if state in [&"hurt", &"attack"] or (state == &"windup" and retaliation > 0.0):
+		return false
+	return super._can_stagger_from_damage()
+
+
 func _on_hurt_area_3d_hurt(hit_direction: Vector3, damage: float) -> void:
 	if state == &"death" or is_heavy_attack_winding_up():
 		return
-	# Hurt is a flinch, not invulnerability. Further hits keep its original duration.
-	var recovering := state == &"hurt" and not _skill_burn_applying
-	var resisting := retaliation > 0.0 and state in [&"windup", &"attack"] and not _skill_burn_applying
-	if not _skill_burn_applying and not resisting:
-		tactics.cancel()
+	var stagger := _can_stagger_from_damage()
 	take_damage(damage)
-	if (resisting or recovering) and health > 0:
+	if not stagger and health > 0:
 		return
+	tactics.cancel()
 	stop_horizontal()
 	if health <= 0:
-		tactics.cancel()
 		$Direction/HurtArea3D.set_deferred("collision_layer", 0)
 		$CollisionShape3D.set_deferred("disabled", true)
 		movement_enabled = false
 		_play(&"death")
-	elif not _skill_burn_applying:
+	else:
 		velocity.x = hit_direction.x * 2.0
 		velocity.z = hit_direction.z * 2.0
-		_play(&"hurt")
+		state = &"hurt"
+		_play_damage_flinch()
 
 
 func _enter_parry_hurt(hit_direction: Vector3) -> void:

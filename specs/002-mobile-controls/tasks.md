@@ -208,3 +208,7 @@ Known diagnostics retained: vendor UID/anchor/duplicate snapshot UID warnings; n
 
 
 - [x] Analog melee, drag and release verified on Windows via injected touches. See validation.md for the 2026-12-22 results. Phone and Web playtests pending.
+
+
+### 2026-12-22 | UI clarity
+- [x] Bao HUD and menu layout under the UI review request. Implemented and checked in simulation, see validation.md. Check touch simulation at 844x390 and 540x960 for area label, progression, book and title layout. Preserve input mapping and device detection. No physical device or independent approval assumed.

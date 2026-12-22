@@ -4204,3 +4204,13 @@ destination/spawn and shared callers, and the existing lesson economy.
 
 
 - [x] User revised scope to 1 starting SP, 1 per level and cancelled the roll. Kept dash. Automatic growth, free form, Z/X/C and passive purchases, player tutorial SP minimum, legacy refunds, read-only character page, critical and combo feedback implemented. See validation.md for private Godot evidence, caps and remaining playtest risks.
+
+### 2026-12-22 | Ordinary enemy hit reactions
+- [x] Duy enemy AI. User confirms ownership or Duy approval for this tuning. Limit ordinary damage flinch to 0.20 s, keep normal attacks damageable and uninterrupted once the strike animation begins, retain interruptible warnings outside retaliation, native Parry, Stun, lethal damage, heavy protection and boss rules. Scope covers enemy damage feedback and individual attack handlers. No player, shared FSM, level or animation resource edits. Verify native warning-to-contact timing before/after and control effects on real actors at 60 Hz in a private Godot copy, then run tactics, damage and elite regressions. Existing dirty UID cache and six untracked UID files stay untouched. No open design dependency or independent review claimed.
+
+- [x] Implemented ordinary mob hit reactions and verified with five private Godot suites. Preserve authored Parry, Stun, boss rules, heavy windups, Castle recovery/cooldowns and warning timing. See validation.md for contact measurements and remaining balance checks.
+
+
+### 2026-12-22 | UI clarity and safe restarts
+- [x] Bao UI and player-facing input, user requested the UI review improvements. Implemented and checked in isolated copies, see validation.md. Shared input review covers PauseMenu, GameManager, project action and settings binding guards, preserving save format and title confirmation. Checkpoint text only, no changes to Lam/Quan map rules, potion systems or Duy AI. Bao review pending, no independent sign-off. No open gameplay decision.
+- Acceptance in private Godot. F9 cannot restart or become a binding, title menu retains New Game, all four free forms visible in guided selection, combat HUD and inventory distinguish empty slots, readable skill costs and portrait book, mobile labels clear of controls. Render B1, menu and book in both orientations, inspect screenshots, check input and progression, diff and ledger. Preserve pre-existing UID and enemy work.
