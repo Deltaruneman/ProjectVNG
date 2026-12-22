@@ -29,6 +29,9 @@ var _element_positions: Array[Vector2] = []
 var _element_phases: Array[float] = []
 var _pointer_parallax := Vector2.ZERO
 var _transition: ColorRect
+var _showcase: Control
+var _controls_hint: Label
+var _version: Label
 var _language_vi: Button
 var _language_en: Button
 var _return_focus: Control
@@ -79,12 +82,19 @@ func _ready() -> void:
 		language.add_theme_font_size_override("font_size", 12)
 		_content_root.add_child(language)
 	_select_language("VI")
+	_language_en.disabled = true
+	_language_en.focus_mode = Control.FOCUS_NONE
+	_language_en.text = "EN · Chưa có"
+	_language_en.size.x = 104
 
+	_showcase = Control.new()
+	_showcase.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_content_root.add_child(_showcase)
 	var eyebrow := _label("T O W E R   O F", 28, InventoryMenu.GOLD)
 	eyebrow.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	eyebrow.position = Vector2(0, 58)
 	eyebrow.size.x = 470
-	_content_root.add_child(eyebrow)
+	_showcase.add_child(eyebrow)
 	_logo_title = _label("ARCANA", 66, Color("fff0c9"))
 	_logo_title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
 	_logo_title.position = Vector2(0, 92)
@@ -94,11 +104,11 @@ func _ready() -> void:
 	var logo_material := ShaderMaterial.new()
 	logo_material.shader = logo_shader
 	_logo_title.material = logo_material
-	_content_root.add_child(_logo_title)
+	_showcase.add_child(_logo_title)
 	var subtitle := _label("D A Y   &   N I G H T", 16, Color("bfabd9"))
 	subtitle.position = Vector2(0, 178)
 	subtitle.size.x = 470
-	_content_root.add_child(subtitle)
+	_showcase.add_child(subtitle)
 
 	_portrait = TextureRect.new()
 	_portrait.position = Vector2(125, 222)
@@ -111,7 +121,7 @@ func _ready() -> void:
 	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_portrait.texture = atlas
 	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_content_root.add_child(_portrait)
+	_showcase.add_child(_portrait)
 	_form_flash = ColorRect.new()
 	_form_flash.name = "ElementalTransition"
 	_form_flash.position = _portrait.position
@@ -122,15 +132,15 @@ func _ready() -> void:
 	var flash_material := ShaderMaterial.new()
 	flash_material.shader = flash_shader
 	_form_flash.material = flash_material
-	_content_root.add_child(_form_flash)
+	_showcase.add_child(_form_flash)
 	var character_name := _label(VISUALS.DISPLAY_NAME, 22, Color("fff0c9"))
 	character_name.position = Vector2(70, 448)
 	character_name.size = Vector2(350, 30)
-	_content_root.add_child(character_name)
+	_showcase.add_child(character_name)
 	_form_caption = _label("", 13, InventoryMenu.GOLD)
 	_form_caption.position = Vector2(70, 480)
 	_form_caption.size = Vector2(350, 24)
-	_content_root.add_child(_form_caption)
+	_showcase.add_child(_form_caption)
 	_update_showcase()
 
 	for i in ELEMENT_PATHS.size():
@@ -142,7 +152,7 @@ func _ready() -> void:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.position = ELEMENT_BASES[i]
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_content_root.add_child(icon)
+		_showcase.add_child(icon)
 		_element_icons.append(icon)
 		_element_positions.append(ELEMENT_BASES[i])
 		_element_phases.append(float(ELEMENT_PHASES[i]))
@@ -212,10 +222,12 @@ func _ready() -> void:
 	version.position = Vector2(20, 508)
 	version.size = Vector2(90, 20)
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_version = version
 	_content_root.add_child(version)
 	var controls_hint := _label("LÊN / XUỐNG / WASD / D-pad  ·  Enter chọn  ·  Esc quay lại", 11, Color("c5c6d1"))
 	controls_hint.position = Vector2(180, 514)
 	controls_hint.size = Vector2(620, 18)
+	_controls_hint = controls_hint
 	_content_root.add_child(controls_hint)
 
 	_build_confirmation()
@@ -302,9 +314,19 @@ func _layout_for_viewport(viewport: Vector2) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	confirmation_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	confirmation_shade.position = Vector2.ZERO
-	var factor := minf(viewport.x / 1000.0, viewport.y / 580.0)
+	var portrait := viewport.y > viewport.x * 1.2
+	var design := Vector2(480, 960) if portrait else Vector2(960, 540)
+	var factor := minf(viewport.x / (design.x + 40), viewport.y / (design.y + 40))
 	_content_root.scale = Vector2.ONE * factor
-	_content_root.position = (viewport - Vector2(960, 540) * factor) * 0.5
+	_content_root.position = (viewport - design * factor) * 0.5
+	_showcase.scale = Vector2.ONE * (0.9 if portrait else 1.0)
+	_showcase.position = Vector2(22, 0) if portrait else Vector2.ZERO
+	_title_panel.size = Vector2(360, 410)
+	_title_panel.pivot_offset = _title_panel.size * 0.5
+	_title_panel.position = Vector2(60, 466) if portrait else Vector2(555, 64)
+	_content_root.get_node("TitlePanelShadow").position = _title_panel.position
+	_version.position = Vector2(18, 921) if portrait else Vector2(20, 508)
+	_controls_hint.visible = not portrait and not preload("res://ui/mobile_controls.gd").is_mobile_device()
 	_fit_confirmation()
 	queue_redraw()
 
@@ -459,14 +481,14 @@ func _play_ui_tone(frequency: float, duration: float) -> void:
 
 func _refresh_continue() -> void:
 	continue_button.disabled = not SaveSystem.has_save() or GameManager.has_checkpoint_conflict()
-	status.text = "Chọn Chơi mới để bắt đầu." if not SaveSystem.has_save() else "Sẵn sàng tiếp tục từ checkpoint."
-	continue_button.tooltip_text = "Chưa có tiến trình đã lưu." if not SaveSystem.has_save() else "Tiếp tục tại checkpoint gần nhất."
+	status.text = "Chọn Chơi mới để bắt đầu." if not SaveSystem.has_save() else "Sẵn sàng tiếp tục từ điểm lưu."
+	continue_button.tooltip_text = "Chưa có tiến trình đã lưu." if not SaveSystem.has_save() else "Tiếp tục tại điểm lưu gần nhất."
 	save_details.text = _save_summary() if SaveSystem.has_save() else "Chưa có dữ liệu lưu"
 	if SaveSystem.has_save() and GameManager.has_checkpoint_conflict():
-		status.text = "Checkpoint chưa tương thích. Hãy chọn Chơi mới."
+		status.text = "Điểm lưu không tương thích. Hãy chọn Chơi mới."
 
 func _save_summary() -> String:
-	var floor_name := "Checkpoint: " + _checkpoint_short_name()
+	var floor_name := "Điểm lưu · " + _checkpoint_short_name()
 	var absolute_path := ProjectSettings.globalize_path(SaveSystem.save_path)
 	var modified := FileAccess.get_modified_time(absolute_path)
 	if modified > 0:

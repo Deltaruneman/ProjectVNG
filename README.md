@@ -17,9 +17,8 @@ Dùng **Godot 4.7.2** để khớp với phiên bản nhóm đã kiểm thử. D
 4. Chọn **Chơi mới** để bắt đầu tại [Basement B1](levels/level_1/basement_1.tscn), hoặc **Tiếp tục** để trở lại checkpoint đã lưu. Nếu chưa có bản lưu hoặc checkpoint không tương thích, nút **Tiếp tục** sẽ bị khóa.
 
 > [!WARNING]
-> **Chơi mới** sẽ xóa tiến trình cũ sau khi bạn xác nhận ở menu. Trong màn chơi,
-> **F9** có thể bắt đầu lại ngay, bỏ qua bước xác nhận. Sao lưu `user://save.json`
-> trước khi thử. Cài đặt cá nhân nằm riêng trong `user://settings.cfg`.
+> **Chơi mới** sẽ xóa tiến trình cũ sau khi bạn xác nhận ở menu.
+> Phím F9 không còn đặt lại tiến trình. Cài đặt cá nhân nằm riêng trong `user://settings.cfg`.
 
 ## Hành trình
 

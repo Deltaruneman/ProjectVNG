@@ -224,6 +224,12 @@ func _layout() -> void:
 	var map_bounds := _map_bounds()
 	if map_bounds.has_area():
 		right = map_bounds.position.x - margin
+	if _mobile:
+		var hud := get_tree().get_first_node_in_group("hud")
+		var gear := hud.get_node_or_null("SettingsGear") as Control if hud != null else null
+		if gear != null and gear.is_visible_in_tree():
+			var local := _root.get_global_transform_with_canvas().affine_inverse() * gear.get_global_transform_with_canvas()
+			right = minf(right, local.origin.x - margin)
 	_card.size = Vector2(CARD_WIDTH, 0)
 	_card.position = Vector2(maxf(margin, right - _card.size.x), margin)
 	_reopen.position = Vector2(right - _reopen.size.x, margin)

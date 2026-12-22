@@ -56,12 +56,12 @@ func run() -> void:
 	check(hud._input_key_labels[0].text == "Z" and hud._input_key_labels[1].text == "X" and hud._input_key_labels[2].text == "C", "Z X C hints retained")
 	await capture("empty-landscape")
 	GameManager.weapon_form = "fire"
-	GameManager.unlocked_skills = ["active_fire_1", "active_fire_2", "ultimate_fire_1"]
+	GameManager.unlocked_skills = ["active_fire_1", "active_fire_2", "ultimate_fire_2"]
 	GameManager.flags["combat_loadout:fire"] = ["active_fire_1", "active_fire_2"]
-	GameManager.selected_ultimate_skill = "ultimate_fire_1"
+	GameManager.selected_ultimate_skill = "ultimate_fire_2"
 	hud._refresh_skill_bar()
-	check(hud._skill_slot_icons[0].texture == hud._load_skill_icon("fire_shard"), "equipped active retains existing skill art")
-	check(hud._skill_slot_icons[2].texture == hud._load_skill_icon("fire_nova"), "equipped ultimate retains existing skill art")
+	check(hud._skill_slot_icons[0].texture == preload("res://assets/ui/skill_icons_v1/active_fire_1.png"), "equipped active retains existing skill art")
+	check(hud._skill_slot_icons[2].texture == preload("res://assets/ui/skill_icons_v1/ultimate_fire_2.png"), "equipped ultimate retains existing skill art")
 	player._active_skill_cooldowns["active_fire_1"] = 2.4
 	hud._refresh_skill_bar()
 	check(hud._skill_slot_cooldown_labels[0].text == "3" and hud._skill_slot_cooldown_overlays[0].visible, "cooldown digits and overlay retained")

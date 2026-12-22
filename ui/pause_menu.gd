@@ -233,12 +233,6 @@ func _clear(container: Node) -> void:
 func _input(event: InputEvent) -> void:
 	if GameManager.is_dialogue_active():
 		return
-	# Handle New Game before focused UI can consume F9; this autoload also runs while paused.
-	if event is InputEventKey and event.pressed and not event.echo \
-			and event.is_action_pressed("new_game") and _binding_action.is_empty() and not GameManager.is_changing() and is_instance_valid(GameManager.current_stage):
-		get_viewport().set_input_as_handled()
-		GameManager.new_game()
-		return
 	if _closing:
 		get_viewport().set_input_as_handled()
 		return
@@ -360,13 +354,13 @@ func _show_home() -> void:
 		)
 		skip.name = "SkipPractice"
 		_content.add_child(skip)
-	_status.text = "Tiến trình được lưu tự động tại checkpoint.\nEsc để tiếp tục · Camera chéo cố định."
+	_status.text = "Lưu tiến trình tại trụ hồi sinh.\nEsc để tiếp tục · Camera chéo cố định."
 	_scroll.scroll_vertical = 0
 	(_content.get_child(0) as Button).grab_focus()
 	_layout.call_deferred()
 
 func _ask_main_menu() -> void:
-	_show_confirmation("main_menu", "Bạn có thể tiếp tục từ checkpoint đã lưu. Tiến trình chưa lưu sau checkpoint có thể mất.", "Về menu chính")
+	_show_confirmation("main_menu", "Bạn có thể tiếp tục từ điểm lưu gần nhất. Tiến trình sau đó có thể mất.", "Về menu chính")
 
 func _show_help() -> void:
 	_page = "help"

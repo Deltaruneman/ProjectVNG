@@ -67,6 +67,8 @@ func run() -> void:
 	await frames(140)
 	var hud := player.get_node("Hud") as PlayerHUD
 	check(player.health == 10 and hud._label.text == "100 / 100", "fresh actual Player/HUD100HP")
+	check(hud._input_key_labels[hud.DASH_SLOT].text == "Shift", "default dash key is legible")
+	check(hud._skill_slot_panels[0].modulate.a < hud._skill_slot_panels[hud.DASH_SLOT].modulate.a, "unlearned slot is dimmer than dash")
 	check(numbers().is_empty(), "initialization emits no damage")
 	check(STATS.text(1) == "10" and STATS.text(0.5) == "5" and STATS.text(0.125) == "1.25", "whole/fractional damage use same scale without truncation")
 	player.invincible = false
@@ -196,5 +198,16 @@ func run() -> void:
 	check(float(GameManager._checkpoint_progress.health) == 2.5 and player.health == 2.5 and hud._label.text == "25 / 110", "actual save/load does not multiply saved health or heal")
 	GameManager.current_stage = null
 	checkpoint_stage.free()
+	var light_uid := GameManager.grant_item("armor_light")
+	check(GameManager.equip_item(light_uid), "wear light armor for comparison")
+	check(InventoryMenu.open_menu(), "reopen inventory to compare armor")
+	InventoryMenu._select(armor_uid)
+	var comparison: Array[String] = []
+	for label in InventoryMenu._detail.find_children("*", "Label", true, false):
+		comparison.append(label.text)
+	check(comparison.has("HP tối đa · +10 → +20"), "armor swap previews scaled HP")
+	check(comparison.has("Tốc độ · +0,5 → +0 m/s") and comparison.has("Giảm hồi chiêu · +0 → +0,25 giây"), "show lost speed and gained cooldown reduction without HP scaling")
+	check(GameManager.inventory.equipped.armor == light_uid, "preview does not equip item")
+	await InventoryMenu.close_menu()
 	print("COMBAT_STAT_SCALE_RESULT ",checks-failures,"/",checks," FAILURES=",failures)
 	get_tree().quit(0 if failures == 0 else 1)

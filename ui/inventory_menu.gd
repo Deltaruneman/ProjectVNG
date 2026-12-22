@@ -18,7 +18,7 @@ class InventorySlotGlyph extends Control:
 	func _draw() -> void:
 		var names := {"main":"combat","armor":"shield","consumable":"potion","charm":"celestial"}
 		var artwork: Texture2D = preload("res://ui/arcana_theme.gd").icon(str(names.get(kind,"inventory")))
-		draw_texture_rect(artwork,Rect2(Vector2(8,8),Vector2(48,48)),false,Color(1,1,1,0.65))
+		draw_texture_rect(artwork, Rect2(Vector2(14, 2), Vector2(36, 36)), false, Color(1, 1, 1, 0.24))
 
 signal menu_opened
 signal menu_closed
@@ -535,6 +535,13 @@ func _empty_equipment_slot(parent: Control, slot: String) -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	tile.add_child(center)
 	center.add_child(icon)
+	var empty := _label("Trống", 13)
+	empty.position = Vector2(0, 40)
+	empty.size.x = 64
+	empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	empty.add_theme_color_override("font_color", Color("cbbad6"))
+	empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.add_child(empty)
 	parent.add_child(tile)
 
 func _build_farm_items() -> void:
@@ -649,7 +656,7 @@ func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 	if not equipment:
 		tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	tile.tooltip_text = ""
-	var equipped_highlight := is_equipped
+	var equipped_highlight := equipment and is_equipped
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var art := "slot_selected" if selected == uid or equipped_highlight or state in ["pressed", "focus"] else ("slot_hover" if state == "hover" else "slot_normal")
 		tile.add_theme_stylebox_override(state, _skin(art, 6))
@@ -702,18 +709,9 @@ func _item_details(uid: String) -> void:
 	_paragraph(_detail, "Loại · " + str(CATALOG.SLOTS.get(data.slot, "Vật phẩm")).replace(" · Q", ""))
 	if data.slot == "consumable":
 		_paragraph(_detail, "Số lượng · %d" % int(entry.get("count", 1)))
-	if data.has("bonus"):
-		_paragraph(_detail, "Sát thương cộng thêm · +%s" % COMBAT_STATS.text(data.bonus))
-	if data.has("health"):
-		_paragraph(_detail, "HP tối đa · +%s" % COMBAT_STATS.text(data.health))
-	if data.has("movement_speed_bonus"):
-		_paragraph(_detail, "Tốc độ di chuyển · +%.2f m/s" % float(data.movement_speed_bonus))
-	if data.has("cooldown_reduction"):
-		_paragraph(_detail, "Giảm hồi kỹ năng · %.2f giây" % float(data.cooldown_reduction))
+	_show_equipment_stats(uid, data)
 	if data.get("kind", "") in ["sword", "axe", "spear", "dagger"]:
 		_paragraph(_detail, "Tiến hóa · %d/2 · Theo số tuyệt kỹ đã học" % int(data.get("evolution_tier", 0)))
-	if data.has("skill_damage_bonus"):
-		_paragraph(_detail, "Sát thương kỹ năng · +%s" % COMBAT_STATS.text(data.skill_damage_bonus))
 	_paragraph(_detail, str(data.description))
 	if data.slot == "quest":
 		return
@@ -743,6 +741,37 @@ func _show_potion_rejection(reason: String) -> void:
 	if is_open:
 		_status.text = reason
 
+
+# Compare item bonuses at the same evolution tier, including bonuses lost on swap.
+func _stat_text(key: String, value: float) -> String:
+	if key in ["movement_speed_bonus", "cooldown_reduction"]:
+		return ("%.2f" % value).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".", ",")
+	return COMBAT_STATS.text(value).replace(".", ",")
+
+func _show_equipment_stats(uid: String, data: Dictionary) -> void:
+	var current := str(GameManager.inventory.equipped.get(data.slot, ""))
+	var other: Dictionary = {}
+	if current != uid and GameManager.inventory.items.has(current) and data.slot != "consumable":
+		other = _equipment_data(GameManager.inventory.items[current].definition)
+	var stats := {
+		"bonus": ["Sát thương", ""], "health": ["HP tối đa", ""],
+		"movement_speed_bonus": ["Tốc độ", " m/s"], "cooldown_reduction": ["Giảm hồi chiêu", " giây"],
+		"skill_damage_bonus": ["Sát thương kỹ năng", ""],
+	}
+	for key in stats:
+		if not data.has(key) and not other.has(key):
+			continue
+		var value := float(data.get(key, 0))
+		var before := float(other.get(key, 0))
+		var line := "%s · +%s%s" % [stats[key][0], _stat_text(key, value), stats[key][1]]
+		if not other.is_empty() and not is_equal_approx(before, value):
+			line = "%s · +%s → +%s%s" % [stats[key][0], _stat_text(key, before), _stat_text(key, value), stats[key][1]]
+			var change := _label(line, 14)
+			change.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			change.add_theme_color_override("font_color", Color("85efbf") if value > before else Color("ffab99"))
+			_detail.add_child(change)
+		else:
+			_paragraph(_detail, line)
 
 func _equipment_data(definition: String) -> Dictionary:
 	return CATALOG.item(definition, GameManager.weapon_evolution_tier())

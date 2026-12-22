@@ -141,9 +141,19 @@ func run() -> void:
 				get_viewport().size = viewport_size
 				menu._layout_book()
 				await frames(12)
+				var portrait: bool = viewport_size.y > viewport_size.x
+				check(menu._portrait_paper.visible == portrait, "stacked paper follows orientation")
+				# Convert the logical canvas size to the captured image's pixel grid.
+				var capture := get_viewport().get_texture().get_image()
+				var stretch := float(capture.get_height()) / get_viewport().get_visible_rect().size.y
+				var label := menu._description_body as Label
+				var pixels := stretch * label.get_global_transform_with_canvas().y.length() * label.get_theme_font_size("font_size")
+				check(pixels >= 15.0, "book body effective size at least 15 px at test sizes, got " + str(pixels))
+				for control in [menu._confirm_button, menu._reset_trigger_button, menu._description_scroll]:
+					check(get_viewport().get_visible_rect().encloses(control.get_global_rect()), "book detail control inside viewport")
 				for node in menu._active_graph._nodes:
 					check(get_viewport().get_visible_rect().encloses(node.get_global_rect()), "book skill in bounds " + str(viewport_size) + " " + node.title_text)
-				get_viewport().get_texture().get_image().save_png("user://tree-" + str(viewport_size.x) + ".png")
+				capture.save_png("user://tree-" + str(viewport_size.x) + ".png")
 				for node in skill_nodes():
 					if str(node.get_meta("guided_skill_id", "")) == ultimate:
 						menu._on_skill_node_activated(node)

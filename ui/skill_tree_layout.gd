@@ -125,6 +125,9 @@ var _book_body: Control
 var _book_art: TextureRect
 var _book_close: Button
 var _page_content: Control
+var _portrait_paper: Panel
+var _folio: Control
+var _description_scroll: ScrollContainer
 var _transition: TextureRect
 var _transition_atlas: AtlasTexture
 var _shade: ColorRect
@@ -330,10 +333,10 @@ func _update_tutorial_spotlight() -> void:
 	if not is_instance_valid(_tutorial_overlay) or not _guided_tutorial_active:
 		return
 	var instructions := {
-		"choose_form": "BƯỚC 1 · Bấm nguyên tố đang sáng.",
-		"confirm_form": "BƯỚC 2 · Bấm xác nhận để chọn nguyên tố.",
-		"choose_skill": "BƯỚC 3 · Bấm kỹ năng đầu tiên đang sáng.",
-		"confirm_skill": "BƯỚC 4 · Bấm xác nhận để học kỹ năng bằng SP.",
+		"choose_form": "Chọn 1 trong 4 hệ miễn phí",
+		"confirm_form": "Xác nhận hệ %s" % (_selected_node.title_text if is_instance_valid(_selected_node) else ""),
+		"choose_skill": "Chọn chiêu đầu tiên đang sáng",
+		"confirm_skill": "Dùng 1 SP để học chiêu",
 	}
 	_tutorial_hint.text = str(instructions.get(_guided_tutorial_step, ""))
 	var target := _guided_target()
@@ -346,8 +349,20 @@ func _update_tutorial_spotlight() -> void:
 	var overlay_inverse := _tutorial_overlay.get_global_transform_with_canvas().affine_inverse()
 	var target_transform := overlay_inverse * target.get_global_transform_with_canvas()
 	var focus_rect: Rect2 = (target_transform * Rect2(Vector2.ZERO, target.size)).grow(10.0)
+	if _guided_tutorial_step == "choose_form":
+		# Open the entire elemental choice, not just the first available button.
+		for node in _active_graph._nodes:
+			if node is SkillTreeNode and node.action_label == "CHỌN NGUYÊN TỐ" and node.action_available:
+				var rect := Rect2(Vector2.ZERO, node.size)
+				focus_rect = focus_rect.merge((overlay_inverse * node.get_global_transform_with_canvas() * rect).grow(10))
 	var bounds := Rect2(Vector2.ZERO, _tutorial_overlay.size)
 	focus_rect = focus_rect.intersection(bounds)
+	# Keep shade seams on whole pixels along the lit area.
+	var canvas := _tutorial_overlay.get_global_transform_with_canvas()
+	var screen_rect := canvas * focus_rect
+	screen_rect.position = screen_rect.position.floor()
+	screen_rect.end = (canvas * focus_rect).end.ceil()
+	focus_rect = (canvas.affine_inverse() * screen_rect).intersection(bounds)
 	var regions: Array[Rect2] = [
 		Rect2(0, 0, bounds.size.x, focus_rect.position.y),
 		Rect2(0, focus_rect.end.y, bounds.size.x, bounds.end.y - focus_rect.end.y),
@@ -539,6 +554,7 @@ func _finish_open() -> void:
 	_transitioning = false
 	_page_turning = false
 	_page_content.process_mode = Node.PROCESS_MODE_INHERIT
+	_layout_book()
 	if _tab == "arcana":
 		_book_art.hide()
 		_page_content.hide()
@@ -644,9 +660,21 @@ func _build() -> void:
 	_page_content.size = BOOK_DESIGN_SIZE
 	_page_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_book_body.add_child(_page_content)
-	var folio := FOLIO.new()
-	folio.size = BOOK_DESIGN_SIZE
-	_page_content.add_child(folio)
+	_folio = FOLIO.new()
+	_folio.size = BOOK_DESIGN_SIZE
+	_page_content.add_child(_folio)
+	_portrait_paper = Panel.new()
+	_portrait_paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_portrait_paper.size = Vector2(448, 1016)
+	_portrait_paper.position = BOOK_PIVOT - _portrait_paper.size * 0.5
+	var parchment := StyleBoxFlat.new()
+	parchment.bg_color = Color("f0e0ac")
+	parchment.border_color = Color("aa7841")
+	parchment.set_border_width_all(5)
+	parchment.set_corner_radius_all(14)
+	_portrait_paper.add_theme_stylebox_override("panel", parchment)
+	_portrait_paper.hide()
+	_page_content.add_child(_portrait_paper)
 
 	var drag_handle := Control.new()
 	drag_handle.name = "BookDragHandle"
@@ -656,8 +684,10 @@ func _build() -> void:
 	drag_handle.tooltip_text = "Kéo để di chuyển cửa sổ kỹ năng"
 	drag_handle.gui_input.connect(_on_book_drag_input)
 	_page_content.add_child(drag_handle)
-	var drag_hint := _label("Kéo để di chuyển", 16, Color("49321f"))
+	var drag_hint := _label("Kéo để di chuyển", 16, Color("f5db9e"))
 	drag_hint.position = Vector2(320, 4)
+	drag_hint.add_theme_color_override("font_outline_color", Color("261630"))
+	drag_hint.add_theme_constant_override("outline_size", 4)
 	drag_handle.add_child(drag_hint)
 
 	var left := VBoxContainer.new()
@@ -668,6 +698,7 @@ func _build() -> void:
 	_page_content.add_child(left)
 	var imprint := _label("T O W E R   O F   A R C A N A", 14, Color("654a30"))
 	imprint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	imprint.name = "Imprint"
 	left.add_child(imprint)
 	var title := _label("Cổ thư kỹ năng", 34, INK)
 	_book_title = title
@@ -697,6 +728,7 @@ func _build() -> void:
 	left.add_child(_description_title)
 	# Scroll long descriptions on the paper while keeping the action pinned.
 	var scroll := ScrollContainer.new()
+	_description_scroll = scroll
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	left.add_child(scroll)
@@ -733,7 +765,7 @@ func _build() -> void:
 	reset.pressed.connect(_request_skill_tree_reset)
 	footer.add_child(reset)
 	var close := Button.new()
-	close.text = "Khép sách · T"
+	close.text = "Khép sách"
 	close.custom_minimum_size.x = 150.0
 	close.add_theme_font_size_override("font_size", 14)
 	_style_book_button(close)
@@ -819,6 +851,27 @@ func _add_tab(parent: HBoxContainer, tab_id: String, label_text: String) -> void
 	parent.add_child(button)
 
 
+# After the leaf animation, stack the existing graph and detail controls on
+# narrow screens. Keep the original focus, purchase callbacks and scroll state.
+func _stack_pages(stacked: bool) -> void:
+	var left := _page_content.get_node("LeftPage") as VBoxContainer
+	var right := _page_content.get_node("RightPage") as VBoxContainer
+	_portrait_paper.visible = stacked
+	_folio.visible = not stacked
+	_page_content.get_node("BookDragHandle").visible = not stacked
+	_book_art.visible = not stacked
+	_page_number.visible = not stacked
+	_folio_hint.visible = not stacked and not preload("res://ui/mobile_controls.gd").is_mobile_device()
+	_book_title.visible = not stacked
+	left.get_node("Imprint").visible = not stacked
+	left.add_theme_constant_override("separation", 7 if stacked else 12)
+	var origin := _portrait_paper.position + Vector2(22, 16)
+	right.position = origin if stacked else Vector2(580, 390)
+	right.size = Vector2(404, 508 if stacked else 580)
+	left.position = origin + Vector2(0, 524) if stacked else Vector2(104, 390)
+	left.size = Vector2(404, 456) if stacked else Vector2(384, 580)
+	_sync_book_close()
+
 func _layout_book() -> void:
 	if not is_instance_valid(_book_body):
 		return
@@ -830,6 +883,14 @@ func _layout_book() -> void:
 		if safe.intersects(device_safe):
 			safe = safe.intersection(device_safe)
 	safe = safe.grow(-8.0)
+	if _page_content.visible and _tab != "arcana":
+		var stacked := safe.size.y > safe.size.x * 1.15
+		_stack_pages(stacked)
+		if stacked:
+			var fit_page := minf(safe.size.x / _portrait_paper.size.x, safe.size.y / _portrait_paper.size.y)
+			_book_body.scale = Vector2.ONE * fit_page
+			_book_body.position = safe.get_center() - BOOK_PIVOT
+			return
 	var close_size := _book_close.get_combined_minimum_size()
 	var gutter := close_size.x + 8.0
 	var fit := minf(viewport_size.x * 0.94 / BOOK_ART_SIZE.x, viewport_size.y * 0.92 / BOOK_ART_SIZE.y)
@@ -864,7 +925,7 @@ func _layout_book() -> void:
 func _sync_book_close() -> void:
 	if is_instance_valid(_book_close):
 		_book_close.visible = _is_open and not _transitioning and not _guided_tutorial_active \
-			and _tab != "arcana" and not _reset_shade.visible
+			and _tab != "arcana" and not _reset_shade.visible and not _portrait_paper.visible
 
 
 func _refresh() -> void:
@@ -928,6 +989,7 @@ func _build_weapon_tree() -> void:
 	var root_position := Vector2(0.5, 0.84)
 	if current_form == "":
 		_make_node(graph, root_position, "sword", "Khởi đầu", "CHỌN HỆ", root_color, false, true, false, "Chọn nguyên tố miễn phí", Callable(), _stat_icon_path("sword"))
+		var roles := {"wind": "Cơ động", "fire": "Thiêu đốt", "ice": "Khống chế", "lightning": "Chí mạng"}
 		var form_positions: Array[Vector2] = [Vector2(0.27, 0.65), Vector2(0.73, 0.65), Vector2(0.27, 0.35), Vector2(0.73, 0.35)]
 		for index in FORMS.size():
 			var form_data: Dictionary = FORMS[index]
@@ -940,7 +1002,7 @@ func _build_weapon_tree() -> void:
 			var form_callback := func() -> void:
 				GameManager.spend_skill_point("form_" + form_id, form_id)
 			var form_tooltip := "%s\nChọn miễn phí. Dùng 1 SP học Z để mở các nội tại.\n%s" % [str(form_data["name"]), str(NORMAL_ATTACK_TRAITS.get(form_id, ""))]
-			_make_node(graph, position, form_id.substr(0, 1).to_upper(), str(form_data["short"]), "MIỄN PHÍ", form_color, can_choose, already_chosen, false, form_tooltip, form_callback, _skill_icon_path("form_" + form_id), true, "CHỌN NGUYÊN TỐ", GameManager.weapon_form != "")
+			_make_node(graph, position, form_id.substr(0, 1).to_upper(), str(form_data["short"]), roles[form_id], form_color, can_choose, already_chosen, false, form_tooltip, form_callback, _skill_icon_path("form_" + form_id), true, "CHỌN NGUYÊN TỐ", GameManager.weapon_form != "")
 		return
 
 	var selected_form: Dictionary = _form_data(current_form)
@@ -994,7 +1056,7 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 	var definition := GameManager.PROGRESSION.definition(skill_id)
 	var player := get_tree().get_first_node_in_group("player") as Player
 	description = SKILL_TEXT.describe(skill_id, player)
-	if definition.has("requires"):
+	if not unlocked and definition.has("requires"):
 		var prerequisite := str(definition.requires)
 		var form := prerequisite.get_slice("_", 1)
 		var prerequisite_name := str(ACTIVE_SKILLS[form][int(prerequisite.get_slice("_", 2)) - 1]) if prerequisite.begins_with("active_") else str({"wind": "Kiếm Gió", "fire": "Kiếm Lửa", "ice": "Kiếm Băng", "lightning": "Kiếm Sấm Sét"}.get(form, form))
@@ -1002,7 +1064,7 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 	var tooltip := "%s\n%s\n%s" % [skill_name, description, "Đã mở khóa" if unlocked else "Tốn %d SP" % cost]
 	var skill_callback := func() -> void:
 		GameManager.spend_skill_point(skill_id)
-	var action_label := "HỌC ULTIMATE · C" if ultimate else "HỌC CHIÊU · " + ("Z" if skill_id.ends_with("_1") else "X")
+	var action_label := "HỌC TUYỆT KỸ · C" if ultimate else "HỌC CHIÊU · " + ("Z" if skill_id.ends_with("_1") else "X")
 	if unlocked:
 		action_label = "ĐANG DÙNG"
 	var prerequisite_missing := definition.has("requires") and not GameManager.skill_allocations.has(str(definition.requires)) and not GameManager.unlocked_skills.has(str(definition.requires))
@@ -1242,7 +1304,7 @@ func _reset_skill_description() -> void:
 		_description_body.text = "Từ cấp 2 đến 9, mỗi cấp tăng 5 HP tối đa và 1,5 sức đánh.\n\nĐã nhận từ cấp nhân vật\n+%s HP tối đa\n+%s sức đánh\n\nMỗi cấp nhận 1 SP để học chiêu hoặc nội tại. Hoàn SP vẫn giữ chỉ số theo cấp." % [STATS.text(GameManager.PROGRESSION.health_growth(level)), STATS.text(GameManager.PROGRESSION.attack_growth(level)).replace(".", ",")]
 	elif GameManager.weapon_form == "":
 		_description_title.text = "CHỌN NGUYÊN TỐ"
-		_description_body.text = "Chọn miễn phí một hệ, sau đó dùng 1 SP học Z.\n\nMỗi hệ có ba chiêu và ba nội tại. Hoàn điểm để chọn lại hệ."
+		_description_body.text = "Phong · Tốc độ và lướt\nHỏa · Thiêu đốt và sát thương\nBăng · Khống chế và phòng thủ\nLôi · Chí mạng và hồi chiêu\n\nChọn hệ miễn phí. Dùng 1 SP học Z. Hoàn điểm để chọn lại hệ."
 	else:
 		_description_title.text = "HỆ %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
 		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nZ và X mỗi chiêu 1 SP. Tuyệt kỹ C cần 2 SP và mở dạng cuối.\n\nHọc Z để mở nội tại. Mỗi bậc tốn 1 SP."
@@ -1263,6 +1325,7 @@ func _show_skill_description(source: Control, title: String, description: String
 		else:
 			_reset_skill_description()
 		return
+	_description_scroll.scroll_vertical = 0
 	_hovered_node = source as SkillTreeNode
 	_description_title.text = title
 	_description_body.text = description
@@ -1289,6 +1352,7 @@ func _on_skill_node_activated(node: SkillTreeNode) -> void:
 func _show_selected_node() -> void:
 	if not is_instance_valid(_selected_node):
 		return
+	_description_scroll.scroll_vertical = 0
 	_description_title.text = _selected_node.detail_title
 	_description_body.text = _selected_node.description_text
 	_description_title.add_theme_color_override("font_color", Color("60472f").lerp(_selected_node.accent_color.darkened(0.48), 0.25))

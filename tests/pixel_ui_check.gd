@@ -34,7 +34,7 @@ func run() -> void:
 	check(ThemeDB.fallback_font == FONTS.BODY and InventoryMenu._panel.theme.default_font == FONTS.BODY, "global and menu readable Noto Sans body font")
 	var active_font: Font = FONTS.BODY
 	check(active_font.fallbacks.size() == 2 and active_font.has_char("⚡".unicode_at(0)), "bundled symbol fallback retained")
-	check(FONTS.TITLE.get_height(20) <= 21, "symbol fallback preserves pixel heading line height")
+	check(FONTS.TITLE.get_height(18) <= 40, "Cormorant heading fits the 40-unit title strip")
 	var menu := preload("res://ui/main_menu.tscn").instantiate()
 	get_tree().root.add_child(menu)
 	await frames()
@@ -45,6 +45,8 @@ func run() -> void:
 	get_viewport().size = Vector2i(720, 1280)
 	await capture("title-portrait")
 	check(fits(menu._title_panel), "title panel portrait fits")
+	check(menu._form_caption.get_global_rect().end.y < menu._title_panel.get_global_rect().position.y, "portrait actions below the character")
+	check(menu._language_en.disabled, "unavailable translation cannot be selected")
 	menu.queue_free()
 	await frames()
 	get_window().size = Vector2i(1280, 720)

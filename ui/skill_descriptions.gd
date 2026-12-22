@@ -37,12 +37,15 @@ static func describe(skill_id: String, player: Player = null) -> String:
 		var damage := _damage(value, formula, player)
 		match form:
 			"wind": text = "Lướt quanh địch trong 3,6 giây; miễn sát thương.\n" + damage + " / nhịp (0,32 giây).\nBán kính trúng: 3,2 m · Chậm 50%%: %s giây.\nKết thúc: hồi ngay chiêu Z/X." % _number(0.55 + status_bonus)
-			"fire": text = "Nổ quanh bản thân.\n" + damage + ".\nBán kính: 7 m · Cháy: 5 HP/giây trong 1 giây.\nMất tối đa 100 HP, giữ lại ít nhất 10 HP."
+			"fire": text = "Nổ quanh bản thân.\n" + damage + ".\nBán kính: 7 m · Cháy: 5 HP/giây trong 1 giây."
 			"ice": text = "Đánh mọi địch cùng tầng.\n" + damage + ".\nĐóng băng: %s giây." % _number(1.0 + status_bonus)
 			"lightning": text = "Sét đánh mọi địch cùng tầng.\n" + damage + ".\nChoáng: %s giây." % _number(1.0 + status_bonus)
-	text += "\nHồi chiêu: %s giây." % _number(cooldown)
+	var summary := "Hồi chiêu: %s giây" % _number(cooldown)
 	if ultimate:
-		text += " Cần 100 Nộ; dùng hết Nộ."
+		summary += "  ·  100 Nộ"
+		if form == "fire":
+			summary += "\nMất tối đa 100 HP, còn ít nhất 10 HP."
+	text = summary + "\n" + text
 	return text
 
 static func _damage(value: float, formula: String, player: Player) -> String:

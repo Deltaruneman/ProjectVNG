@@ -21,7 +21,8 @@ func _ready() -> void:
 	_stage = ancestor as Stage
 	super._ready()
 	interacted.connect(_activate)
-	_prompt.text = "Nhấn F để lưu"
+	_prompt.text = _save_hint()
+	GameSettings.changed.connect(func() -> void: _prompt.text = _save_hint())
 	_prompt.font_size = 32
 	_prompt.position.y += 0.95
 	_feedback = _create_prompt()
@@ -33,6 +34,13 @@ func _ready() -> void:
 	var readability := preload("res://levels/objects/checkpoint/checkpoint_readability.gd").new()
 	readability.name = "CheckpointReadability"
 	add_child(readability)
+
+func _save_hint() -> String:
+	if preload("res://ui/mobile_controls.gd").is_mobile_device():
+		return "Chạm tương tác để lưu"
+	var slots: Array = GameSettings.bindings.interact
+	var key := GameSettings.binding_text(slots[1] if slots[0].is_empty() else slots[0])
+	return "Nhấn %s để lưu" % key
 
 func _someone_can_interact() -> bool:
 	return is_instance_valid(_stage) and GameManager.current_stage == _stage \
@@ -60,7 +68,7 @@ func _process(delta: float) -> void:
 	_feedback_seconds = maxf(0.0, _feedback_seconds - delta)
 	_feedback.visible = _feedback_seconds > 0.0
 	_refresh_marker()
-	_prompt.visible = eligible and not _feedback.visible
+	_prompt.visible = eligible and not _feedback.visible and not _shown_active
 	_activated_label.visible = _shown_active and not _feedback.visible
 
 

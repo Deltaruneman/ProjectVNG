@@ -49,18 +49,19 @@ func check_hud_bounds(viewport_size: Vector2i) -> void:
 	var rage_rect := displayed_rect(hud.get_node("RageMeter") as Control)
 	var experience_rect := displayed_rect(hud._experience_bar)
 	var skill_rect := displayed_rect(hud._skill_bar_frame)
-	check(absf(health_rect.size.x - 116.4 * ui_scale / 0.6) < 1.0 and absf(health_rect.size.y - 10.8 * ui_scale / 0.6) < 1.0, "HP bar matches reference scale %s" % viewport_size)
+	check(absf(health_rect.size.x - 194.0 * ui_scale) < 1.0 and absf(health_rect.size.y - 22.0 * ui_scale) < 1.0, "HP bar matches reference scale %s" % viewport_size)
 	check(absf(health_rect.position.x - 12.0 * ui_scale / 0.6) < 1.0 and absf(health_rect.position.y - 10.2 * ui_scale / 0.6) < 1.0, "HP bar matches reference top-left inset %s" % viewport_size)
-	check(absf(rage_rect.size.x - 116.4 * ui_scale / 0.6) < 1.0 and absf(rage_rect.size.y - 7.8 * ui_scale / 0.6) < 1.0, "rage bar matches reference scale %s" % viewport_size)
-	check(absf(rage_rect.position.x - 12.0 * ui_scale / 0.6) < 1.0 and absf(rage_rect.position.y - 22.2 * ui_scale / 0.6) < 1.0, "rage bar matches reference top-left inset %s" % viewport_size)
+	check(absf(rage_rect.size.x - 194.0 * ui_scale) < 1.0 and absf(rage_rect.size.y - 22.0 * ui_scale) < 1.0, "rage bar matches reference scale %s" % viewport_size)
+	check(absf(rage_rect.position.x - 12.0 * ui_scale / 0.6) < 1.0 and absf(rage_rect.position.y - 42.0 * ui_scale) < 1.0, "rage bar matches reference top-left inset %s" % viewport_size)
 	check(absf(experience_rect.size.x - 212.0 * experience_scale) < 1.0 and absf(experience_rect.size.y - 4.0 * experience_scale) < 1.0, "EXP track matches reference scale %s" % viewport_size)
 	check(absf(experience_rect.position.x - (viewport_rect.size.x * 0.473 - experience_rect.size.x * 0.5)) < 1.0 and absf(viewport_rect.end.y - experience_rect.end.y - 9.0 * experience_scale) < 1.0, "EXP track matches reference position and bottom inset %s" % viewport_size)
 	var level_label_gap := experience_rect.position.x - displayed_rect(hud._level_label).end.x
 	var experience_label_gap := displayed_rect(hud._experience_label).position.x - experience_rect.end.x
 	check(level_label_gap >= 0.0 and level_label_gap <= 6.0 * experience_scale and experience_label_gap >= 0.0 and experience_label_gap <= 6.0 * experience_scale, "EXP labels sit beside their track ends %s" % viewport_size)
+	# 130 for shortcuts and quick item, 118 for Z/X/C, 6 gap and 80 for defense.
 	var lower_left := minf(displayed_rect(hud._menu_shortcuts).position.x, minf(displayed_rect(hud._quick_panel).position.x, skill_rect.position.x))
 	var lower_right := maxf(displayed_rect(hud._menu_shortcuts).end.x, maxf(displayed_rect(hud._quick_panel).end.x, skill_rect.end.x))
-	check(absf(lower_right - lower_left - 410.0 * ui_scale) < 1.0, "bottom HUD group matches reference width %s" % viewport_size)
+	check(absf(lower_right - lower_left - 334.0 * ui_scale) < 1.0, "bottom HUD group matches reference width %s" % viewport_size)
 	check(absf(viewport_rect.end.y - skill_rect.end.y - 28.0 * ui_scale) < 1.0, "bottom HUD group matches reference edge inset %s" % viewport_size)
 	check(not displayed_rect(hud._level_notice).intersects(rage_rect), "level-up notice stays clear of rage bar %s" % viewport_size)
 	check(absf(displayed_rect(hud._level_notice).get_center().x - viewport_rect.size.x * 0.5) < 1.0, "level-up notice remains centered after HUD scaling %s" % viewport_size)
@@ -114,8 +115,7 @@ func _ready() -> void:
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 7
 	camera.current = true
-	hud = preload("res://ui/hud.tscn").instantiate()
-	add_child(hud)
+	hud = player.get_node("Hud") as PlayerHUD
 	await frames(8)
 	await capture("baseline")
 	hud._on_level_gained(2, 3)
@@ -212,7 +212,7 @@ func _ready() -> void:
 	check(InventoryMenu.open_menu("consumables"), "consumables menu opens")
 	InventoryMenu._select(potion)
 	await frames(5)
-	check(_has_button(InventoryMenu._root, "Bỏ khỏi ô Q"), "assigned potion offers remove-Q action")
+	check(_has_button(InventoryMenu._root, "Bỏ khỏi ô dùng nhanh"), "assigned potion offers remove-Q action")
 	await capture("inventory")
 	InventoryMenu._show_page("equipment")
 	await frames(4)
@@ -225,7 +225,7 @@ func _ready() -> void:
 	check(InventoryMenu.open_menu("consumables"), "consumables menu reopens")
 	InventoryMenu._select(potion)
 	await frames(4)
-	check(_has_button(InventoryMenu._root, "Gán vào ô Q"), "unassigned potion offers assign-Q action")
+	check(_has_button(InventoryMenu._root, "Gán vào ô dùng nhanh (Q)"), "unassigned potion offers assign-Q action")
 	InventoryMenu.close_menu()
 	await frames(5)
 	GameManager.equip_item(potion)

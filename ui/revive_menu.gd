@@ -35,7 +35,7 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", ART.GOLD)
 	column.add_child(title)
 	var detail := Label.new()
-	detail.text = "Tiếp tục tại checkpoint với dữ liệu lúc vào phòng." if GameManager.has_room_entry_snapshot() else "Tiếp tục tại checkpoint gần nhất."
+	detail.text = "Hồi sinh với tiến trình lúc vào phòng." if GameManager.has_room_entry_snapshot() else "Tiếp tục tại điểm lưu gần nhất."
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	detail.add_theme_font_size_override("font_size", 17)
 	detail.add_theme_color_override("font_color", ART.LIGHT)

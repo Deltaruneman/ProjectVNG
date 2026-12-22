@@ -262,12 +262,6 @@ func _resume_after_dialogue() -> void:
 		get_tree().paused = false
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("new_game") and is_instance_valid(current_stage) and not is_dialogue_active():
-		get_viewport().set_input_as_handled()
-		new_game()
-
-
 func is_dialogue_active() -> bool:
 	var dialogic := get_node_or_null("/root/Dialogic")
 	return dialogic != null and dialogic.get("current_timeline") != null
@@ -999,7 +993,7 @@ func load_game() -> void:
 		_checkpoint_progress = _capture_checkpoint_progress()
 
 
-## F9 starts over only when no transition owns the scene and save state.
+## Called by the title menu after its save replacement check.
 func new_game() -> void:
 	if is_changing() or is_dialogue_active(): return
 	SaveSystem.delete_save()

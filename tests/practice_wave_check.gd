@@ -15,6 +15,26 @@ func run() -> void:
 	manager.flags["story_possession"] = true
 	manager.flags["story_basement_practice"] = true
 	await boot()
+	var settings := root.get_node("GameSettings")
+	var reserved := InputEventKey.new()
+	reserved.physical_keycode = KEY_F9
+	reserved.pressed = true
+	check(not settings.bind_event("attack", 1, reserved).is_empty(), "F9 cannot be rebound to an attack")
+	var original_stage: Node = manager.current_stage
+	var original_gold: int = manager.gold
+	manager.gold += 77
+	manager.save_game()
+	var save := root.get_node("SaveSystem")
+	var before: Dictionary = save.load_data()
+	await key(KEY_F9)
+	check(not manager.is_changing() and manager.current_stage == original_stage and manager.gold == original_gold + 77 and save.load_data() == before, "F9 leaves the running stage and private save intact")
+	paused = true
+	await key(KEY_F9)
+	check(not manager.is_changing() and paused and save.load_data() == before, "F9 cannot restart while paused")
+	paused = false
+	manager.gold = original_gold
+	manager.save_game()
+	await ticks(3)
 	check(lesson.step == 0 and lesson._hud.visible, "fresh run shows unavoidable current practice objective")
 	check(get_first_node_in_group("control_guide") == null and not player.get_node("Hud").has_node("GuideLayer"), "superseded guide/card/question button are absent while new practice guide remains")
 	check(not lesson._gate.is_open and not lesson._spawner._started, "no early wave and practice exit locked")
@@ -93,6 +113,16 @@ func run() -> void:
 	var book = player.get_node("Hud/SkillTreeLayer/SkillTree")
 	check(book._is_open and paused and lesson._book_seen, "T opens native book and practice observes real pause")
 	check(lesson.step == 5 and not lesson._hud.visible and not lesson._spawner._started, "book opening alone is insufficient and never starts wave")
+	await ticks(90)
+	check(book._guided_tutorial_active, "element selection guide is visible")
+	var guide_frame: Rect2 = book._tutorial_frame.get_global_rect()
+	var available := 0
+	for node in book._active_graph._nodes:
+		if node.action_label == "CHỌN NGUYÊN TỐ" and node.action_available:
+			available += 1
+			check(guide_frame.encloses(node.get_global_rect()), "guide offers " + node.title_text)
+	check(available == 4, "guide offers four free elements")
+	await capture("guided-forms")
 	await buy(book,"Kiếm Gió")
 	await buy(book,"Phi Dao Gió")
 	check(manager.skill_points == 0 and manager.weapon_form == "wind" and manager.unlocked_skills.has("active_wind_1"), "native book confirmation learns form and first spell using existing SP")
@@ -121,6 +151,7 @@ func run() -> void:
 	check(lesson.step == 13, "previously claimed chest leads to inventory lesson")
 	await key(KEY_B)
 	await ticks(8)
+	await capture("bag")
 	check(root.get_node("InventoryMenu").is_open and lesson.step == 13, "native B opens inventory without advancing until closed")
 	await key(KEY_B)
 	await ticks(12)

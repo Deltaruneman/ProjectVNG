@@ -64,7 +64,12 @@ func _layout() -> void:
 	if hud == null: hud = _stage.get_node_or_null("Hud")
 	var rail := hud.get_node_or_null("MenuShortcuts") as Control if hud != null else null
 	if rail == null and hud != null: rail = hud.get_node_or_null("SkillBar") as Control
-	if rail != null:
+	var stick := hud.get_node_or_null("MobileLayer/MobileControls/MovementJoystick") as Control if hud != null else null
+	if stick != null and stick.is_visible_in_tree():
+		var stick_rect := stick.get_global_rect()
+		left = stick_rect.position.x
+		bottom = stick_rect.position.y - 12.0
+	elif rail != null:
 		var bounds: Rect2 = rail.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,rail.size)
 		width = minf(width,maxf(24,bounds.position.x-left-4))
 		bottom = bounds.end.y

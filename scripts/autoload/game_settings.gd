@@ -196,7 +196,7 @@ func _valid_binding(binding: Variant) -> bool:
 	return binding.has("mouse") and binding.mouse is int and binding.mouse in [1, 2, 3, 8, 9]
 
 func _reserved(code: int) -> bool:
-	return code in [KEY_ESCAPE, KEY_ALT, KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_F5, KEY_F6, KEY_F8, KEY_F11]
+	return code in [KEY_ESCAPE, KEY_ALT, KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_F5, KEY_F6, KEY_F8, KEY_F9, KEY_F11]
 
 func bind_event(action: String, slot: int, event: InputEvent) -> String:
 	if not ACTIONS.has(action) or slot not in [0, 1]:

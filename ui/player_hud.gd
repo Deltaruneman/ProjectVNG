@@ -23,6 +23,9 @@ const REFERENCE_EXP_BAR_WIDTH := 212.0
 const REFERENCE_EXP_CENTER_RATIO := 0.473
 
 # Kích thước skill bar (chỉnh ở đây)
+const SLOT_INK := Color("21132d")
+const SLOT_EDGE := Color("b68a52")
+const SLOT_PRESSED := Color("58355c")
 const SLOT_W := 36.0
 const SLOT_H := 36.0
 const SLOT_GAP := 2
@@ -497,8 +500,8 @@ func _build_skill_bar() -> void:
 		_stamina_bar.size = Vector2(bar_w, 7.0)
 		_stamina_bar.custom_minimum_size = _stamina_bar.size
 
-	var main_row := _create_skill_group(frame, "PrimarySkills", Color("111a20", 0.92), Color("53636c"))
-	var defense_row := _create_skill_group(frame, "DefenseSkills", Color("111a20", 0.92), Color("53636c"))
+	var main_row := _create_skill_group(frame, "PrimarySkills", Color("130c1f", 0.92), Color("785337"))
+	var defense_row := _create_skill_group(frame, "DefenseSkills", Color("130c1f", 0.92), Color("785337"))
 	var menu_row := HBoxContainer.new()
 	menu_row.name = "MenuShortcuts"
 	_menu_shortcuts = menu_row
@@ -533,8 +536,8 @@ func _build_quick_item() -> void:
 	_quick_panel.offset_bottom = bar.offset_bottom
 	_quick_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("161d22")
-	style.border_color = Color("687780")
+	style.bg_color = SLOT_INK
+	style.border_color = SLOT_EDGE
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(3)
 	_quick_panel.add_theme_stylebox_override("panel", style)
@@ -731,7 +734,7 @@ func _refresh_quick_item() -> void:
 	_quick_key.text = _input_hint("quick_item", true)
 	_quick_panel.modulate = Color.WHITE
 	_quick_icon.modulate = Color.WHITE if count > 0 else Color("7a858b")
-	_quick_panel.tooltip_text = "B · Túi đồ → Tiêu hao → Gán vào ô %s" % _input_hint("quick_item") if count == 0 else "%s · %s · ×%d" % [_input_hint("quick_item"), GameManager.inventory.definition_for_slot("consumable").get("name", ""), count]
+	_quick_panel.tooltip_text = "%s · Túi đồ → Tiêu hao → Gán vào ô %s" % [_input_hint("inventory"), _input_hint("quick_item")] if count == 0 else "%s · %s · ×%d" % [_input_hint("quick_item"), GameManager.inventory.definition_for_slot("consumable").get("name", ""), count]
 
 
 func _create_skill_group(parent: HBoxContainer, group_name: String, background: Color, border: Color) -> HBoxContainer:
@@ -760,8 +763,8 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 	slot.custom_minimum_size = Vector2(slot_width, SLOT_H)
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var slot_style := StyleBoxFlat.new()
-	slot_style.bg_color = Color("17232c")
-	slot_style.border_color = Color("687780")
+	slot_style.bg_color = SLOT_INK
+	slot_style.border_color = SLOT_EDGE
 	slot_style.set_border_width_all(1)
 	slot_style.set_corner_radius_all(3)
 	slot.add_theme_stylebox_override("panel", slot_style)
@@ -823,9 +826,8 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 
 	var key_label := Label.new()
 	if is_defense_slot:
-		key_label.position = Vector2(0.0, SLOT_H - 14.0)
-		key_label.size = Vector2(20.0, 13.0)
-		key_label.add_theme_font_size_override("font_size", 8)
+		key_label.position = Vector2(0.0, SLOT_H - 15.0)
+		key_label.size = Vector2(slot_width - 4, 13.0)
 	else:
 		key_label.position = Vector2(slot_width - 4.0 - 18.0, SLOT_H - 4.0 - 14.0)
 		key_label.size = Vector2(18.0, 14.0)
@@ -850,8 +852,8 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 			icon.texture = book_icon
 		placeholder.visible = false
 		key_label.visible = true
-		slot_style.bg_color = Color(0.05, 0.06, 0.07, 0.45)
-		slot_style.border_color = Color("687780")
+		slot_style.bg_color = SLOT_INK
+		slot_style.border_color = SLOT_EDGE
 		key_label.add_theme_color_override("font_color", Color("ffe19a"))
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
 		slot.tooltip_text = "T · Cây kỹ năng"
@@ -904,12 +906,13 @@ func _refresh_skill_bar() -> void:
 		_skill_slot_cooldown_overlays[index].visible = remaining > 0.0
 		_skill_slot_cooldown_labels[index].visible = remaining > 0.0
 		_skill_slot_cooldown_labels[index].text = str(ceili(remaining)) if remaining > 0.0 else ""
-		var neutral_border := Color("687780")
+		_skill_slot_panels[index].modulate.a = 0.52 if skill_id.is_empty() else 1.0
+		var neutral_border := SLOT_EDGE
 		var highlight_remaining := _skill_slot_highlight_remaining if _skill_slot_highlight_slot == slot_number else 0.0
 		var fade_start := SKILL_SLOT_HIGHLIGHT_SECONDS * 0.55
 		var fade_progress := clampf((fade_start - highlight_remaining) / maxf(SKILL_SLOT_HIGHLIGHT_SECONDS - fade_start, 0.001), 0.0, 1.0)
 		var pressed := Input.is_action_pressed(press_action)
-		_update_slot_style(index, Color("2a4246") if pressed else Color("17232c"),
+		_update_slot_style(index, SLOT_PRESSED if pressed else SLOT_INK,
 			Color("f5f0d9") if pressed else (Color("52f19a").lerp(neutral_border, fade_progress) if highlight_remaining > 0.0 else neutral_border),
 			2 if pressed or highlight_remaining > fade_start else 1)
 		var title := _skill_display_name(skill_id)
@@ -935,9 +938,10 @@ func _refresh_skill_bar() -> void:
 	_skill_slot_cooldown_labels[ultimate_slot].visible = ultimate_remaining > 0.0
 	_skill_slot_cooldown_labels[ultimate_slot].text = str(ceili(ultimate_remaining)) if ultimate_remaining > 0.0 else ""
 	var ultimate_ready := ultimate_id != "" and player.rage >= Player.MAX_RAGE and ultimate_remaining <= 0.0
+	_skill_slot_panels[ultimate_slot].modulate.a = 0.52 if ultimate_id.is_empty() else 1.0
 	var ultimate_pressed := Input.is_action_pressed("ultimate")
-	_update_slot_style(ultimate_slot, Color("2a4246") if ultimate_pressed else Color("17232c"),
-		Color("f5f0d9") if ultimate_pressed else (Color("f3d36a") if ultimate_ready else Color("687780")),
+	_update_slot_style(ultimate_slot, SLOT_PRESSED if ultimate_pressed else SLOT_INK,
+		Color("f5f0d9") if ultimate_pressed else (Color("f3d36a") if ultimate_ready else SLOT_EDGE),
 		2 if ultimate_ready or ultimate_pressed else 1)
 	var ultimate_status := "Chưa chọn tuyệt kỹ"
 	if ultimate_id != "":
@@ -1004,7 +1008,7 @@ func _input_hint(action: String, compact: bool = false) -> String:
 			text = {1: "LMB", 2: "RMB", 3: "MMB"}.get(event.button_index, "M%d" % event.button_index)
 		if not text.is_empty():
 			if compact:
-				return str({"Shift": "SH", "Space": "SP", "Backspace": "BS", "Control": "CT"}.get(text, text)).left(4)
+				return str({"Backspace": "Bksp", "Control": "Ctrl"}.get(text, text)).left(5)
 			hints.append(text)
 	return " / ".join(hints) if not hints.is_empty() else "—"
 
@@ -1023,8 +1027,8 @@ func _refresh_action_slot(slot_index: int, action_id: String, action_name: Strin
 	_skill_slot_cooldown_labels[slot_index].visible = remaining > 0.0
 	_skill_slot_cooldown_labels[slot_index].text = "%.1f" % remaining if remaining > 0.0 else ""
 	var pressed := Input.is_action_pressed(action_id)
-	_update_slot_style(slot_index, Color("2a4246") if pressed else Color("17232c"),
-		Color("f5f0d9") if pressed else Color("687780"), 2 if pressed else 1)
+	_update_slot_style(slot_index, SLOT_PRESSED if pressed else SLOT_INK,
+		Color("f5f0d9") if pressed else SLOT_EDGE, 2 if pressed else 1)
 	_skill_slot_panels[slot_index].tooltip_text = "%s · %s" % [action_name, "Sẵn sàng" if remaining <= 0.0 else "%.1fs" % remaining]
 
 
@@ -1386,15 +1390,19 @@ func _apply_viewport_layout() -> void:
 			_stamina_bar.offset_top = -(bar_h + BAR_BOTTOM + 10.0)
 			_stamina_bar.offset_bottom = -(bar_h + BAR_BOTTOM + 3.0)
 	if _using_mobile_hud:
-		# Keep status information near health, clear of both thumb control clusters.
+		# Stack stamina, level labels, XP and effects below the two full-height meters.
+		if _rage_ready_label != null:
+			_rage_ready_label.position = Vector2(68, 1)
+		if _low_health_warning != null:
+			_low_health_warning.position = margin + Vector2(38, 4)
 		if _stamina_bar != null:
 			_stamina_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-			_stamina_bar.position = Vector2(margin.x, margin.y + 47.0)
+			_stamina_bar.position = Vector2(margin.x, margin.y + 50.0)
 			_stamina_bar.size = Vector2(bar_size.x, 6.0)
 			_stamina_bar.custom_minimum_size = _stamina_bar.size
 		if _potion_hud != null:
 			_potion_hud.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-			_potion_hud.position = Vector2(margin.x, margin.y + 68.0)
+			_potion_hud.position = Vector2(margin.x, margin.y + 80.0)
 			_potion_hud.custom_minimum_size.x = bar_size.x
 			_potion_hud.size.x = bar_size.x
 
@@ -1404,16 +1412,16 @@ func _layout_experience_bar(viewport_size: Vector2) -> void:
 		return
 	if _using_mobile_hud:
 		var left := margin.x * _viewport_ui_scale
-		var top := (margin.y + 51.0) * _viewport_ui_scale
+		var top := (margin.y + 72.0) * _viewport_ui_scale
 		var width := bar_size.x * _viewport_ui_scale
 		_experience_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 		_experience_bar.position = Vector2(left, top)
 		_experience_bar.size = Vector2(width, 4.0)
 		for item: Label in [_level_label, _experience_label]:
 			item.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-			item.position = Vector2(left, top - 11.0)
+			item.position = Vector2(left, top - 13.0 * _viewport_ui_scale)
 			item.size = Vector2(width, 10.0)
-			item.add_theme_font_size_override("font_size", 8)
+			item.add_theme_font_size_override("font_size", maxi(7, roundi(9 * _viewport_ui_scale)))
 		_level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_experience_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		return
@@ -1803,8 +1811,8 @@ func _build_inventory_shortcut(row: HBoxContainer) -> void:
 	button.tooltip_text = _input_hint("inventory") + " · Ba lô"
 	button.focus_mode = Control.FOCUS_NONE
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("17232c")
-	style.border_color = Color("687780")
+	style.bg_color = SLOT_INK
+	style.border_color = SLOT_EDGE
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(3)
 	button.add_theme_stylebox_override("normal", style)
