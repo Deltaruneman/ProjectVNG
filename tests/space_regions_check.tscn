@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://tests/space_regions_check.gd" id="test"]
+[node name="SpaceRegionsCheck" type="Node"]
+script = ExtResource("test")

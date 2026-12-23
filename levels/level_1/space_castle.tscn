@@ -1,12 +1,11 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://levels/level_1/space_castle/space_castle.gd" id="stage"]
+[ext_resource type="Script" path="res://levels/level_1/space_castle/space_region.gd" id="stage"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
 [ext_resource type="PackedScene" path="res://levels/objects/door/door.tscn" id="door"]
 [ext_resource type="PackedScene" path="res://levels/objects/checkpoint/checkpoint.tscn" id="checkpoint"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="area"]
-[ext_resource type="PackedScene" path="res://levels/level_1/space_castle/regent.tscn" id="boss"]
 
 [sub_resource type="Environment" id="space"]
 background_mode = 3
@@ -16,6 +15,7 @@ ambient_light_energy = 0.85
 
 [node name="Stage" type="Node3D"]
 script = ExtResource("stage")
+region = 0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("space")
@@ -34,7 +34,7 @@ target = NodePath("../Player")
 
 [node name="AreaNameHUD" parent="." instance=ExtResource("area")]
 stage_title = "Space Castle"
-fallback_name = "Quần đảo Tinh Vân"
+fallback_name = "I · Bến Tinh Vân"
 
 [node name="AreaNames" type="Node3D" parent="."]
 
@@ -51,9 +51,6 @@ position = Vector3(-25, 1, 26)
 id = "space_crystal"
 
 [node name="Islands" type="Node3D" parent="."]
-
-[node name="Astral Regent" parent="." instance=ExtResource("boss")]
-position = Vector3(0, 1, -2)
 
 [node name="Guide" type="CanvasLayer" parent="."]
 layer = 24

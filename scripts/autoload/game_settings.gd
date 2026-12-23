@@ -7,7 +7,7 @@ const ACTIONS := {
 	"up": "Di chuyển lên", "down": "Di chuyển xuống", "left": "Di chuyển trái",
 	"right": "Di chuyển phải", "dash": "Lướt", "attack": "Tấn công",
 	"parry": "Đỡ đòn", "carry": "Nhấc vật / ném vật", "skill": "Thi triển ô đang chọn (phím phụ)",
-	"weapon_throw": "Ném vũ khí", "core_of_time": "Core of Time",
+	"weapon_throw": "Ném vũ khí", "core_of_time": "Thần lực",
 	"quick_item": "Vật phẩm nhanh", "ultimate": "Tuyệt kỹ", "interact": "Tương tác", "skill_tree": "Cây kỹ năng",
 	"active_skill_1": "Kỹ năng 1", "active_skill_2": "Kỹ năng 2",
 }

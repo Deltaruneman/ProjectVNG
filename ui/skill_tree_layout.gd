@@ -1,6 +1,9 @@
 extends Control
 
 const ART := preload("res://ui/arcana_theme.gd")
+const POWERS := preload("res://scripts/divine_powers.gd")
+var _divine_selection := ""
+var _divine_list: VBoxContainer
 
 const SKILL_TEXT := preload("res://ui/skill_descriptions.gd")
 const TREE_GRAPH := preload("res://ui/skill_tree_graph.gd")
@@ -601,6 +604,7 @@ func is_open() -> bool:
 
 
 func _turn_to_tab(tab_id: String) -> void:
+	if tab_id=="divine" and POWERS.owned().is_empty(): return
 	if tab_id == _tab or _transitioning or not _is_open:
 		return
 	_page_turning = true
@@ -723,6 +727,12 @@ func _build() -> void:
 	left.add_child(tabs)
 	_add_tab(tabs, "weapon", "I · VŨ KHÍ")
 	_add_tab(tabs, "character", "II · NHÂN VẬT")
+	_add_tab(tabs,"divine","III · THẦN LỰC")
+	_divine_list=VBoxContainer.new()
+	_divine_list.name="OwnedDivinePowers"
+	_divine_list.add_theme_constant_override("separation",12)
+	_divine_list.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	left.add_child(_divine_list)
 	_description_title = _label("", 22, INK)
 	_description_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	left.add_child(_description_title)
@@ -870,6 +880,7 @@ func _stack_pages(stacked: bool) -> void:
 	right.size = Vector2(404, 508 if stacked else 580)
 	left.position = origin + Vector2(0, 524) if stacked else Vector2(104, 390)
 	left.size = Vector2(404, 456) if stacked else Vector2(384, 580)
+
 	_sync_book_close()
 
 func _layout_book() -> void:
@@ -938,6 +949,13 @@ func _refresh() -> void:
 	_hovered_node = null
 	_confirm_button.release_focus()
 	_confirm_button.visible = false
+	if _tab=="divine" and POWERS.owned().is_empty(): _tab="weapon"
+	var divine := _tab=="divine"
+	_divine_list.visible=divine
+	_description_title.visible=not divine
+	_description_scroll.visible=not divine
+	_balance_label.visible=not divine
+	_progress.visible=not divine
 	var total_points: int = GameManager.total_skill_points()
 	var spent_points: int = GameManager.allocated_skill_points()
 	_balance_label.text = "%d SP khả dụng   ·   %d / %d SP đã phân bổ" % [GameManager.skill_points, spent_points, total_points]
@@ -945,7 +963,7 @@ func _refresh() -> void:
 	_chapter_title.text = "I · Vũ khí và nguyên tố" if _tab == "weapon" else "II · Nhân vật"
 	_page_number.text = "—  TRANG 1–2 · PHẦN I  —" if _tab == "weapon" else "—  TRANG 3–4 · PHẦN II  —"
 	for tab_id: String in _tabs:
-		(_tabs[tab_id] as Button).visible = _tab != "arcana"
+		(_tabs[tab_id] as Button).visible = _tab != "arcana" and (tab_id!="divine" or not POWERS.owned().is_empty())
 		(_tabs[tab_id] as Button).set_pressed_no_signal(tab_id == _tab)
 		ART.style_tab(_tabs[tab_id], tab_id == _tab, 6)
 	_reset_skill_description()
@@ -972,8 +990,14 @@ func _refresh() -> void:
 		_book_title.add_theme_font_override("font", _book_serif)
 		_chapter_title.add_theme_font_override("font", _book_serif)
 	_folio_hint.text = "◈ Chọn ấn · Chọn dòng · Xác nhận" if violet else "Cuộn: thu / phóng · Chuột trái/giữa: kéo"
-	_reset_trigger_button.visible = not violet
-	if violet:
+	_reset_trigger_button.visible = not violet and not divine
+	if divine:
+		_confirm_button.visible=false
+		_chapter_title.text="III · Thần lực"
+		_page_number.text="— TRANG 5–6 · PHẦN III —"
+		_folio_hint.text="Một Thần lực đồng hành"
+		preload("res://ui/divine_power_page.gd").build(self)
+	elif violet:
 		_build_arcana_page()
 	elif _tab == "weapon":
 		_build_weapon_tree()
@@ -1376,6 +1400,9 @@ func _show_selected_node() -> void:
 
 func _confirm_selected_node_action() -> void:
 	if _transitioning or not _is_open: return
+	if _tab=="divine":
+		if POWERS.equip(_divine_selection): _refresh()
+		return
 	if _tab == "arcana":
 		var arcana := _arcana_controller()
 		var id := str(_confirm_button.get_meta("arcana_id", ""))

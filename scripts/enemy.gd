@@ -33,7 +33,6 @@ const BOSS_DETECTION_SCALE := 1.75
 const MAX_ENGAGED_MOBS := 2
 const MOB_CHASE_DURATION := 2.0
 const MOB_CHASE_REST := 1.0
-const PLAYER_KILL_HEAL := 0.5
 const HEAVY_ATTACK_INTERVAL := 5.0
 const HEAVY_ATTACK_ANIMATION := &"heavy_attack"
 const ATTACK_PARRY_CUE_FRAMES := preload("res://assets/effects/pixelfx/impacts/parry-cue/parry-cue.tres")
@@ -166,23 +165,7 @@ func _on_feedback_health_changed(current: float, _maximum: float) -> void:
 	_feedback_health = current
 	if current <= 0.0 and previous > 0.0 and not _death_feedback_played:
 		_death_feedback_played = true
-		_heal_player_on_kill()
 		BattleFX.enemy_death(self)
-
-
-func _heal_player_on_kill() -> void:
-	var hurt_area := get_node_or_null("Direction/HurtArea3D") as HurtArea3D
-	if hurt_area == null:
-		return
-	var source := hurt_area.attacker
-	# Reflected shots keep the projectile as the hit source and the player as its attacker.
-	if is_instance_valid(source) and source.has_method("parry_from_player"):
-		var hit_area := source.get_node_or_null("HitArea3D") as HitArea3D
-		if hit_area != null:
-			source = hit_area.attacker
-	var player := source as Player if is_instance_valid(source) else null
-	if player != null and player.health > 0.0 and player.health < player.max_health:
-		player.health += PLAYER_KILL_HEAL
 
 
 func _on_enemy_animation_started(animation_name: StringName) -> void:

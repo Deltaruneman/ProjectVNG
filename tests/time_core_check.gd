@@ -62,17 +62,26 @@ func run() -> void:
 	stage.add_child(lunar)
 	lunar.set_physics_process(false)
 	lunar.global_position = Vector3(1.55,1,32)
-	player.face_movement(Vector3.RIGHT)
+	player.face_movement(Vector3.LEFT)
 	await tick(5)
+	check(player.get_melee_attack_direction().dot(Vector3.RIGHT) > 0.99, "normal melee turns toward Lunar")
+	check(player.get_skill_aim_direction().dot(Vector3.RIGHT) > 0.99, "normal tap targets Lunar")
 	var area := lunar.get_node("Direction/HurtArea3D") as HurtArea3D
 	area.hurt.connect(func(_d,_v): contacts += 1)
 	var before := lunar.health
+	var dormant := preload("res://scenes/enemies/evolved/castle_lunar.tscn").instantiate() as EnemyCharacter
+	dormant.process_mode = Node.PROCESS_MODE_DISABLED
+	stage.add_child(dormant)
+	dormant.global_position = player.global_position + Vector3.LEFT
 	var key := InputEventKey.new()
 	key.keycode = KEY_E
 	key.physical_keycode = KEY_E
 	key.pressed = true
 	player._unhandled_input(key)
 	check(core.active and player.stamina == 60 and not core.activate(), "E charges 40 once")
+	check(not core.can_target_frozen(dormant), "already disabled enemy stays excluded")
+	check(player.get_melee_attack_direction().dot(Vector3.RIGHT) > 0.99, "frozen melee turns toward Lunar")
+	check(player.get_skill_aim_direction().dot(Vector3.RIGHT) > 0.99, "frozen tap targets Lunar")
 	var pose := lunar.anim_player.current_animation_position
 	var shot_node := preload("res://scenes/enemies/skeleton/skeleton_bullet.tscn").instantiate() as RigidBody3D
 	stage.add_child(shot_node)
@@ -97,11 +106,13 @@ func run() -> void:
 	GameManager.weapon_form = "fire"
 	GameManager.unlocked_skills.assign(["active_fire_2"])
 	var flame := InputEventAction.new()
+	player.face_movement(Vector3.LEFT)
 	flame.action = "active_skill_2"
 	flame.pressed = true
 	player._unhandled_input(flame)
 	flame.pressed = false
 	player._unhandled_input(flame)
+	check(player.get_skill_aim_direction().dot(player.global_position.direction_to(lunar.global_position)) > 0.98, "fire tap aims at frozen Lunar after movement")
 	await tick(92)
 	check(lunar.health == before and core._hits.has(area) and core._hits[area][0] > 1.0 and contacts == 0, "fire skill and sword accumulate during time stop")
 	var expected := 2.0

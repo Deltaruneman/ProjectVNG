@@ -11,7 +11,7 @@ height = 2.8
 collision_layer = 8
 script = ExtResource("ai")
 max_health = 175.0
-attack_damage = 1.6
+attack_damage = 2.2
 exp_point_drop = 0
 
 [node name="Sprite3D" type="Sprite3D" parent="."]

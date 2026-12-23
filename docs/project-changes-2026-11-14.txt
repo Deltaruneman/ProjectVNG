@@ -38622,3 +38622,139 @@ Commit scope is the ten unique files listed in those entries, including this log
 - docs/art/map-2d/time-castle/prompt.md records generation. docs/art/map-2d/time-castle/f1-entry.png, docs/art/map-2d/time-castle/f1-sun.png, docs/art/map-2d/time-castle/f1-workshop.png, docs/art/map-2d/time-castle/f2-moon.png, docs/art/map-2d/time-castle/f2-columns.png, docs/art/map-2d/time-castle/f2-observatory.png show rendered gameplay in the isolated test scene. specs/001-integrate-basement-stage/tasks.md records scope and completion, specs/001-integrate-basement-stage/validation.md records evidence and limits, docs/project-changes-2026-11-14.txt is this cumulative record.
 - Verified in isolated Godot 4.7.2 Compatibility. Rendered six scenes, inspected both HUD titles and floor dials, tested physical contacts, lateral passes, native stair interaction and Garden/B1 interaction samples. Rechecked 68 solid DecorProps across the basements and Castle B2 after correcting one diagonal stack. Scene and audit runs exited 0. All 17 implementation and texture files matched trial hashes. Targeted git diff --check passed. Editor settings and snapshot writes were blocked during import, but resource UIDs were created. Existing BattleFX UID and UI anchor warnings remain. Earlier modal teardown and harness errors are detailed in validation.md.
 - tests/castle_f2_decor_gate_check.tscn passed the F2 decoration checks and closed sweeps, 70/89 overall. The same 19 Castle B2 dash and opening expectations failed with the old DecorProp script from HEAD restored in the trial. The unchanged test samples x=36 and 68 for a gate centered at 52 with width 8. A separate fresh trial saw the boxed_asides timeline pause the opening animation after scripted room completions. With that dialogue ended in the harness, both directions at x=50, 52 and 54 hit the lock when closed and passed after opening, 12/12. No changes to gate logic or tests. Dash at both flanks, full combat, natural story progression, expanded map, loading UI, mobile, export and performance remain unverified. No sign-off claimed.
+
+2026-12-22 | Space Castle expansion, original space creatures, portal combo and camera
+Task status — Implemented in the main project under the user's explicit authorization. Lam/Quan map review, Duy combat review and Bao player/camera review remain pending. No teammate agreement, commit or push is claimed. Reviewed the constitution and recorded active task/validation state. Preserved the baseline working tree and tracked caches. No map or mesh-library generators ran.
+
+Included files and purpose
+- levels/level_1/space_castle.tscn — Retain Garden entrance and instantiate exploration region I without a boss.
+- levels/level_1/space_archive.tscn — Exploration region II Stage with its own lifecycle.
+- levels/level_1/space_bastion.tscn — Exploration region III Stage with its own lifecycle.
+- levels/level_1/space_throne.tscn — Separate Regent arena and pocket dimension with return/checkpoint.
+- levels/level_1/space_castle/space_region.gd — Three distinct island layouts, exposed-edge collision, doors, chart, mixed creatures, local clears and rewards.
+- levels/level_1/space_castle/space_castle.gd — Arena-only mode, separate approach, capture cancellation on Core and foreground arch fade.
+- levels/level_1/space_castle/manta.gd — Export room and blink pads, timed casts and overridable warning/strike footprints.
+- levels/level_1/space_castle/manta.tscn — Increase baseline Space guardian stats to 60 HP and 3 damage.
+- ui/scene_loading.gd — Human-readable loading destinations for all four Space scenes.
+- levels/level_1/space_castle/comet_warden.png — Original generated 12-pose meteorite knight atlas.
+- levels/level_1/space_castle/nebula_eye.png — Original generated 12-pose astrolabe eye atlas.
+- levels/level_1/space_castle/space_creature.gd — Actual Warden/Eye sprite frames and lane or ring attacks.
+- levels/level_1/space_castle/regent.gd — Faster attack states, protected opener confirmation, airborne portal combo, capture restoration and camera pulses.
+- levels/level_1/space_castle/regent.tscn — Increase boss base damage to 2.2.
+- tests/space_regions_check.gd — Guarded isolated rendered traversal, native damage, Core, camera and boss integration fixture.
+- tests/space_regions_check.tscn — Entrypoint for the guarded fixture.
+- levels/level_1/space_castle/space_region.gd.uid — Stable Godot resource identity.
+- levels/level_1/space_castle/space_creature.gd.uid — Stable Godot resource identity.
+- levels/level_1/space_castle/comet_warden.png.import — Godot transparent pixel texture import settings.
+- levels/level_1/space_castle/nebula_eye.png.import — Godot transparent pixel texture import settings.
+- tests/space_regions_check.gd.uid — Stable Godot resource identity.
+- scenes/player/combat_screen.gd — Stage-local self-cleaning cosmetic overlays and native shake, beneath HUD.
+- scenes/player/combat_impact.gdshader — Brief screen zoom, chromatic displacement, speed lines and flash.
+- scenes/player/time_glass.gdshader — Procedural fracture and dispersal of glass panes.
+- scenes/player/core_of_time.gd — Create glass only on natural expiry after deferred damage release.
+- scenes/player/states/player_state.gd — Stronger cosmetic camera feedback after actual heavy HP damage.
+- scenes/player/combat_screen.gd.uid — Stable Godot resource identity.
+- scenes/player/combat_impact.gdshader.uid — Stable Godot resource identity.
+- scenes/player/time_glass.gdshader.uid — Stable Godot resource identity.
+- docs/art/map-2d/space-castle/expansion_0_arrival.png — Rendered controlled in-game evidence.
+- docs/art/map-2d/space-castle/expansion_1_warning.png — Rendered controlled in-game evidence.
+- docs/art/map-2d/space-castle/expansion_2_warning.png — Rendered controlled in-game evidence.
+- docs/art/map-2d/space-castle/expansion_throne.png — Rendered controlled in-game evidence.
+- docs/art/map-2d/space-castle/expansion_combo.png — Rendered controlled in-game evidence.
+- docs/art/map-2d/space-castle/expansion_rift.png — Rendered controlled in-game evidence.
+- docs/art/map-2d/space-castle/expansion_heavy.png — Rendered controlled in-game evidence.
+- docs/art/map-2d/space-castle/expansion_glass.png — Rendered controlled in-game evidence.
+- docs/art/map-2d/space-castle/expansion.md — Layout, generation, balance and effect notes.
+- specs/001-integrate-basement-stage/tasks.md — Recorded authorized groups, implementation completion and pending owner reviews.
+- specs/001-integrate-basement-stage/validation.md — Runtime evidence, resolved fixture errors and remaining verification limits.
+- docs/project-changes-2026-11-14.txt — Cumulative file, integration, verification and limitations record.
+
+Shared-system and integration effects
+- Garden still targets space_castle.tscn with space_entry. The legacy first checkpoint ID space_crystal resolves in the expanded first region. Three exploration stages lead to space_throne.tscn and reciprocal doors return through every region to Garden. Each Stage has its own player/projectile lifecycle.
+- Space group-clear flags use space_zone_REGION_ROOM and existing chest_loot handling. Existing Regent clear and reward flags are retained. Cleared groups do not respawn on revisit. Exploration enemy stats are assigned before their native ready lifecycle. Shared Time Castle stats, player damage contracts and save format are preserved.
+- Local ordinary Space creatures increase to 60/72/90 HP and 3/3.5/4 base damage, above inspected Castle elites at up to 45 HP and 2 damage. Generated Warden/Eye atlases are original built-in ImageGen output copied into exportable project paths. Imported metadata and UID files are included.
+- Regent damage rises to 2.2 with shorter cast, movement and recovery timings. Its distinct portal opener captures only after real HP loss. Native shield, invincibility, parry and absorption paths remain effective. The 1.72 s finite combo has three airborne launch/slam cycles and spaced native follow-up hits. Capture restores movement settings and ground level on release/cancel/death/exit.
+- Stage-local camera effects reuse the existing shake API and respect its scale. Cosmetic zoom, chromatic separation, speed lines and flashes leave the HUD and input above the effect. Bao's PlayerState adds heavy-hit feedback after damage. Core natural release creates a 0.72 s glass shatter overlay after delayed damage. Early teardown does not spawn the overlay.
+
+Verification and actual observations
+- Isolated ArcanaVisualTrial-Map25D project, separate save and Godot 4.7.2 Compatibility. Rendered at 1152 by 648 and fixed 60 fps. No real campaign save edited.
+- Before camera additions, regions E passed 100/100, regions F passed 109/109 and focused boss H passed 38/38. Final cameraJ passed 47/47 and Core regression coreJ passed 19/19. Each final run exited 0. Rendered screenshots saved in the included documentation paths.
+- Checked real movement input, physical bridge/rim samples, native checkpoint interaction and spawn, native forward/backward F travel over all four scenes, return to Garden, save/load clear retention and no cleared-enemy respawn.
+- Checked warning display, Core holding casts and delayed damage, actual isolated Manta/Warden damage, group clears, real unprotected dodge outside the boss lane, invincible and shield protection, confirmed combo, four health impacts, survival from full base HP, airborne height and settled ground return. Also checked capture cancel, boss death, node exit, phase-two rift schedule/timeout/escape, heavy-hit overlay/shake and natural Core glass timing/cleanup.
+- Fixture uses scripted placements, pauses additional creatures for single-hit samples and injects lethal damage for clear/revisit checks. Results do not establish natural campaign difficulty. Earlier tests failed due to fixture self-free, out-of-reach interaction, extra incoming hits before sampling, an inadequate invincibility-based dodge sample and a ground sample during the native Hurt hop. The fixture corrections and final results are recorded in validation.md.
+
+Known errors, limitations and unfinished work
+- Import and final runtime contain no script or shader errors. Existing BattleFX UID fallbacks, duplicate UIDs in an old output-worktree and UI anchor warnings remain. Logs contain a BackgroundMusic empty-Tween error at startup and rendering/resource leaks at fixture shutdown. Cleanup remains unresolved and its cause is not attributed to this group.
+- Initial 60/72/90 HP and faster boss timings are tuning choices. Natural unassisted difficulty, all side branches and boundary positions, all equipment/protection combinations, mobile/export/performance and independent owner review remain unverified.
+- The fourth Garden gate remains sealed for the user's future gravity concept. No gravity boss was invented. Earlier B2 shortcut scope is superseded by Garden travel. Current task/validation records distinguish implementation and controlled evidence from reviewer acceptance.
+
+2026-12-22 | Divine powers, inscription removal and generated spellbook sigil
+Task status — Implemented in the main project under direct user authorization. The user clarified that inscriptions should be removed, Portal should be a hit-confirmed boss-style combo with tilted spinning gates and diagonal motion, and the supplied sketch should determine the final book layout. Owner review by Bao for UI/player, Duy for combat/reward and Lam/Quan for integration remains pending. No teammate sign-off or commit/push.
+
+Included files and purpose
+- assets/ui/divine_powers/core_of_cronos.png — Original generated clockwork/time relic icon.
+- assets/ui/divine_powers/portal_of_astral.png — Original generated paired-portal relic icon.
+- scripts/divine_powers.gd — Derived ownership, saved equipped power, valid fallback and Astral reward announcement.
+- scenes/player/portal_of_astral.gd — Hit-confirmed diagonal airborne player combo, safe path samples, native damage and cleanup.
+- ui/divine_power_page.gd — Left explanation/equip and right sigil chapter content.
+- levels/stage.gd — Remove live inscription controller creation through its optional boundary.
+- scenes/player/player.gd — Create Astral controller and dispatch existing divine-power input to the equipped ability.
+- scenes/player/core_of_time.gd — Prevent concurrent powers and cooldown bypass.
+- ui/player_hud.gd — Show equipped power name, stamina, duration and retained cooldown.
+- scripts/autoload/game_settings.gd — Rename visible action to Thần lực while preserving saved binding identity.
+- ui/skill_tree_layout.gd — Conditional chapter, socket selection, left equip action and portrait layout.
+- levels/level_1/space_castle/regent.gd — Tilt and rotate boss combo portals.
+- scenes/previews/floor_gallery.gd — Tolerate absent optional inscription controller in the gallery.
+- scenes/previews/basement_visual_style.gd — Keep preview label bookkeeping valid after inscription removal.
+- levels/level_1/castle_b2/summit_landing.gd — Use Core of Cronos name in the reward message.
+- levels/level_1/space_castle/space_castle.gd — Announce Astral ownership on actual Regent defeat.
+- ui/divine_power_sigil.gd — Generated sigil placement and interactive owned-power sockets.
+- assets/ui/divine_powers/divine_sigil.png — Generated magic-circle engraving preserving the user's sketch.
+- scripts/divine_powers.gd.uid — Stable Godot script identity.
+- scenes/player/portal_of_astral.gd.uid — Stable Godot script identity.
+- ui/divine_power_page.gd.uid — Stable Godot script identity.
+- assets/ui/divine_powers/core_of_cronos.png.import — Godot texture import settings for original transparent pixel art.
+- assets/ui/divine_powers/portal_of_astral.png.import — Godot texture import settings for original transparent pixel art.
+- ui/divine_power_sigil.gd.uid — Stable Godot script identity.
+- assets/ui/divine_powers/divine_sigil.png.import — Godot texture import settings for original transparent pixel art.
+- tests/divine_powers_check.gd.uid — Stable Godot script identity.
+- tests/divine_powers_check.gd — Guarded rendered ownership/book/equipment/casting/travel integration checks.
+- tests/divine_powers_check.tscn — Entrypoint for the isolated fixture.
+- docs/art/map-2d/divine-powers.md — Generation, final sketch layout, mechanics and initial tuning notes.
+- docs/art/map-2d/divine-powers/core.png — Final controlled rendered evidence.
+- docs/art/map-2d/divine-powers/astral.png — Final controlled rendered evidence.
+- docs/art/map-2d/divine-powers/portrait.png — Final controlled rendered evidence.
+- docs/art/map-2d/divine-powers/combo.png — Final controlled rendered evidence.
+- specs/001-integrate-basement-stage/tasks.md — Authorized scope, clarified layout and completed task status.
+- specs/001-integrate-basement-stage/validation.md — Verification conditions, observed results and limits.
+- docs/project-changes-2026-11-14.txt — Cumulative file/integration/verification record.
+
+Shared and integration effects
+- Ownership follows existing persisted Chronos and Regent clear flags, preserving old clears. One equipped ID is saved in existing flags with an owned fallback. No save-format change. Existing E action/rebinding remains and is labeled Thần lực. Core is the legacy default.
+- The final book follows the corrected sketch. Explanation, cost and equip stay on the left. A generated rune circle, inner circle, two interlaced triangles, detached corner glyphs and three sockets occupy the right. Separate owned icons are clickable. The third socket is empty. The first list-left layout and temporary drawn sigil are superseded.
+- Portal uses provisional 35 stamina, 26 s cooldown, 8 m forward cone and 1.8 s combo. Opener must cause HP loss. Diagonal left/right paths have three airborne launch/slam arcs, rotating inclined gates and cosmetic impact camera effects. Ordinary actors are held. Boss-style immune actors receive damage while retaining position and processing to protect arena mechanics. Lateral segments sample floor/solid support and return to a prior safe point when blocked. Caster and victim origins restore on cleanup. Shared cooldown guards prevent switching powers to bypass recovery.
+- Stage no longer creates ArcanaRewards, removing live inscription offers and melee/parry procs. Legacy inscription data remains inert. Existing SP/elemental skills and optional-controller callers are preserved. Preview scripts tolerate the absent controller.
+- Generated Core, Portal and sigil images are original built-in imagegen assets copied into exportable project paths. Final sigil used the user's sketch as reference. Existing parchment/purple UI, dark outlines and gold/violet/cyan pixel palette guided the art. New import and script UID metadata included.
+- Core award text and actual Regent victory announcement expose the new names and direct the player to the book. Existing Space/camera work and the pre-existing dirty .godot/uid_cache.bin were preserved. The main cache was not edited or reverted. No generators.
+
+Verification
+- Godot 4.7.2 Compatibility in disposable ArcanaVisualTrial-Map25D with separate divine-powers-check.json. Rendered landscape 1152 by 648 and portrait 648 by 1152, fixed 60 fps. No real campaign save edited.
+- Final generated-sigil fixture divineF passed 43/43 and exited 0. Core regression passed 19/19 and focused Regent/camera checks passed 47/47, exit 0. Final screenshots saved in the included paths.
+- Checked chapter hidden before ownership, old Chronos ownership/default, actual tab and socket button signals, preview without equip, equip persistence, normal chapter restoration, book close/unpause, actual E dispatch, miss costs, active-cast equip restriction, ordinary target hold, airborne actors and lateral X changes, native repeated HP impacts, ground/origin/processing restore, cancel, boss-style stationary/active target, target-death cleanup and stage change during capture.
+- Checked explicit chasm-crossing rejection in Space, retained equipped power across travel and absence of inscriptions even with legacy slots. Manually inspected the final generated motif, icon medallion alignment, left explanation and portrait stacking.
+- Earlier first-pass imports had untyped variable/missing texture import errors, corrected before final runs. The revised layout fixture briefly referenced the removed right-side equip node, then was updated to the existing left button. No final script or shader errors.
+- Existing BattleFX UID fallback, UI anchor warnings, empty BackgroundMusic Tween and shutdown resource/rendering leak reports remain. Their cause is not attributed to this group. No broad cleanup/performance claim.
+- Tests use scripted placements, injected hurt and a Manta with boss-style immunity for the stationary-target contract. Natural campaign difficulty, every real boss/equipment/status interaction, preview rendering, touch input, mobile export/performance and actual owner review remain unverified. Initial Portal costs/damage and stationary bosses are explicit implementation choices.
+2026-12-23 | Space Castle auto aim, implemented and checked in isolated rendered Godot 4.7.2, Bao player review pending, user authorization only.
+scenes/player/player.gd reuses attack world ray exclusions once per selection so overlapping actors do not occlude each other. scenes/player/core_of_time.gd exposes whether Core suspended a previously enabled target. No change to manual aim, ranges, damage or enemy AI.
+tests/time_core_check.gd adds opposite facing checks and disabled control. tests/space_aim_check.gd and tests/space_aim_check.tscn cover all 15 original spawns, fire tap, pair blink, wall and sword. specs/001-integrate-basement-stage/tasks.md scope, specs/001-integrate-basement-stage/validation.md evidence, docs/project-changes-2026-11-14.txt cumulative record.
+Before fix Lunar lost both locks and sword contact during Core. Outside Core controlled Archive Warden/Eye blink to one pad failed both directions (48/50). Fixed aimFixed 52/52, aimFinaltime_core_check 25/25 and aimFinalaccessible_combat_check 64/64 (trial guard name adjusted in disposable copy). Earlier fixture lacked fire unlock and player died, corrected with explicit loadout and guard. Existing UID/anchor, music tween and shutdown leaks persist. No physical touch, full loadout matrix or owner sign-off. Shared pad and actor timing controlled.
+
+2026-12-23 | Space Castle waves and removal of global kill healing
+User requested both changes. Implemented for Lam/Quan stage, Duy enemy, Bao combat/HP integration review. Independent owner approval not claimed.
+- levels/level_1/space_castle/space_region.gd starts three local waves on room entry across 11 rooms. Region-specific formations of 1-3, 0.65s entry, 1.5s intermission, >=5m spawn clearance, portal reveals, waiting-room minimap dots and current wave/count text. Uses existing stage-parented enemy, blink, reward and space_zone flags. Outside-room and Core pause pending spawns. Preserves open paths and separate throne. Unfinished rooms restart on stage reload. Previously cleared rooms remain cleared. No new save keys.
+- levels/level_1/space_castle/manta.gd preserves stagger between first casts on room re-entry for all inherited variants.
+- scripts/enemy.gd removes the shared 0.5 internal HP reward and direct/reflected kill handler. Enemy death FX and loot remain. No item, regeneration or skill healing logic changed.
+- tests/space_regions_check.gd enters rooms, advances all waves, checks spawn spacing, final flags, travel, boss and return. tests/space_aim_check.gd reuses room entry, forces a shared destination for regression, checks intermissions, chest timing and HP while wounded. specs/001-integrate-basement-stage/tasks.md status, specs/001-integrate-basement-stage/validation.md evidence, docs/project-changes-2026-11-14.txt cumulative record.
+- Godot 4.7.2 isolated ArcanaVisualTrial-Map25D. Headless fixed-FPS wavesA timed out loading, invalid stage, discarded. Rendered wavesB 230/230 exit 0 for wave progression through throne and back to Garden with save/load (started before removal of kill heal and shortening area text). Rendered wavesAim 68/68 exit 0 with kill heal removed, including seven lethal HurtArea hits attributed to a wounded player, feedback retained, no HP changes and only one final chest. Controlled placements, damage injection and player guard. No full difficulty playthrough, mobile or independent owner review. Reflected kills verified by removal of shared code path only. Existing music empty Tween, UID/anchor and shutdown resource warnings/errors persist. Main campaign save untouched.
+Final wavesFinal rendered 68/68 exit 0 after shortening the wave HUD. docs/art/map-2d/space-wave-final.png captures the third Bastion wave at 1152x648, text clear of health and minimap. Nine runtime/test files compared equal between main and trial. No script errors in final run.

@@ -10,8 +10,8 @@ height = 1.6
 [node name="Void Manta" type="CharacterBody3D"]
 collision_layer = 8
 script = ExtResource("ai")
-max_health = 14.0
-attack_damage = 1.0
+max_health = 60.0
+attack_damage = 3.0
 exp_point_drop = 0
 
 [node name="Sprite3D" type="Sprite3D" parent="."]

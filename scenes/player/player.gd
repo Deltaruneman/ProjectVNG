@@ -150,6 +150,7 @@ const MAX_STAMINA := 100.0
 const STAMINA_SKILL_COST := 15.0
 const STAMINA_ULTIMATE_COST := 25.0
 var time_core := preload("res://scenes/player/core_of_time.gd").new()
+var astral_power := preload("res://scenes/player/portal_of_astral.gd").new()
 const STAMINA_DASH_COST := 20.0
 const ATTACK_BUFFER_SECONDS := 0.13
 const BASE_DASH_COOLDOWN_SECONDS := 2.0
@@ -277,6 +278,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	time_core.name = "CoreOfTime"
 	add_child(time_core)
+	astral_power.name="PortalOfAstral"
+	add_child(astral_power)
 	maxjump = 1
 	fsm = FSM.new(self, $States, $States/Idle, true)
 	super._ready()
@@ -713,7 +716,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("core_of_time") and not event.is_echo():
-		time_core.activate()
+		if preload("res://scripts/divine_powers.gd").equipped()=="astral":
+			astral_power.activate()
+		else:
+			time_core.activate()
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("quick_item") and not event.is_echo():
@@ -2250,11 +2256,14 @@ func _find_auto_aim_target(radius: float, aim: Vector3 = Vector3.ZERO, direction
 	var min_alignment := cos(deg_to_rad(25.0)) if directional else -1.0
 	var best: EnemyCharacter
 	var best_score := INF
+	var sight: PhysicsRayQueryParameters3D
 	for node: Node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as EnemyCharacter
 		if enemy == null or enemy.is_queued_for_deletion() or enemy.health <= 0 or not enemy.is_visible_in_tree() or bool(enemy.get_meta("mentor_fog_hidden", false)):
 			continue
-		if enemy.process_mode == Node.PROCESS_MODE_DISABLED or enemy.get_node_or_null("Direction/HurtArea3D") == null:
+		if enemy.process_mode == Node.PROCESS_MODE_DISABLED and not time_core.can_target_frozen(enemy):
+			continue
+		if enemy.get_node_or_null("Direction/HurtArea3D") == null:
 			continue
 		var offset := enemy.global_position - global_position
 		if absf(offset.y) > 1.5:
@@ -2266,9 +2275,13 @@ func _find_auto_aim_target(radius: float, aim: Vector3 = Vector3.ZERO, direction
 		var alignment := aim.dot(offset / distance)
 		if directional and alignment < min_alignment:
 			continue
-		var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.75, enemy.global_position + Vector3.UP * 0.75, collision_mask)
-		query.exclude = [get_rid(), enemy.get_rid()]
-		if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
+		# Match attack obstruction rules. Two enemies can blink onto the same pad.
+		var point := enemy.global_position + Vector3.UP * 0.75
+		if sight == null:
+			sight = _attack_world_query(global_position + Vector3.UP * 0.75, point)
+		else:
+			sight.to = point
+		if not get_world_3d().direct_space_state.intersect_ray(sight).is_empty():
 			continue
 		# Automatic mode always selects the closest eligible enemy.
 		var score := (1.0 - alignment) / (1.0 - min_alignment) * 2.0 + distance / radius if directional else distance

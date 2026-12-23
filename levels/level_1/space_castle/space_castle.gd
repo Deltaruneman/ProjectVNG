@@ -1,5 +1,6 @@
 extends Stage
 ## Rectangles share open seams at bridges. Rails run only along exposed edges.
+@export var arena_only := false
 const Art := preload("space_art.gd")
 const ARCH := preload("../castle_b2/architecture.gd")
 const CLEAR := "space_regent_defeated"
@@ -114,6 +115,18 @@ func _rail(a: Vector2, b: Vector2) -> void:
 
 
 func _build_islands() -> void:
+	if arena_only:
+		_floor(Vector3(0,1,16), Vector2(10,12), 0)
+		_floor(REGENT.CENTER, Vector2.ONE*21.6, 2)
+		_floor(REGENT.VOID, Vector2.ONE*16, 3)
+		for side in [-1,1]:
+			_rail(Vector2(side*5,10),Vector2(side*5,22))
+		_rail(Vector2(-5,22),Vector2(5,22))
+		_lock = ARCH.body(islands, Vector3(0,5,10.62), Vector3(10,9,0.3))
+		_seal = Art.mark(islands, Vector3(0,1,10.62), Vector2(10,0.46),false)
+		_set_lock(false)
+		_trap = Art.mark(islands,Vector3(22,1,24),Vector2(4,2.0),false)
+		return
 	for i in PLATFORMS.size():
 		var rect: Rect2 = PLATFORMS[i]
 		var p := rect.get_center()
@@ -165,9 +178,17 @@ func _decorative_base(key: String, x: float, z: float, width: float) -> void:
 
 
 func _decorate() -> void:
-	var arch := Art.prop(islands,"arch",Vector3(0,1,37),3.35)
+	var arch := Art.prop(islands,"arch",Vector3(0,1,21 if arena_only else 37),3.35)
 	arch.name = "ReturnArch"
 	arch.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	if arena_only:
+		$WestCheckpoint/PillarVisual.hide()
+		Art.prop(islands,"crystal",$WestCheckpoint.position,2.35)
+		for side in [-1,1]:
+			Art.prop(islands,"spire",Vector3(side*8,1,-7),3.5)
+			Art.prop(islands,"planet",Vector3(side*16,-2,-12),8)
+			Art.prop(islands,"crystal",Vector3(64+side*6.8,1,-5.1),2.4)
+		return
 	Art.prop(islands,"isle",Vector3(0,-1.6,21.8),7.3)
 	Art.prop(islands,"planet",Vector3(-15,-2,9),8)
 	Art.prop(islands,"planet",Vector3(12,-3,23),5.7)
@@ -236,9 +257,11 @@ func _warp(at: Vector3) -> void:
 func _physics_process(delta: float) -> void:
 	if player.health <= 0 or player.is_talking or GameManager.is_changing():
 		return
+	if arena_only and is_instance_valid(boss) and player.time_core.active:
+		boss.cancel_portal_combo()
 	var p := player.global_position
 	var entry := $Islands/ReturnArch as Sprite3D
-	entry.modulate.a = 0.22 if absf(p.x) < 2 and p.z > 33.5 and p.z < 37 else 1.0
+	entry.modulate.a = 0.22 if absf(p.x) < 2 and p.z > entry.position.z-3.5 and p.z < entry.position.z else 1.0
 	_sky.set_shader_parameter("drift", Vector2(p.x,p.z)*4)
 	_minimap.queue_redraw()
 	if not player.time_core.active:
@@ -254,7 +277,7 @@ func _physics_process(delta: float) -> void:
 		hint.text = boss.hint
 		return
 	if _warp_cooldown <= 0.0:
-		for pair in [[WEST,LEFT],[LEFT,WEST],[EAST,RIGHT],[RIGHT,EAST]]:
+		for pair in ([] if arena_only else [[WEST,LEFT],[LEFT,WEST],[EAST,RIGHT],[RIGHT,EAST]]):
 			if p.distance_to(pair[0]) < 1.38:
 				_warp(pair[1]+Vector3.BACK*2.6)
 				return
@@ -277,6 +300,7 @@ func _victory() -> void:
 	_cleared = true
 	_set_lock(false)
 	GameManager.unlock_door(CLEAR)
+	preload("res://scripts/divine_powers.gd").announce(self,"astral")
 	_reward("space_regent", REGENT.CENTER)
 
 
@@ -292,10 +316,12 @@ func _draw_map() -> void:
 		map.draw_circle(origin+Vector2(boss._to.x-64,boss._to.z)*2.75,3,Color.CYAN)
 		map.draw_circle(origin+Vector2(pos.x-64,pos.z)*2.75,1.8,Color.WHITE)
 		return
-	for rect in PLATFORMS:
+	if arena_only:
+		map.draw_rect(Rect2(origin+Vector2(-5,10)*1.23,Vector2(10,12)*1.23),Color("666590"))
+	for rect in ([] if arena_only else PLATFORMS):
 		map.draw_rect(Rect2(origin+rect.position*1.23,rect.size*1.23),Color("666590"))
 	map.draw_circle(origin,13.2,Color("54467b"))
-	for at in [WEST,LEFT,EAST,RIGHT]:
+	for at in ([] if arena_only else [WEST,LEFT,EAST,RIGHT]):
 		map.draw_circle(origin+Vector2(at.x,at.z)*1.23,2,Color.CYAN if at.x<0 else Color.HOT_PINK)
 	if has_node("Void Manta") and not _pocket:
 		var m := get_node("Void Manta") as Node3D

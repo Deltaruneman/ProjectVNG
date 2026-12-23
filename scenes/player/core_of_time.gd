@@ -28,7 +28,7 @@ func unlocked() -> bool:
 
 
 func activate() -> bool:
-	if active or cooldown > 0 or not unlocked() or GameManager.is_changing():
+	if active or cooldown > 0 or not unlocked() or GameManager.is_changing() or _hero.astral_power.active or _hero.astral_power.cooldown>0:
 		return false
 	if not _hero.can_interact() or not _hero._can_use_skills() or _hero._ultimate_cinematic_running:
 		return false
@@ -58,6 +58,11 @@ func activate() -> bool:
 	clock.top_level = true
 	clock.modulate.a = 0.68
 	return true
+
+
+func can_target_frozen(enemy: EnemyCharacter) -> bool:
+	# Keep unavailable encounters excluded even if Core also recorded them.
+	return active and _frozen.get(enemy, Node.PROCESS_MODE_DISABLED) != Node.PROCESS_MODE_DISABLED
 
 
 func _freeze_threats() -> void:
@@ -106,6 +111,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _release(deliver: bool) -> void:
+	var natural_end := deliver and remaining<=0.0001 and _hero.health>0 and not GameManager.is_changing()
 	active = false
 	remaining = 0
 	if is_instance_valid(_screen):
@@ -137,6 +143,8 @@ func _release(deliver: bool) -> void:
 			FX.burst(_hero.get_parent(), area.global_position, 3.9, Color("ffe0a1"))
 			area.take_damage(strike[1], strike[0], _hero, strike[2])
 	_hits.clear()
+	if natural_end:
+		preload("res://scenes/player/combat_screen.gd").play(_hero,1.0,true)
 
 
 func _exit_tree() -> void:

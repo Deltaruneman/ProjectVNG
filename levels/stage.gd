@@ -19,9 +19,7 @@ func _ready() -> void:
 	add_child(story)
 	if get_node_or_null("Hud") == null:
 		add_child(preload("res://ui/hud.tscn").instantiate())
-	var arcana := preload("res://ui/arcana_rewards.gd").new()
-	arcana.name = "ArcanaRewards"
-	add_child(arcana)
+	# Divine powers replace the former random inscription reward system.
 	GameManager.register_stage(self)
 	var cracks := preload("res://levels/objects/floor_cracks.gd").new()
 	cracks.name = "FloorCracks"

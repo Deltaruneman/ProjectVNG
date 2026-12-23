@@ -79,6 +79,8 @@ func take_damage(damage: float = 1.0) -> void:
 	if hp_damage > 0:
 		PLAYER_HIT_FX.camera_impulse(obj, 0.12, 0.22)
 	obj.take_damage(hp_damage)
+	if hp_damage>=1.8:
+		preload("res://scenes/player/combat_screen.gd").play(obj,clampf(hp_damage/4.0,0.6,1.0))
 	if obj.health <= 0 :
 		change_state(fsm.states.dead)
 	else:

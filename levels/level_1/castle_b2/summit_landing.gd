@@ -167,7 +167,7 @@ func _on_chronos_defeated() -> void:
 	# Capture the earned reward together with the destination. A reload during
 	# the cinematic must not strand a cleared player on the Summit.
 	GameManager.set_checkpoint("res://levels/level_1/garden.tscn", "garden_start")
-	message.text = "Đã nhận Core of Time · Dừng thời gian 5 giây"
+	message.text = "Đã nhận Core of Cronos · Mở sách phép để xem Thần lực"
 	message.show()
 	$Victory.show()
 

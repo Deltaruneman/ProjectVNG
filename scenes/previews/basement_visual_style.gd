@@ -85,7 +85,9 @@ func configure(source: Node3D, settings: Dictionary = {}) -> void:
 		_placeholder_colors.append(label.get_theme_color("font_color"))
 	for label in hud._input_key_labels:
 		_key_colors.append(label.get_theme_color("font_color"))
-	_encounter = stage.get_node("ArcanaRewards")._encounter as Label
+	_encounter = Label.new() # Inscription system was removed from campaign stages.
+	stage.add_child(_encounter)
+	_encounter.hide()
 	_encounter_font = _encounter.get_theme_font_size("font_size")
 	_backpack = hud._menu_shortcuts.get_node("BackpackShortcut") as Button
 	_backpack_original = _backpack.get_theme_stylebox("normal")

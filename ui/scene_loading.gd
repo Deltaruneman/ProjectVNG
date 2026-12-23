@@ -161,7 +161,7 @@ func start(path: String) -> void:
 	_percent.show()
 	_progress.value = 0
 	_heading.text = "HÀNH TRÌNH TIẾP DIỄN"
-	var names := {"basement_full":"Hầm ngục", "basement_b3":"Hầm ngục · Tầng 3", "basement_1":"Hầm ngục · Tầng 1", "basement_2":"Hầm ngục · Tầng 2", "basement_3":"Hầm ngục · Kẻ canh giữ", "garden":"Khu vườn", "castle": "Time Castle F2" if GameManager.pending_spawn in ["castle_f2_start", "castle_to_next"] else "Time Castle F1", "castle_b2":"Lâu đài · Nội điện B2", "castle_summit":"Đỉnh lâu đài", "space_castle":"Space Castle", "main_menu":"Menu chính"}
+	var names := {"basement_full":"Hầm ngục", "basement_b3":"Hầm ngục · Tầng 3", "basement_1":"Hầm ngục · Tầng 1", "basement_2":"Hầm ngục · Tầng 2", "basement_3":"Hầm ngục · Kẻ canh giữ", "garden":"Khu vườn", "castle": "Time Castle F2" if GameManager.pending_spawn in ["castle_f2_start", "castle_to_next"] else "Time Castle F1", "castle_b2":"Lâu đài · Nội điện B2", "castle_summit":"Đỉnh lâu đài", "space_castle":"Space Castle · Bến Tinh Vân", "space_archive":"Space Castle · Thư viện Đứt Gãy", "space_bastion":"Space Castle · Pháo đài Tinh Tú", "space_throne":"Space Castle · Ngai sao", "main_menu":"Menu chính"}
 	_destination.text = names.get(path.get_file().get_basename(),"Hành trình của The Unknown")
 	_status.text = "Đang chuẩn bị…"
 	_load.call_deferred(path)

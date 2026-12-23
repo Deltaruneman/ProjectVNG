@@ -123,9 +123,10 @@ func _load_floor(index: int, trial: bool) -> void:
 	var narrative := stage.get_node_or_null("BasementStory")
 	if narrative != null:
 		narrative.set_process(false)
-	var rewards := stage.get_node("ArcanaRewards") as CanvasLayer
-	rewards.set_process(false)
-	rewards.hide() # Tour-only cleared flags must not advertise unearned rewards.
+	var rewards := stage.get_node_or_null("ArcanaRewards") as CanvasLayer
+	if rewards:
+		rewards.set_process(false)
+		rewards.hide() # Tour-only cleared flags must not advertise unearned rewards.
 	for hud in get_tree().get_nodes_in_group("hud"):
 		if stage.is_ancestor_of(hud):
 			var indicators := hud.get_node_or_null("EnemyIndicatorLayer") as CanvasLayer

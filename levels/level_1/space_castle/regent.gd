@@ -13,6 +13,7 @@ const FRAMES := [
 	Rect2(22,931,278,290),Rect2(338,931,270,290),Rect2(639,931,295,290),Rect2(955,931,296,290)
 ]
 const FX := preload("res://scenes/enemies/spell_fx.gd")
+const SCREEN := preload("res://scenes/player/combat_screen.gd")
 var _frames := Art.frames(ATLAS, FRAMES)
 var _row := 0
 var _pose_time := 0.0
@@ -21,7 +22,7 @@ const CENTER := Vector3(0, 1, 0)
 const VOID := Vector3(64, 1, 0)
 const LINE_WIDTH := 1.12
 const BLAST := 2.95
-enum Move { REST, AIM, RUSH, HIDE, RELAY, OPEN, RIFT }
+enum Move { REST, AIM, RUSH, HIDE, RELAY, OPEN, RIFT, COMBO }
 var active := false
 var phase := 1
 var hint := ""
@@ -38,6 +39,12 @@ var _mark: MeshInstance3D
 var _struck := false
 var _effects := Node3D.new()
 var _flash := 0.0
+var _combo_pending := false
+var _captured := false
+var _combo_step := 0
+var _saved_movement := true
+var _saved_multiplier := 1.0
+var _capture_at := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -79,7 +86,7 @@ func begin(hero: Player) -> void:
 	found_player = hero
 	_hero = hero
 	set_meta("boss_intro_pending", false)
-	_recover(1.25)
+	_recover(0.8)
 
 
 func _pose(key: String) -> void:
@@ -143,6 +150,8 @@ func _physics_process(delta: float) -> void:
 	_flash = maxf(0, _flash - delta)
 	sprite.modulate = Color(1, 0.46, 0.65) if _flash > 0 else (Color("ffd5fc") if phase == 2 else Color.WHITE)
 	if not active or _hero.health <= 0 or _hero.is_talking:
+		if _captured:
+			_release_capture()
 		return
 	_elapsed += delta
 	var t := minf(1.0, _elapsed / _duration)
@@ -159,13 +168,14 @@ func _physics_process(delta: float) -> void:
 		Move.AIM:
 			if t >= 1.0:
 				_pose("dash")
-				_state(Move.RUSH, 0.38, "")
+				_state(Move.RUSH, 0.22, "")
 		Move.RUSH:
 			var before := global_position
 			global_position = _from.lerp(_to, t)
 			_sweep(before, global_position, LINE_WIDTH)
-			if t >= 1.0:
-				_recover(1.55)
+			if t >= 1.0 and move==Move.RUSH:
+				_combo_pending=false
+				_recover(0.85)
 		Move.HIDE:
 			if t >= 1.0:
 				# Leave the hero room if they stayed at the centre of the burst.
@@ -176,7 +186,7 @@ func _physics_process(delta: float) -> void:
 				sprite.show()
 				if _flat_distance(_hero.global_position, _to) <= BLAST:
 					_hit(_to)
-				_recover(1.65)
+				_recover(0.9)
 				_burst(_to)
 		Move.RELAY:
 			# The orb disappears into one gate, then resumes on a new axis.
@@ -189,7 +199,9 @@ func _physics_process(delta: float) -> void:
 				_orb.global_position = now + Vector3.UP
 				_sweep(before, now, LINE_WIDTH)
 			if t >= 1.0:
-				_recover(1.3)
+				_recover(0.8)
+		Move.COMBO:
+			_update_combo(t)
 		Move.OPEN:
 			if t >= 1.0:
 				_pocket()
@@ -205,7 +217,9 @@ func _physics_process(delta: float) -> void:
 
 func _next_move() -> void:
 	_clear()
-	var which := _turn % (4 if phase == 2 else 3)
+	_combo_pending=false
+	var order := [0,1,4,2,3] if phase==2 else [0,1,4,2]
+	var which: int = order[_turn % order.size()]
 	_turn += 1
 	var target := _hero.global_position
 	target.y = 1
@@ -221,12 +235,16 @@ func _next_move() -> void:
 			Art.portal(_effects, global_position, false)
 			Art.portal(_effects, _to, true)
 			_mark = Art.mark(_effects, _to, Vector2.ONE * BLAST * 2.0, true)
-			_state(Move.HIDE, 1.12, "Dịch ảnh · Rời khỏi vòng đỏ")
+			_state(Move.HIDE, 0.72, "Dịch ảnh · Rời khỏi vòng đỏ")
 		2:
 			_lane(target, true)
+		4:
+			_combo_pending=true
+			_lane(target,false)
+			hint="Liên hoàn xuyên giới · Né cú bắt đầu!"
 		3:
 			Art.portal(_effects, global_position, true, 3.7)
-			_state(Move.OPEN, 1.15, "Khe nứt mở · Tìm cổng xanh")
+			_state(Move.OPEN, 0.85, "Khe nứt mở · Tìm cổng xanh")
 
 
 func _lane(target: Vector3, relay: bool) -> void:
@@ -245,11 +263,11 @@ func _lane(target: Vector3, relay: bool) -> void:
 		Art.portal(_effects, entry, false)
 		_orb = FX.play(_effects, FX.ORB, global_position + Vector3.UP, 3.7, Color("ff80d4"))
 		_orb.set_meta("entry", entry)
-		_state(Move.RELAY, 2.65, "Đạn xuyên cổng · Né đường đỏ")
+		_state(Move.RELAY, 1.65, "Đạn xuyên cổng · Né đường đỏ")
 	else:
 		Art.portal(_effects, _to, false)
 		global_position = _from
-		_state(Move.AIM, 0.98 if phase == 1 else 0.78, "Xuyên giới · Né sang bên")
+		_state(Move.AIM, 0.72 if phase == 1 else 0.56, "Xuyên giới · Né sang bên")
 
 
 func _pocket() -> void:
@@ -277,7 +295,10 @@ func _sweep(a: Vector3, b: Vector3, width: float) -> void:
 	p.y = 1.0
 	var closest := Geometry3D.get_closest_point_to_segment(p, a, b)
 	if p.distance_to(closest) <= width:
-		_hit(a)
+		if _combo_pending:
+			_try_capture(a)
+		else:
+			_hit(a)
 
 
 func _hit(source: Vector3) -> void:
@@ -309,6 +330,7 @@ func take_damage(damage: float) -> void:
 	_flash = 0.12
 	if health <= 0:
 		active = false
+		_release_capture()
 		_clear()
 		_immune(true)
 		_pose("fall")
@@ -321,3 +343,88 @@ func take_damage(damage: float) -> void:
 	elif phase == 1 and health <= max_health * 0.5:
 		phase = 2
 		_turn = 3
+
+func _try_capture(source: Vector3) -> void:
+	if _struck or _hero.global_position.y>2.65: return
+	_struck=true
+	var before := _hero.health
+	var hurt := _hero.get_node("Direction/HurtArea3D") as HurtArea3D
+	hurt.take_damage((_hero.global_position-source).slide(Vector3.UP).normalized(),attack_damage*0.25,self)
+	# Successful shield, dash, parry and other protections keep the opener from grabbing.
+	if _hero.health>=before or _hero.health<=0: return
+	_captured=true
+	_combo_pending=false
+	_saved_movement=_hero.movement_enabled
+	_saved_multiplier=_hero.encounter_move_multiplier
+	_hero.movement_enabled=false
+	_hero.encounter_move_multiplier=0
+	_hero.velocity=Vector3.ZERO
+	_capture_at=CENTER+(_hero.global_position-CENTER).slide(Vector3.UP).limit_length(5)
+	_capture_at.y=1
+	_combo_step=0
+	_clear()
+	_pose("dash")
+	_state(Move.COMBO,1.72,"Liên hoàn xuyên giới!")
+
+
+func _update_combo(t: float) -> void:
+	if not _captured: return
+	if _hero.health<=0 or _hero.time_core.active:
+		cancel_portal_combo()
+		return
+	_hero.velocity=Vector3.ZERO
+	var height := pow(sin(t*PI*3.0),2.0)*5.0
+	_hero.global_position=_capture_at+Vector3.UP*height
+	var step := mini(9,int(t*9))
+	if step>=_combo_step:
+		_combo_step=step+1
+		var angle := step*2.39996
+		var side := Vector3(cos(angle),0,sin(angle))
+		_capture_at=CENTER+side*3.6
+		shift_requested.emit(_capture_at+Vector3.UP*height)
+		global_position=_capture_at-side*1.9+Vector3.UP*height
+		_combo_portal(global_position,step%2==0,step)
+		_combo_portal(_capture_at+Vector3.UP*height,step%2!=0,step+2)
+		SCREEN.play(_hero,0.8 if step%3==0 else 0.48)
+		FX.burst(_effects,_capture_at+Vector3.UP*(height+1.0),3.6,Color("c9faff") if step%2==0 else Color("ff86ef"))
+		_pose("dash")
+		if step in [3,6,9]:
+			var hurt := _hero.get_node("Direction/HurtArea3D") as HurtArea3D
+			hurt.take_damage(side,attack_damage*(0.5 if step==9 else 0.28),self)
+		if _effects.get_child_count()>24:
+			var oldest := _effects.get_child(0)
+			oldest.hide()
+			oldest.queue_free()
+	if t>=1:
+		_release_capture()
+		_recover(1.15)
+		SCREEN.play(_hero,1.0)
+		_burst(_capture_at)
+
+
+func _release_capture() -> void:
+	if not _captured: return
+	_captured=false
+	position.y=1.0
+	if is_instance_valid(_hero):
+		_hero.movement_enabled=_saved_movement
+		_hero.encounter_move_multiplier=_saved_multiplier
+		_hero.global_position=Vector3(_hero.global_position.x,1.05,_hero.global_position.z)
+		_hero.velocity=Vector3.ZERO
+
+
+func cancel_portal_combo() -> void:
+	if not _captured: return
+	_release_capture()
+	_recover(1.15)
+
+
+func _exit_tree() -> void:
+	_release_capture()
+
+func _combo_portal(at: Vector3,pink: bool,step: int) -> void:
+	var ring := Art.portal(_effects,at,pink,2.1)
+	ring.billboard=BaseMaterial3D.BILLBOARD_DISABLED
+	ring.rotation_degrees=Vector3(-20+step*12,step*29,-38+step*37)
+	var turn := ring.create_tween()
+	turn.tween_property(ring,"rotation:z",ring.rotation.z+0.7,0.18)
