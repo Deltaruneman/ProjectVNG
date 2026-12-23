@@ -379,7 +379,7 @@ func _update_final_hour(delta: float) -> void:
 		var safe: bool = _hero.is_on_floor() and _effects.flat_distance(_hero.global_position, mark_position(_final_mark)) <= 1.6
 		_effects.spawn_fx(&"last_hour_burst", global_position, 0.29, 1.1)
 		if not safe:
-			_strike_max_health(0.86, &"", false)
+			_strike_max_health(0.5, &"", false)
 		_touching = _occupied_mark()
 		_final_mark = -1
 		_attack_wait = 2.0

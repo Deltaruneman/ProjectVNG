@@ -44,7 +44,6 @@ func _prime_combo(enemy: EnemyCharacter, form: String) -> void:
 	if icon.texture != null:
 		icon.pixel_size = 1.4 / float(icon.texture.get_width())
 	label.show()
-	BattleFX.impact(enemy, enemy.global_position + Vector3.UP * 1.5, form, Vector3.ZERO, 0.24)
 
 func _consume_combo(enemy: EnemyCharacter, base_damage: float) -> int:
 	if enemy.health <= 0 or not GameManager.unlocked_skills.has("active_%s_1" % GameManager.weapon_form):
@@ -121,6 +120,7 @@ func _melee_combo(area: Area3D) -> void:
 			_prime_combo(enemy, GameManager.weapon_form)
 
 const OFFHAND_PROJECTILE := preload("res://scenes/objects/offhand_projectile.gd")
+const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
 const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
 const BattleFX := preload("res://scenes/player/battle_vfx.gd")
 const ULTIMATE_CINEMATIC_SCRIPT := preload("res://scenes/player/ultimate_cinematic.gd")
@@ -147,6 +147,9 @@ const WIND_ULTIMATE_DAMAGE_RADIUS := 3.2
 const WIND_ULTIMATE_SLOW_DURATION := 0.55
 const LIGHTNING_BEAM_WIDTH := 1.6
 const MAX_STAMINA := 100.0
+const STAMINA_SKILL_COST := 15.0
+const STAMINA_ULTIMATE_COST := 25.0
+var time_core := preload("res://scenes/player/core_of_time.gd").new()
 const STAMINA_DASH_COST := 20.0
 const ATTACK_BUFFER_SECONDS := 0.13
 const BASE_DASH_COOLDOWN_SECONDS := 2.0
@@ -272,6 +275,8 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	time_core.name = "CoreOfTime"
+	add_child(time_core)
 	maxjump = 1
 	fsm = FSM.new(self, $States, $States/Idle, true)
 	super._ready()
@@ -707,6 +712,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			stop_automatic_stairs()
 			get_viewport().set_input_as_handled()
 		return
+	if event.is_action_pressed("core_of_time") and not event.is_echo():
+		time_core.activate()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("quick_item") and not event.is_echo():
 		GameManager.use_quick_item()
 		get_viewport().set_input_as_handled()
@@ -805,7 +814,7 @@ func _can_use_skills() -> bool:
 
 
 func _can_start_skill_cast() -> bool:
-	if stamina_exhausted:
+	if stamina_exhausted or stamina < STAMINA_SKILL_COST:
 		return false
 	if GameManager.weapon_form == "" and (selected_active_slot != 1 or GameManager.inventory.id_for_slot("main") == ""):
 		return false
@@ -980,7 +989,7 @@ func get_hud_statuses() -> Array[Dictionary]:
 		statuses.append({"label": "GIÁP BĂNG %d" % roundi(_ward_hp * 10), "remaining": _ward_time, "kind": "shield"})
 	var attack_time := float(_hud_status_time_remaining.get("attack", 0.0))
 	if attack_time > 0.0 and _temp_attack_bonus > 0:
-		statuses.append({"label": "ATK +%d" % _temp_attack_bonus, "remaining": attack_time, "kind": "attack"})
+		statuses.append({"label": "ATK +%s" % COMBAT_STATS.text(_temp_attack_bonus), "remaining": attack_time, "kind": "attack"})
 	var speed_time := float(_hud_status_time_remaining.get("speed", 0.0))
 	if speed_time > 0.0:
 		statuses.append({"label": "TỐC ĐỘ", "remaining": speed_time, "kind": "speed"})
@@ -1166,7 +1175,7 @@ func _on_skill_hit(area: Area3D, elemental_form: String = "") -> void:
 		impact_direction.y = 0.0
 		if impact_direction.length_squared() < 0.001:
 			impact_direction = get_skill_aim_direction()
-		BattleFX.impact(stage, area.global_position + Vector3.UP * 0.5, elemental_form, impact_direction.normalized())
+		BattleFX.skill_hit(stage, area.global_position + Vector3.UP * 0.5, elemental_form, impact_direction.normalized())
 
 
 func _get_enemy_from_hurt_area(area: Area3D) -> EnemyCharacter:
@@ -1222,11 +1231,10 @@ func cast_active_skill(active_id: String) -> bool:
 		return false
 	var aim := get_skill_aim_direction()
 	var damage := scaled_skill_damage(skill_attack_power())
-	var effect_position := skill_effect_position(aim)
 	match active_id:
 		"active_wind_2":
 			_arm_combo()
-			BattleFX.swing(self, effect_position, "wind", aim)
+			BattleFX.cast_aura(self, "wind", 5.0)
 			_apply_timed_buff(1, 2.0, 5.0)
 		"active_wind_3":
 			var dash_origin := global_position
@@ -1245,14 +1253,14 @@ func cast_active_skill(active_id: String) -> bool:
 			BattleFX.play_pvfx(self, "wind/whirlwind", global_position + Vector3.UP * 0.65, tornado_radius * 0.85, Color("e9fff9"), Vector3.ZERO, 2.0)
 			_damage_enemies_in_shape(global_position, aim, "circle", tornado_radius, 0.0, 360.0, damage, 0.0, 2.0 + float(tornado_rank))
 		"active_fire_2":
-			BattleFX.charge(self, global_position + Vector3.UP * 0.65, "fire", 0.65)
+			BattleFX.cast_aura(self, "fire", 1.2)
 			var inferno_rank := int(GameManager.skill_allocations.get("evo_fire_inferno", 0))
 			var blast_radius := 5.0 + float(inferno_rank)
 			var timer := get_tree().create_timer(1.2, false)
 			timer.timeout.connect(func() -> void:
 				if is_inside_tree():
 					var blast_center := global_position
-					BattleFX.play_pvfx(self, "explosions/fire-nova", blast_center + Vector3.UP * 0.65, blast_radius, Color("fff2e0"))
+					BattleFX.fire_eruption(self, blast_center, blast_radius)
 					BattleFX.play_skill_sound(self, "fire_impact")
 					_damage_enemies_in_shape(blast_center, aim, "circle", blast_radius, 0.0, 360.0, damage * 2))
 		"active_fire_3":
@@ -1273,7 +1281,7 @@ func cast_active_skill(active_id: String) -> bool:
 			var shatter_rank := int(GameManager.skill_allocations.get("evo_ice_shatter", 0))
 			var cone_reach := 5.0
 			var cone_half_angle := 32.0
-			BattleFX.play_pvfx(self, "ice/frost-breath", global_position + Vector3.UP * 0.55, cone_reach * 0.5, Color.WHITE, aim, 0.72)
+			BattleFX.frost_cone(self, global_position + Vector3.UP * 0.7, aim, cone_reach)
 			_damage_enemies_in_shape(global_position, aim, "cone", cone_reach, 0.0, cone_half_angle, damage * 2, 2.0 + 0.5 * float(frostbite_rank), 0.0, 2 * shatter_rank)
 		"active_ice_3":
 			_arm_combo()
@@ -1339,10 +1347,7 @@ func _cast_lightning_beam(aim: Vector3, skill_damage: float, reach: float, chain
 		var beam_block := attack_obstruction(global_position + Vector3.UP * 0.75, target_position + Vector3.UP * 0.75)
 		if not beam_block.is_empty():
 			target_position = beam_block.position - Vector3.UP * 0.75
-	var beam_offset := target_position - global_position
-	var beam_length := Vector2(beam_offset.x, beam_offset.z).length()
-	var beam_center := global_position + Vector3.UP * 1.35 + Vector3(beam_direction.x, 0.0, beam_direction.y) * (beam_length * 0.5)
-	BattleFX.play_pvfx(self, "lightning/chain-lightning", beam_center, maxf(beam_length * 0.55, 1.2), Color("e5fbff"), Vector3(beam_direction.x, 0.0, beam_direction.y))
+	BattleFX.lightning_beam(self, global_position + Vector3.UP * 0.8, target_position + Vector3.UP * 0.8)
 	if not is_instance_valid(target):
 		return
 	var hurt_area := target.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
@@ -1359,8 +1364,7 @@ func _cast_lightning_beam(aim: Vector3, skill_damage: float, reach: float, chain
 		var freeze_duration := 0.45 + 0.2 * float(chain_rank) + elemental_status_duration_bonus(true)
 		target.apply_skill_freeze(freeze_duration)
 		BattleFX.enemy_status(target, "electrified", freeze_duration)
-	BattleFX.play_pvfx(self, "lightning/lightning-strike", hit_position + Vector3.UP * 0.35, 2.4, Color("f4fdff"))
-	BattleFX.impact(self, hit_position + Vector3.UP * 0.55, "lightning", impact_direction.normalized())
+	BattleFX.storm_bolt(self, hit_position)
 	_teleport_behind_lightning_target(hit_position, beam_direction)
 
 
@@ -1535,7 +1539,11 @@ func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reac
 				_gain_rage(12.5)
 			_try_blood_charm_heal()
 			var stage := get_tree().current_scene as Node3D
-			if stage != null:
+			if shape == "global" and freeze_status_id == "electrified":
+				BattleFX.storm_bolt(self, enemy.global_position)
+			elif shape == "global":
+				BattleFX.skill_hit(self, enemy.global_position, "ice", impact_direction)
+			elif stage != null:
 				BattleFX.impact(stage, enemy.global_position + Vector3.UP * 0.55, GameManager.weapon_form, impact_direction)
 			hit_count += 1
 		if freeze_duration > 0.0:
@@ -1551,7 +1559,7 @@ func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reac
 
 
 func _is_ultimate_ready(skill_id: String) -> bool:
-	return rage >= MAX_RAGE and _ultimate_cooldown_remaining <= 0.0 and GameManager.unlocked_skills.has(skill_id)
+	return stamina >= STAMINA_ULTIMATE_COST and rage >= MAX_RAGE and _ultimate_cooldown_remaining <= 0.0 and GameManager.unlocked_skills.has(skill_id)
 
 
 func _start_ultimate_cinematic(skill_id: String) -> bool:
@@ -1653,6 +1661,7 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 			return false
 		BattleFX.play_skill_sound(self, skill_id)
 		_start_ultimate_presentation(skill_id, WIND_ULTIMATE_DURATION)
+		try_spend_stamina(STAMINA_ULTIMATE_COST)
 		rage = 0.0
 		_ultimate_cooldown_remaining = get_ultimate_cooldown_duration(skill_id)
 		rage_changed.emit(rage, MAX_RAGE)
@@ -1679,30 +1688,15 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 		BattleFX.ultimate_impact(self, "explosions/fire-nova", vfx_position, 5.8, Color("fff3df"))
 		BattleFX.slash(self, skill_effect_position(aim, 0.65, 0.8), "fire", aim, 0.8)
 	elif skill_id == "ultimate_fire_2":
-		BattleFX.charge(self, global_position + Vector3.UP * 3.5, "fire", 2.2)
-		BattleFX.ultimate_impact(self, "fire/meteor-strike", global_position + Vector3.UP * 0.2, 7.2, Color("fff4e4"), aim)
-		BattleFX.ultimate_impact(self, "explosions/big-explosion", vfx_position, 6.4, Color("fff2e0"))
+		BattleFX.fire_eruption(self, global_position, radius, true)
 	elif skill_id == "ultimate_ice_1":
 		BattleFX.shield(self, global_position, "ice", 2.0, 1.0)
 	elif skill_id == "ultimate_lightning_1":
 		BattleFX.ultimate_impact(self, "lightning/static-burst", vfx_position, 5.2, Color("fff2a8"))
 	elif skill_id == "ultimate_lightning_2":
-		BattleFX.ultimate_impact(self, "lightning/static-burst", vfx_position, 5.6, Color("effdff"))
-		for lightning_enemy_global: Node in get_tree().get_nodes_in_group("enemies"):
-			if not (lightning_enemy_global is EnemyCharacter):
-				continue
-			var lightning_target_global := lightning_enemy_global as EnemyCharacter
-			if lightning_target_global.health <= 0:
-				continue
-			var chain_vector_global := lightning_target_global.global_position - global_position
-			if absf(chain_vector_global.y) > 2.5:
-				continue
-			var chain_direction_global := Vector3(chain_vector_global.x, 0.0, chain_vector_global.z)
-			var chain_length_global := chain_direction_global.length()
-			BattleFX.ultimate_impact(self, "lightning/chain-lightning", global_position + Vector3.UP * 1.35, maxf(chain_length_global * 0.55, 1.6), Color("e5fbff"), chain_direction_global)
-			BattleFX.ultimate_impact(self, "lightning/lightning-strike", lightning_target_global.global_position + Vector3.UP * 0.35, 3.5, Color("f4fdff"))
+		BattleFX.elemental_wave(self, global_position, "lightning", 4.8)
 	else:
-		BattleFX.circle_burst(self, vfx_position, "ice", 18.0)
+		BattleFX.elemental_wave(self, global_position, "ice", 6.5)
 		BattleFX.slash(self, vfx_position + Vector3.UP * 0.2, "ice", aim, 1.1)
 	if skill_id == "ultimate_fire_2":
 		health = maxf(1, health - 10)
@@ -1722,6 +1716,7 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 		var ultimate_burn := EnemyCharacter.BURN_DURATION if skill_id.begins_with("ultimate_fire_") else 0.0
 		var ultimate_freeze_status := "electrified" if skill_id.begins_with("ultimate_lightning") else "frozen"
 		_damage_enemies_in_shape(global_position, aim, ultimate_shape, radius, 0.0, 360.0, damage, ultimate_freeze, 0.0, 0.0, ultimate_burn, EnemyCharacter.BURN_DAMAGE, ultimate_freeze_status)
+	try_spend_stamina(STAMINA_ULTIMATE_COST)
 	rage = 0.0
 	_ultimate_cooldown_remaining = get_ultimate_cooldown_duration(skill_id)
 	rage_changed.emit(rage, MAX_RAGE)
@@ -1912,7 +1907,7 @@ func _enter_wind_ultimate_state() -> void:
 	if not _wind_ultimate_active:
 		return
 	var tangent := _wind_ultimate_tangent(_wind_ultimate_start_angle)
-	BattleFX.ultimate_impact(self, "wind/wind-gust", _wind_ultimate_center + Vector3.UP * 0.55, 5.4, Color("d3fff7"), tangent)
+	BattleFX.cast_aura(self, "wind", WIND_ULTIMATE_DURATION, true)
 	BattleFX.dash_trail_start(self, tangent)
 	_apply_wind_ultimate_pulse(tangent)
 
@@ -1962,7 +1957,6 @@ func _wind_ultimate_tangent(angle: float) -> Vector3:
 
 func _apply_wind_ultimate_pulse(tangent: Vector3) -> void:
 	var damage := scaled_skill_damage(maxf(1.0, skill_attack_power()), "wind")
-	BattleFX.ultimate_impact(self, "wind/wind-blade", global_position + Vector3.UP * 0.62, 2.8, Color("c6fff5"), tangent)
 	BattleFX.slash(self, global_position + Vector3.UP * 0.82, "wind", tangent, 0.95)
 	_damage_enemies_in_shape(global_position, tangent, "circle", WIND_ULTIMATE_DAMAGE_RADIUS, 0.0, 360.0, damage, 0.0, WIND_ULTIMATE_SLOW_DURATION)
 
@@ -1978,8 +1972,10 @@ func _finish_wind_ultimate() -> void:
 	if _wind_ultimate_blade_suppressed:
 		suppress_blade(false)
 		_wind_ultimate_blade_suppressed = false
-	BattleFX.ultimate_impact(self, "shadow/void-implosion", global_position + Vector3.UP * 0.55, 5.2, Color.WHITE)
-	BattleFX.ultimate_impact(self, "impacts/shockwave-ring", global_position + Vector3.UP * 0.55, 6.0, Color("c0fff5"))
+	var vortex := get_node_or_null("WindVortex")
+	if vortex:
+		vortex.queue_free()
+	BattleFX.elemental_wave(self, global_position, "wind", 4.8)
 	var cooldowns_cleared := false
 	for slot in range(1, 5):
 		var skill_id := "active_wind_%d" % slot
@@ -2127,10 +2123,10 @@ func scaled_skill_damage(base: float, form: String = "") -> float:
 		form = GameManager.weapon_form
 	if form == "":
 		return base
-	var bonus := int(GameManager.inventory.definition_for_slot("charm").get("skill_damage_bonus", 0))
+	var bonus := float(GameManager.inventory.definition_for_slot("charm").get("skill_damage_bonus", 0.0))
 	var main_weapon: Dictionary = GameManager.inventory.definition_for_slot("main")
 	if main_weapon.get("resonance", "") == form:
-		bonus += 2
+		bonus += ITEM_CATALOG.RESONANCE_BONUS
 	return maxf(1.0, base + bonus)
 
 func elemental_status_duration_bonus(include_control: bool = false) -> float:

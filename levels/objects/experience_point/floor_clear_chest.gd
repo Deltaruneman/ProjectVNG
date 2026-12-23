@@ -1,6 +1,7 @@
 extends Node3D
 
 const REWARD_ID := "floor_clear:basement_b1" # Preserve old opened chests.
+const MAP_ART := preload("res://assets/map/arcana_25d/atlas.gd")
 const B1_SECRET_CHEST := "basement_b1_secret"
 const B1_SECRET_POOL: Array[String] = [
 	"healing_potion", "protection_potion", "strength_potion", "venom_potion",
@@ -30,6 +31,7 @@ var _opening := false
 var _indicator_layer: CanvasLayer
 var _indicator: Control
 var _kaykit_lid: Node3D
+var _map_sprite: Sprite3D
 
 func _ready() -> void:
 	_setup_visual()
@@ -58,6 +60,15 @@ func _setup_visual() -> void:
 	var stage := get_parent()
 	while stage != null and not stage is Stage:
 		stage = stage.get_parent()
+	if stage != null and MAP_ART.ZONES.has(stage.scene_file_path.get_file()):
+		$Visual/Model.hide()
+		_map_sprite = $Sprite3D
+		_map_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_map_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		_map_sprite.position.y = 0.02
+		_paint_chest("chest")
+		_map_sprite.show()
+		return
 	if stage == null or not stage.get_meta(&"kaykit_reward_chest", false):
 		_apply_gold_finish($Visual/Model)
 		return
@@ -169,7 +180,18 @@ func _roll_items(count: int) -> Array[String]:
 		items.append("moon_herb")
 	return items
 
+func _paint_chest(key: String) -> void:
+	_map_sprite.texture = MAP_ART.prop(key)
+	_map_sprite.pixel_size = 1.65 / _map_sprite.texture.get_width()
+	_map_sprite.offset.y = _map_sprite.texture.get_height() * 0.5
+
 func _animate_open() -> void:
+	if _map_sprite:
+		$Visual.play_open()
+		await get_tree().create_timer(OPEN_FRAME_SECONDS * 2.0, false).timeout
+		_paint_chest("open_chest")
+		await get_tree().create_timer(OPEN_FRAME_SECONDS * 3.0, false).timeout
+		return
 	if is_instance_valid(_kaykit_lid):
 		var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		tween.tween_property(_kaykit_lid, "rotation_degrees:x", OPEN_LID_ANGLE, OPEN_FRAME_SECONDS * (OPEN_FRAMES.size() - 1))
@@ -181,7 +203,10 @@ func _animate_open() -> void:
 		await get_tree().create_timer(OPEN_FRAME_SECONDS, false).timeout
 
 func _show_open() -> void:
-	if is_instance_valid(_kaykit_lid):
+	if _map_sprite:
+		_paint_chest("open_chest")
+		$Visual.set_open(1.0)
+	elif is_instance_valid(_kaykit_lid):
 		_kaykit_lid.rotation_degrees.x = OPEN_LID_ANGLE
 	else:
 		$Sprite3D.texture = OPEN_TEXTURE

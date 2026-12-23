@@ -129,6 +129,11 @@ func _begin_ending() -> void:
 	GameManager.flags["story_chronos_ending"] = true
 	GameManager.save_game()
 	await _fade_to_night()
+	GameManager.change_stage("res://levels/level_1/garden.tscn", "garden_start")
+
+
+# Retain the credits sequence for a future finale, separate from this chapter.
+func _play_credits() -> void:
 	await _show_thanks()
 	await _show_logo()
 	await get_tree().create_timer(LOGO_HOLD).timeout

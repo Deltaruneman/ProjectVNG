@@ -1301,7 +1301,7 @@ func _reset_skill_description() -> void:
 	if _tab == "character":
 		var level := GameManager.player_level
 		_description_title.text = "NHÂN VẬT · CẤP %d" % level
-		_description_body.text = "Từ cấp 2 đến 9, mỗi cấp tăng 5 HP tối đa và 1,5 sức đánh.\n\nĐã nhận từ cấp nhân vật\n+%s HP tối đa\n+%s sức đánh\n\nMỗi cấp nhận 1 SP để học chiêu hoặc nội tại. Hoàn SP vẫn giữ chỉ số theo cấp." % [STATS.text(GameManager.PROGRESSION.health_growth(level)), STATS.text(GameManager.PROGRESSION.attack_growth(level)).replace(".", ",")]
+		_description_body.text = "Từ cấp 2 đến 9, mỗi cấp tăng 5 HP tối đa. Sức đánh tăng 2 ở cấp chẵn và 1 ở cấp lẻ.\n\nĐã nhận từ cấp nhân vật\n+%s HP tối đa\n+%s sức đánh\n\nMỗi cấp nhận 1 SP để học chiêu hoặc nội tại. Hoàn SP vẫn giữ chỉ số theo cấp." % [STATS.text(GameManager.PROGRESSION.health_growth(level)), STATS.text(GameManager.PROGRESSION.attack_growth(level))]
 	elif GameManager.weapon_form == "":
 		_description_title.text = "CHỌN NGUYÊN TỐ"
 		_description_body.text = "Phong · Tốc độ và lướt\nHỏa · Thiêu đốt và sát thương\nBăng · Khống chế và phòng thủ\nLôi · Chí mạng và hồi chiêu\n\nChọn hệ miễn phí. Dùng 1 SP học Z. Hoàn điểm để chọn lại hệ."

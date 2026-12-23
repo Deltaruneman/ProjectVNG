@@ -8,7 +8,7 @@ const GREY := Color("#969aa6")
 const BLUE := Color("#78b6ff")
 const GREEN := Color("#7cdc92")
 const CARD_NAMES := {"basement_1":"B1", "basement_2":"B2", "basement_3":"B3",
-	"garden":"Garden", "castle:0":"Castle 1", "castle:1":"Castle 2", "castle_b2":"Castle B2"}
+	"garden":"Garden", "castle:0":"Time Castle F1", "castle:1":"Time Castle F2", "castle_b2":"Castle B2"}
 const VIEW_ORDER := ["basement_1", "basement_2", "basement_3", "garden", "castle:0", "castle:1", "castle_b2"]
 
 var live_map = MODEL.new()
@@ -195,7 +195,7 @@ func _compact_bounds() -> Rect2:
 	var viewport := get_viewport_rect().size
 	var safe := MOBILE.safe_viewport_rect(get_viewport()) if _touch_shield != null else Rect2(Vector2.ZERO, viewport)
 	var wide: bool = live_map.map_id.begins_with("castle") or live_map.map_id == "garden"
-	var bounds := Vector2(minf(viewport.x * 0.24, 68 if wide else 65), minf(viewport.y * 0.24, 54))
+	var bounds := Vector2(minf(viewport.x * 0.24, 80 if live_map.map_id == "castle" else (68 if wide else 65)), minf(viewport.y * 0.24, 54))
 	return Rect2(Vector2(safe.end.x - bounds.x - 6.0, safe.position.y + 6.0), bounds)
 
 

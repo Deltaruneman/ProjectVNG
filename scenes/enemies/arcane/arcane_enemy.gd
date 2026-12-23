@@ -1,4 +1,5 @@
 extends EnemyCharacter
+const Spell := preload("res://scenes/enemies/spell_fx.gd")
 
 signal defeated
 
@@ -199,6 +200,7 @@ func attack() -> void:
 	if health <= 0 or is_skill_frozen() or _fallback_hurt_running:
 		return
 	if state == &"summon":
+		Spell.burst(get_parent(),global_position + Vector3.UP,4.5,Color("adffd8"))
 		_spawn_summon()
 		return
 	if state not in [&"attack", &"attack2", &"skill"]:
@@ -224,6 +226,8 @@ func attack() -> void:
 		bullet.global_position = global_position + Vector3.UP * 0.7
 		bullet.linear_velocity = bullet.global_position.direction_to(attack_target) * 7.0 * projectile_speed_scale
 		bullet.get_node("HitArea3D").damage = basic_attack_damage()
+		bullet.get_node("Sprite3D").hide()
+		Spell.play(bullet,Spell.ORB,bullet.global_position,1.9,Color("c993ff"))
 		register_projectile(bullet)
 	elif _has_target() and _has_line_of_sight():
 		var offset := found_player.global_position - global_position
@@ -320,7 +324,7 @@ func _can_stagger_from_damage() -> bool:
 
 
 func _on_hurt_area_3d_hurt(_hit_direction: Vector3, damage: float) -> void:
-	if invincible or is_heavy_attack_winding_up() or state in [&"death", &"appear"] or damage <= 0.0:
+	if invincible or blocks_windup_damage() or state in [&"death", &"appear"] or damage <= 0.0:
 		return
 	var stagger := _can_stagger_from_damage()
 	if stagger:
@@ -484,5 +488,6 @@ func _sync_attack_warning(delta: float) -> void:
 			else:
 				attack_warning.position += attack_direction * attack_range * 0.5
 		attack_warning.set_duration(_warning_duration(action))
+		Spell.play(self,Spell.CHARGE,global_position + Vector3.UP*1.25,2.85,Color("dda1ff"),_warning_duration(action))
 		_warning_state = action
 	attack_warning.advance(delta)

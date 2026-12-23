@@ -1,0 +1,42 @@
+[
+  {
+    "file": "gameplay-mage-2026-12-22.png",
+    "source": "AppData/Roaming/ArcanaVisualTrial-SkillTree-HP1222/n187-practice-sample-wave.png",
+    "sourceModified": "2026-12-22T15:45:59.930Z",
+    "sha256": "baf6719aa5718231e1e2ade8225837669953b78161253e75c09ab3d1e677ceb8",
+    "alt": "Nhân vật pháp sư trong phòng chiến đấu, HUD mới",
+    "note": "Isolated B1 gameplay validation capture"
+  },
+  {
+    "file": "fire-ultimate-2026-12-23.png",
+    "source": "AppData/Roaming/ArcanaVisualTrial-ElementFX1222/combo-fire-c.png",
+    "sourceModified": "2026-12-22T17:20:51.020Z",
+    "sha256": "99a1919997f2aa39a722ceb3a0100fe86f741dea59f62d23f6f1a122cd2dfc78",
+    "alt": "Tuyệt kỹ hệ Lửa trong cảnh kiểm tra kỹ năng",
+    "note": "Isolated validation fixture; not evidence of the published Web release"
+  },
+  {
+    "file": "lightning-ultimate-2026-12-23.png",
+    "source": "AppData/Roaming/ArcanaVisualTrial-ElementFX1222/combo-lightning-c.png",
+    "sourceModified": "2026-12-22T17:21:07.764Z",
+    "sha256": "57d2ba79b3695635b14f61b96f6086aa089ba5900d03b39e95e677dd1a89fa6d",
+    "alt": "Tuyệt kỹ hệ Sét trong cảnh kiểm tra kỹ năng",
+    "note": "Isolated validation fixture; not evidence of the published Web release"
+  },
+  {
+    "file": "skill-book-2026-12-23.png",
+    "source": "AppData/Roaming/ArcanaVisualTrial-ElementFX1222/tree-1280.png",
+    "sourceModified": "2026-12-22T23:39:51.454Z",
+    "sha256": "85f64cd474c9311aa6da08506f4685f004906831aa23159137e5a9fd3cf666b4",
+    "alt": "Cổ thư kỹ năng với bốn hệ nguyên tố",
+    "note": "Isolated validation fixture; not evidence of the published Web release"
+  },
+  {
+    "file": "inventory-2026-12-23.png",
+    "source": "AppData/Roaming/ArcanaVisualTrial-ElementFX1222/scale-inventory.png",
+    "sourceModified": "2026-12-22T23:40:55.369Z",
+    "sha256": "2d022f2ebe1caab288241e7b0f410842ff23f785e7a74e758129bafacb36cf8a",
+    "alt": "Túi đồ và trang bị của bản mới",
+    "note": "Isolated validation fixture; not evidence of the published Web release"
+  }
+]

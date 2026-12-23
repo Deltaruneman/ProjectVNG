@@ -191,6 +191,8 @@ func cast_spell() -> void:
 	if state != &"castspell" or not _target_in_range():
 		return
 	_spell_count += 1
+	var spell := preload("res://scenes/enemies/spell_fx.gd")
+	spell.play(self,spell.CHARGE,global_position + Vector3.UP*1.65,3.6,Color("e1a5ff"),0.6)
 	_spawn_spell(attack_target, phase, 1.25 if phase == 1 else 1.7)
 	if phase == 2:
 		var axis := global_position.direction_to(attack_target)
@@ -267,6 +269,7 @@ func explode() -> void:
 
 
 func _track_effect(effect: Node3D) -> void:
+	effect.add_to_group("hostile_projectiles")
 	effects = effects.filter(func(item): return is_instance_valid(item))
 	effects.append(effect)
 

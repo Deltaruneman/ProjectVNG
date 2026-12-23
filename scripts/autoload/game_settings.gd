@@ -7,7 +7,7 @@ const ACTIONS := {
 	"up": "Di chuyển lên", "down": "Di chuyển xuống", "left": "Di chuyển trái",
 	"right": "Di chuyển phải", "dash": "Lướt", "attack": "Tấn công",
 	"parry": "Đỡ đòn", "carry": "Nhấc vật / ném vật", "skill": "Thi triển ô đang chọn (phím phụ)",
-	"weapon_throw": "Ném vũ khí",
+	"weapon_throw": "Ném vũ khí", "core_of_time": "Core of Time",
 	"quick_item": "Vật phẩm nhanh", "ultimate": "Tuyệt kỹ", "interact": "Tương tác", "skill_tree": "Cây kỹ năng",
 	"active_skill_1": "Kỹ năng 1", "active_skill_2": "Kỹ năng 2",
 }
@@ -121,18 +121,20 @@ func load_settings() -> void:
 			candidate["carry"][1] = {}
 		else:
 			candidate["carry"][index] = {}
-	# Older custom settings may have put E on the generic skill action. Give the
-	# requested dedicated throw key to weapon_throw while retaining another skill key.
-	if not config.has_section_key("bindings", "weapon_throw"):
-		var throw_binding: Dictionary = default_bindings["weapon_throw"][0]
-		for index in 2:
-			if candidate["skill"][index] != throw_binding:
-				continue
-			if index == 0:
-				candidate["skill"][0] = candidate["skill"][1] if not candidate["skill"][1].is_empty() else default_bindings["skill"][0].duplicate()
-				candidate["skill"][1] = {}
-			else:
-				candidate["skill"][index] = {}
+	# Prior saves used E for throwing. Preserve custom bindings, choosing
+	# the first free alternative when a player already owns E or R.
+	if not config.has_section_key("bindings", "core_of_time"):
+		if candidate["weapon_throw"][0] == {"key": KEY_E} or not config.has_section_key("bindings", "weapon_throw"):
+			for code in [KEY_R, KEY_V, KEY_Y, KEY_I, KEY_O, KEY_H]:
+				var key := {"key": code}
+				if candidate["weapon_throw"][1] != key and not _binding_used(candidate,key,"weapon_throw"):
+					candidate["weapon_throw"][0] = key
+					break
+		for code in [KEY_E, KEY_V, KEY_Y, KEY_I, KEY_O, KEY_H]:
+			var key := {"key": code}
+			if not _binding_used(candidate,key,"core_of_time"):
+				candidate["core_of_time"][0] = key
+				break
 	# The former defaults were reversed. Migrate only that exact primary-key pair;
 	# preserve all other saved/custom bindings and secondary slots.
 	if candidate["dash"][0] == {"key": KEY_Q} and candidate["quick_item"][0] == {"key": KEY_SHIFT}:

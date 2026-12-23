@@ -5,6 +5,7 @@
 [ext_resource type="AnimationLibrary" path="res://scenes/enemies/arcane/wizard_grandlunar_anims.tres" id="anims"]
 
 [node name="WizardGrandLunar" instance=ExtResource("base")]
+damageable_heavy_windup = true
 
 [node name="Sprite3D" parent="." index="0"]
 position = Vector3(0, 0, 0)

@@ -1,5 +1,21 @@
 # Tower of Arcana — Đánh giá cân bằng ngày 22/12/2026
 
+## Cập nhật 23/12 · Giảm sức mạnh vũ khí
+
+**Bốn vũ khí chính chưa tiến hóa đạt 27–28,5 DPS ở cấp 1.** Các mục bên dưới giữ lại số liệu cũ để đối chiếu. [Bài đo](../tests/combat_tuning_check.gd) giữ nút đánh trong 20 giây ở 60 Hz, duy trì hình nộm cách 1,6 m, chưa chọn hệ và không dùng thuốc. DPS kỳ vọng tính từ số nhát trúng thực tế và xác suất chí mạng.
+
+| Vũ khí | Sát thương cấp 1 mỗi nhát | Nhát trúng trong 20 giây | DPS cấp 1 trước → sau | DPS cấp 9 trước → sau |
+|---|---:|---:|---:|---:|
+| Kiếm cũ | 10 | 41 | 20,5 → 20,5 | 45,1 → 45,1 |
+| Kiếm | 11 | 44 | 33,6 → 27,8 | 64,7 → 58,2 |
+| Rìu | 19 | 30 | 37,5 → 28,5 | 55,5 → 46,5 |
+| Thương | 12 | 45 | 36,0 → 27,0 | 64,8 → 54,0 |
+| Dao găm | 10 | 45 | 35,6 → 28,1 | 78,4 → 61,9 |
+
+Chọn hệ cộng 4 sát thương cho vũ khí tiến hóa. Học C nâng tổng thưởng lên 8. Trước đây hai mốc này là 10 và 20. Kỹ năng vẫn nhận một nửa phần sức đánh từ trang bị trước khi áp dụng hệ số. Vũ khí cùng hệ cộng thêm 6 sát thương kỹ năng, trước đây cộng 20. Ví dụ, ở cấp 1 với rìu bậc I, Z Băng gây 23 và X Băng khi chưa kích dấu gây 45. Game giữ phần lẻ trong công thức và làm tròn sau khi tính hết hệ số và phần hấp thụ. Từ 0,5 trở lên làm tròn lên. Đòn xuyên qua phòng thủ còn sát thương dương gây ít nhất 1 HP. Kiếm cũ không tiến hóa.
+
+Đây là phép đo đơn mục tiêu. Cần chơi thêm phòng đông quái để đánh giá lợi thế vung rộng của rìu, tầm thương và tần suất kích dấu.
+
 ## Máu khởi đầu và đòn thường của quái
 
 Nhân vật bắt đầu với **50 HP**, tăng 5 HP tối đa mỗi cấp từ cấp 2 đến 9. Khi chưa có giáp, khiên hoặc hồi máu, bốn đòn thường ở Basement để lại 2 HP. Đòn thứ năm hạ nhân vật.
@@ -21,13 +37,13 @@ Chơi mới có 1 SP. Chọn hệ miễn phí. Z tốn 1 SP và mở X cùng cá
 | Cấp | EXP tích lũy cần đạt | Tổng SP từ chơi mới | HP tối đa cơ bản | Sức đánh cơ bản | Ví dụ lựa chọn |
 |---|---:|---:|---:|---:|---|
 | 1 | 0 | 1 | 50 | 10 | Học Z |
-| 2 | 120 | 2 | 55 | 11,5 | Học X hoặc một nội tại |
+| 2 | 120 | 2 | 55 | 12 | Học X hoặc một nội tại |
 | 3 | 300 | 3 | 60 | 13 | Để dành điểm hoặc nâng nội tại |
-| 4 | 540 | 4 | 65 | 14,5 | Đủ Z/X/C nếu chưa mua nội tại |
+| 4 | 540 | 4 | 65 | 15 | Đủ Z/X/C nếu chưa mua nội tại |
 | 9 | 2.640 | 9 | 90 | 22 | Ba chiêu và năm bậc nội tại |
 | 13 | 5.400 | 13 | 90 | 22 | Đủ cả cây của một hệ |
 
-EXP được tính từ [cấu hình cấp](../scripts/skill_progression.gd). Các mốc không bao gồm trang bị, bùa, buff hay điểm hoàn từ bản cũ. Tăng HP tối đa giữ nguyên HP hiện tại. Điểm dư vẫn được giữ. Khi tải bản cũ, hoàn chi phí các node nhân vật đã bỏ, phần mua hệ và phần chênh của C theo số điểm ghi nhận. Điều này cho phép nhân vật cũ hoàn thiện cây sớm hơn.
+Từ cấp 2 đến 9, sức đánh tăng 2 ở cấp chẵn và 1 ở cấp lẻ, tổng cộng 12. EXP được tính từ [cấu hình cấp](../scripts/skill_progression.gd). Các mốc không bao gồm trang bị, bùa, buff hay điểm hoàn từ bản cũ. Tăng HP tối đa giữ nguyên HP hiện tại. Điểm dư vẫn được giữ. Khi tải bản cũ, hoàn chi phí các node nhân vật đã bỏ, phần mua hệ và phần chênh của C theo số điểm ghi nhận. Điều này cho phép nhân vật cũ hoàn thiện cây sớm hơn.
 
 **Cân bằng cần theo dõi**
 

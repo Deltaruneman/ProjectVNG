@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level_1/space_castle/manta.gd" id="ai"]
+[ext_resource type="Script" path="res://scripts/hurt_area_3d.gd" id="hurt"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.67
+height = 1.6
+
+[node name="Void Manta" type="CharacterBody3D"]
+collision_layer = 8
+script = ExtResource("ai")
+max_health = 14.0
+attack_damage = 1.0
+exp_point_drop = 0
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+position = Vector3(0, 1.32, 0)
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Direction" type="Node3D" parent="."]
+
+[node name="HurtArea3D" type="Area3D" parent="Direction"]
+position = Vector3(0, 0.8, 0)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("hurt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D"]
+shape = SubResource("body")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.8, 0)
+shape = SubResource("body")

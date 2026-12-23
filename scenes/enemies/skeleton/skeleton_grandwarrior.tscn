@@ -1,23 +1,23 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ctjjb5cidhdi1"]
 
-[ext_resource type="PackedScene" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="base"]
-[ext_resource type="Texture2D" path="res://assets/monsters/skeleton/evolved/skeleton_grandwarrior.png" id="art"]
-[ext_resource type="AnimationLibrary" path="res://scenes/enemies/skeleton/skeleton_grandwarrior_anims.tres" id="anims"]
+[ext_resource type="AnimationLibrary" uid="uid://mmmykfoe2i2o" path="res://scenes/enemies/skeleton/skeleton_grandwarrior_anims.tres" id="anims"]
+[ext_resource type="Texture2D" uid="uid://ddwnimq588qh7" path="res://assets/monsters/skeleton/evolved/skeleton_grandwarrior.png" id="art"]
+[ext_resource type="PackedScene" uid="uid://dfiplm8m4n26x" path="res://scenes/enemies/skeleton/skeleton_warrior.tscn" id="base"]
 
-[node name="SkeletonGrandWarrior" instance=ExtResource("base")]
+[node name="SkeletonGrandWarrior" unique_id=1131705243 instance=ExtResource("base")]
+max_health = 30.0
 
-[node name="Sprite3D" parent="." index="0"]
-position = Vector3(0, 0, 0)
+[node name="Sprite3D" parent="." index="0" unique_id=642252710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+offset = Vector2(0, 87)
 pixel_size = 0.014
+alpha_cut = 1
+alpha_scissor_threshold = 0.2
 texture = ExtResource("art")
 hframes = 1
 vframes = 1
-frame = 0
 region_enabled = true
 region_rect = Rect2(0, 0, 198, 198)
-offset = Vector2(0, 87.0)
-alpha_cut = 1
-alpha_scissor_threshold = 0.2
 
-[node name="AnimationPlayer" parent="." index="1"]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1555301632]
 libraries/ = ExtResource("anims")

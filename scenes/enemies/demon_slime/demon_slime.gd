@@ -100,6 +100,7 @@ func _start_cleave(remaining: int) -> void:
 	_clear_warning()
 	_warning = WARNING.new()
 	_warning.name = "CleaveWarning"
+	_warning.set_duration(_windup)
 	_warning.setup_sector(attack_range, acos(0.45), Color(1, 0.5, 0.12))
 	add_child(_warning)
 	_warning.top_level = true
@@ -108,6 +109,7 @@ func _start_cleave(remaining: int) -> void:
 func cleave_impact() -> void:
 	if state != &"attack" or _impacted or health <= 0 or is_skill_frozen(): return
 	_impacted = true
+	BattleFX.skill_hit(self,global_position + Vector3.UP + attack_direction*1.25,"fire",attack_direction)
 	if not _has_target(): return
 	var offset: Vector3 = found_player.global_position - global_position
 	offset.y = 0

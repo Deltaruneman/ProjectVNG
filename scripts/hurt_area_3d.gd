@@ -5,6 +5,8 @@ class_name HurtArea3D
 signal hurt(direction: Vector3, damage: float)
 
 var _attacker: Variant = null
+var time_capture: Callable
+var time_guard := false
 var is_critical := false
 var attacker: Node3D:
 	get:
@@ -22,6 +24,11 @@ func _live_source(source: Variant) -> Node3D:
 
 
 func take_damage(direction: Vector3, damage: float, source: Variant = null, critical := false) -> void:
+	if time_guard:
+		return
+	if time_capture.is_valid():
+		time_capture.call(self, direction, damage, critical)
+		return
 	# A Node3D parameter would reject freed sources before a validity guard can run.
 	var previous_attacker: Variant = _attacker
 	var previous_critical := is_critical

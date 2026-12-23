@@ -1,13 +1,11 @@
 extends Stage
 
 const ARCH := preload("res://levels/level_1/castle_b2/architecture.gd")
-const CLOUD := preload("res://assets/vendor/Quaternius_Clouds_CC0/cloud-wide.glb")
 const EFFECTS := preload("res://assets/bosses/chronos/chronos_effects.tres")
 const CHRONOS := preload("res://scenes/enemies/chronos/chronos.gd")
 const CLEAR_FLAG := "castle_summit_chronos_defeated"
 const RADIUS := 10.4
 const BRASS := Color("c4995d")
-const STONE := Color("4d536b")
 const DAY_STONE := Color("786354")
 const NIGHT_STONE := Color("414569")
 
@@ -45,8 +43,6 @@ func _ready() -> void:
 		$Victory.show()
 	_update_gate(false)
 	super._ready()
-	$GameplayBackdrop.hide()
-	$WorldEnvironment.environment.background_mode = Environment.BG_SKY
 	player.set_collision_mask_value(9, true)
 	message.hide()
 
@@ -167,9 +163,11 @@ func _on_chronos_defeated() -> void:
 	minute_hand.hide()
 	hand_shadow.hide()
 	GameManager.flags[CLEAR_FLAG] = true
-	if not GameManager.reward_floor_clear("castle_summit"):
-		GameManager.save_game()
-	message.text = "Thiên Đồng Đài đã trở lại đúng nhịp"
+	GameManager.reward_floor_clear("castle_summit")
+	# Capture the earned reward together with the destination. A reload during
+	# the cinematic must not strand a cleared player on the Summit.
+	GameManager.set_checkpoint("res://levels/level_1/garden.tscn", "garden_start")
+	message.text = "Đã nhận Core of Time · Dừng thời gian 5 giây"
 	message.show()
 	$Victory.show()
 
@@ -180,10 +178,9 @@ func _build_courtyard() -> void:
 	floor_tiles.collision_layer = 0
 	for x in [-4.0, 4.0]:
 		ARCH.body(terrace, Vector3(x, 3.0, -3.5), Vector3(0.35, 4, 8.5))
-		ARCH.box(terrace, Vector3(x, 1.55, -3.5), Vector3(0.35, 1.1, 8.5), STONE)
-		ARCH.box(terrace, Vector3(x, 2.14, -3.5), Vector3(0.47, 0.12, 8.5), BRASS)
+		ARCH.box(terrace, Vector3(x, 1.025, -3.5), Vector3(0.18, 0.05, 8.5), BRASS)
 	ARCH.body(terrace, Vector3(0, 3.0, -8.1), Vector3(8.4, 4, 0.35))
-	ARCH.box(terrace, Vector3(0, 1.55, -8.1), Vector3(8.4, 1.1, 0.35), STONE)
+	ARCH.box(terrace, Vector3(0, 1.025, -8.0), Vector3(8.1, 0.05, 0.18), BRASS)
 	for i in 24:
 		var angle := (float(i) + 0.5) * TAU / 24.0
 		var outward := mark_axis(angle)
@@ -191,8 +188,7 @@ func _build_courtyard() -> void:
 		var at := outward * RADIUS
 		if not (outward.z < -0.9 and absf(at.x) < 3.1):
 			ARCH.body(arena, at + Vector3.UP * 2.0, Vector3(2.85, 4.0, 0.38), 1, wall_rotation)
-			ARCH.box(arena, at + Vector3.UP * 0.48, Vector3(2.85, 0.96, 0.38), STONE).basis = wall_rotation
-			ARCH.box(arena, at + Vector3.UP * 1.0, Vector3(2.85, 0.12, 0.48), BRASS).basis = wall_rotation
+			ARCH.box(arena, at + Vector3.UP * 0.025, Vector3(2.85, 0.05, 0.18), BRASS).basis = wall_rotation
 		ARCH.box(arena, outward * 7.7 + Vector3.UP * 0.035, Vector3(2.04, 0.025, 0.075), BRASS).basis = Basis(Vector3.UP, PI / 2.0 - angle)
 	for i in 12:
 		var axis := mark_axis(float(i) * TAU / 12.0)
@@ -204,17 +200,6 @@ func _build_courtyard() -> void:
 		number.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 		number.rotation.x = -PI / 2.0
 		number.modulate = Color("f7d89d")
-		if i % 2 == 0 and i != 0:
-			var column := axis * 10.45
-			ARCH.box(arena, column + Vector3.UP * 1.32, Vector3(0.52, 2.64, 0.52), STONE)
-			ARCH.box(arena, column + Vector3.UP * 2.7, Vector3(0.73, 0.18, 0.73), BRASS)
-	for i in 8:
-		var angle := float(i) * TAU / 8.0
-		var cloud := CLOUD.instantiate() as Node3D
-		arena.add_child(cloud)
-		cloud.position = mark_axis(angle) * (16.5 + float(i % 3)) + Vector3.DOWN * (2.8 + float(i % 2))
-		cloud.scale = Vector3(2.3, 1.1, 2.5)
-		cloud.rotate_y(angle)
 	hour_hand = _make_hand("HourHand", &"hour_hand", 0.12, Vector2(6, 3), 0.13)
 	minute_hand = _make_hand("MinuteHand", &"minute_hand", 0.14, Vector2(11, 3), 0.19)
 	minute_hand.hide()

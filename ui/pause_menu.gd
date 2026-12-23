@@ -371,7 +371,7 @@ func _show_help() -> void:
 		var row := _row(GameSettings.ACTIONS[action])
 		var slots: Array = GameSettings.bindings[action]
 		row.add_child(_label("%s    /    %s" % [GameSettings.binding_text(slots[0]), GameSettings.binding_text(slots[1])]))
-	_status.text = "Di chuyển để quay nhân vật · Chuột: ngắm kỹ năng\nZ / X / C / V thi triển từng ô; giữ để ngắm, thả để bắn. U là phím thi triển phụ; E ném vũ khí; R dùng tuyệt kỹ."
+	_status.text = "Di chuyển để quay nhân vật · Chuột để ngắm\nZ / X dùng kỹ năng · C dùng tuyệt kỹ · R ném vũ khí · E dừng thời gian sau khi hạ Chronos."
 	var back := _button("Quay lại  ·  Esc", _show_home)
 	_footer.add_child(back)
 	back.grab_focus()
@@ -489,7 +489,7 @@ func _group_heading(text: String) -> void:
 func _binding_groups() -> Array:
 	return [
 		["Di chuyển", ["up", "down", "left", "right", "dash"]],
-		["Chiến đấu", ["attack", "parry", "carry", "weapon_throw", "skill", "quick_item", "ultimate", "active_skill_1", "active_skill_2"]],
+		["Chiến đấu", ["attack", "parry", "carry", "weapon_throw", "core_of_time", "skill", "quick_item", "ultimate", "active_skill_1", "active_skill_2"]],
 		["Giao diện", ["interact", "inventory", "cheat_menu", "skill_tree"]],
 	]
 

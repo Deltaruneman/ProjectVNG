@@ -85,6 +85,7 @@ var _quick_panel: PanelContainer
 var _potion_badges: Dictionary[String, PanelContainer] = {}
 var _potion_seconds: Dictionary[String, Label] = {}
 var _potion_shield_bar: ProgressBar
+var _core_badge: Label
 var _stamina_bar: ProgressBar
 var _label: Label
 var _health_icon: TextureRect
@@ -488,17 +489,6 @@ func _build_skill_bar() -> void:
 	frame.offset_bottom = -BAR_BOTTOM
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(frame)
-	if _stamina_bar != null:
-		_stamina_bar.anchor_left = center_anchor_x
-		_stamina_bar.anchor_right = center_anchor_x
-		_stamina_bar.anchor_top = 1.0
-		_stamina_bar.anchor_bottom = 1.0
-		_stamina_bar.offset_left = -bar_w * 0.5
-		_stamina_bar.offset_right = bar_w * 0.5
-		_stamina_bar.offset_top = -(bar_h + BAR_BOTTOM + 10.0)
-		_stamina_bar.offset_bottom = -(bar_h + BAR_BOTTOM + 3.0)
-		_stamina_bar.size = Vector2(bar_w, 7.0)
-		_stamina_bar.custom_minimum_size = _stamina_bar.size
 
 	var main_row := _create_skill_group(frame, "PrimarySkills", Color("130c1f", 0.92), Color("785337"))
 	var defense_row := _create_skill_group(frame, "DefenseSkills", Color("130c1f", 0.92), Color("785337"))
@@ -884,6 +874,18 @@ func _refresh_skill_bar() -> void:
 	var player := _player as Player
 	if player == null or _skill_slot_panels.size() != SLOT_COUNT:
 		return
+	var core := player.time_core
+	_core_badge.visible = core.unlocked() and not _skill_tree_is_open
+	if _core_badge.visible:
+		_core_badge.position = _stamina_bar.position + Vector2(1, 10 if not _using_mobile_hud else 43)
+		var ready := player.stamina >= core.COST
+		var status := "%d TL" % int(core.COST) if ready else "Thiếu TL"
+		if core.active:
+			status = "%.1f s" % core.remaining
+		elif core.cooldown > 0:
+			status = "%d s" % ceili(core.cooldown)
+		_core_badge.text = "[%s] Core of Time · %s" % [_input_hint("core_of_time", true), status]
+		_core_badge.modulate = Color("80f6ff") if core.active else (Color("ffdb84") if ready and core.cooldown <= 0 else Color("bfc3d2"))
 	for index in _input_key_labels.size():
 		var slot_action := _slot_input_action(index)
 		_input_key_labels[index].text = _input_hint(slot_action, true)
@@ -906,7 +908,7 @@ func _refresh_skill_bar() -> void:
 		_skill_slot_cooldown_overlays[index].visible = remaining > 0.0
 		_skill_slot_cooldown_labels[index].visible = remaining > 0.0
 		_skill_slot_cooldown_labels[index].text = str(ceili(remaining)) if remaining > 0.0 else ""
-		_skill_slot_panels[index].modulate.a = 0.52 if skill_id.is_empty() else 1.0
+		_skill_slot_panels[index].modulate.a = 0.52 if skill_id.is_empty() or player.stamina < Player.STAMINA_SKILL_COST else 1.0
 		var neutral_border := SLOT_EDGE
 		var highlight_remaining := _skill_slot_highlight_remaining if _skill_slot_highlight_slot == slot_number else 0.0
 		var fade_start := SKILL_SLOT_HIGHLIGHT_SECONDS * 0.55
@@ -922,7 +924,7 @@ func _refresh_skill_bar() -> void:
 		var key_hint := _input_hint(_slot_input_action(index))
 		_skill_slot_panels[index].tooltip_text = "%s · %s" % [key_hint, title]
 		if skill_id != "":
-			_skill_slot_panels[index].tooltip_text += " · Giữ để ngắm, thả để thi triển"
+			_skill_slot_panels[index].tooltip_text += " · %d thể lực · Giữ để ngắm, thả để thi triển" % int(Player.STAMINA_SKILL_COST)
 	_refresh_action_slot(DASH_SLOT, "dash", _input_hint("dash") + " · Lướt", maxf(0.0, player.dash_cooldown_timer))
 	_refresh_action_slot(PARRY_SLOT, "parry", _input_hint("parry") + " · Đỡ đòn", maxf(0.0, player.parry_cooldown_timer))
 
@@ -937,8 +939,8 @@ func _refresh_skill_bar() -> void:
 	_skill_slot_cooldown_overlays[ultimate_slot].visible = ultimate_remaining > 0.0
 	_skill_slot_cooldown_labels[ultimate_slot].visible = ultimate_remaining > 0.0
 	_skill_slot_cooldown_labels[ultimate_slot].text = str(ceili(ultimate_remaining)) if ultimate_remaining > 0.0 else ""
-	var ultimate_ready := ultimate_id != "" and player.rage >= Player.MAX_RAGE and ultimate_remaining <= 0.0
-	_skill_slot_panels[ultimate_slot].modulate.a = 0.52 if ultimate_id.is_empty() else 1.0
+	var ultimate_ready := player._is_ultimate_ready(ultimate_id)
+	_skill_slot_panels[ultimate_slot].modulate.a = 0.52 if ultimate_id.is_empty() or player.stamina < Player.STAMINA_ULTIMATE_COST else 1.0
 	var ultimate_pressed := Input.is_action_pressed("ultimate")
 	_update_slot_style(ultimate_slot, SLOT_PRESSED if ultimate_pressed else SLOT_INK,
 		Color("f5f0d9") if ultimate_pressed else (Color("f3d36a") if ultimate_ready else SLOT_EDGE),
@@ -947,11 +949,13 @@ func _refresh_skill_bar() -> void:
 	if ultimate_id != "":
 		if ultimate_ready:
 			ultimate_status = "Sẵn sàng"
+		elif player.stamina < Player.STAMINA_ULTIMATE_COST:
+			ultimate_status = "Thiếu thể lực"
 		elif ultimate_remaining > 0.0:
 			ultimate_status = "Đang hồi chiêu"
 		else:
 			ultimate_status = "Đang nạp nộ khí"
-	_skill_slot_panels[ultimate_slot].tooltip_text = "%s · %s · %s" % [_input_hint("ultimate"), _skill_display_name(ultimate_id), ultimate_status]
+	_skill_slot_panels[ultimate_slot].tooltip_text = "%s · %s · %d thể lực · %s" % [_input_hint("ultimate"), _skill_display_name(ultimate_id), int(Player.STAMINA_ULTIMATE_COST), ultimate_status]
 	_skill_slot_panels[SKILL_TREE_SLOT].tooltip_text = _input_hint("skill_tree") + " · Cây kỹ năng · %d điểm chưa dùng" % GameManager.skill_points
 
 
@@ -1114,7 +1118,7 @@ func _build_low_health_warning() -> void:
 	_low_health_warning = Label.new()
 	_low_health_warning.name = "LowHealthWarning"
 	_low_health_warning.text = "MÁU THẤP"
-	_low_health_warning.position = Vector2(margin.x, margin.y + 47.0)
+	_low_health_warning.position = Vector2(margin.x, margin.y + 81.0)
 	_low_health_warning.size = Vector2(100.0, 15.0)
 	_low_health_warning.visible = false
 	_low_health_warning.add_theme_font_size_override("font_size", 9)
@@ -1303,7 +1307,7 @@ func _configure_rage_meter() -> void:
 	_bind_meter_hover(_rage_bar, _rage_label, _rage_value_label)
 	_rage_ready_label = Label.new()
 	_rage_ready_label.text = "✦ Tuyệt kỹ sẵn sàng"
-	_rage_ready_label.position = Vector2(3, meter.size.y + 2)
+	_rage_ready_label.position = Vector2(3, meter.size.y + 27)
 	_rage_ready_label.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
 	_rage_ready_label.add_theme_font_size_override("font_size", 9)
 	_rage_ready_label.add_theme_color_override("font_color", Color("ffe2a0"))
@@ -1380,15 +1384,6 @@ func _apply_viewport_layout() -> void:
 			_quick_panel.anchor_bottom = bottom_anchor
 			_quick_panel.offset_top = _skill_bar_frame.offset_top
 			_quick_panel.offset_bottom = _skill_bar_frame.offset_bottom
-		if _stamina_bar != null:
-			_stamina_bar.anchor_left = center_anchor_x
-			_stamina_bar.anchor_right = center_anchor_x
-			_stamina_bar.anchor_top = bottom_anchor
-			_stamina_bar.anchor_bottom = bottom_anchor
-			_stamina_bar.offset_left = _skill_bar_frame.offset_left
-			_stamina_bar.offset_right = _skill_bar_frame.offset_right
-			_stamina_bar.offset_top = -(bar_h + BAR_BOTTOM + 10.0)
-			_stamina_bar.offset_bottom = -(bar_h + BAR_BOTTOM + 3.0)
 	if _using_mobile_hud:
 		# Stack stamina, level labels, XP and effects below the two full-height meters.
 		if _rage_ready_label != null:
@@ -1610,7 +1605,7 @@ func _build_stamina_bar() -> void:
 	_stamina_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var health_control := _bar as Control
 	var health_size := health_control.size * health_control.scale if health_control != null else bar_size
-	_stamina_bar.position = Vector2(margin.x, margin.y + health_size.y + 4.0)
+	_stamina_bar.position = Vector2(margin.x, margin.y + health_size.y * 2.0 + 6.0)
 	_stamina_bar.size = Vector2(health_size.x, 7.0)
 	_stamina_bar.custom_minimum_size = _stamina_bar.size
 	_stamina_bar.min_value = 0.0
@@ -1622,12 +1617,20 @@ func _build_stamina_bar() -> void:
 	track.set_border_width_all(1)
 	track.set_corner_radius_all(3)
 	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("c8e9bd")
+	fill.bg_color = Color("67edb3")
 	fill.set_corner_radius_all(3)
 	_stamina_bar.add_theme_stylebox_override("background", track)
 	_stamina_bar.add_theme_stylebox_override("fill", fill)
 	_stamina_bar.visible = false
 	add_child(_stamina_bar)
+	_core_badge = Label.new()
+	_core_badge.name = "CoreOfTime"
+	_core_badge.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
+	_core_badge.add_theme_font_size_override("font_size", 10)
+	_core_badge.add_theme_color_override("font_outline_color", Color("100d22"))
+	_core_badge.add_theme_constant_override("outline_size", 3)
+	_core_badge.hide()
+	add_child(_core_badge)
 
 
 func _on_stamina_changed(current: float, maximum: float) -> void:
@@ -1635,7 +1638,7 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 		return
 	_stamina_bar.max_value = maximum
 	_stamina_bar.value = current
-	_stamina_bar.visible = current < maximum - 0.01 and not _skill_tree_is_open
+	_stamina_bar.visible = not _skill_tree_is_open
 
 
 func _refresh(current: float, maximum: float, animate: bool) -> void:
@@ -1786,7 +1789,10 @@ func _advance_level_notices() -> void:
 		return
 	var reward: Vector2i = _pending_level_notices.front()
 	_level_notice.text = "LÊN CẤP %d" % reward.x
-	_level_points_notice.text = "+%d SP" % reward.y + ("   ·   +5 HP tối đa   ·   +1,5 công" if reward.x <= GameManager.PROGRESSION.GROWTH_STEPS + 1 else "")
+	_level_points_notice.text = "+%d SP" % reward.y
+	var gain := GameManager.PROGRESSION.attack_growth(reward.x) - GameManager.PROGRESSION.attack_growth(reward.x - 1)
+	if gain > 0.0:
+		_level_points_notice.text += "   ·   +5 HP tối đa   ·   +%s công" % COMBAT_STATS.text(gain)
 	_level_points_notice.visible = reward.y > 0
 	_level_notice_banner.modulate.a = 1.0
 	_level_notice_banner.scale = Vector2.ONE * 0.88

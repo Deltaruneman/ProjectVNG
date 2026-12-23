@@ -3,6 +3,7 @@ extends Node3D
 const REGIONS := preload("res://levels/level_1/visibility_regions.gd")
 const FLOOR_CLIP_SHADER := preload("res://levels/level_1/floor_visibility.gdshader")
 const MIST_SHADER := preload("res://levels/level_1/exploration_mist.gdshader")
+const MAP_ART := preload("res://assets/map/arcana_25d/atlas.gd")
 const MIST_DISSOLVE_SECONDS := 1.2
 var _mist_initialized := false
 var _regions = REGIONS.new()
@@ -210,7 +211,13 @@ func _clip_floor(grid: GridMap, points: Array[Vector3]) -> Dictionary:
 			material.set_shader_parameter("visibility_mask", mist_texture)
 			material.set_shader_parameter("mask_origin", Vector2(minimum))
 			material.set_shader_parameter("mask_size", Vector2(size))
-			if prior != null:
+			if source.get_item_name(item) in ["Floor_UnevenBrick", "Floor_Brick"]:
+				var tile: Rect2 = MAP_ART.FLOORS[MAP_ART.Zone.BASEMENT]
+				material.set_shader_parameter("floor_texture", MAP_ART.GROUNDS)
+				material.set_shader_parameter("paving", true)
+				material.set_shader_parameter("uv_offset", tile.position / MAP_ART.GROUNDS.get_size())
+				material.set_shader_parameter("uv_scale", tile.size / MAP_ART.GROUNDS.get_size())
+			elif prior != null:
 				material.set_shader_parameter("floor_tint", prior.albedo_color)
 				material.set_shader_parameter("floor_roughness", prior.roughness)
 				material.set_shader_parameter("floor_metallic", prior.metallic)

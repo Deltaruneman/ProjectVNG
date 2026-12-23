@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level_1/space_castle/space_castle.gd" id="stage"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
+[ext_resource type="PackedScene" path="res://levels/objects/door/door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://levels/objects/checkpoint/checkpoint.tscn" id="checkpoint"]
+[ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="area"]
+[ext_resource type="PackedScene" path="res://levels/level_1/space_castle/regent.tscn" id="boss"]
+
+[sub_resource type="Environment" id="space"]
+background_mode = 3
+ambient_light_source = 3
+ambient_light_color = Color(0.8, 0.8, 1, 1)
+ambient_light_energy = 0.85
+
+[node name="Stage" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("space")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-62, 26, 0)
+light_energy = 0.75
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0, 1.2, 32)
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("camera")]
+target = NodePath("../Player")
+
+[node name="Bullets" type="Node3D" parent="."]
+
+[node name="AreaNameHUD" parent="." instance=ExtResource("area")]
+stage_title = "Space Castle"
+fallback_name = "Quần đảo Tinh Vân"
+
+[node name="AreaNames" type="Node3D" parent="."]
+
+[node name="Return" parent="." instance=ExtResource("door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1, 37)
+id = "space_entry"
+target_stage = "res://levels/level_1/garden.tscn"
+target_door = "space_return"
+show_door_sprite = false
+destination_prompt = "F · Garden"
+
+[node name="WestCheckpoint" parent="." instance=ExtResource("checkpoint")]
+position = Vector3(-25, 1, 26)
+id = "space_crystal"
+
+[node name="Islands" type="Node3D" parent="."]
+
+[node name="Astral Regent" parent="." instance=ExtResource("boss")]
+position = Vector3(0, 1, -2)
+
+[node name="Guide" type="CanvasLayer" parent="."]
+layer = 24
+
+[node name="Hint" type="Label" parent="Guide"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 81.0
+offset_bottom = 102.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.88, 0.98, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.16, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1

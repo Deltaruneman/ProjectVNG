@@ -11,7 +11,7 @@ var _collision: StaticBody3D
 
 func _ready() -> void:
 	super._ready()
-	_prompt.text = "F: Kiểm tra vách tường"
+	_prompt.text = "F: Kiểm tra mép vực"
 	_prompt.font_size = 26
 	interacted.connect(_discover)
 	_wall = $ConcealedShelves

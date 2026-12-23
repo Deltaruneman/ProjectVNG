@@ -1,4 +1,5 @@
 extends EnemyCharacter
+const Spell := preload("res://scenes/enemies/spell_fx.gd")
 ## Castle-only evolved combat. Visual source scenes and Basement behavior stay native.
 signal defeated
 const TELEGRAPH = preload("res://scenes/enemies/castle/boss_telegraph.gd")
@@ -41,6 +42,7 @@ func _ready() -> void:
 	super._ready()
 	_motion=MOTION.new(self)
 	add_to_group("castle_elites")
+	preload("clockwork_frames.gd").install(sprite, anim_player, archetype)
 	setup_heavy_attack()
 	anim_player.animation_finished.connect(_on_animation_finished)
 	anim_player.play("idle")
@@ -201,6 +203,7 @@ func begin_action(next_action: String) -> void:
 		_warning.position=locked_direction*depth*0.5+Vector3.UP*0.05
 		_warning.rotation.y=atan2(locked_direction.x,locked_direction.z)
 	_warning.set_duration(windup_remaining)
+	Spell.play(self,Spell.CHARGE,global_position+Vector3.UP*1.1+locked_direction*0.5,2.6,tint,windup_remaining)
 
 func _start_strike() -> void:
 	_clear_warning()
@@ -213,6 +216,8 @@ func _start_strike() -> void:
 
 func show_attack_parry_cue(weapon_pixel: Vector2, impact_time: float) -> void:
 	if action != "crescent_wave" or is_heavy_attacking():
+		var size := sprite.texture.get_size()
+		weapon_pixel = size * Vector2(0.78, 0.25)
 		super.show_attack_parry_cue(weapon_pixel, impact_time)
 
 ## Called by the original visible animation impact track.
@@ -221,6 +226,14 @@ func attack() -> void:
 	_impact_fired=true
 	if uses_ranged_detection() and not can_cast_at(found_player,attack_range):return
 	impacts+=1
+	var point := global_position + Vector3.UP * 0.7
+	if action=="sun_lance":
+		for step in 4:
+			Spell.burst(get_parent(),point + locked_direction*attack_range*(step+0.5)/4.0,2.0,_tint())
+	elif action=="nova":
+		Spell.burst(get_parent(),point,8.7,_tint())
+	else:
+		Spell.burst(get_parent(),point+locked_direction*1.25,3.6,_tint())
 	match action:
 		"bone_fan":_fan(3,18,9.0)
 		"crescent_wave":_fan(3,13,8.0)
@@ -273,7 +286,8 @@ func _fan(count: int,degrees: float,speed: float) -> void:
 				return false
 			volley_contacts[id]=true
 			return true
-		bullet.get_node("Sprite3D").modulate=_tint()
+		bullet.get_node("Sprite3D").hide()
+		Spell.play(bullet,Spell.ORB,bullet.global_position,1.65,_tint())
 		register_projectile(bullet)
 		_owned.append(bullet)
 
@@ -373,7 +387,7 @@ func _can_stagger_from_damage() -> bool:
 	return super._can_stagger_from_damage()
 
 func _on_hurt_area_3d_hurt(direction: Vector3,damage: float) -> void:
-	if state==&"death" or is_heavy_attack_winding_up():return
+	if state==&"death" or blocks_windup_damage():return
 	var stagger:=_can_stagger_from_damage()
 	take_damage(damage)
 	if health<=0:_die();return

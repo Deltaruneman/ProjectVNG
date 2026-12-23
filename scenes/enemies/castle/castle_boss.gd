@@ -122,6 +122,9 @@ func _make_warning() -> void:
 	if action == "pillar": outline.setup_ring(1.8,Color(0.8,0.25,1.0))
 	elif action == "dash": outline.setup_rectangle(2.0,5.5,tint)
 	else: outline.setup_sector(attack_range,acos(0.35),tint)
+	outline.set_duration(_windup)
+	var spell := preload("res://scenes/enemies/spell_fx.gd")
+	spell.play(self,spell.CHARGE,global_position + Vector3.UP * 1.4,3.2,Color("c673ff") if action == "pillar" else tint,_windup)
 	_warning = outline
 	add_child(_warning)
 	_warning.top_level = true
@@ -137,6 +140,8 @@ func _make_warning() -> void:
 func impact(index: int) -> void:
 	if state not in [&"attack",&"cast"] or health <= 0 or is_skill_frozen() or _impacts.has(index): return
 	_impacts[index] = true
+	if action != "pillar":
+		BattleFX.skill_hit(self, global_position + Vector3.UP + attack_direction * 1.35, "lightning" if archetype=="nightborne" else "fire", attack_direction)
 	if action == "pillar":
 		_spawn_pillar(attack_target)
 		if enraged:

@@ -30,6 +30,10 @@ func run() -> void:
 	manager = root.get_node("GameManager")
 	root.get_node("SaveSystem").save_path = "user://chronos-summit-check.json"
 	manager.reset()
+	# The mist now arms on the near side of an unlocked tower and requires
+	# walking through it after the one-time conversation.
+	for flag in ["story_aside_night", "story_castle_b2", "story_aside_castle_b2", "story_garden_first_arrival_seen", "castle_b2_hall", "castle_b2_armory", "castle_b2_archives", "castle_b2_observatory", "castle_b2_sanctum"]:
+		manager.flags[flag] = true
 	var b2_scene := load(B2) as PackedScene
 	var summit_scene := load(SUMMIT) as PackedScene
 	if b2_scene == null or summit_scene == null:
@@ -46,26 +50,22 @@ func run() -> void:
 	check(mist.target_stage == SUMMIT and mist.target_door == "summit_from_b2", "existing mist gate retains summit IDs")
 	await place(mist.global_position + Vector3(0, 0.2, 1.4))
 	var dialogue := root.get_node("Dialogic")
-	var chose := false
 	for i in 360:
-		var choice = dialogue.Choices.get_choice_button(1)
-		if choice != null and choice.is_visible_in_tree() and not choice.disabled:
-			await ticks(30)
-			dialogue.Choices.select_choice(1)
-			await ticks(3)
-			if mist._accepted:
-				chose = true
-				break
-			continue
+		if mist._crossing_armed:
+			break
 		if dialogue.current_state == 1:
 			dialogue.Text.skip_text_reveal()
 		elif dialogue.current_state == 0 and dialogue.current_timeline != null:
 			dialogue.handle_next_event()
 		await ticks(1)
-	check(chose, "native mist dialogue Có transfers to Summit")
-	if not chose:
-		quit(1)
-		return
+	check(mist._crossing_armed, "mist arms after tower clearance and story")
+	Input.action_press("up")
+	for i in 60:
+		if manager.is_changing():
+			break
+		await ticks(1)
+	Input.action_release("up")
+	check(manager.is_changing(), "walking through the mist transfers to Summit")
 	stage = await loaded(SUMMIT)
 	if not is_instance_valid(stage):
 		return
@@ -74,7 +74,13 @@ func run() -> void:
 	hero.invincible = true
 	await ticks(26)
 	check(hero.global_position.z < -2.5 and not boss.active and hero.is_on_floor(), "safe grounded arrival on existing landing")
-	check(manager.checkpoint_stage == SUMMIT and manager.checkpoint_id == "castle_summit_start", "native arrival checkpoint")
+	var checkpoint := stage.get_node("ArrivalCheckpoint")
+	var landing: Vector3 = hero.global_position
+	await place(checkpoint.global_position + Vector3(0,0.1,1.2))
+	await ticks(5)
+	checkpoint.interacted.emit()
+	check(manager.checkpoint_stage == SUMMIT and manager.checkpoint_id == "castle_summit_start", "native Summit checkpoint activation")
+	await place(landing)
 	check(stage.marks.size() == 12 and not stage.minute_hand.visible, "12 hour switches and only hour hand before phase 2")
 	await capture("chronos-landing")
 	await walk(PackedVector3Array([hero.global_position, Vector3(0, 1.1, 4.4)]), "physical terrace-to-arena route")
@@ -90,8 +96,8 @@ func run() -> void:
 	await capture("chronos-day")
 	var area: Node = boss.get_node("Direction/HurtArea3D")
 	var before: float = boss.health
-	area.take_damage(Vector3.RIGHT, 5.0, hero)
-	check(is_equal_approx(boss.health, before - 5.0), "native hurt-area contact damages Chronos")
+	area.take_damage(Vector3.RIGHT, 0.1, hero)
+	check(is_equal_approx(boss.health, before - 0.1), "native hurt-area contact damages Chronos")
 	await _check_heavy()
 
 	var frozen_hour: float = boss.hour_angle()
@@ -116,8 +122,8 @@ func run() -> void:
 	check(boss._transition_type == &"form" and boss.anim_player.current_animation == &"day_to_night", "natural tick starts Day to Night")
 	check(not boss._effects.is_casting() and boss._effects._warnings.is_empty(), "form transition cancels a pending heavy and its warning")
 	before = boss.health
-	area.take_damage(Vector3.LEFT, 4.0, hero)
-	check(is_equal_approx(boss.health, before - 6.0), "exposed-core window takes 50 percent extra")
+	area.take_damage(Vector3.LEFT, 0.2, hero)
+	check(is_equal_approx(boss.health, before - 0.3), "exposed-core window takes 50 percent extra")
 	await ticks(175)
 	await capture("chronos-transform")
 	await ticks(76)
@@ -168,6 +174,10 @@ func run() -> void:
 	hero.invincible = true
 	boss._reset_statuses()
 	area.take_damage(Vector3.LEFT, boss.health - boss.max_health * 0.27, hero)
+	# Stage scaling can put 30% between display HP ticks (1.08 vs 1.1).
+	# Resolve the fractional remainder via a second normal hit.
+	if boss.phase == 2 and boss.health <= boss.max_health * 0.30 + 0.05:
+		area.take_damage(Vector3.LEFT, 0.1, hero)
 	check(boss.phase == 3 and boss._is_broken((boss.hour + 3) % 12), "HP phase 3 enables broken markers")
 	var minute_before: float = boss._minute
 	await ticks(5)
@@ -202,12 +212,15 @@ func run() -> void:
 	check(save.checkpoint_progress.collected_exp_points.has("floor_clear:castle_summit"), "checkpoint rewind retains the earned reward")
 	await capture("chronos-victory")
 	await finish_story("story_chronos_ending")
-	var ending := stage.get_node("FinalEnding")
-	for i in 1500:
-		if ending._exit_button.visible:
-			break
-		await ticks(1)
-	check(ending._exit_button.visible, "ending reaches the exit button")
+	stage = await loaded("res://levels/level_1/garden.tscn")
+	if not is_instance_valid(stage):
+		return
+	check(manager.checkpoint_id == "garden_start" and manager.checkpoint_stage == stage.scene_file_path, "Garden is the post-Chronos checkpoint")
+	check(stage.player.time_core.unlocked(), "Chronos grants the core on Garden arrival")
+	check(not stage.get_node("Transitions/SpaceGate").is_locked(), "Space Castle opens after Chronos")
+	check(not stage.get_node("Transitions/SealedGate").transition_enabled, "fourth gate stays sealed")
+	check(not stage.has_node("FarmZone/Fence") and not stage.has_node("FarmZone/FenceCollision"), "farm fence and body removed")
+	await capture("garden-after-chronos")
 	manager.change_stage(SUMMIT, "summit_from_b2", true)
 	stage = await loaded(SUMMIT)
 	if not is_instance_valid(stage):
@@ -266,7 +279,7 @@ func _check_heavy() -> void:
 	await ticks(54)
 	check(is_equal_approx(hero.health, health_before) and is_instance_valid(boss._parry_cue), "flash appears before native damage")
 	await ticks(15)
-	check(is_equal_approx(hero.health, health_before - hero.max_health * 0.30), "standing inside takes one 30 percent Day impact")
+	check(is_equal_approx(hero.health, health_before - preload("res://scripts/combat_stats.gd").damage(hero.max_health * 0.30 * preload("res://scripts/castle_mob_balance.gd").multiplier(boss))), "standing inside takes one stage-scaled 30 percent Day impact")
 	for i in 90:
 		if hero.fsm.current_state == hero.fsm.states.idle:
 			break

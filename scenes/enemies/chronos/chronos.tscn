@@ -1,49 +1,47 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://btkgurydvmggf"]
 
-[ext_resource type="Script" path="res://scenes/enemies/chronos/chronos.gd" id="boss"]
-[ext_resource type="Script" path="res://scripts/hurt_area_3d.gd" id="hurt"]
-[ext_resource type="AnimationLibrary" path="res://scenes/enemies/chronos/chronos_anims.tres" id="animations"]
-[ext_resource type="Texture2D" path="res://assets/bosses/chronos/chronos_body.png" id="body_atlas"]
+[ext_resource type="AnimationLibrary" uid="uid://bvw3ul2xbj7gx" path="res://scenes/enemies/chronos/chronos_anims.tres" id="animations"]
+[ext_resource type="Texture2D" uid="uid://dqy58hrwdo2ga" path="res://assets/bosses/chronos/chronos_body.png" id="body_atlas"]
+[ext_resource type="Script" uid="uid://drxyaky1ama3e" path="res://scenes/enemies/chronos/chronos.gd" id="boss"]
+[ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="hurt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("body_atlas")
+region = Rect2(0, 0, 96, 96)
+filter_clip = true
 
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 1.15
 height = 2.65
 
-[sub_resource type="AtlasTexture" id="idle_texture"]
-atlas = ExtResource("body_atlas")
-region = Rect2(0, 0, 96, 96)
-filter_clip = true
-
-[node name="Chronos Thiên Đồng" type="CharacterBody3D" groups=["bosses"]]
+[node name="Chronos Thiên Đồng" type="CharacterBody3D" unique_id=487701263 groups=["bosses"]]
 collision_layer = 8
-collision_mask = 1
 script = ExtResource("boss")
-max_health = 180
 exp_point_drop = 0
 
-[node name="Sprite3D" type="Sprite3D" parent="."]
-position = Vector3(0, 1.55, 0)
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1085264115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 pixel_size = 0.065
 billboard = 1
 alpha_cut = 1
 texture_filter = 0
-texture = SubResource("idle_texture")
+texture = SubResource("AtlasTexture_0")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1786668148]
 callback_mode_process = 0
 libraries/ = ExtResource("animations")
 
-[node name="Direction" type="Node3D" parent="."]
+[node name="Direction" type="Node3D" parent="." unique_id=1020790608]
 
-[node name="HurtArea3D" type="Area3D" parent="Direction"]
-position = Vector3(0, 1.325, 0)
+[node name="HurtArea3D" type="Area3D" parent="Direction" unique_id=670474468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.325, 0)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("hurt")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D" unique_id=441708939]
 shape = SubResource("body")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 1.325, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=622601581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.325, 0)
 shape = SubResource("body")

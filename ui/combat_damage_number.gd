@@ -35,7 +35,7 @@ static func show_hit(actor: Node3D, lost_health: float, critical := false) -> vo
 	var label := new()
 	label.name = "DamageNumber"
 	label.is_critical = critical
-	label.text = STATS.text(lost_health) + ("!" if critical else "")
+	label.text = str(maxi(1, STATS.whole(lost_health))) + ("!" if critical else "")
 	label.anchor = point
 	label.lane = float(layer.get_meta("hit_sequence", 0) % 3 - 1) * 12.0
 	layer.set_meta("hit_sequence", int(layer.get_meta("hit_sequence", 0)) + 1)

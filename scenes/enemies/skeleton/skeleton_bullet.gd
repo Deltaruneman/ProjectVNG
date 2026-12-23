@@ -8,7 +8,11 @@ var _consumed := false
 func _ready() -> void:
 	$HitArea3D.hitted.connect(_on_hitted)
 	body_entered.connect(_on_body_entered)
-	get_tree().create_timer(lifetime, false).timeout.connect(queue_free)
+	var expiry := Timer.new()
+	expiry.one_shot = true
+	add_child(expiry)
+	expiry.timeout.connect(queue_free)
+	expiry.start(lifetime)
 
 
 func _on_hitted(area: Area3D) -> void:
@@ -35,6 +39,7 @@ func parry_from_player(_player: Node3D) -> void:
 	if _reflected:
 		return
 	_reflected = true
+	remove_from_group("hostile_projectiles")
 	var speed := maxf(linear_velocity.length(), 1.0)
 	var reverse := -linear_velocity
 	if reverse.length_squared() < 0.0001:

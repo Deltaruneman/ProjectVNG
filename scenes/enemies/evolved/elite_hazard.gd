@@ -10,7 +10,6 @@ var tint := Color("8bdfed")
 var elapsed := 0.0
 var impacted := false
 var warning: MeshInstance3D
-var _flash: MeshInstance3D
 
 func _ready() -> void:
 	add_to_group("castle_elite_hazards")
@@ -37,7 +36,7 @@ func _physics_process(delta: float) -> void:
 		if elapsed >= warning_time:
 			impacted = true # Latch before re-entrant parry callbacks.
 			warning.hide()
-			_show_flash()
+			preload("res://scenes/enemies/spell_fx.gd").burst(get_parent(),global_position+Vector3.UP*0.5,radius*3.25,tint)
 			var player := get_tree().get_first_node_in_group("player") as Player
 			if player != null and player.health > 0:
 				var offset := player.global_position-global_position
@@ -47,19 +46,3 @@ func _physics_process(delta: float) -> void:
 						player.get_node("Direction/HurtArea3D").take_damage(Vector3(offset.x,0,offset.z).normalized(),damage,source)
 	elif elapsed >= warning_time+0.18:
 		queue_free()
-
-func _show_flash() -> void:
-	_flash = MeshInstance3D.new()
-	var disk := CylinderMesh.new()
-	disk.top_radius=radius
-	disk.bottom_radius=radius
-	disk.height=0.035
-	_flash.mesh=disk
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color=Color(tint,0.35)
-	mat.emission_enabled=true
-	mat.emission=tint
-	_flash.material_override=mat
-	add_child(_flash)

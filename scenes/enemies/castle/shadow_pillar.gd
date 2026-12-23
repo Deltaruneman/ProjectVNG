@@ -13,6 +13,7 @@ var _sprite: Sprite3D
 func _ready() -> void:
 	var outline := TELEGRAPH.new()
 	outline.setup_ring(radius,Color(0.72,0.3,1.0))
+	outline.set_duration(warning_seconds + 0.34)
 	_warning = outline
 	_warning.position.y = 0.05
 	add_child(_warning)
@@ -33,16 +34,17 @@ func _physics_process(delta: float) -> void:
 		return
 	# Freeze also suspends an already warned spell; it never expires invisibly.
 	if source.is_skill_frozen(): return
-	if elapsed < warning_seconds: _warning.advance(delta)
+	if not impacted: _warning.advance(delta)
 	elapsed += delta
 	if elapsed < warning_seconds: return
-	_warning.hide()
 	_sprite.show()
 	var frame := mini(15,int((elapsed-warning_seconds)/0.085)) + 48
 	_sprite.region_rect = Rect2((frame%8)*140,(frame/8)*93,140,93)
 	# The first four frames gather energy; damage coincides with the rising pillar.
 	if not impacted and elapsed >= warning_seconds + 0.34:
 		impacted = true
+		_warning.hide()
+		preload("res://scenes/enemies/spell_fx.gd").burst(self,global_position + Vector3.UP,5.4,Color("cb7aff"))
 		var player := get_tree().get_first_node_in_group("player") as Player
 		if player != null and player.health > 0 and absf(player.global_position.y-global_position.y) < 1.5:
 			var offset := player.global_position-global_position

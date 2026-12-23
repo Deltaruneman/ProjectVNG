@@ -325,7 +325,7 @@ func _update_hud() -> void:
 			title = "Thử chông" if step == Lesson.SPIKE else "Thử lava"
 			hint = "Rời ô để tiếp tục." if _extras.trap_hit(_trial_kind()) else "Theo dấu, dẫm ô rồi bước ra."
 		Lesson.SECRET:
-			title = "Tường nứt"
+			title = "Khe nứt phát sáng"
 			hint = "Theo dấu tím. Đánh vào vết nứt."
 			action = "attack"
 			if _extras.wall_open():

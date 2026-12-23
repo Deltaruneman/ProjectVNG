@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level_1/space_castle/regent.gd" id="ai"]
+[ext_resource type="Script" path="res://scripts/hurt_area_3d.gd" id="hurt"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 1.03
+height = 2.8
+
+[node name="Astral Regent" type="CharacterBody3D" groups=["bosses"]]
+collision_layer = 8
+script = ExtResource("ai")
+max_health = 175.0
+attack_damage = 1.6
+exp_point_drop = 0
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+position = Vector3(0, 1.75, 0)
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Direction" type="Node3D" parent="."]
+
+[node name="HurtArea3D" type="Area3D" parent="Direction"]
+position = Vector3(0, 1.4, 0)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("hurt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Direction/HurtArea3D"]
+shape = SubResource("body")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("body")

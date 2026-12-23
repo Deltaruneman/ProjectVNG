@@ -1,4 +1,5 @@
 extends Node3D
+const Spell := preload("res://scenes/enemies/spell_fx.gd")
 
 const SPRITES := preload("res://assets/bosses/chronos/chronos_effects.tres")
 const WARN := preload("res://scenes/enemies/castle/boss_telegraph.gd")
@@ -96,6 +97,7 @@ func start_attack(action: StringName, hour: float, minute: float) -> String:
 			caption = "Thời Gian Rối Loạn · Nửa sọc gây sát thương, nửa chấm làm chậm"
 	for warning in _warnings:
 		warning.set_duration(_windup)
+	Spell.play(boss,Spell.CHARGE,boss.global_position + Vector3.UP * 2,4.3,NIGHT if boss.night else DAY,_windup)
 	# The first warning pose begins immediately; the release pose follows the tell.
 	if action == &"heavy":
 		boss.play_heavy_pose()
@@ -155,6 +157,10 @@ func resolve_heavy_impact() -> void:
 
 
 func _resolve_cast() -> void:
+	if cast_name in [&"freeze", &"midnight", &"chaos", &"noon"]:
+		Spell.play(self,Spell.CLOCK,global_position+Vector3.UP*1.25,10.0,NIGHT if boss.night else DAY,1.45)
+	else:
+		Spell.burst(self,boss.global_position+Vector3.UP,5.4,NIGHT if boss.night else DAY)
 	_clear_warnings()
 	boss.play_attack_pose(cast_name not in [&"solar", &"sweep"])
 	match cast_name:
@@ -168,6 +174,7 @@ func _resolve_cast() -> void:
 			_solar_gears()
 		&"meteor":
 			for point in _targets:
+				Spell.burst(self,point+Vector3.UP*0.6,4.2,DAY)
 				if flat_distance(hero.global_position, point) <= 1.35:
 					boss.strike(0.15)
 		&"noon":

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/base_character.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://2euugfy3lnlf" path="res://scenes/player/player.gd" id="2_player"]
-[ext_resource type="Texture2D" path="res://assets/characters/elemental/default_tier1_v2.png" id="3_sheet"]
+[ext_resource type="Texture2D" uid="uid://dsk6h18xqlglh" path="res://assets/characters/elemental/default_tier1_v2.png" id="3_sheet"]
 [ext_resource type="AnimationLibrary" uid="uid://blgio7o0e5eqa" path="res://scenes/player/player_anims.tres" id="4_anims"]
 [ext_resource type="Script" uid="uid://bytwgpxy1wbb3" path="res://scenes/player/states/idle.gd" id="5_idle"]
 [ext_resource type="Script" uid="uid://coy8holsj103m" path="res://scripts/hurt_area_3d.gd" id="5_ugbui"]
@@ -23,10 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://b1lscpg7tjenr" path="res://ui/hud.tscn" id="22_yj68g"]
 [ext_resource type="Script" uid="uid://wktq6d6j2o0p" path="res://scenes/player/states/wind_ultimate.gd" id="23_windult"]
 [ext_resource type="Script" uid="uid://je65qe8if51b" path="res://scenes/player/states/stamina_exhausted.gd" id="24_stamina_exhausted"]
-
-[ext_resource type="Script" path="res://scenes/player/player_visibility.gd" id="25_visibility"]
-
-[ext_resource type="Script" path="res://scenes/player/elemental_appearance.gd" id="26_appearance"]
+[ext_resource type="Script" uid="uid://ci10u4a5a1mhy" path="res://scenes/player/player_visibility.gd" id="25_visibility"]
+[ext_resource type="Script" uid="uid://dl743fpuq12mr" path="res://scenes/player/elemental_appearance.gd" id="26_appearance"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xnqru"]
 radius = 0.6
@@ -46,7 +44,7 @@ collision_layer = 2
 collision_mask = 9
 floor_max_angle = 0.87266463
 script = ExtResource("2_player")
-movement_speed = 8.0
+movement_speed = 10.0
 gravity = 26.0
 max_health = 5.0
 dash_speed = 15.0
@@ -152,10 +150,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
 
 [node name="Hud" parent="." index="6" unique_id=1949566559 instance=ExtResource("22_yj68g")]
 
-[node name="PlayerVisibility" type="Node" parent="." index="7"]
+[node name="PlayerVisibility" type="Node" parent="." index="7" unique_id=1516388173]
 script = ExtResource("25_visibility")
 
-[node name="ElementalAppearance" type="Node" parent="." index="8"]
+[node name="ElementalAppearance" type="Node" parent="." index="8" unique_id=1808924714]
 script = ExtResource("26_appearance")
 
 [connection signal="hurt" from="Direction/HurtArea3D" to="." method="_on_hurt_area_3d_hurt"]

@@ -10,6 +10,32 @@ var _duration := 0.65
 var _glow: MeshInstance3D
 var _chevrons: Array[MeshInstance3D] = []
 var _rune: Sprite3D
+var _surface: ShaderMaterial
+const MARKS := preload("res://scenes/enemies/threat_marks.png")
+
+
+static func surface(span: Vector2, shape: int, tint: Color, angle := PI) -> PlaneMesh:
+	var plane := PlaneMesh.new()
+	plane.size = span
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://scenes/enemies/attack_warning.gdshader")
+	mat.set_shader_parameter("marks", MARKS)
+	mat.set_shader_parameter("span", span)
+	mat.set_shader_parameter("shape", shape)
+	mat.set_shader_parameter("half_angle", angle)
+	mat.set_shader_parameter("tint", tint)
+	plane.material = mat
+	return plane
+
+
+func _add_surface(span: Vector2, shape: int, tint: Color, angle := PI) -> void:
+	var layer := MeshInstance3D.new()
+	var plane := surface(span,shape,tint,angle)
+	layer.mesh = plane
+	layer.position.y = -0.002
+	layer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(layer)
+	_surface = plane.material
 
 func setup_rectangle(width: float,depth: float,tint: Color) -> void:
 	var outline := ImmediateMesh.new()
@@ -33,16 +59,7 @@ func setup_rectangle(width: float,depth: float,tint: Color) -> void:
 		mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mark)
 		_chevrons.append(mark)
-	var fill := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(width-STROKE*2,depth-STROKE*2)
-	fill.mesh = plane
-	var shade := _material.duplicate() as StandardMaterial3D
-	shade.albedo_color = Color(tint.r*0.7,tint.g*0.5,tint.b*0.5,0.1)
-	shade.emission_energy_multiplier = 0.1
-	fill.material_override = shade
-	fill.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(fill)
+	_add_surface(Vector2(width,depth),2,tint)
 	advance(0)
 
 func setup_ring(radius: float,tint: Color) -> void:
@@ -50,6 +67,7 @@ func setup_ring(radius: float,tint: Color) -> void:
 	outline.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	_arc(outline,radius,-PI,PI,64)
 	_etch(outline,radius,-PI,PI,16)
+	_add_surface(Vector2.ONE*radius*2.0,0,tint)
 	_finish(outline,tint)
 
 func setup_sector(radius: float,half_angle: float,tint: Color) -> void:
@@ -57,6 +75,7 @@ func setup_sector(radius: float,half_angle: float,tint: Color) -> void:
 	outline.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	_arc(outline,radius,-half_angle,half_angle,32)
 	_etch(outline,radius,-half_angle,half_angle,9)
+	_add_surface(Vector2.ONE*radius*2.0,1,tint,half_angle)
 	_stroke(outline,Vector3.ZERO,Vector3(-sin(half_angle),0,cos(half_angle))*radius)
 	_stroke(outline,Vector3.ZERO,Vector3(sin(half_angle),0,cos(half_angle))*radius)
 	_finish(outline,tint)
@@ -139,6 +158,8 @@ func advance(delta: float) -> void:
 	_material.emission_energy_multiplier = lerpf(0.65,1.05,strength)
 
 	var progress := clampf(_charge_elapsed/_duration,0,1)
+	if _surface:
+		_surface.set_shader_parameter("progress",progress)
 	for index in _chevrons.size():
 		var material := _chevrons[index].material_override as StandardMaterial3D
 		var charge := smoothstep(float(index)*0.22,float(index)*0.22+0.4,progress)

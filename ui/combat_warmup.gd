@@ -4,6 +4,9 @@ signal progressed(completed: int, total: int)
 const FX := preload("res://scenes/player/battle_vfx.gd")
 const PIXEL_EFFECTS := [
 	"melee/sword-slash", "melee/spear-sweep",
+	"nature/leaf-storm", "fire/fire-ring", "arcane/mana-burst",
+	"ice/frost-breath", "ice/snowflake-burst",
+	"lightning/zap-hit", "lightning/lightning-strike", "lightning/thunderclap",
 	"impacts/hit-spark", "impacts/impact-frame", "impacts/parry",
 	"spawn/poof", "spawn/soul-rise", "spawn/respawn-beam", "pickups/collect-burst",
 	"arcane/spell-charge", "ice/frost-nova", "lightning/electrified", "status/slowed",
@@ -12,9 +15,9 @@ const PIXEL_EFFECTS := [
 const PVFX_EFFECTS := [
 	"smoke/dash-dust", "status/burning-aura", "status/frozen-chill", "ice/freeze-encase",
 	"wind/wind-blade", "wind/whirlwind", "wind/wind-gust", "explosions/fire-nova",
-	"explosions/big-explosion", "fire/lava-burst", "fire/fire-pillar", "fire/meteor-strike",
-	"ice/frost-breath", "ice/ice-spike", "lightning/static-burst",
-	"lightning/lightning-strike", "lightning/chain-lightning", "impacts/shockwave-ring", "shadow/void-implosion",
+	"fire/lava-burst", "fire/fire-pillar", "fire/meteor-strike",
+	"ice/ice-spike", "lightning/static-burst",
+	"lightning/lightning-strike", "impacts/shockwave-ring",
 ]
 const SOUNDS := [
 	"Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg",

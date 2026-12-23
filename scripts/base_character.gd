@@ -1,6 +1,7 @@
 class_name BaseCharacter
 extends CharacterBody3D
 
+const DAMAGE_STATS := preload("res://scripts/combat_stats.gd")
 const DAMAGE_NUMBERS := preload("res://ui/combat_damage_number.gd")
 
 ## The Y-axis rotation of the Direction node for each facing direction. A character's front is its
@@ -224,7 +225,8 @@ func take_damage(damage: float) -> void:
 	if invincible:
 		return
 	var previous_health := health
-	health -= damage
+	var loss := DAMAGE_STATS.damage(damage)
+	health = 0.0 if is_equal_approx(health, loss) else health - loss
 	show_damage_number(previous_health - health)
 
 func show_damage_number(lost_health: float) -> void:

@@ -32,7 +32,7 @@ Bạn bắt đầu với **1 SP** và nhận **1 SP mỗi lần lên cấp**. Ch
 
 Mỗi hệ có ba nội tại, mỗi nội tại có ba bậc giá 1 SP mỗi bậc. Ngoài nâng sát thương Z, Gió tăng tốc chạy và giúp hồi lướt khi kích dấu, Lửa tăng sát thương đòn thường lên mục tiêu cháy hoặc ít máu, Băng tăng thời gian đỡ và tạo giáp khi kích dấu, Sét tăng chí mạng và giúp hồi Z/X khi đánh chí mạng. Kích dấu bằng cách đánh trúng với Z rồi dùng đòn thường hoặc kỹ năng gây sát thương trong 4 giây.
 
-Từ cấp 2 đến 9, mỗi cấp tự cộng 5 HP tối đa và 1,5 sức đánh. Xem chỉ số ở trang Nhân vật. Hoàn điểm để đổi hệ vẫn giữ phần tăng theo cấp.
+Từ cấp 2 đến 9, mỗi cấp tự cộng 5 HP tối đa. Sức đánh tăng 2 ở cấp chẵn và 1 ở cấp lẻ. Sát thương được làm tròn đến đơn vị HP sau khi tính các hệ số và phần hấp thụ. Xem chỉ số ở trang Nhân vật. Hoàn điểm để đổi hệ vẫn giữ phần tăng theo cấp.
 
 ## Điều khiển
 

@@ -67,9 +67,13 @@ var _pursuit_path := PackedVector3Array()
 var _pursuit_index := 1
 var _pursuit_refresh := 0.0
 var _pursuit_goal := Vector3.INF
+## Keep the committed swing and its stun resistance, but accept HP loss.
+@export var damageable_heavy_windup := false
 var _heavy_attack_enabled := false
 var _heavy_attack_remaining := HEAVY_ATTACK_INTERVAL
 var _heavy_attack_windup := false
+var _heavy_tell: MeshInstance3D
+var _heavy_contact := 0.0
 var _heavy_attack_reach := 0.0
 var _heavy_attack_direction := Vector3.ZERO
 var _parry_cue: AnimatedSprite3D
@@ -322,6 +326,11 @@ func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _du
 func _process(delta: float) -> void:
 	_update_player_awareness(delta)
 	_update_parry_cue()
+	if is_instance_valid(_heavy_tell):
+		if not is_heavy_attack_winding_up() or health <= 0 or anim_player.current_animation != HEAVY_ATTACK_ANIMATION:
+			_clear_heavy_tell()
+		else:
+			_heavy_tell.advance(maxf(0.0, anim_player.current_animation_position - _heavy_tell._charge_elapsed))
 	if _heavy_attack_enabled and not is_heavy_attacking() and is_instance_valid(found_player) and found_player.health > 0:
 		_heavy_attack_remaining = maxf(0.0, _heavy_attack_remaining - delta)
 	_update_skill_slow(delta)
@@ -388,6 +397,10 @@ func is_heavy_attacking() -> bool:
 	return _heavy_attack_enabled and get("state") == HEAVY_ATTACK_ANIMATION
 
 
+func blocks_windup_damage() -> bool:
+	return is_heavy_attack_winding_up() and not damageable_heavy_windup
+
+
 func is_heavy_attack_winding_up() -> bool:
 	return _heavy_attack_windup and is_heavy_attacking()
 
@@ -415,7 +428,31 @@ func update_heavy_attack(can_start: bool, reach: float) -> bool:
 	stop_horizontal()
 	anim_player.speed_scale = 1.0
 	anim_player.play(HEAVY_ATTACK_ANIMATION)
+	_clear_heavy_tell()
+	var clip := anim_player.get_animation(HEAVY_ATTACK_ANIMATION)
+	_heavy_contact = clip.length
+	for track in clip.get_track_count():
+		if clip.track_get_type(track) != Animation.TYPE_METHOD:
+			continue
+		for key in clip.track_get_key_count(track):
+			if clip.method_track_get_name(track,key) == &"heavy_attack_impact":
+				_heavy_contact = clip.track_get_key_time(track,key)
+				break
+	_heavy_tell = preload("res://scenes/enemies/castle/boss_telegraph.gd").new()
+	_heavy_tell.name = "HeavyTell"
+	_heavy_tell.setup_sector(reach,acos(0.3),Color("ff784b"))
+	_heavy_tell.set_duration(_heavy_contact)
+	add_child(_heavy_tell)
+	_heavy_tell.position.y = 0.055
+	_heavy_tell.rotation.y = atan2(_heavy_attack_direction.x,_heavy_attack_direction.z)
 	return true
+
+
+func _clear_heavy_tell() -> void:
+	if is_instance_valid(_heavy_tell):
+		_heavy_tell.hide()
+		_heavy_tell.queue_free()
+		_heavy_tell = null
 
 
 func show_attack_parry_cue(weapon_pixel: Vector2, impact_time: float) -> void:
@@ -465,6 +502,7 @@ func heavy_attack_impact() -> void:
 		return
 	_parry_cue_impact_time = 0.0
 	_heavy_attack_windup = false
+	_clear_heavy_tell()
 	if health <= 0.0 or not can_cast_at(found_player, _heavy_attack_reach):
 		return
 	var offset := found_player.global_position - global_position
@@ -480,6 +518,7 @@ func cancel_heavy_attack() -> void:
 	if not is_heavy_attacking():
 		return
 	_heavy_attack_windup = false
+	_clear_heavy_tell()
 	set("state", &"idle")
 	anim_player.play(&"idle")
 
@@ -648,7 +687,7 @@ func has_hurt_animation() -> bool:
 
 
 func _can_stagger_from_damage() -> bool:
-	return damage_stagger_enabled and not _skill_burn_applying
+	return damage_stagger_enabled and not _skill_burn_applying and not is_heavy_attack_winding_up()
 
 
 ## Speed up this playback only. Parry and stun keep the authored animation.
@@ -658,9 +697,9 @@ func _play_damage_flinch() -> void:
 
 
 func take_damage(damage: float) -> void:
-	if is_heavy_attack_winding_up():
+	if blocks_windup_damage():
 		return
-	if damage > 0.0:
+	if damage > 0.0 and not is_heavy_attack_winding_up():
 		cancel_heavy_attack()
 	var previous_health := health
 	super.take_damage(damage)
@@ -724,6 +763,7 @@ func _enter_parry_hurt(_direction: Vector3) -> void:
 
 
 func register_projectile(projectile: Node) -> void:
+	projectile.add_to_group("hostile_projectiles")
 	for area in projectile.find_children("*", "HitArea3D", true, false):
 		area.attacker = self
 

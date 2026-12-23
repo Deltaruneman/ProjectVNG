@@ -2,8 +2,10 @@ extends "res://tests/weapon_combo_check.gd"
 
 # Run in a tools/run_visual_trial.ps1 copy at --fixed-fps 60.
 const STATS := preload("res://scripts/combat_stats.gd")
-const BASE := {"starter_blade": 10, "sword": 13, "axe": 25, "spear": 15, "dagger": 10}
-const ICE_Z := {"sword": 16.5, "axe": 42.5, "spear": 17.5, "dagger": 15.0}
+const BASE := {"starter_blade": 10, "sword": 11, "axe": 19, "spear": 12, "dagger": 10}
+const DESCRIPTIONS := preload("res://ui/skill_descriptions.gd")
+const ICE_Z := {"sword": 13, "axe": 23, "spear": 13, "dagger": 12}
+const ICE_POWER := {"sword": 12.5, "axe": 22.5, "spear": 13.0, "dagger": 12.0}
 const TICKS := 1200
 
 
@@ -59,11 +61,13 @@ func run_tuning() -> void:
 		GameManager.equip_item(items[kind])
 		await frames(4)
 		var power := player.scaled_skill_damage(player.skill_attack_power())
-		check(is_equal_approx(STATS.amount(power), ICE_Z[kind]), kind + " skill power includes half gear and full resonance")
+		check(is_equal_approx(STATS.amount(power), ICE_POWER[kind]), kind + " skill power includes half gear and full resonance")
+		var z_preview := DESCRIPTIONS.describe("active_ice_1", player)
+		check(z_preview.contains("Sát thương: %d (" % ICE_Z[kind]), kind + " Ice Z preview is whole")
 		dummy.global_position = player.global_position + player.get_skill_aim_direction() * 1.6
 		var hp := dummy.health
 		player.cast_active_skill("active_ice_2")
-		check(is_equal_approx(STATS.amount(hp - dummy.health), 2.0 * ICE_Z[kind]), kind + " Ice X hit")
+		check(is_equal_approx(STATS.amount(hp - dummy.health), 2.0 * ICE_POWER[kind]), kind + " Ice X hit")
 	# Let Z hit without an existing combo mark, then measure the marked X separately.
 	for kind: String in ICE_Z:
 		GameManager.equip_item(items[kind])
@@ -73,7 +77,7 @@ func run_tuning() -> void:
 		player._begin_skill_aim("skill")
 		player._finish_skill_aim("skill")
 		await frames(36)
-		check(is_equal_approx(STATS.amount(hp - dummy.health), ICE_Z[kind]), kind + " Ice Z projectile hit")
+		check(is_equal_approx(STATS.amount(hp - dummy.health), float(ICE_Z[kind])), kind + " Ice Z projectile hit")
 		player.cast_active_skill("active_ice_2")
 		print("BAL ", kind, " Ice Z + marked X=", STATS.amount(hp - dummy.health))
 		await frames(90)
@@ -121,8 +125,9 @@ func measure(dummy: EnemyCharacter, kind: String, rank: int) -> void:
 		check(first_chain_hits == 3, "dagger hits three times before first finisher cooldown")
 	check(hits > 0 and valid, kind + " contacts deal normal or critical damage")
 	check(valid_numbers, "%s popups match actual attacks including %d crits" % [kind, crits])
-	if rank == 0 and kind != "starter_blade":
-		check(dps >= 32 and dps <= 39, kind + " base single-target DPS in tuning range")
+	if kind != "starter_blade":
+		var in_range := (dps >= 25 and dps <= 30) if rank == 0 else (dps >= 45 and dps < 65)
+		check(in_range, "%s level %d sustained DPS in tuning range" % [kind, rank + 1])
 	await frames(60)
 	player.position = Vector3.ZERO
 	camera.position = Vector3(0, 8, 8)

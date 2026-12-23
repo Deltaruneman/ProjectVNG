@@ -70,10 +70,10 @@ func run() -> void:
 	check(hud._input_key_labels[hud.DASH_SLOT].text == "Shift", "default dash key is legible")
 	check(hud._skill_slot_panels[0].modulate.a < hud._skill_slot_panels[hud.DASH_SLOT].modulate.a, "unlearned slot is dimmer than dash")
 	check(numbers().is_empty(), "initialization emits no damage")
-	check(STATS.text(1) == "10" and STATS.text(0.5) == "5" and STATS.text(0.125) == "1.25", "whole/fractional damage use same scale without truncation")
+	check(STATS.text(1) == "10" and STATS.text(0.5) == "5" and STATS.text(0.125) == "1" and STATS.text(0.15) == "2", "display rounds to nearest point with ties up")
 	player.invincible = false
-	player.get_node("Direction/HurtArea3D").take_damage(Vector3.RIGHT, 0.5)
-	check(player.health == 4.5 and hud._label.text == "45 / 50", "actual received half-unit hit removes five displayed HP")
+	player.get_node("Direction/HurtArea3D").take_damage(Vector3.RIGHT, 0.47)
+	check(player.health == 4.5 and hud._label.text == "45 / 50", "received 4.7 damage removes five displayed HP")
 	check(numbers().size() == 1 and numbers()[0].text == "5", "received actual damage appears exactly once")
 	check(numbers()[0].get_theme_color("font_color") == Color("ff625a"), "Player damage red")
 	check(numbers()[0].get_theme_font_size("font_size") == 12, "normal hits use compact text")
@@ -90,9 +90,9 @@ func run() -> void:
 	player.potion_shield_remaining = 8
 	player.fsm.states.idle.take_damage(1)
 	check(player.health == 5 and numbers().is_empty(), "full potion absorption emits no HP damage")
-	player.potion_shield_health = 0.5
-	player.fsm.states.idle.take_damage(1)
-	check(player.health == 4.5 and numbers().size() == 1 and numbers()[0].text == "5", "partial absorption displays only HP actually lost")
+	player.potion_shield_health = 0.57
+	player.fsm.states.idle.take_damage(1.04)
+	check(player.health == 4.5 and numbers().size() == 1 and numbers()[0].text == "5", "round after partial absorption, 10.4 minus 5.7 costs 5 HP")
 	clear_numbers()
 	player.fsm.change_state(player.fsm.states.parry)
 	await frames(2)
@@ -122,13 +122,15 @@ func run() -> void:
 	add_child(hit)
 	hit.attacker = player
 	hit.is_critical = true
-	hit.damage = 2.6
+	hit.damage = 2.55
 	var hurt := dummy.get_node("Direction/HurtArea3D") as HurtArea3D
 	dummy.invincible = true
 	hit.hit(hurt)
 	check(numbers().is_empty() and not hurt.is_critical, "blocked crit produces no feedback or stale flag")
 	dummy.invincible = false
+	before = dummy.health
 	hit.hit(hurt)
+	check(is_equal_approx(before - dummy.health, 2.6), "25.5 critical damage removes 26 HP")
 	check(numbers().size() == 1 and numbers()[0].text == "26!" and not hurt.is_critical, "crit marks confirmed loss once and restores context")
 	var crit := numbers()[0] as Label
 	check(crit.scale.x > 1.3 and crit.get_theme_color("font_color") == Color("ffad32"), "crit pops in orange")
@@ -136,9 +138,16 @@ func run() -> void:
 	await frames(15)
 	check(crit.scale == Vector2.ONE and crit.get_theme_font_size("font_size") == 14, "crit settles after 0.2 s")
 	hit.is_critical = false
+	hit.damage = 2.64
+	before = dummy.health
 	hit.hit(hurt)
+	check(is_equal_approx(before - dummy.health, 2.6), "26.4 normal damage removes 26 HP")
 	check(numbers().size() == 2 and numbers()[1].text == "26", "equal noncritical damage stays plain")
 	hit.free()
+	clear_numbers()
+	before = dummy.health
+	dummy.take_damage(0.03)
+	check(is_equal_approx(before - dummy.health, 0.1) and numbers().size() == 1 and numbers()[0].text == "1", "sub-point damage remains a single visible HP")
 	clear_numbers()
 	dummy.take_damage(0.5)
 	var number := numbers()[0] as Label
@@ -160,7 +169,7 @@ func run() -> void:
 	victim.position = Vector3.LEFT * 2
 	victim.health = 0.25
 	victim.take_damage(999)
-	check(numbers().size() == 1 and numbers()[0].text == "2.5", "lethal overkill displays only remaining HP lost")
+	check(numbers().size() == 1 and numbers()[0].text == "3" and victim.health == 0, "overkill rounds only the lost HP on a legacy fractional target")
 	clear_numbers()
 	for i in 100: player.show_damage_number(0.1)
 	check(numbers().size() == 64, "same-frame100hit burst capped at64labels")
@@ -186,7 +195,7 @@ func run() -> void:
 	check(DESCRIPTIONS.describe("ultimate_fire_2",player).contains("100 HP") and DESCRIPTIONS.describe("ultimate_fire_2",player).contains("100 Nộ"), "HP cost scaled; rage unchanged")
 	var catalog := preload("res://scripts/item_catalog.gd")
 	check(catalog.item("armor").health == 2 and str(catalog.item("armor").description).contains("20 HP"), "equipment normalized value preserved and prose scaled")
-	check(str(catalog.item("axe",2).description).contains("+20 sát thương so"), "evolution dynamic damage prose scales")
+	check(str(catalog.item("axe",2).description).contains("+8 sát thương so"), "evolution dynamic damage prose scales")
 	var poison := preload("res://scenes/objects/poison_potion.gd").new()
 	add_child(poison)
 	poison.infection_until = 1.0

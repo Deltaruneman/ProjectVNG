@@ -40,6 +40,9 @@ func _ready() -> void:
 	var backdrop := preload("res://ui/gameplay_background.gd").new()
 	backdrop.name = "GameplayBackdrop"
 	add_child(backdrop)
+	var map_art := preload("res://levels/level_1/map_art.gd").new()
+	map_art.name = "MapArt"
+	add_child(map_art)
 	load("res://levels/objects/experience_point/floor_clear_chest.gd").restore_pending.call_deferred(self)
 
 

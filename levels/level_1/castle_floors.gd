@@ -64,3 +64,6 @@ func _level_at(y: float) -> int:
 func _apply() -> void:
 	for node in _floors:
 		node.visible = int(node.get_meta("floor_level")) <= _level
+	# The lower floor stays visible through the stairwell. Its banquet is
+	# across the map, and its screen-space health bars must stay downstairs.
+	$F1/BanquetEncounter/Enemies.visible = _level == 0

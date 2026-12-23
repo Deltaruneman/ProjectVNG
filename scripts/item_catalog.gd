@@ -13,6 +13,9 @@ const EVOLUTION_NAMES := {
 }
 const SLOTS := {"main": "Vũ khí", "consumable": "Tiêu hao", "armor": "Giáp", "charm": "Bùa", "material": "Nguyên liệu", "quest": "Nhiệm vụ"}
 const WEAPON_ELEMENTS := {"sword": "lightning", "axe": "ice", "spear": "fire", "dagger": "wind"}
+const EVOLUTION_BONUS := 0.4
+const RESONANCE_BONUS := 0.6
+const STATS := preload("res://scripts/combat_stats.gd")
 const ELEMENTS := {"wind": "Phong", "fire": "Hỏa", "ice": "Băng", "lightning": "Lôi"}
 
 static var _definitions: Dictionary = {}
@@ -48,10 +51,10 @@ static func definitions() -> Dictionary:
 	}
 	# Prototype catalog only: no drop rates or final balance implied.
 	var archetypes := {
-		"sword": {"name": "Kiếm", "cell": Vector2i(0, 3), "bonus": 0.3, "tempo": 1.0, "reach": 1.0, "width": 1.0, "crit": 0.15, "effect": "+3 sát thương, 15% chí mạng. Hồi cuối chuỗi nhanh."},
-		"axe": {"name": "Rìu", "cell": Vector2i(1, 1), "bonus": 1.5, "tempo": 0.7, "reach": 1.2, "width": 1.5, "crit": 0.0, "effect": "+15 sát thương, vung chậm, vùng đánh rộng, đẩy lùi mạnh."},
-		"spear": {"name": "Thương", "cell": Vector2i(5, 0), "bonus": 0.5, "tempo": 0.9, "reach": 1.71, "width": 0.7, "crit": 0.0, "effect": "+5 sát thương, đâm xa, vùng đánh hẹp."},
-		"dagger": {"name": "Dao găm", "cell": Vector2i(3, 2), "bonus": 0, "tempo": 1.6, "reach": 0.8, "width": 0.8, "crit": 0.25, "effect": "Đánh nhanh 3 nhát, 25% chí mạng, tầm ngắn."},
+		"sword": {"name": "Kiếm", "cell": Vector2i(0, 3), "bonus": 0.1, "tempo": 0.9, "reach": 1.0, "width": 1.0, "crit": 0.15, "effect": "+1 sát thương, 15% chí mạng. Hồi cuối chuỗi nhanh."},
+		"axe": {"name": "Rìu", "cell": Vector2i(1, 1), "bonus": 0.9, "tempo": 0.7, "reach": 1.2, "width": 1.5, "crit": 0.0, "effect": "+9 sát thương, vung chậm, vùng đánh rộng, đẩy lùi mạnh."},
+		"spear": {"name": "Thương", "cell": Vector2i(5, 0), "bonus": 0.2, "tempo": 0.8, "reach": 1.71, "width": 0.7, "crit": 0.0, "effect": "+2 sát thương, đâm xa, vùng đánh hẹp."},
+		"dagger": {"name": "Dao găm", "cell": Vector2i(3, 2), "bonus": 0, "tempo": 0.95, "reach": 0.8, "width": 0.8, "crit": 0.25, "effect": "Đánh nhanh 3 nhát, 25% chí mạng, tầm ngắn."},
 	}
 	for kind: String in archetypes:
 		var data: Dictionary = archetypes[kind].duplicate()
@@ -60,7 +63,7 @@ static func definitions() -> Dictionary:
 		data.kind = kind
 		data.resonance = element
 		data.name += " · " + str(ELEMENTS[element])
-		data.description = str(data.effect) + " Kỹ năng nhận 50% sức đánh cộng từ vũ khí. Hệ " + str(ELEMENTS[element]) + ". +20 sát thương kỹ năng cùng nguyên tố."
+		data.description = str(data.effect) + " Kỹ năng nhận 50% sức đánh cộng từ vũ khí. Hệ " + str(ELEMENTS[element]) + ". +%s sát thương kỹ năng cùng nguyên tố." % STATS.text(RESONANCE_BONUS)
 		items[kind] = data
 	_definitions = items
 	return _definitions
@@ -84,10 +87,10 @@ static func item(id: String, evolution_tier: int = 0) -> Dictionary:
 	var data: Dictionary = base.duplicate(true)
 	data.name = EVOLUTION_NAMES[canonical][tier - 1]
 	data.short_name = "%s %s" % [{"sword": "Kiếm", "axe": "Rìu", "spear": "Thương", "dagger": "Dao"}[canonical], "I" if tier == 1 else "II"]
-	data.bonus = float(base.get("bonus", 0.0)) + tier
+	data.bonus = float(base.get("bonus", 0.0)) + tier * EVOLUTION_BONUS
 	data.evolution_tier = tier
 	data.texture_path = EVOLVED_ART + canonical + "_evolution_%d.png" % tier
-	data.description = str(base.description) + "\nTiến hóa %d/2 theo hệ và tuyệt kỹ đang mở: +%d sát thương so với dạng gốc. Hoàn SP đưa về bậc tương ứng." % [tier, tier * 10]
+	data.description = str(base.description) + "\nTiến hóa %d/2 theo hệ và tuyệt kỹ đang mở: +%s sát thương so với dạng gốc. Hoàn SP đưa về bậc tương ứng." % [tier, STATS.text(tier * EVOLUTION_BONUS)]
 	return data
 
 static func texture(id: String, glow: bool = false, evolution_tier: int = 0) -> Texture2D:

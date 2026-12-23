@@ -60,7 +60,7 @@ func _run() -> void:
 		for tier in [1, 2]:
 			var evolved := CATALOG.item(kind, tier)
 			var texture := CATALOG.texture(kind, false, tier)
-			check(is_equal_approx(evolved.bonus, float(base.bonus) + tier) and evolved.tempo == base.tempo and evolved.reach == base.reach and evolved.width == base.width, kind + " evolution adds only the accepted damage bonus at tier" + str(tier))
+			check(is_equal_approx(evolved.bonus, float(base.bonus) + tier * 0.4) and evolved.tempo == base.tempo and evolved.reach == base.reach and evolved.width == base.width, kind + " evolution adds only the damage bonus at tier" + str(tier))
 			check(texture != null and texture.get_image().get_width() == 128 and texture.get_image().get_pixel(0, 0).a < 0.01, kind + " tier" + str(tier) + " generated referenced art imports128px/alpha")
 		check(not base.has("evolution_tier") and not base.has("texture_path"), kind + " base catalog remains immutable")
 	check(CATALOG.item("starter_blade", 2) == CATALOG.item("starter_blade") and CATALOG.texture("starter_blade", false, 2) == CATALOG.texture("starter_blade"), "Kiếm cũ catalog art/stats never evolve")
@@ -75,7 +75,7 @@ func _run() -> void:
 	await buy("active_wind_1")
 	await buy("active_wind_2")
 	check(not GameManager.spend_skill_point("ultimate_wind_1"), "retired ultimate cannot advance evolution")
-	check(GameManager.weapon_evolution_tier() == 1 and GameManager.inventory.weapon_evolution_tier == 1 and is_equal_approx(player.attack_damage, original_damage + 1), "opening Wind immediately updates derived inventory tier and equipped damage")
+	check(GameManager.weapon_evolution_tier() == 1 and GameManager.inventory.weapon_evolution_tier == 1 and is_equal_approx(player.attack_damage, original_damage + 0.4), "opening Wind immediately updates derived inventory tier and equipped damage")
 	check(GameManager.inventory.items.size() == original_count and GameManager.inventory.items[weapons.sword].definition == "sword", "evolution retains same items/UIDs with no duplicate grants")
 	for kind in weapons:
 		await equip(kind)
@@ -91,7 +91,7 @@ func _run() -> void:
 	GameManager.equip_item(light)
 	GameManager._checkpoint_progress = GameManager._capture_checkpoint_progress()
 	await buy("ultimate_wind_2")
-	check(GameManager.weapon_evolution_tier() == 2 and is_equal_approx(player.attack_damage, original_damage + 2), "Wind ultimate applies final+2damage without stacking prior bonus")
+	check(GameManager.weapon_evolution_tier() == 2 and is_equal_approx(player.attack_damage, original_damage + 0.8), "Wind ultimate applies final +8 displayed damage without stacking prior bonus")
 	# Stay in the entry area to keep story triggers out of the combat fixture.
 	stage.camera_rig.snap_to_target()
 	await frames(12)

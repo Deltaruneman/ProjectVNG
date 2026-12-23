@@ -44,7 +44,7 @@ func _enter() -> void:
 	var weapon_throw_requested: bool = obj.weapon_throw_requested
 	obj.weapon_throw_requested = false
 	var selected_skill_id: String = "" if weapon_throw_requested else obj.get_selected_active_skill_id()
-	if obj.get_active_skill_cooldown_for_id(selected_skill_id) > 0.0:
+	if obj.stamina < Player.STAMINA_SKILL_COST or obj.get_active_skill_cooldown_for_id(selected_skill_id) > 0.0:
 		obj.clear_skill_cast_aim()
 		change_state(fsm.states.idle)
 		return
@@ -75,6 +75,7 @@ func _enter() -> void:
 		obj.get_parent().add_child(thrown)
 		thrown.global_position = thrown.origin
 		BattleFX.play_skill_sound(obj, "weapon_throw")
+		obj.try_spend_stamina(Player.STAMINA_SKILL_COST)
 		obj.start_active_skill_cooldown(selected_skill_id)
 		obj.clear_skill_cast_aim()
 		_play_one_shot("throw")
@@ -82,6 +83,7 @@ func _enter() -> void:
 	obj.begin_offhand_cast()
 	var cast_aim: Vector3 = obj.get_skill_aim_direction()
 	if obj.cast_active_skill(selected_skill_id):
+		obj.try_spend_stamina(Player.STAMINA_SKILL_COST)
 		obj.clear_skill_cast_aim()
 		obj.suppress_blade(true)
 		_cast_blade_suppressed = true
@@ -96,6 +98,7 @@ func _enter() -> void:
 		obj.clear_skill_cast_aim()
 		return
 
+	obj.try_spend_stamina(Player.STAMINA_SKILL_COST)
 	obj.start_active_skill_cooldown(selected_skill_id)
 	var flat_dir: Vector3 = obj.get_skill_aim_direction()
 	var spawn_position: Vector3 = obj.global_position + Vector3.UP * spawn_height + flat_dir * spawn_forward

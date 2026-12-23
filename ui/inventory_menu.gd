@@ -711,7 +711,7 @@ func _item_details(uid: String) -> void:
 		_paragraph(_detail, "Số lượng · %d" % int(entry.get("count", 1)))
 	_show_equipment_stats(uid, data)
 	if data.get("kind", "") in ["sword", "axe", "spear", "dagger"]:
-		_paragraph(_detail, "Tiến hóa · %d/2 · Theo số tuyệt kỹ đã học" % int(data.get("evolution_tier", 0)))
+		_paragraph(_detail, "Tiến hóa · %d/2 · Chọn hệ mở bậc I, học tuyệt kỹ mở bậc II" % int(data.get("evolution_tier", 0)))
 	_paragraph(_detail, str(data.description))
 	if data.slot == "quest":
 		return

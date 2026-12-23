@@ -113,9 +113,9 @@ func _player_checks(sword: String, fire: String, bow: String, armor: String, cha
 	GameManager.equip_item(fire)
 	check(art.texture is AtlasTexture and (art.texture as AtlasTexture).atlas.resource_path.ends_with("fantasy_epicweapons_pack1_nobg.png"), "resonant main uses supplied glow atlas")
 	GameManager.weapon_form = "fire"
-	check(player.scaled_skill_damage(10) == 14, "matching resonance plus charm buffs elemental skill")
+	check(is_equal_approx(player.scaled_skill_damage(10), 11.6), "matching resonance plus charm buffs elemental skill")
 	GameManager.weapon_form = "ice"
-	check(player.scaled_skill_damage(10) == 12, "wrong element gets charm only")
+	check(is_equal_approx(player.scaled_skill_damage(10), 11.0), "wrong element gets charm only")
 	GameManager.weapon_form = ""
 	GameManager.inventory.equipped.offhand = bow
 	check(not player.uses_offhand() and player.get_active_skill_id_for_slot(1) == "", "legacy bow never overrides neutral dagger")

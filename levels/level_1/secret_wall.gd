@@ -115,10 +115,11 @@ func _make_fissure(paths: Array, cap_paths: Array, width: float) -> MeshInstance
 	shadow.albedo_color = Color("#322016")
 	var light := shadow.duplicate() as StandardMaterial3D
 	light.albedo_color = Color("#e8a456")
-	var face := Vector3(_hurt.position.x - 0.57, 0.0, _hurt.position.z)
-	var cap := Vector3(_hurt.position.x, 5.035, _hurt.position.z)
-	_draw_fissures(mesh, paths, shadow, face, Vector3.UP, width)
-	_draw_fissures(mesh, paths, light, face - Vector3.RIGHT * 0.008, Vector3.UP, width * 0.31)
+	# Lay the same branching cracks across the gap at the player's feet.
+	var cap := Vector3(_hurt.position.x, 1.095, _hurt.position.z)
+	var face := cap - Vector3.RIGHT * 2.8
+	_draw_fissures(mesh, paths, shadow, face, Vector3.RIGHT * 0.56, width)
+	_draw_fissures(mesh, paths, light, face + Vector3.UP * 0.008, Vector3.RIGHT * 0.56, width * 0.45)
 	_draw_fissures(mesh, cap_paths, shadow, cap, Vector3.RIGHT, width)
 	_draw_fissures(mesh, cap_paths, light, cap + Vector3.UP * 0.008, Vector3.RIGHT, width * 0.31)
 	var visual := MeshInstance3D.new()

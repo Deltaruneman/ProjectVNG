@@ -13,7 +13,7 @@ var _clue: Label3D
 
 func _ready() -> void:
 	super._ready()
-	_prompt.text = "Phong ấn đã mở. Nhấn F để phá tường." if reveal_connector else "Ấn F để phá tường"
+	_prompt.text = "Phong ấn đã mở. Nhấn F để nối lối đi." if reveal_connector else "Nhấn F để mở lối qua vực"
 	if reveal_connector:
 		_prompt.width = 450.0
 		_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -28,7 +28,7 @@ func _ready() -> void:
 	_clue.no_depth_test = true
 	_clue.width = 520.0
 	_clue.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_clue.text = "Có vẻ bức tường này có thể phá vỡ được"
+	_clue.text = "Có ánh sáng dưới khe vực. Có lẽ có lối qua."
 	_clue.hide()
 	add_child(_clue)
 	if bool(GameManager.flags.get(flag, false)):

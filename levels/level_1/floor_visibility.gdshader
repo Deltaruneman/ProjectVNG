@@ -8,6 +8,7 @@ uniform vec2 mask_origin;
 uniform vec2 mask_size;
 uniform sampler2D floor_texture : source_color, filter_nearest, repeat_enable;
 uniform bool has_floor_texture = false;
+uniform bool paving = false;
 uniform vec4 floor_tint : source_color = vec4(1.0);
 uniform vec2 uv_scale = vec2(1.0);
 uniform vec2 uv_offset = vec2(0.0);
@@ -26,7 +27,9 @@ void fragment() {
 	bool inside = all(greaterThanEqual(cell, vec2(0.0))) && all(lessThan(cell, mask_size));
 	float shown = inside ? texture(visibility_mask, sample_uv).r : 0.0;
 	vec4 surface = floor_tint;
-	if (has_floor_texture) {
+	if (paving) {
+		surface.rgb = texture(floor_texture, fract(world_position.xz / 5.6) * uv_scale + uv_offset).rgb;
+	} else if (has_floor_texture) {
 		surface *= texture(floor_texture, UV * uv_scale + uv_offset);
 	}
 	if (use_vertex_color) {
@@ -37,6 +40,11 @@ void fragment() {
 	vec3 mist = vec3(0.94, 0.97, 1.0);
 	ALBEDO = mix(surface.rgb, mist, covered * cloud * 0.08);
 	EMISSION = mist * covered * cloud * 0.035;
+	if (paving) {
+		ALBEDO *= 0.74;
+		EMISSION += surface.rgb * 0.32;
+		SPECULAR = 0.0;
+	}
 	ROUGHNESS = floor_roughness;
 	METALLIC = floor_metallic;
 	ALPHA = surface.a;

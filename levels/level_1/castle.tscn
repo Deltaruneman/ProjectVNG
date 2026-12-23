@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://bjk0q2n733msr" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_large.gltf" id="barrel"]
 [ext_resource type="PackedScene" uid="uid://bvuea83ihdm3r" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/barrel_small_stack.gltf" id="barrel_stack"]
 [ext_resource type="PackedScene" uid="uid://cd2md2pru1kto" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/bed_frame.gltf" id="bed"]
-[ext_resource type="PackedScene" uid="uid://gm848ct3egyd" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/bed_floor.gltf" id="bed_floor"]
 [ext_resource type="Script" uid="uid://dfxa6l7kn5dt7" path="res://levels/objects/door/clear_portal.gd" id="boss_clear"]
 [ext_resource type="Script" uid="uid://dx6jg276vgvdf" path="res://levels/level_1/castle_boss_stairs.gd" id="boss_stairs"]
 [ext_resource type="Script" uid="uid://ctpb3uqvjgbly" path="res://levels/level_1/castle_boss_stair_gate.gd" id="boss_stair_gate"]
@@ -23,7 +22,6 @@
 [ext_resource type="Script" uid="uid://cqjxa106mwvnr" path="res://levels/level_1/castle_story.gd" id="castle_story"]
 [ext_resource type="PackedScene" uid="uid://c0de5mdqikvim" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chair.gltf" id="chair"]
 [ext_resource type="PackedScene" uid="uid://crb65yxteq68h" path="res://levels/objects/checkpoint/checkpoint.tscn" id="checkpoint"]
-[ext_resource type="PackedScene" uid="uid://bbci3j6okt6t4" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/chest_gold.gltf" id="chest_gold"]
 [ext_resource type="PackedScene" uid="uid://bkaqy2gncf158" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/crates_stacked.gltf" id="crates"]
 [ext_resource type="PackedScene" uid="uid://nqnelqjpbqm7" path="res://levels/objects/door/door.tscn" id="door"]
 [ext_resource type="Script" uid="uid://bisrx2p1k6atm" path="res://levels/level_1/castle_stair_east_decor.gd" id="east_decor"]
@@ -96,37 +94,34 @@ size = Vector3(10, 0.5, 16.7705)
 size = Vector3(0.5, 1.2, 17.8885)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5"]
-size = Vector3(1.6, 8, 1.6)
+size = Vector3(1.32, 3, 1.06)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6"]
-size = Vector3(2.1, 1, 4)
+size = Vector3(2.56, 1.18, 1.16)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
-size = Vector3(1.8, 2, 1.8)
+size = Vector3(0.88, 1.13, 0.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8"]
-size = Vector3(1.9, 1.8, 1)
+size = Vector3(1.18, 1.6, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_9"]
-size = Vector3(3.5, 2, 2)
+size = Vector3(1.4, 2, 1.05)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_10"]
-size = Vector3(2.2, 2.1, 2.2)
+size = Vector3(1.6, 1.53, 1.05)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_11"]
-size = Vector3(3.5, 3.3, 3.6)
+size = Vector3(1.45, 1.4, 0.95)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_12"]
 size = Vector3(1, 8, 26)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_15"]
-size = Vector3(1.5, 1.1, 3)
+size = Vector3(1.65, 2.2, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_16"]
-size = Vector3(2, 1, 2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_17"]
-size = Vector3(1.7, 1.2, 1.4)
+size = Vector3(1.68, 1.08, 0.98)
 
 [sub_resource type="BoxShape3D" id="n180_A"]
 size = Vector3(16, 3, 53.572266)
@@ -283,20 +278,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 27.5)
 script = ExtResource("stair_rear_wall")
 
 [node name="Pillars" type="Node3D" parent="F1" unique_id=1351879628]
-metadata/note = "Cột 8 m: pillar_decorated (dưới) + pillar (trên)."
+metadata/note = "Mỗi chân cột dùng một hình đồng hồ và một khối va chạm."
 
 [node name="Pillar01" type="Node3D" parent="F1/Pillars" unique_id=543789795]
 
 [node name="Base" parent="F1/Pillars/Pillar01" unique_id=405922998 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, 12)
 
-[node name="Top" parent="F1/Pillars/Pillar01" unique_id=1190422472 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 5, 12)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar01" unique_id=723618537]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar01/Collision" unique_id=142840428]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 5, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, 12)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar02" type="Node3D" parent="F1/Pillars" unique_id=107492100]
@@ -304,13 +296,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F1/Pillars/Pillar02" unique_id=465987391 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1, 12)
 
-[node name="Top" parent="F1/Pillars/Pillar02" unique_id=380310345 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 5, 12)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar02" unique_id=609684009]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar02/Collision" unique_id=1485397899]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 5, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.5, 12)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar03" type="Node3D" parent="F1/Pillars" unique_id=493664745]
@@ -318,13 +307,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F1/Pillars/Pillar03" unique_id=1663167805 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 1, 12)
 
-[node name="Top" parent="F1/Pillars/Pillar03" unique_id=1816024749 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 5, 12)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar03" unique_id=772494886]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar03/Collision" unique_id=291994473]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 5, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 2.5, 12)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar04" type="Node3D" parent="F1/Pillars" unique_id=1088330928]
@@ -332,13 +318,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F1/Pillars/Pillar04" unique_id=117356200 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 1, 12)
 
-[node name="Top" parent="F1/Pillars/Pillar04" unique_id=1914707743 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 5, 12)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar04" unique_id=393387980]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar04/Collision" unique_id=1651473237]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 5, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 2.5, 12)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar05" type="Node3D" parent="F1/Pillars" unique_id=1934556335]
@@ -346,13 +329,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F1/Pillars/Pillar05" unique_id=1139395803 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1, 52)
 
-[node name="Top" parent="F1/Pillars/Pillar05" unique_id=741008713 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 5, 52)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar05" unique_id=185042283]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar05/Collision" unique_id=80560840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 5, 52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.5, 52)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar06" type="Node3D" parent="F1/Pillars" unique_id=132974575]
@@ -360,13 +340,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F1/Pillars/Pillar06" unique_id=1223877301 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 1, 52)
 
-[node name="Top" parent="F1/Pillars/Pillar06" unique_id=154329276 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 5, 52)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar06" unique_id=467525706]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar06/Collision" unique_id=1820895395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 5, 52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 2.5, 52)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar07" type="Node3D" parent="F1/Pillars" unique_id=803063372]
@@ -374,13 +351,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F1/Pillars/Pillar07" unique_id=250478065 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 1, 52)
 
-[node name="Top" parent="F1/Pillars/Pillar07" unique_id=202253953 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 5, 52)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar07" unique_id=1768281222]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar07/Collision" unique_id=344638132]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 5, 52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 2.5, 52)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar08" type="Node3D" parent="F1/Pillars" unique_id=1594273728]
@@ -388,13 +362,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F1/Pillars/Pillar08" unique_id=1829185389 groups=["path_blockers"] instance=ExtResource("pillar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1, 18)
 
-[node name="Top" parent="F1/Pillars/Pillar08" unique_id=20277927 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 5, 18)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar08" unique_id=1780959538]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar08/Collision" unique_id=241009218]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 5, 18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 2.5, 18)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar09" type="Node3D" parent="F1/Pillars" unique_id=643236371]
@@ -402,13 +373,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F1/Pillars/Pillar09" unique_id=269020800 groups=["path_blockers"] instance=ExtResource("pillar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 1, 18)
 
-[node name="Top" parent="F1/Pillars/Pillar09" unique_id=1312832670 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 5, 18)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar09" unique_id=325929939]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar09/Collision" unique_id=905917147]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 5, 18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 2.5, 18)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar10" type="Node3D" parent="F1/Pillars" unique_id=735182382]
@@ -416,13 +384,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F1/Pillars/Pillar10" unique_id=1728092801 groups=["path_blockers"] instance=ExtResource("pillar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1, 46)
 
-[node name="Top" parent="F1/Pillars/Pillar10" unique_id=433291047 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 5, 46)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar10" unique_id=1869103479]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar10/Collision" unique_id=1405359720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 5, 46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 2.5, 46)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar11" type="Node3D" parent="F1/Pillars" unique_id=397916889]
@@ -430,13 +395,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F1/Pillars/Pillar11" unique_id=568557431 groups=["path_blockers"] instance=ExtResource("pillar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 1, 46)
 
-[node name="Top" parent="F1/Pillars/Pillar11" unique_id=255071227 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 5, 46)
-
 [node name="Collision" type="StaticBody3D" parent="F1/Pillars/Pillar11" unique_id=1379067316]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Pillars/Pillar11/Collision" unique_id=1163321337]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 5, 46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 2.5, 46)
 shape = SubResource("BoxShape3D_5")
 
 [node name="WallDecor" type="Node3D" parent="F1" unique_id=761555950]
@@ -662,7 +624,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.6,
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 105.4, 6.6, 50)
 
 [node name="Banquet" type="Node3D" parent="F1" unique_id=429359267]
-metadata/note = "Hai dãy bàn tiệc phía đông."
+metadata/note = "Hai dãy bàn chế tác đồng hồ phía đông."
 
 [node name="Table1" parent="F1/Banquet" unique_id=1630571627 instance=ExtResource("table")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 1, 28)
@@ -670,17 +632,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 1, 28)
 [node name="Collision" type="StaticBody3D" parent="F1/Banquet/Table1" unique_id=201230567]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Banquet/Table1/Collision" unique_id=1354010297]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
 shape = SubResource("BoxShape3D_6")
-
-[node name="Chair2" parent="F1/Banquet" unique_id=1205531187 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 78.4, 1, 27)
 
 [node name="Chair3" parent="F1/Banquet" unique_id=990900387 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 78.4, 1, 29)
-
-[node name="Chair4" parent="F1/Banquet" unique_id=796670742 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 81.6, 1, 27)
 
 [node name="Chair5" parent="F1/Banquet" unique_id=503046556 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 81.6, 1, 29)
@@ -691,17 +647,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 1, 32)
 [node name="Collision" type="StaticBody3D" parent="F1/Banquet/Table6" unique_id=1976738131]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Banquet/Table6/Collision" unique_id=169363474]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
 shape = SubResource("BoxShape3D_6")
-
-[node name="Chair7" parent="F1/Banquet" unique_id=490450314 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 78.4, 1, 31)
 
 [node name="Chair8" parent="F1/Banquet" unique_id=399944889 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 78.4, 1, 33)
-
-[node name="Chair9" parent="F1/Banquet" unique_id=1424555985 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 81.6, 1, 31)
 
 [node name="Chair10" parent="F1/Banquet" unique_id=937794160 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 81.6, 1, 33)
@@ -712,17 +662,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 1, 36)
 [node name="Collision" type="StaticBody3D" parent="F1/Banquet/Table11" unique_id=773598305]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Banquet/Table11/Collision" unique_id=1038617888]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
 shape = SubResource("BoxShape3D_6")
-
-[node name="Chair12" parent="F1/Banquet" unique_id=872800908 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 78.4, 1, 35)
 
 [node name="Chair13" parent="F1/Banquet" unique_id=984576322 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 78.4, 1, 37)
-
-[node name="Chair14" parent="F1/Banquet" unique_id=970356889 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 81.6, 1, 35)
 
 [node name="Chair15" parent="F1/Banquet" unique_id=1052146240 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 81.6, 1, 37)
@@ -733,17 +677,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 28)
 [node name="Collision" type="StaticBody3D" parent="F1/Banquet/Table16" unique_id=80450758]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Banquet/Table16/Collision" unique_id=224815426]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
 shape = SubResource("BoxShape3D_6")
-
-[node name="Chair17" parent="F1/Banquet" unique_id=1233092431 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 92.4, 1, 27)
 
 [node name="Chair18" parent="F1/Banquet" unique_id=1840552472 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 92.4, 1, 29)
-
-[node name="Chair19" parent="F1/Banquet" unique_id=593770134 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 95.6, 1, 27)
 
 [node name="Chair20" parent="F1/Banquet" unique_id=375379835 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 95.6, 1, 29)
@@ -754,17 +692,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 32)
 [node name="Collision" type="StaticBody3D" parent="F1/Banquet/Table21" unique_id=813932324]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Banquet/Table21/Collision" unique_id=1404950055]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
 shape = SubResource("BoxShape3D_6")
-
-[node name="Chair22" parent="F1/Banquet" unique_id=243682331 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 92.4, 1, 31)
 
 [node name="Chair23" parent="F1/Banquet" unique_id=1471745321 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 92.4, 1, 33)
-
-[node name="Chair24" parent="F1/Banquet" unique_id=249114752 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 95.6, 1, 31)
 
 [node name="Chair25" parent="F1/Banquet" unique_id=722364630 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 95.6, 1, 33)
@@ -775,17 +707,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 36)
 [node name="Collision" type="StaticBody3D" parent="F1/Banquet/Table26" unique_id=1197444130]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Banquet/Table26/Collision" unique_id=1606721217]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
 shape = SubResource("BoxShape3D_6")
-
-[node name="Chair27" parent="F1/Banquet" unique_id=614156661 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 92.4, 1, 35)
 
 [node name="Chair28" parent="F1/Banquet" unique_id=1886671969 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 92.4, 1, 37)
-
-[node name="Chair29" parent="F1/Banquet" unique_id=1506288918 instance=ExtResource("chair")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 95.6, 1, 35)
 
 [node name="Chair30" parent="F1/Banquet" unique_id=439591719 instance=ExtResource("chair")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 95.6, 1, 37)
@@ -831,7 +757,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 58)
 [node name="Collision" type="StaticBody3D" parent="F1/Storage/Barrel1" unique_id=182461155]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Storage/Barrel1/Collision" unique_id=1754066255]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.565, 0)
 shape = SubResource("BoxShape3D_7")
 
 [node name="Barrel2" parent="F1/Storage" unique_id=1603807000 instance=ExtResource("barrel")]
@@ -840,7 +766,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 1, 58.6)
 [node name="Collision" type="StaticBody3D" parent="F1/Storage/Barrel2" unique_id=1735633750]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Storage/Barrel2/Collision" unique_id=92398317]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.565, 0)
 shape = SubResource("BoxShape3D_7")
 
 [node name="BarrelStack3" parent="F1/Storage" unique_id=1381307124 instance=ExtResource("barrel_stack")]
@@ -849,7 +775,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 59.2)
 [node name="Collision" type="StaticBody3D" parent="F1/Storage/BarrelStack3" unique_id=728366476]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Storage/BarrelStack3/Collision" unique_id=740793300]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("BoxShape3D_8")
 
 [node name="Keg4" parent="F1/Storage" unique_id=513473528 instance=ExtResource("keg")]
@@ -862,21 +788,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_9")
 
 [node name="Crates5" parent="F1/Storage" unique_id=453638355 instance=ExtResource("crates")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 1, 54)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 54)
 
 [node name="Collision" type="StaticBody3D" parent="F1/Storage/Crates5" unique_id=1082476873]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Storage/Crates5/Collision" unique_id=807953946]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.765, 0)
 shape = SubResource("BoxShape3D_10")
 
 [node name="Boxes6" parent="F1/Storage" unique_id=1213717276 instance=ExtResource("boxes")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1, 49)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1, 51)
 
 [node name="Collision" type="StaticBody3D" parent="F1/Storage/Boxes6" unique_id=1643158911]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Storage/Boxes6/Collision" unique_id=1725793987]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("BoxShape3D_11")
 
 [node name="Crates7" parent="F1/Storage" unique_id=1402645731 instance=ExtResource("crates")]
@@ -885,7 +811,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1, 59)
 [node name="Collision" type="StaticBody3D" parent="F1/Storage/Crates7" unique_id=330439919]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Storage/Crates7/Collision" unique_id=656586445]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.765, 0)
 shape = SubResource("BoxShape3D_10")
 
 [node name="Barrel8" parent="F1/Storage" unique_id=1053398252 instance=ExtResource("barrel")]
@@ -894,11 +820,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1, 58.4)
 [node name="Collision" type="StaticBody3D" parent="F1/Storage/Barrel8" unique_id=952302546]
 
 [node name="Shape" type="CollisionShape3D" parent="F1/Storage/Barrel8/Collision" unique_id=57589160]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.565, 0)
 shape = SubResource("BoxShape3D_7")
 
 [node name="TablePlain9" parent="F1/Storage" unique_id=1714004819 instance=ExtResource("table_plain")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16, 1, 51)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, 51)
 
 [node name="Collision" type="StaticBody3D" parent="F1/Storage/TablePlain9"]
 
@@ -916,28 +842,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1, 52.6)
 metadata/note = "Kệ dọc tường tây, phía bắc cầu thang."
 
 [node name="Shelves1" parent="F1/Shelves" unique_id=1841094763 instance=ExtResource("shelves")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 1.2, 14)
-
-[node name="ShelvesHigh1" parent="F1/Shelves" unique_id=1298982710 instance=ExtResource("shelves")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 3.2, 14)
-
-[node name="Shelves2" parent="F1/Shelves" unique_id=1473121558 instance=ExtResource("shelves")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 1.2, 16)
-
-[node name="ShelvesHigh2" parent="F1/Shelves" unique_id=703692155 instance=ExtResource("shelves")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 3.2, 16)
-
-[node name="Shelves3" parent="F1/Shelves" unique_id=1370615345 instance=ExtResource("shelves")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 1.2, 18)
-
-[node name="ShelvesHigh3" parent="F1/Shelves" unique_id=1720584473 instance=ExtResource("shelves")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 3.2, 18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 1, 14)
 
 [node name="Shelves4" parent="F1/Shelves" unique_id=138582626 instance=ExtResource("shelves")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 1.2, 20)
-
-[node name="ShelvesHigh4" parent="F1/Shelves" unique_id=795541673 instance=ExtResource("shelves")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 3.2, 20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 1, 20)
 
 [node name="Details" type="Node3D" parent="F1" unique_id=46087358]
 
@@ -1117,13 +1025,10 @@ metadata/note = "4 cột phòng giữa F2."
 [node name="Base" parent="F2/Pillars/Pillar01" unique_id=415285224 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 1, 20)
 
-[node name="Top" parent="F2/Pillars/Pillar01" unique_id=144663232 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 5, 20)
-
 [node name="Collision" type="StaticBody3D" parent="F2/Pillars/Pillar01" unique_id=863419093]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Pillars/Pillar01/Collision" unique_id=1916469941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 5, 20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 2.5, 20)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar02" type="Node3D" parent="F2/Pillars" unique_id=1362919055]
@@ -1131,13 +1036,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F2/Pillars/Pillar02" unique_id=176868847 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 1, 20)
 
-[node name="Top" parent="F2/Pillars/Pillar02" unique_id=1018881043 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 5, 20)
-
 [node name="Collision" type="StaticBody3D" parent="F2/Pillars/Pillar02" unique_id=1704516950]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Pillars/Pillar02/Collision" unique_id=1450905375]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 5, 20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 2.5, 20)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar03" type="Node3D" parent="F2/Pillars" unique_id=682742673]
@@ -1145,13 +1047,10 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F2/Pillars/Pillar03" unique_id=517983778 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 1, 44)
 
-[node name="Top" parent="F2/Pillars/Pillar03" unique_id=423539509 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 5, 44)
-
 [node name="Collision" type="StaticBody3D" parent="F2/Pillars/Pillar03" unique_id=1141425613]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Pillars/Pillar03/Collision" unique_id=604143184]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 5, 44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 2.5, 44)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Pillar04" type="Node3D" parent="F2/Pillars" unique_id=1533623474]
@@ -1159,17 +1058,14 @@ shape = SubResource("BoxShape3D_5")
 [node name="Base" parent="F2/Pillars/Pillar04" unique_id=402174144 groups=["path_blockers"] instance=ExtResource("pillar_deco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 1, 44)
 
-[node name="Top" parent="F2/Pillars/Pillar04" unique_id=103133361 instance=ExtResource("pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 5, 44)
-
 [node name="Collision" type="StaticBody3D" parent="F2/Pillars/Pillar04" unique_id=885914706]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Pillars/Pillar04/Collision" unique_id=1052541002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 5, 44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 2.5, 44)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Barracks" type="Node3D" parent="F2" unique_id=844000543]
-metadata/note = "Phòng ngủ lính ở phòng tây F2."
+metadata/note = "Đài quan sát ở phòng tây F2."
 
 [node name="Bed1" parent="F2/Barracks" unique_id=262470675 instance=ExtResource("bed")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, 59.5)
@@ -1177,7 +1073,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, 59.5)
 [node name="Collision" type="StaticBody3D" parent="F2/Barracks/Bed1" unique_id=561464538]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Barracks/Bed1/Collision" unique_id=426431664]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_15")
 
 [node name="Bed2" parent="F2/Barracks" unique_id=1903670293 instance=ExtResource("bed")]
@@ -1186,7 +1082,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 59.5)
 [node name="Collision" type="StaticBody3D" parent="F2/Barracks/Bed2" unique_id=579621370]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Barracks/Bed2/Collision" unique_id=42958974]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_15")
 
 [node name="Bed3" parent="F2/Barracks" unique_id=902236532 instance=ExtResource("bed")]
@@ -1195,7 +1091,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1, 59.5)
 [node name="Collision" type="StaticBody3D" parent="F2/Barracks/Bed3" unique_id=166009605]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Barracks/Bed3/Collision" unique_id=1964308270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_15")
 
 [node name="Bed4" parent="F2/Barracks" unique_id=1680663233 instance=ExtResource("bed")]
@@ -1204,17 +1100,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1, 59.5)
 [node name="Collision" type="StaticBody3D" parent="F2/Barracks/Bed4" unique_id=1902315950]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Barracks/Bed4/Collision" unique_id=680535355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_15")
-
-[node name="Mat1" parent="F2/Barracks" unique_id=1062685301 instance=ExtResource("bed_floor")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17, 1, 52)
-
-[node name="Mat2" parent="F2/Barracks" unique_id=1345029395 instance=ExtResource("bed_floor")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21, 1, 52)
-
-[node name="Mat3" parent="F2/Barracks" unique_id=1290983144 instance=ExtResource("bed_floor")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25, 1, 52)
 
 [node name="Table" parent="F2/Barracks" unique_id=998889080 instance=ExtResource("table_medium")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1, 8)
@@ -1222,7 +1109,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1, 8)
 [node name="Collision" type="StaticBody3D" parent="F2/Barracks/Table" unique_id=1658782710]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Barracks/Table/Collision" unique_id=455661582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
 shape = SubResource("BoxShape3D_16")
 
 [node name="Stool1" parent="F2/Barracks" unique_id=120059457 instance=ExtResource("stool")]
@@ -1240,7 +1127,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 58)
 [node name="Collision" type="StaticBody3D" parent="F2/Storeroom/Crates1" unique_id=107424581]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Storeroom/Crates1/Collision" unique_id=135048602]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.765, 0)
 shape = SubResource("BoxShape3D_10")
 
 [node name="Barrel2" parent="F2/Storeroom" unique_id=592216165 groups=["path_blockers"] instance=ExtResource("barrel")]
@@ -1249,7 +1136,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99, 1, 59)
 [node name="Collision" type="StaticBody3D" parent="F2/Storeroom/Barrel2" unique_id=1316724351]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Storeroom/Barrel2/Collision" unique_id=891429336]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.565, 0)
 shape = SubResource("BoxShape3D_7")
 
 [node name="Boxes3" parent="F2/Storeroom" unique_id=424155468 groups=["path_blockers"] instance=ExtResource("boxes")]
@@ -1258,7 +1145,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.5, 1, 52)
 [node name="Collision" type="StaticBody3D" parent="F2/Storeroom/Boxes3" unique_id=1020155655]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Storeroom/Boxes3/Collision" unique_id=486846019]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("BoxShape3D_11")
 
 [node name="BarrelStack4" parent="F2/Storeroom" unique_id=1332334563 groups=["path_blockers"] instance=ExtResource("barrel_stack")]
@@ -1267,7 +1154,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 1, 59.2)
 [node name="Collision" type="StaticBody3D" parent="F2/Storeroom/BarrelStack4" unique_id=545187428]
 
 [node name="Shape" type="CollisionShape3D" parent="F2/Storeroom/BarrelStack4/Collision" unique_id=1593588569]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("BoxShape3D_8")
 
 [node name="Keg5" parent="F2/Storeroom" unique_id=1360403352 groups=["path_blockers"] instance=ExtResource("keg")]
@@ -1278,16 +1165,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 1, 59)
 [node name="Shape" type="CollisionShape3D" parent="F2/Storeroom/Keg5/Collision" unique_id=1789347330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_9")
-
-[node name="ChestGold" parent="F2/Storeroom" unique_id=344207611 instance=ExtResource("chest_gold")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 6)
-visible = false
-
-[node name="Collision" type="StaticBody3D" parent="F2/Storeroom/ChestGold" unique_id=797115840]
-
-[node name="Shape" type="CollisionShape3D" parent="F2/Storeroom/ChestGold/Collision" unique_id=1339461490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.3)
-shape = SubResource("BoxShape3D_17")
 
 [node name="Rubble" parent="F2/Storeroom" unique_id=301205437 instance=ExtResource("rubble_half")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 60, 1, 59.5)
@@ -1575,9 +1452,9 @@ script = ExtResource("pathfinder")
 floor_map = NodePath("../F1/World/Floor")
 
 [node name="AreaNameHUD" parent="." unique_id=2062317829 instance=ExtResource("n195_hud")]
-stage_title = "LÂU ĐÀI"
-fallback_name = "Sảnh lâu đài"
-floor_titles = PackedStringArray("LÂU ĐÀI · TẦNG TRỆT", "LÂU ĐÀI · LẦU TRÊN")
+stage_title = "Time Castle"
+fallback_name = "Sảnh đồng hồ"
+floor_titles = PackedStringArray("Time Castle F1", "Time Castle F2")
 
 [node name="AreaNames" type="Node3D" parent="." unique_id=815265255]
 

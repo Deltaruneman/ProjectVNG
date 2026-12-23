@@ -14,17 +14,17 @@ const PASSIVE_RANKS := 3
 # The order also determines the three positions in the book.
 const PASSIVES := {
 	"wind": {
-		"stride": ["Bước Gió", "wing", "+0,3 m/s tốc chạy mỗi bậc."],
-		"dash": ["Lướt Mây", "boot", "Kích dấu giảm 0,15 giây hồi lướt mỗi bậc. Tối đa một lần mỗi 0,3 giây."],
-		"focus": ["Đao Xoáy", "sword", "+2 sát thương mỗi lượt trúng Z mỗi bậc."],
+		"stride": ["Phong Bộ", "wing", "+0,3 m/s tốc chạy mỗi bậc."],
+		"dash": ["Phi Vũ", "boot", "Kích dấu giảm 0,15 giây hồi lướt mỗi bậc. Tối đa một lần mỗi 0,3 giây."],
+		"focus": ["Bão Thép", "sword", "+2 sát thương mỗi lượt trúng Z mỗi bậc."],
 	},
 	"fire": {
-		"scorch": ["Lửa Lan", "spark", "Đòn thường gây thêm 4% sát thương mỗi bậc lên địch đang cháy."],
+		"scorch": ["Hỏa Diên", "spark", "Đòn thường gây thêm 4% sát thương mỗi bậc lên địch đang cháy."],
 		"finish": ["Tàn Tro", "sword", "Đòn thường gây thêm 6% sát thương mỗi bậc khi địch còn tối đa 30% HP."],
 		"focus": ["Hỏa Lực", "spark", "+3 sát thương Z mỗi bậc."],
 	},
 	"ice": {
-		"ward": ["Giáp Băng", "shield", "Kích dấu tạo giáp đỡ 4 sát thương mỗi bậc trong 2 giây. Hồi 5 giây, không cộng dồn."],
+		"ward": ["Băng Giáp", "shield", "Kích dấu tạo giáp đỡ 4 sát thương mỗi bậc trong 2 giây. Hồi 5 giây, không cộng dồn."],
 		"guard": ["Thủ Thế", "heart", "+0,03 giây cho cửa sổ đỡ đòn mỗi bậc."],
 		"focus": ["Băng Tiễn", "spark", "+3 sát thương Z mỗi bậc."],
 	},
@@ -39,7 +39,8 @@ static func health_growth(level: int) -> float:
 	return 0.5 * clampi(level - 1, 0, GROWTH_STEPS)
 
 static func attack_growth(level: int) -> float:
-	return 0.15 * clampi(level - 1, 0, GROWTH_STEPS)
+	var steps := clampi(level - 1, 0, GROWTH_STEPS)
+	return roundi(1 * steps) / 10.0
 
 
 # Retired nodes are recognized only to refund existing saves.

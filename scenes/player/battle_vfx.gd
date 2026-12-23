@@ -39,8 +39,76 @@ static func slash(parent: Node3D, position: Vector3, form: String, direction: Ve
 	return _spawn(SLASH, parent, position, form, direction, scale, true, 0.42, ATTACK_FX_AXIS_OFFSET)
 
 
-static func swing(parent: Node3D, position: Vector3, form: String, direction: Vector3, scale: float = 0.65) -> Node2D:
-	return _spawn_pixelfx(parent, "melee/spear-sweep", position, form, direction, scale)
+static func skill_hit(parent: Node3D, at: Vector3, form: String, direction: Vector3) -> void:
+	match form:
+		"wind": _spawn_pixelfx(parent, "nature/leaf-storm", at, form, Vector3.ZERO, 1.05, 0.18)
+		"fire": _burst(parent, "fire/fire-ring", at, 1.1, 5.0)
+		"ice": _burst(parent, "ice/snowflake-burst", at, 1.25, 4.5)
+		"lightning": _spawn_pixelfx(parent, "lightning/zap-hit", at, form, direction, 1.25)
+		_: impact(parent, at, form, direction)
+
+
+static func _burst(parent: Node3D, id: String, at: Vector3, radius: float, speed: float, tint := Color.WHITE, start_time := 0.0) -> void:
+	var effect := _spawn_pixelfx(parent, id, at, "", Vector3.ZERO, radius)
+	if effect:
+		var sprite := effect.get_child(0) as AnimatedSprite2D
+		sprite.speed_scale = speed
+		sprite.modulate = tint
+		if start_time > 0.0:
+			sprite.frame = int(start_time * sprite.sprite_frames.get_animation_speed("default"))
+
+
+static func cast_aura(player: Node3D, form: String, duration: float, ultimate := false) -> void:
+	# Attach to the caster so movement during the buff or fuse keeps the pivot aligned.
+	var fire := form == "fire"
+	var id := "arcane/spell-charge" if fire else "nature/leaf-storm"
+	var tag := "FireFuse" if fire else ("WindVortex" if ultimate else "WindHaste")
+	var size := 0.6 if ultimate else 0.4
+	var aura := _attach_status_fx(player, tag, "pixelfx", id, duration, size, 0.9 if fire else 0.72, Vector3.UP * (0.45 if fire else 0.0))
+	if aura:
+		var meta: Dictionary = _pixel_frames_cache[id + ":metadata"]
+		aura.offset = Vector2(meta.frameSize[0] * 0.5 - meta.pivot[0], meta.pivot[1] - meta.frameSize[1] * 0.5)
+		aura.modulate = Color(Color("ff862c") if fire else Color("81ffdc"), aura.modulate.a)
+		aura.speed_scale = 1.6 if ultimate else 1.0
+
+
+static func frost_cone(parent: Node3D, origin: Vector3, aim: Vector3, reach: float) -> void:
+	# Frost breath starts near the left edge. Fan out along the cone instead of centering on the caster.
+	for angle in [-19.0, 0.0, 19.0]:
+		var ray := aim.rotated(Vector3.UP, deg_to_rad(angle))
+		var effect := _spawn_pixelfx(parent, "ice/frost-breath", origin, "ice", ray, reach * 0.55, 0.42)
+		if effect:
+			effect.modulate.a = 0.88 if angle == 0.0 else 0.55
+			effect.call("fit_segment", origin + ray * reach, 166.0)
+
+
+static func lightning_beam(parent: Node3D, origin: Vector3, target: Vector3) -> void:
+	var direction := target - origin
+	if direction.length_squared() < 0.001:
+		return
+	var effect := _spawn_pixelfx(parent, "lightning/zap-hit", target, "lightning", direction, 1.7)
+	if effect:
+		# The arc begins 66 pixels behind the contact pivot in zap-hit.
+		effect.call("fit_segment", origin, 66.0)
+
+
+static func storm_bolt(parent: Node3D, at: Vector3) -> void:
+	# Skip the long warning on this instant hit and begin with the descending bolt.
+	_burst(parent, "lightning/lightning-strike", at, 2.6, 2.5, Color.WHITE, 0.66)
+
+
+static func fire_eruption(player: Node3D, at: Vector3, radius: float, ultimate := false) -> void:
+	# Let the inner flash die away before the outer flames crest.
+	if ultimate:
+		_burst(player, "fire/fire-ring", at, radius * 0.55, 5.2, Color("ffb57680"))
+	_burst(player, "fire/fire-ring", at, radius * 1.14, 2.8, Color("ffffffbb"))
+
+
+static func elemental_wave(player: Node3D, at: Vector3, form: String, radius: float) -> void:
+	match form:
+		"ice": _burst(player, "ice/frost-nova", at, radius, 2.1)
+		"wind": _burst(player, "arcane/mana-burst", at, radius, 2.6, Color("67ffcf"))
+		"lightning": _burst(player, "lightning/thunderclap", at, radius, 2.6, Color("ffdf72"))
 
 
 static func elemental_orb(projectile: Node3D, form: String, _direction: Vector3) -> AnimatedSprite3D:

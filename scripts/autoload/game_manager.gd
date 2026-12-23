@@ -91,6 +91,8 @@ func _process(delta: float) -> void:
 		save_game()
 
 func _world_clock_active() -> bool:
+	if is_instance_valid(current_stage) and is_instance_valid(current_stage.player) and current_stage.player.time_core.active:
+		return false
 	if get_tree().paused or is_changing() or not is_instance_valid(current_stage):
 		return false
 	var player := current_stage.player

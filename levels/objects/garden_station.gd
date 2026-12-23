@@ -8,7 +8,7 @@ func _ready() -> void:
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(1.9, 1, 1.9)
+	box.size = Vector3(1.32, 1, 0.96)
 	shape.shape = box
 	shape.position.y = 0.5
 	body.add_child(shape)

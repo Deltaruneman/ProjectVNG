@@ -1,23 +1,24 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://byow8j3g16fmg"]
 
-[ext_resource type="PackedScene" path="res://scenes/enemies/skeleton/skeleton_mage.tscn" id="base"]
-[ext_resource type="Texture2D" path="res://assets/monsters/skeleton/evolved/skeleton_grandmage.png" id="art"]
-[ext_resource type="AnimationLibrary" path="res://scenes/enemies/skeleton/skeleton_grandmage_anims.tres" id="anims"]
+[ext_resource type="AnimationLibrary" uid="uid://dnbg7hxybdlu4" path="res://scenes/enemies/skeleton/skeleton_grandmage_anims.tres" id="anims"]
+[ext_resource type="Texture2D" uid="uid://cubrn66v4sijj" path="res://assets/monsters/skeleton/evolved/skeleton_grandmage.png" id="art"]
+[ext_resource type="PackedScene" uid="uid://cuj64tj6us5wl" path="res://scenes/enemies/skeleton/skeleton_mage.tscn" id="base"]
 
-[node name="SkeletonGrandMage" instance=ExtResource("base")]
+[node name="SkeletonGrandMage" unique_id=124742962 instance=ExtResource("base")]
+max_health = 20.0
 
-[node name="Sprite3D" parent="." index="0"]
-position = Vector3(0, 0, 0)
+[node name="Sprite3D" parent="." index="0" unique_id=97537727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+offset = Vector2(0, 90)
 pixel_size = 0.014
+alpha_cut = 1
+alpha_scissor_threshold = 0.2
 texture = ExtResource("art")
 hframes = 1
 vframes = 1
 frame = 0
 region_enabled = true
 region_rect = Rect2(0, 0, 198, 198)
-offset = Vector2(0, 90.0)
-alpha_cut = 1
-alpha_scissor_threshold = 0.2
 
-[node name="AnimationPlayer" parent="." index="1"]
+[node name="AnimationPlayer" parent="." index="1" unique_id=596282314]
 libraries/ = ExtResource("anims")

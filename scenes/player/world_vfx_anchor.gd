@@ -7,6 +7,14 @@ var world_half_extent: float
 var half_frame_width: float
 var view_camera: Camera3D
 var visual: Node2D
+var segment_endpoint: Vector3
+var segment_pixels := 0.0
+
+# Fit a directional sheet to both projected endpoints, including foreshortening.
+func fit_segment(endpoint: Vector3, pixels: float) -> void:
+	segment_endpoint = endpoint
+	segment_pixels = pixels
+	_update_projection()
 
 func _ready() -> void:
 	# CameraRig updates late; project after it so effects do not trail a frame.
@@ -35,6 +43,9 @@ func _update_projection() -> void:
 	position = center
 	var screen_right := view_camera.unproject_position(world_position + view_camera.global_basis.x * world_half_extent) - center
 	scale = Vector2.ONE * maxf(screen_right.length() / half_frame_width, 0.01)
+	if segment_pixels > 0.0:
+		var length_px := center.distance_to(view_camera.unproject_position(segment_endpoint))
+		scale.x = maxf(length_px / segment_pixels, 0.01)
 	if world_direction.length_squared() > 0.001 and is_instance_valid(visual):
 		var projected := view_camera.unproject_position(world_position + world_direction.normalized()) - center
 		if projected.length_squared() > 0.001:
