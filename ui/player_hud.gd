@@ -449,9 +449,10 @@ func _refresh_skill_points() -> void:
 		_skill_points_label.text = "✦ %d ĐIỂM" % GameManager.skill_points
 	if _experience_bar != null:
 		_experience_bar.max_value = GameManager.exp_to_next_level()
-		_experience_bar.value = GameManager.experience
-		_experience_label.text = "%d / %d KN" % [GameManager.experience, GameManager.exp_to_next_level()]
-		_level_label.text = "CẤP %d" % GameManager.player_level
+		var capped := GameManager.player_level >= GameManager.PROGRESSION.maximum_level()
+		_experience_bar.value = _experience_bar.max_value if capped else GameManager.experience
+		_experience_label.text = "TỐI ĐA" if capped else "%d / %d KN" % [GameManager.experience, GameManager.exp_to_next_level()]
+		_level_label.text = "CẤP %d / %d" % [GameManager.player_level, GameManager.PROGRESSION.maximum_level()]
 	if _book_badge != null:
 		_book_badge.visible = GameManager.skill_points > 0
 		_book_badge.text = str(GameManager.skill_points)
@@ -955,6 +956,8 @@ func _refresh_skill_bar() -> void:
 			ultimate_status = "Thiếu thể lực"
 		elif ultimate_remaining > 0.0:
 			ultimate_status = "Đang hồi chiêu"
+		elif ultimate_id == "ultimate_fire_2" and player.health <= player.max_health * 0.1:
+			ultimate_status = "Cần trên 10% HP"
 		else:
 			ultimate_status = "Đang nạp nộ khí"
 	_skill_slot_panels[ultimate_slot].tooltip_text = "%s · %s · %d thể lực · %s" % [_input_hint("ultimate"), _skill_display_name(ultimate_id), int(Player.STAMINA_ULTIMATE_COST), ultimate_status]

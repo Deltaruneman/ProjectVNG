@@ -116,16 +116,23 @@ func _enter() -> void:
 	active = skill_scene.instantiate() if elemental_form == "wind" else ORB_SCENE.instantiate()
 	if elemental_form != "wind":
 		active.set("elemental_form", elemental_form)
+	var upgraded := GameManager.is_skill_upgraded(selected_skill_id)
+	if upgraded:
+		active.set("max_distance", 9.0)
+		if elemental_form == "wind":
+			active.set("return_speed", float(active.get("return_speed")) * 1.35)
 	if elemental_form == "wind" and int(GameManager.skill_allocations.get("evo_wind_return", 0)) > 0:
 		active.set("max_distance", float(active.get("max_distance")) * 1.25)
 		active.set("return_speed", float(active.get("return_speed")) * 1.2)
 	obj.get_parent().add_child(active)
 	var hit_area := active.get_node_or_null("HitArea3D") as HitArea3D
 	if hit_area != null:
-		hit_area.damage = obj.scaled_skill_damage(obj.skill_attack_power() + obj.projectile_bonus(elemental_form))
+		hit_area.damage = obj.scaled_skill_damage(obj.skill_attack_power() + obj.projectile_bonus(elemental_form)) * (1.5 if upgraded else 1.0)
 		hit_area.hitted.connect(obj._on_skill_hit.bind(elemental_form))
 	active.global_position = spawn_position
 	active.setup(obj, dir)
+	if upgraded:
+		BattleFX.upgrade_cast(obj, spawn_position, elemental_form, dir)
 	obj.clear_skill_cast_aim()
 
 

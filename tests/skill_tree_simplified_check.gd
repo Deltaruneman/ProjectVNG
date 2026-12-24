@@ -125,7 +125,10 @@ func run() -> void:
 		else:
 			check(second_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(2 * player.scaled_skill_damage(attack, form))) and not second_text.contains("Sắc Bén"), form + " X description multiplies rank/gear bonus in correct order")
 		var multiplier := 4 if form == "fire" else (1 if form == "wind" else 2)
-		check(ultimate_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(player.scaled_skill_damage(attack*multiplier, form))) and not ultimate_text.contains("Cộng Hưởng") and ultimate_text.contains("100 Nộ"), form + " C description uses actual ultimate multiplier/flat bonus without character element rank")
+		if form == "fire":
+			check(ultimate_text.contains("Hỏa thần") and ultimate_text.contains("5% HP tối đa") and ultimate_text.contains("10 giây") and ultimate_text.contains("100 Nộ"), "fire C describes coordinated stand, percentage fee and finite duration")
+		else:
+			check(ultimate_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(player.scaled_skill_damage(attack*multiplier, form))) and not ultimate_text.contains("Cộng Hưởng") and ultimate_text.contains("100 Nộ"), form + " C description uses actual ultimate multiplier/flat bonus without character element rank")
 		for id in [first,second,ultimate]:
 			check(DESCRIPTIONS.describe(id,player).contains("Hồi chiêu:") and DESCRIPTIONS.describe(id,player).length() < 500, id + " concise numeric cooldown description")
 		# Restore test-only ranks/buff/equipment without affecting recorded SP expectations.
@@ -157,7 +160,7 @@ func run() -> void:
 				for node in skill_nodes():
 					if str(node.get_meta("guided_skill_id", "")) == ultimate:
 						menu._on_skill_node_activated(node)
-						check(menu._description_body.text.contains("4 × Công kỹ năng") and menu._description_body.text.contains("100 HP"), "selected fire ultimate shows readable scaling/cost at " + str(viewport_size))
+						check(menu._description_body.text.contains("Hỏa thần") and menu._description_body.text.contains("5% HP tối đa") and menu._description_body.text.contains("Nâng cấp C · 3 SP"), "selected fire ultimate shows stand, fee and same-node upgrade at " + str(viewport_size))
 				await frames()
 				get_viewport().get_texture().get_image().save_png("user://description-" + str(viewport_size.x) + ".png")
 				menu._refresh()

@@ -1,0 +1,297 @@
+{
+  "frames": [
+    {
+      "filename": "fire-god-impact 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    },
+    {
+      "filename": "fire-god-impact 1",
+      "frame": {
+        "x": 136,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    },
+    {
+      "filename": "fire-god-impact 2",
+      "frame": {
+        "x": 272,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    },
+    {
+      "filename": "fire-god-impact 3",
+      "frame": {
+        "x": 0,
+        "y": 80,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    },
+    {
+      "filename": "fire-god-impact 4",
+      "frame": {
+        "x": 136,
+        "y": 80,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    },
+    {
+      "filename": "fire-god-impact 5",
+      "frame": {
+        "x": 272,
+        "y": 80,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    },
+    {
+      "filename": "fire-god-impact 6",
+      "frame": {
+        "x": 0,
+        "y": 160,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    },
+    {
+      "filename": "fire-god-impact 7",
+      "frame": {
+        "x": 136,
+        "y": 160,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    },
+    {
+      "filename": "fire-god-impact 8",
+      "frame": {
+        "x": 272,
+        "y": 160,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    },
+    {
+      "filename": "fire-god-impact 9",
+      "frame": {
+        "x": 0,
+        "y": 240,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    },
+    {
+      "filename": "fire-god-impact 10",
+      "frame": {
+        "x": 136,
+        "y": 240,
+        "w": 136,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 80
+      },
+      "duration": 50
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "fire-god-impact.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 408,
+      "h": 320
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "fire-god-impact",
+        "from": 0,
+        "to": 10,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "impacts/hit-spark",
+      "name": "Hit spark",
+      "fps": 20,
+      "loop": false,
+      "frames": 11,
+      "frameSize": [
+        136,
+        80
+      ],
+      "pivot": [
+        44,
+        64
+      ],
+      "columns": 3
+    },
+    "projectSource": {
+      "library": "bundled pixelfx (MIT)",
+      "source": "impacts/hit-spark",
+      "options": {
+        "seed": 24,
+        "palette": [
+          "#431522",
+          "#8e2430",
+          "#cb3831",
+          "#fa7135",
+          "#ffbc51",
+          "#fff0a2",
+          "#fff7d4"
+        ]
+      }
+    }
+  }
+}

@@ -482,29 +482,36 @@ func save_death_menu_progress() -> void:
 
 
 ## A checkpoint was selected: remember it and save the game right away.
-func set_checkpoint(stage_path: String, id: String) -> void:
+func set_checkpoint(stage_path: String, id: String) -> bool:
 	if is_basement_reference(stage_path) or stage_path in B3_REFERENCES:
-		activate_basement_checkpoint(stage_path, id)
-		return
+		return activate_basement_checkpoint(stage_path, id) == "accepted"
 	if has_checkpoint_conflict():
-		return
+		return false
 	if LEGACY_BASEMENT_CHECKPOINTS.has(stage_path):
 		var canonical_id := str(LEGACY_BASEMENT_CHECKPOINTS[stage_path])
 		if id != canonical_id:
 			push_warning("Standalone basement checkpoint '%s' refused for mismatched id '%s'." % [stage_path, id])
-			return
+			return false
 		if is_checkpoint_reference(checkpoint_stage, checkpoint_id) \
 				and basement_checkpoint_rank(canonical_id) <= basement_checkpoint_rank(checkpoint_id):
-			return
+			return false
 		checkpoint_stage = FIRST_STAGE
 		checkpoint_id = canonical_id
+		_heal_checkpoint_player()
 		_checkpoint_progress = _capture_checkpoint_progress()
 		save_game()
-		return
+		return true
 	checkpoint_stage = stage_path
 	checkpoint_id = id
+	_heal_checkpoint_player()
 	_checkpoint_progress = _capture_checkpoint_progress()
 	save_game()
+	return true
+
+
+func _heal_checkpoint_player() -> void:
+	if is_instance_valid(current_stage) and is_instance_valid(current_stage.player) and current_stage.player.health > 0.0:
+		current_stage.player.health = current_stage.player.max_health
 
 
 func is_basement_reference(stage_path: String) -> bool:
@@ -560,6 +567,7 @@ func activate_basement_checkpoint(stage_path: String, id: String) -> String:
 			return "unchanged"
 	checkpoint_stage = canonical_stage
 	checkpoint_id = id
+	_heal_checkpoint_player()
 	_checkpoint_progress = _capture_checkpoint_progress()
 	if id == "b3_start":
 		# Only a fresh, validated activation creates this discriminator. Old pairs stay held.
@@ -680,13 +688,15 @@ func award_experience(amount: int, source_id: String = "") -> bool:
 		collected_exp_points.append(source_id)
 	experience += amount
 	# EXP rewards never mint Gold; selling items is the income source.
-	while experience >= exp_to_next_level():
+	while player_level < PROGRESSION.maximum_level() and experience >= exp_to_next_level():
 		experience -= exp_to_next_level()
 		player_level += 1
 		var previous_points := skill_points
 		skill_points += PROGRESSION.SKILL_POINTS_PER_LEVEL
 		level_rewarded.emit(player_level, skill_points - previous_points)
 		level_gained.emit(player_level)
+	if player_level >= PROGRESSION.maximum_level():
+		experience = 0
 	_publish_skill_progress()
 	save_game()
 	return true
@@ -724,8 +734,8 @@ func _restore_checkpoint_progress() -> void:
 	_clear_garden_lesson_hold()
 	if _checkpoint_progress.is_empty():
 		_checkpoint_progress = _capture_checkpoint_progress()
-	player_level = maxi(1, int(_checkpoint_progress.get("player_level", player_level)))
-	experience = maxi(0, int(_checkpoint_progress.get("experience", experience)))
+	player_level = clampi(int(_checkpoint_progress.get("player_level", player_level)), 1, PROGRESSION.maximum_level())
+	experience = maxi(0, int(_checkpoint_progress.get("experience", experience))) if player_level < PROGRESSION.maximum_level() else 0
 	skill_points = maxi(0, int(_checkpoint_progress.get("skill_points", skill_points)))
 	var checkpoint_spending: Variant = _checkpoint_progress.get("skill_spending", skill_spending)
 	if checkpoint_spending is Dictionary:
@@ -801,6 +811,16 @@ func skill_point_cost(node_id: String) -> int:
 	if data.is_empty():
 		return 0
 	return mini(5, int(data.cost) + (int(skill_allocations.get(node_id, 0)) if data.get("scaling", false) else 0))
+
+
+func is_skill_upgraded(skill_id: String) -> bool:
+	var parts := skill_id.split("_")
+	if parts.size() != 3 or parts[1] != weapon_form:
+		return false
+	if skill_id not in ["active_%s_1" % weapon_form, "active_%s_2" % weapon_form, "ultimate_%s_2" % weapon_form]:
+		return false
+	var key := "c" if parts[0] == "ultimate" else ("z" if parts[2] == "1" else "x")
+	return int(skill_allocations.get("upgrade_%s_%s" % [parts[1], key], 0)) > 0
 
 
 func can_purchase_skill(node_id: String) -> bool:
@@ -936,8 +956,8 @@ func load_game() -> void:
 	checkpoint_id = str(data.get("checkpoint", ""))
 	var saved_flags: Variant = data.get("flags", {})
 	inventory.restore(data.get("inventory", {}))
-	player_level = maxi(1, int(data.get("player_level", 1)))
-	experience = maxi(0, int(data.get("experience", 0)))
+	player_level = clampi(int(data.get("player_level", 1)), 1, PROGRESSION.maximum_level())
+	experience = maxi(0, int(data.get("experience", 0))) if player_level < PROGRESSION.maximum_level() else 0
 	gold = maxi(0, int(data.get("gold", 50)))
 	var saved_spending: Variant = data.get("skill_spending", {})
 	skill_spending = saved_spending.duplicate(true) if saved_spending is Dictionary else {}

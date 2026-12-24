@@ -11,6 +11,26 @@ const INITIAL_SKILL_POINTS := 1
 const FORMS := ["wind", "fire", "ice", "lightning"]
 const GROWTH_STEPS := 8
 const PASSIVE_RANKS := 3
+const UPGRADE_COSTS := {"z": 2, "x": 2, "c": 3}
+const UPGRADE_NAMES := {
+	"wind": ["Phi Dao Bão", "Phong Thần Bộ", "Nguyệt Vũ"],
+	"fire": ["Liệt Hỏa Cầu", "Ma Hỏa Bộc", "Hỏa Thần Thức Tỉnh"],
+	"ice": ["Hàn Băng Cầu", "Băng Quan", "Vĩnh Hằng Băng Giá"],
+	"lightning": ["Lôi Quang Cầu", "Thiểm Lôi", "Thiên Lôi Phán Quyết"],
+}
+
+static func tree_point_budget() -> int:
+	# One element is equipped at a time; resetting refunds its complete tree.
+	var total := int(definition("active_wind_1").cost) + int(definition("active_wind_2").cost) + int(definition("ultimate_wind_2").cost)
+	for key in PASSIVES.wind:
+		var data := definition("passive_wind_" + str(key))
+		total += int(data.cost) * int(data.max)
+	for cost in UPGRADE_COSTS.values():
+		total += int(cost)
+	return total
+
+static func maximum_level() -> int:
+	return 1 + ceili(float(tree_point_budget() - INITIAL_SKILL_POINTS) / SKILL_POINTS_PER_LEVEL)
 # The order also determines the three positions in the book.
 const PASSIVES := {
 	"wind": {
@@ -57,6 +77,9 @@ static func exp_to_next_level(level: int) -> int:
 
 static func definition(node_id: String) -> Dictionary:
 	var parts := node_id.split("_")
+	if parts.size() == 3 and parts[0] == "upgrade" and parts[1] in FORMS and UPGRADE_COSTS.has(parts[2]):
+		var base := "ultimate_%s_2" % parts[1] if parts[2] == "c" else "active_%s_%d" % [parts[1], 1 if parts[2] == "z" else 2]
+		return {"max": 1, "cost": UPGRADE_COSTS[parts[2]], "form": parts[1], "requires": base}
 	if parts.size() == 3 and parts[0] == "passive" and parts[1] in FORMS and PASSIVES[parts[1]].has(parts[2]):
 		var required := "passive_lightning_crit" if parts[2] == "surge" else "active_%s_1" % parts[1]
 		return {"max": PASSIVE_RANKS, "cost": 1, "form": parts[1], "requires": required}

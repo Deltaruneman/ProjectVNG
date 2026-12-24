@@ -1,0 +1,473 @@
+{
+  "frames": [
+    {
+      "filename": "upgrade-zap 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 1",
+      "frame": {
+        "x": 144,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 2",
+      "frame": {
+        "x": 288,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 3",
+      "frame": {
+        "x": 432,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 4",
+      "frame": {
+        "x": 0,
+        "y": 112,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 5",
+      "frame": {
+        "x": 144,
+        "y": 112,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 6",
+      "frame": {
+        "x": 288,
+        "y": 112,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 7",
+      "frame": {
+        "x": 432,
+        "y": 112,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 8",
+      "frame": {
+        "x": 0,
+        "y": 224,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 9",
+      "frame": {
+        "x": 144,
+        "y": 224,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 10",
+      "frame": {
+        "x": 288,
+        "y": 224,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 11",
+      "frame": {
+        "x": 432,
+        "y": 224,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 12",
+      "frame": {
+        "x": 0,
+        "y": 336,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 13",
+      "frame": {
+        "x": 144,
+        "y": 336,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 14",
+      "frame": {
+        "x": 288,
+        "y": 336,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 15",
+      "frame": {
+        "x": 432,
+        "y": 336,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 16",
+      "frame": {
+        "x": 0,
+        "y": 448,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 17",
+      "frame": {
+        "x": 144,
+        "y": 448,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-zap 18",
+      "frame": {
+        "x": 288,
+        "y": 448,
+        "w": 144,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 144,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 144,
+        "h": 112
+      },
+      "duration": 50
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "upgrade-zap.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 576,
+      "h": 560
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "upgrade-zap",
+        "from": 0,
+        "to": 18,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "lightning/zap-hit",
+      "name": "Zap hit",
+      "fps": 20,
+      "loop": false,
+      "frames": 19,
+      "frameSize": [
+        144,
+        112
+      ],
+      "pivot": [
+        76,
+        56
+      ],
+      "columns": 4
+    },
+    "projectSource": {
+      "library": "bundled pixelfx (MIT)",
+      "source": "lightning/zap-hit",
+      "options": {
+        "seed": 24,
+        "palette": [
+          "#483566",
+          "#7654a0",
+          "#ac79bb",
+          "#e7bd62",
+          "#ffe291",
+          "#fff5ca",
+          "#ffffff"
+        ]
+      }
+    }
+  }
+}

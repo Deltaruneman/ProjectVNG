@@ -48,7 +48,7 @@ func _activate() -> void:
 		return
 	var result := GameManager.activate_basement_checkpoint(owner.scene_file_path, id)
 	if result == "accepted":
-		_feedback.text = "Checkpoint activated."
+		_feedback.text = "Đã lưu · Hồi đầy máu"
 		_feedback_seconds = 2.0
 		_feedback.visible = true
 		_refresh_marker()

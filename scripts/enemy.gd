@@ -295,14 +295,14 @@ func apply_periodic_skill_hit(source: Node3D, direction: Vector3, damage: float)
 	_skill_burn_applying = previous
 	return health < before
 
-func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _duration: float = BURN_DURATION, _tick_interval: float = 1.0) -> void:
+func apply_skill_burn(source: Node3D, _damage_per_tick: float = BURN_DAMAGE, _duration: float = BURN_DURATION, _tick_interval: float = 1.0, upgraded: bool = false) -> void:
 	if status_effects_immune:
 		return
 	if health <= 0:
 		return
-	_skill_burn_damage = BURN_DAMAGE
+	_skill_burn_damage = maxf(BURN_DAMAGE, _damage_per_tick) if upgraded else BURN_DAMAGE
 	_skill_burn_source = source
-	_skill_burn_remaining = BURN_DURATION
+	_skill_burn_remaining = maxf(BURN_DURATION, _duration) if upgraded else BURN_DURATION
 	_skill_burn_running = true
 
 

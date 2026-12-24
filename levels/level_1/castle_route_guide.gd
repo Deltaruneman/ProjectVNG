@@ -21,6 +21,8 @@ var _ring: MeshInstance3D
 var _phase := 0.0
 var _encounters: Array[BasementRoom] = []
 var _trail_timer := 0.0
+var _trail_endpoint := Vector3.INF
+var _trail_target: Node3D
 
 
 func _ready() -> void:
@@ -72,21 +74,76 @@ func _process(delta: float) -> void:
 	_arrow.global_position = actor.global_position + direction.normalized() * ARROW_LEAD_DISTANCE \
 			+ Vector3.UP * (0.08 + sin(_phase * 3.2) * 0.05)
 	_arrow.global_rotation = Vector3(0.0, atan2(direction.x, direction.z), 0.0)
-	_ring.global_position = destination + Vector3.UP * 0.12
+	_ring.global_position = (_trail_endpoint if _trail_target == target and _trail_endpoint.is_finite() else destination) + Vector3.UP * 0.12
 	_ring.rotation.y += delta * 0.6
 	_set_visible(true)
 	_trail_timer -= delta
 	if _trail_timer <= 0.0:
 		_trail_timer = 0.2
-		var path := PackedVector3Array([actor.global_position])
-		# Castle guidance is a bearing, not a connected navigation graph.
-		# Only decorate the nearby physically clear part of that bearing.
-		for i in range(1, 5):
-			var step := direction.normalized() * minf(i * 0.75, direction.length())
-			if actor.test_move(actor.global_transform, step):
-				break
-			path.append(actor.global_position + step)
+		var path := _destination_path(actor, destination)
 		_arrow.get_node("NavigationTrail").set_path(path, actor.global_position)
+		_trail_target = target
+		_trail_endpoint = path[-1] if not path.is_empty() else destination
+		if not path.is_empty():
+			_ring.global_position = path[-1] + Vector3.UP * 0.12
+
+
+func _destination_path(actor: Player, destination: Vector3) -> PackedVector3Array:
+	var finder := _stage.get_node_or_null("Pathfinder" if castle_b2 else ("F1Pathfinder" if _castle_level() == 0 else "F2/Pathfinder")) as GridPathfinder
+	if finder == null:
+		return PackedVector3Array()
+	if castle_b2 and _stage.call("tower_passage_open"):
+		return _tower_path(actor, finder)
+	var path := finder.find_path(actor.global_position, destination)
+	if path.is_empty() or path[0].distance_to(actor.global_position) > 3.0 or path[-1].distance_to(destination) > 3.0:
+		return PackedVector3Array()
+	var finish := actor.global_transform
+	finish.origin = path[-1]
+	var offset := destination - path[-1]
+	if offset.length() > 0.05 and absf(offset.y) < 1.25 and not actor.test_move(finish, offset):
+		path.append(destination)
+	# The graph is shared with existing NPCs. Validate its edges against current
+	# world geometry without rebuilding/mutating their graph or crossing gates.
+	for i in path.size() - 1:
+		var from := actor.global_transform
+		from.origin = path[i]
+		if actor.test_move(from, path[i + 1] - path[i]):
+			path.resize(i + 1)
+			break
+	return path
+
+
+func _tower_path(actor: Player, finder: GridPathfinder) -> PackedVector3Array:
+	# Reuse the same authored polyline as automatic stair climbing.
+	var ascent := _stage.get_node("TowerAscent")
+	var route: PackedVector3Array = ascent.route
+	if route.size() < 2:
+		return PackedVector3Array()
+	var closest := route[0]
+	var segment := 0
+	var best := INF
+	for i in route.size() - 1:
+		var point := Geometry3D.get_closest_point_to_segment(actor.global_position, route[i], route[i + 1])
+		var distance := point.distance_squared_to(actor.global_position)
+		if distance < best:
+			best = distance
+			closest = point
+			segment = i
+	var path := PackedVector3Array()
+	if best <= 9.0:
+		path.append(closest)
+	else:
+		path = finder.find_path(actor.global_position, route[0])
+		if path.is_empty() or path[-1].distance_to(route[0]) > 3.0:
+			return PackedVector3Array()
+		path.append(route[0])
+		segment = 0
+	for i in range(segment + 1, route.size()):
+		path.append(route[i])
+	var gate := _node("SkyAscent/SummitSunArch/MistGate")
+	if gate != null and path[-1].distance_to(gate.global_position) < 4.0:
+		path.append(gate.global_position)
+	return path
 
 
 func _encounter_blocks_route() -> bool:

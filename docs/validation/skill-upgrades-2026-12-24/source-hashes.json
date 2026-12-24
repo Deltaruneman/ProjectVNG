@@ -1,0 +1,66 @@
+[
+  {
+    "file": "scripts/skill_progression.gd",
+    "equal": true
+  },
+  {
+    "file": "scripts/autoload/game_manager.gd",
+    "equal": true
+  },
+  {
+    "file": "scripts/enemy.gd",
+    "equal": true
+  },
+  {
+    "file": "scenes/player/player.gd",
+    "equal": true
+  },
+  {
+    "file": "scenes/player/fire_god_stand.gd",
+    "equal": true
+  },
+  {
+    "file": "scenes/player/states/weapon_attack.gd",
+    "equal": true
+  },
+  {
+    "file": "scenes/player/states/skillstate.gd",
+    "equal": true
+  },
+  {
+    "file": "scenes/player/battle_vfx.gd",
+    "equal": true
+  },
+  {
+    "file": "ui/skill_tree_layout.gd",
+    "equal": true
+  },
+  {
+    "file": "ui/skill_descriptions.gd",
+    "equal": true
+  },
+  {
+    "file": "ui/player_hud.gd",
+    "equal": true
+  },
+  {
+    "file": "levels/objects/checkpoint/checkpoint.gd",
+    "equal": true
+  },
+  {
+    "file": "levels/objects/checkpoint/basement_checkpoint.gd",
+    "equal": true
+  },
+  {
+    "file": "tests/skill_upgrades_check.gd",
+    "equal": true
+  },
+  {
+    "file": "tests/skill_tree_simplified_check.gd",
+    "equal": true
+  },
+  {
+    "file": "tests/skill_upgrades_check.tscn",
+    "equal": true
+  }
+]

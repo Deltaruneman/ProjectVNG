@@ -38817,3 +38817,121 @@ Initial one-type-inference parse error and full-atlas spatial sampling corrected
 
 Known limits and unfinished work:
 Controlled placements/synthetic input and one actual room completion, not full natural traversal/combat. B3 alternate-route gameplay, every Castle corner/F2/secret, physical touch/device safe areas, Web/mobile exports, sustained frame-time and independent owner review remain unverified. Source limits and redraw rates are structural optimizations, not a measured speedup. Source atlas retained full resolution; selected runtime atlas512 verified. Pre-existing dirty .godot/uid_cache.bin was present at start and advanced during the session; no manual cache edit/discard, and it is outside the intended implementation group. No acceptance, sign-off, commit or push invented.
+
+2026-12-24 | Skill upgrades / Fire God / checkpoint heal — implementation started
+User-authorized Bao skills, progression, book and Lam/Quan checkpoint HP integration; teammate review pending. Baseline clean. Plan/acceptance and initial tuning recorded in specs/001-integrate-basement-stage/tasks.md. New upgrade definitions/costs/book nodes, computed single-element tree cap, coordinated finite Fire God and activation-only healing will preserve existing saves/refunds and gameplay boundaries. Assets: original imagegen guardian and bundled MIT pixelfx exports, no slash or shield replacement. Validation pending; no runtime acceptance claimed. File inventory and results will be appended at completion. No commit/push/generators.
+
+2026-12-24 | Compact skill upgrades, original Fire God assets and checkpoint full heal — implemented and controlled-render verified
+Task status: complete for requested implementation and the checks below. User explicitly corrected the first draft to preserve current art style and upgrade in the existing skill node; final tree keeps all original seven node positions. Bao player/skills/tree/progression, Lam/Quan checkpoint integration and Duy optional enhanced-burn interface review boundaries remain; independent approval/acceptance is pending, not inferred. Baseline git status was clean. No staging, commit, push or map/resource generators.
+
+Integration and behavior:
+- Existing Z/X/C nodes retain base costs and offer a second purchase at 2/2/3 SP. Same confirm button, rank 1/2 or 2/2, clear cost/insufficient-SP text and current/upgraded descriptions. Equipped skills can upgrade. Small element-tinted selection sparkles and successful-purchase rings run during book pause and survive graph refresh. Existing parchment, icons, graph layout, slash and ice shield preserved.
+- All four elements receive stronger Z/X/C with their identities retained. 20-SP full single-element tree (4 base + 9 passive + 7 upgrades); one initial SP plus one per level yields computed cap 20. EXP overflow stops; load/rewind clamps level/EXP while preserving old point balances and refund accounting. Existing mutually exclusive element/reset model remains.
+- Fire C no longer charges a flat 100 displayed HP or explodes immediately. Original 4x2 guardian atlas follows behind the player, idle/punch at 7/16fps. 10 gameplay seconds; +50% player normal melee/skill damage and companion cone punch (75% skill attack after buff). Upgrade +75%, echo 100%, cone 4m/100 degrees. Every normal swing including miss costs 5% max HP once regardless of target count; final fee clamps at 10% and ends buff. Refuses at <=10% before spending. Death, reset/element change and exit clean up. Magic receives buff; fee/echo belongs to normal melee. HUD shows remaining buff time and low-HP refusal reason.
+- Accepted checkpoint activation heals a living current player before snapshot/save. Ordinary reactivation heals; proximity and rejected/unchanged ranked requests do not. set_checkpoint now returns bool acceptance; existing callers ignoring it remain compatible. Ranked declarations/ownership/progression checks and respawn identities unchanged.
+- New enhanced-burn argument defaults false: legacy callers still use fixed burn parameters; upgraded fire Z/X opt into stronger/longer burn. AI, ordinary status immunity and map geometry unchanged. New accents are six exports from the bundled MIT pixelfx library; upstream untouched. Original guardian generated through built-in imagegen and edited against current fire character and Space screenshot for chunky pixel style; final prompt/provenance saved. No generated audio.
+
+Verification and evidence:
+- Godot 4.7.2 Compatibility/ANGLE/AMD Radeon 780M, fixed 60fps, disposable ArcanaVisualTrial-Map25D copy with final ArcanaVisualTrial-SkillTree-Upgrades1224 custom user directory and process-local workspace APPDATA. Private save names; no campaign save or main-project cache edited for checks. 1152x648 gameplay, 1280x720 regression and 648x1152 portrait.
+- Final skill_upgrades_check 163/163 exit 0: exact budgets/costs/locks/duplicates/load/refunds/cap; actual same-node confirm and paused FX; native projectiles and real HurtArea damage; stronger burn/slow/stun; upgraded X range/buffs/safe teleport; C damage/control/wind movement/reset; companion multi-target damage/one fee and native melee; threshold/refusal/timeout/pause/reset; actual Garden accepted interaction and saved full HP/rejection/reactivation. Existing book regression 152/152 exit 0 including migration/snapshots/portrait/pause. Actual new-game/Garden/Continue/Castle/respawn checkpoint regression 11/11 exit 0.
+- Six upstream pixelfx checks: 6 pass, 0 fail, 0 warnings. Six project exports rendered twice for deterministic PNG bytes. Main/trial source hashes 16/16 equal. Final importer exit 0 without parse/compile errors; git diff --check passed. Inspected final guardian sheet, candidate effects, compact book, purchase ring, native punch, Garden stand/checkpoint and portrait captures.
+- First import had new-texture preload ordering errors before import completed, corrected by subsequent import. Runtime A has no final result; B fixture aim-property typo interrupted; C 161/161; D 162/163 exposed a test arena inheriting ALWAYS instead of normal Stage PAUSABLE. Final fixture sets the arena PAUSABLE and passes 163/163. Earlier separate-node screenshots superseded by final compact captures.
+- Existing BattleFX UID fallback, cheat-menu anchor, empty BackgroundMusic Tween, importer Safe Save/duplicate UIDs in old trial output and shutdown GL/font/ObjectDB/resource leak diagnostics remain. No clean-environment or measured performance claim. Natural campaign tuning, every real boss/status/equipment combination, all ranked basement checkpoints, every camera-direction punch alignment, touch/mobile/Web export/performance and independent owner review remain open.
+
+Included file inventory and purpose:
+- assets/effects/fire_god/fire_god_stand.png — Original generated, style-refined transparent guardian 4x2 idle/punch sheet.
+- assets/effects/fire_god/fire_god_stand.png.import — Lossless Godot texture import settings and stable UID; guardian size limited to 512px.
+- assets/effects/fire_god/README.md — Built-in imagegen provenance/final prompt, atlas timing/style and pixelfx attribution/workflow.
+- assets/effects/pixelfx/export-skill-upgrades.mjs — Reproducible six asset exports and deterministic output comparison without upstream modifications.
+- assets/effects/pixelfx/fire/fire-god-impact/fire-god-impact.json — Exported animation frame rectangles, 20fps timing/pivot and original source/options metadata.
+- assets/effects/pixelfx/fire/fire-god-impact/fire-god-impact.png — Transparent element/UI pixelfx sprite sheet used by upgraded casts or compact-book feedback.
+- assets/effects/pixelfx/fire/fire-god-impact/fire-god-impact.png.import — Lossless Godot texture import settings and stable UID; guardian size limited to 512px.
+- assets/effects/pixelfx/ice/upgrade-shatter/upgrade-shatter.json — Exported animation frame rectangles, 20fps timing/pivot and original source/options metadata.
+- assets/effects/pixelfx/ice/upgrade-shatter/upgrade-shatter.png — Transparent element/UI pixelfx sprite sheet used by upgraded casts or compact-book feedback.
+- assets/effects/pixelfx/ice/upgrade-shatter/upgrade-shatter.png.import — Lossless Godot texture import settings and stable UID; guardian size limited to 512px.
+- assets/effects/pixelfx/lightning/upgrade-zap/upgrade-zap.json — Exported animation frame rectangles, 20fps timing/pivot and original source/options metadata.
+- assets/effects/pixelfx/lightning/upgrade-zap/upgrade-zap.png — Transparent element/UI pixelfx sprite sheet used by upgraded casts or compact-book feedback.
+- assets/effects/pixelfx/lightning/upgrade-zap/upgrade-zap.png.import — Lossless Godot texture import settings and stable UID; guardian size limited to 512px.
+- assets/effects/pixelfx/ui/skill-select/skill-select.json — Exported animation frame rectangles, 20fps timing/pivot and original source/options metadata.
+- assets/effects/pixelfx/ui/skill-select/skill-select.png — Transparent element/UI pixelfx sprite sheet used by upgraded casts or compact-book feedback.
+- assets/effects/pixelfx/ui/skill-select/skill-select.png.import — Lossless Godot texture import settings and stable UID; guardian size limited to 512px.
+- assets/effects/pixelfx/ui/skill-upgrade/skill-upgrade.json — Exported animation frame rectangles, 20fps timing/pivot and original source/options metadata.
+- assets/effects/pixelfx/ui/skill-upgrade/skill-upgrade.png — Transparent element/UI pixelfx sprite sheet used by upgraded casts or compact-book feedback.
+- assets/effects/pixelfx/ui/skill-upgrade/skill-upgrade.png.import — Lossless Godot texture import settings and stable UID; guardian size limited to 512px.
+- assets/effects/pixelfx/wind/upgrade-gust/upgrade-gust.json — Exported animation frame rectangles, 20fps timing/pivot and original source/options metadata.
+- assets/effects/pixelfx/wind/upgrade-gust/upgrade-gust.png — Transparent element/UI pixelfx sprite sheet used by upgraded casts or compact-book feedback.
+- assets/effects/pixelfx/wind/upgrade-gust/upgrade-gust.png.import — Lossless Godot texture import settings and stable UID; guardian size limited to 512px.
+- docs/project-changes-2026-11-14.txt — Cumulative status, every included file, ownership/integration effects, evidence and open work.
+- docs/validation/skill-upgrades-2026-12-24/book-regression.log — Retained importer or controlled runtime evidence, including superseded development failures named in README.
+- docs/validation/skill-upgrades-2026-12-24/book.png — Final controlled rendered screenshot: compact book, successful upgrade FX, guardian, checkpoint or portrait evidence.
+- docs/validation/skill-upgrades-2026-12-24/checkpoint-regression.log — Retained importer or controlled runtime evidence, including superseded development failures named in README.
+- docs/validation/skill-upgrades-2026-12-24/checkpoint.png — Final controlled rendered screenshot: compact book, successful upgrade FX, guardian, checkpoint or portrait evidence.
+- docs/validation/skill-upgrades-2026-12-24/garden-book.png — Final controlled rendered screenshot: compact book, successful upgrade FX, guardian, checkpoint or portrait evidence.
+- docs/validation/skill-upgrades-2026-12-24/garden-stand.png — Final controlled rendered screenshot: compact book, successful upgrade FX, guardian, checkpoint or portrait evidence.
+- docs/validation/skill-upgrades-2026-12-24/import-compact.log — Retained importer or controlled runtime evidence, including superseded development failures named in README.
+- docs/validation/skill-upgrades-2026-12-24/import-final.log — Retained importer or controlled runtime evidence, including superseded development failures named in README.
+- docs/validation/skill-upgrades-2026-12-24/import.log — Retained importer or controlled runtime evidence, including superseded development failures named in README.
+- docs/validation/skill-upgrades-2026-12-24/portrait-book.png — Final controlled rendered screenshot: compact book, successful upgrade FX, guardian, checkpoint or portrait evidence.
+- docs/validation/skill-upgrades-2026-12-24/README.md — Final mechanics, test environment/results, development failures, provenance links and explicit limitations.
+- docs/validation/skill-upgrades-2026-12-24/runtime-A.log — Retained importer or controlled runtime evidence, including superseded development failures named in README.
+- docs/validation/skill-upgrades-2026-12-24/runtime-B.log — Retained importer or controlled runtime evidence, including superseded development failures named in README.
+- docs/validation/skill-upgrades-2026-12-24/runtime-C.log — Retained importer or controlled runtime evidence, including superseded development failures named in README.
+- docs/validation/skill-upgrades-2026-12-24/runtime-D.log — Retained importer or controlled runtime evidence, including superseded development failures named in README.
+- docs/validation/skill-upgrades-2026-12-24/runtime-final.log — Retained importer or controlled runtime evidence, including superseded development failures named in README.
+- docs/validation/skill-upgrades-2026-12-24/source-hashes.json — Recorded 16/16 equality checks between changed main and tested trial source files.
+- docs/validation/skill-upgrades-2026-12-24/stand-punch.png — Final controlled rendered screenshot: compact book, successful upgrade FX, guardian, checkpoint or portrait evidence.
+- docs/validation/skill-upgrades-2026-12-24/upgrade-fx.png — Final controlled rendered screenshot: compact book, successful upgrade FX, guardian, checkpoint or portrait evidence.
+- levels/objects/checkpoint/basement_checkpoint.gd — Full-heal feedback on accepted ranked activation.
+- levels/objects/checkpoint/checkpoint.gd — Use acceptance result and display saved/full-heal versus unchanged feedback.
+- scenes/player/battle_vfx.gd — Dispatch new upgrade cast accents through existing pixelfx loader.
+- scenes/player/fire_god_stand.gd — Cosmetic transparent guardian idle/punch atlas animation and camera-relative follow behind the body.
+- scenes/player/fire_god_stand.gd.uid — Stable Godot identity for the corresponding new script.
+- scenes/player/player.gd — Four-element upgrade mechanics, Fire God lifetime/damage/HP costs/cleanup/HUD and floating-point wind buff.
+- scenes/player/states/skillstate.gd — Native upgraded Z range/damage/return speed and element cast accent.
+- scenes/player/states/weapon_attack.gd — One coordinated companion swing/fee and captured damage multiplier per native normal melee swing.
+- scripts/autoload/game_manager.gd — Upgrade query, capped EXP/load/rewind and accepted checkpoint healing before saved snapshots.
+- scripts/enemy.gd — Opt-in stronger burn parameters; default legacy burn remains fixed.
+- scripts/skill_progression.gd — Upgrade definitions, costs/names and computed tree budget/maximum level.
+- specs/001-integrate-basement-stage/tasks.md — User-authorized scope, initial tuning, compact-tree correction and final task/review status.
+- specs/001-integrate-basement-stage/validation.md — Final rendered results, integration effects and remaining limitations.
+- tests/skill_tree_simplified_check.gd — Adapt intentional Fire God description assertions; preserve existing migration/book regression.
+- tests/skill_upgrades_check.gd — Guarded private-save rendered integration fixture, 163 final checks.
+- tests/skill_upgrades_check.gd.uid — Stable Godot identity for the corresponding new script.
+- tests/skill_upgrades_check.tscn — Runnable integration-fixture entry scene.
+- ui/player_hud.gd — Maximum level/EXP display and low-HP Fire God refusal text.
+- ui/skill_descriptions.gd — Base Fire God and all upgrade tuning, current damage and cost descriptions.
+- ui/skill_tree_layout.gd — Compact same-node upgrades, exact ranks/actions/descriptions and paused selection/purchase FX.
+
+2026-12-24 | Full destination trail — started
+Direct user request to extend existing breadcrumbs all the way to the objective. Lam/Quan map/navigation and Bao guidance integration review pending. Read active constitution/task/validation and preserve prior uncommitted skill/asset work plus dirty .godot/uid_cache.bin. Planned files: ui/navigation_trail.gd full-path sampling/reuse, existing Basement/Castle route-guide interfaces, navigation fixture and recorded task/validation evidence. Existing pixelfx art retained, no generator, map geometry, save or AI changes. Verification pending; no behavior or teammate acceptance claimed yet.
+
+2026-12-24 | Full destination trail — implemented; controlled rendered checks complete
+Direct user request: extend the current trail all the way to the destination. Lam/Quan navigation and Bao guidance ownership/review boundaries retained; independent owner review remains pending. Pre-existing uncommitted skill/asset work and modified .godot/uid_cache.bin preserved, with no cache discard/manual edits. No generator, commit or push.
+Behavior/integration: same existing pixelfx art, full remaining connected path and final endpoint. Normal 0.75m spacing widens only as needed to cover long paths with <=256 lazily grown/reused Sprite3D nodes. Distant points remain visible; animation wraps all offsets positively. Corners, height, depth, inherited hide states and discovered-only minimap dots retained. Basement extends snapped grid endpoints through a short physically clear finish. Castle F1/F2/B2 query existing graph interfaces at the previous 0.2s cadence, validate current collision and stop at safe blocked approaches. Goal ring caches the endpoint between updates. Once the actual tower gate releases, its trail includes the complete existing automatic-climb polyline to the summit. Shared NPC graph state, geometry, gates, collision, movement, saves, Space island knowledge and art assets unchanged.
+Verification: final navigation_presentation_check runtime-I 60/60 exit 0 in disposable ArcanaVisualTrial-Map25D / ArcanaVisualTrial-SkillTree-Upgrades1224, Godot 4.7.2 Compatibility/ANGLE/Radeon 780M at fixed60, workspace process-local APPDATA and dedicated private save. Landscape1152x648/portrait648x1152. Actual B2 goals/advancement, >12 points/final approach, synthetic600m right-angle/endpoint/bounded capacity, short finish, reuse, fog/suppression, Castle F1/F2/B2, native five-room clear/tower collider release/full authored ascent/elevation and prior Space chart behavior. Main/trial source hash equality4/4; git diff --check passes. Screenshots inspected.
+Known errors/development history: A fixture inference error; B passed earlier52 assertions but exposed negative frame indices on long trails; C duplicate fixture variable; D unavailable modulo helper and consequent script errors. Final renderer uses explicit positive modulo. E, superseded runtime-final.log, G and H passed57/60; unhandled Castle B2 story dialogue paused the gate animation with open=true/disabled=false. Final I marks those specific asides seen only in the private fixture and awaits real collider release; all60 pass. No gate/story gameplay change. Existing vendor UID fallback, UI-anchor, empty music Tween and shutdown GL/font/ObjectDB/resource diagnostics remain; no final script/frame errors. No natural all-branch/obstruction campaign, B3/Annex exhaustive walk, device/Web export, sustained FPS benchmark or independent acceptance claim. Blocked Castle paths intentionally end at safe approaches; Space retains its chart.
+Included files and purposes:
+- ui/navigation_trail.gd — Full-path adaptive sampling, exact final point, lazy reusable bounded sprites and correct animation wrapping.
+- levels/level_1/basement_compact/route_guide.gd — Clear short final segment from grid endpoint to authored objective.
+- levels/level_1/castle_route_guide.gd — Existing graph routes, collision-safe truncation, complete authored tower ascent and stable endpoint ring.
+- assets/effects/pixelfx/ui/navigation-trail/README.md — Synchronize runtime pool/spacing/coverage documentation; asset unchanged.
+- tests/navigation_presentation_check.gd — Full-trail, capacity/corner/endpoint/reuse, Castle/tower and existing presentation checks; explicit private story setup.
+- specs/001-integrate-basement-stage/tasks.md — Authorized scope, acceptance and completed/pending review status.
+- specs/001-integrate-basement-stage/validation.md — Observed verification results, failures and limitations.
+- docs/project-changes-2026-11-14.txt — Cumulative group, integration, complete file inventory and evidence record.
+- docs/validation/full-trail-2026-12-24/b2-compact.png — Controlled rendered evidence for the named B2/Castle floor or tower.
+- docs/validation/full-trail-2026-12-24/castle-b2.png — Controlled rendered evidence for the named B2/Castle floor or tower.
+- docs/validation/full-trail-2026-12-24/castle-f2.png — Controlled rendered evidence for the named B2/Castle floor or tower.
+- docs/validation/full-trail-2026-12-24/castle.png — Controlled rendered evidence for the named B2/Castle floor or tower.
+- docs/validation/full-trail-2026-12-24/README.md — Final behavior, environment, results, development failures and explicit limitations.
+- docs/validation/full-trail-2026-12-24/runtime-A.log — Retained runtime evidence, including superseded errors documented in README; runtime-I is final60/60.
+- docs/validation/full-trail-2026-12-24/runtime-B.log — Retained runtime evidence, including superseded errors documented in README; runtime-I is final60/60.
+- docs/validation/full-trail-2026-12-24/runtime-C.log — Retained runtime evidence, including superseded errors documented in README; runtime-I is final60/60.
+- docs/validation/full-trail-2026-12-24/runtime-D.log — Retained runtime evidence, including superseded errors documented in README; runtime-I is final60/60.
+- docs/validation/full-trail-2026-12-24/runtime-E.log — Retained runtime evidence, including superseded errors documented in README; runtime-I is final60/60.
+- docs/validation/full-trail-2026-12-24/runtime-final.log — Retained runtime evidence, including superseded errors documented in README; runtime-I is final60/60.
+- docs/validation/full-trail-2026-12-24/runtime-G.log — Retained runtime evidence, including superseded errors documented in README; runtime-I is final60/60.
+- docs/validation/full-trail-2026-12-24/runtime-H.log — Retained runtime evidence, including superseded errors documented in README; runtime-I is final60/60.
+- docs/validation/full-trail-2026-12-24/runtime-I.log — Retained runtime evidence, including superseded errors documented in README; runtime-I is final60/60.
+- docs/validation/full-trail-2026-12-24/source-hashes.json — 4/4 equality checks between main and tested trial sources.
+- docs/validation/full-trail-2026-12-24/tower.png — Controlled rendered evidence for the named B2/Castle floor or tower.

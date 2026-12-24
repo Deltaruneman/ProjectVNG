@@ -1,7 +1,7 @@
 extends Node3D
-## Fixed pool of nearby breadcrumbs. Receives existing paths; never queries navigation.
+## Reusable full-route breadcrumbs. Receives existing paths; never queries navigation.
 const SHEET := preload("res://assets/effects/pixelfx/ui/navigation-trail/navigation-trail.png")
-const LIMIT := 12
+const LIMIT := 256
 const SPACING := 0.75
 var points := PackedVector3Array()
 var _sprites: Array[Sprite3D] = []
@@ -12,7 +12,10 @@ var alternate := false
 func _ready() -> void:
 	top_level = true
 	global_transform = Transform3D.IDENTITY
-	for i in LIMIT:
+	_ensure_capacity(12)
+
+func _ensure_capacity(count: int) -> void:
+	while _sprites.size() < mini(count, LIMIT):
 		var sprite := Sprite3D.new()
 		sprite.texture = SHEET
 		sprite.hframes = 5
@@ -42,7 +45,13 @@ func set_path(path: PackedVector3Array, origin: Vector3) -> void:
 				best = distance
 				segment = i
 				start = point
-		var remaining := 1.0
+		var length := start.distance_to(path[segment + 1])
+		for i in range(segment + 1, path.size() - 1):
+			length += path[i].distance_to(path[i + 1])
+		# Keep the destination even on long routes; spread the bounded pool over
+		# the whole polyline rather than clipping it after the first few metres.
+		var spacing := maxf(SPACING, length / float(LIMIT - 1))
+		var remaining := minf(1.0, spacing)
 		for i in range(segment + 1, path.size()):
 			var end := path[i]
 			var distance := start.distance_to(end)
@@ -50,16 +59,23 @@ func set_path(path: PackedVector3Array, origin: Vector3) -> void:
 				start = start.move_toward(end, remaining)
 				points.append(start + Vector3.UP * 0.09)
 				distance -= remaining
-				remaining = SPACING
+				remaining = spacing
 			remaining -= distance
 			start = end
 			if points.size() == LIMIT:
 				break
+		var destination := path[-1] + Vector3.UP * 0.09
+		if points.is_empty() or points[-1].distance_to(destination) > 0.05:
+			if points.size() == LIMIT:
+				points[-1] = destination
+			else:
+				points.append(destination)
+	_ensure_capacity(points.size())
 	for i in _sprites.size():
 		_sprites[i].visible = i < points.size()
 		if i < points.size():
 			_sprites[i].global_position = points[i]
-			_sprites[i].modulate.a = 0.92 - float(i) / LIMIT * 0.55
+			_sprites[i].modulate.a = 0.88
 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
@@ -70,4 +86,4 @@ func _process(delta: float) -> void:
 		return
 	_last_frame = frame
 	for i in points.size():
-		_sprites[i].frame = (frame - i * 2 + 36) % 18
+		_sprites[i].frame = ((frame - i * 2) % 18 + 18) % 18

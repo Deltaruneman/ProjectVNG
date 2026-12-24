@@ -81,7 +81,7 @@ const SKILL_DESCRIPTIONS := {
 	"Cái Chết Tựa Cơn Gió": "Tuyệt kỹ diện rộng; tăng tốc độ di chuyển.",
 	"Trăng Tối": "Trong 3,6 giây, lướt vòng quanh địch gần con trỏ trong tầm, gây sát thương và làm chậm kẻ địch trên đường đi. Miễn sát thương khi thi triển; kết thúc sẽ hồi các kỹ năng Phong đã mở khóa.",
 	"Hỏa Kiếm": "Tuyệt kỹ lửa gây sát thương diện rộng và cháy 5 sát thương mỗi giây trong 1 giây.",
-	"Hỏa Thần Giáng Lâm": "Mất 100 máu (giữ lại tối thiểu 10 máu) để bùng nổ diện rộng và gây cháy 5 sát thương mỗi giây trong 1 giây.",
+	"Hỏa Thần Giáng Lâm": "Triệu hồi Hỏa thần phía sau, tăng sát thương và đấm cùng người chơi. Mỗi đòn thường mất 5% HP tối đa; hết khi còn 10% HP hoặc sau 10 giây.",
 	"Chân Băng": "Đóng băng và gây sát thương kẻ địch quanh bạn.",
 	"Kỷ Băng Hà": "Đóng băng kẻ địch toàn khu vực và gây sát thương băng.",
 	"Tâm Bão": "Gây sát thương Lôi liên tục lên kẻ địch gần người chơi trong 2 giây.",
@@ -1070,30 +1070,39 @@ func _build_weapon_tree() -> void:
 
 func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String, skill_name: String, short_name: String, icon: String, description: String, ultimate: bool, color: Color) -> void:
 	var unlocked: bool = GameManager.unlocked_skills.has(skill_id)
-	var cost := GameManager.skill_point_cost(skill_id)
-	var can_buy := not unlocked and GameManager.can_purchase_skill(skill_id)
-	var rank_text := "1/1" if unlocked else "%d SP" % cost
+	var key := "c" if ultimate else ("z" if skill_id.ends_with("_1") else "x")
+	var form := skill_id.get_slice("_", 1)
+	var upgrade_id := "upgrade_%s_%s" % [form, key]
+	var upgraded := GameManager.is_skill_upgraded(skill_id)
+	var purchase_id := upgrade_id if unlocked else skill_id
+	var cost := GameManager.skill_point_cost(purchase_id)
+	var can_buy := not upgraded and GameManager.can_purchase_skill(purchase_id)
+	var rank_text := "%d SP" % cost
 	var equipped := GameManager.active_skill_loadout().find(skill_id) if not ultimate else -1
 	var is_selected := (ultimate and skill_id == GameManager.selected_ultimate_skill) or equipped >= 0
 	if is_selected:
-		rank_text = "C" if ultimate else ("Z" if equipped == 0 else "X")
+		rank_text = "%s · %d/2" % [key.to_upper(), 2 if upgraded else 1]
 	var definition := GameManager.PROGRESSION.definition(skill_id)
 	var player := get_tree().get_first_node_in_group("player") as Player
 	description = SKILL_TEXT.describe(skill_id, player)
+	if not upgraded:
+		description += "\n\nNâng cấp %s · %d SP\n%s" % [key.to_upper(), GameManager.skill_point_cost(upgrade_id), SKILL_TEXT.upgrade_description(form, key)]
 	if not unlocked and definition.has("requires"):
 		var prerequisite := str(definition.requires)
-		var form := prerequisite.get_slice("_", 1)
-		var prerequisite_name := str(ACTIVE_SKILLS[form][int(prerequisite.get_slice("_", 2)) - 1]) if prerequisite.begins_with("active_") else str({"wind": "Kiếm Gió", "fire": "Kiếm Lửa", "ice": "Kiếm Băng", "lightning": "Kiếm Sấm Sét"}.get(form, form))
+		var prerequisite_form := prerequisite.get_slice("_", 1)
+		var prerequisite_name := str(ACTIVE_SKILLS[prerequisite_form][int(prerequisite.get_slice("_", 2)) - 1]) if prerequisite.begins_with("active_") else str({"wind": "Kiếm Gió", "fire": "Kiếm Lửa", "ice": "Kiếm Băng", "lightning": "Kiếm Sấm Sét"}.get(prerequisite_form, prerequisite_form))
 		description += "\nCần học: " + prerequisite_name
 	var tooltip := "%s\n%s\n%s" % [skill_name, description, "Đã mở khóa" if unlocked else "Tốn %d SP" % cost]
 	var skill_callback := func() -> void:
-		GameManager.spend_skill_point(skill_id)
+		GameManager.spend_skill_point(purchase_id)
 	var action_label := "HỌC TUYỆT KỸ · C" if ultimate else "HỌC CHIÊU · " + ("Z" if skill_id.ends_with("_1") else "X")
 	if unlocked:
-		action_label = "ĐANG DÙNG"
+		action_label = "ĐÃ TỐI ĐA" if upgraded else "NÂNG %s · %d SP" % [key.to_upper(), cost]
 	var prerequisite_missing := definition.has("requires") and not GameManager.skill_allocations.has(str(definition.requires)) and not GameManager.unlocked_skills.has(str(definition.requires))
 	var skill_node := _make_node(graph, position, icon, short_name, rank_text, color, can_buy, unlocked, is_selected, tooltip, skill_callback, _skill_icon_path(_icon_kind_for_skill(skill_id)), false, action_label, not unlocked and prerequisite_missing)
 	skill_node.set_meta("guided_skill_id", skill_id)
+	skill_node.set_meta("upgrade_id", upgrade_id)
+	skill_node.set_meta("upgrade_pending", unlocked and not upgraded)
 
 
 func _build_character_tree() -> void:
@@ -1331,7 +1340,7 @@ func _reset_skill_description() -> void:
 		_description_body.text = "Phong · Tốc độ và lướt\nHỏa · Thiêu đốt và sát thương\nBăng · Khống chế và phòng thủ\nLôi · Chí mạng và hồi chiêu\n\nChọn hệ miễn phí. Dùng 1 SP học Z. Hoàn điểm để chọn lại hệ."
 	else:
 		_description_title.text = "HỆ %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
-		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nZ và X mỗi chiêu 1 SP. Tuyệt kỹ C cần 2 SP và mở dạng cuối.\n\nHọc Z để mở nội tại. Mỗi bậc tốn 1 SP."
+		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nHọc Z/X: 1 SP · Học C: 2 SP.\nChọn lại cùng ô để nâng Z/X: 2 SP; C: 3 SP.\n\nNội tại: 1 SP mỗi bậc. Cây hoàn chỉnh cần 20 SP · Cấp tối đa 20."
 
 
 func _show_skill_description(source: Control, title: String, description: String, color: Color) -> void:
@@ -1370,6 +1379,7 @@ func _on_skill_node_activated(node: SkillTreeNode) -> void:
 	_selected_node = node
 	_selected_node.focused = true
 	_selected_node.queue_redraw()
+	_play_skill_node_fx(node.get_global_rect(), node.accent_color, false)
 	_show_selected_node()
 
 
@@ -1389,7 +1399,9 @@ func _show_selected_node() -> void:
 		return
 	_confirm_button.visible = true
 	_confirm_button.disabled = not _selected_node.action_available
-	if _selected_node.selected:
+	if bool(_selected_node.get_meta("upgrade_pending", false)):
+		_confirm_button.text = _selected_node.action_label + (" · THIẾU SP" if not _selected_node.action_available else "")
+	elif _selected_node.selected:
 		_confirm_button.text = "ĐANG DÙNG"
 		_confirm_button.disabled = true
 	elif _selected_node.purchased and not _selected_node.action_available:
@@ -1420,7 +1432,35 @@ func _confirm_selected_node_action() -> void:
 	if not is_instance_valid(_selected_node) or not _selected_node.action_available \
 			or not _selected_node.action_callback.is_valid():
 		return
+	var rect := _selected_node.get_global_rect()
+	var color := _selected_node.accent_color
+	var previous := GameManager.allocated_skill_points()
 	_selected_node.action_callback.call()
+	if GameManager.allocated_skill_points() > previous:
+		_play_skill_node_fx(rect, color, true)
+
+
+func _play_skill_node_fx(rect: Rect2, color: Color, upgraded: bool) -> void:
+	# Separate from the graph: purchase refresh replaces nodes while FX finish.
+	var id := "ui/skill-upgrade" if upgraded else "ui/skill-select"
+	var frames := preload("res://scenes/player/battle_vfx.gd")._load_pixelfx_frames(id)
+	if frames == null:
+		return
+	var sprite := AnimatedSprite2D.new()
+	sprite.name = "SkillUpgradeFX" if upgraded else "SkillSelectFX"
+	sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+	sprite.sprite_frames = frames
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.z_index = 120
+	sprite.modulate = Color("ffe5a1").lerp(color, 0.35 if upgraded else 0.65)
+	var texture := frames.get_frame_texture("default", 0)
+	var width := rect.size.x * (1.9 if upgraded else 1.25)
+	sprite.scale = Vector2.ONE * width / maxf(texture.get_width(), 1.0)
+	sprite.speed_scale = 2.0 if upgraded else 3.0
+	sprite.position = get_global_transform_with_canvas().affine_inverse() * (rect.position + Vector2(rect.size.x * 0.5, rect.size.y * 0.40))
+	add_child(sprite)
+	sprite.animation_finished.connect(sprite.queue_free)
+	sprite.play("default")
 
 
 func _skill_icon_path(icon_name: String) -> String:

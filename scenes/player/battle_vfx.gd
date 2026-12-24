@@ -136,6 +136,11 @@ static func elemental_orb(projectile: Node3D, form: String, _direction: Vector3)
 	return sprite
 
 
+static func upgrade_cast(parent: Node3D, at: Vector3, form: String, aim: Vector3) -> void:
+	var ids := {"wind": "wind/upgrade-gust", "fire": "fire/fire-god-impact", "ice": "ice/upgrade-shatter", "lightning": "lightning/upgrade-zap"}
+	_spawn_pixelfx(parent, str(ids.get(form, "wind/upgrade-gust")), at, form, aim, 0.7, 0.65)
+
+
 static func claw(parent: Node3D, position: Vector3, form: String, direction: Vector3, scale: float = 0.6) -> Node2D:
 	var effect_id := "ice/ice-shatter" if form == "ice" else "melee/claw-swipe"
 	return _spawn_pixelfx(parent, effect_id, position, form, direction, scale)

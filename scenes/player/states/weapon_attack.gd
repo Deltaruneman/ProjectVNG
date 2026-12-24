@@ -194,7 +194,7 @@ func _start_combo() -> void:
 	_prepare_swing(true)
 	BattleFX.play_skill_sound(obj, "weapon_attack_" + _kind)
 	_hit_area.is_critical = randf() < obj.melee_crit_chance()
-	_hit_area.damage = obj.attack_damage * (2.0 if _hit_area.is_critical else 1.0)
+	_hit_area.damage = obj.attack_damage * (2.0 if _hit_area.is_critical else 1.0) * obj.begin_fire_god_swing()
 	_hit_area.damage_modifier = obj.potion_normal_attack_damage
 	_phase = PHASE_COMBO
 	_elapsed = 0.0

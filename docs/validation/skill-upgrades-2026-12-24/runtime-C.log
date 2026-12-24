@@ -1,0 +1,238 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _layout (res://ui/cheat_menu.gd:116)
+       [1] _ready (res://ui/cheat_menu.gd:24)
+       [2] _ready (res://ui/inventory_menu.gd:58)
+PASS budget and cap include all base/passive/upgrade costs
+PASS windz requires learned base
+PASS windx requires learned base
+PASS windc requires learned base
+PASS upgrade_wind_z insufficient points refused
+PASS upgrade_wind_z exact upgrade cost
+PASS upgrade_wind_z cannot purchase twice
+PASS upgrade_wind_x insufficient points refused
+PASS upgrade_wind_x exact upgrade cost
+PASS upgrade_wind_x cannot purchase twice
+PASS upgrade_wind_c insufficient points refused
+PASS upgrade_wind_c exact upgrade cost
+PASS upgrade_wind_c cannot purchase twice
+PASS wind complete tree uses exactly 20 SP
+PASS wind upgrades and spending survive save/load
+PASS wind reset refunds every included SP once
+PASS firez requires learned base
+PASS firex requires learned base
+PASS firec requires learned base
+PASS upgrade_fire_z insufficient points refused
+PASS upgrade_fire_z exact upgrade cost
+PASS upgrade_fire_z cannot purchase twice
+PASS upgrade_fire_x insufficient points refused
+PASS upgrade_fire_x exact upgrade cost
+PASS upgrade_fire_x cannot purchase twice
+PASS upgrade_fire_c insufficient points refused
+PASS upgrade_fire_c exact upgrade cost
+PASS upgrade_fire_c cannot purchase twice
+PASS fire complete tree uses exactly 20 SP
+PASS fire upgrades and spending survive save/load
+PASS fire reset refunds every included SP once
+PASS icez requires learned base
+PASS icex requires learned base
+PASS icec requires learned base
+PASS upgrade_ice_z insufficient points refused
+PASS upgrade_ice_z exact upgrade cost
+PASS upgrade_ice_z cannot purchase twice
+PASS upgrade_ice_x insufficient points refused
+PASS upgrade_ice_x exact upgrade cost
+PASS upgrade_ice_x cannot purchase twice
+PASS upgrade_ice_c insufficient points refused
+PASS upgrade_ice_c exact upgrade cost
+PASS upgrade_ice_c cannot purchase twice
+PASS ice complete tree uses exactly 20 SP
+PASS ice upgrades and spending survive save/load
+PASS ice reset refunds every included SP once
+PASS lightningz requires learned base
+PASS lightningx requires learned base
+PASS lightningc requires learned base
+PASS upgrade_lightning_z insufficient points refused
+PASS upgrade_lightning_z exact upgrade cost
+PASS upgrade_lightning_z cannot purchase twice
+PASS upgrade_lightning_x insufficient points refused
+PASS upgrade_lightning_x exact upgrade cost
+PASS upgrade_lightning_x cannot purchase twice
+PASS upgrade_lightning_c insufficient points refused
+PASS upgrade_lightning_c exact upgrade cost
+PASS upgrade_lightning_c cannot purchase twice
+PASS lightning complete tree uses exactly 20 SP
+PASS lightning upgrades and spending survive save/load
+PASS lightning reset refunds every included SP once
+PASS large EXP reaches cap with precisely a complete tree
+PASS EXP overflow at cap awards no additional levels or points
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS fire C summons without old flat HP fee or explosion
+PASS base stand exists and buffs player damage 50 percent
+PASS one swing costs five percent maximum HP
+PASS same stand punch actually damages both native HurtAreas with one fee
+PASS stand animation synchronizes with swing
+PASS last fee clamps at ten percent and ends buff
+PASS low HP refuses C before resource spending
+PASS upgraded C raises damage buff to 75 percent
+Player: changing from state Idle to Attack
+PASS native normal attack synchronizes stand and pays exactly once
+PASS gameplay timer removes stand and buff
+PASS tree reset immediately cleans active stand
+Player: changing from state Attack to Idle
+PASS wind compact book keeps upgrades inside three existing skill nodes
+PASS active_wind_1 same-node confirm offers upgrade even when equipped
+PASS active_wind_1 selection FX plays while paused
+PASS active_wind_1 same-node upgrade actually purchases exact rank
+PASS active_wind_1 successful upgrade FX survives node refresh
+PASS active_wind_2 same-node confirm offers upgrade even when equipped
+PASS active_wind_2 selection FX plays while paused
+PASS active_wind_2 same-node upgrade actually purchases exact rank
+PASS active_wind_2 successful upgrade FX survives node refresh
+PASS ultimate_wind_2 same-node confirm offers upgrade even when equipped
+PASS ultimate_wind_2 selection FX plays while paused
+PASS ultimate_wind_2 same-node upgrade actually purchases exact rank
+PASS ultimate_wind_2 successful upgrade FX survives node refresh
+Player: changing from state Idle to Skill
+PASS wind native upgraded Z launches with extended range
+PASS wind upgraded Z deals actual projectile contact damage
+Player: changing from state Skill to Idle
+PASS wind upgraded X accepted
+PASS wind upgraded X grants exact enhanced buff
+PASS wind upgraded C accepted
+Player: changing from state Idle to WindUltimate
+Player: changing from state WindUltimate to Idle
+PASS wind upgraded C completes movement and cooldown reset
+PASS fire compact book keeps upgrades inside three existing skill nodes
+PASS active_fire_1 same-node confirm offers upgrade even when equipped
+PASS active_fire_1 selection FX plays while paused
+PASS active_fire_1 same-node upgrade actually purchases exact rank
+PASS active_fire_1 successful upgrade FX survives node refresh
+PASS active_fire_2 same-node confirm offers upgrade even when equipped
+PASS active_fire_2 selection FX plays while paused
+PASS active_fire_2 same-node upgrade actually purchases exact rank
+PASS active_fire_2 successful upgrade FX survives node refresh
+PASS ultimate_fire_2 same-node confirm offers upgrade even when equipped
+PASS ultimate_fire_2 selection FX plays while paused
+PASS ultimate_fire_2 same-node upgrade actually purchases exact rank
+PASS ultimate_fire_2 successful upgrade FX survives node refresh
+Player: changing from state Idle to Skill
+PASS fire native upgraded Z launches with extended range
+PASS fire upgraded Z deals actual projectile contact damage
+PASS fire upgraded Z has stronger two-second burn
+Player: changing from state Skill to Idle
+PASS fire upgraded X accepted
+PASS fire upgraded X reaches target outside old range
+PASS fire upgraded X applies two-second burn
+PASS fire upgraded C accepted
+PASS ice compact book keeps upgrades inside three existing skill nodes
+PASS active_ice_1 same-node confirm offers upgrade even when equipped
+PASS active_ice_1 selection FX plays while paused
+PASS active_ice_1 same-node upgrade actually purchases exact rank
+PASS active_ice_1 successful upgrade FX survives node refresh
+PASS active_ice_2 same-node confirm offers upgrade even when equipped
+PASS active_ice_2 selection FX plays while paused
+PASS active_ice_2 same-node upgrade actually purchases exact rank
+PASS active_ice_2 successful upgrade FX survives node refresh
+PASS ultimate_ice_2 same-node confirm offers upgrade even when equipped
+PASS ultimate_ice_2 selection FX plays while paused
+PASS ultimate_ice_2 same-node upgrade actually purchases exact rank
+PASS ultimate_ice_2 successful upgrade FX survives node refresh
+Player: changing from state Idle to Skill
+PASS ice native upgraded Z launches with extended range
+PASS ice upgraded Z deals actual projectile contact damage
+PASS ice upgraded Z extends slow
+Player: changing from state Skill to Idle
+PASS ice upgraded X accepted
+PASS ice upgraded X reaches target outside old range
+PASS ice upgraded X freezes for three seconds
+PASS ice upgraded C accepted
+PASS ice upgraded C damages and controls actual target
+PASS lightning compact book keeps upgrades inside three existing skill nodes
+PASS active_lightning_1 same-node confirm offers upgrade even when equipped
+PASS active_lightning_1 selection FX plays while paused
+PASS active_lightning_1 same-node upgrade actually purchases exact rank
+PASS active_lightning_1 successful upgrade FX survives node refresh
+PASS active_lightning_2 same-node confirm offers upgrade even when equipped
+PASS active_lightning_2 selection FX plays while paused
+PASS active_lightning_2 same-node upgrade actually purchases exact rank
+PASS active_lightning_2 successful upgrade FX survives node refresh
+PASS ultimate_lightning_2 same-node confirm offers upgrade even when equipped
+PASS ultimate_lightning_2 selection FX plays while paused
+PASS ultimate_lightning_2 same-node upgrade actually purchases exact rank
+PASS ultimate_lightning_2 successful upgrade FX survives node refresh
+Player: changing from state Idle to Skill
+PASS lightning native upgraded Z launches with extended range
+PASS lightning upgraded Z deals actual projectile contact damage
+PASS lightning upgraded Z stuns
+Player: changing from state Skill to Idle
+PASS lightning upgraded X accepted
+PASS lightning upgraded X reaches target outside old range
+PASS upgraded lightning X safely teleports behind distant target
+PASS lightning upgraded C accepted
+PASS lightning upgraded C damages and controls actual target
+CHECKPOINT_STAGE_BEGIN
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Parry
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+CHECKPOINT_STAGE_READY
+PASS checkpoint proximity alone does not heal
+PASS actual Garden checkpoint is eligible
+PASS accepted native checkpoint interaction heals fully
+PASS checkpoint saves restored HP in rewind snapshot
+PASS rejected ranked checkpoint does not heal
+PASS ordinary checkpoint can be reactivated to heal
+SKILL_UPGRADES_RESULT 161/161

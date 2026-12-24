@@ -275,6 +275,13 @@ func _show_route(actor: Node3D, arrow_was_visible: bool, destination := Vector3.
 	# The pathfinder snaps both endpoints to the nearest grid cell.
 	if path.is_empty() or path[-1].distance_to(destination) > 3.0:
 		return false
+	# Grid endpoints snap to cell centres; finish at the actual goal when the
+	# short final segment is clear, preserving walls and locked gates.
+	var finish := actor.global_transform
+	finish.origin = path[-1]
+	var offset := destination - path[-1]
+	if offset.length() > 0.05 and absf(offset.y) < 1.25 and not actor.test_move(finish, offset):
+		path.append(destination)
 	_door.global_position = destination + Vector3.UP * 0.08
 	_door.show()
 	_set_arrow_route(path, actor, arrow_was_visible, annex_route)

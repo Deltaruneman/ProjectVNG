@@ -56,8 +56,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _activate() -> void:
 	if not _someone_can_interact() or id.is_empty():
 		return
-	GameManager.set_checkpoint(_stage.scene_file_path, id)
-	_feedback.text = "Đã lưu điểm hồi sinh" if _is_current() else "Chưa thể lưu điểm hồi sinh"
+	var accepted := GameManager.set_checkpoint(_stage.scene_file_path, id)
+	_feedback.text = "Đã lưu · Hồi đầy máu" if accepted else "Điểm hồi sinh không đổi"
 	_feedback_seconds = 2.0
 	_refresh_marker()
 

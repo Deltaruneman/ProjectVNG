@@ -1,0 +1,18 @@
+[
+  {
+    "file": "ui/navigation_trail.gd",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/castle_route_guide.gd",
+    "equal": true
+  },
+  {
+    "file": "levels/level_1/basement_compact/route_guide.gd",
+    "equal": true
+  },
+  {
+    "file": "tests/navigation_presentation_check.gd",
+    "equal": true
+  }
+]

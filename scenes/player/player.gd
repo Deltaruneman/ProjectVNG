@@ -128,6 +128,11 @@ const ULTIMATE_SCREEN_GLOW_SHADER := preload("res://scenes/player/ultimate_scree
 const ULTIMATE_NEON_SHADER := preload("res://scenes/player/ultimate_neon.gdshader")
 const LIGHTNING_CLONE_SCRIPT := preload("res://scenes/player/lightning_clone.gd")
 const SKILL_AIM_RETICLE_SCRIPT := preload("res://scenes/player/skill_aim_reticle.gd")
+const FIRE_GOD_STAND := preload("res://scenes/player/fire_god_stand.gd")
+const FIRE_GOD_DURATION := 10.0
+var _fire_god_remaining := 0.0
+var _fire_god_visual: Node3D
+var _fire_god_empowered := false
 const SKILL_AIM_HOLD_TIME := 0.3
 const SKILL_AIM_RANGE := 45.0
 const NORMAL_MELEE_RANGE_SCALE := 2.25
@@ -234,7 +239,7 @@ var _base_movement_speed := 100.0
 var _base_dash_cooldown := 0.75
 var _base_parry_window := 0.167
 var _ground_jump_consumed := false
-var _temp_attack_bonus := 0
+var _temp_attack_bonus := 0.0
 var _temp_speed_bonus := 0.0
 var ice_shield := 0
 const POTION_EFFECT_SECONDS := 8.0
@@ -430,6 +435,7 @@ func _physics_process(delta: float) -> void:
 		_attack_queued = false
 	_brimstone_grace_remaining = maxf(0.0, _brimstone_grace_remaining - delta)
 	_update_lightning_storm(delta)
+	_update_fire_god(delta)
 	_tick_passives(delta)
 	_update_stamina(delta)
 	if is_climbing_stairs():
@@ -690,6 +696,7 @@ func revive_from_brimstone() -> void:
 
 
 func die() -> void:
+	_finish_fire_god()
 	end_offhand_cast()
 	_cancel_skill_aim()
 	if fsm == null or fsm.current_state == null or not fsm.states.has("dead"):
@@ -702,6 +709,7 @@ func die() -> void:
 
 
 func _exit_tree() -> void:
+	_finish_fire_god()
 	end_offhand_cast()
 	_cancel_skill_aim()
 	_finish_ultimate_presentation()
@@ -991,6 +999,8 @@ func _flat_skill_cooldown_reduction() -> float:
 
 func get_hud_statuses() -> Array[Dictionary]:
 	var statuses: Array[Dictionary] = []
+	if _fire_god_remaining > 0.0:
+		statuses.append({"label": "HỎA THẦN +%d%%" % (75 if _fire_god_empowered else 50), "remaining": _fire_god_remaining, "kind": "attack"})
 	if _ward_hp > 0.0:
 		statuses.append({"label": "GIÁP BĂNG %d" % roundi(_ward_hp * 10), "remaining": _ward_time, "kind": "shield"})
 	var attack_time := float(_hud_status_time_remaining.get("attack", 0.0))
@@ -1164,15 +1174,18 @@ func _on_skill_hit(area: Area3D, elemental_form: String = "") -> void:
 		if elemental_form == "fire":
 			var burn_duration := EnemyCharacter.BURN_DURATION
 			var burn_damage := EnemyCharacter.BURN_DAMAGE
-			enemy.apply_skill_burn(self, burn_damage, burn_duration, 1.0)
+			if GameManager.is_skill_upgraded("active_fire_1"):
+				burn_duration = 2.0
+				burn_damage *= 1.5
+			enemy.apply_skill_burn(self, burn_damage, burn_duration, 1.0, GameManager.is_skill_upgraded("active_fire_1"))
 			BattleFX.enemy_status(enemy, "burning", burn_duration)
 		elif elemental_form == "ice":
 			var frostbite_rank := int(GameManager.skill_allocations.get("evo_ice_frostbite", 0))
-			var slow_duration := 2.0 + float(frostbite_rank) + elemental_status_duration_bonus(true)
+			var slow_duration := (3.0 if GameManager.is_skill_upgraded("active_ice_1") else 2.0) + float(frostbite_rank) + elemental_status_duration_bonus(true)
 			enemy.apply_skill_slow(slow_duration, 0.5)
 			BattleFX.enemy_status(enemy, "slowed", slow_duration)
 		elif elemental_form == "lightning":
-			var freeze_duration := 0.35 + elemental_status_duration_bonus(true)
+			var freeze_duration := (0.6 if GameManager.is_skill_upgraded("active_lightning_1") else 0.35) + elemental_status_duration_bonus(true)
 			enemy.apply_skill_freeze(freeze_duration)
 			BattleFX.enemy_status(enemy, "electrified", freeze_duration)
 	var stage := get_tree().current_scene as Node3D
@@ -1207,6 +1220,7 @@ func _gain_rage(amount: float) -> void:
 
 
 func _apply_skill_bonuses() -> void:
+	_update_fire_god(0.0)
 	if GameManager.passive_rank("ice", "ward") == 0:
 		_ward_hp = 0.0
 		_ward_time = 0.0
@@ -1240,8 +1254,9 @@ func cast_active_skill(active_id: String) -> bool:
 	match active_id:
 		"active_wind_2":
 			_arm_combo()
-			BattleFX.cast_aura(self, "wind", 5.0)
-			_apply_timed_buff(1, 2.0, 5.0)
+			var upgraded := GameManager.is_skill_upgraded(active_id)
+			BattleFX.cast_aura(self, "wind", 7.0 if upgraded else 5.0)
+			_apply_timed_buff(1.5 if upgraded else 1.0, 3.0 if upgraded else 2.0, 7.0 if upgraded else 5.0)
 		"active_wind_3":
 			var dash_origin := global_position
 			var gale_rank := int(GameManager.skill_allocations.get("evo_wind_gale", 0))
@@ -1259,16 +1274,17 @@ func cast_active_skill(active_id: String) -> bool:
 			BattleFX.play_pvfx(self, "wind/whirlwind", global_position + Vector3.UP * 0.65, tornado_radius * 0.85, Color("e9fff9"), Vector3.ZERO, 2.0)
 			_damage_enemies_in_shape(global_position, aim, "circle", tornado_radius, 0.0, 360.0, damage, 0.0, 2.0 + float(tornado_rank))
 		"active_fire_2":
+			var upgraded := GameManager.is_skill_upgraded(active_id)
 			BattleFX.cast_aura(self, "fire", 1.2)
 			var inferno_rank := int(GameManager.skill_allocations.get("evo_fire_inferno", 0))
-			var blast_radius := 5.0 + float(inferno_rank)
+			var blast_radius := (6.0 if upgraded else 5.0) + float(inferno_rank)
 			var timer := get_tree().create_timer(1.2, false)
 			timer.timeout.connect(func() -> void:
-				if is_inside_tree():
+				if is_inside_tree() and health > 0.0 and GameManager.weapon_form == "fire":
 					var blast_center := global_position
 					BattleFX.fire_eruption(self, blast_center, blast_radius)
 					BattleFX.play_skill_sound(self, "fire_impact")
-					_damage_enemies_in_shape(blast_center, aim, "circle", blast_radius, 0.0, 360.0, damage * 2))
+					_damage_enemies_in_shape(blast_center, aim, "circle", blast_radius, 0.0, 360.0, damage * (3 if upgraded else 2), 0.0, 0.0, 0, 2.0 if upgraded else 0.0, EnemyCharacter.BURN_DAMAGE))
 		"active_fire_3":
 			if health <= 1:
 				return false
@@ -1283,12 +1299,13 @@ func cast_active_skill(active_id: String) -> bool:
 			BattleFX.meteor(self, meteor_center + Vector3.UP * 0.5, aim, 3.5)
 			_damage_enemies_in_shape(meteor_center, aim, "circle", 3.5, 0.0, 360.0, damage * (2 + meteor_rank), 0.0, 0.0, 0.0, 2.0, maxi(1, damage / 2))
 		"active_ice_2":
+			var upgraded := GameManager.is_skill_upgraded(active_id)
 			var frostbite_rank := int(GameManager.skill_allocations.get("evo_ice_frostbite", 0))
 			var shatter_rank := int(GameManager.skill_allocations.get("evo_ice_shatter", 0))
-			var cone_reach := 5.0
-			var cone_half_angle := 32.0
+			var cone_reach := 7.0 if upgraded else 5.0
+			var cone_half_angle := 45.0 if upgraded else 32.0
 			BattleFX.frost_cone(self, global_position + Vector3.UP * 0.7, aim, cone_reach)
-			_damage_enemies_in_shape(global_position, aim, "cone", cone_reach, 0.0, cone_half_angle, damage * 2, 2.0 + 0.5 * float(frostbite_rank), 0.0, 2 * shatter_rank)
+			_damage_enemies_in_shape(global_position, aim, "cone", cone_reach, 0.0, cone_half_angle, damage * (3 if upgraded else 2), (3.0 if upgraded else 2.0) + 0.5 * float(frostbite_rank), 0.0, 2 * shatter_rank)
 		"active_ice_3":
 			_arm_combo()
 			ice_shield = 1
@@ -1309,9 +1326,10 @@ func cast_active_skill(active_id: String) -> bool:
 			BattleFX.play_pvfx(self, "ice/ice-spike", global_position + Vector3.UP * 0.55, storm_radius, Color("f0fbff"))
 			_damage_enemies_in_shape(global_position, aim, "circle", storm_radius, 0.0, 360.0, damage * 2, 1.5 + 0.5 * float(storm_rank))
 		"active_lightning_2":
+			var upgraded := GameManager.is_skill_upgraded(active_id)
 			var chain_rank := int(GameManager.skill_allocations.get("evo_lightning_chain", 0))
-			var chain_reach := 7.0 + float(chain_rank)
-			_cast_lightning_beam(aim, damage, chain_reach, chain_rank)
+			var chain_reach := (9.0 if upgraded else 7.0) + float(chain_rank)
+			_cast_lightning_beam(aim, damage * (1.5 if upgraded else 1.0), chain_reach, chain_rank)
 		"active_lightning_3":
 			_arm_combo()
 			var lightning_rank := int(GameManager.skill_allocations.get("evo_lightning_storm", 0))
@@ -1367,7 +1385,7 @@ func _cast_lightning_beam(aim: Vector3, skill_damage: float, reach: float, chain
 	hurt_area.take_damage(impact_direction.normalized(), skill_damage * 2 + _consume_combo(target, skill_damage * 2), self)
 	_gain_rage(12.5)
 	if is_instance_valid(target):
-		var freeze_duration := 0.45 + 0.2 * float(chain_rank) + elemental_status_duration_bonus(true)
+		var freeze_duration := (0.8 if GameManager.is_skill_upgraded("active_lightning_2") else 0.45) + 0.2 * float(chain_rank) + elemental_status_duration_bonus(true)
 		target.apply_skill_freeze(freeze_duration)
 		BattleFX.enemy_status(target, "electrified", freeze_duration)
 	BattleFX.storm_bolt(self, hit_position)
@@ -1441,7 +1459,7 @@ func _fire_rage_sequence(damage: float, aim: Vector3) -> void:
 			await get_tree().create_timer(1.0, false).timeout
 
 
-func _apply_timed_buff(attack_bonus: int, speed_bonus: float, duration: float) -> void:
+func _apply_timed_buff(attack_bonus: float, speed_bonus: float, duration: float) -> void:
 	_temp_attack_bonus += attack_bonus
 	_temp_speed_bonus += speed_bonus
 	if attack_bonus > 0:
@@ -1494,8 +1512,7 @@ func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reac
 		freeze_duration += elemental_status_duration_bonus(true)
 	if slow_duration > 0.0:
 		slow_duration += elemental_status_duration_bonus(true)
-	if burn_duration > 0.0:
-		burn_duration = EnemyCharacter.BURN_DURATION
+	if burn_duration > 0.0 and burn_damage <= 0.0:
 		burn_damage = EnemyCharacter.BURN_DAMAGE
 	var aim_2d := Vector2(aim.x, aim.z).normalized()
 	if aim_2d.length_squared() < 0.001:
@@ -1559,12 +1576,14 @@ func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reac
 			enemy.apply_skill_slow(slow_duration, 0.5)
 			BattleFX.enemy_status(enemy, "slowed", slow_duration)
 		if burn_duration > 0.0:
-			enemy.apply_skill_burn(self, burn_damage, burn_duration, 1.0)
+			enemy.apply_skill_burn(self, burn_damage, burn_duration, 1.0, burn_duration > EnemyCharacter.BURN_DURATION)
 			BattleFX.enemy_status(enemy, "burning", burn_duration)
 	return hit_count
 
 
 func _is_ultimate_ready(skill_id: String) -> bool:
+	if skill_id == "ultimate_fire_2" and (health <= max_health * 0.1 or _fire_god_remaining > 0.0):
+		return false
 	return stamina >= STAMINA_ULTIMATE_COST and rage >= MAX_RAGE and _ultimate_cooldown_remaining <= 0.0 and GameManager.unlocked_skills.has(skill_id)
 
 
@@ -1660,6 +1679,8 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 		return false
 	if not _is_ultimate_ready(skill_id):
 		return false
+	if skill_id == "ultimate_fire_2" and (_fire_god_remaining > 0.0 or health <= max_health * 0.1):
+		return false
 	if not _cast_aim_point_valid:
 		_refresh_skill_aim_point()
 	if skill_id == "ultimate_wind_2":
@@ -1694,7 +1715,7 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 		BattleFX.ultimate_impact(self, "explosions/fire-nova", vfx_position, 5.8, Color("fff3df"))
 		BattleFX.slash(self, skill_effect_position(aim, 0.65, 0.8), "fire", aim, 0.8)
 	elif skill_id == "ultimate_fire_2":
-		BattleFX.fire_eruption(self, global_position, radius, true)
+		_start_fire_god()
 	elif skill_id == "ultimate_ice_1":
 		BattleFX.shield(self, global_position, "ice", 2.0, 1.0)
 	elif skill_id == "ultimate_lightning_1":
@@ -1704,8 +1725,6 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 	else:
 		BattleFX.elemental_wave(self, global_position, "ice", 6.5)
 		BattleFX.slash(self, vfx_position + Vector3.UP * 0.2, "ice", aim, 1.1)
-	if skill_id == "ultimate_fire_2":
-		health = maxf(1, health - 10)
 	if skill_id == "ultimate_wind_1":
 		movement_speed *= 1.5
 		_track_hud_status("speed", 4.0)
@@ -1716,9 +1735,12 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 		_ice_pillar_pulses.call_deferred(damage)
 	elif skill_id == "ultimate_lightning_1":
 		pass # Finite periodic damage starts after the rage/cooldown transaction below.
-	else:
+	elif skill_id != "ultimate_fire_2":
 		var ultimate_shape := "global" if skill_id in ["ultimate_ice_2", "ultimate_lightning_2"] else "circle"
-		var ultimate_freeze := 1.0 if skill_id in ["ultimate_ice_2", "ultimate_lightning_2"] else (0.8 if skill_id == "ultimate_lightning_1" else 0.0)
+		var upgraded := GameManager.is_skill_upgraded(skill_id)
+		if upgraded:
+			damage *= 1.5
+		var ultimate_freeze := (2.0 if upgraded else 1.0) if skill_id in ["ultimate_ice_2", "ultimate_lightning_2"] else (0.8 if skill_id == "ultimate_lightning_1" else 0.0)
 		var ultimate_burn := EnemyCharacter.BURN_DURATION if skill_id.begins_with("ultimate_fire_") else 0.0
 		var ultimate_freeze_status := "electrified" if skill_id.begins_with("ultimate_lightning") else "frozen"
 		_damage_enemies_in_shape(global_position, aim, ultimate_shape, radius, 0.0, 360.0, damage, ultimate_freeze, 0.0, 0.0, ultimate_burn, EnemyCharacter.BURN_DAMAGE, ultimate_freeze_status)
@@ -1729,6 +1751,55 @@ func cast_ultimate(skill_id_override: String = "") -> bool:
 	if skill_id == "ultimate_lightning_1":
 		_start_lightning_storm(damage)
 	return true
+
+
+func fire_god_damage_multiplier() -> float:
+	return (1.75 if _fire_god_empowered else 1.5) if _fire_god_remaining > 0.0 else 1.0
+
+
+func _start_fire_god() -> void:
+	_fire_god_empowered = GameManager.is_skill_upgraded("ultimate_fire_2")
+	_fire_god_remaining = FIRE_GOD_DURATION
+	_fire_god_visual = FIRE_GOD_STAND.new()
+	_fire_god_visual.name = "FireGodStand"
+	add_child(_fire_god_visual)
+
+
+func _update_fire_god(delta: float) -> void:
+	if _fire_god_remaining <= 0.0:
+		return
+	_fire_god_remaining = maxf(0.0, _fire_god_remaining - delta)
+	if _fire_god_remaining <= 0.0 or health <= max_health * 0.1 or GameManager.weapon_form != "fire" or not GameManager.unlocked_skills.has("ultimate_fire_2"):
+		_finish_fire_god()
+
+
+func begin_fire_god_swing() -> float:
+	# Called once by the melee state for each swing, including a miss.
+	_update_fire_god(0.0)
+	var multiplier := fire_god_damage_multiplier()
+	if _fire_god_remaining <= 0.0:
+		return multiplier
+	var aim := get_melee_attack_direction()
+	var echo_damage := scaled_skill_damage(skill_attack_power(), "fire") * (1.0 if _fire_god_empowered else 0.75)
+	if is_instance_valid(_fire_god_visual):
+		_fire_god_visual.punch(aim)
+	BattleFX._spawn_pixelfx(self, "fire/fire-god-impact", skill_effect_position(aim, 1.25, 0.75), "fire", aim, 1.0)
+	_damage_enemies_in_shape(global_position, aim, "cone", 4.0 if _fire_god_empowered else 3.0, 0.0, 50.0 if _fire_god_empowered else 40.0, echo_damage, 0.0, 0.0, 0, EnemyCharacter.BURN_DURATION, EnemyCharacter.BURN_DAMAGE)
+	health = maxf(max_health * 0.1, health - max_health * 0.05)
+	if health <= max_health * 0.1 + 0.00001:
+		_finish_fire_god()
+	return multiplier
+
+
+func _finish_fire_god() -> void:
+	var was_active := _fire_god_remaining > 0.0 or is_instance_valid(_fire_god_visual)
+	_fire_god_remaining = 0.0
+	_fire_god_empowered = false
+	if is_instance_valid(_fire_god_visual):
+		_fire_god_visual.queue_free()
+	_fire_god_visual = null
+	if was_active:
+		_finish_ultimate_presentation()
 
 
 func _start_lightning_storm(total_damage: float) -> void:
@@ -1781,7 +1852,8 @@ func _apply_lightning_storm_pulse() -> void:
 func _ultimate_presentation_duration(skill_id: String) -> float:
 	match skill_id:
 		"ultimate_wind_1": return 1.4
-		"ultimate_fire_1", "ultimate_fire_2", "ultimate_ice_2": return 2.4
+		"ultimate_fire_2": return FIRE_GOD_DURATION
+		"ultimate_fire_1", "ultimate_ice_2": return 2.4
 		"ultimate_ice_1": return 2.0
 		"ultimate_lightning_1": return LIGHTNING_STORM_DURATION
 		"ultimate_lightning_2": return 0.9
@@ -1963,8 +2035,11 @@ func _wind_ultimate_tangent(angle: float) -> Vector3:
 
 func _apply_wind_ultimate_pulse(tangent: Vector3) -> void:
 	var damage := scaled_skill_damage(maxf(1.0, skill_attack_power()), "wind")
+	var upgraded := GameManager.is_skill_upgraded("ultimate_wind_2")
+	if upgraded:
+		damage *= 1.5
 	BattleFX.slash(self, global_position + Vector3.UP * 0.82, "wind", tangent, 0.95)
-	_damage_enemies_in_shape(global_position, tangent, "circle", WIND_ULTIMATE_DAMAGE_RADIUS, 0.0, 360.0, damage, 0.0, WIND_ULTIMATE_SLOW_DURATION)
+	_damage_enemies_in_shape(global_position, tangent, "circle", 4.2 if upgraded else WIND_ULTIMATE_DAMAGE_RADIUS, 0.0, 360.0, damage, 0.0, WIND_ULTIMATE_SLOW_DURATION)
 
 
 func _finish_wind_ultimate() -> void:
@@ -2133,7 +2208,7 @@ func scaled_skill_damage(base: float, form: String = "") -> float:
 	var main_weapon: Dictionary = GameManager.inventory.definition_for_slot("main")
 	if main_weapon.get("resonance", "") == form:
 		bonus += ITEM_CATALOG.RESONANCE_BONUS
-	return maxf(1.0, base + bonus)
+	return maxf(1.0, base + bonus) * fire_god_damage_multiplier()
 
 func elemental_status_duration_bonus(include_control: bool = false) -> float:
 	var bonus := 0.0

@@ -37,16 +37,34 @@ static func describe(skill_id: String, player: Player = null) -> String:
 		var damage := _damage(value, formula, player)
 		match form:
 			"wind": text = "Lướt quanh địch trong 3,6 giây; miễn sát thương.\n" + damage + " / nhịp (0,32 giây).\nBán kính trúng: 3,2 m · Chậm 50%%: %s giây.\nKết thúc: hồi ngay chiêu Z/X." % _number(0.55 + status_bonus)
-			"fire": text = "Nổ quanh bản thân.\n" + damage + ".\nBán kính: 7 m · Cháy: 5 HP/giây trong 1 giây."
+			"fire": text = "Triệu hồi Hỏa thần phía sau trong tối đa 10 giây.\nTăng 50% sát thương đòn thường và kỹ năng. Hỏa thần đấm cùng mỗi đòn thường: 75% Công kỹ năng sau buff, hình nón 3 m.\nMỗi lần ra đòn thường (kể cả trượt) mất 5% HP tối đa, giữ ít nhất 10%. Hết khi HP còn 10% hoặc hết 10 giây. Cần trên 10% HP để dùng."
 			"ice": text = "Đánh mọi địch cùng tầng.\n" + damage + ".\nĐóng băng: %s giây." % _number(1.0 + status_bonus)
 			"lightning": text = "Sét đánh mọi địch cùng tầng.\n" + damage + ".\nChoáng: %s giây." % _number(1.0 + status_bonus)
 	var summary := "Hồi chiêu: %s giây" % _number(cooldown)
 	if ultimate:
 		summary += "  ·  100 Nộ"
-		if form == "fire":
-			summary += "\nMất tối đa 100 HP, còn ít nhất 10 HP."
+	if GameManager.is_skill_upgraded(skill_id):
+		var key := "c" if ultimate else ("z" if slot == 1 else "x")
+		text = "ĐÃ NÂNG CẤP\n" + upgrade_description(form, key)
+		if player != null and not (form == "wind" and key == "x") and not (form == "fire" and ultimate):
+			var base := attack + focus if key == "z" else (attack * 2.0 if ultimate and form != "wind" else attack)
+			var factor := 3.0 if key == "x" else 1.5
+			text += "\nSát thương hiện tại: %s / lượt trúng." % COMBAT_STATS.text(player.scaled_skill_damage(base, form) * factor)
+		if form == "fire" and ultimate:
+			text += "\nMỗi đòn thường mất 5% HP tối đa (kể cả trượt). Dừng ở 10% HP hoặc sau 10 giây; cần trên 10% HP."
 	text = summary + "\n" + text
 	return text
+
+
+static func upgrade_description(form: String, key: String) -> String:
+	var descriptions := {
+		"wind": ["Phi Dao Bão: +50% sát thương mỗi lượt trúng; tầm 9 m; tốc quay về +35%. Vẫn xuyên địch và đặt dấu combo.", "Phong Thần Bộ: +15 Tấn công và +3 m/s tốc chạy trong 7 giây; giữ dấu combo cho đòn kế tiếp.", "Nguyệt Vũ: +50% sát thương mỗi nhịp, bán kính 4,2 m. Giữ 3,6 giây, miễn sát thương và hồi Z/X khi kết thúc."],
+		"fire": ["Liệt Hỏa Cầu: +50% sát thương, tầm 9 m. Thiêu đốt 7,5 HP/giây trong 2 giây; vẫn đặt dấu combo.", "Ma Hỏa Bộc: sau 1,2 giây, nổ 3 × (Công kỹ năng + thưởng nguyên tố) trong 6 m và gây cháy 5 HP/giây trong 2 giây.", "Hỏa Thần Thức Tỉnh: tăng 75% sát thương đòn thường và kỹ năng; Hỏa thần đấm 100% Công kỹ năng sau buff trong hình nón 4 m, góc 100°. Giữ 10 giây và phí HP như dạng gốc."],
+		"ice": ["Hàn Băng Cầu: +50% sát thương, tầm 9 m, chậm 50% trong 3 giây; vẫn đặt dấu combo.", "Băng Quan: 3 × (Công kỹ năng + thưởng nguyên tố), hình nón 7 m, góc 90°, đóng băng 3 giây.", "Vĩnh Hằng Băng Giá: 1,5 × (2 × Công kỹ năng + thưởng nguyên tố), đánh mọi địch cùng tầng, đóng băng 2 giây."],
+		"lightning": ["Lôi Quang Cầu: +50% sát thương, tầm 9 m, choáng 0,6 giây; vẫn đặt dấu combo.", "Thiểm Lôi: 3 × (Công kỹ năng + thưởng nguyên tố), tầm 9 m, choáng 0,8 giây; dịch chuyển sau mục tiêu nếu có vị trí an toàn.", "Thiên Lôi Phán Quyết: 1,5 × (2 × Công kỹ năng + thưởng nguyên tố), sét đánh mọi địch cùng tầng, choáng 2 giây."],
+	}
+	var index := ["z", "x", "c"].find(key)
+	return str(descriptions.get(form, ["", "", ""])[index]) if index >= 0 else ""
 
 static func _damage(value: float, formula: String, player: Player) -> String:
 	return "Sát thương: %s (%s)" % [COMBAT_STATS.text(value), formula] if player != null else "Sát thương: " + formula

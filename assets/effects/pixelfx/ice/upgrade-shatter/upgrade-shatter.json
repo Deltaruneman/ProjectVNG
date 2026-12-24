@@ -1,0 +1,1476 @@
+{
+  "frames": [
+    {
+      "filename": "upgrade-shatter 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 1",
+      "frame": {
+        "x": 140,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 2",
+      "frame": {
+        "x": 280,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 3",
+      "frame": {
+        "x": 420,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 4",
+      "frame": {
+        "x": 560,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 5",
+      "frame": {
+        "x": 700,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 6",
+      "frame": {
+        "x": 840,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 7",
+      "frame": {
+        "x": 980,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 8",
+      "frame": {
+        "x": 0,
+        "y": 120,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 9",
+      "frame": {
+        "x": 140,
+        "y": 120,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 10",
+      "frame": {
+        "x": 280,
+        "y": 120,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 11",
+      "frame": {
+        "x": 420,
+        "y": 120,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 12",
+      "frame": {
+        "x": 560,
+        "y": 120,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 13",
+      "frame": {
+        "x": 700,
+        "y": 120,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 14",
+      "frame": {
+        "x": 840,
+        "y": 120,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 15",
+      "frame": {
+        "x": 980,
+        "y": 120,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 16",
+      "frame": {
+        "x": 0,
+        "y": 240,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 17",
+      "frame": {
+        "x": 140,
+        "y": 240,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 18",
+      "frame": {
+        "x": 280,
+        "y": 240,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 19",
+      "frame": {
+        "x": 420,
+        "y": 240,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 20",
+      "frame": {
+        "x": 560,
+        "y": 240,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 21",
+      "frame": {
+        "x": 700,
+        "y": 240,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 22",
+      "frame": {
+        "x": 840,
+        "y": 240,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 23",
+      "frame": {
+        "x": 980,
+        "y": 240,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 24",
+      "frame": {
+        "x": 0,
+        "y": 360,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 25",
+      "frame": {
+        "x": 140,
+        "y": 360,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 26",
+      "frame": {
+        "x": 280,
+        "y": 360,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 27",
+      "frame": {
+        "x": 420,
+        "y": 360,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 28",
+      "frame": {
+        "x": 560,
+        "y": 360,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 29",
+      "frame": {
+        "x": 700,
+        "y": 360,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 30",
+      "frame": {
+        "x": 840,
+        "y": 360,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 31",
+      "frame": {
+        "x": 980,
+        "y": 360,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 32",
+      "frame": {
+        "x": 0,
+        "y": 480,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 33",
+      "frame": {
+        "x": 140,
+        "y": 480,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 34",
+      "frame": {
+        "x": 280,
+        "y": 480,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 35",
+      "frame": {
+        "x": 420,
+        "y": 480,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 36",
+      "frame": {
+        "x": 560,
+        "y": 480,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 37",
+      "frame": {
+        "x": 700,
+        "y": 480,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 38",
+      "frame": {
+        "x": 840,
+        "y": 480,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 39",
+      "frame": {
+        "x": 980,
+        "y": 480,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 40",
+      "frame": {
+        "x": 0,
+        "y": 600,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 41",
+      "frame": {
+        "x": 140,
+        "y": 600,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 42",
+      "frame": {
+        "x": 280,
+        "y": 600,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 43",
+      "frame": {
+        "x": 420,
+        "y": 600,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 44",
+      "frame": {
+        "x": 560,
+        "y": 600,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 45",
+      "frame": {
+        "x": 700,
+        "y": 600,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 46",
+      "frame": {
+        "x": 840,
+        "y": 600,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 47",
+      "frame": {
+        "x": 980,
+        "y": 600,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 48",
+      "frame": {
+        "x": 0,
+        "y": 720,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 49",
+      "frame": {
+        "x": 140,
+        "y": 720,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 50",
+      "frame": {
+        "x": 280,
+        "y": 720,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 51",
+      "frame": {
+        "x": 420,
+        "y": 720,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 52",
+      "frame": {
+        "x": 560,
+        "y": 720,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 53",
+      "frame": {
+        "x": 700,
+        "y": 720,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 54",
+      "frame": {
+        "x": 840,
+        "y": 720,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 55",
+      "frame": {
+        "x": 980,
+        "y": 720,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 56",
+      "frame": {
+        "x": 0,
+        "y": 840,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 57",
+      "frame": {
+        "x": 140,
+        "y": 840,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 58",
+      "frame": {
+        "x": 280,
+        "y": 840,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 59",
+      "frame": {
+        "x": 420,
+        "y": 840,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 60",
+      "frame": {
+        "x": 560,
+        "y": 840,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 61",
+      "frame": {
+        "x": 700,
+        "y": 840,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 62",
+      "frame": {
+        "x": 840,
+        "y": 840,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 63",
+      "frame": {
+        "x": 980,
+        "y": 840,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    },
+    {
+      "filename": "upgrade-shatter 64",
+      "frame": {
+        "x": 0,
+        "y": 960,
+        "w": 140,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 140,
+        "h": 120
+      },
+      "duration": 50
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "upgrade-shatter.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1120,
+      "h": 1080
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "upgrade-shatter",
+        "from": 0,
+        "to": 64,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "ice/snowflake-burst",
+      "name": "Snowflake burst",
+      "fps": 20,
+      "loop": false,
+      "frames": 65,
+      "frameSize": [
+        140,
+        120
+      ],
+      "pivot": [
+        70,
+        106
+      ],
+      "columns": 8
+    },
+    "projectSource": {
+      "library": "bundled pixelfx (MIT)",
+      "source": "ice/snowflake-burst",
+      "options": {
+        "seed": 24
+      }
+    }
+  }
+}
