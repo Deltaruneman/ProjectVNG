@@ -1,0 +1,97 @@
+{
+  "status": "Implemented, controlled rendered verification passed; owner review pending",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "rendered_assertions_passed": 48,
+  "rendered_assertions_total": 48,
+  "runtime_exit_code": 0,
+  "import_exit_code": 0,
+  "atlas_source_size": [
+    1254,
+    1254
+  ],
+  "atlas_import_size": [
+    512,
+    512
+  ],
+  "source_trial_hashes": [
+    {
+      "path": "ui/navigation_art.gd",
+      "main_sha256": "C9342F7AD1E98739D47FF6CD578EEA0AEFCDD28B4BEFA3C34237DAC16494069A",
+      "trial_sha256": "C9342F7AD1E98739D47FF6CD578EEA0AEFCDD28B4BEFA3C34237DAC16494069A",
+      "equal": true
+    },
+    {
+      "path": "ui/navigation_trail.gd",
+      "main_sha256": "293E833D57A0AF058E0D02AB9C9979E386D823717F7256F9A22E4DA45B526448",
+      "trial_sha256": "293E833D57A0AF058E0D02AB9C9979E386D823717F7256F9A22E4DA45B526448",
+      "equal": true
+    },
+    {
+      "path": "ui/space_map.gd",
+      "main_sha256": "F1E359B09EF75CDF15E1F3217F3B6AFD91E6994C09C86C00C357A0D07627E2B4",
+      "trial_sha256": "F1E359B09EF75CDF15E1F3217F3B6AFD91E6994C09C86C00C357A0D07627E2B4",
+      "equal": true
+    },
+    {
+      "path": "ui/mini_map/mini_map.gd",
+      "main_sha256": "B191FB861837B4E92ACB807F59DC2E799AC5E7E98B3DF61B40E1CBF113F80A51",
+      "trial_sha256": "B191FB861837B4E92ACB807F59DC2E799AC5E7E98B3DF61B40E1CBF113F80A51",
+      "equal": true
+    },
+    {
+      "path": "levels/level_1/basement_compact/route_guide.gd",
+      "main_sha256": "2FCB5A66B770D86430A725C93A972B7D4F32847A09EC1E659511127FF60536A2",
+      "trial_sha256": "2FCB5A66B770D86430A725C93A972B7D4F32847A09EC1E659511127FF60536A2",
+      "equal": true
+    },
+    {
+      "path": "levels/level_1/castle_route_guide.gd",
+      "main_sha256": "4002100ADFDBEBE27E4B52E1AA1CE6F0C545AAB3B5B410B7205847C20296877C",
+      "trial_sha256": "4002100ADFDBEBE27E4B52E1AA1CE6F0C545AAB3B5B410B7205847C20296877C",
+      "equal": true
+    },
+    {
+      "path": "levels/level_1/space_castle/space_region.gd",
+      "main_sha256": "2450E53A0351D564FBB3198AECA79ADFC00339006377DA4F737AC84553933109",
+      "trial_sha256": "2450E53A0351D564FBB3198AECA79ADFC00339006377DA4F737AC84553933109",
+      "equal": true
+    },
+    {
+      "path": "tests/navigation_presentation_check.gd",
+      "main_sha256": "28A98F5EC898CB525434587E2463B10E7C55DF55E0555E6CFE8D97DE8E348E2B",
+      "trial_sha256": "28A98F5EC898CB525434587E2463B10E7C55DF55E0555E6CFE8D97DE8E348E2B",
+      "equal": true
+    },
+    {
+      "path": "tests/navigation_presentation_check.tscn",
+      "main_sha256": "755D1DB15F95448A160633235B5A7C71AA8C73EDDF8EA8CFF1FEF29DA450D589",
+      "trial_sha256": "755D1DB15F95448A160633235B5A7C71AA8C73EDDF8EA8CFF1FEF29DA450D589",
+      "equal": true
+    },
+    {
+      "path": "assets/ui/navigation/navigation_atlas.png",
+      "main_sha256": "915C36BAF5A16E10835AFD34D017A4C4776EC61D58D9470A12F81B140F1616F1",
+      "trial_sha256": "915C36BAF5A16E10835AFD34D017A4C4776EC61D58D9470A12F81B140F1616F1",
+      "equal": true
+    },
+    {
+      "path": "assets/ui/navigation/navigation_atlas.png.import",
+      "main_sha256": "5B0CDE9017C4F862BF0A30A434987AED351C9CD9CB8CB6F5920FE766F5CFBFAC",
+      "trial_sha256": "5B0CDE9017C4F862BF0A30A434987AED351C9CD9CB8CB6F5920FE766F5CFBFAC",
+      "equal": true
+    },
+    {
+      "path": "assets/effects/pixelfx/ui/navigation-trail/navigation-trail.png",
+      "main_sha256": "ECB736789F738159FC38D8BC27B20F0F456570F8E7BD87D0D4CB26F3ECCB25D6",
+      "trial_sha256": "ECB736789F738159FC38D8BC27B20F0F456570F8E7BD87D0D4CB26F3ECCB25D6",
+      "equal": true
+    },
+    {
+      "path": "assets/effects/pixelfx/ui/navigation-trail/navigation-trail.png.import",
+      "main_sha256": "FD6799D3C5E6911D67F3B37B03C951DD533B91E3117186C8C3DDD4B7B4566679",
+      "trial_sha256": "FD6799D3C5E6911D67F3B37B03C951DD533B91E3117186C8C3DDD4B7B4566679",
+      "equal": true
+    }
+  ],
+  "limitations": "See README.md; no natural full campaign, B3 secondary route, physical touch/export/performance or independent owner acceptance."
+}

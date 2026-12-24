@@ -3,6 +3,8 @@ extends Node3D
 @export var castle_b2 := false
 
 const OBJECTIVE_PANEL := preload("res://ui/objective_panel.gd")
+const NAV_ART := preload("res://ui/navigation_art.gd")
+const TRAIL := preload("res://ui/navigation_trail.gd")
 const GOLD := Color(1.0, 0.78, 0.2)
 const ARROW_LEAD_DISTANCE := 3.0
 const B2_ROOMS := ["Hall", "Armory", "Archives", "Observatory", "Sanctum"]
@@ -18,6 +20,7 @@ var _arrow: MeshInstance3D
 var _ring: MeshInstance3D
 var _phase := 0.0
 var _encounters: Array[BasementRoom] = []
+var _trail_timer := 0.0
 
 
 func _ready() -> void:
@@ -72,6 +75,18 @@ func _process(delta: float) -> void:
 	_ring.global_position = destination + Vector3.UP * 0.12
 	_ring.rotation.y += delta * 0.6
 	_set_visible(true)
+	_trail_timer -= delta
+	if _trail_timer <= 0.0:
+		_trail_timer = 0.2
+		var path := PackedVector3Array([actor.global_position])
+		# Castle guidance is a bearing, not a connected navigation graph.
+		# Only decorate the nearby physically clear part of that bearing.
+		for i in range(1, 5):
+			var step := direction.normalized() * minf(i * 0.75, direction.length())
+			if actor.test_move(actor.global_transform, step):
+				break
+			path.append(actor.global_position + step)
+		_arrow.get_node("NavigationTrail").set_path(path, actor.global_position)
 
 
 func _encounter_blocks_route() -> bool:
@@ -198,28 +213,13 @@ func _node(path: String) -> Node3D:
 
 
 func _make_marker(ring: bool) -> MeshInstance3D:
-	var marker := MeshInstance3D.new()
-	if ring:
-		var mesh := TorusMesh.new()
-		mesh.inner_radius = 0.75
-		mesh.outer_radius = 0.9
-		marker.mesh = mesh
-	else:
-		var mesh := ImmediateMesh.new()
-		mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-		mesh.surface_add_vertex(Vector3(0, 0, 0.62))
-		mesh.surface_add_vertex(Vector3(-0.36, 0, -0.3))
-		mesh.surface_add_vertex(Vector3(0.36, 0, -0.3))
-		mesh.surface_end()
-		marker.mesh = mesh
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = GOLD
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.no_depth_test = not ring
-	marker.material_override = material
+	var marker := NAV_ART.marker(ring)
 	marker.hide()
 	add_child(marker)
+	if not ring:
+		var trail := TRAIL.new()
+		trail.name = "NavigationTrail"
+		marker.add_child(trail)
 	return marker
 
 

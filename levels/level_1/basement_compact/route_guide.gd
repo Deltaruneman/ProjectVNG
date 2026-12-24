@@ -1,6 +1,8 @@
 extends Node3D
 ## Scene-local, actionable main objective. Never marks undiscovered secrets.
 const OBJECTIVE := preload("res://ui/objective_panel.gd")
+const NAV_ART := preload("res://ui/navigation_art.gd")
+const TRAIL := preload("res://ui/navigation_trail.gd")
 @export var floor_number := 1
 @export var exit_hint := ""
 var _stage: Node
@@ -61,28 +63,13 @@ func _layout_objective() -> void:
 
 
 func _marker(ring: bool, color := Color(1, 0.78, 0.2)) -> MeshInstance3D:
-	var result := MeshInstance3D.new()
-	if ring:
-		var shape := TorusMesh.new()
-		shape.inner_radius = 0.75
-		shape.outer_radius = 0.9
-		result.mesh = shape
-	else:
-		var shape := ImmediateMesh.new()
-		shape.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-		for vertex in [Vector3(0, 0, 0.6), Vector3(-0.35, 0, -0.3), Vector3(0.35, 0, -0.3)]: shape.surface_add_vertex(vertex)
-		shape.surface_end()
-		result.mesh = shape
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = color
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	# Keep the nearby direction readable through doorway lintels/cover.
-	# The distant goal ring retains normal world occlusion.
-	material.no_depth_test = not ring
-	result.material_override = material
-	result.set_meta("mentor_route_direction", not ring)
+	var result := NAV_ART.marker(ring, color == ANNEX_PURPLE)
 	add_child(result)
+	if not ring:
+		var trail := TRAIL.new()
+		trail.name = "NavigationTrail"
+		trail.alternate = color == ANNEX_PURPLE
+		result.add_child(trail)
 	return result
 
 func _invalidate() -> void:
@@ -266,6 +253,7 @@ func _draw_b3_route(actor: Player, destination: Vector3, arrow: MeshInstance3D, 
 		arrow.rotation.y = atan2(direction.x, direction.z)
 		arrow.global_position = actor.global_position + direction * minf(lead, heading.length() * lead / 3.5) + Vector3.UP * 0.08
 		arrow.show()
+		arrow.get_node("NavigationTrail").set_path(path, actor.global_position)
 	return true
 
 
@@ -294,6 +282,7 @@ func _show_route(actor: Node3D, arrow_was_visible: bool, destination := Vector3.
 
 
 func _set_arrow_route(path: PackedVector3Array, actor: Node3D, was_visible: bool, annex_route: bool) -> void:
+	_arrow.get_node("NavigationTrail").set_path(path, actor.global_position)
 	# In the annex take the next nearby node, stopping at bends around walls.
 	var lead := 1.3 if annex_route else 3.0
 	for point in path:

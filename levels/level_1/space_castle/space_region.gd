@@ -65,15 +65,13 @@ func _ready() -> void:
 	_hint.add_theme_font_size_override("font_size",10)
 	_hint.add_theme_constant_override("outline_size",4)
 	guide.add_child(_hint)
-	_chart = Control.new()
-	guide.add_child(_chart)
-	_chart.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_chart.offset_left = -94
-	_chart.offset_right = -10
-	_chart.offset_top = 8
-	_chart.offset_bottom = 96
-	_chart.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_chart.draw.connect(_draw_chart)
+	var map_layer := CanvasLayer.new()
+	map_layer.name = "SpaceMapHUD"
+	map_layer.layer = 28
+	add_child(map_layer)
+	_chart = preload("res://ui/space_map.gd").new()
+	_chart.stage = self
+	map_layer.add_child(_chart)
 
 
 func _build() -> void:
@@ -256,7 +254,6 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_chart) or GameManager.is_changing(): return
 	var p := player.global_position
 	_sky.set_shader_parameter("drift",Vector2(p.x,p.z)*4)
-	_chart.queue_redraw()
 	var title: String = data.labels[0]
 	for i in data.rooms.size():
 		if data.rooms[i].has_point(Vector2(p.x,p.z)):
@@ -272,21 +269,3 @@ func _physics_process(delta: float) -> void:
 		hazard.mark.mesh.material.set_shader_parameter("progress",minf(cycle/1.75,1.0))
 		if before<1.75 and cycle>=1.75 and absf(p.x-hazard.at.x)<2.5 and absf(p.z-hazard.at.z)<1 and p.y<2.5:
 			player.get_node("Direction/HurtArea3D").take_damage(Vector3.BACK,1.2,self)
-
-
-func _draw_chart() -> void:
-	_chart.draw_rect(Rect2(0,0,84,88),Color("100e27e0"))
-	_chart.draw_rect(Rect2(0,0,84,88),Color("cfaf76"),false,0.8)
-	var origin := Vector2(42,36)
-	for rect: Rect2 in data.rects:
-		_chart.draw_rect(Rect2(origin+rect.position*0.9,rect.size*0.9),Color("666590"))
-	for i in data.rooms.size():
-		var key := "space_zone_%d_%d" % [region, i]
-		if _waves.has(key) and groups[key] == 0:
-			_chart.draw_circle(origin + data.rooms[i].get_center()*0.9, 2, Color("efc570"), false, 1.0)
-	for child in get_children():
-		if child is EnemyCharacter and child.health>0:
-			_chart.draw_circle(origin+Vector2(child.position.x,child.position.z)*0.9,1.6,Color("ff805d"))
-	for p in [Vector2(0,40),Vector2(_exit.position.x,_exit.position.z)]:
-		_chart.draw_circle(origin+p*0.9,2.5,Color.CYAN)
-	_chart.draw_circle(origin+Vector2(player.position.x,player.position.z)*0.9,2,Color.WHITE)

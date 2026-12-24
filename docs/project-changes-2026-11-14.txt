@@ -38758,3 +38758,62 @@ User requested both changes. Implemented for Lam/Quan stage, Duy enemy, Bao comb
 - tests/space_regions_check.gd enters rooms, advances all waves, checks spawn spacing, final flags, travel, boss and return. tests/space_aim_check.gd reuses room entry, forces a shared destination for regression, checks intermissions, chest timing and HP while wounded. specs/001-integrate-basement-stage/tasks.md status, specs/001-integrate-basement-stage/validation.md evidence, docs/project-changes-2026-11-14.txt cumulative record.
 - Godot 4.7.2 isolated ArcanaVisualTrial-Map25D. Headless fixed-FPS wavesA timed out loading, invalid stage, discarded. Rendered wavesB 230/230 exit 0 for wave progression through throne and back to Garden with save/load (started before removal of kill heal and shortening area text). Rendered wavesAim 68/68 exit 0 with kill heal removed, including seven lethal HurtArea hits attributed to a wounded player, feedback retained, no HP changes and only one final chest. Controlled placements, damage injection and player guard. No full difficulty playthrough, mobile or independent owner review. Reflected kills verified by removal of shared code path only. Existing music empty Tween, UID/anchor and shutdown resource warnings/errors persist. Main campaign save untouched.
 Final wavesFinal rendered 68/68 exit 0 after shortening the wave HUD. docs/art/map-2d/space-wave-final.png captures the third Bastion wave at 1152x648, text clear of health and minimap. Nine runtime/test files compared equal between main and trial. No script errors in final run.
+
+### 2026-12-24 | Navigation art and readable map
+- [ ] Direct user request: generate map and navigation-arrow assets, allow a trail, optimize presentation. Lam/Quan map guidance and Bao minimap presentation scope authorized by this request; independent owner review pending. Preserve existing dirty .godot/uid_cache.bin, campaign geometry, pathfinding rules, progression, encounters and saves. No generators.
+- Scope: original transparent navigation icon atlas, reusable textured world markers and bounded nearby trail using existing Basement paths; Castle retains authored direction/waypoints with short local trail only. Improve compact minimap size, player contrast, marker legibility and route overlay. Apply matching icon language and resize-aware projection to Space regional chart without enemy/wave changes.
+- Acceptance/checks before implementation: arrows follow the existing direction and targets; trail follows a connected path and stops at turns/obstacles rather than projecting through walls; no extra path queries per rendered frame; guidance disappears during dialogue, pause, death, tutorials and combat suppression; compact/expanded/portrait maps show player and discovered markers without revealing locked secrets. Inspect generated alpha and icons, render real B2/Castle/Space scenes in disposable Godot with private saves, check transitions, suppression, bounded node counts and script errors. Existing map review and physical-device/performance acceptance remain open.
+
+2026-12-24 | Navigation art, bounded trail and readable minimaps
+Task status: implemented under the direct user request to generate map/arrow assets, optionally use trails and improve display. Controlled rendered verification complete as below. Lam/Quan map and Bao HUD ownership boundaries retained; independent review and teammate acceptance remain pending. No generator, staging, commit or push.
+
+Included files and purpose:
+- assets/ui/navigation/navigation_atlas.png — Original imagegen transparent 4x4 navigation icon atlas, source 1254x1254.
+- assets/ui/navigation/navigation_atlas.png.import — Lossless 512px runtime import, no mipmaps; relative atlas regions preserve cell alignment.
+- assets/ui/navigation/README.md — Provenance, cell mapping, spatial UV handling and memory-estimate limits.
+- assets/effects/pixelfx/ui/navigation-trail/source.mjs — Original restrained guiding-mote drawing using the bundled MIT pixelfx painter; no upstream edits.
+- assets/effects/pixelfx/ui/navigation-trail/export.mjs — Reproducible glow studies, export and deterministic/bounds/seam checks.
+- assets/effects/pixelfx/ui/navigation-trail/navigation-trail.png — Selected 160x128 transparent sprite sheet, 18 frames of 32x32 at 12 fps.
+- assets/effects/pixelfx/ui/navigation-trail/navigation-trail.png.import — Lossless sprite import without mipmaps.
+- assets/effects/pixelfx/ui/navigation-trail/navigation-trail.json — Export timing, frames and center pivot metadata.
+- assets/effects/pixelfx/ui/navigation-trail/README.md — Re-export, license reference, playback and trail constraints.
+- ui/navigation_art.gd — Shared lazy 2D icons and spatial textured-arrow/goal factories, with explicit spatial UVs.
+- ui/navigation_art.gd.uid — Stable script identity.
+- ui/navigation_trail.gd — Fixed 12-sprite pool, connected-polyline sampling, staggered 12fps animation and inherited visibility.
+- ui/navigation_trail.gd.uid — Stable script identity.
+- ui/space_map.gd — Auto-fit Space chart, clear player/checkpoint/portal markers, compact/expanded/header/M behavior, portrait layout, touch-capture integration and 10Hz redraw.
+- ui/space_map.gd.uid — Stable script identity.
+- ui/mini_map/mini_map.gd — Larger compact map, live cyan player icon/attached halo, expanded icons, legend and discovered-only near-route dots.
+- levels/level_1/basement_compact/route_guide.gd — Use generated arrow/goal markers and pass existing paths into cosmetic trails, including the purple B3 route.
+- levels/level_1/castle_route_guide.gd — Use shared generated markers and decorate only the physically clear part of the existing nearby bearing.
+- levels/level_1/space_castle/space_region.gd — Replace fixed-position inline chart with the responsive chart on its own HUD layer 28; preserve region construction, enemies, waves and hazards.
+- tests/navigation_presentation_check.gd — Guarded rendered integration fixture for actual stages, suppression, native goal advancement, corner/pool behavior and chart layout.
+- tests/navigation_presentation_check.gd.uid — Stable script identity.
+- tests/navigation_presentation_check.tscn — Fixture entrypoint.
+- docs/validation/navigation-2026-12-24/README.md — Conditions, results, intermediate issues, diagnostics and unverified scope.
+- docs/validation/navigation-2026-12-24/results.json — Final counts, dimensions and 13 source/trial SHA256 comparisons.
+- docs/validation/navigation-2026-12-24/runtime.log — Final rendered run and retained diagnostics.
+- docs/validation/navigation-2026-12-24/import.log — Final importer output, including Safe Save diagnostic.
+- docs/validation/navigation-2026-12-24/b2-compact.png — Final actual B2 arrow, trail and compact minimap view.
+- docs/validation/navigation-2026-12-24/b2-expanded.png — Final actual expanded Basement map.
+- docs/validation/navigation-2026-12-24/castle.png — Final actual Castle F1 marker/minimap view.
+- docs/validation/navigation-2026-12-24/space-0.png — Final Space Dock compact chart.
+- docs/validation/navigation-2026-12-24/space-1.png — Final Space Archive compact chart.
+- docs/validation/navigation-2026-12-24/space-2.png — Final Space Bastion compact chart.
+- docs/validation/navigation-2026-12-24/space-expanded.png — Final expanded Space chart above gameplay HUD.
+- docs/validation/navigation-2026-12-24/space-portrait.png — Final expanded Space chart at portrait resolution.
+- specs/001-integrate-basement-stage/tasks.md — Preimplementation scope/acceptance/checks and final task/remaining-review status.
+- specs/001-integrate-basement-stage/validation.md — Final evidence summary and outstanding checks.
+- docs/project-changes-2026-11-14.txt — This cumulative inventory, integration, verification and limits.
+
+Shared-system and integration effects:
+Existing Basement target/graph and gate rules remain. Trails sample those paths on their existing 0.2s refresh, starting 1m ahead, spaced 0.75m and capped at 12 points / 9.25m. No pathfinder calls in the renderer. Each trail inherits arrow suppression. Goal markers retain world depth, nearby arrows retain existing no-depth policy and fog exclusion. Castle keeps its existing bearing with at most 3m of physical-clearance-tested trail, without a new route graph. Space retains existing island/enemy knowledge and receives no straight-line route across gaps. Player movement/combat, enemy AI/waves, terrain, saves and progression rules are unchanged.
+The atlas is shared between 2D and 3D, with nearest filtering. Verified runtime texture size512x512 gives an estimated uncompressed RGBA1MiB instead of source-size6MiB; not a VRAM/FPS measurement. Space chart redraw10Hz replaces per-physics redraw; trail animation12fps uses a stable pool. Main minimap player icon and halo follow every frame independently of map refresh. Expanded Space chart now draws above HUD and captures map touches through the existing mobile interface. No shared mobile/player input implementation was changed.
+
+Verification and actual results:
+Final Godot4.7.2 Compatibility/ANGLE AMD Radeon780M, fixed60FPS. Disposable ArcanaVisualTrial-Map25D, process-local APPDATA under workspace and private navigation-presentation-check.json, no campaign save. Landscape1152x648, portrait648x1152. Final rendered48/48 exit0; final import exit0; no final script/parse/compile/shader errors. All13 recorded main/trial runtime/asset hashes equal. Exporter passed deterministic output, bounded color pixels and exact loop seam; three glow studies and final game captures inspected.
+Checks covered native B2 goal and actual room-completion advancement, connected nonempty trail, pool reuse and right-angle sampling, fog exclusion/depth policy, suppression during dialogue/death/pause/combat and restore, readable compact/player/expanded map, Castle art/short trail, all island bounds in all three Space charts, physical M event, HUD draw layer, portrait containment and dialogue close/restore. Final eight captures copied from the tested project.
+Initial one-type-inference parse error and full-atlas spatial sampling corrected. First fixture was freed on native scene replacement, corrected by retaining its root. Synthetic M initially lacked physical_keycode (37/40); corrected to match InputMap. Wrong initial Castle spawn ID corrected. A41/41 run preceded the final texture-size/layer/goal checks; final48/48 supersedes it. First private-save write failed, resolved with process-local APPDATA. Headless import still logged Safe Save while completing exit0. Existing BattleFX UID fallback, cheat-menu anchor, empty BackgroundMusic Tween and shutdown GL/font/texture/ObjectDB/resource diagnostics remain; no unrelated cleanup or cause claim.
+
+Known limits and unfinished work:
+Controlled placements/synthetic input and one actual room completion, not full natural traversal/combat. B3 alternate-route gameplay, every Castle corner/F2/secret, physical touch/device safe areas, Web/mobile exports, sustained frame-time and independent owner review remain unverified. Source limits and redraw rates are structural optimizations, not a measured speedup. Source atlas retained full resolution; selected runtime atlas512 verified. Pre-existing dirty .godot/uid_cache.bin was present at start and advanced during the session; no manual cache edit/discard, and it is outside the intended implementation group. No acceptance, sign-off, commit or push invented.

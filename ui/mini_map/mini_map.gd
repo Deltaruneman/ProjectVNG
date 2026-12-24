@@ -1,6 +1,7 @@
 extends Control
 const RESCUE_KEY_ICON := preload("res://assets/npc/expansion_v1/escaped_prisoner/props/prison_key.png")
 const MODEL := preload("res://ui/mini_map/model.gd")
+const NAV_ART := preload("res://ui/navigation_art.gd")
 const PANEL := Color("#171922")
 const TEXT := Color("#eee2c6")
 const GOLD := Color("#ffd779")
@@ -22,7 +23,8 @@ var _view := ""
 var _live_view := ""
 var _card_keys: Array[String] = []
 var _heading := Vector2.DOWN
-var _arrow := Polygon2D.new()
+var _arrow := Sprite2D.new()
+var _halo := Node2D.new()
 var _area := Rect2()
 var _elapsed := 0.0
 var _fit := 1.0
@@ -73,10 +75,13 @@ func _ready() -> void:
 	add_child(card_scroll)
 	card_scroll.add_child(cards)
 	card_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_arrow.color = GOLD
-	_arrow.polygon = PackedVector2Array([Vector2(0,-0.64),Vector2(0.50,0.46),Vector2(0,0.26),Vector2(-0.50,0.46)])
-	_arrow.z_index = 1
+	_arrow.texture = NAV_ART.icon("player")
+	_arrow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_arrow.z_index = 4
 	add_child(_arrow)
+	_halo.show_behind_parent = true
+	_halo.draw.connect(_draw_player_halo)
+	_arrow.add_child(_halo)
 	_heading = MODEL.flat(live_map.actor.forward()).normalized()
 	_live_view = _current_key()
 	_view = _live_view
@@ -195,7 +200,7 @@ func _compact_bounds() -> Rect2:
 	var viewport := get_viewport_rect().size
 	var safe := MOBILE.safe_viewport_rect(get_viewport()) if _touch_shield != null else Rect2(Vector2.ZERO, viewport)
 	var wide: bool = live_map.map_id.begins_with("castle") or live_map.map_id == "garden"
-	var bounds := Vector2(minf(viewport.x * 0.24, 80 if live_map.map_id == "castle" else (68 if wide else 65)), minf(viewport.y * 0.24, 54))
+	var bounds := Vector2(minf(safe.size.x * 0.25, 112 if wide else 98), minf(safe.size.y * 0.30, 82))
 	return Rect2(Vector2(safe.end.x - bounds.x - 6.0, safe.position.y + 6.0), bounds)
 
 
@@ -204,7 +209,7 @@ func _layout() -> void:
 	if expanded:
 		if _touch_shield != null:
 			viewport = MOBILE.safe_viewport_rect(get_viewport())
-		size = Vector2(minf(viewport.size.x - 16, 428), minf(viewport.size.y - 12, 322))
+		size = Vector2(minf(viewport.size.x - 16, 428), minf(viewport.size.y - 12, 348))
 		position = viewport.position + (viewport.size - size) * 0.5
 		card_scroll.position = Vector2(8, size.y - 26)
 		card_scroll.size = Vector2(size.x - 16, 21)
@@ -273,7 +278,7 @@ func _update_arrow() -> void:
 		_arrow.position = _point(MODEL.flat(live_map.actor.global_position))
 		_arrow.visible = _area.has_point(_arrow.position)
 		_arrow.rotation = _heading.angle() + PI / 2.0
-		_arrow.scale = Vector2.ONE * (4.0 if expanded else 2.8)
+		_arrow.scale = Vector2.ONE * (16.0 if expanded else 12.0) / _arrow.texture.get_width()
 
 
 func _draw() -> void:
@@ -284,7 +289,7 @@ func _draw() -> void:
 	var body := Rect2(Vector2.ZERO, size)
 	_draw_frame(body, edge)
 	if expanded:
-		_text(Vector2(7, size.y - 27), "◆ The Unknown · " + str(CARD_NAMES[_live_view]), 8, GOLD)
+		_text(Vector2(7, size.y - 30), "Bạn  ·  Trạm lưu  ·  Lối đi  ·  Rương", 7, TEXT)
 	var top := 18 if expanded else 12
 	draw_line(Vector2(2, top), Vector2(size.x - 2, top), edge.darkened(0.45), 0.8)
 	var margin := 6 if expanded else 2
@@ -316,6 +321,7 @@ func _draw() -> void:
 		_draw_farm()
 	for room in map.current_rooms:
 		_draw_room(room)
+	_draw_navigation()
 	if map.map_id == "castle_b2" and GameManager.is_door_unlocked("castle_b2_cleared"):
 		var steps := PackedVector2Array()
 		for step in map.tower_line:
@@ -325,6 +331,42 @@ func _draw() -> void:
 	for marker in map.current_markers:
 		_draw_marker(marker)
 	_update_arrow()
+
+
+func _draw_player_halo() -> void:
+	# Inherit the live marker transform, so the halo never trails a moving player.
+	var span := _arrow.texture.get_width()
+	_halo.draw_circle(Vector2.ZERO, span * 0.35, Color("#10272e"))
+	_halo.draw_arc(Vector2.ZERO, span * 0.41, 0, TAU, 20, Color("#8fe9dd"), span / 16.0, true)
+
+
+func _draw_navigation() -> void:
+	if map != live_map:
+		return
+	var guide: Node = live_map.stage.get_node_or_null("RouteGuide")
+	if guide == null:
+		return
+	for key in ["_arrow", "_annex_arrow"]:
+		var arrow := guide.get(key) as Node3D
+		if not is_instance_valid(arrow) or not arrow.visible:
+			continue
+		var trail := arrow.get_node_or_null("NavigationTrail")
+		if trail == null:
+			continue
+		var color := Color("#c69aff") if key == "_annex_arrow" else GOLD
+		for world: Vector3 in trail.points:
+			var flat := MODEL.flat(world)
+			var at := _point(flat)
+			if not _area.grow(-1.0).has_point(at):
+				continue
+			# A route must not disclose an unrevealed map tile.
+			var discovered := false
+			for tile in map.current_tiles:
+				if tile.box.has_point(flat):
+					discovered = true
+					break
+			if discovered:
+				draw_circle(at, 1.0 if expanded else 0.65, color)
 
 
 func _icon_width(world: Vector2) -> float:
@@ -338,7 +380,7 @@ func _icon_width(world: Vector2) -> float:
 			width = box.size.x
 	if map.current_rooms.is_empty() and map.farm_bounds.has_area():
 		width = map.farm_bounds.size.x
-	return clampf(width * _fit * 0.13, 1.8, 12.0)
+	return clampf(width * _fit * 0.13, 5.0 if expanded else 2.5, 13.0)
 
 
 func _frame(edge: Color) -> StyleBoxFlat:
@@ -437,6 +479,18 @@ func _draw_marker(marker: Dictionary) -> void:
 	var at := _point(world)
 	var done: bool = map.marker_done(marker)
 	var width := _icon_width(world)
+	if expanded and marker.kind in ["checkpoint", "chest", "reward_chest", "stairs", "heaven", "traveler", "prisoner", "crack", "seal", "farm"]:
+		var kind: String = {"reward_chest":"chest", "heaven":"stairs", "traveler":"npc", "prisoner":"npc", "crack":"lock", "seal":"lock"}.get(marker.kind, marker.kind)
+		var span := clampf(width * 2.0, 10.0, 18.0)
+		draw_circle(at, span * 0.38, PANEL)
+		draw_texture_rect(NAV_ART.icon("cleared" if done and kind == "chest" else kind), Rect2(at - Vector2.ONE * span / 2.0, Vector2.ONE * span), false, Color(0.65,0.7,0.76,1.0) if done and kind != "chest" else Color.WHITE)
+		var caption := str(marker.info) if marker.kind in ["stairs", "heaven"] else ""
+		if not caption.is_empty():
+			caption = "Lối lên tháp" if marker.kind == "heaven" else caption
+			var length := minf(_area.size.x, ThemeDB.fallback_font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,7).x)
+			var x := clampf(at.x, _area.position.x + length / 2, _area.end.x - length / 2)
+			_center(Vector2(x, minf(_area.end.y, at.y + span * 0.45 + 6)), caption, 7)
+		return
 	draw_set_transform(at, 0, Vector2.ONE * width / 10.0)
 	var caption := ""
 	match marker.kind:
