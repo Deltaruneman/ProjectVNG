@@ -65,7 +65,7 @@ func inspect_arrival(label: String) -> void:
 	var portal: Node3D = exit.get_node("MagicDoorway")
 	print("ARRIVAL ",label," player=",player.global_position," marker=",spawn.global_position," portal=",portal.global_position," floor=",player.is_on_floor())
 	check(spawn.global_position.distance_to(portal.global_position) >= 2.0 and spawn.global_position.distance_to(portal.global_position) <= 4.0, label+" spawn near portal2-4m")
-	check(absf(spawn.global_position.z - portal.global_position.z) < 1.0, label+" spawn centered in hallway")
+	check(absf(spawn.global_position.x - portal.global_position.x) < 1.0, label+" spawn centered on the path up to the gate")
 	check(player.global_position.distance_to(spawn.global_position) < 0.5, label+" actual Player arrives at marker without fallback")
 	check(player.is_on_floor(), label+" Player grounded")
 	var before := player.global_position

@@ -40,10 +40,10 @@ var _logo_title: Label
 
 
 const ELEMENT_PATHS := [
-	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/fire/fire_orb.png",
-	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/ice/ice_orb.png",
-	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/lightning/lightning_orb.png",
-	"res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/wind/wind_orb.png",
+	"res://assets/ui/main_menu/orbit_fire.png",
+	"res://assets/ui/main_menu/orbit_ice.png",
+	"res://assets/ui/main_menu/orbit_lightning.png",
+	"res://assets/ui/main_menu/orbit_wind.png",
 ]
 const ELEMENT_BASES := [Vector2(120, 320), Vector2(350, 320), Vector2(165, 420), Vector2(305, 420)]
 const ELEMENT_PHASES := [0.0, PI * 0.5, PI, PI * 1.5]
@@ -146,7 +146,7 @@ func _ready() -> void:
 	for i in ELEMENT_PATHS.size():
 		var icon := TextureRect.new()
 		icon.texture = load(str(ELEMENT_PATHS[i]))
-		icon.size = Vector2(36, 36)
+		icon.size = Vector2(52, 52)
 		icon.pivot_offset = icon.size * 0.5
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

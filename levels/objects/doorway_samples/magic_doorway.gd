@@ -36,6 +36,11 @@ func deactivate() -> void:
 	_command(false)
 
 
+## 0 = dormant, 1 = fully open. Read by flat artwork that replaces the mesh.
+func energy() -> float:
+	return _energy
+
+
 func set_active_immediate(value: bool) -> void:
 	if is_instance_valid(_motion):
 		_motion.kill()

@@ -13,6 +13,7 @@ const BOOK_OPEN_SHEET := MAGIC_BOOK_ROOT + "Open_book.png"
 const BOOK_CLOSE_SHEET := MAGIC_BOOK_ROOT + "Close_book.png"
 const BOOK_TURN_LEFT_SHEET := MAGIC_BOOK_ROOT + "Turning_pages_left.png"
 const BOOK_TURN_RIGHT_SHEET := MAGIC_BOOK_ROOT + "Turning_pages_right.png"
+const INSCRIPTION_NOTES := preload("res://ui/inscription_notes.gd")
 const INSCRIPTION_ART := "res://assets/ui/inscriptions/"
 const INSCRIPTION_IDS := ["ember","frost","tempo","fury","resolve","reprise"]
 const INSCRIPTION_FALLBACK_ICONS := {
@@ -115,6 +116,7 @@ var _book_dragging := false
 var _book_offset := Vector2.ZERO
 var _graph_zoom := 1.15
 var _tab := "weapon"
+var _offer_focus := ""
 var _arcana_selection := ""
 var _arcana_destination := -1
 var _book_serif: Font
@@ -1574,6 +1576,7 @@ func _build_arcana_page() -> void:
 		card.custom_minimum_size = Vector2(0, 68)
 		card.add_theme_font_size_override("font_size", 17)
 		card.disabled = index > arcana.slots.size()
+	_offer_focus = ""
 	_reward_grid = GridContainer.new()
 	_reward_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_reward_grid.add_theme_constant_override("h_separation",16)
@@ -1625,7 +1628,17 @@ func _offer_card(id: String, arcana: Node) -> void:
 	card.name = "ArcanaOffer_" + id
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	card.tooltip_text = str(arcana.BLESSINGS[id][0]) + ": " + str(arcana.BLESSINGS[id][1])
+	card.tooltip_text = "" # Hover explains the keywords inside the card instead.
+	card.set_meta("offer_id", id)
+	for state in ["hover","pressed","focus"]:
+		var lit := card.get_theme_stylebox("hover").duplicate() as StyleBoxFlat
+		lit.border_color = Color("ffe19a")
+		lit.set_border_width_all(3)
+		card.add_theme_stylebox_override(state,lit)
+	card.mouse_entered.connect(_focus_offer.bind(id))
+	card.focus_entered.connect(_focus_offer.bind(id))
+	card.mouse_exited.connect(_unfocus_offer.bind(id))
+	card.focus_exited.connect(_unfocus_offer.bind(id))
 	var frame := NinePatchRect.new()
 	frame.name = "GeneratedFrame"
 	frame.texture = _inscription_frame
@@ -1643,13 +1656,57 @@ func _offer_card(id: String, arcana: Node) -> void:
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(icon)
-	for data in [["Title",str(arcana.BLESSINGS[id][0]),24,Color("ffe2a1")],["Description",str(arcana.BLESSINGS[id][1]),20,Color("eee9f5")],["Selected","✓ ĐANG CHỌN" if id == _arcana_selection else "CHỌN ẤN NÀY",15,Color("b4d6b2")]]:
+	for data in [["Title",str(arcana.BLESSINGS[id][0]),24,Color("ffe2a1")],["Selected","✓ ĐANG CHỌN" if id == _arcana_selection else "CHỌN ẤN NÀY",15,Color("b4d6b2")]]:
 		var label := _label(data[1],data[2],data[3])
 		label.name = data[0]
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		card.add_child(label)
+	for data in [["Description",INSCRIPTION_NOTES.description(id,str(arcana.BLESSINGS[id][1])),20,Color("eee9f5")],["Notes",INSCRIPTION_NOTES.notes(id),14,Color("c3b7d3")]]:
+		var text := RichTextLabel.new()
+		text.name = data[0]
+		text.bbcode_enabled = true
+		text.scroll_active = false
+		text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		text.add_theme_font_size_override("normal_font_size",data[2])
+		text.add_theme_color_override("default_color",data[3])
+		text.text = data[1]
+		card.add_child(text)
+	var rule := ColorRect.new()
+	rule.name = "NotesRule"
+	rule.color = Color("9c7838")
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(rule)
+	var shown := id == _arcana_selection
+	card.get_node("Notes").visible = shown
+	rule.visible = shown
 	card.resized.connect(_layout_offer.bind(card))
 	_layout_offer(card)
+
+func _focus_offer(id: String) -> void:
+	_offer_focus = id
+	_show_offer_focus()
+
+func _unfocus_offer(id: String) -> void:
+	if _offer_focus == id:
+		_offer_focus = ""
+		_show_offer_focus()
+
+## The card under the pointer explains itself; the others step back slightly.
+## Without a pointer (touch) the selected card keeps its explanation.
+func _show_offer_focus() -> void:
+	if not is_instance_valid(_reward_grid):
+		return
+	var portrait := get_viewport_rect().size.y > get_viewport_rect().size.x
+	var explained := _offer_focus if _offer_focus != "" else _arcana_selection
+	for card in _reward_grid.get_children():
+		if not card.has_meta("offer_id"):
+			continue
+		var id: String = card.get_meta("offer_id")
+		card.get_node("Notes").visible = id == explained and not portrait
+		card.get_node("NotesRule").visible = card.get_node("Notes").visible
+		var tint := Color.WHITE if _offer_focus == "" or id == _offer_focus else Color(0.72,0.72,0.76)
+		card.create_tween().tween_property(card,"modulate",tint,0.12)
 
 func _layout_offer(card: Button) -> void:
 	var portrait := get_viewport_rect().size.y > get_viewport_rect().size.x
@@ -1675,8 +1732,16 @@ func _layout_offer(card: Button) -> void:
 		card.get_node("Description").size = Vector2(w-36,98)
 		card.get_node("Selected").position = Vector2(18,280)
 		card.get_node("Selected").size = Vector2(w-36,28)
-	for title in ["Title","Description","Selected"]:
+		# Explanations sit between the effect text and the choose line.
+		card.get_node("Notes").position = Vector2(14,225)
+		card.get_node("Notes").size = Vector2(w-28,60)
+		card.get_node("NotesRule").position = Vector2(w*0.5-70,221)
+		card.get_node("NotesRule").size = Vector2(140,1)
+	for title in ["Title","Description","Selected","Notes"]:
 		card.get_node(title).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if portrait else HORIZONTAL_ALIGNMENT_CENTER
+	if portrait:
+		card.get_node("Notes").hide()
+		card.get_node("NotesRule").hide()
 
 func _set_arcana_confirmation(index: int) -> void:
 	var arcana := _arcana_controller()
@@ -1740,7 +1805,7 @@ func _build_reward_panel() -> void:
 	bottom.add_theme_constant_override("separation",14)
 	_reward_stack.add_child(bottom)
 	var close := Button.new()
-	close.text = "ĐỂ SAU · ĐÓNG SÁCH"
+	close.text = "ĐỂ SAU"
 	close.custom_minimum_size.y = 48
 	close.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style_book_button(close)

@@ -3,6 +3,9 @@ extends Node
 ## Keep the authored nodes, mesh transforms, triggers and physics shapes in place.
 const Art := preload("res://assets/map/arcana_25d/atlas.gd")
 const TimeArt := preload("res://assets/map/arcana_25d/time_castle.gd")
+const GARDEN_GATE := preload("res://assets/map/arcana_25d/garden_gate.png")
+const GARDEN_GATE_GLOW := preload("res://assets/map/arcana_25d/garden_gate_glow.png")
+const GARDEN_GATE_WIDTH := 4.1
 const CHASM := preload("res://assets/map/arcana_25d/chasm.gdshader")
 const GATE := preload("res://assets/map/arcana_25d/gate.gdshader")
 const UNDERGROWTH := [
@@ -37,6 +40,7 @@ var _time_castle := false
 var _rng := RandomNumberGenerator.new()
 var _sprites: Array[Sprite3D] = []
 var _runes := {}
+var _gate_glows := {}
 var _shadow := GradientTexture2D.new()
 
 
@@ -264,6 +268,26 @@ func _castle_gate(root: Node3D) -> void:
 			art.position.x = -hinge.position.x
 
 
+## Upright gate facing the camera. Its opening brightens with the portal's own energy.
+func _garden_gate(node: Node3D) -> void:
+	for part in node.get_node("PrototypeGeometry").get_children():
+		if part is MeshInstance3D:
+			part.hide()
+	var foot := Vector3(0, 0.02, 0)
+	var arch := _sprite(node, GARDEN_GATE, GARDEN_GATE_WIDTH, foot)
+	var glow := _sprite(node, GARDEN_GATE_GLOW, GARDEN_GATE_WIDTH, foot)
+	glow.name = "GateGlow"
+	glow.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	glow.render_priority = 1
+	glow.modulate.a = 0.0
+	_gate_glows[glow] = node
+	var prompt := node.get_node_or_null("../InteractiveArea3D/Prompt") as Label3D
+	if prompt != null:
+		# Same rule as the chests: lift along the screen, clear of the keystone.
+		prompt.global_position = arch.global_position
+		prompt.offset.y = (GARDEN_GATE.get_height() * arch.pixel_size + 0.42) / prompt.pixel_size
+
+
 func _dress(node: Node3D) -> void:
 	var model := node
 	var item := node.scene_file_path.get_file().get_basename()
@@ -273,12 +297,7 @@ func _dress(node: Node3D) -> void:
 		_castle_gate(node.get_node("PrototypeGeometry"))
 		return
 	if item == "mossy_magic_doorway" and _zone == Art.Zone.BASEMENT:
-		for part in node.get_node("PrototypeGeometry").get_children():
-			if part is MeshInstance3D and part.name not in ["EnergySurface_NoCollision", "CrownGem"]:
-				part.hide()
-		var arch := _sprite(node, Art.prop("bower"), 4.35, Vector3(0, 0.02, 0.18))
-		arch.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-		arch.global_basis = node.global_basis.orthonormalized()
+		_garden_gate(node)
 		return
 	if node.name == &"RearWall" and node.get_parent().name == &"StairsCage":
 		node.hide()
@@ -379,6 +398,8 @@ func _sprite(parent: Node3D, texture: Texture2D, width: float, pos: Vector3) -> 
 
 
 func _process(_delta: float) -> void:
+	for glow: Sprite3D in _gate_glows:
+		glow.modulate.a = (_gate_glows[glow] as MagicDoorwayVisual).energy()
 	var player := get_parent().get_node_or_null("Player") as Node3D
 	var camera := get_viewport().get_camera_3d()
 	if not player or not camera:

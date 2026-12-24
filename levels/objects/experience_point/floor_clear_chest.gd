@@ -14,6 +14,8 @@ const KAYKIT_CHEST := preload("res://assets/vendor/KayKit_Dungeon/Assets/gltf/ch
 const REWARD_FINISH := preload("res://levels/objects/experience_point/reward_chest.gdshader")
 const OPEN_LID_ANGLE := -76.0
 const OPEN_FRAME_SECONDS := 0.09
+## Space between the top of the chest art and the centre of the "F" hint, in meters.
+const PROMPT_GAP := 0.42
 const OPEN_TEXTURE := preload("res://assets/sprites/object/chest/chest_gold_open_05.png")
 const OPEN_FRAMES := [
 	preload("res://assets/sprites/object/chest/chest_gold_open_01.png"),
@@ -67,6 +69,7 @@ func _setup_visual() -> void:
 		_map_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 		_map_sprite.position.y = 0.02
 		_paint_chest("chest")
+		place_prompt_above(_map_sprite)
 		_map_sprite.show()
 		return
 	if stage == null or not stage.get_meta(&"kaykit_reward_chest", false):
@@ -184,6 +187,16 @@ func _paint_chest(key: String) -> void:
 	_map_sprite.texture = MAP_ART.prop(key)
 	_map_sprite.pixel_size = 1.65 / _map_sprite.texture.get_width()
 	_map_sprite.offset.y = _map_sprite.texture.get_height() * 0.5
+
+## The chest art is a billboard, so lift the hint along the screen, not along world Y:
+## the tilted camera would otherwise draw it over the chest.
+func place_prompt_above(art: Sprite3D) -> void:
+	var prompt := get_node_or_null("InteractiveArea3D/Prompt") as Label3D
+	if prompt == null:
+		return
+	var art_top := (art.offset.y + art.texture.get_height() * 0.5) * art.pixel_size
+	prompt.position.y = art.position.y
+	prompt.offset.y = (art_top + PROMPT_GAP) / prompt.pixel_size
 
 func _animate_open() -> void:
 	if _map_sprite:

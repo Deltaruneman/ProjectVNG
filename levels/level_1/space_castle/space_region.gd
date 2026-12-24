@@ -247,6 +247,7 @@ func _reward(key: String, at: Vector3) -> void:
 	Art.paint(image,"treasure",1.85)
 	image.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	image.position.y = 0.8
+	chest.place_prompt_above(image)
 	image.show()
 
 
