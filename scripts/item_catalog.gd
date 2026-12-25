@@ -5,20 +5,67 @@ const RAVEN := ROOT + "RavenmoreIconPack2023/RavenmoreIconPack2023/128/"
 const SHEET := ROOT + "weapons/fantasy_weapons_pack1_noglow.png"
 const GLOW_SHEET := ROOT + "weapons/fantasy_epicweapons_pack1_nobg.png"
 const EVOLVED_ART := "res://assets/items/equipment_evolution_v1/"
+const ARCANE_ART := "res://assets/items/arcane_weapons_v1/"
 const EVOLUTION_NAMES := {
-	"sword": ["Kiếm Lôi Văn", "Kiếm Thiên Lôi"],
-	"axe": ["Rìu Sương Lam", "Rìu Băng Vương"],
-	"spear": ["Thương Hồng Diệm", "Thương Nhật Viêm"],
-	"dagger": ["Dao Phong Vũ", "Dao Thiên Phong"],
+	"lightning_scepter": ["Quyền Trượng Lôi Văn", "Thiên Lôi Kiếm Trượng"],
+	"lightning_lantern": ["Đèn Lồng Lôi Hồn", "Thiên Lôi Linh Đăng"],
+	"fire_staff": ["Trượng Hồng Diệm", "Nhật Viêm Đại Trượng"],
+	"fire_grimoire": ["Hỏa Ngục Mật Điển", "Thiên Hỏa Pháp Điển"],
+	"ice_prism": ["Lăng Kính Sương Lam", "Băng Vương Quang Trượng"],
+	"ice_orb": ["Hàn Nguyệt Tinh Cầu", "Thiên Văn Băng Cầu"],
+	"wind_wand": ["Ma Trượng Phong Vũ", "Thiên Phong Nguyệt Trượng"],
+	"wind_harp": ["Phong Vũ Linh Cầm", "Thiên Âm Phong Cầm"],
 }
-const SLOTS := {"main": "Vũ khí", "consumable": "Tiêu hao", "armor": "Giáp", "charm": "Bùa", "material": "Nguyên liệu", "quest": "Nhiệm vụ"}
-const WEAPON_ELEMENTS := {"sword": "lightning", "axe": "ice", "spear": "fire", "dagger": "wind"}
+const SHORT_BASES := {
+	"lightning_scepter": "Lôi Trượng",
+	"lightning_lantern": "Linh Đăng",
+	"fire_staff": "Hỏa Trượng",
+	"fire_grimoire": "Pháp Điển",
+	"ice_prism": "Lăng Kính",
+	"ice_orb": "Tinh Cầu",
+	"wind_wand": "Nguyệt Luân",
+	"wind_harp": "Huyền Cầm",
+}
+const LEGACY_WEAPON_ALIASES := {
+	"sword": "lightning_scepter",
+	"axe": "ice_prism",
+	"spear": "fire_staff",
+	"dagger": "wind_wand",
+}
+const SLOTS := {"main": "Pháp khí", "consumable": "Tiêu hao", "armor": "Giáp", "charm": "Bùa", "material": "Nguyên liệu", "quest": "Nhiệm vụ"}
+const WEAPON_ELEMENTS := {
+	"lightning_scepter": "lightning",
+	"lightning_lantern": "lightning",
+	"fire_staff": "fire",
+	"fire_grimoire": "fire",
+	"ice_prism": "ice",
+	"ice_orb": "ice",
+	"wind_wand": "wind",
+	"wind_harp": "wind",
+}
 const EVOLUTION_BONUS := 0.4
 const RESONANCE_BONUS := 0.6
 const STATS := preload("res://scripts/combat_stats.gd")
 const ELEMENTS := {"wind": "Phong", "fire": "Hỏa", "ice": "Băng", "lightning": "Lôi"}
 
 static var _definitions: Dictionary = {}
+static var _texture_cache: Dictionary = {}
+
+static func _load_texture(path: String) -> Texture2D:
+	if _texture_cache.has(path):
+		return _texture_cache[path]
+	var tex: Texture2D = null
+	if ResourceLoader.exists(path):
+		tex = ResourceLoader.load(path) as Texture2D
+	if tex == null:
+		var abs_path := ProjectSettings.globalize_path(path)
+		if FileAccess.file_exists(abs_path):
+			var img := Image.load_from_file(abs_path)
+			if img != null and not img.is_empty():
+				tex = ImageTexture.create_from_image(img)
+	if tex != null:
+		_texture_cache[path] = tex
+	return tex
 
 static func definitions() -> Dictionary:
 	if not _definitions.is_empty():
@@ -27,7 +74,26 @@ static func definitions() -> Dictionary:
 		"dark_fairy_cell_key": {"name": "Chìa khóa phòng giam", "slot": "quest", "sellable": false,
 			"texture_path": "res://assets/npc/expansion_v1/escaped_prisoner/props/prison_key.png", "description": "Mở lồng tù nhân ở phòng spawn Basement 3."},
 		"moon_herb": {"name": "Nguyệt thảo", "slot": "material", "night_only": true, "texture_path": "res://assets/vendor/free_pixel_farm_crops/crops/x1/spinach/spinach_stage4_harvest.png", "description": "Nguyên liệu trong rương của phòng vào lần đầu ban đêm. Kết hợp 1 Dứa tại bàn chế thuốc để nhận 2 Bình hồi phục; có thể bán cho thương nhân."},
-		"starter_blade": {"name": "Kiếm cũ", "slot": "main", "legacy": true, "texture_path": "res://assets/models/objects/item4.png", "description": "Kiếm khởi đầu với hình gốc. Không có hệ riêng."},
+		"starter_blade": {
+			"name": "Gậy Phép Khởi Nguyên",
+			"short_name": "Gậy Khởi Nguyên",
+			"slot": "main",
+			"kind": "starter_wand",
+			"attack_pattern": "arcane_bolt",
+			"floating_implement": false,
+			"legacy": false,
+			"starter": true,
+			"sellable": false,
+			"bonus": 0.0,
+			"tempo": 0.92,
+			"reach": 1.0,
+			"range": 8.0,
+			"move_scale": 0.72,
+			"stamina_cost": 5.0,
+			"crit": 0.05,
+			"texture_path": ARCANE_ART + "starter_wand.png",
+			"description": "Pháp khí khởi đầu bắn đạn Ma Năng 3 nhịp tầm xa (nhịp 3 nổ cầu sao nhẹ). Tiêu hao 5/5/8 Mana. Không có hệ riêng.",
+		},
 		"bow": {"name": "Cung săn", "slot": "offhand", "icon": "BowT1", "projectile_icon": "SpearT1", "description": "Bắn một mũi tên theo tâm ngắm. Không có hệ riêng; nâng cấp skill 1 truyền nguyên tố đang dùng."},
 		"throwing_knife": {"name": "Dao ném", "slot": "offhand", "icon": "DaggerT1", "projectile_icon": "DaggerT1", "description": "Ném dao theo tâm ngắm. Không có hệ riêng; nâng cấp skill 1 truyền nguyên tố đang dùng."},
 		"armor": {"name": "Giáp Hộ Vệ", "short_name": "Hộ Vệ", "slot": "armor", "health": 2, "cooldown_reduction": 0.25, "short_stats": "+20 HP · Hồi chiêu -0,25s", "texture_path": EVOLVED_ART + "armor_guard.png", "description": "+20 HP tối đa, giảm 0,25 giây hồi kỹ năng. Trang bị không hồi HP."},
@@ -49,12 +115,47 @@ static func definitions() -> Dictionary:
 		"venom_potion": {"name": "Bình độc lan", "slot": "consumable", "description": "Gán vào ô Q để ném. Khi vỡ, bình tạo vùng độc trong 8 giây, ảnh hưởng cả The Unknown.",
 			"texture_path": "res://assets/vendor/32x32_rpg_animated_free_pack_v2/spritesheet/potions/venom_potion_icon.tres"},
 	}
-	# Prototype catalog only: no drop rates or final balance implied.
 	var archetypes := {
-		"sword": {"name": "Kiếm", "cell": Vector2i(0, 3), "bonus": 0.1, "tempo": 0.9, "reach": 1.0, "width": 1.0, "crit": 0.15, "effect": "+1 sát thương, 15% chí mạng. Hồi cuối chuỗi nhanh."},
-		"axe": {"name": "Rìu", "cell": Vector2i(1, 1), "bonus": 0.9, "tempo": 0.7, "reach": 1.2, "width": 1.5, "crit": 0.0, "effect": "+9 sát thương, vung chậm, vùng đánh rộng, đẩy lùi mạnh."},
-		"spear": {"name": "Thương", "cell": Vector2i(5, 0), "bonus": 0.2, "tempo": 0.8, "reach": 1.71, "width": 0.7, "crit": 0.0, "effect": "+2 sát thương, đâm xa, vùng đánh hẹp."},
-		"dagger": {"name": "Dao găm", "cell": Vector2i(3, 2), "bonus": 0, "tempo": 0.95, "reach": 0.8, "width": 0.8, "crit": 0.25, "effect": "Đánh nhanh 3 nhát, 25% chí mạng, tầm ngắn."},
+		"lightning_scepter": {
+			"name": "Quyền Trượng Lôi Kiếm", "attack_pattern": "summon_swords", "floating_implement": false,
+			"bonus": 0.2, "tempo": 0.92, "reach": 1.2, "range": 9.0, "move_scale": 0.65, "stamina_cost": 6.0, "crit": 0.15,
+			"effect": "Triệu hồi 1 → 2 → 3 Lôi Kiếm lơ lửng sau vai rồi phóng lao vào mục tiêu (+15% chí mạng). Tiêu hao 6/8/11 Mana.",
+		},
+		"lightning_lantern": {
+			"name": "Đèn Lồng Tĩnh Điện", "attack_pattern": "chain_arc", "floating_implement": true,
+			"bonus": 0.1, "tempo": 0.96, "reach": 1.0, "range": 7.5, "move_scale": 0.72, "stamina_cost": 7.0, "crit": 0.12,
+			"effect": "Phóng hồ quang điện nảy liên hoàn tối đa 3–4 mục tiêu gần nhau (+12% chí mạng). Tiêu hao 7 Mana/nhịp.",
+		},
+		"fire_staff": {
+			"name": "Hỏa Diệm Đại Trượng", "attack_pattern": "charge_orb", "floating_implement": false,
+			"bonus": 0.5, "tempo": 0.78, "reach": 1.15, "range": 8.5, "move_scale": 0.45, "stamina_cost": 6.0, "crit": 0.05,
+			"effect": "Nhấn nhanh bắn cầu lửa nhỏ (6 Mana). Giữ tụ lực 3 tầng ném Quả Cầu Dung Nham nổ AoE lớn + cháy đất (13/20 Mana).",
+		},
+		"fire_grimoire": {
+			"name": "Pháp Điển Tro Tàn", "attack_pattern": "meteor_rune", "floating_implement": true,
+			"bonus": 0.4, "tempo": 0.84, "reach": 1.3, "range": 9.5, "move_scale": 0.62, "stamina_cost": 8.0, "crit": 0.05,
+			"effect": "Lật trang khắc ấn lửa tại chỗ địch, gọi thiên thạch rơi xuyên hàng chắn (nhịp 3 gọi mưa mảnh lửa ở Bậc II). Tiêu hao 8/8/13 Mana.",
+		},
+		"ice_prism": {
+			"name": "Hàn Tinh Trượng", "attack_pattern": "laser_beam", "floating_implement": false,
+			"bonus": 0.4, "tempo": 0.86, "reach": 1.4, "range": 10.5, "move_scale": 0.35, "stamina_cost": 7.0, "crit": 0.0,
+			"effect": "Nhấn bắn tia băng tức thì (7 Mana). Giữ sấy Beam Laser xuyên thấu tăng công suất 1→3, làm chậm + nổ xung Vỡ Băng (14 Mana/s).",
+		},
+		"ice_orb": {
+			"name": "Tinh Cầu Sương Lạnh", "attack_pattern": "frost_fan", "floating_implement": true,
+			"bonus": 0.3, "tempo": 0.88, "reach": 1.05, "range": 7.8, "move_scale": 0.70, "stamina_cost": 7.0, "crit": 0.05,
+			"effect": "Nhịp 1–2 bắn quạt 3–5 gai băng và tích tinh thể quay quanh người; nhịp 3 phóng loạt tinh thể hội tụ. Tiêu hao 7/7/11 Mana.",
+		},
+		"wind_wand": {
+			"name": "Đũa Phong Luân", "attack_pattern": "boomerang_chakram", "floating_implement": false,
+			"bonus": 0.1, "tempo": 0.98, "reach": 1.0, "range": 7.6, "move_scale": 0.82, "stamina_cost": 6.0, "crit": 0.20,
+			"effect": "Ném Nguyệt Luân Gió Boomerang cắt xuyên 2 chiều (nhịp 3 ném 2 vòng chữ X); đón luân về hồi 2–3 Mana. Tiêu hao 6/6/10 Mana.",
+		},
+		"wind_harp": {
+			"name": "Huyền Cầm Gió Nhẹ", "attack_pattern": "homing_wave", "floating_implement": true,
+			"bonus": 0.0, "tempo": 1.0, "reach": 1.2, "range": 9.0, "move_scale": 0.85, "stamina_cost": 5.0, "crit": 0.15,
+			"effect": "Gảy dây phóng sóng âm tự bám nhẹ xuyên địch; nhịp 3 phát vòng sóng đẩy lùi + tăng tốc chạy. Tiêu hao 5/5/9 Mana.",
+		},
 	}
 	for kind: String in archetypes:
 		var data: Dictionary = archetypes[kind].duplicate()
@@ -62,8 +163,9 @@ static func definitions() -> Dictionary:
 		data.slot = "main"
 		data.kind = kind
 		data.resonance = element
+		data.texture_path = ARCANE_ART + kind + "_t0.png"
 		data.name += " · " + str(ELEMENTS[element])
-		data.description = str(data.effect) + " Kỹ năng nhận 50% sức đánh cộng từ vũ khí. Hệ " + str(ELEMENTS[element]) + ". +%s sát thương kỹ năng cùng nguyên tố." % STATS.text(RESONANCE_BONUS)
+		data.description = str(data.effect) + " Kỹ năng nhận 50% sức đánh cộng từ pháp khí. Hệ " + str(ELEMENTS[element]) + ". +%s sát thương kỹ năng cùng nguyên tố." % STATS.text(RESONANCE_BONUS)
 		items[kind] = data
 	_definitions = items
 	return _definitions
@@ -71,11 +173,12 @@ static func definitions() -> Dictionary:
 static func canonical_id(id: String) -> String:
 	if definitions().has(id):
 		return id
-	# Exact former prototype IDs only; do not accept arbitrary suffixes.
+	if LEGACY_WEAPON_ALIASES.has(id):
+		return str(LEGACY_WEAPON_ALIASES[id])
 	for kind: String in ["sword", "axe", "spear", "dagger", "bow", "throwing_knife"]:
 		for element: String in ELEMENTS:
 			if id == kind + "_" + element:
-				return kind
+				return str(LEGACY_WEAPON_ALIASES.get(kind, kind))
 	return ""
 
 static func item(id: String, evolution_tier: int = 0) -> Dictionary:
@@ -86,10 +189,10 @@ static func item(id: String, evolution_tier: int = 0) -> Dictionary:
 		return base
 	var data: Dictionary = base.duplicate(true)
 	data.name = EVOLUTION_NAMES[canonical][tier - 1]
-	data.short_name = "%s %s" % [{"sword": "Kiếm", "axe": "Rìu", "spear": "Thương", "dagger": "Dao"}[canonical], "I" if tier == 1 else "II"]
+	data.short_name = "%s %s" % [str(SHORT_BASES.get(canonical, canonical)), "I" if tier == 1 else "II"]
 	data.bonus = float(base.get("bonus", 0.0)) + tier * EVOLUTION_BONUS
 	data.evolution_tier = tier
-	data.texture_path = EVOLVED_ART + canonical + "_evolution_%d.png" % tier
+	data.texture_path = ARCANE_ART + canonical + "_t%d.png" % tier
 	data.description = str(base.description) + "\nTiến hóa %d/2 theo hệ và tuyệt kỹ đang mở: +%s sát thương so với dạng gốc. Hoàn SP đưa về bậc tương ứng." % [tier, STATS.text(tier * EVOLUTION_BONUS)]
 	return data
 
@@ -98,17 +201,18 @@ static func texture(id: String, glow: bool = false, evolution_tier: int = 0) -> 
 	if data.is_empty():
 		return null
 	if data.has("texture_path"):
-		return load(str(data.texture_path)) as Texture2D
+		return _load_texture(str(data.texture_path))
 	if data.has("cell"):
 		var atlas := AtlasTexture.new()
-		atlas.atlas = load(GLOW_SHEET if glow or str(data.get("resonance", "")) != "" else SHEET)
+		atlas.atlas = _load_texture(GLOW_SHEET if glow or str(data.get("resonance", "")) != "" else SHEET)
 		atlas.region = Rect2(Vector2(data.cell) * 32.0, Vector2(32, 32))
 		return atlas
-	return load(RAVEN + str(data.icon) + ".png") as Texture2D
+	return _load_texture(RAVEN + str(data.icon) + ".png")
 
 static func weapon_pixel_size(id: String, evolution_tier: int) -> float:
-	if EVOLUTION_NAMES.has(canonical_id(id)) and evolution_tier > 0:
-		var image := texture(id, false, evolution_tier)
-		if image != null:
-			return (1.12 * 1.25) / float(image.get_width())
-	return 0.035
+	var canonical := canonical_id(id)
+	var image := texture(canonical, false, evolution_tier)
+	if image != null and image.get_width() > 0:
+		var world_size := 1.05 if canonical == "starter_blade" else (1.28 if evolution_tier > 0 else 1.15)
+		return world_size / float(image.get_width())
+	return 0.02

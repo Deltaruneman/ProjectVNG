@@ -1,0 +1,15 @@
+{
+  "source": "projectiles/energy-disc",
+  "opts": {
+    "palette": [
+      "#05261b",
+      "#065f46",
+      "#059669",
+      "#10b981",
+      "#34d399",
+      "#6ee7b7",
+      "#d1fae5",
+      "#ffffff"
+    ]
+  }
+}

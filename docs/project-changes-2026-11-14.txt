@@ -5,6 +5,47 @@ Consolidated from the cumulative implementation log and the complete basement un
 
 # Implementation changelog
 
+## Faster Stamina Regeneration & PixelFX Overhaul for Arcane Basic Attacks and Z Skills (2026-12-25)
+
+Increased Player stamina regeneration responsiveness (`STAMINA_REGEN_RATE: 12.5 -> 28.0`, `STAMINA_REGEN_DELAY: 1.2s -> 0.45s`) and replaced all primitive 3D placeholder meshes in the 9 arcane basic attacks and 4 redesigned Z skills with exported 3D `AnimatedSprite3D` PixelFX spritesheets (`TEXTURE_FILTER_NEAREST`, native 3D depth, exact JSON frame timing & pivot offsets) while preserving the existing slash and ice-shield implementations and untouched `.godot/` caches; no teammate sign-off or commit/push is claimed.
+
+Task status: Implemented and runtime-verified in an isolated disposable Godot `4.7.2.stable` GL Compatibility run (`tests/arcane_weapons_z_check.tscn`: **140/140 passed, 0 failed**, exit 0, zero `SCRIPT ERROR`); interactive visual playtest in Godot Editor and teammate review (Bao/Duy/Lam/Quan) remain pending.
+
+Included files and purpose:
+- `tools/export_arcane_pixelfx.mjs` (added) & `assets/effects/pixelfx/` (15 exported effect directories + `arcane-export-manifest.txt`): reproducible exporter using bundled `assets/vendor/pixelfx-main/pixelfx-main/` generating PNG sheets, JSON metadata, `palette.json`, and `contact.png` for `projectiles/lightning-sword`, `lightning/spark-arc`, `fire/fire-charge`, `fire/fireball`, `explosions/small-explosion`, `fire/meteor`, `ice/cryo-beam`, `ice/ice-lance`, `ice/ice-crystal`, `wind/wind-chakram`, `wind/sound-wave`, `wind/wind-vortex`, `fire/magma-sigil`, `fire/flame-pillar`, and `lightning/tesla-coil` (without modifying upstream library sources).
+- `scenes/player/player.gd`: tuned `STAMINA_REGEN_RATE := 28.0` and `STAMINA_REGEN_DELAY := 0.45`.
+- `scenes/player/battle_vfx.gd`: added `Image.load_from_file` fallback inside `_load_pixelfx_frames()` so newly exported PixelFX PNGs load seamlessly before Godot Editor regenerates `.ctex` caches (slash and ice-shield helpers unchanged).
+- `scenes/player/arcane_combat_core.gd`, `scenes/player/arcane_attacks.gd`, `scenes/player/arcane_z_skills.gd`, `scenes/player/states/weapon_attack.gd`: switched all 9 basic-attack patterns (including fire-charge visuals, fireball, explosions, meteor, cryo laser beam, ice lance, flying lightning swords, chain arcs, wind chakram, homing soundwave) and all 4 redesigned Z skills (wind vortex tornado, magma sigil + flame pillar, floating ice crystal + frost nova + shatter, tesla coil + spark arcs + zap hits) to camera-aligned / upright billboard 3D PixelFX `AnimatedSprite3D` visuals.
+- `tests/arcane_weapons_z_check.gd`: added assertions verifying faster stamina regen constants, all 15 PixelFX sheet loads (`>= 10` frames each), and minimum-stamina tracking during rapid recovery.
+
+Verification:
+- Visually inspected exported PixelFX contact sheets (`lightning-sword`, `cryo-beam`, `wind-chakram`, `wind-vortex`, `flame-pillar`, `tesla-coil`, `fireball`, `ice-crystal`, `magma-sigil`).
+- Isolated disposable Godot `4.7.2.stable` GL Compatibility headless run (`ArcanaVisualTrial-e9b6675af7304bc99cf018d9ac3ae169`, `tests/arcane_weapons_z_check.tscn`): **140/140 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`.
+- Limitations & pending checks: interactive visual inspection of live 3D scale/alignment inside Godot Editor across Basement/Garden/Castle rooms and teammate review (Bao/Duy/Lam/Quan) remain pending.
+
+## Ranged Arcane Implements Rework, Basic-Attack Stamina, Auto-Aim Toggle, Weapon-Throw Removal & Redesigned Z Skills (2026-12-25)
+
+Implemented the user-requested combat & weapon overhaul replacing melee basic attacks and weapon throwing with 9 ranged arcane implements (each with distinct attack patterns and 0/I/II pixel-art evolution tiers), basic-attack Stamina consumption, an Auto-Aim toggle in Settings, and 4 redesigned tactical Z skills while preserving save compatibility (`sword`/`axe`/`spear`/`dagger` aliases and legacy `thrown_main_weapon` recovery) and untouched `.godot/` caches; no teammate sign-off (Bao/Duy/Lam/Quan) or commit/push is claimed.
+
+Task status: Implemented and runtime-verified in an isolated disposable Godot `4.7.2.stable` GL Compatibility run (`tests/arcane_weapons_z_check.tscn`: **123/123 passed, 0 failed**, exit 0, zero `SCRIPT ERROR`); interactive live playtest across campaign stages (`basement_1..3`, `garden`, `castle`, bosses, mobile touch) and teammate acceptance (especially Bao for Player combat/skills and Duy for enemy balance) remain pending.
+
+Included files and purpose:
+- `tools/generate_arcane_weapons.ps1` (added) & `assets/items/arcane_weapons_v1/*.png` (25 added): reproducible C#/.NET pixel-art generator creating 64×64 crisp weapon icons/sprites for `starter_wand` plus 8 elemental arcane implements across tiers `t0`/`t1`/`t2`.
+- `scripts/item_catalog.gd`: replaced melee archetypes with 9 main-slot arcane implements (`starter_blade` reworked to *Gậy Phép Khởi Nguyên*, plus `lightning_scepter`, `lightning_lantern`, `fire_staff`, `fire_grimoire`, `ice_prism`, `ice_orb`, `wind_wand`, `wind_harp`), each declaring `attack_pattern`, `stamina_cost`, `range`, `move_scale`, `floating_implement`, evolution tiers, legacy ID aliases (`sword`/`axe`/`spear`/`dagger`), and `Image.load_from_file` fallback in `_load_texture()` when `.ctex` imports are not yet regenerated.
+- `scenes/player/arcane_combat_core.gd` (added) & `scenes/player/arcane_attacks.gd` (added): 3D ranged basic-attack engine implementing all 9 patterns (`arcane_bolt`, `summon_swords`, `chain_arc`, `charge_orb`, `meteor_rune`, `laser_beam`, `frost_fan`, `boomerang_chakram`, `homing_wave`) with wall occlusion (`attack_path_clear`), destructible prop support, crit/elemental-mark/rage/charm hooks, Ice Pillar shatter interaction, and Voltaic Rod chain-crit amplification.
+- `scenes/player/arcane_z_skills.gd` (added): redesigned all 4 Element `Z` skills (`active_wind_1` *Phong Xoáy Tụ Điểm* gathering vortex, `active_fire_1` *Ấn Hỏa Ngục* ground eruption + burn zone + secondary burst, `active_ice_1` *Trụ Tinh Thể Băng* cover pillar that shatters into 6 radial frost shards when hit by basic attacks, `active_lightning_1` *Cột Thu Lôi* electric rod with +10% crit & chain lightning + dual-rod fence upgrade).
+- `scenes/player/states/weapon_attack.gd`, `scenes/player/weapon/floating_blade.gd`, `scenes/player/states/player_state.gd`: reworked basic-attack state to drive combo casts, hold-to-charge explosive orbs, and hold-to-channel laser beams with per-attack Stamina deduction, strafe mobility, Dash/Parry cancel, and exhaustion handoff; updated held/floating implement pose for both diagonal staves and upright floating implements (lantern, grimoire, astrolabe orb, harp).
+- `scenes/player/player.gd` & `scenes/player/states/skillstate.gd`: added `consume_basic_attack_stamina()`, `restore_stamina()`, `get_basic_attack_target_point()`, Auto-Aim toggle gating (`GameSettings.values.auto_aim_basic`), routed `active_*_1` into `arcane_z_skills.gd`, triggered Fire Magma Sigil secondary burst on Fire Mark detonation, and removed weapon throwing (`weapon_throw` input & branch).
+- `scripts/autoload/game_settings.gd`, `ui/pause_menu.gd`, `ui/mobile_controls.gd`, `scripts/autoload/game_manager.gd`: added `auto_aim_basic` (default `true`) setting + Settings Tab 0 toggle, added all 8 elemental implements to `TRADE_PRICES`, removed `weapon_throw` keybind/HUD/mobile button, and converted `_restore_thrown_weapon()` to safely re-equip any legacy saved thrown weapon.
+- `scripts/skill_progression.gd`, `ui/skill_tree_layout.gd`, `ui/player_hud.gd`, `ui/inventory_menu.gd`: updated `Z` skill names, upgrade names, descriptions, HUD labels, and Inventory evolution/stamina/range details for all 9 implements.
+- `tests/arcane_weapons_z_check.{gd,tscn}` (added): automated 3D Godot runtime verification suite covering all 9 implements, textures, legacy aliases, merchant prices, weapon-throw removal, Auto-Aim toggle, stamina consumption & exhaustion, and all 4 redesigned `Z` skills + mark stamina recovery.
+
+Shared systems and integration effects: `ItemCatalog`, `GameManager.TRADE_PRICES`, `GameSettings`, `PauseMenu`, `Player`, `PlayerHUD`, `SkillTreeUI`, `InventoryMenu`, and `MobileControls` are shared across all campaign stages; existing `X` and `C` skills, Dash/Parry, save compatibility, and stage/enemy scenes remain intact.
+
+Verification:
+- Isolated disposable Godot `4.7.2.stable` GL Compatibility headless run (`ArcanaVisualTrial-75e1268d8624473ba71fa7a610dfdfab`, `tests/arcane_weapons_z_check.tscn`): **123/123 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`.
+- Limitations & pending checks: manual interactive playtest in Godot Editor (feel of mouse manual aiming when Auto-Aim is OFF, hold-charge orb VFX, continuous laser beam sweep, visual balance in Basement/Garden/Castle rooms, touch controls), legacy test suites that specifically asserted old melee/orb Z names (e.g. `tests/elemental_orb_test.gd` if still targeting old orb Z behavior), and teammate review (Bao/Duy/Lam/Quan) remain pending. Tracked `.godot/` caches remain untouched per Constitution Principle IV.
+
 ## Modern Compact Map & World Map UI Redesign with Generated Pixel-Art Frames & Markers (2026-12-25)
 
 Implemented the user-requested overhaul of the HUD minimap and expanded world/regional map UI with newly generated pixel-art frame and marker assets, significantly smaller modern footprints, player-centered compact radar, and zero overlapping labels while preserving all pre-existing working-tree changes, `navigation_atlas.png` 3D route UVs, and untouched `.godot/` caches; no teammate sign-off or commit/push is claimed.
@@ -39301,3 +39342,57 @@ Known errors, limitations, and unfinished work:
 - Full legacy `res://tests/main_menu_check.tscn` (without `--layout-only`) still references removed `res://levels/level_1/basement_full.tscn` and older 5-frame pause-close timing; left untouched outside scope.
 - Pre-existing vendor `BattleFXFree` invalid-UID fallback warnings and shutdown RID/ObjectDB leak logs remain untouched outside scope.
 - Ownership/review sign-off: pending user confirmation in live playtest.
+
+
+================================================================================
+2026-12-25 — Fix Diagonal Beam & Arcane/Fire Z Floor Clipping, Replace Rage Bar with Animated Mana Bar, and Slow Basic Attack Speed
+================================================================================
+Status: Implemented and runtime-verified in Godot 4.7.2 (GL Compatibility/ANGLE, Dummy audio, 1152x648) with visual screenshots; pending user/teammate playtest acceptance and review.
+Scope:
+1. Fixed diagonal/angled floor clipping on the Ice Prism laser beam (`ice/cryo-beam`), lightning arcs (`lightning/spark-arc`), and directional arcane projectiles by replacing camera-plane Z-rotation (`camera.global_basis * Basis(Vector3.BACK, angle)`) with a horizontal 3D axial billboard ribbon (`axial_billboard_basis`) along the true 3D segment at muzzle height.
+2. Fixed floor clipping on Fire Z (`_FireMagmaSigil`, `fire/magma-sigil`, `fire/flame-pillar`, `fire/fire-ring`) and other ground-placed arcane PixelFX (`_MeteorRuneStrike`, `_BurnGroundZone`, Fire Greatstaff charge ring, Wind Z vortex, Ice Z crystal/shatter, Lightning Z coil, explosion bursts):
+   - Flat ground runes (`fire/magma-sigil`) now render horizontally (`rotation_degrees.x = -90`, `BILLBOARD_DISABLED`, centered via metadata pivot, aspect-unflattened `1.40`) flush above the floor at `y = 0.05..0.06`.
+   - Ground-anchored upright billboards (`flame-pillar`, `wind-vortex`, `ice-crystal`, `tesla-coil`, `meteor`, `small-explosion`, `ice-shatter`) now use `ground_anchored = true` (`offset.y = frame_h * 0.5`) so no pixel extends below `y = 0` under the 50° top-down camera.
+   - Ring bursts (`spawn_ring_burst`) now route through `BattleVFX._burst` (`PixelFXOverlay` + `WORLD_VFX_ANCHOR`) for consistent non-clipping rendering centered on target.
+3. Removed the HUD Rage bar (`RageMeter` / "NỘ KHÍ") and replaced it with the upgraded, animated Mana bar (`ManaMeter` / "MANA"), renaming user-facing "Thể lực" / "TL" / "Nộ" labels to "Mana" across HUD, tooltips, weapon catalog, inventory, pause help, divine powers, skill progression, skill descriptions, inscriptions/blessings, and cheat menu:
+   - Upgraded `ArcanaMeter` (`ui/arcana_meter.gd`) with `mana`, `exhausted`, and `regenerating` states: cyan-blue gradient fill, faceted Mana crystal emblem, animated diagonal shimmer wave, active fill edge crest, pale-cyan spend lag trail (`0.14s` hold, `6.2/s` catch-up), and crimson-pulse warning rim when exhausted.
+   - Added smooth Mana spend/restore tweening, burst-restore flash + pop, exhaustion shake + red flash, and insufficient-Mana slot rejection feedback in `PlayerHUD` (`ui/player_hud.gd`), while keeping `_stamina_bar` and internal `Player.stamina` properties intact for compatibility.
+   - Removed the `rage >= MAX_RAGE` gate from `Player._is_ultimate_ready()` so Ultimates are governed by Mana cost (`STAMINA_ULTIMATE_COST`), cooldown, and unlock state; converted `"fury"` and `"reprise"` inscriptions in `ui/arcana_rewards.gd` from Rage gain to Mana restoration.
+4. Reduced basic attack speed across arcane weapon patterns in `scenes/player/states/weapon_attack.gd`:
+   - Combo casts slowed from `0.22s / 0.30s` to `0.33s / 0.42s` base duration, `COMBO_END_RECOVERY` `0.34s -> 0.46s`, `COMBO_LINK_TIME` `0.30s -> 0.38s`.
+   - Fire Greatstaff (`charge_orb`) stage thresholds slowed `0.35s / 0.85s -> 0.45s / 1.00s` and post-shot cooldown `0.24s / 0.38s -> 0.38s / 0.50s`.
+   - Ice Prism (`laser_beam`) damage tick interval slowed `0.14s / 0.20s -> 0.22s / 0.28s` and post-channel cooldown `0.22s -> 0.34s`.
+
+Included files and purposes:
+- scenes/player/arcane_combat_core.gd (modified) — Added `axial_billboard_basis()`, `make_ground_pixelfx_sprite()`, `ground_anchored` support on `make_pixelfx_sprite()` / `spawn_pixelfx_burst()`, axial-billboard `_PixelFXArcNode` & `align_directional_sprite()`, and routed `spawn_ring_burst()` through `BattleVFX._burst`.
+- scenes/player/arcane_attacks.gd (modified) — Rebuilt `_LaserBeamNode` as a strictly horizontal 3D axial billboard ribbon spanning exact `origin -> end_pt` length; converted `_MeteorRuneStrike` and `_BurnGroundZone` sigils to flat ground decals and anchored ground explosion/meteor/shatter bursts above floor.
+- scenes/player/arcane_z_skills.gd (modified) — Switched `_FireMagmaSigil` to flat ground decal and enabled `ground_anchored = true` on `flame-pillar`, `wind-vortex`, `ice-crystal`, `ice-shatter`, and `tesla-coil`.
+- scenes/player/states/weapon_attack.gd (modified) — Slowed basic attack combo, charge-orb, and laser-beam timings/cooldowns; converted Fire Greatstaff charge ring to flat ground decal.
+- scenes/player/player.gd (modified) — Removed `rage >= MAX_RAGE` requirement from `_is_ultimate_ready()`.
+- ui/hud.tscn (modified) — Replaced `RageMeter` / `RageLabel` / `RageBar` with `ManaMeter` / `ManaLabel` ("MANA") / `ManaBar`.
+- ui/arcana_meter.gd (modified) — Added animated Mana bar rendering (`mana`, `exhausted`, `regenerating`, shimmer sweep, edge crest, cyan lag trail, faceted crystal emblem).
+- ui/player_hud.gd (modified) — Replaced Rage bar + thin green Stamina bar with animated `ManaMeter`, added Mana spend/restore/exhaustion/insufficient animations, updated desktop/mobile HUD layout anchors, and renamed HUD tooltips/badges to "Mana".
+- scripts/item_catalog.gd (modified) — Updated weapon descriptions/effects from "Thể lực" / "TL" to "Mana".
+- scripts/skill_progression.gd (modified) — Updated combo mark restoration descriptions from "thể lực" to "Mana".
+- ui/inventory_menu.gd (modified) — Updated weapon detail stat line from "Thể lực · TL/nhịp" to "Mana · /nhịp".
+- ui/pause_menu.gd (modified) — Updated controls help text from "Thể lực" to "Mana".
+- ui/divine_power_page.gd (modified) — Updated divine power cost label from "thể lực" to "Mana".
+- ui/skill_descriptions.gd (modified) — Updated ultimate cost summary from "100 Nộ" to Mana cost.
+- ui/arcana_rewards.gd (modified) — Updated `"fury"`, `"resolve"`, and `"reprise"` inscriptions to restore Mana and display Mana text.
+- ui/inscription_notes.gd (modified) — Replaced Rage/Stamina keyword glossary & highlights with Mana.
+- ui/cheat_menu.gd (modified) — Updated restore-vitals label/toast from "Máu · TL · Nộ" to "Máu · Mana".
+- tests/arcane_weapons_z_check.gd (modified) — Added runtime assertions for diagonal beam horizontal basis, flat Fire Z sigil, `ManaMeter` replacement & spend animation, ultimate readiness at 0 rage, slower basic attack cast duration, and optional `--capture-dir=` visual verification mode.
+- docs/project-changes-2026-11-14.txt (modified) — Cumulative change record update.
+
+Shared-system / integration effects:
+- Touches shared `PlayerHUD`, `ArcanaMeter`, `Player._is_ultimate_ready`, arcane combat VFX/attack timing, and shared Vietnamese UI strings. Preserves `Player.stamina`, `Player.rage`, and `PlayerHUD._stamina_bar` property names so existing scripts and saves remain compatible. Preserves all pre-existing uncommitted working-tree changes and tracked `.godot` caches untouched.
+
+Verification results (Godot 4.7.2, GL Compatibility/ANGLE, Dummy audio, 1152x648):
+- `res://tests/arcane_weapons_z_check.tscn`: **PASS 153/153 (0 failed, exit 0)** — verified all 9 arcane implements, stamina/Mana drain & exhaustion, all 4 redesigned Z skills, diagonal laser beam horizontal axis (`y=0.0000`) & elevated origin, flat Fire Z magma sigil (`rot_x=-90.0`), `RageMeter` removal & `ManaMeter` ("MANA") animated mode, ultimate readiness at 0 rage, and slowed basic attack cast duration (`0.330s`).
+- Visual capture in `res://levels/level_1/basement_1.tscn` (`--capture-dir=...`, 1152x648): inspected rendered screenshots confirming full unclipped diagonal Ice Prism beam across training dummy, centered flat Fire Z magma sigil + upright flame pillar + fire ring with zero floor clipping, and top-left animated Mana bar (cyan shimmer, spend lag trail, and crimson exhausted state) cleanly replacing the Rage bar.
+- `git diff --check`: exit 0 (clean).
+
+Known errors, limitations, and unfinished work:
+- Legacy tests that explicitly assert `Hud/RageMeter` or `rage >= MAX_RAGE` (`tests/objective_rage_check.gd`, `tests/quick_item_hud_check.gd`, `tests/elemental_vfx_check.gd`) were not modified or run as part of this scoped change and will need updating if those legacy suites are run later.
+- Pre-existing vendor `BattleFXFree` invalid-UID fallback warnings and Godot shutdown RID/ObjectDB leak logs remain untouched outside scope.
+- Ownership/review sign-off: pending user/teammate playtest confirmation (Bao for player/combat/skills, shared HUD/UI review).

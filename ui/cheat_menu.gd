@@ -101,7 +101,7 @@ func _build() -> void:
 		["Lên cấp tối đa (Lv %d)" % PROGRESSION.maximum_level(), _level_max],
 		["+10 Điểm kỹ năng (SP)", _grant_sp.bind(10)],
 		["+500 Vàng", _grant_gold.bind(500)],
-		["Hồi đầy Máu · TL · Nộ", _restore_vitals],
+		["Hồi đầy Máu · Mana", _restore_vitals],
 		["Hoàn điểm kỹ năng", _reset_skills],
 	])
 	_add_section("Vật phẩm", [
@@ -293,7 +293,7 @@ func _restore_vitals() -> void:
 	player.stamina_changed.emit(player.stamina, Player.MAX_STAMINA)
 	player.rage = Player.MAX_RAGE
 	player.rage_changed.emit(player.rage, Player.MAX_RAGE)
-	_notify("Đã hồi đầy Máu, Thể lực và Nộ.")
+	_notify("Đã hồi đầy Máu và Mana.")
 
 
 func _reset_skills() -> void:

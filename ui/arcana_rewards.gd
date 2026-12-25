@@ -7,9 +7,9 @@ const BLESSINGS := {
 	"ember": ["Tàn lửa", "Đánh thường gây Thiêu đốt. Hồi: 2s."],
 	"frost": ["Sương lạnh", "Đánh thường làm chậm 1,5s. Hồi: 2s."],
 	"tempo": ["Nhịp phép", "Đánh trúng: −0,5s hồi phép. Hồi: 1s."],
-	"fury": ["Chiến ý", "Đánh trúng: +5 Nộ. Hồi: 1s."],
-	"resolve": ["Định tâm", "Đỡ thành công: +20 Thể lực. Hồi: 1s."],
-	"reprise": ["Phản kích", "Đỡ thành công: −1s hồi phép, +10 Nộ. Hồi: 2s."],
+	"fury": ["Chiến ý", "Đánh trúng: +5 Mana. Hồi: 1s."],
+	"resolve": ["Định tâm", "Đỡ thành công: +20 Mana. Hồi: 1s."],
+	"reprise": ["Phản kích", "Đỡ thành công: −1s hồi phép, +10 Mana. Hồi: 2s."],
 }
 const FLOOR_REWARDS := {
 	"basement_1.tscn": [{"id":"bsm1_room3", "requires":["bsm1_room2","bsm1_room3"]}],
@@ -232,17 +232,16 @@ func on_melee_hit(player: Player, area: Area3D) -> void:
 		_reduce_cooldowns(player, 0.5)
 		_notify("Nhịp phép · Hồi kỹ năng −0,5s")
 	if _proc("fury", 1.0):
-		player._gain_rage(5.0)
+		player.restore_stamina(5.0)
 
 func on_parry(player: Player) -> void:
 	if _proc("resolve", 1.0):
-		player.stamina = minf(Player.MAX_STAMINA, player.stamina + 20.0)
-		player.stamina_changed.emit(player.stamina, Player.MAX_STAMINA)
-		_notify("Định tâm · +20 Thể lực")
+		player.restore_stamina(20.0)
+		_notify("Định tâm · +20 Mana")
 	if _proc("reprise", 2.0):
 		_reduce_cooldowns(player, 1.0)
-		player._gain_rage(10.0)
-		_notify("Phản kích · +10 Nộ / Hồi kỹ năng −1s")
+		player.restore_stamina(10.0)
+		_notify("Phản kích · +10 Mana / Hồi kỹ năng −1s")
 
 func _reduce_cooldowns(player: Player, amount: float) -> void:
 	for id: Variant in player._active_skill_cooldowns:

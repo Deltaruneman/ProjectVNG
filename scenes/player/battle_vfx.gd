@@ -835,7 +835,15 @@ static func _load_pixelfx_frames(effect_id: String) -> SpriteFrames:
 		return _pixel_frames_cache[effect_id] as SpriteFrames
 	var effect_name := effect_id.get_slice("/", 1)
 	var root := PIXELFX_ROOT + effect_id + "/" + effect_name
-	var sheet := load(root + ".png") as Texture2D
+	var sheet: Texture2D = null
+	if ResourceLoader.exists(root + ".png"):
+		sheet = ResourceLoader.load(root + ".png") as Texture2D
+	if sheet == null:
+		var abs_png := ProjectSettings.globalize_path(root + ".png")
+		if FileAccess.file_exists(abs_png):
+			var img := Image.load_from_file(abs_png)
+			if img != null and not img.is_empty():
+				sheet = ImageTexture.create_from_image(img)
 	var json_file := FileAccess.open(root + ".json", FileAccess.READ)
 	if sheet == null or json_file == null:
 		push_warning("PixelFX: missing exported sheet or metadata for %s" % effect_id)

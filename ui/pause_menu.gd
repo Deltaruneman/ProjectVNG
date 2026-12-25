@@ -377,7 +377,7 @@ func _show_help() -> void:
 		var row := _row(GameSettings.ACTIONS[action])
 		var slots: Array = GameSettings.bindings[action]
 		row.add_child(_label("%s    /    %s" % [GameSettings.binding_text(slots[0]), GameSettings.binding_text(slots[1])]))
-	_status.text = "Di chuyển để quay nhân vật · Chuột để ngắm\nZ / X dùng kỹ năng · C dùng tuyệt kỹ · R ném vũ khí · E kích hoạt Thần lực."
+	_status.text = "Di chuyển để quay nhân vật · Đánh thường tầm xa tiêu hao Mana\nZ / X dùng kỹ năng · C dùng tuyệt kỹ · E kích hoạt Thần lực."
 	var back := _button("Quay lại  ·  Esc", _show_home)
 	_footer.add_child(back)
 	back.grab_focus()
@@ -430,6 +430,8 @@ func _show_tab(index: int) -> void:
 		_style_tab(tab, i == index)
 	match index:
 		0:
+			_group_heading("Tùy chọn chiến đấu")
+			_toggle("Tự ngắm khi đánh thường (Tắt = ngắm theo chuột)", "auto_aim_basic")
 			var note := _label("Chọn ô phím rồi nhấn phím hoặc nút chuột. Esc hủy gán.", 17)
 			note.add_theme_color_override("font_color", Color("ffe2a0"))
 			_content.add_child(note)
@@ -496,7 +498,7 @@ func _group_heading(text: String) -> void:
 func _binding_groups() -> Array:
 	return [
 		["Di chuyển", ["up", "down", "left", "right", "dash"]],
-		["Chiến đấu", ["attack", "parry", "carry", "weapon_throw", "core_of_time", "skill", "quick_item", "ultimate", "active_skill_1", "active_skill_2"]],
+		["Chiến đấu", ["attack", "parry", "carry", "core_of_time", "skill", "quick_item", "ultimate", "active_skill_1", "active_skill_2"]],
 		["Giao diện", ["interact", "inventory", "cheat_menu", "skill_tree"]],
 	]
 

@@ -2,7 +2,7 @@ extends RefCounted
 
 static func combo_description(skill_id: String) -> String:
 	var form := skill_id.get_slice("_", 1)
-	var benefit := {"wind": "hồi 16 thể lực", "fire": "gây cháy, hồi 8 thể lực", "ice": "đóng băng 0,6 giây, hồi 8 thể lực", "lightning": "giảm 0,5 giây hồi Z/X, hồi 8 thể lực"}
+	var benefit := {"wind": "hồi 16 Mana", "fire": "gây cháy, hồi 8 Mana", "ice": "đóng băng 0,6 giây, hồi 8 Mana", "lightning": "giảm 0,5 giây hồi Z/X, hồi 8 Mana"}
 	return "Combo: Z đặt dấu 4 giây. Đòn thường hoặc sát thương từ X/C kích dấu: +50%% sát thương (làm tròn lên), %s." % str(benefit.get(form, ""))
 
 const EXP_PER_POINT := 10
@@ -13,10 +13,10 @@ const GROWTH_STEPS := 8
 const PASSIVE_RANKS := 3
 const UPGRADE_COSTS := {"z": 2, "x": 2, "c": 3}
 const UPGRADE_NAMES := {
-	"wind": ["Phi Dao Bão", "Phong Thần Bộ", "Nguyệt Vũ"],
-	"fire": ["Liệt Hỏa Cầu", "Ma Hỏa Bộc", "Hỏa Thần Thức Tỉnh"],
-	"ice": ["Hàn Băng Cầu", "Băng Quan", "Vĩnh Hằng Băng Giá"],
-	"lightning": ["Lôi Quang Cầu", "Thiểm Lôi", "Thiên Lôi Phán Quyết"],
+	"wind": ["Bão Xoáy Kép", "Phong Thần Bộ", "Nguyệt Vũ"],
+	"fire": ["Liệt Địa Liên Hoàn", "Ma Hỏa Bộc", "Hỏa Thần Thức Tỉnh"],
+	"ice": ["Lăng Kính Khúc Xạ", "Băng Quan", "Vĩnh Hằng Băng Giá"],
+	"lightning": ["Lưới Điện Từ", "Thiểm Lôi", "Thiên Lôi Phán Quyết"],
 }
 
 static func tree_point_budget() -> int:

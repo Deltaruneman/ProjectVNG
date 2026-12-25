@@ -1,0 +1,567 @@
+{
+  "frames": [
+    {
+      "filename": "lightning-sword 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 1",
+      "frame": {
+        "x": 176,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 2",
+      "frame": {
+        "x": 352,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 3",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 4",
+      "frame": {
+        "x": 176,
+        "y": 64,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 5",
+      "frame": {
+        "x": 352,
+        "y": 64,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 6",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 7",
+      "frame": {
+        "x": 176,
+        "y": 128,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 8",
+      "frame": {
+        "x": 352,
+        "y": 128,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 9",
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 10",
+      "frame": {
+        "x": 176,
+        "y": 192,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 11",
+      "frame": {
+        "x": 352,
+        "y": 192,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 12",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 13",
+      "frame": {
+        "x": 176,
+        "y": 256,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 14",
+      "frame": {
+        "x": 352,
+        "y": 256,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 15",
+      "frame": {
+        "x": 0,
+        "y": 320,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 16",
+      "frame": {
+        "x": 176,
+        "y": 320,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 17",
+      "frame": {
+        "x": 352,
+        "y": 320,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 18",
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 19",
+      "frame": {
+        "x": 176,
+        "y": 384,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 20",
+      "frame": {
+        "x": 352,
+        "y": 384,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 21",
+      "frame": {
+        "x": 0,
+        "y": 448,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 22",
+      "frame": {
+        "x": 176,
+        "y": 448,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    },
+    {
+      "filename": "lightning-sword 23",
+      "frame": {
+        "x": 352,
+        "y": 448,
+        "w": 176,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 64
+      },
+      "duration": 33
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "lightning-sword.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 528,
+      "h": 512
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "lightning-sword",
+        "from": 0,
+        "to": 23,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "ice/ice-lance",
+      "name": "Ice lance",
+      "fps": 30,
+      "loop": true,
+      "frames": 24,
+      "frameSize": [
+        176,
+        64
+      ],
+      "pivot": [
+        146,
+        32
+      ],
+      "columns": 3
+    }
+  }
+}

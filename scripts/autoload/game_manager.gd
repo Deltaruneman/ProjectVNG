@@ -1,6 +1,13 @@
 extends Node
 
-const TRADE_PRICES := {"healing_potion": 40, "protection_potion": 35, "strength_potion": 35, "venom_potion": 30, "sword": 80, "axe": 80, "spear": 80, "dagger": 80, "armor_light": 60, "armor": 80, "armor_heavy": 100}
+const TRADE_PRICES := {
+	"healing_potion": 40, "protection_potion": 35, "strength_potion": 35, "venom_potion": 30,
+	"lightning_scepter": 80, "lightning_lantern": 95,
+	"fire_staff": 80, "fire_grimoire": 100,
+	"ice_prism": 80, "ice_orb": 95,
+	"wind_wand": 80, "wind_harp": 95,
+	"armor_light": 60, "armor": 80, "armor_heavy": 100,
+}
 
 func _migrate_economy(data: Dictionary) -> void:
 	if data.is_empty() or int(data.get("economy_version", 0)) >= 2:
@@ -46,8 +53,7 @@ func sell_trade_item(uid: String) -> bool:
 	var item: Dictionary = inventory.items[uid]
 	var definition := str(item.get("definition", ""))
 	var info := INVENTORY_STATE.CATALOG.item(definition)
-	if int(item.get("count", 1)) <= 0 or info.is_empty() or definition == "starter_blade" or not info.get("sellable", true) \
-			or not flags.get("thrown_main_weapon", {}).is_empty():
+	if int(item.get("count", 1)) <= 0 or info.is_empty() or definition == "starter_blade" or not info.get("sellable", true):
 		return false
 	var value := maxi(1, int(TRADE_PRICES.get(definition, 40)) / 4)
 	if int(item.get("count", 1)) > 1:
@@ -1136,8 +1142,6 @@ func present_item_receipt(definition: String, count: int, origin: Vector3) -> vo
 
 
 func equip_item(uid: String) -> bool:
-	if not flags.get("thrown_main_weapon", {}).is_empty() and inventory.items.has(uid) and str(INVENTORY_STATE.CATALOG.item(inventory.items[uid].definition).get("slot", "")) == "main":
-		return false
 	if not inventory.equip(uid):
 		return false
 	notify_inventory_changed()
@@ -1201,28 +1205,14 @@ func _throw_poison_potion(player: Player) -> String:
 func buy_offhand_resonance(_form: String) -> bool:
 	return false
 
-func _restore_thrown_weapon(stage: Stage) -> void:
+func _restore_thrown_weapon(_stage: Stage) -> void:
+	# Weapon throwing is retired; safely re-equip any legacy saved thrown weapon.
 	var record: Dictionary = flags.get("thrown_main_weapon", {})
-	if not is_instance_valid(stage) or record.is_empty() or str(record.get("stage", "")) != stage.scene_file_path:
+	if record.is_empty():
 		return
 	var uid := str(record.get("uid", ""))
-	var point: Array = record.get("position", [])
-	if not inventory.items.has(uid) or point.size() != 3:
-		return
-	for node in get_tree().get_nodes_in_group("thrown_weapons"):
-		if stage.is_ancestor_of(node):
-			return
-	var drop = load("res://scenes/player/thrown_weapon.gd").new()
-	drop.item_uid = uid
-	drop.definition = str(inventory.items[uid].definition)
-	drop.target = Vector3(float(point[0]), float(point[1]), float(point[2]))
-	# Old flight records could be embedded in ceilings. Recover those at spawn.
-	if int(record.get("flight_version", 0)) < 2:
-		drop.target = stage.player.global_position
-		record["position"] = [drop.target.x, drop.target.y, drop.target.z]
-		record["flight_version"] = 2
-		flags["thrown_main_weapon"] = record
-		save_game()
-	drop.landed = true
-	stage.add_child(drop)
-	drop.global_position = drop.target
+	flags.erase("thrown_main_weapon")
+	if not uid.is_empty() and inventory.items.has(uid) and str(inventory.equipped.get("main", "")).is_empty():
+		inventory.equip(uid)
+		notify_inventory_changed()
+	save_game()

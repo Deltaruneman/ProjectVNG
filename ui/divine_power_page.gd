@@ -35,7 +35,7 @@ static func build(book) -> void:
 
 	var data: Dictionary = POWERS.DATA[book._divine_selection]
 	book._description_title.text = str(data.name)
-	var cost_text := "Miễn phí thể lực" if int(data.cost) <= 0 else "Thể lực %d" % int(data.cost)
+	var cost_text := "Miễn phí Mana" if int(data.cost) <= 0 else "Mana %d" % int(data.cost)
 	var status_tag := "Đang mang theo" if book._divine_selection == equipped_id else "Chưa mang theo"
 	book.set_description_meta("%s  ·  Hồi %d giây  ·  %s" % [cost_text, int(data.cooldown), status_tag])
 

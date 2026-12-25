@@ -1,0 +1,15 @@
+Exported projectiles/lightning-sword (24f, 176x64) from ice/ice-lance
+Exported lightning/spark-arc (60f, 124x120) from lightning/spark-arc
+Exported fire/fire-charge (48f, 120x86) from arcane/spell-charge
+Exported fire/fireball (36f, 136x56) from fire/fireball
+Exported explosions/small-explosion (163f, 300x240) from explosions/small-explosion
+Exported fire/meteor (151f, 272x232) from fire/meteor
+Exported ice/cryo-beam (36f, 264x100) from arcane/arcane-beam
+Exported ice/ice-lance (24f, 176x64) from ice/ice-lance
+Exported ice/ice-crystal (90f, 96x100) from ice/ice-crystal
+Exported wind/wind-chakram (15f, 120x52) from projectiles/energy-disc
+Exported wind/sound-wave (24f, 144x60) from projectiles/plasma-shot
+Exported wind/wind-vortex (60f, 196x168) from nature/tornado
+Exported fire/magma-sigil (120f, 136x100) from arcane/rune-circle
+Exported fire/flame-pillar (151f, 184x256) from fire/flame-pillar
+Exported lightning/tesla-coil (72f, 224x136) from lightning/tesla-coil

@@ -41,44 +41,11 @@ func _enter() -> void:
 	_cast_duration = cast_time
 	obj.stop_horizontal()
 	obj.face_movement(obj.get_skill_aim_direction())
-	var weapon_throw_requested: bool = obj.weapon_throw_requested
 	obj.weapon_throw_requested = false
-	var selected_skill_id: String = "" if weapon_throw_requested else obj.get_selected_active_skill_id()
+	var selected_skill_id: String = obj.get_selected_active_skill_id()
 	if obj.stamina < Player.STAMINA_SKILL_COST or obj.get_active_skill_cooldown_for_id(selected_skill_id) > 0.0:
 		obj.clear_skill_cast_aim()
 		change_state(fsm.states.idle)
-		return
-	if weapon_throw_requested and GameManager.weapon_form == "" and obj.selected_active_slot == 1:
-		var weapon_id: String = GameManager.inventory.id_for_slot("main")
-		if weapon_id == "":
-			obj.clear_skill_cast_aim()
-			change_state(fsm.states.idle)
-			return
-		var thrown := preload("res://scenes/player/thrown_weapon.gd").new()
-		thrown.thrower = obj
-		thrown.definition = weapon_id
-		var equipped_sprite := obj.get_node("Direction/Blade/Sprite3D") as Sprite3D
-		thrown.visual_texture = equipped_sprite.texture
-		thrown.visual_pixel_size = equipped_sprite.pixel_size
-		thrown.visual_scale = equipped_sprite.global_basis.get_scale()
-		thrown.item_uid = str(GameManager.inventory.equipped.main)
-		var rolled_damage: float = obj.roll_weapon_damage(obj.attack_damage)
-		thrown.is_critical = rolled_damage > obj.attack_damage
-		thrown.damage = rolled_damage
-		thrown.origin = obj.global_position + Vector3.UP * spawn_height
-		thrown.target = thrown.origin + obj.get_skill_aim_direction() * thrown.MAX_DISTANCE
-		thrown.duration = thrown.MAX_DISTANCE / thrown.FLIGHT_SPEED
-		var point: Vector3 = obj.global_position # Safe recovery if saved before the throw lands.
-		GameManager.flags["thrown_main_weapon"] = {"flight_version": 2, "uid": thrown.item_uid, "stage": obj.get_tree().current_scene.scene_file_path, "position": [point.x, point.y, point.z]}
-		GameManager.inventory.equipped.main = ""
-		GameManager.notify_inventory_changed()
-		obj.get_parent().add_child(thrown)
-		thrown.global_position = thrown.origin
-		BattleFX.play_skill_sound(obj, "weapon_throw")
-		obj.try_spend_stamina(Player.STAMINA_SKILL_COST)
-		obj.start_active_skill_cooldown(selected_skill_id)
-		obj.clear_skill_cast_aim()
-		_play_one_shot("throw")
 		return
 	obj.begin_offhand_cast()
 	var cast_aim: Vector3 = obj.get_skill_aim_direction()

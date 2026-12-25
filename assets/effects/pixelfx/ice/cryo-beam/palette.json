@@ -1,0 +1,15 @@
+{
+  "source": "arcane/arcane-beam",
+  "opts": {
+    "palette": [
+      "#061b33",
+      "#0b3c5d",
+      "#0284c7",
+      "#38bdf8",
+      "#7dd3fc",
+      "#bae6fd",
+      "#e0f2fe",
+      "#ffffff"
+    ]
+  }
+}

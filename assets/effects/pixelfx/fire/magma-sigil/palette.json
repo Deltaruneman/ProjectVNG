@@ -1,0 +1,15 @@
+{
+  "source": "arcane/rune-circle",
+  "opts": {
+    "palette": [
+      "#260a08",
+      "#6b180e",
+      "#b93110",
+      "#ea580c",
+      "#f97316",
+      "#fbbf24",
+      "#fef08a",
+      "#ffffff"
+    ]
+  }
+}

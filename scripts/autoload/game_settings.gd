@@ -7,7 +7,7 @@ const ACTIONS := {
 	"up": "Di chuyển lên", "down": "Di chuyển xuống", "left": "Di chuyển trái",
 	"right": "Di chuyển phải", "dash": "Lướt", "attack": "Tấn công",
 	"parry": "Đỡ đòn", "carry": "Nhấc vật / ném vật", "skill": "Thi triển ô đang chọn (phím phụ)",
-	"weapon_throw": "Ném vũ khí", "core_of_time": "Thần lực",
+	"core_of_time": "Thần lực",
 	"quick_item": "Vật phẩm nhanh", "ultimate": "Tuyệt kỹ", "interact": "Tương tác", "skill_tree": "Cây kỹ năng",
 	"active_skill_1": "Kỹ năng 1", "active_skill_2": "Kỹ năng 2",
 }
@@ -25,6 +25,7 @@ const BASE := {
 	"mute": false, "music_muted": false, "sfx_muted": false, "ui_muted": false,
 	"background_mute": true, "window_mode": 2, "resolution": 1,
 	"vsync": true, "fps_limit": 0, "render_scale": 1.0, "msaa": 0, "show_fps": false,
+	"auto_aim_basic": true,
 }
 var values: Dictionary = {}
 var defaults: Dictionary = {}
@@ -121,15 +122,7 @@ func load_settings() -> void:
 			candidate["carry"][1] = {}
 		else:
 			candidate["carry"][index] = {}
-	# Prior saves used E for throwing. Preserve custom bindings, choosing
-	# the first free alternative when a player already owns E or R.
 	if not config.has_section_key("bindings", "core_of_time"):
-		if candidate["weapon_throw"][0] == {"key": KEY_E} or not config.has_section_key("bindings", "weapon_throw"):
-			for code in [KEY_R, KEY_V, KEY_Y, KEY_I, KEY_O, KEY_H]:
-				var key := {"key": code}
-				if candidate["weapon_throw"][1] != key and not _binding_used(candidate,key,"weapon_throw"):
-					candidate["weapon_throw"][0] = key
-					break
 		for code in [KEY_E, KEY_V, KEY_Y, KEY_I, KEY_O, KEY_H]:
 			var key := {"key": code}
 			if not _binding_used(candidate,key,"core_of_time"):

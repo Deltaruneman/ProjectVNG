@@ -61,6 +61,9 @@ func _consume_combo(enemy: EnemyCharacter, base_damage: float) -> int:
 		enemy.apply_skill_freeze(0.6)
 	elif form == "fire":
 		enemy.apply_skill_burn(self)
+		for sigil_node: Node in get_tree().get_nodes_in_group("arcane_fire_sigils"):
+			if is_instance_valid(sigil_node) and sigil_node.has_method("trigger_secondary_burst"):
+				sigil_node.call("trigger_secondary_burst", enemy.global_position)
 	var lock := get_node_or_null("ComboRewardLock") as Timer
 	if lock == null:
 		lock = Timer.new()
@@ -120,6 +123,7 @@ func _melee_combo(area: Area3D) -> void:
 			_prime_combo(enemy, GameManager.weapon_form)
 
 const OFFHAND_PROJECTILE := preload("res://scenes/objects/offhand_projectile.gd")
+const ARCANE_Z_SKILLS := preload("res://scenes/player/arcane_z_skills.gd")
 const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
 const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
 const BattleFX := preload("res://scenes/player/battle_vfx.gd")
@@ -161,8 +165,8 @@ const ATTACK_BUFFER_SECONDS := 0.13
 const BASE_DASH_COOLDOWN_SECONDS := 2.0
 const STAMINA_PARRY_COST := 15.0
 const STAMINA_CHARGE_COST := 25.0
-const STAMINA_REGEN_RATE := 12.5
-const STAMINA_REGEN_DELAY := 1.2
+const STAMINA_REGEN_RATE := 28.0
+const STAMINA_REGEN_DELAY := 0.45
 const STAMINA_EXHAUSTION_DURATION := 1.0
 
 ## Turned on throughout the Hurt state so one hit doesn't drain health every single frame in a row.
@@ -196,10 +200,10 @@ const NORMAL_WIND_SPEED_MULTIPLIER := 1.25
 var selected_active_slot := 1
 const ACTIVE_SKILL_COOLDOWNS := {
 	"basic_dagger": 1.2,
-	"active_wind_1": 1.6, "active_wind_2": 8.0, "active_wind_3": 6.0, "active_wind_4": 12.0,
-	"active_fire_1": 1.6, "active_fire_2": 10.0, "active_fire_3": 8.0, "active_fire_4": 13.0,
-	"active_ice_1": 1.8, "active_ice_2": 8.0, "active_ice_3": 12.0, "active_ice_4": 14.0,
-	"active_lightning_1": 1.5, "active_lightning_2": 7.0, "active_lightning_3": 9.0, "active_lightning_4": 13.0,
+	"active_wind_1": 2.8, "active_wind_2": 8.0, "active_wind_3": 6.0, "active_wind_4": 12.0,
+	"active_fire_1": 3.0, "active_fire_2": 10.0, "active_fire_3": 8.0, "active_fire_4": 13.0,
+	"active_ice_1": 3.2, "active_ice_2": 8.0, "active_ice_3": 12.0, "active_ice_4": 14.0,
+	"active_lightning_1": 3.0, "active_lightning_2": 7.0, "active_lightning_3": 9.0, "active_lightning_4": 13.0,
 }
 const ULTIMATE_SKILL_COOLDOWNS := {
 	"ultimate_wind_1": 20.0, "ultimate_wind_2": 18.0,
@@ -483,6 +487,30 @@ func try_spend_stamina(amount: float) -> bool:
 	return true
 
 
+func consume_basic_attack_stamina(amount: float) -> bool:
+	if stamina_exhausted:
+		return false
+	if amount <= 0.0:
+		return true
+	if stamina <= 0.0001:
+		return false
+	# Allow completing the current strike even if it finishes the remaining bar,
+	# then caller hands off to stamina exhaustion when stamina hits 0.
+	stamina = maxf(0.0, stamina - amount)
+	_stamina_regen_delay = STAMINA_REGEN_DELAY
+	stamina_changed.emit(stamina, MAX_STAMINA)
+	return true
+
+
+func restore_stamina(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	var previous := stamina
+	stamina = minf(MAX_STAMINA, stamina + amount)
+	if not is_equal_approx(previous, stamina):
+		stamina_changed.emit(stamina, MAX_STAMINA)
+
+
 func _begin_stamina_exhaustion() -> void:
 	if stamina_exhausted:
 		return
@@ -758,18 +786,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_finish_skill_aim(action)
 			get_viewport().set_input_as_handled()
 			return
-	if event.is_action_pressed("weapon_throw"):
-		if not event.is_echo() and _can_start_weapon_throw():
-			_cancel_skill_aim()
-			selected_active_slot = 1
-			active_skill_slot_changed.emit(selected_active_slot, get_selected_active_skill_id())
-			_begin_skill_aim("weapon_throw")
-		get_viewport().set_input_as_handled()
-		return
-	if event.is_action_released("weapon_throw"):
-		_finish_skill_aim("weapon_throw")
-		get_viewport().set_input_as_handled()
-		return
 	if event.is_action_pressed("skill"):
 		if not event.is_echo() and _can_start_active_skill_cast():
 			_begin_skill_aim("skill")
@@ -851,9 +867,7 @@ func _can_start_active_skill_cast() -> bool:
 
 
 func _can_start_weapon_throw() -> bool:
-	if GameManager.weapon_form != "" or GameManager.inventory.id_for_slot("main").is_empty():
-		return false
-	return _can_start_skill_action() and get_active_skill_cooldown_for_id("") <= 0.0
+	return false
 
 
 func _can_start_skill_action() -> bool:
@@ -867,7 +881,7 @@ func _can_start_skill_action() -> bool:
 
 
 func _can_continue_skill_input() -> bool:
-	return _can_start_weapon_throw() if _skill_button_action == "weapon_throw" else _can_start_active_skill_cast()
+	return _can_start_active_skill_cast()
 
 
 func _begin_skill_aim(action: String) -> void:
@@ -1256,9 +1270,11 @@ func cast_active_skill(active_id: String) -> bool:
 		return false
 	if active_id.begins_with("offhand_"):
 		return cast_offhand()
-	if active_id in ["", "active_wind_1", "active_fire_1", "active_ice_1", "active_lightning_1"]:
+	if active_id == "":
 		return false
 	var aim := get_skill_aim_direction()
+	if active_id in ["active_wind_1", "active_fire_1", "active_ice_1", "active_lightning_1"]:
+		return ARCANE_Z_SKILLS.cast_z_skill(self, active_id, aim)
 	var damage := scaled_skill_damage(skill_attack_power())
 	match active_id:
 		"active_wind_2":
@@ -1593,7 +1609,7 @@ func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reac
 func _is_ultimate_ready(skill_id: String) -> bool:
 	if skill_id == "ultimate_fire_2" and (health <= max_health * 0.1 or _fire_god_remaining > 0.0):
 		return false
-	return stamina >= STAMINA_ULTIMATE_COST and rage >= MAX_RAGE and _ultimate_cooldown_remaining <= 0.0 and GameManager.unlocked_skills.has(skill_id)
+	return stamina >= STAMINA_ULTIMATE_COST and _ultimate_cooldown_remaining <= 0.0 and GameManager.unlocked_skills.has(skill_id)
 
 
 func _start_ultimate_cinematic(skill_id: String) -> bool:
@@ -2160,10 +2176,10 @@ func _refresh_equipment_art() -> void:
 	if blade_sprite == null:
 		return
 	var id := GameManager.inventory.id_for_slot("main")
-	var data := GameManager.inventory.definition_for_slot("main")
 	has_weapon = id != ""
-	blade_sprite.texture = _original_blade_texture if data.get("legacy", false) or id == "" else GameManager.inventory.texture_for_slot("main")
-	blade_sprite.pixel_size = _original_blade_pixel_size if data.get("legacy", false) else ITEM_CATALOG.weapon_pixel_size(id, GameManager.inventory.weapon_evolution_tier)
+	var weapon_tex := GameManager.inventory.texture_for_slot("main")
+	blade_sprite.texture = weapon_tex if weapon_tex != null else _original_blade_texture
+	blade_sprite.pixel_size = ITEM_CATALOG.weapon_pixel_size(id, GameManager.inventory.weapon_evolution_tier) if weapon_tex != null else _original_blade_pixel_size
 
 func projectile_bonus(form: String) -> float:
 	return (0.2 if form == "wind" else 0.3) * GameManager.passive_rank(form, "focus")
@@ -2317,7 +2333,15 @@ func get_melee_attack_direction() -> Vector3:
 				if active_camera != null and active_camera.get_parent() is CameraRig:
 					return (active_camera.get_parent() as CameraRig).movement_vector(stick).normalized()
 				return Vector3(stick.x, 0.0, stick.y).normalized()
-	# Both desktop attack bindings use movement priority, then nearest enemy.
+	var auto_aim := bool(GameSettings.values.get("auto_aim_basic", true)) if GameSettings != null else true
+	if not auto_aim and not touch:
+		var mouse_pt := _get_mouse_ground_point()
+		var to_mouse := mouse_pt - global_position
+		to_mouse.y = 0.0
+		if to_mouse.length_squared() > 0.01:
+			return to_mouse.normalized()
+		return aim
+	# Auto-aim ON: movement priority, then nearest enemy within weapon range.
 	var target: EnemyCharacter
 	if not touch and movement.length() > 0.1:
 		target = _find_melee_aim_target(aim, true)
@@ -2330,9 +2354,42 @@ func get_melee_attack_direction() -> Vector3:
 	return aim
 
 
+func _get_mouse_ground_point() -> Vector3:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return global_position + forward().normalized() * 6.0
+	var mouse := get_viewport().get_mouse_position()
+	var from := camera.project_ray_origin(mouse)
+	var ray := camera.project_ray_normal(mouse)
+	var ground: Variant = Plane(Vector3.UP, global_position.y).intersects_ray(from, ray)
+	if ground is Vector3:
+		return ground
+	return global_position + forward().normalized() * 6.0
+
+
+func get_basic_attack_target_point(max_range: float = 8.5) -> Vector3:
+	var auto_aim := bool(GameSettings.values.get("auto_aim_basic", true)) if GameSettings != null else true
+	var controls := get_tree().get_first_node_in_group("mobile_controls") as Control
+	var touch := controls != null and controls.is_visible_in_tree()
+	if not auto_aim and not touch:
+		var pt := _get_mouse_ground_point()
+		var delta := pt - global_position
+		delta.y = 0.0
+		if delta.length() > max_range:
+			delta = delta.normalized() * max_range
+		return global_position + delta
+	var aim := get_melee_attack_direction()
+	var target := _find_auto_aim_target(max_range, aim, true)
+	if target == null:
+		target = _find_auto_aim_target(max_range, aim, false)
+	if target != null:
+		return Vector3(target.global_position.x, global_position.y, target.global_position.z)
+	return global_position + aim.normalized() * minf(max_range, 5.5)
+
+
 func _find_melee_aim_target(aim: Vector3, directional: bool) -> EnemyCharacter:
-	var reach := float(GameManager.inventory.definition_for_slot("main").get("reach", 1.0))
-	var radius := clampf(1.8 * reach * NORMAL_MELEE_RANGE_SCALE + 0.65, 3.75, 8.25)
+	var equip: Dictionary = GameManager.inventory.definition_for_slot("main")
+	var radius := clampf(float(equip.get("range", 8.5)) + 0.75, 5.0, 12.0)
 	return _find_auto_aim_target(radius, aim, directional)
 
 

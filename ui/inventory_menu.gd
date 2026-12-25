@@ -735,8 +735,10 @@ func _item_details(uid: String) -> void:
 	if data.slot == "consumable":
 		_paragraph(_detail, "Số lượng · %d" % int(entry.get("count", 1)))
 	_show_equipment_stats(uid, data)
-	if data.get("kind", "") in ["sword", "axe", "spear", "dagger"]:
+	if CATALOG.EVOLUTION_NAMES.has(str(data.get("kind", ""))):
 		_paragraph(_detail, "Tiến hóa · %d/2 · Chọn hệ mở bậc I, học tuyệt kỹ mở bậc II" % int(data.get("evolution_tier", 0)))
+	if data.has("stamina_cost"):
+		_paragraph(_detail, "Tầm đánh · %.1fm · Mana · %.0f/nhịp" % [float(data.get("range", 8.0)), float(data.get("stamina_cost", 6.0))])
 	_paragraph(_detail, str(data.description))
 	if data.slot == "quest":
 		return

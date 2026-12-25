@@ -1,0 +1,2679 @@
+{
+  "frames": [
+    {
+      "filename": "magma-sigil 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 1",
+      "frame": {
+        "x": 136,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 2",
+      "frame": {
+        "x": 272,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 3",
+      "frame": {
+        "x": 408,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 4",
+      "frame": {
+        "x": 544,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 5",
+      "frame": {
+        "x": 680,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 6",
+      "frame": {
+        "x": 816,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 7",
+      "frame": {
+        "x": 952,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 8",
+      "frame": {
+        "x": 1088,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 9",
+      "frame": {
+        "x": 1224,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 10",
+      "frame": {
+        "x": 0,
+        "y": 100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 11",
+      "frame": {
+        "x": 136,
+        "y": 100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 12",
+      "frame": {
+        "x": 272,
+        "y": 100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 13",
+      "frame": {
+        "x": 408,
+        "y": 100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 14",
+      "frame": {
+        "x": 544,
+        "y": 100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 15",
+      "frame": {
+        "x": 680,
+        "y": 100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 16",
+      "frame": {
+        "x": 816,
+        "y": 100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 17",
+      "frame": {
+        "x": 952,
+        "y": 100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 18",
+      "frame": {
+        "x": 1088,
+        "y": 100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 19",
+      "frame": {
+        "x": 1224,
+        "y": 100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 20",
+      "frame": {
+        "x": 0,
+        "y": 200,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 21",
+      "frame": {
+        "x": 136,
+        "y": 200,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 22",
+      "frame": {
+        "x": 272,
+        "y": 200,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 23",
+      "frame": {
+        "x": 408,
+        "y": 200,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 24",
+      "frame": {
+        "x": 544,
+        "y": 200,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 25",
+      "frame": {
+        "x": 680,
+        "y": 200,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 26",
+      "frame": {
+        "x": 816,
+        "y": 200,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 27",
+      "frame": {
+        "x": 952,
+        "y": 200,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 28",
+      "frame": {
+        "x": 1088,
+        "y": 200,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 29",
+      "frame": {
+        "x": 1224,
+        "y": 200,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 30",
+      "frame": {
+        "x": 0,
+        "y": 300,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 31",
+      "frame": {
+        "x": 136,
+        "y": 300,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 32",
+      "frame": {
+        "x": 272,
+        "y": 300,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 33",
+      "frame": {
+        "x": 408,
+        "y": 300,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 34",
+      "frame": {
+        "x": 544,
+        "y": 300,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 35",
+      "frame": {
+        "x": 680,
+        "y": 300,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 36",
+      "frame": {
+        "x": 816,
+        "y": 300,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 37",
+      "frame": {
+        "x": 952,
+        "y": 300,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 38",
+      "frame": {
+        "x": 1088,
+        "y": 300,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 39",
+      "frame": {
+        "x": 1224,
+        "y": 300,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 40",
+      "frame": {
+        "x": 0,
+        "y": 400,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 41",
+      "frame": {
+        "x": 136,
+        "y": 400,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 42",
+      "frame": {
+        "x": 272,
+        "y": 400,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 43",
+      "frame": {
+        "x": 408,
+        "y": 400,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 44",
+      "frame": {
+        "x": 544,
+        "y": 400,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 45",
+      "frame": {
+        "x": 680,
+        "y": 400,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 46",
+      "frame": {
+        "x": 816,
+        "y": 400,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 47",
+      "frame": {
+        "x": 952,
+        "y": 400,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 48",
+      "frame": {
+        "x": 1088,
+        "y": 400,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 49",
+      "frame": {
+        "x": 1224,
+        "y": 400,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 50",
+      "frame": {
+        "x": 0,
+        "y": 500,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 51",
+      "frame": {
+        "x": 136,
+        "y": 500,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 52",
+      "frame": {
+        "x": 272,
+        "y": 500,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 53",
+      "frame": {
+        "x": 408,
+        "y": 500,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 54",
+      "frame": {
+        "x": 544,
+        "y": 500,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 55",
+      "frame": {
+        "x": 680,
+        "y": 500,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 56",
+      "frame": {
+        "x": 816,
+        "y": 500,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 57",
+      "frame": {
+        "x": 952,
+        "y": 500,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 58",
+      "frame": {
+        "x": 1088,
+        "y": 500,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 59",
+      "frame": {
+        "x": 1224,
+        "y": 500,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 60",
+      "frame": {
+        "x": 0,
+        "y": 600,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 61",
+      "frame": {
+        "x": 136,
+        "y": 600,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 62",
+      "frame": {
+        "x": 272,
+        "y": 600,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 63",
+      "frame": {
+        "x": 408,
+        "y": 600,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 64",
+      "frame": {
+        "x": 544,
+        "y": 600,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 65",
+      "frame": {
+        "x": 680,
+        "y": 600,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 66",
+      "frame": {
+        "x": 816,
+        "y": 600,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 67",
+      "frame": {
+        "x": 952,
+        "y": 600,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 68",
+      "frame": {
+        "x": 1088,
+        "y": 600,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 69",
+      "frame": {
+        "x": 1224,
+        "y": 600,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 70",
+      "frame": {
+        "x": 0,
+        "y": 700,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 71",
+      "frame": {
+        "x": 136,
+        "y": 700,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 72",
+      "frame": {
+        "x": 272,
+        "y": 700,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 73",
+      "frame": {
+        "x": 408,
+        "y": 700,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 74",
+      "frame": {
+        "x": 544,
+        "y": 700,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 75",
+      "frame": {
+        "x": 680,
+        "y": 700,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 76",
+      "frame": {
+        "x": 816,
+        "y": 700,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 77",
+      "frame": {
+        "x": 952,
+        "y": 700,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 78",
+      "frame": {
+        "x": 1088,
+        "y": 700,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 79",
+      "frame": {
+        "x": 1224,
+        "y": 700,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 80",
+      "frame": {
+        "x": 0,
+        "y": 800,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 81",
+      "frame": {
+        "x": 136,
+        "y": 800,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 82",
+      "frame": {
+        "x": 272,
+        "y": 800,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 83",
+      "frame": {
+        "x": 408,
+        "y": 800,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 84",
+      "frame": {
+        "x": 544,
+        "y": 800,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 85",
+      "frame": {
+        "x": 680,
+        "y": 800,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 86",
+      "frame": {
+        "x": 816,
+        "y": 800,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 87",
+      "frame": {
+        "x": 952,
+        "y": 800,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 88",
+      "frame": {
+        "x": 1088,
+        "y": 800,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 89",
+      "frame": {
+        "x": 1224,
+        "y": 800,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 90",
+      "frame": {
+        "x": 0,
+        "y": 900,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 91",
+      "frame": {
+        "x": 136,
+        "y": 900,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 92",
+      "frame": {
+        "x": 272,
+        "y": 900,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 93",
+      "frame": {
+        "x": 408,
+        "y": 900,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 94",
+      "frame": {
+        "x": 544,
+        "y": 900,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 95",
+      "frame": {
+        "x": 680,
+        "y": 900,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 96",
+      "frame": {
+        "x": 816,
+        "y": 900,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 97",
+      "frame": {
+        "x": 952,
+        "y": 900,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 98",
+      "frame": {
+        "x": 1088,
+        "y": 900,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 99",
+      "frame": {
+        "x": 1224,
+        "y": 900,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 100",
+      "frame": {
+        "x": 0,
+        "y": 1000,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 101",
+      "frame": {
+        "x": 136,
+        "y": 1000,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 102",
+      "frame": {
+        "x": 272,
+        "y": 1000,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 103",
+      "frame": {
+        "x": 408,
+        "y": 1000,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 104",
+      "frame": {
+        "x": 544,
+        "y": 1000,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 105",
+      "frame": {
+        "x": 680,
+        "y": 1000,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 106",
+      "frame": {
+        "x": 816,
+        "y": 1000,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 107",
+      "frame": {
+        "x": 952,
+        "y": 1000,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 108",
+      "frame": {
+        "x": 1088,
+        "y": 1000,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 109",
+      "frame": {
+        "x": 1224,
+        "y": 1000,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 110",
+      "frame": {
+        "x": 0,
+        "y": 1100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 111",
+      "frame": {
+        "x": 136,
+        "y": 1100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 112",
+      "frame": {
+        "x": 272,
+        "y": 1100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 113",
+      "frame": {
+        "x": 408,
+        "y": 1100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 114",
+      "frame": {
+        "x": 544,
+        "y": 1100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 115",
+      "frame": {
+        "x": 680,
+        "y": 1100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 116",
+      "frame": {
+        "x": 816,
+        "y": 1100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 117",
+      "frame": {
+        "x": 952,
+        "y": 1100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 118",
+      "frame": {
+        "x": 1088,
+        "y": 1100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    },
+    {
+      "filename": "magma-sigil 119",
+      "frame": {
+        "x": 1224,
+        "y": 1100,
+        "w": 136,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 100
+      },
+      "duration": 33
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "magma-sigil.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1360,
+      "h": 1200
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "magma-sigil",
+        "from": 0,
+        "to": 119,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "arcane/rune-circle",
+      "name": "Rune circle",
+      "fps": 30,
+      "loop": true,
+      "frames": 120,
+      "frameSize": [
+        136,
+        100
+      ],
+      "pivot": [
+        68,
+        80
+      ],
+      "columns": 10
+    }
+  }
+}

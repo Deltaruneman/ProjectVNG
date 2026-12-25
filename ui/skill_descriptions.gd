@@ -42,7 +42,7 @@ static func describe(skill_id: String, player: Player = null) -> String:
 			"lightning": text = "Sét đánh mọi địch cùng tầng.\n" + damage + ".\nChoáng: %s giây." % _number(1.0 + status_bonus)
 	var summary := "Hồi chiêu: %s giây" % _number(cooldown)
 	if ultimate:
-		summary += "  ·  100 Nộ"
+		summary += "  ·  %d Mana" % int(Player.STAMINA_ULTIMATE_COST)
 	if GameManager.is_skill_upgraded(skill_id):
 		var key := "c" if ultimate else ("z" if slot == 1 else "x")
 		text = "ĐÃ NÂNG CẤP\n" + upgrade_description(form, key)

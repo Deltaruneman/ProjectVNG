@@ -9,20 +9,20 @@
 
 [ext_resource type="Script" path="res://ui/enemy_offscreen_indicators.gd" id="7_enemy_arrows"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_RageBackground"]
-bg_color = Color(0.035, 0.045, 0.075, 0.9)
+[sub_resource type="StyleBoxFlat" id="StyleBox_ManaBackground"]
+bg_color = Color(0.035, 0.055, 0.105, 0.9)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.6, 0.62, 0.76, 0.9)
+border_color = Color(0.45, 0.72, 0.92, 0.9)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_RageFill"]
-bg_color = Color(0.65, 0.42, 1, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBox_ManaFill"]
+bg_color = Color(0.22, 0.68, 0.98, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -45,34 +45,36 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("4_skill_tree")
 
-[node name="RageMeter" type="Control" parent="." unique_id=355647237]
+[node name="ManaMeter" type="Control" parent="." unique_id=355647237]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 20.0
-offset_top = 37.0
+offset_top = 42.0
 offset_right = 214.0
-offset_bottom = 50.0
+offset_bottom = 64.0
 mouse_filter = 2
 
-[node name="RageLabel" type="Label" parent="RageMeter" unique_id=1299688196]
+[node name="ManaLabel" type="Label" parent="ManaMeter" unique_id=1299688196]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 0.0
 offset_right = -80.0
 offset_bottom = 0.0
-theme_override_colors/font_color = Color(0.82, 0.78, 1, 1)
+theme_override_colors/font_color = Color(0.76, 0.93, 1, 1)
 theme_override_font_sizes/font_size = 8
-text = "NỘ KHÍ"
+text = "MANA"
 vertical_alignment = 1
 
-[node name="RageBar" type="ProgressBar" parent="RageMeter" unique_id=1921876319]
+[node name="ManaBar" type="ProgressBar" parent="ManaMeter" unique_id=1921876319]
 layout_mode = 0
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 194.0
-offset_bottom = 13.0
-theme_override_styles/background = SubResource("StyleBox_RageBackground")
-theme_override_styles/fill = SubResource("StyleBox_RageFill")
+offset_bottom = 22.0
+step = 0.01
+value = 100.0
+theme_override_styles/background = SubResource("StyleBox_ManaBackground")
+theme_override_styles/fill = SubResource("StyleBox_ManaFill")
 show_percentage = false
 
 [node name="MobileLayer" type="CanvasLayer" parent="."]

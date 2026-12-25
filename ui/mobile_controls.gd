@@ -20,7 +20,6 @@ const ACTION_BUTTONS := [
 	{"action": "active_skill_1", "label": "Z", "size": 44.0, "group": "skills", "column": 0},
 	{"action": "active_skill_2", "label": "X", "size": 44.0, "group": "skills", "column": 1},
 	{"action": "ultimate", "label": "C", "size": 48.0, "group": "skills", "column": 2},
-	{"action": "weapon_throw", "label": "NÉM", "size": 38.0, "group": "skills", "column": 3},
 	{"action": "interact", "label": "DÙNG", "size": 40.0, "group": "context", "column": 0},
 	{"action": "carry", "label": "MANG", "size": 40.0, "group": "context", "column": 1},
 	{"action": "attack", "label": "ĐÁNH", "size": 66.0, "group": "combat", "column": 0},
@@ -608,14 +607,6 @@ func _context_actions_available() -> Dictionary:
 			if source.get("player") == actor and is_instance_valid(hint) and hint.is_visible_in_tree() and hint.text.begins_with("F:"):
 				result.interact = true
 				return result
-	var dropped: Dictionary = GameManager.flags.get("thrown_main_weapon", {})
-	if not GameManager.has_checkpoint_conflict() and not dropped.is_empty():
-		for weapon: Node3D in get_tree().get_nodes_in_group("thrown_weapons"):
-			var uid := str(weapon.get("item_uid"))
-			if bool(weapon.get("landed")) and actor.global_position.distance_to(weapon.global_position) < 2.0 \
-					and str(dropped.get("uid", "")) == uid and GameManager.inventory.items.has(uid):
-				result.interact = true
-				break
 	return result
 
 func _physics_process(_delta: float) -> void:

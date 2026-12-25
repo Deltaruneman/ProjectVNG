@@ -89,15 +89,25 @@ var _potion_seconds: Dictionary[String, Label] = {}
 var _potion_shield_bar: ProgressBar
 var _core_badge: Label
 var _stamina_bar: ProgressBar
+var _mana_meter: Control
+var _mana_label: Label
+var _mana_value_label: Label
+var _mana_home_pos := Vector2.ZERO
 var _label: Label
 var _health_icon: TextureRect
 const METER := preload("res://ui/arcana_meter.gd")
 var _health_art: METER
+var _mana_art: METER
 var _rage_art: METER
 var _tween: Tween
+var _mana_tween: Tween
 var _bar_shake_tween: Tween
+var _mana_shake_tween: Tween
 var _last_health := -1.0
 var _last_max_health := -1.0
+var _last_mana := -1.0
+var _mana_regen_glow := 0.0
+var _mana_exhausted_state := false
 var _hit_flash_layer: CanvasLayer
 var _hit_flash_material: ShaderMaterial
 var _hit_flash_alpha := 0.0
@@ -183,7 +193,7 @@ func _ready() -> void:
 	else:
 		_build_flat_bar()
 	_build_label()
-	_build_stamina_bar()
+	_configure_mana_meter()
 	if _low_health_warning != null and _low_health_vignette_layer != null:
 		pass
 	_build_hit_flash_vignette()
@@ -203,10 +213,7 @@ func _ready() -> void:
 	_refresh_skill_points()
 	if _player is Player:
 		(_player as Player).stamina_changed.connect(_on_stamina_changed)
-		_on_stamina_changed((_player as Player).stamina, Player.MAX_STAMINA)
-		_rage_bar = get_node_or_null("RageMeter/RageBar") as ProgressBar
-		_rage_label = get_node_or_null("RageMeter/RageLabel") as Label
-		_configure_rage_meter()
+		_sync_mana_meter((_player as Player).stamina, Player.MAX_STAMINA, false)
 		_build_skill_bar()
 		_build_quick_item()
 		_build_potion_hud()
@@ -219,9 +226,6 @@ func _ready() -> void:
 		_refresh_skill_bar()
 		GameManager.skill_progress_changed.connect(_refresh_skill_bar)
 		_refresh_skill_points()
-		if _rage_bar != null and _rage_label != null:
-			_rage_bar.max_value = Player.MAX_RAGE
-			(_player as Player).rage_changed.connect(_on_rage_changed)
 	_sync_meters()
 
 
@@ -235,7 +239,8 @@ func _sync_meters() -> void:
 		return
 	_refresh(_player.health, _player.max_health, false)
 	if _player is Player:
-		_on_rage_changed((_player as Player).rage, Player.MAX_RAGE)
+		_sync_mana_meter((_player as Player).stamina, Player.MAX_STAMINA, false)
+		_refresh_rage_label()
 
 
 ## Gọi từ skill tree menu: hud.set_skill_bar_visible(false) khi mở, true khi đóng
@@ -260,7 +265,7 @@ func set_skill_tree_open(open: bool) -> void:
 			show_child = show_child and _hit_flash_alpha > 0.005
 		child.visible = show_child
 	if not open and _player is Player:
-		_on_stamina_changed((_player as Player).stamina, Player.MAX_STAMINA)
+		_sync_mana_meter((_player as Player).stamina, Player.MAX_STAMINA, false)
 
 signal objective_anchor_changed
 
@@ -468,6 +473,15 @@ func _process(delta: float) -> void:
 		_hit_flash_material.set_shader_parameter("pulse_alpha", _hit_flash_alpha)
 		if _hit_flash_layer != null:
 			_hit_flash_layer.visible = _hit_flash_alpha > 0.005 and not _skill_tree_is_open
+	if _mana_regen_glow > 0.0:
+		_mana_regen_glow = maxf(0.0, _mana_regen_glow - delta)
+	if _mana_art != null and _player is Player:
+		var exhausted := (_player as Player).stamina_exhausted
+		_mana_art.exhausted = exhausted
+		_mana_art.regenerating = _mana_regen_glow > 0.0 and not exhausted
+		if exhausted and not _mana_exhausted_state and not _skill_tree_is_open:
+			_play_mana_exhausted()
+		_mana_exhausted_state = exhausted
 	_refresh_skill_bar()
 	_refresh_rage_label()
 	_refresh_status_strip()
@@ -924,9 +938,11 @@ func _refresh_skill_bar() -> void:
 	var core = player.astral_power if id=="astral" else player.time_core
 	_core_badge.visible = not id.is_empty() and core.unlocked() and not _skill_tree_is_open
 	if _core_badge.visible:
-		_core_badge.position = _stamina_bar.position + Vector2(1, 10 if not _using_mobile_hud else 43)
+		var badge_anchor := _mana_meter if _mana_meter != null else (_bar as Control)
+		var badge_y := (badge_anchor.position.y + badge_anchor.size.y + (16.0 if _rage_ready_label != null and _rage_ready_label.visible else 4.0)) if not _using_mobile_hud else (badge_anchor.position.y + badge_anchor.size.y + 34.0)
+		_core_badge.position = Vector2(badge_anchor.position.x + 2.0, badge_y)
 		var ready: bool = core.COST <= 0.0 or player.stamina >= core.COST
-		var status := "Sẵn sàng" if core.COST <= 0.0 else ("%d TL" % int(core.COST) if ready else "Thiếu TL")
+		var status := "Sẵn sàng" if core.COST <= 0.0 else ("%d Mana" % int(core.COST) if ready else "Thiếu Mana")
 		if core.active:
 			status = "Đang chọn" if id=="astral" else "%.1f s" % core.remaining
 		elif maxf(player.time_core.cooldown,player.astral_power.cooldown) > 0:
@@ -977,7 +993,7 @@ func _refresh_skill_bar() -> void:
 		var key_hint := _input_hint(_slot_input_action(index))
 		_skill_slot_panels[index].tooltip_text = "%s · %s" % [key_hint, title]
 		if skill_id != "":
-			_skill_slot_panels[index].tooltip_text += " · %d thể lực · Giữ để ngắm, thả để thi triển" % int(Player.STAMINA_SKILL_COST)
+			_skill_slot_panels[index].tooltip_text += " · %d Mana · Giữ để ngắm, thả để thi triển" % int(Player.STAMINA_SKILL_COST)
 	_refresh_action_slot(DASH_SLOT, "dash", _input_hint("dash") + " · Lướt", maxf(0.0, player.dash_cooldown_timer))
 	_refresh_action_slot(PARRY_SLOT, "parry", _input_hint("parry") + " · Đỡ đòn", maxf(0.0, player.parry_cooldown_timer))
 
@@ -1008,14 +1024,14 @@ func _refresh_skill_bar() -> void:
 		if ultimate_ready:
 			ultimate_status = "Sẵn sàng"
 		elif player.stamina < Player.STAMINA_ULTIMATE_COST:
-			ultimate_status = "Thiếu thể lực"
+			ultimate_status = "Thiếu Mana"
 		elif ultimate_remaining > 0.0:
 			ultimate_status = "Đang hồi chiêu"
 		elif ultimate_id == "ultimate_fire_2" and player.health <= player.max_health * 0.1:
 			ultimate_status = "Cần trên 10% HP"
 		else:
-			ultimate_status = "Đang nạp nộ khí"
-	_skill_slot_panels[ultimate_slot].tooltip_text = "%s · %s · %d thể lực · %s" % [_input_hint("ultimate"), _skill_display_name(ultimate_id), int(Player.STAMINA_ULTIMATE_COST), ultimate_status]
+			ultimate_status = "Chưa sẵn sàng"
+	_skill_slot_panels[ultimate_slot].tooltip_text = "%s · %s · %d Mana · %s" % [_input_hint("ultimate"), _skill_display_name(ultimate_id), int(Player.STAMINA_ULTIMATE_COST), ultimate_status]
 	_skill_slot_panels[SKILL_TREE_SLOT].tooltip_text = _input_hint("skill_tree") + " · Cây kỹ năng · %d điểm chưa dùng" % GameManager.skill_points
 
 
@@ -1040,7 +1056,6 @@ func get_mobile_action_presentation(action: String) -> Dictionary:
 		"skill_tree": return {"icon": MOBILE_ART.icon("book"), "badge": str(GameManager.skill_points) if GameManager.skill_points > 0 else ""}
 		"quick_item": return {"icon": _quick_icon.texture if _quick_icon != null and _quick_icon.texture != null else MOBILE_ART.icon("potion"), "badge": _quick_count.text if _quick_count != null else "0"}
 		"attack": return {"icon": GameManager.inventory.texture_for_slot("main") if not GameManager.inventory.id_for_slot("main").is_empty() else MOBILE_ART.icon("combat")}
-		"weapon_throw": return {"icon": GameManager.inventory.texture_for_slot("main")}
 		"skill": return {"icon": _load_basic_projectile_icon(""), "cooldown": str(ceili((_player as Player).get_active_skill_cooldown_for_id(""))) if _player is Player and (_player as Player).get_active_skill_cooldown_for_id("") > 0.0 else ""}
 	return {}
 
@@ -1186,7 +1201,7 @@ func _build_low_health_warning() -> void:
 	_low_health_warning = Label.new()
 	_low_health_warning.name = "LowHealthWarning"
 	_low_health_warning.text = "MÁU THẤP"
-	_low_health_warning.position = Vector2(margin.x, margin.y + 81.0)
+	_low_health_warning.position = Vector2(margin.x, margin.y + 52.0)
 	_low_health_warning.size = Vector2(100.0, 15.0)
 	_low_health_warning.visible = false
 	_low_health_warning.add_theme_font_size_override("font_size", 9)
@@ -1267,11 +1282,15 @@ func _refresh_status_strip() -> void:
 
 
 func _fit_desktop_effects() -> void:
-	var meter := get_node_or_null("RageMeter") as Control
-	if meter == null or _rage_ready_label == null or not is_instance_valid(_status_strip):
+	var meter := _mana_meter if _mana_meter != null else (get_node_or_null("ManaMeter") as Control)
+	if meter == null or not is_instance_valid(_status_strip):
 		return
-	var ready_gap := _rage_ready_label.get_combined_minimum_size().y + 2.0 if _rage_ready_label.visible else 0.0
-	_status_strip.position = Vector2(meter.position.x, meter.position.y + meter.size.y + ready_gap + 5.0)
+	var extra_gap := 0.0
+	if _rage_ready_label != null and _rage_ready_label.visible:
+		extra_gap += _rage_ready_label.get_combined_minimum_size().y + 3.0
+	if _core_badge != null and _core_badge.visible:
+		extra_gap += _core_badge.get_combined_minimum_size().y + 3.0
+	_status_strip.position = Vector2(meter.position.x, meter.position.y + meter.size.y + extra_gap + 6.0)
 	var view_width := get_viewport().get_visible_rect().size.x / _viewport_ui_scale
 	var width := minf(meter.size.x, view_width - meter.position.x - margin.x)
 	_status_strip.size = Vector2(width, 0.0)
@@ -1289,11 +1308,11 @@ func _on_skill_tree_slot_input(event: InputEvent) -> void:
 func _skill_display_name(skill_id: String) -> String:
 	var names: Dictionary = {
 		"": "Quả cầu trắng",
-		"active_wind_1": "Giải Phóng Kiếm Khí", "active_wind_2": "Phong Bộc", "active_wind_3": "Quét Kiếm Phi Gió",
-		"active_fire_1": "Hỏa Cầu", "active_fire_2": "Ma Hỏa", "active_fire_3": "Hỏa Nộ",
-		"active_ice_1": "Băng Cầu", "active_ice_2": "Hầm Mộ Băng Giá", "active_ice_3": "Khiên Băng",
+		"active_wind_1": "Phong Xoáy Tụ Điểm", "active_wind_2": "Phong Bộc", "active_wind_3": "Quét Kiếm Phi Gió",
+		"active_fire_1": "Ấn Hỏa Ngục", "active_fire_2": "Ma Hỏa", "active_fire_3": "Hỏa Nộ",
+		"active_ice_1": "Trụ Tinh Thể Băng", "active_ice_2": "Hầm Mộ Băng Giá", "active_ice_3": "Khiên Băng",
 		"active_wind_4": "Lốc Xoáy", "active_fire_4": "Mưa Thiên Thạch", "active_ice_4": "Bão Băng",
-		"active_lightning_1": "Lôi Cầu", "active_lightning_2": "Xích Lôi", "active_lightning_3": "Sét Đánh", "active_lightning_4": "Lôi Bạo",
+		"active_lightning_1": "Cột Thu Lôi", "active_lightning_2": "Xích Lôi", "active_lightning_3": "Sét Đánh", "active_lightning_4": "Lôi Bạo",
 		"ultimate_wind_1": "Cái Chết Tựa Cơn Gió", "ultimate_wind_2": "Trăng Tối",
 		"ultimate_fire_1": "Hỏa Kiếm", "ultimate_fire_2": "Hỏa Thần Giáng Lâm",
 		"ultimate_ice_1": "Chân Băng", "ultimate_ice_2": "Kỷ Băng Hà",
@@ -1346,36 +1365,39 @@ func _load_basic_projectile_icon(form: String) -> Texture2D:
 	return _skill_icon_cache[key] as Texture2D
 
 
-func _on_rage_changed(current: float, maximum: float) -> void:
-	if _rage_bar == null:
-		return
-	_rage_bar.max_value = maximum
-	_rage_bar.value = current
-	if _rage_value_label != null:
-		_rage_value_label.text = "%s / %s" % [
-			str(snappedf(current, 0.1)).trim_suffix(".0"),
-			str(snappedf(maximum, 0.1)).trim_suffix(".0")]
+func _on_rage_changed(_current: float, _maximum: float) -> void:
 	_refresh_rage_label()
 
 
-func _configure_rage_meter() -> void:
-	var meter := get_node_or_null("RageMeter") as Control
-	if meter == null or _rage_bar == null or _rage_label == null:
+func _configure_mana_meter() -> void:
+	var meter := get_node_or_null("ManaMeter") as Control
+	var bar := get_node_or_null("ManaMeter/ManaBar") as ProgressBar
+	var label := get_node_or_null("ManaMeter/ManaLabel") as Label
+	if meter == null or bar == null or label == null:
 		return
-	meter.position = margin + Vector2(0, _bar.size.y * _bar.scale.y + 3)
+	_mana_meter = meter
+	_stamina_bar = bar
+	_mana_label = label
+	_mana_label.text = "MANA"
+	_mana_home_pos = margin + Vector2(0, _bar.size.y * _bar.scale.y + 3)
+	meter.position = _mana_home_pos
 	meter.size = _bar.size * _bar.scale
-	_rage_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_rage_art = _meter_art(_rage_bar, true)
-	_rage_label.reparent(_rage_bar)
-	_meter_text(_rage_label, false)
-	_rage_value_label = Label.new()
-	_rage_value_label.name = "RageValue"
-	_rage_bar.add_child(_rage_value_label)
-	_meter_text(_rage_value_label, true)
-	_bind_meter_hover(_rage_bar, _rage_label, _rage_value_label)
+	bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bar.min_value = 0.0
+	bar.max_value = Player.MAX_STAMINA
+	bar.step = 0.01
+	bar.value = Player.MAX_STAMINA
+	_mana_art = _meter_art(bar, false, true)
+	label.reparent(bar)
+	_meter_text(label, false)
+	_mana_value_label = Label.new()
+	_mana_value_label.name = "ManaValue"
+	bar.add_child(_mana_value_label)
+	_meter_text(_mana_value_label, true)
+	_bind_meter_hover(bar, label, _mana_value_label)
 	_rage_ready_label = Label.new()
 	_rage_ready_label.text = "✦ Tuyệt kỹ sẵn sàng"
-	_rage_ready_label.position = Vector2(3, meter.size.y + 27)
+	_rage_ready_label.position = Vector2(3, meter.size.y + 3)
 	_rage_ready_label.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
 	_rage_ready_label.add_theme_font_size_override("font_size", 9)
 	_rage_ready_label.add_theme_color_override("font_color", Color("ffe2a0"))
@@ -1384,11 +1406,19 @@ func _configure_rage_meter() -> void:
 	_rage_ready_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rage_ready_label.hide()
 	meter.add_child(_rage_ready_label)
+	_core_badge = Label.new()
+	_core_badge.name = "CoreOfTime"
+	_core_badge.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
+	_core_badge.add_theme_font_size_override("font_size", 10)
+	_core_badge.add_theme_color_override("font_outline_color", Color("100d22"))
+	_core_badge.add_theme_constant_override("outline_size", 3)
+	_core_badge.hide()
+	add_child(_core_badge)
 
 
 func _refresh_rage_label() -> void:
 	var player := _player as Player
-	if _rage_label == null or player == null:
+	if _rage_ready_label == null or player == null:
 		return
 	var ready := player._is_ultimate_ready(GameManager.selected_ultimate_skill)
 	if _rage_ready_state == int(ready):
@@ -1396,9 +1426,9 @@ func _refresh_rage_label() -> void:
 	var became_ready := _rage_ready_state == 0 and ready
 	_rage_ready_state = int(ready)
 	_rage_ready_label.visible = ready
-	_rage_art.charged = ready
+	if _rage_art != null:
+		_rage_art.charged = ready
 	if became_ready and not _skill_tree_is_open and not get_tree().paused:
-		_rage_art.flash(Color("fff0a8"), 0.85)
 		if _skill_slot_panels.size() > ULTIMATE_SLOT:
 			_pop_control(_skill_slot_panels[ULTIMATE_SLOT], 1.18)
 		UI_FEEDBACK.play(self, "upgrade", 1.12, -7.5)
@@ -1459,19 +1489,14 @@ func _apply_viewport_layout() -> void:
 			_quick_panel.offset_top = _skill_bar_frame.offset_top
 			_quick_panel.offset_bottom = _skill_bar_frame.offset_bottom
 	if _using_mobile_hud:
-		# Stack stamina, level labels, XP and effects below the two full-height meters.
+		# Stack level labels, XP and effects cleanly below the two full-height meters (HP + Mana).
 		if _rage_ready_label != null:
 			_rage_ready_label.position = Vector2(68, 1)
 		if _low_health_warning != null:
 			_low_health_warning.position = margin + Vector2(38, 4)
-		if _stamina_bar != null:
-			_stamina_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-			_stamina_bar.position = Vector2(margin.x, margin.y + 50.0)
-			_stamina_bar.size = Vector2(bar_size.x, 6.0)
-			_stamina_bar.custom_minimum_size = _stamina_bar.size
 		if _potion_hud != null:
 			_potion_hud.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-			_potion_hud.position = Vector2(margin.x, margin.y + 80.0)
+			_potion_hud.position = Vector2(margin.x, margin.y + 70.0)
 			_potion_hud.custom_minimum_size.x = bar_size.x
 			_potion_hud.size.x = bar_size.x
 
@@ -1481,7 +1506,7 @@ func _layout_experience_bar(viewport_size: Vector2) -> void:
 		return
 	if _using_mobile_hud:
 		var left := margin.x * _viewport_ui_scale
-		var top := (margin.y + 72.0) * _viewport_ui_scale
+		var top := (margin.y + 62.0) * _viewport_ui_scale
 		var width := bar_size.x * _viewport_ui_scale
 		_experience_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 		_experience_bar.position = Vector2(left, top)
@@ -1555,12 +1580,13 @@ func _build_flat_bar() -> void:
 	_health_art = _meter_art(bar, false)
 
 
-func _meter_art(bar: ProgressBar, rage: bool) -> METER:
+func _meter_art(bar: ProgressBar, rage: bool, mana: bool = false) -> METER:
 	bar.add_theme_stylebox_override("background", StyleBoxEmpty.new())
 	bar.add_theme_stylebox_override("fill", StyleBoxEmpty.new())
 	var art := METER.new()
 	art.name = "MeterArt"
 	art.rage = rage
+	art.mana = mana
 	bar.add_child(art)
 	return art
 
@@ -1672,47 +1698,77 @@ func _on_health_changed(current: float, maximum: float) -> void:
 		_potion_badges["venom_potion"].hide()
 
 
-func _build_stamina_bar() -> void:
-	_stamina_bar = ProgressBar.new()
-	_stamina_bar.name = "StaminaBar"
-	_stamina_bar.show_percentage = false
-	_stamina_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var health_control := _bar as Control
-	var health_size := health_control.size * health_control.scale if health_control != null else bar_size
-	_stamina_bar.position = Vector2(margin.x, margin.y + health_size.y * 2.0 + 6.0)
-	_stamina_bar.size = Vector2(health_size.x, 7.0)
-	_stamina_bar.custom_minimum_size = _stamina_bar.size
-	_stamina_bar.min_value = 0.0
-	_stamina_bar.max_value = Player.MAX_STAMINA
-	_stamina_bar.step = 0.01
-	var track := StyleBoxFlat.new()
-	track.bg_color = Color("11171b", 0.72)
-	track.border_color = Color("e6efd9", 0.72)
-	track.set_border_width_all(1)
-	track.set_corner_radius_all(3)
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("67edb3")
-	fill.set_corner_radius_all(3)
-	_stamina_bar.add_theme_stylebox_override("background", track)
-	_stamina_bar.add_theme_stylebox_override("fill", fill)
-	_stamina_bar.visible = false
-	add_child(_stamina_bar)
-	_core_badge = Label.new()
-	_core_badge.name = "CoreOfTime"
-	_core_badge.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
-	_core_badge.add_theme_font_size_override("font_size", 10)
-	_core_badge.add_theme_color_override("font_outline_color", Color("100d22"))
-	_core_badge.add_theme_constant_override("outline_size", 3)
-	_core_badge.hide()
-	add_child(_core_badge)
-
-
 func _on_stamina_changed(current: float, maximum: float) -> void:
+	var animate := _player != null and _player.is_node_ready() and can_process() and not GameManager.is_changing()
+	_sync_mana_meter(current, maximum, animate)
+
+
+func _sync_mana_meter(current: float, maximum: float, animate: bool) -> void:
 	if _stamina_bar == null:
 		return
 	_stamina_bar.max_value = maximum
-	_stamina_bar.value = current
-	_stamina_bar.visible = not _skill_tree_is_open
+	if _mana_value_label != null:
+		_mana_value_label.text = "%d / %d" % [roundi(current), roundi(maximum)]
+	if _mana_meter != null:
+		_mana_meter.visible = not _skill_tree_is_open
+	var previous := _last_mana
+	_last_mana = current
+	if not animate or previous < 0.0:
+		if is_instance_valid(_mana_tween):
+			_mana_tween.kill()
+		_stamina_bar.value = current
+		return
+	var delta_val := current - previous
+	if absf(delta_val) < 1.2:
+		if is_instance_valid(_mana_tween):
+			_mana_tween.kill()
+		_stamina_bar.value = current
+		if delta_val > 0.01:
+			_mana_regen_glow = 0.28
+		return
+	if is_instance_valid(_mana_tween):
+		_mana_tween.kill()
+	_mana_tween = create_tween()
+	var dur := 0.13 if delta_val < 0.0 else 0.16
+	_mana_tween.tween_property(_stamina_bar, "value", current, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if delta_val <= -5.0 and _mana_art != null:
+		_mana_art.flash(Color("dff8ff"), 0.36)
+	elif delta_val >= 1.8:
+		_mana_regen_glow = 0.45
+		if _mana_art != null:
+			_mana_art.flash(Color("9ff4ff"), 0.72)
+		if _mana_meter != null:
+			_pop_control(_mana_meter, 1.035)
+	if current <= 0.001 and previous > 0.001:
+		_play_mana_exhausted()
+
+
+func _play_mana_exhausted() -> void:
+	if _mana_art != null:
+		_mana_art.flash(Color("ff6870"), 0.9)
+	if _mana_meter == null or not _mana_meter.is_inside_tree():
+		return
+	if is_instance_valid(_mana_shake_tween):
+		_mana_shake_tween.kill()
+	var amp := 3.6
+	_mana_shake_tween = create_tween()
+	_mana_shake_tween.tween_property(_mana_meter, "position", _mana_home_pos + Vector2(amp, -1.0), 0.03)
+	_mana_shake_tween.tween_property(_mana_meter, "position", _mana_home_pos + Vector2(-amp * 0.8, 1.0), 0.035)
+	_mana_shake_tween.tween_property(_mana_meter, "position", _mana_home_pos + Vector2(amp * 0.4, 0.0), 0.035)
+	_mana_shake_tween.tween_property(_mana_meter, "position", _mana_home_pos, 0.04)
+
+
+func _play_mana_insufficient() -> void:
+	if _mana_art != null:
+		_mana_art.flash(Color("ff7474"), 0.72)
+	if _mana_meter == null or not _mana_meter.is_inside_tree():
+		return
+	if is_instance_valid(_mana_shake_tween):
+		_mana_shake_tween.kill()
+	_mana_shake_tween = create_tween()
+	_mana_shake_tween.tween_property(_mana_meter, "position", _mana_home_pos + Vector2(2.4, 0.0), 0.025)
+	_mana_shake_tween.tween_property(_mana_meter, "position", _mana_home_pos + Vector2(-2.0, 0.0), 0.03)
+	_mana_shake_tween.tween_property(_mana_meter, "position", _mana_home_pos, 0.035)
 
 
 func _refresh(current: float, maximum: float, animate: bool) -> void:
@@ -1827,6 +1883,8 @@ func _track_slot_cooldown_feedback(index: int, remaining: float, equipped: bool,
 		if equipped and (cooling or not resource_ready):
 			_slot_reject_flash[index] = 0.24
 			_pop_control(_skill_slot_panels[index], 0.92)
+			if not resource_ready and not cooling:
+				_play_mana_insufficient()
 			var now := Time.get_ticks_msec()
 			if now - _last_reject_msec > 180:
 				_last_reject_msec = now

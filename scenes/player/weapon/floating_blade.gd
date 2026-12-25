@@ -1,6 +1,7 @@
 extends Node3D
-## Held equipment. The historical filename is retained to preserve resource UIDs.
-## Combat owns attack trajectories; idle/run keep the grip at the visible hand.
+## Held or floating arcane implement. Retained filename preserves existing scene UIDs.
+## Staves/wands align diagonally from the caster's hand; floating implements (lantern, grimoire,
+## astrolabe orb, harp) levitate upright beside the caster with a gentle bob.
 var _rest_position := Vector3.ZERO
 var _rest_rotation := Vector3.ZERO
 var _temporary_position := Vector3.ZERO
@@ -11,6 +12,7 @@ var _has_attack_pose := false
 var _guarding := false
 var _guard_amount := 0.0
 var _guard_deflection := 0.0
+var _bob_time := 0.0
 
 func set_guarding(value: bool) -> void:
 	_guarding = value
@@ -51,7 +53,8 @@ func _ready() -> void:
 	$Sprite3D.flip_h = true
 	update_held_pose()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_bob_time += delta
 	$Sprite3D.position = Vector3.ZERO
 	if _has_attack_pose:
 		position = _attack_position
@@ -71,38 +74,44 @@ func update_held_pose() -> void:
 		return
 	var facing: String = player._view_direction()
 	var sprite := $Sprite3D as Sprite3D
-	sprite.flip_h = facing in ["down", "right"]
 	var body := player.get_node("Sprite3D") as Sprite3D
-	# Hand pixels in the existing 64px Foxy frames (right/left hand by facing).
-	# Use the billboard plane so the grip remains attached at the elevated angle.
-	var hand_x := 7.0 if facing in ["down", "right"] else -7.0
-	var hand_y := body.texture.get_height() / float(body.vframes) * 0.5 + body.offset.y - 48.0
+	var definition: Dictionary = GameManager.inventory.definition_for_slot("main")
+	var is_floating := bool(definition.get("floating_implement", false))
+
+	var hand_x := 8.5 if facing in ["down", "right"] else -8.5
+	var hand_y := body.texture.get_height() / float(body.vframes) * 0.5 + body.offset.y - 46.0
+	if is_floating:
+		hand_x *= 1.45
+		hand_y += 6.0 + sin(_bob_time * 4.2) * 2.4
 	if _guarding:
 		hand_x = lerpf(hand_x, signf(hand_x) * (3.0 + 5.0 * _guard_deflection), _guard_amount)
 		hand_y += (5.0 + 2.0 * _guard_deflection) * _guard_amount
 	global_position = body.global_position + (camera.global_basis.x * hand_x + camera.global_basis.y * hand_y) * body.pixel_size
-	var tip_angle := deg_to_rad(-signf(hand_x) * 30.0)
-	if facing == "right":
-		# Keep side-facing orientation stable while moving the grip, then rotate it clockwise.
-		tip_angle = deg_to_rad(300.0)
-	elif facing == "left":
-		# Camera-plane -90° projects as a clockwise quarter-turn on screen.
-		tip_angle = deg_to_rad(30.0)
-	if _guarding:
-		# Raise across the chest, then sweep outward on a confirmed deflection.
-		var side := 1.0 if facing in ["left", "up"] else -1.0
-		tip_angle = lerp_angle(tip_angle, -side * 0.7 + side * 0.9 * _guard_deflection, _guard_amount)
-	var tip := Vector2.DOWN.rotated(tip_angle)
-	if sprite.texture != null:
-		var size := sprite.texture.get_size()
-		var definition: Dictionary = GameManager.inventory.definition_for_slot("main")
-		var legacy: bool = definition.get("legacy", false)
-		sprite.scale = Vector3.ONE * (0.82 if legacy else 1.0)
-		var source_tip := PI / 2.0 if legacy else 3.0 * PI / 4.0
-		if sprite.flip_h:
-			source_tip = PI - source_tip
-		global_basis = camera.global_basis * Basis(Vector3.BACK, tip.angle() - source_tip)
-		sprite.offset = Vector2(0.0, size.y * 0.3) if legacy else Vector2(-size.x * 0.25, size.y * 0.25)
-		if sprite.flip_h:
-			sprite.offset.x = -sprite.offset.x
+
+	if is_floating:
+		sprite.flip_h = false
+		sprite.scale = Vector3.ONE * 0.92
+		sprite.offset = Vector2.ZERO
+		global_basis = camera.global_basis * Basis(Vector3.BACK, sin(_bob_time * 2.6) * 0.06)
+	else:
+		sprite.flip_h = facing in ["down", "right"]
+		var tip_angle := deg_to_rad(-signf(hand_x) * 28.0)
+		if facing == "right":
+			tip_angle = deg_to_rad(305.0)
+		elif facing == "left":
+			tip_angle = deg_to_rad(25.0)
+		if _guarding:
+			var side := 1.0 if facing in ["left", "up"] else -1.0
+			tip_angle = lerp_angle(tip_angle, -side * 0.7 + side * 0.9 * _guard_deflection, _guard_amount)
+		var tip := Vector2.DOWN.rotated(tip_angle)
+		if sprite.texture != null:
+			var size := sprite.texture.get_size()
+			sprite.scale = Vector3.ONE
+			var source_tip := 3.0 * PI / 4.0
+			if sprite.flip_h:
+				source_tip = PI - source_tip
+			global_basis = camera.global_basis * Basis(Vector3.BACK, tip.angle() - source_tip)
+			sprite.offset = Vector2(-size.x * 0.22, size.y * 0.22)
+			if sprite.flip_h:
+				sprite.offset.x = -sprite.offset.x
 	player.place_weapon_below_body(sprite)

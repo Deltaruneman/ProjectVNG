@@ -47,7 +47,7 @@ func control_jump() -> bool:
 func control_attack() -> bool:
 	var player := obj as Player
 	if not Input.is_action_just_pressed("dash") and not Input.is_action_just_pressed("parry") \
-			and player != null and player.health > 0 and not player.is_talking \
+			and player != null and player.health > 0 and not player.is_talking and not player.stamina_exhausted \
 			and player.wants_normal_attack() and not player._is_gameplay_menu_open() \
 			and GameManager.inventory.id_for_slot("main") != "":
 		change_state(fsm.states.attack)

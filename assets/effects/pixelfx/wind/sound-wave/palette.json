@@ -1,0 +1,16 @@
+{
+  "source": "projectiles/plasma-shot",
+  "opts": {
+    "palette": [
+      "#052e22",
+      "#047857",
+      "#10b981",
+      "#34d399",
+      "#a7f3d0",
+      "#fef08a",
+      "#fef9c3",
+      "#ffffff"
+    ],
+    "size": 7
+  }
+}

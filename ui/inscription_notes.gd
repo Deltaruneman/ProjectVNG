@@ -3,8 +3,7 @@ extends RefCounted
 ## Numbers mirror the rules in arcana_rewards.gd, enemy.gd and player.gd.
 const BURN := "ff9a4d"
 const SLOW := "7fd0ff"
-const RAGE := "ff826e"
-const STAMINA := "8fe3a0"
+const MANA := "7ce8ff"
 const SPELL := "6fe0cf"
 const WAIT := "ffd478"
 ## Keeps a coloured phrase on one line.
@@ -13,20 +12,19 @@ const TERMS := {
 	"burn": ["Thiêu đốt", BURN, "mất thêm máu trong 1 giây"],
 	"slow": ["Làm chậm", SLOW, "quái chỉ còn 50% tốc độ"],
 	"spell": ["Hồi phép", SPELL, "thời gian chờ của kỹ năng"],
-	"rage": ["Nộ", RAGE, "đầy 100 thì dùng được Tuyệt kỹ"],
-	"stamina": ["Thể lực", STAMINA, "dùng để lướt, đỡ và tung chiêu"],
+	"mana": ["Mana", MANA, "dùng để đánh thường, lướt, đỡ và tung chiêu"],
 	"wait": ["Hồi", WAIT, "thời gian chờ giữa 2 lần kích hoạt"],
 }
 const CARD_TERMS := {
 	"ember": ["burn", "wait"], "frost": ["slow", "wait"], "tempo": ["spell", "wait"],
-	"fury": ["rage", "wait"], "resolve": ["stamina", "wait"], "reprise": ["spell", "rage", "wait"],
+	"fury": ["mana", "wait"], "resolve": ["mana", "wait"], "reprise": ["spell", "mana", "wait"],
 }
 ## Longest phrases first, so "hồi phép" is not split by a shorter match.
 const HIGHLIGHTS := {
 	"ember": [["Thiêu đốt", BURN]], "frost": [["làm chậm 1,5s", SLOW]],
-	"tempo": [["−0,5s hồi phép", SPELL]], "fury": [["+5 Nộ", RAGE]],
-	"resolve": [["+20 Thể lực", STAMINA]],
-	"reprise": [["−1s hồi phép", SPELL], ["+10 Nộ", RAGE]],
+	"tempo": [["−0,5s hồi phép", SPELL]], "fury": [["+5 Mana", MANA]],
+	"resolve": [["+20 Mana", MANA]],
+	"reprise": [["−1s hồi phép", SPELL], ["+10 Mana", MANA]],
 }
 
 static func description(id: String, text: String) -> String:

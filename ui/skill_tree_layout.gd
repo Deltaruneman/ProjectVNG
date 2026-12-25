@@ -33,22 +33,22 @@ const SKILL_ICON_ROOT := "res://assets/ui/skill_icons_v1/"
 const LEGACY_SKILL_ICON_ROOT := "res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/"
 
 const FORMS := [
-	{"id": "wind", "name": "Kiếm Gió", "short": "Phong", "color": Color("6acfff")},
-	{"id": "fire", "name": "Kiếm Lửa", "short": "Hỏa", "color": Color("ff8155")},
-	{"id": "ice", "name": "Kiếm Băng", "short": "Băng", "color": Color("a4efff")},
-	{"id": "lightning", "name": "Kiếm Sấm Sét", "short": "Lôi", "color": Color("ffe16b")},
+	{"id": "wind", "name": "Phong Pháp", "short": "Phong", "color": Color("6acfff")},
+	{"id": "fire", "name": "Hỏa Pháp", "short": "Hỏa", "color": Color("ff8155")},
+	{"id": "ice", "name": "Băng Pháp", "short": "Băng", "color": Color("a4efff")},
+	{"id": "lightning", "name": "Lôi Pháp", "short": "Lôi", "color": Color("ffe16b")},
 ]
 const ACTIVE_SKILLS := {
-	"wind": ["Phi Dao Gió", "Phong Bộc", "Quét Kiếm Phi Gió", "Lốc Xoáy"],
-	"fire": ["Hỏa Cầu", "Ma Hỏa", "Hỏa Nộ", "Mưa Thiên Thạch"],
-	"ice": ["Băng Cầu", "Hầm Mộ Băng Giá", "Khiên Băng", "Bão Băng"],
-	"lightning": ["Lôi Cầu", "Xích Lôi", "Sét Đánh", "Lôi Bạo"],
+	"wind": ["Phong Xoáy Tụ Điểm", "Phong Bộc", "Quét Kiếm Phi Gió", "Lốc Xoáy"],
+	"fire": ["Ấn Hỏa Ngục", "Ma Hỏa", "Hỏa Nộ", "Mưa Thiên Thạch"],
+	"ice": ["Trụ Tinh Thể Băng", "Hầm Mộ Băng Giá", "Khiên Băng", "Bão Băng"],
+	"lightning": ["Cột Thu Lôi", "Xích Lôi", "Sét Đánh", "Lôi Bạo"],
 }
 const ACTIVE_SHORT_NAMES := {
-	"wind": ["Phi Dao", "Phong Bộc", "Quét Kiếm", "Lốc Xoáy"],
-	"fire": ["Hỏa Cầu", "Ma Hỏa", "Hỏa Nộ", "Thiên Thạch"],
-	"ice": ["Băng Cầu", "Hầm Băng", "Khiên Băng", "Bão Băng"],
-	"lightning": ["Lôi Cầu", "Xích Lôi", "Sét Đánh", "Lôi Bạo"],
+	"wind": ["Phong Xoáy", "Phong Bộc", "Quét Kiếm", "Lốc Xoáy"],
+	"fire": ["Ấn Hỏa Ngục", "Ma Hỏa", "Hỏa Nộ", "Thiên Thạch"],
+	"ice": ["Trụ Băng", "Hầm Băng", "Khiên Băng", "Bão Băng"],
+	"lightning": ["Thu Lôi", "Xích Lôi", "Sét Đánh", "Lôi Bạo"],
 }
 const ULTIMATE_SKILLS := {
 	"wind": ["Cái Chết Tựa Cơn Gió", "Trăng Tối"],
@@ -63,19 +63,19 @@ const ULTIMATE_SHORT_NAMES := {
 	"lightning": ["Tâm Bão", "Thiên Lôi"],
 }
 const SKILL_DESCRIPTIONS := {
-	"Phi Dao Gió": "Phóng dao gió xuyên qua nhiều kẻ địch.",
+	"Phong Xoáy Tụ Điểm": "Triệu hồi xoáy gió tại vị trí mục tiêu trong 1,6 giây, hút gom quái vào tâm và đặt Dấu Phong lên toàn bộ địch trong xoáy. Nâng cấp (Bão Xoáy Kép): mở rộng bán kính hút và làm choáng nhẹ khi tan.",
 	"Phong Bộc": "Trong 5 giây, tăng tốc độ chạy và sát thương đòn đánh.",
 	"Quét Kiếm Phi Gió": "Lướt xa hơn, gây sát thương cho mọi kẻ địch trên đường; hạ gục được mục tiêu sẽ hồi chiêu ngay.",
-	"Hỏa Cầu": "Phóng quả cầu lửa bay thẳng, không quay về; gây sát thương và thiêu đốt mục tiêu: 5 sát thương mỗi giây trong 1 giây.",
-	"Ma Hỏa": "Tụ lửa rồi nổ sau 1,2 giây quanh người chơi. Nối sau Hỏa Cầu để kích nổ dấu Lửa.",
+	"Ấn Hỏa Ngục": "Khắc vòng ấn dung nham dưới chân mục tiêu, sau 0,35 giây bùng lửa đặt Dấu Hỏa và để lại mặt đất cháy 3 giây. Nâng cấp (Liệt Địa Liên Hoàn): kích Dấu Hỏa trong vòng sẽ kích nổ ấn lần 2.",
+	"Ma Hỏa": "Tụ lửa rồi nổ sau 1,2 giây quanh người chơi. Nối sau Ấn Hỏa Ngục để kích nổ dấu Lửa.",
 	"Hỏa Nộ": "Tốn 10 máu, cần trên 10 HP để dùng. Gây sát thương vòng lửa trong 3 giây; có thể kích nổ dấu combo.",
-	"Băng Cầu": "Phóng quả cầu băng bay thẳng, không quay về; gây sát thương và làm chậm mục tiêu trong 2 giây.",
+	"Trụ Tinh Thể Băng": "Gọi Trụ Tinh Thể Băng chắn quái, làm chậm và đặt Dấu Băng quanh trụ. Bắn đòn thường vào chính Trụ Băng làm trụ vỡ tung thành 6 mảnh băng tỏa 360°. Nâng cấp (Lăng Kính Khúc Xạ): phát đầu tách 3 tia băng, phát hai vỡ tung.",
 	"Hầm Mộ Băng Giá": "Đóng băng kẻ địch trong vùng hình nón phía trước.",
 	"Khiên Băng": "Tạo khiên đỡ trọn vẹn một đòn đánh của người chơi trong 8 giây.",
 	"Lốc Xoáy": "Triệu hồi lốc xoáy quanh bạn, gây sát thương và làm chậm địch.",
 	"Mưa Thiên Thạch": "Gọi thiên thạch xuống vùng phía trước và thiêu đốt mục tiêu.",
 	"Bão Băng": "Tạo bão băng quanh bạn, gây sát thương và đóng băng kẻ địch.",
-	"Lôi Cầu": "Phóng quả cầu điện bay thẳng, không quay về; làm choáng mục tiêu trong thoáng chốc.",
+	"Cột Thu Lôi": "Cắm Cột Thu Lôi trong 4,5 giây tự giật đặt Dấu Lôi cho tối đa 3 địch quanh cột. Đòn thường đánh gần cột được +10% chí mạng và nhảy sét dây chuyền. Nâng cấp (Lưới Điện Từ): cắm tối đa 2 cột tạo tường sét nối giữa chúng.",
 	"Xích Lôi": "Phóng tia sét thẳng, gây sát thương và dịch chuyển ra sau lưng kẻ địch đầu tiên trúng phải.",
 	"Sét Đánh": "Triệu hồi phân thân sét đuổi theo kẻ địch, đánh thường trong 5 giây rồi phát nổ gây sát thương và choáng.",
 	"Lôi Bạo": "Phóng thích vụ nổ điện quanh người, làm choáng kẻ địch.",
