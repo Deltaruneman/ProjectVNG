@@ -1,8 +1,8 @@
 shader_type spatial;
 
-uniform vec4 stone_tint : source_color = vec4(0.49, 0.41, 0.34, 1.0);
-uniform vec4 day_tint : source_color = vec4(0.47, 0.39, 0.33, 1.0);
-uniform vec4 night_tint : source_color = vec4(0.25, 0.27, 0.41, 1.0);
+uniform vec4 stone_tint : source_color = vec4(0.32, 0.28, 0.26, 1.0);
+uniform vec4 day_tint : source_color = vec4(0.34, 0.29, 0.26, 1.0);
+uniform vec4 night_tint : source_color = vec4(0.17, 0.19, 0.29, 1.0);
 uniform vec2 clock_normal = vec2(1.0, 0.0);
 uniform float chaos_amount = 0.0;
 uniform sampler2D summit_tiles : source_color, filter_nearest, repeat_disable;

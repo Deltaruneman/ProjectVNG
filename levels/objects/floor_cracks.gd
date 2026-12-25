@@ -3,8 +3,8 @@ extends Node3D
 ## Vị trí cố định theo seed. Stage tự thêm node này.
 
 const ROOM_BUDGET := {
-	"basement_1.tscn": 114, "basement_2.tscn": 123, "basement_3.tscn": 28,
-	"castle.tscn": 87, "castle_b2.tscn": 78, "castle_summit.tscn": 12,
+	"basement_1.tscn": 36, "basement_2.tscn": 38, "basement_3.tscn": 10,
+	"castle.tscn": 28, "castle_b2.tscn": 24, "castle_summit.tscn": 4,
 }
 # Short, deliberately separated patches. All other connecting floors stay clean.
 const HALL_PATCHES := {
@@ -135,7 +135,7 @@ func _scatter(candidates: Array[Dictionary], budget: int) -> void:
 		var floor_node: Node3D = candidate.owner
 		if _avoid.any(func(a: Vector3): return absf(a.y - point.y) < 3.0 and Vector2(a.x - point.x, a.z - point.z).length_squared() < 11.56):
 			continue
-		if _placed.any(func(other: Vector3): return other.distance_squared_to(point) < 9.0):
+		if _placed.any(func(other: Vector3): return other.distance_squared_to(point) < 16.0):
 			continue
 		var y := _floor_y(floor_node, point)
 		if is_nan(y):
@@ -193,6 +193,7 @@ func _mesh(key: String) -> PlaneMesh:
 	if not _meshes.has(key):
 		var material := StandardMaterial3D.new()
 		material.albedo_texture = load(DIR + key + ".png")
+		material.albedo_color = Color(0.72, 0.72, 0.78, 0.86)
 		material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		var quad := PlaneMesh.new()

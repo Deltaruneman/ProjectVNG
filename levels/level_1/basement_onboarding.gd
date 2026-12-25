@@ -340,9 +340,8 @@ func _update_hud() -> void:
 			hint = "Chạm TÚI, rồi đóng túi." if mobile else "Mở túi, rồi đóng để tiếp tục."
 			action = "inventory"
 		Lesson.INTERACT:
-			title = "Lưu tại trạm"
-			hint = "Đến vòng vàng, rồi nhấn để lưu."
-			action = "interact"
+			title = "Lưu tại tinh thể"
+			hint = "Đi lại gần tinh thể để tự động lưu."
 		Lesson.WAVE:
 			title = "Hạ kiếm sĩ"
 			hint = "Hạ kiếm sĩ để mở cửa phòng tập."
@@ -410,6 +409,9 @@ func _process(delta: float) -> void:
 				if _extras.trap_finished(_trial_kind()): _advance()
 			Lesson.SECRET:
 				if _extras.secret_loot_received(): _complete_advance()
+			Lesson.INTERACT:
+				if _checkpoint.overlaps_body(_player) and GameManager.checkpoint_stage == _stage.scene_file_path and GameManager.checkpoint_id == "f1_start":
+					_advance()
 			Lesson.WAVE:
 				if _spawner._completed: _on_wave_completed()
 				else: _start_sample_wave()

@@ -354,7 +354,7 @@ func _show_home() -> void:
 		)
 		skip.name = "SkipPractice"
 		_content.add_child(skip)
-	_status.text = "Lưu tiến trình tại trụ hồi sinh.\nEsc để tiếp tục · Camera chéo cố định."
+	_status.text = "Tự động lưu tiến trình khi đến gần tinh thể hồi sinh.\nEsc để tiếp tục · Camera chéo cố định."
 	_scroll.scroll_vertical = 0
 	(_content.get_child(0) as Button).grab_focus()
 	_layout.call_deferred()
@@ -371,7 +371,7 @@ func _show_help() -> void:
 		var row := _row(GameSettings.ACTIONS[action])
 		var slots: Array = GameSettings.bindings[action]
 		row.add_child(_label("%s    /    %s" % [GameSettings.binding_text(slots[0]), GameSettings.binding_text(slots[1])]))
-	_status.text = "Di chuyển để quay nhân vật · Chuột để ngắm\nZ / X dùng kỹ năng · C dùng tuyệt kỹ · R ném vũ khí · E dừng thời gian sau khi hạ Chronos."
+	_status.text = "Di chuyển để quay nhân vật · Chuột để ngắm\nZ / X dùng kỹ năng · C dùng tuyệt kỹ · R ném vũ khí · E kích hoạt Thần lực."
 	var back := _button("Quay lại  ·  Esc", _show_home)
 	_footer.add_child(back)
 	back.grab_focus()

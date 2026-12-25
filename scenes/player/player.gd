@@ -786,6 +786,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _is_gameplay_menu_open() -> bool:
 	if get_tree().paused:
 		return true
+	if astral_power != null and astral_power.active:
+		return true
 	var mobile := get_node_or_null("Hud/MobileLayer/MobileControls")
 	if mobile != null and mobile.map_captures_touch():
 		return true

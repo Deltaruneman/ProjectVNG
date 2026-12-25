@@ -9,9 +9,33 @@ const GARDEN_GATE_WIDTH := 4.1
 const CHASM := preload("res://assets/map/arcana_25d/chasm.gdshader")
 const GATE := preload("res://assets/map/arcana_25d/gate.gdshader")
 const UNDERGROWTH := [
-	[0, 0, 1, 1, 2, 3, 8, 10, 11, 12], [0, 4, 4, 5, 6, 6, 7, 12],
-	[0, 1, 5, 10, 11, 12, 13, 14, 15], [8, 9, 14]
+	[4, 5, 5, 6, 6, 8, 10, 12, 13, 14, 14, 9],
+	[0, 0, 1, 1, 8, 10, 11, 11, 15],
+	[5, 6, 6, 8, 10, 12, 13, 13, 14, 9],
+	[6, 13, 9]
 ]
+const ZONE_TINT := [
+	Color(0.84, 0.85, 0.90),
+	Color(0.86, 0.87, 0.84),
+	Color(0.86, 0.83, 0.89),
+	Color(0.84, 0.85, 0.92),
+]
+const RIM_GLOOM := Color(0.72, 0.73, 0.78)
+const LIGHT_FIXTURES := {
+	# key: [color, omni_energy, omni_range, flame_y_ratio, flame_x_ratio, halo_size, pool_size, flicker_amp]
+	"gothic_candelabra": [Color(1.0, 0.68, 0.30), 5.2, 10.4, 0.87, 0.0, 1.65, 4.2, 0.14],
+	"iron_brazier":      [Color(1.0, 0.50, 0.18), 6.0, 11.4, 0.85, 0.0, 2.05, 5.0, 0.20],
+	"brazier":           [Color(1.0, 0.50, 0.18), 6.0, 11.4, 0.78, 0.0, 2.05, 5.0, 0.20],
+	"torch":             [Color(1.0, 0.54, 0.20), 5.6, 10.8, 0.82, 0.0, 1.90, 4.5, 0.18],
+	"amber":             [Color(1.0, 0.60, 0.24), 5.4, 10.6, 0.50, 0.0, 1.75, 4.4, 0.15],
+	"cyan":              [Color(0.36, 0.84, 0.98), 4.8, 10.2, 0.48, 0.0, 1.70, 4.2, 0.10],
+	"signpost":          [Color(1.0, 0.66, 0.28), 5.2, 10.4, 0.64, 0.29, 1.45, 4.2, 0.12],
+}
+const BANK_MIN_SPACING_SQ := 56.25 # 7.5m between perimeter rim props
+const CORRIDOR_TORCH_SPACING_SQ := 90.25 # 9.5m between hallway torches
+const HEDGE_MIN_SPACING_SQ := 36.0 # 6.0m between garden border props
+const CLUTTER_MIN_SPACING_SQ := 17.64 # 4.2m between purely visual clutter props
+const BANNER_MIN_SPACING_SQ := 64.0 # 8.0m between tattered banners
 const SURFACE := preload("res://assets/map/arcana_25d/surface.gdshader")
 const SKY_MASK := preload("res://levels/level_1/castle_b2/sky_ground_mask.gdshader")
 const FLOORS := ["Floor", "ArenaFloor", "LandingTiles"]
@@ -32,16 +56,29 @@ const SCENERY := {
 	"chair": ["chair", 0.8], "stool": ["stool", 0.72], "shelves": ["shelf", 2.0],
 	"torch_mounted": ["torch", 0.72], "rubble_large": ["rubble", 1.8],
 	"rubble_half": ["rubble", 1.05], "chest_gold": ["chest", 1.4],
-	"Prop_WoodenFence_Single": ["fence", 2.1], "Prop_Crate": ["crate", 1.2],
-	"Prop_Wagon": ["wagon", 2.9], "bush": ["apple", 2.15]
+	"Prop_WoodenFence_Single": ["iron_fence", 2.0], "Prop_Crate": ["crate", 1.2],
+	"Prop_Wagon": ["wagon", 2.9], "bush": ["dead_tree", 2.15]
 }
 var _zone: int
 var _time_castle := false
 var _rng := RandomNumberGenerator.new()
 var _sprites: Array[Sprite3D] = []
+var _all_sprites: Array[Sprite3D] = []
+var _rim_sprites: Dictionary = {}
+var _lit_sprites: Dictionary = {}
+var _flickers: Array[Dictionary] = []
+var _stage_omnis: Array[OmniLight3D] = []
 var _runes := {}
 var _gate_glows := {}
 var _shadow := GradientTexture2D.new()
+var _glow_tex := GradientTexture2D.new()
+var _pool_tex := GradientTexture2D.new()
+var _bank_points: Array[Vector3] = []
+var _corridor_torches: Array[Vector3] = []
+var _clutter_points: Array[Vector3] = []
+var _banner_points: Array[Vector3] = []
+var _last_night := false
+var _flicker_time := 0.0
 
 
 func _ready() -> void:
@@ -52,11 +89,35 @@ func _ready() -> void:
 		return
 	_time_castle = stage.scene_file_path.get_file() == "castle.tscn"
 	_rng.seed = stage.scene_file_path.hash()
+	_last_night = GameManager.is_night()
 	_shadow.fill = GradientTexture2D.FILL_RADIAL
 	_shadow.fill_from = Vector2(0.5, 0.5)
 	_shadow.fill_to = Vector2(1.0, 0.5)
 	_shadow.gradient = Gradient.new()
-	_shadow.gradient.colors = PackedColorArray([Color(0.055, 0.035, 0.12, 0.72), Color(0.055, 0.035, 0.12, 0)])
+	_shadow.gradient.colors = PackedColorArray([Color(0.03, 0.02, 0.055, 0.82), Color(0.03, 0.02, 0.055, 0)])
+	_glow_tex.width = 64
+	_glow_tex.height = 64
+	_glow_tex.fill = GradientTexture2D.FILL_RADIAL
+	_glow_tex.fill_from = Vector2(0.5, 0.5)
+	_glow_tex.fill_to = Vector2(1.0, 0.5)
+	_glow_tex.gradient = Gradient.new()
+	_glow_tex.gradient.offsets = PackedFloat32Array([0.0, 0.28, 0.65, 1.0])
+	_glow_tex.gradient.colors = PackedColorArray([
+		Color(1.0, 0.96, 0.86, 0.92), Color(1.0, 0.72, 0.36, 0.52),
+		Color(0.95, 0.45, 0.16, 0.16), Color(0.9, 0.35, 0.1, 0.0)
+	])
+	_pool_tex.width = 64
+	_pool_tex.height = 64
+	_pool_tex.fill = GradientTexture2D.FILL_RADIAL
+	_pool_tex.fill_from = Vector2(0.5, 0.5)
+	_pool_tex.fill_to = Vector2(1.0, 0.5)
+	_pool_tex.gradient = Gradient.new()
+	_pool_tex.gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	_pool_tex.gradient.colors = PackedColorArray([
+		Color(1.0, 0.78, 0.46, 0.34), Color(1.0, 0.55, 0.22, 0.14), Color(1.0, 0.4, 0.1, 0.0)
+	])
+	for light: OmniLight3D in stage.find_children("*", "OmniLight3D", true, false):
+		_stage_omnis.append(light)
 	for grid: GridMap in stage.find_children("*", "GridMap", true, false):
 		_repaint(grid)
 	if _zone == Art.Zone.GARDEN:
@@ -81,9 +142,10 @@ func _ready() -> void:
 		terrace.get_node("SunArch").hide()
 		_cutout(terrace, "portal", 3.55)
 		var arena := stage.get_node("Arena") as Node3D
-		for i in range(2, 12, 2):
+		for i in [2, 5, 7, 10]:
 			var axis := Vector3(sin(i * TAU / 12), 0, -cos(i * TAU / 12))
-			_cutout(arena, "obelisk", 1.35, axis * 10.7)
+			var marker_key := "obelisk" if i in [2, 10] else "gargoyle"
+			_cutout(arena, marker_key, 1.38 if marker_key == "obelisk" else 1.48, axis * 10.7)
 		var dial := stage.get_node("Arena/Platform/Surface") as MeshInstance3D
 		dial.material_override.set_shader_parameter("summit_tiles", Art.GROUNDS)
 		dial.material_override.set_shader_parameter("tile_region", _rect(Art.FLOORS[_zone]))
@@ -99,20 +161,21 @@ func _courtyard(stage: Node3D) -> void:
 	stage.add_child(yard)
 	yard.position = Vector3(32, 1, 0)
 	stage.get_node("Transitions/MossyGate").hide()
-	_cutout(stage.get_node("Transitions/Door_from_basement"), "bower", 4.55, Vector3(0, 0.04, 0.3))
+	_cutout(stage.get_node("Transitions/Door_from_basement"), "ruined_arch", 4.55, Vector3(0, 0.04, 0.3))
 	stage.get_node("Transitions/Door_from_basement/InteractiveArea3D/Prompt").text = "F: Về Hầm ngục B3"
 	stage.get_node("Signs/ToBasement").hide()
-	var boards: Array = Art.WALLS[Art.Zone.GARDEN]
+	var stone_steps: Array = Art.WALLS[Art.Zone.BASEMENT]
 	for side in [-1.0, 1.0]:
-		for section in range(1, 4):
-			var panel := Art.region(Art.ARCHITECTURE, boards[1 if section == 1 else 0])
-			_sprite(yard, panel, 4.62, Vector3(side * section * 4.5, 0.02, 2.38))
-		_cutout(yard, "flowers", 1.23, Vector3(side * 3.45, 0.02, 3.7))
-		_cutout(yard, "flowers", 1.32, Vector3(side * 8.35, 0.02, 11.98))
-	_sprite(yard, Art.region(Art.ARCHITECTURE, boards[2]), 4.35, Vector3(0, 0.03, 3.15))
-	_cutout(yard, "stall", 4.35, Vector3(-6.3, 0.03, 5.25))
-	_cutout(yard, "harvest", 1.48, Vector3(-4.38, 0.03, 6.23))
-	_cutout(yard, "well", 3.35, Vector3(6.95, 0.03, 4.78))
+		_cutout(yard, "iron_fence", 3.45, Vector3(side * 5.2, 0.02, 2.38))
+		_cutout(yard, "iron_fence", 3.45, Vector3(side * 12.2, 0.02, 2.38))
+	_sprite(yard, Art.region(Art.ARCHITECTURE, stone_steps[2]), 4.35, Vector3(0, 0.03, 3.15))
+	_cutout(yard, "dark_stall", 4.25, Vector3(-6.3, 0.03, 5.25))
+	_cutout(yard, "cursed_well", 3.25, Vector3(6.95, 0.03, 4.78))
+	_cutout(yard, "signpost", 1.95, Vector3(4.15, 0.03, 10.6))
+	# Sparse glowing lanterns / braziers along Garden walkways.
+	_cutout(yard, "signpost", 1.85, Vector3(19.0, 0.03, 14.2))
+	_cutout(yard, "iron_brazier", 0.94, Vector3(-15.5, 0.03, 13.5))
+	_cutout(yard, "iron_brazier", 0.94, Vector3(3.6, 0.03, 21.5))
 	for foot in [Vector3(-6.3, 0.75, 4.45), Vector3(6.95, 0.75, 4.45)]:
 		var body := StaticBody3D.new()
 		yard.add_child(body)
@@ -171,8 +234,8 @@ func _gap(grid: GridMap, item: String, original: Mesh, ground: float) -> PlaneMe
 	mat.set_shader_parameter("floor_y", ground)
 	mat.set_shader_parameter("corner", item == "wall_corner")
 	if _zone == Art.Zone.CASTLE:
-		mat.set_shader_parameter("lip", Color("ac8994"))
-		mat.set_shader_parameter("mist", Color("392941"))
+		mat.set_shader_parameter("lip", Color("5c4b58"))
+		mat.set_shader_parameter("mist", Color("1f1826"))
 	_keep_sky_mask(mat, original.surface_get_material(0))
 	var plane := PlaneMesh.new()
 	# Narrow sections use their own thinner safety shapes. GridMap retains
@@ -226,13 +289,91 @@ func _repaint(grid: GridMap) -> void:
 		# but keep retractable passage decoration under its moving owner.
 		var root := grid.get_parent() as Node3D if grid.name == &"Wall" else grid
 		if SCENERY.has(item):
-			_cutout(root, SCENERY[item][0], SCENERY[item][1], root.to_local(pos))
-		elif grid.name != &"B1_5Side" and _rng.randf() < (0.45 if item == "Castle wall 2m" else 0.87):
+			var chosen := _medieval_variant(SCENERY[item][0], pos)
+			var w: float = chosen[1] if chosen[1] > 0.0 else float(SCENERY[item][1])
+			_cutout(root, chosen[0], w, root.to_local(pos))
+		elif grid.name != &"B1_5Side":
 			var basis := grid.global_basis * grid.get_cell_item_basis(cell)
 			var depth := 0.55 if item == "Castle wall 2m" else 1.23
 			var foot := pos + basis.z * depth * _rng.randf_range(0.88, 1.04)
-			_bank(root, foot, _rng.randf_range(0.85, 1.65), pos)
+			var corridor_wall := grid.name in [&"Wall", &"WallsNorthSouth", &"WallsEastWest", &"Stair-Wall"]
+			if corridor_wall and _zone != Art.Zone.GARDEN and _find_nearby_omni(foot, 9.5) == null and _far_enough(_corridor_torches, foot, CORRIDOR_TORCH_SPACING_SQ):
+				_corridor_torches.append(foot)
+				var t_key := _corridor_torch_key(grid, foot)
+				var t_width := 0.92 if t_key == "iron_brazier" else (0.84 if t_key == "gothic_candelabra" else 0.78)
+				var torch_sprite := _cutout(root, t_key, t_width, root.to_local(foot + Vector3.UP * 0.04))
+				if _zone == Art.Zone.BASEMENT:
+					_tag_wall_visual_tree(torch_sprite, pos)
+			elif _rng.randf() < (0.06 if item == "Castle wall 2m" else 0.09) and _far_enough(_bank_points, foot, BANK_MIN_SPACING_SQ):
+				_bank_points.append(foot)
+				_bank(root, foot, _rng.randf_range(0.68, 1.04), pos)
 	grid.mesh_library = library
+
+
+func _corridor_torch_key(grid: GridMap, at: Vector3) -> String:
+	var h := absi(int(round(at.x * 5.0)) * 23 + int(round(at.z * 5.0)) * 13)
+	if _time_castle:
+		if grid.find_parent("F2") != null:
+			return "cyan" if h % 2 == 0 else "gothic_candelabra"
+		return "amber" if h % 2 == 0 else "gothic_candelabra"
+	if _zone == Art.Zone.CASTLE:
+		return "gothic_candelabra" if h % 2 == 0 else "iron_brazier"
+	return "iron_brazier" if h % 3 != 0 else "gothic_candelabra"
+
+
+func _tag_wall_visual_tree(node: Node, owner_cell: Vector3) -> void:
+	if node is VisualInstance3D:
+		node.set_meta("camera_wall_visual", true)
+		node.set_meta("camera_wall_cell_center", owner_cell)
+	for child in node.get_children():
+		_tag_wall_visual_tree(child, owner_cell)
+
+
+func _far_enough(points: Array[Vector3], candidate: Vector3, min_sq: float) -> bool:
+	for p in points:
+		if absf(p.y - candidate.y) < 3.0 and Vector2(p.x - candidate.x, p.z - candidate.z).length_squared() < min_sq:
+			return false
+	return true
+
+
+func _is_pure_visual_clutter(node: Node3D) -> bool:
+	if node is DecorProp:
+		return node.collision_size == Vector3.ZERO
+	for child in node.find_children("*", "CollisionObject3D", true, false):
+		return false
+	var parent := node.get_parent()
+	if parent != null and parent.get_node_or_null("Collision") != null:
+		return false
+	return true
+
+
+func _medieval_variant(key: String, at: Vector3) -> Array:
+	var h := absi(int(round(at.x * 7.0)) * 31 + int(round(at.z * 7.0)) * 17)
+	match key:
+		"pillar":
+			if _zone == Art.Zone.CASTLE:
+				return ["gargoyle", 1.5] if h % 3 == 0 else ["chained_column", 1.38]
+			if _zone == Art.Zone.BASEMENT:
+				return ["gargoyle", 1.48] if h % 4 == 0 else ["chained_column", 1.32]
+		"weapons":
+			return ["armor_stand", 1.15] if h % 2 == 0 else ["weapon_rack", 1.42]
+		"rubble":
+			if _zone == Art.Zone.BASEMENT and h % 4 == 0:
+				return ["gibbet", 1.35]
+		"desk":
+			if _zone == Art.Zone.CASTLE and h % 3 == 0:
+				return ["reliquary", 1.38]
+		"feast":
+			if _zone == Art.Zone.BASEMENT and h % 3 == 0:
+				return ["sarcophagus", 1.65]
+		"bed":
+			if _zone == Art.Zone.BASEMENT:
+				match h % 4:
+					0: return ["sarcophagus", 1.68]
+					1: return ["gibbet", 1.48]
+					2: return ["weapon_rack", 1.72]
+					_: return ["armor_stand", 1.38]
+	return [key, -1.0]
 
 
 func _bank(root: Node3D, at: Vector3, width: float, owner_cell: Vector3) -> void:
@@ -240,6 +381,21 @@ func _bank(root: Node3D, at: Vector3, width: float, owner_cell: Vector3) -> void
 	var index: int = group[_rng.randi_range(0, group.size() - 1)]
 	var sprite := _sprite(root, Art.region(Art.RIM, Art.BANK[index]), width, root.to_local(at + Vector3.UP * 0.06))
 	sprite.flip_h = _rng.randf() < 0.5
+	sprite.modulate = _zone_tint() * RIM_GLOOM
+	_rim_sprites[sprite] = true
+	if index == 9:
+		# Subtle dim smoldering ember glow on rim ash bowls without extra OmniLight slots.
+		var ember := _make_glow_sprite(_glow_tex, width * 0.68, Color(1.0, 0.42, 0.14, 0.60))
+		var ember_y := sprite.texture.get_height() * sprite.pixel_size * 0.60
+		ember.offset = Vector2(0.0, ember_y / ember.pixel_size)
+		ember.position = Vector3(0.0, 0.0, 0.01)
+		sprite.add_child(ember)
+		_flickers.append({
+			"light": null, "halo": ember, "pool": null,
+			"base_energy": 0.0, "color": Color(1.0, 0.42, 0.14),
+			"amp": 0.22, "phase": _rng.randf() * TAU, "speed": _rng.randf_range(4.2, 6.4),
+			"halo_base": 0.60, "pool_base": 0.0,
+		})
 	if _zone == Art.Zone.BASEMENT:
 		sprite.set_meta("camera_wall_visual", true)
 		sprite.set_meta("camera_wall_cell_center", owner_cell)
@@ -312,11 +468,7 @@ func _dress(node: Node3D) -> void:
 		item = node.model.resource_path.get_file().get_basename()
 		model = node._built.get_child(0)
 	if item == "checkpoint" and node.has_node("PillarVisual/Runes"):
-		var stone := node.get_node("PillarVisual") as MeshInstance3D
-		if stone.visible:
-			stone.hide()
-			var icon := _cutout(node, "checkpoint", 2.1)
-			_runes[icon] = stone.get_node("Runes").material_override
+		# Checkpoints natively render the unified Space Castle crystal visual.
 		return
 	if item == "bed_floor":
 		model.hide()
@@ -340,34 +492,60 @@ func _dress(node: Node3D) -> void:
 			return
 		if (node.position.z < 3 or node.position.z > 37) and (absf(node.position.x-8) < 3 or absf(node.position.x-56) < 3):
 			return
-		_bank(node, node.global_position, _rng.randf_range(1.1, 2.05), node.global_position)
+		if _rng.randf() < 0.24 and _far_enough(_bank_points, node.global_position, HEDGE_MIN_SPACING_SQ):
+			_bank_points.append(node.global_position)
+			_bank(node, node.global_position, _rng.randf_range(0.82, 1.25), node.global_position)
 		return
 	elif item == "bush":
-		width = 4.95 if node.name in ["Bush04", "Bush05"] else 3.95
+		width = 4.25 if node.name in ["Bush04", "Bush05"] else 3.45
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.hide()
 	if model is MeshInstance3D:
 		model.layers = 0
 	if key in ["banner", "torch", "weapons"]:
-		if key == "banner":
-			return
 		var base := 9.0 if node.find_parent("F2") else 1.0
 		var foot := Vector3(node.global_position.x, base + 0.075, node.global_position.z)
 		var normal := node.global_basis.z.normalized()
 		foot += Vector3(normal.x, 0, normal.z) * 0.83
+		if key == "banner":
+			if _rng.randf() < 0.24 and _far_enough(_banner_points, foot, BANNER_MIN_SPACING_SQ):
+				_banner_points.append(foot)
+				_cutout(node, "war_banner", 1.28, node.to_local(foot))
+			return
 		if key == "torch":
-			key = "amber" if _time_castle else "brazier"
+			var has_authored_light := _find_nearby_omni(foot, 2.2) != null
+			if not has_authored_light and _is_pure_visual_clutter(node) and not _far_enough(_clutter_points, foot, CLUTTER_MIN_SPACING_SQ):
+				return
+			_clutter_points.append(foot)
+			if _time_castle:
+				key = "amber" if _rng.randf() < 0.5 else "gothic_candelabra"
+				width = 0.86 if key == "gothic_candelabra" else width
+			else:
+				key = "iron_brazier" if _rng.randf() < 0.6 else "gothic_candelabra"
+				width = 0.92 if key == "iron_brazier" else 0.84
+		elif key == "weapons":
+			var w_var := _medieval_variant("weapons", foot)
+			key = w_var[0]
+			width = w_var[1]
 		_cutout(node, key, width, node.to_local(foot))
 		return
+	if key in ["rubble", "chair", "stool", "iron_fence"] and _is_pure_visual_clutter(node):
+		if _rng.randf() > 0.38 or not _far_enough(_clutter_points, node.global_position, CLUTTER_MIN_SPACING_SQ):
+			return
+		_clutter_points.append(node.global_position)
 	if _time_castle:
 		TimeArt.dress(self, node, item, key, width)
 	else:
+		var chosen := _medieval_variant(key, node.global_position)
+		if chosen[1] > 0.0:
+			key = chosen[0]
+			width = chosen[1]
 		_cutout(node, key, width)
 
 
 func _cutout(parent: Node3D, key: String, width: float, pos := Vector3.ZERO) -> Sprite3D:
 	if key == "pillar" and _zone == Art.Zone.CASTLE:
-		key = "column"
+		key = "chained_column"
 	var texture := TimeArt.texture(key) if _time_castle and TimeArt.PARTS.has(key) else Art.prop(key)
 	var sprite := _sprite(parent, texture, width, pos)
 	var shadow := Sprite3D.new()
@@ -378,7 +556,99 @@ func _cutout(parent: Node3D, key: String, width: float, pos := Vector3.ZERO) -> 
 	shadow.scale.z = 0.54
 	shadow.position.y = 0.025
 	_sprites.append(sprite)
+	if LIGHT_FIXTURES.has(key):
+		_attach_fixture_light(sprite, key, width)
 	return sprite
+
+
+func _find_nearby_omni(world_pos: Vector3, max_dist: float) -> OmniLight3D:
+	var best: OmniLight3D = null
+	var best_sq := max_dist * max_dist
+	for light in _stage_omnis:
+		if not is_instance_valid(light):
+			continue
+		var d := light.global_position - world_pos
+		if absf(d.y) > 3.2:
+			continue
+		var sq := d.x * d.x + d.z * d.z
+		if sq < best_sq:
+			best_sq = sq
+			best = light
+	return best
+
+
+func _make_glow_sprite(tex: Texture2D, world_size: float, tint_color: Color, flat := false) -> Sprite3D:
+	var glow := Sprite3D.new()
+	glow.texture = tex
+	glow.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	glow.pixel_size = world_size / float(tex.get_width())
+	glow.billboard = BaseMaterial3D.BILLBOARD_DISABLED if flat else BaseMaterial3D.BILLBOARD_ENABLED
+	if flat:
+		glow.axis = Vector3.AXIS_Y
+	glow.shaded = false
+	glow.no_depth_test = false
+	glow.render_priority = 2 if not flat else 1
+	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.albedo_texture = tex
+	mat.albedo_color = tint_color
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED if flat else BaseMaterial3D.BILLBOARD_ENABLED
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	glow.material_override = mat
+	return glow
+
+
+func _attach_fixture_light(sprite: Sprite3D, key: String, width: float) -> void:
+	var cfg: Array = LIGHT_FIXTURES[key]
+	var color: Color = cfg[0]
+	var base_energy: float = float(cfg[1])
+	var omni_range: float = float(cfg[2])
+	var height := sprite.texture.get_height() * sprite.pixel_size
+	var flame_x := width * float(cfg[4])
+	var flame_y := height * float(cfg[3])
+	_lit_sprites[sprite] = true
+	sprite.modulate = Color(1.08, 1.02, 0.96)
+	var halo := _make_glow_sprite(_glow_tex, float(cfg[5]), Color(color.r, color.g, color.b, 0.96), false)
+	# Use billboard-space offset so the glow stays pixel-locked onto the flame at any camera pitch.
+	halo.offset = Vector2(flame_x / halo.pixel_size, flame_y / halo.pixel_size)
+	halo.position = Vector3(0.0, 0.0, 0.02)
+	sprite.add_child(halo)
+	var pool := _make_glow_sprite(_pool_tex, float(cfg[6]), Color(color.r, color.g, color.b, 0.78), true)
+	pool.position = Vector3(flame_x, 0.045, 0.0)
+	sprite.add_child(pool)
+	var world_pos := sprite.global_position + Vector3(flame_x, flame_y, 0.0)
+	var light := _find_nearby_omni(world_pos, 2.2)
+	if light == null:
+		light = OmniLight3D.new()
+		light.name = "FixtureLight"
+		light.shadow_enabled = false
+		light.omni_attenuation = 1.4
+		sprite.add_child(light)
+		light.position = Vector3(flame_x, maxf(1.25, flame_y * 0.8), 0.35)
+		_stage_omnis.append(light)
+	else:
+		base_energy = maxf(base_energy, light.light_energy * 2.0)
+		omni_range = maxf(omni_range, light.omni_range * 1.2)
+	light.set_meta("light_boosted", true)
+	light.light_color = color
+	light.omni_range = omni_range
+	var night_mult := 1.26 if GameManager.is_night() else 1.0
+	light.light_energy = base_energy * night_mult
+	_flickers.append({
+		"light": light, "halo": halo, "pool": pool,
+		"base_energy": base_energy, "color": color,
+		"amp": float(cfg[7]), "phase": _rng.randf() * TAU, "speed": _rng.randf_range(4.8, 7.6),
+		"halo_base": 0.96, "pool_base": 0.78,
+	})
+
+
+func _zone_tint() -> Color:
+	var base: Color = ZONE_TINT[_zone]
+	return base * 0.86 if GameManager.is_night() else base
 
 
 func _sprite(parent: Node3D, texture: Texture2D, width: float, pos: Vector3) -> Sprite3D:
@@ -391,19 +661,48 @@ func _sprite(parent: Node3D, texture: Texture2D, width: float, pos: Vector3) -> 
 	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	sprite.alpha_scissor_threshold = 0.5
+	sprite.modulate = _zone_tint()
 	parent.add_child(sprite)
 	sprite.position = pos
 	sprite.global_basis = Basis.IDENTITY
+	_all_sprites.append(sprite)
 	return sprite
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	for glow: Sprite3D in _gate_glows:
 		glow.modulate.a = (_gate_glows[glow] as MagicDoorwayVisual).energy()
+	_flicker_time += delta
+	var night := GameManager.is_night()
+	var night_boost := 1.24 if night else 1.0
+	for entry: Dictionary in _flickers:
+		var t: float = _flicker_time * float(entry.speed) + float(entry.phase)
+		var wave := 0.65 * sin(t) + 0.35 * sin(t * 2.37 + 1.1)
+		var mult := 1.0 + wave * float(entry.amp)
+		var light := entry.light as OmniLight3D
+		if is_instance_valid(light):
+			light.light_energy = float(entry.base_energy) * night_boost * mult
+		var halo := entry.halo as Sprite3D
+		if is_instance_valid(halo):
+			var mat := halo.material_override as StandardMaterial3D
+			var c: Color = entry.color
+			mat.albedo_color = Color(c.r, c.g, c.b, clampf(float(entry.halo_base) * night_boost * mult, 0.25, 1.0))
+		var pool := entry.pool as Sprite3D
+		if is_instance_valid(pool):
+			var pmat := pool.material_override as StandardMaterial3D
+			var pc: Color = entry.color
+			pmat.albedo_color = Color(pc.r, pc.g, pc.b, clampf(float(entry.pool_base) * night_boost * mult, 0.18, 0.92))
 	var player := get_parent().get_node_or_null("Player") as Node3D
 	var camera := get_viewport().get_camera_3d()
 	if not player or not camera:
 		return
+	var tint := _zone_tint()
+	if night != _last_night:
+		_last_night = night
+		for s in _all_sprites:
+			if is_instance_valid(s) and not _runes.has(s) and not _lit_sprites.has(s) and not _gate_glows.has(s):
+				var c := tint * RIM_GLOOM if _rim_sprites.has(s) else tint
+				s.modulate = Color(c.r, c.g, c.b, s.modulate.a)
 	var eye := camera.global_basis
 	var target := player.global_position + Vector3.UP * 0.85
 	for sprite in _sprites:
@@ -417,8 +716,11 @@ func _process(_delta: float) -> void:
 			fade = absf(diff.dot(eye.x)) < size.x * 0.5 + 0.25 and y > -0.3 and y < size.y + 0.3
 		if _runes.has(sprite):
 			var active: float = _runes[sprite].get_shader_parameter("active_mix")
-			sprite.modulate = Color(0.56, 0.57, 0.72).lerp(Color.WHITE, active)
+			var base_rune := Color(0.46, 0.48, 0.62).lerp(Color(0.92, 0.94, 1.0), active)
+			sprite.modulate = Color(base_rune.r, base_rune.g, base_rune.b, 0.28 if fade else 1.0)
+		elif _lit_sprites.has(sprite):
+			sprite.modulate = Color(1.08, 1.02, 0.96, 0.28 if fade else 1.0)
+		else:
+			sprite.modulate = Color(tint.r, tint.g, tint.b, 0.28 if fade else 1.0)
 		if fade != (sprite.alpha_cut == SpriteBase3D.ALPHA_CUT_DISABLED):
 			sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if fade else SpriteBase3D.ALPHA_CUT_DISCARD
-		if fade or sprite.modulate.a < 1.0:
-			sprite.modulate.a = 0.28 if fade else 1.0

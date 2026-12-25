@@ -39,6 +39,7 @@ static func prop(parent: Node3D, key: String, at: Vector3, width: float) -> Spri
 	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sprite.offset.y = sprite.texture.get_height() * 0.5
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	sprite.modulate = Color(0.80, 0.78, 0.86)
 	sprite.position = at
 	parent.add_child(sprite)
 	return sprite

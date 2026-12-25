@@ -1,9 +1,9 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled;
 
-uniform vec3 lip : source_color = vec3(0.36, 0.4, 0.52);
-uniform vec3 abyss : source_color = vec3(0.036, 0.022, 0.077);
-uniform vec3 mist : source_color = vec3(0.12, 0.105, 0.23);
+uniform vec3 lip : source_color = vec3(0.24, 0.26, 0.33);
+uniform vec3 abyss : source_color = vec3(0.022, 0.018, 0.042);
+uniform vec3 mist : source_color = vec3(0.075, 0.070, 0.135);
 uniform float floor_y;
 uniform bool mask_ascent;
 uniform vec2 sky_x_bounds;

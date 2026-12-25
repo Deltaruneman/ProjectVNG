@@ -74,6 +74,7 @@ signal stage_changed(stage: Stage)
 const MAIN_MENU := "res://ui/main_menu.tscn"
 const SCENE_LOADING := preload("res://ui/scene_loading.gd")
 const WORLD_CYCLE := preload("res://scripts/world_cycle.gd")
+const CHECKPOINTS := preload("res://scripts/checkpoint_registry.gd")
 signal world_cycle_changed
 var _cycle_save_elapsed := 0.0
 
@@ -389,9 +390,13 @@ func register_stage(stage: Stage) -> void:
 				pending_spawn = checkpoint_id
 	if player_health > 0:
 		stage.player.health = player_health
+	var arrived_spawn := pending_spawn
 	if pending_spawn != "":
 		stage.place_player_at(pending_spawn)
 		pending_spawn = ""
+	var recorded_visit := CHECKPOINTS.record_stage_visit(flags, stage.scene_file_path, arrived_spawn, stage.player.global_position.y)
+	if recorded_visit and SaveSystem.has_save() and not has_checkpoint_conflict():
+		save_game()
 	stage_changed.emit(stage)
 	_restore_thrown_weapon.call_deferred(stage)
 
@@ -503,10 +508,23 @@ func set_checkpoint(stage_path: String, id: String) -> bool:
 		return true
 	checkpoint_stage = stage_path
 	checkpoint_id = id
+	CHECKPOINTS.record_visited(flags, stage_path, id)
 	_heal_checkpoint_player()
 	_checkpoint_progress = _capture_checkpoint_progress()
 	save_game()
 	return true
+
+
+func record_visited_checkpoint(stage_path: String, id: String, persist: bool = true) -> bool:
+	var changed := CHECKPOINTS.record_visited(flags, stage_path, id)
+	if changed and persist and SaveSystem.has_save() and not has_checkpoint_conflict():
+		save_game()
+	return changed
+
+
+func visited_checkpoints() -> Array[Dictionary]:
+	var current_path := current_stage.scene_file_path if is_instance_valid(current_stage) else ""
+	return CHECKPOINTS.available_destinations(flags, checkpoint_stage, checkpoint_id, current_path)
 
 
 func _heal_checkpoint_player() -> void:

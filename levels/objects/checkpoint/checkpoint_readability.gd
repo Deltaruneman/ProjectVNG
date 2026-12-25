@@ -3,9 +3,11 @@ extends Node
 const FADED_ALPHA := 0.28
 const FOOT_SIZE := Vector3(2.15, 1.2, 2.05)
 const TRIGGER_SIZE := Vector3(3.2, 2.0, 3.2)
+const CRYSTAL_BOUNDS := AABB(Vector3(-1.05, 0.0, -0.7), Vector3(2.1, 3.05, 1.4))
 var _point: Node3D
 var _stage: Stage
 var _stone: MeshInstance3D
+var _crystal: Sprite3D
 var _runes: ShaderMaterial
 var _original: Material
 var _faded: StandardMaterial3D
@@ -15,6 +17,7 @@ var _labels: Dictionary = {}
 func _ready() -> void:
 	_point = get_parent() as Node3D
 	_stone = _point.get_node("PillarVisual") as MeshInstance3D
+	_crystal = _point.get_node_or_null("CrystalVisual") as Sprite3D
 	_runes = _point.get_node("PillarVisual/Runes").material_override as ShaderMaterial
 	for child in _point.get_children():
 		if child is Label3D: _labels[child] = child.position
@@ -46,17 +49,18 @@ func _process(delta: float) -> void:
 	_apply_alpha()
 
 func _occludes_player() -> bool:
-	if not is_instance_valid(_stage) or not is_instance_valid(_stage.player) or not _point.is_visible_in_tree() or not _stone.is_visible_in_tree():
+	var visual: VisualInstance3D = _crystal if is_instance_valid(_crystal) and _crystal.is_visible_in_tree() else _stone
+	if not is_instance_valid(_stage) or not is_instance_valid(_stage.player) or not _point.is_visible_in_tree() or not is_instance_valid(visual) or not visual.is_visible_in_tree():
 		return false
 	var camera := get_viewport().get_camera_3d()
-	if camera == null or _stage.player.health <= 0.0 or (_stone.layers & camera.cull_mask) == 0:
+	if camera == null or _stage.player.health <= 0.0 or (visual.layers & camera.cull_mask) == 0:
 		return false
 	var rig := camera.get_parent() as CameraRig
 	if rig != null and rig.target != _stage.player:
 		return false
-	var inverse := _stone.global_transform.affine_inverse()
+	var inverse := visual.global_transform.affine_inverse()
 	var origin := inverse * camera.global_position
-	var bounds := _stone.mesh.get_aabb().grow(0.04)
+	var bounds := CRYSTAL_BOUNDS if visual == _crystal else _stone.mesh.get_aabb().grow(0.04)
 	var actor := _stage.player.global_position
 	var right := camera.global_basis.x * 0.25
 	var anchors: Array[Vector3] = [actor + Vector3.UP * 0.35, actor + Vector3.UP * 1.1,
@@ -67,15 +71,18 @@ func _occludes_player() -> bool:
 	return false
 
 func _apply_alpha() -> void:
-	if not is_instance_valid(_stone): return
-	if _alpha >= 1.0:
-		_stone.material_override = _original
-	else:
-		var color := _faded.albedo_color
-		color.a = _alpha
-		_faded.albedo_color = color
-		_stone.material_override = _faded
-	_runes.set_shader_parameter("visibility_alpha", _alpha)
+	if is_instance_valid(_point) and _point.has_method("set_readability_alpha"):
+		_point.call("set_readability_alpha", _alpha)
+	if is_instance_valid(_stone):
+		if _alpha >= 1.0:
+			_stone.material_override = _original
+		else:
+			var color := _faded.albedo_color
+			color.a = _alpha
+			_faded.albedo_color = color
+			_stone.material_override = _faded
+	if is_instance_valid(_runes):
+		_runes.set_shader_parameter("visibility_alpha", _alpha)
 	for label: Label3D in _labels:
 		if is_instance_valid(label):
 			label.position = _labels[label] + Vector3.UP * (2.0 if _alpha < 1.0 else 0.0)

@@ -9,7 +9,8 @@ static func build(book) -> void:
 	book._description_scroll.show()
 	var data: Dictionary=POWERS.DATA[book._divine_selection]
 	book._description_title.text=data.name
-	book._description_body.text="Thể lực %d · Hồi %d giây\n\n%s\n\nChọn biểu tượng trên pháp trận để xem. Mang theo một Thần lực và dùng bằng phím Thần lực trong điều khiển." % [data.cost,data.cooldown,data.text]
+	var cost_text := "Miễn phí thể lực" if int(data.cost) <= 0 else "Thể lực %d" % int(data.cost)
+	book._description_body.text="%s · Hồi %d giây\n\n%s\n\nChọn biểu tượng trên pháp trận để xem. Mang theo một Thần lực và dùng bằng phím Thần lực trong điều khiển." % [cost_text,data.cooldown,data.text]
 	book._description_scroll.scroll_vertical=0
 	book._confirm_button.show()
 	var busy: bool=is_instance_valid(GameManager.current_stage) and (GameManager.current_stage.player.time_core.active or GameManager.current_stage.player.astral_power.active)

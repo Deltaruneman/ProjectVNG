@@ -110,8 +110,6 @@ func _build() -> void:
 	Art.prop($Islands,"isle",Vector3(42,-2,-16),10)
 	$WestCheckpoint.position = Vector3(-5,1,35)
 	$WestCheckpoint.id = "space_crystal" if region==0 else "space_region_%d_crystal" % region
-	$WestCheckpoint/PillarVisual.hide()
-	Art.prop($Islands,"crystal",$WestCheckpoint.position,2.3)
 
 
 func _label(at: Vector3, title: String) -> void:

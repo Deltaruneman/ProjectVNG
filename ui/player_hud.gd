@@ -881,10 +881,10 @@ func _refresh_skill_bar() -> void:
 	_core_badge.visible = not id.is_empty() and core.unlocked() and not _skill_tree_is_open
 	if _core_badge.visible:
 		_core_badge.position = _stamina_bar.position + Vector2(1, 10 if not _using_mobile_hud else 43)
-		var ready: bool = player.stamina >= core.COST
-		var status := "%d TL" % int(core.COST) if ready else "Thiếu TL"
+		var ready: bool = core.COST <= 0.0 or player.stamina >= core.COST
+		var status := "Sẵn sàng" if core.COST <= 0.0 else ("%d TL" % int(core.COST) if ready else "Thiếu TL")
 		if core.active:
-			status = "%.1f s" % core.remaining
+			status = "Đang chọn" if id=="astral" else "%.1f s" % core.remaining
 		elif maxf(player.time_core.cooldown,player.astral_power.cooldown) > 0:
 			status = "%d s" % ceili(maxf(player.time_core.cooldown,player.astral_power.cooldown))
 		_core_badge.text = "[%s] %s · %s" % [_input_hint("core_of_time", true), powers.DATA[id].name, status]

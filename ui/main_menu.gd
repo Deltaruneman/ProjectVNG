@@ -500,7 +500,7 @@ func _checkpoint_short_name() -> String:
 	if GameManager.checkpoint_id in ["b1_start", "f1_start"]: return "B1 · Lối vào tầng hầm"
 	if GameManager.checkpoint_id in ["b2_start", "f2_start"]: return "B2 · Tầng hầm sâu"
 	if GameManager.checkpoint_id in ["b3_start", "f3_start"]: return "B3 · Phòng kẻ canh giữ"
-	return "điểm bắt đầu" if GameManager.checkpoint_id.is_empty() else GameManager.checkpoint_id.replace("_", " ")
+	return preload("res://scripts/checkpoint_registry.gd").display_name(GameManager.checkpoint_stage, GameManager.checkpoint_id)
 
 func _continue_game() -> void:
 	if _starting or continue_button.disabled: return

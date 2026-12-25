@@ -37,12 +37,12 @@ void fragment() {
 	}
 	float covered = 1.0 - smoothstep(0.05, 0.95, shown);
 	float cloud = exploration_cloud(world_position.xz);
-	vec3 mist = vec3(0.94, 0.97, 1.0);
+	vec3 mist = vec3(0.68, 0.72, 0.80);
 	ALBEDO = mix(surface.rgb, mist, covered * cloud * 0.08);
-	EMISSION = mist * covered * cloud * 0.035;
+	EMISSION = mist * covered * cloud * 0.028;
 	if (paving) {
-		ALBEDO *= 0.74;
-		EMISSION += surface.rgb * 0.32;
+		ALBEDO *= 0.80;
+		EMISSION += surface.rgb * 0.24;
 		SPECULAR = 0.0;
 	}
 	ROUGHNESS = floor_roughness;

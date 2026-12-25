@@ -4,6 +4,7 @@ extends InteractiveArea3D
 @export var id := ""
 const ACTIVE_TINT := Color(0.45, 1.0, 0.65)
 var _feedback_seconds := 0.0
+var _activated_this_visit := false
 @onready var _sprite: AnimatedSprite3D = $AnimatedSprite3D
 @onready var _feedback: Label3D = $ActivationFeedback
 
@@ -11,23 +12,40 @@ var _feedback_seconds := 0.0
 func _ready() -> void:
 	add_to_group("spawn_points")
 	super._ready()
-	interacted.connect(_activate)
+	set_process_unhandled_input(false)
+	_prompt.visible = false
 	_refresh_marker()
 
 
+func _on_body_entered(_body: Node3D) -> void:
+	set_process_unhandled_input(false)
+	_prompt.visible = false
+	interaction_available.emit()
+
+
+func _on_body_exited(_body: Node3D) -> void:
+	set_process_unhandled_input(false)
+	_prompt.visible = false
+	interaction_unavailable.emit()
+
+
 func _process(delta: float) -> void:
+	set_process_unhandled_input(false)
+	_prompt.visible = false
 	var eligible := _someone_can_interact()
-	set_process_unhandled_input(eligible)
-	_prompt.visible = eligible
+	if not eligible:
+		_activated_this_visit = false
+	elif not _activated_this_visit:
+		_activated_this_visit = true
+		_activate()
+		interacted.emit()
 	_feedback_seconds = maxf(0.0, _feedback_seconds - delta)
 	_feedback.visible = _feedback_seconds > 0.0 and _is_current()
 	_refresh_marker()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_echo():
-		return
-	super._unhandled_input(event)
+func _unhandled_input(_event: InputEvent) -> void:
+	pass
 
 
 func _someone_can_interact() -> bool:

@@ -12,14 +12,14 @@ void fragment() {
 	vec2 edge = min(fract(cell), 1.0-fract(cell));
 	float grout = min(edge.x,edge.y);
 	float noise = fract(sin(dot(floor(cell),vec2(24.02,19.03)))*127.43);
-	vec3 tile = kind == 3 ? vec3(0.25,0.1,0.28) : vec3(0.21,0.225,0.37);
+	vec3 tile = kind == 3 ? vec3(0.18,0.08,0.22) : vec3(0.15,0.16,0.27);
 	vec3 c = tile * (0.91+noise*0.18);
 	if (grout < 0.035) c *= 0.52;
-	else if (grout < 0.063) c *= 1.18;
+	else if (grout < 0.063) c *= 1.15;
 	float d = kind > 1 ? span.x*0.5 - length((UV-0.5)*span) : min(min(UV.x,1.0-UV.x)*span.x,min(UV.y,1.0-UV.y)*span.y);
 	if(d < 0.0) discard;
-	vec3 gold = vec3(0.90,0.64,0.32);
-	vec3 light = kind == 3 ? vec3(1.0,0.3,0.64) : vec3(0.31,0.88,0.96);
+	vec3 gold = vec3(0.64,0.47,0.25);
+	vec3 light = kind == 3 ? vec3(0.74,0.25,0.48) : vec3(0.26,0.62,0.72);
 	if(kind == 1) {
 		c *= vec3(0.76,0.68,0.92);
 		if(d > 0.32 && d < 0.46) c = gold;

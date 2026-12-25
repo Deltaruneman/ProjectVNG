@@ -21,25 +21,37 @@ static func texture(key: String) -> AtlasTexture:
 
 static func dress(art: Node, node: Node3D, item: String, key: String, width: float) -> void:
 	var upper := node.find_parent("F2") != null
+	var h := absi(int(round(node.global_position.x * 7.0)) * 31 + int(round(node.global_position.z * 7.0)) * 17)
 	match key:
 		"pillar":
-			key = "moon_column" if upper else "sun_column"
-			width = 1.55
+			if h % 3 == 0:
+				key = "gargoyle"
+				width = 1.48
+			elif h % 3 == 1:
+				key = "chained_column"
+				width = 1.38
+			else:
+				key = "moon_column" if upper else "sun_column"
+				width = 1.55
 		"shelf":
-			key = "long_clock" if node.name == &"Shelves1" else "sand"
+			key = "long_clock" if node.name == &"Shelves1" else ("reliquary" if h % 2 == 0 else "sand")
+			if key == "reliquary":
+				width = 1.45
 		"feast":
 			key = "bench"
 		"bed":
 			key = {"Bed1": "telescope", "Bed2": "cabinet", "Bed3": "orrery"}.get(node.name, "telescope")
 			width = 2.15
 		"desk":
-			key = "cabinet"
+			key = "reliquary" if h % 2 == 0 else "cabinet"
+			if key == "reliquary":
+				width = 1.45
 		"rubble":
 			key = "scrap"
 		"barrel":
 			if item == "keg_decorated":
-				key = "orrery" if upper else "sand"
-				width = 1.65
+				key = "armor_stand" if h % 2 == 0 else ("orrery" if upper else "sand")
+				width = 1.25 if key == "armor_stand" else 1.65
 	var sprite: Sprite3D = art._cutout(node, key, width)
 	if (key == "bench" and node.position.x > 90) or (key == "telescope" and node.name == &"Bed4"):
 		sprite.flip_h = true
@@ -60,8 +72,9 @@ static func install(art: Node, stage: Node3D) -> void:
 	_inlay(upper, "moon", 8, 23.5, 6)
 	for x in [22, 54, 90]:
 		_inlay(upper, "moon", x, 32, 10.5)
+	for x in [22, 90]:
 		for side in [-1, 1]:
-			art._cutout(upper, "cyan", 0.92, Vector3(x + side * 5, 1.04, 3.25))
+			art._cutout(upper, "gothic_candelabra", 0.88, Vector3(x + side * 5, 1.04, 3.25))
 	_inlay(upper, "carpet", 90, 6.5, 5)
 
 
@@ -72,7 +85,7 @@ static func _inlay(deck: Node3D, key: String, x: float, z: float, width: float, 
 	dial.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	dial.axis = Vector3.AXIS_Y
 	dial.pixel_size = width / dial.texture.get_width()
-	dial.modulate = Color(0.91, 0.84, 0.81, 0.68 if width > 8 else 0.88)
+	dial.modulate = Color(0.56, 0.52, 0.55, 0.52 if width > 8 else 0.68)
 	dial.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	deck.add_child(dial)
 	dial.position = Vector3(x, y, z)
@@ -80,7 +93,7 @@ static func _inlay(deck: Node3D, key: String, x: float, z: float, width: float, 
 		return
 	var metal := StandardMaterial3D.new()
 	metal.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	metal.albedo_color = Color("ffdc93") if key == "sun" else Color("8fe4ea")
+	metal.albedo_color = Color("b5915a") if key == "sun" else Color("5f8b96")
 	for minute in [false, true]:
 		var pivot := Node3D.new()
 		dial.add_child(pivot)

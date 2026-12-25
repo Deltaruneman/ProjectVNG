@@ -49,6 +49,8 @@ func _physics_process(_delta: float) -> void:
 	if level != _level:
 		_level = level
 		_apply()
+		if _level >= 1:
+			GameManager.record_visited_checkpoint(scene_file_path, "castle_f2_start")
 
 
 ## Tầng player đang đứng (0 = F1).

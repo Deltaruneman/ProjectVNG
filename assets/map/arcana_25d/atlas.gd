@@ -7,12 +7,23 @@ const PROPS := preload("props.png")
 const HORIZONS := preload("horizons.png")
 const DETAILS := preload("details.png")
 const RIM := preload("rim.png")
+const MEDIEVAL := preload("medieval_props.png")
 const BANK := [
-	Rect2(6,44,300,265), Rect2(320,82,293,228), Rect2(644,94,268,213), Rect2(963,50,260,259),
-	Rect2(11,370,285,235), Rect2(323,393,294,215), Rect2(640,397,287,214), Rect2(951,368,295,244),
-	Rect2(12,666,296,245), Rect2(335,660,263,257), Rect2(640,649,277,265), Rect2(954,667,288,237),
-	Rect2(2,979,299,245), Rect2(320,963,292,255), Rect2(631,993,293,227), Rect2(945,1040,312,184)
+	Rect2(44,58,163,159), Rect2(321,52,129,166), Rect2(558,51,165,167), Rect2(811,67,171,151),
+	Rect2(38,344,181,116), Rect2(290,340,186,123), Rect2(545,323,186,142), Rect2(801,316,188,149),
+	Rect2(43,563,171,162), Rect2(310,607,148,116), Rect2(569,565,142,163), Rect2(804,553,183,173),
+	Rect2(45,807,170,179), Rect2(291,828,188,153), Rect2(552,845,176,125), Rect2(822,815,146,166)
 ]
+const MEDIEVAL_PROPS := {
+	"gibbet": Rect2(61,26,122,209), "gargoyle": Rect2(310,36,148,199),
+	"gothic_candelabra": Rect2(598,35,83,201), "war_banner": Rect2(832,24,128,212),
+	"armor_stand": Rect2(77,284,101,206), "sarcophagus": Rect2(326,286,115,203),
+	"dead_tree": Rect2(539,283,201,208), "ruined_arch": Rect2(793,284,206,207),
+	"weapon_rack": Rect2(49,542,158,205), "cursed_well": Rect2(307,542,171,205),
+	"iron_brazier": Rect2(597,582,86,166), "dark_stall": Rect2(803,542,186,205),
+	"signpost": Rect2(57,796,142,202), "reliquary": Rect2(327,828,114,171),
+	"iron_fence": Rect2(538,871,204,128), "chained_column": Rect2(857,795,78,204),
+}
 
 enum Zone { BASEMENT, GARDEN, CASTLE, SUMMIT }
 const ZONES := {
@@ -31,10 +42,10 @@ const EXTRA := {
 	"rubble": Rect2(24,1028,269,191), "ivy_portal": Rect2(332,957,276,273),
 	"battlement": Rect2(657,1014,253,209), "lectern": Rect2(986,963,223,271)
 }
-# Summit repeats between tile centers so the gold intersections stay whole.
+# Four seamless dark medieval quadrants in grounds.png (1024x1024).
 const FLOORS := [
-	Rect2(1, 1, 625, 625), Rect2(628, 1, 625, 625),
-	Rect2(1, 628, 625, 625), Rect2(705, 707, 470, 468)
+	Rect2(2, 2, 508, 508), Rect2(514, 2, 508, 508),
+	Rect2(2, 514, 508, 508), Rect2(514, 514, 508, 508)
 ]
 const WALLS := [
 	[Rect2(64,89,418,182), Rect2(559,89,418,182), Rect2(1074,86,404,185)],
@@ -71,6 +82,8 @@ static func region(sheet: Texture2D, rect: Rect2) -> AtlasTexture:
 	return result
 
 static func prop(key: String) -> AtlasTexture:
+	if MEDIEVAL_PROPS.has(key):
+		return region(MEDIEVAL, MEDIEVAL_PROPS[key])
 	if EXTRA.has(key):
 		return region(DETAILS, EXTRA[key])
 	if FEATURES.has(key):

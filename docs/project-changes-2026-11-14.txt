@@ -5,6 +5,29 @@ Consolidated from the cumulative implementation log and the complete basement un
 
 # Implementation changelog
 
+## Dark Medieval Map Decoration Retheme, Corridor Torches & Actor/Player Dynamic Lighting (2026-12-25, reapplied on 32165f44)
+
+Reapplied all dark medieval map decoration, sparsity, corridor torch, +100% lighting, Basement dungeon bed replacement, actor environment shading, Player light source, and dynamic directional enemy shadow changes cleanly on top of pulled commit `32165f44` (preserving the new B3 garden gate visual `_garden_gate` / `_gate_glows` in `map_art.gd` and original `horizons.png`). No `.tscn` geometry, physics colliders, navigation footprints, combat/enemy/player gameplay logic, mesh-library generators, or `.godot/uid_cache.bin` were modified; no teammate sign-off or commit/push is claimed.
+
+Task status: Reapplied and runtime-verified across 5 live campaign scenes (`basement_1` Room1, `basement_3`, `garden`, `castle`, `castle_summit`) in an isolated Godot `4.7.2.stable` GL Compatibility run; manual interactive playtest across `basement_2`, `castle_b2`, `space_*`, and full day/night combat walkthrough remains pending user/teammate review.
+
+Included files and purpose:
+- `tools/process_dark_medieval_map_art.ps1` (added): extracts transparent 4x4 dark medieval sprite atlases with halo cleanup, converts `grounds.png`, and dark-medieval grades legacy sheets while preserving original `horizons.png`.
+- `assets/map/arcana_25d/medieval_props.png` + `assets/map/arcana_25d/medieval_props.png.import` (added): 16 newly generated dark medieval gothic pixel-art props.
+- `assets/map/arcana_25d/rim.png`, `assets/map/arcana_25d/grounds.png`: replaced bright neon mushrooms/flowers/crystals and bright cartoon floors with dark medieval perimeter props and 4 dark medieval floor quadrants (`1024x1024`); original `horizons.png` (`1536x1024`) preserved untouched.
+- `assets/map/arcana_25d/{props,details,landmarks,architecture,time_castle}.png`, `levels/level_1/space_castle/space.png`: dark-medieval color graded while preserving warm flame accents and exact `Rect2` bounds.
+- `assets/map/arcana_25d/atlas.gd`: registered `MEDIEVAL` (`medieval_props.png`), `MEDIEVAL_PROPS` (16 `Rect2` entries), updated `BANK` (16 `Rect2` entries) and `FLOORS` (`1024x1024`).
+- `levels/level_1/map_art.gd`: preserved `32165f44`'s `_garden_gate` / `_gate_glows`; lowered wall-perimeter rim spawn chance (`0.87 -> 0.09`, `7.5m` spacing, `RIM_GLOOM` tint, no bright lanterns/candles/ferns in wall spam); added spaced flickering corridor torches/braziers/candelabras (`9.5m` minimum spacing from existing `OmniLight3D`s and each other) along Basement/Castle/Castle B2 hallways with `ExplorationFog` wall metadata, plus 3 sparse walkway lanterns/braziers in Garden; thinned Garden `Hedge` visuals (`0.24` chance + `6.0m` spacing) and non-colliding clutter (`0.38` chance + `4.2m` spacing); replaced all Basement beds (`bed_frame`) with dungeon props (`sarcophagus`, `gibbet`, `weapon_rack`, `armor_stand`) while keeping Garden's rest bed intact; replaced Garden bright courtyard props with dark medieval assets; attached real flickering `OmniLight3D`s boosted +100% (`4.8–6.0` energy, `10.2–11.4m` range, reusing authored lights within `2.2m` with `light_boosted` guard), billboard-space pixel-locked additive flame halos (`Sprite3D.offset`), and warm ground light pools with +26% night boost.
+- `scripts/actor_lighting.gd` (added) & `scripts/world_cycle_stage.gd`: enabled `shaded = true` (`double_sided = true`) on `Player/Sprite3D`, `Blade/Sprite3D`, all `EnemyCharacter` sprites (including dynamically spawned wave mobs/bosses via `node_added`), and NPC/merchant sprites so characters blend naturally into environment lighting; attached +100%-boosted `PlayerAuraLight` (`OmniLight3D`, `omni_range = 10.2`, warm lantern tint, `3.5` day / `4.7` night energy + subtle floor pool) to `Player`; boosted unscaled stage `OmniLight3D`s and `DirectionalLight3D`s by +100% (`2.0x` with one-time `light_boosted` guard); calibrated day/night ambient (`0.42/0.36` day, `0.26/0.24` night); added dynamic `EnemyDynamicShadow` (`ShaderMaterial` contact core + directional cast tail) on every enemy/dummy that rotates, stretches, and intensifies dynamically away from the Player's light and nearby corridor torches.
+- `assets/map/arcana_25d/time_castle.gd`, `levels/objects/floor_cracks.gd`, `levels/level_1/space_castle/{space_art,space_castle}.gd`: integrated dark medieval castle props, reduced floor crack budgets by ~65% (`4m` spacing), and thinned Space Castle background clutter.
+- `assets/map/arcana_25d/{surface,chasm,clock_stairs}.gdshader`, `levels/level_1/floor_visibility.gdshader`, `levels/level_1/castle_b2/summit_dial.gdshader`, `levels/level_1/space_castle/star_floor.gdshader`: reduced floor self-emission (`0.32 -> 0.24`) and darkened bright path/brass/chasm/dial tones.
+
+Shared systems and integration effects: `MapArt`, `ActorLighting`, `FloorCracks`, `WorldCycle`, and `atlas.gd` are shared across campaign stages; all collision shapes, `ExplorationFog` visibility metadata, B3 garden gate glow, checkpoints, merchants, combat states, and AI remain unchanged.
+
+Verification:
+- Isolated Godot `4.7.2.stable` GL Compatibility verification (`IMPORT_EXIT=0`, `VERIFY_EXIT=0`): **28 passed, 0 failed**, zero `SCRIPT ERROR`, verifying restored `1536x1024` `horizons.png`, +100%-boosted `PlayerAuraLight` (`~3.6` day energy, `10.2m` range), ZERO bed sprites in `basement_1`, `basement_3` compatibility with `32165f44` B3 garden gate, corridor torches, shaded Player/enemies, and live dynamic shadow rotation away from Player light (`left -> +x=2.01m`, `right -> -x=-2.01m`). `git diff --check` clean.
+- Limitations: workspace `.godot/imported/` requires Godot Editor focus/reimport on the user's machine to refresh cached `.ctex` textures (tracked `.godot` caches untouched per Constitution Principle IV); manual interactive walkthrough across `basement_2`, `castle_b2`, `space_*`, full night-phase combat, and teammate review (Lam/Quan/Bao/Duy) remain pending.
+
 ## T087 Raised skill aim and orb depth (2026-11-13)
 
 User reports skill art overlaying the Player and asks to move default aim up slightly. Static cause: orb art used the foreground PixelFX CanvasLayer, bypassing 3D depth. Bao-owned Player aiming/presentation scope is authorized; camera rig, map/enemy and gameplay balance are unchanged. Prior uncommitted parry/orb work and dirty tracked cache are preserved; no teammate approval claimed.
@@ -38935,3 +38958,114 @@ Included files and purposes:
 - docs/validation/full-trail-2026-12-24/runtime-I.log — Retained runtime evidence, including superseded errors documented in README; runtime-I is final60/60.
 - docs/validation/full-trail-2026-12-24/source-hashes.json — 4/4 equality checks between main and tested trial sources.
 - docs/validation/full-trail-2026-12-24/tower.png — Controlled rendered evidence for the named B2/Castle floor or tower.
+
+
+================================================================================
+2026-12-25 — Proximity Auto-Checkpoints, Unified Space Castle Crystal Design, and Portal of Astral Checkpoint Teleportation
+================================================================================
+Status: Implemented and runtime-verified in isolated Godot 4.7.2 trial runs; pending user/teammate playtest acceptance and review.
+Scope:
+1. Checkpoints automatically activate when the player walks near them (no manual interact key prompt), healing to full HP, saving checkpoint progress once per proximity visit, and re-enabling on exit/re-entry.
+2. All active checkpoints across Basement, Garden, Time Castle, Castle B2, Castle Summit, and Space Castle are unified visually on the Space Castle crystal design (`levels/level_1/space_castle/space.png` "crystal" cut) with ground shadow, active halo/light, activation pulse, and camera-occlusion fade.
+3. Portal of Astral (`astral` divine power) is reworked from a combat grab combo into a checkpoint fast-travel power that opens a destination picker listing checkpoints in any area the player has already visited (with live persistence in `flags["visited_checkpoints"]` and backwards-compatible inference from existing progression flags).
+
+Included files and purposes:
+- scripts/checkpoint_registry.gd — Canonical registry of playable area checkpoints, display names, live visited-checkpoint recording, and legacy-save visited inference.
+- scripts/autoload/game_manager.gd — Record visited checkpoints on stage registration and checkpoint activation; expose `record_visited_checkpoint()` and `visited_checkpoints()`.
+- levels/level_1/castle_floors.gd — Record `castle_f2_start` as visited when the player ascends to Time Castle F2.
+- ui/main_menu.gd — Use `checkpoint_registry.gd` display names for non-basement checkpoints in Continue summary while preserving existing B1/B2/B3 labels.
+- levels/objects/checkpoint/checkpoint.tscn — Hide legacy 3D `PillarVisual` by default and position `ActivatedLabel` above the unified crystal height.
+- levels/objects/checkpoint/checkpoint.gd — Build unified Space Castle crystal visual (`CrystalVisual`, ground shadow, active halo, omni light, pulse), disable manual `F` prompt/input, and auto-activate on player proximity once per visit.
+- levels/objects/checkpoint/checkpoint_readability.gd — Support camera-occlusion fading on `CrystalVisual` while retaining foot clearance, `3.2x2x3.2` trigger size, and shader alpha sync.
+- levels/objects/checkpoint/basement_checkpoint.gd — Auto-activate legacy ranked basement checkpoints on proximity entry without manual `F` prompt.
+- levels/level_1/map_art.gd — Stop replacing `checkpoint` nodes with the old stone monolith sprite so checkpoints display the unified Space Castle crystal everywhere.
+- levels/level_1/space_castle/space_castle.gd — Remove duplicate Space Castle `crystal` prop over `$WestCheckpoint` and update West Wing hint text.
+- levels/level_1/space_castle/space_region.gd — Remove duplicate Space Castle `crystal` prop over `$WestCheckpoint`.
+- levels/level_1/basement_onboarding.gd — Update `Lesson.INTERACT` hint for proximity auto-save at the crystal without requiring manual `F`.
+- scripts/divine_powers.gd — Update Portal of Astral metadata (`cost: 0`, `cooldown: 5`) and Vietnamese description for visited-area checkpoint teleportation.
+- ui/divine_power_page.gd — Format zero-stamina divine power cost cleanly ("Miễn phí thể lực").
+- ui/player_hud.gd — Display "Sẵn sàng" / "Đang chọn" on the HUD divine power badge for Portal of Astral.
+- ui/pause_menu.gd — Update status/help copy for proximity auto-save crystal and general `E` divine power activation.
+- ui/astral_teleport_menu.gd — Arcana-styled modal checkpoint destination picker grouped by area, showing visited checkpoints, current location, and active respawn badges.
+- scenes/player/portal_of_astral.gd — Rework Portal of Astral to open `AstralTeleportMenu`, validate visited destinations, cancel cleanly without cooldown, and teleport via `GameManager.change_stage(..., true)` with portal departure VFX.
+- scenes/player/player.gd — Treat active `astral_power` menu as an open gameplay menu in `_is_gameplay_menu_open()`.
+- tests/divine_powers_check.gd — Update divine power runtime test to cover the reworked Portal of Astral menu, cancel behavior, unvisited refusal, and Space Castle teleportation.
+- tests/checkpoint_astral_teleport_check.gd — New end-to-end runtime check for proximity auto-activation, unified crystal visual across Garden/B1/Space Castle/Castle F2, occlusion fade, and Astral teleportation.
+- tests/checkpoint_astral_teleport_check.tscn — Scene wrapper for `checkpoint_astral_teleport_check.gd`.
+- docs/project-changes-2026-11-14.txt — Cumulative change record update.
+
+Shared-system / integration effects:
+- Touches shared `GameManager`, `Stage` checkpoint scenes, `Player`, `PlayerHUD`, `PauseMenu`, `MapArt`, Space Castle scripts, and `divine_powers.gd`. Pre-existing uncommitted working-tree art/shader changes were preserved untouched.
+- Existing tests that explicitly assert old manual-F checkpoint non-activation on contact (`tests/nearest_arrival_checkpoint_check.gd`, `tests/checkpoint_readability_check.gd`, `tests/seal_vfx_solid_checkpoint_check.gd`) were not modified and may now observe immediate auto-activation on contact as requested.
+
+Verification results (Godot 4.7.2, GL Compatibility, 1152x648, isolated ArcanaVisualTrial copy):
+- `res://tests/checkpoint_astral_teleport_check.tscn`: PASS 45/45 (FAILURES=0, exit 0) — verified Garden/B1/Space Castle I/Castle F2 unified Space Castle crystal visual (no duplicate `MapSprite` or `Islands/Crystal`), proximity auto-activation & full heal without `F`, hidden manual prompt, occlusion fade to <0.4 alpha, re-entry heal, visited-only Astral destination filtering, cancel without cooldown, teleport from Space Castle to Garden preserving HP, and teleport to Castle F2 revealing upper floor.
+- `res://tests/divine_powers_check.tscn`: PASS 26/26 (exit 0) — verified Spellbook Divine chapter UI, equip/save/load, `E` opening `AstralTeleportMenu`, cancel restoring gameplay without cooldown, unvisited destination rejection, and teleporting to Space Castle.
+- Visual inspection of rendered screenshots (`divine_astral.png`, `divine_astral_menu.png`, `unified_cp_garden.png`, `unified_cp_b1.png`) confirmed layout, typography, crystal rendering, and prompted a follow-up label height lift (`3.35 -> 3.85`) and button margin polish (`12.0`).
+- `git diff --check`: clean (exit 0).
+
+Known errors, limitations, and unfinished work:
+- Existing engine/vendor warnings remain unchanged (`BattleFXFree` UID fallback, `cheat_menu.gd` anchor warning, `BackgroundMusic` empty Tween error).
+- Not yet re-run: full manual keyboard/controller/mobile playtest across every single stage (`basement_2`, `basement_3`, `castle_b2`, `castle_summit`, `space_archive`, `space_bastion`, `space_throne`) and legacy manual-F checkpoint test fixtures.
+- Ownership/review sign-off: pending review from affected owners (Bao for player/divine power, Lam/Quan for map/checkpoint presentation).
+
+
+================================================================================
+2026-12-25 — Cheat Menu Overhaul (Levels, Items, Divine Powers, World Tools & Cleanup)
+================================================================================
+Status: Implemented and runtime-verified in isolated Godot 4.7.2 trial run; pending user/teammate review.
+Scope:
+- Rebuilt `ui/cheat_menu.gd` using `ArcanaTheme` with live player summary (`Cấp`, `SP`, `Vàng`, `Thần lực`, `Ngày/Đêm`), scrollable two-column sections, and status feedback.
+- Added essential testing actions: `+1 Cấp`, `Lên cấp tối đa (Lv 20)`, `+10 Điểm kỹ năng (SP)`, `+500 Vàng`, `Hồi đầy Máu · TL · Nộ`, `Hoàn điểm kỹ năng`, `Nhận toàn bộ trang bị`, `Nhận bình thuốc & nguyên liệu (×5)`, `Nhận tất cả vật phẩm` (excluding retired `offhand`, legacy `starter_blade`, and `quest` key), `Mở khóa tất cả Thần lực`, `Mở & mang Core of Cronos`, `Mở & mang Portal of Astral`, `Xóa hồi chiêu Thần lực`, `Mở khóa tất cả điểm lưu`, and `Đổi Ngày / Đêm`.
+- Removed redundant/legacy parts: 4 separate `Test hệ X + skill 1` buttons, `Trở về không nguyên tố` duplicate shortcut, old Hearthmark `slices.json` skin cache boilerplate, and fixed the `_root` anchor/size layout warning.
+
+Included files and purposes:
+- ui/cheat_menu.gd — Updated Cheat Menu with Arcana UI styling, scrollable bounded container, live summary/status bar, and essential QA actions while preserving `is_open`, `_closing`, `_actions`, `_open_menu()`, and `close_menu()` contracts.
+- tests/cheat_menu_check.gd — Runtime verification covering open/pause, removal of redundant entries, level up / max level, SP, gold, vitals restore, clean item granting, divine power unlock/equip/cooldown clear, checkpoint unlock all, day/night toggle, and Esc close.
+- tests/cheat_menu_check.tscn — Scene wrapper for `cheat_menu_check.gd`.
+- docs/project-changes-2026-11-14.txt — Cumulative change log update.
+
+Shared-system / integration effects:
+- Preserves `InventoryMenu._cheat_menu` and `SceneLoading` pause/close ownership contracts (`is_open`, `_closing`, `_open_menu()`, `close_menu()`) and `_actions` container used by `feature_removal_check.gd` and `inventory_footer_check.gd`.
+- Uses existing `GameManager`, `ItemCatalog`, `SkillProgression`, `DivinePowers`, `CheckpointRegistry`, and `WorldCycle` APIs with no save-format changes.
+
+Verification results (Godot 4.7.2, GL Compatibility, 1152x648, isolated ArcanaVisualTrial copy):
+- `res://tests/cheat_menu_check.tscn`: PASS 17/17 (FAILURES=0, exit 0) with zero script errors and zero `cheat_menu.gd` anchor warnings.
+- Rendered screenshot (`cheat_menu_check.png`) visually verified after wrapping `ScrollContainer` in a bounded `Control` frame and tuning panel/button margins.
+- `git diff --check`: clean (exit 0).
+
+Known errors, limitations, and unfinished work:
+- Portrait/mobile resolution screenshot and full manual playtest across all stages not yet captured.
+- Existing unrelated `BackgroundMusic` empty Tween diagnostic remains unchanged.
+- Ownership/review sign-off: pending user/teammate acceptance.
+
+
+================================================================================
+2026-12-25 — Portal of Astral Interactive Map UI with Area Dropdown
+================================================================================
+Status: Implemented and runtime-verified in isolated Godot 4.7.2 trial runs; pending user/teammate review.
+Scope:
+- Replaced the vertical list in `ui/astral_teleport_menu.gd` with an interactive top-down **Bản đồ Astral** interface where players pick any visited area from an in-panel dropdown tab (`AreaDropdownButton` / `AreaDropdownPopup`) and click glowing Space Castle crystal pins (`Dest_<checkpoint_id>`) directly on the map to teleport.
+- Renders authentic map geometry for every playable area: standard `MiniMapModel` floors/walls/rooms/farm/stairs (`basement_1`, `basement_2`, `basement_3`, `garden`, `castle:0`, `castle:1`, `castle_b2`), `castle_summit` terrace and Chronos clock dial arena, `space_castle`/`space_archive`/`space_bastion` floating star platforms and portals, and `space_throne` arena — plus the live player position arrow when viewing the player's current area.
+
+Included files and purposes:
+- scripts/checkpoint_registry.gd — Added `area_key`, `area_title`, `short_label`, fallback world `pos` (`Vector2`), and `area_key_for_stage(stage)` metadata for map grouping and pin placement.
+- ui/astral_teleport_menu.gd — Rebuilt into an interactive map UI with a custom Arcana dropdown tab for switching visited areas, real-time map projection/rendering, pulsing hoverable/clickable checkpoint crystal pins, live hover footer status, and clean off-tree preview stage cleanup.
+- tests/divine_powers_check.gd — Updated to open the area dropdown, switch areas (`Area_basement_1`, `Area_space_castle`), capture rendered screenshots, and click `Dest_space_crystal` on the map to teleport.
+- tests/checkpoint_astral_teleport_check.gd — Updated to switch from Space Castle to Garden via `AreaDropdownButton` / `Area_garden` and click `Dest_garden_start` directly on the map.
+- docs/project-changes-2026-11-14.txt — Cumulative change log update.
+
+Shared-system / integration effects:
+- Preserves `PortalOfAstral` (`scenes/player/portal_of_astral.gd`) API (`setup`, `destination_selected`, `closed`) and pause/input isolation.
+- Off-tree preview stages instantiated via `MiniMapModel` are freed immediately on area change and `_exit_tree()` without entering the scene tree.
+
+Verification results (Godot 4.7.2, GL Compatibility, 1152x648, isolated ArcanaVisualTrial copy):
+- `res://tests/divine_powers_check.tscn`: PASS 29/29 (exit 0), zero script errors.
+- `res://tests/checkpoint_astral_teleport_check.tscn`: PASS 47/47 (FAILURES=0, exit 0), zero script errors.
+- Rendered screenshots visually inspected across 4 views (`divine_astral_map_garden.png`, `divine_astral_map_dropdown.png`, `divine_astral_map_b1.png`, `divine_astral_map_space.png`); follow-up panel/button horizontal margin polish (`22 -> 26`, `16 -> 22`) applied and re-verified.
+- `git diff --check`: clean (exit 0).
+
+Known errors, limitations, and unfinished work:
+- Existing unrelated `BackgroundMusic` empty Tween diagnostic remains unchanged.
+- Manual mouse/touch playtest on portrait/mobile aspect ratios and every remaining area (`castle_summit`, `space_archive`, `space_bastion`, `space_throne`) not yet individually screenshotted.
+- Ownership/review sign-off: pending user/teammate acceptance.

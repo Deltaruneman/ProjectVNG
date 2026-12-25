@@ -2,7 +2,7 @@ extends RefCounted
 const KEY := "divine_power_equipped"
 const DATA := {
 	"cronos":{"name":"Core of Cronos","flag":"castle_summit_chronos_defeated","icon":preload("res://assets/ui/divine_powers/core_of_cronos.png"),"cost":40,"cooldown":30,"text":"Thần lực thời gian của Cronos.\n\nDừng thời gian trong 5 giây. Bạn vẫn di chuyển và tấn công. Sát thương tích lũy được giải phóng khi thời gian tiếp tục, kèm hiệu ứng vỡ kính.\n\nNhận khi đánh bại Cronos."},
-	"astral":{"name":"Portal of Astral","flag":"space_regent_defeated","icon":preload("res://assets/ui/divine_powers/portal_of_astral.png"),"cost":35,"cooldown":26,"text":"Thần lực không gian của Astral Regent.\n\nBắt kẻ địch trước mặt trong tầm 8 m. Nếu cú mở đầu gây sát thương, nối chuỗi đánh xuyên các cổng nghiêng, đánh chéo trái/phải, hất lên rồi quật xuống. Cú bắt hụt vẫn tiêu hao tài nguyên.\n\nBoss chịu đòn nhưng giữ vị trí để bảo toàn đấu trường.\n\nNhận khi đánh bại Astral Regent."}
+	"astral":{"name":"Portal of Astral","flag":"space_regent_defeated","icon":preload("res://assets/ui/divine_powers/portal_of_astral.png"),"cost":0,"cooldown":5,"text":"Thần lực không gian của Astral Regent.\n\nMở cổng không gian để dịch chuyển trực tiếp đến một tinh thể hồi sinh thuộc bất kỳ khu vực nào bạn đã đi qua.\n\nNhận khi đánh bại Astral Regent."}
 }
 static func owned() -> Array[String]:
 	var result: Array[String]=[]

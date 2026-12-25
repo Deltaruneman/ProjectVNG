@@ -182,38 +182,28 @@ func _decorate() -> void:
 	arch.name = "ReturnArch"
 	arch.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	if arena_only:
-		$WestCheckpoint/PillarVisual.hide()
-		Art.prop(islands,"crystal",$WestCheckpoint.position,2.35)
 		for side in [-1,1]:
 			Art.prop(islands,"spire",Vector3(side*8,1,-7),3.5)
 			Art.prop(islands,"planet",Vector3(side*16,-2,-12),8)
 			Art.prop(islands,"crystal",Vector3(64+side*6.8,1,-5.1),2.4)
 		return
-	Art.prop(islands,"isle",Vector3(0,-1.6,21.8),7.3)
-	Art.prop(islands,"planet",Vector3(-15,-2,9),8)
-	Art.prop(islands,"planet",Vector3(12,-3,23),5.7)
-	Art.prop(islands,"isle",Vector3(16,-2,7),6.1)
-	Art.prop(islands,"isle",Vector3(0,1,-12),8.5)
-	Art.prop(islands,"isle",Vector3(-35,-1,28),7)
-	Art.prop(islands,"planet",Vector3(70,-1,-8),9)
+	Art.prop(islands,"planet",Vector3(-15,-2,9),7.5)
+	Art.prop(islands,"isle",Vector3(0,1,-12),8.0)
+	Art.prop(islands,"planet",Vector3(70,-1,-8),8.5)
 	for side in [-1,1]:
-		_decorative_base("spire", side*7.15,27.35,2.9)
-		_decorative_base("crystal", side*3.1,27.3,1.36)
-		Art.prop(islands,"spire",Vector3(side*7,1,-9),3.5)
-		Art.prop(islands,"spire",Vector3(side*11.7,1,1),2.9)
-		Art.prop(islands,"banner",Vector3(side*3.2,1,12),1.95).flip_h = side > 0
-		Art.prop(islands,"crystal",Vector3(64+side*6.8,1,-5.1),2.4)
-	for place in [Vector2(-27,20),Vector2(-17,20),Vector2(-27,32),Vector2(-17,26)]:
-		_decorative_base("crystal",place.x,place.y,1.8)
-	for place in [Vector2(18,28.5),Vector2(24.7,28.5),Vector2(19.6,14.4),Vector2(29.4,14.4)]:
-		_decorative_base("banner",place.x,place.y,1.65)
+		_decorative_base("spire", side*7.15,27.35,2.75)
+		Art.prop(islands,"spire",Vector3(side*7,1,-9),3.3)
+		Art.prop(islands,"banner",Vector3(side*3.2,1,12),1.85).flip_h = side > 0
+		Art.prop(islands,"crystal",Vector3(64+side*6.8,1,-5.1),2.1)
+	for place in [Vector2(-27,20),Vector2(-17,32)]:
+		_decorative_base("crystal",place.x,place.y,1.65)
+	for place in [Vector2(18,28.5),Vector2(29.4,14.4)]:
+		_decorative_base("banner",place.x,place.y,1.55)
 	for p in [WEST,LEFT,EAST,RIGHT]:
 		Art.portal(islands,p,p.x>0)
 		_label(p+Vector3.UP*3.9, "Tinh điện" if absf(p.x)>10 else ("Điểm lưu" if p.x<0 else "Kho báu"), Color("ffe3a4"))
 	_label(Vector3(-7,2.4,30.2),"◀  Điểm lưu",Color("95ffff"))
 	_label(Vector3(7,2.4,32.2),"Kho báu  ▶",Color("ffb2df"))
-	$WestCheckpoint/PillarVisual.hide()
-	Art.prop(islands, "crystal", $WestCheckpoint.position, 2.35)
 	if GameManager.is_door_unlocked("space_manta_defeated") or GameManager.flags.has("chest_loot:space_treasury"):
 		_reward("space_treasury", Vector3(21,1,16.5))
 	else:
@@ -292,7 +282,7 @@ func _physics_process(delta: float) -> void:
 	elif p.x > 15:
 		hint.text = "Qua cầu khi vệt đỏ tắt" if p.z > 21 else ("Hạ Manta để lấy rương" if has_node("Void Manta") else "Cổng hồng dẫn đến Tinh điện")
 	elif p.x < -14:
-		hint.text = "" if p.distance_to($WestCheckpoint.position) < 3 else "Lưu ở tinh thể · Qua cổng xanh"
+		hint.text = "" if p.distance_to($WestCheckpoint.position) < 3 else "Đi gần tinh thể để lưu · Qua cổng xanh"
 	else:
 		hint.text = "Chọn lối đi đến Tinh điện"
 

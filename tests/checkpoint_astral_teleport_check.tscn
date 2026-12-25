@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/checkpoint_astral_teleport_check.gd" id="1"]
+
+[node name="CheckpointAstralTeleportCheck" type="Node"]
+script = ExtResource("1")
