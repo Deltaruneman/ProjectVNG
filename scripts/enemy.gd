@@ -694,6 +694,9 @@ func take_damage(damage: float) -> void:
 		set_physics_process(_stun_previous_physics)
 	if health < previous_health:
 		BattleFX.play_skill_sound(self, "enemy_hit")
+		if health > 0:
+			var heavy_hit := damage >= maxf(max_health * 0.22, 2.5)
+			BattleFX.hit_flash_and_squash(self, Vector3.ZERO, heavy_hit, _skill_burn_applying)
 	if health > 0 and health < previous_health and _can_stagger_from_damage() and not has_hurt_animation():
 		_play_fallback_hurt()
 
@@ -703,7 +706,12 @@ func _play_fallback_hurt() -> void:
 	if _fallback_hurt_running:
 		return
 	_fallback_hurt_running = true
-	var previous_color := sprite.modulate
+	var previous_color: Color = sprite.get_meta(&"vfx_base_modulate", sprite.modulate)
+	if sprite.has_meta(&"vfx_hit_flash_tween"):
+		var flash_tween: Variant = sprite.get_meta(&"vfx_hit_flash_tween")
+		if flash_tween is Tween and is_instance_valid(flash_tween):
+			flash_tween.kill()
+		sprite.remove_meta(&"vfx_hit_flash_tween")
 	# A flinch and a skill stun share the original resume state, not each
 	# other's temporarily disabled state. Neither may release the other early.
 	var physics_enabled := _stun_previous_physics if _skill_stun_running else is_physics_processing()

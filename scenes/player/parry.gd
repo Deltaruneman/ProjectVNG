@@ -10,10 +10,12 @@ const RAISE_TIME := 0.07
 var _phase: Phase = Phase.WINDOW
 var _set_invincible := false
 var _body_scale := Vector3.ONE
+var _parry_hitstop := 0.0
 
 func _enter() -> void:
 	_phase = Phase.WINDOW
 	_set_invincible = false
+	_parry_hitstop = 0.0
 	obj.parrying = true
 	obj.stop_horizontal()
 	# The unarmed body avoids the starter sword baked into the old parry sheet.
@@ -35,6 +37,10 @@ func _exit() -> void:
 	obj.parry_cooldown_timer = obj.parry_cooldown
 
 func _update(delta: float) -> void:
+	if _parry_hitstop > 0.0:
+		_parry_hitstop = maxf(0.0, _parry_hitstop - delta)
+		obj.stop_horizontal()
+		return
 	match _phase:
 		Phase.WINDOW:
 			if update_timer(delta):
@@ -80,6 +86,15 @@ func try_parry() -> bool:
 	_update_pose()
 	var attacker: Node3D = obj.get_node("Direction/HurtArea3D").attacker
 	BattleFX.parry_success(obj, attacker)
+	var kick_dir := (attacker.global_position - obj.global_position) if is_instance_valid(attacker) else obj.forward()
+	kick_dir.y = 0.0
+	if kick_dir.length_squared() < 0.001:
+		kick_dir = obj.forward()
+	BattleFX.camera_impulse(obj, 0.15, 0.22)
+	BattleFX.camera_kick(obj, kick_dir.normalized(), 0.14, 0.14)
+	BattleFX.hit_flash_and_squash(obj, Vector3.ZERO, true, false, false)
+	preload("res://scenes/player/combat_screen.gd").play(obj, 0.5)
+	_parry_hitstop = 0.065
 	var rewards := obj.get_parent().get_node_or_null("ArcanaRewards")
 	if rewards != null:
 		rewards.on_parry(obj)

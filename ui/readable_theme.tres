@@ -1,5 +1,7 @@
-[gd_resource type="Theme" format=3]
-[ext_resource type="FontFile" path="res://assets/fonts/BeVietnamPro/BeVietnamPro-Regular.ttf" id="body"]
+[gd_resource type="Theme" format=3 uid="uid://467v18s57761"]
+
+[ext_resource type="FontFile" uid="uid://banyejgmk7t1o" path="res://assets/fonts/BeVietnamPro/BeVietnamPro-Regular.ttf" id="body"]
+
 [sub_resource type="StyleBoxFlat" id="tooltip"]
 content_margin_left = 8.0
 content_margin_top = 5.0
@@ -14,6 +16,7 @@ border_color = Color(0.769, 0.639, 0.38, 1)
 shadow_color = Color(0.02, 0.016, 0.04, 0.6)
 shadow_size = 3
 shadow_offset = Vector2(0, 2)
+
 [resource]
 default_font = ExtResource("body")
 default_font_size = 16

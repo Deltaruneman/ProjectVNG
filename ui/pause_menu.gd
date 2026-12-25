@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## A single pause owner. Existing Skill Tree / cinematics keep their own pause.
 const ART := preload("res://ui/arcana_theme.gd")
+const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const GOLD := Color("dbc38a")
 const INK := Color("101820")
 var is_open := false
@@ -188,9 +189,11 @@ func _button(text: String, callback: Callable) -> Button:
 	ART.infer_icon(button,text)
 	button.custom_minimum_size.y = 42
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.pressed.connect(callback)
+	var click_sound := ""
 	if callback.get_method() != "_preview_sound":
-		button.pressed.connect(_preview_sound.bind("UI"))
+		click_sound = "cancel" if text.begins_with("Quay lại") or text.begins_with("Hủy") else "confirm"
+	FEEDBACK.attach_button(button, {"click_sound": click_sound, "hover_scale": 1.025})
+	button.pressed.connect(callback)
 	return button
 
 func _layout() -> void:
@@ -257,6 +260,7 @@ func _input(event: InputEvent) -> void:
 			var error := GameSettings.bind_event(_binding_action, _binding_slot, event)
 			_status.text = error if not error.is_empty() else "Đã đổi phím. Chọn Áp dụng để lưu."
 			_status.add_theme_color_override("font_color", Color("f28a72") if not error.is_empty() else Color("c9e8b2"))
+			FEEDBACK.play(self, "error" if not error.is_empty() else "equip")
 			if error.is_empty():
 				_cancel_binding()
 				_refresh_apply_button()
@@ -287,6 +291,7 @@ func open_menu() -> bool:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.show()
+	FEEDBACK.play(self, "tab", 1.05, -7.0)
 	_animate_root(true)
 	_show_home()
 	return true
@@ -299,6 +304,7 @@ func close_menu() -> void:
 	_cancel_binding()
 	_hide_confirmation()
 	_closing = true
+	FEEDBACK.play(self, "cancel", 1.0, -7.0)
 	_animate_root(false)
 	if is_instance_valid(_panel_tween):
 		await _panel_tween.finished
@@ -458,6 +464,7 @@ func _show_tab(index: int) -> void:
 			_content.add_child(_label("Khi có gói ngôn ngữ, lựa chọn sẽ xuất hiện tại đây.", 14))
 	_set_tab_hint(index)
 	_refresh_apply_button()
+	FEEDBACK.animate_content_fade(_content, 0.14)
 
 func _row(text: String) -> HBoxContainer:
 	var frame := PanelContainer.new()
@@ -719,6 +726,7 @@ func _show_confirmation(kind: String, text: String, accept_text: String) -> void
 	_panel.process_mode = Node.PROCESS_MODE_DISABLED
 	_dialog.show()
 	_layout()
+	FEEDBACK.animate_modal_in(_modal_shade, _dialog, 0.2)
 	_dialog_cancel.grab_focus()
 	_modal_shade.show()
 
@@ -727,6 +735,7 @@ func _update_display_countdown() -> void:
 
 func _hide_confirmation() -> void:
 	_confirmation = ""
+	FEEDBACK.reset_modal_animation(_modal_shade, _dialog)
 	_dialog.hide()
 	_modal_shade.hide()
 	_panel.modulate = Color.WHITE
@@ -765,19 +774,4 @@ func _accept_confirmation() -> void:
 			_refresh_apply_button()
 
 func _preview_sound(bus: String) -> void:
-	var audio := AudioStreamPlayer.new()
-	var wave := AudioStreamWAV.new()
-	wave.format = AudioStreamWAV.FORMAT_16_BITS
-	wave.mix_rate = 22050
-	var data := PackedByteArray()
-	data.resize(6615 * 2)
-	for i in 6615:
-		var envelope := sin(PI * float(i) / 6615.0)
-		var sample := int(sin(TAU * 660.0 * float(i) / 22050.0) * envelope * 4500)
-		data.encode_s16(i * 2, sample)
-	wave.data = data
-	audio.stream = wave
-	audio.bus = bus
-	add_child(audio)
-	audio.finished.connect(audio.queue_free)
-	audio.play()
+	FEEDBACK.play(self, "confirm" if bus == "UI" else "equip", 1.0, -3.5, bus)

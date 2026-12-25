@@ -9,6 +9,8 @@ const STATUS_ICONS := preload("res://scripts/status_icons.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
 const HUD_GOLD := Color("d8a75c")
 const MOBILE_ART := preload("res://ui/arcana_theme.gd")
+const UI_FEEDBACK := preload("res://ui/ui_feedback.gd")
+const BATTLE_FX := preload("res://scenes/player/battle_vfx.gd")
 const HEALTH_ICON := preload("res://assets/ui/hud_symbols/health-heart-v1.png")
 const EMPTY_ACTIVE_ICON := preload("res://assets/ui/hud_symbols/empty-active-v1.png")
 const EMPTY_ULTIMATE_ICON := preload("res://assets/ui/hud_symbols/empty-ultimate-v1.png")
@@ -90,8 +92,20 @@ var _stamina_bar: ProgressBar
 var _label: Label
 var _health_icon: TextureRect
 const METER := preload("res://ui/arcana_meter.gd")
+var _health_art: METER
 var _rage_art: METER
 var _tween: Tween
+var _bar_shake_tween: Tween
+var _last_health := -1.0
+var _last_max_health := -1.0
+var _hit_flash_layer: CanvasLayer
+var _hit_flash_material: ShaderMaterial
+var _hit_flash_alpha := 0.0
+var _slot_was_cooling: Array[bool] = []
+var _slot_ready_flash: Array[float] = []
+var _slot_reject_flash: Array[float] = []
+var _last_reject_msec := 0
+var _last_quick_count := -1
 var _player: BaseCharacter
 var _rage_bar: ProgressBar
 var _rage_ready_label: Label
@@ -170,7 +184,9 @@ func _ready() -> void:
 		_build_flat_bar()
 	_build_label()
 	_build_stamina_bar()
-	_build_low_health_warning()
+	if _low_health_warning != null and _low_health_vignette_layer != null:
+		pass
+	_build_hit_flash_vignette()
 	_build_status_strip()
 	_build_experience_bar()
 	GameManager.level_rewarded.connect(_on_level_gained)
@@ -240,6 +256,8 @@ func set_skill_tree_open(open: bool) -> void:
 		var show_child := not open
 		if child == _low_health_warning or child == _low_health_vignette_layer:
 			show_child = show_child and _critical_health_active
+		elif child == _hit_flash_layer:
+			show_child = show_child and _hit_flash_alpha > 0.005
 		child.visible = show_child
 	if not open and _player is Player:
 		_on_stamina_changed((_player as Player).stamina, Player.MAX_STAMINA)
@@ -390,8 +408,15 @@ func _show_chest_receipts() -> void:
 		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(caption)
 		_chest_toasts.add_child(panel)
+		panel.pivot_offset = Vector2(80.0, 12.0)
+		panel.modulate.a = 0.0
+		panel.scale = Vector2(0.92, 0.92)
+		UI_FEEDBACK.play(self, "pickup", 1.12, -8.5)
 		var fade := panel.create_tween()
-		fade.tween_interval(2.3)
+		fade.set_parallel(true)
+		fade.tween_property(panel, "modulate:a", 1.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		fade.tween_property(panel, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		fade.chain().tween_interval(2.3)
 		fade.tween_property(panel, "modulate:a", 0.0, 0.35)
 		fade.tween_callback(_dismiss_chest_receipt.bind(panel))
 
@@ -432,10 +457,23 @@ func _process(delta: float) -> void:
 	_flush_item_rewards(delta)
 	_apply_mobile_hud()
 	_skill_slot_highlight_remaining = maxf(0.0, _skill_slot_highlight_remaining - delta)
+	for i in _slot_ready_flash.size():
+		if _slot_ready_flash[i] > 0.0:
+			_slot_ready_flash[i] = maxf(0.0, _slot_ready_flash[i] - delta)
+	for i in _slot_reject_flash.size():
+		if _slot_reject_flash[i] > 0.0:
+			_slot_reject_flash[i] = maxf(0.0, _slot_reject_flash[i] - delta)
+	if _hit_flash_alpha > 0.0 and _hit_flash_material != null:
+		_hit_flash_alpha = maxf(0.0, _hit_flash_alpha - delta * 2.8)
+		_hit_flash_material.set_shader_parameter("pulse_alpha", _hit_flash_alpha)
+		if _hit_flash_layer != null:
+			_hit_flash_layer.visible = _hit_flash_alpha > 0.005 and not _skill_tree_is_open
 	_refresh_skill_bar()
 	_refresh_rage_label()
 	_refresh_status_strip()
 	_refresh_potion_buffs()
+	if _rage_ready_label != null and _rage_ready_label.visible:
+		_rage_ready_label.modulate.a = 0.78 + 0.22 * sin(float(Time.get_ticks_msec()) * 0.0065)
 	if _critical_health_active:
 		var pulse := 0.5 + 0.5 * sin(float(Time.get_ticks_msec()) * 0.007)
 		if _low_health_warning != null:
@@ -722,6 +760,9 @@ func _refresh_quick_item() -> void:
 	var count := int(entry.get("count", 0))
 	_quick_icon.texture = preload("res://scripts/item_catalog.gd").texture(str(entry.definition)) if count > 0 else null
 	_quick_count.text = str(count)
+	if _last_quick_count > count and count >= 0 and is_inside_tree():
+		_pop_control(_quick_panel, 1.13)
+	_last_quick_count = count
 	_quick_key.text = _input_hint("quick_item", true)
 	_quick_panel.modulate = Color.WHITE
 	_quick_icon.modulate = Color.WHITE if count > 0 else Color("7a858b")
@@ -762,6 +803,9 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 	row.add_child(slot)
 	_skill_slot_panels.append(slot)
 	_skill_slot_styles.append(slot_style)
+	_slot_was_cooling.append(false)
+	_slot_ready_flash.append(0.0)
+	_slot_reject_flash.append(0.0)
 
 	var content := Control.new()
 	content.custom_minimum_size = Vector2(slot_width - 4.0, SLOT_H - 4.0)
@@ -908,6 +952,7 @@ func _refresh_skill_bar() -> void:
 		_skill_slot_icons[index].modulate = Color.WHITE if skill_id != "" else Color(0.65, 0.70, 0.75, 0.85)
 		_skill_slot_placeholders[index].hide()
 		var remaining := player.get_active_skill_cooldown_for_slot(slot_number)
+		_track_slot_cooldown_feedback(index, remaining, not skill_id.is_empty(), press_action, player.stamina >= Player.STAMINA_SKILL_COST)
 		_skill_slot_cooldown_overlays[index].visible = remaining > 0.0
 		_skill_slot_cooldown_labels[index].visible = remaining > 0.0
 		_skill_slot_cooldown_labels[index].text = str(ceili(remaining)) if remaining > 0.0 else ""
@@ -917,9 +962,14 @@ func _refresh_skill_bar() -> void:
 		var fade_start := SKILL_SLOT_HIGHLIGHT_SECONDS * 0.55
 		var fade_progress := clampf((fade_start - highlight_remaining) / maxf(SKILL_SLOT_HIGHLIGHT_SECONDS - fade_start, 0.001), 0.0, 1.0)
 		var pressed := Input.is_action_pressed(press_action)
+		var border_col := Color("f5f0d9") if pressed else (Color("52f19a").lerp(neutral_border, fade_progress) if highlight_remaining > 0.0 else neutral_border)
+		if _slot_reject_flash[index] > 0.0:
+			border_col = Color("ff5c5c")
+		elif _slot_ready_flash[index] > 0.0:
+			border_col = Color("fff0a6").lerp(neutral_border, 1.0 - clampf(_slot_ready_flash[index] / 0.38, 0.0, 1.0))
 		_update_slot_style(index, SLOT_PRESSED if pressed else SLOT_INK,
-			Color("f5f0d9") if pressed else (Color("52f19a").lerp(neutral_border, fade_progress) if highlight_remaining > 0.0 else neutral_border),
-			2 if pressed or highlight_remaining > fade_start else 1)
+			border_col,
+			2 if pressed or highlight_remaining > fade_start or _slot_ready_flash[index] > 0.0 or _slot_reject_flash[index] > 0.0 else 1)
 		var title := _skill_display_name(skill_id)
 		if skill_id.begins_with("offhand_"):
 			title = str(GameManager.inventory.definition_for_slot("offhand").get("name", "Vũ khí phụ")) + (" · " + GameManager.weapon_form if GameManager.weapon_form != "" else "")
@@ -939,15 +989,20 @@ func _refresh_skill_bar() -> void:
 	_skill_slot_icons[ultimate_slot].modulate = Color.WHITE if ultimate_id != "" else Color(0.65, 0.70, 0.75, 0.85)
 	_skill_slot_placeholders[ultimate_slot].hide()
 	var ultimate_remaining := player.get_ultimate_cooldown_remaining()
+	var ultimate_ready := player._is_ultimate_ready(ultimate_id)
+	_track_slot_cooldown_feedback(ultimate_slot, ultimate_remaining, not ultimate_id.is_empty(), "ultimate", ultimate_ready)
 	_skill_slot_cooldown_overlays[ultimate_slot].visible = ultimate_remaining > 0.0
 	_skill_slot_cooldown_labels[ultimate_slot].visible = ultimate_remaining > 0.0
 	_skill_slot_cooldown_labels[ultimate_slot].text = str(ceili(ultimate_remaining)) if ultimate_remaining > 0.0 else ""
-	var ultimate_ready := player._is_ultimate_ready(ultimate_id)
 	_skill_slot_panels[ultimate_slot].modulate.a = 0.52 if ultimate_id.is_empty() or player.stamina < Player.STAMINA_ULTIMATE_COST else 1.0
 	var ultimate_pressed := Input.is_action_pressed("ultimate")
+	var ult_pulse := 0.5 + 0.5 * sin(float(Time.get_ticks_msec()) * 0.007)
+	var ult_border := Color("f5f0d9") if ultimate_pressed else (Color("f3d36a").lerp(Color("fff8cc"), ult_pulse * 0.65) if ultimate_ready else SLOT_EDGE)
+	if _slot_reject_flash[ultimate_slot] > 0.0:
+		ult_border = Color("ff5c5c")
 	_update_slot_style(ultimate_slot, SLOT_PRESSED if ultimate_pressed else SLOT_INK,
-		Color("f5f0d9") if ultimate_pressed else (Color("f3d36a") if ultimate_ready else SLOT_EDGE),
-		2 if ultimate_ready or ultimate_pressed else 1)
+		ult_border,
+		2 if ultimate_ready or ultimate_pressed or _slot_reject_flash[ultimate_slot] > 0.0 else 1)
 	var ultimate_status := "Chưa chọn tuyệt kỹ"
 	if ultimate_id != "":
 		if ultimate_ready:
@@ -1027,6 +1082,9 @@ func _skill_slot_width(index: int) -> float:
 
 
 func _refresh_action_slot(slot_index: int, action_id: String, action_name: String, remaining: float) -> void:
+	var player := _player as Player
+	var stamina_cost := Player.STAMINA_DASH_COST if slot_index == DASH_SLOT else Player.STAMINA_PARRY_COST
+	_track_slot_cooldown_feedback(slot_index, remaining, true, action_id, player != null and player.stamina >= stamina_cost)
 	var icon_texture := _load_action_icon(action_id)
 	_skill_slot_icons[slot_index].texture = icon_texture
 	_skill_slot_icons[slot_index].modulate = Color.WHITE if remaining <= 0.0 else Color("8daeb1")
@@ -1036,8 +1094,13 @@ func _refresh_action_slot(slot_index: int, action_id: String, action_name: Strin
 	_skill_slot_cooldown_labels[slot_index].visible = remaining > 0.0
 	_skill_slot_cooldown_labels[slot_index].text = "%.1f" % remaining if remaining > 0.0 else ""
 	var pressed := Input.is_action_pressed(action_id)
+	var border_col := Color("f5f0d9") if pressed else SLOT_EDGE
+	if _slot_reject_flash[slot_index] > 0.0:
+		border_col = Color("ff5c5c")
+	elif _slot_ready_flash[slot_index] > 0.0:
+		border_col = Color("a6fff0").lerp(SLOT_EDGE, 1.0 - clampf(_slot_ready_flash[slot_index] / 0.38, 0.0, 1.0))
 	_update_slot_style(slot_index, SLOT_PRESSED if pressed else SLOT_INK,
-		Color("f5f0d9") if pressed else SLOT_EDGE, 2 if pressed else 1)
+		border_col, 2 if pressed or _slot_ready_flash[slot_index] > 0.0 or _slot_reject_flash[slot_index] > 0.0 else 1)
 	_skill_slot_panels[slot_index].tooltip_text = "%s · %s" % [action_name, "Sẵn sàng" if remaining <= 0.0 else "%.1fs" % remaining]
 
 
@@ -1330,9 +1393,15 @@ func _refresh_rage_label() -> void:
 	var ready := player._is_ultimate_ready(GameManager.selected_ultimate_skill)
 	if _rage_ready_state == int(ready):
 		return
+	var became_ready := _rage_ready_state == 0 and ready
 	_rage_ready_state = int(ready)
 	_rage_ready_label.visible = ready
 	_rage_art.charged = ready
+	if became_ready and not _skill_tree_is_open and not get_tree().paused:
+		_rage_art.flash(Color("fff0a8"), 0.85)
+		if _skill_slot_panels.size() > ULTIMATE_SLOT:
+			_pop_control(_skill_slot_panels[ULTIMATE_SLOT], 1.18)
+		UI_FEEDBACK.play(self, "upgrade", 1.12, -7.5)
 	if not _using_mobile_hud:
 		_fit_desktop_effects()
 
@@ -1483,7 +1552,7 @@ func _build_flat_bar() -> void:
 	bar.scale = Vector2.ONE * pixel_scale
 	add_child(bar)
 	_bar = bar
-	_meter_art(bar, false)
+	_health_art = _meter_art(bar, false)
 
 
 func _meter_art(bar: ProgressBar, rage: bool) -> METER:
@@ -1655,13 +1724,113 @@ func _refresh(current: float, maximum: float, animate: bool) -> void:
 		_low_health_warning.visible = _critical_health_active and not _skill_tree_is_open
 	if _low_health_vignette_layer != null:
 		_low_health_vignette_layer.visible = _critical_health_active and not _skill_tree_is_open
+	var previous := _last_health
+	var previous_max := _last_max_health
+	_last_health = current
+	_last_max_health = maximum
 	if _tween != null:
 		_tween.kill()
 	if animate:
 		_tween = create_tween()
 		_tween.tween_property(_bar, "value", current, tween_time)
+		if previous >= 0.0 and current < previous - 0.001:
+			_play_health_bar_hit(clampf((previous - current) / maxf(maximum, 1.0), 0.12, 1.0))
+		elif previous > 0.0 and is_equal_approx(previous_max, maximum) and current > previous + 0.001:
+			_play_health_bar_heal()
 	else:
 		_bar.value = current
+
+
+func play_damage_flash(intensity := 0.45) -> void:
+	if _hit_flash_material == null or _skill_tree_is_open:
+		return
+	_hit_flash_alpha = maxf(_hit_flash_alpha, clampf(intensity, 0.15, 0.72))
+	_hit_flash_material.set_shader_parameter("pulse_alpha", _hit_flash_alpha)
+	if _hit_flash_layer != null:
+		_hit_flash_layer.visible = true
+
+
+func _build_hit_flash_vignette() -> void:
+	_build_low_health_warning()
+	_hit_flash_layer = CanvasLayer.new()
+	_hit_flash_layer.name = "DamageFlashVignetteLayer"
+	_hit_flash_layer.layer = layer + 1
+	_hit_flash_layer.transform = Transform2D.IDENTITY
+	_hit_flash_layer.visible = false
+	add_child(_hit_flash_layer)
+	var flash := ColorRect.new()
+	flash.name = "DamageFlashVignette"
+	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var shader := Shader.new()
+	shader.code = LOW_HEALTH_VIGNETTE_SHADER
+	_hit_flash_material = ShaderMaterial.new()
+	_hit_flash_material.shader = shader
+	_hit_flash_material.set_shader_parameter("vignette_tint", Color(0.95, 0.12, 0.16, 1.0))
+	_hit_flash_material.set_shader_parameter("edge_width", 0.16)
+	_hit_flash_material.set_shader_parameter("pulse_alpha", 0.0)
+	flash.material = _hit_flash_material
+	_hit_flash_layer.add_child(flash)
+
+
+func _play_health_bar_hit(ratio_lost: float) -> void:
+	if _health_art != null:
+		_health_art.flash(Color("fff2db"), 0.85)
+	if is_instance_valid(_bar_shake_tween):
+		_bar_shake_tween.kill()
+	var bar_ctrl := _bar as Control
+	if bar_ctrl != null:
+		var amp := lerpf(2.2, 5.2, ratio_lost)
+		_bar_shake_tween = create_tween()
+		_bar_shake_tween.tween_property(bar_ctrl, "position", margin + Vector2(amp, -amp * 0.4), 0.03)
+		_bar_shake_tween.tween_property(bar_ctrl, "position", margin + Vector2(-amp * 0.75, amp * 0.35), 0.04)
+		_bar_shake_tween.tween_property(bar_ctrl, "position", margin + Vector2(amp * 0.35, 0.0), 0.04)
+		_bar_shake_tween.tween_property(bar_ctrl, "position", margin, 0.045)
+	play_damage_flash(lerpf(0.28, 0.62, ratio_lost))
+
+
+func _play_health_bar_heal() -> void:
+	if _health_art != null:
+		_health_art.flash(Color("7cffb8"), 0.8)
+	_pop_control(_bar as Control, 1.03)
+	if not get_tree().paused and not GameManager.is_changing():
+		UI_FEEDBACK.play(self, "heal", 1.0, -7.5)
+
+
+func _pop_control(control: Control, peak := 1.14) -> void:
+	if not is_instance_valid(control) or not control.is_inside_tree():
+		return
+	var base_scale: Vector2 = control.get_meta(&"hud_base_scale", control.scale)
+	control.set_meta(&"hud_base_scale", base_scale)
+	control.pivot_offset = control.size * 0.5
+	if control.has_meta(&"hud_pop_tween"):
+		var old_tween: Variant = control.get_meta(&"hud_pop_tween")
+		if old_tween is Tween and is_instance_valid(old_tween):
+			old_tween.kill()
+	var tween := control.create_tween()
+	tween.tween_property(control, "scale", base_scale * peak, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(control, "scale", base_scale, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	control.set_meta(&"hud_pop_tween", tween)
+
+
+func _track_slot_cooldown_feedback(index: int, remaining: float, equipped: bool, action: String, resource_ready: bool) -> void:
+	if index < 0 or index >= _slot_was_cooling.size():
+		return
+	var cooling := remaining > 0.0
+	if _slot_was_cooling[index] and not cooling and equipped and not _skill_tree_is_open and not get_tree().paused:
+		_slot_ready_flash[index] = 0.38
+		_pop_control(_skill_slot_panels[index], 1.16)
+		UI_FEEDBACK.play(self, "cooldown_ready", 1.0 + float(index) * 0.04, -9.5)
+	_slot_was_cooling[index] = cooling
+	if not _skill_tree_is_open and not get_tree().paused and not _using_mobile_hud \
+			and not action.is_empty() and InputMap.has_action(action) and Input.is_action_just_pressed(action):
+		if equipped and (cooling or not resource_ready):
+			_slot_reject_flash[index] = 0.24
+			_pop_control(_skill_slot_panels[index], 0.92)
+			var now := Time.get_ticks_msec()
+			if now - _last_reject_msec > 180:
+				_last_reject_msec = now
+				UI_FEEDBACK.play(self, "error", 1.15, -10.5)
 
 
 func _build_experience_bar() -> void:
@@ -1800,11 +1969,15 @@ func _advance_level_notices() -> void:
 		_level_points_notice.text += "   ·   +5 HP tối đa   ·   +%s công" % COMBAT_STATS.text(gain)
 	_level_points_notice.visible = reward.y > 0
 	_level_notice_banner.modulate.a = 1.0
-	_level_notice_banner.scale = Vector2.ONE * 0.88
+	_level_notice_banner.scale = Vector2.ONE * 0.82
 	_level_notice_banner.show()
+	UI_FEEDBACK.play(self, "level_up", 1.0, -4.5)
+	if is_instance_valid(_player):
+		BATTLE_FX.level_up(_player)
 	_notice_tween = create_tween()
-	_notice_tween.tween_property(_level_notice_banner, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_notice_tween.tween_interval(0.52)
+	_notice_tween.tween_property(_level_notice_banner, "scale", Vector2.ONE * 1.04, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_notice_tween.tween_property(_level_notice_banner, "scale", Vector2.ONE, 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_notice_tween.tween_interval(0.56)
 	_notice_tween.tween_property(_level_notice_banner, "modulate:a", 0.0, 0.35)
 	_notice_tween.finished.connect(_finish_level_notice)
 

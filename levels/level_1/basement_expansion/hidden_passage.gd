@@ -1,5 +1,6 @@
 extends InteractiveArea3D
 ## Optional annex secrets use their own persistent flags, independent of old rooms.
+const SECRET_CUE := preload("res://levels/objects/secret_room_cue.gd")
 signal passage_opened
 @export var flag := ""
 @export var required_clear_flag := ""
@@ -10,6 +11,7 @@ signal passage_opened
 var opened := false
 var _clue_ready := false
 var _clue: Label3D
+var _secret_cue: SECRET_CUE
 
 func _ready() -> void:
 	super._ready()
@@ -31,8 +33,11 @@ func _ready() -> void:
 	_clue.text = "Có ánh sáng dưới khe vực. Có lẽ có lối qua."
 	_clue.hide()
 	add_child(_clue)
+	var warm_tint := Color(0.78, 0.96, 0.86) if reveal_connector else Color(1.0, 0.90, 0.64)
+	var cool_tint := Color(0.48, 0.98, 0.84) if reveal_connector else Color(0.66, 0.95, 1.0)
+	_secret_cue = SECRET_CUE.attach(self, Vector3(0.0, 0.05, 0.0), 4.2, 2.6, 0.0, warm_tint, cool_tint)
 	if bool(GameManager.flags.get(flag, false)):
-		_apply_open()
+		_apply_open(false)
 	elif is_instance_valid(reveal_root):
 		reveal_root.hide()
 
@@ -55,6 +60,8 @@ func _process(_delta: float) -> void:
 		_clue_ready = true
 		$LightLeak.light_color = Color(0.3, 1, 0.65)
 		$LightLeak.light_energy = 2.0
+		if is_instance_valid(_secret_cue):
+			_secret_cue.set_ready_highlight(true)
 	var eligible := _someone_can_interact()
 	_prompt.visible = eligible
 	set_process_unhandled_input(eligible)
@@ -93,12 +100,14 @@ func _discover() -> void:
 	_apply_open()
 	passage_opened.emit()
 
-func _apply_open() -> void:
+func _apply_open(animated := true) -> void:
 	opened = true
 	$ConcealedWall.hide()
 	$ConcealedWall.clear()
 	$WallCollision.set_deferred("collision_layer", 0)
 	$LightLeak.hide()
+	if is_instance_valid(_secret_cue):
+		_secret_cue.play_discovered_and_hide(animated)
 	if _clue != null: _clue.hide()
 	_prompt.hide()
 	set_process_unhandled_input(false)

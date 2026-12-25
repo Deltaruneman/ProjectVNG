@@ -9,3 +9,11 @@ Cells, row-major: gold route, purple alternate route, cyan player, gold goal; ch
 Integration: Basement and Castle world arrows/waypoints, ordinary expanded minimap markers, live player marker and Space regional chart. Existing special boss, merchant, quest-key and tiny-map symbols remain where their established meaning is more useful.
 
 The source image is retained at full resolution. The imported uncompressed RGBA footprint is approximately 1 MiB instead of 6 MiB; this is a dimension-based estimate, not measured VRAM or FPS.
+
+## Map UI frames & extra marker sheet (2026-12-25)
+
+Generated pixel-art map UI assets processed via `tools/process_map_ui_assets.ps1`:
+- `minimap_frame.png` (128×128): transparent-center 9-slice dark obsidian & burnished gold HUD minimap bezel with teal corner clasps.
+- `minimap_crest.png` (24×24): top-center gold diamond compass ornament for the compact minimap bezel.
+- `worldmap_frame.png` (192×192): transparent-center 9-slice gothic gilded iron-purple world-map border with amethyst filigree corners.
+- `map_markers_extra.png` (512×256, 4×2 grid of 128×128 cells): Merchant pouch, Alchemy cauldron, Secret wall crack, Celestial heaven gate, and 4 boss markers (Demon Slime, Dark Fairy, Executioner, Necromancer).

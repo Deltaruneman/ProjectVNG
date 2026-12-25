@@ -10,13 +10,13 @@ const CHASM := preload("res://assets/map/arcana_25d/chasm.gdshader")
 const GATE := preload("res://assets/map/arcana_25d/gate.gdshader")
 const UNDERGROWTH := [
 	[4, 5, 5, 6, 6, 8, 10, 12, 13, 14, 14, 9],
-	[0, 0, 1, 1, 8, 10, 11, 11, 15],
+	[0, 4, 4, 5, 6, 6, 7, 12],
 	[5, 6, 6, 8, 10, 12, 13, 13, 14, 9],
 	[6, 13, 9]
 ]
 const ZONE_TINT := [
 	Color(0.84, 0.85, 0.90),
-	Color(0.86, 0.87, 0.84),
+	Color.WHITE,
 	Color(0.86, 0.83, 0.89),
 	Color(0.84, 0.85, 0.92),
 ]
@@ -33,7 +33,6 @@ const LIGHT_FIXTURES := {
 }
 const BANK_MIN_SPACING_SQ := 56.25 # 7.5m between perimeter rim props
 const CORRIDOR_TORCH_SPACING_SQ := 90.25 # 9.5m between hallway torches
-const HEDGE_MIN_SPACING_SQ := 36.0 # 6.0m between garden border props
 const CLUTTER_MIN_SPACING_SQ := 17.64 # 4.2m between purely visual clutter props
 const BANNER_MIN_SPACING_SQ := 64.0 # 8.0m between tattered banners
 const SURFACE := preload("res://assets/map/arcana_25d/surface.gdshader")
@@ -56,8 +55,8 @@ const SCENERY := {
 	"chair": ["chair", 0.8], "stool": ["stool", 0.72], "shelves": ["shelf", 2.0],
 	"torch_mounted": ["torch", 0.72], "rubble_large": ["rubble", 1.8],
 	"rubble_half": ["rubble", 1.05], "chest_gold": ["chest", 1.4],
-	"Prop_WoodenFence_Single": ["iron_fence", 2.0], "Prop_Crate": ["crate", 1.2],
-	"Prop_Wagon": ["wagon", 2.9], "bush": ["dead_tree", 2.15]
+	"Prop_WoodenFence_Single": ["fence", 2.1], "Prop_Crate": ["crate", 1.2],
+	"Prop_Wagon": ["wagon", 2.9], "bush": ["apple", 2.15]
 }
 var _zone: int
 var _time_castle := false
@@ -94,7 +93,10 @@ func _ready() -> void:
 	_shadow.fill_from = Vector2(0.5, 0.5)
 	_shadow.fill_to = Vector2(1.0, 0.5)
 	_shadow.gradient = Gradient.new()
-	_shadow.gradient.colors = PackedColorArray([Color(0.03, 0.02, 0.055, 0.82), Color(0.03, 0.02, 0.055, 0)])
+	if _zone == Art.Zone.GARDEN:
+		_shadow.gradient.colors = PackedColorArray([Color(0.055, 0.035, 0.12, 0.72), Color(0.055, 0.035, 0.12, 0)])
+	else:
+		_shadow.gradient.colors = PackedColorArray([Color(0.03, 0.02, 0.055, 0.82), Color(0.03, 0.02, 0.055, 0)])
 	_glow_tex.width = 64
 	_glow_tex.height = 64
 	_glow_tex.fill = GradientTexture2D.FILL_RADIAL
@@ -161,21 +163,20 @@ func _courtyard(stage: Node3D) -> void:
 	stage.add_child(yard)
 	yard.position = Vector3(32, 1, 0)
 	stage.get_node("Transitions/MossyGate").hide()
-	_cutout(stage.get_node("Transitions/Door_from_basement"), "ruined_arch", 4.55, Vector3(0, 0.04, 0.3))
+	_cutout(stage.get_node("Transitions/Door_from_basement"), "bower", 4.55, Vector3(0, 0.04, 0.3))
 	stage.get_node("Transitions/Door_from_basement/InteractiveArea3D/Prompt").text = "F: Về Hầm ngục B3"
 	stage.get_node("Signs/ToBasement").hide()
-	var stone_steps: Array = Art.WALLS[Art.Zone.BASEMENT]
+	var boards: Array = Art.WALLS[Art.Zone.GARDEN]
 	for side in [-1.0, 1.0]:
-		_cutout(yard, "iron_fence", 3.45, Vector3(side * 5.2, 0.02, 2.38))
-		_cutout(yard, "iron_fence", 3.45, Vector3(side * 12.2, 0.02, 2.38))
-	_sprite(yard, Art.region(Art.ARCHITECTURE, stone_steps[2]), 4.35, Vector3(0, 0.03, 3.15))
-	_cutout(yard, "dark_stall", 4.25, Vector3(-6.3, 0.03, 5.25))
-	_cutout(yard, "cursed_well", 3.25, Vector3(6.95, 0.03, 4.78))
-	_cutout(yard, "signpost", 1.95, Vector3(4.15, 0.03, 10.6))
-	# Sparse glowing lanterns / braziers along Garden walkways.
-	_cutout(yard, "signpost", 1.85, Vector3(19.0, 0.03, 14.2))
-	_cutout(yard, "iron_brazier", 0.94, Vector3(-15.5, 0.03, 13.5))
-	_cutout(yard, "iron_brazier", 0.94, Vector3(3.6, 0.03, 21.5))
+		for section in range(1, 4):
+			var panel := Art.region(Art.ARCHITECTURE, boards[1 if section == 1 else 0])
+			_sprite(yard, panel, 4.62, Vector3(side * section * 4.5, 0.02, 2.38))
+		_cutout(yard, "flowers", 1.23, Vector3(side * 3.45, 0.02, 3.7))
+		_cutout(yard, "flowers", 1.32, Vector3(side * 8.35, 0.02, 11.98))
+	_sprite(yard, Art.region(Art.ARCHITECTURE, boards[2]), 4.35, Vector3(0, 0.03, 3.15))
+	_cutout(yard, "stall", 4.35, Vector3(-6.3, 0.03, 5.25))
+	_cutout(yard, "harvest", 1.48, Vector3(-4.38, 0.03, 6.23))
+	_cutout(yard, "well", 3.35, Vector3(6.95, 0.03, 4.78))
 	for foot in [Vector3(-6.3, 0.75, 4.45), Vector3(6.95, 0.75, 4.45)]:
 		var body := StaticBody3D.new()
 		yard.add_child(body)
@@ -194,8 +195,12 @@ func _rect(r: Rect2) -> Vector4:
 func _surface() -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = SURFACE
-	mat.set_shader_parameter("sheet", Art.GROUNDS)
-	mat.set_shader_parameter("region", _rect(Art.FLOORS[_zone]))
+	if _zone == Art.Zone.GARDEN:
+		mat.set_shader_parameter("sheet", Art.GARDEN_GROUND)
+		mat.set_shader_parameter("region", _rect(Art.GARDEN_GROUND_RECT))
+	else:
+		mat.set_shader_parameter("sheet", Art.GROUNDS)
+		mat.set_shader_parameter("region", _rect(Art.FLOORS[_zone]))
 	return mat
 
 
@@ -379,6 +384,10 @@ func _medieval_variant(key: String, at: Vector3) -> Array:
 func _bank(root: Node3D, at: Vector3, width: float, owner_cell: Vector3) -> void:
 	var group: Array = UNDERGROWTH[_zone]
 	var index: int = group[_rng.randi_range(0, group.size() - 1)]
+	if _zone == Art.Zone.GARDEN:
+		var g_sprite := _sprite(root, Art.region(Art.GARDEN_RIM, Art.GARDEN_BANK[index]), width, root.to_local(at + Vector3.UP * 0.06))
+		g_sprite.flip_h = _rng.randf() < 0.5
+		return
 	var sprite := _sprite(root, Art.region(Art.RIM, Art.BANK[index]), width, root.to_local(at + Vector3.UP * 0.06))
 	sprite.flip_h = _rng.randf() < 0.5
 	sprite.modulate = _zone_tint() * RIM_GLOOM
@@ -468,7 +477,7 @@ func _dress(node: Node3D) -> void:
 		item = node.model.resource_path.get_file().get_basename()
 		model = node._built.get_child(0)
 	if item == "checkpoint" and node.has_node("PillarVisual/Runes"):
-		# Checkpoints natively render the unified Space Castle crystal visual.
+		# Checkpoints natively render the unified rune-stone monolith visual.
 		return
 	if item == "bed_floor":
 		model.hide()
@@ -492,12 +501,10 @@ func _dress(node: Node3D) -> void:
 			return
 		if (node.position.z < 3 or node.position.z > 37) and (absf(node.position.x-8) < 3 or absf(node.position.x-56) < 3):
 			return
-		if _rng.randf() < 0.24 and _far_enough(_bank_points, node.global_position, HEDGE_MIN_SPACING_SQ):
-			_bank_points.append(node.global_position)
-			_bank(node, node.global_position, _rng.randf_range(0.82, 1.25), node.global_position)
+		_bank(node, node.global_position, _rng.randf_range(1.1, 2.05), node.global_position)
 		return
 	elif item == "bush":
-		width = 4.25 if node.name in ["Bush04", "Bush05"] else 3.45
+		width = 4.95 if node.name in ["Bush04", "Bush05"] else 3.95
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.hide()
 	if model is MeshInstance3D:
@@ -647,6 +654,8 @@ func _attach_fixture_light(sprite: Sprite3D, key: String, width: float) -> void:
 
 
 func _zone_tint() -> Color:
+	if _zone == Art.Zone.GARDEN:
+		return Color.WHITE
 	var base: Color = ZONE_TINT[_zone]
 	return base * 0.86 if GameManager.is_night() else base
 

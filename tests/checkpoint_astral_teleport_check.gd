@@ -3,7 +3,8 @@ extends Node
 ## and Portal of Astral teleportation to any visited area's checkpoint.
 
 const POWERS := preload("res://scripts/divine_powers.gd")
-const SPACE_ART := preload("res://levels/level_1/space_castle/space_art.gd")
+const PROPS_SHEET := preload("res://assets/map/arcana_25d/props.png")
+const CHECKPOINT_REGION := Rect2(32, 344, 249, 264)
 const MAP := "res://levels/level_1/"
 
 var stage: Stage
@@ -65,14 +66,15 @@ func quiet_stage(s: Stage) -> void:
 
 func verify_unified_crystal(cp: Node3D, label: String) -> void:
 	var pillar := cp.get_node("PillarVisual") as MeshInstance3D
-	var crystal := cp.get_node_or_null("CrystalVisual") as Sprite3D
+	var monolith := cp.get_node_or_null("MonolithVisual") as Sprite3D
 	check(not pillar.visible, label + ": legacy 3D pillar hidden")
-	check(crystal != null and crystal.visible, label + ": unified Space Castle crystal visible")
-	if crystal != null and crystal.texture is AtlasTexture:
-		var atlas := crystal.texture as AtlasTexture
-		check(atlas.atlas == SPACE_ART.SHEET and atlas.region == SPACE_ART.CUTS["crystal"], label + ": crystal uses Space Castle atlas region")
+	check(monolith != null and monolith.visible, label + ": unified rune-stone monolith visible")
+	if monolith != null and monolith.texture is AtlasTexture:
+		var atlas := monolith.texture as AtlasTexture
+		check(atlas.atlas == PROPS_SHEET and atlas.region == CHECKPOINT_REGION, label + ": monolith uses unified old checkpoint atlas region")
 	else:
-		check(false, label + ": crystal uses Space Castle atlas region")
+		check(false, label + ": monolith uses unified old checkpoint atlas region")
+	check(cp.get_node_or_null("CheckpointSaveVFX") != null, label + ": Ori save VFX controller attached")
 	check(cp.get_node_or_null("MapSprite") == null, label + ": no duplicate MapArt monolith sprite")
 
 
@@ -112,12 +114,12 @@ func run() -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("res://unified_cp_garden.png")
 
-	# Verify camera occlusion fades unified CrystalVisual cleanly.
+	# Verify camera occlusion fades unified MonolithVisual cleanly.
 	stage.player.global_position = garden_cp.global_position + Vector3(0, 0.05, -1.6)
 	stage.camera_rig.snap_to_target()
 	await get_tree().create_timer(0.45, true).timeout
-	var garden_crystal := garden_cp.get_node("CrystalVisual") as Sprite3D
-	check(garden_crystal.modulate.a < 0.4, "Garden crystal fades when occluding player")
+	var garden_monolith := garden_cp.get_node("MonolithVisual") as Sprite3D
+	check(garden_monolith.modulate.a < 0.4, "Garden monolith fades when occluding player")
 
 	# Walk away, take damage, walk back -> re-activates and heals once on re-entry.
 	stage.player.global_position = garden_cp.global_position + Vector3(0, 0.05, 4.5)

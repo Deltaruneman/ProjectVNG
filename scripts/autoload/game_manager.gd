@@ -509,10 +509,27 @@ func set_checkpoint(stage_path: String, id: String) -> bool:
 	checkpoint_stage = stage_path
 	checkpoint_id = id
 	CHECKPOINTS.record_visited(flags, stage_path, id)
+	CHECKPOINTS.record_saved(flags, stage_path, id)
 	_heal_checkpoint_player()
 	_checkpoint_progress = _capture_checkpoint_progress()
 	save_game()
 	return true
+
+
+func is_checkpoint_saved(stage_path: String, id: String) -> bool:
+	if stage_path.is_empty() or id.is_empty():
+		return false
+	if CHECKPOINTS.is_saved(flags, stage_path, id, checkpoint_stage, checkpoint_id):
+		return true
+	if is_basement_reference(checkpoint_stage) and LEGACY_BASEMENT_CHECKPOINTS.get(stage_path, "") == id:
+		return true
+	if is_checkpoint_reference(stage_path, id):
+		if checkpoint_matches(stage_path, id):
+			return true
+		if is_checkpoint_reference(checkpoint_stage, checkpoint_id) \
+				and basement_checkpoint_rank(id) <= basement_checkpoint_rank(checkpoint_id):
+			return true
+	return false
 
 
 func record_visited_checkpoint(stage_path: String, id: String, persist: bool = true) -> bool:

@@ -46,10 +46,15 @@ func _on_area_entered(area: Area3D) -> void:
 	_collect(actor as BaseCharacter)
 
 
+const UI_FEEDBACK := preload("res://ui/ui_feedback.gd")
+const BATTLE_FX := preload("res://scenes/player/battle_vfx.gd")
+
 func _collect(player: BaseCharacter) -> void:
 	if _collected or player == null or player.health <= 0 or GameManager.is_changing():
 		return
 	_collected = true
+	UI_FEEDBACK.play_exp_pickup(player)
+	BATTLE_FX.exp_pickup(player)
 	for index in points:
 		GameManager.award_experience(GameManager.PROGRESSION.EXP_PER_POINT, _source_id(index))
 	queue_free()

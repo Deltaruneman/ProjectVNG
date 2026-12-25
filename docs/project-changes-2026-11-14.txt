@@ -5,6 +5,56 @@ Consolidated from the cumulative implementation log and the complete basement un
 
 # Implementation changelog
 
+## Modern Compact Map & World Map UI Redesign with Generated Pixel-Art Frames & Markers (2026-12-25)
+
+Implemented the user-requested overhaul of the HUD minimap and expanded world/regional map UI with newly generated pixel-art frame and marker assets, significantly smaller modern footprints, player-centered compact radar, and zero overlapping labels while preserving all pre-existing working-tree changes, `navigation_atlas.png` 3D route UVs, and untouched `.godot/` caches; no teammate sign-off or commit/push is claimed.
+
+Task status: Implemented and runtime-verified in an isolated disposable Godot `4.7.2.stable` GL Compatibility run (`navigation_presentation_check.tscn`: **61/61 passed, 0 failed**, exit 0, zero `SCRIPT ERROR`); interactive manual playtest (hover tooltips, click-outside dismissal, Garden/B1/B3/mobile touch) and teammate acceptance (Lam/Quan/Bao/Duy) remain pending.
+
+Included files and purpose:
+- `tools/process_map_ui_assets.ps1` (added): reproducible C#/.NET `System.Drawing` processor extracting transparent 9-slice minimap/worldmap frames (chroma-key `#FF00FF` removal + spill cleanup + uniform center bars for undistorted 9-slice stretching), top-center gold compass crest, and transparent 4×2 extra map marker sheet (`512×256`).
+- `assets/ui/navigation/minimap_frame.png` + `.import` (added): 128×128 9-slice dark obsidian & antique gold HUD minimap bezel with teal corner clasps.
+- `assets/ui/navigation/minimap_crest.png` + `.import` (added): 24×24 top-center gold diamond compass ornament for the compact minimap rim.
+- `assets/ui/navigation/worldmap_frame.png` + `.import` (added): 192×192 9-slice gothic gilded iron-purple expanded world-map border with amethyst filigree corners.
+- `assets/ui/navigation/map_markers_extra.png` + `.import` (added): 512×256 (4×2 of 128×128) pixel-art marker atlas for Merchant coin pouch, Alchemy cauldron, Secret wall crack, Celestial heaven gate, and 4 boss markers (Demon Slime, Dark Fairy, Executioner, Necromancer).
+- `assets/ui/navigation/README.md`: documented the 4 new generated map UI assets and processing script.
+- `ui/navigation_art.gd`: exposed `minimap_frame()`, `minimap_crest()`, `worldmap_frame()`, and extended `icon(id)` with the 8 new extra markers (`merchant`, `brew`, `crack`, `heaven`, `boss_slime`, `boss_fairy`, `boss_executioner`, `boss_necromancer`) while keeping `SHEET` (`512×512`) and 3D `marker()` UVs unchanged. Uses `_imported_ready()` + `_load_texture()` so the 4 new PNGs load via `ResourceLoader` when imported or exported (standalone/web) and seamlessly fall back to `Image.load_from_file` when local `.godot/imported/*.ctex` caches have not yet been regenerated (eliminating compile-time `preload()` failures that hid the minimap and caused blank/black expanded map state).
+- `ui/mini_map/mini_map.gd`: redesigned compact minimap to sleek bezel-only `70..74 × 54` top-right radar (~57% smaller area than legacy `98..112 × 82`, omitting the duplicate location footer bar because the bottom-left HUD already displays it) with 2×-density 9-slice `minimap_frame.png`, `minimap_crest.png`, translucent cartography grid, zoomed hardware-clipped player-centered radar with edge objective pointer pip, full-frame click target, and tiny corner `[M]` keycap badge; redesigned expanded map to balanced `336 × 214` centered modal over a click-to-close dim scrim with `worldmap_frame.png`, drop-shadowed dungeon silhouettes, 100% pixel-art medallion markers, zero overlapping labels, mouse hover tooltip pills, visual icon legend bar, crisp pixel-art lock icons on floor tabs, ESC close, and `UIFeedback` audio.
+- `ui/space_map.gd`: unified Space Castle regional chart with the same generated frames, sleek bezel-only `68 × 56` compact footprint (~61% smaller area than legacy `110 × 90`) with corner `[M]` badge, balanced `312 × 208` expanded modal over backdrop scrim, star-chart gridlines, medallion markers, visual icon legend, hover tooltips, and portrait mobile containment while keeping all authored Space islands fitted inside `_area`.
+- `tests/navigation_presentation_check.gd`: updated compact/expanded minimap footprint assertions to verify the new smaller sleek bounds (`64..80 × 48..62` compact, `<= 360 × 230` expanded) and added loading checks for the newly generated map frames and extra marker atlas.
+
+Shared systems and integration effects: `NavigationArt`, `MiniMap`, and `SpaceMap` are shared across campaign stages (`basement_1..3`, `garden`, `castle`, `castle_b2`, `space_*`), `PracticeHUD` minimap bounds tracking, and `PlayerHUD.set_mobile_map_layout`; all 3D `RouteGuide` arrows/trails, `ExplorationFog` exclusions, `model.gd` fog/progression logic, save schema, collision, and combat remain unchanged.
+
+Verification:
+- Isolated disposable Godot `4.7.2.stable` GL Compatibility run (`ArcanaVisualTrial-MapUI`, `IMPORT_EXIT=0`, `TEST_EXIT=0`) AND un-imported workspace-cache mirror (`ArcanaVisualTrial-Repro`, without `.godot/imported/*.ctex` for the 4 new PNGs, `REPRO_FIXED_EXIT=0`): `res://tests/navigation_presentation_check.tscn` (`1152×648` landscape & `648×1152` portrait): **61/61 PASS, 0 FAIL**, zero `SCRIPT ERROR` in both imported and un-imported runs.
+- Visually inspected rendered captures from both runs (`b2-compact.png`, `b2-expanded.png`, `castle.png`, `space-0.png`, `space-expanded.png`, `space-portrait.png`) confirming flush compass crest, bezel-only compact minimap with corner `[M]` badge, symmetric lock icons on all locked floor tabs, zero overlapping labels, and clean 9-slice borders.
+- Known baseline diagnostics unchanged: vendor BattleFXFree UID fallback warnings, empty BackgroundMusic Tween error, and Godot GLES3 exit RID/ObjectDB leak diagnostics persist unchanged from baseline. Tracked `.godot/` caches remain untouched per Constitution IV. Interactive hover tooltips, Garden/B1/B3/mobile touch walkthrough, and teammate review (Lam/Quan/Bao/Duy) remain pending.
+
+## Skill Codex UI Polish, Unified Old Checkpoint Monoliths with Persistent Saved Glow & Ori Save VFX, and Otherworld Legends Secret Room Cues (2026-12-25)
+
+Implemented the four user-requested polish groups while preserving all pre-existing working-tree changes and untouched `.godot/` caches; no teammate sign-off or commit/push is claimed.
+
+Task status: Implemented and runtime-verified in an isolated disposable Godot `4.7.2.stable` GL Compatibility run (`codex_checkpoint_secret_check` 63/63, `checkpoint_astral_teleport_check` 51/51, `divine_powers_check` 29/29; total **143/143 passed, 0 failed**, zero `SCRIPT ERROR`); interactive manual playtest across all stages (`basement_2`, `basement_3`, `castle_summit`, `space_archive`, `space_bastion`, `space_throne`) and teammate acceptance (Lam/Quan/Bao/Duy) remain pending.
+
+Included files and purpose:
+- `ui/skill_tree_layout.gd`: removed giant unscaled native `tooltip_text` popups inside the scaled Skill Codex; improved tab spacing/padding (`font_size = 12`, active tab label lifted above ornamental jewel with high-contrast text); added ornamental left-page divider, antique parchment metadata pill (`DescriptionMetaBadge`), slim parchment-styled `VScrollBar`, compact `15`px body typography, symmetrically expanding `Khép sách` footer button, parchment card rows on the Character tab, and slightly raised Weapon tree root node (`0.78`) to eliminate bottom clipping.
+- `ui/divine_power_page.gd`, `ui/divine_power_sigil.gd`, `scripts/divine_powers.gd`: replaced native giant tooltips on `DivineSigil` sockets with an in-page `DivineStatusBadge` that updates live on hover/selection, animated luminous equipped/selected socket rings, compact metadata pill (`cost · cooldown · status`), single clean keybind hint, and updated Portal of Astral wording (`bia hồi sinh`).
+- `scripts/checkpoint_registry.gd`, `scripts/autoload/game_manager.gd`: added persistent `saved_checkpoints` flag tracking (`record_saved`, `is_saved`, `GameManager.is_checkpoint_saved`) so checkpoints saved by the player retain their glowing state even after saving at a later checkpoint or reloading, without mutating `flags` in legacy `activate_basement_checkpoint()`.
+- `levels/objects/checkpoint/checkpoint.gd`, `levels/objects/checkpoint/basement_checkpoint.gd`, `levels/objects/checkpoint/checkpoint_readability.gd`, `levels/level_1/map_art.gd`, `levels/level_1/space_castle/space_castle.gd`: unified ALL checkpoints (Basement, Garden, Castle, Castle B2, Castle Summit, Space Castle, and legacy `basement_checkpoint.tscn`) to render the original pixel-art rune-stone monolith (`assets/map/arcana_25d/props.png`, `Rect2(32, 344, 249, 264)`) with locked additive `RuneCoreGlow`, breathing `ActiveHalo`, `CheckpointGlowLight`, approach resonance, occlusion fade bounds, and permanent saved glow.
+- `levels/objects/checkpoint/checkpoint_save_vfx.gd` (added) & `ui/ui_feedback.gd`: added Ori and the Will of the Wisps inspired Spirit-Well arrival & save VFX (feathery additive `OriSpiritPillar` shader column, dual expanding ground `OriSpiritRipple` shockwaves, imported MIT `pixelfx` `arcane/mana-burst` + `pickups/collect-burst` bursts, 20 rising swirling spirit wisps, 6 curved healing tether motes into the player, continuous ambient spirit motes on saved monoliths, and synthesized `"checkpoint_save"` ethereal ascending chime).
+- `levels/objects/secret_room_cue.gd` (added), `levels/level_1/secret_wall.gd`, `levels/level_1/basement_expansion/hidden_passage.gd`, `levels/level_1/castle_b2/secret_passage.gd`: added reusable Otherworld Legends inspired secret-room signifiers (subtle vertical/floor shimmering hairline fissure, periodic diagonal shimmer glint sweep, 7 staggered twinkling 4-point pixel stars, 4 rising shimmer motes, host-clear highlight boost, and `pickups/collect-burst` + chime on live discovery, silent on save reload).
+- `tests/checkpoint_astral_teleport_check.gd` & `tests/codex_checkpoint_secret_check.{gd,tscn}` (added): updated unified checkpoint assertions to the old rune-stone monolith and added end-to-end verification covering all 4 features.
+
+Shared systems and integration effects: `GameManager.set_checkpoint`, `CheckpointRegistry`, `Checkpoint`, `SkillTreeUI`, and `UIFeedback` are shared across campaign stages; collision shapes, `CheckpointReadability` foot buffers, `ExplorationFog`, Portal of Astral teleportation, and legacy ranked basement checkpoint flag preservation remain intact.
+
+Verification:
+- Isolated disposable Godot `4.7.2.stable` GL Compatibility run (`IMPORT_EXIT=0`):
+  - `res://tests/codex_checkpoint_secret_check.tscn` (`1280x720`): **63/63 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`.
+  - `res://tests/checkpoint_astral_teleport_check.tscn` (`1152x648`): **51/51 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`.
+  - `res://tests/divine_powers_check.tscn` (`1152x648`): **29/29 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`.
+- Visually inspected rendered screenshots of Skill Codex (Weapon, Character, Divine tabs), Garden checkpoint Ori save burst and persistent glow, Space Castle unified monolith, and Basement 1 secret wall Otherworld Legends shimmer/stars.
+- Known baseline diagnostics unchanged: vendor BattleFXFree UID fallback warnings and Godot GLES3 exit RID leak diagnostics persist unchanged from baseline. Manual interactive walkthrough/audio listening in full campaign and teammate review remain pending.
+
 ## Dark Medieval Map Decoration Retheme, Corridor Torches & Actor/Player Dynamic Lighting (2026-12-25, reapplied on 32165f44)
 
 Reapplied all dark medieval map decoration, sparsity, corridor torch, +100% lighting, Basement dungeon bed replacement, actor environment shading, Player light source, and dynamic directional enemy shadow changes cleanly on top of pulled commit `32165f44` (preserving the new B3 garden gate visual `_garden_gate` / `_gate_glows` in `map_art.gd` and original `horizons.png`). No `.tscn` geometry, physics colliders, navigation footprints, combat/enemy/player gameplay logic, mesh-library generators, or `.godot/uid_cache.bin` were modified; no teammate sign-off or commit/push is claimed.
@@ -39069,3 +39119,185 @@ Known errors, limitations, and unfinished work:
 - Existing unrelated `BackgroundMusic` empty Tween diagnostic remains unchanged.
 - Manual mouse/touch playtest on portrait/mobile aspect ratios and every remaining area (`castle_summit`, `space_archive`, `space_bastion`, `space_throne`) not yet individually screenshotted.
 - Ownership/review sign-off: pending user/teammate acceptance.
+
+
+================================================================================
+2026-12-25 — Menu Interaction, HUD, Reward & Gameplay Juice Overhaul (A + B + C)
+================================================================================
+Status: Implemented and runtime-verified in isolated Godot 4.7.2 trial runs; pending user/teammate review.
+Scope:
+- Package A (Menu & UI Juice):
+  - Created shared `ui/ui_feedback.gd` providing cached multi-harmonic procedural UI audio (`hover`, `confirm`, `cancel`, `tab`, `equip`, `upgrade`, `error`, `pickup`, `cooldown_ready`, `heal`, `level_up`, plus low-footprint procedural `footstep_stone` / `footstep_dirt`), debounced hover/focus micro-scale spring tweens, diagonal golden sheen sweep (`UISheen`), pixel spark bursts (`ui/skill-select` / `ui/skill-upgrade`), and pivot-safe modal/panel spring transitions.
+  - Wired `UIFeedback` through `ui/arcana_theme.gd` and directly into `MainMenu`, `PauseMenu`, `InventoryMenu`, `ReviveMenu`, `SkillTreeNode`, and `SkillTreeLayout`.
+  - Activated smooth pointer parallax and floating `ArcaneMotes` particles on `MainMenu`, smooth open/close panel tweens on `InventoryMenu` and `ReviveMenu`, tab-fade transitions on `PauseMenu`, and hover scale + breathing available aura pulse on `SkillTreeNode`.
+- Package B (HUD & Reward Feedback):
+  - Upgraded `ui/arcana_meter.gd` with delayed damage lag trail, hit/heal rim+fill flash, and charged rage shimmer pulse.
+  - Upgraded `ui/player_hud.gd` with `DamageFlashVignetteLayer` for light and heavy hits, health bar micro-shake and heal glow, skill slot cooldown-ready pop/chime, ready-ultimate pulse, cooldown/stamina reject flash + shake, quick-item pop, slide-in chest toasts, and level-up burst VFX + fanfare.
+  - Added streak pitch-climbing EXP pickup chimes and sparkle bursts in `exp_point.gd` and colored potion bursts + heal numbers in `player.gd`.
+- Package C (Combat & Locomotion Juice):
+  - Added aim-preserving `CameraRig.add_directional_kick` (`_kick_offset` subtracted in `project_aim_ray_origin`).
+  - Added multi-file SFX variation + natural pitch jitter (`±6.5%`) and combo strike pitch climb in `BattleVFX.play_skill_sound`, plus universal `BattleVFX.hit_flash_and_squash`, `footstep` (with start/turn dust puffs), `exp_pickup`, `level_up`, and `potion_burst` while preserving existing slash and ice-shield implementations untouched.
+  - Applied universal enemy hit-flash & squash in `scripts/enemy.gd` (cooperating safely with `_play_fallback_hurt`), enhanced Parry success with localized hit-stop + directional kick + `CombatImpactScreen` + player flash in `scenes/player/parry.gd`, added light/heavy player hit-flash + kick in `scenes/player/states/player_state.gd`, upgraded `CombatDamageNumber` with elastic pop-in + arc trajectory + elemental tints + `show_heal`, forwarded optional `element` through `HitArea3D`/`HurtArea3D`/`BaseCharacter`, and added rhythmic footsteps + start/turn dust in `scenes/player/states/run.gd`.
+
+Included files and purposes:
+- ui/ui_feedback.gd — Shared UI micro-interactions, sheen shader, pixel sparks, pivot-safe modal/panel transitions, and cached procedural UI/footstep audio.
+- ui/arcana_theme.gd — Hooked `UIFeedback.attach_button` into `style_button`, `style_tab`, `close_button`, and synced modal target scale in `fit_confirmation`.
+- ui/main_menu.gd — Replaced raw sine tones with `UIFeedback`, activated `_pointer_parallax`, added `ArcaneMotes`, click sparks, and modal animation.
+- ui/pause_menu.gd — Replaced raw sine tones with `UIFeedback`, added tab fade transitions, binding conflict/success audio, and modal pop-in.
+- ui/inventory_menu.gd — Added smooth open/close tweens, button/tile `UIFeedback`, and equip/cancel/error audio while keeping `is_open`/`_closing` contracts.
+- ui/revive_menu.gd — Added dramatic shade fade + card spring intro and hero click spark.
+- ui/skill_tree_node.gd — Added hover/focus scale spring, hover audio, and breathing glow ring on `available` nodes.
+- ui/skill_tree_layout.gd — Added upgrade/equip audio cues and select spark when confirming skill/divine/arcana actions.
+- ui/arcana_meter.gd — Added health damage lag trail, hit/heal flash, and charged rage shimmer.
+- ui/player_hud.gd — Added `DamageFlashVignetteLayer`, health hit shake / heal pop, skill cooldown-ready pop & chime, reject flash, chest toast entrance animation, and level-up burst VFX + fanfare.
+- ui/combat_damage_number.gd — Added elastic pop-in, horizontal arc lift, elemental color tints, and `show_heal`.
+- levels/objects/experience_point/exp_point.gd — Added streak pitch-climbing pickup sound and sparkle burst on EXP collect.
+- scenes/camera/camera_rig.gd — Added `add_directional_kick` cosmetic offset cleanly canceled in `project_aim_ray_origin`.
+- scenes/player/battle_vfx.gd — Added multi-variant SFX + pitch jitter, `camera_kick`, `hit_flash_and_squash`, `footstep`, `exp_pickup`, `level_up`, and `potion_burst` (slash and ice-shield preserved unchanged).
+- scenes/player/player.gd — Triggered potion burst VFX, heal number, and audio on `apply_potion`.
+- scenes/player/parry.gd — Added localized parry hit-stop (`0.065s`), camera impulse + directional kick, screen impact flash, and scale-safe player flash.
+- scenes/player/states/weapon_attack.gd — Added combo pitch progression, elemental damage tag forwarding, directional camera kick, and punchier crit/finisher impact feedback.
+- scenes/player/states/player_state.gd — Added player hit-flash + directional camera kick on any `hp_damage > 0`.
+- scenes/player/states/run.gd — Added rhythmic footsteps and start/sharp-turn dust puffs.
+- scripts/hit_area_3d.gd, scripts/hurt_area_3d.gd, scripts/base_character.gd — Forwarded optional `element` tag for elemental damage numbers without breaking existing signatures.
+- scripts/enemy.gd — Triggered universal `BattleFX.hit_flash_and_squash` on damage and made `_play_fallback_hurt` restore canonical `vfx_base_modulate`.
+- tests/juice_feedback_check.gd, tests/juice_feedback_check.tscn — End-to-end runtime verification for Packages A, B, and C.
+- docs/project-changes-2026-11-14.txt — Cumulative change record update.
+
+Shared-system / integration effects:
+- Preserves existing slash (`assets/effects/slash/`, `assets/effects/Spritesheets/`, `BattleVFX.slash`) and ice-shield (`BattleVFX.shield`, `BattleVFX.emberline_ring`) implementations untouched.
+- Preserves `PauseMenu` / `InventoryMenu` / `SceneLoading` pause/close ownership and `ArcanaTheme.fit_confirmation` top-left pivot layout across all tested aspect ratios.
+- Procedural footsteps avoid importing unimported OGG files in `assets/sfx/.../Footsteps/` so web export `.pck` size and `.godot` caches stay unchanged.
+
+Verification results (Godot 4.7.2, GL Compatibility, 1152x648, isolated ArcanaVisualTrial copy):
+- `res://tests/juice_feedback_check.tscn`: PASS 50/50 (failures=0, exit 0), zero script/engine errors — verified all 13 synthesized UI/footstep streams, `MainMenu` motes/parallax/sheen/scale, `SkillTreeNode` hover scale, `PauseMenu` & `InventoryMenu` animated open/close/unpause, `CameraRig` directional kick aim stability, light-hit HUD damage vignette flash, healing potion burst + `HealNumber`, `LevelUpBurst`, elemental `CombatDamageNumber` tints, `hit_flash_and_squash` exact modulate/scale restoration, multi-variant SFX loading, EXP pitch-climb streak, and Parry hit-stop/screen-flash/scale restoration.
+- `res://tests/main_menu_check.tscn -- --layout-only`: PASS 42/42 (exit 0) across `(480,270)`, `(480,480)`, `(480,360)`, `(800,270)`, and portrait `(480,853)` after fixing modal scale animation to keep `pivot_offset = Vector2.ZERO`.
+- `res://tests/divine_powers_check.tscn`: PASS 29/29 (exit 0).
+- `res://tests/cheat_menu_check.tscn`: PASS 17/17 (exit 0).
+- Visually inspected rendered screenshots (`juice_main_menu.png`, `juice_inventory.png`, `juice_gameplay.png`) confirming sheen sweep, arcane motes, inventory alignment, level-up burst, heal number, and elemental damage numbers.
+- `git diff --check`: clean (exit 0).
+
+Known errors, limitations, and unfinished work:
+- Existing unrelated `BattleFXFree` UID fallback warnings and `BackgroundMusic` empty Tween diagnostic remain unchanged.
+- `room_revive_full_health_check.tscn` still reports its 2 pre-existing half-HP snapshot failures from the earlier checkpoint auto-heal change; revival menu open/pause/main-menu transitions passed.
+- Not yet manually playtested across a full combat campaign on mobile touch devices or with audio headphones to fine-tune relative dB mix by ear.
+- Ownership/review sign-off: pending review from affected owners (Bao for player/combat/skill tree, Duy for enemy hit-flash, Lam/Quan for shared UI/potion/exp feedback).
+
+
+================================================================================
+2026-12-25 — Unified Enemy/Boss HP Drain Animation, Global Hit-Taken Screen Shake, and Combo-Finisher Shake Removal
+================================================================================
+Status: Implemented and runtime-verified in isolated Godot 4.7.2 trial runs; pending user/teammate playtest acceptance and review.
+Scope:
+1. Unified enemy and boss HP bar depletion animations to match the player HUD (`PlayerHUD` + `ArcanaMeter`): smooth 0.2s value tweening, delayed cream-gold damage lag trail (`Color("ffe8b8", 0.88)`, 0.18s hold then 5.2/s catch-up), and warm hit flash (`Color("fff2db")`, 3.2/s decay) across regular overhead `EnemyHealthBar`, shared `BossHUD` (`ui/boss_health_hud.gd` and its subclasses), and `DarkFairy`.
+2. Enabled the Space Castle hit-taken screen shake and `CombatImpactScreen` effect (`scenes/player/combat_screen.gd`) across the entire game whenever the player loses HP (`hp_damage > 0.0`, removing the previous `hp_damage >= 1.8` gate that excluded Basement/Garden normal hits).
+3. Removed screen shake, directional camera kick, and `CombatImpactScreen` on normal attack combo finishers (`_combo_count > 1 and _strike_index == _combo_count - 1`) in `weapon_attack.gd`, while keeping earlier light-strike micro-impulse (`combat_feedback_check` contract), sparks, hit-stop, and audio intact. Restored `CameraRig.add_screen_shake` amplitude/duration clamp (`0.18` / `0.3`) to preserve the verified hard amplitude cap.
+
+Included files and purposes:
+- ui/health_bar_drain.gd — Shared `Control` overlay attaching smooth 0.2s HP tweening, delayed cream-gold damage lag trail, and warm hit flash to any `Range`/`TextureProgressBar` matching `PlayerHUD` and `ArcanaMeter`.
+- scenes/ui/enemy_health_bar.gd — Wired `HealthBarDrain` onto regular enemy overhead HP bars instead of snapping `value = enemy.health` per frame.
+- ui/boss_health_hud.gd — Wired `HealthBarDrain` onto shared boss HP bars and exposed `sync_health()` while keeping immediate hide-on-death visibility behavior intact.
+- scenes/enemies/darkfairy/darkfairy.gd — Updated `_update_boss_hud()` to delegate HP updates through `$BossHUD.sync_health()` so Dark Fairy uses the same gradual drain animation instead of overwriting `boss_bar.value` each physics tick.
+- scenes/player/states/player_state.gd — Lowered `combat_screen.gd` trigger from `hp_damage >= 1.8` to `hp_damage > 0.0` so the Space Castle hit-taken screen shake + `CombatImpactScreen` applies across all stages.
+- scenes/player/states/weapon_attack.gd — Skipped `camera_impulse`, `camera_kick`, and `combat_screen.gd` when finishing a normal attack combo (`strong == true`) and removed `combat_screen.gd` from normal melee hits.
+- scenes/camera/camera_rig.gd — Restored `add_screen_shake` hard amplitude/duration caps to `0.18` / `0.3` to preserve camera-shake invariant.
+- tests/juice_feedback_check.gd — Added runtime checks for `EnemyHealthBar` and `BossHUD` gradual drain + golden lag trail, global Space Castle `CombatImpactScreen` + shake on 1.2 HP Garden hit, and zero shake/kick/`CombatImpactScreen` on normal attack combo finishers.
+- docs/project-changes-2026-11-14.txt — Cumulative change log update.
+
+Shared-system / integration effects:
+- Touches shared `EnemyHealthBar`, `BossHUD`, `DarkFairy`, `PlayerState`, `WeaponAttack`, and `CameraRig`. Preserves pre-existing uncommitted working-tree changes and `.godot` caches untouched (`HealthBarDrain` loads via `preload` without modifying `.godot/global_script_class_cache.cfg`).
+- Preserves immediate HP bar hiding on enemy/boss death (`health <= 0`) required by boss tests.
+
+Verification results (Godot 4.7.2, GL Compatibility/ANGLE, Dummy audio, 1152x648, isolated scratch trial workspace):
+- `res://tests/juice_feedback_check.tscn`: PASS 62/62 (failures=0, exit 0) — verified `EnemyHealthBar` and `BossHUD` gradual tweening, golden lag trail appearance and full catch-up, light-hit (1.2 HP) in Garden spawning `CombatImpactScreen` + camera shake, and normal attack combo finisher producing zero camera shake, zero kick, and no `CombatImpactScreen`, alongside all existing UI/HUD/parry checks.
+- `res://tests/combat_feedback_check.tscn`: PASS 47/47 (FAILURES=0, exit 0) — verified all 5 weapon classes, hard camera shake amplitude cap (`<= 0.181`), aim stability, pause/teleport/dialogue shake clearing, strike-0 melee impulse, player hit impulse, and enemy death poof/EXP.
+
+Known errors, limitations, and unfinished work:
+- Pre-existing unrelated parse error in `ui/divine_power_page.gd:12` (`binding_text` argument type mismatch) and existing vendor `BattleFXFree` UID fallback warnings were observed in Godot logs and left untouched outside task scope.
+- Manual visual playtest across every stage (Basement B1-B3, Castle, Castle B2, Castle Summit, Dark Fairy boss fight, Space Castle) not yet performed interactively by hand.
+- Ownership/review sign-off: pending review from affected owners (Bao for player combat/camera feedback, Duy for enemy/boss HP bars and Dark Fairy, Lam/Quan for shared UI).
+
+
+================================================================================
+2026-12-25 — Disable Player Aura Glow in Time Castle and Space Castle
+================================================================================
+Status: Implemented and runtime-verified in isolated Godot 4.7.2 trial run; pending user/teammate review.
+Scope:
+- Disabled `PlayerAuraLight` (`OmniLight3D`) and `PlayerLightPool` (`Sprite3D`) on the player in all Time Castle stages (`castle.tscn`, `castle_b2.tscn`, `castle_summit.tscn`) and Space Castle stages (`space_castle.tscn`, `space_archive.tscn`, `space_bastion.tscn`, `space_throne.tscn`), while preserving player aura lighting in Basement and Garden.
+- Updated dynamic enemy shadow weighting in `scripts/actor_lighting.gd` so enemies only receive player-light directional shadow contribution when `player_light` is active, falling back cleanly to real stage lights (`_env_lights`) or grounded contact shadows.
+
+Included files and purposes:
+- scripts/actor_lighting.gd — Added `NO_PLAYER_GLOW_STAGES` list and `_has_player_glow()` guard around `PlayerAuraLight` / `PlayerLightPool` creation and player-light shadow weighting.
+- tests/juice_feedback_check.gd — Added assertions verifying Garden retains `PlayerAuraLight` & `PlayerLightPool` while Time Castle (`castle.tscn`) and Space Castle (`space_castle.tscn`) omit both, and captured rendered screenshots (`no_glow_castle.png`, `no_glow_space.png`).
+- docs/project-changes-2026-11-14.txt — Cumulative change log update.
+
+Shared-system / integration effects:
+- Presentation-only change in `scripts/actor_lighting.gd`. Stage torches (`_env_lights`), sprite shading, day/night cycle, collisions, and gameplay remain unchanged.
+
+Verification results (Godot 4.7.2, GL Compatibility/ANGLE, Dummy audio, 1152x648, isolated scratch trial workspace):
+- `res://tests/juice_feedback_check.tscn`: PASS 69/69 (failures=0, exit 0) — verified `PlayerAuraLight` and `PlayerLightPool` remain mounted in `garden.tscn` and are omitted in `castle.tscn` and `space_castle.tscn`.
+- Visually inspected rendered screenshots (`no_glow_castle.png`, `no_glow_space.png`) confirming clean Time Castle torch ambiance and clean Space Castle star floor without orange aura glow on the player.
+
+Known errors, limitations, and unfinished work:
+- Other Time/Space sub-stages (`castle_b2.tscn`, `castle_summit.tscn`, `space_archive.tscn`, `space_bastion.tscn`, `space_throne.tscn`) share the same `NO_PLAYER_GLOW_STAGES` filename check in `actor_lighting.gd` and were not individually screenshotted.
+- Pre-existing unrelated log errors (`ui/divine_power_page.gd:12`, `skeleton_grandmage.tscn:16`) remain untouched outside scope.
+- Ownership/review sign-off: pending review from affected owners (Lam/Quan/Bao).
+
+
+================================================================================
+2026-12-25 — Revert Garden Presentation & Lighting to Pre-Dark-Medieval Baseline (32165f44)
+================================================================================
+Status: Implemented and statically/pixel verified; Godot Editor reimport and live runtime playtest pending user review.
+Scope:
+- Reverted Garden (`levels/level_1/garden.tscn`) visuals, textures, courtyard layout, hedge density, floor/soil shader tones, and WorldCycle day/night illumination back to the pre-dark-medieval baseline (`32165f44`, prior to dark medieval retheme `cf25fdeb`), while keeping Basement, Castle, Castle B2, Summit, and Space Castle dark medieval and preserving the unified checkpoint monolith / Portal of Astral and all pre-existing uncommitted working-tree changes.
+
+Included files and purposes:
+- assets/map/arcana_25d/garden_ground.png (added) — Exact lossless 625x625 Garden grass quadrant cropped from `32165f44:assets/map/arcana_25d/grounds.png`.
+- assets/map/arcana_25d/garden_rim.png (added) — Byte-exact copy of `32165f44:assets/map/arcana_25d/rim.png` (1254x1254) for original lush Garden hedges.
+- assets/map/arcana_25d/{architecture,landmarks,props,details}.png (modified) — Losslessly restored only Garden-exclusive sprite rects (`WALLS[1]`, `bower`, `apple`, `cauldron`, `harvest`, `crate`, `bed`, `flowers`, `well`, `plot`, `stall`, `hedge`, `wagon`, `fence`) from `32165f44`; all non-Garden pixels match dark-medieval `HEAD` (`cf25fdeb`) bit-for-bit.
+- assets/map/arcana_25d/atlas.gd (modified) — Added `GARDEN_GROUND`, `GARDEN_GROUND_RECT`, `GARDEN_RIM`, and original `GARDEN_BANK` rectangles without altering non-Garden atlas entries.
+- assets/map/arcana_25d/surface.gdshader (modified) — Restored original `32165f44` `path`/`soil` colors and `ALBEDO * 0.72` / `EMISSION * 0.32` lighting for `garden || soil` while keeping dark-medieval `0.80` / `0.24` and `deck_theme` for other zones.
+- levels/level_1/map_art.gd (modified) — Restored Garden `UNDERGROWTH[1]`, `ZONE_TINT[1] = Color.WHITE`, `SCENERY` (`fence`, `apple`), Garden ground shadow gradient, `_courtyard` (`bower`, wooden boards/steps, `flowers`, `stall`, `harvest`, `well`; removed `ruined_arch`, `iron_fence`, `dark_stall`, `cursed_well`, `signpost`, `iron_brazier`), `_surface` (`GARDEN_GROUND`), `_bank` (`GARDEN_RIM` / `GARDEN_BANK` without `RIM_GLOOM`), full unthinned `Hedge` density and original `bush` apple-tree widths (`4.95`/`3.95`), while keeping non-Garden dark medieval props/torches and the unified checkpoint monolith intact.
+- scripts/world_cycle_stage.gd (modified) — Restored original `32165f44` Garden ambient color/energy (`Color(0.96,0.94,0.90)` / `0.56` day, `Color(0.76,0.79,0.84)` / `0.30` night), Sun energy multiplier (`1.0` day / `0.22` night), and omitted dark-dungeon `ActorLighting` in `garden.tscn` while keeping dark-medieval lighting and `ActorLighting` on all other stages.
+- docs/project-changes-2026-11-14.txt (modified) — Cumulative change record update.
+
+Shared-system / integration effects:
+- No `.tscn` geometry, collisions, spawns, farming/brewing/merchant logic, checkpoints, Portal of Astral, or tracked `.godot` caches were modified.
+- Note: untracked `tests/juice_feedback_check.gd` line 269 still asserts `PlayerAuraLight` / `PlayerLightPool` presence in `garden.tscn` from an earlier uncommitted check and has not been altered pending user confirmation.
+
+Verification results:
+- Lossless pixel/hash verification script (`verify_garden_textures.ps1`): **15 passed, 0 failed** — confirmed byte-exact `garden_rim.png`, pixel-exact `garden_ground.png` (625x625), and bit-exact inside-rect (`32165f44`) vs outside-rect (`cf25fdeb`) preservation across `architecture.png`, `landmarks.png`, `props.png`, and `details.png`.
+- `git diff --check`: exit 0 (clean).
+
+Known errors, limitations, and unfinished work:
+- Godot binary was not accessible inside the sandbox environment; Godot Editor reimport (to generate `.import` sidecars for `garden_ground.png` and `garden_rim.png` and refresh `.godot/imported/` `.ctex` caches) and live rendered playtest of `garden.tscn` remain pending on the user's machine.
+- Ownership/review sign-off: pending user/teammate confirmation (Lam/Quan).
+
+
+================================================================================
+2026-12-25 — Fix Invisible Main Menu New Game / Quit Confirmation Modal
+================================================================================
+Status: Implemented and runtime-verified in Godot 4.7.2 (GL Compatibility/ANGLE, Dummy audio, isolated AppData). Pending user playtest confirmation.
+Scope:
+- Fixed the Main Menu "Chơi mới" (New Game) and "Thoát" (Quit) confirmation modal getting stuck invisible (`modulate.a == 0.0`) behind `ConfirmationShade` when a save file already exists.
+- Root cause: `MainMenu._animate_confirmation_deferred()` called `_fit_confirmation()` (`ART.fit_confirmation()` -> `panel.size = Vector2(CONFIRMATION_WIDTH, 0)`), which queued a deferred `minimum_size_changed` -> `_fit_confirmation()` pass immediately after `UIFeedback.animate_modal_in()` set `panel.modulate.a = 0.0` and started `ui_panel_tween`. That deferred `sync_panel_target_scale()` killed `ui_panel_tween` without restoring `panel.modulate.a = 1.0`, leaving the dialog invisible while `ConfirmationShade` blocked input.
+
+Included files and purposes:
+- ui/ui_feedback.gd (modified) — Restored `panel.modulate.a = 1.0` inside `sync_panel_target_scale()` when cancelling an active panel tween; tracked and cancelled prior `ui_shade_tween` inside `animate_modal_in()`; added `reset_modal_animation()` to cleanly stop in-flight shade/panel tweens and restore alpha/transform on modal close.
+- ui/arcana_theme.gd (modified) — Updated `fit_confirmation()` to avoid resetting `panel.size = Vector2(CONFIRMATION_WIDTH, 0)` when width and minimum height already match (preventing redundant `minimum_size_changed` loops) and guarded `maxf(panel.size.y, 1.0)`.
+- ui/main_menu.gd (modified) — Called `FEEDBACK.reset_modal_animation(confirmation_shade, confirmation_panel)` inside `_close_confirmation()`.
+- ui/pause_menu.gd (modified) — Called `FEEDBACK.reset_modal_animation(_modal_shade, _dialog)` inside `_hide_confirmation()`.
+- docs/project-changes-2026-11-14.txt (modified) — Cumulative change record update.
+
+Shared-system / integration effects:
+- Touches shared `UIFeedback`, `ArcanaTheme.fit_confirmation`, `MainMenu`, and `PauseMenu` confirmation modal lifecycle. Preserves all pre-existing uncommitted working-tree changes and `.godot` caches untouched.
+
+Verification results (Godot 4.7.2, GL Compatibility/ANGLE, Dummy audio, isolated AppData):
+- Before fix: End-to-end diagnostic clicking `new_button` with an existing save reproduced `confirmation_panel.visible = true`, `confirmation_panel.modulate.a = 0.0`, `confirmation_shade.color.a = 0.78` after 0.45s (visually confirmed via screenshot showing dark screen with invisible confirmation dialog).
+- After fix (end-to-end New Game verification, 1152x648): **PASS 11/11 (FAILURES=0, exit 0)** — verified New Game confirmation (`modulate.a = 1.000`, shade `0.780`, visible Back/New Game buttons), Back close, Quit confirmation (`modulate.a = 1.000`), layout pass mid-animation (`modulate.a = 1.000`), and confirming New Game cleanly loading `res://levels/level_1/basement_1.tscn` with reset checkpoint (`""`), level 1, SP 1, full player HP, and starting the opening `possession` cutscene. Visual screenshots confirmed crisp visible modals.
+- `res://tests/main_menu_check.tscn -- --layout-only --capture-layout`: **PASS 42/42 (exit 0)** — confirmed layout fit across all 5 viewports and visible rendered confirmation dialog in `n84-confirmation.png`.
+
+Known errors, limitations, and unfinished work:
+- Full legacy `res://tests/main_menu_check.tscn` (without `--layout-only`) still references removed `res://levels/level_1/basement_full.tscn` and older 5-frame pause-close timing; left untouched outside scope.
+- Pre-existing vendor `BattleFXFree` invalid-UID fallback warnings and shutdown RID/ObjectDB leak logs remain untouched outside scope.
+- Ownership/review sign-off: pending user confirmation in live playtest.

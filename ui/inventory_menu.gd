@@ -3,6 +3,7 @@ extends CanvasLayer
 const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
 
 const ART := preload("res://ui/arcana_theme.gd")
+const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const CATALOG := preload("res://scripts/item_catalog.gd")
 const CHEAT_MENU_SCRIPT := preload("res://ui/cheat_menu.gd")
 const RESCUE_QUEST := preload("res://scripts/b3_rescue_quest.gd")
@@ -43,6 +44,7 @@ var _skin_data: Dictionary = {}
 var _skin_cache: Dictionary = {}
 var _cheat_menu: CanvasLayer
 var _grayscale_material: ShaderMaterial
+var _panel_tween: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -245,6 +247,8 @@ func _button(parent: Control, value: String, action: Callable) -> Button:
 	button.clip_text = true
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.custom_minimum_size.y = 36
+	var click_sound := "equip" if value in ["Trang bị", "Sử dụng", "Gán vào ô dùng nhanh (Q)"] else ("cancel" if value.begins_with("Tháo") or value.begins_with("Bỏ") else "confirm")
+	FEEDBACK.attach_button(button, {"click_sound": click_sound, "hover_scale": 1.03})
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button
@@ -321,14 +325,20 @@ func open_menu(target: String = "equipment") -> bool:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.show()
 	_refresh()
+	_animate_open(true)
+	FEEDBACK.play(self, "tab", 1.06, -6.5)
 	menu_opened.emit()
 	return true
 
 func close_menu() -> void:
 	if not is_open or _closing:
 		return
-	_root.hide()
 	_closing = true
+	FEEDBACK.play(self, "cancel", 1.0, -7.0)
+	_animate_open(false)
+	if is_instance_valid(_panel_tween):
+		await _panel_tween.finished
+	_root.hide()
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await GameManager.set_pause_safely(false)
@@ -336,6 +346,21 @@ func close_menu() -> void:
 	_closing = false
 	Input.mouse_mode = _previous_mouse
 	menu_closed.emit()
+
+func _animate_open(showing: bool) -> void:
+	if is_instance_valid(_panel_tween):
+		_panel_tween.kill()
+	_panel.pivot_offset = _panel.size * 0.5
+	if showing:
+		_root.modulate.a = 0.0
+		_panel.scale = Vector2(0.955, 0.955)
+		_panel_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+		_panel_tween.tween_property(_root, "modulate:a", 1.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		_panel_tween.tween_property(_panel, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	else:
+		_panel_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+		_panel_tween.tween_property(_root, "modulate:a", 0.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		_panel_tween.tween_property(_panel, "scale", Vector2(0.965, 0.965), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 func _show_page(target: String) -> void:
 	if target not in ["equipment", "consumables", "farm_items"]:
@@ -740,6 +765,7 @@ func _item_details(uid: String) -> void:
 func _show_potion_rejection(reason: String) -> void:
 	if is_open:
 		_status.text = reason
+		FEEDBACK.play(self, "error", 1.0, -5.5)
 
 
 # Compare item bonuses at the same evolution tier, including bonuses lost on swap.

@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
+const HEALTH_BAR_DRAIN := preload("res://ui/health_bar_drain.gd")
 ## Original Dark Fairy treatment: native HP texture and plain name, without a menu panel.
 const CATALOG := preload("res://scripts/boss_catalog.gd")
 var actor: EnemyCharacter
@@ -8,6 +9,7 @@ var panel: Panel
 var bar: TextureProgressBar
 var title: Label
 var amount: Label
+var _drain: HEALTH_BAR_DRAIN
 func _ready() -> void:
 	actor = get_parent() as EnemyCharacter
 	layer = 28
@@ -36,6 +38,7 @@ func _ready() -> void:
 	bar.stretch_margin_bottom = 2
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.step = 0.01
+	_drain = HEALTH_BAR_DRAIN.attach(bar)
 	title = get_node_or_null("Name") as Label
 	if title == null:
 		title = Label.new()
@@ -55,7 +58,15 @@ func _ready() -> void:
 		label.clip_text = true
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+	if is_instance_valid(actor):
+		sync_health(actor.health, actor.max_health, false)
 	refresh()
+func sync_health(current: float, maximum: float, animate: bool = true) -> void:
+	if bar == null:
+		return
+	if _drain == null:
+		_drain = HEALTH_BAR_DRAIN.attach(bar)
+	_drain.sync(current, maximum, animate)
 func _layout() -> void:
 	var viewport := get_viewport().get_visible_rect().size
 	var width := minf(280, viewport.x * 0.62)
@@ -78,8 +89,7 @@ func refresh() -> void:
 	active = active and not actor.get_meta("boss_intro_pending",false)
 	for control in [panel,bar,title]: control.visible = active
 	amount.hide()
-	bar.max_value = actor.max_health
-	bar.value = actor.health
+	sync_health(actor.health, actor.max_health, true)
 	var suffix := ""
 	if "phase" in actor: suffix = " / PHASE %d" % actor.get("phase")
 	elif "enraged" in actor and actor.get("enraged"): suffix = " / ENRAGED"

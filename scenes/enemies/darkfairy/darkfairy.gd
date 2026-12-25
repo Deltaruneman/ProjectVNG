@@ -73,8 +73,11 @@ func _physics_process(delta: float) -> void:
 func _update_boss_hud() -> void:
 	boss_bar.visible = engaged and health > 0
 	boss_label.visible = boss_bar.visible
-	boss_bar.max_value = max_health
-	boss_bar.value = health
+	if $BossHUD.has_method("sync_health"):
+		$BossHUD.sync_health(health, max_health, true)
+	else:
+		boss_bar.max_value = max_health
+		boss_bar.value = health
 	boss_label.text = "DARK FAIRY  /  PHASE %d%s" % [phase, "  /  SHIELD" if shield_hits > 0 else ""]
 
 

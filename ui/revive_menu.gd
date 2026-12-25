@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 const ART := preload("res://ui/arcana_theme.gd")
+const FEEDBACK := preload("res://ui/ui_feedback.gd")
 
 var _root: Control
 var _card: PanelContainer
@@ -18,6 +19,7 @@ func _ready() -> void:
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_root)
 	var shade := ColorRect.new()
+	shade.name = "ReviveShade"
 	shade.color = Color(0.035, 0.025, 0.065, 0.88)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(shade)
@@ -41,15 +43,24 @@ func _ready() -> void:
 	detail.add_theme_color_override("font_color", ART.LIGHT)
 	column.add_child(detail)
 	_revive = _button("Hồi sinh", _on_revive)
+	FEEDBACK.attach_button(_revive, {"spark": true, "hover_scale": 1.04})
 	column.add_child(_revive)
 	_menu = _button("Về màn hình chính", _on_main_menu)
+	FEEDBACK.attach_button(_menu, {"click_sound": "cancel"})
 	column.add_child(_menu)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
-	call_deferred("_layout")
+	_animate_intro.call_deferred()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
 	_revive.grab_focus()
+
+
+func _animate_intro() -> void:
+	_layout()
+	var shade := _root.get_node_or_null("ReviveShade") as ColorRect
+	FEEDBACK.animate_modal_in(shade, _card, 0.28)
+	FEEDBACK.play(self, "cancel", 0.78, -5.5)
 
 
 func _button(label: String, action: Callable) -> Button:

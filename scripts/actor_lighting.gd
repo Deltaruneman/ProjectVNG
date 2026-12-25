@@ -8,6 +8,15 @@ const PLAYER_LIGHT_RANGE := 10.2
 const PLAYER_LIGHT_DAY_ENERGY := 3.5
 const PLAYER_LIGHT_NIGHT_ENERGY := 4.7
 const PLAYER_LIGHT_COLOR := Color(1.0, 0.86, 0.68)
+const NO_PLAYER_GLOW_STAGES := [
+	"castle.tscn",
+	"castle_b2.tscn",
+	"castle_summit.tscn",
+	"space_castle.tscn",
+	"space_archive.tscn",
+	"space_bastion.tscn",
+	"space_throne.tscn",
+]
 const SHADOW_SHADER_CODE := """
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
@@ -55,6 +64,12 @@ func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 
 
+func _has_player_glow() -> bool:
+	if not is_instance_valid(stage):
+		return false
+	return stage.scene_file_path.get_file() not in NO_PLAYER_GLOW_STAGES
+
+
 func _setup_player_lighting() -> void:
 	var player := stage.player
 	if is_instance_valid(player.sprite):
@@ -64,6 +79,8 @@ func _setup_player_lighting() -> void:
 	if blade_sprite != null:
 		blade_sprite.shaded = true
 		blade_sprite.double_sided = true
+	if not _has_player_glow():
+		return
 	player_light = OmniLight3D.new()
 	player_light.name = "PlayerAuraLight"
 	player_light.position = Vector3(0.0, 2.25, 0.55)
@@ -238,8 +255,9 @@ func _physics_process(delta: float) -> void:
 		if pmat != null:
 			pmat.albedo_color = Color(1.0, 0.88, 0.68, (0.78 if night else 0.56) * (1.0 + 0.05 * sin(_time * 2.6)))
 
+	var has_player_light := is_instance_valid(player_light)
 	var player_pos := player.global_position
-	var light_pos := player_light.global_position if is_instance_valid(player_light) else (player_pos + Vector3(0.0, 2.25, 0.55))
+	var light_pos := player_light.global_position if has_player_light else (player_pos + Vector3(0.0, 2.25, 0.55))
 
 	for actor in _enemies.keys():
 		if not is_instance_valid(actor) or not actor.is_inside_tree():
@@ -261,8 +279,10 @@ func _physics_process(delta: float) -> void:
 		var pos: Vector3 = actor.global_position
 		var from_player := Vector2(pos.x - light_pos.x, pos.z - light_pos.z)
 		var dist_p := from_player.length()
-		var player_w := clampf(1.0 - dist_p / (PLAYER_LIGHT_RANGE + 1.0), 0.0, 1.0)
-		player_w = player_w * player_w * (1.35 if night else 1.15)
+		var player_w := 0.0
+		if has_player_light:
+			player_w = clampf(1.0 - dist_p / (PLAYER_LIGHT_RANGE + 1.0), 0.0, 1.0)
+			player_w = player_w * player_w * (1.35 if night else 1.15)
 		var accum_dir := Vector2.ZERO
 		var total_w := 0.0
 		if player_w > 0.005 and dist_p > 0.05:

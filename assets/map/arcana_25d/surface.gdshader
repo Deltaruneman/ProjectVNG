@@ -69,23 +69,28 @@ void fragment() {
 		vec2 p = floor(world.xz * 14.0);
 		float salt = fract(sin(dot(p, vec2(45.2, 21.7))) * 1771.1);
 		float value = dot(color, vec3(0.25, 0.6, 0.15));
-		color = vec3(0.76, 0.67, 0.57) * (value + 0.08 + salt * 0.028);
+		color = vec3(1.29, 0.94, 0.58) * (value + 0.11 + salt * 0.032);
 		if (soil) {
 			float edge = min(min(UV.x, UV.y), min(1.0 - UV.x, 1.0 - UV.y));
 			float trench = step(0.52, fract((p.y + floor(salt * 1.14)) / 7.0));
-			color *= (edge < 0.066 ? 0.36 : 0.58 + trench * 0.12) * vec3(0.95, 0.80, 0.76);
+			color *= (edge < 0.066 ? 0.38 : 0.61 + trench * 0.14) * vec3(1.0, 0.83, 0.8);
 			if (edge < 0.103) {
-				color = vec3(0.32, 0.19, 0.13) * (0.86 + 0.13 * salt);
+				color = vec3(0.43, 0.216, 0.119) * (0.89 + 0.13 * salt);
 				if (edge < 0.023 || edge > 0.079) color *= 0.39;
-				else if (edge < 0.044) color *= 1.45;
+				else if (edge < 0.044) color *= 1.73;
 			}
 			if (max(min(UV.x, 1.0 - UV.x), min(UV.y, 1.0 - UV.y)) < 0.11) {
-				color = edge > 0.026 ? vec3(0.54, 0.38, 0.20) : vec3(0.18, 0.10, 0.08);
+				color = edge > 0.026 ? vec3(0.86, 0.56, 0.22) : vec3(0.23, 0.12, 0.08);
 			}
 		}
 	}
-	ALBEDO = color * 0.80;
-	EMISSION = color * 0.24;
+	if (garden || soil) {
+		ALBEDO = color * 0.72;
+		EMISSION = color * 0.32;
+	} else {
+		ALBEDO = color * 0.80;
+		EMISSION = color * 0.24;
+	}
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 }

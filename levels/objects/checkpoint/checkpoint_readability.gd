@@ -3,11 +3,11 @@ extends Node
 const FADED_ALPHA := 0.28
 const FOOT_SIZE := Vector3(2.15, 1.2, 2.05)
 const TRIGGER_SIZE := Vector3(3.2, 2.0, 3.2)
-const CRYSTAL_BOUNDS := AABB(Vector3(-1.05, 0.0, -0.7), Vector3(2.1, 3.05, 1.4))
+const MONOLITH_BOUNDS := AABB(Vector3(-1.05, 0.0, -0.65), Vector3(2.1, 2.35, 1.3))
 var _point: Node3D
 var _stage: Stage
 var _stone: MeshInstance3D
-var _crystal: Sprite3D
+var _monolith: Sprite3D
 var _runes: ShaderMaterial
 var _original: Material
 var _faded: StandardMaterial3D
@@ -17,7 +17,9 @@ var _labels: Dictionary = {}
 func _ready() -> void:
 	_point = get_parent() as Node3D
 	_stone = _point.get_node("PillarVisual") as MeshInstance3D
-	_crystal = _point.get_node_or_null("CrystalVisual") as Sprite3D
+	_monolith = _point.get_node_or_null("MonolithVisual") as Sprite3D
+	if _monolith == null:
+		_monolith = _point.get_node_or_null("CrystalVisual") as Sprite3D
 	_runes = _point.get_node("PillarVisual/Runes").material_override as ShaderMaterial
 	for child in _point.get_children():
 		if child is Label3D: _labels[child] = child.position
@@ -49,7 +51,7 @@ func _process(delta: float) -> void:
 	_apply_alpha()
 
 func _occludes_player() -> bool:
-	var visual: VisualInstance3D = _crystal if is_instance_valid(_crystal) and _crystal.is_visible_in_tree() else _stone
+	var visual: VisualInstance3D = _monolith if is_instance_valid(_monolith) and _monolith.is_visible_in_tree() else _stone
 	if not is_instance_valid(_stage) or not is_instance_valid(_stage.player) or not _point.is_visible_in_tree() or not is_instance_valid(visual) or not visual.is_visible_in_tree():
 		return false
 	var camera := get_viewport().get_camera_3d()
@@ -60,7 +62,7 @@ func _occludes_player() -> bool:
 		return false
 	var inverse := visual.global_transform.affine_inverse()
 	var origin := inverse * camera.global_position
-	var bounds := CRYSTAL_BOUNDS if visual == _crystal else _stone.mesh.get_aabb().grow(0.04)
+	var bounds := MONOLITH_BOUNDS if visual == _monolith else _stone.mesh.get_aabb().grow(0.04)
 	var actor := _stage.player.global_position
 	var right := camera.global_basis.x * 0.25
 	var anchors: Array[Vector3] = [actor + Vector3.UP * 0.35, actor + Vector3.UP * 1.1,

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Approved bitmap UI art. Cached resources are shared; callers never mutate them.
 const ROOT := "res://assets/ui/arcana/"
+const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const GOLD := Color("f4dfac")
 const LIGHT := Color("f4ecff")
 const DARK := Color("30203e")
@@ -58,6 +59,7 @@ static func style_button(button: Button, inset: float = 8.0) -> void:
 	button.add_theme_color_override("font_outline_color",Color("190e23"))
 	button.add_theme_constant_override("outline_size",1)
 	button.add_theme_constant_override("h_separation",8)
+	FEEDBACK.attach_button(button)
 static func style_tab(button: Button, active: bool, inset: float = 8.0) -> void:
 	for state in ["normal","pressed","hover_pressed","disabled"]:
 		button.add_theme_stylebox_override(state,skin("tab-active" if active else "tab-inactive",inset))
@@ -68,6 +70,7 @@ static func style_tab(button: Button, active: bool, inset: float = 8.0) -> void:
 	for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color","font_hover_pressed_color","font_disabled_color"]:
 		button.add_theme_color_override(state,DARK if active else LIGHT)
 	button.add_theme_constant_override("outline_size",0)
+	FEEDBACK.attach_button(button, {"click_sound": "tab", "hover_scale": 1.02})
 
 static func close_button(action: Callable, description: String) -> Button:
 	var button := Button.new()
@@ -78,6 +81,7 @@ static func close_button(action: Callable, description: String) -> Button:
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	style_button(button, 10)
+	FEEDBACK.attach_button(button, {"click_sound": "cancel", "hover_scale": 1.06})
 	button.pressed.connect(action)
 	var glyph := TextureRect.new()
 	glyph.texture = preload("res://assets/ui/inventory_tabs_v1/close_red.png")
@@ -140,8 +144,11 @@ static func heading(label: Label, minimum_height: float = 40.0) -> PanelContaine
 	return frame
 ## Both confirmations use the same design width and PC scale as the pause dialog.
 static func fit_confirmation(panel: PanelContainer, viewport: Vector2) -> void:
-	panel.size = Vector2(CONFIRMATION_WIDTH, 0)
+	var target_height := panel.get_combined_minimum_size().y
+	if not is_equal_approx(panel.size.x, CONFIRMATION_WIDTH) or not is_equal_approx(panel.size.y, target_height):
+		panel.size = Vector2(CONFIRMATION_WIDTH, 0)
 	var fit := minf(viewport.x * 0.94 / 960.0, viewport.y * 0.94 / 650.0)
-	fit = minf(fit, viewport.y * 0.94 / panel.size.y)
+	fit = minf(fit, viewport.y * 0.94 / maxf(panel.size.y, 1.0))
 	panel.scale = Vector2.ONE * fit
 	panel.position = (viewport - panel.size * fit) * 0.5
+	FEEDBACK.sync_panel_target_scale(panel)

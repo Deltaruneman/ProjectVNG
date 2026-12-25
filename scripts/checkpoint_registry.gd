@@ -2,6 +2,7 @@ extends RefCounted
 ## Canonical list of playable area checkpoints and visited-area tracking for Portal of Astral.
 
 const VISITED_KEY := "visited_checkpoints"
+const SAVED_KEY := "saved_checkpoints"
 
 const ENTRIES: Array[Dictionary] = [
 	{
@@ -254,6 +255,28 @@ static func record_visited(flags: Dictionary, stage_path: String, checkpoint_id:
 	visited[key] = true
 	flags[VISITED_KEY] = visited
 	return true
+
+
+static func record_saved(flags: Dictionary, stage_path: String, checkpoint_id: String) -> bool:
+	if stage_path.is_empty() or checkpoint_id.is_empty():
+		return false
+	var saved: Dictionary = flags.get(SAVED_KEY, {}) if flags.get(SAVED_KEY) is Dictionary else {}
+	var key := key_for(stage_path, checkpoint_id)
+	if bool(saved.get(key, false)):
+		return false
+	saved = saved.duplicate(true)
+	saved[key] = true
+	flags[SAVED_KEY] = saved
+	return true
+
+
+static func is_saved(flags: Dictionary, stage_path: String, checkpoint_id: String, active_stage: String = "", active_id: String = "") -> bool:
+	if stage_path.is_empty() or checkpoint_id.is_empty():
+		return false
+	if active_stage == stage_path and active_id == checkpoint_id:
+		return true
+	var saved: Variant = flags.get(SAVED_KEY, {})
+	return saved is Dictionary and bool(saved.get(key_for(stage_path, checkpoint_id), false))
 
 
 static func record_stage_visit(flags: Dictionary, stage_path: String, spawn_name: String = "", player_y: float = 0.0) -> bool:

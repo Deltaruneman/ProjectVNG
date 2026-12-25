@@ -282,7 +282,7 @@ func _physics_process(delta: float) -> void:
 	elif p.x > 15:
 		hint.text = "Qua cầu khi vệt đỏ tắt" if p.z > 21 else ("Hạ Manta để lấy rương" if has_node("Void Manta") else "Cổng hồng dẫn đến Tinh điện")
 	elif p.x < -14:
-		hint.text = "" if p.distance_to($WestCheckpoint.position) < 3 else "Đi gần tinh thể để lưu · Qua cổng xanh"
+		hint.text = "" if p.distance_to($WestCheckpoint.position) < 3 else "Đi gần bia hồi sinh để lưu · Qua cổng xanh"
 	else:
 		hint.text = "Chọn lối đi đến Tinh điện"
 

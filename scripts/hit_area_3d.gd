@@ -8,6 +8,7 @@ class_name HitArea3D
 ## Damage dealt per hit.
 @export var damage: float = 1.0
 var is_critical := false
+var element := ""
 
 var attacker: Node3D = null
 ## Stops a projectile hitbox from dealing more than one hit before queue_free is processed.
@@ -60,7 +61,7 @@ func hit(hurt_area: Node) -> void:
 	if contact_damage_modifier.is_valid():
 		hit_damage = float(contact_damage_modifier.call(hurt_area, hit_damage))
 	if hurt_area is HurtArea3D:
-		hurt_area.take_damage(hit_dir.normalized(), hit_damage, source, is_critical)
+		hurt_area.take_damage(hit_dir.normalized(), hit_damage, source, is_critical, element)
 	else:
 		hurt_area.take_damage(hit_dir.normalized(), hit_damage, source)
 

@@ -1,18 +1,25 @@
 extends TextureProgressBar
 
+const HEALTH_BAR_DRAIN := preload("res://ui/health_bar_drain.gd")
+
 @onready var enemy: BaseCharacter = get_parent() as BaseCharacter
+var _drain: HEALTH_BAR_DRAIN
 
 
 func _ready() -> void:
 	step = 0.01
-	max_value = enemy.max_health
-	value = enemy.health
+	_drain = HEALTH_BAR_DRAIN.attach(self)
+	if is_instance_valid(enemy):
+		_drain.sync(enemy.health, enemy.max_health, false)
 	_update_position()
 
 
 func _process(_delta: float) -> void:
-	max_value = enemy.max_health
-	value = enemy.health
+	if not is_instance_valid(enemy):
+		return
+	if _drain == null:
+		_drain = HEALTH_BAR_DRAIN.attach(self)
+	_drain.sync(enemy.health, enemy.max_health, true)
 	_update_position()
 
 

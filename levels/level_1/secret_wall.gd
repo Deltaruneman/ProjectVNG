@@ -2,6 +2,7 @@ extends Node3D
 ## The authored GridMap remains the solid wall until repeated player hits break it.
 signal wall_broken
 const OPEN_FLAG := "b1_secret_wall_broken"
+const SECRET_CUE := preload("res://levels/objects/secret_room_cue.gd")
 @export var hits_required := 5
 var hits := 0
 var _cooldown := 0.0
@@ -11,6 +12,7 @@ var _leak_light: OmniLight3D
 var _fissures: Node3D
 var _first_hit: MeshInstance3D
 var _second_hit: MeshInstance3D
+var _secret_cue: SECRET_CUE
 
 const SEAM := [
 	Vector2(-0.7, 3.15), Vector2(-0.22, 3.44), Vector2(0.05, 3.92),
@@ -51,8 +53,9 @@ func _ready() -> void:
 	_leak_light.omni_range = 3.8
 	_leak_light.position = _hurt.position + Vector3(-0.8, 1.15, 0)
 	add_child(_leak_light)
+	_secret_cue = SECRET_CUE.attach(self, Vector3(_hurt.position.x - 1.25, 1.06, _hurt.position.z), 3.8, 2.5, PI * 0.5, Color(1.0, 0.90, 0.62), Color(0.72, 0.96, 1.0))
 	if GameManager.flags.get(OPEN_FLAG, false):
-		_break_wall()
+		_break_wall(false)
 
 func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
@@ -76,7 +79,7 @@ func _on_hurt(_direction: Vector3, damage: float) -> void:
 			tween.tween_property(wall, "position:x", 0.06, 0.05)
 			tween.tween_property(wall, "position:x", 0.0, 0.08)
 
-func _break_wall() -> void:
+func _break_wall(animated := true) -> void:
 	if _broken:
 		return
 	_broken = true
@@ -88,6 +91,8 @@ func _break_wall() -> void:
 	_hurt.set_deferred("collision_layer", 0)
 	if is_instance_valid(_leak_light):
 		_leak_light.queue_free()
+	if is_instance_valid(_secret_cue):
+		_secret_cue.play_discovered_and_hide(animated)
 	wall_broken.emit()
 	for finder: Node in get_tree().get_nodes_in_group("pathfinder"):
 		if get_parent().get_parent().is_ancestor_of(finder):

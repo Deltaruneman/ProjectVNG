@@ -63,9 +63,10 @@ func _ready() -> void:
 	shadow.name = "ContactShadow"
 	shadow.target = stage.player
 	add_child(shadow)
-	var actor_light := ACTOR_LIGHTING.new()
-	actor_light.name = "ActorLighting"
-	add_child(actor_light)
+	if not stage.scene_file_path.ends_with("garden.tscn"):
+		var actor_light := ACTOR_LIGHTING.new()
+		actor_light.name = "ActorLighting"
+		add_child(actor_light)
 	_build_hud()
 	GameManager.world_cycle_changed.connect(_refresh)
 	get_viewport().size_changed.connect(_layout_hud)
@@ -145,8 +146,8 @@ func _refresh() -> void:
 	if _tween != null:
 		_tween.kill()
 	var outside := stage.scene_file_path.ends_with("garden.tscn")
-	var light_color := Color(0.62, 0.66, 0.78) if night else Color(0.84, 0.83, 0.86)
-	var energy := (0.26 if outside else 0.24) if night else (0.42 if outside else 0.36)
+	var light_color := (Color(0.76, 0.79, 0.84) if night else Color(0.96, 0.94, 0.90)) if outside else (Color(0.62, 0.66, 0.78) if night else Color(0.84, 0.83, 0.86))
+	var energy := (0.30 if night else 0.56) if outside else (0.24 if night else 0.36)
 	if _initialized:
 		_tween = create_tween().set_parallel(true)
 	if _environment != null:
@@ -160,7 +161,8 @@ func _refresh() -> void:
 				target = Color("101b31") if property == "sky_top_color" else Color("34445c")
 			_assign(_sky, property, target)
 	for i in _sunlights.size():
-		_assign(_sunlights[i], "light_energy", _sun_energy[i] * (0.44 if night else 2.0))
+		var sun_mult := (0.22 if night else 1.0) if outside else (0.44 if night else 2.0)
+		_assign(_sunlights[i], "light_energy", _sun_energy[i] * sun_mult)
 	_last_night = night
 	_initialized = true
 

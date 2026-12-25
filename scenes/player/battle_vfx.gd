@@ -16,6 +16,9 @@ const SFX_BOOST_DB := 6.0
 static var _pixel_frames_cache: Dictionary = {}
 static var _pvfx_frames_cache: Dictionary = {}
 static var _sound_cache: Dictionary = {}
+static var _sfx_rng := RandomNumberGenerator.new()
+static var _sfx_rng_ready := false
+static var _last_exp_burst_msec := 0
 
 
 ## Loading uses the same caches as live combat; no temporary gameplay actors.
@@ -159,6 +162,138 @@ static func camera_impulse(source: Node3D, strength: float, duration: float) -> 
 	if not camera.is_position_in_frustum(source.global_position + Vector3.UP * 0.7):
 		return
 	(camera.get_parent() as CameraRig).add_screen_shake(strength, duration)
+
+
+static func camera_kick(source: Node3D, world_direction: Vector3, strength: float, duration: float = 0.12) -> void:
+	if not is_instance_valid(source) or not source.is_inside_tree():
+		return
+	var camera := source.get_viewport().get_camera_3d()
+	if camera == null or not camera.get_parent() is CameraRig:
+		return
+	if not camera.is_position_in_frustum(source.global_position + Vector3.UP * 0.7):
+		return
+	(camera.get_parent() as CameraRig).add_directional_kick(world_direction, strength, duration)
+
+
+static func hit_flash_and_squash(actor: Node3D, _impact_dir: Vector3 = Vector3.ZERO, heavy: bool = false, mild: bool = false, apply_squash: bool = true) -> void:
+	if not is_instance_valid(actor) or not actor.is_inside_tree():
+		return
+	var sprite := actor.get_node_or_null("Sprite3D") as Sprite3D
+	if sprite == null:
+		return
+	var had_flash := false
+	if sprite.has_meta(&"vfx_hit_flash_tween"):
+		var flash_tween_prev: Variant = sprite.get_meta(&"vfx_hit_flash_tween")
+		if flash_tween_prev is Tween and is_instance_valid(flash_tween_prev):
+			flash_tween_prev.kill()
+			had_flash = true
+	if not had_flash:
+		sprite.set_meta(&"vfx_base_modulate", sprite.modulate)
+	var base_mod: Color = sprite.get_meta(&"vfx_base_modulate", Color.WHITE)
+	var peak := Color(1.6, 1.35, 1.25, base_mod.a) if mild else (Color(2.4, 2.25, 2.0, base_mod.a) if heavy else Color(2.05, 1.9, 1.75, base_mod.a))
+	sprite.modulate = peak
+	var flash_tween := sprite.create_tween()
+	flash_tween.tween_interval(0.05 if mild else (0.085 if heavy else 0.06))
+	flash_tween.tween_property(sprite, "modulate", base_mod, 0.075).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	flash_tween.tween_callback(func() -> void:
+		if is_instance_valid(sprite) and sprite.has_meta(&"vfx_hit_flash_tween"):
+			sprite.remove_meta(&"vfx_hit_flash_tween"))
+	sprite.set_meta(&"vfx_hit_flash_tween", flash_tween)
+	if mild or not apply_squash:
+		return
+	var had_squash := false
+	if sprite.has_meta(&"vfx_squash_tween"):
+		var scale_tween_prev: Variant = sprite.get_meta(&"vfx_squash_tween")
+		if scale_tween_prev is Tween and is_instance_valid(scale_tween_prev):
+			scale_tween_prev.kill()
+			had_squash = true
+	if not had_squash:
+		sprite.set_meta(&"vfx_base_scale", sprite.scale)
+	var base_scale: Vector3 = sprite.get_meta(&"vfx_base_scale", sprite.scale)
+	var stretch := Vector3(1.15, 0.87, 1.0) if heavy else Vector3(1.09, 0.92, 1.0)
+	sprite.scale = Vector3(base_scale.x * stretch.x, base_scale.y * stretch.y, base_scale.z)
+	var scale_tween := sprite.create_tween()
+	scale_tween.tween_property(sprite, "scale", base_scale, 0.12 if heavy else 0.095).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	scale_tween.tween_callback(func() -> void:
+		if is_instance_valid(sprite) and sprite.has_meta(&"vfx_squash_tween"):
+			sprite.remove_meta(&"vfx_squash_tween"))
+	sprite.set_meta(&"vfx_squash_tween", scale_tween)
+
+
+static func footstep(player: Node3D, dust: bool = false, move_dir: Vector3 = Vector3.ZERO) -> void:
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		return
+	var stage := player.get_tree().current_scene
+	var path := stage.scene_file_path if stage != null else ""
+	var kind := "footstep_dirt" if "garden" in path.to_lower() else "footstep_stone"
+	preload("res://ui/ui_feedback.gd").play(player, kind, 1.0, -13.0, "SFX")
+	if dust:
+		_spawn_footstep_dust(player, move_dir)
+
+
+static func _spawn_footstep_dust(player: Node3D, direction: Vector3) -> void:
+	var stage := player.get_tree().current_scene as Node3D
+	if stage == null:
+		return
+	var frames := _load_pvfx_frames("smoke/dash-dust")
+	if frames == null:
+		return
+	var dust := _make_status_sprite("FootstepDust", frames, 0.16, 0.55, Vector3.ZERO)
+	dust.top_level = true
+	stage.add_child(dust)
+	dust.global_position = player.global_position + Vector3.UP * 0.05
+	var camera := player.get_viewport().get_camera_3d()
+	if camera != null and direction.length_squared() > 0.001:
+		var screen_start := camera.unproject_position(dust.global_position)
+		var screen_direction := camera.unproject_position(dust.global_position + direction.normalized()) - screen_start
+		if screen_direction.length_squared() > 0.001:
+			dust.rotation.z = screen_direction.angle()
+	dust.speed_scale = 1.35
+	dust.animation_finished.connect(dust.queue_free, CONNECT_ONE_SHOT)
+	dust.play("default")
+
+
+static func exp_pickup(player: Node3D) -> void:
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		return
+	var now := Time.get_ticks_msec()
+	if now - _last_exp_burst_msec < 130:
+		return
+	_last_exp_burst_msec = now
+	var fx := _spawn_pixelfx(player, "pickups/collect-burst", player.global_position + Vector3.UP * 0.85, "", Vector3.ZERO, 0.62)
+	if fx != null:
+		fx.name = "ExpPickupBurst"
+		var sprite := fx.get_child(0) as AnimatedSprite2D
+		sprite.modulate = Color("8ef8ff")
+		sprite.speed_scale = 3.0
+
+
+static func level_up(player: Node3D) -> void:
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		return
+	_burst(player, "arcane/mana-burst", player.global_position + Vector3.UP * 0.45, 1.8, 2.2, Color("84ffdf"))
+	var ring := _spawn_pixelfx(player, "pickups/collect-burst", player.global_position + Vector3.UP * 0.9, "", Vector3.ZERO, 1.55)
+	if ring != null:
+		ring.name = "LevelUpBurst"
+		var sprite := ring.get_child(0) as AnimatedSprite2D
+		sprite.modulate = Color("ffe699")
+		sprite.speed_scale = 2.0
+	camera_impulse(player, 0.085, 0.18)
+
+
+static func potion_burst(player: Node3D, definition: String) -> void:
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		return
+	var tint := Color("72ffa8")
+	match definition:
+		"protection_potion": tint = Color("66e0ff")
+		"strength_potion": tint = Color("ff9d4c")
+	var fx := _spawn_pixelfx(player, "pickups/collect-burst", player.global_position + Vector3.UP * 0.85, "", Vector3.ZERO, 1.15)
+	if fx != null:
+		fx.name = "PotionBurst_" + definition
+		var sprite := fx.get_child(0) as AnimatedSprite2D
+		sprite.modulate = tint
+		sprite.speed_scale = 2.4
 
 
 static func melee_contact(player: Node3D, position: Vector3, form: String, direction: Vector3, strong: bool) -> Node2D:
@@ -380,27 +515,38 @@ static func emberline_ring(parent: Node3D, position: Vector3, form: String, dire
 	return _spawn_emberline(EMBER_RING, parent, position, form, direction, half_extent)
 
 
-static func play_skill_sound(parent: Node3D, skill_id: String) -> void:
+static func _pick_variant(paths: Array) -> String:
+	if not _sfx_rng_ready:
+		_sfx_rng.randomize()
+		_sfx_rng_ready = true
+	return str(paths[_sfx_rng.randi() % paths.size()])
+
+
+static func play_skill_sound(parent: Node3D, skill_id: String, pitch_offset: float = 0.0) -> void:
+	if not _sfx_rng_ready:
+		_sfx_rng.randomize()
+		_sfx_rng_ready = true
 	var relative_path := ""
 	var pitch_scale := 1.0
 	var volume_db := -5.0
+	var pitch_jitter := 0.065
 	match skill_id:
-		"orb_white": relative_path = "Spells/Spell Impact 1.ogg"
+		"orb_white": relative_path = _pick_variant(["Spells/Spell Impact 1.ogg", "Spells/Spell Impact 2.ogg"])
 		"weapon_attack":
-			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg"
+			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Attack 3.ogg"])
 			volume_db = -8.0
 		"weapon_attack_sword":
-			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg"
+			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Attack 3.ogg"])
 			volume_db = -8.0
 		"weapon_attack_axe":
-			relative_path = "Chopping and Mining/chop 1.ogg"
+			relative_path = _pick_variant(["Chopping and Mining/chop 1.ogg", "Chopping and Mining/chop 2.ogg", "Chopping and Mining/chop 3.ogg", "Chopping and Mining/chop 4.ogg"])
 			volume_db = -9.0
 		"weapon_attack_spear":
-			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg"
-			pitch_scale = 0.82
+			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg"])
+			pitch_scale = 0.84
 			volume_db = -8.0
 		"weapon_attack_dagger":
-			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 3.ogg"
+			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Attack 3.ogg"])
 			pitch_scale = 1.18
 			volume_db = -8.0
 		"weapon_throw":
@@ -408,21 +554,21 @@ static func play_skill_sound(parent: Node3D, skill_id: String) -> void:
 			pitch_scale = 1.15
 			volume_db = -6.0
 		"player_hit":
-			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 2.ogg"
-			volume_db = -7.0
+			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 2.ogg"])
+			volume_db = -6.5
 		"enemy_attack":
-			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg"
+			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Attack 3.ogg"])
 			volume_db = -9.0
 		"enemy_hit":
-			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 3.ogg"
-			volume_db = -8.0
+			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 2.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 3.ogg"])
+			volume_db = -7.5
 		"parry_success":
-			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Parry 1.ogg"
-			volume_db = -2.0
+			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Parry 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Parry 2.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Parry 3.ogg"])
+			volume_db = -1.5
 		"dash":
-			relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Unsheath 2.ogg"
+			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Unsheath 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Unsheath 2.ogg"])
 			pitch_scale = 1.1
-			volume_db = -2.0
+			volume_db = -2.5
 		"active_wind_4":
 			relative_path = "Spells/Wave Attack 1.ogg"
 			volume_db = -4.0
@@ -435,14 +581,14 @@ static func play_skill_sound(parent: Node3D, skill_id: String) -> void:
 		"", "dagger", "active_wind_1": relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg"
 		"active_wind_2": relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg"
 		"active_wind_3", "ultimate_wind_1", "ultimate_wind_2": relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Attack 3.ogg"
-		"active_fire_1", "active_fire_2": relative_path = "Spells/Fireball 1.ogg"
+		"active_fire_1", "active_fire_2": relative_path = _pick_variant(["Spells/Fireball 1.ogg", "Spells/Fireball 2.ogg"])
 		"active_fire_3", "ultimate_fire_1": relative_path = "Spells/Firespray 1.ogg"
 		"ultimate_fire_2", "fire_impact": relative_path = "Spells/Fireball 3.ogg"
-		"fire_hit": relative_path = "Spells/Spell Impact 1.ogg"
-		"active_ice_1": relative_path = "Spells/Ice Throw 1.ogg"
+		"fire_hit": relative_path = _pick_variant(["Spells/Spell Impact 1.ogg", "Spells/Spell Impact 2.ogg"])
+		"active_ice_1": relative_path = _pick_variant(["Spells/Ice Throw 1.ogg", "Spells/Ice Throw 2.ogg"])
 		"active_ice_2", "ultimate_ice_2": relative_path = "Spells/Ice Freeze 1.ogg"
 		"active_ice_3", "ultimate_ice_1": relative_path = "Spells/Ice Wall 1.ogg"
-		"ice_hit": relative_path = "Spells/Spell Impact 2.ogg"
+		"ice_hit": relative_path = _pick_variant(["Spells/Spell Impact 2.ogg", "Spells/Spell Impact 3.ogg"])
 		"active_lightning_1":
 			relative_path = "Spells/Spell Impact 3.ogg"
 			pitch_scale = 1.32
@@ -471,7 +617,7 @@ static func play_skill_sound(parent: Node3D, skill_id: String) -> void:
 			relative_path = "Spells/Spell Impact 3.ogg"
 			pitch_scale = 1.55
 			volume_db = -8.0
-		"wind_hit": relative_path = "Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 1.ogg"
+		"wind_hit": relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 2.ogg"])
 		_: return
 	# Exported audio uses imported-resource remaps; the original OGG may be absent.
 	var stream := prepare_sound(relative_path)
@@ -480,7 +626,7 @@ static func play_skill_sound(parent: Node3D, skill_id: String) -> void:
 	var audio := AudioStreamPlayer.new()
 	audio.stream = stream
 	audio.volume_db = volume_db + SFX_BOOST_DB
-	audio.pitch_scale = pitch_scale
+	audio.pitch_scale = clampf((pitch_scale + pitch_offset) * _sfx_rng.randf_range(1.0 - pitch_jitter, 1.0 + pitch_jitter), 0.5, 2.2)
 	audio.bus = "SFX" if AudioServer.get_bus_index("SFX") >= 0 else "Master"
 	parent.add_child(audio)
 	audio.finished.connect(audio.queue_free, CONNECT_ONE_SHOT)

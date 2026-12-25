@@ -8,6 +8,15 @@ const HORIZONS := preload("horizons.png")
 const DETAILS := preload("details.png")
 const RIM := preload("rim.png")
 const MEDIEVAL := preload("medieval_props.png")
+const GARDEN_GROUND := preload("garden_ground.png")
+const GARDEN_GROUND_RECT := Rect2(0, 0, 625, 625)
+const GARDEN_RIM := preload("garden_rim.png")
+const GARDEN_BANK := [
+	Rect2(6,44,300,265), Rect2(320,82,293,228), Rect2(644,94,268,213), Rect2(963,50,260,259),
+	Rect2(11,370,285,235), Rect2(323,393,294,215), Rect2(640,397,287,214), Rect2(951,368,295,244),
+	Rect2(12,666,296,245), Rect2(335,660,263,257), Rect2(640,649,277,265), Rect2(954,667,288,237),
+	Rect2(2,979,299,245), Rect2(320,963,292,255), Rect2(631,993,293,227), Rect2(945,1040,312,184)
+]
 const BANK := [
 	Rect2(44,58,163,159), Rect2(321,52,129,166), Rect2(558,51,165,167), Rect2(811,67,171,151),
 	Rect2(38,344,181,116), Rect2(290,340,186,123), Rect2(545,323,186,142), Rect2(801,316,188,149),

@@ -22,6 +22,10 @@ var _shake_remaining := 0.0
 var _shake_duration := 0.0
 var _shake_elapsed := 0.0
 var _shake_offset := Vector3.ZERO
+var _kick_peak := Vector3.ZERO
+var _kick_remaining := 0.0
+var _kick_duration := 0.12
+var _kick_offset := Vector3.ZERO
 var focus_offset := Vector3(0.0, 1.3, 0.0)
 var orbit_distance := 5.5
 var min_zoom := 3.0
@@ -99,7 +103,7 @@ func set_touch_aim_screen_point(point: Vector2) -> void:
 func project_aim_ray_origin(point: Vector2) -> Vector3:
 	# Translation never alters a perspective ray's direction. Remove only the
 	# cosmetic offset so mouse/touch attacks, skills and throws keep stable aim.
-	return camera.project_ray_origin(point) - _shake_offset
+	return camera.project_ray_origin(point) - _shake_offset - _kick_offset
 
 func add_screen_shake(strength: float, duration: float) -> void:
 	if not _can_control() or screen_shake_intensity <= 0.0:
@@ -109,19 +113,40 @@ func add_screen_shake(strength: float, duration: float) -> void:
 	_shake_remaining = _shake_duration
 	_shake_elapsed = 0.0
 
+func add_directional_kick(world_direction: Vector3, strength: float, duration: float = 0.12) -> void:
+	if not _can_control() or screen_shake_intensity <= 0.0:
+		return
+	var dir := Vector3(world_direction.x, 0.0, world_direction.z)
+	if dir.length_squared() < 0.0001:
+		return
+	_kick_peak = dir.normalized() * clampf(strength, 0.0, 0.22) * clampf(screen_shake_intensity, 0.0, 1.0)
+	_kick_duration = clampf(duration, 0.04, 0.28)
+	_kick_remaining = _kick_duration
+
 func clear_screen_shake() -> void:
 	_shake_strength = 0.0
 	_shake_remaining = 0.0
 	_shake_offset = Vector3.ZERO
+	_kick_peak = Vector3.ZERO
+	_kick_remaining = 0.0
+	_kick_offset = Vector3.ZERO
 
 func _update_screen_shake(delta: float) -> void:
 	if not _can_control() or screen_shake_intensity <= 0.0 \
 			or (target.has_method("_is_gameplay_menu_open") and target.call("_is_gameplay_menu_open")):
 		clear_screen_shake()
 		return
+	if _kick_remaining > 0.0:
+		_kick_remaining = maxf(0.0, _kick_remaining - delta)
+		var progress := 1.0 - (_kick_remaining / maxf(_kick_duration, 0.001))
+		var pulse := sin(clampf(progress, 0.0, 1.0) * PI) * (1.0 - progress * 0.45)
+		_kick_offset = _kick_peak * pulse
+	else:
+		_kick_offset = Vector3.ZERO
 	_shake_remaining = maxf(0.0, _shake_remaining - delta)
 	if _shake_remaining <= 0.0:
-		clear_screen_shake()
+		_shake_strength = 0.0
+		_shake_offset = Vector3.ZERO
 		return
 	_shake_elapsed += delta
 	var envelope := pow(_shake_remaining / _shake_duration, 2.0)
@@ -268,7 +293,7 @@ func _place_camera(_check_shoulder_collision: bool = false) -> void:
 	var boom := Vector3(sin(shot_yaw) * cos(shot_pitch), sin(shot_pitch), cos(shot_yaw) * cos(shot_pitch))
 	var breathing := sin(_stair_shot_age * 0.7) * 0.15
 	var distance := lerpf(current_distance, 9.0 + breathing, _stair_shot_blend)
-	camera.global_position = global_position + boom * distance + _shake_offset
+	camera.global_position = global_position + boom * distance + _shake_offset + _kick_offset
 	camera.global_basis = Basis.looking_at(-boom)
 
 func _release_mouse() -> void:

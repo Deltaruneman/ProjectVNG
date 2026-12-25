@@ -1,6 +1,7 @@
 extends Control
 
 const ART := preload("res://ui/arcana_theme.gd")
+const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const VISUALS := preload("res://ui/the_unknow_visuals.gd")
 const FORM_SECONDS := 3.6
 const SYMBOLS := preload("res://ui/bitmap_symbols.gd")
@@ -28,6 +29,10 @@ var _element_icons: Array[TextureRect] = []
 var _element_positions: Array[Vector2] = []
 var _element_phases: Array[float] = []
 var _pointer_parallax := Vector2.ZERO
+var _parallax_smooth := Vector2.ZERO
+var _showcase_base_pos := Vector2.ZERO
+var _title_panel_base_pos := Vector2.ZERO
+var _motes: Control
 var _transition: ColorRect
 var _showcase: Control
 var _controls_hint: Label
@@ -58,6 +63,11 @@ func _ready() -> void:
 	_content_root = Control.new()
 	_content_root.size = Vector2(960, 540)
 	add_child(_content_root)
+	_motes = ArcaneMotes.new()
+	_motes.name = "ArcaneMotes"
+	_motes.size = _content_root.size
+	_motes.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_content_root.add_child(_motes)
 	var vignette := ColorRect.new()
 	vignette.name = "Vignette"
 	vignette.size = _content_root.size
@@ -186,10 +196,12 @@ func _ready() -> void:
 	continue_button.name = "Continue"
 	continue_button.custom_minimum_size.y = 48
 	ART.style_button(continue_button)
+	FEEDBACK.attach_button(continue_button, {"spark": true, "hover_scale": 1.035})
 	box.add_child(continue_button)
 	new_button = _button("Chơi mới", _ask_new_game)
 	new_button.name = "NewGame"
 	new_button.custom_minimum_size.y = 44
+	FEEDBACK.attach_button(new_button, {"spark": true, "hover_scale": 1.035})
 	box.add_child(new_button)
 	settings_button = _button("Cài đặt", _settings)
 	settings_button.name = "Settings"
@@ -202,6 +214,7 @@ func _ready() -> void:
 		var quit := _button("Thoát", _ask_quit)
 		quit.custom_minimum_size.y = 38
 		ART.style_button(quit)
+		FEEDBACK.attach_button(quit, {"click_sound": "cancel"})
 		box.add_child(quit)
 
 	var footer_space := Control.new()
@@ -297,6 +310,8 @@ func _build_confirmation() -> void:
 	confirmation_start.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ART.style_button(confirmation_back)
 	ART.style_button(confirmation_start)
+	FEEDBACK.attach_button(confirmation_back, {"click_sound": "cancel"})
+	FEEDBACK.attach_button(confirmation_start, {"spark": true})
 	_center_confirmation_caption(confirmation_back)
 	_center_confirmation_caption(confirmation_start)
 	actions.add_child(confirmation_back)
@@ -320,11 +335,15 @@ func _layout_for_viewport(viewport: Vector2) -> void:
 	_content_root.scale = Vector2.ONE * factor
 	_content_root.position = (viewport - design * factor) * 0.5
 	_showcase.scale = Vector2.ONE * (0.9 if portrait else 1.0)
-	_showcase.position = Vector2(22, 0) if portrait else Vector2.ZERO
+	_showcase_base_pos = Vector2(22, 0) if portrait else Vector2.ZERO
+	_showcase.position = _showcase_base_pos
 	_title_panel.size = Vector2(360, 410)
 	_title_panel.pivot_offset = _title_panel.size * 0.5
-	_title_panel.position = Vector2(60, 466) if portrait else Vector2(555, 64)
-	_content_root.get_node("TitlePanelShadow").position = _title_panel.position
+	_title_panel_base_pos = Vector2(60, 466) if portrait else Vector2(555, 64)
+	_title_panel.position = _title_panel_base_pos
+	_content_root.get_node("TitlePanelShadow").position = _title_panel_base_pos
+	if is_instance_valid(_motes):
+		_motes.size = design
 	_version.position = Vector2(18, 921) if portrait else Vector2(20, 508)
 	_controls_hint.visible = not portrait and not preload("res://ui/mobile_controls.gd").is_mobile_device()
 	_fit_confirmation()
@@ -337,6 +356,16 @@ func _fit_confirmation() -> void:
 
 func _process(delta: float) -> void:
 	_elapsed += delta
+	_parallax_smooth = _parallax_smooth.lerp(_pointer_parallax.clamp(-Vector2.ONE, Vector2.ONE), minf(1.0, delta * 5.0))
+	if is_instance_valid(_showcase):
+		_showcase.position = _showcase_base_pos + _parallax_smooth * Vector2(-7.0, -4.5)
+	if is_instance_valid(_title_panel):
+		_title_panel.position = _title_panel_base_pos + _parallax_smooth * Vector2(4.0, 2.5)
+		var shadow := _content_root.get_node_or_null("TitlePanelShadow") as Control
+		if shadow != null:
+			shadow.position = _title_panel.position
+	if is_instance_valid(_motes):
+		_motes.call("advance", delta, _parallax_smooth)
 	if confirmation_panel.visible:
 		_update_confirmation_caption(confirmation_back)
 		_update_confirmation_caption(confirmation_start)
@@ -422,10 +451,7 @@ func _button(value: String, action: Callable) -> Button:
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 	button.custom_minimum_size.y = 42
-	button.pressed.connect(func():
-		_play_ui_tone(880.0, 0.08)
-		action.call())
-	button.mouse_entered.connect(func(): _play_ui_tone(620.0, 0.035))
+	button.pressed.connect(action)
 	return button
 
 
@@ -460,24 +486,8 @@ func _update_confirmation_caption(button: Button) -> void:
 			if button.has_focus(): color = ART.LIGHT
 	caption.add_theme_color_override("font_color", color)
 
-func _play_ui_tone(frequency: float, duration: float) -> void:
-	var audio := AudioStreamPlayer.new()
-	var wave := AudioStreamWAV.new()
-	wave.format = AudioStreamWAV.FORMAT_16_BITS
-	wave.mix_rate = 22050
-	var frame_count := roundi(22050.0 * duration)
-	var data := PackedByteArray()
-	data.resize(frame_count * 2)
-	for i in frame_count:
-		var envelope := 1.0 - float(i) / frame_count
-		var sample := int(sin(TAU * frequency * float(i) / 22050.0) * envelope * 2600.0)
-		data.encode_s16(i * 2, sample)
-	wave.data = data
-	audio.stream = wave
-	audio.bus = "UI"
-	add_child(audio)
-	audio.finished.connect(audio.queue_free)
-	audio.play()
+func _play_ui_tone(frequency: float, _duration: float) -> void:
+	FEEDBACK.play(self, "confirm" if frequency >= 750.0 else "hover")
 
 func _refresh_continue() -> void:
 	continue_button.disabled = not SaveSystem.has_save() or GameManager.has_checkpoint_conflict()
@@ -516,6 +526,7 @@ func _ask_new_game() -> void:
 		_begin_transition(_new_game)
 
 func _close_confirmation() -> void:
+	FEEDBACK.reset_modal_animation(confirmation_shade, confirmation_panel)
 	confirmation_panel.hide()
 	confirmation_shade.hide()
 	if is_instance_valid(_return_focus):
@@ -548,7 +559,13 @@ func _show_confirmation(action: String) -> void:
 	confirmation_panel.show()
 	confirmation_back.grab_focus()
 	_fit_confirmation()
-	_fit_confirmation.call_deferred()
+	_animate_confirmation_deferred.call_deferred()
+
+
+func _animate_confirmation_deferred() -> void:
+	if is_instance_valid(confirmation_panel) and confirmation_panel.visible:
+		_fit_confirmation()
+		FEEDBACK.animate_modal_in(confirmation_shade, confirmation_panel, 0.2)
 
 
 func _ask_quit() -> void:
@@ -608,3 +625,40 @@ class DashedDivider extends Control:
 		while x < size.x:
 			draw_line(Vector2(x, y), Vector2(minf(x + 5.0, size.x), y), Color("a86b5b"), 1.0)
 			x += 9.0
+
+
+class ArcaneMotes extends Control:
+	var _clock := 0.0
+	var _offset := Vector2.ZERO
+	var _particles: Array[Dictionary] = []
+
+	func _ready() -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 42025
+		for i in 26:
+			_particles.append({
+				"x": rng.randf(),
+				"y": rng.randf(),
+				"speed": rng.randf_range(0.018, 0.052),
+				"drift": rng.randf_range(6.0, 18.0),
+				"phase": rng.randf_range(0.0, TAU),
+				"radius": rng.randf_range(1.2, 2.8),
+				"warm": i % 3 != 0,
+			})
+
+	func advance(delta: float, parallax: Vector2) -> void:
+		_clock += delta
+		_offset = parallax * Vector2(-14.0, -9.0)
+		queue_redraw()
+
+	func _draw() -> void:
+		for mote: Dictionary in _particles:
+			var y_norm := fposmod(float(mote.y) - _clock * float(mote.speed), 1.0)
+			var x := float(mote.x) * size.x + sin(_clock * 0.9 + float(mote.phase)) * float(mote.drift) + _offset.x
+			var y := y_norm * size.y + _offset.y
+			var edge_fade := sin(y_norm * PI)
+			var twinkle := 0.55 + 0.45 * sin(_clock * 2.4 + float(mote.phase))
+			var base: Color = Color("f9df9d") if bool(mote.warm) else Color("b490ff")
+			var r := float(mote.radius)
+			draw_circle(Vector2(x, y), r * 2.1, Color(base.r, base.g, base.b, 0.14 * edge_fade * twinkle))
+			draw_circle(Vector2(x, y), r, Color(base.r, base.g, base.b, 0.62 * edge_fade * twinkle))

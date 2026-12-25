@@ -192,13 +192,13 @@ func _start_combo() -> void:
 	if is_instance_valid(_range_vfx):
 		_range_vfx.cancel()
 	_prepare_swing(true)
-	BattleFX.play_skill_sound(obj, "weapon_attack_" + _kind)
 	_hit_area.is_critical = randf() < obj.melee_crit_chance()
 	_hit_area.damage = obj.attack_damage * (2.0 if _hit_area.is_critical else 1.0) * obj.begin_fire_god_swing()
 	_hit_area.damage_modifier = obj.potion_normal_attack_damage
 	_phase = PHASE_COMBO
 	_elapsed = 0.0
 	_strike_index = _next_strike
+	BattleFX.play_skill_sound(obj, "weapon_attack_" + _kind, float(_strike_index) * 0.065)
 	_pose_origin = _last_grip
 	_pose_tip_origin = _last_tip
 	_play_attack_pose(0.0)
@@ -206,6 +206,7 @@ func _start_combo() -> void:
 	_normal_element = obj.get_normal_attack_element()
 	_normal_speed_multiplier = obj.normal_attack_speed_multiplier(_normal_element)
 	_element = _normal_element if _normal_element != "" else str(equipment.get("resonance", ""))
+	_hit_area.element = _element
 	_range_vfx.configure(_hit_shape, BattleFX._load_pixelfx_frames("melee/sword-slash"), RANGE_VFX.color_for_element(_element))
 	var tempo := maxf(0.35, float(equipment.get("tempo", 1.0))) * _normal_speed_multiplier
 	var reach := float(equipment.get("reach", 1.0)) * Player.NORMAL_MELEE_RANGE_SCALE
@@ -439,9 +440,12 @@ func on_melee_contact(area: Area3D) -> void:
 	if _hit_area.is_critical:
 		obj.on_melee_critical(enemy.global_position + Vector3.UP * 0.85)
 	var strong := _combo_count > 1 and _strike_index == _combo_count - 1
-	_impact_remaining = HEAVY_IMPACT_HOLD if strong else LIGHT_IMPACT_HOLD
-	BattleFX.melee_contact(obj, enemy.global_position + Vector3.UP * 0.8, _element, obj.forward(), strong)
-	BattleFX.camera_impulse(obj, 0.075 if strong else 0.035, 0.16 if strong else 0.10)
+	var big_hit := strong or _hit_area.is_critical
+	_impact_remaining = 0.075 if _hit_area.is_critical else (HEAVY_IMPACT_HOLD if strong else LIGHT_IMPACT_HOLD)
+	BattleFX.melee_contact(obj, enemy.global_position + Vector3.UP * 0.8, _element, obj.forward(), big_hit)
+	if not strong:
+		BattleFX.camera_impulse(obj, 0.045, 0.11)
+		BattleFX.camera_kick(obj, obj.forward(), 0.055, 0.12)
 
 
 func _on_projectile_body(body: Node3D) -> void:
@@ -531,6 +535,7 @@ func _exit() -> void:
 	if is_instance_valid(_hit_area):
 		_hit_area.damage_modifier = Callable()
 		_hit_area.is_critical = false
+		_hit_area.element = ""
 	if is_instance_valid(_hit_shape):
 		_hit_shape.set_deferred("disabled", true)
 		_hit_shape.scale = _previous_shape_scale

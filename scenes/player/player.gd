@@ -612,7 +612,10 @@ func apply_potion(definition: String) -> String:
 		"healing_potion":
 			if health >= max_health:
 				return "HP đã đầy."
+			var healed := max_health - health
 			health = max_health
+			BattleFX.potion_burst(self, definition)
+			preload("res://ui/combat_damage_number.gd").show_heal(self, healed)
 		"protection_potion":
 			if potion_shield_health > 0:
 				return "Khiên hộ mệnh vẫn còn hiệu lực."
@@ -620,11 +623,15 @@ func apply_potion(definition: String) -> String:
 			potion_shield_health = potion_shield_capacity
 			potion_shield_remaining = POTION_EFFECT_SECONDS
 			potion_effects_changed.emit()
+			BattleFX.potion_burst(self, definition)
+			preload("res://ui/ui_feedback.gd").play(self, "equip", 1.05, -5.0, "SFX")
 		"strength_potion":
 			if potion_strength_remaining > 0.0:
 				return "Cường lực vẫn còn hiệu lực."
 			potion_strength_remaining = POTION_EFFECT_SECONDS
 			potion_effects_changed.emit()
+			BattleFX.potion_burst(self, definition)
+			preload("res://ui/ui_feedback.gd").play(self, "upgrade", 1.05, -5.5, "SFX")
 		_:
 			return "Vật phẩm này không dùng được."
 	return ""

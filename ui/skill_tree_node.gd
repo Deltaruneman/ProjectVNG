@@ -6,6 +6,7 @@ signal hover_changed(source: Control, title: String, description: String, color:
 
 const NODE_SIZE := Vector2(108.0, 116.0)
 const LARGE_NODE_SIZE := Vector2(132.0, 132.0)
+const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const PIXEL_ICONS := {
 	"sword": ["...#...", "..###..", "...#...", "...#...", "...#...", "..###..", ".##.##."],
 	"spark": ["...#...", "..###..", ".#####.", "#######", ".#####.", "..###..", "...#..."],
@@ -35,18 +36,31 @@ var prominent_icon := false
 var locked := false
 var layout_size := NODE_SIZE
 var _hovered := false
+var _pulse_clock := 0.0
+var _scale_tween: Tween
 
 
 func _ready() -> void:
 	custom_minimum_size = layout_size
 	size = layout_size
+	pivot_offset = layout_size * 0.5
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	focus_mode = Control.FOCUS_ALL
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
-	focus_entered.connect(queue_redraw)
-	focus_exited.connect(queue_redraw)
+	focus_entered.connect(_on_focus_entered)
+	focus_exited.connect(_on_focus_exited)
+	resized.connect(func() -> void: pivot_offset = size * 0.5)
+
+
+func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		return
+	if (available and not purchased) or selected or _hovered or focused or has_focus():
+		_pulse_clock += delta
+		queue_redraw()
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -54,25 +68,54 @@ func _gui_input(event: InputEvent) -> void:
 		var mouse_event: InputEventMouseButton = event
 		if mouse_event.button_index == MOUSE_BUTTON_LEFT and mouse_event.pressed:
 			grab_focus()
+			_animate_scale(0.94, 0.05)
+			FEEDBACK.play(self, "confirm", 1.05, -7.0)
 			activated.emit()
 			accept_event()
+		elif mouse_event.button_index == MOUSE_BUTTON_LEFT and not mouse_event.pressed:
+			_animate_scale(1.07 if _hovered or has_focus() else 1.0, 0.14)
 	elif event is InputEventKey:
 		var key_event: InputEventKey = event
 		if key_event.pressed and not key_event.echo and (key_event.keycode == KEY_ENTER or key_event.keycode == KEY_SPACE):
+			FEEDBACK.play(self, "confirm", 1.05, -7.0)
 			activated.emit()
 			accept_event()
 
 
 func _on_mouse_entered() -> void:
 	_hovered = true
+	_animate_scale(1.07, 0.12)
+	FEEDBACK.play(self, "hover", 1.08, -9.5)
 	queue_redraw()
 	hover_changed.emit(self, detail_title, description_text, accent_color)
 
 
 func _on_mouse_exited() -> void:
 	_hovered = false
+	_animate_scale(1.04 if has_focus() else 1.0, 0.12)
 	queue_redraw()
 	hover_changed.emit(self, "", "", accent_color)
+
+
+func _on_focus_entered() -> void:
+	_animate_scale(1.06, 0.12)
+	FEEDBACK.play(self, "hover", 1.04, -10.0)
+	queue_redraw()
+
+
+func _on_focus_exited() -> void:
+	_animate_scale(1.07 if _hovered else 1.0, 0.12)
+	queue_redraw()
+
+
+func _animate_scale(target: float, duration: float) -> void:
+	if not is_inside_tree():
+		return
+	pivot_offset = size * 0.5
+	if is_instance_valid(_scale_tween):
+		_scale_tween.kill()
+	_scale_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_scale_tween.tween_property(self, "scale", Vector2.ONE * target, duration).set_trans(Tween.TRANS_BACK if target >= 1.0 else Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _draw() -> void:
@@ -99,6 +142,10 @@ func _draw() -> void:
 	if _hovered or focused or has_focus():
 		fill = fill.lightened(0.08)
 		border = Color("624025")
+	if available and not purchased:
+		var pulse := 0.5 + 0.5 * sin(_pulse_clock * 3.8)
+		draw_circle(center, radius + 4.0 + pulse * 4.5, Color(accent_color.r, accent_color.g, accent_color.b, 0.14 + 0.14 * pulse))
+		draw_arc(center, radius + 3.5 + pulse * 2.5, 0.0, TAU, 64, Color(accent_color.r, accent_color.g, accent_color.b, 0.45 + 0.35 * pulse), 1.6, true)
 	if purchased:
 		fill = Color("ffe173").lightened(0.08 if _hovered or focused or has_focus() else 0.0)
 		border = Color("dca51c")
