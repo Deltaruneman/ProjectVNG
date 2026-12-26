@@ -38,6 +38,11 @@ var _enemies: Dictionary = {} # EnemyCharacter -> Dictionary { mesh, mat, width,
 var _env_lights: Array[OmniLight3D] = []
 var _time := 0.0
 var _light_scan_timer := 0.0
+var _darkness := 0.0
+
+
+func set_daylight(_tint: Color, darkness: float) -> void:
+	_darkness = darkness
 
 
 func _ready() -> void:
@@ -92,8 +97,7 @@ func _setup_player_lighting() -> void:
 	player_light.omni_attenuation = 1.45
 	player_light.shadow_enabled = false
 	player_light.set_meta("light_boosted", true)
-	var night := GameManager.is_night()
-	player_light.light_energy = PLAYER_LIGHT_NIGHT_ENERGY if night else PLAYER_LIGHT_DAY_ENERGY
+	player_light.light_energy = lerpf(PLAYER_LIGHT_DAY_ENERGY, PLAYER_LIGHT_NIGHT_ENERGY, _darkness)
 	player.add_child(player_light)
 
 	var grad := GradientTexture2D.new()
@@ -121,7 +125,7 @@ func _setup_player_lighting() -> void:
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	mat.albedo_texture = grad
-	mat.albedo_color = Color(_player_light_tint.r, _player_light_tint.g, _player_light_tint.b, 0.78 if night else 0.56)
+	mat.albedo_color = Color(_player_light_tint, lerpf(0.56, 0.78, _darkness))
 	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_player_pool.material_override = mat
@@ -248,15 +252,14 @@ func _physics_process(delta: float) -> void:
 		_refresh_env_lights()
 
 	var player := stage.player
-	var night := GameManager.is_night()
 	if is_instance_valid(player_light):
-		var base_e := PLAYER_LIGHT_NIGHT_ENERGY if night else PLAYER_LIGHT_DAY_ENERGY
+		var base_e := lerpf(PLAYER_LIGHT_DAY_ENERGY, PLAYER_LIGHT_NIGHT_ENERGY, _darkness)
 		var breath := 1.0 + 0.04 * sin(_time * 2.6)
 		player_light.light_energy = base_e * breath
 	if is_instance_valid(_player_pool):
 		var pmat := _player_pool.material_override as StandardMaterial3D
 		if pmat != null:
-			pmat.albedo_color = Color(_player_light_tint.r, _player_light_tint.g, _player_light_tint.b, (0.78 if night else 0.56) * (1.0 + 0.05 * sin(_time * 2.6)))
+			pmat.albedo_color = Color(_player_light_tint, lerpf(0.56, 0.78, _darkness) * (1.0 + 0.05 * sin(_time * 2.6)))
 
 	var has_player_light := is_instance_valid(player_light)
 	var player_pos := player.global_position
@@ -285,7 +288,7 @@ func _physics_process(delta: float) -> void:
 		var player_w := 0.0
 		if has_player_light:
 			player_w = clampf(1.0 - dist_p / (PLAYER_LIGHT_RANGE + 1.0), 0.0, 1.0)
-			player_w = player_w * player_w * (1.35 if night else 1.15)
+			player_w = player_w * player_w * lerpf(1.15, 1.35, _darkness)
 		var accum_dir := Vector2.ZERO
 		var total_w := 0.0
 		if player_w > 0.005 and dist_p > 0.05:
@@ -332,4 +335,4 @@ func _physics_process(delta: float) -> void:
 			shadow.global_basis = Basis.IDENTITY
 			shadow.scale = Vector3(width * 1.08, 1.0, width * 0.92)
 			mat.set_shader_parameter("stretch", 0.0)
-			mat.set_shader_parameter("opacity", 0.28 if night else 0.34)
+			mat.set_shader_parameter("opacity", lerpf(0.34, 0.28, _darkness))

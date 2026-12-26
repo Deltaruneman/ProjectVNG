@@ -122,7 +122,7 @@ func _run() -> void:
 	await _frames(15)
 
 	var hud := player.get_node_or_null("Hud") as PlayerHUD
-	_check(hud != null and hud._gold_label != null and hud._gold_label.text == str(GameManager.gold), "PlayerHUD renders live GoldCounter synced with GameManager.gold")
+	_check(hud != null and not hud._gold_panel.visible and hud._gold_label.text == str(GameManager.gold), "GoldCounter starts hidden at the saved balance")
 
 	# 3. Verify EXP orb & Gold coin pickups (visual sprites + collection + HUD update)
 	var exp_orb := EXP_SCENE.instantiate() as ExpPointPickup
@@ -149,7 +149,17 @@ func _run() -> void:
 			break
 	_check(GameManager.experience > exp_before, "EXP orb homing awards experience")
 	_check(GameManager.gold == gold_before + 15, "Gold coin homing awards +15 gold")
-	_check(hud._gold_label.text == str(GameManager.gold), "HUD GoldCounter updates immediately on coin pickup")
+	_check(hud._gold_panel.visible and hud._gold_displayed >= gold_before and hud._gold_displayed < GameManager.gold, "Coin pickup starts the count at the old balance")
+	await _frames(8)
+	var counting := hud._gold_displayed
+	_check(counting > gold_before and counting < GameManager.gold, "HUD shows an intermediate balance")
+	GameManager.award_gold(10)
+	_check(hud._gold_displayed == counting, "A second pickup continues from the displayed amount")
+	await _frames(35)
+	_check(hud._gold_panel.visible and hud._gold_label.text == str(GameManager.gold), "GoldCounter reaches the combined total")
+	await _capture("01_gold_total")
+	await _frames(100)
+	_check(not hud._gold_panel.visible, "GoldCounter fades out after the last pickup")
 
 	# 4. Verify Chest drops money + EXP + items
 	var chest := CHEST_SCENE.instantiate()

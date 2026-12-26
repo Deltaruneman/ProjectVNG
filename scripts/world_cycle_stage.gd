@@ -1,5 +1,7 @@
 extends Node
 ## Shared natural illumination. Phase advances live; existing encounter profiles stay stable.
+signal daylight_changed(tint: Color, darkness: float)
+
 const SHADOW := preload("res://scripts/contact_shadow.gd")
 const ACTOR_LIGHTING := preload("res://scripts/actor_lighting.gd")
 const TRANSITION_SECONDS := 6.0
@@ -41,7 +43,16 @@ var _morph_from := 0.0
 var _morph_target := 0.0
 var _morph_age := 0.0
 var _tick := 0.0
-var _tween: Tween
+var scenery_tint := Color.WHITE
+var darkness := 0.0
+var _sun_position := Vector2.ZERO
+var _transition_start := Vector2.ZERO
+var _day_ambient := Color(0.84, 0.83, 0.86)
+var _night_ambient := Color(0.62, 0.66, 0.78)
+var _ambient_energy := Vector2(0.36, 0.24)
+var _sun_multiplier := Vector2(2.0, 0.44)
+var _day_sun := Color.WHITE
+var _night_sun := Color("92b4ee")
 var _last_night := false
 var _initialized := false
 
@@ -59,6 +70,9 @@ func _ready() -> void:
 	for node in stage.find_children("*", "DirectionalLight3D", true, false):
 		_sunlights.append(node)
 		_sun_energy.append(node.light_energy)
+	_configure_lighting(stage.scene_file_path.get_file())
+	_build_hud()
+	_refresh()
 	var shadow := SHADOW.new()
 	shadow.name = "ContactShadow"
 	shadow.target = stage.player
@@ -66,11 +80,10 @@ func _ready() -> void:
 	if not stage.scene_file_path.ends_with("garden.tscn"):
 		var actor_light := ACTOR_LIGHTING.new()
 		actor_light.name = "ActorLighting"
+		bind_daylight(actor_light.set_daylight)
 		add_child(actor_light)
-	_build_hud()
 	GameManager.world_cycle_changed.connect(_refresh)
 	get_viewport().size_changed.connect(_layout_hud)
-	_refresh()
 
 func _build_hud() -> void:
 	_canvas = CanvasLayer.new()
@@ -136,61 +149,73 @@ func _refresh() -> void:
 	var night := bool(data.night)
 	_refresh_indicator(data)
 	if _initialized and night == _last_night:
+		_update_lighting(data.elapsed)
 		return
+	_transition_start = _sun_position
 	_morph_from = _morph
 	_morph_target = 1.0 if night else 0.0
 	_morph_age = 0.0
 	if not _initialized:
 		_set_morph(_morph_target)
 		_morph_age = TRANSITION_SECONDS
-	if _tween != null:
-		_tween.kill()
-	var file := stage.scene_file_path.get_file()
-	var outside := file == "garden.tscn"
-	var is_time_castle := file in ["castle.tscn", "castle_b2.tscn", "castle_summit.tscn"]
-	var is_space_castle := file in ["space_castle.tscn", "space_archive.tscn", "space_bastion.tscn", "space_throne.tscn"]
-	var light_color := Color(0.62, 0.66, 0.78) if night else Color(0.84, 0.83, 0.86)
-	var energy := 0.24 if night else 0.36
-	var sun_mult := 0.44 if night else 2.0
-	var sun_tint := Color.WHITE
-	if outside:
-		light_color = Color(0.76, 0.79, 0.84) if night else Color(0.96, 0.94, 0.90)
-		energy = 0.30 if night else 0.56
-		sun_mult = 0.22 if night else 1.0
-	elif is_time_castle:
-		light_color = Color(0.46, 0.48, 0.62) if night else Color(0.62, 0.60, 0.72)
-		energy = 0.21 if night else 0.28
-		sun_mult = 0.22 if night else 0.36
-		sun_tint = Color(0.58, 0.66, 0.86) if night else Color(0.80, 0.76, 0.86)
-	elif is_space_castle:
-		light_color = Color(0.40, 0.44, 0.64) if night else Color(0.50, 0.52, 0.72)
-		energy = 0.21 if night else 0.27
-		sun_mult = 0.20 if night else 0.34
-		sun_tint = Color(0.54, 0.64, 0.88) if night else Color(0.70, 0.74, 0.92)
-	if _initialized:
-		_tween = create_tween().set_parallel(true)
-	if _environment != null:
-		_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-		_assign(_environment, "ambient_light_color", light_color)
-		_assign(_environment, "ambient_light_energy", energy)
-	if _sky != null:
-		for property in _day_sky_colors:
-			var target: Color = _day_sky_colors[property]
-			if night:
-				target = Color("101b31") if property == "sky_top_color" else Color("34445c")
-			_assign(_sky, property, target)
-	for i in _sunlights.size():
-		_assign(_sunlights[i], "light_energy", _sun_energy[i] * sun_mult)
-		if is_time_castle or is_space_castle:
-			_assign(_sunlights[i], "light_color", sun_tint)
+	_update_lighting(data.elapsed)
 	_last_night = night
 	_initialized = true
 
-func _assign(object: Object, property: String, value: Variant) -> void:
-	if _tween == null:
-		object.set(property, value)
-	else:
-		_tween.tween_property(object, property, value, TRANSITION_SECONDS)
+func bind_daylight(callback: Callable) -> void:
+	daylight_changed.connect(callback)
+	callback.call(scenery_tint, darkness)
+
+func _configure_lighting(file: String) -> void:
+	if file == "garden.tscn":
+		_day_ambient = Color(0.96, 0.94, 0.90)
+		_night_ambient = Color(0.60, 0.72, 0.94)
+		_ambient_energy = Vector2(0.56, 0.30)
+		_sun_multiplier = Vector2(1.0, 0.22)
+	elif file in ["castle.tscn", "castle_b2.tscn", "castle_summit.tscn"]:
+		_day_ambient = Color(0.62, 0.60, 0.72)
+		_night_ambient = Color(0.46, 0.48, 0.62)
+		_ambient_energy = Vector2(0.28, 0.21)
+		_sun_multiplier = Vector2(0.36, 0.22)
+		_day_sun = Color(0.80, 0.76, 0.86)
+		_night_sun = Color(0.58, 0.66, 0.86)
+	elif file in ["space_castle.tscn", "space_archive.tscn", "space_bastion.tscn", "space_throne.tscn"]:
+		_day_ambient = Color(0.50, 0.52, 0.72)
+		_night_ambient = Color(0.40, 0.44, 0.64)
+		_ambient_energy = Vector2(0.27, 0.21)
+		_sun_multiplier = Vector2(0.34, 0.20)
+		_day_sun = Color(0.70, 0.74, 0.92)
+		_night_sun = Color(0.54, 0.64, 0.88)
+	if _environment != null:
+		_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+
+func _update_lighting(elapsed: float) -> void:
+	# Horizontal position distinguishes dawn from dusk. Height controls intensity.
+	# Blend clock jumps (Garden rest) using the same active seconds as the icon.
+	var target := Vector2.from_angle(TAU * elapsed / GameManager.WORLD_CYCLE.CYCLE_SECONDS)
+	var sun := _transition_start.lerp(target, smoothstep(0.0, TRANSITION_SECONDS, _morph_age))
+	if _initialized and sun.is_equal_approx(_sun_position):
+		return
+	_sun_position = sun
+	darkness = 0.5 - 0.5 * sun.y
+	var twilight := pow(absf(sun.x), 6.0)
+	var warmth := Color("ffcfaa") if sun.x > 0.0 else Color("ff9068")
+	scenery_tint = Color.WHITE.lerp(Color("859fd6"), darkness).lerp(warmth, twilight * 0.64)
+	if _environment != null:
+		var ambient := _day_ambient.lerp(_night_ambient, darkness)
+		_environment.ambient_light_color = ambient.lerp(ambient * warmth, twilight * 0.82)
+		_environment.ambient_light_energy = lerpf(_ambient_energy.x, _ambient_energy.y, darkness)
+	if _sky != null:
+		for property in _day_sky_colors:
+			var day: Color = _day_sky_colors[property]
+			var night := Color("101b31") if property == "sky_top_color" else Color("34445c")
+			_sky.set(property, day.lerp(night, darkness).lerp(warmth, twilight * 0.6))
+	var energy := lerpf(_sun_multiplier.x, _sun_multiplier.y, darkness)
+	var tint := _day_sun.lerp(_night_sun, darkness).lerp(warmth, twilight)
+	for i in _sunlights.size():
+		_sunlights[i].light_energy = _sun_energy[i] * energy
+		_sunlights[i].light_color = tint
+	daylight_changed.emit(scenery_tint, darkness)
 
 func _process(delta: float) -> void:
 	if _morph_age < TRANSITION_SECONDS and GameManager._world_clock_active():
@@ -199,7 +224,9 @@ func _process(delta: float) -> void:
 	_tick -= delta
 	if _tick <= 0.0:
 		_tick = 0.2
-		_refresh_indicator(GameManager.cycle_state())
+		var data := GameManager.cycle_state()
+		_refresh_indicator(data)
+		_update_lighting(data.elapsed)
 	var hud := stage.player.get_node_or_null("Hud") as PlayerHUD
 	if hud == null:
 		hud = stage.get_node_or_null("Hud") as PlayerHUD

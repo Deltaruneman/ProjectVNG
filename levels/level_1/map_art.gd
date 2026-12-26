@@ -85,7 +85,10 @@ var _bank_points: Array[Vector3] = []
 var _corridor_torches: Array[Vector3] = []
 var _clutter_points: Array[Vector3] = []
 var _banner_points: Array[Vector3] = []
-var _last_night := false
+var _scenery_tint := Color.WHITE
+var _night_boost := 1.0
+var _fireflies: Array[Sprite3D] = []
+var _firefly_brightness := 0.0
 var _flicker_time := 0.0
 
 
@@ -97,7 +100,7 @@ func _ready() -> void:
 		return
 	_time_castle = stage.scene_file_path.get_file() == "castle.tscn"
 	_rng.seed = stage.scene_file_path.hash()
-	_last_night = GameManager.is_night()
+	stage.get_node("WorldCycle").bind_daylight(_set_daylight)
 	_shadow.fill = GradientTexture2D.FILL_RADIAL
 	_shadow.fill_from = Vector2(0.5, 0.5)
 	_shadow.fill_to = Vector2(1.0, 0.5)
@@ -643,6 +646,14 @@ func _cutout(parent: Node3D, key: String, width: float, pos := Vector3.ZERO) -> 
 	_sprites.append(sprite)
 	if LIGHT_FIXTURES.has(key):
 		_attach_fixture_light(sprite, key, width)
+	elif _zone == Art.Zone.GARDEN and key == "flowers":
+		# Depth-tested motes only, no extra light sources or interaction areas.
+		for i in 3:
+			var fly := _make_glow_sprite(_glow_tex, 0.34, Color.TRANSPARENT)
+			fly.name = "Firefly"
+			fly.visible = _firefly_brightness > 0.0
+			sprite.add_child(fly)
+			_fireflies.append(fly)
 	return sprite
 
 
@@ -721,8 +732,7 @@ func _attach_fixture_light(sprite: Sprite3D, key: String, width: float) -> void:
 	light.set_meta("light_boosted", true)
 	light.light_color = color
 	light.omni_range = omni_range
-	var night_mult := 1.26 if GameManager.is_night() else 1.0
-	light.light_energy = base_energy * night_mult
+	light.light_energy = base_energy * _night_boost
 	_flickers.append({
 		"light": light, "halo": halo, "pool": pool,
 		"base_energy": base_energy, "color": color,
@@ -732,10 +742,20 @@ func _attach_fixture_light(sprite: Sprite3D, key: String, width: float) -> void:
 
 
 func _zone_tint() -> Color:
-	if _zone == Art.Zone.GARDEN:
-		return Color.WHITE
-	var base: Color = ZONE_TINT[_zone]
-	return base * 0.86 if GameManager.is_night() else base
+	return ZONE_TINT[_zone] * _scenery_tint
+
+
+func _set_daylight(tint: Color, darkness: float) -> void:
+	_scenery_tint = tint
+	_night_boost = lerpf(1.0, 1.24, darkness)
+	_firefly_brightness = smoothstep(0.42, 0.78, darkness)
+	for fly in _fireflies:
+		fly.visible = _firefly_brightness > 0.0
+	var base := _zone_tint()
+	for sprite in _all_sprites:
+		if is_instance_valid(sprite) and not _runes.has(sprite) and not _lit_sprites.has(sprite) and not _gate_glows.has(sprite):
+			var color := base * RIM_GLOOM if _rim_sprites.has(sprite) else base
+			sprite.modulate = Color(color, sprite.modulate.a)
 
 
 func _sprite(parent: Node3D, texture: Texture2D, width: float, pos: Vector3) -> Sprite3D:
@@ -760,36 +780,35 @@ func _process(delta: float) -> void:
 	for glow: Sprite3D in _gate_glows:
 		glow.modulate.a = (_gate_glows[glow] as MagicDoorwayVisual).energy()
 	_flicker_time += delta
-	var night := GameManager.is_night()
-	var night_boost := 1.24 if night else 1.0
+	if _firefly_brightness > 0.0:
+		for i in _fireflies.size():
+			var fly := _fireflies[i]
+			var phase := _flicker_time * (0.8 + 0.07 * (i % 5)) + i * 2.4
+			fly.position = Vector3(1.1 * sin(phase), 0.92 + 0.48 * sin(phase * 1.7), 0.52 + 0.42 * cos(phase))
+			var glow := fly.material_override as StandardMaterial3D
+			glow.albedo_color = Color(1.1, 1.6, 0.58, _firefly_brightness * (0.56 + 0.44 * sin(phase * 2.3)))
 	for entry: Dictionary in _flickers:
 		var t: float = _flicker_time * float(entry.speed) + float(entry.phase)
 		var wave := 0.65 * sin(t) + 0.35 * sin(t * 2.37 + 1.1)
 		var mult := 1.0 + wave * float(entry.amp)
 		var light := entry.light as OmniLight3D
 		if is_instance_valid(light):
-			light.light_energy = float(entry.base_energy) * night_boost * mult
+			light.light_energy = float(entry.base_energy) * _night_boost * mult
 		var halo := entry.halo as Sprite3D
 		if is_instance_valid(halo):
 			var mat := halo.material_override as StandardMaterial3D
 			var c: Color = entry.color
-			mat.albedo_color = Color(c.r, c.g, c.b, clampf(float(entry.halo_base) * night_boost * mult, 0.25, 1.0))
+			mat.albedo_color = Color(c.r, c.g, c.b, clampf(float(entry.halo_base) * _night_boost * mult, 0.25, 1.0))
 		var pool := entry.pool as Sprite3D
 		if is_instance_valid(pool):
 			var pmat := pool.material_override as StandardMaterial3D
 			var pc: Color = entry.color
-			pmat.albedo_color = Color(pc.r, pc.g, pc.b, clampf(float(entry.pool_base) * night_boost * mult, 0.18, 0.92))
+			pmat.albedo_color = Color(pc.r, pc.g, pc.b, clampf(float(entry.pool_base) * _night_boost * mult, 0.18, 0.92))
 	var player := get_parent().get_node_or_null("Player") as Node3D
 	var camera := get_viewport().get_camera_3d()
 	if not player or not camera:
 		return
 	var tint := _zone_tint()
-	if night != _last_night:
-		_last_night = night
-		for s in _all_sprites:
-			if is_instance_valid(s) and not _runes.has(s) and not _lit_sprites.has(s) and not _gate_glows.has(s):
-				var c := tint * RIM_GLOOM if _rim_sprites.has(s) else tint
-				s.modulate = Color(c.r, c.g, c.b, s.modulate.a)
 	var eye := camera.global_basis
 	var target := player.global_position + Vector3.UP * 0.85
 	for sprite in _sprites:

@@ -17,7 +17,7 @@ func _ready() -> void:
 		get_parent().add_child(world)
 	if world.environment == null:
 		world.environment = Environment.new()
-	# Keep the exact resource held by WorldCycle so its lighting tweens still apply.
+	# Keep the private environment held by WorldCycle.
 	world.environment.background_mode = Environment.BG_CANVAS
 	world.environment.background_canvas_max_layer = BACKGROUND_LAYER
 	_root = Control.new()
@@ -43,8 +43,12 @@ func _ready() -> void:
 	else:
 		ART.add_background(_root)
 		set_process(false)
+	get_parent().get_node("WorldCycle").bind_daylight(_set_daylight)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+
+func _set_daylight(tint: Color, darkness: float) -> void:
+	_root.modulate = tint * Color.WHITE.lerp(Color("acb7dc"), darkness)
 
 func _layout() -> void:
 	_root.size = get_viewport().get_visible_rect().size

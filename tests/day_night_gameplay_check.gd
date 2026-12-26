@@ -32,6 +32,9 @@ func load_stage(path: String, clear_for_walk: bool = false) -> void:
 		await frames(4)
 	GameManager.reset()
 	GameManager._booted = true
+	# Keep the pre-wave asides from pausing the live clock and carrying into later fixtures.
+	for flag in ["story_aside_art", "story_aside_slime", "story_aside_warden"]:
+		GameManager.flags[flag] = true
 	for flag in ["story_possession", "story_basement_practice", "story_b1_executioner_intro", "story_b2_executioner_intro", "story_b2_necromancer_intro_seen", "story_b1_clear", "story_b2_clear", "story_b2_arrival", "story_b3_arrival", "story_garden_arrival", "story_garden_first_arrival_seen", "story_garden_before_castle", "story_dark_fairy_intro"]:
 		GameManager.flags[flag] = true
 	stage = (load(path) as PackedScene).instantiate() as Stage
@@ -167,8 +170,10 @@ func _run() -> void:
 	await frames(3)
 	check(str(later_wave.get_meta("phase_profile")) == "knight_day", "later waves retain the encounter entry phase after sky changes")
 	var cycle_node := stage.get_node("WorldCycle")
-	if cycle_node._tween != null: cycle_node._tween.custom_step(6.1)
-	check(is_equal_approx(cycle_node._environment.ambient_light_energy, 0.32), "actual scene illumination transitions to night while encounter stays active")
+	cycle_node._process(6.1)
+	var dusk_energy: float = cycle_node._environment.ambient_light_energy
+	set_time(225.0)
+	check(cycle_node._environment.ambient_light_energy < dusk_energy and not room.night_at_entry, "illumination dims from sunset to midnight while encounter stays on day")
 	# Reward phase is fixed at first entry, independent of later clock flips.
 	set_time(150.0)
 	GameManager.capture_room_phase("fixture_night_chest")
@@ -198,9 +203,17 @@ func _run() -> void:
 	check(count_item("moon_herb") == 1 and herb_drops <= 1, "restoring pending chest drops cannot duplicate a claimed herb")
 	await load_stage("res://levels/level_1/garden.tscn")
 	var farm := stage.get_node("Farm")
-	stage.player.position = Vector3(22, 1, 18)
+	stage.player.global_position = stage.get_node("RestPoint").global_position
 	await frames(8)
 	check(not GameManager.is_night(), "Garden begins from same shared day state")
+	var garden_cycle := stage.get_node("WorldCycle")
+	var art := stage.get_node("MapArt")
+	var paint: Control = stage.get_node("GameplayBackdrop")._root
+	var dawn := paint.modulate
+	set_time(75.0)
+	var noon := paint.modulate
+	var noon_energy: float = stage.get_node("Sun").light_energy
+	check(noon != dawn and not art._fireflies[0].visible, "Garden brightens from dawn to noon with fireflies hidden")
 	var rest_area := stage.get_node("RestPoint/Interaction") as Area3D
 	print("REST_DIAGNOSTIC position=", stage.player.position, " overlaps=", rest_area.get_overlapping_bodies().has(stage.player), " can_interact=", stage.player.can_interact(), " guard=", GameManager._phase_change_allowed(), " timeline=", Dialogic.current_timeline != null, " talking=", stage.player.is_talking, " menu=", stage.player._is_gameplay_menu_open())
 	var event := InputEventAction.new()
@@ -209,6 +222,11 @@ func _run() -> void:
 	Input.parse_input_event(event)
 	await frames(3)
 	check(GameManager.is_night(), "real Garden rest interaction jumps to next phase boundary")
+	garden_cycle._process(6.1)
+	var sunset := paint.modulate
+	check(sunset != noon and sunset != dawn and sunset.r > sunset.b, "rest blends to a warm sunset")
+	set_time(225.0)
+	check(paint.modulate.b > paint.modulate.r and stage.get_node("Sun").light_energy < noon_energy and art._fireflies[0].visible, "midnight cools the horizon, dims sunlight and reveals fireflies")
 	var gold := GameManager.gold
 	var herb := GameManager.grant_item("moon_herb")
 	check(GameManager.sell_trade_item(herb) and GameManager.gold == gold + 10, "night ingredient sells through existing trade without kill Gold")
@@ -257,13 +275,14 @@ func _run() -> void:
 		stage.player.set_physics_process(false)
 		stage.player.face_movement(Vector3.RIGHT)
 		stage.camera_rig.snap_to_target()
-		set_time(0.0)
+		set_time(75.0)
 		var presentation := stage.get_node("WorldCycle")
-		if presentation._tween != null: presentation._tween.custom_step(6.1)
-		check(presentation._environment.ambient_light_color.is_equal_approx(Color(0.96, 0.94, 0.90)), "B%d shares the same neutral day illumination" % (number + 1))
+		presentation._process(6.1)
+		check(presentation._environment.ambient_light_color.is_equal_approx(Color(0.84, 0.83, 0.86)), "B%d uses neutral basement light at noon" % (number + 1))
 		await capture("b%d-day" % (number + 1))
-		set_time(150.0)
-		if presentation._tween != null: presentation._tween.custom_step(6.1)
+		set_time(225.0)
+		presentation._process(6.1)
+		check(is_equal_approx(presentation._environment.ambient_light_energy, 0.24), "B%d reaches midnight illumination" % (number + 1))
 		await capture("b%d-night" % (number + 1))
 	print("N160_GAMEPLAY_RESULT ", checks - failures, "/", checks, " FAILURES=", failures)
 	print("N160_OUTPUT ", OS.get_user_data_dir())

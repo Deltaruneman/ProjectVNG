@@ -169,7 +169,9 @@ var _menu_shortcuts: Control
 var _potion_hud: Control
 var _gold_panel: PanelContainer
 var _gold_label: Label
-var _gold_pulse_tween: Tween
+var _gold_tween: Tween
+var _gold_displayed := 0
+var _gold_target := 0
 var _viewport_ui_scale := 1.0
 var _using_mobile_hud := false
 var _rage_ready_state := -1
@@ -257,6 +259,7 @@ func _build_gold_counter() -> void:
 		return
 	_gold_panel = PanelContainer.new()
 	_gold_panel.name = "GoldCounter"
+	_gold_panel.hide()
 	_gold_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.11, 0.08, 0.16, 0.82)
@@ -289,7 +292,8 @@ func _build_gold_counter() -> void:
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(icon)
 	_gold_label = Label.new()
-	_gold_label.text = str(GameManager.gold)
+	_gold_label.custom_minimum_size.x = 26
+	_gold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_gold_label.add_theme_font_size_override("font_size", 11)
 	_gold_label.add_theme_color_override("font_color", Color("ffe799"))
 	_gold_label.add_theme_color_override("font_outline_color", Color("191020"))
@@ -297,25 +301,59 @@ func _build_gold_counter() -> void:
 	_gold_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(_gold_label)
 	add_child(_gold_panel)
-	_gold_panel.position = Vector2(margin.x + bar_size.x + 12.0, margin.y + 4.0)
+	_gold_panel.resized.connect(_layout_gold_counter)
 	_refresh_gold_counter()
+
+
+func _layout_gold_counter() -> void:
+	if _gold_panel == null or _settings_gear == null:
+		return
+	var right := get_viewport().get_visible_rect().end.x / _viewport_ui_scale
+	var bottom := _settings_gear.position.y
+	if _using_mobile_hud:
+		# The gap above Attack moves with the portrait utility dock.
+		var controls := get_node("MobileLayer/MobileControls")
+		var safe := preload("res://ui/mobile_controls.gd").safe_viewport_rect(get_viewport())
+		right = safe.end.x / _viewport_ui_scale
+		bottom = (controls._button_centers.attack.y - controls._button_sizes.attack * 0.5) / _viewport_ui_scale
+	_gold_panel.position = Vector2(right - 12.0, bottom - 6.0) - _gold_panel.size
+
+
+func _set_gold_display(value: float) -> void:
+	_gold_displayed = roundi(value)
+	_gold_label.text = str(_gold_displayed)
 
 
 func _refresh_gold_counter() -> void:
-	if _gold_label != null:
-		_gold_label.text = str(GameManager.gold)
-
-
-func _on_gold_changed(_current: int, delta_amount: int) -> void:
-	_refresh_gold_counter()
-	if _gold_panel == null or delta_amount <= 0:
+	if _gold_label == null:
 		return
-	_gold_panel.pivot_offset = _gold_panel.size * 0.5
-	if _gold_pulse_tween != null and _gold_pulse_tween.is_valid():
-		_gold_pulse_tween.kill()
-	_gold_panel.scale = Vector2(1.18, 1.18)
-	_gold_pulse_tween = _gold_panel.create_tween()
-	_gold_pulse_tween.tween_property(_gold_panel, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# Inventory notifications follow gold_changed, including during a pickup burst.
+	if _gold_tween != null and _gold_tween.is_valid():
+		if _gold_target == GameManager.gold:
+			return
+		_gold_tween.kill()
+	_gold_panel.hide()
+	_set_gold_display(GameManager.gold)
+
+
+func _on_gold_changed(current: int, delta_amount: int) -> void:
+	if delta_amount <= 0 or _skill_tree_is_open:
+		_refresh_gold_counter()
+		return
+	if _gold_tween != null and _gold_tween.is_valid():
+		_gold_tween.kill()
+	else:
+		_set_gold_display(current - delta_amount)
+	_gold_target = current
+	_gold_panel.modulate.a = 1.0
+	_gold_panel.show()
+	_gold_panel.reset_size()
+	_layout_gold_counter()
+	_gold_tween = _gold_panel.create_tween()
+	_gold_tween.tween_method(_set_gold_display, float(_gold_displayed), float(current), 0.48).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_gold_tween.tween_interval(1.25)
+	_gold_tween.tween_property(_gold_panel, "modulate:a", 0.0, 0.32)
+	_gold_tween.tween_callback(_gold_panel.hide)
 
 
 ## Gọi từ skill tree menu: hud.set_skill_bar_visible(false) khi mở, true khi đóng
@@ -330,6 +368,12 @@ func set_skill_bar_visible(value: bool) -> void:
 func set_skill_tree_open(open: bool) -> void:
 	_skill_tree_is_open = open
 	for child in get_children():
+		if child == _gold_panel:
+			if open:
+				if _gold_tween != null:
+					_gold_tween.kill()
+				_refresh_gold_counter()
+			continue
 		if child == _skill_tree_layer:
 			child.visible = open
 			continue
@@ -1536,6 +1580,7 @@ func _apply_viewport_layout() -> void:
 	transform = Transform2D(Vector2(_viewport_ui_scale, 0.0), Vector2(0.0, _viewport_ui_scale), Vector2.ZERO)
 	if _settings_gear != null:
 		_layout_settings_gear()
+	_layout_gold_counter()
 	_layout_chest_toasts()
 	if _level_notice_banner != null:
 		_layout_level_notice(viewport_size)
