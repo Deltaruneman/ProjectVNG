@@ -37,6 +37,7 @@ func _run_all() -> void:
 	_test_weapon_throw_removed_and_settings()
 	await _setup_arena()
 	await _test_auto_aim_toggle()
+	await _test_cast_anchor()
 	await _test_all_nine_implements_and_stamina()
 	await _test_four_redesigned_z_skills()
 	await _test_beam_and_fire_z_geometry_and_mana_hud()
@@ -143,6 +144,72 @@ func _test_auto_aim_toggle() -> void:
 	GameSettings.values["auto_aim_basic"] = true
 
 
+func _test_cast_anchor() -> void:
+	var camera := get_viewport().get_camera_3d()
+	var blade := _player.blade
+	var sprite := blade.get_node("Sprite3D") as Sprite3D
+	var body := _player.sprite as Sprite3D
+	await get_tree().physics_frame
+	for direction in [Vector3.RIGHT, Vector3.LEFT, Vector3.FORWARD, Vector3.BACK]:
+		_player.face_movement(direction)
+		_player.anim_player.play("idle_" + _player._view_direction())
+		_player.anim_player.seek(0.05, true)
+		var high := _player.weapon_cast_origin()
+		var tip := camera.unproject_position(high)
+		var hand := camera.unproject_position(sprite.global_position)
+		_assert(tip.y < hand.y - 1.0 and signf(tip.x - hand.x) == (1.0 if sprite.flip_h else -1.0), "Crystal aligned " + str(direction))
+		_player.anim_player.seek(0.35, true)
+		var low := _player.weapon_cast_origin()
+		_assert(absf((high - low).dot(camera.global_basis.y) - body.pixel_size) < 0.002, "Idle follows frame " + str(direction))
+	_player.face_movement(Vector3.RIGHT)
+	var origin := _player.weapon_cast_origin()
+	var obstruction := StaticBody3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.08, 3, 3)
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	obstruction.add_child(shape)
+	add_child(obstruction)
+	obstruction.global_position = _player.global_position.lerp(origin, 0.5)
+	await get_tree().physics_frame
+	_assert(_player.weapon_cast_origin().x < obstruction.global_position.x, "Tip cannot shoot through adjacent wall")
+	obstruction.queue_free()
+	await get_tree().physics_frame
+
+
+func _check_emitter(id: String) -> void:
+	var source := _player.weapon_cast_origin()
+	var sprite := _player.blade.get_node("Sprite3D") as Sprite3D
+	if CATALOG.item(id).floating_implement:
+		_assert(source.distance_to(sprite.global_position) < 0.01, id + " fires from core")
+	else:
+		_assert(source.distance_to(sprite.global_position) > 0.4, id + " fires from crystal")
+	var start := get_child_count()
+	match id:
+		"starter_blade": ARCANE.fire_arcane_bolt(_player, Vector3.RIGHT, 1, "", 0, 8)
+		"lightning_scepter": ARCANE.fire_summon_swords(_player, Vector3.RIGHT, 1, "lightning", 0, 0, 8)
+		"lightning_lantern": ARCANE.fire_chain_arc(_player, Vector3.RIGHT, 1, "lightning", 0, 0, 8)
+		"fire_staff": ARCANE.fire_charged_orb(_player, Vector3.RIGHT, 1, "fire", 1, 0, 8)
+		"fire_grimoire": ARCANE.fire_meteor_rune(_player, _dummy.global_position, 1, "fire", 0, 0)
+		"ice_prism":
+			var state = _player.fsm.states.attack
+			state._laser_beam = ARCANE.create_laser_beam(_player, "ice")
+			state._update_laser_visual(Vector3.RIGHT, 1)
+			state._laser_beam = null
+		"ice_orb": ARCANE.fire_frost_fan(_player, Vector3.RIGHT, 1, "ice", 0, 0, 8)
+		"wind_wand": ARCANE.fire_boomerang_chakram(_player, Vector3.RIGHT, 1, "wind", 0, 0, 8)
+		"wind_harp": ARCANE.fire_homing_wave(_player, Vector3.RIGHT, 1, "wind", 0, 0, 8)
+	var anchored := false
+	for i in range(start, get_child_count()):
+		var node := get_child(i) as Node3D
+		if node == null: continue
+		var point: Vector3 = node._from if "_from" in node else node.global_position
+		if source.distance_to(point) < 0.01:
+			anchored = true
+		node.queue_free()
+	_assert(anchored, id + " emits at weapon")
+
+
 func _test_all_nine_implements_and_stamina() -> void:
 	var all_ids := [
 		"starter_blade",
@@ -158,6 +225,8 @@ func _test_all_nine_implements_and_stamina() -> void:
 		_player.stamina = Player.MAX_STAMINA
 		_player.stamina_exhausted = false
 		_player.attack_input_cooldown = 0.0
+		_check_emitter(id)
+		await get_tree().physics_frame
 		_dummy.health = _dummy.max_health
 
 		var before_st := _player.stamina
@@ -244,6 +313,11 @@ func _test_beam_and_fire_z_geometry_and_mana_hud() -> void:
 		var sp := beam.get_child(0) as AnimatedSprite3D
 		_assert(sp != null and absf(sp.global_basis.x.y) < 0.001, "Diagonal beam axis_x stays horizontal (y=%.4f)" % (sp.global_basis.x.y if sp != null else 99.0))
 		_assert(sp != null and sp.global_position.y >= 0.85, "Diagonal beam origin stays elevated above floor")
+		if sp:
+			var frame := sp.sprite_frames.get_frame_texture("default", sp.frame)
+			var core := Vector2(37, 60)
+			var pivot := frame.get_size() * 0.5 + Vector2(-sp.offset.x, sp.offset.y)
+			_assert(pivot.is_equal_approx(core) and frame.get_image().get_pixel(37, 60).a > 0.5, "Visible ice core begins at weapon")
 		beam.queue_free()
 
 	# 2. Verify Fire Z magma sigil lies flat on the floor (no downward tilt clipping)!
@@ -335,7 +409,7 @@ func _capture_visuals(out_dir: String) -> void:
 	player.stamina = 74.0
 	player.stamina_changed.emit(74.0, Player.MAX_STAMINA)
 	var beam := ARCANE.create_laser_beam(player, "ice")
-	var origin := player.global_position + Vector3.UP * 0.92 + dir * 0.55
+	var origin := player.weapon_cast_origin()
 	var end_pt := origin + dir * 10.0
 	for i in 8:
 		beam.call("update_beam", origin, end_pt, 2, 1)

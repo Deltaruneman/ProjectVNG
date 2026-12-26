@@ -29,6 +29,8 @@ const OPEN_FRAMES := [
 @export var solid_body := false
 @export var guaranteed_weapon := true
 @export var offscreen_indicator_enabled := true
+## Stages with custom scenery can still use the common closed and open sprites.
+var use_map_art := false
 var _opening := false
 @onready var _interaction: InteractiveArea3D = $InteractiveArea3D
 var _indicator_layer: CanvasLayer
@@ -63,7 +65,7 @@ func _setup_visual() -> void:
 	var stage := get_parent()
 	while stage != null and not stage is Stage:
 		stage = stage.get_parent()
-	if stage != null and MAP_ART.ZONES.has(stage.scene_file_path.get_file()):
+	if use_map_art or (stage != null and MAP_ART.ZONES.has(stage.scene_file_path.get_file())):
 		$Visual/Model.hide()
 		_map_sprite = $Sprite3D
 		_map_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED

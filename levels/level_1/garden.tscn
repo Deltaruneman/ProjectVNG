@@ -681,7 +681,7 @@ target_door = "space_entry"
 show_door_sprite = false
 locked = true
 unlock_flag = "castle_summit_chronos_defeated"
-destination_prompt = "F · Space Castle"
+destination_prompt = "F · Tower of Space"
 
 [node name="AstralGate" type="Node3D" parent="Transitions/SpaceGate"]
 script = ExtResource("space_art")
@@ -993,7 +993,7 @@ outline_size = 16
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.49584, 6.8347483, 1.5)
 billboard = 1
 modulate = Color(1, 0.95, 0.75, 1)
-text = "Time Castle F1 →"
+text = "Tower of Time F1 →"
 font_size = 64
 outline_size = 16
 

@@ -2,7 +2,7 @@ extends RefCounted
 ## UI projection of authored geometry and existing gameplay state.
 const TITLES := {
 	"basement_1": "BASEMENT 1", "basement_2": "BASEMENT 2", "basement_3": "BASEMENT 3",
-	"garden": "GARDEN", "castle": "Time Castle", "castle_b2": "CASTLE B2",
+	"garden": "GARDEN", "castle": "Tower of Time", "castle_b2": "Tower of Time B2",
 }
 const FOG_KEY := "exploration_v1:"
 const FAIRY_GATE := "bsm3_boss"
@@ -32,9 +32,9 @@ const EXITS := {
 	"basement_1": {"B1/ExitToB2": "B2", "B1/Expansion/SlimeArena/ExitToB3": "B3"},
 	"basement_2": {"B2/ExitToB3": "B3", "B2/Expansion/ToAnnexB1": "Annex B1"},
 	"basement_3": {"B3/ExitToGarden": "Garden", "B3/ToAnnexB2": "Annex B2"},
-	"garden": {"Transitions/Door_from_basement": "B3", "Transitions/Door_to_castle": "Time Castle F1", "Transitions/SpaceGate": "Space Castle", "Transitions/SealedGate": "Niêm phong"},
-	"castle": {"F1/Transitions/Door_from_garden": "Garden", "F1/Stairs/AutoClimb": "F2", "F2/StairsDown": "F1", "F2/Transitions/Door_to_next": "Castle B2"},
-	"castle_b2": {"Transitions/Door_from_castle": "Time Castle F2"},
+	"garden": {"Transitions/Door_from_basement": "B3", "Transitions/Door_to_castle": "Tower of Time F1", "Transitions/SpaceGate": "Tower of Space", "Transitions/SealedGate": "Niêm phong"},
+	"castle": {"F1/Transitions/Door_from_garden": "Garden", "F1/Stairs/AutoClimb": "F2", "F2/StairsDown": "F1", "F2/Transitions/Door_to_next": "Tower of Time B2"},
+	"castle_b2": {"Transitions/Door_from_castle": "Tower of Time F2"},
 }
 
 var stage: Node3D

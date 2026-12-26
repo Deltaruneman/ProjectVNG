@@ -92,7 +92,7 @@ target = NodePath("../Player")
 [node name="Bullets" type="Node3D" parent="." unique_id=460510830]
 
 [node name="AreaNameHUD" parent="." unique_id=1840547941 instance=ExtResource("area_hud")]
-stage_title = "LÂU ĐÀI"
+stage_title = "Tower of Time"
 fallback_name = "Đỉnh tháp"
 
 [node name="AreaNames" type="Node3D" parent="." unique_id=945938195]

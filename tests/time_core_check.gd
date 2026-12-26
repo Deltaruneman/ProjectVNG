@@ -47,6 +47,7 @@ func run() -> void:
 	GameSettings.apply_bindings()
 	GameManager.reset()
 	GameManager._booted = true
+	GameManager.flags["story_space_arrival_seen"] = true
 	var stage := preload("res://levels/level_1/space_castle.tscn").instantiate()
 	get_tree().root.add_child(stage)
 	get_tree().current_scene = stage

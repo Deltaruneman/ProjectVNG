@@ -6,6 +6,6 @@
 &"color": Color(1, 0.88, 0.63, 1),
 &"default_portrait": "normal",
 &"custom_info": {"prefix":"","suffix":"","style":""},
-&"portraits": {"normal":{"export_overrides":{"image":"\"res://dialog/portraits/mentor_book.tres\""},"mirror":false,"offset":Vector2(0,0),"scale":1,"scene":""}},
+&"portraits": {"normal":{"export_overrides":{"image":"\"res://dialog/portraits/mentor_book.tres\""},"mirror":false,"offset":Vector2(0,0),"scale":1,"scene":"res://dialog/portraits/mentor_book.tscn"}},
 &"scale": 1.0
 }

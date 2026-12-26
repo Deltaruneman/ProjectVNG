@@ -204,6 +204,7 @@ static func deliver_basic_hit(player: Player, enemy: EnemyCharacter, base_damage
 	if not is_instance_valid(enemy) or enemy.health >= before_hp:
 		return false
 
+	player.basic_attack_landed.emit(enemy)
 	player._melee_combo(hurt_area)
 	player._try_blood_charm_heal()
 	player._gain_rage(Player.NORMAL_HIT_RAGE)

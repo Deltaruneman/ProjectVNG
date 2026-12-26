@@ -1,9 +1,30 @@
 extends Stage
-## Each region owns its enemies and clear flags. Safe landings stay outside territories.
+## Combat patrols and two portal rooms reuse existing room loot and checkpoint identities.
 const Art := preload("space_art.gd")
 const ARCH := preload("../castle_b2/architecture.gd")
+const Puzzle := preload("star_puzzle.gd")
+const Cinematic := preload("space_cinematic.gd")
+const SECRET_CUE := preload("res://levels/objects/secret_room_cue.gd")
 const MANTA := preload("manta.tscn")
 const CREATURE := preload("space_creature.gd")
+enum Foe { MANTA_RAY, WARDEN, EYE }
+# Room index to waves. One patrol at the dock, mixed pairs deeper in the tower.
+const PATROLS := [
+	{0: [[Foe.MANTA_RAY]], 1: [[Foe.WARDEN], [Foe.MANTA_RAY, Foe.EYE]]},
+	{0: [[Foe.WARDEN, Foe.EYE]], 1: [[Foe.EYE], [Foe.WARDEN, Foe.MANTA_RAY]],
+	 3: [[Foe.WARDEN], [Foe.EYE, Foe.WARDEN]]},
+	{0: [[Foe.EYE, Foe.MANTA_RAY]], 1: [[Foe.WARDEN, Foe.EYE], [Foe.MANTA_RAY, Foe.WARDEN]],
+	 2: [[Foe.WARDEN, Foe.MANTA_RAY]], 3: [[Foe.EYE], [Foe.EYE, Foe.WARDEN]]}
+]
+const ECHOES := [preload("manta.png"), preload("nebula_eye.png"), preload("comet_warden.png")]
+const SECRET_ROOM := Rect2(54,28,12,12)
+const SECRET_ENTRY := Vector3(5.6,1,34)
+const SECRET_EXIT := Vector3(60,1,37.5)
+const CLUES := [
+	"Gương phương vị phía đông\nTây Bắc dẫn tới Đông Nam.\nĐổi Đông thành Tây, giữ nguyên Nam.",
+	"Đài thiên văn phía đông\nBắt đầu ở Tây Nam. Từ sao mới,\nxoay phải một góc vuông mỗi lần.",
+	"Ấn Ngai sao\nTây Nam · Theo sao mới.\nXoay phải → đổi Đông Tây → xoay trái."
+]
 const CHEST := preload("res://levels/objects/experience_point/floor_clear_chest.tscn")
 const DOOR := preload("res://levels/objects/door/door.tscn")
 const REGIONS := [
@@ -11,7 +32,7 @@ const REGIONS := [
 	"back":"space_return", "entry":"space_entry", "exit":"space_dock_exit",
 	"rects":[Rect2(-8,30,16,12),Rect2(-2,24,4,6),Rect2(-10,10,20,14),Rect2(-22,14,12,4),Rect2(-34,8,12,18),Rect2(10,14,10,4),Rect2(20,8,14,16),Rect2(-2,0,4,10),Rect2(-8,-12,16,12)],
 	"rooms":[Rect2(-10,10,20,14),Rect2(-34,8,12,18),Rect2(20,8,14,16)],
-	"labels":["Bến cập sao","Sân tuần tra","Vườn thiên thạch","Kho hàng thất lạc","Cổng đến Thư viện"]},
+	"labels":["Bến cập sao","Bãi đáp","Vườn thiên thạch","Gương phương vị","Cổng đến Thư viện"]},
 	{"title":"II · Thư viện Đứt Gãy", "next":"space_bastion", "prev":"space_castle",
 	"back":"space_dock_exit", "entry":"space_archive_entry", "exit":"space_archive_exit",
 	"rects":[Rect2(-8,30,16,12),Rect2(-2,24,4,6),Rect2(-8,10,16,14),Rect2(-2,4,4,6),Rect2(-30,-8,60,12),Rect2(-30,4,4,6),Rect2(26,4,4,6),Rect2(-34,10,16,14),Rect2(18,10,16,14),Rect2(-2,-14,4,6),Rect2(-8,-26,16,12)],
@@ -21,21 +42,20 @@ const REGIONS := [
 	"back":"space_archive_exit", "entry":"space_bastion_entry", "exit":"space_bastion_exit",
 	"rects":[Rect2(-8,30,16,12),Rect2(-2,24,4,6),Rect2(-12,10,24,14),Rect2(-2,4,4,6),Rect2(-12,-12,24,16),Rect2(-24,-6,12,4),Rect2(-36,-14,12,20),Rect2(12,-6,12,4),Rect2(24,-14,12,20),Rect2(-2,-18,4,6),Rect2(-8,-30,16,12)],
 	"rooms":[Rect2(-12,10,24,14),Rect2(-12,-12,24,16),Rect2(-36,-14,12,20),Rect2(24,-14,12,20)],
-	"labels":["Trạm tiếp tế","Sân tập vệ binh","Đại sảnh Hư Không","Cánh tây","Kho vũ khí sao","Cổng đến Ngai sao"]}
+	"labels":["Trạm tiếp tế","Trục thiên cầu","Đại sảnh Hư Không","Cánh tây","Kho vũ khí sao","Cổng đến Ngai sao"]}
 ]
 @export_range(0,2) var region := 0
 var data: Dictionary
 var cells := {}
-var groups := {}
+var puzzles := {}
+var battles := {}
 var _chart: Control
 var _hint: Label
 var _sky := ShaderMaterial.new()
 var _exit: Node3D
-var _timer := 0.0
-const WAVE_COUNTS := [[1, 2, 2], [2, 2, 3], [2, 3, 3]]
-var _waves := {}
-var _delays := {}
-var _hazards: Array[Dictionary] = []
+var _secret_cue: Node3D
+var _secret_open := false
+var _exit_seal: MeshInstance3D
 
 
 func _ready() -> void:
@@ -43,7 +63,7 @@ func _ready() -> void:
 	GameManager.flags["space_visited"] = true
 	_build()
 	_doors()
-	_encounters()
+	_build_rooms()
 	super._ready()
 	$MentorGuide.hide()
 	$MentorGuide.set_process(false)
@@ -60,7 +80,7 @@ func _ready() -> void:
 	add_child(guide)
 	_hint = Label.new()
 	_hint.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	_hint.position.y = 40
+	_hint.position.y = 8
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.add_theme_font_size_override("font_size",10)
 	_hint.add_theme_constant_override("outline_size",4)
@@ -72,10 +92,13 @@ func _ready() -> void:
 	_chart = preload("res://ui/space_map.gd").new()
 	_chart.stage = self
 	map_layer.add_child(_chart)
+	add_child(preload("space_memory.gd").new(region, _chart))
+	if region == 0 and not GameManager.flags.get(Cinematic.ARRIVAL, false) and not GameManager.is_door_unlocked("space_regent_defeated"):
+		add_child(Cinematic.new(false))
 
 
 func _build() -> void:
-	for rect: Rect2 in data.rects:
+	for rect: Rect2 in data.rects + [SECRET_ROOM]:
 		for x in range(int(rect.position.x), int(rect.end.x),2):
 			for z in range(int(rect.position.y),int(rect.end.y),2):
 				cells[Vector2i(x,z)] = true
@@ -149,6 +172,8 @@ func _doors() -> void:
 	_exit.name = "Forward"
 	_exit.position = Vector3(0,1,-9 if region==0 else (-23 if region==1 else -27))
 	_exit.id = data.exit
+	_exit.locked = true
+	_exit.unlock_flag = "space_constellation_%d" % region
 	_exit.target_stage = "res://levels/level_1/%s.tscn" % data.next
 	_exit.target_door = ["space_archive_entry","space_bastion_entry","space_throne_entry"][region]
 	_exit.show_door_sprite = false
@@ -161,121 +186,199 @@ func _doors() -> void:
 	_label(_exit.position+Vector3(0,3.8,0),data.labels[-1])
 
 
-func _encounters() -> void:
+func _build_rooms() -> void:
 	for i in data.rooms.size():
 		var room: Rect2 = data.rooms[i]
+		var center := room.get_center()
+		var at := Vector3(center.x,1,center.y)
 		var key := "space_zone_%d_%d" % [region,i]
-		var at := room.get_center()
 		if GameManager.is_door_unlocked(key):
-			_reward(key,Vector3(at.x,1,at.y))
+			_reward(key, at)
 			continue
-		groups[key] = 0
-		_waves[key] = 0
-		_delays[key] = 0.65
-		if region>0 and i==1:
-			var target := Vector3(at.x,1.01,room.end.y-2)
-			var mark := Art.mark($Islands,target,Vector2(5,2),false)
-			_hazards.append({"mark":mark,"at":target})
+		if is_combat_room(i):
+			battles[i] = {"wave": 0, "alive": 0, "wait": 0.45}
+			continue
+		var puzzle := Puzzle.new()
+		puzzle.position = at
+		$Islands.add_child(puzzle)
+		puzzle.setup(Puzzle.ROUTES[region])
+		puzzle.warp_requested.connect(_warp)
+		puzzle.solved.connect(_solve.bind(i,key,at))
+		puzzles[i] = puzzle
+	_exit_seal = Art.mark($Islands, _exit.position + Vector3.BACK * 1.5, Vector2(5.0,0.4), false)
+	_refresh_exit()
+	# Keep the island off the chart. The same shimmer used by Basement marks the seam.
+	_secret_cue = SECRET_CUE.attach($Islands, SECRET_ENTRY, 2.4, 2.2)
+	Art.portal($Islands, SECRET_EXIT, false, 2.0, true)
+	_label(SECRET_EXIT + Vector3.UP * 2.9, "Trở về")
+	var seal := Art.prop($Islands, "seal", Vector3(60,1.04,31), 3.5)
+	seal.offset = Vector2.ZERO
+	seal.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	seal.axis = Vector3.AXIS_Y
+	var echo := AnimatedSprite3D.new()
+	echo.name = "StarEcho"
+	echo.position = Vector3(60,2.2,31)
+	echo.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	echo.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	echo.sprite_frames = SpriteFrames.new()
+	var frames := Art.animation_frames(ECHOES[region], 3)
+	echo.pixel_size = 2.65 / frames[0].get_width()
+	for i in [0,1,2,3,2,1]:
+		echo.sprite_frames.add_frame("default", frames[i])
+	$Islands.add_child(echo)
+	echo.play("default")
+	for side in [-1,1]:
+		Art.fixture($Islands, "star_candelabra", Vector3(60 + side * 4,1,31))
+		Art.prop($Islands, "banner", Vector3(60 + side * 4,1,36), 1.9)
+	if GameManager.is_door_unlocked("space_secret_%d" % region):
+		_reveal(false)
 
 
-func _wave_status(i: int, delta: float) -> String:
-	var key := "space_zone_%d_%d" % [region, i]
-	if not _waves.has(key): return " · Đã dọn sạch"
-	var wave: int = _waves[key]
-	if groups[key] == 0:
-		if not player.time_core.active and not player.is_talking and player.health > 0:
-			_delays[key] -= delta
-			if _delays[key] <= 0:
-				_spawn_wave(i, key, wave)
-		if groups[key] == 0:
-			return " · Đợt %d/3 sắp đến" % (wave + 1)
-	return " · Đợt %d/3 · Còn %d" % [wave + 1, groups[key]]
+func is_combat_room(i: int) -> bool:
+	return PATROLS[region].has(i)
 
 
-func _spawn_wave(i: int, key: String, wave: int) -> void:
+func _arena(i: int) -> Rect2:
 	var room: Rect2 = data.rooms[i]
-	var at := room.get_center()
-	var count: int = WAVE_COUNTS[region][wave]
-	if wave == 0 and i >= 2: count = 1
+	# The library corridor stretches across the level. Keep its sentries and
+	# their casts near the north gate, clear of the paths to the side rooms.
+	if room.size.x > 24.0:
+		return Rect2(room.get_center().x - 9.0, room.position.y, 18.0, room.size.y)
+	return room
+
+
+func _fight(i: int, delta: float) -> String:
+	if not _arena(i).has_point(Vector2(player.position.x, player.position.z)):
+		return "Đội canh gác ở giữa hành lang"
+	var state: Dictionary = battles[i]
+	var waves: Array = PATROLS[region][i]
+	if state.alive == 0:
+		state.wait -= delta
+		if state.wait <= 0:
+			_spawn_wave(i, waves[state.wave])
+	var status := "Còn %d quái" % state.alive if state.alive else "Cổng đang mở"
+	return "%s · Đợt %d/%d · %s" % [data.labels[i + 1], state.wave + 1, waves.size(), status]
+
+
+func _spawn_wave(i: int, foes: Array) -> void:
+	var room := _arena(i)
+	var center := room.get_center()
+	var x := clampf(player.position.x, room.position.x + 6.0, room.end.x - 6.0)
 	var pads: Array[Vector3] = []
-	# Pick safe points at spawn time, including when the player re-enters.
-	for offset in [Vector2(-4.3,-3), Vector2(4.3,3), Vector2(4.3,-3), Vector2(-4.3,3), Vector2(-5.5,0), Vector2(5.5,0)]:
-		var pad := Vector3(at.x + offset.x, 1, at.y + offset.y)
-		if pad.distance_to(player.global_position) >= 5.0:
-			pads.append(pad)
-	if pads.size() < count: return
-	groups[key] = count
-	for j in count:
-		var enemy := MANTA.instantiate()
-		if (i+j+region+wave)%3!=0:
-			enemy.set_script(CREATURE)
-			enemy.creature = 0 if (i+j+wave)%2==0 else 1
-		enemy.name = ("CometWarden" if enemy.get_script()==CREATURE and enemy.creature==0 else ("NebulaEye" if enemy.get_script()==CREATURE else "VoidManta")) + "_%d_%d" % [i,j]
-		if wave > 0: enemy.name += "_wave%d" % (wave+1)
-		enemy.territory = room
-		enemy.blink_a = pads[j]
-		enemy.blink_b = Vector3(at.x * 2 - pads[j].x, 1, pads[j].z)
-		enemy.position = enemy.blink_a
-		enemy.max_health = [60.0,72.0,90.0][region]
-		enemy.attack_damage = [3.0,3.5,4.0][region]
-		enemy.cast_seconds = [1.0,0.9,0.8][region]
-		enemy.defeated.connect(_defeated.bind(key,Vector3(at.x,1,at.y)))
-		add_child(enemy)
-		# Stagger first casts so pairs leave a recoverable dodge interval.
-		enemy.cast_offset = j * 0.65
-		enemy._rest = 0.7 + enemy.cast_offset
-		var ring := Art.portal($Islands, enemy.position, wave == 2, 2.6)
-		var vanish := ring.create_tween()
-		vanish.tween_property(ring, "scale", Vector3.ZERO, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		vanish.tween_callback(ring.queue_free)
+	for side in [-1, 1]:
+		for row in [-1, 1]:
+			var pad := Vector3(x + side * 3.8, 1, center.y + row * 2.8)
+			if pad.distance_to(player.position) >= 3.5:
+				pads.append(pad)
+	# Opposite corners are more than seven metres apart. At least two are safe.
+	var state: Dictionary = battles[i]
+	state.alive = foes.size()
+	for j in foes.size():
+		var kind: int = foes[j]
+		var mob = MANTA.instantiate()
+		if kind != Foe.MANTA_RAY:
+			mob.set_script(CREATURE)
+			mob.creature = kind - 1
+		mob.name = ["VoidManta", "CometWarden", "NebulaEye"][kind] + "_%d_%d_%d" % [i, state.wave, j]
+		mob.territory = room
+		mob.blink_a = pads.front() if j == 0 else pads.back()
+		mob.blink_b = Vector3(mob.blink_a.x, 1, 2.0 * center.y - mob.blink_a.z)
+		# Keep paired sentries in separate lanes if they share the safe side.
+		if foes.size() == 2 and pads.front().x == pads.back().x:
+			mob.blink_b = Vector3(2.0 * x - mob.blink_a.x, 1, mob.blink_a.z)
+		mob.position = mob.blink_a
+		mob.max_health = [60.0, 72.0, 90.0][region]
+		mob.attack_damage = 3.0 + region * 0.5
+		mob.cast_seconds = 1.0 - region * 0.1
+		mob.exp_point_drop = 0
+		mob.cast_offset = 0.65 * j
+		mob._rest = 0.8 + mob.cast_offset
+		mob.defeated.connect(_defeated.bind(i), CONNECT_ONE_SHOT)
+		add_child(mob)
+		var portal := Art.portal($Islands, mob.position, j == 1, 2.6)
+		var fade := portal.create_tween()
+		fade.tween_property(portal, "scale", Vector3.ZERO, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		fade.tween_callback(portal.queue_free)
 
 
-func _defeated(key: String, at: Vector3) -> void:
-	if groups[key] <= 0: return
-	groups[key] -= 1
-	if groups[key] > 0: return
-	_waves[key] += 1
-	if _waves[key] < WAVE_COUNTS[region].size():
-		_delays[key] = 1.5
+func _defeated(i: int) -> void:
+	var state: Dictionary = battles[i]
+	state.alive -= 1
+	if state.alive > 0:
 		return
-	_waves.erase(key)
-	_delays.erase(key)
+	state.wave += 1
+	if state.wave < PATROLS[region][i].size():
+		state.wait = 1.25
+		return
+	var center: Vector2 = data.rooms[i].get_center()
+	battles.erase(i)
+	_solve(i, "space_zone_%d_%d" % [region, i], Vector3(center.x, 1, center.y))
+
+
+func _refresh_exit() -> void:
+	if puzzles.is_empty() and battles.is_empty() and _exit.is_locked():
+		GameManager.unlock_door(_exit.unlock_flag)
+	_exit_seal.visible = _exit.is_locked()
+
+
+func _solve(i: int, key: String, at: Vector3) -> void:
+	puzzles.erase(i)
 	GameManager.unlock_door(key)
-	_reward(key,at)
+	_reward(key, at)
+	_refresh_exit()
+
+
+func _reveal(animated: bool) -> void:
+	_secret_open = true
+	_secret_cue.play_discovered_and_hide(animated)
+	Art.portal($Islands, SECRET_ENTRY, true, 1.9, true)
+	if animated:
+		GameManager.unlock_door("space_secret_%d" % region)
+
+
+func _warp(at: Vector3) -> void:
+	player.velocity = Vector3.ZERO
+	player.global_position = at + Vector3.UP * 0.06
+	camera_rig.snap_to_target()
 
 
 func _reward(key: String, at: Vector3) -> void:
 	if GameManager.flags.has("chest_loot:"+key): return
 	var chest := CHEST.instantiate()
 	chest.chest_id = key
+	chest.use_map_art = true
 	chest.offscreen_indicator_enabled = false
 	chest.position = at
 	add_child(chest)
-	chest.get_node("Visual").hide()
-	var image := chest.get_node("Sprite3D") as Sprite3D
-	Art.paint(image,"treasure",1.85)
-	image.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	image.position.y = 0.8
-	chest.place_prompt_above(image)
-	image.show()
 
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_chart) or GameManager.is_changing(): return
 	var p := player.global_position
 	_sky.set_shader_parameter("drift",Vector2(p.x,p.z)*4)
-	var title: String = data.labels[0]
+	if player.time_core.active or player.is_talking or player.health <= 0:
+		return
+	if SECRET_ROOM.has_point(Vector2(p.x,p.z)):
+		_hint.text = "Phòng ẩn · " + CLUES[region]
+		if p.distance_to(SECRET_EXIT) < 1.1:
+			_warp(SECRET_ENTRY + Vector3.LEFT * 2.5)
+		return
+	if p.distance_to(SECRET_ENTRY) < 1.1:
+		if not _secret_open:
+			_reveal(true)
+		_warp(Vector3(60,1,34.5))
+		return
+	if p.distance_to(SECRET_ENTRY) < 3.0:
+		_hint.text = "Bước vào khe sáng" if not _secret_open else "Lối vào phòng ẩn"
+		return
+	var progress := "%d/%d" % [data.rooms.size() - puzzles.size() - battles.size(),data.rooms.size()]
+	_hint.text = "Dọn phòng · " + progress if _exit.is_locked() else "Cổng phía bắc đã mở"
 	for i in data.rooms.size():
 		if data.rooms[i].has_point(Vector2(p.x,p.z)):
-			title = data.labels[i+1] + _wave_status(i, delta)
-	# The permanent area HUD already names the region. Keep wave text clear of HP.
-	_hint.text = title
-	if player.time_core.active or player.is_talking or player.health<=0: return
-	var before := fmod(_timer,3.8)
-	_timer += delta
-	var cycle := fmod(_timer,3.8)
-	for hazard in _hazards:
-		hazard.mark.visible = cycle<2.0
-		hazard.mark.mesh.material.set_shader_parameter("progress",minf(cycle/1.75,1.0))
-		if before<1.75 and cycle>=1.75 and absf(p.x-hazard.at.x)<2.5 and absf(p.z-hazard.at.z)<1 and p.y<2.5:
-			player.get_node("Direction/HurtArea3D").take_damage(Vector3.BACK,1.2,self)
+			if battles.has(i):
+				_hint.text = _fight(i, delta)
+			elif puzzles.has(i):
+				_hint.text = puzzles[i].update_player(p, delta)
+			else:
+				_hint.text = data.labels[i+1] + " · Hoàn thành · " + progress
+			return

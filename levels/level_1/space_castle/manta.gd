@@ -3,17 +3,12 @@ extends EnemyCharacter
 signal defeated
 const Art := preload("space_art.gd")
 const FX := preload("res://scenes/enemies/spell_fx.gd")
-const CUTS := [
-	Rect2(18,8,344,342),Rect2(369,8,344,342),Rect2(716,8,370,342),Rect2(1089,8,346,342),
-	Rect2(20,355,340,344),Rect2(370,355,329,344),Rect2(701,355,385,344),Rect2(1088,355,356,344),
-	Rect2(16,725,345,345),Rect2(375,725,331,345),Rect2(720,725,345,345),Rect2(1086,725,355,345)
-]
 @export var territory := Rect2(18,13,13,8.5)
 @export var blink_a := Vector3(22,1,18)
 @export var blink_b := Vector3(28,1,18)
 @export_range(0.65,1.5) var cast_seconds := 1.0
 const RADIUS := 1.85
-var _frames := Art.frames(preload("manta.png"), CUTS)
+var _frames := Art.animation_frames(preload("manta.png"), 3)
 var _elapsed := 0.0
 var _rest := 0.65
 var cast_offset := 0.0
@@ -27,7 +22,7 @@ var _hero: Player
 func _ready() -> void:
 	damage_stagger_enabled = false
 	super._ready()
-	sprite.pixel_size = 0.0071
+	sprite.pixel_size = 3.15 / _frames[0].get_width()
 	sprite.texture = _frames[0]
 	_hero = get_parent().player
 

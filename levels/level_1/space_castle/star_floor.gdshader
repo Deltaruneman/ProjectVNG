@@ -1,6 +1,7 @@
 shader_type spatial;
 uniform vec2 span;
 uniform int kind;
+uniform float eclipse = 0.0;
 varying vec2 pos;
 void vertex() {
 	pos = (MODEL_MATRIX * vec4(VERTEX,1.0)).xz;
@@ -22,6 +23,9 @@ void fragment() {
 	if (d < 0.0) discard;
 	vec3 gold = vec3(0.50, 0.36, 0.20);
 	vec3 light = kind == 3 ? vec3(0.56, 0.18, 0.34) : vec3(0.19, 0.50, 0.58);
+	// Only the throne disc binds the boss intensity. Keep danger lanes brighter.
+	light = mix(light, vec3(0.93,0.19,0.64), eclipse);
+	c = mix(c,c * vec3(1.48,0.56,1.03),eclipse);
 	vec3 rune_emit = vec3(0.0);
 	if (speck > 0.992 && grout > 0.08) {
 		rune_emit += light * (0.28 + 0.16 * sin(TIME * 2.1 + speck * 400.0));
@@ -32,6 +36,12 @@ void fragment() {
 	} else if (kind >= 2) {
 		float r = span.x * 0.5 - d;
 		float a = atan(UV.y - 0.5, UV.x - 0.5);
+		if (eclipse > 0.0) {
+			float split = abs(fract((a + 0.024 * sin(r*6.0) + 0.014 * sin(r*13.0)) * 1.91) - 0.5);
+			float cracks = (1.0 - smoothstep(0.004,0.025,split)) * smoothstep(4.5,9.6,r);
+			float wave = 1.0 - smoothstep(0.04,0.5,abs(r - 12.0 * eclipse));
+			rune_emit += eclipse * light * (cracks * 0.45 + wave * 0.7);
+		}
 		if (abs(r - 4.25) < 0.045 || abs(r - 4.43) < 0.025 || abs(d - 1.08) < 0.04) c = gold * 0.76;
 		float sp = abs(fract(a * 1.27324 + 0.5) - 0.5) * r;
 		if (sp < 0.04 && d > 1.08 && r > 4.43) {

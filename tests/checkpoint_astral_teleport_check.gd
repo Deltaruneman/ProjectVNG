@@ -78,12 +78,23 @@ func verify_unified_crystal(cp: Node3D, label: String) -> void:
 	check(cp.get_node_or_null("MapSprite") == null, label + ": no duplicate MapArt monolith sprite")
 
 
+func press_f(echo := false) -> void:
+	for pressed in [true, false]:
+		var key := InputEventKey.new()
+		key.physical_keycode = KEY_F
+		key.pressed = pressed
+		key.echo = echo and pressed
+		Input.parse_input_event(key)
+		await tick(2)
+
+
 func run() -> void:
 	get_window().size = Vector2i(1152, 648)
 	SaveSystem.save_path = "user://checkpoint-astral-check.json"
 	get_tree().current_scene = null
 	GameManager.reset()
 	GameManager._booted = true
+	GameManager.flags["story_space_arrival_seen"] = true
 	for key in ["possession", "basement_practice", "b1_clear", "b2_arrival", "b2_clear", "b3_arrival", "garden_first_arrival_seen", "garden_before_castle", "castle_first_arrival_seen"]:
 		GameManager.flags["story_" + key] = true
 	GameManager.flags["b1_practice_v2"] = {"step": 9}
@@ -108,7 +119,7 @@ func run() -> void:
 	check(garden_cp.overlaps_body(stage.player), "player overlaps Garden checkpoint proximity zone")
 	check(GameManager.checkpoint_id == "garden_start" and GameManager.checkpoint_stage == MAP + "garden.tscn", "walking near Garden checkpoint auto-activates without pressing F")
 	check(is_equal_approx(stage.player.health, stage.player.max_health), "auto-activation heals player to full health")
-	check(not garden_cp._prompt.visible, "manual F prompt stays hidden")
+	check(not garden_cp._prompt.visible, "feedback takes priority over prompt")
 	check(garden_cp._feedback.visible and garden_cp._feedback.text == "Đã lưu · Hồi đầy máu", "activation feedback displays")
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
@@ -121,13 +132,26 @@ func run() -> void:
 	var garden_monolith := garden_cp.get_node("MonolithVisual") as Sprite3D
 	check(garden_monolith.modulate.a < 0.4, "Garden monolith fades when occluding player")
 
-	# Walk away, take damage, walk back -> re-activates and heals once on re-entry.
+	# A saved stone waits for a fresh interact press.
 	stage.player.global_position = garden_cp.global_position + Vector3(0, 0.05, 4.5)
 	await tick(6)
 	stage.player.health = 1.0
 	stage.player.global_position = garden_cp.global_position + Vector3(0, 0.05, 1.45)
 	await tick(8)
-	check(is_equal_approx(stage.player.health, stage.player.max_health), "re-entering checkpoint proximity heals again")
+	check(stage.player.health == 1 and garden_cp._prompt.visible and garden_cp._prompt.text.contains("F"), "return waits for F with visible prompt")
+	stage.camera_rig.snap_to_target()
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("res://checkpoint_return.png")
+	await press_f(true)
+	check(stage.player.health == 1, "key echo cannot heal")
+	await press_f()
+	check(stage.player.health == stage.player.max_health, "F heals at a saved stone")
+	stage.player.health = 1
+	await tick(10)
+	check(stage.player.health == 1, "remaining near a saved stone does not heal again")
+	await press_f()
+	check(stage.player.health == stage.player.max_health, "new F press heals without leaving")
 
 	# 2. Basement 1: unified crystal + auto-activation.
 	GameManager.change_stage(MAP + "basement_1.tscn", "", true)
@@ -213,7 +237,9 @@ func run() -> void:
 		await quiet_stage(stage)
 		var spawn_pos: Vector3 = (stage.get_node("Transitions/Checkpoint_garden/Spawn") as Node3D).global_position
 		check(stage.player.global_position.distance_to(spawn_pos) < 0.7, "player spawns at Garden checkpoint Spawn marker")
+		await tick(20)
 		check(is_equal_approx(stage.player.health, 2.0), "teleport preserves player health")
+		check(GameManager.checkpoint_id == "space_crystal", "return to saved Garden does not replace Space respawn")
 
 	# Also test teleporting to Castle F2 (once visited) -> verifies F2 floor visibility!
 	GameManager.record_visited_checkpoint(MAP + "castle.tscn", "castle_f2_start")
@@ -224,6 +250,27 @@ func run() -> void:
 		await quiet_stage(stage)
 		check(stage.player.global_position.y > 7.5 and stage.current_level() == 1, "Castle F2 teleport places player on F2 and reveals upper floor")
 		verify_unified_crystal(stage.get_node("F2/Transitions/Checkpoint_f2"), "Castle F2")
+
+	# The ranked B3 stone uses the same interaction without rewriting its rank on repeat.
+	GameManager.flags["b2_cleared"] = true
+	GameManager.flags["story_b3_arrival"] = true
+	GameManager.change_stage(GameManager.B3_STAGE, "b3_down", false)
+	stage = await wait_stage("basement_b3.tscn")
+	check(stage != null, "loaded ranked B3")
+	if stage != null:
+		await quiet_stage(stage)
+		var ranked := stage.get_node("B3/Checkpoint_b3") as Area3D
+		stage.player.global_position = ranked.global_position + Vector3.BACK
+		await tick(10)
+		check(GameManager.has_supported_b3_checkpoint(), "ranked B3 first contact saves")
+		stage.player.global_position = ranked.global_position + Vector3.BACK * 4.5
+		await tick(6)
+		stage.player.health = 1
+		stage.player.global_position = ranked.global_position + Vector3.BACK
+		await tick(10)
+		check(stage.player.health == 1 and ranked._prompt.visible, "ranked B3 re-entry waits for F")
+		await press_f()
+		check(stage.player.health == stage.player.max_health and GameManager.has_supported_b3_checkpoint(), "ranked B3 F heals without moving respawn")
 
 	print("CHECKPOINT_ASTRAL_RESULT ", passed, "/", passed + failed, " FAILURES=", failed)
 	get_tree().quit(0 if failed == 0 else 1)

@@ -1452,9 +1452,9 @@ script = ExtResource("pathfinder")
 floor_map = NodePath("../F1/World/Floor")
 
 [node name="AreaNameHUD" parent="." unique_id=2062317829 instance=ExtResource("n195_hud")]
-stage_title = "Time Castle"
+stage_title = "Tower of Time"
 fallback_name = "Sảnh đồng hồ"
-floor_titles = PackedStringArray("Time Castle F1", "Time Castle F2")
+floor_titles = PackedStringArray("Tower of Time F1", "Tower of Time F2")
 
 [node name="AreaNames" type="Node3D" parent="." unique_id=815265255]
 

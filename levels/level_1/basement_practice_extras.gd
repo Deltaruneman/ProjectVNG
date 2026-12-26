@@ -30,6 +30,7 @@ func setup(stage: Stage, hud: CanvasLayer) -> void:
 	_hud = hud
 	_room = stage.get_node("B1/Room1/Trigger")
 	_wall_target = stage.get_node("B1/HiddenGate_B1_5/HurtArea3D")
+	_actor.get_node("States/Attack").fired.connect(_on_shot)
 	# Declaration survives when the opened chest queues itself for removal.
 	_chest_target = stage.get_node("B1_5/TutorialChestTarget").global_position
 	_health_bar = _actor.get_node("Hud").get("_bar")
@@ -41,6 +42,15 @@ func setup(stage: Stage, hud: CanvasLayer) -> void:
 	_actor.health_changed.connect(_health_changed)
 	_cues = CUES.new()
 	_hud._root.add_child(_cues)
+
+func _on_shot(direction: Vector3, reach: float) -> void:
+	# The crack is scenery, so enemy-only auto-targeting cannot deliver a hit.
+	if wall_open() or not is_instance_valid(_wall_target):
+		return
+	var origin := _actor.global_position + Vector3.UP * 0.85
+	var hit := _actor.attack_obstruction(origin, origin + direction * reach)
+	if not hit.is_empty() and hit.collider == _wall_target.get_node("../B1_5Side"):
+		_wall_target.take_damage(direction, 1.0, _actor)
 
 func _health_changed(current: float, _maximum: float) -> void:
 	if current < _previous_health:

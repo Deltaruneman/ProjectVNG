@@ -5,3 +5,8 @@
 
 # Disposable Godot copy for tile art verification.
 /.tile-art-trial/
+
+# Interrupted Godot saves and local editor backups.
+*~RF*.TMP
+*.tres[0-9]*.tmp
+*.bak_*

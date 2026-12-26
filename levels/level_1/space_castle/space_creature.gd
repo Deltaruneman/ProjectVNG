@@ -8,15 +8,9 @@ var _lane_center := Vector3.ZERO
 
 func _ready() -> void:
 	var sheet: Texture2D = WARDEN if creature==0 else EYE
-	var cuts: Array = []
-	var width := sheet.get_width()/4.0
-	var height := sheet.get_height()/3.0
-	for row in 3:
-		for col in 4:
-			cuts.append(Rect2(col*width,row*height,width,height))
-	_frames = Art.frames(sheet,cuts)
+	_frames = Art.animation_frames(sheet, 3)
 	super._ready()
-	sprite.pixel_size = 0.0069 if creature==0 else 0.0064
+	sprite.pixel_size = (3.1 if creature==0 else 2.8) / _frames[0].get_width()
 	sprite.texture = _frames[0]
 
 func _make_mark() -> MeshInstance3D:
@@ -31,9 +25,3 @@ func _strike_contains(p: Vector3) -> bool:
 	if creature==1: return super._strike_contains(p)
 	var offset := (p-_lane_center).slide(Vector3.UP)
 	return absf(offset.dot(_axis))<=2.7 and absf(offset.dot(_axis.cross(Vector3.UP)))<=1.0
-
-func _physics_process(delta: float) -> void:
-	super._physics_process(delta)
-	# Preserve full-frame sprite scale after the base hover animation selects a cel.
-	if is_instance_valid(sprite):
-		sprite.pixel_size = 0.0069 if creature==0 else 0.0064

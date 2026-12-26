@@ -1470,7 +1470,7 @@ script = ExtResource("n233_portal")
 
 [node name="FloorMerchant" parent="." instance=ExtResource("fix11_merchant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 1, 78)
-merchant_title = "Thương nhân Castle B2"
+merchant_title = "Thương nhân Tower of Time B2"
 local_charm_price = 100
 
 [node name="Checkpoint_entry" parent="Transitions" unique_id=360418892 instance=ExtResource("27_m2c8v")]
@@ -2078,7 +2078,7 @@ font_size = 26
 outline_size = 5
 
 [node name="AreaNameHUD" parent="." unique_id=888646525 instance=ExtResource("n195_hud")]
-stage_title = "LÂU ĐÀI · B2"
+stage_title = "Tower of Time · B2"
 fallback_name = "Nội điện"
 climbing_name = "Thiên lộ"
 

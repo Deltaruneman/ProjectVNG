@@ -1,6 +1,7 @@
 shader_type canvas_item;
 uniform vec2 drift;
 uniform bool pocket;
+uniform float eclipse = 0.0;
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(39.24, 73.66))) * 4875.34);
 }
@@ -33,5 +34,6 @@ void fragment() {
 			col += star_tint * (0.38 + 0.26 * sin(TIME * 1.8 + id * 110.0));
 		}
 	}
+	col += eclipse * vec3(0.29, 0.013, 0.095) * (0.22 + mist);
 	COLOR = vec4(col, 1.0);
 }

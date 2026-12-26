@@ -9,7 +9,7 @@ const CUTS := {
 	"blue": Rect2(39, 636, 235, 293), "pink": Rect2(352, 636, 235, 293),
 	"orb": Rect2(636, 637, 293, 290), "star": Rect2(954, 636, 283, 293),
 	"seal": Rect2(10, 949, 292, 293), "isle": Rect2(355, 949, 228, 293),
-	"planet": Rect2(636, 1012, 293, 167), "treasure": Rect2(949, 959, 293, 272)
+	"planet": Rect2(636, 1012, 293, 167)
 }
 const RUIN_RIM_INDICES := [5, 6, 8, 9, 13]
 static var _shadow_tex: GradientTexture2D
@@ -88,6 +88,17 @@ static func frames(sheet: Texture2D, cuts: Array) -> Array[AtlasTexture]:
 	return result
 
 
+# Round shared edges so a non-divisible sheet size never samples adjacent cells.
+static func animation_frames(sheet: Texture2D, rows: int) -> Array[AtlasTexture]:
+	var cuts: Array[Rect2] = []
+	var cell := sheet.get_size() / Vector2(4, rows)
+	for row in rows:
+		for col in 4:
+			var corner := Vector2(col,row) * cell
+			cuts.append(Rect2(corner.round(), (corner + cell).round() - corner.round()))
+	return frames(sheet, cuts)
+
+
 static func paint(sprite: Sprite3D, key: String, width: float) -> void:
 	var tex := AtlasTexture.new()
 	tex.atlas = SHEET
@@ -113,7 +124,7 @@ static func prop(parent: Node3D, key: String, at: Vector3, width: float) -> Spri
 		sprite.modulate = Color(0.76, 0.74, 0.84)
 	sprite.position = at
 	parent.add_child(sprite)
-	if key in ["spire", "arch", "crystal", "banner", "treasure"]:
+	if key in ["spire", "arch", "crystal", "banner"]:
 		var shadow := Sprite3D.new()
 		shadow.texture = _shadow_tex
 		shadow.axis = Vector3.AXIS_Y

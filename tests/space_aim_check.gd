@@ -5,6 +5,7 @@ func run() -> void:
 	SaveSystem.save_path = "user://space-aim-check.json"
 	GameManager.reset()
 	GameManager._booted = true
+	GameManager.flags["story_space_arrival_seen"] = true
 	GameManager.flags["castle_summit_chronos_defeated"] = true
 	get_tree().current_scene = null
 	for region in 3:
@@ -13,9 +14,11 @@ func run() -> void:
 		var player := stage.player
 		# Keep the player alive across all rooms while enemy casts continue.
 		player.get_node("Direction/HurtArea3D").time_guard = true
-		await open_rooms()
-		for enemy in stage.get_children():
-			if not enemy is EnemyCharacter: continue
+		await place(Vector3(0,1.04,20))
+		await frames(40)
+		check(stage.battles[0].alive == [1,2,2][region], "first patrol engaged")
+		await shot("mob_" + str(region))
+		for enemy in stage.get_children().filter(func(n): return n is EnemyCharacter):
 			await place(enemy.global_position + Vector3.BACK * 2.5)
 			player.face_movement(Vector3.BACK)
 			var label := str(region) + " " + str(enemy.name)
@@ -26,16 +29,16 @@ func run() -> void:
 			await frames(3)
 			Input.action_release("attack")
 			await frames(27)
-			check(enemy.health < hp, "sword damage " + label)
+			check(enemy.health < hp, "ranged damage " + label)
 			await frames(15)
 		if region == 0:
-			var manta := stage.get_node("VoidManta_0_0") as EnemyCharacter
+			var manta := stage.get_node("VoidManta_0_0_0") as EnemyCharacter
 			await place(manta.global_position + Vector3.BACK * 5)
 			player.face_movement(Vector3.BACK)
 			var hp := manta.health
 			GameManager.weapon_form = "fire"
 			GameManager.unlocked_skills.assign(["active_fire_1"])
-			check(player.get_active_skill_id_for_slot(1) == "active_fire_1", "fire projectile equipped")
+			check(player.get_active_skill_id_for_slot(1) == "active_fire_1", "fire sigil equipped")
 			var tap := InputEventAction.new()
 			tap.action = "active_skill_1"
 			tap.pressed = true
@@ -43,11 +46,11 @@ func run() -> void:
 			tap.pressed = false
 			player._unhandled_input(tap)
 			await frames(35)
-			check(manta.health < hp, "tap projectile hits Manta behind player")
+			check(manta.health < hp, "tap fire sigil hits Manta behind player")
 			GameManager.weapon_form = ""
 		if region == 1:
-			var a := stage.get_node("CometWarden_0_0") as EnemyCharacter
-			var b := stage.get_node("NebulaEye_0_1") as EnemyCharacter
+			var a := stage.get_node("CometWarden_0_0_0") as EnemyCharacter
+			var b := stage.get_node("NebulaEye_0_0_1") as EnemyCharacter
 			await place(a.global_position + Vector3.BACK * 2.5)
 			a.blink_b = b.global_position
 			a._rest = 1.16
@@ -74,32 +77,32 @@ func run() -> void:
 			await frames(3)
 			Input.action_release("attack")
 			await frames(16)
-			check(a.health + b.health < before, "sword lands on shared pad")
+			check(a.health + b.health < before, "bolt lands on shared pad")
 		if region == 2:
-			var zone := "space_zone_2_3"
-			var room: Rect2 = stage.data.rooms[3]
-			var center := room.get_center()
-			player.health = player.max_health - 2
-			for wave in 3:
-				var hp := player.health
-				for mob in stage.get_children():
-					if mob is EnemyCharacter and mob.health > 0 and mob.territory == room:
-						mob.get_node("Direction/HurtArea3D").take_damage(Vector3.FORWARD,1000,player)
-						check(mob.health == 0 and mob._death_feedback_played and player.health == hp, "lethal hit gives no free HP")
-				var chests := stage.get_children().filter(func(n): return "chest_id" in n and n.chest_id == zone)
-				check(chests.size() == (1 if wave == 2 else 0), "only final wave awards chest")
-				if wave == 2: break
-				await place(Vector3(0,1.04,33))
-				await frames(95)
-				check(stage.groups[zone] == 0, "no new wave outside room")
-				await place(Vector3(center.x,1.04,center.y))
-				if wave == 0:
-					check(player.time_core.activate(), "Core during intermission")
-					await frames(100)
-					check(stage.groups[zone] == 0, "Core pauses intermission")
-					player.time_core._release(false)
-				await frames(92)
-				check(stage.groups[zone] == 3, "next wave resumes")
-				if wave == 1: await shot("wave_final")
+			var wand: String = GameManager.inventory.equipped.main
+			GameManager.inventory.equip(GameManager.inventory.grant("ice_prism"))
+			player._refresh_equipment_art()
+			player.stamina = Player.MAX_STAMINA
+			await place(Vector3(0, 1.04, 17))
+			await frames(20)
+			Input.action_press("attack")
+			await frames(8)
+			var beam = player.fsm.states.attack._laser_beam
+			check(is_instance_valid(beam) and beam.global_position.distance_to(player.weapon_cast_origin()) < 0.1, "live prism beam anchored")
+			await shot("prism_patrol")
+			Input.action_release("attack")
+			await frames(18)
+			GameManager.inventory.equip(wand)
+			player._refresh_equipment_art()
+		var hp_before := player.health
+		for mob in stage.get_children():
+			if mob is EnemyCharacter:
+				mob.get_node("Direction/HurtArea3D").take_damage(Vector3.FORWARD,1000,player)
+				check(mob.health == 0 and mob._death_feedback_played and player.health == hp_before, "lethal hit gives no free HP")
+		await frames(38)
+		await shot("mob_fall_" + str(region))
+		await frames(20)
+		check(not stage.get_children().any(func(n):return n is EnemyCharacter), "death animation ends")
+		check(stage._exit.is_locked() and GameManager.is_door_unlocked("space_zone_%d_0" % region), "patrol clears its own room only")
 	print("SPACE AIM ",passed," failures ",failed)
 	get_tree().quit(1 if failed else 0)

@@ -71,6 +71,7 @@ func run() -> void:
 
 	# 2. Package B + C inside live Garden stage (no blocking intro dialog)
 	GameManager.flags["story_garden_first_arrival_seen"] = true
+	GameManager.flags["story_space_arrival_seen"] = true
 	GameManager.change_stage("res://levels/level_1/garden.tscn", "garden_start", false)
 	var stage: Stage = null
 	for i in 480:

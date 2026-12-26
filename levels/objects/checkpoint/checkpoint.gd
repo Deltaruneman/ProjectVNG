@@ -1,8 +1,4 @@
-extends InteractiveArea3D
-
-## This checkpoint's name - unique within its stage. The save file stores
-## this, not coordinates.
-@export var id := ""
+extends "res://levels/objects/checkpoint/checkpoint_interaction.gd"
 
 const PROPS_SHEET := preload("res://assets/map/arcana_25d/props.png")
 const CHECKPOINT_REGION := Rect2(32, 344, 249, 264)
@@ -23,9 +19,6 @@ const LIGHT_COLOR := Color(0.56, 0.88, 1.0)
 var _shown_saved := false
 var _rune_tween: Tween
 var _pulse_tween: Tween
-var _stage: Stage
-var _feedback: Label3D
-var _feedback_seconds := 0.0
 var _monolith: Sprite3D
 var _rune_core: Sprite3D
 var _rune_core_material: StandardMaterial3D
@@ -37,27 +30,12 @@ var _readability_alpha := 1.0
 var _pulse_mix := 0.0
 var _approach_mix := 0.0
 var _glow_clock := 0.0
-var _activated_this_visit := false
-var _spawn_guard_seconds := 0.25
 
 
 func _ready() -> void:
-	add_to_group("spawn_points")
-	add_to_group("checkpoints")
-	var ancestor := get_parent()
-	while ancestor != null and not ancestor is Stage:
-		ancestor = ancestor.get_parent()
-	_stage = ancestor as Stage
 	super._ready()
-	set_process_unhandled_input(false)
-	_prompt.visible = false
-	_prompt.position.y = 3.15
+	interacted.connect(_play_activation_pulse)
 	_activated_label.position.y = 3.15
-	_feedback = _create_prompt()
-	_feedback.name = "ActivationFeedback"
-	_feedback.position.y = 3.15
-	_feedback.font_size = 32
-	add_child(_feedback)
 	_pillar_visual.visible = false
 	_build_monolith_visual()
 	_refresh_marker(false)
@@ -196,40 +174,6 @@ func _build_monolith_visual() -> void:
 	add_child(_save_vfx)
 
 
-func _on_body_entered(_body: Node3D) -> void:
-	# Proximity auto-activation handles saving without showing a manual interact prompt.
-	set_process_unhandled_input(false)
-	_prompt.visible = false
-	interaction_available.emit()
-
-
-func _on_body_exited(_body: Node3D) -> void:
-	set_process_unhandled_input(false)
-	_prompt.visible = false
-	interaction_unavailable.emit()
-
-
-func _someone_can_interact() -> bool:
-	return is_instance_valid(_stage) and GameManager.current_stage == _stage \
-		and not GameManager.is_changing() and _stage.player.can_interact() \
-		and overlaps_body(_stage.player)
-
-
-func _unhandled_input(_event: InputEvent) -> void:
-	pass
-
-
-func _activate() -> void:
-	if not _someone_can_interact() or id.is_empty():
-		return
-	var accepted := GameManager.set_checkpoint(_stage.scene_file_path, id)
-	_feedback.text = "Đã lưu · Hồi đầy máu" if accepted else "Điểm hồi sinh không đổi"
-	_feedback_seconds = 2.2
-	_refresh_marker(true)
-	if accepted:
-		_play_activation_pulse()
-
-
 func _play_activation_pulse() -> void:
 	if _pulse_tween != null:
 		_pulse_tween.kill()
@@ -250,30 +194,14 @@ func set_readability_alpha(alpha: float) -> void:
 
 func _process(delta: float) -> void:
 	_glow_clock += delta
-	set_process_unhandled_input(false)
-	_prompt.visible = false
-	_spawn_guard_seconds = maxf(0.0, _spawn_guard_seconds - delta)
-	var overlapping := is_instance_valid(_stage) and is_instance_valid(_stage.player) and overlaps_body(_stage.player)
+	super._process(delta)
 	var target_approach := 0.0
 	if is_instance_valid(_stage) and is_instance_valid(_stage.player) and _stage.player.health > 0.0:
 		var dist := global_position.distance_to(_stage.player.global_position)
 		target_approach = clampf(1.0 - (dist - 1.6) / maxf(APPROACH_RADIUS - 1.6, 0.1), 0.0, 1.0)
 	_approach_mix = move_toward(_approach_mix, target_approach, delta * 2.8)
-	if not overlapping:
-		_activated_this_visit = false
-	else:
-		var eligible := _someone_can_interact()
-		if eligible and not _activated_this_visit:
-			if _spawn_guard_seconds > 0.0 and _is_current():
-				_activated_this_visit = true
-			else:
-				_activated_this_visit = true
-				_activate()
-				interacted.emit()
-	_feedback_seconds = maxf(0.0, _feedback_seconds - delta)
-	_feedback.visible = _feedback_seconds > 0.0
 	_refresh_marker()
-	_activated_label.visible = _is_current() and not _feedback.visible
+	_activated_label.visible = _is_current() and not _feedback.visible and not _prompt.visible
 	_apply_monolith_visual()
 
 
@@ -319,15 +247,6 @@ func _apply_monolith_visual() -> void:
 		_save_vfx.approach_mix = _approach_mix
 
 
-func _is_saved() -> bool:
-	if _is_current():
-		return true
-	if not is_instance_valid(_stage) or id.is_empty():
-		return false
-	return GameManager.is_checkpoint_saved(_stage.scene_file_path, id)
-
-
-## `owner` is the root of the scene this checkpoint was saved in - the stage.
 func _is_current() -> bool:
 	if not is_instance_valid(_stage) or GameManager.checkpoint_id != id:
 		return false

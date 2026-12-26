@@ -107,13 +107,12 @@ func _ready() -> void:
 	_skip_trial.pressed.connect(func() -> void: skip_trial_requested.emit())
 	column.add_child(_skip_trial)
 	_skip_trial.custom_minimum_size = _skip_trial.get_combined_minimum_size()
-	_skip_trial.text = "Bỏ qua"
+	_skip_trial.text = "Bỏ qua bài này"
 	_skip = _text_button("Bỏ qua hướng dẫn", "SkipTutorial")
 	_skip.pressed.connect(func() -> void: skip_requested.emit())
 	_root.add_child(_skip)
-	# Keep the dialogue Skip's previous button geometry after reducing its caption.
-	_skip.custom_minimum_size = _skip.get_combined_minimum_size()
-	_skip.add_theme_font_size_override("font_size", 8)
+	_skip.custom_minimum_size = Vector2(120, 28)
+	_skip.add_theme_font_size_override("font_size", 9)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 
@@ -153,8 +152,7 @@ func _refresh_visibility() -> void:
 	_reopen.visible = _lesson_visible and _brief_visible and _collapsed and _practice_active
 	_collapse.visible = _practice_active
 	_skip_trial.visible = _trial_available
-	# During the Book introduction, Pause is unavailable.
-	_skip.visible = not _brief_visible and _practice_active
+	_skip.visible = _practice_active
 
 func _label(parent: Control, font_size: int, color: Color) -> Label:
 	var label := Label.new()
@@ -186,10 +184,10 @@ func present(practice_active: bool, title: String, hint: String, feedback: Strin
 	_refresh_visibility()
 	_layout()
 
-func set_dialogue_mode(active: bool) -> void:
-	# The shared Dialogic style captures clicks at layer 105.
-	layer = 106 if active else 40
-	_brief_visible = not active
+func set_dialogue_mode(active: bool, menu_skip := false) -> void:
+	# Above Dialogic (105) and the inventory (115), below Pause (120).
+	layer = 116 if menu_skip else (106 if active else 40)
+	_brief_visible = not active and not menu_skip
 	_refresh_visibility()
 
 func mark_target(camera: Camera3D, target: Vector3, enabled: bool) -> void:
@@ -233,7 +231,18 @@ func _layout() -> void:
 	_card.size = Vector2(CARD_WIDTH, 0)
 	_card.position = Vector2(maxf(margin, right - _card.size.x), margin)
 	_reopen.position = Vector2(right - _reopen.size.x, margin)
+	var center_x := (_root.size.x - _skip.size.x) * 0.5
 	_skip.position = Vector2(right - _skip.size.x, margin)
+	if layer == 116:
+		# Leave the inventory's shortcut legend and status line unobstructed.
+		_skip.position = Vector2(center_x, _root.size.y - margin - _skip.size.y)
+	elif _brief_visible:
+		# Keep the target lane clear when the top row has room beside the vitals.
+		var panel: Control = _reopen if _collapsed else _card
+		if center_x >= _root.size.x * 0.35 and center_x + _skip.size.x + margin <= panel.position.x:
+			_skip.position.x = center_x
+		else:
+			_skip.position.y = panel.get_rect().end.y + 3
 
 func _map_bounds() -> Rect2:
 	if not is_instance_valid(minimap) or not minimap.is_visible_in_tree():
@@ -246,6 +255,8 @@ func reserved_rects() -> Array[Rect2]:
 		bounds.append(_card.get_rect())
 	elif _reopen.visible:
 		bounds.append(_reopen.get_rect())
+	if _skip.visible:
+		bounds.append(_skip.get_rect())
 	var map_bounds := _map_bounds()
 	if map_bounds.has_area():
 		bounds.append(map_bounds)

@@ -13,6 +13,8 @@ var _guarding := false
 var _guard_amount := 0.0
 var _guard_deflection := 0.0
 var _bob_time := 0.0
+var _floating := false
+var _recoil := 0.0
 
 func set_guarding(value: bool) -> void:
 	_guarding = value
@@ -64,6 +66,24 @@ func _process(delta: float) -> void:
 	else:
 		update_held_pose()
 
+
+func set_cast_recoil(amount: float) -> void:
+	_recoil = amount
+
+
+func cast_point() -> Vector3:
+	# Refresh after a turn in this physics tick, before the next rendered pose.
+	if not _has_attack_pose and not _has_temporary_position:
+		update_held_pose()
+	var sprite := $Sprite3D as Sprite3D
+	if sprite.texture == null or _floating:
+		return sprite.global_position
+	# Wand art runs from bottom right to top left. The crystal sits a quarter
+	# of the texture from its corner. Sprite3D.offset is already mirrored.
+	var crystal := sprite.texture.get_size() * Vector2(0.24 if sprite.flip_h else -0.24, 0.24)
+	var tip := (sprite.offset + crystal) * sprite.pixel_size
+	return sprite.to_global(Vector3(tip.x, tip.y, 0.0))
+
 func update_held_pose() -> void:
 	if not is_inside_tree() or get_viewport() == null:
 		return
@@ -74,21 +94,28 @@ func update_held_pose() -> void:
 		return
 	var facing: String = player._view_direction()
 	var sprite := $Sprite3D as Sprite3D
+	sprite.position = Vector3.ZERO
 	var body := player.get_node("Sprite3D") as Sprite3D
 	var definition: Dictionary = GameManager.inventory.definition_for_slot("main")
-	var is_floating := bool(definition.get("floating_implement", false))
+	_floating = bool(definition.get("floating_implement", false))
 
 	var hand_x := 8.5 if facing in ["down", "right"] else -8.5
 	var hand_y := body.texture.get_height() / float(body.vframes) * 0.5 + body.offset.y - 46.0
-	if is_floating:
+	# Rows 4/31/32 are the high half of the idle loop, 5/33/34 the low half.
+	var idle: bool = player.anim_player != null and player.anim_player.current_animation.begins_with("idle_")
+	if idle and body.frame_coords.y in [5, 33, 34]:
+		hand_y -= 1.0
+	if _floating:
 		hand_x *= 1.45
-		hand_y += 6.0 + sin(_bob_time * 4.2) * 2.4
+		hand_y += 6.0 + (0.0 if idle else sin(_bob_time * 4.2) * 2.4)
+	hand_x -= signf(hand_x) * _recoil
+	hand_y += _recoil * 0.45
 	if _guarding:
 		hand_x = lerpf(hand_x, signf(hand_x) * (3.0 + 5.0 * _guard_deflection), _guard_amount)
 		hand_y += (5.0 + 2.0 * _guard_deflection) * _guard_amount
 	global_position = body.global_position + (camera.global_basis.x * hand_x + camera.global_basis.y * hand_y) * body.pixel_size
 
-	if is_floating:
+	if _floating:
 		sprite.flip_h = false
 		sprite.scale = Vector3.ONE * 0.92
 		sprite.offset = Vector2.ZERO

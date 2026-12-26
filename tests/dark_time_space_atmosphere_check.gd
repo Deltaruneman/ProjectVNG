@@ -87,7 +87,7 @@ func run() -> void:
 	for flag in [
 		"story_possession", "story_basement_practice", "story_b1_clear",
 		"story_b2_arrival", "story_b2_clear", "story_b3_arrival",
-		"story_garden_first_arrival_seen", "story_garden_before_castle",
+		"story_garden_first_arrival_seen", "story_garden_before_castle", "story_space_arrival_seen",
 		"story_castle_first_arrival_seen", "story_castle_executioner_intro_seen",
 		"story_castle_necromancer_intro_seen", "story_castle_b2",
 		"story_aside_castle_b2", "story_aside_night", "story_chronos_arrival",

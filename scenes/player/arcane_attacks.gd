@@ -39,19 +39,23 @@ static func fire_arcane_bolt(player: Player, dir: Vector3, damage: float, elemen
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
+	var origin := player.weapon_cast_origin()
+	dir = player.weapon_cast_direction(origin, dir, max_range)
 	var proj := _ArcaneProjectile.new()
 	var is_finisher := beat == 2
 	var fx_id := "projectiles/orb-" + (element if element in ["fire", "ice", "lightning"] else "white")
 	proj.configure(player, dir, 17.5 if not is_finisher else 14.5, max_range, damage * (1.25 if is_finisher else 0.9),
 		element, 0.42 if is_finisher else 0.30, 2.2 if is_finisher else 0.0, false, false, false, fx_id, 3.8 if is_finisher else 2.8)
 	root.add_child(proj)
-	proj.global_position = player.global_position + Vector3.UP * 0.85 + dir * 0.55
+	proj.global_position = origin
 
 
 static func fire_frost_fan(player: Player, dir: Vector3, damage: float, element: String, beat: int, tier: int, max_range: float) -> void:
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
+	var origin := player.weapon_cast_origin()
+	dir = player.weapon_cast_direction(origin, dir, max_range)
 	var stored := int(player.get_meta("ice_orb_shards", 0))
 	if beat < 2:
 		var count := 5 if tier >= 2 else 3
@@ -62,7 +66,7 @@ static func fire_frost_fan(player: Player, dir: Vector3, damage: float, element:
 			var proj := _ArcaneProjectile.new()
 			proj.configure(player, shard_dir, 18.0, max_range, damage * 0.55, element, 0.30, 0.0, false, false, true, "ice/ice-lance", 2.7)
 			root.add_child(proj)
-			proj.global_position = player.global_position + Vector3.UP * 0.85 + shard_dir * 0.55
+			proj.global_position = origin
 	else:
 		var volley := maxi(2, stored + (2 if tier >= 2 else 1))
 		player.set_meta("ice_orb_shards", 0)
@@ -70,20 +74,21 @@ static func fire_frost_fan(player: Player, dir: Vector3, damage: float, element:
 		var target_pt := player.get_basic_attack_target_point(max_range)
 		for i in volley:
 			var lateral := (float(i) - float(volley - 1) * 0.5) * 0.55
-			var start := player.global_position + Vector3.UP * 0.95 + right * lateral
-			var aim_dir := target_pt - start
+			var aim_dir := target_pt + right * lateral * 0.45 - origin
 			aim_dir.y = 0.0
 			aim_dir = aim_dir.normalized() if aim_dir.length_squared() > 0.01 else dir
 			var proj := _ArcaneProjectile.new()
 			proj.configure(player, aim_dir, 20.5, max_range + 1.5, damage * 0.72, element, 0.36, 0.0, false, false, true, "ice/ice-lance", 3.4)
 			root.add_child(proj)
-			proj.global_position = start
+			proj.global_position = origin
 
 
 static func fire_homing_wave(player: Player, dir: Vector3, damage: float, element: String, beat: int, tier: int, max_range: float) -> void:
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
+	var origin := player.weapon_cast_origin()
+	dir = player.weapon_cast_direction(origin, dir, max_range)
 	var pairs := 2 if tier >= 2 else 1
 	for i in pairs:
 		var offset_ang := (deg_to_rad(-10.0) if i == 0 else deg_to_rad(10.0)) if pairs == 2 else 0.0
@@ -91,7 +96,7 @@ static func fire_homing_wave(player: Player, dir: Vector3, damage: float, elemen
 		var proj := _ArcaneProjectile.new()
 		proj.configure(player, wave_dir, 14.5, max_range, damage * (0.95 if beat == 2 else 0.75), element, 0.44, 0.0, true, true, false, "wind/sound-wave", 3.1)
 		root.add_child(proj)
-		proj.global_position = player.global_position + Vector3.UP * 0.85 + wave_dir * 0.55
+		proj.global_position = origin
 	if beat == 2:
 		CORE.spawn_ring_burst(root, player.global_position + Vector3.UP * 0.35, 3.2, CORE.element_color(element), 0.35, "wind")
 		for node: Node in player.get_tree().get_nodes_in_group("enemies"):
@@ -113,6 +118,7 @@ static func fire_summon_swords(player: Player, dir: Vector3, damage: float, elem
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
+	var origin := player.weapon_cast_origin()
 	var count := 1 if beat == 0 else (2 if beat == 1 else (4 if tier >= 2 else 3))
 	var right := Vector3(-dir.z, 0.0, dir.x).normalized()
 	for i in count:
@@ -122,7 +128,8 @@ static func fire_summon_swords(player: Player, dir: Vector3, damage: float, elem
 		sword.configure(player, dir, damage * (0.95 if beat == 2 else 0.82), element, 0.13 + i * 0.055,
 			max_range, 1 if beat == 2 else 0, tier)
 		root.add_child(sword)
-		sword.global_position = player.global_position + spawn_offset
+		sword.global_position = origin
+		sword.form_up(player.global_position + spawn_offset)
 
 
 # =============================================================================
@@ -132,7 +139,7 @@ static func fire_chain_arc(player: Player, dir: Vector3, damage: float, element:
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
-	var origin := player.global_position + Vector3.UP * 0.9 + dir * 0.55
+	var origin := player.weapon_cast_origin()
 	var max_jumps := 4 if tier >= 2 else 3
 	var jump_radius := 5.2 if tier >= 1 else 4.2
 	var falloff := 0.92 if tier >= 1 else 0.82
@@ -203,6 +210,8 @@ static func fire_charged_orb(player: Player, dir: Vector3, damage: float, elemen
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
+	var origin := player.weapon_cast_origin()
+	dir = player.weapon_cast_direction(origin, dir, max_range)
 	var orb := _ExplosiveOrb.new()
 	var spd := 16.0 if stage == 1 else (13.5 if stage == 2 else 11.5)
 	var radius := 0.32 if stage == 1 else (0.50 if stage == 2 else 0.72)
@@ -210,7 +219,7 @@ static func fire_charged_orb(player: Player, dir: Vector3, damage: float, elemen
 	var mult := 0.85 if stage == 1 else (1.75 if stage == 2 else 2.75)
 	orb.configure(player, dir, spd, max_range, damage * mult, element, radius, blast_r, stage, tier)
 	root.add_child(orb)
-	orb.global_position = player.global_position + Vector3.UP * 0.95 + dir * 0.65
+	orb.global_position = origin
 
 
 # =============================================================================
@@ -220,6 +229,7 @@ static func fire_meteor_rune(player: Player, target_pos: Vector3, damage: float,
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
+	CORE.spawn_pixelfx_burst(root, "fire/fire-charge", player.weapon_cast_origin(), 1.7, 2.4, Color.WHITE, 0.25)
 	var count := 3 if (beat == 2 and tier >= 2) else 1
 	var delay_base := 0.22 if tier >= 1 else 0.28
 	var base_r := (2.6 if beat == 2 else 2.0) * (1.15 if tier >= 1 else 1.0)
@@ -241,14 +251,16 @@ static func fire_boomerang_chakram(player: Player, dir: Vector3, damage: float, 
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
+	var origin := player.weapon_cast_origin()
+	dir = player.weapon_cast_direction(origin, dir, max_range)
 	var angles: Array = [deg_to_rad(-16.0), deg_to_rad(16.0)] if beat == 2 else [deg_to_rad(-5.0 if beat == 0 else 5.0)]
 	for idx in angles.size():
 		var c_dir := dir.rotated(Vector3.UP, float(angles[idx])).normalized()
 		var sign_curve := (1.0 if idx == 0 else -1.0) if beat == 2 else (1.0 if beat == 0 else -1.0)
 		var chakram := _BoomerangChakram.new()
-		chakram.configure(player, c_dir, max_range + tier * 0.65, damage * (0.78 if beat == 2 else 0.85), element, sign_curve, tier)
+		chakram.configure(player, origin, c_dir, max_range + tier * 0.65, damage * (0.78 if beat == 2 else 0.85), element, sign_curve, tier)
 		root.add_child(chakram)
-		chakram.global_position = player.global_position + Vector3.UP * 0.85 + c_dir * 0.5
+		chakram.global_position = origin
 
 
 # =============================================================================
@@ -408,6 +420,10 @@ class _ArcaneProjectile extends Node3D:
 
 
 class _SummonedSword extends Node3D:
+	func form_up(at: Vector3) -> void:
+		if _player.attack_path_clear(global_position, at):
+			create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(self, "global_position", at, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
 	var _player: Player
 	var _dir: Vector3
 	var _damage: float
@@ -642,9 +658,9 @@ class _BoomerangChakram extends Node3D:
 	var _hit_back: Dictionary = {}
 	var _visual: AnimatedSprite3D
 
-	func configure(p: Player, d: Vector3, max_d: float, dmg: float, el: String, curve_sign: float, tier: int) -> void:
+	func configure(p: Player, origin: Vector3, d: Vector3, max_d: float, dmg: float, el: String, curve_sign: float, tier: int) -> void:
 		_player = p
-		_origin = p.global_position + Vector3.UP * 0.85
+		_origin = origin
 		_dir = Vector3(d.x, 0.0, d.z).normalized()
 		_max_dist = max_d
 		_damage = dmg
@@ -676,7 +692,7 @@ class _BoomerangChakram extends Node3D:
 		else:
 			var k := (u - 0.5) * 2.0
 			var ease_v := k * k
-			var live_home := _player.global_position + Vector3.UP * 0.85
+			var live_home := _player.weapon_cast_origin()
 			target_pos = apex.lerp(live_home, ease_v) - perp * sin(k * PI) * 0.5
 		global_position = target_pos
 		CORE.align_directional_sprite(_visual, global_position, _dir if u < 0.5 else -_dir)
@@ -702,12 +718,11 @@ class _LaserBeamNode extends Node3D:
 	func setup(_element: String) -> void:
 		_sprite = CORE.make_pixelfx_sprite("ice/cryo-beam", 1.0, 1.5, true, false)
 		if _sprite != null:
-			# cryo-beam (264x100) visible beam spans x=16..239 (223px) and y=15..95 (center y=55).
-			# Setting pixel_size = 1/223 makes scale.x == exact 3D world length in meters from muzzle to tip.
-			var meta := CORE.get_pixelfx_meta("ice/cryo-beam")
-			var fs: Array = meta.get("frameSize", [264, 100])
-			_sprite.pixel_size = 1.0 / 223.0
-			_sprite.offset = Vector2(float(fs[0]) * 0.5 - 16.0, 55.0 - float(fs[1]) * 0.5)
+			# The solid core starts at (37,60) and ends near x=226. Transparent
+			# margin and scattered sparks must not move the beam off the crystal.
+			var fs: Array = CORE.get_pixelfx_meta("ice/cryo-beam").get("frameSize", [264, 100])
+			_sprite.pixel_size = 1.0 / (226.0 - 37.0)
+			_sprite.offset = Vector2(float(fs[0]) * 0.5 - 37.0, 60.0 - float(fs[1]) * 0.5)
 			_sprite.render_priority = 2
 			add_child(_sprite)
 

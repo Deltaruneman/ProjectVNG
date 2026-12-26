@@ -34,7 +34,7 @@ target = NodePath("../Player")
 [node name="Bullets" type="Node3D" parent="."]
 
 [node name="AreaNameHUD" parent="." instance=ExtResource("area")]
-stage_title = "Space Castle"
+stage_title = "Tower of Space"
 fallback_name = "IV · Ngai sao"
 
 [node name="AreaNames" type="Node3D" parent="."]
@@ -48,7 +48,7 @@ show_door_sprite = false
 destination_prompt = "F · Pháo đài Tinh Tú"
 
 [node name="WestCheckpoint" parent="." instance=ExtResource("checkpoint")]
-position = Vector3(-3, 1, 17)
+position = Vector3(-3, 1, 18.6)
 id = "space_throne_crystal"
 
 [node name="Islands" type="Node3D" parent="."]

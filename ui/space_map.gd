@@ -1,5 +1,5 @@
 extends Control
-## Modern Space Castle regional chart matching the redesigned Arcana minimap system.
+## Modern Tower of Space regional chart matching the redesigned Arcana minimap system.
 const ART := preload("res://ui/navigation_art.gd")
 const MOBILE := preload("res://ui/mobile_controls.gd")
 const UI_FEEDBACK := preload("res://ui/ui_feedback.gd")
@@ -226,7 +226,7 @@ func _layout() -> void:
 
 func _process(delta: float) -> void:
 	var actor: Player = stage.player
-	visible = is_instance_valid(actor) and actor.health > 0 and not actor.is_talking \
+	visible = is_instance_valid(actor) and actor.health > 0 and not stage.SECRET_ROOM.has_point(Vector2(actor.position.x, actor.position.z)) and not actor.is_talking \
 		and not get_tree().paused and not GameManager.is_changing() and not GameManager.is_dialogue_active()
 	if not visible:
 		if expanded:
@@ -294,6 +294,7 @@ func _draw() -> void:
 		var rect: Rect2 = stage.data.rooms[i]
 		var key := "space_zone_%d_%d" % [stage.region, i]
 		var cleared := GameManager.is_door_unlocked(key)
+		var combat: bool = stage.is_combat_room(i)
 		var here := rect.has_point(Vector2(stage.player.position.x, stage.player.position.z))
 		var box := Rect2(_point(rect.position), rect.size * _fit)
 		draw_rect(box, Color("#5b4e86") if here else Color("#345054") if cleared else Color("#463f6b"))
@@ -303,24 +304,19 @@ func _draw() -> void:
 		var icon_span := 10.5 if expanded else 6.5
 		if cleared:
 			draw_texture_rect(ART.icon("cleared"), Rect2(box.get_center() - Vector2.ONE * (icon_span * 0.5), Vector2.ONE * icon_span), false, Color(0.85, 1.0, 0.88, 0.9))
-		elif stage._waves.has(key) and stage.groups[key] == 0:
+		elif combat:
+			_medallion("boss", box.get_center(), icon_span, DANGER)
+		else:
 			_medallion("goal", box.get_center(), icon_span, GOLD)
 		if expanded and i + 1 < labels.size():
-			_hits.append({"pos": box.get_center(), "label": str(labels[i + 1]) + (" · Đã dọn" if cleared else "")})
-
-	# Active enemies.
-	for child in stage.get_children():
-		if child is EnemyCharacter and child.health > 0:
-			var at := _point(Vector2(child.position.x, child.position.z))
-			draw_circle(at, 2.2 if expanded else 1.4, Color("#1c1128"))
-			draw_circle(at, 1.35 if expanded else 0.85, DANGER)
+			_hits.append({"pos": box.get_center(), "label": str(labels[i + 1]) + (" · Hoàn thành" if cleared else (" · Chiến đấu" if combat else " · Câu đố"))})
 
 	# Portals & Checkpoint.
 	var portal_span := 11.5 if expanded else 7.4
 	var entry_pt := _point(Vector2(0, 40))
 	var exit_pt := _point(Vector2(stage._exit.position.x, stage._exit.position.z))
 	_medallion("portal", entry_pt, portal_span, Color("#88a8ff"))
-	_medallion("portal", exit_pt, portal_span, VIOLET)
+	_medallion("portal", exit_pt, portal_span, DANGER if stage._exit.is_locked() else VIOLET)
 	var cp_pt := _point(Vector2(-5, 35))
 	_medallion("checkpoint", cp_pt, 10.5 if expanded else 6.8, CYAN)
 	if expanded:
@@ -343,7 +339,7 @@ func _draw_overlay() -> void:
 	var font := ThemeDB.fallback_font
 	if expanded:
 		_overlay.draw_texture_rect(ART.icon("compass"), Rect2(10.0, 10.0, 11.0, 11.0), false, Color.WHITE)
-		var title := "Space Castle · " + str(stage.data.get("title", str(stage.region + 1)))
+		var title := "Tower of Space · " + str(stage.data.get("title", str(stage.region + 1)))
 		var px := 9
 		var base := roundf(15.5 + (font.get_ascent(px) - font.get_descent(px)) * 0.5)
 		_overlay.draw_string(font, Vector2(24.0, base), title, HORIZONTAL_ALIGNMENT_LEFT, size.x - 102.0, px, GOLD)
@@ -383,8 +379,9 @@ func _draw_legend(font: Font) -> void:
 		["player", "Bạn"],
 		["checkpoint", "Trạm lưu"],
 		["portal", "Cổng"],
-		["goal", "Đợt quái"],
-		["cleared", "Đã dọn"],
+		["boss", "Quái"],
+		["goal", "Câu đố"],
+		["cleared", "Đã xong"],
 	]
 	var px := 6
 	var icon_sz := 7.5

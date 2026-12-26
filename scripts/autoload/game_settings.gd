@@ -220,6 +220,12 @@ func clear_binding(action: String, slot: int) -> String:
 	apply_bindings()
 	return ""
 
+func primary_binding_text(action: String) -> String:
+	for slot: Dictionary in bindings.get(action, []):
+		if not slot.is_empty():
+			return binding_text(slot)
+	return "Tương tác"
+
 func binding_text(binding: Dictionary) -> String:
 	if binding.has("key"):
 		var key := int(binding.key)

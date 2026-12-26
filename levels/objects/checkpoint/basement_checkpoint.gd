@@ -1,8 +1,4 @@
-extends InteractiveArea3D
-
-## Explicit interaction for the legacy ranked Basement checkpoints, unified with
-## the old rune-stone monolith visual, persistent saved glow, and Ori save VFX.
-@export var id := ""
+extends "res://levels/objects/checkpoint/checkpoint_interaction.gd"
 
 const PROPS_SHEET := preload("res://assets/map/arcana_25d/props.png")
 const CHECKPOINT_REGION := Rect2(32, 344, 249, 264)
@@ -15,8 +11,6 @@ const RUNE_CORE_COLOR := Color(0.52, 0.94, 1.0)
 const HALO_COLOR := Color(0.46, 0.88, 1.0)
 const LIGHT_COLOR := Color(0.56, 0.88, 1.0)
 
-var _feedback_seconds := 0.0
-var _activated_this_visit := false
 var _pulse_mix := 0.0
 var _glow_clock := 0.0
 var _pulse_tween: Tween
@@ -27,15 +21,11 @@ var _light: OmniLight3D
 var _save_vfx: SAVE_VFX_SCRIPT
 
 @onready var _sprite: AnimatedSprite3D = $AnimatedSprite3D
-@onready var _feedback: Label3D = $ActivationFeedback
 
 
 func _ready() -> void:
-	add_to_group("spawn_points")
-	add_to_group("checkpoints")
 	super._ready()
-	set_process_unhandled_input(false)
-	_prompt.visible = false
+	interacted.connect(_play_activation_pulse)
 	if is_instance_valid(_sprite):
 		_sprite.visible = false
 	_build_monolith_visual()
@@ -127,64 +117,10 @@ func _build_monolith_visual() -> void:
 	add_child(_save_vfx)
 
 
-func _on_body_entered(_body: Node3D) -> void:
-	set_process_unhandled_input(false)
-	_prompt.visible = false
-	interaction_available.emit()
-
-
-func _on_body_exited(_body: Node3D) -> void:
-	set_process_unhandled_input(false)
-	_prompt.visible = false
-	interaction_unavailable.emit()
-
-
 func _process(delta: float) -> void:
+	super._process(delta)
 	_glow_clock += delta
-	set_process_unhandled_input(false)
-	_prompt.visible = false
-	var eligible := _someone_can_interact()
-	if not eligible:
-		_activated_this_visit = false
-	elif not _activated_this_visit:
-		_activated_this_visit = true
-		_activate()
-		interacted.emit()
-	_feedback_seconds = maxf(0.0, _feedback_seconds - delta)
-	_feedback.visible = _feedback_seconds > 0.0 and _is_current()
 	_refresh_marker()
-
-
-func _unhandled_input(_event: InputEvent) -> void:
-	pass
-
-
-func _someone_can_interact() -> bool:
-	if not owner is Stage or GameManager.current_stage != owner or GameManager.is_changing():
-		return false
-	var dialogic := get_node_or_null("/root/Dialogic")
-	if dialogic != null and dialogic.current_timeline != null:
-		return false
-	for body: Node3D in get_overlapping_bodies():
-		if body is Player and body == owner.player and body.health > 0:
-			return true
-	return false
-
-
-func _activate() -> void:
-	# Recheck eligibility at dispatch; do not rely on the helper's can_interact fallback.
-	if not _someone_can_interact():
-		return
-	var result := GameManager.activate_basement_checkpoint(owner.scene_file_path, id)
-	if result == "accepted":
-		_feedback.text = "Đã lưu · Hồi đầy máu"
-		_feedback_seconds = 2.2
-		_feedback.visible = true
-		_play_activation_pulse()
-		_refresh_marker()
-	else:
-		_feedback_seconds = 0.0
-		_feedback.visible = false
 
 
 func _play_activation_pulse() -> void:
@@ -196,14 +132,6 @@ func _play_activation_pulse() -> void:
 	if is_instance_valid(_save_vfx):
 		var actor: Node3D = owner.player if owner is Stage and is_instance_valid(owner.player) else null
 		_save_vfx.play_save_burst(actor)
-
-
-func _is_current() -> bool:
-	return owner is Stage and GameManager.checkpoint_matches(owner.scene_file_path, id)
-
-
-func _is_saved() -> bool:
-	return owner is Stage and GameManager.is_checkpoint_saved(owner.scene_file_path, id)
 
 
 func _refresh_marker() -> void:

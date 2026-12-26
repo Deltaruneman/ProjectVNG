@@ -511,6 +511,7 @@ func set_checkpoint(stage_path: String, id: String) -> bool:
 			return false
 		checkpoint_stage = FIRST_STAGE
 		checkpoint_id = canonical_id
+		CHECKPOINTS.record_saved(flags, FIRST_STAGE, canonical_id)
 		_heal_checkpoint_player()
 		_checkpoint_progress = _capture_checkpoint_progress()
 		save_game()
@@ -587,7 +588,7 @@ func checkpoint_matches(stage_path: String, id: String) -> bool:
 
 
 ## accepted = one progression write; unchanged/rejected = no write or success feedback.
-func activate_basement_checkpoint(stage_path: String, id: String) -> String:
+func activate_basement_checkpoint(stage_path: String, id: String, heal_on_revisit := false) -> String:
 	if not is_checkpoint_reference(stage_path, id) or not is_instance_valid(current_stage) \
 			or _changing or has_checkpoint_conflict():
 		return "rejected"
@@ -605,12 +606,17 @@ func activate_basement_checkpoint(stage_path: String, id: String) -> String:
 	if declared != 1:
 		return "rejected"
 	if is_checkpoint_reference(checkpoint_stage, checkpoint_id):
+		# Interaction at an older ranked stone may heal without moving the respawn backwards.
+		if heal_on_revisit and basement_checkpoint_rank(id) <= basement_checkpoint_rank(checkpoint_id):
+			_heal_checkpoint_player()
+			return "healed"
 		if basement_checkpoint_rank(id) < basement_checkpoint_rank(checkpoint_id):
 			return "rejected"
 		if id == checkpoint_id:
 			return "unchanged"
 	checkpoint_stage = canonical_stage
 	checkpoint_id = id
+	CHECKPOINTS.record_saved(flags, canonical_stage, id)
 	_heal_checkpoint_player()
 	_checkpoint_progress = _capture_checkpoint_progress()
 	if id == "b3_start":
@@ -1052,6 +1058,9 @@ func load_game() -> void:
 		checkpoint_stage = FIRST_STAGE
 	elif has_supported_b3_checkpoint():
 		checkpoint_stage = B3_STAGE
+	# Preserve the active stone from saves predating the saved-stone registry.
+	if not has_checkpoint_conflict():
+		CHECKPOINTS.record_saved(flags, checkpoint_stage, checkpoint_id)
 	var saved_checkpoint_progress: Variant = data.get("checkpoint_progress", {})
 	if saved_checkpoint_progress is Dictionary and saved_checkpoint_progress.has("inventory"):
 		_checkpoint_progress = saved_checkpoint_progress.duplicate(true)

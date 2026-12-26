@@ -2,19 +2,31 @@ extends EnemyCharacter
 ## All coordinates are on the stage's XZ plane. Only the pocket uses a
 ## separate island. Damage always enters the player's regular hurt area.
 signal defeated
+signal eclipse_changed(intensity: float)
 signal shift_requested(destination: Vector3)
 const Art := preload("space_art.gd")
-const ATLAS := preload("regent.png")
-# Rows are hover, casting, lunge and collapse. Keep the crown anchored on turns.
-const FRAMES := [
-	Rect2(35,0,260,294),Rect2(347,0,260,294),Rect2(660,0,260,294),Rect2(976,0,260,294),
-	Rect2(33,313,260,294),Rect2(345,313,260,294),Rect2(666,313,250,294),Rect2(952,289,302,318),
-	Rect2(35,628,236,287),Rect2(278,628,316,287),Rect2(600,628,346,287),Rect2(970,628,280,287),
-	Rect2(22,931,278,290),Rect2(338,931,270,290),Rect2(639,931,295,290),Rect2(955,931,296,290)
+@export var phase_two_hp := 210.0
+@export var phase_two_damage := 3.0
+const ASCENDED := preload("regent_ascended.png")
+const WEAPONS := [
+	preload("res://assets/items/equipment_evolution_v1/sword_evolution_2.png"),
+	preload("res://assets/items/equipment_evolution_v1/spear_evolution_2.png"),
 ]
+const ASCEND_TIME := 1.6
+const SMALL_SIZE := 3.55
+const LARGE_SIZE := 6.5
+const VOLLEY_WARN := 1.1
+const VOLLEY_FLIGHT := 0.86
+const VOLLEY_WIDTH := 0.60
+const ATLAS := preload("regent.png")
 const FX := preload("res://scenes/enemies/spell_fx.gd")
 const SCREEN := preload("res://scenes/player/combat_screen.gd")
-var _frames := Art.frames(ATLAS, FRAMES)
+# Row four of the first sheet transforms. Row four of the second collapses.
+var _frames := Art.animation_frames(ATLAS, 4)
+var _ascended_frames := Art.animation_frames(ASCENDED, 4)
+var _corona := MeshInstance3D.new()
+var _eclipse := ShaderMaterial.new()
+var _volley: Array[Dictionary] = []
 var _row := 0
 var _pose_time := 0.0
 var _cel := -1
@@ -22,7 +34,7 @@ const CENTER := Vector3(0, 1, 0)
 const VOID := Vector3(64, 1, 0)
 const LINE_WIDTH := 1.12
 const BLAST := 2.95
-enum Move { REST, AIM, RUSH, HIDE, RELAY, OPEN, RIFT, COMBO }
+enum Move { REST, AIM, RUSH, HIDE, RELAY, OPEN, RIFT, COMBO, ASCEND, VOLLEY }
 var active := false
 var phase := 1
 var hint := ""
@@ -53,6 +65,16 @@ func _ready() -> void:
 	invincible = true
 	set_meta("boss_intro_pending", true)
 	super._ready()
+	_corona.name = "Eclipse"
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * 9.6
+	_eclipse.shader = preload("eclipse.gdshader")
+	_eclipse.set_shader_parameter("awakening", 0.0)
+	quad.material = _eclipse
+	_corona.mesh = quad
+	_corona.position = Vector3(0, 0.4, -0.8)
+	_corona.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sprite.add_child(_corona)
 	_effects.name = "Rifts"
 	add_child(_effects)
 	_effects.top_level = true
@@ -62,7 +84,8 @@ func _ready() -> void:
 
 func _setup_boss_presentation() -> void:
 	if not is_queued_for_deletion():
-		var hud := preload("res://ui/boss_health_hud.gd").new()
+		var hud := preload("regent_hud.gd").new()
+		hud.name = "AstralHUD"
 		add_child(hud)
 		# Leave a lane between the player's gauges and the local island map.
 		var fit := func() -> void:
@@ -83,6 +106,8 @@ func begin(hero: Player) -> void:
 	if active or health <= 0.0:
 		return
 	active = true
+	sprite.shaded = false
+	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	found_player = hero
 	_hero = hero
 	set_meta("boss_intro_pending", false)
@@ -98,19 +123,52 @@ func _pose(key: String) -> void:
 
 func _animate(delta: float) -> void:
 	_pose_time += delta
+	if move == Move.ASCEND:
+		var t := clampf(_pose_time / ASCEND_TIME, 0.0, 1.0)
+		# Break the seal, spread the wings and reveal the second silhouette
+		# during the flare. The second health pool only opens on landing.
+		if t < 0.68:
+			sprite.texture = _frames[12 + mini(3, int(t / 0.17))]
+		else:
+			sprite.texture = _ascended_frames[mini(3, int((t - 0.68) / 0.08))]
+		sprite.pixel_size = lerpf(SMALL_SIZE, LARGE_SIZE, smoothstep(0.12, 0.97, t)) / sprite.texture.get_height()
+		return
 	var index := 0
 	match _row:
 		0: index = int(_pose_time * 5.0) % 4
 		4: index = mini(3, int(_pose_time * 6.0))
 		8: index = mini(3, int(_pose_time * 10.5))
 		12: index = mini(3, int(_pose_time * 5.8))
-	if _cel == _row + index:
+	_show_frame(_row + index)
+
+
+func _show_frame(index: int) -> void:
+	if _cel == index:
 		return
-	_cel = _row + index
-	var frame := _frames[_cel]
-	sprite.texture = frame
-	sprite.offset.y = (frame.get_height() - 294) * 0.5
-	sprite.pixel_size = 0.0127
+	_cel = index
+	sprite.texture = _ascended_frames[index] if phase == 2 else _frames[index]
+	sprite.pixel_size = (LARGE_SIZE if phase == 2 else SMALL_SIZE) / sprite.texture.get_height()
+
+
+func _update_eclipse() -> void:
+	var rising := move == Move.ASCEND
+	var t := clampf(_pose_time / ASCEND_TIME, 0.0, 1.0) if rising else float(phase - 1)
+	var surge := sin(t * PI) if rising else 0.0
+	_corona.visible = (health > 0 or rising) and move not in [Move.COMBO, Move.RUSH, Move.RIFT]
+	_eclipse.set_shader_parameter("clock", _clock)
+	_eclipse.set_shader_parameter("surge", surge)
+	sprite.position.y = lerpf(1.52, 2.65, t) + surge * 0.75 + 0.12 * sin(_clock * 3.2)
+	var opacity := 1.0
+	if active and (rising or phase == 2):
+		var offset := _hero.global_position - global_position
+		if offset.z > -4.0 and offset.z < 0.1:
+			opacity = lerpf(0.38, 1.0, smoothstep(0.8, 2.9, absf(offset.x)))
+	sprite.modulate.a = opacity
+	_eclipse.set_shader_parameter("opacity", opacity)
+	if rising:
+		var strength := smoothstep(0.17, 0.92, t)
+		_eclipse.set_shader_parameter("awakening", strength)
+		eclipse_changed.emit(strength)
 
 
 func _state(which: Move, seconds: float, message: String) -> void:
@@ -122,6 +180,7 @@ func _state(which: Move, seconds: float, message: String) -> void:
 
 
 func _clear() -> void:
+	_volley.clear()
 	for effect in _effects.get_children():
 		effect.hide()
 		effect.queue_free()
@@ -137,18 +196,29 @@ func _immune(value: bool) -> void:
 func _recover(seconds: float) -> void:
 	_clear()
 	_immune(false)
-	_pose("idle")
 	_state(Move.REST, seconds, "")
+	_pose("idle")
 
 
 func _physics_process(delta: float) -> void:
 	_clock += delta
 	_animate(delta)
+	_update_eclipse()
+	if move == Move.ASCEND:
+		if _pose_time >= ASCEND_TIME:
+			phase = 2
+			max_health = phase_two_hp
+			attack_damage = phase_two_damage
+			health = max_health
+			_turn = 0
+			_recover(0.75)
+			SCREEN.play(self, 0.78)
+			_burst(global_position)
+		return
 	if health <= 0:
 		return
-	sprite.position.y = 1.8 + 0.12 * sin(_clock * 3.2)
 	_flash = maxf(0, _flash - delta)
-	sprite.modulate = Color(1, 0.46, 0.65) if _flash > 0 else (Color("ffd5fc") if phase == 2 else Color.WHITE)
+	sprite.modulate = Color(Color(1, 0.46, 0.65) if _flash > 0 else Color.WHITE, sprite.modulate.a)
 	if not active or _hero.health <= 0 or _hero.is_talking:
 		if _captured:
 			_release_capture()
@@ -162,7 +232,7 @@ func _physics_process(delta: float) -> void:
 			var gap := _hero.global_position - global_position
 			gap.y = 0
 			if gap.length() > 2.65:
-				global_position = global_position.move_toward(_hero.global_position.slide(Vector3.UP) + Vector3.UP, delta * 3.6)
+				global_position = global_position.move_toward(_hero.global_position.slide(Vector3.UP) + Vector3.UP, delta * (4.5 if phase == 2 else 3.6))
 			if t >= 1.0:
 				_next_move()
 		Move.AIM:
@@ -200,6 +270,8 @@ func _physics_process(delta: float) -> void:
 				_sweep(before, now, LINE_WIDTH)
 			if t >= 1.0:
 				_recover(0.8)
+		Move.VOLLEY:
+			_update_volley(delta)
 		Move.COMBO:
 			_update_combo(t)
 		Move.OPEN:
@@ -218,7 +290,7 @@ func _physics_process(delta: float) -> void:
 func _next_move() -> void:
 	_clear()
 	_combo_pending=false
-	var order := [0,1,4,2,3] if phase==2 else [0,1,4,2]
+	var order := [5,1,4,2,3,0,5,4,1,3] if phase==2 else [0,1,4,2,5]
 	var which: int = order[_turn % order.size()]
 	_turn += 1
 	var target := _hero.global_position
@@ -226,6 +298,8 @@ func _next_move() -> void:
 	_pose("cast")
 	FX.play(self, FX.CHARGE, global_position + Vector3.UP*1.55, 3.5, Color("ff95f3"), 0.84)
 	match which:
+		5:
+			_start_volley(target)
 		0:
 			_lane(target, false)
 		1:
@@ -245,6 +319,54 @@ func _next_move() -> void:
 		3:
 			Art.portal(_effects, global_position, true, 3.7)
 			_state(Move.OPEN, 0.85, "Khe nứt mở · Tìm cổng xanh")
+
+
+func _start_volley(target: Vector3) -> void:
+	# Parallel chords leave safe lanes between the announced sword and spear paths.
+	var rows := 3 if phase == 2 else 2
+	var angle := 0.0 if _turn % 2 else PI * 0.5
+	var across := Vector3.RIGHT.rotated(Vector3.UP, angle)
+	var forward := Vector3.BACK.rotated(Vector3.UP, angle)
+	var spacing := 2.4
+	var offset := wrapf((target - CENTER).dot(across), -spacing * 0.5, spacing * 0.5)
+	for i in range(-rows, rows + 1):
+		var lateral := offset + spacing * i
+		var half := sqrt(9.6 * 9.6 - lateral * lateral)
+		var mid := CENTER + across * lateral
+		var depth := clampf(6.2 - (target - CENTER).dot(forward), 2.5, half)
+		var start := mid - forward * depth
+		var finish := mid + forward * half
+		Art.portal(_effects, start, true, 1.9)
+		var lane := Art.mark(_effects, (start + finish) * 0.5, Vector2(half + depth, VOLLEY_WIDTH * 2), false, angle - PI * 0.5)
+		var blade := Sprite3D.new()
+		blade.texture = WEAPONS[(i + rows) % 2]
+		blade.pixel_size = 2.05 / blade.texture.get_width()
+		blade.position = start + Vector3.UP * 1.1
+		blade.basis = Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, -PI/2) * Basis(Vector3.BACK, PI * 0.75)
+		blade.scale = Vector3.ONE * 0.25
+		blade.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		_effects.add_child(blade)
+		_volley.append({"start":start, "end":finish, "blade":blade, "lane":lane, "delay":abs(i)*0.07})
+	_state(Move.VOLLEY, VOLLEY_WARN + VOLLEY_FLIGHT + rows * 0.07, "Vạn binh · Đứng giữa hai vệt đỏ")
+
+
+func _update_volley(delta: float) -> void:
+	for shot in _volley:
+		var elapsed: float = _elapsed - shot.delay
+		shot.lane.mesh.material.set_shader_parameter("progress", clampf(elapsed / VOLLEY_WARN,0,1))
+		shot.blade.scale = Vector3.ONE * clampf(elapsed / VOLLEY_WARN,0.25,1.0)
+		if elapsed < VOLLEY_WARN or not shot.blade.visible:
+			continue
+		var t := minf(1.0, (elapsed - VOLLEY_WARN) / VOLLEY_FLIGHT)
+		var before: Vector3 = shot.start.lerp(shot.end, maxf(0.0, t - delta / VOLLEY_FLIGHT))
+		var now: Vector3 = shot.start.lerp(shot.end, t)
+		shot.blade.position = now + Vector3.UP * 1.1
+		_sweep(before, now, VOLLEY_WIDTH)
+		if t >= 1.0:
+			shot.blade.hide()
+			shot.lane.hide()
+	if _elapsed >= _duration:
+		_recover(1.1)
 
 
 func _lane(target: Vector3, relay: bool) -> void:
@@ -323,13 +445,34 @@ func _on_hurt_area_3d_hurt(_direction: Vector3, damage: float) -> void:
 	take_damage(damage)
 
 
+func _on_feedback_health_changed(current: float, maximum: float) -> void:
+	# The first depleted gauge is not an enemy death.
+	if phase == 1 and current <= 0:
+		return
+	super._on_feedback_health_changed(current, maximum)
+
+
 func take_damage(damage: float) -> void:
 	if not active or invincible or health <= 0 or damage <= 0:
 		return
 	super.take_damage(damage)
 	_flash = 0.12
-	if health <= 0:
+	if health <= 0 and phase == 1:
+		_release_capture()
+		_combo_pending = false
+		_clear()
+		_immune(true)
+		sprite.show()
+		sprite.modulate = Color.WHITE
+		sprite.flip_h = false
+		_cel = -1
+		_pose_time = 0.0
+		_state(Move.ASCEND, ASCEND_TIME, "Nhật thực toàn phần")
+		_burst(global_position)
+	elif health <= 0:
 		active = false
+		_corona.hide()
+		eclipse_changed.emit(0.0)
 		_release_capture()
 		_clear()
 		_immune(true)
@@ -340,9 +483,7 @@ func take_damage(damage: float) -> void:
 		fade.tween_interval(0.84)
 		fade.tween_property(sprite, "scale", Vector3.ONE * 0.01, 0.42)
 		fade.tween_callback(queue_free)
-	elif phase == 1 and health <= max_health * 0.5:
-		phase = 2
-		_turn = 3
+
 
 func _try_capture(source: Vector3) -> void:
 	if _struck or _hero.global_position.y>2.65: return

@@ -92,6 +92,8 @@ directories/dtl_directory={
 "prison_notebook": "res://dialog/timelines/prison_notebook.dtl",
 "seed_merchant": "res://dialog/timelines/seed_merchant.dtl",
 "sky_mist_gate": "res://dialog/timelines/sky_mist_gate.dtl",
+"space_cinematics": "res://dialog/timelines/space_cinematics.dtl",
+"space_memories": "res://dialog/timelines/space_memories.dtl",
 "undead_executioner_intro": "res://dialog/timelines/undead_executioner_intro.dtl"
 }
 layout/style_directory={
@@ -112,7 +114,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/web_pack/plugin.cfg")
 
 [filesystem]
 

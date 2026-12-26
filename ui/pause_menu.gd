@@ -360,7 +360,7 @@ func _show_home() -> void:
 		)
 		skip.name = "SkipPractice"
 		_content.add_child(skip)
-	_status.text = "Tự động lưu tiến trình khi đến gần tinh thể hồi sinh.\nEsc để tiếp tục · Camera chéo cố định."
+	_status.text = "Lần đầu tự lưu và hồi máu. Khi quay lại, nhấn %s tại tinh thể để hồi máu.\nEsc để tiếp tục · Camera chéo cố định." % GameSettings.primary_binding_text("interact")
 	_scroll.scroll_vertical = 0
 	(_content.get_child(0) as Button).grab_focus()
 	_layout.call_deferred()

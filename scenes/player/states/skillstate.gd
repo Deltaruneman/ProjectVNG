@@ -5,8 +5,6 @@ const ORB_SCENE := preload("res://scenes/objects/elemental_orb.tscn")
 const SKILL_ANIMATION_SPEED_SCALE := 1.2
 @export var skill_scene: PackedScene
 @export var cast_time := 0.3
-@export var spawn_height := 0.8
-@export var spawn_forward := 0.5
 
 var active: Node3D = null
 var _time := 0.0
@@ -52,8 +50,9 @@ func _enter() -> void:
 	if obj.cast_active_skill(selected_skill_id):
 		obj.try_spend_stamina(Player.STAMINA_SKILL_COST)
 		obj.clear_skill_cast_aim()
-		obj.suppress_blade(true)
-		_cast_blade_suppressed = true
+		if selected_skill_id not in ["active_wind_1", "active_ice_1", "active_fire_1", "active_lightning_1", "active_lightning_2", "active_ice_2"]:
+			obj.suppress_blade(true)
+			_cast_blade_suppressed = true
 		if not obj.consume_active_skill_cooldown_reset(selected_skill_id):
 			obj.start_active_skill_cooldown(selected_skill_id)
 		BattleFX.play_skill_sound(obj, selected_skill_id)
@@ -68,17 +67,14 @@ func _enter() -> void:
 	obj.try_spend_stamina(Player.STAMINA_SKILL_COST)
 	obj.start_active_skill_cooldown(selected_skill_id)
 	var flat_dir: Vector3 = obj.get_skill_aim_direction()
-	var spawn_position: Vector3 = obj.global_position + Vector3.UP * spawn_height + flat_dir * spawn_forward
-	var hand_position: Vector3 = obj.global_position + Vector3.UP * spawn_height
-	if not obj.attack_path_clear(hand_position, spawn_position):
-		spawn_position = hand_position
+	var spawn_position: Vector3 = obj.weapon_cast_origin()
 	var dir: Vector3 = obj.get_projectile_aim_direction(spawn_position)
 	_play_one_shot("throw")
 	var elemental_form: String = GameManager.weapon_form if obj.selected_active_slot == 1 else ""
 	BattleFX.play_skill_sound(obj, selected_skill_id if selected_skill_id != "" else "orb_white")
 	if elemental_form == "wind":
-		BattleFX.slash(obj, obj.global_position + Vector3.UP * 0.85 + flat_dir * 0.55, elemental_form, flat_dir, 0.34)
-		BattleFX.emberline_slash(obj, obj.global_position + Vector3.UP * 0.85 + flat_dir * 0.55, elemental_form, flat_dir, 0.7)
+		BattleFX.slash(obj, spawn_position, elemental_form, flat_dir, 0.34)
+		BattleFX.emberline_slash(obj, spawn_position, elemental_form, flat_dir, 0.7)
 
 	active = skill_scene.instantiate() if elemental_form == "wind" else ORB_SCENE.instantiate()
 	if elemental_form != "wind":

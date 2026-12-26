@@ -13,6 +13,8 @@ static func cast_z_skill(player: Player, skill_id: String, aim_dir: Vector3) -> 
 		return false
 	var upgraded := GameManager.is_skill_upgraded(skill_id)
 	var base_power := player.scaled_skill_damage(player.skill_attack_power())
+	# The focus emits the cast while the persistent effect stays at the aimed location.
+	CORE.spawn_pixelfx_burst(root, "arcane/mana-burst", player.weapon_cast_origin(), 1.55, 2.4, CORE.element_color(GameManager.weapon_form), 0.24)
 	match skill_id:
 		"active_wind_1":
 			var center := _resolve_target_point(player, aim_dir, 8.5)

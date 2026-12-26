@@ -1,4 +1,5 @@
 extends PlayerState
+signal fired(direction: Vector3, reach: float)
 ## Ranged arcane basic attack state for all 9 implement archetypes.
 ## Supports 3-beat combo casts, hold-to-charge explosive orbs, and hold-to-channel laser beams,
 ## with per-attack Stamina consumption, strafe mobility, Dash/Parry cancel, and exhaustion handoff.
@@ -28,11 +29,6 @@ var _max_range := 8.0
 var _move_scale := 0.72
 var _base_stamina := 6.0
 var _weapon: Node3D
-var _sprite: Sprite3D
-var _home_transform := Transform3D.IDENTITY
-var _sprite_transform := Transform3D.IDENTITY
-var _sprite_offset := Vector2.ZERO
-var _weapon_processing := true
 var _elapsed := 0.0
 var _cast_duration := 0.24
 var _strike_index := 0
@@ -75,13 +71,6 @@ func _enter() -> void:
 	_element = _normal_element if _normal_element != "" else str(equipment.get("resonance", ""))
 
 	_weapon = obj.get_node_or_null("Direction/Blade") as Node3D
-	if is_instance_valid(_weapon):
-		_home_transform = _weapon.transform
-		_weapon_processing = _weapon.is_processing()
-		_sprite = _weapon.get_node_or_null("Sprite3D") as Sprite3D
-		if is_instance_valid(_sprite):
-			_sprite_transform = _sprite.transform
-			_sprite_offset = _sprite.offset
 
 	_elapsed = 0.0
 	_strike_index = 0
@@ -196,6 +185,7 @@ func _fire_combo_projectile(aim: Vector3) -> void:
 	var base_dmg := player.attack_damage * player.begin_fire_god_swing()
 	var dir := Vector3(aim.x, 0.0, aim.z)
 	dir = dir.normalized() if dir.length_squared() > 0.001 else player.forward().normalized()
+	fired.emit(dir, _max_range)
 
 	match _pattern:
 		"summon_swords":
@@ -280,7 +270,7 @@ func _update_charge(delta: float) -> void:
 
 	var max_stage := 3 if _tier >= 1 else 2
 	var stage := 3 if (_charge_elapsed >= CHARGE_STAGE3_TIME and max_stage >= 3) else (2 if _charge_elapsed >= CHARGE_STAGE2_TIME else 1)
-	_update_charge_visuals(aim, stage)
+	_update_charge_visuals(stage)
 
 	var still_held := Input.is_action_pressed("attack")
 	# Release on button up, or auto-release after full overcharge (1.35s) or if player lacks stamina for next tier.
@@ -292,6 +282,7 @@ func _update_charge(delta: float) -> void:
 			var base_dmg := player.attack_damage * player.begin_fire_god_swing()
 			var dir := Vector3(aim.x, 0.0, aim.z).normalized() if aim.length_squared() > 0.01 else player.forward().normalized()
 			BattleFX.play_skill_sound(obj, "active_fire_1")
+			fired.emit(dir, _max_range)
 			ARCANE.fire_charged_orb(player, dir, base_dmg, _element, stage, _tier, _max_range)
 			player.attack_input_cooldown = maxf(player.attack_input_cooldown, (0.38 if stage == 1 else 0.50) / _normal_speed_multiplier)
 		_finish_and_exit(player.stamina <= 0.0001)
@@ -310,10 +301,9 @@ func _spawn_charge_visuals() -> void:
 		root.add_child(_charge_ring_fx)
 
 
-func _update_charge_visuals(aim: Vector3, stage: int) -> void:
-	var dir := Vector3(aim.x, 0.0, aim.z).normalized() if aim.length_squared() > 0.01 else obj.forward().normalized()
+func _update_charge_visuals(stage: int) -> void:
 	if is_instance_valid(_charge_orb_fx):
-		_charge_orb_fx.global_position = obj.global_position + Vector3.UP * 0.95 + dir * 0.85
+		_charge_orb_fx.global_position = obj.weapon_cast_origin()
 		var s := 0.72 + clampf(_charge_elapsed, 0.0, 1.0) * 0.85
 		_charge_orb_fx.scale = Vector3.ONE * s
 	if is_instance_valid(_charge_ring_fx):
@@ -349,6 +339,7 @@ func _start_channel_phase() -> void:
 	var aim := player.get_melee_attack_direction()
 	if aim.length_squared() > 0.01:
 		obj.face_movement(aim)
+	_update_laser_visual(aim, 1)
 	_tick_laser_beam(aim, 1)
 	if player.stamina <= 0.0001:
 		_cleanup_laser_beam()
@@ -392,8 +383,10 @@ func _update_channel(delta: float) -> void:
 func _tick_laser_beam(aim: Vector3, stage: int) -> bool:
 	var player := obj as Player
 	var dir := Vector3(aim.x, 0.0, aim.z).normalized() if aim.length_squared() > 0.01 else player.forward().normalized()
-	var origin := player.global_position + Vector3.UP * 0.92 + dir * 0.55
+	var origin := player.weapon_cast_origin()
+	dir = player.weapon_cast_direction(origin, dir, _max_range)
 	var base_dmg := player.attack_damage * player.begin_fire_god_swing()
+	fired.emit(dir, _max_range)
 	return ARCANE.apply_laser_tick(player, origin, dir, _max_range, base_dmg, _element, stage, _tier, _laser_shatter_cd <= 0.0)
 
 
@@ -402,7 +395,8 @@ func _update_laser_visual(aim: Vector3, stage: int) -> void:
 		return
 	var player := obj as Player
 	var dir := Vector3(aim.x, 0.0, aim.z).normalized() if aim.length_squared() > 0.01 else player.forward().normalized()
-	var origin := player.global_position + Vector3.UP * 0.92 + dir * 0.55
+	var origin := player.weapon_cast_origin()
+	dir = player.weapon_cast_direction(origin, dir, _max_range)
 	var end_pt := origin + dir * _max_range
 	var wall := player.attack_obstruction(origin, end_pt)
 	if not wall.is_empty():
@@ -422,9 +416,7 @@ func _cleanup_laser_beam() -> void:
 func _animate_cast_recoil(progress: float) -> void:
 	if not is_instance_valid(_weapon):
 		return
-	var kick := sin(progress * PI) * 0.16
-	if _weapon.has_method("set_temporary_position"):
-		_weapon.call("set_temporary_position", Vector3(0.18, 0.95 + kick * 0.4, 0.35 + kick))
+	_weapon.set_cast_recoil(sin(progress * PI) * 2.0)
 
 
 func _finish_and_exit(exhausted: bool) -> void:
@@ -448,12 +440,8 @@ func _exit() -> void:
 	_cleanup_charge_visuals()
 	_cleanup_laser_beam()
 	if is_instance_valid(_weapon):
-		if _weapon.has_method("clear_temporary_position"):
-			_weapon.call("clear_temporary_position")
-		if is_instance_valid(_sprite):
-			_sprite.transform = _sprite_transform
-			_sprite.offset = _sprite_offset
-		_weapon.set_process(_weapon_processing)
+		_weapon.set_cast_recoil(0.0)
+		_weapon.update_held_pose()
 	if is_instance_valid(obj):
 		obj.stop_horizontal()
 

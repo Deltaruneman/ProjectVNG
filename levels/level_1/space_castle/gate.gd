@@ -19,7 +19,7 @@ func _ready() -> void:
 	_arch.global_basis = Basis.IDENTITY
 	_arch.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	_beacon = _label()
-	_beacon.text = "Space Castle" if _open else ("Niêm phong" if sealed else "Hạ Chronos để mở")
+	_beacon.text = "Tower of Space" if _open else ("Niêm phong" if sealed else "Hạ Chronos để mở")
 	_beacon.position.y = 4.5
 	if _open:
 		_inlay = Art.prop(self,"blue",Vector3(0,0.04,-0.12),1.76)
@@ -71,5 +71,5 @@ func _process(delta: float) -> void:
 		waypoint = Vector3(maxf(18, _player.global_position.x),1,17.5) if _player.global_position.z < 16 else Vector3(48,1,17)
 	var heading := (waypoint - _player.global_position).slide(Vector3.UP).normalized()
 	var sector := posmod(roundi(atan2(heading.z,heading.x) * 4.0 / PI), 8)
-	_guide.text = "%s  Space Castle · %d m" % [ARROWS[sector], ceili(gap)]
+	_guide.text = "%s  Tower of Space · %d m" % [ARROWS[sector], ceili(gap)]
 	_guide.global_position = _player.global_position + Vector3.UP * 1.45 + heading * (3.6 + 0.2*sin(_pulse))

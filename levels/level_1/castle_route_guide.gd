@@ -176,7 +176,7 @@ func _update_panel() -> void:
 		var cleared := GameManager.is_door_unlocked("castle_executioner_defeated")
 		_panel.present(int(cleared), 1, "Lên cầu thang tới lầu trên." if cleared else "Hạ Tử Thần để mở cầu thang.")
 	else:
-		_present_rooms(CASTLE_F2_ROOMS.size(), "Qua cửa phía đông sang Castle B2.")
+		_present_rooms(CASTLE_F2_ROOMS.size(), "Qua cửa phía đông sang Tower of Time B2.")
 
 
 func _present_rooms(total: int, exit_text: String) -> void:

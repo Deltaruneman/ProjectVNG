@@ -1,7 +1,7 @@
 extends Node3D
 ## Flying book guide. Presentation only: no combat body, navigation or pause lease.
 const HINT_SECONDS := 3.0
-const BOOK_ROOT := "res://assets/ui/craftpix-net-809047-free-animated-magic-book-pixel-art-asset-pack/PNG/"
+const Book := preload("res://dialog/portraits/mentor_book.gd")
 const BOSSES := preload("res://scripts/boss_catalog.gd")
 var _stage: Stage
 var _sprite: AnimatedSprite3D
@@ -28,14 +28,14 @@ func _ready() -> void:
 	_sprite.name = "FlyingBook"
 	_sprite.set_meta("mentor_guide_visual", true)
 	_sprite.sprite_frames = _book_frames()
-	_sprite.pixel_size = 0.005
+	_sprite.pixel_size = 0.0047
 	_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	_sprite.shaded = false
 	_sprite.no_depth_test = true
 	add_child(_sprite)
 	_sprite.animation_finished.connect(func() -> void:
-		if _sprite.animation == "appear": _sprite.play("pages"))
+		_sprite.play("flap"))
 	_context_label = _speech_label("ContextHint",24,Color("fff3d2"))
 	_context_label.position.y = 1.25
 	_context_label.width = 420
@@ -66,20 +66,18 @@ func _speech_label(title: String, font_size: int, color: Color) -> Label3D:
 func _book_frames() -> SpriteFrames:
 	var frames := SpriteFrames.new()
 	frames.remove_animation("default")
-	for data in [["appear","Open_book.png",4,3,18.0,false],["pages","Turning_pages_left.png",4,4,14.0,true]]:
-		var sheet := load(BOOK_ROOT + str(data[1])) as Texture2D
-		var animation := str(data[0])
+	var poses := Book.frames()
+	var animations := {
+		"appear": Book.OPEN,
+		"flap": Book.FLAP,
+		"pages": [8, 9, 10, 11, 7, 12, 13, 14, 15, 14, 13, 12],
+	}
+	for animation: String in animations:
 		frames.add_animation(animation)
-		frames.set_animation_speed(animation,float(data[4]))
-		frames.set_animation_loop(animation,bool(data[5]))
-		var columns := int(data[2])
-		var rows := int(data[3])
-		var size := Vector2(sheet.get_width() / columns, sheet.get_height() / rows)
-		for index in columns * rows:
-			var texture := AtlasTexture.new()
-			texture.atlas = sheet
-			texture.region = Rect2(Vector2(index % columns, index / columns) * size, size)
-			frames.add_frame(animation, texture)
+		frames.set_animation_speed(animation, Book.FLAP_FPS if animation == "flap" else 12.0)
+		frames.set_animation_loop(animation, animation == "flap")
+		for index: int in animations[animation]:
+			frames.add_frame(animation, poses[index])
 	return frames
 
 func _follow_target() -> Vector3:
@@ -94,6 +92,7 @@ func _fly_out() -> void:
 	global_position = _stage.player.global_position + Vector3.UP * 0.8
 	scale = Vector3.ONE * 0.15
 	_arriving = true
+	_sprite.stop()
 	_sprite.play("appear")
 	_flight = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 	_flight.set_parallel(true)
@@ -110,8 +109,11 @@ func _process(delta: float) -> void:
 			_hint_remaining = maxf(0.0, _hint_remaining - delta)
 		if not _arriving:
 			global_position = global_position.lerp(_follow_target(),1.0-exp(-7.0*delta))
-		_sprite.position.y = sin(_elapsed * 3.1) * 0.12
-		_sprite.rotation.z = sin(_elapsed * 1.8) * 0.055
+	if not paused or owns_dialogue():
+		var phase := (_sprite.frame + _sprite.frame_progress) / Book.FLAP_FPS
+		var lift := Book.lift(phase) if _sprite.animation == "flap" else 0.0
+		_sprite.position.y = lerpf(_sprite.position.y, lift * 0.18, 1.0 - exp(-20.0 * delta))
+		_sprite.rotation.z = sin(_elapsed * 2.4) * 0.06
 	_timer -= delta
 	if _timer <= 0.0:
 		_timer = 0.1
@@ -156,7 +158,7 @@ func _refresh() -> void:
 		if boss != null:
 			text = "Sắp gặp " + str(BOSSES.profile(boss)[0]) + ".\nLướt ra ngoài vùng báo sáng. Đợi đòn kết thúc rồi phản công."
 		elif _stage.has_node("B1") and not GameManager.is_door_unlocked("bsm1_room2"):
-			text = "Chém để giữ khoảng trống, lướt né vùng báo đòn. Hai phép ở Z / X; đủ nộ dùng C."
+			text = "Giữ khoảng cách để bắn, lướt né vùng báo đòn. Dùng Z / X để thi triển phép và C khi đủ nộ."
 		id = text
 	eligible = eligible and Dialogic.current_timeline == null
 	var was_visible := visible

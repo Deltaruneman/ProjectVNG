@@ -186,6 +186,7 @@ var _orbit_facing := Vector3.MODEL_FRONT
 var _last_view_direction := ""
 
 signal died
+signal basic_attack_landed(target: EnemyCharacter)
 signal rage_changed(current: float, maximum: float)
 signal stamina_changed(current: float, maximum: float)
 signal active_skill_slot_changed(slot: int, skill_id: String)
@@ -1178,6 +1179,33 @@ func get_skill_aim_direction() -> Vector3:
 	return forward().normalized()
 
 
+func weapon_cast_origin() -> Vector3:
+	var hand := global_position + Vector3.UP * 0.85
+	var tip := hand
+	if is_instance_valid(_offhand_cast_sprite) and _offhand_cast_sprite.visible:
+		tip = _offhand_cast_sprite.global_position
+	elif is_instance_valid(blade) and blade.visible and blade.has_method("cast_point"):
+		tip = blade.cast_point()
+	# The sprite can extend through a nearby wall. Keep shots on the caster's side.
+	if tip.is_equal_approx(hand):
+		return hand
+	var hit := attack_obstruction(hand, tip)
+	if not hit.is_empty():
+		return hand.move_toward(hit.position, maxf(0.0, hand.distance_to(hit.position) - 0.06))
+	return tip
+
+
+func weapon_cast_direction(origin: Vector3, aim: Vector3, reach: float) -> Vector3:
+	# Converge on the original aim point so the lateral hand offset does not
+	# pull close shots past their target. Preserve explicit stick directions.
+	var target := get_basic_attack_target_point(reach)
+	var intended := (target - global_position).slide(Vector3.UP)
+	if intended.normalized().dot(aim) < 0.999:
+		target = global_position + aim * reach
+	var path := (target - origin).slide(Vector3.UP)
+	return path.normalized() if path.length_squared() > 0.001 else aim
+
+
 func get_projectile_aim_direction(spawn_position: Vector3) -> Vector3:
 	if not _cast_aim_point_valid:
 		_refresh_skill_aim_point()
@@ -1362,7 +1390,7 @@ func cast_active_skill(active_id: String) -> bool:
 			var shatter_rank := int(GameManager.skill_allocations.get("evo_ice_shatter", 0))
 			var cone_reach := 7.0 if upgraded else 5.0
 			var cone_half_angle := 45.0 if upgraded else 32.0
-			BattleFX.frost_cone(self, global_position + Vector3.UP * 0.7, aim, cone_reach)
+			BattleFX.frost_cone(self, weapon_cast_origin(), aim, cone_reach)
 			_damage_enemies_in_shape(global_position, aim, "cone", cone_reach, 0.0, cone_half_angle, damage * (3 if upgraded else 2), (3.0 if upgraded else 2.0) + 0.5 * float(frostbite_rank), 0.0, 2 * shatter_rank)
 		"active_ice_3":
 			_arm_combo()
@@ -1429,7 +1457,7 @@ func _cast_lightning_beam(aim: Vector3, skill_damage: float, reach: float, chain
 		var beam_block := attack_obstruction(global_position + Vector3.UP * 0.75, target_position + Vector3.UP * 0.75)
 		if not beam_block.is_empty():
 			target_position = beam_block.position - Vector3.UP * 0.75
-	BattleFX.lightning_beam(self, global_position + Vector3.UP * 0.8, target_position + Vector3.UP * 0.8)
+	BattleFX.lightning_beam(self, weapon_cast_origin(), target_position + Vector3.UP * 0.8)
 	if not is_instance_valid(target):
 		return
 	var hurt_area := target.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
@@ -2179,7 +2207,7 @@ func cast_offhand() -> bool:
 	var rolled_damage := roll_weapon_damage(projectile.damage, "offhand")
 	projectile.is_critical = rolled_damage > projectile.damage
 	projectile.damage = rolled_damage
-	var origin := global_position + Vector3.UP * 0.8 + get_skill_aim_direction() * 0.5
+	var origin := weapon_cast_origin()
 	var projectile_aim := get_projectile_aim_direction(origin)
 	if projectile.definition.begins_with("bow"):
 		# Bows fire a level, straight shot across the ground plane. A floor hit on

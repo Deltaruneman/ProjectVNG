@@ -33,7 +33,7 @@ target = NodePath("../Player")
 [node name="Bullets" type="Node3D" parent="."]
 
 [node name="AreaNameHUD" parent="." instance=ExtResource("area")]
-stage_title = "Space Castle"
+stage_title = "Tower of Space"
 fallback_name = "I · Bến Tinh Vân"
 
 [node name="AreaNames" type="Node3D" parent="."]

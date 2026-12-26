@@ -1,0 +1,31 @@
+label arrival
+[signal arg="space_dock"]
+foxy: Tôi vừa đi qua cái cổng kia. Sao trước mặt lại là dấu chân của tôi?
+[signal arg="space_fold"]
+mentor_book: Nhìn kỹ đi. Bụi trên gót giày cậu còn chưa kịp rơi xuống.
+foxy: Cậu vừa gấp đường đi đấy à?
+[signal arg="space_knock"]
+mentor_book: Tôi đã thôi gấp từ đêm ở Bến Tinh Vân. Nghe kìa.
+foxy: Ba tiếng gõ. Từ trong gáy cậu?
+[signal arg="space_warning"]
+mentor_book: Ngày trước, Astral cũng gõ như thế để báo là người cuối cùng đã qua cổng.
+foxy: Vậy còn ai ở bên kia?
+mentor_book: Ta lên hỏi ông ấy đi. Lần này cậu giữ giúp tôi hai bìa sách nhé.
+[signal arg="space_done"]
+[end_timeline]
+
+label farewell
+[signal arg="space_ashes"]
+foxy: Astral? Ông nghe thấy tôi không?
+[signal arg="space_return"]
+mentor_book: Khoan. Có một nét mực đang chạy ngược về phía chúng ta.
+foxy: Ông ấy vẫn nhỏ như hồi mới gặp.
+[signal arg="space_answer"]
+mentor_book: Một… hai… ba. Người cuối cùng đã qua cổng.
+foxy: Lần này là chính ông ấy.
+[signal arg="space_dawn"]
+mentor_book: Mười bảy năm rồi tôi mới dám khép bìa mà không sợ kẹp phải một vì sao.
+foxy: Thế sao cậu vẫn mở?
+mentor_book: Tôi đang hong khô trang cuối. Có đứa nào làm đổ mứt lên đây này.
+[signal arg="space_done"]
+[end_timeline]

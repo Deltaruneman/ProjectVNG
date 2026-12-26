@@ -15,7 +15,7 @@ const NEXT := {
 	Lesson.BAG: Lesson.INTERACT, Lesson.INTERACT: Lesson.WAVE,
 }
 const SUCCESS := {
-	Lesson.MOVE: "Đã di chuyển", Lesson.MELEE: "Đã chém trúng 2 lần", Lesson.DASH: "Đã lướt né",
+	Lesson.MOVE: "Đã di chuyển", Lesson.MELEE: "Đã bắn trúng 2 lần", Lesson.DASH: "Đã lướt né",
 	Lesson.PARRY: "Đã dựng khiên phòng thủ", Lesson.BOOK: "Đã học phép", Lesson.CAST: "Đã dùng phép",
 	Lesson.SPIKE: "Đã rời ô chông", Lesson.LAVA: "Đã rời ô lava", Lesson.SECRET: "",
 	Lesson.BAG: "Đã mở túi đồ",
@@ -25,6 +25,7 @@ var step := Lesson.MOVE
 var _stage: Stage
 var _player: Player
 var _dummy: EnemyCharacter
+var _target_label: Label3D
 var _gate: RoomGate
 var _checkpoint: InteractiveArea3D
 var _spawner: RoomWaveSpawner
@@ -60,6 +61,9 @@ func setup() -> void:
 	_player = _stage.player
 	_mobile = _player.get_node_or_null("Hud/MobileLayer/MobileControls") as Control
 	_dummy = get_parent().get_node("TrainingDummy") as EnemyCharacter
+	_target_label = _dummy.get_node("TrainingDummyLabel")
+	# Below the ring to keep the counter clear of the objective panel.
+	_target_label.position = Vector3(0, 0.22, 1.7)
 	_gate = get_parent().get_node("Room1/Gates/Exit1") as RoomGate
 	_checkpoint = get_parent().get_node("Checkpoint_start") as InteractiveArea3D
 	_spawner = get_node("WaveSpawner") as RoomWaveSpawner
@@ -68,7 +72,7 @@ func setup() -> void:
 	_enemies.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_dummy_layer = _dummy.collision_layer
 	_previous_position = _player.global_position
-	_player.get_node("Direction/HitArea3D").hitted.connect(_on_practice_hit)
+	_player.basic_attack_landed.connect(_on_practice_hit)
 	_spawner.waves_completed.connect(_on_wave_completed)
 	_enemies.child_entered_tree.connect(_on_sample_enemy)
 	_checkpoint.interacted.connect(_on_checkpoint_interacted)
@@ -90,6 +94,8 @@ func setup() -> void:
 	_bypassed = GameManager.is_door_unlocked("bsm1_room2") or GameManager.is_door_unlocked("bsm1_room3") or bool(GameManager.flags.get("story_b1_clear", false))
 	if _bypassed: step = Lesson.DONE
 	if step == Lesson.JUMP: step = Lesson.MELEE # Preserve legacy numeric steps.
+	if step == Lesson.MELEE and _hits >= REQUIRED_HITS:
+		step = Lesson.DASH
 	# A death before checkpoint F can roll back skill spending; return to learning.
 	if step in [Lesson.CAST, Lesson.SPIKE, Lesson.LAVA, Lesson.SECRET, Lesson.BAG, Lesson.INTERACT] and _first_skill().is_empty():
 		step = Lesson.BOOK
@@ -171,13 +177,16 @@ func _complete_advance() -> void:
 	_save_state()
 	_update_hud()
 
-func _on_practice_hit(area: Area3D) -> void:
-	# Count the native melee hitbox's post-contact signal, never burn/spell HP ticks.
-	if area != _dummy.get_node("Direction/HurtArea3D") or step != Lesson.MELEE or not _playable(): return
-	if _player.fsm.current_state != _player.fsm.states.attack: return
+func _on_practice_hit(target: EnemyCharacter) -> void:
+	# Projectiles may arrive after the player has left the attack state.
+	if target != _dummy or step != Lesson.MELEE or _advance_pending or not _playable(): return
 	_hits = mini(REQUIRED_HITS, _hits + 1)
+	_feedback = "Trúng đích! Còn 1 lần."
+	_feedback_left = 1.0
 	_save_state()
-	if _hits == REQUIRED_HITS: _advance()
+	if _hits == REQUIRED_HITS:
+		_advance()
+		_feedback = "Trúng cả 2 lần!"
 
 func _on_bag_opened() -> void:
 	if step == Lesson.BAG:
@@ -246,6 +255,8 @@ func skip_tutorial() -> void:
 	var book := _player.get_node("Hud/SkillTreeLayer/SkillTree")
 	book.cancel_guided_upgrade_tutorial()
 	if book._is_open: book.set_open(false)
+	if InventoryMenu.is_open:
+		InventoryMenu.close_menu()
 	_save_state()
 	_hud.hide()
 	_goal.hide()
@@ -299,9 +310,26 @@ func _update_hud() -> void:
 				_key("up").get_slice(" / ", 0), _key("left").get_slice(" / ", 0),
 				_key("down").get_slice(" / ", 0), _key("right").get_slice(" / ", 0)]
 		Lesson.MELEE:
-			title = "Chém hình nộm"
-			counter = "%d/2" % _hits
-			hint = "Đến vòng vàng. Giữ nút đánh."
+			title = "Bắn hình nộm"
+			counter = "%d/%d" % [_hits, REQUIRED_HITS]
+			var gear := GameManager.inventory.definition_for_slot("main")
+			var gap := _dummy.global_position - _player.global_position
+			var distance := Vector2(gap.x, gap.z).length()
+			var reach := float(gear.get("range", 8.0))
+			var ready_to_fire := distance <= reach
+			if _advance_pending:
+				hint = "Thả nút đánh để học lướt."
+			elif not ready_to_fire:
+				hint = "Tiến thêm %.1f m về phía vòng vàng." % (distance - reach + 0.3)
+			elif mobile:
+				hint = "Giữ nút đánh hoặc kéo về phía hình nộm."
+			elif not GameSettings.values.get("auto_aim_basic", true):
+				hint = "Trỏ chuột vào hình nộm rồi nhấn đánh."
+			else:
+				hint = "Đứng yên và giữ nút đánh để tự ngắm."
+			_target_label.text = ("TRONG TẦM" if ready_to_fire else "HÌNH NỘM") + " · " + counter
+			_target_label.modulate = Color("85ffcd") if ready_to_fire else Color("ffd56b")
+			_goal.material_override.albedo_color = _target_label.modulate
 			action = "attack"
 		Lesson.DASH:
 			title = "Thử lướt né"
@@ -326,9 +354,12 @@ func _update_hud() -> void:
 			hint = "Rời ô để tiếp tục." if _extras.trap_hit(_trial_kind()) else "Theo dấu, dẫm ô rồi bước ra."
 		Lesson.SECRET:
 			title = "Khe nứt phát sáng"
-			hint = "Theo dấu tím. Đánh vào vết nứt."
+			hint = "Hướng về dấu tím và bắn vào khe nứt."
+			var wall := get_parent().get_node("HiddenGate_B1_5")
+			counter = "%d/%d" % [wall.hits, wall.hits_required]
 			action = "attack"
 			if _extras.wall_open():
+				counter = ""
 				title = "Rương bí mật"
 				hint = "Theo dấu tím. Mở rương khi tới gần."
 				action = "interact"
@@ -341,7 +372,11 @@ func _update_hud() -> void:
 			action = "inventory"
 		Lesson.INTERACT:
 			title = "Lưu tại tinh thể"
-			hint = "Đi lại gần tinh thể để tự động lưu."
+			if _checkpoint._is_saved():
+				action = "interact"
+				hint = "Nhấn tương tác tại tinh thể để lưu và hồi máu."
+			else:
+				hint = "Đến gần tinh thể lần đầu để tự động lưu và hồi máu."
 		Lesson.WAVE:
 			title = "Hạ kiếm sĩ"
 			hint = "Hạ kiếm sĩ để mở cửa phòng tập."
@@ -409,9 +444,6 @@ func _process(delta: float) -> void:
 				if _extras.trap_finished(_trial_kind()): _advance()
 			Lesson.SECRET:
 				if _extras.secret_loot_received(): _complete_advance()
-			Lesson.INTERACT:
-				if _checkpoint.overlaps_body(_player) and GameManager.checkpoint_stage == _stage.scene_file_path and GameManager.checkpoint_id == "f1_start":
-					_advance()
 			Lesson.WAVE:
 				if _spawner._completed: _on_wave_completed()
 				else: _start_sample_wave()
@@ -424,9 +456,14 @@ func _process(delta: float) -> void:
 	_goal.visible = playable and (step in [Lesson.MELEE, Lesson.CAST, Lesson.INTERACT] or trial_goal is Vector3)
 	_goal.global_position = trial_goal if trial_goal is Vector3 else (_checkpoint.global_position if step == Lesson.INTERACT else _dummy.global_position) + Vector3.UP * 0.06
 	_goal.material_override.albedo_color = Color("d08bff") if step == Lesson.SECRET else (Color("ff9e67") if not trial.is_empty() else Color("ffd56b"))
-	_dummy.get_node("TrainingDummyLabel").visible = playable and step in [Lesson.MELEE, Lesson.CAST, Lesson.DONE]
-	_hud.set_dialogue_mode(tutorial_dialogue)
+	_target_label.visible = playable and step in [Lesson.MELEE, Lesson.CAST, Lesson.DONE]
+	var book := _player.get_node("Hud/SkillTreeLayer/SkillTree")
+	var menu_skip: bool = is_practice_active() and (InventoryMenu.is_open or (_book_open() and not book._guided_tutorial_active))
+	_hud.set_dialogue_mode(tutorial_dialogue, menu_skip)
 	_update_hud()
+	if _target_label.visible and step != Lesson.MELEE:
+		_target_label.text = "HÌNH NỘM"
+		_target_label.modulate = Color.WHITE
 	_hud.mark_target(get_viewport().get_camera_3d(), _goal.global_position + Vector3.UP * 1.4, _goal.visible and trial.is_empty())
 	var side_cue: bool = _extras.update(delta, playable, is_practice_active(), step == Lesson.WAVE, trial, trial_goal, _key("interact"))
-	_hud.visible = side_cue or (not _bypassed and ((playable and (is_practice_active() or _done_left > 0)) or (tutorial_dialogue and is_practice_active())))
+	_hud.visible = side_cue or menu_skip or (not _bypassed and ((playable and (is_practice_active() or _done_left > 0)) or (tutorial_dialogue and is_practice_active())))

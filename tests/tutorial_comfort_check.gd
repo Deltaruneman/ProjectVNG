@@ -19,7 +19,8 @@ func run() -> void:
 	for size in [Vector2i(1280,720),Vector2i(720,1280)]:
 		root.size = size
 		await ticks(8)
-		check(lesson._hud._collapse.is_visible_in_tree() and not lesson._hud._skip.is_visible_in_tree(), "compact card offers collapse apart from Skip " + str(size))
+		check(lesson._hud._collapse.is_visible_in_tree() and lesson._hud._skip.is_visible_in_tree(), "collapse and skip available " + str(size))
+		check(not lesson._hud._skip.get_rect().intersects(lesson._hud._card.get_rect()), "skip clears objective " + str(size))
 		check(Rect2(Vector2.ZERO,lesson._hud._root.size).encloses(lesson._hud._card.get_rect()), "tutorial card fits " + str(size))
 		await capture("comfort-tutorial-%dx%d" % [size.x,size.y])
 	root.size = Vector2i(1280,720)
@@ -130,6 +131,11 @@ func run() -> void:
 	check(not book._guided_tutorial_active and not book._is_open and not paused, "guided skip releases overlay and book pause")
 	check(manager.skill_points == points and manager.unlocked_skills.is_empty(), "skip does not auto-spend points or grant skills")
 	await check_done("guided book")
+	# Newer stages use Divine Powers. Only legacy stages have inscriptions.
+	if not stage.has_node("ArcanaRewards"):
+		print("TUTORIAL_COMFORT_RESULT ",checks-failures,"/",checks," FAILURES=",failures)
+		quit(0 if failures == 0 else 1)
+		return
 	# Reward defer remains recoverable; permanent decline keeps all active slots.
 	var rewards = stage.get_node("ArcanaRewards")
 	manager.flags["bsm1_room2"] = true
@@ -185,7 +191,8 @@ func boot() -> void:
 	guide._automatic_dialogue = false
 	story = stage.get_node("BasementStory")
 	lesson = stage.get_node("B1/Onboarding")
-	stage.get_node("ArcanaRewards").set_process(false)
+	if stage.has_node("ArcanaRewards"):
+		stage.get_node("ArcanaRewards").set_process(false)
 	await ticks(15)
 
 func _quiet(scene: Node) -> void:
