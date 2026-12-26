@@ -2,10 +2,11 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvlgp"]
 resource_name = "Polished sky pearl"
-albedo_color = Color(0.94, 0.96, 0.98, 1)
-metallic = 0.16
-roughness = 0.16
+albedo_color = Color(0.24, 0.26, 0.34, 1)
+metallic = 0.18
+roughness = 0.18
 emission_enabled = true
+emission = Color(0.025, 0.03, 0.048, 1)
 clearcoat_enabled = true
 clearcoat = 0.65
 clearcoat_roughness = 0.12

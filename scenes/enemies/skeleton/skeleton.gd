@@ -59,7 +59,7 @@ func _physics_process(delta: float) -> void:
 				else:
 					_play(&"idle")
 			elif not ranged or has_wave_pursuit():
-				if not ranged and absf(found_player.global_position.y - global_position.y) < 1.5 and cooldown <= 0.0 and offset.length() <= attack_range + 1.0 and combat_line_clear(found_player.global_position):
+				if not ranged and absf(found_player.global_position.y - global_position.y) < 1.5 and cooldown <= 0.0 and offset.length() <= attack_range + 2.6 and combat_line_clear(found_player.global_position):
 					attack_direction = offset.normalized()
 					attack_target = found_player.global_position
 					tactics.begin(offset)
@@ -98,8 +98,12 @@ func attack() -> void:
 		bullet.get_node("HitArea3D").damage = basic_attack_damage()
 		register_projectile(bullet)
 	else:
+		if tactics != null:
+			tactics.clear_slash_warning()
+		var slash_reach := attack_range * 1.18
+		BattleFX.enemy_cleave(self, global_position + Vector3.UP * 0.85, attack_direction, slash_reach * 1.45)
 		var offset := found_player.global_position - global_position
-		if attack_direction.dot(Vector3(offset.x, 0, offset.z).normalized()) > 0.3 and Vector2(offset.x, offset.z).length() <= attack_range and absf(offset.y) < 1.5 and combat_line_clear(found_player.global_position):
+		if (Vector2(offset.x, offset.z).length() < 0.25 or attack_direction.dot(Vector3(offset.x, 0, offset.z).normalized()) > 0.05) and Vector2(offset.x, offset.z).length() <= slash_reach and absf(offset.y) < 1.5 and combat_line_clear(found_player.global_position):
 			var hurt_area := found_player.get_node_or_null("Direction/HurtArea3D")
 			if hurt_area != null:
 				offset.y = 0.0
@@ -144,6 +148,9 @@ func _on_animation_finished(animation: StringName) -> void:
 	if animation == &"death":
 		queue_free()
 	elif animation in [&"attack", HEAVY_ATTACK_ANIMATION, &"hurt"]:
+		if tactics != null:
+			tactics.clear_slash_warning()
+		anim_player.speed_scale = 1.0
 		stop_horizontal()
 		if animation != &"hurt":
 			cooldown = attack_cooldown

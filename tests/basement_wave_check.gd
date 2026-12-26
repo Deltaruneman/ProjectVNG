@@ -16,7 +16,7 @@ func _verify_batch(current: int, total: int, provider: RoomWaveSpawner) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	for actor in actors:
 		check(not actor.scene_file_path.contains("grand") and not actor.get_node("Sprite3D").texture.resource_path.contains("/evolved/") and not actor.is_in_group("castle_elites"), "Basement native batch uses only ordinary enemies or authored boss")
-		check(player == null or provider._flat_distance(player.global_position, actor.global_position) >= provider.min_player_distance, "spawn respects 5m player spacing at the actual spawn signal")
+		check(player == null or provider._flat_distance(player.global_position, actor.global_position) >= provider.min_player_distance, "spawn keeps initial clearance when the player stays still")
 	var frames: Array = []
 	for actor in actors:
 		frames.append(_entry_frames.get(actor.get_instance_id(), -1))
@@ -69,6 +69,9 @@ func _run() -> void:
 	manager.flags["story_b2_executioner_intro"] = true
 	manager.flags["story_b2_necromancer_intro_seen"] = true
 	manager.flags["story_basement_practice"] = true
+	manager.flags["story_aside_art"] = true
+	manager.flags["story_aside_slime"] = true
+	manager.flags["story_aside_warden"] = true
 	manager.flags["story_b2_arrival"] = true
 	manager.flags["story_b3_arrival"] = true
 	for stage_path in ["res://levels/level_1/basement_1.tscn", "res://levels/level_1/basement_2.tscn", "res://levels/level_1/basement_3.tscn"]:
@@ -167,9 +170,28 @@ func _run() -> void:
 	leaving_player.invincible = true
 	leaving_player.global_position = leaving_room.get_node("Trigger").global_position
 	var provider := leaving_room.wave_spawner
+	# Move into the first warning. Capture entry positions before AI or physics can move actors.
+	var warnings: Array[Vector3] = []
+	var arrivals: Array[Vector3] = []
+	unloading.child_entered_tree.connect(func(child: Node):
+		if child is MeshInstance3D and child.mesh is TorusMesh:
+			warnings.append(child.global_position)
+			if warnings.size() == 3:
+				check(arrivals.is_empty(), "warnings appear before the first enemy")
+				check(provider._flat_distance(leaving_player.global_position, warnings[0]) >= provider.min_player_distance, "initial ring respects player clearance")
+				leaving_player.global_position = warnings[0]
+	)
+	provider.enemies_container.child_entered_tree.connect(func(child: Node):
+		if child is EnemyCharacter:
+			arrivals.append(child.global_position)
+	)
 	var end_time := Time.get_ticks_msec() + 5000
 	while (not provider._started or provider._spawning_wave) and Time.get_ticks_msec() < end_time:
 		await get_tree().process_frame
+	check(warnings.size() == 3, "entering a warning does not replay the wave reveal")
+	check(arrivals.size() == 3, "one enemy enters per original ring")
+	for i in mini(arrivals.size(), warnings.size()):
+		check(arrivals[i].is_equal_approx(warnings[i]), "enemy %d spawns at its original ring" % i)
 	check(provider._remaining.size() == 3, "teardown fixture starts with three tracked living enemies")
 	# Complete the Player's bounded spawn-presentation coroutine before synthetic detachment.
 	for frame in 35:

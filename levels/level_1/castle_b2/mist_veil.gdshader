@@ -7,6 +7,6 @@ float noise2(vec2 p) { vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f); retu
 void fragment() {
 	float edge = 1.0-smoothstep(0.34,0.5,length(UV-vec2(0.5)));
 	float mist = noise2(UV*6.0+vec2(phase*0.06,-phase*0.03));
-	ALBEDO = mix(vec3(0.69,0.82,0.96),vec3(1.0),mist);
-	ALPHA = edge*mix(0.12,0.42,mist)*opacity;
+	ALBEDO = mix(vec3(0.18,0.24,0.38),vec3(0.52,0.62,0.74),mist);
+	ALPHA = edge*mix(0.14,0.44,mist)*opacity;
 }

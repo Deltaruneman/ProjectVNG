@@ -270,11 +270,10 @@ func run() -> void:
 			await get_tree().create_timer(0.55, false).timeout
 			check(player.sprite.scale.is_equal_approx(base_player_scale), "Player sprite scale restored after parry exit")
 
-		# Player glow stays active in Garden, disabled in Time Castle and Space Castle
-		check(player.get_node_or_null("PlayerAuraLight") != null and player.get_node_or_null("PlayerLightPool") != null, "Garden keeps PlayerAuraLight and PlayerLightPool")
+		# Player glow stays active in Time Castle and Space Castle (matching Basement)
 		for check_stage in [
-			{"path": "res://levels/level_1/castle.tscn", "spawn": "castle_start", "shot": "res://no_glow_castle.png", "label": "Time Castle"},
-			{"path": "res://levels/level_1/space_castle.tscn", "spawn": "space_entry", "shot": "res://no_glow_space.png", "label": "Space Castle"},
+			{"path": "res://levels/level_1/castle.tscn", "spawn": "castle_start", "shot": "res://glow_castle.png", "label": "Time Castle"},
+			{"path": "res://levels/level_1/space_castle.tscn", "spawn": "space_entry", "shot": "res://glow_space.png", "label": "Space Castle"},
 		]:
 			GameManager.change_stage(str(check_stage.path), str(check_stage.spawn), false)
 			var next_stage: Stage = null
@@ -286,8 +285,8 @@ func run() -> void:
 			await wait_frames(8)
 			check(next_stage != null and is_instance_valid(next_stage.player), str(check_stage.label) + " loads cleanly")
 			if next_stage != null and is_instance_valid(next_stage.player):
-				check(next_stage.player.get_node_or_null("PlayerAuraLight") == null, str(check_stage.label) + " omits PlayerAuraLight")
-				check(next_stage.player.get_node_or_null("PlayerLightPool") == null, str(check_stage.label) + " omits PlayerLightPool")
+				check(next_stage.player.get_node_or_null("PlayerAuraLight") != null, str(check_stage.label) + " mounts PlayerAuraLight")
+				check(next_stage.player.get_node_or_null("PlayerLightPool") != null, str(check_stage.label) + " mounts PlayerLightPool")
 				if DisplayServer.get_name() != "headless":
 					await RenderingServer.frame_post_draw
 					get_viewport().get_texture().get_image().save_png(str(check_stage.shot))

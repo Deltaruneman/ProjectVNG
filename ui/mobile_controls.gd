@@ -24,7 +24,7 @@ const ACTION_BUTTONS := [
 	{"action": "carry", "label": "MANG", "size": 40.0, "group": "context", "column": 1},
 	{"action": "attack", "label": "ĐÁNH", "size": 66.0, "group": "combat", "column": 0},
 	{"action": "dash", "label": "LƯỚT", "size": 42.0, "group": "combat", "column": 2},
-	{"action": "parry", "label": "ĐỠ", "size": 42.0, "group": "combat", "column": 3},
+	{"action": "defend", "label": "THỦ", "size": 42.0, "group": "combat", "column": 3},
 ]
 
 var _context_sources: Array[WeakRef] = []
@@ -342,9 +342,7 @@ func _refresh_tutorial_highlight(available: bool) -> void:
 
 
 func _is_primary_action(action: String) -> bool:
-	if action == "parry" and _tutorial_action == action:
-		return true
-	if action in ["inventory", "skill_tree", "quick_item", "attack", "dash", "interact", "active_skill_1"]:
+	if action in ["inventory", "skill_tree", "quick_item", "attack", "dash", "defend", "interact", "active_skill_1"]:
 		return true
 	if action in ["active_skill_2", "ultimate"] and is_instance_valid(_presentation_hud):
 		var data: Dictionary = _presentation_hud.call("get_mobile_action_presentation", action)
@@ -395,7 +393,7 @@ func _layout_controls() -> void:
 				match action:
 					"attack": center = attack_center
 					"dash": center = attack_center + Vector2(-67, 29) * ui_scale
-					"parry": center = attack_center + Vector2(-126, -94) * ui_scale
+					"defend": center = attack_center + Vector2(-126, -94) * ui_scale
 		var button := _button_nodes[action] as TouchScreenButton
 		button.position = center - Vector2.ONE * button_size * 0.5
 		button.scale = Vector2.ONE * (button_size / maxf(float(_button_texture.get_width()) if _button_texture != null else 1.0, 1.0))
@@ -442,7 +440,7 @@ func _refresh_button_visuals() -> void:
 		icon.texture = data.get("icon") as Texture2D
 		if icon.texture == null and action == _tutorial_action:
 			if action == "interact": icon.texture = TUTORIAL_INTERACT_ICON
-			if action == "parry": icon.texture = TUTORIAL_PARRY_ICON
+			if action == "defend": icon.texture = TUTORIAL_PARRY_ICON
 		icon.size = Vector2.ONE * diameter * 0.5
 		icon.position = center - icon.size * 0.5 - Vector2(0.0, diameter * 0.08)
 		var cooldown := str(data.get("cooldown", ""))

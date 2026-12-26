@@ -116,16 +116,12 @@ func _run_wave(index: int) -> void:
 					return
 			break
 	var positions: Array[Vector3] = await _find_spawn_positions(scenes.size())
-	while true:
-		if positions.size() != scenes.size():
-			return
-		await _play_spawn_effects(positions)
-		if _exiting or not is_inside_tree() or _completed:
-			return
-		# The player may have moved into a warning ring during its animation.
-		if _batch_respects_player_distance(positions):
-			break
-		positions = await _find_spawn_positions(scenes.size())
+	if positions.size() != scenes.size():
+		return
+	# Once shown, the rings commit this wave to these positions even if the player moves in.
+	await _play_spawn_effects(positions)
+	if _exiting or not is_inside_tree() or _completed:
+		return
 	# No await inside this loop: the whole batch enters in one frame.
 	for i in scenes.size():
 		if not _spawn_enemy(scenes[i], positions[i]):
@@ -136,16 +132,6 @@ func _run_wave(index: int) -> void:
 	_spawning_wave = false
 	wave_spawned.emit(index + 1, _spawned_count)
 	_try_finish_wave()
-
-
-func _batch_respects_player_distance(positions: Array[Vector3]) -> bool:
-	var player := get_tree().get_first_node_in_group("player") as Node3D
-	if player == null:
-		return true
-	for position in positions:
-		if _flat_distance(player.global_position, position) < min_player_distance:
-			return false
-	return true
 
 
 func _find_spawn_positions(count: int) -> Array[Vector3]:
@@ -371,6 +357,7 @@ func _play_spawn_effects(positions: Array[Vector3]) -> void:
 		mesh.inner_radius = 0.28
 		mesh.outer_radius = 0.38
 		ring.mesh = mesh
+		ring.top_level = true
 		ring.position = position
 		var material := StandardMaterial3D.new()
 		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

@@ -5,8 +5,8 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yxlyq"]
 render_priority = 0
 shader = ExtResource("1_c0kgk")
-shader_parameter/crest = Color(0.99, 0.99, 1, 1)
-shader_parameter/belly = Color(0.61, 0.73, 0.89, 1)
+shader_parameter/crest = Color(0.22, 0.23, 0.31, 1)
+shader_parameter/belly = Color(0.055, 0.055, 0.10, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_c77ij"]
 _surfaces = [{
@@ -24,8 +24,8 @@ _surfaces = [{
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ic2c"]
 render_priority = 0
 shader = ExtResource("1_c0kgk")
-shader_parameter/crest = Color(0.99, 0.99, 1, 1)
-shader_parameter/belly = Color(0.61, 0.73, 0.89, 1)
+shader_parameter/crest = Color(0.22, 0.23, 0.31, 1)
+shader_parameter/belly = Color(0.055, 0.055, 0.10, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_dpshw"]
 _surfaces = [{
@@ -43,8 +43,8 @@ _surfaces = [{
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_51ohx"]
 render_priority = 0
 shader = ExtResource("1_c0kgk")
-shader_parameter/crest = Color(0.99, 0.99, 1, 1)
-shader_parameter/belly = Color(0.61, 0.73, 0.89, 1)
+shader_parameter/crest = Color(0.22, 0.23, 0.31, 1)
+shader_parameter/belly = Color(0.055, 0.055, 0.10, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_c0krl"]
 _surfaces = [{

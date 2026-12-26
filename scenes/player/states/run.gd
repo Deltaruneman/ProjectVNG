@@ -22,7 +22,7 @@ func _update(delta: float):
 		return
 	if control_dash():
 		return
-	if control_parry():
+	if control_defend():
 		return
 	var move_dir: Vector3 = obj.get_camera_movement_input()
 	if not control_moving():

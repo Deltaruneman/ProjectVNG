@@ -1,0 +1,32 @@
+{
+  "frames": [
+    { "filename": "necro-soul-nova 0", "frame": { "x": 0, "y": 0, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 1", "frame": { "x": 160, "y": 0, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 2", "frame": { "x": 320, "y": 0, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 3", "frame": { "x": 480, "y": 0, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 4", "frame": { "x": 640, "y": 0, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 5", "frame": { "x": 0, "y": 144, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 6", "frame": { "x": 160, "y": 144, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 7", "frame": { "x": 320, "y": 144, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 8", "frame": { "x": 480, "y": 144, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 9", "frame": { "x": 640, "y": 144, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 10", "frame": { "x": 0, "y": 288, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 11", "frame": { "x": 160, "y": 288, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 12", "frame": { "x": 320, "y": 288, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 13", "frame": { "x": 480, "y": 288, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 14", "frame": { "x": 640, "y": 288, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 15", "frame": { "x": 0, "y": 432, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 16", "frame": { "x": 160, "y": 432, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 },
+    { "filename": "necro-soul-nova 17", "frame": { "x": 320, "y": 432, "w": 160, "h": 144 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 144 }, "sourceSize": { "w": 160, "h": 144 }, "duration": 42 }
+  ],
+  "meta": {
+    "app": "ProjectVNG PickupAndBossAssetGen",
+    "version": "1",
+    "image": "necro-soul-nova.png",
+    "format": "RGBA8888",
+    "size": { "w": 800, "h": 576 },
+    "scale": "1",
+    "frameTags": [{ "name": "necro-soul-nova", "from": 0, "to": 17, "direction": "forward" }],
+    "pixelfx": { "id": "bosses/necro-soul-nova", "name": "Necromancer Soul Nova", "fps": 24, "loop": false, "frames": 18, "frameSize": [160, 144], "pivot": [80, 96], "columns": 5 }
+  }
+}

@@ -8,8 +8,8 @@ const BLESSINGS := {
 	"frost": ["Sương lạnh", "Đánh thường làm chậm 1,5s. Hồi: 2s."],
 	"tempo": ["Nhịp phép", "Đánh trúng: −0,5s hồi phép. Hồi: 1s."],
 	"fury": ["Chiến ý", "Đánh trúng: +5 Mana. Hồi: 1s."],
-	"resolve": ["Định tâm", "Đỡ thành công: +20 Mana. Hồi: 1s."],
-	"reprise": ["Phản kích", "Đỡ thành công: −1s hồi phép, +10 Mana. Hồi: 2s."],
+	"resolve": ["Định tâm", "Phòng thủ hoàn hảo: +20 Mana. Hồi: 1s."],
+	"reprise": ["Phản kích", "Phòng thủ hoàn hảo: −1s hồi phép, +10 Mana. Hồi: 2s."],
 }
 const FLOOR_REWARDS := {
 	"basement_1.tscn": [{"id":"bsm1_room3", "requires":["bsm1_room2","bsm1_room3"]}],

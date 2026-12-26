@@ -43,6 +43,7 @@ func buy_trade_item(id: String, offers: Dictionary = TRADE_PRICES, origin := Vec
 	if uid.is_empty():
 		return false
 	gold -= cost
+	gold_changed.emit(gold, -cost)
 	notify_inventory_changed()
 	present_item_receipt(id, 1, origin)
 	return true
@@ -61,6 +62,7 @@ func sell_trade_item(uid: String) -> bool:
 	else:
 		inventory.items.erase(uid)
 	gold += value
+	gold_changed.emit(gold, value)
 	notify_inventory_changed()
 	return true
 
@@ -199,6 +201,7 @@ const PROGRESSION := preload("res://scripts/skill_progression.gd")
 signal level_gained(level: int)
 signal level_rewarded(level: int, skill_points_awarded: int)
 signal skill_progress_changed
+signal gold_changed(current_gold: int, delta_amount: int)
 var player_level := 1
 var experience := 0
 var gold := 50
@@ -740,6 +743,17 @@ func award_experience(amount: int, source_id: String = "") -> bool:
 		experience = 0
 	_publish_skill_progress()
 	save_game()
+	return true
+
+
+func award_gold(amount: int, source_id: String = "") -> bool:
+	if amount <= 0 or (source_id != "" and collected_exp_points.has(source_id)):
+		return false
+	if source_id != "":
+		collected_exp_points.append(source_id)
+	gold += amount
+	gold_changed.emit(gold, amount)
+	notify_inventory_changed()
 	return true
 
 

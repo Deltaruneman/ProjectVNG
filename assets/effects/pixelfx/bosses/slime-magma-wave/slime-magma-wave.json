@@ -1,0 +1,30 @@
+{
+  "frames": [
+    { "filename": "slime-magma-wave 0", "frame": { "x": 0, "y": 0, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 1", "frame": { "x": 160, "y": 0, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 2", "frame": { "x": 320, "y": 0, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 3", "frame": { "x": 480, "y": 0, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 4", "frame": { "x": 0, "y": 128, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 5", "frame": { "x": 160, "y": 128, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 6", "frame": { "x": 320, "y": 128, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 7", "frame": { "x": 480, "y": 128, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 8", "frame": { "x": 0, "y": 256, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 9", "frame": { "x": 160, "y": 256, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 10", "frame": { "x": 320, "y": 256, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 11", "frame": { "x": 480, "y": 256, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 12", "frame": { "x": 0, "y": 384, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 13", "frame": { "x": 160, "y": 384, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 14", "frame": { "x": 320, "y": 384, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 },
+    { "filename": "slime-magma-wave 15", "frame": { "x": 480, "y": 384, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 42 }
+  ],
+  "meta": {
+    "app": "ProjectVNG PickupAndBossAssetGen",
+    "version": "1",
+    "image": "slime-magma-wave.png",
+    "format": "RGBA8888",
+    "size": { "w": 640, "h": 512 },
+    "scale": "1",
+    "frameTags": [{ "name": "slime-magma-wave", "from": 0, "to": 15, "direction": "forward" }],
+    "pixelfx": { "id": "bosses/slime-magma-wave", "name": "Demon Slime Magma Wave", "fps": 24, "loop": false, "frames": 16, "frameSize": [160, 128], "pivot": [80, 90], "columns": 4 }
+  }
+}

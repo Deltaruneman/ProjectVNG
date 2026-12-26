@@ -21,15 +21,15 @@ func _process(delta: float) -> void:
 
 func _build_portal() -> void:
 	var stone := StandardMaterial3D.new()
-	stone.albedo_color = Color("737d99")
-	stone.metallic = 0.18
-	stone.roughness = 0.62
+	stone.albedo_color = Color("323548")
+	stone.metallic = 0.22
+	stone.roughness = 0.68
 	var gold := StandardMaterial3D.new()
-	gold.albedo_color = Color("c4995d")
-	gold.metallic = 0.68
-	gold.roughness = 0.3
+	gold.albedo_color = Color("8a6638")
+	gold.metallic = 0.65
+	gold.roughness = 0.38
 	gold.emission_enabled = true
-	gold.emission = Color("6d4822")
+	gold.emission = Color("3d2711")
 	for side in [-1.0, 1.0]:
 		var column_mesh := CylinderMesh.new()
 		column_mesh.top_radius = 0.24

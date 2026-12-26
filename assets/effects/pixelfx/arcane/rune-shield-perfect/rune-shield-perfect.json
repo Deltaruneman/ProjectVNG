@@ -1,0 +1,34 @@
+{
+  "frames": [
+    { "filename": "rune-shield-perfect 0", "frame": { "x": 0, "y": 0, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 1", "frame": { "x": 160, "y": 0, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 2", "frame": { "x": 320, "y": 0, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 3", "frame": { "x": 480, "y": 0, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 4", "frame": { "x": 640, "y": 0, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 5", "frame": { "x": 0, "y": 160, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 6", "frame": { "x": 160, "y": 160, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 7", "frame": { "x": 320, "y": 160, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 8", "frame": { "x": 480, "y": 160, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 9", "frame": { "x": 640, "y": 160, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 10", "frame": { "x": 0, "y": 320, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 11", "frame": { "x": 160, "y": 320, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 12", "frame": { "x": 320, "y": 320, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 13", "frame": { "x": 480, "y": 320, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 14", "frame": { "x": 640, "y": 320, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 15", "frame": { "x": 0, "y": 480, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 16", "frame": { "x": 160, "y": 480, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 17", "frame": { "x": 320, "y": 480, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 18", "frame": { "x": 480, "y": 480, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 },
+    { "filename": "rune-shield-perfect 19", "frame": { "x": 640, "y": 480, "w": 160, "h": 160 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 160 }, "sourceSize": { "w": 160, "h": 160 }, "duration": 33 }
+  ],
+  "meta": {
+    "app": "ProjectVNG DefendRuneAssetGen",
+    "version": "1",
+    "image": "rune-shield-perfect.png",
+    "format": "RGBA8888",
+    "size": { "w": 800, "h": 640 },
+    "scale": "1",
+    "frameTags": [{ "name": "rune-shield-perfect", "from": 0, "to": 19, "direction": "forward" }],
+    "pixelfx": { "id": "arcane/rune-shield-perfect", "name": "Perfect Defend Rune Repulse", "fps": 30, "loop": false, "frames": 20, "frameSize": [160, 160], "pivot": [80, 80], "columns": 5 }
+  }
+}

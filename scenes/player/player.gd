@@ -127,6 +127,7 @@ const ARCANE_Z_SKILLS := preload("res://scenes/player/arcane_z_skills.gd")
 const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
 const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
 const BattleFX := preload("res://scenes/player/battle_vfx.gd")
+const DEFEND_SHIELD_VFX_SCRIPT := preload("res://scenes/player/defend_shield_vfx.gd")
 const ULTIMATE_CINEMATIC_SCRIPT := preload("res://scenes/player/ultimate_cinematic.gd")
 const ULTIMATE_SCREEN_GLOW_SHADER := preload("res://scenes/player/ultimate_screen_glow.gdshader")
 const ULTIMATE_NEON_SHADER := preload("res://scenes/player/ultimate_neon.gdshader")
@@ -164,6 +165,12 @@ const STAMINA_DASH_COST := 20.0
 const ATTACK_BUFFER_SECONDS := 0.13
 const BASE_DASH_COOLDOWN_SECONDS := 2.0
 const STAMINA_PARRY_COST := 15.0
+const DEFEND_DAMAGE_REDUCTION := 0.75
+const DEFEND_MANA_DRAIN_PER_SEC := 18.0
+const DEFEND_MIN_MANA := 4.0
+const DEFEND_COOLDOWN := 0.35
+const DEFEND_PERFECT_COOLDOWN := 0.12
+const DEFEND_BREAK_COOLDOWN := 1.2
 const STAMINA_CHARGE_COST := 25.0
 const STAMINA_REGEN_RATE := 28.0
 const STAMINA_REGEN_DELAY := 0.45
@@ -241,7 +248,8 @@ var _base_max_health := 3.0
 var _equipment_initialized := false
 var _base_movement_speed := 100.0
 var _base_dash_cooldown := 0.75
-var _base_parry_window := 0.167
+var _base_parry_window := 0.25
+var defend_shield_vfx: Node3D
 var _ground_jump_consumed := false
 var _temp_attack_bonus := 0.0
 var _temp_speed_bonus := 0.0
@@ -291,6 +299,10 @@ func _ready() -> void:
 	add_child(astral_power)
 	maxjump = 1
 	fsm = FSM.new(self, $States, $States/Idle, true)
+	if fsm.states.has("defend") and not fsm.states.has("parry"):
+		fsm.states["parry"] = fsm.states["defend"]
+	defend_shield_vfx = DEFEND_SHIELD_VFX_SCRIPT.new()
+	add_child(defend_shield_vfx)
 	super._ready()
 	$Direction/HitArea3D.contact_filter = $States/Attack.accept_melee_contact
 	$Direction/HitArea3D.hitted.connect($States/Attack.on_melee_contact)
@@ -435,7 +447,7 @@ func _update_automatic_stairs(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	attack_input_cooldown = maxf(0.0, attack_input_cooldown - delta)
 	if _attack_queued and (not can_interact() or fsm._next_state not in [fsm.states.idle, fsm.states.run] \
-			or Input.is_action_just_pressed("dash") or Input.is_action_just_pressed("parry")):
+			or Input.is_action_just_pressed("dash") or Input.is_action_just_pressed("defend")):
 		_attack_queued = false
 	_brimstone_grace_remaining = maxf(0.0, _brimstone_grace_remaining - delta)
 	_update_lightning_storm(delta)
@@ -511,6 +523,16 @@ func restore_stamina(amount: float) -> void:
 		stamina_changed.emit(stamina, MAX_STAMINA)
 
 
+func drain_stamina(amount: float) -> float:
+	if amount <= 0.0 or stamina <= 0.0:
+		return 0.0
+	var spent := minf(stamina, amount)
+	stamina = maxf(0.0, stamina - spent)
+	_stamina_regen_delay = STAMINA_REGEN_DELAY
+	stamina_changed.emit(stamina, MAX_STAMINA)
+	return spent
+
+
 func _begin_stamina_exhaustion() -> void:
 	if stamina_exhausted:
 		return
@@ -521,6 +543,8 @@ func _begin_stamina_exhaustion() -> void:
 
 
 func _update_stamina(delta: float) -> void:
+	if defending:
+		return
 	if stamina >= MAX_STAMINA:
 		return
 	if _stamina_regen_delay > 0.0:
@@ -720,6 +744,9 @@ func revive_from_brimstone() -> void:
 	is_invulnerable = false
 	invincible = false
 	parrying = false
+	defending = false
+	if is_instance_valid(defend_shield_vfx):
+		defend_shield_vfx.deactivate()
 	input_lock_timer = 0.0
 	encounter_move_multiplier = 1.0
 	encounter_cooldown_rate = 1.0
@@ -734,6 +761,10 @@ func die() -> void:
 	_finish_fire_god()
 	end_offhand_cast()
 	_cancel_skill_aim()
+	defending = false
+	parrying = false
+	if is_instance_valid(defend_shield_vfx):
+		defend_shield_vfx.deactivate()
 	if fsm == null or fsm.current_state == null or not fsm.states.has("dead"):
 		return
 	if fsm.current_state == fsm.states.dead:
@@ -847,7 +878,7 @@ func finish_talk() -> void:
 func _can_use_skills() -> bool:
 	if fsm == null or fsm.current_state == null:
 		return false
-	if stamina <= 0.0001 and fsm.current_state in [fsm.states.dash, fsm.states.parry]:
+	if stamina <= 0.0001 and fsm.current_state in [fsm.states.dash, fsm.states.defend]:
 		return false
 	return not stamina_exhausted and not _wind_ultimate_active and not ["dead", "hurt", "carry", "throw", "skill", "staminaexhausted"].has(fsm.current_state.name.to_lower())
 
@@ -1022,6 +1053,8 @@ func _flat_skill_cooldown_reduction() -> float:
 
 func get_hud_statuses() -> Array[Dictionary]:
 	var statuses: Array[Dictionary] = []
+	if defending:
+		statuses.append({"label": "PHẢN THỦ" if parrying else "PHÒNG THỦ -75%", "remaining": -1.0, "kind": "shield"})
 	if _fire_god_remaining > 0.0:
 		statuses.append({"label": "HỎA THẦN +%d%%" % (75 if _fire_god_empowered else 50), "remaining": _fire_god_remaining, "kind": "attack"})
 	if _ward_hp > 0.0:

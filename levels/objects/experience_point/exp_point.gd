@@ -18,6 +18,13 @@ var _orb: Node3D
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 	_orb = get_node_or_null("Orb") as Node3D
+	if _orb != null:
+		# Replace the plain 3D sphere mesh with our crisp animated pixel-art EXP crystal orb.
+		if _orb is MeshInstance3D:
+			(_orb as MeshInstance3D).mesh = null
+		var exp_sprite := BATTLE_FX.attach_pixelfx_sprite(_orb, "pickups/exp-orb", 0.72, 0.0, Color.WHITE, true)
+		if exp_sprite != null:
+			exp_sprite.name = "ExpOrbSprite"
 	if pickup_id != "" and GameManager.collected_exp_points.has(_source_id(points - 1)):
 		queue_free()
 

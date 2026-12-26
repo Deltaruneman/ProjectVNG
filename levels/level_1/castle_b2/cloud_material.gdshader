@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode unshaded;
-uniform vec4 crest: source_color = vec4(0.99,0.99,1.0,1.0);
-uniform vec4 belly: source_color = vec4(0.61,0.73,0.89,1.0);
+uniform vec4 crest: source_color = vec4(0.22,0.23,0.31,1.0);
+uniform vec4 belly: source_color = vec4(0.055,0.055,0.10,1.0);
 varying vec3 cloud_normal;
 void vertex() { cloud_normal = NORMAL; }
 void fragment() {

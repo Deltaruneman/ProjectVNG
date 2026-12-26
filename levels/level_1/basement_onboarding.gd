@@ -16,7 +16,7 @@ const NEXT := {
 }
 const SUCCESS := {
 	Lesson.MOVE: "Đã di chuyển", Lesson.MELEE: "Đã chém trúng 2 lần", Lesson.DASH: "Đã lướt né",
-	Lesson.PARRY: "Đã vào thế đỡ", Lesson.BOOK: "Đã học phép", Lesson.CAST: "Đã dùng phép",
+	Lesson.PARRY: "Đã dựng khiên phòng thủ", Lesson.BOOK: "Đã học phép", Lesson.CAST: "Đã dùng phép",
 	Lesson.SPIKE: "Đã rời ô chông", Lesson.LAVA: "Đã rời ô lava", Lesson.SECRET: "",
 	Lesson.BAG: "Đã mở túi đồ",
 	Lesson.INTERACT: "Đã lưu điểm hồi sinh",
@@ -149,7 +149,7 @@ func _save_state() -> void:
 
 func action_is_settled() -> bool:
 	return _player.is_on_floor() and _player.fsm.current_state.name.to_lower() in ["idle", "run"] \
-		and not _player.parrying and not _player._skill_aim_active
+		and not _player.defending and not _player._skill_aim_active
 
 func mentor_dialogue_allowed() -> bool:
 	return _playable() and not _advance_pending and _settled_seconds >= ACTION_GRACE
@@ -308,9 +308,9 @@ func _update_hud() -> void:
 			hint = "Vừa di chuyển vừa nhấn lướt."
 			action = "dash"
 		Lesson.PARRY:
-			title = "Thử đỡ"
-			hint = "Nhấn để vào thế đỡ."
-			action = "parry"
+			title = "Thử phòng thủ"
+			hint = "Giữ để bật khiên cổ ngữ (-75% ST). Bật đúng lúc để hất địch."
+			action = "defend"
 		Lesson.BOOK:
 			title = "Mở Sách"
 			hint = "Học phép theo ô sáng, rồi đóng sách."
@@ -398,7 +398,7 @@ func _process(delta: float) -> void:
 						_dash_origin = position_now
 					if Vector2(position_now.x - _dash_origin.x, position_now.z - _dash_origin.z).length() >= 0.5: _advance()
 			Lesson.PARRY:
-				if _player.parrying and _player.fsm.current_state == _player.fsm.states.parry: _advance()
+				if _player.defending and _player.fsm.current_state == _player.fsm.states.defend: _advance()
 			Lesson.CAST:
 				if _first_skill().is_empty():
 					step = Lesson.BOOK

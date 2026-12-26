@@ -15,10 +15,13 @@ var status_effects_immune := false
 
 const HEALTH_BAR_SCENE := preload("res://scenes/ui/enemy_health_bar.tscn")
 const SKILL_POINT_SCENE := preload("res://levels/objects/experience_point/exp_point.tscn")
+const GOLD_COIN_SCENE := preload("res://levels/objects/experience_point/gold_coin.tscn")
 const BattleFX := preload("res://scenes/player/battle_vfx.gd")
 
 @export var exp_point_drop := 1
+@export var gold_drop := 0
 var _exp_point_dropped := false
+var _gold_dropped := false
 var _feedback_health := 0.0
 var _death_feedback_played := false
 var projectile_speed_scale := 1.4
@@ -27,13 +30,13 @@ const DAY_NIGHT_PROFILE := preload("res://scripts/day_night_enemy.gd")
 const BOSS_CATALOG := preload("res://scripts/boss_catalog.gd")
 const BASEMENT_MOB_BALANCE := preload("res://scripts/basement_mob_balance.gd")
 const CASTLE_MOB_BALANCE := preload("res://scripts/castle_mob_balance.gd")
-const MOB_DETECTION_SCALE := 1.25
+const MOB_DETECTION_SCALE := 1.35
 const RANGED_DETECTION_SCALE := 1.5
 const BOSS_DETECTION_SCALE := 1.75
-const MAX_ENGAGED_MOBS := 2
-const MOB_CHASE_DURATION := 2.0
-const MOB_CHASE_REST := 1.0
-const HEAVY_ATTACK_INTERVAL := 5.0
+const MAX_ENGAGED_MOBS := 4
+const MOB_CHASE_DURATION := 3.5
+const MOB_CHASE_REST := 0.35
+const HEAVY_ATTACK_INTERVAL := 3.8
 const HEAVY_ATTACK_ANIMATION := &"heavy_attack"
 const ATTACK_PARRY_CUE_FRAMES := preload("res://assets/effects/pixelfx/impacts/parry-cue/parry-cue.tres")
 
@@ -184,6 +187,34 @@ func _on_exp_point_health_changed(current: float, _maximum: float) -> void:
 func _drop_exp_points_on_death() -> void:
 	if health == 0:
 		_drop_exp_points(exp_point_drop)
+		_drop_gold_coins()
+
+
+func _drop_gold_coins() -> void:
+	if _gold_dropped or not is_inside_tree() or exp_point_drop <= 0:
+		return
+	if scene_file_path.ends_with("/training_dummy.tscn"):
+		return
+	_gold_dropped = true
+	var total_gold := gold_drop
+	if total_gold <= 0:
+		if has_boss_pursuit():
+			total_gold = 40
+		elif exp_point_drop >= 3:
+			total_gold = 12
+		else:
+			total_gold = 6
+	var coin_count := clampi(ceili(float(total_gold) / 5.0), 1, 8)
+	var base_value := maxi(1, total_gold / coin_count)
+	var remainder := total_gold - base_value * coin_count
+	for i in coin_count:
+		var coin = GOLD_COIN_SCENE.instantiate()
+		coin.amount = base_value + (1 if i < remainder else 0)
+		var angle := TAU * float(i) / float(coin_count) + randf_range(-0.25, 0.25)
+		coin.burst = Vector3(cos(angle) * 2.4, 0.9, sin(angle) * 2.4)
+		coin.attraction_delay = 0.32 + float(i) * 0.04
+		get_parent().add_child(coin)
+		coin.global_position = global_position + Vector3.UP * 0.25
 
 
 func _drop_exp_points(points: int, pickup_id: String = "") -> void:
@@ -400,7 +431,7 @@ func update_heavy_attack(can_start: bool, reach: float) -> bool:
 	if not can_start or _heavy_attack_remaining > 0.0 or not can_cast_at(found_player, reach):
 		return false
 	_heavy_attack_remaining = HEAVY_ATTACK_INTERVAL
-	_heavy_attack_reach = reach
+	_heavy_attack_reach = reach * 1.25
 	_heavy_attack_direction = found_player.global_position - global_position
 	_heavy_attack_direction.y = 0.0
 	_heavy_attack_direction = _heavy_attack_direction.normalized()
@@ -423,7 +454,7 @@ func update_heavy_attack(can_start: bool, reach: float) -> bool:
 				break
 	_heavy_tell = preload("res://scenes/enemies/castle/boss_telegraph.gd").new()
 	_heavy_tell.name = "HeavyTell"
-	_heavy_tell.setup_sector(reach,acos(0.3),Color("ff784b"))
+	_heavy_tell.setup_sector(_heavy_attack_reach, acos(0.05), Color("ff5c38"))
 	_heavy_tell.set_duration(_heavy_contact)
 	add_child(_heavy_tell)
 	_heavy_tell.position.y = 0.055
@@ -486,11 +517,12 @@ func heavy_attack_impact() -> void:
 	_parry_cue_impact_time = 0.0
 	_heavy_attack_windup = false
 	_clear_heavy_tell()
+	BattleFX.enemy_cleave(self, global_position + Vector3.UP * 0.95, _heavy_attack_direction, _heavy_attack_reach * 1.6, Color("ff9d66"))
 	if health <= 0.0 or not can_cast_at(found_player, _heavy_attack_reach):
 		return
 	var offset := found_player.global_position - global_position
 	offset.y = 0.0
-	if offset.length_squared() > 0.01 and _heavy_attack_direction.dot(offset.normalized()) < 0.3:
+	if offset.length_squared() > 0.01 and _heavy_attack_direction.dot(offset.normalized()) < 0.05:
 		return
 	var hurt := found_player.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
 	if hurt != null:

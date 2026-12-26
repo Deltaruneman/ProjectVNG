@@ -6,7 +6,7 @@ const ACTIONS := {
 	"inventory": "Túi đồ", "cheat_menu": "Menu thử nghiệm",
 	"up": "Di chuyển lên", "down": "Di chuyển xuống", "left": "Di chuyển trái",
 	"right": "Di chuyển phải", "dash": "Lướt", "attack": "Tấn công",
-	"parry": "Đỡ đòn", "carry": "Nhấc vật / ném vật", "skill": "Thi triển ô đang chọn (phím phụ)",
+	"defend": "Phòng thủ", "carry": "Nhấc vật / ném vật", "skill": "Thi triển ô đang chọn (phím phụ)",
 	"core_of_time": "Thần lực",
 	"quick_item": "Vật phẩm nhanh", "ultimate": "Tuyệt kỹ", "interact": "Tương tác", "skill_tree": "Cây kỹ năng",
 	"active_skill_1": "Kỹ năng 1", "active_skill_2": "Kỹ năng 2",
@@ -100,6 +100,8 @@ func load_settings() -> void:
 	var candidate := default_bindings.duplicate(true)
 	for action: String in ACTIONS:
 		var slots: Variant = config.get_value("bindings", action, candidate[action])
+		if action == "defend" and not config.has_section_key("bindings", "defend") and config.has_section_key("bindings", "parry"):
+			slots = config.get_value("bindings", "parry", candidate[action])
 		if slots is Array and slots.size() == 2 and _valid_binding(slots[0]) and _valid_binding(slots[1]) \
 				and (not slots[0].is_empty() or not slots[1].is_empty()):
 			candidate[action] = slots

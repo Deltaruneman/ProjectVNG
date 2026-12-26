@@ -45,7 +45,7 @@ const PASSIVES := {
 	},
 	"ice": {
 		"ward": ["Băng Giáp", "shield", "Kích dấu tạo giáp đỡ 4 sát thương mỗi bậc trong 2 giây. Hồi 5 giây, không cộng dồn."],
-		"guard": ["Thủ Thế", "heart", "+0,03 giây cho cửa sổ đỡ đòn mỗi bậc."],
+		"guard": ["Thủ Thế", "heart", "+0,03 giây cho cửa sổ phản thủ hoàn hảo mỗi bậc."],
 		"focus": ["Băng Tiễn", "spark", "+3 sát thương Z mỗi bậc."],
 	},
 	"lightning": {

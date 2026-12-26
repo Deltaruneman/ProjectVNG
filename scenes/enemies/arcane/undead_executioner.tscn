@@ -17,12 +17,14 @@ radius = 9.0
 collision_layer = 8
 script = ExtResource("1")
 kind = "executioner"
-attack_range = 2.8
-attack_cooldown = 1.3
-attack_warning_lead = 0.3
-recovery_hold = 0.45
+attack_range = 3.5
+attack_cooldown = 1.05
+attack_warning_lead = 0.28
+recovery_hold = 0.32
 summon_scene = ExtResource("5")
-movement_speed = 3.4
+exp_point_drop = 8
+gold_drop = 45
+movement_speed = 4.3
 max_health = 150
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1709870672]

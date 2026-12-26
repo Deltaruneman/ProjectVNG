@@ -46,7 +46,7 @@ func control_jump() -> bool:
 #Return true if attacking
 func control_attack() -> bool:
 	var player := obj as Player
-	if not Input.is_action_just_pressed("dash") and not Input.is_action_just_pressed("parry") \
+	if not Input.is_action_just_pressed("dash") and not Input.is_action_just_pressed("defend") \
 			and player != null and player.health > 0 and not player.is_talking and not player.stamina_exhausted \
 			and player.wants_normal_attack() and not player._is_gameplay_menu_open() \
 			and GameManager.inventory.id_for_slot("main") != "":
@@ -68,8 +68,8 @@ func control_dash() -> bool:
 func take_damage(damage: float = 1.0) -> void:
 	if obj.invincible:
 		return
-	# Đang trong khung parry -> gạt đòn, không mất máu
-	if obj.parrying and fsm.states.has("parry") and fsm.states.parry.try_parry():
+	# Đang trong trạng thái phòng thủ (Defend): phản thủ hoàn hảo (0 ST, 0 Mana, hất địch) hoặc chắn -75% ST.
+	if obj.defending and fsm.states.has("defend") and fsm.states.defend.handle_incoming_hit(damage):
 		return
 	if damage > 0:
 		PLAYER_HIT_FX.play_skill_sound(obj, "player_hit")
@@ -88,16 +88,19 @@ func take_damage(damage: float = 1.0) -> void:
 	else:
 		change_state(fsm.states.hurt)
 
-#Control parry
-#Return true if parrying
-func control_parry(queued: bool = false) -> bool:
-	if (queued or Input.is_action_just_pressed("parry")) and obj.parry_cooldown_timer <= 0.0 and obj.is_on_floor():
-		if not obj.try_spend_stamina(Player.STAMINA_PARRY_COST):
+#Control defend (hold to sustain 75% DR shield draining mana; time on impact for Perfect Defend)
+func control_defend(queued: bool = false) -> bool:
+	if (queued or Input.is_action_pressed("defend")) and obj.parry_cooldown_timer <= 0.0 and obj.is_on_floor():
+		if obj.stamina_exhausted or obj.stamina + 0.0001 < Player.DEFEND_MIN_MANA:
 			return false
 		obj._cancel_skill_aim()
-		change_state(fsm.states.parry)
+		change_state(fsm.states.defend)
 		return true
 	return false
+
+# Legacy alias retained for callers expecting `control_parry`.
+func control_parry(queued: bool = false) -> bool:
+	return control_defend(queued)
 
 func finish_defense() -> void:
 	# A fully paid dodge or guard completes before the exhaustion penalty.

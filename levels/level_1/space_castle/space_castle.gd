@@ -83,7 +83,7 @@ func _floor(at: Vector3, span: Vector2, kind: int) -> void:
 	islands.add_child(slab)
 	if kind < 2:
 		ARCH.body(islands, at - Vector3.UP * 0.3, Vector3(span.x, 0.6, span.y))
-		ARCH.box(islands, at - Vector3.UP * 0.43, Vector3(span.x, 0.8, span.y), Color("34254c"))
+		ARCH.box(islands, at - Vector3.UP * 0.43, Vector3(span.x, 0.8, span.y), Color("120e1d"))
 		return
 	var disc := StaticBody3D.new()
 	var solid := CollisionShape3D.new()
@@ -98,7 +98,8 @@ func _floor(at: Vector3, span: Vector2, kind: int) -> void:
 	seal.offset = Vector2.ZERO
 	seal.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	seal.axis = Vector3.AXIS_Y
-	seal.modulate = Color(0.75,0.65,0.93) if kind == 2 else Color(0.8,0.32,0.82)
+	seal.shaded = true
+	seal.modulate = Color(0.64,0.60,0.78) if kind == 2 else Color(0.72,0.34,0.60)
 	for i in 48:
 		var a := (i + 0.5) * TAU / 48.0
 		if kind == 2 and cos(a) > 0.968:
@@ -186,6 +187,12 @@ func _decorate() -> void:
 			Art.prop(islands,"spire",Vector3(side*8,1,-7),3.5)
 			Art.prop(islands,"planet",Vector3(side*16,-2,-12),8)
 			Art.prop(islands,"crystal",Vector3(64+side*6.8,1,-5.1),2.4)
+			Art.fixture(islands, "void_obelisk_lamp", Vector3(side * 4.2, 1.0, 19.6))
+			Art.fixture(islands, "star_candelabra", Vector3(side * 4.2, 1.0, 11.4))
+			Art.fixture(islands, "astral_brazier", Vector3(side * 9.2, 1.0, -4.5))
+			Art.fixture(islands, "eclipse_brazier", Vector3(side * 8.4, 1.0, 5.2))
+			Art.fixture(islands, "eclipse_brazier", Vector3(64.0 + side * 6.2, 1.0, 4.6))
+			Art.ruin_rim(islands, Vector3(side * 4.4, 1.0, 15.2), 0.88, side + 2)
 		return
 	Art.prop(islands,"planet",Vector3(-15,-2,9),7.5)
 	Art.prop(islands,"isle",Vector3(0,1,-12),8.0)
@@ -195,15 +202,20 @@ func _decorate() -> void:
 		Art.prop(islands,"spire",Vector3(side*7,1,-9),3.3)
 		Art.prop(islands,"banner",Vector3(side*3.2,1,12),1.85).flip_h = side > 0
 		Art.prop(islands,"crystal",Vector3(64+side*6.8,1,-5.1),2.1)
+		Art.fixture(islands, "star_candelabra", Vector3(side * 4.8, 1.0, 35.6))
+		Art.fixture(islands, "astral_brazier", Vector3(side * 9.0, 1.0, -4.5))
+		Art.fixture(islands, "eclipse_brazier", Vector3(side * 8.2, 1.0, 5.2))
+		Art.fixture(islands, "eclipse_brazier", Vector3(64.0 + side * 6.2, 1.0, 4.6))
+		Art.ruin_rim(islands, Vector3(side * 8.2, 1.0, 36.8), 0.92, side + 4)
 	for place in [Vector2(-27,20),Vector2(-17,32)]:
 		_decorative_base("crystal",place.x,place.y,1.65)
 	for place in [Vector2(18,28.5),Vector2(29.4,14.4)]:
 		_decorative_base("banner",place.x,place.y,1.55)
 	for p in [WEST,LEFT,EAST,RIGHT]:
-		Art.portal(islands,p,p.x>0)
-		_label(p+Vector3.UP*3.9, "Tinh điện" if absf(p.x)>10 else ("Điểm lưu" if p.x<0 else "Kho báu"), Color("ffe3a4"))
-	_label(Vector3(-7,2.4,30.2),"◀  Điểm lưu",Color("95ffff"))
-	_label(Vector3(7,2.4,32.2),"Kho báu  ▶",Color("ffb2df"))
+		Art.portal(islands,p,p.x>0,2.15,true)
+		_label(p+Vector3.UP*3.9, "Tinh điện" if absf(p.x)>10 else ("Điểm lưu" if p.x<0 else "Kho báu"), Color("d6bc8a"))
+	_label(Vector3(-7,2.4,30.2),"◀  Điểm lưu",Color("9cc8d4"))
+	_label(Vector3(7,2.4,32.2),"Kho báu  ▶",Color("cf96b4"))
 	if GameManager.is_door_unlocked("space_manta_defeated") or GameManager.flags.has("chest_loot:space_treasury"):
 		_reward("space_treasury", Vector3(21,1,16.5))
 	else:

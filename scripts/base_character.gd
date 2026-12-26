@@ -52,12 +52,15 @@ var jump_speed: float = 12.0
 @export var dash_cooldown: float = 0.75
 var dash_cooldown_timer: float = 0.0
 
-## Parry: trong `parry_window` giây đầu của state Parry, đòn đánh từ phía trước sẽ bị gạt đi.
-@export var parry_window: float = 0.167
-@export var parry_cooldown: float = 0.5
+## Defend / Perfect Defend: trong `parry_window` giây đầu của state Defend, kích hoạt đúng lúc
+## sẽ phản thủ (hất địch ra, 0 sát thương, không mất mana); giữ tiếp sẽ giảm 75% sát thương nhận vào.
+@export var parry_window: float = 0.25
+@export var parry_cooldown: float = 0.35
 var parry_cooldown_timer: float = 0.0
-## Khi true, nhân vật đang trong khung thời gian parry (xem PlayerState.take_damage)
+## Khi true, nhân vật đang trong khung thời gian phản thủ hoàn hảo (Perfect Defend)
 var parrying: bool = false
+## Khi true, nhân vật đang dựng khiên cổ ngữ phòng thủ (cả cửa sổ phản thủ lẫn giữ khiên)
+var defending: bool = false
 
 ## Khi true, nhân vật không nhận sát thương (dùng cho dash)
 var invincible: bool = false

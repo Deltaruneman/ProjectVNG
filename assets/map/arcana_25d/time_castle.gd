@@ -4,14 +4,14 @@ const Art := preload("atlas.gd")
 const SHEET := preload("time_castle.png")
 const STAIR_FINISH := preload("clock_stairs.gdshader")
 const PARTS := {
-	"sun_column": Rect2(88,5,141,297), "long_clock": Rect2(389,2,165,299),
-	"sand": Rect2(673,0,230,305), "bench": Rect2(940,23,323,269),
-	"moon_column": Rect2(80,316,161,299), "orrery": Rect2(340,311,261,303),
-	"telescope": Rect2(658,319,252,296), "cabinet": Rect2(951,313,312,300),
-	"sun": Rect2(6,623,305,289), "moon": Rect2(320,625,302,287),
-	"gear": Rect2(634,624,307,290), "halo": Rect2(948,618,315,300),
-	"amber": Rect2(63,928,179,289), "cyan": Rect2(389,926,166,291),
-	"scrap": Rect2(624,989,305,224), "carpet": Rect2(951,936,300,279)
+	"sun_column": Rect2(84,25,87,210), "long_clock": Rect2(338,22,92,213),
+	"sand": Rect2(579,21,121,214), "bench": Rect2(793,44,206,191),
+	"moon_column": Rect2(82,278,92,213), "orrery": Rect2(313,290,142,201),
+	"telescope": Rect2(559,292,164,201), "cabinet": Rect2(830,278,132,213),
+	"sun": Rect2(30,542,195,196), "moon": Rect2(286,542,195,196),
+	"gear": Rect2(542,542,196,197), "halo": Rect2(791,534,211,212),
+	"amber": Rect2(89,791,78,210), "cyan": Rect2(345,792,78,209),
+	"scrap": Rect2(536,836,207,148), "carpet": Rect2(824,794,144,205)
 }
 
 
@@ -74,7 +74,14 @@ static func install(art: Node, stage: Node3D) -> void:
 		_inlay(upper, "moon", x, 32, 10.5)
 	for x in [22, 90]:
 		for side in [-1, 1]:
-			art._cutout(upper, "gothic_candelabra", 0.88, Vector3(x + side * 5, 1.04, 3.25))
+			art._cutout(upper, "lunar_censer" if side < 0 else "star_candelabra", 1.12 if side < 0 else 1.0, Vector3(x + side * 5, 1.04, 3.25))
+	for side in [-1, 1]:
+		art._cutout(lower, "clock_brazier", 1.06, Vector3(54 + side * 11.5, 1.08, 20.5))
+		art._cutout(lower, "sundial_candelabra", 1.16, Vector3(54 + side * 11.5, 1.08, 43.5))
+		art._cutout(lower, "hourglass_torch", 0.82, Vector3(90 + side * 5.2, 1.04, 11.5))
+		art._cutout(lower, "clock_brazier", 1.02, Vector3(8 + side * 4.4, 1.04, 44.5))
+		art._cutout(upper, "lunar_censer", 1.12, Vector3(54 + side * 10.5, 1.04, 21.5))
+		art._cutout(upper, "star_candelabra", 1.00, Vector3(54 + side * 10.5, 1.04, 42.5))
 	_inlay(upper, "carpet", 90, 6.5, 5)
 
 
@@ -84,16 +91,19 @@ static func _inlay(deck: Node3D, key: String, x: float, z: float, width: float, 
 	dial.texture = texture(key)
 	dial.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	dial.axis = Vector3.AXIS_Y
+	dial.shaded = true
 	dial.pixel_size = width / dial.texture.get_width()
-	dial.modulate = Color(0.56, 0.52, 0.55, 0.52 if width > 8 else 0.68)
+	dial.modulate = Color(0.68, 0.64, 0.70, 0.62 if width > 8 else 0.76)
 	dial.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	deck.add_child(dial)
 	dial.position = Vector3(x, y, z)
 	if key == "carpet":
 		return
 	var metal := StandardMaterial3D.new()
-	metal.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	metal.albedo_color = Color("b5915a") if key == "sun" else Color("5f8b96")
+	metal.roughness = 0.75
+	metal.albedo_color = Color("8a6a3e") if key == "sun" else Color("4b7480")
+	metal.emission_enabled = true
+	metal.emission = Color("2a1d0d") if key == "sun" else Color("112328")
 	for minute in [false, true]:
 		var pivot := Node3D.new()
 		dial.add_child(pivot)

@@ -32,7 +32,11 @@ func _ready() -> void:
 		_horizon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_horizon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		_horizon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		if zone != MAP_ART.Zone.SUMMIT:
+		if zone == MAP_ART.Zone.SUMMIT:
+			_horizon.modulate = Color(0.68, 0.66, 0.78)
+		elif zone == MAP_ART.Zone.CASTLE:
+			_horizon.modulate = Color(0.50, 0.48, 0.60)
+		else:
 			_horizon.modulate = Color(0.29, 0.25, 0.4)
 		_horizon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_root.add_child(_horizon)

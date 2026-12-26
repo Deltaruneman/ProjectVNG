@@ -23,7 +23,9 @@ void fragment() {
 	float inlay = smoothstep(0.92, 1.0, cos(radius * 3.5)) * 0.05;
 	float edge_band = smoothstep(9.65, 9.8, radius) * 0.15;
 	float border = 1.0 - smoothstep(0.055, 0.12, abs(half_space));
-	ALBEDO = mix(tint, paving, 0.45) * (0.98 + inlay - edge_band);
-	ALBEDO += vec3(0.25, 0.18, 0.08) * border * chaos_amount;
-	ROUGHNESS = 0.92;
+	vec3 base = mix(tint, paving, 0.54) * (0.94 + inlay - edge_band);
+	ALBEDO = base * 0.86;
+	EMISSION = base * 0.14 + vec3(0.24, 0.16, 0.07) * border * chaos_amount;
+	ROUGHNESS = 0.95;
+	SPECULAR = 0.0;
 }

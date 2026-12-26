@@ -14,6 +14,7 @@ const KAYKIT_CHEST := preload("res://assets/vendor/KayKit_Dungeon/Assets/gltf/ch
 const REWARD_FINISH := preload("res://levels/objects/experience_point/reward_chest.gdshader")
 const OPEN_LID_ANGLE := -76.0
 const OPEN_FRAME_SECONDS := 0.09
+const GOLD_PER_COIN := 5
 ## Space between the top of the chest art and the centre of the "F" hint, in meters.
 const PROMPT_GAP := 0.42
 const OPEN_TEXTURE := preload("res://assets/sprites/object/chest/chest_gold_open_05.png")
@@ -123,7 +124,8 @@ func _has_unclaimed_rewards() -> bool:
 	var claimed: Variant = state.get("claimed", [])
 	if not items is Array or not claimed is Array:
 		return false
-	for index in items.size() + 10:
+	var gold_coins := maxi(0, int(state.get("gold_coins", 0)))
+	for index in items.size() + 10 + gold_coins:
 		if not claimed.has(str(index)):
 			return true
 	return false
@@ -144,7 +146,7 @@ func _open() -> void:
 		return
 	_opening = true
 	# Roll and save before animation: a transition during opening cannot reroll loot.
-	GameManager.flags[_key()] = {"items": _roll_items(randi_range(1, 2)), "claimed": []}
+	GameManager.flags[_key()] = {"items": _roll_items(randi_range(1, 2)), "gold_coins": _roll_gold_coins(), "claimed": []}
 	GameManager.save_game()
 	_interaction.set_process_unhandled_input(false)
 	_interaction.get_node("Prompt").hide()
@@ -182,6 +184,11 @@ func _roll_items(count: int) -> Array[String]:
 	if GameManager.chest_has_night_herb(chest_id):
 		items.append("moon_herb")
 	return items
+
+func _roll_gold_coins() -> int:
+	if "clear" in chest_id or "boss" in chest_id or "slime" in chest_id or "warden" in chest_id:
+		return randi_range(10, 14)
+	return randi_range(6, 10)
 
 func _paint_chest(key: String) -> void:
 	_map_sprite.texture = MAP_ART.prop(key)
@@ -240,7 +247,9 @@ static func restore_pending(stage: Node, origin: Vector3 = Vector3.INF, only_key
 		var state: Dictionary = GameManager.flags[key]
 		var items: Array = state.get("items", [])
 		var claimed: Array = state.get("claimed", [])
-		for index in items.size() + 10:
+		var gold_coins := maxi(0, int(state.get("gold_coins", 0)))
+		var total_drops := items.size() + 10 + gold_coins
+		for index in total_drops:
 			if claimed.has(str(index)):
 				continue
 			var exists := false
@@ -253,8 +262,12 @@ static func restore_pending(stage: Node, origin: Vector3 = Vector3.INF, only_key
 			var pickup = DROP.instantiate()
 			pickup.reward_key = key
 			pickup.reward_index = index
-			pickup.item_id = str(items[index]) if index < items.size() else ""
-			var angle := TAU * float(index) / float(items.size() + 10)
-			pickup.burst = Vector3(cos(angle) * 3.0, 1.4, sin(angle) * 3.0)
+			if index < items.size():
+				pickup.item_id = str(items[index])
+			elif index >= items.size() + 10:
+				pickup.gold_amount = GOLD_PER_COIN
+			var angle := TAU * float(index) / float(maxi(1, total_drops))
+			var radius_speed := 3.4 if pickup.gold_amount > 0 else 3.0
+			pickup.burst = Vector3(cos(angle) * radius_speed, 1.55 if pickup.gold_amount > 0 else 1.4, sin(angle) * radius_speed)
 			stage.add_child(pickup)
 			pickup.global_position = player.global_position + Vector3.UP if origin == Vector3.INF else origin

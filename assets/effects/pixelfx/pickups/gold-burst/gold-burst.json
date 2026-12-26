@@ -1,0 +1,28 @@
+{
+  "frames": [
+    { "filename": "gold-burst 0", "frame": { "x": 0, "y": 0, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 1", "frame": { "x": 96, "y": 0, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 2", "frame": { "x": 192, "y": 0, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 3", "frame": { "x": 288, "y": 0, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 4", "frame": { "x": 0, "y": 96, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 5", "frame": { "x": 96, "y": 96, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 6", "frame": { "x": 192, "y": 96, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 7", "frame": { "x": 288, "y": 96, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 8", "frame": { "x": 0, "y": 192, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 9", "frame": { "x": 96, "y": 192, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 10", "frame": { "x": 192, "y": 192, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 11", "frame": { "x": 288, "y": 192, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 12", "frame": { "x": 0, "y": 288, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 },
+    { "filename": "gold-burst 13", "frame": { "x": 96, "y": 288, "w": 96, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 96, "h": 96 }, "sourceSize": { "w": 96, "h": 96 }, "duration": 36 }
+  ],
+  "meta": {
+    "app": "ProjectVNG PickupAndBossAssetGen",
+    "version": "1",
+    "image": "gold-burst.png",
+    "format": "RGBA8888",
+    "size": { "w": 384, "h": 384 },
+    "scale": "1",
+    "frameTags": [{ "name": "gold-burst", "from": 0, "to": 13, "direction": "forward" }],
+    "pixelfx": { "id": "pickups/gold-burst", "name": "Gold Collect Burst", "fps": 28, "loop": false, "frames": 14, "frameSize": [96, 96], "pivot": [48, 48], "columns": 4 }
+  }
+}

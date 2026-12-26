@@ -145,9 +145,28 @@ func _refresh() -> void:
 		_morph_age = TRANSITION_SECONDS
 	if _tween != null:
 		_tween.kill()
-	var outside := stage.scene_file_path.ends_with("garden.tscn")
-	var light_color := (Color(0.76, 0.79, 0.84) if night else Color(0.96, 0.94, 0.90)) if outside else (Color(0.62, 0.66, 0.78) if night else Color(0.84, 0.83, 0.86))
-	var energy := (0.30 if night else 0.56) if outside else (0.24 if night else 0.36)
+	var file := stage.scene_file_path.get_file()
+	var outside := file == "garden.tscn"
+	var is_time_castle := file in ["castle.tscn", "castle_b2.tscn", "castle_summit.tscn"]
+	var is_space_castle := file in ["space_castle.tscn", "space_archive.tscn", "space_bastion.tscn", "space_throne.tscn"]
+	var light_color := Color(0.62, 0.66, 0.78) if night else Color(0.84, 0.83, 0.86)
+	var energy := 0.24 if night else 0.36
+	var sun_mult := 0.44 if night else 2.0
+	var sun_tint := Color.WHITE
+	if outside:
+		light_color = Color(0.76, 0.79, 0.84) if night else Color(0.96, 0.94, 0.90)
+		energy = 0.30 if night else 0.56
+		sun_mult = 0.22 if night else 1.0
+	elif is_time_castle:
+		light_color = Color(0.46, 0.48, 0.62) if night else Color(0.62, 0.60, 0.72)
+		energy = 0.21 if night else 0.28
+		sun_mult = 0.22 if night else 0.36
+		sun_tint = Color(0.58, 0.66, 0.86) if night else Color(0.80, 0.76, 0.86)
+	elif is_space_castle:
+		light_color = Color(0.40, 0.44, 0.64) if night else Color(0.50, 0.52, 0.72)
+		energy = 0.21 if night else 0.27
+		sun_mult = 0.20 if night else 0.34
+		sun_tint = Color(0.54, 0.64, 0.88) if night else Color(0.70, 0.74, 0.92)
 	if _initialized:
 		_tween = create_tween().set_parallel(true)
 	if _environment != null:
@@ -161,8 +180,9 @@ func _refresh() -> void:
 				target = Color("101b31") if property == "sky_top_color" else Color("34445c")
 			_assign(_sky, property, target)
 	for i in _sunlights.size():
-		var sun_mult := (0.22 if night else 1.0) if outside else (0.44 if night else 2.0)
 		_assign(_sunlights[i], "light_energy", _sun_energy[i] * sun_mult)
+		if is_time_castle or is_space_castle:
+			_assign(_sunlights[i], "light_color", sun_tint)
 	_last_night = night
 	_initialized = true
 

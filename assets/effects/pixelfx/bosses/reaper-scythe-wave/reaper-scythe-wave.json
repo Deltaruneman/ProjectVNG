@@ -1,0 +1,26 @@
+{
+  "frames": [
+    { "filename": "reaper-scythe-wave 0", "frame": { "x": 0, "y": 0, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 1", "frame": { "x": 128, "y": 0, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 2", "frame": { "x": 256, "y": 0, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 3", "frame": { "x": 0, "y": 96, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 4", "frame": { "x": 128, "y": 96, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 5", "frame": { "x": 256, "y": 96, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 6", "frame": { "x": 0, "y": 192, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 7", "frame": { "x": 128, "y": 192, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 8", "frame": { "x": 256, "y": 192, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 9", "frame": { "x": 0, "y": 288, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 10", "frame": { "x": 128, "y": 288, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 },
+    { "filename": "reaper-scythe-wave 11", "frame": { "x": 256, "y": 288, "w": 128, "h": 96 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 96 }, "sourceSize": { "w": 128, "h": 96 }, "duration": 45 }
+  ],
+  "meta": {
+    "app": "ProjectVNG PickupAndBossAssetGen",
+    "version": "1",
+    "image": "reaper-scythe-wave.png",
+    "format": "RGBA8888",
+    "size": { "w": 384, "h": 384 },
+    "scale": "1",
+    "frameTags": [{ "name": "reaper-scythe-wave", "from": 0, "to": 11, "direction": "forward" }],
+    "pixelfx": { "id": "bosses/reaper-scythe-wave", "name": "Reaper Spectral Scythe Wave", "fps": 22, "loop": true, "frames": 12, "frameSize": [128, 96], "pivot": [64, 48], "columns": 3 }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "frames": [
+    { "filename": "gold-coin 0", "frame": { "x": 0, "y": 0, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 1", "frame": { "x": 48, "y": 0, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 2", "frame": { "x": 96, "y": 0, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 3", "frame": { "x": 144, "y": 0, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 4", "frame": { "x": 0, "y": 48, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 5", "frame": { "x": 48, "y": 48, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 6", "frame": { "x": 96, "y": 48, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 7", "frame": { "x": 144, "y": 48, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 8", "frame": { "x": 0, "y": 96, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 9", "frame": { "x": 48, "y": 96, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 10", "frame": { "x": 96, "y": 96, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 11", "frame": { "x": 144, "y": 96, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 12", "frame": { "x": 0, "y": 144, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 13", "frame": { "x": 48, "y": 144, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 14", "frame": { "x": 96, "y": 144, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 },
+    { "filename": "gold-coin 15", "frame": { "x": 144, "y": 144, "w": 48, "h": 48 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 48 }, "sourceSize": { "w": 48, "h": 48 }, "duration": 62 }
+  ],
+  "meta": {
+    "app": "ProjectVNG PickupAndBossAssetGen",
+    "version": "1",
+    "image": "gold-coin.png",
+    "format": "RGBA8888",
+    "size": { "w": 192, "h": 192 },
+    "scale": "1",
+    "frameTags": [{ "name": "gold-coin", "from": 0, "to": 15, "direction": "forward" }],
+    "pixelfx": { "id": "pickups/gold-coin", "name": "Spinning Gold Coin", "fps": 16, "loop": true, "frames": 16, "frameSize": [48, 48], "pivot": [24, 24], "columns": 4 }
+  }
+}

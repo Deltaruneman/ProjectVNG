@@ -1,7 +1,7 @@
 extends Node3D
 ## Cosmetic sky/drift only; all geometry and cloud cells are saved/editable in the scene.
 @export var drift_layers: Array[Node3D] = []
-@export var sky_color := Color(0.43,0.65,0.89)
+@export var sky_color := Color(0.055,0.06,0.11)
 @export var drift_amount := 0.45
 @export var reflection_probe: ReflectionProbe
 @export var reflection_sky: Sky

@@ -124,11 +124,11 @@ func _refresh() -> void:
 	var content: Array[String]
 	if mobile != null:
 		content = ["Joystick trái", "Tự nhắm / kéo ĐÁNH", "Giữ " + _mobile_label(mobile, "attack", "ĐÁNH"),
-			" / ".join([_mobile_label(mobile, "skill", "PHÉP"), _mobile_label(mobile, "dash", "LƯỚT"), _mobile_label(mobile, "parry", "ĐỠ")]),
+			" / ".join([_mobile_label(mobile, "skill", "PHÉP"), _mobile_label(mobile, "dash", "LƯỚT"), _mobile_label(mobile, "defend", "THỦ")]),
 			" / ".join([_mobile_label(mobile, "ultimate", "ULT"), _mobile_label(mobile, "interact", "DÙNG")]), "Góc phải trên"]
 	else:
 		content = [" / ".join([_binding("up", true), _binding("left", true), _binding("down", true), _binding("right", true)]), "Bàn phím: tự nhắm quái gần", "Giữ J / chuột trái để chém liên tục",
-			" / ".join([_binding("skill", true), _binding("dash"), _binding("parry", true)]),
+			" / ".join([_binding("skill", true), _binding("dash"), _binding("defend", true)]),
 			" / ".join([_binding("ultimate", true), _binding("interact", true)]),
 			" / ".join([_binding("inventory", true), _binding("skill_tree", true), _binding("pause_menu", true)])]
 	for i in _values.size():

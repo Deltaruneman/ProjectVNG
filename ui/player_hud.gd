@@ -12,6 +12,7 @@ const MOBILE_ART := preload("res://ui/arcana_theme.gd")
 const UI_FEEDBACK := preload("res://ui/ui_feedback.gd")
 const BATTLE_FX := preload("res://scenes/player/battle_vfx.gd")
 const HEALTH_ICON := preload("res://assets/ui/hud_symbols/health-heart-v1.png")
+const GOLD_COIN_ICON_PATH := "res://assets/ui/arcana/icon-gold-coin.png"
 const EMPTY_ACTIVE_ICON := preload("res://assets/ui/hud_symbols/empty-active-v1.png")
 const EMPTY_ULTIMATE_ICON := preload("res://assets/ui/hud_symbols/empty-ultimate-v1.png")
 
@@ -34,7 +35,8 @@ const SLOT_GAP := 2
 const BAR_PAD := 2
 const BAR_BOTTOM := 28.0
 const DASH_SLOT := 3
-const PARRY_SLOT := 4
+const DEFEND_SLOT := 4
+const PARRY_SLOT := DEFEND_SLOT
 const ULTIMATE_SLOT := 2
 const SKILL_TREE_SLOT := 5
 const SLOT_COUNT := 6
@@ -165,6 +167,9 @@ var _pending_item_rewards: Array[Dictionary] = []
 var _reward_delay := 0.0
 var _menu_shortcuts: Control
 var _potion_hud: Control
+var _gold_panel: PanelContainer
+var _gold_label: Label
+var _gold_pulse_tween: Tween
 var _viewport_ui_scale := 1.0
 var _using_mobile_hud := false
 var _rage_ready_state := -1
@@ -217,10 +222,13 @@ func _ready() -> void:
 		_build_skill_bar()
 		_build_quick_item()
 		_build_potion_hud()
+		_build_gold_counter()
 		_build_settings_gear()
 		_build_chest_toasts()
 		_apply_viewport_layout()
 		GameManager.inventory_changed.connect(_refresh_quick_item)
+		GameManager.inventory_changed.connect(_refresh_gold_counter)
+		GameManager.gold_changed.connect(_on_gold_changed)
 		GameSettings.changed.connect(_refresh_quick_item)
 		(_player as Player).active_skill_slot_changed.connect(_on_active_skill_slot_changed)
 		_refresh_skill_bar()
@@ -238,9 +246,76 @@ func _sync_meters() -> void:
 	if not is_instance_valid(_player):
 		return
 	_refresh(_player.health, _player.max_health, false)
+	_refresh_gold_counter()
 	if _player is Player:
 		_sync_mana_meter((_player as Player).stamina, Player.MAX_STAMINA, false)
 		_refresh_rage_label()
+
+
+func _build_gold_counter() -> void:
+	if _gold_panel != null:
+		return
+	_gold_panel = PanelContainer.new()
+	_gold_panel.name = "GoldCounter"
+	_gold_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.11, 0.08, 0.16, 0.82)
+	style.border_color = HUD_GOLD
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.set_content_margin_all(4)
+	style.content_margin_left = 6
+	style.content_margin_right = 8
+	_gold_panel.add_theme_stylebox_override("panel", style)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_gold_panel.add_child(row)
+	var icon := TextureRect.new()
+	var coin_tex: Texture2D = null
+	if ResourceLoader.exists(GOLD_COIN_ICON_PATH):
+		coin_tex = ResourceLoader.load(GOLD_COIN_ICON_PATH) as Texture2D
+	if coin_tex == null:
+		var abs_coin := ProjectSettings.globalize_path(GOLD_COIN_ICON_PATH)
+		if FileAccess.file_exists(abs_coin):
+			var img := Image.load_from_file(abs_coin)
+			if img != null and not img.is_empty():
+				coin_tex = ImageTexture.create_from_image(img)
+	icon.texture = coin_tex
+	icon.custom_minimum_size = Vector2(16, 16)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(icon)
+	_gold_label = Label.new()
+	_gold_label.text = str(GameManager.gold)
+	_gold_label.add_theme_font_size_override("font_size", 11)
+	_gold_label.add_theme_color_override("font_color", Color("ffe799"))
+	_gold_label.add_theme_color_override("font_outline_color", Color("191020"))
+	_gold_label.add_theme_constant_override("outline_size", 2)
+	_gold_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(_gold_label)
+	add_child(_gold_panel)
+	_gold_panel.position = Vector2(margin.x + bar_size.x + 12.0, margin.y + 4.0)
+	_refresh_gold_counter()
+
+
+func _refresh_gold_counter() -> void:
+	if _gold_label != null:
+		_gold_label.text = str(GameManager.gold)
+
+
+func _on_gold_changed(_current: int, delta_amount: int) -> void:
+	_refresh_gold_counter()
+	if _gold_panel == null or delta_amount <= 0:
+		return
+	_gold_panel.pivot_offset = _gold_panel.size * 0.5
+	if _gold_pulse_tween != null and _gold_pulse_tween.is_valid():
+		_gold_pulse_tween.kill()
+	_gold_panel.scale = Vector2(1.18, 1.18)
+	_gold_pulse_tween = _gold_panel.create_tween()
+	_gold_pulse_tween.tween_property(_gold_panel, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## Gọi từ skill tree menu: hud.set_skill_bar_visible(false) khi mở, true khi đóng
@@ -922,11 +997,11 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 		_book_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		content.add_child(_book_badge)
 	elif is_defense_slot:
-		var action_id := "dash" if index == DASH_SLOT else "parry"
+		var action_id := "dash" if index == DASH_SLOT else "defend"
 		icon.texture = _load_action_icon(action_id)
 		icon.modulate = Color.WHITE
 		placeholder.visible = icon.texture == null
-		placeholder.text = "D" if index == DASH_SLOT else "P"
+		placeholder.text = "D" if index == DASH_SLOT else "G"
 
 
 func _refresh_skill_bar() -> void:
@@ -995,7 +1070,7 @@ func _refresh_skill_bar() -> void:
 		if skill_id != "":
 			_skill_slot_panels[index].tooltip_text += " · %d Mana · Giữ để ngắm, thả để thi triển" % int(Player.STAMINA_SKILL_COST)
 	_refresh_action_slot(DASH_SLOT, "dash", _input_hint("dash") + " · Lướt", maxf(0.0, player.dash_cooldown_timer))
-	_refresh_action_slot(PARRY_SLOT, "parry", _input_hint("parry") + " · Đỡ đòn", maxf(0.0, player.parry_cooldown_timer))
+	_refresh_action_slot(DEFEND_SLOT, "defend", _input_hint("defend") + " · Phòng thủ (Giữ: -75% ST, tốn Mana · Đúng lúc: Hất địch, 0 Mana)", maxf(0.0, player.parry_cooldown_timer))
 
 	var ultimate_id := GameManager.selected_ultimate_skill
 	var ultimate_icon := _skill_icon_name(ultimate_id)
@@ -1036,12 +1111,13 @@ func _refresh_skill_bar() -> void:
 
 
 func _slot_input_action(index: int) -> String:
-	return ["active_skill_1", "active_skill_2", "ultimate", "dash", "parry", "skill_tree"][index]
+	return ["active_skill_1", "active_skill_2", "ultimate", "dash", "defend", "skill_tree"][index]
 
 
 ## Share the PC HUD's resolved art and cooldowns; mobile never duplicates skill rules.
 func get_mobile_action_presentation(action: String) -> Dictionary:
-	var index := ["active_skill_1", "active_skill_2", "ultimate", "dash", "parry"].find(action)
+	var lookup := "defend" if action == "parry" else action
+	var index := ["active_skill_1", "active_skill_2", "ultimate", "dash", "defend"].find(lookup)
 	if index >= 0 and _skill_slot_icons.size() > index:
 		# Touch availability uses null for empty slots; desktop artwork is decorative.
 		var presentation_icon := _skill_slot_icons[index].texture
@@ -1098,25 +1174,26 @@ func _skill_slot_width(index: int) -> float:
 
 func _refresh_action_slot(slot_index: int, action_id: String, action_name: String, remaining: float) -> void:
 	var player := _player as Player
-	var stamina_cost := Player.STAMINA_DASH_COST if slot_index == DASH_SLOT else Player.STAMINA_PARRY_COST
+	var stamina_cost := Player.STAMINA_DASH_COST if slot_index == DASH_SLOT else Player.DEFEND_MIN_MANA
 	_track_slot_cooldown_feedback(slot_index, remaining, true, action_id, player != null and player.stamina >= stamina_cost)
 	var icon_texture := _load_action_icon(action_id)
 	_skill_slot_icons[slot_index].texture = icon_texture
-	_skill_slot_icons[slot_index].modulate = Color.WHITE if remaining <= 0.0 else Color("8daeb1")
+	var is_defending := slot_index == DEFEND_SLOT and player != null and player.defending
+	_skill_slot_icons[slot_index].modulate = Color("fff2a6") if (is_defending and player.parrying) else (Color("8ef4ff") if is_defending else (Color.WHITE if remaining <= 0.0 else Color("8daeb1")))
 	_skill_slot_placeholders[slot_index].visible = icon_texture == null
-	_skill_slot_placeholders[slot_index].text = "D" if slot_index == DASH_SLOT else "P"
+	_skill_slot_placeholders[slot_index].text = "D" if slot_index == DASH_SLOT else "G"
 	_skill_slot_cooldown_overlays[slot_index].visible = remaining > 0.0
 	_skill_slot_cooldown_labels[slot_index].visible = remaining > 0.0
 	_skill_slot_cooldown_labels[slot_index].text = "%.1f" % remaining if remaining > 0.0 else ""
-	var pressed := Input.is_action_pressed(action_id)
-	var border_col := Color("f5f0d9") if pressed else SLOT_EDGE
+	var pressed := Input.is_action_pressed(action_id) or is_defending
+	var border_col := Color("ffe388") if (is_defending and player.parrying) else (Color("67e8ff") if is_defending else (Color("f5f0d9") if pressed else SLOT_EDGE))
 	if _slot_reject_flash[slot_index] > 0.0:
 		border_col = Color("ff5c5c")
 	elif _slot_ready_flash[slot_index] > 0.0:
 		border_col = Color("a6fff0").lerp(SLOT_EDGE, 1.0 - clampf(_slot_ready_flash[slot_index] / 0.38, 0.0, 1.0))
 	_update_slot_style(slot_index, SLOT_PRESSED if pressed else SLOT_INK,
 		border_col, 2 if pressed or _slot_ready_flash[slot_index] > 0.0 or _slot_reject_flash[slot_index] > 0.0 else 1)
-	_skill_slot_panels[slot_index].tooltip_text = "%s · %s" % [action_name, "Sẵn sàng" if remaining <= 0.0 else "%.1fs" % remaining]
+	_skill_slot_panels[slot_index].tooltip_text = "%s · %s" % [action_name, "Đang kích hoạt" if is_defending else ("Sẵn sàng" if remaining <= 0.0 else "%.1fs" % remaining)]
 
 
 func _update_slot_style(index: int, background: Color, border: Color, width: int) -> void:
@@ -1272,8 +1349,12 @@ func _refresh_status_strip() -> void:
 			continue
 		var status: Dictionary = statuses[index]
 		_status_chip_icons[index].texture = STATUS_ICONS.skill(str(status.get("kind", "")))
-		var remaining := maxi(1, ceili(float(status.get("remaining", 0.0))))
-		_status_chip_labels[index].text = "%s · %ds" % [str(status.get("label", "")), remaining]
+		var raw_remaining := float(status.get("remaining", 0.0))
+		if raw_remaining < 0.0:
+			_status_chip_labels[index].text = str(status.get("label", ""))
+		else:
+			var remaining := maxi(1, ceili(raw_remaining))
+			_status_chip_labels[index].text = "%s · %ds" % [str(status.get("label", "")), remaining]
 	if _using_mobile_hud:
 		_status_strip.visible = visible_count > 0
 	else:
@@ -1341,9 +1422,17 @@ func _load_skill_icon(icon_name: String) -> Texture2D:
 
 
 func _custom_skill_icon(icon_name: String) -> Texture2D:
-	if not ResourceLoader.exists(SKILL_ICON_ROOT + icon_name + ".png"):
-		return null
-	return _load_skill_icon(icon_name)
+	var res_path := SKILL_ICON_ROOT + icon_name + ".png"
+	if ResourceLoader.exists(res_path):
+		return _load_skill_icon(icon_name)
+	var abs_path := ProjectSettings.globalize_path(res_path)
+	if FileAccess.file_exists(abs_path):
+		if not _skill_icon_cache.has(icon_name):
+			var img := Image.load_from_file(abs_path)
+			if img != null and not img.is_empty():
+				_skill_icon_cache[icon_name] = ImageTexture.create_from_image(img)
+		return _skill_icon_cache.get(icon_name, null) as Texture2D
+	return null
 
 
 func _load_basic_projectile_icon(form: String) -> Texture2D:

@@ -18,12 +18,12 @@ func _run() -> void:
 	var player = load("res://scenes/player/player.tscn").instantiate()
 	stage.add_child(player)
 	player.set_physics_process(false)
-	player.fsm.change_state(player.fsm.states.parry)
+	player.fsm.change_state(player.fsm.states.defend)
 	player.fsm._update(0.001)
-	assert(stage.get_node_or_null("PixelFXOverlay") == null, "Parry entry emitted VFX")
-	assert(_audio_count(player) == 0, "Parry entry emitted audio")
-	player.fsm.states.parry._update(player.parry_window + 0.01)
-	assert(not player.fsm.states.parry.try_parry(), "Expired parry accepted")
+	assert(stage.get_node_or_null("PixelFXOverlay") == null, "Defend entry emitted overlay VFX")
+	assert(_audio_count(player) == 0, "Programmatic defend entry emitted audio")
+	player.fsm.states.defend._update(player.parry_window + 0.01)
+	assert(not player.fsm.states.defend.try_parry(), "Expired perfect defend accepted")
 	assert(stage.get_node_or_null("PixelFXOverlay") == null, "Miss emitted VFX")
 	assert(_audio_count(player) == 0, "Miss emitted audio")
 	player.fsm.change_state(player.fsm.states.idle)
@@ -35,10 +35,10 @@ func _run() -> void:
 		enemy.position = Vector3(10, 0, 0)
 		if enemy.fsm != null:
 			enemy.fsm._update(0.001)
-		player.fsm.change_state(player.fsm.states.parry)
+		player.fsm.change_state(player.fsm.states.defend)
 		player.fsm._update(0.001)
-		var enemy_health: int = enemy.health
-		var player_health: int = player.health
+		var enemy_health: float = enemy.health
+		var player_health: float = player.health
 		var previous_velocity: Vector3 = enemy.velocity
 		var previous_animation: StringName = enemy.anim_player.current_animation
 		var prior_overlay := stage.get_node_or_null("PixelFXOverlay")
@@ -77,7 +77,7 @@ func _run() -> void:
 		var effect = overlay.get_child(effect_count - 1)
 		assert(effect.get_child(0).sprite_frames.get_frame_count("default") == 31, "Wrong effect")
 		assert(effect.world_position.is_equal_approx(Vector3(0.65, 0.9, 0)), "Wrong contact point")
-		assert(not player.fsm.states.parry.try_parry(), "Duplicate success accepted")
+		assert(not player.fsm.states.defend.try_parry(), "Duplicate success accepted")
 		assert(overlay.get_child_count() == effect_count, "Duplicate burst")
 		assert(_audio_count(player) == audio_count, "Duplicate clang")
 		camera.position.x += 0.2
@@ -93,7 +93,7 @@ func _run() -> void:
 		player.fsm._update(0.001)
 		projectile.free()
 		enemy.free()
-	await create_timer(2.0).timeout
+	await create_timer(3.2).timeout
 	assert(stage.get_node("PixelFXOverlay").get_child_count() == 0, "Burst did not clean up")
 	assert(_audio_count(player) == 0, "Sound did not clean up")
 	print("PASS parry feedback: miss, success, duplicate, orbit and cleanup")

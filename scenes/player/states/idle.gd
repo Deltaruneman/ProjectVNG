@@ -12,7 +12,7 @@ func _update(_delta: float) -> void:
 		return
 	if control_dash():
 		return
-	if control_parry():
+	if control_defend():
 		return
 	#Control moving
 	control_moving()

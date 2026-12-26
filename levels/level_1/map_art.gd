@@ -3,6 +3,7 @@ extends Node
 ## Keep the authored nodes, mesh transforms, triggers and physics shapes in place.
 const Art := preload("res://assets/map/arcana_25d/atlas.gd")
 const TimeArt := preload("res://assets/map/arcana_25d/time_castle.gd")
+const CastleLights := preload("res://assets/map/arcana_25d/castle_lights.gd")
 const GARDEN_GATE := preload("res://assets/map/arcana_25d/garden_gate.png")
 const GARDEN_GATE_GLOW := preload("res://assets/map/arcana_25d/garden_gate_glow.png")
 const GARDEN_GATE_WIDTH := 4.1
@@ -17,8 +18,8 @@ const UNDERGROWTH := [
 const ZONE_TINT := [
 	Color(0.84, 0.85, 0.90),
 	Color.WHITE,
-	Color(0.86, 0.83, 0.89),
-	Color(0.84, 0.85, 0.92),
+	Color(0.80, 0.78, 0.86),
+	Color(0.78, 0.80, 0.88),
 ]
 const RIM_GLOOM := Color(0.72, 0.73, 0.78)
 const LIGHT_FIXTURES := {
@@ -27,9 +28,17 @@ const LIGHT_FIXTURES := {
 	"iron_brazier":      [Color(1.0, 0.50, 0.18), 6.0, 11.4, 0.85, 0.0, 2.05, 5.0, 0.20],
 	"brazier":           [Color(1.0, 0.50, 0.18), 6.0, 11.4, 0.78, 0.0, 2.05, 5.0, 0.20],
 	"torch":             [Color(1.0, 0.54, 0.20), 5.6, 10.8, 0.82, 0.0, 1.90, 4.5, 0.18],
-	"amber":             [Color(1.0, 0.60, 0.24), 5.4, 10.6, 0.50, 0.0, 1.75, 4.4, 0.15],
-	"cyan":              [Color(0.36, 0.84, 0.98), 4.8, 10.2, 0.48, 0.0, 1.70, 4.2, 0.10],
+	"amber":             [Color(1.0, 0.60, 0.24), 5.4, 10.6, 0.55, 0.0, 1.75, 4.4, 0.15],
+	"cyan":              [Color(0.36, 0.84, 0.98), 4.8, 10.2, 0.56, 0.0, 1.70, 4.2, 0.10],
 	"signpost":          [Color(1.0, 0.66, 0.28), 5.2, 10.4, 0.64, 0.29, 1.45, 4.2, 0.12],
+	"clock_brazier":      [Color(1.0, 0.56, 0.22), 5.8, 11.2, 0.71, 0.0,  1.95, 4.8, 0.19],
+	"hourglass_torch":    [Color(1.0, 0.64, 0.26), 5.4, 10.6, 0.68, 0.0,  1.75, 4.4, 0.15],
+	"sundial_candelabra": [Color(1.0, 0.70, 0.34), 5.2, 10.4, 0.82, 0.0,  1.85, 4.4, 0.14],
+	"lunar_censer":       [Color(0.36, 0.84, 0.98), 5.0, 10.6, 0.55, 0.28, 1.75, 4.3, 0.12],
+	"astral_brazier":     [Color(0.36, 0.82, 0.98), 5.0, 10.8, 0.68, 0.0,  1.88, 4.6, 0.16],
+	"void_obelisk_lamp":  [Color(0.42, 0.78, 0.96), 4.6, 10.4, 0.79, 0.0,  1.78, 4.3, 0.11],
+	"star_candelabra":    [Color(0.56, 0.88, 1.0),  4.8, 10.6, 0.70, 0.0,  1.82, 4.5, 0.10],
+	"eclipse_brazier":    [Color(0.92, 0.36, 0.58), 5.2, 10.8, 0.72, 0.0,  1.92, 4.7, 0.17],
 }
 const BANK_MIN_SPACING_SQ := 56.25 # 7.5m between perimeter rim props
 const CORRIDOR_TORCH_SPACING_SQ := 90.25 # 9.5m between hallway torches
@@ -143,14 +152,31 @@ func _ready() -> void:
 		var terrace := stage.get_node("Door_to_b2") as Node3D
 		terrace.get_node("SunArch").hide()
 		_cutout(terrace, "portal", 3.55)
+		var landing := stage.get_node("Terrace") as Node3D
+		for side in [-1.0, 1.0]:
+			_cutout(landing, "sundial_candelabra", 1.15, Vector3(side * 3.35, 1.04, -6.5))
 		var arena := stage.get_node("Arena") as Node3D
 		for i in [2, 5, 7, 10]:
 			var axis := Vector3(sin(i * TAU / 12), 0, -cos(i * TAU / 12))
 			var marker_key := "obelisk" if i in [2, 10] else "gargoyle"
 			_cutout(arena, marker_key, 1.38 if marker_key == "obelisk" else 1.48, axis * 10.7)
+		var summit_lights := {
+			1: ["clock_brazier", 1.04],
+			3: ["hourglass_torch", 0.82],
+			4: ["sundial_candelabra", 1.12],
+			8: ["lunar_censer", 1.12],
+			9: ["star_candelabra", 1.00],
+			11: ["lunar_censer", 1.12],
+		}
+		for i: int in summit_lights:
+			var axis := Vector3(sin(i * TAU / 12), 0, -cos(i * TAU / 12))
+			var spec: Array = summit_lights[i]
+			_cutout(arena, str(spec[0]), float(spec[1]), axis * 10.85)
 		var dial := stage.get_node("Arena/Platform/Surface") as MeshInstance3D
 		dial.material_override.set_shader_parameter("summit_tiles", Art.GROUNDS)
 		dial.material_override.set_shader_parameter("tile_region", _rect(Art.FLOORS[_zone]))
+	if stage.scene_file_path.get_file() == "castle_b2.tscn":
+		_decorate_castle_b2_ascent(stage)
 	for node: Node3D in stage.find_children("*", "Node3D", true, false):
 		_dress(node)
 	if _time_castle:
@@ -239,8 +265,8 @@ func _gap(grid: GridMap, item: String, original: Mesh, ground: float) -> PlaneMe
 	mat.set_shader_parameter("floor_y", ground)
 	mat.set_shader_parameter("corner", item == "wall_corner")
 	if _zone == Art.Zone.CASTLE:
-		mat.set_shader_parameter("lip", Color("5c4b58"))
-		mat.set_shader_parameter("mist", Color("1f1826"))
+		mat.set_shader_parameter("lip", Color("38313e"))
+		mat.set_shader_parameter("mist", Color("100c18"))
 	_keep_sky_mask(mat, original.surface_get_material(0))
 	var plane := PlaneMesh.new()
 	# Narrow sections use their own thinner safety shapes. GridMap retains
@@ -305,7 +331,7 @@ func _repaint(grid: GridMap) -> void:
 			if corridor_wall and _zone != Art.Zone.GARDEN and _find_nearby_omni(foot, 9.5) == null and _far_enough(_corridor_torches, foot, CORRIDOR_TORCH_SPACING_SQ):
 				_corridor_torches.append(foot)
 				var t_key := _corridor_torch_key(grid, foot)
-				var t_width := 0.92 if t_key == "iron_brazier" else (0.84 if t_key == "gothic_candelabra" else 0.78)
+				var t_width := _fixture_width(t_key)
 				var torch_sprite := _cutout(root, t_key, t_width, root.to_local(foot + Vector3.UP * 0.04))
 				if _zone == Art.Zone.BASEMENT:
 					_tag_wall_visual_tree(torch_sprite, pos)
@@ -315,14 +341,53 @@ func _repaint(grid: GridMap) -> void:
 	grid.mesh_library = library
 
 
+func _fixture_width(key: String) -> float:
+	if CastleLights.CONFIG.has(key):
+		return float(CastleLights.CONFIG[key][8])
+	if key == "iron_brazier":
+		return 0.92
+	if key == "gothic_candelabra":
+		return 0.84
+	return 0.78
+
+
+func _decorate_castle_b2_ascent(stage: Node3D) -> void:
+	var sky := stage.get_node_or_null("SkyAscent") as Node3D
+	var ascent := stage.get_node_or_null("TowerAscent")
+	if sky == null or ascent == null:
+		return
+	var route: PackedVector3Array = ascent.route
+	if route.size() < 4:
+		return
+	var beacon_root := Node3D.new()
+	beacon_root.name = "AscentBeacons"
+	sky.add_child(beacon_root)
+	var keys := ["lunar_censer", "star_candelabra", "hourglass_torch", "lunar_censer"]
+	var last_at := Vector3(1e6, 1e6, 1e6)
+	var placed := 0
+	for i in range(1, route.size() - 1):
+		var pt := route[i]
+		if pt.distance_to(last_at) < 11.5:
+			continue
+		var side := -1.0 if (placed % 2) == 0 else 1.0
+		var pos := pt + Vector3(side * 2.2, 0.0, 0.0)
+		var key: String = keys[placed % keys.size()]
+		_cutout(beacon_root, key, _fixture_width(key), beacon_root.to_local(pos))
+		last_at = pt
+		placed += 1
+	var top := route[route.size() - 1]
+	for side in [-1.0, 1.0]:
+		_cutout(beacon_root, "lunar_censer", 1.12, beacon_root.to_local(top + Vector3(side * 3.1, 0.0, -1.6)))
+
+
 func _corridor_torch_key(grid: GridMap, at: Vector3) -> String:
 	var h := absi(int(round(at.x * 5.0)) * 23 + int(round(at.z * 5.0)) * 13)
 	if _time_castle:
 		if grid.find_parent("F2") != null:
-			return "cyan" if h % 2 == 0 else "gothic_candelabra"
-		return "amber" if h % 2 == 0 else "gothic_candelabra"
+			return ["lunar_censer", "cyan", "star_candelabra"][h % 3]
+		return ["clock_brazier", "hourglass_torch", "sundial_candelabra", "amber"][h % 4]
 	if _zone == Art.Zone.CASTLE:
-		return "gothic_candelabra" if h % 2 == 0 else "iron_brazier"
+		return ["clock_brazier", "sundial_candelabra", "hourglass_torch", "lunar_censer"][h % 4]
 	return "iron_brazier" if h % 3 != 0 else "gothic_candelabra"
 
 
@@ -524,9 +589,16 @@ func _dress(node: Node3D) -> void:
 			if not has_authored_light and _is_pure_visual_clutter(node) and not _far_enough(_clutter_points, foot, CLUTTER_MIN_SPACING_SQ):
 				return
 			_clutter_points.append(foot)
+			var th := absi(int(round(foot.x * 5.0)) * 19 + int(round(foot.z * 5.0)) * 11)
 			if _time_castle:
-				key = "amber" if _rng.randf() < 0.5 else "gothic_candelabra"
-				width = 0.86 if key == "gothic_candelabra" else width
+				if node.find_parent("F2") != null:
+					key = ["lunar_censer", "cyan", "star_candelabra"][th % 3]
+				else:
+					key = ["clock_brazier", "hourglass_torch", "sundial_candelabra", "amber"][th % 4]
+				width = _fixture_width(key)
+			elif _zone == Art.Zone.CASTLE:
+				key = ["clock_brazier", "sundial_candelabra", "hourglass_torch", "lunar_censer"][th % 4]
+				width = _fixture_width(key)
 			else:
 				key = "iron_brazier" if _rng.randf() < 0.6 else "gothic_candelabra"
 				width = 0.92 if key == "iron_brazier" else 0.84
@@ -553,7 +625,13 @@ func _dress(node: Node3D) -> void:
 func _cutout(parent: Node3D, key: String, width: float, pos := Vector3.ZERO) -> Sprite3D:
 	if key == "pillar" and _zone == Art.Zone.CASTLE:
 		key = "chained_column"
-	var texture := TimeArt.texture(key) if _time_castle and TimeArt.PARTS.has(key) else Art.prop(key)
+	var texture: Texture2D
+	if CastleLights.has(key):
+		texture = CastleLights.texture(key)
+	elif (_time_castle or _zone == Art.Zone.SUMMIT) and TimeArt.PARTS.has(key):
+		texture = TimeArt.texture(key)
+	else:
+		texture = Art.prop(key)
 	var sprite := _sprite(parent, texture, width, pos)
 	var shadow := Sprite3D.new()
 	shadow.texture = _shadow

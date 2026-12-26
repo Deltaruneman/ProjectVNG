@@ -25,6 +25,8 @@ static var _sheen_shader: Shader
 static var _last_hover_msec := 0
 static var _last_exp_msec := 0
 static var _exp_streak := 0
+static var _last_gold_msec := 0
+static var _gold_streak := 0
 static var _rng := RandomNumberGenerator.new()
 static var _rng_ready := false
 
@@ -76,6 +78,17 @@ static func play_exp_pickup(host: Node) -> void:
 	_last_exp_msec = now
 	var pitch := 1.0 + float(_exp_streak) * 0.06
 	play(host, "pickup", pitch, -6.5, "SFX")
+
+
+static func play_gold_pickup(host: Node) -> void:
+	var now := Time.get_ticks_msec()
+	if now - _last_gold_msec <= EXP_STREAK_WINDOW_MSEC:
+		_gold_streak = mini(_gold_streak + 1, 8)
+	else:
+		_gold_streak = 0
+	_last_gold_msec = now
+	var pitch := 1.0 + float(_gold_streak) * 0.055
+	play(host, "coin_pickup", pitch, -5.5, "SFX")
 
 
 static func attach_button(button: BaseButton, options: Dictionary = {}) -> void:
@@ -363,6 +376,13 @@ static func _sound_stream(kind: String) -> AudioStreamWAV:
 				[1567.98, 0.0, 0.07, 0.14],
 				[1174.66, 0.025, 0.10, 0.24],
 			], 0.135)
+		"coin_pickup":
+			stream = _synth_notes([
+				[987.77, 0.0, 0.065, 0.30],
+				[1975.53, 0.0, 0.045, 0.14],
+				[1318.51, 0.032, 0.11, 0.34],
+				[2637.02, 0.032, 0.085, 0.15],
+			], 0.16)
 		"cooldown_ready":
 			stream = _synth_notes([
 				[987.77, 0.0, 0.075, 0.20],

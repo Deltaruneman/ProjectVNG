@@ -1202,7 +1202,8 @@ func _build_character_tree() -> void:
 		["Chí mạng đòn thường", "%d%%" % roundi(player.melee_crit_chance() * 100)],
 		["Tốc chạy", "%.1f m/s" % player.movement_speed],
 		["Hồi lướt", "%.2f s" % player.dash_cooldown],
-		["Thời gian đỡ", "%.2f s" % player.parry_window],
+		["Cửa sổ phản thủ", "%.2f s" % player.parry_window],
+		["Giảm ST phòng thủ", "%d%%" % roundi(Player.DEFEND_DAMAGE_REDUCTION * 100.0)],
 	]
 	for idx in rows.size():
 		var pair: Array = rows[idx]

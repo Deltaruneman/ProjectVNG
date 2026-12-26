@@ -19,6 +19,7 @@ static var _sound_cache: Dictionary = {}
 static var _sfx_rng := RandomNumberGenerator.new()
 static var _sfx_rng_ready := false
 static var _last_exp_burst_msec := 0
+static var _last_gold_burst_msec := 0
 
 
 ## Loading uses the same caches as live combat; no temporary gameplay actors.
@@ -52,6 +53,9 @@ static func skill_hit(parent: Node3D, at: Vector3, form: String, direction: Vect
 
 
 static func _burst(parent: Node3D, id: String, at: Vector3, radius: float, speed: float, tint := Color.WHITE, start_time := 0.0) -> void:
+	if id == "ice/frost-nova":
+		_spawn_ground_pixelfx(parent, id, at, radius, speed, tint, start_time)
+		return
 	var effect := _spawn_pixelfx(parent, id, at, "", Vector3.ZERO, radius)
 	if effect:
 		var sprite := effect.get_child(0) as AnimatedSprite2D
@@ -59,6 +63,64 @@ static func _burst(parent: Node3D, id: String, at: Vector3, radius: float, speed
 		sprite.modulate = tint
 		if start_time > 0.0:
 			sprite.frame = int(start_time * sprite.sprite_frames.get_animation_speed("default"))
+
+
+static func _spawn_ground_pixelfx(parent: Node3D, id: String, at: Vector3, radius: float, speed: float = SKILL_VFX_SPEED_SCALE, tint := Color.WHITE, start_time := 0.0) -> AnimatedSprite3D:
+	if not is_instance_valid(parent) or not parent.is_inside_tree():
+		return null
+	var stage := parent.get_tree().current_scene as Node3D
+	var host: Node3D = stage if stage != null else parent
+	var frames := _load_pixelfx_frames(id)
+	if frames == null:
+		return null
+	var meta: Dictionary = _pixel_frames_cache.get(id + ":metadata", {}) as Dictionary
+	var frame_size: Array = meta.get("frameSize", [288, 288])
+	var pivot: Array = meta.get("pivot", [float(frame_size[0]) * 0.5, float(frame_size[1]) * 0.5])
+	var ground_pos := Vector3(at.x, at.y + 0.09, at.z)
+	var floor_normal := Vector3.UP
+	var world := parent.get_world_3d()
+	if world != null and world.direct_space_state != null:
+		var ray := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.65, at + Vector3.DOWN * 2.5, 1)
+		ray.collide_with_areas = false
+		var hit := world.direct_space_state.intersect_ray(ray)
+		if not hit.is_empty():
+			var hit_pos: Vector3 = hit.get("position", at)
+			var hit_n: Vector3 = hit.get("normal", Vector3.UP)
+			if hit_n.y > 0.65:
+				floor_normal = hit_n.normalized()
+				ground_pos = hit_pos + floor_normal * 0.09
+	var sprite := AnimatedSprite3D.new()
+	sprite.name = "GroundPixelFX_" + id.replace("/", "_")
+	sprite.sprite_frames = frames
+	sprite.animation = "default"
+	sprite.pixel_size = (radius * 2.0) / maxf(1.0, float(frame_size[0]) * 0.78)
+	sprite.centered = true
+	sprite.offset = Vector2(float(frame_size[0]) * 0.5 - float(pivot[0]), float(pivot[1]) - float(frame_size[1]) * 0.5)
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	sprite.shaded = false
+	sprite.no_depth_test = false
+	sprite.double_sided = true
+	sprite.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	sprite.render_priority = 1
+	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sprite.modulate = tint
+	sprite.speed_scale = speed
+	sprite.top_level = true
+	host.add_child(sprite)
+	sprite.global_position = ground_pos
+	var basis_x := Vector3.FORWARD.cross(floor_normal)
+	if basis_x.length_squared() < 0.001:
+		basis_x = Vector3.RIGHT
+	else:
+		basis_x = basis_x.normalized()
+	var basis_y := floor_normal.cross(basis_x).normalized()
+	sprite.global_basis = Basis(basis_x, basis_y, floor_normal)
+	if start_time > 0.0:
+		sprite.frame = int(start_time * frames.get_animation_speed("default"))
+	if not frames.get_animation_loop("default"):
+		sprite.animation_finished.connect(sprite.queue_free, CONNECT_ONE_SHOT)
+	sprite.play("default")
+	return sprite
 
 
 static func cast_aura(player: Node3D, form: String, duration: float, ultimate := false) -> void:
@@ -268,6 +330,118 @@ static func exp_pickup(player: Node3D) -> void:
 		sprite.speed_scale = 3.0
 
 
+static func gold_pickup(player: Node3D) -> void:
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		return
+	var now := Time.get_ticks_msec()
+	if now - _last_gold_burst_msec < 110:
+		return
+	_last_gold_burst_msec = now
+	var fx := _spawn_pixelfx(player, "pickups/gold-burst", player.global_position + Vector3.UP * 0.85, "", Vector3.ZERO, 0.72)
+	if fx != null:
+		fx.name = "GoldPickupBurst"
+		var sprite := fx.get_child(0) as AnimatedSprite2D
+		sprite.modulate = Color("ffe680")
+		sprite.speed_scale = 1.35
+
+
+static func enemy_cleave(parent: Node3D, at: Vector3, direction: Vector3, world_width: float = 3.4, tint: Color = Color.WHITE) -> AnimatedSprite3D:
+	if not is_instance_valid(parent) or not parent.is_inside_tree():
+		return null
+	var frames := _load_pixelfx_frames("melee/enemy-cleave")
+	if frames == null:
+		return null
+	var meta: Dictionary = _pixel_frames_cache.get("melee/enemy-cleave:metadata", {})
+	var frame_size: Array = meta.get("frameSize", [160, 128])
+	var pivot: Array = meta.get("pivot", [62, 64])
+	var stage := parent.get_tree().current_scene as Node3D
+	var host: Node3D = stage if stage != null else parent
+	var slash_sprite := AnimatedSprite3D.new()
+	slash_sprite.name = "EnemyCleaveFX"
+	slash_sprite.sprite_frames = frames
+	slash_sprite.pixel_size = world_width / maxf(1.0, float(frame_size[0]))
+	slash_sprite.offset = Vector2(float(frame_size[0]) * 0.5 - float(pivot[0]), float(pivot[1]) - float(frame_size[1]) * 0.5)
+	slash_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	slash_sprite.shaded = false
+	slash_sprite.double_sided = true
+	slash_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	slash_sprite.modulate = tint
+	slash_sprite.top_level = true
+	host.add_child(slash_sprite)
+	var flat_dir := Vector3(direction.x, 0.0, direction.z)
+	if flat_dir.length_squared() < 0.001:
+		flat_dir = Vector3.RIGHT
+	else:
+		flat_dir = flat_dir.normalized()
+	slash_sprite.global_position = at + flat_dir * 0.45
+	# Lay the wide cleave slightly tilted along the swing plane so it reads vividly in 2.5D top-down perspective.
+	var yaw := atan2(-flat_dir.z, flat_dir.x)
+	slash_sprite.rotation = Vector3(-deg_to_rad(72.0), yaw, 0.0)
+	slash_sprite.animation_finished.connect(slash_sprite.queue_free, CONNECT_ONE_SHOT)
+	slash_sprite.play("default")
+	return slash_sprite
+
+
+static func boss_fx(parent: Node3D, effect_id: String, at: Vector3, world_width: float, tint: Color = Color.WHITE, flat_ground: bool = false, speed: float = 1.0) -> AnimatedSprite3D:
+	if not is_instance_valid(parent) or not parent.is_inside_tree():
+		return null
+	var frames := _load_pixelfx_frames(effect_id)
+	if frames == null:
+		return null
+	var meta: Dictionary = _pixel_frames_cache.get(effect_id + ":metadata", {})
+	var frame_size: Array = meta.get("frameSize", [128, 128])
+	var pivot: Array = meta.get("pivot", [64, 64])
+	var stage := parent.get_tree().current_scene as Node3D
+	var host: Node3D = stage if stage != null else parent
+	var fx := AnimatedSprite3D.new()
+	fx.name = "BossFX_" + effect_id.get_file()
+	fx.sprite_frames = frames
+	fx.pixel_size = world_width / maxf(1.0, float(frame_size[0]))
+	fx.offset = Vector2(float(frame_size[0]) * 0.5 - float(pivot[0]), float(pivot[1]) - float(frame_size[1]) * 0.5)
+	fx.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	fx.shaded = false
+	fx.double_sided = true
+	fx.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fx.modulate = tint
+	fx.speed_scale = speed
+	fx.billboard = BaseMaterial3D.BILLBOARD_DISABLED if flat_ground else BaseMaterial3D.BILLBOARD_ENABLED
+	fx.top_level = true
+	host.add_child(fx)
+	fx.global_position = at
+	if flat_ground:
+		fx.rotation_degrees.x = -90.0
+	if not frames.get_animation_loop("default"):
+		fx.animation_finished.connect(fx.queue_free, CONNECT_ONE_SHOT)
+	fx.play("default")
+	return fx
+
+
+static func attach_pixelfx_sprite(host: Node3D, effect_id: String, world_width: float, offset_y: float = 0.0, tint: Color = Color.WHITE, billboard: bool = true) -> AnimatedSprite3D:
+	if not is_instance_valid(host):
+		return null
+	var frames := _load_pixelfx_frames(effect_id)
+	if frames == null:
+		return null
+	var meta: Dictionary = _pixel_frames_cache.get(effect_id + ":metadata", {})
+	var frame_size: Array = meta.get("frameSize", [64, 64])
+	var pivot: Array = meta.get("pivot", [32, 32])
+	var spr := AnimatedSprite3D.new()
+	spr.name = "PixelFXSprite_" + effect_id.get_file()
+	spr.sprite_frames = frames
+	spr.pixel_size = world_width / maxf(1.0, float(frame_size[0]))
+	spr.offset = Vector2(float(frame_size[0]) * 0.5 - float(pivot[0]), float(pivot[1]) - float(frame_size[1]) * 0.5)
+	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	spr.shaded = false
+	spr.double_sided = true
+	spr.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	spr.billboard = BaseMaterial3D.BILLBOARD_ENABLED if billboard else BaseMaterial3D.BILLBOARD_DISABLED
+	spr.modulate = tint
+	spr.position.y = offset_y
+	host.add_child(spr)
+	spr.play("default")
+	return spr
+
+
 static func level_up(player: Node3D) -> void:
 	if not is_instance_valid(player) or not player.is_inside_tree():
 		return
@@ -398,6 +572,105 @@ static func parry_success(player: Node3D, attacker: Node3D = null) -> Node2D:
 	return effect
 
 
+static func defend_perfect_wave(player: Node3D) -> void:
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		return
+	var stage := player.get_tree().current_scene as Node3D
+	if stage == null:
+		return
+	var frames := _load_pixelfx_frames("arcane/rune-shield-perfect")
+	if frames == null:
+		return
+	var meta: Dictionary = _pixel_frames_cache.get("arcane/rune-shield-perfect:metadata", {}) as Dictionary
+	var frame_size: Array = meta.get("frameSize", [160, 160])
+	var frame_w := maxf(1.0, float(frame_size[0]))
+	# Flat ground expanding golden ancient-rune shockwave ring.
+	var ground_wave := AnimatedSprite3D.new()
+	ground_wave.name = "DefendPerfectGroundWave"
+	ground_wave.sprite_frames = frames
+	ground_wave.pixel_size = 5.6 / frame_w
+	ground_wave.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	ground_wave.shaded = false
+	ground_wave.no_depth_test = false
+	ground_wave.double_sided = true
+	ground_wave.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	ground_wave.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	ground_wave.render_priority = 4
+	ground_wave.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ground_wave.speed_scale = 1.35
+	stage.add_child(ground_wave)
+	ground_wave.global_position = player.global_position + Vector3.UP * 0.14
+	ground_wave.animation_finished.connect(ground_wave.queue_free, CONNECT_ONE_SHOT)
+	ground_wave.play("default")
+	# Upright circular golden-rune flash around the caster.
+	var aura_wave := AnimatedSprite3D.new()
+	aura_wave.name = "DefendPerfectAuraWave"
+	aura_wave.sprite_frames = frames
+	aura_wave.pixel_size = 3.8 / frame_w
+	aura_wave.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	aura_wave.shaded = false
+	aura_wave.no_depth_test = false
+	aura_wave.double_sided = true
+	aura_wave.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	aura_wave.render_priority = 5
+	aura_wave.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	aura_wave.speed_scale = 1.45
+	stage.add_child(aura_wave)
+	aura_wave.global_position = player.global_position + Vector3.UP * 0.95
+	aura_wave.animation_finished.connect(aura_wave.queue_free, CONNECT_ONE_SHOT)
+	aura_wave.play("default")
+
+
+static func defend_block_impact(player: Node3D, attacker: Node3D = null) -> void:
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		return
+	var contact_dir := player.get_node("Direction").global_basis.z as Vector3
+	if is_instance_valid(attacker):
+		contact_dir = attacker.global_position - player.global_position
+	contact_dir.y = 0.0
+	if contact_dir.length_squared() < 0.001:
+		contact_dir = Vector3.MODEL_FRONT
+	contact_dir = contact_dir.normalized()
+	var contact := player.global_position + Vector3.UP * 0.95 + contact_dir * 0.85
+	var fx := _spawn_pixelfx(player, "impacts/hit-spark", contact, "ice", contact_dir, 0.72)
+	if fx != null:
+		fx.name = "DefendBlockSpark"
+		var sp := fx.get_child(0) as AnimatedSprite2D
+		sp.modulate = Color("86ebff")
+		sp.speed_scale = 1.8
+	play_skill_sound(player, "defend_block")
+
+
+static func defend_shield_break(player: Node3D) -> void:
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		return
+	play_skill_sound(player, "defend_break")
+	var stage := player.get_tree().current_scene as Node3D
+	if stage == null:
+		return
+	var frames := _load_pixelfx_frames("arcane/rune-shield-break")
+	if frames == null:
+		return
+	var meta: Dictionary = _pixel_frames_cache.get("arcane/rune-shield-break:metadata", {}) as Dictionary
+	var frame_size: Array = meta.get("frameSize", [128, 128])
+	var shatter := AnimatedSprite3D.new()
+	shatter.name = "DefendShieldBreakFX"
+	shatter.sprite_frames = frames
+	shatter.pixel_size = 3.0 / maxf(1.0, float(frame_size[0]))
+	shatter.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	shatter.shaded = false
+	shatter.no_depth_test = false
+	shatter.double_sided = true
+	shatter.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	shatter.render_priority = 5
+	shatter.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shatter.speed_scale = 1.25
+	stage.add_child(shatter)
+	shatter.global_position = player.global_position + Vector3.UP * 0.95
+	shatter.animation_finished.connect(shatter.queue_free, CONNECT_ONE_SHOT)
+	shatter.play("default")
+
+
 static func play_pvfx(parent: Node3D, effect_id: String, position: Vector3, world_half_extent: float, tint: Color = Color.WHITE, direction: Vector3 = Vector3.ZERO, loop_duration: float = 0.0) -> Node2D:
 	return _spawn_pvfx(parent, effect_id, position, world_half_extent, tint, direction, loop_duration)
 
@@ -411,11 +684,13 @@ static func charge(parent: Node3D, position: Vector3, form: String, scale: float
 
 
 static func circle_burst(parent: Node3D, position: Vector3, form: String, radius: float) -> Node2D:
+	if form == "ice":
+		_spawn_ground_pixelfx(parent, "ice/frost-nova", position, radius, SKILL_VFX_SPEED_SCALE)
+		return null
 	var effect_id := "nature/leaf-storm"
 	var duration := 2.4
 	match form:
 		"fire": effect_id = "fire/fire-ring"
-		"ice": effect_id = "ice/frost-nova"
 		"lightning": effect_id = "lightning/thunderclap"
 		_: duration = clampf(0.8 + radius * 0.08, 1.0, 2.4)
 	return _spawn_pixelfx(parent, effect_id, position, form, Vector3.ZERO, radius, duration)
@@ -562,9 +837,20 @@ static func play_skill_sound(parent: Node3D, skill_id: String, pitch_offset: flo
 		"enemy_hit":
 			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 2.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 3.ogg"])
 			volume_db = -7.5
-		"parry_success":
+		"parry_success", "defend_perfect":
 			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Parry 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Parry 2.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Parry 3.ogg"])
 			volume_db = -1.5
+		"defend_raise":
+			relative_path = "Spells/Ice Wall 1.ogg"
+			pitch_scale = 1.38
+			volume_db = -9.5
+		"defend_block":
+			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Blocked 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Blocked 2.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Blocked 3.ogg"])
+			volume_db = -3.0
+		"defend_break":
+			relative_path = "Spells/Ice Freeze 1.ogg"
+			pitch_scale = 0.78
+			volume_db = -2.5
 		"dash":
 			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Unsheath 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Unsheath 2.ogg"])
 			pitch_scale = 1.1

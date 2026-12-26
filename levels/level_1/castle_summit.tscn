@@ -13,10 +13,10 @@
 [ext_resource type="Script" uid="uid://r5ha3y07e5ok" path="res://levels/level_1/castle_b2/summit_landing.gd" id="stage"]
 
 [sub_resource type="ProceduralSkyMaterial" id="dawn"]
-sky_top_color = Color(0.25, 0.43, 0.69, 1)
-sky_horizon_color = Color(0.86, 0.71, 0.61, 1)
-ground_bottom_color = Color(0.26, 0.26, 0.43, 1)
-ground_horizon_color = Color(0.71, 0.67, 0.77, 1)
+sky_top_color = Color(0.04, 0.05, 0.11, 1)
+sky_horizon_color = Color(0.14, 0.12, 0.22, 1)
+ground_bottom_color = Color(0.025, 0.025, 0.055, 1)
+ground_horizon_color = Color(0.09, 0.08, 0.15, 1)
 
 [sub_resource type="Sky" id="sky"]
 sky_material = SubResource("dawn")
@@ -34,9 +34,9 @@ size = Vector3(8, 0.55, 8.05)
 [sub_resource type="ShaderMaterial" id="court_stone"]
 render_priority = 0
 shader = ExtResource("dial_surface")
-shader_parameter/stone_tint = Color(0.49, 0.41, 0.34, 1)
-shader_parameter/day_tint = Color(0.47, 0.39, 0.33, 1)
-shader_parameter/night_tint = Color(0.25, 0.27, 0.41, 1)
+shader_parameter/stone_tint = Color(0.28, 0.24, 0.24, 1)
+shader_parameter/day_tint = Color(0.28, 0.24, 0.24, 1)
+shader_parameter/night_tint = Color(0.14, 0.16, 0.26, 1)
 shader_parameter/clock_normal = Vector2(1, 0)
 shader_parameter/chaos_amount = 0.0
 
@@ -51,8 +51,8 @@ height = 0.62
 radius = 10.72
 
 [sub_resource type="StandardMaterial3D" id="dial_brass"]
-albedo_color = Color(0.62, 0.43, 0.25, 1)
-roughness = 0.67
+albedo_color = Color(0.45, 0.32, 0.18, 1)
+roughness = 0.72
 
 [sub_resource type="TorusMesh" id="dial_outer"]
 material = SubResource("dial_brass")

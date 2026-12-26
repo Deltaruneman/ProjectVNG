@@ -107,11 +107,11 @@ func _update(delta: float) -> void:
 	if control_dash():
 		return
 	_parry_buffer = maxf(0.0, _parry_buffer - delta)
-	if Input.is_action_just_pressed("parry"):
+	if Input.is_action_just_pressed("defend"):
 		_parry_buffer = PARRY_BUFFER_SECONDS
 	if _parry_buffer > 0.0 and (_phase != PHASE_CAST or _elapsed > _cast_duration * 0.55):
 		_parry_buffer = 0.0
-		if control_parry(true):
+		if control_defend(true):
 			return
 
 	match _phase:

@@ -9,7 +9,8 @@ const PIXEL_EFFECTS := [
 	"lightning/zap-hit", "lightning/lightning-strike", "lightning/thunderclap",
 	"impacts/hit-spark", "impacts/impact-frame", "impacts/parry",
 	"spawn/poof", "spawn/soul-rise", "spawn/respawn-beam", "pickups/collect-burst",
-	"arcane/spell-charge", "ice/frost-nova", "lightning/electrified", "status/slowed",
+	"arcane/spell-charge", "arcane/rune-shield", "arcane/rune-ground", "arcane/rune-shield-perfect", "arcane/rune-shield-break",
+	"ice/frost-nova", "lightning/electrified", "status/slowed",
 	"projectiles/orb-white", "projectiles/orb-fire", "projectiles/orb-ice", "projectiles/orb-lightning",
 ]
 const PVFX_EFFECTS := [
@@ -26,7 +27,9 @@ const SOUNDS := [
 	"Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 1.ogg",
 	"Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 2.ogg",
 	"Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 3.ogg",
-	"Attacks/Sword Attacks Hits and Blocks/Sword Parry 1.ogg", "Chopping and Mining/chop 1.ogg",
+	"Attacks/Sword Attacks Hits and Blocks/Sword Parry 1.ogg",
+	"Attacks/Sword Attacks Hits and Blocks/Sword Blocked 1.ogg",
+	"Chopping and Mining/chop 1.ogg",
 	"Spells/Spell Impact 1.ogg", "Spells/Spell Impact 2.ogg", "Spells/Spell Impact 3.ogg",
 	"Spells/Fireball 1.ogg", "Spells/Fireball 3.ogg", "Spells/Firespray 1.ogg",
 	"Spells/Ice Throw 1.ogg", "Spells/Ice Freeze 1.ogg", "Spells/Ice Wall 1.ogg",

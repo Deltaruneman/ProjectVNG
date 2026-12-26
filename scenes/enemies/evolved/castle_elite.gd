@@ -94,6 +94,8 @@ func _physics_process(delta: float) -> void:
 		if windup_remaining<=0:_start_strike()
 	elif state in [&"attack",&"attack2"]:
 		stop_horizontal()
+		if is_instance_valid(_warning):
+			_warning.advance(delta)
 		if _dash_remaining>0:
 			_dash_remaining=maxf(0,_dash_remaining-delta)
 			_move_safely(locked_direction,_dash_speed,delta)
@@ -123,7 +125,7 @@ func _decide(delta: float) -> void:
 	var ranged:=uses_ranged_detection()
 	var camera:=get_viewport().get_camera_3d()
 	var in_view:=camera==null or camera.is_position_in_frustum(global_position+Vector3.UP)
-	var reach:=attack_range if ranged else 6.0
+	var reach:=attack_range if ranged else 7.8
 	if cooldown<=0 and distance<=reach and combat_line_clear(found_player.global_position) and _attack_slot_available():
 		if in_view:
 			if archetype=="warrior":
@@ -172,7 +174,7 @@ func begin_action(next_action: String) -> void:
 	locked_target=found_player.global_position
 	locked_direction=Vector3(locked_target.x-global_position.x,0,locked_target.z-global_position.z).normalized()
 	if locked_direction.is_zero_approx():locked_direction=Vector3.FORWARD
-	windup_remaining=0.60 if action in ["sun_lance","solar_marks","bone_trap","nova"] else (0.52 if action in ["charge","lunar_lunge","crescent_wave"] else 0.36)
+	windup_remaining=0.56 if action in ["sun_lance","solar_marks","bone_trap","nova"] else (0.42 if action in ["charge","lunar_lunge","crescent_wave"] else 0.28)
 	_impact_fired=true
 	stop_horizontal()
 	anim_player.speed_scale=1.0
@@ -181,38 +183,52 @@ func begin_action(next_action: String) -> void:
 	anim_player.pause()
 	_warning=TELEGRAPH.new()
 	add_child(_warning)
+	_warning.top_level=true
 	var tint:=_tint()
-	var depth:=6.0 if action in ["charge","lunar_lunge"] else attack_range
+	var depth:=7.8 if action in ["charge","lunar_lunge"] else attack_range
+	var yaw:=atan2(locked_direction.x,locked_direction.z)
 	if action in ["bone_trap","solar_marks"]:
 		_warning.setup_ring(1.6,tint)
-		_warning.global_position=locked_target+Vector3.UP*0.05
+		_warning.global_transform=Transform3D(Basis.IDENTITY,locked_target+Vector3.UP*0.05)
 	elif action=="nova":
 		_warning.setup_ring(3.0,tint)
-		_warning.position=Vector3.UP*0.05
+		_warning.global_transform=Transform3D(Basis.IDENTITY,_cast_origin+Vector3.UP*0.05)
 	elif action in ["bone_fan","crescent_wave"]:
 		_warning.setup_sector(11.0 if archetype=="mage" else 9.0,deg_to_rad(45.0 if archetype=="mage" else 30.0),tint)
-		_warning.position=Vector3.UP*0.05
-		_warning.rotation.y=atan2(locked_direction.x,locked_direction.z)
+		_warning.global_transform=Transform3D(Basis(Vector3.UP,yaw),_cast_origin+Vector3.UP*0.05)
 	elif action in ["cleave","lunar_sweep"]:
-		_warning.setup_sector(attack_range,deg_to_rad(75 if action=="lunar_sweep" else 60),tint)
-		_warning.position=Vector3.UP*0.05
-		_warning.rotation.y=atan2(locked_direction.x,locked_direction.z)
+		_warning.setup_sector(attack_range*1.12,deg_to_rad(90 if action=="lunar_sweep" else 80),tint)
+		_warning.global_transform=Transform3D(Basis(Vector3.UP,yaw),_cast_origin+Vector3.UP*0.05)
 	else:
-		var width:=1.1 if action=="sun_lance" else 1.2
+		var width:=1.1 if action=="sun_lance" else 1.6
 		_warning.setup_rectangle(width,depth,tint)
-		_warning.position=locked_direction*depth*0.5+Vector3.UP*0.05
-		_warning.rotation.y=atan2(locked_direction.x,locked_direction.z)
-	_warning.set_duration(windup_remaining)
+		_warning.global_transform=Transform3D(Basis(Vector3.UP,yaw),_cast_origin+locked_direction*depth*0.5+Vector3.UP*0.05)
+	_warning.set_duration(windup_remaining+_strike_impact_delay())
 	Spell.play(self,Spell.CHARGE,global_position+Vector3.UP*1.1+locked_direction*0.5,2.6,tint,windup_remaining)
 
+func _strike_impact_delay() -> float:
+	var clip_name:=&"attack2" if archetype=="lunar" and action in ["lunar_sweep","crescent_wave"] else &"attack"
+	if anim_player==null or not anim_player.has_animation(clip_name):
+		return 0.0
+	var clip:=anim_player.get_animation(clip_name)
+	var impact:=clip.length
+	for track in clip.get_track_count():
+		if clip.track_get_type(track)!=Animation.TYPE_METHOD:
+			continue
+		for key in clip.track_get_key_count(track):
+			var event:Variant=clip.track_get_key_value(track,key)
+			if event is Dictionary and event.get("method")==&"attack":
+				impact=minf(impact,clip.track_get_key_time(track,key))
+	var spd:=1.35 if archetype=="warrior" else (1.28 if archetype=="lunar" else 1.0)
+	return impact/maxf(spd,0.01)
+
 func _start_strike() -> void:
-	_clear_warning()
 	state=&"attack2" if archetype=="lunar" and action in ["lunar_sweep","crescent_wave"] else &"attack"
 	_impact_fired=false
-	anim_player.speed_scale=1.25 if archetype=="warrior" else (1.15 if archetype=="lunar" else 1.0)
+	anim_player.speed_scale=1.35 if archetype=="warrior" else (1.28 if archetype=="lunar" else 1.0)
 	anim_player.play(state)
-	_dash_remaining=0.24 if action in ["charge","lunar_lunge"] else 0.0
-	_dash_speed=(12.0 if archetype=="warrior" else 10.0)*float(get_meta("phase_dash_scale",1.0))
+	_dash_remaining=0.34 if action in ["charge","lunar_lunge"] else 0.0
+	_dash_speed=(15.5 if archetype=="warrior" else 13.5)*float(get_meta("phase_dash_scale",1.0))
 
 func show_attack_parry_cue(weapon_pixel: Vector2, impact_time: float) -> void:
 	if action != "crescent_wave" or is_heavy_attacking():
@@ -224,6 +240,7 @@ func show_attack_parry_cue(weapon_pixel: Vector2, impact_time: float) -> void:
 func attack() -> void:
 	if state not in [&"attack",&"attack2"] or _impact_fired or health<=0 or is_skill_frozen() or _skill_stun_running:return
 	_impact_fired=true
+	_clear_warning()
 	if uses_ranged_detection() and not can_cast_at(found_player,attack_range):return
 	impacts+=1
 	var point := global_position + Vector3.UP * 0.7
@@ -243,9 +260,15 @@ func attack() -> void:
 			for index in 3:_trap(locked_target+side*float(index-1)*2.7,1.45,float(index)*0.18)
 		"sun_lance":_hit_shape("line",attack_range,1.1);_show_line_flash(attack_range,1.1)
 		"nova":_hit_shape("circle",3.0,0);_show_circle_flash(3.0)
-		"charge","lunar_lunge":_hit_shape("charge",6.0,1.2)
-		"lunar_sweep":_hit_shape("cone",attack_range,cos(deg_to_rad(75.0)))
-		_:_hit_shape("cone",attack_range,cos(deg_to_rad(60.0)))
+		"charge","lunar_lunge":
+			BattleFX.enemy_cleave(self, global_position + Vector3.UP * 1.0, locked_direction, attack_range * 1.65, _tint())
+			_hit_shape("charge",7.8,1.6)
+		"lunar_sweep":
+			BattleFX.enemy_cleave(self, global_position + Vector3.UP * 1.0, locked_direction, attack_range * 1.65, _tint())
+			_hit_shape("cone",attack_range*1.12,cos(deg_to_rad(90.0)))
+		_:
+			BattleFX.enemy_cleave(self, global_position + Vector3.UP * 1.0, locked_direction, attack_range * 1.6, _tint())
+			_hit_shape("cone",attack_range*1.12,cos(deg_to_rad(80.0)))
 
 func _hit_shape(shape: String,reach: float,width_or_dot: float) -> void:
 	if not _valid_target() or not combat_line_clear(found_player.global_position):return
@@ -345,12 +368,13 @@ func _on_animation_finished(animation: StringName) -> void:
 		if animation==&"death":queue_free()
 		return
 	if animation in [&"attack",&"attack2"] and state in [&"attack",&"attack2"]:
+		_clear_warning()
 		if archetype=="warrior" and action=="cleave" and _combo_remaining>1 and _valid_target():
 			_combo_remaining-=1
 			begin_action("cleave")
 			return
 		state=&"recover"
-		recovery_remaining=0.55 if archetype in ["warrior","lunar"] else 0.4
+		recovery_remaining=0.36 if archetype in ["warrior","lunar"] else 0.34
 		cooldown=attack_cooldown
 		anim_player.speed_scale=1.0
 		anim_player.play("idle")

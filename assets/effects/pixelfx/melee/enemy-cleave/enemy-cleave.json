@@ -1,0 +1,26 @@
+{
+  "frames": [
+    { "filename": "enemy-cleave 0", "frame": { "x": 0, "y": 0, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 1", "frame": { "x": 160, "y": 0, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 2", "frame": { "x": 320, "y": 0, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 3", "frame": { "x": 480, "y": 0, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 4", "frame": { "x": 0, "y": 128, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 5", "frame": { "x": 160, "y": 128, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 6", "frame": { "x": 320, "y": 128, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 7", "frame": { "x": 480, "y": 128, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 8", "frame": { "x": 0, "y": 256, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 9", "frame": { "x": 160, "y": 256, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 10", "frame": { "x": 320, "y": 256, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 },
+    { "filename": "enemy-cleave 11", "frame": { "x": 480, "y": 256, "w": 160, "h": 128 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 160, "h": 128 }, "sourceSize": { "w": 160, "h": 128 }, "duration": 36 }
+  ],
+  "meta": {
+    "app": "ProjectVNG PickupAndBossAssetGen",
+    "version": "1",
+    "image": "enemy-cleave.png",
+    "format": "RGBA8888",
+    "size": { "w": 640, "h": 384 },
+    "scale": "1",
+    "frameTags": [{ "name": "enemy-cleave", "from": 0, "to": 11, "direction": "forward" }],
+    "pixelfx": { "id": "melee/enemy-cleave", "name": "Melee Enemy Wide Cleave", "fps": 28, "loop": false, "frames": 12, "frameSize": [160, 128], "pivot": [62, 64], "columns": 4 }
+  }
+}

@@ -8,15 +8,8 @@ const PLAYER_LIGHT_RANGE := 10.2
 const PLAYER_LIGHT_DAY_ENERGY := 3.5
 const PLAYER_LIGHT_NIGHT_ENERGY := 4.7
 const PLAYER_LIGHT_COLOR := Color(1.0, 0.86, 0.68)
-const NO_PLAYER_GLOW_STAGES := [
-	"castle.tscn",
-	"castle_b2.tscn",
-	"castle_summit.tscn",
-	"space_castle.tscn",
-	"space_archive.tscn",
-	"space_bastion.tscn",
-	"space_throne.tscn",
-]
+const SPACE_PLAYER_LIGHT_COLOR := Color(0.84, 0.90, 1.0)
+const NO_PLAYER_GLOW_STAGES: Array[String] = []
 const SHADOW_SHADER_CODE := """
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
@@ -64,10 +57,19 @@ func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 
 
+var _player_light_tint := PLAYER_LIGHT_COLOR
+
+
 func _has_player_glow() -> bool:
 	if not is_instance_valid(stage):
 		return false
 	return stage.scene_file_path.get_file() not in NO_PLAYER_GLOW_STAGES
+
+
+func _resolve_player_light_color() -> Color:
+	if is_instance_valid(stage) and stage.scene_file_path.get_file().begins_with("space_"):
+		return SPACE_PLAYER_LIGHT_COLOR
+	return PLAYER_LIGHT_COLOR
 
 
 func _setup_player_lighting() -> void:
@@ -81,10 +83,11 @@ func _setup_player_lighting() -> void:
 		blade_sprite.double_sided = true
 	if not _has_player_glow():
 		return
+	_player_light_tint = _resolve_player_light_color()
 	player_light = OmniLight3D.new()
 	player_light.name = "PlayerAuraLight"
 	player_light.position = Vector3(0.0, 2.25, 0.55)
-	player_light.light_color = PLAYER_LIGHT_COLOR
+	player_light.light_color = _player_light_tint
 	player_light.omni_range = PLAYER_LIGHT_RANGE
 	player_light.omni_attenuation = 1.45
 	player_light.shadow_enabled = false
@@ -102,9 +105,9 @@ func _setup_player_lighting() -> void:
 	grad.gradient = Gradient.new()
 	grad.gradient.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
 	grad.gradient.colors = PackedColorArray([
-		Color(1.0, 0.88, 0.68, 0.24),
-		Color(1.0, 0.76, 0.48, 0.09),
-		Color(1.0, 0.68, 0.36, 0.0),
+		Color(_player_light_tint.r, _player_light_tint.g, _player_light_tint.b, 0.24),
+		Color(_player_light_tint.r, _player_light_tint.g * 0.88, _player_light_tint.b * 0.72, 0.09),
+		Color(_player_light_tint.r, _player_light_tint.g * 0.78, _player_light_tint.b * 0.54, 0.0),
 	])
 	_player_pool = Sprite3D.new()
 	_player_pool.name = "PlayerLightPool"
@@ -118,7 +121,7 @@ func _setup_player_lighting() -> void:
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	mat.albedo_texture = grad
-	mat.albedo_color = Color(1.0, 0.88, 0.68, 0.78 if night else 0.56)
+	mat.albedo_color = Color(_player_light_tint.r, _player_light_tint.g, _player_light_tint.b, 0.78 if night else 0.56)
 	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_player_pool.material_override = mat
@@ -253,7 +256,7 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(_player_pool):
 		var pmat := _player_pool.material_override as StandardMaterial3D
 		if pmat != null:
-			pmat.albedo_color = Color(1.0, 0.88, 0.68, (0.78 if night else 0.56) * (1.0 + 0.05 * sin(_time * 2.6)))
+			pmat.albedo_color = Color(_player_light_tint.r, _player_light_tint.g, _player_light_tint.b, (0.78 if night else 0.56) * (1.0 + 0.05 * sin(_time * 2.6)))
 
 	var has_player_light := is_instance_valid(player_light)
 	var player_pos := player.global_position

@@ -79,6 +79,39 @@ static func show_heal(actor: Node3D, healed_amount: float) -> void:
 	label._process(0.0)
 
 
+static func show_callout(actor: Node3D, text_label: String, tint: Color, outline: Color = Color("161224"), emphasized := false) -> void:
+	if text_label.is_empty() or not is_instance_valid(actor) or not actor.is_inside_tree() or not actor.is_visible_in_tree():
+		return
+	var scene := actor.get_tree().current_scene
+	var camera := actor.get_viewport().get_camera_3d()
+	if scene == null or camera == null:
+		return
+	var point := actor.global_position + Vector3.UP * 2.25
+	var sprite := actor.get_node_or_null("Sprite3D") as Sprite3D
+	if sprite != null:
+		point = sprite.to_global(Vector3(0.0, sprite.get_aabb().end.y + 0.45, 0.0))
+	if camera.is_position_behind(point):
+		return
+	var layer := _ensure_layer(scene)
+	var live := actor.get_tree().get_nodes_in_group(GROUP)
+	if live.size() >= MAX_NUMBERS:
+		live[0].free()
+	var label := new()
+	label.name = "CombatCallout"
+	label.is_critical = emphasized
+	label.is_heal = not emphasized
+	label.text = text_label
+	label.anchor = point
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", 14 if emphasized else 11)
+	label.add_theme_color_override("font_color", tint)
+	label.add_theme_color_override("font_outline_color", outline)
+	label.add_theme_constant_override("outline_size", 3 if emphasized else 2)
+	layer.add_child(label)
+	label.add_to_group(GROUP)
+	label._process(0.0)
+
+
 static func _ensure_layer(scene: Node) -> CanvasLayer:
 	var layer := scene.get_node_or_null("CombatDamageNumbers") as CanvasLayer
 	if layer == null:

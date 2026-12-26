@@ -92,20 +92,29 @@ func _build() -> void:
 		slab.position = Vector3(at.x,1,at.y)
 		$Islands.add_child(slab)
 		ARCH.body($Islands,Vector3(at.x,0.7,at.y),Vector3(rect.size.x,0.6,rect.size.y))
-		ARCH.box($Islands,Vector3(at.x,0.35,at.y),Vector3(rect.size.x,0.7,rect.size.y),Color("34254c"))
+		ARCH.box($Islands,Vector3(at.x,0.35,at.y),Vector3(rect.size.x,0.7,rect.size.y),Color("120e1d"))
 	for cell: Vector2i in cells:
 		for edge in [Vector2i(2,0),Vector2i(-2,0),Vector2i(0,2),Vector2i(0,-2)]:
 			if cells.has(cell+edge): continue
 			var at := Vector3(cell.x+1+edge.x*0.5,5,cell.y+1+edge.y*0.5)
 			ARCH.body($Islands,at,Vector3(0.18 if edge.x else 2.0,9,0.18 if edge.y else 2.0))
+	for side in [-1, 1]:
+		Art.fixture($Islands, "star_candelabra", Vector3(side * 6.4, 1.0, 31.4))
+		Art.fixture($Islands, "void_obelisk_lamp", Vector3(side * 3.4, 1.0, 39.2))
+		Art.ruin_rim($Islands, Vector3(side * 7.1, 1.0, 40.4), 0.90, region * 7 + side + 2)
+	var room_lamps := ["astral_brazier", "star_candelabra", "void_obelisk_lamp", "eclipse_brazier"]
 	for i in data.rooms.size():
 		var room: Rect2 = data.rooms[i]
 		var center := room.get_center()
 		_label(Vector3(center.x,1,room.end.y-1),data.labels[i+1])
+		var lamp_key: String = "eclipse_brazier" if region == 2 and i % 2 == 1 else room_lamps[(region + i) % room_lamps.size()]
 		for side in [-1,1]:
 			var at := Vector3(center.x+side*(room.size.x/2-1.4),1,room.position.y+1.3)
 			Art.prop($Islands,"spire" if region==2 else "crystal",at,2.3)
 			ARCH.body($Islands,at+Vector3.UP*0.55,Vector3(1.1,1.1,0.7))
+			var lamp_at := Vector3(center.x + side * (room.size.x * 0.5 - 1.3), 1.0, room.end.y - 1.5)
+			Art.fixture($Islands, lamp_key, lamp_at)
+		Art.ruin_rim($Islands, Vector3(room.position.x + 1.2, 1.0, room.position.y + room.size.y * 0.5), 0.88, region * 11 + i)
 	Art.prop($Islands,"planet",Vector3(-43,-3,10),11)
 	Art.prop($Islands,"isle",Vector3(42,-2,-16),10)
 	$WestCheckpoint.position = Vector3(-5,1,35)
@@ -120,7 +129,7 @@ func _label(at: Vector3, title: String) -> void:
 	label.font_size = 28
 	label.pixel_size = 0.012
 	label.outline_size = 10
-	label.modulate = Color("b1e6ff")
+	label.modulate = Color("b5c4d6")
 	$Islands.add_child(label)
 
 
@@ -147,6 +156,8 @@ func _doors() -> void:
 	add_child(_exit)
 	_exit.get_node("Spawn").position = Vector3(0,0,4)
 	Art.prop($Islands,"arch",_exit.position,3.4)
+	for side in [-1, 1]:
+		Art.fixture($Islands, "eclipse_brazier" if region == 2 else "void_obelisk_lamp", _exit.position + Vector3(side * 3.1, 0.0, 1.4))
 	_label(_exit.position+Vector3(0,3.8,0),data.labels[-1])
 
 

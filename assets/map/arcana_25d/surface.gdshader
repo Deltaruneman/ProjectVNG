@@ -30,14 +30,14 @@ void fragment() {
 	vec3 color = texture(sheet, pixel / vec2(textureSize(sheet, 0))).rgb;
 	if (deck_theme > 0) {
 		bool solar = deck_theme == 1;
-		color *= solar ? vec3(0.90, 0.82, 0.78) : vec3(0.66, 0.74, 0.90);
+		color *= solar ? vec3(0.76, 0.69, 0.67) : vec3(0.58, 0.66, 0.82);
 		// Paired tarnished bronze strips and small diamond rivets flank the main aisles.
 		vec2 p = world.xz - vec2(90.0, 32.0);
 		vec2 lane = abs(p) - vec2(3.65, 5.85);
 		float border = min(abs(lane.y), abs(lane.x));
 		float along = abs(lane.y) < abs(lane.x) ? p.x : p.y;
 		float rivet = abs(mod(along + 1.0, 2.0) - 1.0) + border;
-		vec3 brass = solar ? vec3(0.62, 0.44, 0.24) : vec3(0.34, 0.50, 0.58);
+		vec3 brass = solar ? vec3(0.50, 0.36, 0.20) : vec3(0.28, 0.44, 0.52);
 		if (rivet < 0.18) color = mix(color, brass, 0.60);
 		else if (abs(border - 0.085) < 0.029) color = mix(color, brass, 0.30);
 		// Graduated chapter ring around the central dial, like a weathered clock bezel.
@@ -87,6 +87,9 @@ void fragment() {
 	if (garden || soil) {
 		ALBEDO = color * 0.72;
 		EMISSION = color * 0.32;
+	} else if (deck_theme > 0) {
+		ALBEDO = color * 0.84;
+		EMISSION = color * 0.14;
 	} else {
 		ALBEDO = color * 0.80;
 		EMISSION = color * 0.24;

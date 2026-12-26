@@ -5,6 +5,99 @@ Consolidated from the cumulative implementation log and the complete basement un
 
 # Implementation changelog
 
+## Combined Commit Record — Dark-Gothic Time/Space Castle Overhaul + Pre-Existing Working-Tree Defend & Combat/Loot/Enemy Changes (2026-12-26)
+
+Per explicit user instruction to commit all current working-tree changes together, this commit bundles:
+1. **Verified in this session**: Dark-Gothic Time Castle & Space Castle atmosphere overhaul, regenerated atlases (`time_castle.png`, `space.png`, `horizons.png` Bands 2–3, `castle_lights.png`), shaded floors/stairs, nocturnal B2 Sky Ascent & Summit lighting, 8 new gothic light-source fixtures, and Basement player glow restored across all Time Castle & Space Castle stages (detailed in the two entries directly below; `tests/dark_time_space_atmosphere_check.tscn`: **44/44 PASS, 0 FAIL**; `tests/space_regions_check.tscn -- boss-only`: **47/47 PASS, 0 FAIL**).
+2. **Pre-existing working-tree Defend overhaul**: recorded in the `Defend Overhaul (Replacing Parry)` entry below (not re-run in this session).
+3. **Pre-existing working-tree combat/enemy/boss/loot/wave changes (not independently re-verified in this session)**:
+   - Pickups & loot: `levels/objects/experience_point/{gold_coin.{gd,gd.uid,tscn},chest_pickup.gd,exp_point.gd,floor_clear_chest.gd}`, `assets/effects/pixelfx/pickups/{exp-orb,gold-burst,gold-coin}/`, `assets/ui/arcana/{icon-exp-orb,icon-gold-coin}.png*`, `tools/generate_pickup_and_boss_assets.ps1`.
+   - Boss/enemy/miniboss balance, hazards & VFX: `scenes/enemies/arcane/{boss_hazard.{gd,gd.uid},arcane_enemy.gd,evil_wizard_2.tscn,necromancer.tscn,necromancer_anims.tres,undead_executioner.tscn,undead_executioner_anims.tres}`, `scenes/enemies/demon_slime/{animations.gd,demon_slime.gd,demon_slime.tscn}`, `scenes/enemies/evolved/{castle_elite.gd,castle_grandwarrior.tscn,castle_lunar.tscn}`, `scenes/enemies/skeleton/{skeleton.gd,skeleton_warrior.tscn}`, `scenes/enemies/enemy_tactics.gd`, `scripts/enemy.gd`, `assets/effects/pixelfx/{bosses/,melee/enemy-cleave/,ice/frost-nova/*}`, `tools/generate_ice_frost_nova.ps1`, `tests/balance_miniboss_loot_check.{gd,gd.uid,tscn}`.
+   - Wave/layout updates & Godot Editor metadata: `levels/objects/room/room_wave_spawner.gd`, `levels/objects/layouts/{archive_chamber,b2_archive,b3_ritual}.tscn`, `tests/basement_wave_check.gd`, `assets/map/arcana_25d/{castle_lights.gd.uid,castle_lights.png.import}`, `tests/dark_time_space_atmosphere_check.gd.uid`, and Editor-generated `.godot/{global_script_class_cache.cfg,scene_groups_cache.cfg,uid_cache.bin}`.
+
+Limitations & review status: Pre-existing enemy/boss/loot/wave/Defend changes included in this combined commit were NOT re-run during this session; interactive Godot Editor playtest across all stages and teammate acceptance (Lam/Quan/Bao/Duy) remain pending.
+
+## Dark-Gothic Light-Source Decorations & Basement Player Glow in Time Castle and Space Castle (2026-12-26)
+
+Generated 8 new dark-medieval pixel-art light-source decorations (`assets/map/arcana_25d/castle_lights.png`: 4 Time Castle horology fixtures + 4 Space Castle cosmic fixtures), deployed them across Time Castle (`castle.tscn`, `castle_b2.tscn` + Sky Ascent landings, `castle_summit.tscn`) and Space Castle (`space_castle.tscn`, `space_archive.tscn`, `space_bastion.tscn`, `space_throne.tscn`), and enabled Basement's player lighting mechanism (`PlayerAuraLight`, `PlayerLightPool`, breathing lantern pulse, and player-light directional `EnemyDynamicShadow` casting) in all Time Castle and Space Castle stages while keeping Garden untouched and `.godot/` caches unmodified; no teammate sign-off (Lam/Quan/Bao/Duy) or commit/push is claimed.
+
+Task status: Implemented and runtime-verified on GPU in an isolated disposable Godot `4.7.2.stable` GL Compatibility run (`ArcanaVisualTrial-DarkCastle`, including un-imported `castle_lights.png` fallback): `tests/dark_time_space_atmosphere_check.tscn` (**44/44 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`), plus visual inspection of 8 updated GPU stage captures; interactive Godot Editor playtest (generating `.import`/`.ctex` cache for `castle_lights.png` and full gameplay check) and teammate review (Lam/Quan/Bao) remain pending.
+
+Included files and purpose:
+- `tools/generate_castle_light_fixtures.ps1` (added): deterministic C#/.NET pixel-art renderer producing a crisp `1024×512` (4×2) transparent dark-medieval sprite sheet matching `medieval_props.png`/`time_castle.png`/`space.png` with beveled 2.5D stone plinths, dark ink linework, and Bayer-dithered flames.
+- `assets/map/arcana_25d/castle_lights.png` (added) & `assets/map/arcana_25d/castle_lights.gd` (added): 8 bespoke light-source decorations with safe `ResourceLoader` / `Image.load_from_file` fallback and calibrated flame-anchor metadata:
+  - Time Castle: `clock_brazier` (tripod gear fire bowl), `hourglass_torch` (iron-caged burning hourglass stand), `sundial_candelabra` (5-candle eclipse medallion candelabra), `lunar_censer` (curved gallows hanging cyan crescent censer).
+  - Space Castle: `astral_brazier` (rune-plinth horned spectral-teal void brazier), `void_obelisk_lamp` (iron-bound obsidian rune beacon with levitating smoky-amethyst crystal), `star_candelabra` (armillary astrolabe starlight lamp), `eclipse_brazier` (crimson-rose black-hole ritual brazier).
+- `scripts/actor_lighting.gd`: enabled Basement's `PlayerAuraLight`, `PlayerLightPool`, and player-light directional enemy shadow weighting across all Time Castle and Space Castle stages (`NO_PLAYER_GLOW_STAGES` cleared; warm antique lantern `Color(1.0, 0.86, 0.68)` for Basement & Time Castle, subtly cooled astral-moonlight lantern `Color(0.84, 0.90, 1.0)` for Space Castle; Garden continues omitting `ActorLighting` via `world_cycle_stage.gd`).
+- `levels/level_1/map_art.gd` & `assets/map/arcana_25d/time_castle.gd`: registered all 8 `castle_lights.png` fixtures in `LIGHT_FIXTURES` and `_cutout()`; rotated F1 solar halls (`clock_brazier`, `hourglass_torch`, `sundial_candelabra`, `amber`), F2 lunar halls (`lunar_censer`, `star_candelabra`, `cyan`), Castle B2 corridors & new `SkyAscent/AscentBeacons` stair landings, and Summit's 6-point clock-rim ritual light ring (`clock_brazier`, `hourglass_torch`, `sundial_candelabra`, `lunar_censer`, `star_candelabra`).
+- `levels/level_1/space_castle/{space_art.gd,space_castle.gd,space_region.gd}`: added `Art.fixture()` mounting the 4 Space Castle light decorations (`astral_brazier`, `void_obelisk_lamp`, `star_candelabra`, `eclipse_brazier`) with contact shadows, pixel-locked flame halos, ground light pools, and organic flickering `OmniLight3D`s across docks, chambers, exits, Regent's Throne, and Pocket Void.
+- `tests/dark_time_space_atmosphere_check.gd` & `tests/juice_feedback_check.gd`: updated assertions to verify `castle_lights.png` bounds/opaque cutouts, `AscentBeacons`, and active `PlayerAuraLight` / `PlayerLightPool` in Time Castle and Space Castle while Garden remains unlit by `ActorLighting`.
+
+Shared systems and integration effects: `ActorLighting`, `MapArt`, `TimeArt`, and `SpaceArt` are shared across campaign stages; Basement (`basement_1..3`), Garden (`garden.tscn`), collisions, navigation, combat/boss mechanics, and tracked `.godot/` caches remain intact.
+
+Verification:
+- Visually inspected `preview_castle_lights.png` on dark background (all 8 fixtures crisp, zero halos) and 8 live GPU stage captures (`shot_castle_f1_entry.png`, `shot_castle_f1_arena.png`, `shot_castle_f2_lunar.png`, `shot_castle_b2_sky.png`, `shot_castle_summit.png`, `shot_space_dock.png`, `shot_space_room.png`, `shot_space_throne.png`).
+- Isolated disposable Godot `4.7.2.stable` GL Compatibility GPU run (`ArcanaVisualTrial-DarkCastle`): `tests/dark_time_space_atmosphere_check.tscn` **44/44 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`.
+- Limitations & pending checks: opening `d:\ProjectVNG` in Godot Editor once to generate `castle_lights.png.import` and refresh local `.godot/imported/` `.ctex` caches (runtime fallback already verified before import), re-running `tests/juice_feedback_check.tscn` end-to-end, interactive day/night & enemy dynamic-shadow playtest in Time/Space Castles, and teammate review (Lam/Quan/Bao/Duy) remain pending.
+
+## Gloomy Basement Atmosphere & Regenerated Dark-Gothic Assets for Time Castle and Space Castle (2026-12-26)
+
+Brought the somber, moody dark-medieval atmosphere of the Basement (`basement_1..3`) to all Time Castle stages (`castle.tscn`, `castle_b2.tscn`, `castle_summit.tscn`) and Space Castle stages (`space_castle.tscn`, `space_archive.tscn`, `space_bastion.tscn`, `space_throne.tscn`) with newly regenerated dark-gothic pixel-art atlases (`time_castle.png`, `space.png`, and Bands 2–3 of `horizons.png`), Basement-matched dimmed twilight/starlight ambient & directional lighting, shaded dynamic-light-receiving floors/stairs, dark nocturnal sky-ascent storm clouds, and flickering gothic horology/astral lanterns while preserving Basement, Garden, `NO_PLAYER_GLOW_STAGES`, `space.png` Row 0, `horizons.png` Bands 0–1, existing collision/navigation/gameplay, and untouched `.godot/` caches; no teammate sign-off (Lam/Quan/Bao/Duy) or commit/push is claimed.
+
+Task status: Implemented and runtime-verified with live GPU rendering in an isolated disposable Godot `4.7.2.stable` GL Compatibility run (`ArcanaVisualTrial-DarkCastle`, `IMPORT_EXIT=0`): `tests/dark_time_space_atmosphere_check.tscn` (**33/33 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`) and `tests/space_regions_check.tscn -- boss-only` (**47/47 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`), plus visual inspection of 13 rendered stage/boss captures; interactive Godot Editor playtest (reimporting the 3 updated PNGs into local `.godot/imported/` cache and checking full campaign progression) and teammate review (Lam/Quan for map art & lighting) remain pending.
+
+Included files and purpose:
+- `tools/process_dark_time_space_art.ps1` (added): reproducible C#/.NET `System.Drawing` processor extracting halo-free transparent dark-medieval cutouts for `time_castle.png` (4×4) and `space.png` (preserving Row 0 verbatim while compositing newly extracted Rows 1–3 at `1254×1254`), compositing Bands 2–3 of `horizons.png` at true 1:1 circular aspect ratio with pixel-continuous mirrored wings while preserving Band 0 (Basement) and Band 1 (Garden) bit-for-bit, and exporting dark-background inspection previews + exact `Rect2` bounds.
+- `assets/map/arcana_25d/time_castle.png` (`1024×1024`, regenerated) & `assets/map/arcana_25d/time_castle.gd`: regenerated all 16 Time Castle horology props in the weathered gothic dark-medieval pixel-art style of `medieval_props.png`/`rim.png` (cracked stone sundial/lunar columns, haunted grandfather clock, iron ember hourglass, horologist bench, antique orrery, darkened tripod telescope, arcane observatory cabinet, top-down bronze sun & slate moon clock mosaics, corroded cogwheel & eclipse astrolabe rings, standing amber & spectral-cyan gothic lanterns, shattered clockwork rubble, tattered hourglass rug); updated exact `PARTS` `Rect2` bounds, enabled `shaded = true` on floor inlays, tarnished clock hands, and placed additional flickering amber/cyan lanterns around F1/F2 focal halls.
+- `assets/map/arcana_25d/horizons.png` (`1536×1024`, Bands 2–3 regenerated) & `ui/gameplay_background.gd`: preserved Band 0 (Basement) and Band 1 (Garden) bit-for-bit; replaced Band 2 with a gloomy storm-shrouded gothic clocktower cathedral skyline and Band 3 with a brooding midnight eclipsed celestial vault above dark storm clouds; tuned `Zone.CASTLE` (`0.50, 0.48, 0.60`) and `Zone.SUMMIT` (`0.68, 0.66, 0.78`) backdrop modulation while leaving Basement and Garden unchanged.
+- `assets/map/arcana_25d/surface.gdshader`, `assets/map/arcana_25d/clock_stairs.gdshader`, `levels/level_1/map_art.gd`: darkened Time Castle floor tints/tarnished bronze trim and reduced Time Castle floor self-emission (`0.24 -> 0.14`) for richer chiaroscuro (Basement/Garden untouched); converted `clock_stairs.gdshader` from `unshaded` to shaded weathered stone/bronze; darkened Castle chasm lip/mist and `ZONE_TINT` for Castle/Summit; calibrated `amber`/`cyan` flame halo height ratios (`0.55`/`0.56`); added 4 perimeter gothic time lanterns (`amber`/`cyan`) and 2 terrace candelabras to `castle_summit.tscn`.
+- `levels/level_1/castle_b2/{sky_ascent.gd,cloud_material.gdshader,cloud_tiles.tres,sky_radiance.gdshader,mist_veil.gdshader,heaven_stair_tiles.tres,castle_entry_portal.gd,summit_dial.gdshader,summit_landing.gd}`, `levels/level_1/castle_b2.tscn`, `levels/level_1/castle_summit.tscn`: replaced bright blue daytime sky, snow-white clouds, and bright pearl stairs on the Castle B2 ascent & Summit with dark nocturnal storm clouds, eclipsed midnight sky radiance, spectral twilight mist, tarnished bronze trim, and dark polished moonlit obsidian stairs (preserving `roughness < 0.25`, `clearcoat_enabled`, and `metallic > 0.1` required by `tests/castle_sky_stairs_check.gd`, and preserving `summit_ending.gd` victory sky-cycle).
+- `levels/level_1/space_castle/space.png` (`1254×1254`, Rows 1–3 regenerated), `space_art.gd`, `space_castle.gd`, `space_region.gd`, `cosmos.gdshader`, `star_floor.gdshader`: regenerated all 12 Space Castle environmental/portal/cosmic/chest sprites in dark-medieval gothic cosmic pixel art (obsidian astral obelisk spire, chained dark-stone starry void arch, smoky-amethyst void crystals, tattered eclipse banner, haunted teal & crimson-violet rifts, eclipsed singularity orb, spectral starburst, dark bronze astral compass seal, ruined gothic obsidian floating citadel, shadowed eclipsed ringed planet, dark iron astral reliquary chest) while preserving Row 0 verbatim; updated `CUTS` bounds; converted `star_floor.gdshader` from `unshaded` to shaded dark obsidian flagstones with subtle star-specks and rune glow so dynamic lights illuminate Space Castle floors like Basement; deepened `cosmos.gdshader` into a pitch-obsidian cosmic abyss with faint eclipsed astrolabe arcs; darkened island undersides (`#120e1d`); added contact shadows, crystal lights, flickering gothic `AstralLantern` fixtures, sparse `AstralRuin` rim stonework, and optional `lit` floor portals (`lit := false` default so Regent mid-air combo portals add zero extra `OmniLight3D`s).
+- `scripts/world_cycle_stage.gd`: dimmed Time Castle (`sun_mult = 0.36/0.22`, `ambient = 0.28/0.21`) and Space Castle (`sun_mult = 0.34/0.20`, `ambient = 0.27/0.21`) directional & ambient lighting with cool nocturnal/twilight tints while keeping Basement and Garden 100% unchanged.
+- `tests/dark_time_space_atmosphere_check.{gd,tscn}` (added): automated verification & GPU screenshot suite validating all atlas dimensions/bounds/opaque cutouts, dimmed Time/Space lighting, preserved `NO_PLAYER_GLOW_STAGES`, polished B2 stair PBR contract, flickering lantern counts, untouched Basement & Garden baselines, and capturing 11 live stage screenshots.
+
+Shared systems and integration effects: `WorldCycleStage`, `GameplayBackdrop`, `MapArt`, `TimeArt`, `SpaceArt`, and `horizons.png` are shared across campaign stages; Basement (`basement_1..3`), Garden (`garden.tscn`), `ActorLighting.NO_PLAYER_GLOW_STAGES`, `SpaceMap`, `MiniMap`, all scene physics colliders/stairs/doors/waves/boss AI/save state, and tracked `.godot/` caches remain intact.
+
+Verification:
+- Visually inspected processed dark-background sprite sheets (`preview_time_castle.png`, `preview_space_final.png`, `preview_horizons.png`) confirming zero white halos, clean hollow cutouts, 1:1 circular horizons, and bit-exact Basement/Garden horizon bands.
+- Isolated disposable Godot `4.7.2.stable` GL Compatibility GPU run (`ArcanaVisualTrial-DarkCastle`, `IMPORT_EXIT=0`):
+  - `tests/dark_time_space_atmosphere_check.tscn`: **33/33 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`.
+  - `tests/space_regions_check.tscn -- boss-only`: **47/47 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`.
+  - Visually inspected all 13 live GPU renders (`shot_basement.png`, `shot_castle_f1_entry.png`, `shot_castle_f1_arena.png`, `shot_castle_f2_lunar.png`, `shot_castle_b2_entry.png`, `shot_castle_b2_sky.png`, `shot_castle_summit.png`, `shot_space_dock.png`, `shot_space_room.png`, `shot_space_throne.png`, `shot_garden.png`, `expansion_rift.png`, `expansion_combo.png`).
+- `git diff --check`: clean.
+- Limitations & pending checks: opening `d:\ProjectVNG` in Godot Editor once to let Godot refresh local `.godot/imported/` `.ctex` caches for the 3 updated PNGs (`time_castle.png`, `space.png`, `horizons.png`), full 3-region exploration pass in `space_regions_check.tscn` (non-`boss-only`), interactive playtest across night/day transitions & Chronos boss fight, and teammate review (Lam/Quan/Bao/Duy) remain pending.
+
+## Defend Overhaul (Replacing Parry) & Ancient Rune Circular Shield VFX Assets (2026-12-26)
+
+Replaced the single-window Parry mechanic with a complete hold-to-Defend (`Phòng thủ`) system featuring 75% incoming damage reduction with continuous Mana drain while held, timed Perfect Defend (`Phản thủ`) that negates 100% damage, refunds all Mana spent (0 net Mana cost), reflects projectiles, and knocks back nearby enemies radially, Guard Break shield shatter on Mana depletion, and newly generated pixel-art circular ancient-rune shield VFX assets and HUD icon while preserving existing slash and ice-shield implementations and untouched `.godot/` caches; no teammate sign-off (Bao/Duy/Lam/Quan) or commit/push is claimed.
+
+Task status: Implemented and runtime-verified in an isolated disposable Godot `4.7.2.stable` GL Compatibility run (`tests/defend_test.tscn`: **46/46 PASS, 0 FAIL**; `tests/parry_test.gd`: **7/7 enemy cases + lifecycle PASS**; `tests/arcane_weapons_z_check.tscn`: **153/153 PASS, 0 FAIL**; zero `SCRIPT ERROR` across all three runs); interactive live visual/audio playtest in Godot Editor across campaign stages and teammate review (especially Bao for Player combat and Duy for enemy knockback feel) remain pending.
+
+Included files and purpose:
+- `tools/generate_defend_rune_assets.ps1` (added): reproducible C#/.NET pixel-art renderer generating 4 PixelFX-compatible animated spritesheets (PNG, JSON metadata, `contact.png`) and 1 HUD icon:
+  - `assets/effects/pixelfx/arcane/rune-shield/` (`128×128`, 32f @ 24fps loop): upright circular ancient-rune energy barrier with 12 orbiting Elder-Futhark-inspired glyphs, double concentric rings, counter-rotating sacred octagram, Bayer-dithered Fresnel sheen, cardinal clasps, and chasing light sparks.
+  - `assets/effects/pixelfx/arcane/rune-ground/` (`128×128`, 24f @ 24fps loop): flat top-down circular ancient rune floor seal with golden rim, 12 orbiting runes, and 8-pointed arcane compass star.
+  - `assets/effects/pixelfx/arcane/rune-shield-perfect/` (`160×160`, 20f @ 30fps one-shot): expanding golden-white + cyan ancient-rune repulse shockwave with 8 flung glowing runes.
+  - `assets/effects/pixelfx/arcane/rune-shield-break/` (`128×128`, 18f @ 24fps one-shot): jagged fracturing barrier ring and tumbling rune/crystal shards on Mana Guard Break.
+  - `assets/ui/skill_icons_v1/action_defend.png` (`64×64`): gilded obsidian & cyan ancient-rune shield emblem for HUD and mobile touch button.
+- `scenes/player/defend_shield_vfx.gd` (added): multi-layered 3D `DefendShieldVFX` controller attached to `Player` (`GroundRuneSeal`, camera-depth-ordered `ShieldRuneCircle` + `ShieldBackHalo`, and dynamic `ShieldRuneLight`) with distinct visual states for Perfect Window (radiant gold-cyan), sustained Guard (mystic cyan + low-Mana amber warning pulse), block impact ripple, Perfect Counter flare, and release fade.
+- `scenes/player/defend.gd` (added) & `scenes/player/parry.gd` (updated to thin compatibility shim extending `defend.gd`): full `DefendState` FSM state implementing `PERFECT_WINDOW` (`0.25s` base + `0.03s` per Ice `Thủ Thế` passive rank; timed hit deals 0 damage, refunds window Mana for 0 net Mana cost, reflects projectiles, interrupts melee attackers via `on_parried`, spawns wall-safe radial `_DefendRepulseImpulse` knockback on attacker and enemies within `3.8m`, triggers `ArcanaRewards.on_parry`, and sets `0.12s` cooldown), sustained `GUARD` (75% incoming damage reduction, `18.0/s` continuous Mana drain, no Hurt stagger, slow `0.35x` tactical movement, Dash cancel), and Guard Break (`1.2s` cooldown, shatter VFX, `StaminaExhausted`).
+- `scenes/player/battle_vfx.gd`: added `defend_perfect_wave`, `defend_block_impact`, `defend_shield_break`, and sound mappings (`defend_raise`, `defend_block`, `defend_break`, `defend_perfect`) using existing TomMusic SFX (`Sword Blocked 1..3.ogg`, `Sword Parry 1..3.ogg`, `Ice Wall 1.ogg`, `Ice Freeze 1.ogg`); existing slash and ice-shield helpers (`BattleVFX.shield`, `BattleVFX.emberline_ring`, `assets/effects/slash/*`) remain completely unchanged.
+- `scripts/base_character.gd`, `scenes/player/player.gd`, `scenes/player/player.tscn`, `scenes/player/states/{player_state,idle,run,weapon_attack}.gd`: renamed state node `Parry` -> `Defend` with `fsm.states["parry"]` compatibility alias, added `defending` flag, `drain_stamina()`, Defend constants (`DEFEND_DAMAGE_REDUCTION = 0.75`, `DEFEND_MANA_DRAIN_PER_SEC = 18.0`, `DEFEND_MIN_MANA = 4.0`, `DEFEND_COOLDOWN = 0.35`, `DEFEND_PERFECT_COOLDOWN = 0.12`, `DEFEND_BREAK_COOLDOWN = 1.2`), paused Mana regen while defending, mounted `DefendShieldVFX`, and routed `control_defend()` + `handle_incoming_hit()`.
+- `ui/combat_damage_number.gd`: added `show_callout()` for crisp floating feedback (`PHẢN THỦ!`, `CHẮN -75%`, `VỠ KHIÊN!`).
+- `project.godot`, `scripts/autoload/game_settings.gd`, `ui/pause_menu.gd`, `ui/player_hud.gd`, `ui/mobile_controls.gd`, `ui/control_guide.gd`, `scripts/skill_progression.gd`, `ui/skill_tree_layout.gd`, `ui/arcana_rewards.gd`, `levels/level_1/basement_onboarding.gd`, `ui/combat_warmup.gd`: renamed input action `parry` -> `defend` (preserving `L`/`RMB` defaults and migrating legacy saved `parry` bindings in `user://settings.cfg`), updated HUD action slot with `action_defend.png` (including `Image.load_from_file` fallback before `.ctex` import), live active-guard border highlight & status chip (`PHÒNG THỦ -75%` / `PHẢN THỦ`), made mobile `THỦ` button always accessible in primary combat layout, updated Skill Codex/onboarding/inscriptions wording, and added the 4 new rune-shield sheets & block SFX to combat warmup.
+- `tests/defend_test.{gd,tscn}` (added) & `tests/parry_test.gd` (updated): comprehensive automated 3D runtime test suite verifying all 4 rune-shield sheets, HUD icon, legacy binding migration, 3D `DefendShieldVFX` layers, continuous Mana drain, exact 75% damage reduction without Hurt stagger, Perfect Defend 0 damage + 0 Mana cost + physical enemy knockback + projectile reflection + shockwave VFX, Guard Break shatter + exhaustion, and all 7 legacy enemy parry/defend regressions.
+
+Shared systems and integration effects: `BaseCharacter`, `Player`, `PlayerHUD`, `GameSettings`, `PauseMenu`, `MobileControls`, `ControlGuide`, `SkillTreeUI`, `ArcanaRewards`, `BasementOnboarding`, and `CombatWarmup` are shared across campaign stages; enemy AI scripts under `scenes/enemies/` were NOT modified (radial knockback runs from a Player-owned wall-safe `move_and_collide` impulse node); existing `active_ice_3` Ice Shield, slash VFX, ranged arcane weapons, Z skills, save progress, and `.godot/` caches remain intact.
+
+Verification:
+- Visually inspected all 4 generated PixelFX contact sheets (`rune-shield`, `rune-ground`, `rune-shield-perfect`, `rune-shield-break`) and `action_defend.png`.
+- Isolated disposable Godot `4.7.2.stable` GL Compatibility headless runs (`ArcanaDefendTrial`):
+  - `tests/defend_test.tscn`: **46/46 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`.
+  - `tests/parry_test.gd`: **7/7 enemies (`crab`, `barrel`, `mushroom`, `starfish`, `skeleton_warrior`, `skeleton_mage`, `pelican`) + miss/success/duplicate/orbit/cleanup PASS**, exit 0, zero `SCRIPT ERROR`.
+  - `tests/arcane_weapons_z_check.tscn`: **153/153 PASS, 0 FAIL**, exit 0, zero `SCRIPT ERROR`.
+- Limitations & pending checks: interactive live rendering inspection of 3D shield scale/depth/lighting and audio feel inside Godot Editor across Basement/Garden/Castle/Space rooms, live mobile touch hold-testing, updating older standalone tests that explicitly press legacy `"parry"` action strings (e.g. `tests/review_combat_check.gd`, `tests/weapon_combo_check.gd`, `tests/time_core_check.gd`), and teammate review (Bao/Duy/Lam/Quan) remain pending. Tracked `.godot/` caches remain untouched per Constitution Principle IV.
+
 ## Faster Stamina Regeneration & PixelFX Overhaul for Arcane Basic Attacks and Z Skills (2026-12-25)
 
 Increased Player stamina regeneration responsiveness (`STAMINA_REGEN_RATE: 12.5 -> 28.0`, `STAMINA_REGEN_DELAY: 1.2s -> 0.45s`) and replaced all primitive 3D placeholder meshes in the 9 arcane basic attacks and 4 redesigned Z skills with exported 3D `AnimatedSprite3D` PixelFX spritesheets (`TEXTURE_FILTER_NEAREST`, native 3D depth, exact JSON frame timing & pivot offsets) while preserving the existing slash and ice-shield implementations and untouched `.godot/` caches; no teammate sign-off or commit/push is claimed.
@@ -39396,3 +39489,238 @@ Known errors, limitations, and unfinished work:
 - Legacy tests that explicitly assert `Hud/RageMeter` or `rage >= MAX_RAGE` (`tests/objective_rage_check.gd`, `tests/quick_item_hud_check.gd`, `tests/elemental_vfx_check.gd`) were not modified or run as part of this scoped change and will need updating if those legacy suites are run later.
 - Pre-existing vendor `BattleFXFree` invalid-UID fallback warnings and Godot shutdown RID/ObjectDB leak logs remain untouched outside scope.
 - Ownership/review sign-off: pending user/teammate playtest confirmation (Bao for player/combat/skills, shared HUD/UI review).
+
+
+========================================================================
+2026-12-26 — Melee Rebalance, Basement Mini-Boss Skills, Gold/EXP Assets & Chest Money
+========================================================================
+Task status: Implemented and runtime-verified via focused Godot checks; teammate/owner playtest sign-off pending (Duy for enemy AI/mobs/bosses, Bao for shared HUD/VFX, Lam/Quan for chest loot integration).
+
+Included files and purpose:
+- tools/generate_pickup_and_boss_assets.ps1 (new) — Deterministic PowerShell + C# pixel-art spritesheet & icon generator producing 9 PixelFX sheets (PNG + JSON + contact preview) and 2 64x64 HUD icons.
+- assets/effects/pixelfx/pickups/gold-coin/{gold-coin.png,gold-coin.json,contact.png} (new) — 48x48 16f looping spinning ancient gold coin with reeded rim, embossed star, and sparkles.
+- assets/effects/pixelfx/pickups/gold-burst/{gold-burst.png,gold-burst.json,contact.png} (new) — 96x96 14f golden collect burst VFX.
+- assets/effects/pixelfx/pickups/exp-orb/{exp-orb.png,exp-orb.json,contact.png} (new) — 48x48 16f looping faceted cyan arcane EXP crystal orb with orbiting energy ring.
+- assets/effects/pixelfx/melee/enemy-cleave/{enemy-cleave.png,enemy-cleave.json,contact.png} (new) — 160x128 12f wide crimson-amber melee enemy cleave arc VFX.
+- assets/effects/pixelfx/bosses/reaper-scythe-wave/{reaper-scythe-wave.png,reaper-scythe-wave.json,contact.png} (new) — 128x96 12f looping spinning crimson spectral scythe wave for Undead Executioner.
+- assets/effects/pixelfx/bosses/reaper-void-spikes/{reaper-void-spikes.png,reaper-void-spikes.json,contact.png} (new) — 144x128 16f jagged obsidian-crimson void spike eruption for Undead Executioner.
+- assets/effects/pixelfx/bosses/necro-skull-bolt/{necro-skull-bolt.png,necro-skull-bolt.json,contact.png} (new) — 96x72 12f looping flaming spectral skull missile for Necromancer.
+- assets/effects/pixelfx/bosses/necro-soul-nova/{necro-soul-nova.png,necro-soul-nova.json,contact.png} (new) — 160x144 18f necrotic emerald-violet rune ring & rising soul pillar for Necromancer.
+- assets/effects/pixelfx/bosses/slime-magma-wave/{slime-magma-wave.png,slime-magma-wave.json,contact.png} (new) — 160x128 16f molten dual-ring lava eruption shockwave for Demon Slime.
+- assets/ui/arcana/icon-gold-coin.png (new) — 64x64 pixel-art gold coin HUD icon.
+- assets/ui/arcana/icon-exp-orb.png (new) — 64x64 pixel-art EXP crystal HUD icon.
+- levels/objects/experience_point/gold_coin.gd (new) — GoldCoinPickup script with burst pop, homing, coin chime SFX, golden collect burst VFX, and GameManager.award_gold() payout.
+- levels/objects/experience_point/gold_coin.tscn (new) — GoldCoinPickup 3D scene.
+- levels/objects/experience_point/exp_point.gd (modified) — Replaced plain 3D sphere visual on `$Orb` with animated `pickups/exp-orb` PixelFX sprite while preserving `$Orb` node contract.
+- levels/objects/experience_point/floor_clear_chest.gd (modified) — Rolled persisted `"gold_coins"` (6-10 regular/secret, 10-14 boss/clear, 5 gold/coin) on chest open and spawned spinning gold coin drops in `restore_pending()`; legacy dicts without `"gold_coins"` default to 0.
+- levels/objects/experience_point/chest_pickup.gd (modified) — Added `gold_amount` support with spinning `pickups/gold-coin` sprite, coin chime SFX, golden collect burst, and `GameManager.award_gold()` claim.
+- scripts/autoload/game_manager.gd (modified) — Added `gold_changed(current_gold, delta_amount)` signal and `award_gold(amount, source_id)` with optional deduplication, emitting on buy/sell/award.
+- ui/ui_feedback.gd (modified) — Added `play_gold_pickup()` with streak pitch shift and synthesized `"coin_pickup"` metallic chime.
+- scenes/player/battle_vfx.gd (modified) — Added `gold_pickup()`, `enemy_cleave()`, `boss_fx()`, and `attach_pixelfx_sprite()` helpers; preserved all existing slash and ice-shield assets untouched.
+- ui/player_hud.gd (modified) — Added live top-left `GoldCounter` chip with `icon-gold-coin.png` (safe load fallback) and pop-pulse animation on gold gain.
+- scripts/enemy.gd (modified) — Boosted mob engagement/aggression (`MAX_ENGAGED_MOBS=4`, `MOB_CHASE_DURATION=3.5`, `MOB_CHASE_REST=0.35`, `HEAVY_ATTACK_INTERVAL=3.8`), widened heavy melee cleave reach/arc with `EnemyCleaveFX`, and added `gold_drop` spinning coin drops on enemy defeat (0 for summons/dummies).
+- scenes/enemies/enemy_tactics.gd (modified) — Increased melee lunge speed (`10.8` mob / `13.2` boss), duration (`0.28s` / `0.34s`), telegraph size (`1.25x3.1m` / `1.65x4.4m`), snappier windup (`0.26s` / `0.40s`), and attack animation speed (`1.25x`).
+- scenes/enemies/skeleton/skeleton.gd (modified) — Extended melee lunge trigger distance (`attack_range + 2.6`), widened slash reach (`1.18x`) and arc (`dot > 0.05`), and added `EnemyCleaveFX` on melee swings while preserving `basic_attack_damage()` stage scaling.
+- scenes/enemies/skeleton/skeleton_warrior.tscn (modified) — Tuned `movement_speed=5.2`, `attack_range=2.7`, `attack_cooldown=0.38`.
+- scenes/enemies/arcane/evil_wizard_2.tscn (modified) — Tuned `movement_speed=4.4`, `attack_range=2.8`, `attack_cooldown=0.68`.
+- scenes/enemies/evolved/castle_elite.gd (modified) — Increased melee charge reach (`7.8m`), dash speed (`15.5` warrior / `13.5` lunar), dash duration (`0.34s`), cleave/sweep cone width (`80°` / `90°`), snappier windup/recovery, and added `EnemyCleaveFX`; preserved stage damage scaling.
+- scenes/enemies/evolved/castle_grandwarrior.tscn (modified) — Tuned `movement_speed=6.0`, `attack_range=3.6`, `attack_cooldown=0.72`.
+- scenes/enemies/evolved/castle_lunar.tscn (modified) — Tuned `movement_speed=4.8`, `attack_range=3.9`, `attack_cooldown=0.68`.
+- scenes/enemies/arcane/boss_hazard.gd (new) — Reusable telegraphed floor eruption hazard with custom PixelFX for Basement mini-bosses.
+- scenes/enemies/arcane/undead_executioner_anims.tres (modified) — Added 3 new animation clips: `phantom_dash`, `scythe_wave`, `void_eruption`.
+- scenes/enemies/arcane/undead_executioner.tscn (modified) — Tuned `attack_range=3.5`, `attack_cooldown=1.05`, `movement_speed=4.3`, `exp_point_drop=8`, `gold_drop=45`.
+- scenes/enemies/arcane/necromancer_anims.tres (modified) — Added 3 new animation clips: `skull_barrage` (unlocking previously unused spritesheet Row 4 frames 68..84), `dark_rift`, and `soul_nova`.
+- scenes/enemies/arcane/necromancer.tscn (modified) — Tuned `attack_range=8.0`, `attack_cooldown=1.2`, `movement_speed=3.2`, `summon_cooldown=4.5`, `gold_drop=50`.
+- scenes/enemies/arcane/arcane_enemy.gd (modified) — Implemented 5-skill kits + Phase 2 enrage (<=50% HP) for Undead Executioner (`attack` big twin cleave, `skill` Void Spike Ring, `phantom_dash` shadow lunge with afterimages, `scythe_wave` 3/5-way scythe volley, `void_eruption` floor spike line/cross, `summon`) and Necromancer (`skull_barrage` 3/5-way flaming skull fan, `dark_rift` staggered rune cascade, `soul_nova` close-range knockback blast + retreat, twin/triple orb or hex zone `attack`, `summon`), plus wider melee cleave + VFX for `wizard_2`. Separated boss hazard cap from projectile cap in `_spawn_boss_hazard`.
+- scenes/enemies/demon_slime/animations.gd (modified) — Added 3 new animation clips: `flame_leap`, `magma_breath`, `inferno_slam`.
+- scenes/enemies/demon_slime/demon_slime.gd (modified) — Expanded Demon Slime from single cleave to 4-skill kit (`attack` giant cleave + combo, `flame_leap` parabolic arena leap slam, `magma_breath` 3/5-way fireball fan, `inferno_slam` radial magma hazard eruptions) plus gold coin drop on defeat and clean owned-hazard cleanup.
+- scenes/enemies/demon_slime/demon_slime.tscn (modified) — Tuned `movement_speed=3.2`, `gold_drop=55`.
+- tests/balance_miniboss_loot_check.gd & tests/balance_miniboss_loot_check.tscn (new) — Automated runtime verification & visual capture suite covering all 9 PixelFX sheets, 2 icons, EXP/gold homing pickups, HUD gold sync, chest money drops, melee rebalance, and all 3 Basement mini-bosses' new animations & skills.
+- docs/project-changes-2026-11-14.txt (modified) — Cumulative change record update.
+
+Shared-system / integration effects:
+- Touches shared `EnemyCharacter`, `enemy_tactics`, `GameManager`, `PlayerHUD`, `BattleVFX`, `UIFeedback`, `ExpPointPickup`, and `FloorClearChest`/`ChestPickup`. Preserves existing slash (`assets/effects/slash/*`) and ice-shield assets, existing save/checkpoint schemas, legacy `chest_loot` dictionaries without `"gold_coins"`, `basic_attack_damage()` stage targets, and tracked `.godot` caches untouched.
+
+Verification results (Godot 4.7.2, GL Compatibility/ANGLE, Dummy audio, 1152x648, custom user-data-dir in scratch):
+- `res://tests/balance_miniboss_loot_check.tscn` (with `--capture-dir`): **PASS 61/61 (0 failed, exit 0)** — verified all 9 new PixelFX sheets & 2 icons, animated EXP crystal & gold coin homing/awarding, live HUD `GoldCounter` sync, chest gold coin rolls & pickup collection, melee enemy speed/reach/lunge/cleave VFX & enemy gold drops, and Undead Executioner / Necromancer / Demon Slime new animations, projectiles, hazards, and cleanup.
+- `res://tests/defend_test.tscn`: **PASS 46/46 (0 failed, exit 0)** — confirmed zero regression to Defend/Parry shield, mana drain, reflection, or HUD integration.
+- Visual inspection of rendered Godot screenshots (`01_pickups_orb_and_coin.png` through `06_demon_slime_skills.png`) and generated `contact.png` sheets confirmed crisp unclipped pixel art, solid spinning coin edges, vivid cyan EXP crystals, wide melee cleave arc, legible HUD gold pill, and distinct mini-boss telegraphs/VFX.
+- `git diff --check`: exit 0 (clean). `.godot/` cache state unchanged from pre-task baseline.
+
+Known errors, limitations, and unfinished work:
+- Automated checks ran in controlled arena fixtures rather than a full manual Basement-to-Castle campaign playthrough; live combat pacing/feel and mobile HUD overlap checks with `GoldCounter` on narrow viewports should be playtested in-game.
+- Pre-existing vendor `BattleFXFree` invalid-UID fallback warnings and Godot shutdown RID/ObjectDB leak logs remain untouched outside scope.
+- Ownership/review sign-off: pending explicit owner/teammate playtest confirmation (Duy, Bao, Lam/Quan).
+
+
+================================================================================
+2026-12-26 — Fix New-Attack Hitbox Telegraphs (Compound Dash+Slash, Exact Footprints, Lifetime Until Impact)
+================================================================================
+Status: Implemented and runtime-verified in Godot 4.7.2 (GL Compatibility/ANGLE, Dummy audio, 1152x648) with rendered visual screenshots; pending live playtest acceptance and owner review (Duy).
+Scope:
+1. Undead Executioner (`scenes/enemies/arcane/arcane_enemy.gd`, `scenes/enemies/arcane/undead_executioner_anims.tres`):
+   - `phantom_dash`: Replaced sliding child rectangle with world-anchored (`top_level = true`) compound telegraph showing BOTH the predicted dash path lane (wall/floor-safe via `tactics.predict_dash_end`) AND the exact post-dash slash ring (`radius = attack_range * 1.22` = `4.27m`) at the landing spot BEFORE dashing and BEFORE slashing. Aligned dash duration (`0.31s`) and first `attack()` keyframe (`0.42`) so the dash finishes right before the twin slash; dash lane clears on landing while the slash ring snaps to actual landing position if blocked by a wall, refreshes across the 1st slash for the 2nd slash, and clears cleanly after the final slash.
+   - `void_eruption`: Replaced mismatched `2.2 x 8.2` rectangle with shared `_executioner_void_eruption_specs()` floor-validated preview rings matching exact spike footprints (4 line rings `r = 1.55` + 2 enraged flank rings `r = 1.5`), clearing immediately when live `boss_hazard` rings take over at impact.
+   - `scythe_wave`: Expanded world-anchored sector reach `9.5 -> 11.0` and spread (`42°` enraged / `26°` normal) to match projectile fan range, clearing immediately on impact.
+   - `skill` & twin `attack`: World-anchored `skill` ring cleared on impact; twin `attack` sector refreshes charge timer for 2nd swing and clears on 2nd impact.
+2. Necromancer (`scenes/enemies/arcane/arcane_enemy.gd`):
+   - `dark_rift`: Replaced single wrong-radius `2.2m` ring with shared `_necromancer_dark_rift_specs()` previewing all 3 (normal) or 4 (enraged) exact `1.65m` rune circles on the floor, clearing immediately when `boss_hazard` spawns.
+   - `skull_barrage`: Updated world-anchored sector reach `10.5 -> 12.0` (`36°` enraged / `24°` normal), cleared on cast.
+   - `soul_nova`: Anchored `top_level = true` so the `4.2m` blast ring no longer slides backward when Necromancer retreats, and cleared immediately on blast.
+   - `attack`: Updated odd-count skull volley telegraph from narrow `1.1 x 8.0` lane to exact `11.5m` narrow sector (`18°` enraged / `12°` normal), cleared on cast.
+3. Demon Slime (`scenes/enemies/demon_slime/demon_slime.gd`):
+   - Fixed telegraph premature-clear bug across all 4 skills (`attack`, `flame_leap`, `magma_breath`, `inferno_slam`): warnings now remain visible and advance through the attack animation until the actual `*_impact()` callback fires (instead of disappearing `0.56s–1.0s` early at end of windup).
+   - `flame_leap`: Shows BOTH leap trajectory lane (cleared on takeoff) AND exact `3.5m` landing slam ring (fixed from `3.4m`) anchored at `_leap_end` throughout the entire airborne leap (and synced to actual landing position if blocked by a wall) until `leap_impact()`.
+   - `inferno_slam`: Corrected slam ring radius `4.8 -> 4.2` to match actual close-range slam damage check.
+   - `magma_breath`: Updated fireball fan sector reach `10.5 -> 12.0` (`37°` phase 2 / `25°` phase 1).
+4. Melee Lunge+Slash Mobs & Castle Elites (`scenes/enemies/enemy_tactics.gd`, `scenes/enemies/skeleton/skeleton.gd`, `scenes/enemies/arcane/arcane_enemy.gd`, `scenes/enemies/evolved/castle_elite.gd`):
+   - Added `predict_dash_end()` and compound post-dash `slash_warning` sector (`attack_range * 1.18` for `SkeletonWarrior`, `attack_range * 1.15` for `EvilWizard2`, `acos(0.05)` half-angle) to `enemy_tactics.gd`, displayed alongside the world-anchored lunge lane from windup start and kept visible at the landing spot until `attack()` impact (with `EvilWizard2` in-range attacks also displaying their exact cleave sector).
+   - Anchored `castle_elite.gd` warnings `top_level = true` and kept them visible through `_start_strike()` until `attack()` impact so `charge` / `lunar_lunge` / `cleave` / `lunar_sweep` telegraphs do not vanish mid-lunge.
+
+Included files and purposes:
+- scenes/enemies/arcane/undead_executioner_anims.tres (modified) — Aligned `phantom_dash` first slash keyframe (`0.36 -> 0.42`, parry cue `0.16 -> 0.20`, second slash `0.65 -> 0.68`) with post-dash swing frame.
+- scenes/enemies/arcane/arcane_enemy.gd (modified) — Compound world-anchored `phantom_dash` lane + slash ring, exact shared-spec `void_eruption` & `dark_rift` multi-ring previews, exact `scythe_wave` / `skull_barrage` / `soul_nova` / `wizard_2` telegraphs, and clean impact-frame clearing.
+- scenes/enemies/demon_slime/demon_slime.gd (modified) — Compound `flame_leap` lane + `3.5m` airborne landing ring, exact `4.2m` `inferno_slam` ring, `12.0m` `magma_breath` sector, and warning persistence until `*_impact()`.
+- scenes/enemies/enemy_tactics.gd (modified) — Added wall/floor-safe `predict_dash_end()`, world-anchored lunge lane, and post-dash `slash_warning` sector persisted until cleave impact.
+- scenes/enemies/skeleton/skeleton.gd (modified) — Clears `tactics.slash_warning` cleanly on `attack()` impact and animation finish.
+- scenes/enemies/evolved/castle_elite.gd (modified) — World-anchored `_warning` (`top_level = true`) persisted through lunge/swing until `attack()` impact.
+- tests/balance_miniboss_loot_check.gd (modified) — Added Section 9 verifying compound dash+slash telegraphs, exact radii, world anchoring, airborne persistence, and impact clearing across Executioner, Necromancer, Demon Slime, SkeletonWarrior, and CastleGrandWarrior, plus 5 visual captures (`07`–`11`).
+- docs/project-changes-2026-11-14.txt (modified) — Cumulative change record update.
+
+Shared-system / integration effects:
+- Touches shared `enemy_tactics.gd`, `arcane_enemy.gd`, `demon_slime.gd`, `skeleton.gd`, and `castle_elite.gd`. Preserves `boss_telegraph.gd` API, `warning._chevrons`, `ChargeRunes` child node contract, parry/hurt/death warning cleanup, existing slash/shield assets, and `.godot/` caches untouched.
+
+Verification results (Godot 4.7.2, GL Compatibility/ANGLE, Dummy audio, 1152x648):
+- `res://tests/balance_miniboss_loot_check.tscn` (with `--capture-dir`): **PASS 85/85 (0 failed, exit 0)** — verified Executioner `phantom_dash` lane + `4.27m` post-dash slash ring before dashing and through twin slashes, Enraged Executioner `void_eruption` 6 exact spike rings, Enraged Necromancer `dark_rift` 4 exact `1.65m` rings & `soul_nova` world-anchoring/clearing, Demon Slime `flame_leap` lane + `3.50m` airborne landing ring & `inferno_slam` `4.20m` ring, SkeletonWarrior dash lane + post-dash cleave sector, and CastleGrandWarrior world-anchored charge warning.
+- `res://tests/defend_test.tscn`: **PASS 46/46 (0 failed, exit 0)** — verified zero regression to Defend/Parry interactions.
+- Visual inspection of rendered screenshots (`07_executioner_dash_and_slash_hitbox.png` through `11_melee_mob_dash_and_slash_hitbox.png`) confirmed crisp floor-aligned dash lanes flowing directly into exact destination slash rings/sectors and multi-ring eruption patterns without sliding or clipping.
+- `git diff --check`: exit 0 (clean).
+
+Known errors, limitations, and unfinished work:
+- Verification ran in controlled Godot arena test fixtures rather than a full manual campaign playthrough across cramped Basement/Castle rooms; wall-interrupted dash snaps and live combat readability should be playtested in-game.
+- Pre-existing vendor `BattleFXFree` invalid-UID fallback warnings and Godot shutdown RID/ObjectDB leak logs remain untouched outside scope.
+- Ownership/review sign-off: pending explicit owner/teammate playtest confirmation (Duy).
+
+
+========================================================================
+2026-12-26 — Top-Down Circular Ice Frost Nova VFX Re-Export
+========================================================================
+Task status: Implemented and runtime-verified via isolated Godot visual capture and automated regression check; teammate/owner playtest sign-off pending (Bao for player combat/skill VFX).
+
+Included files and purpose:
+- tools/generate_ice_frost_nova.ps1 (new) — Deterministic PowerShell + C# pixel-art generator authoring a 50-degree top-down circular `ice/frost-nova` spritesheet (`sy=0.78`, `288x288`, 71 frames @ 24 fps, pivot `[144, 156]`) using the two-buffer color + additive light approach, 4x4 Bayer dithering, concentric 360-degree depth-sorted faceted ice crystal crowns, radial floor frost fractures, organic patchy melt dissipation, and determinism / zero-clipping / empty-final-frame verification.
+- assets/effects/pixelfx/ice/frost-nova/frost-nova.png (modified) — Replaced the flat side-view elliptical sheet (`sy=0.16`, `288x192`) with the top-down circular `2592x2304` (9x8 grid of `288x288`) sheet.
+- assets/effects/pixelfx/ice/frost-nova/frost-nova.json (modified) — Updated Aseprite/pixelfx frame coordinates, `frameSize: [288, 288]`, `pivot: [144, 156]`, `fps: 24`, and `frames: 71`.
+- assets/effects/pixelfx/ice/frost-nova/contact.png (new) — 16-frame contact preview sheet on dark backdrop for visual QA.
+- docs/project-changes-2026-11-14.txt (modified) — Cumulative change record update.
+
+Shared-system / integration effects:
+- Automatically updates every `ice/frost-nova` caller (`BattleVFX.elemental_wave("ice")`, `BattleVFX.circle_burst("ice")`, and `ArcaneCombatCore.spawn_ring_burst(..., "ice")` including Ice Z crystal pillar spawn burst and Ice Ultimate 2) without changing gameplay scripts, hitboxes, damage, or timing contracts.
+- Preserves upstream `assets/vendor/pixelfx-main/` unchanged, preserves existing slash (`assets/effects/slash/*`) and ice-shield / `BattleVFX.emberline_ring` implementations untouched, and preserves tracked `.godot/` caches untouched.
+
+Verification results (Godot 4.7.2, GL Compatibility/ANGLE, Dummy audio, 1152x648, isolated trial copy):
+- `tools/generate_ice_frost_nova.ps1`: **PASS** — 71 frames @ 24 fps, `288x288`, `pivot=[144,156]`, `sy=0.78`, deterministic byte-identical double render, `lastNonZero=0`, `edgePixels=0`.
+- Isolated live Godot capture on `res://levels/level_1/basement_1.tscn` (`01_ice_z_circular_frost_nova.png`, `02_ice_ultimate_circular_frost_nova.png`): visually verified both Ice Z pillar spawn burst (`scale=0.484`) and Ice Ultimate 2 (`radius=6.5`, `scale=0.934`) render as crisp circular top-down frost rings with 360-degree upright crystal crowns aligned to the 50-degree dungeon floor perspective without flat squashing or clipping.
+- `res://tests/arcane_weapons_z_check.tscn` (`--headless`): **PASS 153/153 (0 failed, exit 0)** — verified zero regression to Ice Z, arcane weapons, Mana HUD, and beam/sigil geometry.
+- `git diff --check`: verified clean.
+
+Known errors, limitations, and unfinished work:
+- Note: `.godot/imported/frost-nova.png-*.ctex` in the working tree was intentionally left untouched per constitution rules; opening the project in Godot Editor automatically reimports the modified `frost-nova.png`.
+- Live combat feel in motion across multiple enemies/arenas and owner playtest confirmation (Bao) remain pending.
+
+
+========================================================================
+2026-12-26 — Ground-Tilted 3D Map-Aligned Ice Frost Nova VFX
+========================================================================
+Task status: Implemented and runtime-verified via isolated Godot live capture and automated regression suite; teammate/owner playtest sign-off pending (Bao for player combat/skill VFX).
+
+Included files and purpose:
+- tools/generate_ice_frost_nova.ps1 (modified) — Switched `ice/frost-nova` to a true 1:1 top-down circle (`sy=1.0`, `288x288`, 69 frames @ 24 fps, `pivot=[144, 144]`) with radially oriented 3D-shaded glacial crystal crowns so the 3D ground plane provides true perspective foreshortening along the map without double-squashing.
+- assets/effects/pixelfx/ice/frost-nova/{frost-nova.png,frost-nova.json,contact.png} (modified) — Re-exported 1:1 circular top-down radial-crystal spritesheet (`2592x2304`, 69 frames), metadata, and contact preview.
+- scenes/player/battle_vfx.gd (modified) — Added `BattleVFX._spawn_ground_pixelfx` and routed `ice/frost-nova` in `_burst` and `circle_burst` to a depth-tested 3D `AnimatedSprite3D` (`billboard=BILLBOARD_DISABLED`, `no_depth_test=false`, raycast-snapped to floor surface + `0.09m`, aligned to the floor normal / `-90 deg` X on flat floors) so the ring tilts directly with the 3D map and renders cleanly beneath standing characters, pillars, and props.
+- docs/project-changes-2026-11-14.txt (modified) — Cumulative change record update.
+
+Shared-system / integration effects:
+- Touches `BattleVFX._burst` and `BattleVFX.circle_burst` for `"ice/frost-nova"` only; all other PixelFX bursts, slash assets, ice-shield (`BattleVFX.shield` / `BattleVFX.emberline_ring`), upstream `assets/vendor/pixelfx-main/`, and tracked `.godot/` caches remain untouched.
+
+Verification results (Godot 4.7.2, GL Compatibility/ANGLE, Dummy audio, 1152x648, isolated trial copy):
+- `tools/generate_ice_frost_nova.ps1`: **PASS** — 69 frames @ 24 fps, `288x288`, `pivot=[144,144]`, `sy=1.0`, deterministic double-render, `lastNonZero=0`, `edgePixels=0`.
+- Isolated live Godot capture on `res://levels/level_1/basement_1.tscn` (`03_ice_z_ground_tilted_3d.png`, `04_ice_ult_ground_tilted_3d.png`): confirmed `GroundPixelFX_ice_frost-nova` mounts at `rot_deg=(-90.0, 0.0, 0.0)`, `billboard=0`, `no_depth=false` with real 3D perspective tilt matching the dungeon tiles and clean occlusion beneath the player, Ice Crystal Pillar, checkpoint shrine, book, barrel, and training dummy.
+- `res://tests/arcane_weapons_z_check.tscn` (`--headless`): **PASS 153/153 (0 failed, exit 0)**.
+- `git diff --check`: verified clean.
+
+Known errors, limitations, and unfinished work:
+- Legacy `tests/elemental_vfx_check.gd` expects `PixelFXOverlay/ice_frost-nova` (a 2D overlay node) and also asserts legacy `rage >= MAX_RAGE`; it was not modified in this scoped change.
+- `.godot/imported/frost-nova.png-*.ctex` in the workspace was intentionally left untouched per constitution rules; Godot Editor reimports `frost-nova.png` automatically on focus.
+- Ownership/review sign-off: pending explicit owner/teammate playtest confirmation (Bao).
+
+
+========================================================================
+2026-12-26 — Ground-Tilted 3D Map-Aligned Fire Ring VFX
+========================================================================
+Task status: Implemented and runtime-verified via isolated Godot live capture and automated regression suite; teammate/owner playtest sign-off pending (Bao for player combat/skill VFX).
+
+Included files and purpose:
+- tools/generate_fire_ring.ps1 (new) — Deterministic PowerShell + C# pixel-art generator authoring a true 1:1 top-down circular `fire/fire-ring` spritesheet (`sy=1.0`, `288x288`, 69 frames @ 24 fps, `pivot=[144, 144]`) with solar ignition core, circular inferno shockwave, 2 concentric 360-degree rings of animated radially-licking wildfire flames (10 inner + 24 outer), charred scorch disc, branching cooling magma fissures, sparks, smoke, and patchy ember dissipation.
+- assets/effects/pixelfx/fire/fire-ring/{fire-ring.png,fire-ring.json,contact.png} (modified/new) — Replaced the flat side-view elliptical sheet (`sy=0.2`, `224x128`) with the 1:1 circular top-down `2592x2304` (9x8 grid of `288x288`) sheet, metadata, and 16-frame contact preview.
+- scenes/player/battle_vfx.gd (modified) — Routed `"fire/fire-ring"` in `_burst` and `"fire"` in `circle_burst` through `BattleVFX._spawn_ground_pixelfx` (`billboard=BILLBOARD_DISABLED`, `no_depth_test=false`, raycast floor-snapped + aligned to floor normal / `-90 deg` X on flat floors).
+- scenes/player/player.gd (modified) — Updated `ultimate_fire_1` to call `BattleFX.fire_eruption(self, global_position, 5.2, true)` so Fire Ultimate 1 also renders the 3D ground-tilted circular fire ring instead of the flat 2D `explosions/fire-nova` overlay.
+- docs/project-changes-2026-11-14.txt (modified) — Cumulative change record update.
+
+Shared-system / integration effects:
+- Automatically upgrades every Fire ring VFX caller (`BattleFX.skill_hit("fire")`, `BattleFX.fire_eruption`, `BattleFX.circle_burst("fire")`, `ArcaneCombatCore.spawn_ring_burst(..., "fire")` for Fire Z / Fire Explosive Orb, and `ultimate_fire_1`) without changing hitboxes, damage, or cooldown contracts.
+- Preserves upstream `assets/vendor/pixelfx-main/`, slash assets, ice-shield (`BattleVFX.shield` / `BattleVFX.emberline_ring`), and tracked `.godot/` caches untouched.
+
+Verification results (Godot 4.7.2, GL Compatibility/ANGLE, Dummy audio, 1152x648, isolated trial copy):
+- `tools/generate_fire_ring.ps1`: **PASS** — 69 frames @ 24 fps, `288x288`, `pivot=[144,144]`, `sy=1.0`, deterministic double-render, `lastNonZero=0`, `edgePixels=0`.
+- Isolated live Godot capture on `res://levels/level_1/basement_1.tscn` (`05_fire_z_ground_tilted_3d.png`, `06_fire_ult_ground_tilted_3d.png`): confirmed `GroundPixelFX_fire_fire-ring` mounts at `rot_deg=(-90.0, 0.0, 0.0)`, `billboard=0`, `no_depth=false`, lying flush along the 3D dungeon floor tiles around Fire Z's Magma Sigil + Flame Pillar and beneath the player, book, checkpoint shrine, barrel, and training dummy on Fire Ultimate.
+- `res://tests/arcane_weapons_z_check.tscn` (`--headless`): **PASS 153/153 (0 failed, exit 0)**.
+- `git diff --check`: verified clean.
+
+Known errors, limitations, and unfinished work:
+- Legacy `tests/elemental_vfx_check.gd` expects `PixelFXOverlay/fire_fire-ring` (2D overlay) and legacy `rage >= MAX_RAGE`; it was not modified in this scoped change.
+- `.godot/imported/fire-ring.png-*.ctex` in the workspace was intentionally left untouched per constitution rules; Godot Editor reimports `fire-ring.png` automatically on focus.
+- Ownership/review sign-off: pending explicit owner/teammate playtest confirmation (Bao).
+
+
+========================================================================
+2026-12-26 — Revert Fire Ring VFX Changes & Remove Basement Floor Carpets
+========================================================================
+Task status: Implemented and runtime-verified via isolated Godot scene/visual checks and regression suite; teammate/owner playtest sign-off pending (Bao for player VFX, Lam/Quan for Basement map layout decor).
+
+Included files and purpose:
+- assets/effects/pixelfx/fire/fire-ring/{fire-ring.png,fire-ring.json} (reverted to HEAD) — Restored original `fire/fire-ring` (`224x128`) assets; removed temporary `assets/effects/pixelfx/fire/fire-ring/contact.png` and `tools/generate_fire_ring.ps1`.
+- scenes/player/battle_vfx.gd (modified) — Reverted `"fire/fire-ring"` / `"fire"` routing in `_burst` and `circle_burst` back to the original 2D PixelFX path while preserving `"ice/frost-nova"` on `_spawn_ground_pixelfx`.
+- scenes/player/player.gd (modified) — Reverted `ultimate_fire_1` back to `BattleFX.ultimate_impact(self, "explosions/fire-nova", vfx_position, 5.8, Color("fff3df"))`.
+- levels/objects/layouts/archive_chamber.tscn (modified) — Removed Basement B2 floor carpet runner meshes (`RunnerHem`, `CentralRunner`) and their unused `PlaneMesh`/`StandardMaterial3D` sub-resources (`load_steps=10` -> `6`).
+- levels/objects/layouts/b2_archive.tscn (modified) — Updated `ArchiveBanner` child override indices in `Room1`, `Room2`, `Room3` from `index="5"` to `index="3"` to match the updated `archive_chamber.tscn` child order.
+- levels/objects/layouts/b3_ritual.tscn (modified) — Removed Basement B3 floor carpet meshes (`ProcessionalHem`, `AltarHem`, `ProcessionalRunner`, `AltarCarpet`) and their unused `PlaneMesh`/`StandardMaterial3D` sub-resources (`load_steps=15` -> `10`), preserving the ritual gold `Circle`, `Altar`, `Relic`, columns, banners, and stools.
+- docs/project-changes-2026-11-14.txt (modified) — Cumulative change record update.
+
+Shared-system / integration effects:
+- Affects Basement 2 rooms (`b2_archive.tscn` + `SealedArchive` in `basement_2.tscn`) and Basement 3 boss room (`b3_ritual.tscn` in `basement_3.tscn`) purely visually; zero collision, navigation, trigger, or progression changes. Castle floor carpets (`time_castle.gd`), Ice `frost-nova` 3D ground tilt, slash/ice-shield assets, and `.godot/` caches remain preserved untouched.
+
+Verification results (Godot 4.7.2, GL Compatibility/ANGLE, Dummy audio, 1152x648, isolated trial copy):
+- Isolated Basement scene & visual check (`verify_basement_carpets.log`, `07_basement2_no_carpet.png`, `08_basement3_no_carpet.png`): **PASS 7/7 (0 failed, exit 0)** — verified `fire/fire-ring` restored to `224x128`, `ice/frost-nova` preserved at `288x288`, zero carpet/runner nodes remaining in `basement_2.tscn` and `basement_3.tscn`, `ArchiveBanner` overrides intact in all 3 B2 rooms, and clean stone brick floors rendered in live captures.
+- `res://tests/arcane_weapons_z_check.tscn` (`--headless`): **PASS 153/153 (0 failed, exit 0)**.
+- `git diff --check`: verified clean.
+
+Known errors, limitations, and unfinished work:
+- Kept the gold ritual floor torus (`Circle`) in `b3_ritual.tscn` as a non-carpet boss arena ring; remove it too only if the user asks.
+- Ownership/review sign-off: pending explicit owner/teammate playtest confirmation (Lam/Quan for Basement map layout decor, Bao for player VFX).
+
+========================================================================
+2026-12-26 — Fixed spawn locations after the wave warning
+========================================================================
+Requested change and plan
+Lam/Quan room logic. Review covers RoomWaveSpawner in levels/objects/room/room_wave_spawner.gd and its integration test in tests/basement_wave_check.gd. Preserve the enemy interface, AI, combat, rosters and authored delays. No new design questions. Independent owner review remains pending.
+Acceptance requires one set of valid warning rings per wave, enemy entry only after the reveal and one actor per original ring even if the player enters it. Keep initial player clearance, terrain, room and separation checks. Verify with a controlled Godot B1 Room2 player move during the warning and the existing basement wave suite in a private copy.
+
+Implemented and runtime verified in controlled Godot play. Independent Lam/Quan sign-off pending.
+- levels/objects/room/room_wave_spawner.gd keeps the original world-space ring positions, plays the reveal once and creates the batch there after the tween. Removed the post-reveal distance retry. Initial 5 m default clearance, floor, bounds, obstacles, separation, cancellation and one-frame entry are preserved. Players can occupy an announced point at spawn time. This affects rooms using RoomWaveSpawner including Basement, tutorial and Castle. Separate Space Castle portal logic is unchanged.
+- tests/basement_wave_check.gd marks the B1 art/slime and B2 warden conversations seen in the fixture to prevent dialogue waits. B1 Room2 now moves the player to the first of three rings and compares all enemy entry positions with the initial warnings before AI moves. Stationary-player distance checks remain.
+- docs/project-changes-2026-11-14.txt records this plan, scope, results and limits cumulatively.
+
+Verification and limitations
+- Isolated Godot 4.7.2 headless, fixed 60 fps, 10x simulation, res://tests/basement_wave_check.tscn. After import, the old spawner failed 4 checks (repeat reveal and all 3 original positions, exit 1). Updated spawner passed 615/615, WAVE_FAILURES=0, exit 0 across 10 B1-B3 encounters plus the occupied-ring and teardown case. Both tested scripts matched workspace hashes. Scoped git diff --check passed.
+- Discarded setup attempts had an incomplete Dialogic editor copy and a stale texture UID during import. First attempt also reached a pre-wave conversation. Completed import with addon files and fixture flags resolved those test blockers. No final script error. Existing vendor UID warnings and shutdown RID, ObjectDB and retained-resource diagnostics remain. No manual visual run, full campaign, Castle or mobile playtest. No production cache, save or generator edits. No teammate acceptance claimed.

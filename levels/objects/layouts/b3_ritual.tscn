@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=10 format=3]
 [ext_resource type="Script" path="res://levels/objects/layouts/layout_navigation.gd" id="layout_navigation"]
 [ext_resource type="Script" path="res://levels/objects/decor/decor_prop.gd" id="prop"]
 [ext_resource type="PackedScene" path="res://assets/vendor/KayKit_Dungeon/Assets/gltf/pillar_decorated.gltf" id="pillar"]
@@ -17,35 +17,11 @@ inner_radius = 7.8
 outer_radius = 8.0
 rings = 48
 ring_segments = 8
-[sub_resource type="StandardMaterial3D" id="RunnerMaterial"]
-albedo_color = Color(0.35, 0.08, 0.16, 1)
-roughness = 1.0
-[sub_resource type="PlaneMesh" id="Runner"]
-material = SubResource("RunnerMaterial")
-size = Vector2(5.0, 29.0)
-[sub_resource type="PlaneMesh" id="AltarRug"]
-material = SubResource("RunnerMaterial")
-size = Vector2(16.0, 5.0)
-
-[sub_resource type="PlaneMesh" id="RunnerHem"]
-material = SubResource("RitualGold")
-size = Vector2(5.4, 29.4)
-[sub_resource type="PlaneMesh" id="AltarHem"]
-material = SubResource("RitualGold")
-size = Vector2(16.4, 5.4)
 
 [node name="Decor" type="Node3D"]
 script = ExtResource("layout_navigation")
 position = Vector3(24, 1, 20)
 
-[node name="ProcessionalHem" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.01, 0)
-mesh = SubResource("RunnerHem")
-cast_shadow = 0
-[node name="AltarHem" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.012, -14)
-mesh = SubResource("AltarHem")
-cast_shadow = 0
 [node name="Relic" type="Node3D" parent="."]
 position = Vector3(0, 1.87, -14)
 rotation_degrees = Vector3(0, 180, 0)
@@ -53,18 +29,10 @@ scale = Vector3(0.72, 0.72, 0.72)
 script = ExtResource("prop")
 model = ExtResource("relic")
 
-[node name="ProcessionalRunner" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.015, 0)
-mesh = SubResource("Runner")
-cast_shadow = 0
 [node name="Circle" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.05, 0)
 scale = Vector3(1, 0.03, 1)
 mesh = SubResource("InscribedCircle")
-cast_shadow = 0
-[node name="AltarCarpet" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.018, -14)
-mesh = SubResource("AltarRug")
 cast_shadow = 0
 
 [node name="ColumnNW" type="Node3D" parent="."]
