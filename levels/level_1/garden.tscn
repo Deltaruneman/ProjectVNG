@@ -689,12 +689,17 @@ script = ExtResource("space_art")
 [node name="SealedGate" parent="Transitions" instance=ExtResource("5_door")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 1, 36)
 id = "garden_sealed"
+target_stage = "res://levels/level_1/orbit.tscn"
+target_door = "orbit_entry"
 transition_enabled = false
 show_door_sprite = false
+locked = true
+unlock_flag = "space_regent_defeated"
+destination_prompt = "F · Tower of Gravity"
 
 [node name="AstralGate" type="Node3D" parent="Transitions/SealedGate"]
 script = ExtResource("space_art")
-sealed = true
+gravity_gate = true
 
 [node name="Checkpoint_garden" parent="Transitions" unique_id=884083768 instance=ExtResource("6_checkpoint")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1, 8)

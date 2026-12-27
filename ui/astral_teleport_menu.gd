@@ -42,6 +42,7 @@ var _crystal_icon: AtlasTexture
 var _preview_stage: Node3D
 var _map_model = null
 var _world_bounds := Rect2()
+var _orbit_decks: Array[Rect2] = []
 var _map_area := Rect2()
 var _map_fit := 1.0
 var _map_offset := Vector2.ZERO
@@ -421,6 +422,13 @@ func _load_map_data(area: Dictionary) -> void:
 			_world_bounds = rect if not _world_bounds.has_area() else _world_bounds.merge(rect)
 	elif key == "space_throne":
 		_world_bounds = Rect2(-12.5, -12.5, 25.0, 36.5)
+	elif key == "orbit":
+		var orbit: Script = load("res://levels/level_1/orbit.gd")
+		_orbit_decks.clear()
+		for deck_data in orbit.FLOORS:
+			var deck_rect := Rect2(deck_data[0], deck_data[1], deck_data[2], deck_data[3])
+			_orbit_decks.append(deck_rect)
+			_world_bounds = _world_bounds.merge(deck_rect) if _world_bounds.has_area() else deck_rect
 
 	# Ensure every visited checkpoint in this area sits comfortably inside the map bounds.
 	for entry in area.entries:
@@ -555,6 +563,12 @@ func _draw_map() -> void:
 		_draw_space_region(["space_castle", "space_archive", "space_bastion"].find(_selected_area_key))
 	elif _selected_area_key == "space_throne":
 		_draw_space_throne()
+	elif _selected_area_key == "orbit":
+		for deck_rect in _orbit_decks:
+			var box := _to_box(deck_rect)
+			_map_canvas.draw_rect(box, Color("#50396c"))
+			_map_canvas.draw_rect(box, Color("#b899ef"), false, 1.0)
+		_map_canvas.draw_dashed_line(_to_screen(Vector2(86, 50)), _to_screen(Vector2(100, 50)), GOLD, 2.0, 4.0)
 
 	# Player position arrow when viewing current area
 	if _selected_area_key == _current_area_key and is_instance_valid(_current_stage) and is_instance_valid(_current_stage.player):

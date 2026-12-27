@@ -2,7 +2,7 @@ extends Node3D
 ## The actual door owns travel, prompt, spawn point and solid base.
 const Art := preload("space_art.gd")
 const ARROWS := ["→","↘","↓","↙","←","↖","↑","↗"]
-@export var sealed := false
+@export var gravity_gate := false
 var _guide: Label3D
 var _player: Player
 var _arch: Sprite3D
@@ -14,22 +14,28 @@ var _open := false
 
 func _ready() -> void:
 	_player = get_node("../../../Player")
-	_open = not sealed and not get_parent().is_locked()
+	_open = not get_parent().is_locked()
+	# This child runs before Door._ready() decides whether to keep the interaction.
+	if gravity_gate:
+		get_parent().transition_enabled = _open
 	_arch = Art.prop(self, "arch", Vector3.ZERO, 3.65)
 	_arch.global_basis = Basis.IDENTITY
 	_arch.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	_beacon = _label()
-	_beacon.text = "Tower of Space" if _open else ("Niêm phong" if sealed else "Hạ Chronos để mở")
+	if gravity_gate:
+		_beacon.text = "Tower of Gravity" if _open else "Hạ Astral Regent để mở"
+	else:
+		_beacon.text = "Tower of Space" if _open else "Hạ Chronos để mở"
 	_beacon.position.y = 4.5
 	if _open:
 		_inlay = Art.prop(self,"blue",Vector3(0,0.04,-0.12),1.76)
-		if not GameManager.flags.get("space_visited", false):
+		if not gravity_gate and not GameManager.flags.get("space_visited", false):
 			_guide = _label()
 			_guide.no_depth_test = true
 	else:
-		_arch.modulate = Color("64577a") if sealed else Color("728491")
+		_arch.modulate = Color("64577a") if gravity_gate else Color("728491")
 		_inlay = Art.prop(self,"seal",Vector3(0,0.56,-0.12),1.53)
-		_inlay.modulate = Color("bf9dba") if sealed else Color("ffd483")
+		_inlay.modulate = Color("bf9dba") if gravity_gate else Color("ffd483")
 		_beacon.modulate = _inlay.modulate
 	_inlay.global_basis = Basis.IDENTITY
 	_inlay.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED

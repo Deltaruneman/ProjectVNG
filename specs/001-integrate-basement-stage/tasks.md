@@ -4423,3 +4423,8 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [x] New Game plays the 2D opening through the first steps. Use the existing talk lock and story flags, hand off to live B1 MOVE once on finish or Skip, and retain the interactive fallback. No changes to progression, shared autoloads or maps.
 - [x] Checked resource loading, audio signal, representative frames, natural playback, button and keyboard skips, control release, Continue, missing media and Web package inclusion in private copies.
 - [ ] Physical touch devices, listening, browser gameplay, full campaign and independent owner reviews remain open.
+
+### 2026-12-27 | Merge Orbit into Tower of Gravity
+- [x] Lam/Quan map scope. Integrate c2565e83 into 1472101e, retain both ledger histories, preserve the receiving branch including Space Castle, balance, FX and progression. Route Garden's fourth gate to Orbit after the existing Astral clear per Time → Space → Gravity. Both ends lead back to Garden. No new battle, reward, unlock flag or shared controller change. Bao movement and Duy encounter systems remain outside scope.
+- [x] Private rendered Godot check 27/27 for locked and open Garden, both directions on both walls and ferry, restored control, checkpoint, both exits, return spawn and Astral pin travel. Added the destination to the map and travel UI using the existing checkpoint data contract.
+- [ ] Independent reviews, physical mobile, Web, continuous traversal and a full campaign remain unverified. New boss and story arc outside the requested merge.

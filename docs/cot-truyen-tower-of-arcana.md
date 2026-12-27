@@ -426,7 +426,8 @@ Bảng dưới dựa trên các tệp đang có trong dự án. Cột bên phả
 | Garden | [Cảnh gặp bác](../dialog/timelines/garden_arrival.dtl), [mua hạt](../dialog/timelines/seed_merchant.dtl) và [cảnh trước Time](../dialog/timelines/garden_before_castle.dtl) dùng chung nhân vật. | Thêm bốn chỗ ngồi. Giữ Garden là nơi về giữa các chương, có một cảnh riêng sau khi hầm sập. |
 | Tower of Time | [Thoại tại Castle](../levels/level_1/castle_story.gd) gắn Bringer of Death và NightBorne với các nút tên cũ. [Kết Chronos](../dialog/timelines/chronos_ending.dtl) vẫn kể cô bé ra rừng trong khi [luồng chuyển cảnh](../levels/level_1/castle_b2/summit_ending.gd) đưa cô về Garden. | Thay đoạn VN 33–39 bằng ký ức lặp và kiểm lại [hình minh họa](../dialog/story_sprites.gd). Tách biệt Basement B2 và Nội điện B2. Giữ phần thưởng Core of Cronos, cờ `castle_summit_chronos_defeated` và cổng Space. |
 | Tower of Space | Có [hai cảnh](../dialog/timelines/space_cinematics.dtl), [bốn ký ức](../dialog/timelines/space_memories.dtl) và [luồng trao thưởng](../levels/level_1/space_castle/space_cinematic.gd). | Làm rõ mười bảy năm, tính người của Astral và nguyên nhân ông mất kiểm soát. Đưa quy tắc đường cũ vào cảnh bắt buộc. Giữ Portal of Astral và `space_regent_defeated`. |
-| Gravity, The Void và kết | [Danh mục điểm trở về](../scripts/checkpoint_registry.gd) và [tên cảnh khi tải](../ui/scene_loading.gd) hiện đi tới các vùng Space. | Chương V–VIII là nội dung đề xuất. Cần dựng đường đi, hai mini boss, Void, cảnh sụp hầm, Garden cuối, trận Cổ Thư và hậu cảnh. |
+| Tower of Gravity | Sau khi hạ Astral Regent, cổng thứ tư ở [Garden](../levels/level_1/garden.tscn) mở vào [Orbit](../levels/level_1/orbit.tscn). Người chơi vượt hai vách trọng lực và một đảo di động. Cả hai đầu đều có cổng về Garden. [Trụ hồi sinh](../scripts/checkpoint_registry.gd) ở phía tây. | Cảnh cầu thang, Người giữ Trọng Lực và thần lực thứ ba vẫn là đề xuất. |
+| The Void và kết | Chương VI–VIII là nội dung đề xuất. | Cần dựng đường đi, hai mini boss, Void, cảnh sụp hầm, Garden cuối, trận Cổ Thư và hậu cảnh. |
 | Thần lực | [Dữ liệu](../scripts/divine_powers.gd) có hai quyền năng, dùng một tại một thời điểm. [Pháp trận](../ui/divine_power_sigil.gd) khai báo ba vị trí nút. | Cần bốn vị trí ngoài cố định theo loại thần lực và một tâm chỉ phục vụ cốt truyện. Tránh gán nhầm quyền năng theo thứ tự nhặt. Tách trạng thái cốt truyện khỏi lựa chọn trang bị. |
 
 ### Điều kiện cần giữ khi dựng cảnh
@@ -440,7 +441,7 @@ Bảng dưới dựa trên các tệp đang có trong dự án. Cột bên phả
 ### Những lựa chọn sáng tác còn chờ duyệt
 
 - Bản này chọn Cổ Thư là người soạn giao ước. Bốn chủ tháp từng là bạn của nó. Người Điểm Danh và Người Khắc Ấn là hai chức danh đề xuất.
-- Dùng tuyến Time → Space → Gravity để nối tiếp cổng hiện có. Lý do trở lại Basement là đã mang đủ ba thần lực. Thứ tự mở Gravity và vị trí cánh cửa B3 chưa được dựng.
+- Tuyến Time → Space → Gravity đã nối tới Orbit bằng cờ `space_regent_defeated`. Theo kịch bản, cô bé trở lại Basement sau khi mang đủ ba thần lực. Cánh cửa B3 dẫn vào The Void chưa được dựng.
 - Dùng một kết thúc duy nhất. Cô bé về nhà, những linh hồn được giải thoát, Cổ Thư không còn lên tiếng. Cuốn sách trắng cho cô bé quyền kể lại tên tuổi và hình hài của những người đã bị quên lãng.
 - Trước khi triển khai, Lam và Quan xem lại bản đồ, chuyển cảnh và đường quay về. Bao xem kỹ năng, thần lực và trạng thái người chơi. Duy xem hình thái, hành vi và thời điểm vào trận của boss. Chưa có xác nhận duyệt các thay đổi này.
 

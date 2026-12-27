@@ -206,6 +206,18 @@ const ENTRIES: Array[Dictionary] = [
 		"entry_default": true,
 		"infer_flags": ["space_regent_defeated"],
 	},
+	{
+		"stage": "res://levels/level_1/orbit.tscn",
+		"id": "orbit_crystal",
+		"area_key": "orbit",
+		"area_title": "Tower of Gravity · Orbit",
+		"group": "Tower of Gravity",
+		"title": "Tower of Gravity · Orbit",
+		"short_label": "Orbit",
+		"pos": Vector2(10.0, 47.0),
+		"entry_default": true,
+		"infer_flags": [],
+	},
 ]
 
 

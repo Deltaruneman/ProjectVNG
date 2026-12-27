@@ -95,7 +95,10 @@ func setup(owner_stage: Node3D, selected_floor := -1) -> void:
 	for path: String in destinations:
 		var door := stage.get_node_or_null(path) as Node3D
 		if door != null:
-			_marker(door, "stairs", destinations[path])
+			var label: String = destinations[path]
+			if map_id == "garden" and path == "Transitions/SealedGate" and not door.is_locked():
+				label = "Tower of Gravity"
+			_marker(door, "stairs", label)
 	_marker(_seal, "seal")
 	match map_id:
 		"basement_1":
