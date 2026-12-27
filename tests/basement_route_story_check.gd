@@ -70,6 +70,14 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	check(manager.skill_points == 3 and manager.player_level == 1, "menu New Game enters B1 at level1 with3 points")
+	for frame in 300:
+		if manager.flags.get("story_possession", false) or dialogue.current_timeline != null:
+			break
+		var movie := b1.get_node_or_null("BasementStory/OpeningMovie")
+		if movie != null:
+			movie.skip.pressed.emit()
+			break
+		await ticks(1)
 	await await_flag("story_possession")
 	await await_flag("story_basement_practice")
 	var story := b1.get_node("BasementStory")

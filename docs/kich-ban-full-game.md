@@ -1,5 +1,7 @@
 # Tower of Arcana: Day & Night
 
+> **Bản lưu của tuyến hài cũ.** Khi viết cảnh mới, dùng [Cốt truyện toàn game và quy ước xưng hô](cot-truyen-tower-of-arcana.md). Giữ tài liệu này để tra các cảnh và tín hiệu VN cũ, đặc biệt đoạn kết Chronos.
+
 ## Kịch bản toàn game — Hồ sơ một vụ té hố
 
 *Bản kịch bản tiếng Việt cho chiến dịch hiện tại. Các câu thoại, cảnh mở đầu và cảnh kết dưới đây là nội dung để đưa vào game.*

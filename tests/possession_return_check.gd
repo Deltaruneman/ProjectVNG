@@ -1,6 +1,7 @@
 extends Node
 var checks := 0
 var failures := 0
+var opening_cues: Array[String] = []
 func check(ok: bool,label: String) -> void:
 	checks += 1
 	if not ok: failures += 1
@@ -10,7 +11,8 @@ func frames(n: int = 3) -> void:
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 func wait_for(test: Callable,label: String) -> void:
-	var deadline := Time.get_ticks_msec()+20000
+	# Cold B1 shader and combat warmup can exceed 20 seconds on the desktop runner.
+	var deadline := Time.get_ticks_msec()+90000
 	while not test.call() and Time.get_ticks_msec()<deadline: await frames(1)
 	check(test.call(),label)
 	if not test.call(): get_tree().quit(1)
@@ -27,7 +29,10 @@ func choices() -> void:
 	check(false,"opening choice reached before timeout")
 func finish_dialogue() -> void:
 	for i in 160:
-		if Dialogic.current_timeline==null: return
+		if Dialogic.current_timeline==null:
+			if GameManager.flags.get("story_basement_practice",false): return
+			await frames(1)
+			continue
 		if Dialogic.current_state==Dialogic.States.REVEALING_TEXT: Dialogic.Text.skip_text_reveal()
 		elif Dialogic.current_state==Dialogic.States.IDLE: Dialogic.handle_next_event()
 		await frames(2)
@@ -41,11 +46,81 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if not "ArcanaPossession-20261128" in OS.get_user_data_dir(): get_tree().quit(2); return
 	run.call_deferred()
+
+func movie_case(mode: String) -> void:
+	var stage := GameManager.current_stage
+	var story := stage.get_node("BasementStory")
+	await frames(5)
+	var movie := story.get_node_or_null("OpeningMovie")
+	check(is_instance_valid(movie) and story.busy and stage.player.is_talking, "New Game movie locks the player")
+	if not is_instance_valid(movie):
+		get_tree().quit(1)
+		return
+	var player: VideoStreamPlayer = movie.video
+	var button: Button = movie.skip
+	if mode == "escape":
+		get_window().mode = Window.MODE_WINDOWED
+		get_window().size = Vector2i(540, 960)
+	check(player.is_playing() and player.bus == &"SFX" and Dialogic.current_timeline == null, "Video plays on SFX without a second opening")
+	check(not GameManager.flags.get("story_possession", false), "Opening not recorded before completion")
+	await frames(75)
+	await capture("film-" + mode)
+	var bounds := get_viewport().get_visible_rect()
+	check(bounds.encloses(button.get_global_rect()) and button.is_visible_in_tree(), "Skip button visible inside viewport")
+	check(bounds.grow(0.1).encloses(player.get_global_rect()) and absf(player.size.x / player.size.y - 16.0 / 9.0) < 0.001, "Movie fits the viewport without stretching")
+	if mode == "finish":
+		for second in [12, 105, 129]:
+			while is_instance_valid(player) and player.stream_position < second:
+				await frames(2)
+			if is_instance_valid(player):
+				await capture("film-%d" % second)
+		await wait_for(func(): return not story.busy, "Movie ends naturally")
+	elif mode == "escape":
+		var key := InputEventKey.new()
+		key.keycode = KEY_ESCAPE
+		key.pressed = true
+		get_viewport().push_input(key)
+	else:
+		for down in [true, false]:
+			var click := InputEventMouseButton.new()
+			click.button_index = MOUSE_BUTTON_LEFT
+			click.pressed = down
+			click.position = button.get_global_rect().get_center()
+			get_viewport().push_input(click, true)
+			await frames(1)
+	await frames(15)
+	var lesson = stage.get_node("B1/Onboarding")
+	check(not story.busy and not is_instance_valid(movie) and not PauseMenu.is_open, "Movie and skip UI released without pausing")
+	check(stage.player.can_interact() and stage.can_process() and stage.camera_rig.can_process(), "Movement and camera restored")
+	check(GameManager.flags.get("story_possession",false) and GameManager.flags.get("story_basement_practice",false), "Both opening flags recorded")
+	check(lesson.step == lesson.Lesson.MOVE and lesson._hud.visible and Dialogic.current_timeline == null, "Live MOVE tutorial starts once")
+	await capture("move-" + mode)
+	if failures > 0:
+		get_tree().quit(1)
+		return
+	GameManager.return_to_main_menu()
+	await wait_for(func(): return get_tree().current_scene.scene_file_path == GameManager.MAIN_MENU and not GameManager.is_changing(), "Menu after film")
+	get_tree().current_scene._continue_game()
+	await wait_for(func(): return not GameManager.is_changing() and is_instance_valid(GameManager.current_stage), "Continue after film")
+	await frames(20)
+	check(GameManager.flags.get("story_possession",false) and not GameManager.current_stage.get_node("BasementStory").busy and Dialogic.current_timeline == null, "Continue does not replay the film or dialogue")
+	print("OPENING_MOVIE_RESULT ",mode," ",checks-failures,"/",checks)
+	get_tree().quit(1 if failures else 0)
+
 func run() -> void:
+	var mode := "button"
+	for option in OS.get_cmdline_user_args():
+		if option.begins_with("--opening="):
+			mode = option.trim_prefix("--opening=")
 	SaveSystem.save_path = "user://possession-return-fixture.json"
 	GameManager.reset()
 	SaveSystem.delete_save()
+	Dialogic.signal_event.connect(func(arg: Variant):
+		if arg in ["vn_08", "vn_release", "story_accept", "story_decline"]:
+			opening_cues.append(str(arg)))
 	GameManager.stage_changed.connect(func(stage: Stage):
+		if mode == "fallback":
+			stage.get_node("BasementStory").opening_path = "res://missing-opening.ogv"
 		stage.player.invincible = true
 		for enemy: Node in get_tree().get_nodes_in_group("enemies"): enemy.process_mode = Node.PROCESS_MODE_DISABLED)
 	var menu: Control = load(GameManager.MAIN_MENU).instantiate()
@@ -54,6 +129,9 @@ func run() -> void:
 	await frames(4)
 	menu._new_game()
 	await wait_for(func(): return not GameManager.is_changing() and is_instance_valid(GameManager.current_stage),"New Game completes loading")
+	if mode != "fallback":
+		await movie_case(mode)
+		return
 	await choices()
 	var stage: Stage = GameManager.current_stage
 	var story: Node = stage.get_node("BasementStory")
@@ -66,6 +144,8 @@ func run() -> void:
 	await wait_for(func(): return get_tree().current_scene.scene_file_path==GameManager.MAIN_MENU and not GameManager.is_changing(),"No completes common loading into actual main menu")
 	check(Dialogic.current_timeline==null,"No ends dialogue and leaves no root dialogue running")
 	check(not GameManager.flags.get("story_possession",false),"No does not mark opening accepted")
+	check(opening_cues == ["story_decline"],"No leaves before the magic transfer")
+	opening_cues.clear()
 	check(SaveSystem.has_save()==had_save and saved()==before,"No does not create/change checkpoint save")
 	check(not get_tree().paused and GameManager.current_stage==null and not PauseMenu.is_open,"No returns usable title with no stale stage/pause")
 	check(not is_instance_valid(stage),"declined stage is released")
@@ -80,6 +160,10 @@ func run() -> void:
 	Dialogic.Choices.select_choice(1)
 	await finish_dialogue()
 	await frames(10)
+	check(opening_cues == ["vn_08", "vn_release", "story_accept"],"Gift and release precede acceptance exactly once")
+	check(GameManager.flags.get("story_basement_practice",false) and stage.get_node("ArcanaStory").picture == null,"Practice prompt ends with no leftover cinematic")
+	var lesson = stage.get_node("B1/Onboarding")
+	check(lesson.step == lesson.Lesson.MOVE and lesson._hud.visible,"Opening hands off to the visible movement tutorial")
 	check(GameManager.flags.get("story_possession",false) and SaveSystem.has_save(),"Yes keeps normal acceptance and save")
 	check(not story.busy and not stage.player.is_talking and stage.player.can_interact(),"Yes restores Player interaction")
 	check(stage.process_mode!=Node.PROCESS_MODE_DISABLED and stage.camera_rig.process_mode!=Node.PROCESS_MODE_DISABLED,"Yes restores stage and camera processing")

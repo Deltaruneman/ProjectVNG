@@ -1,27 +1,52 @@
 [signal arg="vn_01"]
-Elemental đang trên đường về nhà.
+Cô bé đang trên đường về nhà.
 [signal arg="vn_02"]
 Tấm biển ghi “ĐỪNG BƯỚC QUA”.
 [signal arg="vn_03"]
-Elemental đi vòng qua tấm biển.
+Cô bé đi vòng qua tấm biển.
 [signal arg="vn_04"]
 Rắc.
 [signal arg="vn_05"]
 Cái hố rộng hơn tấm biển.
 [signal arg="vn_06"]
 mentor_book: Cậu còn cử động được không?
-foxy: Còn.
+foxy: Còn… Hình như tôi đè lên cái gì đó.
 [signal arg="vn_07"]
-mentor_book: Tốt. Bên trái có con dao.
-[signal arg="vn_08"]
-foxy: Bên phải có con gì kìa.
-mentor_book: Ừ. Thế nên bên trái mới có con dao.
-[signal arg="vn_hide"]
-- Có — Đứng dậy
+mentor_book: Ừ. Trang mười hai của tôi.
+foxy: Khoan đã. Cậu là cuốn sách vừa nói đấy à?
+mentor_book: Cứ gọi tôi là Cổ Thư. Cậu vừa đánh thức tôi đấy.
+foxy: Tôi đang ở đâu? Lúc nãy tôi còn ở trong rừng mà.
+mentor_book: Dưới tầng hầm của Tower of Arcana.
+foxy: Cái hố đâu rồi? Tôi không thấy cả bầu trời nữa.
+mentor_book: Lối cậu rơi xuống đã khép lại rồi.
+foxy: Tối nay tôi đã hứa sẽ về nhà ăn cơm.
+mentor_book: …Tôi biết một lối lên khu vườn.
+mentor_book: Ngày trước, tôi từng đưa rất nhiều người về từ đó.
+foxy: Vậy cậu đi cùng tôi nhé?
+mentor_book: Ừ. Nhưng giữa chúng ta và khu vườn còn ba tầng hầm.
+foxy: Tiếng gì ngoài kia thế?
+mentor_book: Lính gác. Họ từng dẫn đường cho người đi lạc.
+foxy: Còn bây giờ?
+mentor_book: Bây giờ thì tôi khuyên cậu đừng để họ thấy.
+foxy: Tôi còn chẳng nhìn rõ bàn tay mình.
+mentor_book: Đưa tay cho tôi. Tôi có thể truyền cho cậu ma thuật.
+foxy: Có đau không?
+mentor_book: Hơi ấm thôi. Cậu muốn thử chứ?
+- Có
+    foxy: Ừ. Chỉ cho tôi với.
+    [signal arg="vn_08"]
+    mentor_book: Đặt tay lên trang giấy. Từ từ mở lòng bàn tay ra.
+    foxy: Sáng rồi… Cậu làm đấy à?
+    mentor_book: Tôi chỉ truyền phép thôi. Ánh sáng ấy là do cậu tạo ra.
+    foxy: Nếu tôi buông tay cậu ra thì sao?
+    mentor_book: Thử xem.
+    [signal arg="vn_release"]
+    foxy: Nó vẫn sáng này!
+    [signal arg="vn_hide"]
     [signal arg="story_accept"]
     [signal arg="story_done"]
     [end_timeline]
-- Không — Nằm thêm
-    mentor_book: Nằm dịch sang trái một chút. Cái bên phải cũng biết đi.
+- Không
+    [signal arg="vn_hide"]
     [signal arg="story_decline"]
     [end_timeline]

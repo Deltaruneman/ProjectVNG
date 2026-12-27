@@ -1,6 +1,8 @@
 extends Node
 ## Scene-local narrative adapter; combat systems keep their own state machines.
 const TIMELINES := "res://dialog/timelines/"
+const OpeningMovie := preload("res://dialog/opening_movie.gd")
+@export_file("*.ogv") var opening_path := "res://dialog/vn/opening.ogv"
 var busy := false
 var _needs_possession := false
 var _stage: Stage
@@ -33,6 +35,8 @@ func _process(_delta: float) -> void:
 		if not _needs_possession:
 			GameManager.flags["story_possession"] = true
 			GameManager.save_game()
+		elif _stage.scene_file_path == "res://levels/level_1/basement_1.tscn" and ResourceLoader.exists(opening_path):
+			_play_opening()
 		else:
 			play_event("possession", "story_possession")
 		return
@@ -147,9 +151,33 @@ func play_mentor_hint(text: String) -> void:
 	timeline.events_processed = true
 	await play_event("mentor_hint","",timeline)
 
-func play_event(event: String, seen_flag: String = "", timeline: DialogicTimeline = null) -> void:
-	if busy or Dialogic.current_timeline != null or not is_instance_valid(_stage.player) or _stage.player.health <= 0:
+func _play_opening() -> void:
+	var stream := load(opening_path) as VideoStream
+	if stream == null:
+		play_event("possession", "story_possession")
 		return
+	_lock_stage("opening_movie")
+	var movie := OpeningMovie.new()
+	add_child(movie)
+	movie.video.stream = stream
+	movie.video.play()
+	if not movie.video.is_playing():
+		movie.queue_free()
+		_unlock_stage()
+		play_event("possession", "story_possession")
+		return
+	await movie.completed
+	if not is_inside_tree():
+		return
+	movie.video.stop()
+	movie.queue_free()
+	# The film already includes the invitation to walk. Leave the real MOVE lesson untouched.
+	GameManager.flags["story_possession"] = true
+	GameManager.flags["story_basement_practice"] = true
+	GameManager.save_game()
+	_unlock_stage()
+
+func _lock_stage(event: String) -> void:
 	busy = true
 	_done = false
 	_accepted = false
@@ -165,17 +193,25 @@ func play_event(event: String, seen_flag: String = "", timeline: DialogicTimelin
 		_camera_transform = _camera.global_transform
 		_camera_fov = _camera.fov
 		_camera_near = _camera.near
+
+func _unlock_stage() -> void:
+	_restore()
+	_active = ""
+	busy = false
+
+func play_event(event: String, seen_flag: String = "", timeline: DialogicTimeline = null) -> void:
+	if busy or Dialogic.current_timeline != null or not is_instance_valid(_stage.player) or _stage.player.health <= 0:
+		return
+	_lock_stage(event)
 	Dialogic.Choices.use_input_action = true
 	_owns_dialogue = true
 	Dialogic.start(timeline if timeline != null else load(TIMELINES + event + ".dtl"))
 	await Dialogic.timeline_ended
 	_owns_dialogue = false
-	_restore()
+	_unlock_stage()
 	if _done and (event != "possession" or _accepted) and seen_flag != "":
 		GameManager.flags[seen_flag] = true
 		GameManager.save_game()
-	_active = ""
-	busy = false
 	if event == "possession" and _declined:
 		GameManager.return_to_main_menu.call_deferred()
 

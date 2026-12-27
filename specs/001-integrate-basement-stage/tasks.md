@@ -4371,3 +4371,22 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [x] Shared export review covers Web exclusions, any Web export hook and its registration. Lam/Quan review visual map parity, Bao and Duy review effects and actor presentation. No gameplay, AI, combat or save contract changes. Independent owner approval remains separate. Measure the pack, check exclusions, UID and dynamic dependencies, compare retained content, exercise scene loads and Web startup plus B1 on isolated builds. Record quality tradeoffs and outstanding checks.
 - [x] Web release 148147700 bytes. Checked the shipped pack 1359/1359 and Edge startup through the B1 movement tutorial. See validation.md for test boundaries.
 - [ ] Physical devices, all-map rendered visual review, full campaign, other platform exports and owner review remain open.
+
+### 2026-12-27 | Vietnamese story and forms of address
+- [x] User-requested narrative documentation and Dialogic copy only. Narrative authoring in this session. Review existing .dch display names and .dtl text against The Unknown UI, Basement, Garden, Time and Space. Preserve all IDs, commands, signal order, choices, rewards, saves and scene hooks. Map (Lam/Quan), combat and skills (Bao), boss logic (Duy) stay outside this edit. Future chapter, ending and cross-system decisions require separate review.
+- [x] Check that names and address match each relationship, compare timeline structure and character records with baseline, load edited resources in a private Godot copy, verify document links and mark proposals versus current behavior. No new story events in game or approval implied.
+- [x] Authored the eight-chapter draft with four formerly human, immortal bearers per user direction. 3 display names and 21 timeline copy edits verified at the resource level. See validation for run limits.
+- [ ] Proposed ending, new scenes, chronology rewrites, owner reviews and full campaign verification outstanding.
+
+### 2026-12-27 | 2D opening preview
+- [x] Narrative preview only. Composed the forest, fall, awakening and first exchange with existing game art and sound effects. Verified MP4 decoding, duration, frame samples and stereo signal. No in-game trigger, combat, map, plugin or save changes. Preview timing and staging await review.
+
+### 2026-12-27 | Opening revision · first magic
+- [x] Longer conversation, removal of the knife, gift of magic and tutorial handoff. Updated preview, Dialogic opening, connected B1 and Garden lines, VN artwork and story document. Preserved accept, decline, checkpoint and MOVE → dummy tutorial flow. No player stats, skill grants, map or combat changes. Narrative gift represents existing basic magic.
+- [x] Verified choices, gift on accept only, movement prompt, Continue and no stale dialogue in isolated Godot. Checked updated MP4, subtitles and audio signal. See validation for run boundaries.
+- [ ] Listening, device and Web checks, full campaign and independent review remain open.
+
+### 2026-12-27 | Autoplay opening and skip
+- [x] New Game plays the 2D opening through the first steps. Use the existing talk lock and story flags, hand off to live B1 MOVE once on finish or Skip, and retain the interactive fallback. No changes to progression, shared autoloads or maps.
+- [x] Checked resource loading, audio signal, representative frames, natural playback, button and keyboard skips, control release, Continue, missing media and Web package inclusion in private copies.
+- [ ] Physical touch devices, listening, browser gameplay, full campaign and independent owner reviews remain open.

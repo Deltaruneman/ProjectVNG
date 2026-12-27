@@ -1,0 +1,447 @@
+# Tower of Arcana · Người cuối cùng qua cổng
+
+**Kịch bản toàn game và quy ước xưng hô** · Bản 1 để duyệt · 27/12/2026 · Có tiết lộ kết thúc
+
+> **Cô bé** — Cậu có muốn về nhà với tôi không?
+>
+> **Cổ Thư** — Để tôi tìm đường cho cậu trước đã.
+
+Một cô bé đánh thức cuốn sách biết nói dưới đáy hố. Cả hai đi tìm đường về nhà. Cô bé học phép, cứu người và dần đủ mạnh để mang quyền năng của bốn vị thần. Suốt hành trình, người bạn giữ hộ cô từng phép thuật cũng đang ghi tên cô vào giữa một pháp trận hiến tế.
+
+**Phạm vi.** Tuyến do tác giả đặt ra đi từ lần thức tỉnh đến trận cuối với Cổ Thư. Bốn boss trấn tháp là những người hùng đã hấp thụ thần lực để đẩy lùi Incursion. Trong thân xác bất tử, họ dần hóa điên và biến chất. Tài liệu chọn một phương án xuyên suốt cho những phần còn để ngỏ, gồm quá khứ của người viết giao ước, sự biến chất của từng người mang thần lực, hai người gác Hư Không và cái kết. Các chi tiết ấy đang chờ duyệt. Tên gọi, lời thoại và hoạt cảnh mở đầu đến lúc vào bài tập B1 đã được cập nhật trong game. Những chương sau vẫn là kịch bản đề xuất, trừ các cảnh hiện có ghi ở mục 5.
+
+## 1. Nhân vật và cách nói
+
+| Người nói | Nói với ai | Xưng và gọi | Giọng nói |
+|---|---|---|---|
+| The Unknown | Cổ Thư | tôi – cậu | Hỏi thẳng, đáp ngắn, hay hiểu lời chỉ dẫn theo nghĩa đen. |
+| Cổ Thư | The Unknown | tôi – cậu | Hướng dẫn chính xác, hài hước tỉnh bơ. Khi sợ, thường đếm hoặc lặp lại chỉ dẫn. |
+| Cô bé ↔ Linh | Phòng nghỉ B1 | cháu – cô ↔ cô – cháu | Ân cần, quen chăm người bị thương. |
+| Cô bé ↔ Traveler | Người vẽ bản đồ B1 | cháu – bác ↔ bác – cháu | Tin vào bản đồ đến mức mừng khi cô bé phá đúng bức tường bị vẽ thiếu. |
+| Cô bé ↔ Bác làm vườn | Garden, cả lúc mua hạt | cháu – bác ↔ bác – cháu | Nói về chuyện phi thường bằng giọng người đang dở việc nhà. |
+| Cô bé ↔ Tù nhân | Nhà giam B3 | tôi – cậu, cả hai phía | Hóm hỉnh, hơi khách sáo kể cả khi đói. |
+| Cô bé | Người giữ tháp và kẻ địch | tôi – ông hoặc tôi – cô, có thể lược cách gọi | Gọi Chronos và Astral là ông, Dark Fairy là cô. Với Void, hỏi thẳng khi chưa thấy hình dạng. |
+| Người giữ tháp, cai ngục, cửa có ý thức | Cô bé | ta – ngươi | Mỗi người nói theo nhiệm vụ của mình. Void chỉ nói điều nó tận mắt thấy. |
+
+- **The Unknown** là tên hiển thị, thống nhất với menu. Lời dẫn dùng **cô bé**. Không ai tự nhiên gọi cô bé bằng nhãn trên giao diện. Giữ tên thật ngoài câu chuyện. Tên kỹ thuật `foxy` và tên bộ hình `Elemental` chỉ dành cho dự án.
+- **Cổ Thư** là tên riêng của người đồng hành. Khi chưa biết lai lịch, cô bé có thể giới thiệu đó là “một cuốn cổ thư”. Trang kỹ năng và trang Thần Lực thuộc cùng cuốn sách. Sách phép dùng làm vũ khí là vật phẩm riêng.
+- Khi nói về cả hai, dùng “chúng ta”, “cả hai” hoặc “mình” khi rủ nhau cùng làm gì đó. Trong trận cuối, họ vẫn gọi nhau là **cậu**. Cổ Thư đã dạy phép cho cô bé nhưng chưa bao giờ đòi cô gọi mình là thầy.
+- Gọi khu trung tâm là **Garden**. Tên bốn tháp là **Tower of Void**, **Tower of Time**, **Tower of Space**, **Tower of Gravity**. **Basement** là phần nổi trên bản đồ của Tower of Void. **The Void** gồm hai khu ẩn bên dưới. **Void** là danh xưng người giữ tháp Hư Không đã dùng sau khi quên tên mình. Trong lời kể dùng **Chronos**, **Astral** (tước hiệu Astral Regent), **Người giữ Trọng Lực** và **Void**. Chỉ dùng “thần” cho nguồn quyền năng. Người đời sau có thể nhầm bốn người với thần trong truyền thuyết.
+- Đầu game giữ những câu đùa về tấm biển, cái xẻng và căn phòng đầy bẫy. Từ khi nhận ra người quen trong đám quái vật, Cổ Thư dần ít nói. Để khoảng lặng sau câu hỏi khó. Tránh đùa về người làm game ở những cảnh có người chết.
+
+## 2. Chuyện đã xảy ra trước khi cô bé rơi xuống hố
+
+### Đêm nhân loại mở cửa
+
+Hàng ngàn năm trước, những vết rách trên bầu trời nối thế giới loài người với những nơi chưa từng có trên bản đồ. Sinh vật từ phía bên kia tràn qua. Người sống sót gọi thảm họa ấy là **Incursion**.
+
+Những pháp sư mạnh nhất còn sống dựng Tower of Arcana quanh vết rách lớn nhất. Một người trong số họ phụ trách vẽ đường sơ tán và ghi tên những người tình nguyện ở lại. Chính người này soạn giao ước với bốn vị thần. Trên trang đầu của danh sách có một lời hứa viết tay.
+
+> “Khi người cuối cùng qua cổng, tôi sẽ dẫn mọi người về.”
+
+### Bốn người trở về từ chiến trường
+
+Các thần đáp lời nhưng cơ thể họ không thể đi qua vết rách. Các pháp sư hiến ma lực và buộc linh hồn vào nền tháp để dẫn bốn nguồn thần lực sang. Trong số những người mạnh nhất nhân loại, bốn người tình nguyện hấp thụ chúng. Người ghi tên tự buộc linh hồn vào sổ để tiếp tục vẽ đường sơ tán sau khi mất thân xác. Đó là nguồn gốc của Cổ Thư.
+
+Bốn người mang thần lực ra trận, đẩy lùi Incursion rồi trở về trấn giữ bốn tháp. Lúc ấy, thân xác bất tử tưởng chừng là một món quà. Những vết thương lành trong một đêm. Họ có thể đứng canh cho tới khi người cuối cùng trở về.
+
+| Người giữ tháp | Chiến công khi còn tỉnh táo | Sau hàng ngàn năm |
+|---|---|---|
+| **Chronos** · Thời Gian | Giữ vết rách đứng yên thêm một phút để đoàn người qua cầu. | Sống lại phút ấy vô số lần. Mỗi lần kim đi tiếp, ông đều nghe tiếng những người mình không kịp cứu. Ông nhốt cả người đã thoát trong phút cuối để khỏi mất thêm ai. |
+| **Astral** · Không Gian | Mở đường từ Bến Tinh Vân về Garden. | Mất dần khả năng phân biệt bên nào của cổng là nhà. Ông kéo mọi nơi mình thấy vào áo choàng, kể cả những nơi an toàn. Kẻ Nuốt Sao tìm được đường vào qua những nếp gấp ấy. |
+| **Người giữ Trọng Lực** | Giữ những mảnh đất bị xé rời quanh một tâm để người trên đó khỏi rơi xuống vực. | Tin rằng mọi chuyển động đều là dấu hiệu sụp đổ. Ông ghim cả đất, nhà cửa và người sống vào đúng vị trí họ từng được cứu. |
+| **Void** · Hư Không | Hút phần xâm lấn còn sót lại xuống đáy tháp. Mỗi lần trở về, người ấy đọc tên mình để đồng đội nhận ra. | Hấp thụ quá nhiều hình hài và ký ức, quên cả tên mình. Void tin rằng bất cứ ai mang thần lực đều là một thứ vừa thoát khỏi vực. |
+
+Thần lực phục hồi thân xác theo hình hài ngày tiếp nhận. Ký ức thì tiếp tục tích tụ suốt hàng ngàn năm. Dần dần, mỗi người chỉ còn nhớ một khoảnh khắc mình từng cứu được ai đó. Họ lặp lại hành động ấy ngay cả khi nó khiến người khác đau đớn. Vẫn có những lúc họ nhận ra bạn cũ. Nhờ vậy, các trận đấu có thể bắt đầu bằng một hành động cứu người và kết thúc bằng một thoáng tỉnh táo.
+
+### Mười bảy năm và hàng ngàn năm
+
+Trong những năm sơ tán, Cổ Thư cùng Astral đưa dân ở Bến Tinh Vân về Garden. Một đứa trẻ chấm ngón tay dính mứt lên trang vẽ nhà mình. Astral khép hai trang lại. Đứa trẻ bước qua, trên tay vẫn cầm thìa. Ông gõ ba tiếng để báo người cuối cùng đã sang an toàn.
+
+Mười bảy năm sau chuyến ấy, có tiếng đáp lại từ nếp gấp. Khoảng cách bị ép vào gáy sách đã thành đường cho Kẻ Nuốt Sao. Astral khâu nếp gấp vào áo choàng và dùng vương miện khóa nó lại. Cổ Thư rơi vào giấc ngủ khi bốn người niêm phong tháp. Về sau, Astral tìm ra cách lần ngược một lối đã đi mà không tạo thêm nếp gấp. Ông ghi phát hiện lên mảnh giấy dính mứt, giữ nó bên mình.
+
+**Mười bảy năm** tính từ chuyến sơ tán đến tiếng gõ trong gáy sách. **Hàng ngàn năm** tính từ lúc tháp bị niêm phong đến thời cô bé. Câu “Mười bảy năm rồi tôi mới dám khép bìa” trong bản thoại cũ cần đổi thành “Hồi đó tôi đã đợi mười bảy năm mới nghe tiếng gõ đáp lại.”
+
+### Những người đã ký tên
+
+Giao ước có hiệu lực chừng nào vết rách còn tồn tại. Các pháp sư từng tin chỉ cần đẩy lùi đoàn quân xâm lấn thì vết rách sẽ tự khép. Người viết tin rằng khi đoàn người cuối cùng về đến Garden, bốn người bạn sẽ giải trừ pháp trận. Nhưng phía bên kia vẫn còn sức ép của Incursion. Ban đầu, bốn người dùng thần lực cho các linh hồn mượn thân xác để họ tiếp tục giúp người sơ tán. Khi các chủ tháp biến chất, họ cưỡng ép những linh hồn này canh giữ tháp mãi mãi. Mỗi lần thân xác tan vỡ, tháp lại dựng họ dậy và một phần ký ức biến mất.
+
+Vài người còn nhớ việc mình làm nhờ lặp lại nó mỗi ngày. Linh chăm người bị thương. Traveler vẽ bản đồ. Bác làm vườn trồng rau cho một đoàn người đã qua cổng từ hàng ngàn năm trước. Có cả những sinh vật thật sự đến từ phía bên kia. Không phải con quái nào cũng từng là người.
+
+Cổ Thư tỉnh lại giữa tiếng một người bạn cũ gõ nhịp vào chuôi kiếm. Nó gọi tên người ấy. Người lính quay lại, giơ kiếm rồi lặp đúng động tác vừa làm. Trên trang điểm danh, tên người ấy đã nhòe gần hết.
+
+Cổ Thư bắt đầu phát một tín hiệu tìm người sống xuyên qua vết nứt nhỏ trong rừng. Nó đủ tỉnh để gọi người, nhưng chỉ có thể cử động, nói chuyện và dạy phép khi một bàn tay sống chạm vào bìa. Cô bé đã đánh thức nó theo nghĩa đó. Bản này không khẳng định đã có nạn nhân nào trước cô.
+
+## 3. Hai nghi lễ và một đường về
+
+**Giao ước cũ.** Tower of Arcana giữ lối thông giữa hai phía mở vừa đủ để bốn người giữ tháp tiếp tục trấn giữ. Mỗi linh hồn đã ký là một phần của tháp. Họ có thể dẫn đường, nhưng không thể tước thần lực của người giữ tháp hoặc tự xóa tên. Đánh bại một lính gác chỉ phá thân xác hiện tại.
+
+**Kế hoạch của Cổ Thư.** Dẫn một người sống chưa ký giao ước đến bốn tháp, dạy người ấy đủ mạnh để chịu được cả bốn dấu ấn. Khi một người giữ tháp bị đánh bại, thần lực rời khỏi cơ thể và trả lại cho họ quyền được chết. Công việc mà người ấy đã làm vẫn được giữ trong dấu ấn. Vì thế phong ấn không sụp ngay khi Chronos ngã xuống. Cuốn sách giữ dấu ấn, cô bé là người sử dụng. Việc đang trang bị thần lực nào không thay đổi số dấu đã thu thập.
+
+Khi đủ bốn dấu, Cổ Thư có thể rút chúng về pháp trận và tái tạo thân xác tạm thời. Muốn **hồi sinh Tower of Arcana** sau khi lõi dưới Basement sụp đổ, nó còn phải buộc một linh hồn sống vào tâm tháp. Các thần lực sẽ cấp năng lượng, linh hồn ấy thay tất cả những người đã ký làm vật dẫn. Người bị chọn sẽ ở lại cho đến khi mất hết ký ức. Cổ Thư đã chết và đã ký. Nó không thể tự thế chỗ.
+
+**Vì sao Cổ Thư dám thử?** Cô bé chỉ mượn từng quyền năng qua trang sách. Bốn người xưa đã hấp thụ trực tiếp và giữ chúng trong cơ thể hàng thiên niên kỷ. Cổ Thư dự tính chỉ mang cả bốn trong vài nhịp tim, vừa đủ để chuyển chúng vào tháp. Nó đánh giá sai một điều. Trong mỗi dấu ấn còn có cả ký ức của người tiền nhiệm. Ngay khi đưa cả bốn vào thân xác, nó phải nghe ký ức của cả bốn người cùng lúc. Quyết định hiến tế đã có từ trước. Cơn điên giải thích sự biến dạng của boss, không xóa trách nhiệm của Cổ Thư.
+
+**Điều Cổ Thư bỏ qua.** Astral để lại cách khép một con đường từ phía đã mở nó. Nếu tìm được dấu tích của đường triệu hồi đầu tiên, cả bốn quyền năng có thể cùng lần ngược đường ấy, đưa phần xâm lấn trở lại rồi khép hẳn vết rách. Không còn đường nối, giao ước hết hiệu lực. Bản đồ gốc nằm trên chính những trang giữ linh hồn của người vẽ. Khép đường sẽ xóa từng trang ấy. Trước khi đến The Void, cả hai đều tin bản đồ gốc đã mất.
+
+**Vì sao vẫn xảy ra trận cuối?** Cổ Thư từng đặt mạng sống bạn bè vào một điều mình tin là đúng. Giờ nó biết nguyên lý buộc hồn đã giữ được tháp suốt hàng ngàn năm, còn cách của Astral mới chỉ đưa được người qua những quãng đường cũ. Nếu thử sai khi lõi đã vỡ, thế giới sẽ hứng một Incursion nữa. Nó chọn cách chắc chắn hơn và giấu cái giá cho đến khi không thể trì hoãn.
+
+## 4. Hành trình của The Unknown
+
+**Tuyến chính** — Rừng → Basement B1, B2, B3 → Garden → Time → Space → Gravity → trở lại Basement → The Void I và II → Void → Garden → Cổ Thư → Rừng.
+
+Garden là nơi cả hai thường trở về. Lần đầu, cô bé tưởng mình đã thoát. Lần cuối, cô biết rõ mình còn ở trong tháp và nhận ra người bạn đồng hành đã biết điều đó từ đầu.
+
+### Mở đầu · Cái hố rộng hơn tấm biển
+
+Khi chọn **Chơi mới**, [phim mở đầu](../dialog/vn/opening.ogv) tự chạy trong 2 phút 11 giây. Người chơi có thể nhấn **Bỏ qua** ở góc trên bên phải hoặc dùng phím **Esc** để vào ngay bài tập di chuyển. Khi chọn **Tiếp tục** sau khi xem hết hoặc bỏ qua, phim không phát lại.
+
+Trên đường về nhà, cô bé nghe tiếng ai đó đang cố lật một trang giấy. Bên đường có tấm biển “ĐỪNG BƯỚC QUA”. Cô đi vòng. Đất vẫn nứt dưới chân.
+
+Tỉnh lại ở B1, cô bé thấy một cuốn sách đang mở dưới tay mình. Một vệt mực chạy theo đường chỉ tay, in xuống giấy. Cô rụt tay. Vệt mực biến mất. Cuốn sách hắt hơi vì bụi.
+
+> **Cổ Thư** — Cậu còn cử động được không?
+>
+> **Cô bé** — Còn… Hình như tôi đè lên cái gì đó.
+>
+> **Cổ Thư** — Ừ. Trang mười hai của tôi.
+>
+> **Cô bé** — Khoan đã. Cậu là cuốn sách vừa nói đấy à?
+>
+> **Cổ Thư** — Cứ gọi tôi là Cổ Thư. Cậu vừa đánh thức tôi đấy.
+
+Cô bé ngước lên. Trần đá liền một khối. Không có một tia nắng nào lọt qua.
+
+> **Cô bé** — Tôi đang ở đâu? Lúc nãy tôi còn ở trong rừng mà.
+>
+> **Cổ Thư** — Dưới tầng hầm của Tower of Arcana.
+>
+> **Cô bé** — Cái hố đâu rồi? Tôi không thấy cả bầu trời nữa.
+>
+> **Cổ Thư** — Lối cậu rơi xuống đã khép lại rồi.
+>
+> **Cô bé** — Tối nay tôi đã hứa sẽ về nhà ăn cơm.
+
+Cổ Thư ngừng lật trang. Một lát sau, trên giấy hiện ra những luống rau dưới nắng.
+
+> **Cổ Thư** — …Tôi biết một lối lên khu vườn.
+>
+> **Cổ Thư** — Ngày trước, tôi từng đưa rất nhiều người về từ đó.
+>
+> **Cô bé** — Vậy cậu đi cùng tôi nhé?
+>
+> **Cổ Thư** — Ừ. Nhưng giữa chúng ta và khu vườn còn ba tầng hầm.
+
+Tiếng giáp sắt vọng lại từ bên kia bức tường. Cô bé hạ giọng.
+
+> **Cô bé** — Tiếng gì ngoài kia thế?
+>
+> **Cổ Thư** — Lính gác. Họ từng dẫn đường cho người đi lạc.
+>
+> **Cô bé** — Còn bây giờ?
+>
+> **Cổ Thư** — Bây giờ thì tôi khuyên cậu đừng để họ thấy.
+>
+> **Cô bé** — Tôi còn chẳng nhìn rõ bàn tay mình.
+>
+> **Cổ Thư** — Đưa tay cho tôi. Tôi có thể truyền cho cậu ma thuật.
+>
+> **Cô bé** — Có đau không?
+>
+> **Cổ Thư** — Hơi ấm thôi. Cậu muốn thử chứ?
+
+Trong phim, cô bé nhận lời. Nếu không thể mở phim, game dùng [hội thoại tương tác](../dialog/timelines/possession.dtl). Riêng ở phiên bản này, người chơi chọn **Không** để về menu và giữ nguyên bản lưu, hoặc **Có** để tiếp tục cảnh trao phép.
+
+> **Cô bé** — Ừ. Chỉ cho tôi với.
+>
+> **Cổ Thư** — Đặt tay lên trang giấy. Từ từ mở lòng bàn tay ra.
+
+Ánh sáng chạy từ trang giấy sang tay cô bé. Pháp trận dưới chân mờ dần. Một đốm sáng xanh ở lại.
+
+> **Cô bé** — Sáng rồi… Cậu làm đấy à?
+>
+> **Cổ Thư** — Tôi chỉ truyền phép thôi. Ánh sáng ấy là do cậu tạo ra.
+>
+> **Cô bé** — Nếu tôi buông tay cậu ra thì sao?
+>
+> **Cổ Thư** — Thử xem.
+
+Cổ Thư lùi ra xa. Cô bé xòe bàn tay, nhìn theo đốm sáng.
+
+> **Cô bé** — Nó vẫn sáng này!
+>
+> **Cổ Thư** — Giỏi lắm. Giờ thử bước vài bước xem nào.
+
+**Chuyển sang chơi.** Cô bé bước vài bước theo lời Cổ Thư. Phim kết thúc tại đây và người chơi tự điều khiển cô bé trong phòng tập B1. Bài đầu là di chuyển, tiếp theo là bắn trúng hình nộm hai lần. Cảnh trao phép giải thích nguồn gốc phép cơ bản. Không cộng điểm, chọn hệ hay mở hộ kỹ năng. [Bản xem trước](animation/tower-of-arcana-opening.mp4) có thêm năm giây ghi hình phòng tập để minh họa đoạn chuyển cảnh.
+
+### Chương I · Những người ở lại dưới hầm
+
+**B1.** Cổ Thư bay theo cô bé qua khu tập. Sau bài di chuyển và bắn phép, cô bé học lướt, đỡ đòn và cách mở sách để học kỹ năng. Linh cho thuốc, Traveler có bản đồ thiếu một bức tường. Khi Cai ngục ngã xuống, Cổ Thư vô thức gõ hai nhịp vào gáy sách. Bàn tay xương gõ trả nhịp thứ ba. Cô bé chưa kịp hỏi thì nó đã chỉ đường xuống B2.
+
+**B2.** Trong căn phòng của Necromancer, cô bé nhìn thấy một lính xương vừa được gọi dậy tự sửa lại quai mũ cho đồng đội. Cô do dự. Cổ Thư bảo cô tránh sang trái, đúng lúc một đường phép quét qua.
+
+> **Cô bé** — Sao cậu biết ông ấy sẽ đánh về phía đó?
+>
+> **Cổ Thư** — Ông ấy thuận tay trái.
+>
+> **Cô bé** — Tôi còn chẳng nhìn thấy tay ông ấy.
+>
+> **Cổ Thư** — Ngày trước thì có.
+
+**B3.** Dark Fairy canh lối sang Garden. Sau trận, cô bé có thể đi qua mạng nhện và kích hoạt cổng, hoặc thăm khu mở rộng Annex. Cánh cửa đá không có tay nắm gần đường về là dấu hiệu đầu tiên của một lối khác. Không phát hiện cửa cũng đi tiếp được.
+
+**Nhánh Tù nhân.** Giữ chìa của Dark Fairy, một Bình hồi phục, hai nông sản bất kỳ từ Garden và Bùa xích huyết. Khi cô bé quay lại trao đồ ăn, Cổ Thư hỏi sao cô phải đi xa như vậy vì một người lạ.
+
+> **Cô bé** — Tôi bảo cậu ấy là tôi sẽ quay lại mà.
+>
+> **Cổ Thư** — Ừ. Tôi quên mất.
+
+Đây là lần đầu cô bé làm điều Cổ Thư không tính đến. Không dùng nhánh này làm điều kiện mở chương sau.
+
+### Chương II · Garden
+
+Cô bé chạy thẳng vào luống cải. Bác làm vườn vội bảo cô nhấc chân lên trước khi hỏi han.
+
+> **Cô bé** — Cháu ra ngoài rồi à?
+>
+> **Bác làm vườn** — Cháu ra vườn rồi.
+
+Bác nhờ cô tìm cái xẻng cán có vạch đỏ. Trong lúc trò chuyện, bác vẫn dọn bốn chỗ trống quanh bàn. Một chiếc đồng hồ nằm cạnh đĩa thứ nhất. Đĩa thứ hai đặt một cái thìa. Trên hai đĩa còn lại là một hòn đá và một mảnh thẻ đeo đã mòn sạch chữ.
+
+Cổ Thư chỉ lên Tower of Time. Người giữ đồng hồ có thể cho họ thấy lối cô đã đi vào. Cô bé tiện tay gói thêm một phần bánh, nhét vào giữa hai bìa sách. Sau một lúc, Cổ Thư mới chịu nói mình không có miệng. Cô bé hỏi nó có muốn về nhà cùng cô không. Nó đáp “Để tôi tìm đường cho cậu trước đã.”
+
+### Chương III · Tower of Time — Phút cuối cùng
+
+Qua F1, cô bé gặp Bringer of Death và tìm lại cái xẻng. Trên F2, NightBorne chặn đường. Cổ Thư lỡ miệng thú nhận từng tham gia thiết kế các cửa. Qua Nội điện B2 và cổng sương, cả hai tới đỉnh tháp.
+
+Giữa mặt đồng hồ, một người đàn ông đang đỡ một nhịp cầu không còn ở đó. Ông đếm người chạy qua. Lần nào cũng dừng ở cùng một con số.
+
+> **Chronos** — Còn một đứa trẻ trên cầu.
+>
+> **Cô bé** — Để tôi sang đón.
+>
+> **Chronos** — Đứng lại. Nếu ngươi bước tới, phút này sẽ hết.
+
+Ông chặn cô bé. Mỗi lần quay ngược thời gian, tiếng bước chân trên cầu lại vang lên. Khi kim chạy qua vạch cuối, ông nhận ra cô bé đang đứng bên kia và buông tay.
+
+> **Chronos** — Qua được rồi à?
+>
+> **Cô bé** — Vâng. Ông nghỉ đi.
+
+**Cảnh thay cho đoạn thoát ra rừng.** Cô bé dùng xẻng chèn nắp cửa. Bên kia là tấm biển trong rừng và chính cô đang đi vòng qua nó. Cô gọi, bóng người vẫn rơi xuống hố. Cảnh lặp lại. Cô rút xẻng trước khi nhìn thấy mình rơi lần thứ ba.
+
+> **Cổ Thư** — Đồng hồ chỉ chiếu lại chuyện hôm ấy.
+>
+> **Cô bé** — Tôi biết đường xuống rồi. Còn đường lên thì sao?
+>
+> **Cổ Thư** — Có một người từng mở đường từ xa hơn thế rất nhiều.
+
+Lõi Thời Gian hiện trên trang Thần Lực. Cả hai về Garden. Lần đầu tiên chiếc đồng hồ cạnh đĩa ăn chạy tiếp. Cổng đông nam dẫn sang Tower of Space.
+
+### Chương IV · Tower of Space — Ba tiếng gõ
+
+Tại **Bến Tinh Vân**, cô bé thấy dấu giày của chính mình phía trước cây cầu đã gãy. Ba tiếng gõ vang lên từ gáy sách. Cổ Thư kể Astral từng báo hiệu như thế khi đưa người cuối cùng qua cổng.
+
+Ở **Thư viện Đứt Gãy** và **Pháo đài Tinh Tú**, cô phát hiện có những cánh cửa mở thẳng vào cùng một căn nhà. Astral đã kéo cả khu phố vào áo choàng để giữ nó an toàn. Tấm biển chỉ đường nào cũng đề “Về nhà”.
+
+Tới **Ngai sao**, vị vua nhỏ bé chìa áo mời cô bé bước vào. Phía trong có hàng ngàn cửa sổ sáng đèn, chẳng cửa nào mở được. Khi đường khâu bung, Kẻ Nuốt Sao khoác lấy hình hài ông. Cô bé đánh bại nó. Astral trở lại hình dáng nhỏ bé, tự bước ra khỏi chiếc áo và gõ ba tiếng.
+
+> **Cổ Thư** — Một… hai… ba. Người cuối cùng đã qua cổng.
+>
+> **Cô bé** — Lần này là chính ông ấy.
+
+Trên trang giấy rơi xuống có vết mứt, dấu tay và một vòng chì của Astral. Cổ Thư đọc thành tiếng dòng chữ “Chỉ cần nối những nơi mình từng đặt chân.” Cô bé dùng **Portal of Astral** để trở lại một bia đã ghé. Rừng chưa có bia và đường rơi xuống hố chỉ mở một chiều.
+
+Bốn vật kể chuyện vẫn đọc lại được độc lập. Lá thư kể về đứa bé và chiếc thìa, bản đồ giải thích nếp gấp, mảnh lệnh cảnh báo về vương miện, trang cuối giải thích cách dịch chuyển. Cảnh chính luôn cho thấy nét chì và quy tắc đường cũ, kể cả khi người chơi bỏ qua cả bốn vật.
+
+### Chương V · Tower of Gravity — Đừng buông tay
+
+Khi cô bé đặt trang giấy của Astral cạnh chiếc thìa ở Garden, hòn đá trên đĩa thứ ba rơi ngược lên trời. Nó đập vào mặt dưới một cầu thang đang treo phía trên khu vườn. Cầu thang hạ xuống.
+
+Các tầng nhà trong tháp đứng nghiêng quanh một quảng trường. Một quả chuông nằm ngang giữa trời. Trên tường là những vạch phấn ghi chiều cao trẻ em. Mọi hàng đều dừng ở cùng một ngày.
+
+Người giữ Trọng Lực vẫn giữ nguyên tư thế đưa tay đỡ mái nhà. Khi thấy cô bé, ông kéo cô về bên một vạch phấn thấp, ép chân cô dính xuống sàn.
+
+> **Người giữ Trọng Lực** — Đứng ở đây. Nơi này chưa từng mất một đứa trẻ nào.
+>
+> **Cô bé** — Ông giữ họ ở đây bao lâu rồi?
+>
+> **Người giữ Trọng Lực** — Đến khi hết rung.
+>
+> **Cổ Thư** — Đất ngừng rung lâu rồi. Tay ông vẫn còn run.
+
+Sau trận, lần đầu tiên quả chuông rơi xuống và ngân vang. Các ngôi nhà đáp lên nền đá. Ông mở tay. Trong lòng bàn tay là một mẩu phấn. Cô bé cất nó vào túi.
+
+Sau lưng ông, bức phù điêu hiện ra đầy đủ. Bốn con người quỳ nhận thần lực. Phía sau là hàng dài người ký tên, người đứng đầu cầm một cuốn sách. Dưới cùng, hình bàn tay giống hệt vệt mực của cô bé ở B1.
+
+> **Cô bé** — Người cầm sách là cậu à?
+>
+> **Cổ Thư** — Ừ. Tôi đã bảo họ cứ ký đi. Tôi sẽ đưa họ về.
+>
+> **Cô bé** — Vậy chúng ta quay lại đón họ đi.
+
+Dấu Trọng Lực nhập vào sách. Lần đầu tiên, Cổ Thư không nhắc cô về lối thoát. Nó đề nghị xuống lại Basement, nơi người thứ tư từng đứng.
+
+### Chương VI · Tower of Void — Người không còn tên
+
+**Lần trở lại.** Cả ba dấu ấn cùng sáng khi cô bé tới cánh cửa đá ở B3. Nó từng là cửa dẫn từ trạm sơ tán xuống vị trí của người canh vực. Cổ Thư đọc đúng câu lệnh. Không có gì xảy ra. Lần này cô bé áp tai lên đá.
+
+> **Cô bé** — Có tiếng người ở bên kia.
+>
+> **Cổ Thư** — Cậu nghe thấy gì?
+>
+> **Cô bé** — Giọng tôi. Đang hỏi cậu nghe thấy gì.
+
+Cánh cửa không có điểm tương tác. Ngay khi cô bé quay đi, một bóng người lao ra từ **phía bên này** cánh cửa, đâm sầm vào cô và kéo cả hai xuống. Ba nguồn thần lực ở cùng một chỗ đã khiến Void tưởng những gì mình từng nuốt đang thoát ra ngoài. Cánh cửa vẫn đóng suốt cảnh. Khi dựng, cho cảnh tự diễn tiếp để người chơi không phải tìm một nút bấm vô hình.
+
+**The Void I · Phòng điểm danh.** Những chiếc thẻ tên treo kín trần. Một giọng nói gọi từng cái tên. Hễ không có ai đáp, một bộ giáp lại đứng lên.
+
+Mini boss thứ nhất là **Người Điểm Danh**, người từng kiểm tra những gia đình cuối cùng qua cổng. Mỗi lần cô bé đánh vỡ một bộ giáp, ông lại gọi đúng cái tên ấy, gấp gáp hơn. Khi ông gục xuống, Cổ Thư đáp “Có mặt” thay cho một người từ lâu đã quên tiếng nói. Ông chịu hạ bảng danh sách. Giữa hàng ngàn tên có một hàng trống, bên cạnh là hình mảnh thẻ trên bàn ở Garden.
+
+**The Void II · Xưởng khắc đường.** Mini boss thứ hai là **Người Khắc Ấn**, người từng khắc đường triệu hồi theo bản vẽ của Cổ Thư. Bà chém nát mọi thứ in bóng lên sàn, tin rằng đó là những vết rách mới. Trước khi tan đi, bà giật cuốn sách khỏi tay cô bé, lật úp nó lên nền đá như đóng một con dấu.
+
+Các vết khắc hiện lên thành một bản đồ ngược trên mặt sau những trang sách. Đường triệu hồi đầu tiên vẫn còn đó, ẩn dưới lớp chữ ghi tên các pháp sư. Cô bé đặt trang dính mứt lên trên. Vòng chì của Astral khớp với đường về.
+
+> **Cô bé** — Nếu đi ngược đường này thì sao?
+>
+> **Cổ Thư** — Lần cuối tôi nhìn thấy đường này, chúng tôi vừa đẩy chúng sang bên kia.
+>
+> **Cô bé** — Bây giờ có gì ở đó?
+>
+> **Cổ Thư** — Tất cả những thứ chúng tôi đã đẩy lùi.
+
+**Đường lên.** Cô bé lần theo những bậc thang khắc trên bản đồ. Ngay khi có thể nhìn thấy ánh sáng từ B3, cả không gian tối đen. Có tiếng kim đồng hồ, tiếng vải rách, rồi tiếng chuông. Từ trong bóng tối, quái vật từng chạm trán ở các tháp lần lượt xuất hiện. Tất cả mang cùng một mảnh thẻ không tên.
+
+**Trận Void.** Người giữ Hư Không đã dùng chính cơ thể mình làm nơi nhốt những thứ xâm lấn. Qua hàng ngàn năm, ngay cả hình dáng đồng đội cũng lẫn vào ký ức của chúng. Mỗi lần mất một hình hài, Void chuyển sang hình khác. Sau lớp quái vật cuối, chỉ còn một người mặc bộ giáp rộng quá khổ, đưa tay tìm mảnh thẻ trên cổ.
+
+> **Void** — Mỗi lần ta trở về, có một người đọc tên ta.
+>
+> **Cổ Thư** — Tôi đây.
+>
+> **Void** — Vậy đọc đi.
+
+Cổ Thư lật hết các trang. Hàng chữ ấy đã nhòe sạch. Nó gõ ba tiếng. Người mặc giáp gõ lại, rồi buông tay.
+
+Dấu Hư Không nhập vào sách. Phần xâm lấn bị giữ tạm trong dấu thứ tư, còn nền đá vốn tựa trên thân thể bất tử của Void bắt đầu vỡ. Trước khi căn hầm sụp, Cổ Thư giở trang dính mứt, nối dấu chân cô bé với lối cũ ở Garden. Cả hai rơi xuống luống cải. **Basement bị phá hủy.** Vết nứt đen lan ra từ gáy sách.
+
+### Chương VII · Garden — Trang ở giữa
+
+Cô bé phủi đất, đặt chiếc xẻng cán đỏ tựa vào bàn và ngồi xuống. Bốn chỗ đều trống. Cô đợi Cổ Thư chỉ đường như mọi lần. Nó lật đi lật lại cùng một trang.
+
+> **Cô bé** — Còn cánh cửa nào tôi chưa thử không?
+>
+> **Cổ Thư** — Tôi nghe thấy cậu đi trong rừng hôm ấy.
+>
+> **Cô bé** — Hôm tôi rơi xuống hố à?
+>
+> **Cổ Thư** — Tôi đã gọi cậu. Tôi biết đất sẽ nứt.
+>
+> **Cô bé** — Vậy lúc cậu hỏi tôi còn cử động được không…
+>
+> **Cổ Thư** — Tôi sợ cậu chết. Lúc ấy tôi cần một người còn sống.
+
+Cổ Thư tự mở trang Thần Lực. Bốn dấu ở vòng ngoài đã đủ. Khoảng trống giữa trang dần hiện những đường chỉ tay từ cảnh mở đầu.
+
+| | | |
+|:---:|:---:|:---:|
+| | Thời Gian | |
+| Không Gian | **Linh hồn con người** · The Unknown | Trọng Lực |
+| | Hư Không | |
+
+> **Cô bé** — Tôi tưởng chỉ có bốn thần lực.
+>
+> **Cổ Thư** — Chỉ có bốn. Ở giữa là người giữ chúng.
+>
+> **Cô bé** — Bao lâu?
+>
+> **Cổ Thư** — Cậu còn nhớ người vừa hỏi tôi tên mình không?
+
+Để người chơi nhìn thấy dòng chữ ở tâm trước khi Cổ Thư nói tiếp. Không bấm chọn hay xác nhận hiến tế trên giao diện trang bị.
+
+> **Cổ Thư** — Nếu dựng lại tháp, tôi có thể xóa tên tất cả bọn họ. Chỉ cần giữ lại một người.
+>
+> **Cô bé** — Tôi đã bảo sẽ cùng cậu quay lại đón họ.
+>
+> **Cổ Thư** — Tôi nhớ.
+>
+> **Cô bé** — Tôi chưa bao giờ bảo cậu được để tôi lại.
+
+Cô bé đặt ngón tay lên đường vẽ ngược. Cổ Thư khép bìa. Nó không dám để vết rách mở thêm dù chỉ một lần. Bốn dấu rời trang giấy. Giữa Garden, người từng viết giao ước đứng dậy trong thân xác đầu tiên của mình sau hàng ngàn năm.
+
+### Chương VIII · Trận cuối — Người viết giao ước
+
+**Nhịp một, bài học đầu tiên.** Cổ Thư giăng những đường phép từng dùng để dạy cô bé. Cô mất quyền mượn bốn thần lực, vẫn giữ phép đã học. Theo thói quen, cô bé đưa tay về phía Cổ Thư. Một đốm sáng xanh hiện ra giữa lòng bàn tay cô, hệt như lúc cô buông tay khỏi trang sách dưới hầm.
+
+> **Cổ Thư** — Né sang bên!
+
+Cô thoát đòn. Cả hai cùng sững lại. Cổ Thư vừa tự phá cơ hội tốt nhất để kết thúc nghi lễ.
+
+**Nhịp hai, bốn ký ức.** Cổ Thư định chuyển thần lực xuống nền tháp. Thay vì im lặng, nó bắt đầu đếm người qua cầu, ôm cả khu vườn vào ngực, cố ghim chân cô bé xuống đất rồi gọi một cái tên đã mất. Chỉ trong vài nhịp tim, nó sống lại hàng ngàn năm của cả bốn người. Những đòn tấn công sau cùng chồng lên nhau, xé rách trang ở giữa.
+
+**Nhịp ba, dòng chữ cuối.** Khi cô bé đánh bại Cổ Thư, hình người tan dần. Bốn dấu rơi quanh cô. Pháp trận vẫn tìm một bàn tay sống. Cô bé xoay cuốn sách lại, đặt bàn tay lên mặt sau, nơi Người Khắc Ấn đã in bản đồ ngược.
+
+> **Cổ Thư** — Tôi chưa từng đưa cả một thế giới qua cổng.
+>
+> **Cô bé** — Vậy đừng đưa nó qua. Chỉ trả lại những thứ đã đi vào đây thôi.
+>
+> **Cổ Thư** — Còn những trang này… cậu biết chúng sẽ ra sao chứ?
+>
+> **Cô bé** — Tôi biết. Lần này tôi hỏi cậu trước. Cậu có muốn làm không?
+
+### Đoạn kết đề xuất · Người cuối cùng
+
+Cổ Thư tự mở bìa.
+
+Chronos cho họ một phút. Trọng Lực giữ hai bờ vết rách đứng yên. Dọc nét chì của Astral, Hư Không trả những sinh vật đã nuốt về đúng phía chúng từng đi qua. Khi thứ cuối cùng rời khỏi tháp, bốn dấu tắt và đường triệu hồi khép lại sau lưng chúng.
+
+Từng hàng chữ trên sổ biến mất. Linh đặt xuống chiếc bình đang lau. Traveler vẽ nốt bức tường còn thiếu. Bác làm vườn nhấc chiếc xẻng bên bàn, đặt nó nằm ngang để không ai vấp. Những người đã ký được chết như những con người. Các linh hồn còn bị kẹt trong giáp cũng được thả. Cô bé lấy mẩu phấn trong túi, viết lên chiếc thẻ trống hai chữ “Đã về”.
+
+Còn một nét mực nối vết bàn tay cô bé với chỗ đất từng nứt trong rừng. Đó là lối Cổ Thư đã dùng để gọi cô vào, tách biệt với đường triệu hồi. Lần này nó mở từ bên trong. Cô bé đứng ở ngưỡng cửa, cố giữ hai bìa áp vào nhau để trang cuối không biến mất.
+
+> **Cô bé** — Cậu có muốn về nhà với tôi không?
+>
+> **Cổ Thư** — Có.
+>
+> **Cô bé** — Vậy sao cậu còn chưa đi?
+>
+> **Cổ Thư** — Tôi phải đợi người cuối cùng qua cổng.
+
+Cô bé bước qua. Cánh cửa khép. Trong tay cô còn một cuốn sách trắng.
+
+Cô đặt sách xuống bên tấm biển, nhặt một hòn sỏi rồi gõ lên bìa ba tiếng. Chờ một nhịp. Không có tiếng đáp.
+
+Trên trang đầu, cô vẽ một căn nhà. Cạnh đó là một khu vườn, một chiếc bàn và bốn người đang ăn sáng. Cô vẽ thêm người thứ năm, người đã cầm sách trong bức phù điêu ở Tower of Gravity. Rồi cô vẽ mình ngồi cạnh người ấy.
+
+*Hết.*
+
+## 5. Đối chiếu với dự án và bàn giao
+
+Bảng dưới dựa trên các tệp đang có trong dự án. Cột bên phải dành cho đợt dựng truyện sau khi duyệt. Mã cảnh, tên tài nguyên, cờ lưu và điều kiện chiến đấu được giữ nguyên trong đợt chỉnh lời này.
+
+| Mốc | Hiện có và nguồn đối chiếu | Khi dựng truyện mới |
+|---|---|---|
+| Tên và chân dung | [Menu](../ui/the_unknow_visuals.gd) dùng The Unknown. [foxy](../dialog/characters/foxy.dch), [mentor_book](../dialog/characters/mentor_book.dch) và [mushroom](../dialog/characters/mushroom.dch) hiện mang tên The Unknown, Cổ Thư và Bác làm vườn. | Giữ ID, hình và cách gọi ở mục 1. Sách không đọc tên hiển thị của cô bé thành tiếng. |
+| Mở đầu | [Trình phát phim](../dialog/opening_movie.gd) đưa người chơi đến bước chân đầu tiên. [B1](../levels/level_1/basement_story.gd) mở bài tập di chuyển khi hết phim hoặc bỏ qua. [Cú rơi](../dialog/forest_opening.gd), [lựa chọn](../dialog/timelines/possession.dtl) và [lời dẫn vào B1](../dialog/timelines/basement_practice.dtl) vẫn dùng cho bản dự phòng. | Giữ kín ý nghĩa thật của hình bàn tay. Chưa đưa lời thú nhận ở Garden vào cảnh này. |
+| Basement | [Tuyến B1–B3](../levels/level_1/basement_story.gd), [các cảnh xen](../dialog/arcana_story.gd) và [nhiệm vụ giải cứu](../scripts/b3_rescue_quest.gd) đã có. | Cài nhịp gõ, lính xương, cửa đá riêng. Giữ cổng Garden, Annex và khóa nhà giam độc lập với cửa The Void. Hồ sơ [phạm nhân số 67](../dialog/timelines/prison_notebook.dtl) là chất liệu cũ, không dùng làm lai lịch cô bé. |
+| Garden | [Cảnh gặp bác](../dialog/timelines/garden_arrival.dtl), [mua hạt](../dialog/timelines/seed_merchant.dtl) và [cảnh trước Time](../dialog/timelines/garden_before_castle.dtl) dùng chung nhân vật. | Thêm bốn chỗ ngồi. Giữ Garden là nơi về giữa các chương, có một cảnh riêng sau khi hầm sập. |
+| Tower of Time | [Thoại tại Castle](../levels/level_1/castle_story.gd) gắn Bringer of Death và NightBorne với các nút tên cũ. [Kết Chronos](../dialog/timelines/chronos_ending.dtl) vẫn kể cô bé ra rừng trong khi [luồng chuyển cảnh](../levels/level_1/castle_b2/summit_ending.gd) đưa cô về Garden. | Thay đoạn VN 33–39 bằng ký ức lặp và kiểm lại [hình minh họa](../dialog/story_sprites.gd). Tách biệt Basement B2 và Nội điện B2. Giữ phần thưởng Core of Cronos, cờ `castle_summit_chronos_defeated` và cổng Space. |
+| Tower of Space | Có [hai cảnh](../dialog/timelines/space_cinematics.dtl), [bốn ký ức](../dialog/timelines/space_memories.dtl) và [luồng trao thưởng](../levels/level_1/space_castle/space_cinematic.gd). | Làm rõ mười bảy năm, tính người của Astral và nguyên nhân ông mất kiểm soát. Đưa quy tắc đường cũ vào cảnh bắt buộc. Giữ Portal of Astral và `space_regent_defeated`. |
+| Gravity, The Void và kết | [Danh mục điểm trở về](../scripts/checkpoint_registry.gd) và [tên cảnh khi tải](../ui/scene_loading.gd) hiện đi tới các vùng Space. | Chương V–VIII là nội dung đề xuất. Cần dựng đường đi, hai mini boss, Void, cảnh sụp hầm, Garden cuối, trận Cổ Thư và hậu cảnh. |
+| Thần lực | [Dữ liệu](../scripts/divine_powers.gd) có hai quyền năng, dùng một tại một thời điểm. [Pháp trận](../ui/divine_power_sigil.gd) khai báo ba vị trí nút. | Cần bốn vị trí ngoài cố định theo loại thần lực và một tâm chỉ phục vụ cốt truyện. Tránh gán nhầm quyền năng theo thứ tự nhặt. Tách trạng thái cốt truyện khỏi lựa chọn trang bị. |
+
+### Điều kiện cần giữ khi dựng cảnh
+
+1. Mỗi manh mối quan trọng đều có trong tuyến chính. Người bỏ qua nhiệm vụ Tù nhân, Annex và cả bốn ký ức vẫn hiểu xuất thân các boss, dấu bàn tay, đường triệu hồi và giá phải trả.
+2. Quay lại B3 để cứu người trước khi đủ ba dấu vẫn bình thường. Sau khi đủ ba, đến cửa đá mới phát cảnh bị kéo đi. Đến Garden sau Time hoặc Space không được phát đoạn tự thú.
+3. Trước lúc hầm sập, cần quyết định cách xử lý nhiệm vụ còn dở. Đề xuất lưu một mốc trước khi xuống The Void và báo người chơi có thể mất đường về. Sau khi hầm sập, dịch chuyển và hồi sinh không được đưa cô bé về cảnh đã mất.
+4. Sau khi thua Cổ Thư, người chơi cần có thể thử lại mà không mất kỹ năng hoặc mất vĩnh viễn phần thưởng trong bản lưu trước trận. Không cho tín hiệu đánh đầu tiên trùng lúc đóng thoại.
+5. Khi duyệt đoạn kết, kiểm tra ba điều người chơi phải hiểu được. Bốn người hùng từng tự nguyện nhận thần lực. Cô bé bị chọn mà không được hỏi. Cuối cùng Cổ Thư tự quyết định mở sách.
+
+### Những lựa chọn sáng tác còn chờ duyệt
+
+- Bản này chọn Cổ Thư là người soạn giao ước. Bốn chủ tháp từng là bạn của nó. Người Điểm Danh và Người Khắc Ấn là hai chức danh đề xuất.
+- Dùng tuyến Time → Space → Gravity để nối tiếp cổng hiện có. Lý do trở lại Basement là đã mang đủ ba thần lực. Thứ tự mở Gravity và vị trí cánh cửa B3 chưa được dựng.
+- Dùng một kết thúc duy nhất. Cô bé về nhà, những linh hồn được giải thoát, Cổ Thư không còn lên tiếng. Cuốn sách trắng cho cô bé quyền kể lại tên tuổi và hình hài của những người đã bị quên lãng.
+- Trước khi triển khai, Lam và Quan xem lại bản đồ, chuyển cảnh và đường quay về. Bao xem kỹ năng, thần lực và trạng thái người chơi. Duy xem hình thái, hành vi và thời điểm vào trận của boss. Chưa có xác nhận duyệt các thay đổi này.
+
+**Bản đối chiếu cũ** · [Kịch bản theo tín hiệu VN](kich-ban-full-game.md) · [Bản mẫu Tower of Space](tower-of-space-story.md)

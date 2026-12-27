@@ -6,12 +6,14 @@ const SUMMIT := preload("res://dialog/vn/summit.png")
 const FAIRY := preload("res://assets/monsters/darkfairy/darkfairy_full_version/darkfairy_phase1/spritesheets/darkfairy_phase1_idle.png")
 const CLOCK := preload("res://assets/bosses/chronos/chronos_body.png")
 const GARDENER := preload("res://assets/monsters/mushroom/mushroom_sprite_sheet.png")
-const SKELETON := preload("res://assets/monsters/skeleton/Fantasy Skeleton Enemies/Skeleton Warrior.png")
+const Mentor := preload("res://dialog/portraits/mentor_book.gd")
+const RUNE := preload("res://assets/effects/pixelfx/arcane/rune-circle/rune-circle.png")
+const BURST := preload("res://assets/effects/pixelfx/arcane/mana-burst/mana-burst.png")
 const BOOK := preload("res://dialog/portraits/mentor_book.tres")
 const SHOVEL := preload("res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/tools/shovel.png")
 const CAN := preload("res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/tools/watering_can.png")
 const GREENS := preload("res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/products/spinach.png")
-const DAGGER := preload("res://assets/sprites/item/RavenmoreIconPack2023/RavenmoreIconPack2023/64/DaggerT1.png")
+var _released_at := -1.0
 
 # The first five beats are the original forest walk. The rest follow vn_06–39.
 func _process(delta: float) -> void:
@@ -69,20 +71,58 @@ func _notice(x: float, y: float) -> void:
 		var direction := Vector2.UP.rotated((i-1)*0.64)
 		draw_line(Vector2(x,y)+direction*7, Vector2(x,y)+direction*17, Color("fff38b"), 4)
 
+func release_book() -> void:
+	if beat == 7:
+		_released_at = elapsed
+
+func _first_magic(n: int, t: float) -> void:
+	# Keep the center free for Dialogic's choices until the player accepts.
+	var hero_x := 150.0
+	var hand := Vector2(hero_x + 25, 116)
+	var book_position := Vector2(326, 68 + Mentor.lift(elapsed) * 4)
+	var pose := Mentor.flight_pose(elapsed)
+	var row: int = [4, 31, 32, 5, 33, 34][int(elapsed * 10) % 6]
+	if n == 6:
+		row = 35
+		book_position = Vector2(hero_x + 61, 122).lerp(book_position, t)
+		if t < 1.0:
+			pose = int(t * 7)
+	elif n == 7 and elapsed < 0.36:
+		row = 26 - int(elapsed / 0.12)
+	elif n == 8:
+		var release := smoothstep(0.0, 0.8, elapsed - _released_at) if _released_at >= 0.0 else 0.0
+		book_position = book_position.lerp(hand + Vector2(36, 2), t * (1.0 - release))
+		pose = Mentor.SPEAK[int(elapsed * 6) % Mentor.SPEAK.size()]
+		# PixelFX rune-circle: 30 fps, pivot (68,80), 10 columns.
+		var frame := int(elapsed * 30) % 120
+		var fade := t * (1.0 - smoothstep(2.6, 3.8, elapsed))
+		if fade > 0.0:
+			draw_texture_rect_region(RUNE, Rect2(hero_x - 68, 57, 136, 100),
+				Rect2(frame % 10 * 136, floori(frame / 10.0) * 100, 136, 100), Color(1, 1, 1, fade))
+	_hero(hero_x, row, 1, 144 if n == 6 else 137)
+	draw_texture_rect_region(Mentor.SHEET, Rect2(book_position.round() - Vector2(40, 29), Vector2(80, 58)),
+		Rect2(pose % 4 * 320, floori(pose / 4.0) * 232, 320, 232))
+	if n != 8:
+		return
+	# The spark stays with the hand even when the player advances dialogue quickly.
+	var light := (hand + Vector2(36, -17)).lerp(hand, smoothstep(0.65, 1.45, elapsed))
+	if _released_at >= 0.0:
+		light = hand
+	var intensity := 1.0 if _released_at >= 0.0 else smoothstep(0.5, 1.1, elapsed)
+	var flash := floori((elapsed - 1.0) * 30)
+	if flash >= 0 and flash < 55:
+		draw_texture_rect_region(BURST, Rect2(hand - Vector2(104, 124), Vector2(208, 150)),
+			Rect2(flash % 7 * 208, floori(flash / 7.0) * 150, 208, 150))
+	for radius in [19, 13, 8]:
+		draw_circle(light, radius + sin(elapsed * 4), Color(0.25, 0.91, 1.0, 0.19 * intensity))
+	draw_rect(Rect2(light - Vector2(4, 4), Vector2(8, 8)), Color(0.88, 1, 1, intensity))
+
 func _basement(n: int, t: float) -> void:
 	_background(CRYPT)
-	var frame := int(elapsed * 10) % 8
 	if n <= 8:
-		_icon(DAGGER, 86, 129, 58)
-		_hero(210, 35 if n == 6 else (24 if n == 7 else 0), 0 if n < 8 else 1)
-		_book(140 if n != 7 else 140-52*t, 49)
-		if n == 7:
-			_notice(87, 98)
-		if n == 8:
-			var x := 447 - t*102
-			_shadow(x, 137)
-			draw_texture_rect_region(SKELETON, Rect2(x-110, -35, -192, 192), Rect2(frame*48, 0, 48, 48))
+		_first_magic(n, t)
 		return
+	var frame := int(elapsed * 10) % 8
 	var fairy_x := 364.0 if n == 9 else 364-88*(t if n == 10 else 1.0)
 	draw_colored_polygon(PackedVector2Array([Vector2(fairy_x-30,0),Vector2(fairy_x+30,0),Vector2(fairy_x+81,141),Vector2(fairy_x-81,141)]), Color("fff0b94d"))
 	draw_texture_rect_region(FAIRY, Rect2(fairy_x-90, -32+4*sin(elapsed*4), -192, 192), Rect2(frame*64, 0, 64, 64))
@@ -95,8 +135,6 @@ func _garden(n: int, t: float) -> void:
 	var x := 125.0 if n < 15 else 163.0
 	var row := 24 if n == 19 else (20 if posing else (10 if n == 16 else 0))
 	_hero(x, row, 0 if n in [13,17,18,19] else 1)
-	if n == 12:
-		_icon(DAGGER, 170, 99+33*t, 58)
 	if n == 13 or n == 18:
 		_notice(125 if n == 13 else 344, 47)
 	if n == 14:

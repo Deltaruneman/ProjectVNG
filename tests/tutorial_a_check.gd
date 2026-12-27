@@ -1,5 +1,5 @@
 extends "res://tests/basement_fixture_helpers.gd"
-## Focused rendered check for B1's deliberate first checkpoint and the new visual brief.
+## Rendered check for the B1 opening, first checkpoint and visual brief.
 const B1 := "res://levels/level_1/basement_1.tscn"
 var _save: Node
 var _dialogue: Node
@@ -25,6 +25,9 @@ func run() -> void:
 	for frame in 300:
 		if manager.flags.get("story_basement_practice", false):
 			break
+		var movie := story.get_node_or_null("OpeningMovie")
+		if movie != null:
+			movie.skip.pressed.emit()
 		match _dialogue.current_state:
 			3: _dialogue.Choices.select_choice(1)
 			1: _dialogue.Text.skip_text_reveal()
@@ -32,7 +35,7 @@ func run() -> void:
 				if _dialogue.current_timeline != null:
 					_dialogue.handle_next_event()
 		await ticks(2)
-	check(manager.flags.get("story_possession", false) and manager.flags.get("story_basement_practice", false), "possession and short Book intro finish")
+	check(manager.flags.get("story_possession", false) and manager.flags.get("story_basement_practice", false), "opening hands off to the tutorial")
 	await ticks(100)
 	check(not story.busy and _lesson._hud._hint.is_visible_in_tree() and _lesson._hud._cue._plate.texture != null, "text and input texture replace the automatic lesson dialogue")
 	root.size = Vector2i(480, 270)
@@ -50,20 +53,21 @@ func run() -> void:
 	Input.action_release("down")
 	await ticks(60)
 	check(_lesson.step == 2 and not story.busy, "native movement advances to melee without another modal")
-	await place(Vector3(13, 1.1, 14.55))
-	check(_pillar.overlaps_body(stage.player) and _pillar._prompt.visible and _unsaved(), "pillar overlap offers a prompt without saving")
+	await place(_pillar.global_position + Vector3.BACK * 1.3)
+	check(_pillar._is_saved() and _save.load_data().get("checkpoint") == "f1_start", "first contact saves automatically before F")
 	await place(Vector3(23, 1.1, 13))
-	check(not manager.has_room_entry_snapshot() and _unsaved(), "Room1 entry does not overwrite the fresh rollback snapshot")
+	check(not manager.has_room_entry_snapshot() and _pillar._is_current(), "Room1 entry preserves the first checkpoint")
 	if not await _die_and_reload():
 		quit(1)
 		return
-	check(_unsaved() and stage.player.global_position.distance_to(_pillar.get_node("Spawn").global_position) < 0.4, "native death before F uses fallback marker without claiming checkpoint")
+	check(_pillar._is_current() and stage.player.global_position.distance_to(_pillar.get_node("Spawn").global_position) < 0.4 and manager.flags.get("story_possession", false) and not stage.get_node("BasementStory").busy, "death after first contact restores the checkpoint without replaying the opening")
 	manager.spend_skill_point("form_wind", "wind")
 	manager.spend_skill_point("active_wind_1")
 	_lesson.step = 7
-	await place(Vector3(13, 1.1, 14.55))
+	await place(_pillar.global_position + Vector3.BACK * 1.3)
+	check(_pillar._prompt.visible and _lesson.step == 7, "revisiting the saved pillar waits for F")
 	await press_f()
-	check(_pillar._is_current() and _pillar._feedback.visible and _save.load_data().get("checkpoint") == "f1_start", "F records checkpoint and shows explicit save feedback")
+	check(_pillar._is_current() and _pillar._feedback.visible and _save.load_data().get("checkpoint") == "f1_start", "F shows healing feedback and retains the checkpoint")
 	for frame in 180:
 		if _lesson.step == 8 and _lesson._spawner._started:
 			break

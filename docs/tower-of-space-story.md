@@ -1,5 +1,7 @@
 # Tower of Space · Đường về bị gấp đôi
 
+> **Bản mẫu của chương Space.** Xem [Cốt truyện toàn game và quy ước xưng hô](cot-truyen-tower-of-arcana.md) để đối chiếu tên nhân vật, mốc mười bảy năm và vai trò của Astral trong Incursion.
+
 *Bản mẫu cốt truyện cho Elemental và Cuốn Sổ*
 
 ## Mở màn · Ba tiếng gõ

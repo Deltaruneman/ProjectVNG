@@ -1,5 +1,5 @@
 b3_prisoner: Tôi cần một bình hồi phục và hai thứ ăn được.
-foxy: Anh thoát ngục có thực đơn luôn à?
+foxy: Cậu thoát ngục có thực đơn luôn à?
 b3_prisoner: Tôi đã có nhiều thời gian suy nghĩ.
 - Trao 1 Bình hồi phục + 2 nông sản bất kỳ
 	[signal arg="b3_rescue_donate"]

@@ -102,6 +102,9 @@ func _on_signal(arg: Variant) -> void:
 	if arg == "vn_hide":
 		_clear_picture()
 		return
+	if arg == "vn_release" and is_instance_valid(sprites):
+		sprites.release_book()
+		return
 	var number := str(arg).trim_prefix("vn_")
 	if not str(arg).begins_with("vn_") or not number.is_valid_int():
 		return
