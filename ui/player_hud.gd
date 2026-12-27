@@ -3,6 +3,7 @@ extends CanvasLayer
 
 const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
 const CHEST_TOAST_LIMIT := 3
+const ITEM_RECEIPT_READ_SECONDS := 1.15
 const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
 
 const STATUS_ICONS := preload("res://scripts/status_icons.gd")
@@ -540,7 +541,9 @@ func _show_chest_receipts() -> void:
 		fade.set_parallel(true)
 		fade.tween_property(panel, "modulate:a", 1.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		fade.tween_property(panel, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		fade.chain().tween_interval(2.3)
+		# Finish both entrance effects, then hold, fade out, and remove in order.
+		fade.set_parallel(false)
+		fade.tween_interval(ITEM_RECEIPT_READ_SECONDS)
 		fade.tween_property(panel, "modulate:a", 0.0, 0.35)
 		fade.tween_callback(_dismiss_chest_receipt.bind(panel))
 
@@ -549,6 +552,12 @@ func _dismiss_chest_receipt(panel: PanelContainer) -> void:
 	_chest_toasts.remove_child(panel)
 	panel.queue_free()
 	_show_chest_receipts()
+
+
+func item_receipts_screen_rect() -> Rect2:
+	if not is_instance_valid(_chest_toasts) or not _chest_toasts.is_visible_in_tree() or _chest_toasts.get_child_count() == 0:
+		return Rect2()
+	return _chest_toasts.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _chest_toasts.size)
 
 
 func _layout_chest_toasts() -> void:

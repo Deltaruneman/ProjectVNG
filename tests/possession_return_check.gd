@@ -67,6 +67,7 @@ func movie_case(mode: String) -> void:
 	await capture("film-" + mode)
 	var bounds := get_viewport().get_visible_rect()
 	check(bounds.encloses(button.get_global_rect()) and button.is_visible_in_tree(), "Skip button visible inside viewport")
+	check(button.text.is_empty() and button.icon != null and button.size.x <= 44.0, "opening uses a compact icon-only close button")
 	check(bounds.grow(0.1).encloses(player.get_global_rect()) and absf(player.size.x / player.size.y - 16.0 / 9.0) < 0.001, "Movie fits the viewport without stretching")
 	if mode == "finish":
 		for second in [12, 105, 129]:

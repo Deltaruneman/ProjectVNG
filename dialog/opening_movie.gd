@@ -27,12 +27,16 @@ func _ready() -> void:
 	video.finished.connect(_finish)
 	background.add_child(video)
 	skip.name = "SkipMovie"
-	skip.text = "Bỏ qua" if DisplayServer.is_touchscreen_available() else "Bỏ qua  ·  Esc"
+	skip.icon = preload("res://assets/ui/hud_symbols/close-v1.png")
+	skip.expand_icon = true
+	skip.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	skip.add_theme_constant_override("icon_max_width", 15)
+	skip.tooltip_text = "Bỏ qua phim (Esc)"
 	skip.add_theme_font_override("font", FONT)
 	skip.add_theme_font_size_override("font_size", 10)
-	skip.custom_minimum_size = Vector2(88, 26)
+	skip.custom_minimum_size = Vector2.ONE * (44.0 if DisplayServer.is_touchscreen_available() else 32.0)
 	skip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	ART.style_button(skip, 7)
+	ART.style_button(skip, 5)
 	skip.pressed.connect(_finish)
 	background.add_child(skip)
 	background.resized.connect(_layout)

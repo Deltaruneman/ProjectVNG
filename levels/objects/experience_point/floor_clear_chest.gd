@@ -3,6 +3,10 @@ extends Node3D
 const REWARD_ID := "floor_clear:basement_b1" # Preserve old opened chests.
 const MAP_ART := preload("res://assets/map/arcana_25d/atlas.gd")
 const B1_SECRET_CHEST := "basement_b1_secret"
+const B1_PRACTICE_CHEST := "basement_b1_practice"
+const PRACTICE_POTIONS: Array[String] = [
+	"healing_potion", "protection_potion", "strength_potion", "venom_potion",
+]
 const B1_SECRET_POOL: Array[String] = [
 	"healing_potion", "protection_potion", "strength_potion", "venom_potion",
 	"sword", "axe", "spear", "dagger", "armor", "armor_light", "armor_heavy",
@@ -127,7 +131,8 @@ func _has_unclaimed_rewards() -> bool:
 	if not items is Array or not claimed is Array:
 		return false
 	var gold_coins := maxi(0, int(state.get("gold_coins", 0)))
-	for index in items.size() + 10 + gold_coins:
+	var exp_drops := 0 if chest_id == B1_PRACTICE_CHEST else 10
+	for index in items.size() + exp_drops + gold_coins:
 		if not claimed.has(str(index)):
 			return true
 	return false
@@ -158,6 +163,8 @@ func _open() -> void:
 	queue_free()
 
 func _roll_items(count: int) -> Array[String]:
+	if chest_id == B1_PRACTICE_CHEST:
+		return [PRACTICE_POTIONS.pick_random()]
 	if chest_id == B1_SECRET_CHEST:
 		# Keep quest and world-cycle rewards out of this specific loot roll.
 		var eligible := B1_SECRET_POOL.duplicate()
@@ -188,6 +195,8 @@ func _roll_items(count: int) -> Array[String]:
 	return items
 
 func _roll_gold_coins() -> int:
+	if chest_id == B1_PRACTICE_CHEST:
+		return 0
 	if "clear" in chest_id or "boss" in chest_id or "slime" in chest_id or "warden" in chest_id:
 		return randi_range(10, 14)
 	return randi_range(6, 10)
@@ -250,7 +259,8 @@ static func restore_pending(stage: Node, origin: Vector3 = Vector3.INF, only_key
 		var items: Array = state.get("items", [])
 		var claimed: Array = state.get("claimed", [])
 		var gold_coins := maxi(0, int(state.get("gold_coins", 0)))
-		var total_drops := items.size() + 10 + gold_coins
+		var exp_drops := 0 if key == "chest_loot:" + B1_PRACTICE_CHEST else 10
+		var total_drops := items.size() + exp_drops + gold_coins
 		for index in total_drops:
 			if claimed.has(str(index)):
 				continue
@@ -266,7 +276,7 @@ static func restore_pending(stage: Node, origin: Vector3 = Vector3.INF, only_key
 			pickup.reward_index = index
 			if index < items.size():
 				pickup.item_id = str(items[index])
-			elif index >= items.size() + 10:
+			elif index >= items.size() + exp_drops:
 				pickup.gold_amount = GOLD_PER_COIN
 			var angle := TAU * float(index) / float(maxi(1, total_drops))
 			var radius_speed := 3.4 if pickup.gold_amount > 0 else 3.0
