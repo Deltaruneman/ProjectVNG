@@ -15,16 +15,11 @@ func wait_frames(count: int = 1) -> void:
 	for i in count:
 		await get_tree().process_frame
 
-func finish_timeline() -> void:
-	for i in 500:
-		if dialogue.current_timeline == null:
-			return
-		if dialogue.current_state == 1:
-			dialogue.Text.skip_text_reveal()
-		elif dialogue.current_state == 0:
-			dialogue.handle_next_event()
-		await get_tree().create_timer(0.02).timeout
-	check(false, "timeline finishes")
+func finish_film(stage: Node) -> void:
+	var movie := stage.get_node_or_null("ChapterFilm")
+	if movie != null:
+		movie._skip.pressed.emit()
+	await wait_frames(4)
 
 func _ready() -> void:
 	_run.call_deferred()
@@ -56,29 +51,20 @@ func _run() -> void:
 		spawner.spawn_reveal_duration = 0.1
 		spawner._run_wave(spawner.config.waves.size() - 1)
 		for i in 600:
-			if dialogue.current_timeline != null:
+			if stage.has_node("ChapterFilm"):
 				break
 			await get_tree().create_timer(0.01).timeout
 		var flag := "story_b1_executioner_intro" if stage_number == 1 else "story_b2_necromancer_intro_seen"
 		var active_event := "basement_executioner_intro" if stage_number == 1 else "basement_necromancer_intro"
 		var expected_boss_path := "res://scenes/enemies/arcane/undead_executioner.tscn" if stage_number == 1 else "res://scenes/enemies/arcane/necromancer.tscn"
-		check(dialogue.current_timeline != null and story._active == active_event, "B%d real final wave starts mini boss dialogue" % stage_number)
-		check(spawner.enemies_container.get_child_count() == 0 and not manager.flags.get(flag, false), "dialogue precedes boss and completed flag")
-		if stage_number == 1:
-			dialogue.end_timeline(true)
-			await wait_frames(3)
-			check(not manager.flags.get(flag, false), "interrupted dialogue remains unseen")
-			for i in 600:
-				if dialogue.current_timeline != null:
-					break
-				await get_tree().create_timer(0.01).timeout
-			check(dialogue.current_timeline != null, "interrupted intro is retried")
-		await finish_timeline()
+		check(stage.has_node("ChapterFilm") and story._active == active_event, "B%d real final wave starts mini boss film" % stage_number)
+		check(spawner.enemies_container.get_child_count() == 0 and not manager.flags.get(flag, false), "film precedes boss and completed flag")
+		await finish_film(stage)
 		for i in 600:
 			if spawner.enemies_container.get_child_count() > 0:
 				break
 			await get_tree().create_timer(0.01).timeout
-		check(manager.flags.get(flag, false) and spawner.enemies_container.get_child_count() == 1, "completed dialogue saves own flag and spawns boss")
+		check(manager.flags.get(flag, false) and spawner.enemies_container.get_child_count() == 1, "completed film saves own flag and spawns boss")
 		if spawner.enemies_container.get_child_count() == 1:
 			check(spawner.enemies_container.get_child(0).scene_file_path == expected_boss_path, "B%d final wave instantiates its configured boss" % stage_number)
 		check(not story.busy and not stage.player.is_talking, "player control restored after intro")
@@ -106,11 +92,11 @@ func _run() -> void:
 	if boss != null:
 		stage.player.global_position = boss.global_position + Vector3(0, 0, 3)
 		for i in 1000:
-			if dialogue.current_timeline != null:
+			if stage.has_node("ChapterFilm"):
 				break
 			await get_tree().create_timer(0.01).timeout
-		check(dialogue.current_timeline != null and stage.get_node("BasementStory")._active == "dark_fairy_intro", "approaching Dark Fairy triggers her real intro")
-		await finish_timeline()
+		check(stage.has_node("ChapterFilm") and stage.get_node("BasementStory")._active == "dark_fairy_intro", "approaching Dark Fairy triggers her real intro")
+		await finish_film(stage)
 		check(manager.flags.get("story_dark_fairy_intro", false), "Dark Fairy intro completion saved")
 	stage.queue_free()
 	await wait_frames(3)

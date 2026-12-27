@@ -1,5 +1,6 @@
 extends CanvasLayer
-## The stage stays on its normal camera. Dialogic owns pause, input and pacing.
+## The chapter player supplies subtitles, timing, skip and input ownership.
+const Film := preload("res://dialog/chapter_film.gd")
 const Art := preload("space_art.gd")
 const Book := preload("res://dialog/portraits/mentor_book.gd")
 const Hero := preload("res://ui/the_unknow_visuals.gd")
@@ -9,18 +10,16 @@ const TAP := preload("res://assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Fil
 const KNOCKS := [0.45, 0.83, 1.21]
 const ARRIVAL := "story_space_arrival_seen"
 const PENDING := "story_space_farewell_pending"
-const OPENING := ["space_dock", "space_fold", "space_knock", "space_warning"]
-const ENDING := ["space_ashes", "space_return", "space_answer", "space_dawn"]
 const GOLD := Color("ffe28b")
 const ICE := Color("7deaff")
-var _view := Control.new()
+var _view: Control
 var _book := Book.frames()
 var _king := Art.animation_frames(preload("regent.png"), 4)
 var _monster := Art.animation_frames(preload("regent_ascended.png"), 4)
 var _hero: Texture2D
 var _ending: bool
 var _playing := false
-var _done := false
+var _film: Film
 var _beat := 0
 var _elapsed := 0.0
 var _clock := 0.0
@@ -38,12 +37,6 @@ func _init(ending: bool) -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(_view)
-	_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_view.draw.connect(_paint)
-	_view.hide()
 	_tap.stream = TAP
 	_tap.bus = &"SFX"
 	_tap.volume_db = -12.0
@@ -52,7 +45,7 @@ func _ready() -> void:
 	add_child(_tap)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not _playing:
 		if GameManager.current_stage != _stage or GameManager.is_changing() or get_tree().paused:
 			return
@@ -60,8 +53,8 @@ func _process(delta: float) -> void:
 			return
 		_play()
 		return
-	_elapsed += delta
-	_clock += delta
+	_elapsed = _film.since_cut
+	_clock = _film.time
 	if _beat == 2 and _taps < KNOCKS.size() and _elapsed >= KNOCKS[_taps]:
 		_tap.play()
 		_taps += 1
@@ -71,15 +64,15 @@ func _process(delta: float) -> void:
 func _play() -> void:
 	_playing = true
 	_hero = Hero.current_sheet()
-	_view.show()
-	Dialogic.signal_event.connect(_cue)
-	Dialogic.Text.text_started.connect(_line)
-	await Conversation.play("space_cinematics", _stage.player, null, "farewell" if _ending else "arrival")
-	Dialogic.signal_event.disconnect(_cue)
-	Dialogic.Text.text_started.disconnect(_line)
+	_view = Control.new()
+	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_view.draw.connect(_paint)
+	_film = Film.new()
+	_film.shot_changed.connect(_cue)
+	await _film.play(_stage, "space_farewell" if _ending else "space_arrival", _view)
 	set_process(false)
-	_view.hide()
-	if _done and not GameManager.is_changing():
+	if is_inside_tree() and not GameManager.is_changing():
 		if _ending:
 			GameManager.flags[PENDING] = false
 			preload("res://scripts/divine_powers.gd").announce(_stage, "astral")
@@ -89,29 +82,13 @@ func _play() -> void:
 	queue_free()
 
 
-func _cue(tag: String) -> void:
-	if tag == "space_done":
-		_done = true
-		return
-	var index := (ENDING if _ending else OPENING).find(tag)
-	if index >= 0:
-		_beat = index
-		_elapsed = 0.0
-
-
-func _line(info: Dictionary) -> void:
-	if info.character != null and info.character.get_identifier() == "mentor_book":
-		_page = _clock
+func _cue(index: int, _shot: String) -> void:
+	_beat = index
+	_elapsed = 0
+	_page = _clock
 
 
 func _paint() -> void:
-	# Preserve the campaign's 480 by 160 story area above the dialogue box.
-	var size := _view.size
-	_view.draw_rect(Rect2(Vector2.ZERO, size), Color("08071a"))
-	var zoom := minf(size.x / 480.0, (size.y - 112.0) / 160.0)
-	if zoom <= 0:
-		return
-	_view.draw_set_transform(Vector2((size.x - 480 * zoom) * 0.5, 0), 0, Vector2.ONE * zoom)
 	var dawn := 0.0
 	if _ending:
 		dawn = smoothstep(0.25, 1.65, _elapsed) if _beat == 0 else 1.0
@@ -215,7 +192,11 @@ func _farewell() -> void:
 		else:
 			opacity = 1 - smoothstep(0, 0.8, _elapsed)
 			var fall := minf(1.0, _elapsed / 1.45)
-			_sprite(LAST_PAGE, Vector2(281 + 30 * cos(fall * PI), 85 + 46 * fall * fall), 36, 1 - opacity)
+			var at := Vector2(281 + 30 * cos(fall * PI), 80 + 24 * fall * fall)
+			_sprite(LAST_PAGE, at, 72, 1 - opacity)
+			if fall >= 1:
+				_view.draw_circle(at + Vector2(9, -9), 4, Color("a93948"))
+				_view.draw_arc(at, 14, -PI, -PI + TAU * smoothstep(1.5, 3.0, _elapsed), 32, Color("754943"), 2)
 			_trail(center, Vector2(125, 73), _elapsed / 1.8)
 		_sprite(_king[int(_clock * 5) % 4], center, 109, opacity)
 	_companions(147, false)

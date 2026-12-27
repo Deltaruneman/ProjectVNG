@@ -1,8 +1,6 @@
 extends Area3D
-const Conversation := preload("res://scripts/conversation.gd")
 @export_file("*.tscn") var target_stage := "res://levels/level_1/castle_summit.tscn"
 @export var target_door := "summit_from_b2"
-const TIMELINE := "res://dialog/timelines/sky_mist_gate.dtl"
 const SEEN_FLAG := "story_castle_b2_mist_seen"
 @export var veil: MeshInstance3D
 var _crossing_armed := false
@@ -35,9 +33,7 @@ func _physics_process(_delta: float) -> void:
 	if feet.z >= 0.8:
 		if not GameManager.is_door_unlocked(SEEN_FLAG):
 			GameManager.unlock_door(SEEN_FLAG)
-			Conversation.play(TIMELINE, actor)
-		else:
-			_crossing_armed = true
+		_crossing_armed = true
 	elif feet.z <= 0.0 and _crossing_armed and actor.velocity.z < 0.0:
 		_travelling = true
 		GameManager.change_stage.call_deferred(target_stage, target_door)

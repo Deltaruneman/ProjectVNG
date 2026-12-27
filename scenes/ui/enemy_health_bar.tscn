@@ -6,8 +6,8 @@
 
 [node name="EnemyHealthBar" type="TextureProgressBar"]
 z_index = 10
-offset_right = 32.0
-offset_bottom = 8.0
+offset_right = 36.0
+offset_bottom = 6.0
 mouse_filter = 2
 texture_filter = 1
 texture_under = ExtResource("4_empty")

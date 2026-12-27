@@ -422,13 +422,15 @@ func _load_map_data(area: Dictionary) -> void:
 			_world_bounds = rect if not _world_bounds.has_area() else _world_bounds.merge(rect)
 	elif key == "space_throne":
 		_world_bounds = Rect2(-12.5, -12.5, 25.0, 36.5)
-	elif key == "orbit":
-		var orbit: Script = load("res://levels/level_1/orbit.gd")
+	elif key in ["orbit", "orbit_observatory", "orbit_foundry"]:
+		var g_idx := ["orbit", "orbit_observatory", "orbit_foundry"].find(key)
+		var gravity_script: Script = load("res://levels/level_1/orbit_art/gravity_region.gd")
 		_orbit_decks.clear()
-		for deck_data in orbit.FLOORS:
-			var deck_rect := Rect2(deck_data[0], deck_data[1], deck_data[2], deck_data[3])
-			_orbit_decks.append(deck_rect)
-			_world_bounds = _world_bounds.merge(deck_rect) if _world_bounds.has_area() else deck_rect
+		for rect: Rect2 in gravity_script.REGIONS[g_idx].rects:
+			_orbit_decks.append(rect)
+			_world_bounds = rect if not _world_bounds.has_area() else _world_bounds.merge(rect)
+	elif key == "orbit_sanctum":
+		_world_bounds = Rect2(-13.5, -13.5, 27.0, 38.0)
 
 	# Ensure every visited checkpoint in this area sits comfortably inside the map bounds.
 	for entry in area.entries:
@@ -532,6 +534,8 @@ func _area_theme() -> Array[Color]:
 		return [Color("#9ac977"), Color("#58764a")]
 	if _selected_area_key.begins_with("castle"):
 		return [Color("#d7c594"), Color("#646783")]
+	if _selected_area_key.begins_with("orbit"):
+		return [Color("#d09bff"), Color("#4b356c")]
 	if _selected_area_key.begins_with("space"):
 		return [Color("#9befff"), Color("#4b446c")]
 	return [Color("#d8a75c"), Color("#7b6146")]
@@ -563,12 +567,10 @@ func _draw_map() -> void:
 		_draw_space_region(["space_castle", "space_archive", "space_bastion"].find(_selected_area_key))
 	elif _selected_area_key == "space_throne":
 		_draw_space_throne()
-	elif _selected_area_key == "orbit":
-		for deck_rect in _orbit_decks:
-			var box := _to_box(deck_rect)
-			_map_canvas.draw_rect(box, Color("#50396c"))
-			_map_canvas.draw_rect(box, Color("#b899ef"), false, 1.0)
-		_map_canvas.draw_dashed_line(_to_screen(Vector2(86, 50)), _to_screen(Vector2(100, 50)), GOLD, 2.0, 4.0)
+	elif _selected_area_key in ["orbit", "orbit_observatory", "orbit_foundry"]:
+		_draw_gravity_region(["orbit", "orbit_observatory", "orbit_foundry"].find(_selected_area_key))
+	elif _selected_area_key == "orbit_sanctum":
+		_draw_gravity_sanctum()
 
 	# Player position arrow when viewing current area
 	if _selected_area_key == _current_area_key and is_instance_valid(_current_stage) and is_instance_valid(_current_stage.player):
@@ -684,6 +686,41 @@ func _draw_space_throne() -> void:
 	_map_canvas.draw_circle(center, radius, Color("#56447e"))
 	_map_canvas.draw_arc(center, radius, 0.0, TAU, 48, Color("#b99cff"), 2.0, true)
 	_map_canvas.draw_arc(center, radius * 0.62, 0.0, TAU, 36, Color("#7ae7ff"), 1.2, true)
+	var gate_at := _to_screen(Vector2(0.0, 21.0))
+	_map_canvas.draw_texture_rect(NAV_ART.icon("portal"), Rect2(gate_at - Vector2(9, 9), Vector2(18, 18)), false)
+
+
+func _draw_gravity_region(region_index: int) -> void:
+	var gravity_script: Script = load("res://levels/level_1/orbit_art/gravity_region.gd")
+	var data: Dictionary = gravity_script.REGIONS[region_index]
+	for rect: Rect2 in data.rects:
+		var box := _to_box(rect)
+		_map_canvas.draw_rect(box, Color("#483166"))
+		_map_canvas.draw_rect(box, Color("#8967bd"), false, 1.0)
+	for i in data.rooms.size():
+		var room: Rect2 = data.rooms[i]
+		var key := "orbit_zone_%d_%d" % [region_index, i]
+		var cleared := GameManager.is_door_unlocked(key)
+		var box := _to_box(room)
+		_map_canvas.draw_rect(box, Color("#465d5b") if cleared else Color("#5c3f84"))
+		_map_canvas.draw_rect(box, Color("#8ce0b0") if cleared else Color("#c29ef7"), false, 1.4)
+		if cleared:
+			_map_canvas.draw_texture_rect(NAV_ART.icon("cleared"), Rect2(box.get_center() - Vector2(8, 8), Vector2(16, 16)), false)
+	var exit_z := -9.0 if region_index == 0 else (-25.0 if region_index == 1 else -27.0)
+	for pt in [Vector2(0.0, 40.0), Vector2(0.0, exit_z)]:
+		var at := _to_screen(pt)
+		_map_canvas.draw_texture_rect(NAV_ART.icon("portal"), Rect2(at - Vector2(9, 9), Vector2(18, 18)), false)
+
+
+func _draw_gravity_sanctum() -> void:
+	var bridge := _to_box(Rect2(-5.0, 11.0, 10.0, 11.6))
+	_map_canvas.draw_rect(bridge, Color("#4f3873"))
+	_map_canvas.draw_rect(bridge, Color("#9b77cf"), false, 1.4)
+	var center := _to_screen(Vector2.ZERO)
+	var radius := 12.0 * _map_fit
+	_map_canvas.draw_circle(center, radius, Color("#563980"))
+	_map_canvas.draw_arc(center, radius, 0.0, TAU, 48, Color("#d48aff"), 2.0, true)
+	_map_canvas.draw_arc(center, radius * 0.62, 0.0, TAU, 36, Color("#54dbfa"), 1.2, true)
 	var gate_at := _to_screen(Vector2(0.0, 21.0))
 	_map_canvas.draw_texture_rect(NAV_ART.icon("portal"), Rect2(gate_at - Vector2(9, 9), Vector2(18, 18)), false)
 

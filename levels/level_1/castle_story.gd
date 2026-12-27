@@ -1,9 +1,8 @@
 extends Node
 
-const Conversation := preload("res://scripts/conversation.gd")
-const CASTLE_ARRIVAL_TIMELINE := "res://dialog/timelines/castle_arrival.dtl"
-const EXECUTIONER_TIMELINE := "res://dialog/timelines/bringer_of_death_intro.dtl"
-const NECROMANCER_TIMELINE := "res://dialog/timelines/nightborne_intro.dtl"
+const Film := preload("res://dialog/chapter_film.gd")
+const EXECUTIONER_TIMELINE := "bringer_of_death_intro"
+const NECROMANCER_TIMELINE := "nightborne_intro"
 const EXECUTIONER_CLEAR_FLAG := "castle_executioner_defeated"
 const NECROMANCER_CLEAR_FLAG := "castle_necromancer_defeated"
 const STORY_FLAGS := {
@@ -21,11 +20,7 @@ func _ready() -> void:
 
 func _start_castle_story() -> void:
 	if not bool(GameManager.flags.get("story_castle_first_arrival_seen", false)):
-		if not is_instance_valid(_player) or Dialogic.current_timeline != null:
-			return
-		await Conversation.play(CASTLE_ARRIVAL_TIMELINE, _player)
-		if not is_inside_tree():
-			return
+		# The Garden table already introduced the tower and the shovel.
 		GameManager.flags["story_castle_first_arrival_seen"] = true
 		GameManager.save_game()
 	_install_boss_trigger("UndeadExecutioner", EXECUTIONER_TIMELINE, STORY_FLAGS["UndeadExecutioner"], EXECUTIONER_CLEAR_FLAG)
@@ -59,11 +54,12 @@ func _on_boss_triggered(body: Node3D, boss: EnemyCharacter, timeline: String, st
 	if player.is_talking or Dialogic.current_timeline != null or bool(GameManager.flags.get(story_flag, false)):
 		return
 	_intro_active = true
-	GameManager.flags[story_flag] = true
-	GameManager.save_game()
 	var previous_process_mode: Node.ProcessMode = boss.process_mode
 	boss.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
-	await Conversation.play(timeline, player, boss)
+	await Film.new().play(get_parent(), timeline)
+	if is_inside_tree() and not GameManager.is_changing():
+		GameManager.flags[story_flag] = true
+		GameManager.save_game()
 	if is_instance_valid(boss):
 		boss.set_deferred("process_mode", previous_process_mode)
 	_intro_active = false

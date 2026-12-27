@@ -1,5 +1,8 @@
 extends Node
 ## Scene-local narrative adapter; combat systems keep their own state machines.
+const Film := preload("res://dialog/chapter_film.gd")
+# Their directions now appear in the adjacent film or on the actual gates.
+const MERGED := ["basement_2_arrival", "basement_2_clear", "basement_3_arrival", "dark_fairy_defeat"]
 const TIMELINES := "res://dialog/timelines/"
 const OpeningMovie := preload("res://dialog/opening_movie.gd")
 @export_file("*.ogv") var opening_path := "res://dialog/vn/opening.ogv"
@@ -202,7 +205,21 @@ func _unlock_stage() -> void:
 func play_event(event: String, seen_flag: String = "", timeline: DialogicTimeline = null) -> void:
 	if busy or Dialogic.current_timeline != null or not is_instance_valid(_stage.player) or _stage.player.health <= 0:
 		return
+	if event in MERGED:
+		if seen_flag != "":
+			GameManager.flags[seen_flag] = true
+			GameManager.save_game()
+		return
 	_lock_stage(event)
+	if Film.SCRIPT.SCENES.has(event):
+		await Film.new().play(_stage, event)
+		if not is_inside_tree():
+			return
+		_unlock_stage()
+		if seen_flag != "" and not GameManager.is_changing():
+			GameManager.flags[seen_flag] = true
+			GameManager.save_game()
+		return
 	Dialogic.Choices.use_input_action = true
 	_owns_dialogue = true
 	Dialogic.start(timeline if timeline != null else load(TIMELINES + event + ".dtl"))

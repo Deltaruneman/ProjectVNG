@@ -13,13 +13,15 @@ func finish_story(flag: String) -> void:
 	for i in 600:
 		if manager.flags.get(flag, false):
 			break
-		if dialogue.current_timeline != null:
+		if stage.has_node("ChapterFilm"):
+			stage.get_node("ChapterFilm")._skip.pressed.emit()
+		elif dialogue.current_timeline != null:
 			if dialogue.current_state == 1:
 				dialogue.Text.skip_text_reveal()
 			elif dialogue.current_state == 0:
 				dialogue.handle_next_event()
 		await ticks(2)
-	check(manager.flags.get(flag, false) and stage.get_node("ArcanaStory").picture == null, flag + " completes and releases artwork")
+	check(manager.flags.get(flag, false) and not stage.has_node("ChapterFilm"), flag + " completes and releases artwork")
 
 
 func run() -> void:
@@ -31,7 +33,7 @@ func run() -> void:
 	root.get_node("SaveSystem").save_path = "user://chronos-summit-check.json"
 	manager.reset()
 	# The mist now arms on the near side of an unlocked tower and requires
-	# walking through it after the one-time conversation.
+	# walking through it.
 	for flag in ["story_aside_night", "story_castle_b2", "story_aside_castle_b2", "story_garden_first_arrival_seen", "castle_b2_hall", "castle_b2_armory", "castle_b2_archives", "castle_b2_observatory", "castle_b2_sanctum"]:
 		manager.flags[flag] = true
 	var b2_scene := load(B2) as PackedScene

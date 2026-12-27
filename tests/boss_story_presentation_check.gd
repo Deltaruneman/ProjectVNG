@@ -3,10 +3,10 @@ func wait_intro(actor: Node,label: String,flag: String) -> void:
 	var saw_story := false
 	var saw_showcase := false
 	for frame in 1800:
-		if root.get_node("Dialogic").current_timeline != null:
+		if stage.has_node("ChapterFilm"):
 			saw_story = true
-			check(not actor.get_node("BossPresentation").active,label+" authored dialogue precedes showcase")
-			await finish_dialogue()
+			check(not actor.get_node("BossPresentation").active,label+" story film precedes showcase")
+			stage.get_node("ChapterFilm")._skip.pressed.emit()
 		var intro = actor.get_node_or_null("BossPresentation")
 		if intro != null:
 			saw_showcase = saw_showcase or intro.active
@@ -15,7 +15,7 @@ func wait_intro(actor: Node,label: String,flag: String) -> void:
 			print("N199_WAIT_DIAGNOSTIC ",label," actor=",actor.global_position," player=",stage.player.global_position," floor=",actor.is_on_floor()," visible=",actor.is_visible_in_tree()," mode=",actor.process_mode," talking=",stage.player.is_talking," paused=",paused," eligible=",intro._eligible())
 		await ticks(1)
 	check(saw_story and manager.flags.get(flag,false),label+" native story completed and persisted")
-	check(saw_showcase and actor.get_node("BossPresentation").completed,label+" attack showcase follows dialogue")
+	check(saw_showcase and actor.get_node("BossPresentation").completed,label+" attack showcase follows film")
 	check(not paused and not stage.player.is_talking and actor.is_physics_processing(),label+" native combat/control resumes after showcase")
 func run() -> void:
 	if not "BossN199" in OS.get_user_data_dir(): quit(3); return
@@ -59,10 +59,10 @@ func run() -> void:
 	lethal(fairy)
 	var saw_defeat := false
 	for frame in 1500:
-		if root.get_node("Dialogic").current_timeline != null: saw_defeat = true; await finish_dialogue()
+		if manager.flags.get("story_dark_fairy_defeat",false): saw_defeat = true
 		if room.is_cleared: break
 		await ticks(1)
-	check(saw_defeat and manager.flags.get("story_dark_fairy_defeat",false),"Fairy native defeat dialogue preserved")
+	check(saw_defeat and manager.flags.get("story_dark_fairy_defeat",false),"Fairy defeat recorded without an extra dialogue")
 	check(room.is_cleared and room.clear_reward.get_child_count() == 1,"Fairy original defeat cinematic unlocks one boss chest")
 	check(not paused and not stage.player.is_talking,"Fairy defeat leaves camera/world/control released")
 	print("N199_STORY_PRESENTATION_CHECKS=",checks," FAILURES=",failures)

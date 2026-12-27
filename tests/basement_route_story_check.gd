@@ -36,7 +36,10 @@ func await_flag(flag: String) -> void:
 	for i in 600:
 		if manager.flags.get(flag, false):
 			return
-		if dialogue.current_timeline != null:
+		var movie := get_tree().current_scene.get_node_or_null("ChapterFilm")
+		if movie != null:
+			movie._skip.pressed.emit()
+		elif dialogue.current_timeline != null:
 			await finish_dialogue()
 		await ticks()
 	check(false, "flag reached: " + flag)
@@ -90,22 +93,15 @@ func _run() -> void:
 		room._complete(true)
 	await await_flag("story_b1_clear")
 	check(story._next_route_event().is_empty(), "B1 story beats do not repeat")
-	# Interrupt an arrival: no seen flag should be recorded without story_done.
+	# B2 travel no longer stops for a second directions dialogue.
 	manager.flags.erase("story_b2_arrival")
 	var exit1 := b1.get_node("B1/ExitToB2")
 	exit1._armed = true
 	exit1._on_body_entered(b1.player)
 	var b2 := await await_stage("res://levels/level_1/basement_2.tscn")
 	await ticks(4)
-	if dialogue.current_timeline != null:
-		# Finish the current reveal callback before intentionally cancelling the timeline.
-		# The interruption still precedes story_done, without racing Dialogic's text task.
-		dialogue.Text.skip_text_reveal()
-		await ticks(1)
-		dialogue.end_timeline(true)
-	await ticks()
-	check(not manager.flags.get("story_b2_arrival", false), "interrupted arrival stays unseen")
 	await await_flag("story_b2_arrival")
+	check(dialogue.current_timeline == null and not b2.has_node("ChapterFilm"), "B2 arrival is playable immediately")
 	manager.set_checkpoint("res://levels/level_1/basement_2.tscn", "f2_start")
 	check(manager.checkpoint_stage == "res://levels/level_1/basement_2.tscn" and manager.checkpoint_id == "f2_start", "split-floor checkpoint preserves B2 destination")
 	manager.return_to_main_menu()

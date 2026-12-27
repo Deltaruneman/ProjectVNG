@@ -15,16 +15,17 @@ ambient_light_energy = 0.85
 
 [node name="Stage" type="Node3D" unique_id=744927094]
 script = ExtResource("stage")
+region = 0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1129033346]
 environment = SubResource("space")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=898006327]
-transform = Transform3D(0.89879405, -0.38705873, 0.20580281, 0, 0.4694716, 0.88294756, -0.43837115, -0.79358804, 0.4219583, 0, 0, 0)
+rotation_degrees = Vector3(-62, 26, 0)
 light_energy = 0.75
 
 [node name="Player" parent="." unique_id=1373031917 instance=ExtResource("player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.2, 50)
+position = Vector3(0, 1.2, 34)
 
 [node name="CameraRig" parent="." unique_id=264165464 node_paths=PackedStringArray("target") instance=ExtResource("camera")]
 target = NodePath("../Player")
@@ -33,12 +34,12 @@ target = NodePath("../Player")
 
 [node name="AreaNameHUD" parent="." unique_id=130825152 instance=ExtResource("area")]
 stage_title = "Tower of Gravity"
-fallback_name = "Orbit · Vành đai quỹ đạo"
+fallback_name = "I · Vành Đai Đón Khách"
 
 [node name="AreaNames" type="Node3D" parent="." unique_id=1814728681]
 
 [node name="Return" parent="." unique_id=1946065816 instance=ExtResource("door")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, 54)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1, 40)
 id = "orbit_entry"
 target_stage = "res://levels/level_1/garden.tscn"
 target_door = "garden_sealed"
@@ -46,30 +47,7 @@ show_door_sprite = false
 destination_prompt = "F · Garden"
 
 [node name="WestCheckpoint" parent="." unique_id=2093651832 instance=ExtResource("checkpoint")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 47)
+position = Vector3(-5, 1, 35)
 id = "orbit_crystal"
 
 [node name="Islands" type="Node3D" parent="." unique_id=1675759263]
-
-[node name="Guide" type="CanvasLayer" parent="." unique_id=1175384723]
-layer = 24
-
-[node name="Hint" type="Label" parent="Guide" unique_id=754933130]
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 12.0
-offset_bottom = 32.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.88, 0.98, 1, 1)
-theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.16, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 10
-horizontal_alignment = 1
-
-[node name="Exit" parent="." unique_id=1298122571 instance=ExtResource("door")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180, 14, 47)
-id = "orbit_exit"
-target_stage = "res://levels/level_1/garden.tscn"
-target_door = "garden_sealed"
-show_door_sprite = false
-destination_prompt = "F · Garden"

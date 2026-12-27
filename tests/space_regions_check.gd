@@ -53,15 +53,15 @@ func shot(key: String) -> void:
 func watch_cinematic(ending: bool) -> void:
 	var key := "farewell" if ending else "arrival"
 	for i in 240:
-		if Dialogic.current_timeline != null: break
+		if stage.has_node("ChapterFilm"): break
 		await frames(1)
 	var film = stage.get_node_or_null("SpaceCinematic")
-	check(film != null and film._ending == ending and stage.player.is_talking and get_tree().paused, key+" Dialogic owns pause")
+	check(film != null and film._ending == ending and stage.player.is_talking and get_tree().paused, key+" film owns pause")
 	if film == null: return
 	var seen: Array[int] = []
-	for i in 150:
-		if Dialogic.current_timeline == null: break
-		if not seen.has(film._beat) and Dialogic.current_state in [0,1]:
+	for i in 900:
+		if not is_instance_valid(film): break
+		if not seen.has(film._beat):
 			seen.append(film._beat)
 			var clock: float = film._clock
 			await frames([24,98,87,129][film._beat] if ending else [70,66,87,81][film._beat])
@@ -69,10 +69,6 @@ func watch_cinematic(ending: bool) -> void:
 				check(film._taps == 3, key+" three knocks")
 			check(film._clock > clock and film._view.is_visible_in_tree(), key+" animated beat "+str(film._beat))
 			await shot(key + "_" + str(film._beat))
-		if Dialogic.current_state == 1:
-			Dialogic.Text.skip_text_reveal()
-		elif Dialogic.current_state == 0:
-			Dialogic.handle_next_event()
 		await frames(3)
 	await frames(10)
 	check(seen == [0,1,2,3], key+" all cues")

@@ -163,7 +163,10 @@ func start(path: String) -> void:
 	_progress.value = 0
 	_heading.text = "HÀNH TRÌNH TIẾP DIỄN"
 	var names := {"basement_full":"Hầm ngục", "basement_b3":"Hầm ngục · Tầng 3", "basement_1":"Hầm ngục · Tầng 1", "basement_2":"Hầm ngục · Tầng 2", "basement_3":"Hầm ngục · Kẻ canh giữ", "garden":"Khu vườn", "castle": "Tower of Time F2" if GameManager.pending_spawn in ["castle_f2_start", "castle_to_next"] else "Tower of Time F1", "castle_b2":"Tower of Time · Nội điện B2", "castle_summit":"Tower of Time · Đỉnh tháp", "space_castle":"Tower of Space · Bến Tinh Vân", "space_archive":"Tower of Space · Thư viện Đứt Gãy", "space_bastion":"Tower of Space · Pháo đài Tinh Tú", "space_throne":"Tower of Space · Ngai sao", "main_menu":"Menu chính"}
-	names["orbit"] = "Tower of Gravity · Orbit"
+	names["orbit"] = "Tower of Gravity I · Vành Đai Đón Khách"
+	names["orbit_observatory"] = "Tower of Gravity II · Đài Thiên Cầu"
+	names["orbit_foundry"] = "Tower of Gravity III · Pháo Đài Quỹ Đạo"
+	names["orbit_sanctum"] = "Tower of Gravity IV · Tâm Điểm Quỹ Đạo"
 	_destination.text = names.get(path.get_file().get_basename(),"Hành trình của The Unknown")
 	_status.text = "Đang chuẩn bị…"
 	_load.call_deferred(path)

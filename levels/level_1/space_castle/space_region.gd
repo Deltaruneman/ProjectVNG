@@ -8,13 +8,17 @@ const SECRET_CUE := preload("res://levels/objects/secret_room_cue.gd")
 const MANTA := preload("manta.tscn")
 const CREATURE := preload("space_creature.gd")
 enum Foe { MANTA_RAY, WARDEN, EYE }
-# Room index to waves. One patrol at the dock, mixed pairs deeper in the tower.
+# Room index to waves. Multi-enemy patrols scale deeper through Tower of Space.
 const PATROLS := [
-	{0: [[Foe.MANTA_RAY]], 1: [[Foe.WARDEN], [Foe.MANTA_RAY, Foe.EYE]]},
-	{0: [[Foe.WARDEN, Foe.EYE]], 1: [[Foe.EYE], [Foe.WARDEN, Foe.MANTA_RAY]],
-	 3: [[Foe.WARDEN], [Foe.EYE, Foe.WARDEN]]},
-	{0: [[Foe.EYE, Foe.MANTA_RAY]], 1: [[Foe.WARDEN, Foe.EYE], [Foe.MANTA_RAY, Foe.WARDEN]],
-	 2: [[Foe.WARDEN, Foe.MANTA_RAY]], 3: [[Foe.EYE], [Foe.EYE, Foe.WARDEN]]}
+	{0: [[Foe.MANTA_RAY, Foe.EYE], [Foe.MANTA_RAY, Foe.WARDEN]],
+	 1: [[Foe.WARDEN, Foe.EYE], [Foe.MANTA_RAY, Foe.EYE, Foe.WARDEN]]},
+	{0: [[Foe.WARDEN, Foe.EYE, Foe.MANTA_RAY], [Foe.WARDEN, Foe.EYE, Foe.WARDEN]],
+	 1: [[Foe.EYE, Foe.MANTA_RAY], [Foe.WARDEN, Foe.MANTA_RAY, Foe.EYE]],
+	 3: [[Foe.WARDEN, Foe.EYE], [Foe.EYE, Foe.WARDEN, Foe.MANTA_RAY]]},
+	{0: [[Foe.EYE, Foe.MANTA_RAY, Foe.WARDEN], [Foe.MANTA_RAY, Foe.EYE, Foe.WARDEN]],
+	 1: [[Foe.WARDEN, Foe.EYE, Foe.MANTA_RAY], [Foe.MANTA_RAY, Foe.WARDEN, Foe.EYE, Foe.WARDEN]],
+	 2: [[Foe.WARDEN, Foe.MANTA_RAY, Foe.EYE], [Foe.WARDEN, Foe.MANTA_RAY, Foe.WARDEN]],
+	 3: [[Foe.EYE, Foe.WARDEN], [Foe.EYE, Foe.WARDEN, Foe.MANTA_RAY, Foe.EYE]]}
 ]
 const ECHOES := [preload("manta.png"), preload("nebula_eye.png"), preload("comet_warden.png")]
 const SECRET_ROOM := Rect2(54,28,12,12)
@@ -263,14 +267,25 @@ func _fight(i: int, delta: float) -> String:
 func _spawn_wave(i: int, foes: Array) -> void:
 	var room := _arena(i)
 	var center := room.get_center()
-	var x := clampf(player.position.x, room.position.x + 6.0, room.end.x - 6.0)
+	var dx := clampf(room.size.x * 0.34, 3.6, 7.5)
+	var dz := clampf(room.size.y * 0.34, 3.0, 6.5)
+	var candidates: Array[Vector3] = [
+		Vector3(center.x - dx, 1, center.y - dz),
+		Vector3(center.x + dx, 1, center.y + dz),
+		Vector3(center.x + dx, 1, center.y - dz),
+		Vector3(center.x - dx, 1, center.y + dz),
+		Vector3(center.x - dx, 1, center.y),
+		Vector3(center.x + dx, 1, center.y),
+		Vector3(center.x, 1, center.y - dz),
+		Vector3(center.x, 1, center.y + dz),
+	]
 	var pads: Array[Vector3] = []
-	for side in [-1, 1]:
-		for row in [-1, 1]:
-			var pad := Vector3(x + side * 3.8, 1, center.y + row * 2.8)
-			if pad.distance_to(player.position) >= 3.5:
-				pads.append(pad)
-	# Opposite corners are more than seven metres apart. At least two are safe.
+	for pad in candidates:
+		if pad.distance_to(player.position) >= 3.5:
+			pads.append(pad)
+	if pads.is_empty():
+		pads.append(candidates[0])
+		pads.append(candidates[1])
 	var state: Dictionary = battles[i]
 	state.alive = foes.size()
 	for j in foes.size():
@@ -281,21 +296,18 @@ func _spawn_wave(i: int, foes: Array) -> void:
 			mob.creature = kind - 1
 		mob.name = ["VoidManta", "CometWarden", "NebulaEye"][kind] + "_%d_%d_%d" % [i, state.wave, j]
 		mob.territory = room
-		mob.blink_a = pads.front() if j == 0 else pads.back()
-		mob.blink_b = Vector3(mob.blink_a.x, 1, 2.0 * center.y - mob.blink_a.z)
-		# Keep paired sentries in separate lanes if they share the safe side.
-		if foes.size() == 2 and pads.front().x == pads.back().x:
-			mob.blink_b = Vector3(2.0 * x - mob.blink_a.x, 1, mob.blink_a.z)
+		mob.blink_a = pads[j % pads.size()]
+		mob.blink_b = pads[(j + maxi(1, pads.size() / 2)) % pads.size()]
 		mob.position = mob.blink_a
 		mob.max_health = [60.0, 72.0, 90.0][region]
 		mob.attack_damage = 3.0 + region * 0.5
 		mob.cast_seconds = 1.0 - region * 0.1
 		mob.exp_point_drop = 0
-		mob.cast_offset = 0.65 * j
-		mob._rest = 0.8 + mob.cast_offset
+		mob.cast_offset = 0.45 * j
+		mob._rest = 0.75 + mob.cast_offset
 		mob.defeated.connect(_defeated.bind(i), CONNECT_ONE_SHOT)
 		add_child(mob)
-		var portal := Art.portal($Islands, mob.position, j == 1, 2.6)
+		var portal := Art.portal($Islands, mob.position, j % 2 == 1, 2.6)
 		var fade := portal.create_tween()
 		fade.tween_property(portal, "scale", Vector3.ZERO, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		fade.tween_callback(portal.queue_free)

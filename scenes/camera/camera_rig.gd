@@ -10,6 +10,12 @@ var top_down_pitch_degrees := 50.0
 var top_down_yaw_degrees := 0.0
 var top_down_distance := 22.0
 var eye_height := 1.35
+## Opt-in stage gravity rotation (0 on normal stages). Smoothly rotates screen and aligns WASD.
+var stage_yaw_degrees := 0.0
+var stage_roll_degrees := 0.0
+var _stage_yaw := 0.0
+var _stage_roll := 0.0
+var _stage_bank := 0.0
 
 @export var target: Node3D
 @export var waist_high_dungeon_walls := false # Legacy opt-in name: persistent dungeon-wall visuals.
@@ -173,7 +179,7 @@ func _apply_fixed_view() -> void:
 	top_down_pitch_degrees = 50.0
 	top_down_yaw_degrees = 0.0
 	top_down_distance = 22.0
-	yaw = deg_to_rad(top_down_yaw_degrees)
+	yaw = deg_to_rad(top_down_yaw_degrees) + _stage_yaw
 	pitch = deg_to_rad(top_down_pitch_degrees)
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
@@ -222,6 +228,16 @@ func snap_to_target() -> void:
 	reset_physics_interpolation()
 
 func _process(delta: float) -> void:
+	var target_yaw := deg_to_rad(stage_yaw_degrees)
+	var target_roll := deg_to_rad(stage_roll_degrees)
+	if not get_tree().paused:
+		var rot_weight := 1.0 - exp(-4.8 * delta)
+		var yaw_diff := angle_difference(_stage_yaw, target_yaw)
+		_stage_yaw = lerp_angle(_stage_yaw, target_yaw, rot_weight)
+		_stage_roll = lerpf(_stage_roll, target_roll, rot_weight)
+		var target_bank := clampf(yaw_diff * 0.28, -0.32, 0.32) if absf(yaw_diff) > 0.015 else 0.0
+		_stage_bank = lerpf(_stage_bank, target_bank, 1.0 - exp(-7.5 * delta))
+		yaw = deg_to_rad(top_down_yaw_degrees) + _stage_yaw
 	_update_stair_shot(delta)
 	_update_screen_shake(delta)
 	if get_tree().paused and is_instance_valid(target):
@@ -295,6 +311,9 @@ func _place_camera(_check_shoulder_collision: bool = false) -> void:
 	var distance := lerpf(current_distance, 9.0 + breathing, _stair_shot_blend)
 	camera.global_position = global_position + boom * distance + _shake_offset + _kick_offset
 	camera.global_basis = Basis.looking_at(-boom)
+	var total_roll := (_stage_roll + _stage_bank) * (1.0 - _stair_shot_blend)
+	if absf(total_roll) > 0.0005:
+		camera.rotate_object_local(Vector3.BACK, total_roll)
 
 func _release_mouse() -> void:
 	_owns_mouse = false

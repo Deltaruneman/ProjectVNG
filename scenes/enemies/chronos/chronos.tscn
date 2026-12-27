@@ -17,6 +17,7 @@ height = 2.65
 [node name="Chronos Thiên Đồng" type="CharacterBody3D" unique_id=487701263 groups=["bosses"]]
 collision_layer = 8
 script = ExtResource("boss")
+max_health = 260.0
 exp_point_drop = 0
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1085264115]
