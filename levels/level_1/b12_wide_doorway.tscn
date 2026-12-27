@@ -9,6 +9,7 @@ width = 8.0
 start_open = true
 
 [node name="Doorway" type="GridMap" parent="."]
+visible = false
 scale = Vector3(2.3952096, 1, 0.6)
 mesh_library = ExtResource("2_kaykit")
 collision_layer = 0

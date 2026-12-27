@@ -511,6 +511,10 @@ func _visual_is_shown(visual: VisualInstance3D) -> bool:
 	# the encounter side, while RoomGate still owns open/closed visibility.
 	if _room3_gates != null and _room3_gates.is_ancestor_of(visual):
 		return is_visible_at(visual.global_position) or is_content_visible_at(_room3_threshold.global_position)
+	# A gate stands on a seam shared by two regions. Use both neighbours,
+	# independent of which side is nearer to the snapped paving joint.
+	if visual.has_meta("basement_threshold"):
+		return is_visible_at(point)
 	return _visible_regions.has(_regions.region_at(point))
 
 ## Wall visibility uses its authored cell faces, never a nearest-room fallback.

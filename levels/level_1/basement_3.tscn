@@ -130,10 +130,10 @@ enemies_container = NodePath("../Enemies")
 [node name="Gates" type="Node3D" parent="B3/BossRoom" unique_id=1156468964]
 
 [node name="Entry1" parent="B3/BossRoom/Gates" unique_id=1519381852 instance=ExtResource("encounter_doorway")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, 0.7)
 
 [node name="Exit1" parent="B3/BossRoom/Gates" unique_id=1066168136 instance=ExtResource("encounter_doorway")]
-transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 47, 1, 19)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 47.6, 1, 19)
 start_open = false
 
 [node name="Hazards" type="Node3D" parent="B3/BossRoom" unique_id=1000927787]

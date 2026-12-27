@@ -23,18 +23,50 @@ func check_control_fits(viewport_size: Vector2i, control: Control, label: String
 		print("BOUNDS ", label, " viewport=", viewport_size, " rect=", control_rect)
 	check(fits, label + " fits " + str(viewport_size))
 
+func check_title_layout(menu: Control, context: String) -> void:
+	var panel: Control = menu._title_panel
+	var shadow := panel.get_node("../TitlePanelShadow") as Control
+	var viewport := get_viewport().get_visible_rect()
+	check(viewport.encloses(panel.get_global_rect()), context + " panel fits without a manual relayout")
+	check(panel.size.is_equal_approx(shadow.size) and panel.position.is_equal_approx(shadow.position), context + " shadow matches panel")
+	for label: Label in [menu.save_details, menu.status]:
+		check(not label.text.is_empty() and panel.get_global_rect().encloses(label.get_global_rect()) and viewport.encloses(label.get_global_rect()), context + " visible " + label.name)
+	check(menu.save_details.get_global_rect().end.y <= menu.status.get_global_rect().position.y, context + " footer rows do not overlap")
+
 func run_layout_only() -> void:
 	get_viewport().size = Vector2i(480, 270)
 	SaveSystem.save_path = "user://menu-layout-fixture.json"
-	var save_file := FileAccess.open(SaveSystem.save_path, FileAccess.WRITE)
-	save_file.store_string("{}")
-	save_file.close()
+	SaveSystem.delete_save()
+	var first: Control = load("res://ui/main_menu.tscn").instantiate()
+	get_tree().root.add_child(first)
+	await process_frames(8)
+	check_title_layout(first, "fresh launch")
+	check(first.continue_button.disabled, "fresh launch disables Continue")
+	first.queue_free()
+	await process_frames(2)
+	GameManager.checkpoint_stage = "res://levels/level_1/castle_summit.tscn"
+	GameManager.checkpoint_id = "castle_summit_start"
+	GameManager.save_game()
 	var menu: Control = load("res://ui/main_menu.tscn").instantiate()
 	get_tree().root.add_child(menu)
 	get_tree().current_scene = menu
-	await process_frames(2)
+	await process_frames(8)
+	check_title_layout(menu, "return with save")
+	check(not menu.continue_button.disabled and menu.save_details.text.contains("Đỉnh Chronos"), "saved checkpoint enables Continue and displays its location")
+	var quit_button := menu._title_panel.find_child("Quit", true, false) as Button
+	check(quit_button != null and quit_button.is_visible_in_tree(), "Quit is available on every platform")
+	if quit_button != null:
+		quit_button.grab_focus()
+		quit_button.pressed.emit()
+		await process_frames(3)
+		var expected := "web_exit" if OS.has_feature("web") else "quit"
+		check(menu.confirmation_panel.visible and menu.confirmation_panel.get_meta("action") == expected, "Quit opens the platform dialog")
+		check(menu.confirmation_start.visible == (expected == "quit"), "only native builds offer a quit action")
+		menu.confirmation_back.pressed.emit()
+		check(not menu.confirmation_panel.visible and quit_button.has_focus(), "Back restores focus to Quit")
 	menu._ask_new_game()
 	await process_frames(1)
+	check(menu.confirmation_start.is_visible_in_tree(), "New Game restores its confirm button after Quit")
 	check(menu.confirmation_panel.visible, "New Game opens confirmation")
 	check(menu.confirmation_back.is_visible_in_tree() and menu.confirmation_start.is_visible_in_tree(), "New Game confirmation actions are visible")
 	var confirm_view := Vector2i(get_viewport().size)
@@ -50,9 +82,9 @@ func run_layout_only() -> void:
 	var original_viewport_size := Vector2i(get_viewport().size)
 	for size: Vector2i in [Vector2i(480, 270), Vector2i(360, 360), Vector2i(360, 270), Vector2i(800, 270), Vector2i(270, 480)]:
 		get_viewport().size = size
-		await process_frames(1)
+		await process_frames(5)
 		var visible_size := Vector2i(get_viewport().get_visible_rect().size)
-		menu._layout_for_viewport(get_viewport().get_visible_rect().size)
+		check_title_layout(menu, "resize " + str(size))
 		check_control_fits(visible_size, menu, "menu root")
 		check_control_fits(visible_size, menu.new_button, "main New Game button")
 		check_control_fits(visible_size, menu._title_panel, "title panel")

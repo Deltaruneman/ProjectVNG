@@ -4372,6 +4372,18 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [x] Web release 148147700 bytes. Checked the shipped pack 1359/1359 and Edge startup through the B1 movement tutorial. See validation.md for test boundaries.
 - [ ] Physical devices, all-map rendered visual review, full campaign, other platform exports and owner review remain open.
 
+### Test-Fix-15 · Đợt 1 · 2026-12-27
+- [x] 15A (Bao/UI, Lâm kiểm tra tích hợp). Người dùng duyệt triển khai menu. Trên feature/maptexture da530358, giới hạn ở ui/main_menu.gd và tests/main_menu_check.gd. Kiểm tra kích thước panel, bóng, nút và thông tin lưu ngay lần mở đầu, sau khi quay về từ gameplay và khi đổi kích thước ngang/dọc. Dùng save riêng có và chưa có dữ liệu. Thoát trên desktop xác nhận trước khi đóng, trên Web hướng dẫn rời trò chơi và cho quay lại. Kiểm tra Godot 4.7.2 và Web nhúng cục bộ, kể cả thao tác bàn phím và cảm ứng mô phỏng. Giữ luồng Chơi mới, Tiếp tục, Cài đặt và định dạng save. Chưa có xác nhận review độc lập.
+- [x] 15F (Lâm/Quân). Đã dựng hai ảnh ngoài project gồm bảng cổng đơn và cổng đôi khi khóa/mở và góc nhìn hành lang B1 dựa trên Hình 11. Đề xuất trụ đá xám, viền đồng, song sắt và phong ấn đỏ cam. Cổng đơn hạ xuống sàn, cổng đôi trượt sang hai bên. Kiểm tra vị trí trụ sát mép hành lang khi dựng thật.
+- [x] 15F đã duyệt hình. Xem phạm vi triển khai Gate đơn bên dưới.
+- Giữ nguyên thay đổi có sẵn trong project.godot, hai animation arcane, .godot/scene_groups_cache.cfg và xung đột .godot/uid_cache.bin. Chỉ chạy bản sao biệt lập. Không chạy generator. Ghi kiểm tra vào validation.md và nhật ký tích lũy.
+
+### Test Fix 15F • Gate phòng chiến đấu B1–B3
+- [x] Người dùng duyệt cả hai hình. Lần này chỉ triển khai Gate đơn, hoãn Double Gate. Thay cho mục chờ duyệt ảnh ở trên. Chưa duyệt kết quả trong game.
+- [x] Lâm/Quân (map) đã triển khai 23 Gate đơn. Đối chiếu MapArt, hollow, lưới tường và nhịp gạch 0,7 m, thử B1 trước rồi B2 và B3. Hai trụ có va chạm riêng. Phần song sắt hạ xuống sàn rộng 4, 6 hoặc 7 hàng gạch tùy cửa. Không đổi KayKit của Castle.
+- [x] Kiểm tra hai chiều khi khóa/mở, mép trụ, tín hiệu phòng, path_blockers, liên kết onboarding và ảnh gameplay. Giữ hợp đồng RoomGate, không đổi AI của Duy, player của Bảo, cổng chuyển map, cơ chế boss riêng hay generator. Xem giới hạn và lỗi có sẵn trong validation.
+- [ ] Chờ review bố cục thực tế. Chưa thử trọn chiến dịch hay AI trong mọi đợt quái. Double Gate để sau theo yêu cầu.
+
 ### 2026-12-27 | Web first-use stalls during gameplay
 - [ ] P0 requested on clean feature/maptexture da530358. Shared loading review covers ui/scene_loading.gd, ui/combat_warmup.gd and tests/web_performance_check.gd. Bao reviews visual cache and read-only equipped skill/weapon selection, Duy reviews read-only wave dependency mapping, Lam/Quan review stage transitions. No gameplay, save, map, AI, art, export preset or generator edits. No teammate approval assumed.
 - [ ] Acceptance before code. First entry renders pickups, enemy attacks and applicable stage/weapon/skill effects behind the paused cover. Skip unrelated heavy sheets, deduplicate, preserve cached identities on identical reentry and release obsolete scoped warmup entries on stage changes. Title and invalid scene recovery remain functional. Measure first vs repeated frame intervals in an isolated rendered fixture and check Web release when possible. Never infer itch.io performance from localhost.
