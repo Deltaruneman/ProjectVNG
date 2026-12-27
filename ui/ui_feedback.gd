@@ -5,6 +5,12 @@ extends RefCounted
 const SAMPLE_RATE := 22050
 const HOVER_DEBOUNCE_MSEC := 40
 const EXP_STREAK_WINDOW_MSEC := 950
+const GAMEPLAY_SOUNDS := [
+	"coin_pickup", "pickup", "level_up", "heal", "cooldown_ready", "upgrade",
+	"checkpoint_save", "footstep_stone", "footstep_dirt", "equip", "error",
+]
+const VOICE_COUNT := 12 # Eight coins, an EXP orb and simultaneous HUD cues.
+static var _voices: Array[AudioStreamPlayer] = []
 
 const SHEEN_SHADER_CODE := """
 shader_type canvas_item;
@@ -44,6 +50,19 @@ static func _get_sheen_shader() -> Shader:
 	return _sheen_shader
 
 
+static func prepare_voices(owner: Node) -> void:
+	# The persistent loading layer owns the nodes across stage changes.
+	if not _voices.is_empty() and is_instance_valid(_voices[0]):
+		return
+	_voices.clear()
+	for i in VOICE_COUNT:
+		var audio := AudioStreamPlayer.new()
+		audio.name = "FeedbackVoice%d" % i
+		audio.process_mode = Node.PROCESS_MODE_ALWAYS
+		owner.add_child(audio)
+		_voices.append(audio)
+
+
 static func play(host: Node, kind: String, pitch_scale := 1.0, volume_db := -5.0, bus := "UI") -> void:
 	if not is_instance_valid(host) or not host.is_inside_tree():
 		return
@@ -57,13 +76,33 @@ static func play(host: Node, kind: String, pitch_scale := 1.0, volume_db := -5.0
 		return
 	_ensure_rng()
 	var jitter := 0.035 if kind in ["hover", "tab", "pickup", "cooldown_ready"] else 0.025
+	var pitch := clampf(pitch_scale * _rng.randf_range(1.0 - jitter, 1.0 + jitter), 0.5, 2.2)
+	var output := bus if AudioServer.get_bus_index(bus) >= 0 else "Master"
+	# A burst of coins can start on the same audio block. Leave the first cue
+	# and any already playing voices untouched. Also trim overflow one-shots.
+	if OS.has_feature("web") and kind in ["coin_pickup", "pickup"]:
+		var overlapping := 0
+		for active in _voices:
+			if is_instance_valid(active) and active.playing and active.stream == stream and active.bus == output:
+				overlapping += 1
+		if overlapping > 0:
+			volume_db += linear_to_db(1.0 / sqrt(float(overlapping + 1)))
+	for voice in _voices:
+		if is_instance_valid(voice) and voice.is_inside_tree() and not voice.playing:
+			voice.stream = stream
+			voice.volume_db = volume_db
+			voice.pitch_scale = pitch
+			voice.bus = output
+			voice.play()
+			return
+	# Menu before first load and overflow keep the original one-shot path.
 	var audio := AudioStreamPlayer.new()
 	audio.name = "UIFeedbackAudio"
 	audio.process_mode = Node.PROCESS_MODE_ALWAYS
 	audio.stream = stream
 	audio.volume_db = volume_db
-	audio.pitch_scale = clampf(pitch_scale * _rng.randf_range(1.0 - jitter, 1.0 + jitter), 0.5, 2.2)
-	audio.bus = bus if AudioServer.get_bus_index(bus) >= 0 else "Master"
+	audio.pitch_scale = pitch
+	audio.bus = output
 	audio.ready.connect(audio.play, CONNECT_ONE_SHOT)
 	audio.finished.connect(audio.queue_free, CONNECT_ONE_SHOT)
 	host.get_tree().root.add_child.call_deferred(audio)

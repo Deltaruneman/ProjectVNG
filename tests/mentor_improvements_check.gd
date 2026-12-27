@@ -254,10 +254,10 @@ func run() -> void:
 	var config: Resource = load("res://levels/level_1/room_1_waves.tres")
 	var count := 0
 	var roles: Array[String] = []
-	for entry in config.waves[2].entries:
+	for entry in config.waves.back().entries:
 		count += entry.count
 		roles.append(entry.enemy_scene.resource_path)
-	check(count == 6 and roles.size() == 3, "actual B1 Room2 final wave keeps six actors across three existing roles")
+	check(count == 3 and roles.size() == 3, "actual B1 Room2 final wave has three actors across three existing roles")
 	var wizard: Node = load("res://scenes/enemies/arcane/evil_wizard_1.tscn").instantiate()
 	stage.add_child(wizard)
 	wizard.global_position = player.global_position + Vector3.RIGHT * 3

@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="guard_entry"]
 script = ExtResource("entry")
 enemy_scene = ExtResource("guards")
-count = 3
+count = 2
 
 [sub_resource type="Resource" id="first"]
 script = ExtResource("wave")

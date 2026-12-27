@@ -51,6 +51,10 @@ func _settled(stream: AudioStream) -> bool:
 func _run() -> void:
 	var bgm := BackgroundMusic
 	GameManager._changing = false
+	# The first unscaled delta can include project startup on a slow machine.
+	# Start timing the fade after the initial frame has actually run.
+	await get_tree().process_frame
+	await get_tree().process_frame
 	await wait(2.0)
 	check(_settled(MUSIC.DEFAULT_MUSIC), "khởi động: nhạc map phát sau fade in")
 	check(bgm.get_playback_position() > 0.5, "nhạc map đang chạy thật")

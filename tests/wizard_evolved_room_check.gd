@@ -26,20 +26,18 @@ func run() -> void:
 				if enemy.health>0:
 					count+=1
 					check(enemy._combat_room==room,"wizard/native skeleton inherits actual combat room")
-					if enemy.scene_file_path.ends_with("wizard_grandsolar.tscn"):solar_count+=1
-					if enemy.scene_file_path.ends_with("wizard_grandlunar.tscn"):lunar_count+=1
-			check(count==[3,4,6][provider._active_wave],"native wave keeps original3/4/6counts")
+					if enemy.scene_file_path.ends_with("evil_wizard_1.tscn"):solar_count+=1
+					if enemy.scene_file_path.ends_with("evil_wizard_2.tscn"):lunar_count+=1
+			check(count == [3, 4][provider._active_wave], "B2 Room1 has three then four actors")
 			await capture("n207-b2-main-wave"+str(provider._active_wave+1))
 			for enemy in room.enemies.get_children():
 				if enemy.health>0:lethal(enemy)
 		await ticks(1)
-	check(seen.size()==3 and solar_count==1 and lunar_count==2,"three waves include exactly1Solar and2Lunar with original skeleton composition")
+	check(seen.size() == 2 and solar_count == 1 and lunar_count == 1, "two waves include one of each regular wizard")
 	check(room.is_cleared and manager.flags.get(room.clear_flag,false),"native deaths complete original B2 main-room ID")
-	for gate in room.entry_gates+room.exit_gates:check(gate.is_open,"main-room gates reopen after three finite waves")
+	for gate in room.entry_gates+room.exit_gates:check(gate.is_open,"main-room gates reopen after two finite waves")
 	check(room.clear_reward.get_child_count()==0,"regular room preserves current boss-only chest policy")
-	var rewards=stage.get_node("ArcanaRewards")
-	rewards.scan_rooms()
-	check(rewards.pending.count(room.clear_flag)==1,"one native Arcana reward for evolved main-room encounter")
+	check(not manager.is_door_unlocked("bsm2_room3"), "clearing Room1 leaves the floor boss pending")
 	manager.save_game()
 	manager.change_stage(path,"f2_start",false)
 	stage=await loaded(path)

@@ -54,7 +54,7 @@ func _run() -> void:
 		stage.player.global_position = room.get_node("Trigger").global_position
 		spawner._started = true
 		spawner.spawn_reveal_duration = 0.1
-		spawner._run_wave(2)
+		spawner._run_wave(spawner.config.waves.size() - 1)
 		for i in 600:
 			if dialogue.current_timeline != null:
 				break

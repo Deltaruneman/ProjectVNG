@@ -12,11 +12,14 @@
 [sub_resource type="Resource" id="w1_melee"]
 script = ExtResource("entry")
 enemy_scene = ExtResource("melee")
-count = 2
 
 [sub_resource type="Resource" id="w1_ranged"]
 script = ExtResource("entry")
 enemy_scene = ExtResource("ranged")
+
+[sub_resource type="Resource" id="w1_caster"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("caster")
 
 [sub_resource type="Resource" id="w1_duelist"]
 script = ExtResource("entry")
@@ -24,38 +27,16 @@ enemy_scene = ExtResource("duelist")
 
 [sub_resource type="Resource" id="w1"]
 script = ExtResource("wave")
-entries = Array[ExtResource("entry")]([SubResource("w1_melee"), SubResource("w1_ranged"), SubResource("w1_duelist")])
+entries = Array[ExtResource("entry")]([SubResource("w1_melee"), SubResource("w1_ranged"), SubResource("w1_caster"), SubResource("w1_duelist")])
 
-[sub_resource type="Resource" id="w2_melee"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("melee")
-count = 2
-
-[sub_resource type="Resource" id="w2_ranged"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("ranged")
-count = 2
-
-[sub_resource type="Resource" id="w2_caster"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("caster")
-
-[sub_resource type="Resource" id="w2_duelist"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("duelist")
-
-[sub_resource type="Resource" id="w2"]
-script = ExtResource("wave")
-entries = Array[ExtResource("entry")]([SubResource("w2_melee"), SubResource("w2_ranged"), SubResource("w2_caster"), SubResource("w2_duelist")])
-
-[sub_resource type="Resource" id="w3_boss"]
+[sub_resource type="Resource" id="w2_boss"]
 script = ExtResource("entry")
 enemy_scene = ExtResource("boss")
 
-[sub_resource type="Resource" id="w3"]
+[sub_resource type="Resource" id="w2"]
 script = ExtResource("wave")
-entries = Array[ExtResource("entry")]([SubResource("w3_boss")])
+entries = Array[ExtResource("entry")]([SubResource("w2_boss")])
 
 [resource]
 script = ExtResource("config")
-waves = Array[ExtResource("wave")]([SubResource("w1"), SubResource("w2"), SubResource("w3")])
+waves = Array[ExtResource("wave")]([SubResource("w1"), SubResource("w2")])

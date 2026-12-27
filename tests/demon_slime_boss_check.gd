@@ -37,7 +37,7 @@ func done() -> void:
 
 func spawn_boss(room: Node) -> Node:
 	await wait_wave(room)
-	check(room.wave_spawner._remaining.size() == 3, "secret Slime arena starts with three guards")
+	check(room.wave_spawner._remaining.size() == 2, "secret Slime arena starts with two guards")
 	for enemy in room.enemies.get_children():
 		if enemy.health > 0: lethal(enemy)
 	for i in 1200:

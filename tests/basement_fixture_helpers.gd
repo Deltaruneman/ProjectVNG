@@ -155,7 +155,7 @@ func fight(room: Node) -> void:
 		if not provider._spawning_wave and provider._pending_spawns == 0 and not provider._remaining.is_empty():
 			if not waves.has(provider._active_wave):
 				waves[provider._active_wave] = true
-				check(provider._remaining.size() == (3 if provider._active_wave == 0 else 4), label + " finite authored wave size")
+				check(provider._remaining.size() == (3 if floor_number() == 1 else 4), label + " finite authored wave size")
 				for enemy in room.enemies.get_children():
 					if enemy.health > 0:
 						check(enemy._combat_room == room and GridPathfinder.find(enemy) == stage.get_node("B" + str(floor_number()) + "/Pathfinder"), label + " native AI room/pathfinder")
@@ -165,7 +165,7 @@ func fight(room: Node) -> void:
 			for enemy in room.enemies.get_children():
 				if enemy.health > 0: lethal(enemy)
 		await ticks(2)
-	check(room.is_cleared and waves.size() == 2, label + " both waves clear through actual damage")
+	check(room.is_cleared and waves.size() == 1, label + " mixed wave clears through actual damage")
 	await ticks(5)
 	for gate in room.entry_gates:
 		check(gate.is_open, label + " both entrances reopen")
@@ -283,7 +283,7 @@ func secret_boss() -> void:
 		if not provider._spawning_wave and provider._pending_spawns == 0 and not provider._remaining.is_empty():
 			if not waves.has(provider._active_wave):
 				waves[provider._active_wave] = true
-				check(provider._remaining.size() == (3 if provider._active_wave == 0 else 1), "secret boss finite guard/boss wave")
+				check(provider._remaining.size() == (2 if provider._active_wave == 0 else 1), "secret boss finite guard/boss wave")
 				for enemy in room.enemies.get_children():
 					if enemy.health > 0:
 						check(enemy._combat_room == room and GridPathfinder.find(enemy) == finder, "secret boss native AI uses authored arena")
@@ -292,7 +292,7 @@ func secret_boss() -> void:
 			for enemy in room.enemies.get_children():
 				if enemy.health > 0: lethal(enemy)
 		await ticks(2)
-	check(room.is_cleared and waves.size() == 2 and bosses == 1, "three guards then exactly one real Executioner defeated")
+	check(room.is_cleared and waves.size() == 2 and bosses == 1, "two guards then exactly one real Executioner defeated")
 	await ticks(5)
 	check(room.entry_gates[0].is_open, "secret boss defeat opens combat gate")
 	await probe(room.entry_gates[0], false, "secret boss unlocked combat gate")

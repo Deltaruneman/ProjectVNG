@@ -88,7 +88,7 @@ func run() -> void:
 		stage.camera_rig.snap_to_target()
 		room.wave_spawner._started = true
 		room.wave_spawner.spawn_reveal_duration = 0.1
-		room.wave_spawner._run_wave(2)
+		room.wave_spawner._run_wave(room.wave_spawner.config.waves.size() - 1)
 		for i in 500:
 			if Dialogic.current_timeline != null: break
 			await frames(1)

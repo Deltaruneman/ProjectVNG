@@ -4372,11 +4372,44 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [x] Web release 148147700 bytes. Checked the shipped pack 1359/1359 and Edge startup through the B1 movement tutorial. See validation.md for test boundaries.
 - [ ] Physical devices, all-map rendered visual review, full campaign, other platform exports and owner review remain open.
 
+### 2026-12-27 | Web first-use stalls during gameplay
+- [ ] P0 requested on clean feature/maptexture da530358. Shared loading review covers ui/scene_loading.gd, ui/combat_warmup.gd and tests/web_performance_check.gd. Bao reviews visual cache and read-only equipped skill/weapon selection, Duy reviews read-only wave dependency mapping, Lam/Quan review stage transitions. No gameplay, save, map, AI, art, export preset or generator edits. No teammate approval assumed.
+- [ ] Acceptance before code. First entry renders pickups, enemy attacks and applicable stage/weapon/skill effects behind the paused cover. Skip unrelated heavy sheets, deduplicate, preserve cached identities on identical reentry and release obsolete scoped warmup entries on stage changes. Title and invalid scene recovery remain functional. Measure first vs repeated frame intervals in an isolated rendered fixture and check Web release when possible. Never infer itch.io performance from localhost.
+- [ ] Follow-up depends on measured stalls and owner review. Spawner pooling, gameplay timing and asset reauthoring are outside this loading pass. No open gameplay design question.
+
+- [x] P0 loading pass implemented. 84 steps on starter B1, no repeat work on identical B1 reentry and six additional draws into B2 with the fire grimoire and Fire Z. Verified with the isolated Godot 4.7.2 ANGLE and local Edge Web fixtures. See validation.md for frame samples and limits.
+- [ ] Hosted itch.io, mobile devices, full campaign, asset residency, loadout changes between transitions and independent review remain open. No new pooling or image changes in this pass.
+
+### 2026-12-27 | Shared feedback and pickup bursts
+- [ ] Requested continuation restricted by user to shared systems. Preserve all six incoming P0 changes, AI, combat, actor spawning, rewards, collisions, save format and original art. Shared UI/loading review covers ui/ui_feedback.gd, ui/scene_loading.gd, optional pickup presentation only if justified, and tests/web_performance_check.gd. Lam/Quan review loading integration, Bao and Duy remain owners of unchanged combat and AI. No owner sign-off inferred.
+- [ ] Measure B1 pickup bursts with the P0 loader, compare identical isolated Web runs. Accept bounded reusable feedback objects, no playback or reward side effects from warming, no lost overlapping sounds, correct repeated gold/EXP totals and cleanup on scene change. Retain paused loading coverage, reentry and failure tests. No unresolved gameplay rules.
+
+- [ ] Scope refinement before source edits. Native isolated control showed eight coins cost 71–89 ms to collect vs 1.2–1.4 ms to spawn including one orb. Review the shared scripts/autoload/game_manager.gd award_gold path only. Gold-only notifications must retain gold_changed and inventory_changed, duplicate protection and immediate save, avoiding unrelated skill_progress_changed fan-out. Do not modify skill, AI, combat, UI consumers or pickup actors. Test currency counts, persisted value, signals and EXP publication. Add shared UI sound preparation and playback pooling behind the cover.
+
+- [x] Shared-only pass complete locally. Gold no longer triggers unrelated skill refresh, all awards remain synchronous and saved. Shared loading prepares UI sounds and 12 reusable players, overflow keeps temporary playback. Native and two local Web runs 157/157. Actor pooling excluded by user scope. Small measured pickup creation cost did not justify changing pickup visuals.
+- [ ] Verify hosted performance, physical mobile, audio quality, sustained play, native repeated save latency and remaining frame spikes. Independent reviews pending. No publication.
+
+### 2026-12-27 | Web audio crackling
+- [ ] Shared Web audio follow-up requested. Preserve all eight prior source/document changes and the incoming tracked .godot/uid_cache.bin delta (256285 bytes, SHA256 EAE95A500DD6EBF9EBD70920944D3C11A285E3000FDE46ED9F1F10B868F248C4). No changes to AI, combat, recordings, saves, native playback or browser hosting requirements. Shared review covers project.godot Web output buffering, ui/ui_feedback.gd duplicate cue levels if needed, and isolated tests. Bao/Duy review perceived mix, Lam/Quan review transition playback. No sign-off inferred.
+- [ ] Acceptance. Preserve Stream playback, settings and existing master limiter. Compare actual Web audio worklet output and starvation with ten 45 ms main-thread stalls after startup, plus B1 pickup and B2 transition fixture. Require audible nonzero output, fewer missing blocks under controlled load, no clipped samples in those probes, unchanged pool and slider behavior, packaged startup. Measure added buffering and note unresolved hearing/device checks. No open gameplay question.
+
+- [ ] Test scope refinement. Unchanged tests/background_music_check.gd twice reported the first three checks too early in the private Windows headless run. --audio-trace showed transition at 9.039 s and the supposedly two-second delayed battle at 9.040 s. Start the fixture timer after initial process/tween startup and rerun all original expectations. No runtime music code change.
+
+- [x] Implemented and checked Web Stream buffering and overlap attenuation for identical pickup cues. Local production Edge stall probe 53 → 0 missing blocks, nonzero output. Web fixture 160/160, Windows ANGLE 159/159 and background music 24/24 after correcting test timing. Original assets, user settings, AI, combat and tracked cache preserved.
+- [ ] Remaining long-frame and transition underruns, physical device listening, perceived input-to-sound latency, hosted itch.io behavior and independent reviews unverified. No publication.
+
 ### 2026-12-27 | Vietnamese story and forms of address
 - [x] User-requested narrative documentation and Dialogic copy only. Narrative authoring in this session. Review existing .dch display names and .dtl text against The Unknown UI, Basement, Garden, Time and Space. Preserve all IDs, commands, signal order, choices, rewards, saves and scene hooks. Map (Lam/Quan), combat and skills (Bao), boss logic (Duy) stay outside this edit. Future chapter, ending and cross-system decisions require separate review.
 - [x] Check that names and address match each relationship, compare timeline structure and character records with baseline, load edited resources in a private Godot copy, verify document links and mark proposals versus current behavior. No new story events in game or approval implied.
 - [x] Authored the eight-chapter draft with four formerly human, immortal bearers per user direction. 3 display names and 21 timeline copy edits verified at the resource level. See validation for run limits.
 - [ ] Proposed ending, new scenes, chronology rewrites, owner reviews and full campaign verification outstanding.
+
+### 2026-12-27 | Lighter Basement encounters and player base attack
+- [x] Direct user request within recorded Bao player, Duy regular enemy and Lam/Quan stage scope. Review player.tscn base ATK, Basement instance HP and nine B1/B2 wave resources plus their fixtures. Preserve incoming Web, story, records and tracked cache. No shared spawner, boss stats, AI, movement, save, loot rules or generator changes. No new independent owner approval claimed.
+- [x] Tuning targets chosen for this pass. Player base 10 to 13 globally with existing growth and gear, regular Basement HP 80% to 60% of authored day/night HP, attack unchanged. Five main rooms go from three waves to two, max four per batch. One mixed wave per annex and two guards before each secret boss. Keep practice and B3 single encounters and every boss. No blocking design question. Check actual spawns, HP, player attack, transitions, gates, dialogue, rewards, reload, and interrupted waves in isolated Godot. Review reduced drop opportunities and natural difficulty separately.
+
+- [x] Implemented. Nine B1/B2 combat rooms now have 16 waves and 36 regular actors plus four bosses. Verified with isolated wave, phase, weapon, growth, early removal, tutorial, boss dialogue and B2 reload tests. See validation.md.
+- [ ] Natural difficulty and economy through a full campaign, legacy suite maintenance, Web/mobile testing and independent review remain open.
 
 ### 2026-12-27 | 2D opening preview
 - [x] Narrative preview only. Composed the forest, fall, awakening and first exchange with existing game art and sound effects. Verified MP4 decoding, duration, frame samples and stereo signal. No in-game trigger, combat, map, plugin or save changes. Preview timing and staging await review.

@@ -21,10 +21,10 @@ enemy_scene = ExtResource("duelist")
 script = ExtResource("wave")
 entries = Array[ExtResource("entry")]([SubResource("mages_pair"), SubResource("duelist")])
 
-[sub_resource type="Resource" id="warriors_trio"]
+[sub_resource type="Resource" id="warriors_pair"]
 script = ExtResource("entry")
 enemy_scene = ExtResource("melee")
-count = 3
+count = 2
 
 [sub_resource type="Resource" id="caster"]
 script = ExtResource("entry")
@@ -32,22 +32,8 @@ enemy_scene = ExtResource("caster")
 
 [sub_resource type="Resource" id="w2"]
 script = ExtResource("wave")
-entries = Array[ExtResource("entry")]([SubResource("warriors_trio"), SubResource("caster")])
-
-[sub_resource type="Resource" id="warriors_pair"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("melee")
-count = 2
-
-[sub_resource type="Resource" id="mages_trio"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("ranged")
-count = 3
-
-[sub_resource type="Resource" id="w3"]
-script = ExtResource("wave")
-entries = Array[ExtResource("entry")]([SubResource("warriors_pair"), SubResource("mages_trio"), SubResource("duelist")])
+entries = Array[ExtResource("entry")]([SubResource("warriors_pair"), SubResource("caster")])
 
 [resource]
 script = ExtResource("config")
-waves = Array[ExtResource("wave")]([SubResource("w1"), SubResource("w2"), SubResource("w3")])
+waves = Array[ExtResource("wave")]([SubResource("w1"), SubResource("w2")])

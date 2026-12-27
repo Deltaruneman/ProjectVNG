@@ -24,26 +24,32 @@ func _verify_batch(current: int, total: int, provider: RoomWaveSpawner) -> void:
 	for i in actors.size():
 		for j in range(i + 1, actors.size()):
 			check(provider._flat_distance(actors[i].global_position, actors[j].global_position) >= 1.59, "batch positions do not overlap")
-	if provider.get_parent().clear_flag == "bsm2_room2":
+	var flag: String = provider.get_parent().clear_flag
+	var expected_sizes := {
+		"bsm1_room2": [2, 3], "bsm1_room3": [3, 1],
+		"bsm2_room1": [3, 4], "bsm2_room2": [3, 3], "bsm2_room3": [4, 1],
+		"b1_annex_1": [3], "b2_annex_1": [4],
+		"b1_secret_slime_clear": [2, 1], "b2_secret_warden_clear": [2, 1],
+		"bsm3_boss": [1],
+	}
+	var sizes: Array = expected_sizes.get(flag, [])
+	check(provider.config.waves.size() == sizes.size() and current > 0 and current <= sizes.size() and total == sizes[current - 1], "%s wave %d size %d" % [flag, current, total])
+	var composition := {}
+	for actor in actors:
+		var kind := actor.scene_file_path.get_file().get_basename()
+		composition[kind] = composition.get(kind, 0) + 1
+		if actor.scene_file_path in EnemyCharacter.BASEMENT_MOB_BALANCE.REGULAR_MOBS:
+			var base_hp := EnemyCharacter.BASEMENT_MOB_BALANCE.unscaled_health(actor)
+			check(is_equal_approx(actor.max_health, base_hp * 0.6) and is_equal_approx(actor.health, actor.max_health), kind + " spawns at full reduced HP")
+			check(is_equal_approx(actor.basic_attack_damage(), 1.2), kind + " keeps Basement basic damage")
+	if flag == "bsm2_room2":
 		var expected := [
 			{"skeleton_mage": 2, "evil_wizard_2": 1},
-			{"skeleton_warrior": 3, "evil_wizard_1": 1},
-			{"skeleton_warrior": 2, "skeleton_mage": 3, "evil_wizard_2": 1},
+			{"skeleton_warrior": 2, "evil_wizard_1": 1},
 		]
-		var composition := {}
-		for actor in actors:
-			var kind := actor.scene_file_path.get_file().get_basename()
-			composition[kind] = composition.get(kind, 0) + 1
-		check(provider.config.waves.size() == expected.size() and current in [1, 2, 3] and composition == expected[current - 1], "B2 Room2 wave %d composition %s" % [current, composition])
-	if provider.get_parent().get_path() == NodePath("/root/Stage/B1/Room2") and current == 2:
-		var warriors := 0
-		var mages := 0
-		for actor in actors:
-			if actor.scene_file_path.ends_with("skeleton_warrior.tscn"):
-				warriors += 1
-			if actor.scene_file_path.ends_with("skeleton_mage.tscn"):
-				mages += 1
-		check(warriors == 2 and mages == 2, "B1 first-combat wave2 contains2 Warriors and2 Mages together")
+		check(current in [1, 2] and composition == expected[current - 1], "B2 Room2 wave %d composition %s" % [current, composition])
+	if flag == "bsm1_room2" and current == 2:
+		check(composition == {"skeleton_warrior": 1, "skeleton_mage": 1, "evil_wizard_1": 1}, "B1 mixed second wave")
 
 func _ready() -> void:
 	get_tree().root.unfocusable = true
@@ -80,7 +86,8 @@ func _run() -> void:
 		get_tree().current_scene = stage
 		await get_tree().process_frame
 		stage.get_node("BasementStory").set_process(false)
-		var player := stage.get_node("Player") as Node3D
+		var player := stage.get_node("Player") as Player
+		check(is_equal_approx(player._base_attack_damage, 1.3), "player starts with 13 base attack")
 		player.set_physics_process(false)
 		player.fsm._update(0.0)
 		player.invincible = true
@@ -176,7 +183,7 @@ func _run() -> void:
 	unloading.child_entered_tree.connect(func(child: Node):
 		if child is MeshInstance3D and child.mesh is TorusMesh:
 			warnings.append(child.global_position)
-			if warnings.size() == 3:
+			if warnings.size() == 2:
 				check(arrivals.is_empty(), "warnings appear before the first enemy")
 				check(provider._flat_distance(leaving_player.global_position, warnings[0]) >= provider.min_player_distance, "initial ring respects player clearance")
 				leaving_player.global_position = warnings[0]
@@ -188,11 +195,11 @@ func _run() -> void:
 	var end_time := Time.get_ticks_msec() + 5000
 	while (not provider._started or provider._spawning_wave) and Time.get_ticks_msec() < end_time:
 		await get_tree().process_frame
-	check(warnings.size() == 3, "entering a warning does not replay the wave reveal")
-	check(arrivals.size() == 3, "one enemy enters per original ring")
+	check(warnings.size() == 2, "entering a warning does not replay the wave reveal")
+	check(arrivals.size() == 2, "one enemy enters per original ring")
 	for i in mini(arrivals.size(), warnings.size()):
 		check(arrivals[i].is_equal_approx(warnings[i]), "enemy %d spawns at its original ring" % i)
-	check(provider._remaining.size() == 3, "teardown fixture starts with three tracked living enemies")
+	check(provider._remaining.size() == 2, "teardown fixture starts with two tracked living enemies")
 	# Complete the Player's bounded spawn-presentation coroutine before synthetic detachment.
 	for frame in 35:
 		await get_tree().physics_frame

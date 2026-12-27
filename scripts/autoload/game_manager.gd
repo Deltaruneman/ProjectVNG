@@ -759,7 +759,10 @@ func award_gold(amount: int, source_id: String = "") -> bool:
 		collected_exp_points.append(source_id)
 	gold += amount
 	gold_changed.emit(gold, amount)
-	notify_inventory_changed()
+	# Currency alone changes neither equipment nor skill progression. Keep each
+	# pickup visible and durable without rebuilding the skill book per coin.
+	inventory_changed.emit()
+	save_game()
 	return true
 
 

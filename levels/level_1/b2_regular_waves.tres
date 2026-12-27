@@ -28,7 +28,10 @@ enemy_scene = ExtResource("melee")
 [sub_resource type="Resource" id="w2_ranged"]
 script = ExtResource("entry")
 enemy_scene = ExtResource("ranged")
-count = 2
+
+[sub_resource type="Resource" id="w2_caster"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("caster")
 
 [sub_resource type="Resource" id="w2_duelist"]
 script = ExtResource("entry")
@@ -36,30 +39,8 @@ enemy_scene = ExtResource("duelist")
 
 [sub_resource type="Resource" id="w2"]
 script = ExtResource("wave")
-entries = Array[ExtResource("entry")]([SubResource("w2_melee"), SubResource("w2_ranged"), SubResource("w2_duelist")])
-
-[sub_resource type="Resource" id="w3_melee"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("melee")
-count = 2
-
-[sub_resource type="Resource" id="w3_ranged"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("ranged")
-count = 2
-
-[sub_resource type="Resource" id="w3_caster"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("caster")
-
-[sub_resource type="Resource" id="w3_duelist"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("duelist")
-
-[sub_resource type="Resource" id="w3"]
-script = ExtResource("wave")
-entries = Array[ExtResource("entry")]([SubResource("w3_melee"), SubResource("w3_ranged"), SubResource("w3_caster"), SubResource("w3_duelist")])
+entries = Array[ExtResource("entry")]([SubResource("w2_melee"), SubResource("w2_ranged"), SubResource("w2_caster"), SubResource("w2_duelist")])
 
 [resource]
 script = ExtResource("config")
-waves = Array[ExtResource("wave")]([SubResource("w1"), SubResource("w2"), SubResource("w3")])
+waves = Array[ExtResource("wave")]([SubResource("w1"), SubResource("w2")])

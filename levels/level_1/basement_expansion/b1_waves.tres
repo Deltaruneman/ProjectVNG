@@ -6,29 +6,19 @@
 [ext_resource type="PackedScene" uid="uid://cuj64tj6us5wl" path="res://scenes/enemies/skeleton/skeleton_mage.tscn" id="ranged"]
 [ext_resource type="Script" uid="uid://ba28djart854y" path="res://levels/objects/room/wave_data.gd" id="wave"]
 
-[sub_resource type="Resource" id="melee3"]
-script = ExtResource("entry")
-enemy_scene = ExtResource("melee")
-count = 3
-
-[sub_resource type="Resource" id="first"]
-script = ExtResource("wave")
-entries = Array[ExtResource("entry")]([SubResource("melee3")])
-
 [sub_resource type="Resource" id="melee2"]
 script = ExtResource("entry")
 enemy_scene = ExtResource("melee")
 count = 2
 
-[sub_resource type="Resource" id="ranged2"]
+[sub_resource type="Resource" id="ranged1"]
 script = ExtResource("entry")
 enemy_scene = ExtResource("ranged")
-count = 2
 
-[sub_resource type="Resource" id="second"]
+[sub_resource type="Resource" id="mixed"]
 script = ExtResource("wave")
-entries = Array[ExtResource("entry")]([SubResource("melee2"), SubResource("ranged2")])
+entries = Array[ExtResource("entry")]([SubResource("melee2"), SubResource("ranged1")])
 
 [resource]
 script = ExtResource("config")
-waves = Array[ExtResource("wave")]([SubResource("first"), SubResource("second")])
+waves = Array[ExtResource("wave")]([SubResource("mixed")])

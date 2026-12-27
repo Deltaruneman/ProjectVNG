@@ -1,7 +1,7 @@
 extends Node
 
 var failures := 0
-var entered_counts := [0, 0, 0]
+var entered_counts := [0, 0]
 var removed_during_reveal := false
 var clear_notifications := 0
 var checked_pending_waves: Dictionary = {}
@@ -30,7 +30,7 @@ func _on_completed() -> void:
 	clear_notifications += 1
 	if DisplayServer.get_name() != "headless":
 		Engine.time_scale = 1.0
-	check(entered_counts == [3, 4, 6], "room completes only after all 13 configured actors entered")
+	check(entered_counts == [2, 3], "room completes only after all five configured actors entered")
 	check(spawner.get("_pending_spawns") == 0, "no unresolved spawn slots at clear")
 	check(spawner._remaining.is_empty(), "no tracked living enemy at clear")
 	check(spawner._wave_label.text == "Đã dọn sạch phòng!" and spawner._wave_label.visible, "clear uses the centered wave announcement")
@@ -43,9 +43,11 @@ func _run() -> void:
 	manager.reset()
 	manager.flags["story_possession"] = true
 	manager.flags["story_basement_practice"] = true
+	manager.flags["story_aside_art"] = true
 	var stage := (load("res://levels/level_1/basement_1.tscn") as PackedScene).instantiate()
 	get_tree().root.add_child(stage)
 	get_tree().current_scene = stage
+	await get_tree().process_frame
 	stage.get_node("BasementStory").set_process(false)
 	room = stage.get_node("B1/Room2")
 	spawner = room.wave_spawner
@@ -55,6 +57,7 @@ func _run() -> void:
 	spawner.waves_completed.connect(_on_completed)
 	var player := stage.get_node("Player") as Player
 	player.set_physics_process(false)
+	player.fsm._update(0.0)
 	player.invincible = true
 	player.global_position = room.get_node("Trigger").global_position
 	Engine.time_scale = 8.0
@@ -71,9 +74,9 @@ func _run() -> void:
 			check(not room.is_cleared, "pending spawns keep room locked despite early kills")
 			checked_pending_waves[spawner._active_wave] = true
 	check(removed_during_reveal, "early-removal race exercised in wave2")
-	check(room.is_cleared and spawner._completed, "wave2 proceeds to wave3 and clears")
+	check(room.is_cleared and spawner._completed, "second wave completes and clears")
 	await get_tree().process_frame
-	check(room.clear_reward.get_child_count() == 1, "exactly one reward after final wave")
+	check(room.clear_reward.get_child_count() == 0, "regular fight grants no boss chest")
 	check(clear_notifications == 1, "clear notification emitted once")
 	for gate in room.entry_gates + room.exit_gates:
 		check(gate.is_open, "room gate opens")

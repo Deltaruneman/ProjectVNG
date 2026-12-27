@@ -3,6 +3,8 @@ extends Node
 signal progressed(completed: int, total: int)
 const FX := preload("res://scenes/player/battle_vfx.gd")
 const PIXEL_EFFECTS := [
+	"pickups/exp-orb", "pickups/gold-coin", "pickups/gold-burst", "melee/enemy-cleave",
+	"ui/skill-select", "ui/skill-upgrade", "explosions/plasma-explosion",
 	"melee/sword-slash", "melee/spear-sweep",
 	"nature/leaf-storm", "fire/fire-ring", "arcane/mana-burst",
 	"ice/frost-breath", "ice/snowflake-burst",
@@ -46,12 +48,77 @@ const CUSTOM_SHADERS := [
 ]
 const VISUAL_SCENES := [FX.SLASH, FX.SHIELD, FX.EMBER_SLASH, FX.EMBER_RING]
 const SHADER_STEPS := 7 # Three custom shaders and four visual scenes.
+# Keys match the attack pattern in ItemCatalog and the skill IDs returned by GameManager.
+const LOADOUT_EFFECTS := {
+	"charge_orb": ["fire/fireball", "explosions/small-explosion", "fire/magma-sigil"],
+	"meteor_rune": ["fire/fire-charge", "fire/magma-sigil", "fire/meteor"],
+	"laser_beam": ["ice/cryo-beam", "ice/ice-shatter"],
+	"frost_fan": ["ice/ice-lance"],
+	"chain_arc": ["lightning/spark-arc"],
+	"summon_swords": ["projectiles/lightning-sword"],
+	"boomerang_chakram": ["wind/wind-chakram", "wind/upgrade-gust"],
+	"homing_wave": ["wind/sound-wave", "wind/upgrade-gust"],
+	"active_fire_1": ["fire/magma-sigil", "fire/flame-pillar"],
+	"active_ice_1": ["ice/ice-crystal", "ice/ice-lance", "ice/ice-shatter"],
+	"active_wind_1": ["wind/wind-vortex", "wind/upgrade-gust"],
+	"active_lightning_1": ["lightning/tesla-coil", "lightning/spark-arc"],
+	"ultimate_fire_2": ["fire/fire-god-impact"],
+}
+const WAVE_EFFECTS := {
+	"demon_slime.tscn": ["bosses/slime-magma-wave", "fire/fireball"],
+	"undead_executioner.tscn": ["bosses/reaper-scythe-wave", "bosses/reaper-void-spikes"],
+	"necromancer.tscn": ["bosses/necro-skull-bolt", "bosses/necro-soul-nova"],
+}
 var prepared := false
+var _scoped_draws: Dictionary = {}
+var _owned: Dictionary = {}
 
-func prepare() -> void:
-	if prepared:
+func stage_effects(stage: Stage) -> Array:
+	var selected := {}
+	var equipment: Dictionary = GameManager.inventory.definition_for_slot("main")
+	var keys := GameManager.active_skill_loadout()
+	keys.append(str(equipment.get("attack_pattern", "")))
+	keys.append(GameManager.selected_ultimate_skill)
+	for key in keys:
+		for id in LOADOUT_EFFECTS.get(key, []):
+			selected[id] = true
+	# Inspect wave resources only. Instantiating actors here could run gameplay code.
+	for spawner: RoomWaveSpawner in stage.find_children("*", "RoomWaveSpawner", true, false):
+		if spawner.config == null:
+			continue
+		for wave in spawner.config.waves:
+			if wave == null:
+				continue
+			for entry in wave.entries:
+				if entry != null and entry.enemy_scene != null and entry.count > 0:
+					for id in WAVE_EFFECTS.get(entry.enemy_scene.resource_path.get_file(), []):
+						selected[id] = true
+	if stage.scene_file_path.get_file() in ["castle.tscn", "castle_b2.tscn"]:
+		selected["cinematic/ascent-wind"] = true
+		selected["cinematic/ascent-runes"] = true
+	return selected.keys()
+
+func prepare(stage: Stage) -> void:
+	var wanted := stage_effects(stage)
+	# Only retire cache entries created here, after the previous stage has exited.
+	# Live sprites retain their own references. Leave gameplay-loaded entries alone.
+	for id in _scoped_draws.keys():
+		if id in wanted:
+			continue
+		if _owned.has(id) and FX._pixel_frames_cache.get(id) == _scoped_draws[id]:
+			FX._pixel_frames_cache.erase(id)
+			FX._pixel_frames_cache.erase(id + ":metadata")
+		_owned.erase(id)
+		_scoped_draws.erase(id)
+	var pending: Array = [] if prepared else PIXEL_EFFECTS.duplicate()
+	for id in wanted:
+		if not _scoped_draws.has(id) or _scoped_draws[id] != FX._pixel_frames_cache.get(id):
+			pending.append(id)
+	if prepared and pending.is_empty():
 		return
-	var total := PIXEL_EFFECTS.size() + PVFX_EFFECTS.size() + SOUNDS.size() + SHADER_STEPS
+	var total := pending.size()
+	if not prepared:
+		total += PVFX_EFFECTS.size() + SOUNDS.size() + SHADER_STEPS
 	var completed := 0
 	var succeeded := true
 	var viewport := SubViewport.new()
@@ -75,13 +142,19 @@ func prepare() -> void:
 	world.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	viewport.add_child(world)
 	for source: String in ["pixelfx", "pvfx"]:
-		var effects: Array = PIXEL_EFFECTS if source == "pixelfx" else PVFX_EFFECTS
+		if prepared and source == "pvfx":
+			break
+		var effects: Array = pending if source == "pixelfx" else PVFX_EFFECTS
 		for effect_id: String in effects:
 			# One sheet/manifest per frame also works without Web thread support.
 			await get_tree().process_frame
+			var scoped := source == "pixelfx" and effect_id in wanted
+			var already_cached := scoped and FX._pixel_frames_cache.has(effect_id)
 			var frames := FX.prepare_frames(source, effect_id)
 			if frames == null:
-				succeeded = false
+				# Missing scoped entries are retried independently on the next visit.
+				if not scoped:
+					succeeded = false
 			else:
 				flat.texture = frames.get_frame_texture("default", 0)
 				flat.scale = Vector2.ONE * 24.0 / maxf(flat.texture.get_width(), 1.0)
@@ -90,8 +163,15 @@ func prepare() -> void:
 				world.pixel_size = 2.0 / maxf(flat.texture.get_width(), 1.0)
 				# Loading alone cannot force the first GPU upload/2D shader draw.
 				await RenderingServer.frame_post_draw
+				if scoped:
+					_scoped_draws[effect_id] = frames
+					if not already_cached:
+						_owned[effect_id] = true
 			completed += 1
 			progressed.emit(completed, total)
+	if prepared:
+		viewport.queue_free()
+		return
 	flat.hide()
 	world.hide()
 	# Use the already-cached combat atlas; no additional large sheet is pinned.

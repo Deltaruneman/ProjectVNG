@@ -1,7 +1,8 @@
 extends RefCounted
 ## Instance-only Basement regular-wave balance. Never edit shared mob or boss resources.
 const BOSS_CATALOG := preload("res://scripts/boss_catalog.gd")
-const MULTIPLIER := 0.8
+const HEALTH_MULTIPLIER := 0.6
+const DAMAGE_MULTIPLIER := 0.8
 const BASELINE_META := &"basement_mob_baseline"
 const STAGES := [
 	"res://levels/level_1/basement_1.tscn",
@@ -24,8 +25,8 @@ static func apply(actor: Node, stage_path: String) -> bool:
 	if BOSS_CATALOG.is_boss(actor) or actor.is_in_group("mini_bosses") or actor.has_meta(BASELINE_META):
 		return false
 	actor.set_meta(BASELINE_META, {"health": float(actor.get("max_health")), "damage": float(actor.get("attack_damage"))})
-	actor.set("max_health", float(actor.get("max_health")) * MULTIPLIER)
-	actor.set("attack_damage", float(actor.get("attack_damage")) * MULTIPLIER)
+	actor.set("max_health", float(actor.get("max_health")) * HEALTH_MULTIPLIER)
+	actor.set("attack_damage", float(actor.get("attack_damage")) * DAMAGE_MULTIPLIER)
 	return true
 
 static func unscaled_health(actor: Node) -> float:
@@ -33,4 +34,4 @@ static func unscaled_health(actor: Node) -> float:
 	return float(baseline.get("health", actor.get("max_health")))
 
 static func phase_health(actor: Node, maximum: float) -> float:
-	return maximum * MULTIPLIER if actor.has_meta(BASELINE_META) else maximum
+	return maximum * HEALTH_MULTIPLIER if actor.has_meta(BASELINE_META) else maximum

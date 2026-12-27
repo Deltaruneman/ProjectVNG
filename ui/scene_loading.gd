@@ -5,6 +5,7 @@ signal processing_frame
 const VISUALS := preload("res://ui/the_unknow_visuals.gd")
 const ART := preload("res://ui/arcana_theme.gd")
 const COMBAT_WARMUP := preload("res://ui/combat_warmup.gd")
+const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const MIN_DISPLAY_SECONDS := 0.45
 var busy := false
 var _error := false
@@ -30,7 +31,7 @@ func _ready() -> void:
 	_combat_warmup = COMBAT_WARMUP.new()
 	add_child(_combat_warmup)
 	_combat_warmup.progressed.connect(func(completed: int, total: int) -> void:
-		_progress.value = 85.0 + 14.0 * float(completed) / float(total))
+		_progress.value = 75.0 + 24.0 * float(completed) / float(total))
 	_root = Control.new()
 	_root.name = "SceneLoading"
 	_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -193,7 +194,7 @@ func _load(path: String) -> void:
 	while true:
 		var progress: Array = []
 		var status := ResourceLoader.load_threaded_get_status(path,progress)
-		if not progress.is_empty(): _progress.value = maxf(_progress.value,float(progress[0])*80.0)
+		if not progress.is_empty(): _progress.value = maxf(_progress.value,float(progress[0])*60.0)
 		if status == ResourceLoader.THREAD_LOAD_LOADED: break
 		if status in [ResourceLoader.THREAD_LOAD_FAILED,ResourceLoader.THREAD_LOAD_INVALID_RESOURCE]:
 			_fail(path)
@@ -204,7 +205,7 @@ func _load(path: String) -> void:
 	if packed == null:
 		_fail(path)
 		return
-	_progress.value = 85
+	_progress.value = 65
 	_status.text = "Đang mở hành trình…"
 	var remaining := MIN_DISPLAY_SECONDS-float(Time.get_ticks_msec()-_started_at)/1000.0
 	if remaining>0: await get_tree().create_timer(remaining).timeout
@@ -216,9 +217,19 @@ func _load(path: String) -> void:
 		return
 	await get_tree().scene_changed
 	await RenderingServer.frame_post_draw
-	if get_tree().current_scene is Stage and not _combat_warmup.prepared:
-		_status.text = "Đang chuẩn bị hiệu ứng chiến đấu…"
-		await _combat_warmup.prepare()
+	if get_tree().current_scene is Stage:
+		FEEDBACK.prepare_voices(self)
+		for i in FEEDBACK.GAMEPLAY_SOUNDS.size():
+			var kind: String = FEEDBACK.GAMEPLAY_SOUNDS[i]
+			if FEEDBACK._streams.has(kind):
+				continue
+			_status.text = "Đang chuẩn bị âm thanh…"
+			await get_tree().process_frame
+			FEEDBACK._sound_stream(kind)
+			_progress.value = 65.0 + 10.0 * float(i + 1) / FEEDBACK.GAMEPLAY_SOUNDS.size()
+		_progress.value = 75
+		_status.text = "Đang chuẩn bị hiệu ứng cho tầng và trang bị…"
+		await _combat_warmup.prepare(get_tree().current_scene)
 	_progress.value = 100
 	_status.text = "Đã sẵn sàng"
 	await get_tree().create_timer(0.1).timeout
