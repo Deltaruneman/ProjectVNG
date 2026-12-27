@@ -17,7 +17,7 @@ entry_gates = [NodePath("EastGate")]
 shape = SubResource("trigger")
 
 [node name="EastGate" parent="." index="2"]
-position = Vector3(17, 1, 0)
+position = Vector3(16.8, 1, 0)
 
 [node name="WestGate" parent="." index="3"]
 visible = false

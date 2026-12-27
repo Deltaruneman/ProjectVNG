@@ -150,10 +150,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, 13)
 [node name="Gates" type="Node3D" parent="B2/Room1" unique_id=1854851498]
 
 [node name="Entry1" parent="B2/Room1/Gates" unique_id=90741786 instance=ExtResource("encounter_doorway")]
-transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 1, 1, 13)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.7, 1, 12.3)
+paving_courses = 6
 
 [node name="Exit1" parent="B2/Room1/Gates" unique_id=452033768 instance=ExtResource("wide_doorway")]
-transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 31, 1, 11)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 31.5, 1, 11)
 start_open = false
 
 [node name="Torches" type="Node3D" parent="B2/Room1" unique_id=1173210897]
@@ -246,10 +247,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 1, 44)
 [node name="Gates" type="Node3D" parent="B2/Room2" unique_id=2001082408]
 
 [node name="Entry1" parent="B2/Room2/Gates" unique_id=1664418741 instance=ExtResource("wide_doorway")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 1, 31)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 1, 30.1)
 
 [node name="Exit1" parent="B2/Room2/Gates" unique_id=234969784 instance=ExtResource("wide_doorway")]
-transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 63, 1, 51)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 63.7, 1, 51)
 start_open = false
 
 [node name="Hazards" type="Node3D" parent="B2/Room2" unique_id=637739894]
@@ -366,10 +367,10 @@ enemies_container = NodePath("../Enemies")
 [node name="Gates" type="Node3D" parent="B2/Room3" unique_id=1250686714]
 
 [node name="Entry1" parent="B2/Room3/Gates" unique_id=967577312 instance=ExtResource("wide_doorway")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79, 1, 69)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79, 1, 68.6)
 
 [node name="Exit1" parent="B2/Room3/Gates" unique_id=481152901 instance=ExtResource("wide_doorway")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 1, 95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 1, 95.9)
 start_open = false
 
 [node name="Torches" type="Node3D" parent="B2/Room3" unique_id=1248224900]
@@ -455,10 +456,12 @@ clear_reward_chest_id = "b2_annex_1_reward"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="SouthGate" parent="B2/Expansion/SealedArchive" unique_id=1172510268 instance=ExtResource("encounter_doorway")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 12.4)
+paving_courses = 4
 
 [node name="NorthGate" parent="B2/Expansion/SealedArchive" unique_id=1253957037 instance=ExtResource("encounter_doorway")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -12.1)
+paving_courses = 4
 
 [node name="RelicVault" type="Node3D" parent="B2/Expansion" unique_id=1155724080]
 

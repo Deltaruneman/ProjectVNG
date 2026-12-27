@@ -5,6 +5,8 @@ const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const VISUALS := preload("res://ui/the_unknow_visuals.gd")
 const FORM_SECONDS := 3.6
 const SYMBOLS := preload("res://ui/bitmap_symbols.gd")
+const TITLE_PANEL_SIZE := Vector2(360, 410)
+const TITLE_PADDING := 24
 
 var continue_button: Button
 var new_button: Button
@@ -24,6 +26,7 @@ var _showcase_index := -1
 var _portrait: TextureRect
 var _content_root: Control
 var _title_panel: PanelContainer
+var _title_shadow: Panel
 var _elapsed := 0.0
 var _element_icons: Array[TextureRect] = []
 var _element_positions: Array[Vector2] = []
@@ -171,9 +174,9 @@ func _ready() -> void:
 	panel.name = "TitlePanel"
 	_title_panel = panel
 	panel.position = Vector2(555, 64)
-	panel.size = Vector2(360, 410)
-	panel.pivot_offset = panel.size * 0.5
+	panel.size = TITLE_PANEL_SIZE
 	var panel_shadow := Panel.new()
+	_title_shadow = panel_shadow
 	panel_shadow.name = "TitlePanelShadow"
 	panel_shadow.position = panel.position
 	panel_shadow.size = panel.size
@@ -186,7 +189,7 @@ func _ready() -> void:
 	shadow_skin.set_corner_radius_all(0)
 	panel_shadow.add_theme_stylebox_override("panel", shadow_skin)
 	_content_root.add_child(panel_shadow)
-	panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 24))
+	panel.add_theme_stylebox_override("panel", ART.skin("panel-body", TITLE_PADDING))
 	_content_root.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
@@ -207,15 +210,14 @@ func _ready() -> void:
 	settings_button.name = "Settings"
 	settings_button.custom_minimum_size.y = 44
 	box.add_child(settings_button)
-	if not OS.has_feature("web"):
-		var divider := DashedDivider.new()
-		divider.custom_minimum_size.y = 10
-		box.add_child(divider)
-		var quit := _button("Thoát", _ask_quit)
-		quit.custom_minimum_size.y = 38
-		ART.style_button(quit)
-		FEEDBACK.attach_button(quit, {"click_sound": "cancel"})
-		box.add_child(quit)
+	var divider := DashedDivider.new()
+	divider.custom_minimum_size.y = 10
+	box.add_child(divider)
+	var quit := _button("Thoát", _ask_quit)
+	quit.name = "Quit"
+	quit.custom_minimum_size.y = 38
+	FEEDBACK.attach_button(quit, {"click_sound": "cancel"})
+	box.add_child(quit)
 
 	var footer_space := Control.new()
 	footer_space.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -223,14 +225,14 @@ func _ready() -> void:
 	box.add_child(footer_space)
 	save_details = _label("", 11, Color("c5c6d1"))
 	save_details.name = "SaveDetails"
-	save_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	save_details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(save_details)
 	status = _label("", 11, Color("e3d8c2"))
 	status.name = "MenuStatus"
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(status)
+	# Measure wrapped save text at the available width even before the first VBox sort.
+	for label: Label in [save_details, status]:
+		label.size.x = TITLE_PANEL_SIZE.x - 2 * TITLE_PADDING
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(label)
+	panel.minimum_size_changed.connect(_fit_title_panel)
 	var version := _label("v0.1.0", 11, Color("9d9ab0"))
 	version.position = Vector2(20, 508)
 	version.size = Vector2(90, 20)
@@ -337,11 +339,10 @@ func _layout_for_viewport(viewport: Vector2) -> void:
 	_showcase.scale = Vector2.ONE * (0.9 if portrait else 1.0)
 	_showcase_base_pos = Vector2(22, 0) if portrait else Vector2.ZERO
 	_showcase.position = _showcase_base_pos
-	_title_panel.size = Vector2(360, 410)
-	_title_panel.pivot_offset = _title_panel.size * 0.5
+	_fit_title_panel()
 	_title_panel_base_pos = Vector2(60, 466) if portrait else Vector2(555, 64)
 	_title_panel.position = _title_panel_base_pos
-	_content_root.get_node("TitlePanelShadow").position = _title_panel_base_pos
+	_title_shadow.position = _title_panel_base_pos
 	if is_instance_valid(_motes):
 		_motes.size = design
 	_version.position = Vector2(18, 921) if portrait else Vector2(20, 508)
@@ -349,6 +350,13 @@ func _layout_for_viewport(viewport: Vector2) -> void:
 	_fit_confirmation()
 	queue_redraw()
 
+
+func _fit_title_panel() -> void:
+	# PanelContainer grows for its children but will not shrink when text reflows.
+	_title_panel.size = TITLE_PANEL_SIZE.max(_title_panel.get_combined_minimum_size())
+	_title_panel.pivot_offset = _title_panel.size * 0.5
+	_title_shadow.size = _title_panel.size
+	_title_shadow.pivot_offset = _title_panel.pivot_offset
 
 func _fit_confirmation() -> void:
 	ART.fit_confirmation(confirmation_panel, get_viewport().get_visible_rect().size)
@@ -361,9 +369,8 @@ func _process(delta: float) -> void:
 		_showcase.position = _showcase_base_pos + _parallax_smooth * Vector2(-7.0, -4.5)
 	if is_instance_valid(_title_panel):
 		_title_panel.position = _title_panel_base_pos + _parallax_smooth * Vector2(4.0, 2.5)
-		var shadow := _content_root.get_node_or_null("TitlePanelShadow") as Control
-		if shadow != null:
-			shadow.position = _title_panel.position
+		_title_shadow.position = _title_panel.position
+		_title_shadow.scale = _title_panel.scale
 	if is_instance_valid(_motes):
 		_motes.call("advance", delta, _parallax_smooth)
 	if confirmation_panel.visible:
@@ -555,6 +562,7 @@ func _set_confirmation_copy(title: String, message: String, action_text: String)
 
 func _show_confirmation(action: String) -> void:
 	confirmation_panel.set_meta("action", action)
+	confirmation_start.visible = action != "web_exit"
 	confirmation_shade.show()
 	confirmation_panel.show()
 	confirmation_back.grab_focus()
@@ -569,8 +577,12 @@ func _animate_confirmation_deferred() -> void:
 
 
 func _ask_quit() -> void:
-	if _starting or OS.has_feature("web"): return
+	if _starting: return
 	_return_focus = get_viewport().gui_get_focus_owner()
+	if OS.has_feature("web"):
+		_set_confirmation_copy("Thoát trò chơi", "Nếu đang ở chế độ toàn màn hình, hãy thoát chế độ đó trước. Sau đó, đóng thẻ trình duyệt để rời trò chơi.", "")
+		_show_confirmation("web_exit")
+		return
 	_set_confirmation_copy("Thoát trò chơi?", "Bạn có thể quay lại hành trình bất cứ lúc nào.", "Thoát")
 	_show_confirmation("quit")
 

@@ -8,6 +8,7 @@ script = ExtResource("1_gate")
 start_open = true
 
 [node name="Doorway" type="GridMap" parent="."]
+visible = false
 scale = Vector3(1.796407, 1, 0.6)
 mesh_library = ExtResource("2_kaykit")
 collision_layer = 0
