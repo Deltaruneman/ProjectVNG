@@ -1,469 +1,700 @@
 extends Node3D
-## Optional B1 practice. Result-based steps, native checkpoint and finite sample wave.
+## B1 lesson. Keep the persisted lesson numbers used by previous builds.
 const HUD := preload("res://ui/practice_hud.gd")
+const TRAIL := preload("res://ui/navigation_trail.gd")
+const CHEST := preload("res://levels/objects/experience_point/floor_clear_chest.tscn")
 const EXTRAS := preload("res://levels/level_1/basement_practice_extras.gd")
+const CHEST_ID := "basement_b1_practice"
+const REWARD_KEY := "chest_loot:" + CHEST_ID
+const FIRST_WAVE_XP := "tutorial:b1_first_wave"
 const STATE_KEY := "b1_practice_v2"
+const FLOW_REVISION := 5
 const REQUIRED_HITS := 2
 const ACTION_GRACE := 0.45
-# Keep the IDs already stored in b1_practice_v2. Order is defined here, not by the enum.
-enum Lesson { MOVE, JUMP, MELEE, DASH, PARRY, BOOK, CAST, INTERACT, WAVE, DONE, SPIKE, LAVA, SECRET, BAG }
-const FLOW_REVISION := 4
-const NEXT := {
-	Lesson.MOVE: Lesson.MELEE, Lesson.MELEE: Lesson.DASH, Lesson.DASH: Lesson.PARRY,
-	Lesson.PARRY: Lesson.BOOK, Lesson.BOOK: Lesson.CAST, Lesson.CAST: Lesson.SPIKE,
-	Lesson.SPIKE: Lesson.LAVA, Lesson.LAVA: Lesson.SECRET, Lesson.SECRET: Lesson.BAG,
-	Lesson.BAG: Lesson.INTERACT, Lesson.INTERACT: Lesson.WAVE,
-}
-const SUCCESS := {
-	Lesson.MOVE: "Đã di chuyển", Lesson.MELEE: "Đã bắn trúng 2 lần", Lesson.DASH: "Đã lướt né",
-	Lesson.PARRY: "Đã dựng khiên phòng thủ", Lesson.BOOK: "Đã học phép", Lesson.CAST: "Đã dùng phép",
-	Lesson.SPIKE: "Đã rời ô chông", Lesson.LAVA: "Đã rời ô lava", Lesson.SECRET: "",
-	Lesson.BAG: "Đã mở túi đồ",
-	Lesson.INTERACT: "Đã lưu điểm hồi sinh",
-}
+const GUARD_SWING_SPEED := 0.55
+enum Lesson { MOVE, JUMP, MELEE, DASH, PARRY, BOOK, CAST, INTERACT, WAVE, DONE, SPIKE, LAVA, SECRET, BAG, REWARD }
+
 var step := Lesson.MOVE
 var _stage: Stage
 var _player: Player
 var _dummy: EnemyCharacter
 var _target_label: Label3D
 var _gate: RoomGate
-var _checkpoint: InteractiveArea3D
 var _spawner: RoomWaveSpawner
 var _enemies: Node3D
+var _first_room: BasementRoom
 var _hud: CanvasLayer
 var _mobile: Control
 var _extras: Node
 var _goal: MeshInstance3D
+var _trail: Node3D
+var _sample: EnemyCharacter
+var _chest: Node3D
 var _hits := 0
-var _walked := 0.0
 var _book_seen := false
-var _bag_seen := false
 var _guided_book_tutorial_started := false
-var _dash_seen := false
-var _dash_origin := Vector3.ZERO
-var _previous_position := Vector3.ZERO
-var _feedback := ""
-var _feedback_left := 0.0
-var _done_left := 5.0
-var _dummy_layer := 0
 var _bypassed := false
 var _advance_pending := false
 var _settled_seconds := 0.0
-var _trap_skipped := false
+var _sample_hp := 0.0
+var _last_enemy_hp := 0.0
+var _spell_launched := false
+var _guard_movement_locked := false
+var _guard_slowed := false
+var _guard_speed_before := 1.0
+var _guard_contact := 0.0
+var _guard_confirmed := false
+var _intro: Tween
+var _camera_offset: Vector3
+var _camera_fov: float
+var _intro_active := false
+var _route_elapsed := 0.0
+var _reward_position := Vector3.ZERO
+var _first_wave_cleared := false
+var _earned_point := false
+var _point_prompt := false
+var _mana_hint := 0.0
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	setup.call_deferred()
 
+
 func setup() -> void:
 	_stage = get_parent().get_parent() as Stage
-	if _stage == null: return
 	_player = _stage.player
 	_mobile = _player.get_node_or_null("Hud/MobileLayer/MobileControls") as Control
-	_dummy = get_parent().get_node("TrainingDummy") as EnemyCharacter
+	_dummy = get_parent().get_node("TrainingDummy")
 	_target_label = _dummy.get_node("TrainingDummyLabel")
-	# Below the ring to keep the counter clear of the objective panel.
-	_target_label.position = Vector3(0, 0.22, 1.7)
-	_gate = get_parent().get_node("Room1/Gates/Exit1") as RoomGate
-	_checkpoint = get_parent().get_node("Checkpoint_start") as InteractiveArea3D
-	_spawner = get_node("WaveSpawner") as RoomWaveSpawner
-	_enemies = get_parent().get_node("Room1/Enemies") as Node3D
-	_spawner.process_mode = Node.PROCESS_MODE_PAUSABLE
-	_enemies.process_mode = Node.PROCESS_MODE_PAUSABLE
-	_dummy_layer = _dummy.collision_layer
-	_previous_position = _player.global_position
+	_gate = get_parent().get_node("Room1/Gates/Exit1")
+	_spawner = $WaveSpawner
+	_enemies = get_parent().get_node("Room1/Enemies")
+	_first_room = get_parent().get_node("Room2")
 	_player.basic_attack_landed.connect(_on_practice_hit)
+	_player.get_node("Direction/HurtArea3D").hurt.connect(_on_player_hit)
 	_spawner.waves_completed.connect(_on_wave_completed)
+	_spawner.wave_spawned.connect(_on_sample_spawned)
 	_enemies.child_entered_tree.connect(_on_sample_enemy)
-	_checkpoint.interacted.connect(_on_checkpoint_interacted)
 	InventoryMenu.menu_opened.connect(_on_bag_opened)
-	InventoryMenu.menu_closed.connect(_on_bag_closed)
+	_first_room.wave_spawner.wave_changed.connect(_on_first_room_wave_changed)
+	_first_room.cleared.connect(_on_first_room_cleared)
+	GameManager.level_rewarded.connect(_on_level_rewarded)
 	var bar := _dummy.get_node("EnemyHealthBar") as Control
 	bar.process_mode = Node.PROCESS_MODE_DISABLED
 	bar.hide()
-	var saved: Variant = GameManager.flags.get(STATE_KEY, {})
-	if saved is Dictionary:
-		step = clampi(int(saved.get("step", 0)), Lesson.MOVE, Lesson.BAG)
-		_hits = clampi(int(saved.get("hits", 0)), 0, REQUIRED_HITS)
-		var revision := int(saved.get("flow", 0))
-		if step == Lesson.INTERACT:
-			if revision < 3:
-				step = Lesson.SPIKE
-			elif revision < FLOW_REVISION:
-				step = Lesson.BAG
-	_bypassed = GameManager.is_door_unlocked("bsm1_room2") or GameManager.is_door_unlocked("bsm1_room3") or bool(GameManager.flags.get("story_b1_clear", false))
-	if _bypassed: step = Lesson.DONE
-	if step == Lesson.JUMP: step = Lesson.MELEE # Preserve legacy numeric steps.
-	if step == Lesson.MELEE and _hits >= REQUIRED_HITS:
-		step = Lesson.DASH
-	# A death before checkpoint F can roll back skill spending; return to learning.
-	if step in [Lesson.CAST, Lesson.SPIKE, Lesson.LAVA, Lesson.SECRET, Lesson.BAG, Lesson.INTERACT] and _first_skill().is_empty():
-		step = Lesson.BOOK
+	_restore_step()
 	_hud = HUD.new()
 	add_child(_hud)
 	var map_layer := _stage.get_node_or_null("MiniMapHUD")
 	if map_layer != null and map_layer.get_child_count() > 0:
 		_hud.minimap = map_layer.get_child(0) as Control
 	_hud.skip_requested.connect(skip_tutorial)
-	_hud.skip_trial_requested.connect(skip_trap_step)
+	_hud.continue_requested.connect(_close_point_prompt)
 	_extras = EXTRAS.new()
 	add_child(_extras)
 	_extras.setup(_stage, _hud)
-	# Death can roll back unbanked loot while leaving the lesson flag intact.
-	if step in [Lesson.BAG, Lesson.INTERACT] and not _extras.secret_loot_received():
-		step = Lesson.SECRET
-	_goal = MeshInstance3D.new()
-	_goal.name = "PracticeGoal"
-	var ring := TorusMesh.new()
-	ring.inner_radius = 0.95
-	ring.outer_radius = 1.15
-	_goal.mesh = ring
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = Color("ffd56b")
-	_goal.material_override = material
+	_goal = preload("res://ui/navigation_art.gd").marker(true)
+	_goal.set_meta("mentor_route_direction", true)
 	add_child(_goal)
+	_trail = TRAIL.new()
+	add_child(_trail)
 	if step == Lesson.DONE:
 		_gate.open(false)
 		_spawner.mark_completed()
-		_hud.hide()
 	else:
 		_gate.close(false)
+		if step == Lesson.REWARD:
+			_spawn_chest()
 	_update_hud()
 
-func mentor_replay_allowed() -> bool:
-	return is_practice_active() and step not in [Lesson.INTERACT, Lesson.SPIKE, Lesson.LAVA, Lesson.SECRET, Lesson.BAG] and _playable() \
-		and not _checkpoint.overlaps_body(_player) and not _extras.secret_interaction_available()
+
+func _restore_step() -> void:
+	var saved: Dictionary = GameManager.flags.get(STATE_KEY, {})
+	step = int(saved.get("step", Lesson.MOVE))
+	_hits = clampi(int(saved.get("hits", 0)), 0, REQUIRED_HITS)
+	var reward: Dictionary = GameManager.flags.get(REWARD_KEY, {})
+	var saved_position: Array = saved.get("reward_position", [])
+	_reward_position = $RewardSpot.global_position
+	if saved_position.size() == 3:
+		_reward_position = Vector3(float(saved_position[0]), float(saved_position[1]), float(saved_position[2]))
+	_bypassed = GameManager.is_door_unlocked("bsm1_room2") or GameManager.is_door_unlocked("bsm1_room3") or bool(GameManager.flags.get("story_b1_clear", false))
+	if _bypassed or step == Lesson.DONE:
+		step = Lesson.DONE
+	elif _claimed_potion():
+		step = Lesson.BAG
+	elif not reward.is_empty():
+		step = Lesson.REWARD
+	elif step == Lesson.JUMP:
+		step = Lesson.MELEE
+	elif step == Lesson.MELEE and _hits == REQUIRED_HITS:
+		step = Lesson.BOOK
+	elif step not in [Lesson.MOVE, Lesson.MELEE, Lesson.BOOK, Lesson.REWARD]:
+		# Resume in-progress fights from the spell cue. Old hazard, secret and
+		# checkpoint lessons never skip the new fight or start a second one.
+		step = Lesson.BOOK if _first_skill().is_empty() else Lesson.CAST
+
 
 func is_practice_active() -> bool:
 	return step != Lesson.DONE
+
 
 func _playable() -> bool:
 	return is_instance_valid(_player) and _player.health > 0 and not _player.is_talking \
 		and not get_tree().paused and not GameManager.is_changing() and Dialogic.current_timeline == null
 
+
 func _first_skill() -> String:
 	var id := GameManager.active_skill_loadout()[0]
 	return id if GameManager.unlocked_skills.has(id) else ""
 
+
 func _book_open() -> bool:
 	return bool(_player.get_node("Hud").get("_skill_tree_is_open"))
 
+
 func _save_state() -> void:
-	GameManager.flags[STATE_KEY] = {"step": step, "hits": _hits, "flow": FLOW_REVISION}
+	GameManager.flags[STATE_KEY] = {
+		"step": step, "hits": _hits, "flow": FLOW_REVISION,
+		"reward_position": [_reward_position.x, _reward_position.y, _reward_position.z],
+	}
 	GameManager.save_game()
+
 
 func action_is_settled() -> bool:
 	return _player.is_on_floor() and _player.fsm.current_state.name.to_lower() in ["idle", "run"] \
 		and not _player.defending and not _player._skill_aim_active
 
+
 func mentor_dialogue_allowed() -> bool:
-	return _playable() and not _advance_pending and _settled_seconds >= ACTION_GRACE
+	return _playable() and not _advance_pending and not _intro_active \
+		and not _guard_movement_locked and _settled_seconds >= ACTION_GRACE
 
-func _advance() -> void:
-	if not NEXT.has(step) or _advance_pending: return
-	_advance_pending = true
-	_settled_seconds = 0.0
-	_feedback = "Đã nhận thao tác" if step != Lesson.INTERACT else "Đã lưu điểm hồi sinh"
 
-func _complete_advance() -> void:
+func mentor_replay_allowed() -> bool:
+	return step in [Lesson.MOVE, Lesson.MELEE, Lesson.BOOK] and mentor_dialogue_allowed() \
+		and not get_parent().get_node("Checkpoint_start").overlaps_body(_player) \
+		and not _extras.secret_interaction_available()
+
+
+func _go_to(next: Lesson) -> void:
+	step = next
 	_advance_pending = false
 	_settled_seconds = 0.0
-	_feedback = "Đã bỏ qua bài thử" if _trap_skipped else SUCCESS[step]
-	_feedback_left = 2.0
-	step = NEXT[step]
-	_trap_skipped = false
-	_dash_seen = false
 	_save_state()
-	_update_hud()
+
 
 func _on_practice_hit(target: EnemyCharacter) -> void:
-	# Projectiles may arrive after the player has left the attack state.
-	if target != _dummy or step != Lesson.MELEE or _advance_pending or not _playable(): return
+	if target != _dummy or step != Lesson.MELEE or _advance_pending or not _playable():
+		return
 	_hits = mini(REQUIRED_HITS, _hits + 1)
-	_feedback = "Trúng đích! Còn 1 lần."
-	_feedback_left = 1.0
+	_advance_pending = _hits == REQUIRED_HITS
+	_settled_seconds = 0.0
 	_save_state()
-	if _hits == REQUIRED_HITS:
-		_advance()
-		_feedback = "Trúng cả 2 lần!"
+
 
 func _on_bag_opened() -> void:
 	if step == Lesson.BAG:
-		_bag_seen = true
+		_finish()
 
-func _on_bag_closed() -> void:
-	if step == Lesson.BAG and _bag_seen:
-		_complete_advance()
 
-func _on_checkpoint_interacted() -> void:
-	# Native checkpoint _activate() runs first and snapshots learned skills.
-	if step != Lesson.INTERACT or not _playable() or not _checkpoint.overlaps_body(_player): return
-	if GameManager.checkpoint_stage != _stage.scene_file_path or GameManager.checkpoint_id != "f1_start": return
-	_advance()
+func _finish() -> void:
+	_gate.open()
+	GameManager.flags["bsm1_room1"] = true
+	_go_to(Lesson.DONE)
+	# Refresh navigation immediately after opening the practice gate.
+	_stage.get_node("RouteGuide")._invalidate()
 
-func _on_sample_enemy(node: Node) -> void:
-	if node is EnemyCharacter:
-		# This finite practice encounter has no repeatable economy reward.
-		node.exp_point_drop = 0
 
-func _start_sample_wave() -> void:
-	if step != Lesson.WAVE or _spawner._started or not _playable(): return
-	_gate.close(false)
-	# The high-HP dummy must not intercept automatic targeting during combat.
+func _can_skip_tutorial() -> bool:
+	return step != Lesson.BOOK or not _book_open()
+
+
+func skip_tutorial() -> void:
+	if not is_practice_active() or not _can_skip_tutorial() or _player.health <= 0 or GameManager.is_changing():
+		return
+	var story := _stage.get_node_or_null("BasementStory")
+	if story != null and story.busy:
+		if story._active not in ["mentor_hint", "basement_practice"]:
+			return
+		Dialogic.end_timeline(true)
+	elif Dialogic.current_timeline != null:
+		return
+	_bypassed = true
+	_end_intro()
+	_release_guard_swing()
+	_spawner.mark_completed()
+	for enemy in _enemies.get_children():
+		if enemy is EnemyCharacter:
+			enemy.queue_free()
+	var book := _player.get_node("Hud/SkillTreeLayer/SkillTree")
+	book.cancel_guided_upgrade_tutorial()
+	if book._is_open:
+		book.set_open(false)
+	if InventoryMenu.is_open:
+		InventoryMenu.close_menu()
+	GameManager.flags["story_basement_practice"] = true
+	_finish()
+	_show_dummy()
+
+
+func _show_dummy() -> void:
+	if not _dummy.visible:
+		_dummy.collision_layer = _dummy.get_meta("practice_layer", _dummy.collision_layer)
+		_dummy.add_to_group("enemies")
+		_dummy.show()
+
+
+func _start_sample() -> void:
+	if _spawner._started:
+		return
+	_dummy.set_meta("practice_layer", _dummy.collision_layer)
 	_dummy.hide()
 	_dummy.collision_layer = 0
 	_dummy.remove_from_group("enemies")
 	_spawner.start_waves()
 
+
+func _on_sample_enemy(node: Node) -> void:
+	if node is EnemyCharacter and step == Lesson.CAST:
+		node.exp_point_drop = 0
+
+
+func _on_sample_spawned(_wave: int, _count: int) -> void:
+	for enemy in _enemies.get_children():
+		if enemy is EnemyCharacter and enemy.health > 0.0:
+			# The phase profile also initializes deferred during enemy _ready.
+			_prepare_sample.call_deferred(enemy)
+			break
+
+
+func _prepare_sample(enemy: EnemyCharacter) -> void:
+	if not is_instance_valid(enemy) or step != Lesson.CAST:
+		return
+	_sample = enemy
+	_sample_hp = enemy.max_health
+	# Leave room for the initial spell. Restore normal encounter HP once the
+	# player has practiced the guard, without changing the shared enemy scene.
+	enemy.max_health = maxf(enemy.max_health, 60.0)
+	enemy.health = enemy.max_health
+	_last_enemy_hp = enemy.health
+	enemy.set_physics_process(false)
+	enemy.health_changed.connect(_sample_health_changed)
+	_intro_active = true
+	var rig := _stage.camera_rig
+	_camera_offset = rig.focus_offset
+	_camera_fov = rig.camera.fov
+	var framing := enemy.global_position - _player.global_position
+	framing.y = 0.0
+	_intro = create_tween().set_trans(Tween.TRANS_SINE)
+	_intro.tween_property(rig, "focus_offset", _camera_offset + framing, 0.32)
+	_intro.parallel().tween_property(rig.camera, "fov", _camera_fov * 0.72, 0.32)
+	_intro.tween_interval(0.32)
+	_intro.tween_property(rig, "focus_offset", _camera_offset, 0.34)
+	_intro.parallel().tween_property(rig.camera, "fov", _camera_fov, 0.34)
+	_intro.tween_callback(_end_intro)
+
+
+func _end_intro() -> void:
+	if not _intro_active:
+		return
+	_intro_active = false
+	if _intro != null and _intro.is_running():
+		_intro.kill()
+	if is_instance_valid(_stage) and is_instance_valid(_stage.camera_rig) and is_instance_valid(_stage.camera_rig.camera):
+		_stage.camera_rig.focus_offset = _camera_offset
+		_stage.camera_rig.camera.fov = _camera_fov
+
+
+func _sample_health_changed(current: float, _maximum: float) -> void:
+	var landed := current < _last_enemy_hp
+	_last_enemy_hp = current
+	if not landed or current <= 0.0 or step != Lesson.CAST:
+		return
+	var hurt := _sample.get_node("Direction/HurtArea3D") as HurtArea3D
+	var skill_state := _player.fsm.states.skill as PlayerSkillState
+	var direct_spell := hurt.attacker == _player and (_player.fsm.current_state == skill_state \
+		or (_spell_launched and hurt.element == _first_skill().get_slice("_", 1) \
+		and _player.get_active_skill_cooldown_for_id(_first_skill()) > 0.0))
+	var skill_projectile := is_instance_valid(skill_state.active) and hurt.attacker == skill_state.active
+	# Initial wind, ice and lightning can apply contact damage during cast entry,
+	# before the Skill state starts the cooldown.
+	if direct_spell or skill_projectile:
+		_begin_guard.call_deferred()
+
+
+func _begin_guard() -> void:
+	if step != Lesson.CAST or not is_instance_valid(_sample) or _sample.health <= 0.0:
+		return
+	_end_intro()
+	_sample.invincible = true
+	# Lightning can briefly suspend enemy physics on the same hit as the
+	# tutorial release. Let the existing stun restore active pursuit.
+	if _sample._skill_stun_running:
+		_sample._stun_previous_physics = true
+	else:
+		_sample.set_physics_process(true)
+	_go_to(Lesson.PARRY)
+
+
+func _update_guard() -> void:
+	if not is_instance_valid(_sample) or _sample.health <= 0.0:
+		_release_guard_swing()
+		return
+	var state: StringName = _sample.get("state")
+	var animation := _sample.anim_player
+	if state not in [&"windup", &"attack", &"heavy_attack"]:
+		_release_guard_swing()
+		return
+	if state != &"windup" and animation.current_animation != state:
+		_release_guard_swing()
+		return
+	if state != &"windup" and not _guard_slowed:
+		_guard_contact = _sample._heavy_contact if state == &"heavy_attack" else _sample.get("tactics")._attack_impact_time(1.0)
+	if state != &"windup" and animation.current_animation_position >= _guard_contact:
+		_release_guard_swing()
+		return
+	# Preserve the player's ground contact and let the native FSM accept Defend.
+	# Only movement is suspended while the enemy's attack is committed.
+	if not _guard_movement_locked and _player.is_on_floor() and _player.movement_enabled:
+		_guard_movement_locked = true
+		_player.movement_enabled = false
+		_player.velocity = Vector3.ZERO
+	if state != &"windup" and not _guard_slowed:
+		_guard_speed_before = animation.speed_scale
+		animation.speed_scale = GUARD_SWING_SPEED
+		var tactics: RefCounted = _sample.get("tactics")
+		if state == &"attack" and is_instance_valid(tactics.slash_warning):
+			var remaining := _guard_contact - animation.current_animation_position
+			tactics.slash_warning.set_duration(tactics.slash_warning._charge_elapsed + remaining / GUARD_SWING_SPEED)
+		_guard_slowed = true
+
+
+func _release_guard_swing() -> void:
+	if _guard_movement_locked and is_instance_valid(_player):
+		_player.velocity = Vector3.ZERO
+		_player.movement_enabled = true
+	_guard_movement_locked = false
+	if _guard_slowed and is_instance_valid(_sample) and is_instance_valid(_sample.anim_player):
+		if is_equal_approx(_sample.anim_player.speed_scale, GUARD_SWING_SPEED):
+			_sample.anim_player.speed_scale = _guard_speed_before
+	_guard_slowed = false
+
+
+func _on_player_hit(_direction: Vector3, _damage: float) -> void:
+	var hurt := _player.get_node("Direction/HurtArea3D") as HurtArea3D
+	if step != Lesson.PARRY or not is_instance_valid(_sample) or hurt.attacker != _sample:
+		return
+	var defense := _player.fsm.states.defend as DefendState
+	var blocked := _player.defending and (defense._perfect_triggered or defense._phase == DefendState.Phase.GUARD)
+	_release_guard_swing.call_deferred()
+	if blocked and _player.health > 0.0 and not _guard_confirmed:
+		_guard_confirmed = true
+		_finish_guard.call_deferred()
+
+
+func _finish_guard() -> void:
+	if step != Lesson.PARRY or not is_instance_valid(_sample):
+		return
+	_release_guard_swing()
+	_go_to(Lesson.WAVE)
+	_sample.invincible = false
+	_sample.max_health = _sample_hp
+	_sample.health = clampf(_sample.health, 1.0, _sample_hp)
+
+
 func _on_wave_completed() -> void:
-	if step != Lesson.WAVE or not _playable(): return
-	step = Lesson.DONE
-	GameManager.flags["bsm1_room1"] = true
-	if not GameManager.flags.get(EXTRAS.WAVE_CLEAR, false):
-		GameManager.flags[EXTRAS.WAVE_CLEAR] = true
-		_extras.restore_after_sample()
-	_save_state()
-	_gate.open()
-	_dummy.collision_layer = _dummy_layer
-	_dummy.add_to_group("enemies")
-	_dummy.show()
-	_feedback = "Cửa phòng đã mở"
-	_done_left = 5.0
+	if step not in [Lesson.CAST, Lesson.PARRY, Lesson.WAVE] or not is_instance_valid(_player) or _player.health <= 0.0:
+		return
+	_end_intro()
+	_release_guard_swing()
+	if is_instance_valid(_sample) and _sample.health <= 0.0:
+		# The Trigger overlap can already be gone when the dying skeleton
+		# loses its collider. Use the ground at its final X/Z instead.
+		var at := _sample.global_position
+		var ray := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.35, at - Vector3.UP, 1)
+		ray.exclude = [_sample.get_rid(), _player.get_rid()]
+		var ground := get_world_3d().direct_space_state.intersect_ray(ray)
+		if not ground.is_empty() and ground.normal.y > 0.6:
+			_reward_position = ground.position
+	GameManager.flags["b1_practice_wave_finished"] = true
+	_go_to(Lesson.REWARD)
+	_spawn_chest.call_deferred()
+
+
+func _spawn_chest() -> void:
+	if is_instance_valid(_chest) or GameManager.flags.has(REWARD_KEY):
+		return
+	_chest = CHEST.instantiate()
+	_chest.chest_id = CHEST_ID
+	_chest.guaranteed_weapon = false
+	_stage.add_child(_chest)
+	_chest.global_position = _reward_position
+
+
+func _claimed_potion() -> bool:
+	var reward: Dictionary = GameManager.flags.get(REWARD_KEY, {})
+	return not reward.get("items", []).is_empty() and reward.get("claimed", []).has("0")
+
+
+func _on_first_room_wave_changed(wave: int, _total: int) -> void:
+	if wave == 2:
+		_on_first_room_cleared()
+
+
+func _on_first_room_cleared() -> void:
+	if _first_wave_cleared or step != Lesson.DONE or not _first_room._locked_in:
+		return
+	_first_wave_cleared = true
+	if GameManager.player_level == 1:
+		GameManager.award_experience(GameManager.exp_to_next_level() - GameManager.experience, FIRST_WAVE_XP)
+	elif GameManager.collected_exp_points.has(FIRST_WAVE_XP) and GameManager.skill_points > 0:
+		_earned_point = true
+
+
+func _on_level_rewarded(_level: int, points: int) -> void:
+	if points > 0 and _first_room._locked_in:
+		_earned_point = true
+
+
+func _update_room_hints(delta: float, playable: bool) -> void:
+	_mana_hint = maxf(0.0, _mana_hint - delta)
+	var waves := _first_room.wave_spawner
+	if playable and not _first_wave_cleared and waves._active_wave == 0 and waves._advancing_wave:
+		# The inter-wave timer is pausable. Give the level banner and the Book
+		# prompt this gap before the next batch starts.
+		_on_first_room_cleared()
+	if playable and _first_room._locked_in and not _first_room.is_cleared and _player.stamina_exhausted \
+			and not GameManager.flags.get("b1_wave_mana_hint", false):
+		_mana_hint = 4.0
+		GameManager.flags["b1_wave_mana_hint"] = true
+	if _point_prompt:
+		if Input.is_action_just_pressed("skill_tree"):
+			_close_point_prompt()
+			_player.get_node("Hud/SkillTreeLayer/SkillTree").set_open.call_deferred(true)
+		elif Input.is_action_just_pressed("ui_accept") or GameManager.is_changing():
+			_close_point_prompt()
+		return
+	if playable and _first_wave_cleared and _earned_point and not GameManager.flags.get("b1_wave_point_hint", false):
+		var player_hud := _player.get_node("Hud") as PlayerHUD
+		if not player_hud._pending_level_notices.is_empty():
+			return
+		for banner in get_tree().get_nodes_in_group(&"wave_announcements"):
+			if banner.is_visible_in_tree():
+				return
+		_point_prompt = true
+		get_tree().paused = true
+
+
+func _close_point_prompt() -> void:
+	if not _point_prompt:
+		return
+	_point_prompt = false
+	get_tree().paused = false
+	GameManager.flags["b1_wave_point_hint"] = true
+	GameManager.save_game()
+
+
+func _tick_book(playable: bool) -> void:
+	if _book_open():
+		_book_seen = true
+		if _first_skill().is_empty() and not _guided_book_tutorial_started:
+			_guided_book_tutorial_started = _player.get_node("Hud/SkillTreeLayer/SkillTree").begin_guided_upgrade_tutorial()
+	var missing := maxi(0, GameManager.PROGRESSION.INITIAL_SKILL_POINTS - GameManager.total_skill_points())
+	if missing > 0:
+		GameManager.skill_points += missing
+		GameManager.skill_progress_changed.emit()
+		_save_state()
+	if playable and _book_seen and not _book_open() and not _first_skill().is_empty():
+		_go_to(Lesson.CAST)
+
+
+func _process(delta: float) -> void:
+	if _hud == null or not is_instance_valid(_player):
+		return
+	var playable := _playable()
+	if _player.health <= 0.0 or GameManager.is_changing():
+		_release_guard_swing()
+	if step == Lesson.BOOK and _player.health > 0.0 and not _player.is_talking and not GameManager.is_changing():
+		_tick_book(playable)
+	if playable:
+		_settled_seconds = _settled_seconds + delta if action_is_settled() else 0.0
+		match step:
+			Lesson.MOVE:
+				if _player.is_on_floor() and _player.global_position.distance_to($WalkTarget.global_position) <= 1.1:
+					_go_to(Lesson.MELEE)
+			Lesson.MELEE:
+				if _advance_pending and _settled_seconds >= ACTION_GRACE:
+					_go_to(Lesson.BOOK)
+			Lesson.CAST:
+				_start_sample()
+				if is_instance_valid(_sample) and not _first_skill().is_empty():
+					_spell_launched = _spell_launched or _player.fsm.current_state == _player.fsm.states.skill
+			Lesson.PARRY:
+				_update_guard()
+			Lesson.REWARD:
+				if _claimed_potion():
+					_go_to(Lesson.BAG)
+			Lesson.DONE:
+				_show_dummy()
+	if step == Lesson.DONE:
+		_update_room_hints(delta, playable)
+	_extras.update(delta, playable, is_practice_active(), step in [Lesson.CAST, Lesson.PARRY, Lesson.WAVE], "", null, "")
+	_draw_guide(delta, playable)
 	_update_hud()
 
-func skip_tutorial() -> void:
-	if not is_practice_active() or not is_instance_valid(_player) or _player.health <= 0 or GameManager.is_changing(): return
-	var story := _stage.get_node_or_null("BasementStory")
-	if story != null and story.busy:
-		if story._active not in ["mentor_hint", "basement_practice"]: return
-		Dialogic.end_timeline(true) # Only our tutorial conversation; native restore releases control.
-	elif Dialogic.current_timeline != null:
-		return
-	step = Lesson.DONE
-	_advance_pending = false
-	_bypassed = true
-	_spawner.mark_completed() # Cancels pending announcement/reveal before more actors enter.
-	for enemy in _enemies.get_children():
-		if enemy is EnemyCharacter: enemy.queue_free()
-	_dummy.collision_layer = _dummy_layer
-	_dummy.add_to_group("enemies")
-	_dummy.show()
-	_gate.open()
-	GameManager.flags["bsm1_room1"] = true
-	GameManager.flags["story_basement_practice"] = true
-	var book := _player.get_node("Hud/SkillTreeLayer/SkillTree")
-	book.cancel_guided_upgrade_tutorial()
-	if book._is_open: book.set_open(false)
-	if InventoryMenu.is_open:
-		InventoryMenu.close_menu()
-	_save_state()
-	_hud.hide()
-	_goal.hide()
-	if is_instance_valid(_mobile):
-		_mobile.set_tutorial_action("")
 
-func skip_trap_step() -> void:
-	if not _playable() or step not in [Lesson.SPIKE, Lesson.LAVA] or _advance_pending:
-		return
-	_trap_skipped = true
-	_advance()
-
-func _trial_kind() -> String:
+func _draw_guide(delta: float, playable: bool) -> void:
+	var target: Node3D
 	match step:
-		Lesson.SPIKE: return "spike"
-		Lesson.LAVA: return "lava"
-		Lesson.SECRET: return "secret"
-	return ""
+		Lesson.MOVE: target = $WalkTarget
+		Lesson.MELEE: target = _dummy
+		Lesson.CAST, Lesson.PARRY, Lesson.WAVE: target = _sample
+		Lesson.REWARD: target = _chest
+	_goal.visible = playable and is_instance_valid(target) and not _intro_active
+	_trail.visible = _goal.visible and step == Lesson.MOVE
+	_target_label.visible = playable and step == Lesson.MELEE
+	if _goal.visible:
+		_goal.global_position = target.global_position + Vector3.UP * 0.05
+	if _trail.visible:
+		_route_elapsed -= delta
+		if _route_elapsed <= 0.0:
+			_route_elapsed = 0.24
+			var origin := _player.global_position
+			var path: PackedVector3Array = get_parent().get_node("Pathfinder").find_path(origin, target.global_position)
+			if not path.is_empty() and path[-1].distance_to(target.global_position) <= 2.0:
+				path.append(target.global_position)
+			_trail.set_path(path, origin)
+	_hud.mark_target(get_viewport().get_camera_3d(), _goal.global_position + Vector3.UP * 1.5, _goal.visible)
 
-func _key(action: String) -> String:
-	if is_instance_valid(_mobile) and _mobile.is_visible_in_tree():
-		var labels: Dictionary = _mobile.get("_button_labels")
-		var caption := labels.get(action) as Label
-		if caption != null: return caption.text
-	var keys: Array[String] = []
-	for event in InputMap.action_get_events(action):
-		var text := ""
-		if event is InputEventKey: text = OS.get_keycode_string(event.physical_keycode if event.physical_keycode else event.keycode)
-		elif event is InputEventMouseButton:
-			if event.button_index == MOUSE_BUTTON_LEFT: text = "Chuột trái"
-			elif event.button_index == MOUSE_BUTTON_RIGHT: text = "Chuột phải"
-			elif event.button_index == MOUSE_BUTTON_MIDDLE: text = "Chuột giữa"
-			else: text = "Chuột %d" % event.button_index
-		if not text.is_empty() and not keys.has(text): keys.append(text)
-	return " / ".join(keys) if not keys.is_empty() else action
 
 func _update_hud() -> void:
-	if _hud == null: return
+	var playable := _playable()
 	var title := ""
 	var hint := ""
 	var action := ""
-	var binding := ""
 	var counter := ""
-	var mobile := is_instance_valid(_mobile) and _mobile.is_visible_in_tree()
 	match step:
 		Lesson.MOVE:
 			title = "Di chuyển"
-			hint = "Đi vòng thêm %.1f m." % maxf(0, 2 - _walked)
+			hint = "Theo dấu vàng đến vòng đánh dấu."
 			action = "move"
-			binding = "Cần trái" if mobile else "%s   %s   %s   %s" % [
-				_key("up").get_slice(" / ", 0), _key("left").get_slice(" / ", 0),
-				_key("down").get_slice(" / ", 0), _key("right").get_slice(" / ", 0)]
 		Lesson.MELEE:
-			title = "Bắn hình nộm"
+			title = "Đánh hình nộm"
+			hint = "Tiến vào tầm đánh rồi đánh trúng hai lần."
 			counter = "%d/%d" % [_hits, REQUIRED_HITS]
-			var gear := GameManager.inventory.definition_for_slot("main")
-			var gap := _dummy.global_position - _player.global_position
-			var distance := Vector2(gap.x, gap.z).length()
-			var reach := float(gear.get("range", 8.0))
-			var ready_to_fire := distance <= reach
-			if _advance_pending:
-				hint = "Thả nút đánh để học lướt."
-			elif not ready_to_fire:
-				hint = "Tiến thêm %.1f m về phía vòng vàng." % (distance - reach + 0.3)
-			elif mobile:
-				hint = "Giữ nút đánh hoặc kéo về phía hình nộm."
-			elif not GameSettings.values.get("auto_aim_basic", true):
-				hint = "Trỏ chuột vào hình nộm rồi nhấn đánh."
-			else:
-				hint = "Đứng yên và giữ nút đánh để tự ngắm."
-			_target_label.text = ("TRONG TẦM" if ready_to_fire else "HÌNH NỘM") + " · " + counter
-			_target_label.modulate = Color("85ffcd") if ready_to_fire else Color("ffd56b")
-			_goal.material_override.albedo_color = _target_label.modulate
 			action = "attack"
-		Lesson.DASH:
-			title = "Thử lướt né"
-			hint = "Vừa di chuyển vừa nhấn lướt."
-			action = "dash"
-		Lesson.PARRY:
-			title = "Thử phòng thủ"
-			hint = "Giữ để bật khiên cổ ngữ (-75% ST). Bật đúng lúc để hất địch."
-			action = "defend"
 		Lesson.BOOK:
-			title = "Mở Sách"
-			hint = "Học phép theo ô sáng, rồi đóng sách."
-			if _first_skill().is_empty() and GameManager.skill_points < 1:
-				hint = "Hoàn điểm trong Sách để học phép."
+			title = "Học phép đầu tiên"
+			hint = "Mở Sách, nâng một nguyên tố và đóng Sách."
 			action = "skill_tree"
 		Lesson.CAST:
-			title = "Dùng phép"
-			hint = "Nhấn rồi thả nút phép đầu tiên."
-			action = "active_skill_1"
-		Lesson.SPIKE, Lesson.LAVA:
-			title = "Thử chông" if step == Lesson.SPIKE else "Thử lava"
-			hint = "Rời ô để tiếp tục." if _extras.trap_hit(_trial_kind()) else "Theo dấu, dẫm ô rồi bước ra."
-		Lesson.SECRET:
-			title = "Khe nứt phát sáng"
-			hint = "Hướng về dấu tím và bắn vào khe nứt."
-			var wall := get_parent().get_node("HiddenGate_B1_5")
-			counter = "%d/%d" % [wall.hits, wall.hits_required]
-			action = "attack"
-			if _extras.wall_open():
-				counter = ""
-				title = "Rương bí mật"
-				hint = "Theo dấu tím. Mở rương khi tới gần."
-				action = "interact"
-			if _extras.chest_open():
-				hint = "Chờ đồ bay vào túi."
-				action = ""
-		Lesson.BAG:
-			title = "Mở túi đồ"
-			hint = "Chạm TÚI, rồi đóng túi." if mobile else "Mở túi, rồi đóng để tiếp tục."
-			action = "inventory"
-		Lesson.INTERACT:
-			title = "Lưu tại tinh thể"
-			if _checkpoint._is_saved():
-				action = "interact"
-				hint = "Nhấn tương tác tại tinh thể để lưu và hồi máu."
-			else:
-				hint = "Đến gần tinh thể lần đầu để tự động lưu và hồi máu."
+			title = "Thử phép lên kiếm sĩ"
+			hint = "Ngắm vào kiếm sĩ, giữ rồi thả phép ở ô đầu tiên."
+			if not _intro_active and is_instance_valid(_sample):
+				action = "active_skill_1"
+		Lesson.PARRY:
+			title = "Đỡ đòn kiếm sĩ"
+			hint = "Chờ kiếm sĩ vung kiếm."
+			if _guard_movement_locked or _guard_slowed:
+				hint = "Nhấn đúng lúc để đỡ hoàn hảo. Giữ khiên để giảm sát thương. Giữ càng lâu càng hao mana."
+				action = "defend"
 		Lesson.WAVE:
 			title = "Hạ kiếm sĩ"
-			hint = "Hạ kiếm sĩ để mở cửa phòng tập."
+			hint = "Kết hợp đòn thường, phép và khiên để thắng."
+		Lesson.REWARD:
+			title = "Nhận potion"
+			hint = "Đến gần rương và mở để nhận một potion."
+			action = "interact"
+			if GameManager.flags.has(REWARD_KEY):
+				hint = "Đã nhận potion." if _claimed_potion() else "Chờ potion bay vào túi."
+				action = ""
+		Lesson.BAG:
+			title = "Xem potion trong túi"
+			hint = "Mở Túi đồ để xem potion vừa nhận."
+			action = "inventory"
 		Lesson.DONE:
-			title = "Bạn đã sẵn sàng!"
-			hint = "Theo dấu vàng qua cửa vừa mở."
-	if binding.is_empty() and not action.is_empty():
-		binding = _key(action)
-	var pressed := not action.is_empty() and action != "move" and Input.is_action_pressed(action)
-	_hud.present(is_practice_active(), title, hint, _feedback, binding, pressed, mobile,
-		not _bypassed and (is_practice_active() or _done_left > 0.0), counter, step in [Lesson.SPIKE, Lesson.LAVA])
-	if is_instance_valid(_mobile):
-		_mobile.set_tutorial_action(action if _playable() else "")
-
-func _process(delta: float) -> void:
-	if _hud == null or not is_instance_valid(_player): return
-	var playable := _playable()
-	var position_now := _player.global_position
-	var travel := Vector2(position_now.x - _previous_position.x, position_now.z - _previous_position.z).length()
-	_previous_position = position_now
-	if step == Lesson.BOOK and _player.health > 0 and not _player.is_talking and not GameManager.is_changing():
-		if _book_open():
-			_book_seen = true
-			if _first_skill().is_empty() and not _guided_book_tutorial_started:
-				var skill_tree := _player.get_node("Hud/SkillTreeLayer/SkillTree")
-				if skill_tree.has_method("begin_guided_upgrade_tutorial"):
-					_guided_book_tutorial_started = skill_tree.call("begin_guided_upgrade_tutorial")
-		# Preserve the existing starting budget; repair only old unprogressed saves
-		# missing the point required for the first spell.
-		var missing := maxi(0, GameManager.PROGRESSION.INITIAL_SKILL_POINTS - GameManager.total_skill_points())
-		if missing > 0:
-			GameManager.skill_points += missing
-			GameManager.skill_progress_changed.emit()
-			_save_state()
-		var tutorial_complete := not _guided_book_tutorial_started
-		if _guided_book_tutorial_started:
-			var skill_tree := _player.get_node("Hud/SkillTreeLayer/SkillTree")
-			tutorial_complete = skill_tree.has_method("is_guided_upgrade_tutorial_complete") and skill_tree.call("is_guided_upgrade_tutorial_complete")
-		if playable and _book_seen and tutorial_complete and not _book_open() and not _first_skill().is_empty(): _advance()
-	if playable:
-		_settled_seconds = _settled_seconds + delta if action_is_settled() else 0.0
-		if _advance_pending and _settled_seconds >= ACTION_GRACE: _complete_advance()
-		_feedback_left = maxf(0, _feedback_left - delta)
-		if _feedback_left == 0 and is_practice_active() and not _advance_pending: _feedback = ""
-		match step:
-			Lesson.MOVE:
-				if travel < 1.0 and _player._get_movement_vector().length() > 0.1 and not _player.is_climbing_stairs():
-					_walked += travel
-				if _walked >= 2.0: _advance()
-			Lesson.DASH:
-				if _player.fsm.current_state == _player.fsm.states.dash:
-					if not _dash_seen:
-						_dash_seen = true
-						_dash_origin = position_now
-					if Vector2(position_now.x - _dash_origin.x, position_now.z - _dash_origin.z).length() >= 0.5: _advance()
-			Lesson.PARRY:
-				if _player.defending and _player.fsm.current_state == _player.fsm.states.defend: _advance()
-			Lesson.CAST:
-				if _first_skill().is_empty():
-					step = Lesson.BOOK
-					_book_seen = false
-					_save_state()
-				elif _player.fsm.current_state == _player.fsm.states.skill and _player.get_active_skill_cooldown_for_id(_first_skill()) > 0.0: _advance()
-			Lesson.SPIKE, Lesson.LAVA:
-				if _extras.trap_finished(_trial_kind()): _advance()
-			Lesson.SECRET:
-				if _extras.secret_loot_received(): _complete_advance()
-			Lesson.WAVE:
-				if _spawner._completed: _on_wave_completed()
-				else: _start_sample_wave()
-			Lesson.DONE: _done_left = maxf(0, _done_left - delta)
-	if not playable: _settled_seconds = 0.0
+			if _point_prompt:
+				title = "Bạn có điểm nâng"
+				hint = "Bấm nút Sách hoặc Enter để tiếp tục."
+				action = "skill_tree"
+			elif _mana_hint > 0.0:
+				title = "Cạn năng lượng"
+				hint = "Bạn bị choáng 1 giây. Ngừng ra chiêu để hồi năng lượng."
 	var story := _stage.get_node_or_null("BasementStory")
-	var tutorial_dialogue: bool = story != null and story.busy and story._active in ["mentor_hint", "basement_practice"]
-	var trial := _trial_kind()
-	var trial_goal: Variant = _extras.trial_goal(trial)
-	_goal.visible = playable and (step in [Lesson.MELEE, Lesson.CAST, Lesson.INTERACT] or trial_goal is Vector3)
-	_goal.global_position = trial_goal if trial_goal is Vector3 else (_checkpoint.global_position if step == Lesson.INTERACT else _dummy.global_position) + Vector3.UP * 0.06
-	_goal.material_override.albedo_color = Color("d08bff") if step == Lesson.SECRET else (Color("ff9e67") if not trial.is_empty() else Color("ffd56b"))
-	_target_label.visible = playable and step in [Lesson.MELEE, Lesson.CAST, Lesson.DONE]
-	var book := _player.get_node("Hud/SkillTreeLayer/SkillTree")
-	var menu_skip: bool = is_practice_active() and (InventoryMenu.is_open or (_book_open() and not book._guided_tutorial_active))
-	_hud.set_dialogue_mode(tutorial_dialogue, menu_skip)
-	_update_hud()
-	if _target_label.visible and step != Lesson.MELEE:
-		_target_label.text = "HÌNH NỘM"
-		_target_label.modulate = Color.WHITE
-	_hud.mark_target(get_viewport().get_camera_3d(), _goal.global_position + Vector3.UP * 1.4, _goal.visible and trial.is_empty())
-	var side_cue: bool = _extras.update(delta, playable, is_practice_active(), step == Lesson.WAVE, trial, trial_goal, _key("interact"))
-	_hud.visible = side_cue or menu_skip or (not _bypassed and ((playable and (is_practice_active() or _done_left > 0)) or (tutorial_dialogue and is_practice_active())))
+	var in_dialogue: bool = story != null and story.busy and story._active in ["mentor_hint", "basement_practice"]
+	var menu_skip := is_practice_active() and (_book_open() or InventoryMenu.is_open)
+	_hud.set_dialogue_mode(in_dialogue, menu_skip)
+	_hud.visible = _point_prompt or menu_skip or in_dialogue or (playable and (is_practice_active() or _mana_hint > 0.0))
+	var mobile := is_instance_valid(_mobile) and _mobile.is_visible_in_tree()
+	var binding := _binding(action, mobile)
+	_hud.present(is_practice_active(), title, hint, "", binding,
+		not action.is_empty() and action != "move" and Input.is_action_pressed(action),
+		mobile, _hud.visible, counter, false, _can_skip_tutorial())
+	_hud.show_continue(_point_prompt)
+	if is_instance_valid(_mobile):
+		_mobile.set_tutorial_action(action if playable or _point_prompt else "")
+	var control := _action_rect(action, mobile) if _hud.visible and not menu_skip and not in_dialogue else Rect2()
+	var focus := Vector2(-1000, -1000)
+	if action in ["active_skill_1", "defend"] and is_instance_valid(_sample):
+		focus = get_viewport().get_camera_3d().unproject_position(_sample.global_position + Vector3.UP)
+	var menu_spotlight := (step == Lesson.BOOK and action == "skill_tree") or action == "inventory"
+	var readable := Rect2()
+	if step == Lesson.BAG:
+		readable = (_player.get_node("Hud") as PlayerHUD).item_receipts_screen_rect()
+	_hud.highlight_action(control, focus,
+		menu_spotlight or action == "defend" or (action == "active_skill_1" and not _spell_launched),
+		not menu_spotlight, readable)
+
+
+func _action_rect(action: String, mobile: bool) -> Rect2:
+	if action not in ["active_skill_1", "defend", "skill_tree", "inventory"]:
+		return Rect2()
+	if mobile and _mobile._button_centers.has(action):
+		var size := Vector2.ONE * float(_mobile._button_sizes[action])
+		var center: Vector2 = _mobile._button_centers[action]
+		return _mobile.get_global_transform_with_canvas() * Rect2(center - size / 2.0, size)
+	var hud := _player.get_node("Hud") as PlayerHUD
+	var control: Control
+	if action == "inventory":
+		control = hud.get_node_or_null("MenuShortcuts/BackpackShortcut")
+	else:
+		var index := ["active_skill_1", "active_skill_2", "ultimate", "dash", "defend", "skill_tree"].find(action)
+		if index < hud._skill_slot_panels.size():
+			control = hud._skill_slot_panels[index]
+	return control.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, control.size) if control != null else Rect2()
+
+
+func _binding(action: String, mobile: bool) -> String:
+	if action.is_empty(): return ""
+	if action == "move": return "Cần trái" if mobile else "W A S D"
+	if mobile:
+		var caption := _mobile._button_labels.get(action) as Label
+		if caption != null:
+			return caption.text
+	if action == "defend":
+		var labels: PackedStringArray = []
+		for event in InputMap.action_get_events(action):
+			if event is InputEventKey:
+				labels.append(OS.get_keycode_string(event.physical_keycode if event.physical_keycode else event.keycode))
+			elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+				labels.append("Chuột phải")
+		return " / ".join(labels)
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			return OS.get_keycode_string(event.physical_keycode if event.physical_keycode else event.keycode)
+	for event in InputMap.action_get_events(action):
+		if event is InputEventMouseButton:
+			return "Chuột trái" if event.button_index == MOUSE_BUTTON_LEFT else "Chuột phải"
+	return ""
+
+
+func _key(action: String) -> String:
+	return _binding(action, is_instance_valid(_mobile) and _mobile.is_visible_in_tree())
+
+
+func _exit_tree() -> void:
+	_end_intro()
+	_release_guard_swing()
+	if _point_prompt:
+		get_tree().paused = false

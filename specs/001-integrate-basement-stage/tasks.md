@@ -4436,6 +4436,28 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [x] Checked resource loading, audio signal, representative frames, natural playback, button and keyboard skips, control release, Continue, missing media and Web package inclusion in private copies.
 - [ ] Physical touch devices, listening, browser gameplay, full campaign and independent owner reviews remain open.
 
+### Test Fix 15B + 15C · Tutorial combat
+- [x] Người dùng duyệt Đợt 2. Đã triển khai marker, hai đòn trúng hình nộm, Sách, kiếm sĩ, phép Z, đỡ hoàn hảo bằng L, rương potion, Túi đồ và đường vào Wave Room 1. Chông, lava, vết nứt và tinh thể trở thành nội dung ngoài bài tập bắt buộc.
+- [x] Lâm/Quân phụ trách map và điều phối tutorial. Tích hợp qua các cơ chế hiện có do Bảo và Duy phụ trách. Room 1 cộng phần XP còn thiếu để người chơi Level 1 đạt Level 2 khi dọn batch đầu. Sau banner lên cấp, tạm dừng trong khoảng nghỉ trước batch tiếp theo để chỉ nút Sách. Nhắc choáng một giây và hồi mana khi cạn năng lượng.
+- [x] Bản sao Godot có render đạt 22/22, gồm đánh trúng bằng Z, đỡ đòn thật bằng L, rương/F/B, đi qua Gate, trigger phòng wave, lời nhắc điểm nâng giữa hai batch, Continue và Skip. Xem kết quả và giới hạn tại validation.md.
+- [ ] Còn review độc lập, chơi trọn chiến dịch và thử trên thiết bị cảm ứng thật.
+
+### 15B · Điều chỉnh bài đỡ đòn sau playtest
+- Người dùng duyệt cho nhịp vung kiếm chậm vẫn tiến đến va chạm, giữ người chơi trong tầm đòn và khoanh sáng binding khiên. Thực hiện trong B1 Onboarding của Lâm/Quân, qua animation và thao tác đỡ hiện có của Duy/Bảo. Bài đỡ đạt khi khiên thật chặn được cú đánh. Đỡ hoàn hảo vẫn có lợi khi canh đúng lúc. Câu hướng dẫn chỉ nói giữ khiên tiếp tục giảm sát thương và hao mana, theo cơ chế hiện tại.
+- Kiểm tra trong Godot riêng bằng input, quan sát animation chạy liên tục, thử đi khỏi tầm đòn, đỡ đúng nhịp bằng L, giữ chuột phải và khôi phục di chuyển. Ghi các kết quả và giới hạn vào validation.
+- [x] Đã triển khai nhịp chậm tại lúc vung kiếm, giữ vị trí người chơi từ lúc kiếm sĩ vào nhịp đánh đến va chạm hoặc kết thúc đòn, và giữ vòng sáng L/Chuột phải. Đã xác nhận bằng hai lượt kiểm tra Godot có render, mỗi lượt 26/26. Chưa thử lại trên thiết bị cảm ứng thật và chưa có review độc lập.
+
+### Tutorial · Ghi chú lần test mới
+- Người dùng yêu cầu tích hợp năm thay đổi theo Test-Tutorial.docx. Thu nút bỏ qua phim thành X, giữ Esc. Làm tối nền khi chỉ nút Sách và Túi. Ẩn nút bỏ qua trong lúc mở Sách làm bài học phép đầu tiên. Đặt rương tại vị trí kiếm sĩ chết nếu có nền đỡ. Trì hoãn vật phẩm bay và thông báo nhận potion của rương tập, chừa thời gian đọc trước vùng sáng Túi.
+- Phạm vi gồm giao diện phim, B1 Onboarding, các điều khiển Tutorial và thiết lập thời gian cho loot riêng của rương tập. Giữ trình tự đỡ đòn, nội dung phim, hệ thống chiến đấu, loot của các rương khác và điểm lưu hiện hành. Kiểm tra với cảnh Godot chạy trong bản sao.
+- [x] Đã triển khai đầy đủ ghi chú. X vẫn hỗ trợ Esc. Trình học có vùng sáng T/B, nút bỏ qua ẩn trong Sách, rương dùng nền ở X/Z nơi kiếm sĩ gục. Potion chờ 1,15 giây trước khi bay và HUD cho đọc thông báo trước khi chỉ Túi. Bản sao có render đạt 35/35 Tutorial, 14/14 nút X, 14/14 Esc. Chưa thử lại thiết bị cảm ứng thật, Web hoặc phát toàn bộ phim từ đầu đến cuối.
+
+### Tutorial · Căn phong ấn và thời gian hiện thông báo nhận đồ
+- Phản hồi của người dùng thay cho phần trì hoãn potion ở trên. Căn mặt ấn giữa thân song sắt ở Gate xoay bên hông theo ảnh, không đổi vị trí ngưỡng hay va chạm. Trả potion Tutorial về nhịp rương thường. Tăng khoảng một giây đọc popup dùng chung cho các vật phẩm nhận từ rương, mua, đổi và NPC. Vùng tối của bài mở Túi vẫn để tên vật phẩm sáng.
+- Lâm/Quân thực hiện hình Gate và phần hướng dẫn B1. Thay đổi HUD dùng chung giới hạn ở trình bày popup và không thêm sự kiện grant, thay đổi giao dịch hoặc tốc độ bay. Kiểm tra cảnh Godot riêng để đối chiếu hình, nhịp nhặt, thời gian popup ở hai đường tín hiệu và luồng Tutorial.
+- [x] Đã căn mặt ấn vào thanh giữa Gate, trả potion về nhịp bay mặc định và giữ popup chung ở độ rõ đầy đủ 1,15 giây trước khi mờ. Bài mở Túi hiện ngay khi nhận potion và giữ popup sáng. Bản sao Godot đạt 41/41 kiểm tra Tutorial và popup. Bốn kiểm tra riêng cho Gate xác nhận độ cao mặt ấn và va chạm khi đóng ở cả hai phía.
+- [ ] Chưa thử toàn bộ giao diện trao đổi/NPC, chơi trọn các tầng với mẫu Gate dùng chung, thử thiết bị cảm ứng thật hoặc nhận review độc lập.
+
 ### 2026-12-27 | Merge Orbit into Tower of Gravity
 - [x] Lam/Quan map scope. Integrate c2565e83 into 1472101e, retain both ledger histories, preserve the receiving branch including Space Castle, balance, FX and progression. Route Garden's fourth gate to Orbit after the existing Astral clear per Time → Space → Gravity. Both ends lead back to Garden. No new battle, reward, unlock flag or shared controller change. Bao movement and Duy encounter systems remain outside scope.
 - [x] Private rendered Godot check 27/27 for locked and open Garden, both directions on both walls and ferry, restored control, checkpoint, both exits, return spawn and Astral pin travel. Added the destination to the map and travel UI using the existing checkpoint data contract.

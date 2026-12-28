@@ -7,6 +7,7 @@ const CARD_WIDTH := 148.0
 const HEADER_EDGE := 18.0
 signal skip_requested
 signal skip_trial_requested
+signal continue_requested
 var _skip: Button
 var _root: Control
 var _card: PanelContainer
@@ -21,12 +22,16 @@ var _brief_visible := true
 var _collapsed := false
 var _lesson_visible := false
 var _practice_active := true
+var _skip_allowed := true
 var _collapse: Button
 var _reopen: Button
 var _counter: Label
 var _skip_trial: Button
 var _trial_available := false
 var minimap: Control
+var _spotlight: ColorRect
+var _action_arrow: TextureRect
+var _continue: Button
 
 func _ready() -> void:
 	layer = 40
@@ -34,6 +39,30 @@ func _ready() -> void:
 	_root = Control.new()
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
+	_spotlight = ColorRect.new()
+	_spotlight.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_spotlight.hide()
+	var shade := Shader.new()
+	shade.code = """
+shader_type canvas_item;
+uniform vec2 viewport_size;
+uniform vec2 action_center;
+uniform vec2 target_center;
+uniform float radius;
+uniform vec4 readable_rect;
+void fragment() {
+	vec2 pixel = SCREEN_UV * viewport_size;
+	float action_edge = smoothstep(radius, radius + 6.0, distance(pixel, action_center));
+	float target_edge = smoothstep(47.0, 54.0, distance(pixel, target_center));
+	vec2 outside_receipt = max(readable_rect.xy - pixel, pixel - readable_rect.zw);
+	float receipt_edge = smoothstep(0.0, 5.0, max(outside_receipt.x, outside_receipt.y));
+	COLOR = vec4(0.025, 0.019, 0.04, action_edge * target_edge * receipt_edge * 0.8);
+}
+"""
+	var shade_material := ShaderMaterial.new()
+	shade_material.shader = shade
+	_spotlight.material = shade_material
+	_root.add_child(_spotlight)
 	_target_arrow = TextureRect.new()
 	_target_arrow.name = "TargetArrow"
 	_target_arrow.texture = ARROW
@@ -45,6 +74,10 @@ func _ready() -> void:
 	_target_arrow.pivot_offset = _target_arrow.size * 0.5
 	_target_arrow.hide()
 	_root.add_child(_target_arrow)
+	_action_arrow = _target_arrow.duplicate()
+	_action_arrow.name = "ActionArrow"
+	_action_arrow.rotation = -PI / 2.0
+	_root.add_child(_action_arrow)
 	_card = PanelContainer.new()
 	_card.name = "PracticeObjective"
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -152,7 +185,7 @@ func _refresh_visibility() -> void:
 	_reopen.visible = _lesson_visible and _brief_visible and _collapsed and _practice_active
 	_collapse.visible = _practice_active
 	_skip_trial.visible = _trial_available
-	_skip.visible = _practice_active
+	_skip.visible = _practice_active and _skip_allowed
 
 func _label(parent: Control, font_size: int, color: Color) -> Label:
 	var label := Label.new()
@@ -164,8 +197,9 @@ func _label(parent: Control, font_size: int, color: Color) -> Label:
 	parent.add_child(label)
 	return label
 
-func present(practice_active: bool, title: String, hint: String, feedback: String, binding := "", pressed := false, mobile := false, lesson_visible := true, counter := "", trial_available := false) -> void:
+func present(practice_active: bool, title: String, hint: String, feedback: String, binding := "", pressed := false, mobile := false, lesson_visible := true, counter := "", trial_available := false, skip_allowed := true) -> void:
 	_practice_active = practice_active
+	_skip_allowed = skip_allowed
 	_lesson_visible = lesson_visible
 	_trial_available = trial_available
 	_mobile = mobile
@@ -208,6 +242,34 @@ func mark_target(camera: Camera3D, target: Vector3, enabled: bool) -> void:
 			direction = screen_point - edge
 	_target_arrow.position = edge - _target_arrow.size * 0.5
 	_target_arrow.rotation = Vector2.LEFT.angle_to(direction)
+
+
+func highlight_action(rect: Rect2, target: Vector2, darken: bool, show_arrow := true, readable := Rect2()) -> void:
+	var visible_rect := get_viewport().get_visible_rect()
+	_action_arrow.visible = show_arrow and rect.has_area()
+	_spotlight.visible = darken and rect.has_area()
+	if not rect.has_area():
+		return
+	var center := rect.get_center()
+	_action_arrow.position = Vector2(center.x, rect.position.y) / _root.scale - Vector2(_action_arrow.size.x / 2.0, 30.0)
+	if _spotlight.visible:
+		_spotlight.size = visible_rect.size / _root.scale
+		var shade := _spotlight.material as ShaderMaterial
+		shade.set_shader_parameter("viewport_size", visible_rect.size)
+		shade.set_shader_parameter("action_center", center)
+		shade.set_shader_parameter("target_center", target)
+		shade.set_shader_parameter("radius", rect.size.length() / 2.0 + 3.0)
+		var receipt := readable.grow(2.0) if readable.has_area() else Rect2(-1000, -1000, 0, 0)
+		shade.set_shader_parameter("readable_rect", Vector4(receipt.position.x, receipt.position.y, receipt.end.x, receipt.end.y))
+
+
+func show_continue(enabled: bool) -> void:
+	if _continue == null and enabled:
+		_continue = _text_button("Tiếp tục", "ContinueLesson")
+		_hint_row.get_parent().add_child(_continue)
+		_continue.pressed.connect(continue_requested.emit)
+	if _continue != null:
+		_continue.visible = enabled
 
 func _layout() -> void:
 	if _root == null: return

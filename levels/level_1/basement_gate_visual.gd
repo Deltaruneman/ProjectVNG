@@ -143,9 +143,12 @@ func _chain(end: int, side: int) -> void:
 
 
 func _seal(side_view: bool) -> void:
-	# Lean the enamel face toward the elevated gameplay camera.
-	var facing := Basis(Vector3.UP, -PI / 2 if side_view else 0.0) * Basis(Vector3.RIGHT, -0.53)
-	var center := Vector3.UP * (3.38 if side_view else 1.77) + facing.z * (0.69 if side_view else 0.44)
+	# Mount the side-facing plate against the centre stile, below the spear tips.
+	var facing := Basis(Vector3.UP, -PI / 3 if side_view else 0.0) * Basis(Vector3.RIGHT, -0.53)
+	var center := Vector3.UP * 1.77 + facing.z * 0.44
+	if side_view:
+		center = Vector3(0, 1.77, 0.52)
+		_block(Vector3(0, 1.77, 0.26), Vector3(0.28, 0.40, 0.52), BRONZE)
 	var diamond := facing * Basis(Vector3.BACK, PI / 4)
 	var colors := [INK, BRONZE, GOLD, Color("902216"), Color("ee3b0e00")]
 	for i in 5:

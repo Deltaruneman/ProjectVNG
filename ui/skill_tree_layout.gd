@@ -233,11 +233,6 @@ func cancel_guided_upgrade_tutorial() -> void:
 	_guided_tutorial_step = ""
 	_tutorial_overlay.hide()
 
-func _skip_practice() -> void:
-	var stage := GameManager.current_stage
-	var practice := stage.get_node_or_null("B1/Onboarding") if is_instance_valid(stage) else null
-	if practice != null: practice.skip_tutorial()
-
 func is_guided_upgrade_tutorial_complete() -> bool:
 	return not _guided_tutorial_active and _guided_tutorial_step == "complete"
 
@@ -287,20 +282,6 @@ func _build_tutorial_spotlight() -> void:
 	_tutorial_hint.add_theme_constant_override("outline_size", 5)
 	_tutorial_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tutorial_overlay.add_child(_tutorial_hint)
-	var skip := Button.new()
-	skip.name = "SkipTutorial"
-	skip.text = "Bỏ qua hướng dẫn"
-	skip.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	skip.add_theme_font_override("font", preload("res://assets/fonts/Noto/NotoSans.ttf"))
-	skip.add_theme_font_size_override("font_size", 8)
-	preload("res://ui/arcana_theme.gd").style_button(skip, 5)
-	skip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	skip.offset_left = 12
-	skip.offset_top = -45
-	skip.offset_right = 127
-	skip.offset_bottom = -12
-	skip.pressed.connect(_skip_practice)
-	_tutorial_overlay.add_child(skip)
 
 
 func _guided_target() -> Control:
