@@ -4510,3 +4510,13 @@ User correction (same task): preserve the original compact seven-node elemental 
 
 - Tác giả xác nhận Duy và Bảo đã thống nhất tích hợp. Thay Warden tại B2 bằng Slime, thay Slime tại B1 bằng The Void, bỏ ba dạng ở B3, giữ đường Garden và đoạn phản bội. Phạm vi gồm phòng và cờ tiến độ, trình chiếu, tác nhân địch mới, Thần Lực, HUD, điều khiển kỹ năng và thử tích hợp. Chưa có duyệt kết quả. Thông số thử có thể điều chỉnh sau playtest.
 - [ ] Chờ đánh giá cân bằng của Duy và Bảo, duyệt trải nghiệm map của Lam/Quan. Chưa thử trọn chiến dịch, Web, thiết bị cảm ứng, save cũ thật hoặc mọi tổ hợp hiệu ứng.
+
+### 2026-12-28 | Bốn phương án menu chính
+- [x] Bảo/UI · Dựng bốn mẫu riêng để tác giả chọn, giới hạn ở phần trình bày màn hình chính. Đo chữ tiếng Việt, tách tên nhân vật khỏi tiêu đề dài, kiểm tra khoảng trống cho bốn nút, thông tin lưu và phím tắt bằng ảnh Godot ngang. Dùng tài nguyên hiện có, không đổi theme chung, gameplay, cache, dữ liệu lưu hay hành vi nút. Chờ chọn mẫu trước khi tích hợp và kiểm tra menu thật. Chưa có review độc lập.
+- [x] Theo bổ sung của tác giả, cả bốn mẫu bỏ bộ nút Arcana, lấy hình tháp, nhân vật, nguyên tố và chất giấy Cổ Thư làm tham chiếu. Đã kiểm tra ảnh ngang 1600×900. Chưa thay UI thật hoặc tài nguyên dùng chung.
+- [x] Bảo/UI · Bổ sung bốn bản chữ pixel theo yêu cầu, tách khỏi ảnh trước. Dùng VT323 có sẵn, kiểm tra ký tự tiếng Việt và biên chữ ở 1600×900 trong Godot riêng. Chỉ thử kiểu chữ trên bốn bố cục, chưa thay font hay nút toàn game.
+- [x] Điều chỉnh theo tác giả · Bảo/UI thử toàn bộ phong cách pixel, gồm hình nền, khung bậc thang, biểu tượng, vòng phép, con trỏ và chữ. Dựng trên lưới 800×450 rồi phóng nguyên 2 lần. Giữ nguyên bốn ảnh trước và không dùng bộ nút Arcana.
+
+### 2026-12-28 | Tích hợp sách pixel 04 và thanh chọn 01
+- [x] Bảo/UI · Tác giả chọn sách 04 và nút 01. Giới hạn ở ui/main_menu.gd, phần vẽ riêng cho màn chính và các phép kiểm menu. Thêm nền tháp dịch theo chuột, điểm sáng, dấu sách và mũi tên chuyển động. Giữ chữ và tâm bấm ổn định. Giữ nhân vật đổi dạng ở cảnh nền, chữ Việt, vị trí và ngày lưu, nút khi chưa lưu, xung đột, cài đặt, xác nhận và điều khiển. Không sửa theme chung, Player, tiến trình hoặc dữ liệu lưu. Không dùng nút Arcana ở màn chính. Kiểm bằng Godot riêng có và không có save, ngang, vuông, dọc, phản hồi, giới hạn chuyển động, xác nhận, focus, ảnh dựng và diff. Chưa có review độc lập.
+- [x] Menu chính và xác nhận đã tích hợp. Godot bản sao đạt 111/111 kiểm tra bố cục và 40/40 cho cài đặt, tiếp tục B2 và chơi mới B1. Ảnh và video thử riêng. Còn chờ kiểm Web, máy cảm ứng và duyệt kết quả.

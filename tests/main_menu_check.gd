@@ -53,6 +53,34 @@ func run_layout_only() -> void:
 	await process_frames(8)
 	check_title_layout(menu, "return with save")
 	check(not menu.continue_button.disabled and menu.save_details.text.contains("Đỉnh Chronos"), "saved checkpoint enables Continue and displays its location")
+	await process_frames(18)
+	var page_position: Vector2 = menu._title_panel.position
+	var center: Vector2 = menu.new_button.get_global_rect().get_center()
+	var sky_origin: Vector2 = menu._sky.position
+	for direction in [Vector2.ONE, Vector2(-1, 1), -Vector2.ONE, Vector2(1, -1)]:
+		menu._pointer_parallax = direction
+		await process_frames(20)
+		check(menu._sky.position.distance_to(sky_origin) > 0.5, "tower moves with pointer")
+		check(menu._sky.get_global_rect().encloses(get_viewport().get_visible_rect()), "parallax covers all edges")
+		check(menu._title_panel.position == page_position and menu.new_button.get_global_rect().get_center().is_equal_approx(center), "page and action center stay put")
+	menu.settings_button.mouse_entered.emit()
+	check(menu.settings_button.has_focus() and menu.settings_button.get_theme_color("font_hover_color") == menu.BOOK.GOLD, "hover shows gold text on active row")
+	menu.new_button.grab_focus()
+	check(menu.settings_button.get_theme_color("font_hover_color") == menu.BOOK.INK, "keyboard change restores ink on the previous row")
+	GameManager.checkpoint_stage = "res://levels/level_1/orbit.tscn"
+	GameManager.checkpoint_id = "orbit_crystal"
+	menu._refresh_continue()
+	await process_frames(3)
+	check_title_layout(menu, "long Gravity checkpoint")
+	check(menu.save_details.text.contains("Vành Đai Đón Khách"), "full Vietnamese checkpoint name retained")
+	GameManager.checkpoint_stage = ""
+	menu._refresh_continue()
+	await process_frames(3)
+	check_title_layout(menu, "incompatible save")
+	check(menu.continue_button.disabled and menu.status.text.contains("không tương thích"), "incompatible save explains disabled Continue")
+	GameManager.checkpoint_stage = "res://levels/level_1/castle_summit.tscn"
+	GameManager.checkpoint_id = "castle_summit_start"
+	menu._refresh_continue()
 	var quit_button := menu._title_panel.find_child("Quit", true, false) as Button
 	check(quit_button != null and quit_button.is_visible_in_tree(), "Quit is available on every platform")
 	if quit_button != null:
@@ -68,6 +96,7 @@ func run_layout_only() -> void:
 	await process_frames(1)
 	check(menu.confirmation_start.is_visible_in_tree(), "New Game restores its confirm button after Quit")
 	check(menu.confirmation_panel.visible, "New Game opens confirmation")
+	check(menu.confirmation_back.has_focus() and menu.new_button.get_focus_mode_with_override() == Control.FOCUS_NONE, "keyboard stays in the dialog")
 	check(menu.confirmation_back.is_visible_in_tree() and menu.confirmation_start.is_visible_in_tree(), "New Game confirmation actions are visible")
 	var confirm_view := Vector2i(get_viewport().size)
 	var shade_rect: Rect2 = menu.confirmation_shade.get_global_rect()
@@ -102,6 +131,16 @@ func _ready():
 		get_tree().quit(2)
 		return
 	run.call_deferred()
+func wait_for_stage(path: String) -> void:
+	for i in 1200:
+		var stage := GameManager.current_stage
+		if is_instance_valid(stage) and stage.scene_file_path == path and not GameManager.is_changing():
+			await frames(5)
+			return
+		await process_frames(1)
+	check(false, "timed out loading " + path)
+
+
 func run():
 	if "--layout-only" in OS.get_cmdline_user_args():
 		await run_layout_only()
@@ -118,16 +157,23 @@ func run():
 	menu._settings()
 	await frames(4)
 	check(PauseMenu.is_open and get_tree().paused and PauseMenu._page=="settings","title opens existing settings")
-	for tab in 3:
+	for tab in 4:
 		PauseMenu._show_tab(tab)
 		await frames(2)
 		check(PauseMenu._content.get_child_count()>0,"title settings builds tab "+str(tab))
 	PauseMenu._cancel_settings()
-	await frames(5)
+	for i in 90:
+		if not PauseMenu.is_open: break
+		await process_frames(1)
+	await frames(2)
 	check(not PauseMenu.is_open and not get_tree().paused and menu.is_visible_in_tree(),"cancel settings returns to title without starting game")
+	check(menu.settings_button.has_focus(), "title restores focus after settings")
 	GameManager.flags["story_possession"]=true
-	GameManager.checkpoint_stage=GameManager.FIRST_STAGE
-	GameManager.checkpoint_id="b2_start"
+	const B2 := "res://levels/level_1/basement_2.tscn"
+	GameManager.flags["story_b2_arrival"] = true
+	GameManager.checkpoint_stage = B2
+	GameManager.checkpoint_id = "f2_start"
+	preload("res://scripts/checkpoint_registry.gd").record_stage_visit(GameManager.flags, B2, "f2_start")
 	GameManager.save_game()
 	var saved=FileAccess.get_file_as_string(SaveSystem.save_path)
 	menu._refresh_continue()
@@ -138,13 +184,13 @@ func run():
 	var original_viewport_size := Vector2i(get_viewport().size)
 	for size: Vector2i in [Vector2i(480, 270), Vector2i(360, 360), Vector2i(360, 270), Vector2i(800, 270), Vector2i(270, 480)]:
 		get_viewport().size = size
-		menu._layout_for_viewport(Vector2(size))
 		await frames(5)
-		check_control_fits(size, menu.new_button, "main New Game button")
-		check_control_fits(size, menu._title_panel, "title panel")
-		check_control_fits(size, menu.confirmation_panel, "New Game confirmation panel")
-		check_control_fits(size, menu.confirmation_back, "confirmation Back button")
-		check_control_fits(size, menu.confirmation_start, "confirmation New Game button")
+		var logical := Vector2i(get_viewport().get_visible_rect().size)
+		check_control_fits(logical, menu.new_button, "main New Game button")
+		check_control_fits(logical, menu._title_panel, "title panel")
+		check_control_fits(logical, menu.confirmation_panel, "New Game confirmation panel")
+		check_control_fits(logical, menu.confirmation_back, "confirmation Back button")
+		check_control_fits(logical, menu.confirmation_start, "confirmation New Game button")
 	get_viewport().size = original_viewport_size
 	await frames(4)
 	menu.confirmation_panel.hide()
@@ -155,12 +201,17 @@ func run():
 	get_tree().root.add_child(menu)
 	get_tree().current_scene=menu
 	await frames(3)
-	menu._continue_game()
-	await frames(90)
+	menu.continue_button.pressed.emit()
+	await wait_for_stage(B2)
 	var stage=GameManager.current_stage
-	check(is_instance_valid(stage) and stage.scene_file_path==GameManager.FIRST_STAGE,"Continue enters actual retained stage")
+	check(is_instance_valid(stage) and stage.scene_file_path==B2,"Continue enters current B2 stage")
 	if is_instance_valid(stage):
-		var spawn:Vector3=stage.get_node("B2/Checkpoint_b2/Spawn").global_position
+		var spawn: Vector3 = stage.get_node("B2/Checkpoint_start/Spawn").global_position
+		# The marker is above the floor. Stage registration precedes the landing.
+		for i in 90:
+			if stage.player.is_on_floor(): break
+			await frames(1)
+		print("B2 spawn=", spawn, " landed=", stage.player.global_position, " floor=", stage.player.is_on_floor())
 		check(stage.player.global_position.distance_to(spawn)<0.6 and stage.player.is_on_floor(),"Continue restores B2 checkpoint spawn")
 	check(FileAccess.get_file_as_string(SaveSystem.save_path)==saved,"Continue preserves checkpoint save file")
 	if is_instance_valid(stage):
@@ -170,8 +221,10 @@ func run():
 	get_tree().root.add_child(menu)
 	get_tree().current_scene=menu
 	await frames(3)
-	menu._new_game()
-	await frames(90)
+	menu.new_button.pressed.emit()
+	await frames(4)
+	menu.confirmation_start.pressed.emit()
+	await wait_for_stage(GameManager.NEW_GAME_STAGE)
 	stage=GameManager.current_stage
 	check(is_instance_valid(stage) and stage.scene_file_path==GameManager.NEW_GAME_STAGE and GameManager.checkpoint_id=="","confirmed New Game starts Basement1")
 	print("MAIN_MENU_RESULT ",checks-failures,"/",checks)
