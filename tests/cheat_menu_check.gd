@@ -1,7 +1,6 @@
 extends Node
 
 const POWERS := preload("res://scripts/divine_powers.gd")
-const PROGRESSION := preload("res://scripts/skill_progression.gd")
 const CHECKPOINTS := preload("res://scripts/checkpoint_registry.gd")
 
 var passed := 0
@@ -77,12 +76,12 @@ func run() -> void:
 			has_redundant = true
 	check(not has_redundant, "no redundant or retired buttons remain")
 
-	# Level up +1 and max level.
+	# Level up +1 and +10.
 	var lv_before := GameManager.player_level
 	find_btn(cheat._actions, "+1 Cấp").pressed.emit()
 	check(GameManager.player_level == lv_before + 1, "+1 level increases player_level")
-	find_btn(cheat._actions, "Lên cấp tối đa").pressed.emit()
-	check(GameManager.player_level == PROGRESSION.maximum_level(), "max level reaches cap")
+	find_btn(cheat._actions, "+10 Cấp").pressed.emit()
+	check(GameManager.player_level == lv_before + 11, "+10 levels via EXP")
 
 	# SP and Gold.
 	var sp_before := GameManager.skill_points
@@ -104,7 +103,7 @@ func run() -> void:
 	var defs: Array[String] = []
 	for item in GameManager.inventory.items.values():
 		defs.append(str(item.definition))
-	check("sword" in defs and "armor_heavy" in defs and "brimstone_rune" in defs and "healing_potion" in defs and "moon_herb" in defs, "all playable item categories granted")
+	check("lightning_scepter" in defs and "armor_heavy" in defs and "brimstone_rune" in defs and "healing_potion" in defs and "moon_herb" in defs, "all playable item categories granted")
 	check("dark_fairy_cell_key" not in defs and "bow" not in defs, "quest key and retired offhands excluded")
 
 	# Divine powers + cooldown clear.

@@ -189,7 +189,7 @@ func _update_pose() -> void:
 	if is_instance_valid(obj.blade):
 		obj.blade.set_guard_pose(raised, deflection)
 	if is_instance_valid(obj.defend_shield_vfx):
-		var mana_ratio := clampf(obj.stamina / Player.MAX_STAMINA, 0.0, 1.0)
+		var mana_ratio := clampf(obj.stamina / obj.max_stamina, 0.0, 1.0)
 		obj.defend_shield_vfx.set_state(phase_key, mana_ratio, raised)
 
 

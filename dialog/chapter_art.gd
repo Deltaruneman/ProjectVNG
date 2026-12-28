@@ -7,6 +7,7 @@ const FALLEN := preload("res://assets/monsters/undead/Undead executioner puppet/
 const BONE := preload("res://assets/monsters/skeleton/Fantasy Skeleton Enemies/Skeleton Warrior.png")
 const MAGE := preload("res://assets/monsters/necromancer/Necromancer_creativekind-Sheet.png")
 const SKY := preload("res://levels/level_1/space_castle/space_horizons.png")
+const ORBIT := preload("res://levels/level_1/orbit_art/orbit_boss.png")
 const RELICS := preload("res://levels/level_1/orbit_art/relics.png")
 const CORE := preload("res://assets/ui/divine_powers/core_of_cronos.png")
 const GOLD := Color("ffda84")
@@ -49,6 +50,8 @@ func _draw() -> void:
 			_minute()
 		"lever", "loop", "close", "core":
 			_memory()
+		"chalk", "hold", "tremor", "bell", "open_hand", "relief", "promise", "return":
+			_sanctum()
 		"bearers":
 			_bearers()
 		"orbit", "wall":
@@ -329,3 +332,60 @@ func _orbit() -> void:
 	for i in 15:
 		var y := 139 - fmod(clock * (12 + 3 * (i % 5)) + i * 71, 162)
 		draw_rect(Rect2(12 + 31 * i, y, 5 + i % 5, 4 + i % 4), Color("b499cc"))
+
+
+func _sanctum() -> void:
+	if shot == "relief":
+		_bearers()
+		_book(240, 102 - 23 * smoothstep(0.4, 1.75, elapsed), 80)
+		return
+	draw_texture_rect_region(SKY, Rect2(0, 0, 480, 160), Rect2(0, 0, 1536, 510))
+	var peace := shot in ["promise", "return"]
+	var drop := 1.0 if peace or shot == "open_hand" else 0.0
+	if shot == "bell":
+		drop = pow(smoothstep(0.15, 1.4, elapsed), 2)
+	# The toll coincides with the floating foundations settling.
+	for i in 3:
+		var base := Vector2(40 + i * 198, 55 + i % 2 * 16)
+		var at := base.lerp(Vector2(base.x, 115), drop)
+		_sheet(RELICS, 2, 2, 0, at, 72)
+		draw_rect(Rect2(at + Vector2(-39, 29), Vector2(78, 12)), Color("392755"))
+		draw_line(at + Vector2(-39, 29), at + Vector2(39, 29), GOLD, 2)
+	draw_rect(Rect2(0, 139, 480, 21), Color("392548"))
+	for x in range(0, 480, 24):
+		draw_rect(Rect2(x, 141, 23, 8), Color("644775"))
+	draw_line(Vector2(0, 139), Vector2(480, 139), GOLD, 2)
+	var mark := smoothstep(0, 1.4, elapsed) if shot == "chalk" else 1.0
+	draw_line(Vector2(193, 139), Vector2(193 + 24 * mark, 139 + 20 * mark), Color("ffefd9"), 4)
+	var movement := smoothstep(0, 1.3, elapsed) if shot == "chalk" else 1.0
+	_hero(84 + 65 * movement, 2 + int(clock * 10) % 6 if movement < 1 else 0)
+	if peace:
+		var distance := 60 * smoothstep(0, 2.0, elapsed) if shot == "return" else 0.0
+		_book(232 + distance, 73, 86)
+		for i in 3:
+			var angle := i * TAU / 3 + elapsed
+			var point := Vector2(232 + distance, 73) + Vector2(cos(angle) * 68, sin(angle) * 44)
+			var hue: Color = [GOLD, CYAN, Color("ee9eff")][i]
+			draw_circle(point, 9, Color(hue, 0.35))
+			draw_circle(point, 5, hue)
+			_ring(point, fmod(elapsed + i * 0.45, 1.6), hue)
+		return
+	_book(76, 64)
+	var tremble := 2.0 * sin(41 * elapsed) if shot == "tremor" else 0.0
+	var pose := 4 + int(clock * 5) % 4 if drop == 0 else int(clock * 4) % 4
+	var center := Vector2(324 + tremble, 65 + 3 * sin(clock * 3))
+	_sheet(ORBIT, 4, 4, pose, center, 158)
+	if shot == "open_hand":
+		var t := smoothstep(3.55, 5.45, elapsed)
+		var chalk := Vector2(280, 75).lerp(Vector2(174, 107), t) + Vector2.UP * 40 * sin(PI * t)
+		draw_line(chalk - Vector2(5, -3), chalk + Vector2(5, -3), Color("ffeed9"), 5)
+		_ring(chalk, elapsed - 5.45, GOLD)
+	if shot == "bell":
+		var bell := Vector2(216, 11 + 72 * drop)
+		draw_line(Vector2(216, 0), bell, Color("533353"), 3)
+		draw_circle(bell, 11, Color("df9743"))
+		draw_rect(Rect2(bell - Vector2(11, 0), Vector2(22, 13)), Color("ce7d31"))
+		draw_rect(Rect2(bell + Vector2(-15, 10), Vector2(30, 5)), GOLD)
+		draw_circle(bell + Vector2(4 * sin(elapsed * 16), 17), 3, GOLD)
+		_ring(bell, elapsed - 1.35, GOLD)
+		_ring(bell, elapsed - 1.61, CYAN)

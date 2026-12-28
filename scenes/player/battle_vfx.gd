@@ -123,25 +123,35 @@ static func _spawn_ground_pixelfx(parent: Node3D, id: String, at: Vector3, radiu
 	return sprite
 
 
+static func skill_effect(form: String, slot: String, base_effect: String) -> String:
+	var skill_id := "active_%s_%d" % [form, 1 if slot == "z" else 2]
+	var tier := GameManager.skill_visual_tier(skill_id)
+	return "%s/%s%d" % [form, slot, tier] if tier > 1 else base_effect
+
+
 static func cast_aura(player: Node3D, form: String, duration: float, ultimate := false) -> void:
 	# Attach to the caster so movement during the buff or fuse keeps the pivot aligned.
 	var fire := form == "fire"
 	var id := "arcane/spell-charge" if fire else "nature/leaf-storm"
+	if not ultimate:
+		id = skill_effect(form, "x", id)
 	var tag := "FireFuse" if fire else ("WindVortex" if ultimate else "WindHaste")
 	var size := 0.6 if ultimate else 0.4
 	var aura := _attach_status_fx(player, tag, "pixelfx", id, duration, size, 0.9 if fire else 0.72, Vector3.UP * (0.45 if fire else 0.0))
 	if aura:
 		var meta: Dictionary = _pixel_frames_cache[id + ":metadata"]
 		aura.offset = Vector2(meta.frameSize[0] * 0.5 - meta.pivot[0], meta.pivot[1] - meta.frameSize[1] * 0.5)
-		aura.modulate = Color(Color("ff862c") if fire else Color("81ffdc"), aura.modulate.a)
+		if id in ["arcane/spell-charge", "nature/leaf-storm"]:
+			aura.modulate = Color(Color("ff862c") if fire else Color("81ffdc"), aura.modulate.a)
 		aura.speed_scale = 1.6 if ultimate else 1.0
 
 
 static func frost_cone(parent: Node3D, origin: Vector3, aim: Vector3, reach: float) -> void:
 	# Frost breath starts near the left edge. Fan out along the cone instead of centering on the caster.
+	var id := skill_effect("ice", "x", "ice/frost-breath")
 	for angle in [-19.0, 0.0, 19.0]:
 		var ray := aim.rotated(Vector3.UP, deg_to_rad(angle))
-		var effect := _spawn_pixelfx(parent, "ice/frost-breath", origin, "ice", ray, reach * 0.55, 0.42)
+		var effect := _spawn_pixelfx(parent, id, origin, "ice", ray, reach * 0.55, 0.42)
 		if effect:
 			effect.modulate.a = 0.88 if angle == 0.0 else 0.55
 			effect.call("fit_segment", origin + ray * reach, 166.0)
@@ -151,7 +161,7 @@ static func lightning_beam(parent: Node3D, origin: Vector3, target: Vector3) -> 
 	var direction := target - origin
 	if direction.length_squared() < 0.001:
 		return
-	var effect := _spawn_pixelfx(parent, "lightning/zap-hit", target, "lightning", direction, 1.7)
+	var effect := _spawn_pixelfx(parent, skill_effect("lightning", "x", "lightning/zap-hit"), target, "lightning", direction, 1.7)
 	if effect:
 		# The arc begins 66 pixels behind the contact pivot in zap-hit.
 		effect.call("fit_segment", origin, 66.0)

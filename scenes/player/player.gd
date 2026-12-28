@@ -81,8 +81,8 @@ func _consume_combo(enemy: EnemyCharacter, base_damage: float) -> int:
 				_ward_hp = 0.4 * ward
 				_ward_time = 2.0
 				_ward_lock = 5.0
-		stamina = minf(MAX_STAMINA, stamina + (16.0 if form == "wind" else 8.0))
-		stamina_changed.emit(stamina, MAX_STAMINA)
+		stamina = minf(max_stamina, stamina + (16.0 if form == "wind" else 8.0))
+		stamina_changed.emit(stamina, max_stamina)
 		if form == "lightning":
 			for id: Variant in _active_skill_cooldowns:
 				_active_skill_cooldowns[id] = maxf(0.0, float(_active_skill_cooldowns[id]) - 0.5)
@@ -191,6 +191,7 @@ signal rage_changed(current: float, maximum: float)
 signal stamina_changed(current: float, maximum: float)
 signal active_skill_slot_changed(slot: int, skill_id: String)
 var rage := 0.0
+var max_stamina := MAX_STAMINA
 var stamina := MAX_STAMINA
 var attack_input_cooldown := 0.0
 var _attack_queued := false
@@ -496,7 +497,7 @@ func try_spend_stamina(amount: float) -> bool:
 		return false
 	stamina = maxf(0.0, stamina - amount)
 	_stamina_regen_delay = STAMINA_REGEN_DELAY
-	stamina_changed.emit(stamina, MAX_STAMINA)
+	stamina_changed.emit(stamina, max_stamina)
 	return true
 
 
@@ -511,7 +512,7 @@ func consume_basic_attack_stamina(amount: float) -> bool:
 	# then caller hands off to stamina exhaustion when stamina hits 0.
 	stamina = maxf(0.0, stamina - amount)
 	_stamina_regen_delay = STAMINA_REGEN_DELAY
-	stamina_changed.emit(stamina, MAX_STAMINA)
+	stamina_changed.emit(stamina, max_stamina)
 	return true
 
 
@@ -519,9 +520,9 @@ func restore_stamina(amount: float) -> void:
 	if amount <= 0.0:
 		return
 	var previous := stamina
-	stamina = minf(MAX_STAMINA, stamina + amount)
+	stamina = minf(max_stamina, stamina + amount)
 	if not is_equal_approx(previous, stamina):
-		stamina_changed.emit(stamina, MAX_STAMINA)
+		stamina_changed.emit(stamina, max_stamina)
 
 
 func drain_stamina(amount: float) -> float:
@@ -530,7 +531,7 @@ func drain_stamina(amount: float) -> float:
 	var spent := minf(stamina, amount)
 	stamina = maxf(0.0, stamina - spent)
 	_stamina_regen_delay = STAMINA_REGEN_DELAY
-	stamina_changed.emit(stamina, MAX_STAMINA)
+	stamina_changed.emit(stamina, max_stamina)
 	return spent
 
 
@@ -546,15 +547,15 @@ func _begin_stamina_exhaustion() -> void:
 func _update_stamina(delta: float) -> void:
 	if defending:
 		return
-	if stamina >= MAX_STAMINA:
+	if stamina >= max_stamina:
 		return
 	if _stamina_regen_delay > 0.0:
 		_stamina_regen_delay = maxf(0.0, _stamina_regen_delay - delta)
 		return
 	var previous := stamina
-	stamina = minf(MAX_STAMINA, stamina + STAMINA_REGEN_RATE * delta)
+	stamina = minf(max_stamina, stamina + STAMINA_REGEN_RATE * delta)
 	if not is_equal_approx(previous, stamina):
-		stamina_changed.emit(stamina, MAX_STAMINA)
+		stamina_changed.emit(stamina, max_stamina)
 
 
 func _update_movement(delta: float) -> void:
@@ -1308,6 +1309,12 @@ func _apply_skill_bonuses() -> void:
 	if GameManager.passive_rank("ice", "ward") == 0:
 		_ward_hp = 0.0
 		_ward_time = 0.0
+	var mana_rank := clampi(int(GameManager.skill_allocations.get("mana", 0)), 0, GameManager.PROGRESSION.MANA_RANKS)
+	var capacity := MAX_STAMINA + mana_rank * GameManager.PROGRESSION.MANA_PER_RANK
+	if max_stamina != capacity:
+		max_stamina = capacity
+		stamina = minf(stamina, capacity) if _equipment_initialized else capacity
+		stamina_changed.emit(stamina, max_stamina)
 	var extra_health := GameManager.PROGRESSION.health_growth(GameManager.player_level)
 	var armor_health := int(GameManager.inventory.definition_for_slot("armor").get("health", 0))
 	max_health = _base_max_health + extra_health + armor_health
@@ -1855,7 +1862,7 @@ func _update_fire_god(delta: float) -> void:
 	if _fire_god_remaining <= 0.0:
 		return
 	_fire_god_remaining = maxf(0.0, _fire_god_remaining - delta)
-	if _fire_god_remaining <= 0.0 or health <= max_health * 0.1 or GameManager.weapon_form != "fire" or not GameManager.unlocked_skills.has("ultimate_fire_2"):
+	if _fire_god_remaining <= 0.0 or health <= 0.0 or GameManager.weapon_form != "fire" or not GameManager.unlocked_skills.has("ultimate_fire_2"):
 		_finish_fire_god()
 
 
@@ -1871,9 +1878,10 @@ func begin_fire_god_swing() -> float:
 		_fire_god_visual.punch(aim)
 	BattleFX._spawn_pixelfx(self, "fire/fire-god-impact", skill_effect_position(aim, 1.25, 0.75), "fire", aim, 1.0)
 	_damage_enemies_in_shape(global_position, aim, "cone", 4.0 if _fire_god_empowered else 3.0, 0.0, 50.0 if _fire_god_empowered else 40.0, echo_damage, 0.0, 0.0, 0, EnemyCharacter.BURN_DURATION, EnemyCharacter.BURN_DAMAGE)
-	health = maxf(max_health * 0.1, health - max_health * 0.05)
-	if health <= max_health * 0.1 + 0.00001:
-		_finish_fire_god()
+	# Only the swing cost stops at 10%. Never heal damage taken below that threshold.
+	var fee_floor := max_health * 0.1
+	if health > fee_floor:
+		health = maxf(fee_floor, health - max_health * 0.05)
 	return multiplier
 
 

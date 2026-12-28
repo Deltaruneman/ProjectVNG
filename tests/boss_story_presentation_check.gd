@@ -33,12 +33,25 @@ func run() -> void:
 	for room in stage.get_node("F2/Rooms").get_children(): room.wave_spawner.mark_completed()
 	for item in [["UndeadExecutioner","story_castle_executioner_intro_seen"],["Necromancer","story_castle_necromancer_intro_seen"]]:
 		var actor = stage.get_node(item[0]+"Encounter/"+item[0])
+		if item[0] == "Necromancer":
+			var chamber := stage.get_node("F2/Rooms/RoomC")
+			var count: int = chamber.wave_spawner.config.waves.size()
+			chamber.wave_spawner.mark_completed()
+			chamber.wave_spawner.wave_changed.emit(count, count)
+			await ticks(90)
 		await place(actor.global_position+Vector3(-3,0.1,0))
-		check(actor.is_player_in_combat_room(stage.player),item[0]+" approach is inside authored combat room")
+		var trigger := "F2/Rooms/RoomC/Trigger" if item[0] == "Necromancer" else "UndeadExecutionerReward/Trigger"
+		check(actor.visible and stage.get_node(trigger).overlaps_body(stage.player),item[0]+" approach is inside authored combat room")
 		await wait_intro(actor,item[0],item[1])
 		actor.set_physics_process(false)
 		lethal(actor)
 		await ticks(8)
+		if item[0] == "UndeadExecutioner":
+			var film := stage.get_node_or_null("ChapterFilm")
+			check(film != null and film.key == "castle_shovel", "red shovel follows the first chest")
+			if film != null:
+				film._skip.pressed.emit()
+				await ticks(5)
 		var reward = stage.get_node(item[0]+"RewardSpawn")
 		check(reward.get_child_count() == 1,item[0]+" native static ClearPortal retains exactly one boss chest")
 	manager.flags["story_b3_arrival"] = true
@@ -65,5 +78,15 @@ func run() -> void:
 	check(saw_defeat and manager.flags.get("story_dark_fairy_defeat",false),"Fairy defeat recorded without an extra dialogue")
 	check(room.is_cleared and room.clear_reward.get_child_count() == 1,"Fairy original defeat cinematic unlocks one boss chest")
 	check(not paused and not stage.player.is_talking,"Fairy defeat leaves camera/world/control released")
+	for frame in 300:
+		if stage.has_node("ChapterFilm"):
+			break
+		await ticks(1)
+	var annex = stage.get_node_or_null("ChapterFilm")
+	check(annex != null and annex.key == "basement_annex_opened", "the stone door appears after Fairy")
+	if annex != null:
+		annex._skip.pressed.emit()
+		await ticks(6)
+	check(manager.flags.get("story_basement_annex_opened", false) and not paused and not stage.player.is_talking, "Annex film releases the Garden route")
 	print("N199_STORY_PRESENTATION_CHECKS=",checks," FAILURES=",failures)
 	quit(0 if failures == 0 else 1)

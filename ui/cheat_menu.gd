@@ -2,7 +2,6 @@ extends CanvasLayer
 
 const ART := preload("res://ui/arcana_theme.gd")
 const CATALOG := preload("res://scripts/item_catalog.gd")
-const PROGRESSION := preload("res://scripts/skill_progression.gd")
 const POWERS := preload("res://scripts/divine_powers.gd")
 const CHECKPOINTS := preload("res://scripts/checkpoint_registry.gd")
 const WORLD_CYCLE := preload("res://scripts/world_cycle.gd")
@@ -98,7 +97,7 @@ func _build() -> void:
 
 	_add_section("Cấp độ & Chỉ số", [
 		["+1 Cấp", _level_up.bind(1)],
-		["Lên cấp tối đa (Lv %d)" % PROGRESSION.maximum_level(), _level_max],
+		["+10 Cấp", _level_up.bind(10)],
 		["+10 Điểm kỹ năng (SP)", _grant_sp.bind(10)],
 		["+500 Vàng", _grant_gold.bind(500)],
 		["Hồi đầy Máu · Mana", _restore_vitals],
@@ -170,8 +169,8 @@ func _refresh_summary() -> void:
 	var equipped_id := POWERS.equipped()
 	var power_name := str(POWERS.DATA[equipped_id].name) if not equipped_id.is_empty() else "Chưa mở"
 	var phase := "Đêm" if GameManager.is_night() else "Ngày"
-	_summary.text = "Cấp %d/%d · SP: %d · Vàng: %d · Thần lực: %s · %s" % [
-		GameManager.player_level, PROGRESSION.maximum_level(),
+	_summary.text = "Cấp %d · SP: %d · Vàng: %d · Thần lực: %s · %s" % [
+		GameManager.player_level,
 		GameManager.skill_points, GameManager.gold, power_name, phase
 	]
 
@@ -249,25 +248,11 @@ func close_menu() -> void:
 
 
 func _level_up(levels: int) -> void:
-	var max_lv := PROGRESSION.maximum_level()
-	if GameManager.player_level >= max_lv:
-		_notify("Đã đạt cấp tối đa (%d)." % max_lv)
-		return
 	var before := GameManager.player_level
 	for i in levels:
-		if GameManager.player_level >= max_lv:
-			break
 		var needed := maxi(1, GameManager.exp_to_next_level() - GameManager.experience)
 		GameManager.award_experience(needed)
 	_notify("Đã lên cấp %d (+%d cấp)." % [GameManager.player_level, GameManager.player_level - before])
-
-
-func _level_max() -> void:
-	var remaining := PROGRESSION.maximum_level() - GameManager.player_level
-	if remaining <= 0:
-		_notify("Đã đạt cấp tối đa (%d)." % PROGRESSION.maximum_level())
-		return
-	_level_up(remaining)
 
 
 func _grant_sp(amount: int) -> void:
@@ -288,9 +273,9 @@ func _restore_vitals() -> void:
 		_notify("Không tìm thấy nhân vật đang hoạt động.")
 		return
 	player.health = player.max_health
-	player.stamina = Player.MAX_STAMINA
+	player.stamina = player.max_stamina
 	player.stamina_exhausted = false
-	player.stamina_changed.emit(player.stamina, Player.MAX_STAMINA)
+	player.stamina_changed.emit(player.stamina, player.max_stamina)
 	player.rage = Player.MAX_RAGE
 	player.rage_changed.emit(player.rage, Player.MAX_RAGE)
 	_notify("Đã hồi đầy Máu và Mana.")

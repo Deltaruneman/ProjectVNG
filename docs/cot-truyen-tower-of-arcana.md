@@ -8,7 +8,7 @@
 
 Một cô bé đánh thức cuốn sách biết nói dưới đáy hố. Cả hai đi tìm đường về nhà. Cô bé học phép, cứu người và dần đủ mạnh để mang quyền năng của bốn vị thần. Suốt hành trình, người bạn giữ hộ cô từng phép thuật cũng đang ghi tên cô vào giữa một pháp trận hiến tế.
 
-**Phạm vi.** Tuyến do tác giả đặt ra đi từ lần thức tỉnh đến trận cuối với Cổ Thư. Bốn boss trấn tháp là những người hùng đã hấp thụ thần lực để đẩy lùi Incursion. Trong thân xác bất tử, họ dần hóa điên và biến chất. Tài liệu chọn một phương án xuyên suốt cho những phần còn để ngỏ, gồm quá khứ của người viết giao ước, sự biến chất của từng người mang thần lực, hai người gác Hư Không và cái kết. Các chi tiết ấy đang chờ duyệt. Tên gọi, lời thoại và hoạt cảnh mở đầu đến lúc vào bài tập B1 đã được cập nhật trong game. Những chương sau vẫn là kịch bản đề xuất, trừ các cảnh hiện có ghi ở mục 5.
+**Phạm vi.** Tuyến do tác giả đặt ra đi từ lần thức tỉnh đến trận cuối với Cổ Thư. Bốn boss trấn tháp là những người hùng đã hấp thụ thần lực để đẩy lùi Incursion. Trong thân xác bất tử, họ dần hóa điên và biến chất. Tài liệu chọn một phương án xuyên suốt cho những phần còn để ngỏ, gồm quá khứ của người viết giao ước, sự biến chất của từng người mang thần lực, hai người gác Hư Không và cái kết. Các chi tiết ấy đang chờ duyệt. Game đã có phim mở đầu và 17 hoạt cảnh từ Basement đến hết trận Orbit. Bản văn dưới đây giữ các chi tiết dàn dựng dài hơn. Mục 5 ghi rõ những gì đã vào game. Chương VI–VIII dành cho đợt có bản đồ và boss tương ứng.
 
 ## 1. Nhân vật và cách nói
 
@@ -256,17 +256,17 @@ Bốn vật kể chuyện vẫn đọc lại được độc lập. Lá thư k�
 
 ### Chương V · Tower of Gravity — Đừng buông tay
 
-Khi cô bé đặt trang giấy của Astral cạnh chiếc thìa ở Garden, hòn đá trên đĩa thứ ba rơi ngược lên trời. Nó đập vào mặt dưới một cầu thang đang treo phía trên khu vườn. Cầu thang hạ xuống.
+Sau khi hạ Astral, cô bé bước qua cổng thứ tư ở Garden. Một hòn đá rơi ngược lên trời. Khi hai người băng qua những cây cầu xoắn, Cổ Thư kể về bốn người đã nhận thần lực để đẩy lùi Incursion. Người giữ Trọng Lực từng đỡ cả một khu phố bằng hai tay.
 
 Các tầng nhà trong tháp đứng nghiêng quanh một quảng trường. Một quả chuông nằm ngang giữa trời. Trên tường là những vạch phấn ghi chiều cao trẻ em. Mọi hàng đều dừng ở cùng một ngày.
 
-Người giữ Trọng Lực vẫn giữ nguyên tư thế đưa tay đỡ mái nhà. Khi thấy cô bé, ông kéo cô về bên một vạch phấn thấp, ép chân cô dính xuống sàn.
+Đến Tâm Điểm Quỹ Đạo, cô bé nhìn thấy Orbit, người giữ Trọng Lực. Ông vẫn giữ nguyên tư thế đưa tay đỡ mái nhà. Khi thấy cô bé, ông kéo cô về bên một vạch phấn thấp, ép chân cô dính xuống sàn.
 
-> **Người giữ Trọng Lực** — Đứng ở đây. Nơi này chưa từng mất một đứa trẻ nào.
+> **Orbit** — Đứng sau vạch phấn. Ở đây chưa từng mất một đứa trẻ nào.
 >
 > **Cô bé** — Ông giữ họ ở đây bao lâu rồi?
 >
-> **Người giữ Trọng Lực** — Đến khi hết rung.
+> **Orbit** — Đến khi hết rung.
 >
 > **Cổ Thư** — Đất ngừng rung lâu rồi. Tay ông vẫn còn run.
 
@@ -274,13 +274,17 @@ Sau trận, lần đầu tiên quả chuông rơi xuống và ngân vang. Các n
 
 Sau lưng ông, bức phù điêu hiện ra đầy đủ. Bốn con người quỳ nhận thần lực. Phía sau là hàng dài người ký tên, người đứng đầu cầm một cuốn sách. Dưới cùng, hình bàn tay giống hệt vệt mực của cô bé ở B1.
 
-> **Cô bé** — Người cầm sách là cậu à?
+> **Cô bé** — Bốn người nhận thần lực… Còn người cầm sách kia là cậu à?
 >
 > **Cổ Thư** — Ừ. Tôi đã bảo họ cứ ký đi. Tôi sẽ đưa họ về.
 >
 > **Cô bé** — Vậy chúng ta quay lại đón họ đi.
+>
+> **Cổ Thư** — Về Garden trước nhé. Tôi có chuyện phải kể với cậu.
 
-Dấu Trọng Lực nhập vào sách. Lần đầu tiên, Cổ Thư không nhắc cô về lối thoát. Nó đề nghị xuống lại Basement, nơi người thứ tư từng đứng.
+Dấu Trọng Lực nhập vào sách. Người chơi mở rương và tự đi qua cổng phía bắc về Garden. Đây là điểm dừng của bản chơi hiện tại.
+
+**Đoạn nối dự kiến khi có The Void.** Ở Garden, Cổ Thư đề nghị xuống lại Basement, nơi người thứ tư từng đứng.
 
 ### Chương VI · Tower of Void — Người không còn tên
 
@@ -416,17 +420,17 @@ Trên trang đầu, cô vẽ một căn nhà. Cạnh đó là một khu vườn,
 
 ## 5. Đối chiếu với dự án và bàn giao
 
-Bảng dưới dựa trên các tệp đang có trong dự án. Cột bên phải dành cho đợt dựng truyện sau khi duyệt. Mã cảnh, tên tài nguyên, cờ lưu và điều kiện chiến đấu được giữ nguyên trong đợt chỉnh lời này.
+[Kịch bản 17 hoạt cảnh](../dialog/chapter_script.gd) ghi từng cảnh quay, nhân vật, lời thoại và thời lượng. [Trình phát](../dialog/chapter_film.gd) chạy tự động, cho phép bấm **Bỏ qua** hoặc **Esc**. [Phần hình 2D](../dialog/chapter_art.gd) dùng chuyển động theo thời gian và tài nguyên trong dự án. Riêng Space giữ phần dựng hình của tháp. Hết cảnh hoặc bỏ qua đều trả quyền điều khiển và đi đến cùng một mốc truyện.
 
-| Mốc | Hiện có và nguồn đối chiếu | Khi dựng truyện mới |
+| Mốc | Hiện có và nguồn đối chiếu | Giới hạn và mốc cần giữ |
 |---|---|---|
 | Tên và chân dung | [Menu](../ui/the_unknow_visuals.gd) dùng The Unknown. [foxy](../dialog/characters/foxy.dch), [mentor_book](../dialog/characters/mentor_book.dch) và [mushroom](../dialog/characters/mushroom.dch) hiện mang tên The Unknown, Cổ Thư và Bác làm vườn. | Giữ ID, hình và cách gọi ở mục 1. Sách không đọc tên hiển thị của cô bé thành tiếng. |
 | Mở đầu | [Trình phát phim](../dialog/opening_movie.gd) đưa người chơi đến bước chân đầu tiên. [B1](../levels/level_1/basement_story.gd) mở bài tập di chuyển khi hết phim hoặc bỏ qua. [Cú rơi](../dialog/forest_opening.gd), [lựa chọn](../dialog/timelines/possession.dtl) và [lời dẫn vào B1](../dialog/timelines/basement_practice.dtl) vẫn dùng cho bản dự phòng. | Giữ kín ý nghĩa thật của hình bàn tay. Chưa đưa lời thú nhận ở Garden vào cảnh này. |
-| Basement | [Tuyến B1–B3](../levels/level_1/basement_story.gd), [các cảnh xen](../dialog/arcana_story.gd) và [nhiệm vụ giải cứu](../scripts/b3_rescue_quest.gd) đã có. | Cài nhịp gõ, lính xương, cửa đá riêng. Giữ cổng Garden, Annex và khóa nhà giam độc lập với cửa The Void. Hồ sơ [phạm nhân số 67](../dialog/timelines/prison_notebook.dtl) là chất liệu cũ, không dùng làm lai lịch cô bé. |
-| Garden | [Cảnh gặp bác](../dialog/timelines/garden_arrival.dtl), [mua hạt](../dialog/timelines/seed_merchant.dtl) và [cảnh trước Time](../dialog/timelines/garden_before_castle.dtl) dùng chung nhân vật. | Thêm bốn chỗ ngồi. Giữ Garden là nơi về giữa các chương, có một cảnh riêng sau khi hầm sập. |
-| Tower of Time | [Thoại tại Castle](../levels/level_1/castle_story.gd) gắn Bringer of Death và NightBorne với các nút tên cũ. [Kết Chronos](../dialog/timelines/chronos_ending.dtl) vẫn kể cô bé ra rừng trong khi [luồng chuyển cảnh](../levels/level_1/castle_b2/summit_ending.gd) đưa cô về Garden. | Thay đoạn VN 33–39 bằng ký ức lặp và kiểm lại [hình minh họa](../dialog/story_sprites.gd). Tách biệt Basement B2 và Nội điện B2. Giữ phần thưởng Core of Cronos, cờ `castle_summit_chronos_defeated` và cổng Space. |
-| Tower of Space | Có [hai cảnh](../dialog/timelines/space_cinematics.dtl), [bốn ký ức](../dialog/timelines/space_memories.dtl) và [luồng trao thưởng](../levels/level_1/space_castle/space_cinematic.gd). | Làm rõ mười bảy năm, tính người của Astral và nguyên nhân ông mất kiểm soát. Đưa quy tắc đường cũ vào cảnh bắt buộc. Giữ Portal of Astral và `space_regent_defeated`. |
-| Tower of Gravity | Sau khi hạ Astral Regent, cổng thứ tư ở [Garden](../levels/level_1/garden.tscn) mở vào [Orbit](../levels/level_1/orbit.tscn). Người chơi vượt hai vách trọng lực và một đảo di động. Cả hai đầu đều có cổng về Garden. [Trụ hồi sinh](../scripts/checkpoint_registry.gd) ở phía tây. | Cảnh cầu thang, Người giữ Trọng Lực và thần lực thứ ba vẫn là đề xuất. |
+| Basement · 5 cảnh | [B1–B3](../levels/level_1/basement_story.gd) có ba lần chạm mặt boss, ba tiếng gõ cuối B1 và cánh cửa đá khi mở Annex. Chỉ đường ngắn gộp vào lúc chơi. | Cửa đá là manh mối. Cổng Garden, Annex và [nhiệm vụ giải cứu](../scripts/b3_rescue_quest.gd) vẫn độc lập. |
+| Garden · 1 cảnh | [Lần gặp bác làm vườn](../levels/level_1/garden_story.gd) dẫn từ luống cải đến bốn chỗ ngồi, chiếc xẻng và phần bánh của Cổ Thư. | Giữ [mua hạt](../dialog/timelines/seed_merchant.dtl). Bỏ đoạn ngắt trước khi vào Time. |
+| Tower of Time · 6 cảnh | [Gặp Bringer of Death và NightBorne](../levels/level_1/castle_story.gd), [chiếc xẻng và bản vẽ cửa](../dialog/arcana_story.gd), lần đếm trên cầu và [ký ức lặp lại](../levels/level_1/castle_b2/summit_ending.gd). | Bỏ kết giả ra rừng và danh đề giữa hành trình. Giữ trận Chronos, Core of Cronos, cờ `castle_summit_chronos_defeated`, lối về Garden và cổng Space. |
+| Tower of Space · 2 cảnh | [Lúc đến và chia tay Astral](../levels/level_1/space_castle/space_cinematic.gd) giải thích ba tiếng gõ và vì sao cô bé chưa thể đi thẳng về rừng. | Giữ [bốn ký ức tùy chọn](../dialog/timelines/space_memories.dtl), Portal of Astral và `space_regent_defeated`. |
+| Tower of Gravity · 3 cảnh | [Orbit](../levels/level_1/orbit.tscn) mở đầu bằng hòn đá rơi ngược. Qua [Khu II](../levels/level_1/orbit_observatory.tscn) và [Khu III](../levels/level_1/orbit_foundry.tscn) tới [Khu IV](../levels/level_1/orbit_sanctum.tscn). [Trước và sau trận](../levels/level_1/orbit_art/orbit_sanctum.gd) là vạch phấn, tiếng chuông và lời hứa trên phù điêu. | Orbit bắt đầu pha một sau cảnh. Khi boss tan biến, phát cảnh cuối rồi để người chơi nhận rương và đi về Garden. Ba dấu xuất hiện trong tranh. Chưa cấp kỹ năng Trọng Lực. |
 | The Void và kết | Chương VI–VIII là nội dung đề xuất. | Cần dựng đường đi, hai mini boss, Void, cảnh sụp hầm, Garden cuối, trận Cổ Thư và hậu cảnh. |
 | Thần lực | [Dữ liệu](../scripts/divine_powers.gd) có hai quyền năng, dùng một tại một thời điểm. [Pháp trận](../ui/divine_power_sigil.gd) khai báo ba vị trí nút. | Cần bốn vị trí ngoài cố định theo loại thần lực và một tâm chỉ phục vụ cốt truyện. Tránh gán nhầm quyền năng theo thứ tự nhặt. Tách trạng thái cốt truyện khỏi lựa chọn trang bị. |
 

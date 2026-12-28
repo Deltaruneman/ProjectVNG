@@ -9,7 +9,9 @@ const EXP_PER_POINT := 10
 const SKILL_POINTS_PER_LEVEL := 1
 const INITIAL_SKILL_POINTS := 1
 const FORMS := ["wind", "fire", "ice", "lightning"]
-const GROWTH_STEPS := 8
+const LAST_SP_LEVEL := 25
+const MANA_RANKS := 5
+const MANA_PER_RANK := 10.0
 const PASSIVE_RANKS := 3
 const UPGRADE_COSTS := {"z": 2, "x": 2, "c": 3}
 const UPGRADE_NAMES := {
@@ -27,10 +29,9 @@ static func tree_point_budget() -> int:
 		total += int(data.cost) * int(data.max)
 	for cost in UPGRADE_COSTS.values():
 		total += int(cost)
-	return total
+	return total + MANA_RANKS * int(definition("mana").cost)
 
-static func maximum_level() -> int:
-	return 1 + ceili(float(tree_point_budget() - INITIAL_SKILL_POINTS) / SKILL_POINTS_PER_LEVEL)
+
 # The order also determines the three positions in the book.
 const PASSIVES := {
 	"wind": {
@@ -55,12 +56,17 @@ const PASSIVES := {
 	},
 }
 
+static func _growth_steps(level: int) -> int:
+	# The last SP level is also the first double increment.
+	return maxi(0, level - 1) + maxi(0, level - LAST_SP_LEVEL + 1)
+
+
 static func health_growth(level: int) -> float:
-	return 0.5 * clampi(level - 1, 0, GROWTH_STEPS)
+	return 0.5 * _growth_steps(level)
+
 
 static func attack_growth(level: int) -> float:
-	var steps := clampi(level - 1, 0, GROWTH_STEPS)
-	return roundi(1 * steps) / 10.0
+	return _growth_steps(level) / 10.0
 
 
 # Retired nodes are recognized only to refund existing saves.
@@ -76,6 +82,8 @@ static func exp_to_next_level(level: int) -> int:
 	return 120 + maxi(0, level - 1) * 60
 
 static func definition(node_id: String) -> Dictionary:
+	if node_id == "mana":
+		return {"max": MANA_RANKS, "cost": 1}
 	var parts := node_id.split("_")
 	if parts.size() == 3 and parts[0] == "upgrade" and parts[1] in FORMS and UPGRADE_COSTS.has(parts[2]):
 		var base := "ultimate_%s_2" % parts[1] if parts[2] == "c" else "active_%s_%d" % [parts[1], 1 if parts[2] == "z" else 2]

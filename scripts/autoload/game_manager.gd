@@ -738,15 +738,13 @@ func award_experience(amount: int, source_id: String = "") -> bool:
 		collected_exp_points.append(source_id)
 	experience += amount
 	# EXP rewards never mint Gold; selling items is the income source.
-	while player_level < PROGRESSION.maximum_level() and experience >= exp_to_next_level():
+	while experience >= exp_to_next_level():
 		experience -= exp_to_next_level()
 		player_level += 1
-		var previous_points := skill_points
-		skill_points += PROGRESSION.SKILL_POINTS_PER_LEVEL
-		level_rewarded.emit(player_level, skill_points - previous_points)
+		var awarded := PROGRESSION.SKILL_POINTS_PER_LEVEL if player_level <= PROGRESSION.LAST_SP_LEVEL else 0
+		skill_points += awarded
+		level_rewarded.emit(player_level, awarded)
 		level_gained.emit(player_level)
-	if player_level >= PROGRESSION.maximum_level():
-		experience = 0
 	_publish_skill_progress()
 	save_game()
 	return true
@@ -798,8 +796,8 @@ func _restore_checkpoint_progress() -> void:
 	_clear_garden_lesson_hold()
 	if _checkpoint_progress.is_empty():
 		_checkpoint_progress = _capture_checkpoint_progress()
-	player_level = clampi(int(_checkpoint_progress.get("player_level", player_level)), 1, PROGRESSION.maximum_level())
-	experience = maxi(0, int(_checkpoint_progress.get("experience", experience))) if player_level < PROGRESSION.maximum_level() else 0
+	player_level = maxi(1, int(_checkpoint_progress.get("player_level", player_level)))
+	experience = maxi(0, int(_checkpoint_progress.get("experience", experience)))
 	skill_points = maxi(0, int(_checkpoint_progress.get("skill_points", skill_points)))
 	var checkpoint_spending: Variant = _checkpoint_progress.get("skill_spending", skill_spending)
 	if checkpoint_spending is Dictionary:
@@ -885,6 +883,14 @@ func is_skill_upgraded(skill_id: String) -> bool:
 		return false
 	var key := "c" if parts[0] == "ultimate" else ("z" if parts[2] == "1" else "x")
 	return int(skill_allocations.get("upgrade_%s_%s" % [parts[1], key], 0)) > 0
+
+
+func skill_visual_tier(skill_id: String) -> int:
+	if not is_skill_upgraded(skill_id):
+		return 1
+	if skill_id.begins_with("active_") and passive_rank(weapon_form, "focus") == PROGRESSION.PASSIVE_RANKS:
+		return 3
+	return 2
 
 
 func can_purchase_skill(node_id: String) -> bool:
@@ -1020,8 +1026,8 @@ func load_game() -> void:
 	checkpoint_id = str(data.get("checkpoint", ""))
 	var saved_flags: Variant = data.get("flags", {})
 	inventory.restore(data.get("inventory", {}))
-	player_level = clampi(int(data.get("player_level", 1)), 1, PROGRESSION.maximum_level())
-	experience = maxi(0, int(data.get("experience", 0))) if player_level < PROGRESSION.maximum_level() else 0
+	player_level = maxi(1, int(data.get("player_level", 1)))
+	experience = maxi(0, int(data.get("experience", 0)))
 	gold = maxi(0, int(data.get("gold", 50)))
 	var saved_spending: Variant = data.get("skill_spending", {})
 	skill_spending = saved_spending.duplicate(true) if saved_spending is Dictionary else {}

@@ -1,11 +1,13 @@
 extends Node3D
-## Gravity Shift Slide Puzzle: step on the 4 directional gravity tilt runes around the 5x5 board
-## to pull/push all floating Gravity Cores simultaneously until every core locks onto a gold socket.
+## A single pad transfers movement input to a close-up of the gravity board.
 
 signal solved
 
+const ART := preload("res://levels/level_1/orbit_art/gravity_art.gd")
+const CONTROLS := preload("res://levels/level_1/orbit_art/gravity_controls.gd")
 const ARCH := preload("res://levels/level_1/castle_b2/architecture.gd")
 const GVFX := preload("res://levels/level_1/orbit_art/gravity_vfx.gd")
+const TABLET := preload("res://levels/level_1/orbit_art/gravity_tablet.gd")
 const UI_FEEDBACK := preload("res://ui/ui_feedback.gd")
 
 const GRID_W := 5
@@ -18,26 +20,27 @@ const CELL := 1.45
 # 2 (3 Cores, 5 moves): DOWN -> RIGHT -> DOWN -> LEFT -> UP
 const PUZZLES := [
 	{
-		"name": "Giải đố Trọng lực I · Lõi Đơn",
+		"name": "Lõi đơn",
 		"pillars": [Vector2i(3, 0), Vector2i(2, 4), Vector2i(0, 3), Vector2i(1, 1)],
 		"starts": [Vector2i(0, 0)],
 		"goals": [Vector2i(1, 2)],
 	},
 	{
-		"name": "Giải đố Trọng lực II · Song Lõi",
+		"name": "Song lõi",
 		"pillars": [Vector2i(2, 0), Vector2i(0, 3), Vector2i(3, 3), Vector2i(4, 1), Vector2i(1, 2)],
 		"starts": [Vector2i(0, 0), Vector2i(4, 4)],
 		"goals": [Vector2i(1, 1), Vector2i(3, 2)],
 	},
 	{
-		"name": "Giải đố Trọng lực III · Tam Tinh Hợp Nhất",
+		"name": "Tam tinh hợp nhất",
 		"pillars": [Vector2i(0, 3), Vector2i(1, 1), Vector2i(3, 1), Vector2i(2, 1), Vector2i(1, 4)],
 		"starts": [Vector2i(0, 0), Vector2i(4, 0), Vector2i(2, 4)],
 		"goals": [Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2)],
 	},
 ]
 
-const DIRS := [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]
+const CORE_HEIGHT := 0.56
+const PAD_SIZE := 2.35
 
 var puzzle_index := 0
 var yaw_degrees := 0.0
@@ -46,12 +49,12 @@ var _goals: Array[Vector2i] = []
 var _starts: Array[Vector2i] = []
 var _cores: Array[Vector2i] = []
 var _core_nodes: Array[Sprite3D] = []
-var _goal_marks: Array[MeshInstance3D] = []
-var _pads: Array[Dictionary] = []
-var _reset_pos := Vector3.ZERO
+var _controls: CONTROLS
+var _player: Player
+var _previous_mouse := Input.MOUSE_MODE_VISIBLE
+var _pad_pos := Vector3.ZERO
+var _on_pad := false
 var _sliding := false
-var _armed_pad := -1
-var _reset_armed := false
 var _moves := 0
 var _clock := 0.0
 var _solved_flag := false
@@ -61,16 +64,9 @@ func setup(index: int, room_yaw_deg := 0.0) -> void:
 	puzzle_index = clampi(index, 0, PUZZLES.size() - 1)
 	yaw_degrees = room_yaw_deg
 	var cfg: Dictionary = PUZZLES[puzzle_index]
-	_pillars.clear()
-	for p: Vector2i in cfg.pillars:
-		_pillars.append(p)
-	_goals.clear()
-	for g: Vector2i in cfg.goals:
-		_goals.append(g)
-	_starts.clear()
-	for s: Vector2i in cfg.starts:
-		_starts.append(s)
-
+	_pillars.assign(cfg.pillars)
+	_goals.assign(cfg.goals)
+	_starts.assign(cfg.starts)
 	_build_board()
 	_reset_cores(false)
 
@@ -82,73 +78,40 @@ func _cell_local(grid: Vector2i) -> Vector3:
 
 
 func _build_board() -> void:
-	var board_span := float(GRID_W) * CELL + 0.6
-	# Recessed dark obsidian puzzle platform with glowing violet border
-	ARCH.box(self, Vector3(0.0, 0.02, 0.0), Vector3(board_span, 0.06, board_span), Color("1f1436"))
-	var rim := GVFX.mark(self, global_position, Vector2(board_span, board_span), false, GVFX.PULL_COLOR)
-	rim.reparent(self, true)
-	rim.mesh.material.set_shader_parameter("progress", 0.35)
+	var span := GRID_W * CELL + 0.2
+	ARCH.box(self, Vector3.UP * 0.03, Vector3(span, 0.06, span), Color("1c1233"))
+	for x in GRID_W:
+		for y in GRID_H:
+			var cell := Vector2i(x, y)
+			var pos := _cell_local(cell)
+			var goal := _goals.has(cell)
+			var piece := ART.Piece.SOCKET if goal else ART.Piece.TILE
+			var tile := ART.place(self, piece, pos + Vector3.UP * 0.08, CELL)
+			if not goal:
+				tile.modulate = Color("b7aed1")
+			if _pillars.has(cell):
+				ART.place(self, ART.Piece.PILLAR, pos + Vector3.UP * 0.59, CELL * 0.94)
+	for start in _starts:
+		var pos := _cell_local(start) + Vector3.UP * CORE_HEIGHT
+		_core_nodes.append(ART.place(self, ART.Piece.CORE, pos, CELL * 0.68))
 
-	# Subtle grid tiles
-	for gx in GRID_W:
-		for gz in GRID_H:
-			var tile_col := Color("332354") if (gx + gz) % 2 == 0 else Color("291b45")
-			ARCH.box(self, _cell_local(Vector2i(gx, gz)) + Vector3(0.0, 0.05, 0.0), Vector3(CELL - 0.14, 0.04, CELL - 0.14), tile_col)
+	# The second chamber is approached from the north, the others from the east.
+	_pad_pos = Vector3(0, 0, -5.35) if puzzle_index == 1 else Vector3(5.35, 0, -1 if puzzle_index == 0 else 0)
+	var pad := ART.place(self, ART.Piece.PAD, _pad_pos + Vector3.UP * 0.06, PAD_SIZE)
+	pad.name = "ControlPad"
+	_pad_label(_pad_pos + Vector3.UP * 1.95, "Điều khiển", GVFX.PUSH_COLOR)
+	var tablet := TABLET.new()
+	tablet.name = "GravityTablet"
+	tablet.setup(puzzle_index)
+	tablet.position = Vector3(-4.8, 0, -5.0) if puzzle_index == 1 else Vector3(5.0, 0, -5.0)
+	tablet.rotation.y = deg_to_rad(yaw_degrees)
+	add_child(tablet)
 
-	# Basalt obstacle pillars on the board
-	for p in _pillars:
-		var pos := _cell_local(p)
-		ARCH.box(self, pos + Vector3(0.0, 0.65, 0.0), Vector3(CELL * 0.72, 1.3, CELL * 0.72), Color("523d73"))
-		ARCH.box(self, pos + Vector3(0.0, 1.32, 0.0), Vector3(CELL * 0.78, 0.12, CELL * 0.78), Color("e6b05c"))
-
-	# Goal sockets (glowing gold rings)
-	for g in _goals:
-		var pos := _cell_local(g)
-		var ring := GVFX.mark(self, global_position + pos, Vector2.ONE * (CELL * 0.92), true, GVFX.GOLD_COLOR)
-		ring.reparent(self, true)
-		ring.mesh.material.set_shader_parameter("progress", 0.85)
-		_goal_marks.append(ring)
-
-	# Floating Gravity Core orbs
-	for i in _starts.size():
-		var orb := GVFX.meteor_sprite(self, 1, global_position + _cell_local(_starts[i]) + Vector3.UP * 0.95, 1.35)
-		orb.position = _cell_local(_starts[i]) + Vector3.UP * 0.95
-		var glow := OmniLight3D.new()
-		glow.light_color = Color("54dbfa")
-		glow.light_energy = 1.9
-		glow.omni_range = 4.2
-		glow.shadow_enabled = false
-		glow.set_meta("light_boosted", true)
-		orb.add_child(glow)
-		_core_nodes.append(orb)
-
-	# Four directional gravity-shift pads placed outside the 5x5 board
-	var pad_dist := board_span * 0.5 + 1.45
-	for i in 4:
-		var d: Vector2i = DIRS[i]
-		var local_pos := Vector3(float(d.x) * pad_dist, 0.0, float(d.y) * pad_dist)
-		var pad_col := GVFX.PUSH_COLOR if i % 2 == 0 else GVFX.PULL_COLOR
-		var mark := GVFX.mark(self, global_position + local_pos, Vector2.ONE * 1.95, true, pad_col)
-		mark.reparent(self, true)
-		mark.mesh.material.set_shader_parameter("progress", 0.55)
-		var arrow := _screen_arrow_for(d)
-		var lbl := _pad_label(local_pos + Vector3.UP * 0.65, arrow, pad_col)
-		_pads.append({"dir": d, "pos": local_pos, "mark": mark, "label": lbl})
-
-	# Reset pad in a corner clear of the 4 directional pads
-	_reset_pos = Vector3(pad_dist * 0.86, 0.0, pad_dist * 0.86)
-	var reset_mark := GVFX.mark(self, global_position + _reset_pos, Vector2.ONE * 1.6, true, GVFX.DANGER_COLOR)
-	reset_mark.reparent(self, true)
-	reset_mark.mesh.material.set_shader_parameter("progress", 0.5)
-	_pad_label(_reset_pos + Vector3.UP * 0.6, "↺ Đặt lại", Color("ff9fb8"))
-
-
-func _screen_arrow_for(world_dir: Vector2i) -> String:
-	# Label each pad with the arrow direction as seen on the rotated screen!
-	var v := Vector2(float(world_dir.x), float(world_dir.y)).rotated(-deg_to_rad(yaw_degrees))
-	if absf(v.x) > absf(v.y):
-		return "→ Đẩy phải" if v.x > 0.0 else "← Đẩy trái"
-	return "↓ Đẩy xuống" if v.y > 0.0 else "↑ Đẩy lên"
+	_controls = CONTROLS.new()
+	add_child(_controls)
+	_controls.shifted.connect(_shift)
+	_controls.reset_requested.connect(_reset_cores)
+	_controls.exit_requested.connect(_leave)
 
 
 func _pad_label(local_pos: Vector3, caption: String, color: Color) -> Label3D:
@@ -165,16 +128,14 @@ func _pad_label(local_pos: Vector3, caption: String, color: Color) -> Label3D:
 
 
 func _reset_cores(animated := true) -> void:
-	_cores.clear()
+	if _sliding or _solved_flag:
+		return
+	_cores.assign(_starts)
 	_moves = 0
-	for i in _starts.size():
-		_cores.append(_starts[i])
-		var dest := _cell_local(_starts[i]) + Vector3.UP * 0.95
-		if animated and is_instance_valid(_core_nodes[i]):
-			var tw := create_tween()
-			tw.tween_property(_core_nodes[i], "position", dest, 0.25).set_trans(Tween.TRANS_QUAD)
-		elif is_instance_valid(_core_nodes[i]):
-			_core_nodes[i].position = dest
+	if animated:
+		_animate_cores()
+	else:
+		_controls.refresh(0, _cores.size(), 0)
 
 
 func _is_blocked(cell: Vector2i, skip_idx: int) -> bool:
@@ -211,11 +172,15 @@ func _shift(dir: Vector2i) -> void:
 	if not moved:
 		return
 	_moves += 1
+	_animate_cores()
+
+
+func _animate_cores() -> void:
 	_sliding = true
 	UI_FEEDBACK.play(self, "page_open", 1.15, -6.0)
-	var tw := create_tween().set_parallel(true)
+	var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
 	for i in _cores.size():
-		var dest := _cell_local(_cores[i]) + Vector3.UP * 0.95
+		var dest := _cell_local(_cores[i]) + Vector3.UP * CORE_HEIGHT
 		tw.tween_property(_core_nodes[i], "position", dest, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.chain().tween_callback(_on_slide_finished)
 
@@ -229,8 +194,10 @@ func _on_slide_finished() -> void:
 			locked += 1
 		if is_instance_valid(_core_nodes[i]):
 			_core_nodes[i].modulate = Color("ffe885") if on_goal else Color.WHITE
+	_controls.refresh(locked, _cores.size(), _moves)
 	if locked == _cores.size():
 		_solved_flag = true
+		_leave()
 		GVFX.slam(get_parent(), global_position, 7.2, GVFX.GOLD_COLOR, 0.65)
 		GVFX.burst(get_parent(), global_position, 7.6, GVFX.PULL_COLOR)
 		UI_FEEDBACK.play(self, "level_up", 1.05, -4.0)
@@ -240,47 +207,49 @@ func _on_slide_finished() -> void:
 		fade.tween_callback(queue_free)
 
 
-func update_player(world_pos: Vector3, delta: float) -> String:
+func _enter(actor: Player) -> void:
+	_player = actor
+	_player.start_talk()
+	_previous_mouse = Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().paused = true
+	_controls.show()
+	UI_FEEDBACK.play(self, "page_open", 1.02, -6.0)
+
+
+func _leave() -> void:
+	if not _controls.visible:
+		return
+	_controls.hide()
+	if is_instance_valid(_player):
+		_player.finish_talk()
+	_player = null
+	Input.mouse_mode = _previous_mouse
+	get_tree().paused = false
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(_controls):
+		_leave()
+
+
+func update_player(actor: Player, delta: float) -> String:
 	_clock += delta
-	for i in _core_nodes.size():
-		if is_instance_valid(_core_nodes[i]) and not _sliding:
-			var base := _cell_local(_cores[i])
-			_core_nodes[i].position.y = 0.95 + 0.10 * sin(_clock * 3.8 + float(i) * 1.4)
-			_core_nodes[i].position.x = base.x
-			_core_nodes[i].position.z = base.z
+	if not _sliding:
+		for i in _core_nodes.size():
+			_core_nodes[i].position.y = CORE_HEIGHT + 0.06 * sin(_clock * 3.8 + float(i) * 1.4)
 
-	if _solved_flag:
-		return "Lõi trọng lực đã khớp!"
-
-	var local_p := world_pos - global_position
-	var flat_p := Vector2(local_p.x, local_p.z)
-
-	# Check directional tilt pads (re-arm only after stepping off the pad)
-	var touching_pad := -1
-	for i in _pads.size():
-		var pad_pos: Vector3 = _pads[i].pos
-		if flat_p.distance_to(Vector2(pad_pos.x, pad_pos.z)) <= 1.05:
-			touching_pad = i
-			break
-	if touching_pad != -1 and touching_pad != _armed_pad and not _sliding:
-		_armed_pad = touching_pad
-		var pad_dir: Vector2i = _pads[touching_pad].dir
-		GVFX.burst(self, global_position + _pads[touching_pad].pos, 2.6, GVFX.PUSH_COLOR)
-		_shift(pad_dir)
-	elif touching_pad == -1:
-		_armed_pad = -1
-
-	# Check Reset pad
-	var on_reset := flat_p.distance_to(Vector2(_reset_pos.x, _reset_pos.z)) <= 0.95
-	if on_reset and not _reset_armed and not _sliding:
-		_reset_armed = true
-		_reset_cores(true)
-	elif not on_reset:
-		_reset_armed = false
+	var offset := to_local(actor.global_position) - _pad_pos
+	var inside := maxf(absf(offset.x), absf(offset.z)) <= PAD_SIZE * 0.5
+	if not inside:
+		_on_pad = false
+	elif not _on_pad and not _solved_flag and actor.is_on_floor() and actor.can_interact():
+		_on_pad = true
+		_enter(actor)
 
 	var matched := 0
 	for c in _cores:
 		if _goals.has(c):
 			matched += 1
 	var cfg: Dictionary = PUZZLES[puzzle_index]
-	return "%s · Đã khớp %d/%d lõi · Bước lên ấn mũi tên để nghiêng trọng lực" % [str(cfg.name), matched, _cores.size()]
+	return "%s · Khớp %d/%d" % [str(cfg.name), matched, _cores.size()]

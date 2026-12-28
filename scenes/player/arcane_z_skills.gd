@@ -99,7 +99,7 @@ class _WindVortex extends Node3D:
 		_upgraded = up
 		_radius = 4.5 if up else 3.4
 		_life = 2.1 if up else 1.6
-		var funnel := CORE.make_pixelfx_sprite("wind/wind-vortex", _radius * 1.45, 1.5, true, true, Color.WHITE, true)
+		var funnel := CORE.make_pixelfx_sprite(BattleFX.skill_effect("wind", "z", "wind/wind-vortex"), _radius * 1.45, 1.5, true, true, Color.WHITE, true)
 		if funnel != null:
 			funnel.position.y = 0.06
 			add_child(funnel)
@@ -162,7 +162,7 @@ class _FireMagmaSigil extends Node3D:
 		_damage = dmg
 		_upgraded = up
 		_radius = 3.6 if up else 3.0
-		var sigil := CORE.make_ground_pixelfx_sprite("fire/magma-sigil", _radius * 2.0, 1.6, true)
+		var sigil := CORE.make_ground_pixelfx_sprite(BattleFX.skill_effect("fire", "z", "fire/magma-sigil"), _radius * 2.0, 1.6, true)
 		if sigil != null:
 			sigil.position.y = 0.06
 			add_child(sigil)
@@ -253,7 +253,7 @@ class _IceCrystalPillar extends StaticBody3D:
 		col_shape.position.y = 0.9
 		add_child(col_shape)
 
-		var crystal := CORE.make_pixelfx_sprite("ice/ice-crystal", 2.9, 1.35, true, true, Color.WHITE, true)
+		var crystal := CORE.make_pixelfx_sprite(BattleFX.skill_effect("ice", "z", "ice/ice-crystal"), 2.9, 1.35, true, true, Color.WHITE, true)
 		if crystal != null:
 			crystal.position.y = 0.06
 			add_child(crystal)
@@ -327,7 +327,7 @@ class _LightningVoltaicRod extends Node3D:
 		_upgraded = up
 		_life = 5.5 if up else 4.5
 		add_to_group("arcane_lightning_rods")
-		var coil := CORE.make_pixelfx_sprite("lightning/tesla-coil", 4.2, 1.4, true, true, Color.WHITE, true)
+		var coil := CORE.make_pixelfx_sprite(BattleFX.skill_effect("lightning", "z", "lightning/tesla-coil"), 4.2, 1.4, true, true, Color.WHITE, true)
 		if coil != null:
 			coil.position.y = 0.06
 			add_child(coil)

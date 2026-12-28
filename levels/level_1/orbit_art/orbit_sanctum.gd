@@ -42,6 +42,8 @@ func _ready() -> void:
 		boss.singularity_changed.connect(_set_singularity)
 
 	super._ready()
+	if _cleared:
+		$ArcanaStory.queue_scene("orbit_ending")
 	for layer in [get_node_or_null("Player/Hud/EnemyIndicatorLayer"), get_node_or_null("Hud/EnemyIndicatorLayer")]:
 		if layer:
 			layer.hide()
@@ -213,6 +215,10 @@ func _victory() -> void:
 	_reward(CLEAR, ARENA_CENTER)
 	_spawn_victory_exit()
 	hint.text = "Orbit đã bị đánh bại · Mở rương và về Garden phía bắc"
+	# Finish the existing defeat pose before pausing the world for the last page.
+	await boss.tree_exited
+	if is_inside_tree() and not GameManager.is_changing():
+		$ArcanaStory.queue_scene("orbit_ending")
 
 
 func _physics_process(_delta: float) -> void:
@@ -227,6 +233,9 @@ func _physics_process(_delta: float) -> void:
 	hint.position.y = 40
 	if not _cleared and is_instance_valid(boss):
 		if not boss.active and p.z < 8.4 and Vector2(p.x, p.z).length() < ARENA_RADIUS - 0.8 and player.is_on_floor():
+			if not GameManager.flags.get("story_orbit_intro", false):
+				$ArcanaStory.queue_scene("orbit_intro")
+				return
 			_set_lock(true)
 			boss.begin(player)
 		if boss.active:

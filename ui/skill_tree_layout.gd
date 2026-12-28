@@ -4,6 +4,7 @@ const ART := preload("res://ui/arcana_theme.gd")
 const POWERS := preload("res://scripts/divine_powers.gd")
 var _divine_selection := ""
 var _divine_list: VBoxContainer
+var _divine_note: Label
 
 const SKILL_TEXT := preload("res://ui/skill_descriptions.gd")
 const TREE_GRAPH := preload("res://ui/skill_tree_graph.gd")
@@ -27,7 +28,7 @@ const BOOK_OPEN_FRAME := Rect2(816.0, 544.0, 272.0, 272.0)
 const BOOK_DESIGN_SIZE := Vector2(1088.0, 1088.0)
 const BOOK_ART_SIZE := Vector2(984.0, 732.0)
 const BOOK_PIVOT := Vector2(544.0, 702.0)
-const INK := Color("513b2b")
+const INK := Color("491f14")
 const FOLIO := preload("res://ui/skill_tree_folio.gd")
 const SKILL_ICON_ROOT := "res://assets/ui/skill_icons_v1/"
 const LEGACY_SKILL_ICON_ROOT := "res://assets/sprites/Pixel_Skill_Spell_Icons_v1.0/PNG/32x32/"
@@ -82,7 +83,7 @@ const SKILL_DESCRIPTIONS := {
 	"Cái Chết Tựa Cơn Gió": "Tuyệt kỹ diện rộng; tăng tốc độ di chuyển.",
 	"Trăng Tối": "Trong 3,6 giây, lướt vòng quanh địch gần con trỏ trong tầm, gây sát thương và làm chậm kẻ địch trên đường đi. Miễn sát thương khi thi triển; kết thúc sẽ hồi các kỹ năng Phong đã mở khóa.",
 	"Hỏa Kiếm": "Tuyệt kỹ lửa gây sát thương diện rộng và cháy 5 sát thương mỗi giây trong 1 giây.",
-	"Hỏa Thần Giáng Lâm": "Triệu hồi Hỏa thần phía sau, tăng sát thương và đấm cùng người chơi. Mỗi đòn thường mất 5% HP tối đa; hết khi còn 10% HP hoặc sau 10 giây.",
+	"Hỏa Thần Giáng Lâm": "Hỏa thần tăng sát thương và đấm cùng bạn trong 10 giây. Mỗi đòn thường tiêu hao 5% HP tối đa. Khi HP còn 10% hoặc thấp hơn, chiêu vẫn tiếp tục và không trừ thêm máu.",
 	"Chân Băng": "Đóng băng và gây sát thương kẻ địch quanh bạn.",
 	"Kỷ Băng Hà": "Đóng băng kẻ địch toàn khu vực và gây sát thương băng.",
 	"Tâm Bão": "Gây sát thương Lôi liên tục lên kẻ địch gần người chơi trong 2 giây.",
@@ -121,7 +122,6 @@ var _tab := "weapon"
 var _offer_focus := ""
 var _arcana_selection := ""
 var _arcana_destination := -1
-var _book_serif: Font
 var _book_title: Label
 var _folio_hint: Label
 var _arcana_lines: HBoxContainer
@@ -133,7 +133,7 @@ var _book_art: TextureRect
 var _book_close: Button
 var _page_content: Control
 var _portrait_paper: Panel
-var _folio: Control
+var _folio: FOLIO
 var _description_scroll: ScrollContainer
 var _transition: TextureRect
 var _transition_atlas: AtlasTexture
@@ -628,7 +628,7 @@ func _build() -> void:
 	_shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_shade)
-	ART.add_background(_shade,0.8)
+	ART.add_background(_shade, 0.27)
 
 	_book_body = Control.new()
 	_book_body.name = "Spellbook"
@@ -642,6 +642,7 @@ func _build() -> void:
 	book_atlas.region = BOOK_OPEN_FRAME
 	book_atlas.filter_clip = true
 	_book_art.texture = book_atlas
+	_book_art.material = FOLIO.paper()
 	_book_body.add_child(_book_art)
 
 	_page_content = Control.new()
@@ -651,7 +652,6 @@ func _build() -> void:
 	_book_body.add_child(_page_content)
 	_folio = FOLIO.new()
 	_folio.size = BOOK_DESIGN_SIZE
-	_page_content.add_child(_folio)
 	_portrait_paper = Panel.new()
 	_portrait_paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_portrait_paper.size = Vector2(448, 1016)
@@ -663,7 +663,9 @@ func _build() -> void:
 	parchment.set_corner_radius_all(14)
 	_portrait_paper.add_theme_stylebox_override("panel", parchment)
 	_portrait_paper.hide()
+	_portrait_paper.material = FOLIO.paper(true)
 	_page_content.add_child(_portrait_paper)
+	_page_content.add_child(_folio)
 
 	var drag_handle := Control.new()
 	drag_handle.name = "BookDragHandle"
@@ -688,11 +690,10 @@ func _build() -> void:
 	imprint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	imprint.name = "Imprint"
 	left.add_child(imprint)
-	var title := _label("Cổ thư kỹ năng", 32, INK)
+	var title := _label("Cổ Thư", 38, INK)
 	_book_title = title
 	var serif := preload("res://ui/ui_fonts.gd").TITLE
 	title.add_theme_font_override("font", serif)
-	_book_serif = serif
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	left.add_child(title)
 	_balance_label = _label("", 14, Color("5a4028"))
@@ -703,7 +704,7 @@ func _build() -> void:
 	_progress.show_percentage = false
 	_progress.max_value = 100.0
 	_progress.add_theme_stylebox_override("background", _progress_style(Color("c9b181")))
-	_progress.add_theme_stylebox_override("fill", _progress_style(Color("8e5d28")))
+	_progress.add_theme_stylebox_override("fill", _progress_style(Color("852d1e")))
 	left.add_child(_progress)
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 6)
@@ -731,16 +732,16 @@ func _build() -> void:
 	_description_meta_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_description_meta_box.visible = false
 	var meta_style := StyleBoxFlat.new()
-	meta_style.bg_color = Color("e3cfa2")
+	meta_style.bg_color = Color("f9e4ad70")
 	meta_style.border_color = Color("a67c46")
 	meta_style.set_border_width_all(1)
-	meta_style.set_corner_radius_all(5)
+	meta_style.set_border_width(SIDE_LEFT, 4)
 	meta_style.content_margin_left = 10.0
 	meta_style.content_margin_right = 10.0
 	meta_style.content_margin_top = 4.0
 	meta_style.content_margin_bottom = 4.0
 	_description_meta_box.add_theme_stylebox_override("panel", meta_style)
-	_description_meta = _label("", 13, Color("683f1a"))
+	_description_meta = _label("", 13, Color("54260e"))
 	_description_meta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_description_meta_box.add_child(_description_meta)
 	left.add_child(_description_meta_box)
@@ -751,7 +752,7 @@ func _build() -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_style_parchment_scrollbar(scroll)
 	left.add_child(scroll)
-	_description_body = _label("", 15, Color("4b3725"))
+	_description_body = _label("", 17, Color("382014"))
 	_description_body.add_theme_constant_override("line_spacing", 3)
 	_description_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_description_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -763,10 +764,15 @@ func _build() -> void:
 	_arcana_lines = HBoxContainer.new()
 	_arcana_lines.add_theme_constant_override("separation", 10)
 	description_column.add_child(_arcana_lines)
+	_divine_note = _label("", 20, Color("7b2b1a"))
+	_divine_note.add_theme_font_override("font", serif)
+	_divine_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_divine_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	left.add_child(_divine_note)
 	_confirm_button = Button.new()
 	_confirm_button.custom_minimum_size.y = 38.0
 	_confirm_button.add_theme_font_size_override("font_size", 14)
-	_style_book_button(_confirm_button)
+	_style_book_button(_confirm_button, true)
 	_confirm_button.visible = true
 	_confirm_button.disabled = true
 	_confirm_button.text = "CHỌN KỸ NĂNG"
@@ -789,7 +795,7 @@ func _build() -> void:
 	close.custom_minimum_size = Vector2(0.0, 36.0)
 	close.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	close.add_theme_font_size_override("font_size", 14)
-	_style_book_button(close)
+	_style_book_button(close, true)
 	close.pressed.connect(func() -> void: set_open(false))
 	footer.add_child(close)
 
@@ -819,9 +825,11 @@ func _build() -> void:
 	_transition_atlas = AtlasTexture.new()
 	_transition_atlas.filter_clip = true
 	_transition.texture = _transition_atlas
+	_transition.material = FOLIO.paper(false, true)
 	_transition.visible = false
 	_book_body.add_child(_transition)
 	_book_close = ART.close_button(set_open.bind(false), "")
+	_book_close.custom_minimum_size = Vector2(38, 36)
 	add_child(_book_close)
 	_input_shield = Control.new()
 	_input_shield.name = "MovingPageInputShield"
@@ -874,27 +882,32 @@ func _add_tab(parent: HBoxContainer, tab_id: String, label_text: String) -> void
 
 
 func _style_codex_tab(button: Button, active: bool) -> void:
-	ART.style_tab(button, active, 4)
-	if active:
-		# Lift label slightly above the ornamental jewel at the bottom center of tab-active.png.
-		for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-			var base_box := button.get_theme_stylebox(state) as StyleBoxTexture
-			if base_box != null:
-				var lifted := base_box.duplicate() as StyleBoxTexture
-				lifted.content_margin_top = 2.0
-				lifted.content_margin_bottom = 8.0
-				button.add_theme_stylebox_override(state, lifted)
-	button.add_theme_font_size_override("font_size", 12)
-	if active:
-		for state in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color", "font_disabled_color"]:
-			button.add_theme_color_override(state, Color("24140a"))
-		button.add_theme_color_override("font_outline_color", Color("f7e4b6"))
-		button.add_theme_constant_override("outline_size", 1)
-	else:
-		for state in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color", "font_disabled_color"]:
-			button.add_theme_color_override(state, Color("f3e8d2"))
-		button.add_theme_color_override("font_outline_color", Color("1c1024"))
-		button.add_theme_constant_override("outline_size", 1)
+	preload("res://ui/ui_feedback.gd").attach_button(button, {"click_sound": "tab", "hover_scale": 1.02})
+	_style_codex_button(button, active)
+	button.add_theme_font_size_override("font_size", 13)
+
+
+func _style_codex_button(button: Button, dark: bool) -> void:
+	for state: String in ["normal", "pressed", "hover_pressed", "hover", "disabled", "focus"]:
+		var box := StyleBoxFlat.new()
+		var hot := state in ["hover", "hover_pressed"]
+		var filled := dark and state != "disabled"
+		box.bg_color = Color("6d201a") if filled else Color("f5db9b66")
+		if hot:
+			box.bg_color = Color("913821") if filled else Color("ffe3a9bc")
+		box.border_color = Color("b98945") if filled else Color("8e5529")
+		box.set_border_width_all(1)
+		box.border_width_bottom = 3 if filled else 2
+		box.set_corner_radius_all(5)
+		box.corner_detail = 1
+		if state == "focus":
+			box.draw_center = false
+			box.border_color = Color("eaa73e")
+			box.set_border_width_all(2)
+		button.add_theme_stylebox_override(state, box)
+		var key := "font_color" if state == "normal" else "font_" + state + "_color"
+		button.add_theme_color_override(key, Color("ffe4a5") if filled else INK)
+	button.add_theme_constant_override("outline_size", 0)
 
 
 func _style_parchment_scrollbar(scroll: ScrollContainer) -> void:
@@ -930,7 +943,7 @@ func _stack_pages(stacked: bool) -> void:
 	var left := _page_content.get_node("LeftPage") as VBoxContainer
 	var right := _page_content.get_node("RightPage") as VBoxContainer
 	_portrait_paper.visible = stacked
-	_folio.visible = not stacked
+	_folio.stacked = stacked
 	_page_content.get_node("BookDragHandle").visible = not stacked
 	_book_art.visible = not stacked
 	_page_number.visible = not stacked
@@ -1015,6 +1028,7 @@ func _refresh() -> void:
 	if _tab=="divine" and POWERS.owned().is_empty(): _tab="weapon"
 	var divine := _tab=="divine"
 	_divine_list.visible=divine
+	_divine_note.visible = divine
 	_description_title.visible=not divine
 	_description_scroll.visible=not divine
 	_balance_label.visible=not divine
@@ -1046,20 +1060,12 @@ func _refresh() -> void:
 	_book_art.modulate = Color("b9a2ef") if violet else Color.WHITE
 	_transition.modulate = _book_art.modulate
 	_shade.color = Color(0.055, 0.025, 0.12, 0.92) if violet else Color(0.055, 0.038, 0.028, 0.9)
-	_book_title.text = "Cổ thư ấn chú" if violet else "Cổ thư kỹ năng"
-	if violet:
-		_book_title.add_theme_font_override("font", _book_serif)
-		_chapter_title.add_theme_font_override("font", _book_serif)
-	else:
-		_book_title.add_theme_font_override("font", _book_serif)
-		_chapter_title.add_theme_font_override("font", _book_serif)
+	_book_title.text = "Cổ thư ấn chú" if violet else "Cổ Thư"
 	_folio_hint.text = "◈ Chọn ấn · Chọn dòng · Xác nhận" if violet else "Cuộn: thu / phóng · Chuột trái/giữa: kéo"
 	_reset_trigger_button.visible = not violet and not divine
 	if divine:
 		_confirm_button.visible=false
-		_chapter_title.text="III · Thần lực"
 		_page_number.text="— TRANG 5–6 · PHẦN III —"
-		_folio_hint.text="Một Thần lực đồng hành"
 		preload("res://ui/divine_power_page.gd").build(self)
 	elif violet:
 		_build_arcana_page()
@@ -1097,6 +1103,19 @@ func _build_weapon_tree() -> void:
 	var form_color: Color = selected_form.color
 	var form_position := Vector2(0.50, 0.81)
 	_make_node(graph, form_position, current_form.substr(0, 1).to_upper(), str(selected_form.short), "ĐÃ CHỌN", form_color, false, true, true, str(selected_form.name), Callable(), _skill_icon_path("form_" + current_form))
+	var mana_pos := Vector2(0.20, 0.81)
+	var mana_rank := int(GameManager.skill_allocations.get("mana", 0))
+	var mana_cap := GameManager.PROGRESSION.MANA_RANKS
+	var mana_color := Color("70cafa")
+	var per_rank := int(GameManager.PROGRESSION.MANA_PER_RANK)
+	var mana_hint := "Nguồn Mana\n+%d Mana tối đa mỗi bậc.\nHiện tại +%d Mana · Tối đa +%d.\nMỗi bậc tốn 1 SP." % [per_rank, mana_rank * per_rank, mana_cap * per_rank]
+	graph.add_link(form_position, mana_pos, mana_color, mana_rank > 0)
+	var buy_mana := func() -> void: GameManager.spend_skill_point("mana")
+	var mana := _make_node(graph, mana_pos, "", "Mana", "%d/%d" % [mana_rank, mana_cap], mana_color,
+			GameManager.can_purchase_skill("mana"), mana_rank > 0, false, mana_hint, buy_mana,
+			STAT_ICON_ROOT + "stat_mana.svg", false, "NÂNG MANA · 1 SP")
+	mana.set_meta("passive_id", "mana")
+	mana.set_meta("upgrade_pending", mana_rank < mana_cap)
 	var active_names: Array = ACTIVE_SKILLS[current_form]
 	var short_names: Array = ACTIVE_SHORT_NAMES[current_form]
 	var active_positions: Array[Vector2] = [Vector2(0.50, 0.50), Vector2(0.80, 0.50)]
@@ -1123,6 +1142,8 @@ func _build_weapon_tree() -> void:
 		var locked := not GameManager.skill_allocations.has(GameManager.PROGRESSION.definition(id).requires)
 		var cost := "Tối đa" if rank >= cap else "1 SP mỗi bậc"
 		var hint := "%s · %d/%d\n%s\n%s" % [info[0], rank, cap, info[2], cost]
+		if key == "focus":
+			hint += "\nĐạt 3/3 để mở hiệu ứng dạng 3 cho Z và X đã nâng cấp."
 		if locked and key != "surge":
 			hint += "\nCần học Z."
 		var parent: Vector2 = points[0] if key == "surge" else active_positions[0]
@@ -1149,6 +1170,8 @@ func _add_skill_node(graph: SkillTreeGraph, position: Vector2, skill_id: String,
 	var definition := GameManager.PROGRESSION.definition(skill_id)
 	var player := get_tree().get_first_node_in_group("player") as Player
 	description = SKILL_TEXT.describe(skill_id, player)
+	if upgraded and not ultimate:
+		description += "\nHiệu ứng dạng %d/3 · Dạng 3 cần %s bậc 3." % [GameManager.skill_visual_tier(skill_id), GameManager.PROGRESSION.PASSIVES[form].focus[0]]
 	if not upgraded:
 		description += "\n\nNâng cấp %s · %d SP\n%s" % [key.to_upper(), GameManager.skill_point_cost(upgrade_id), SKILL_TEXT.upgrade_description(form, key)]
 	if not unlocked and definition.has("requires"):
@@ -1178,6 +1201,7 @@ func _build_character_tree() -> void:
 		return
 	var rows := [
 		["Sinh lực tối đa", STATS.text(player.max_health)],
+		["Mana tối đa", str(int(player.max_stamina))],
 		["Sức đánh", STATS.text(player.attack_damage)],
 		["Công kỹ năng", STATS.text(player.skill_attack_power())],
 		["Chí mạng đòn thường", "%d%%" % roundi(player.melee_crit_chance() * 100)],
@@ -1417,7 +1441,7 @@ func _reset_skill_description() -> void:
 		var level := GameManager.player_level
 		_description_title.text = "NHÂN VẬT · CẤP %d" % level
 		set_description_meta("+%s HP tối đa  ·  +%s sức đánh từ cấp" % [STATS.text(GameManager.PROGRESSION.health_growth(level)), STATS.text(GameManager.PROGRESSION.attack_growth(level))])
-		_description_body.text = "Từ cấp 2 đến 9, mỗi cấp tăng 5 HP tối đa; sức đánh tăng 2 ở cấp chẵn và 1 ở cấp lẻ.\n\nMỗi cấp nhận 1 SP để học chiêu hoặc nội tại. Hoàn SP vẫn giữ nguyên chỉ số theo cấp."
+		_description_body.text = "Cấp 2–24 tăng 5 HP tối đa và 1 công mỗi cấp.\nTừ cấp 25 tăng 10 HP tối đa và 2 công mỗi cấp.\n\nNhận 1 SP mỗi cấp đến hết cấp 25. Hoàn điểm vẫn giữ chỉ số theo cấp."
 	elif GameManager.weapon_form == "":
 		_description_title.text = "CHỌN NGUYÊN TỐ"
 		set_description_meta("Chọn miễn phí  ·  Dùng 1 SP học chiêu Z")
@@ -1425,7 +1449,7 @@ func _reset_skill_description() -> void:
 	else:
 		_description_title.text = "HỆ %s" % str(_form_data(GameManager.weapon_form).short).to_upper()
 		set_description_meta("Z/X: 1 SP · C: 2 SP · Nâng cấp: 2–3 SP")
-		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nChọn lại ô đã học để nâng cấp chiêu.\nNội tại: 1 SP mỗi bậc · Cấp tối đa 20."
+		_description_body.text = str(NORMAL_ATTACK_TRAITS.get(GameManager.weapon_form, "")) + "\n\nChọn lại ô đã học để nâng cấp chiêu.\nNội tại và Mana tốn 1 SP mỗi bậc.\nNhận SP đến hết cấp 25."
 
 
 func _show_skill_description(source: Control, title: String, description: String, color: Color) -> void:
@@ -1580,9 +1604,10 @@ func _form_data(form_id: String) -> Dictionary:
 	return FORMS[0]
 
 
-func _style_book_button(button: Button) -> void:
-	ART.style_button(button,6)
-	ART.infer_icon(button,button.text)
+func _style_book_button(button: Button, dark := false) -> void:
+	preload("res://ui/ui_feedback.gd").attach_button(button)
+	_style_codex_button(button, dark)
+	ART.infer_icon(button, button.text)
 
 func _progress_style(color: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -1900,7 +1925,8 @@ func _build_reward_panel() -> void:
 	close.text = "ĐỂ SAU"
 	close.custom_minimum_size.y = 48
 	close.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_style_book_button(close)
+	ART.style_button(close, 6)
+	ART.infer_icon(close, close.text)
 	close.add_theme_font_size_override("font_size",18)
 	close.pressed.connect(func() -> void: set_open(false))
 	var skip := Button.new()
@@ -1908,7 +1934,8 @@ func _build_reward_panel() -> void:
 	skip.text = "BỎ ẤN NÀY"
 	skip.tooltip_text = "Bỏ phần thưởng lần này và giữ nguyên các ấn đang dùng."
 	skip.custom_minimum_size.y = 48
-	_style_book_button(skip)
+	ART.style_button(skip, 6)
+	ART.infer_icon(skip, skip.text)
 	skip.add_theme_font_size_override("font_size",18)
 	skip.pressed.connect(func() -> void:
 		var rewards := _arcana_controller()

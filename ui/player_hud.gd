@@ -221,7 +221,7 @@ func _ready() -> void:
 	_refresh_skill_points()
 	if _player is Player:
 		(_player as Player).stamina_changed.connect(_on_stamina_changed)
-		_sync_mana_meter((_player as Player).stamina, Player.MAX_STAMINA, false)
+		_sync_mana_meter((_player as Player).stamina, (_player as Player).max_stamina, false)
 		_build_skill_bar()
 		_build_quick_item()
 		_build_potion_hud()
@@ -251,7 +251,7 @@ func _sync_meters() -> void:
 	_refresh(_player.health, _player.max_health, false)
 	_refresh_gold_counter()
 	if _player is Player:
-		_sync_mana_meter((_player as Player).stamina, Player.MAX_STAMINA, false)
+		_sync_mana_meter((_player as Player).stamina, (_player as Player).max_stamina, false)
 		_refresh_rage_label()
 
 
@@ -385,7 +385,7 @@ func set_skill_tree_open(open: bool) -> void:
 			show_child = show_child and _hit_flash_alpha > 0.005
 		child.visible = show_child
 	if not open and _player is Player:
-		_sync_mana_meter((_player as Player).stamina, Player.MAX_STAMINA, false)
+		_sync_mana_meter((_player as Player).stamina, (_player as Player).max_stamina, false)
 
 signal objective_anchor_changed
 
@@ -629,10 +629,9 @@ func _refresh_skill_points() -> void:
 		_skill_points_label.text = "✦ %d ĐIỂM" % GameManager.skill_points
 	if _experience_bar != null:
 		_experience_bar.max_value = GameManager.exp_to_next_level()
-		var capped := GameManager.player_level >= GameManager.PROGRESSION.maximum_level()
-		_experience_bar.value = _experience_bar.max_value if capped else GameManager.experience
-		_experience_label.text = "TỐI ĐA" if capped else "%d / %d KN" % [GameManager.experience, GameManager.exp_to_next_level()]
-		_level_label.text = "CẤP %d / %d" % [GameManager.player_level, GameManager.PROGRESSION.maximum_level()]
+		_experience_bar.value = GameManager.experience
+		_experience_label.text = "%d / %d KN" % [GameManager.experience, GameManager.exp_to_next_level()]
+		_level_label.text = "CẤP %d" % GameManager.player_level
 	if _book_badge != null:
 		_book_badge.visible = GameManager.skill_points > 0
 		_book_badge.text = str(GameManager.skill_points)
@@ -2164,11 +2163,11 @@ func _advance_level_notices() -> void:
 		return
 	var reward: Vector2i = _pending_level_notices.front()
 	_level_notice.text = "LÊN CẤP %d" % reward.x
-	_level_points_notice.text = "+%d SP" % reward.y
-	var gain := GameManager.PROGRESSION.attack_growth(reward.x) - GameManager.PROGRESSION.attack_growth(reward.x - 1)
-	if gain > 0.0:
-		_level_points_notice.text += "   ·   +5 HP tối đa   ·   +%s công" % COMBAT_STATS.text(gain)
-	_level_points_notice.visible = reward.y > 0
+	var hp := GameManager.PROGRESSION.health_growth(reward.x) - GameManager.PROGRESSION.health_growth(reward.x - 1)
+	var attack := GameManager.PROGRESSION.attack_growth(reward.x) - GameManager.PROGRESSION.attack_growth(reward.x - 1)
+	var points := "+%d SP   ·   " % reward.y if reward.y > 0 else ""
+	_level_points_notice.text = points + "+%s HP tối đa   ·   +%s công" % [COMBAT_STATS.text(hp), COMBAT_STATS.text(attack)]
+	_level_points_notice.show()
 	_level_notice_banner.modulate.a = 1.0
 	_level_notice_banner.scale = Vector2.ONE * 0.82
 	_level_notice_banner.show()

@@ -2,6 +2,7 @@ extends Stage
 ## Multi-region Tower of Gravity exploration, 90-degree gravity-twist wings, Gravity Slide Puzzles,
 ## and Pull/Push/Meteor combat rooms mirroring Tower of Space's motif.
 
+const ART := preload("res://levels/level_1/orbit_art/gravity_art.gd")
 const ARCH := preload("res://levels/level_1/castle_b2/architecture.gd")
 const GVFX := preload("res://levels/level_1/orbit_art/gravity_vfx.gd")
 const GRAV_MOB := preload("res://levels/level_1/orbit_art/gravity_mob.tscn")
@@ -60,8 +61,8 @@ const REGIONS := [
 		],
 		"labels": ["Thềm Quỹ Đạo", "Sân Đón Quỹ Đạo", "Vườn Đá Lơ Lửng · Giải Đố (+90°)", "Đài Cân Trọng Lực (-90°)", "Cổng đến Đài Thiên Cầu"],
 		"twists": [
-			{"room": 1, "zone": Rect2(-38, 8, 22, 18), "yaw": 90.0, "roll": 4.5, "start": Vector3(-11, 1, 16), "end": Vector3(-21, 1, 16), "tag": "⟳ Lối Xoay +90°"},
-			{"room": 2, "zone": Rect2(16, 8, 22, 18), "yaw": -90.0, "roll": -4.5, "start": Vector3(11, 1, 16), "end": Vector3(21, 1, 16), "tag": "⟲ Lối Xoay -90°"},
+			{"room": 1, "zone": Rect2(-38, 8, 22, 18), "yaw": 90.0, "roll": 4.5},
+			{"room": 2, "zone": Rect2(16, 8, 22, 18), "yaw": -90.0, "roll": -4.5},
 		],
 		"pulses": [
 			{"pos": Vector3(16, 1, 16), "size": Vector2(4.0, 3.6), "push": Vector3.RIGHT},
@@ -91,8 +92,8 @@ const REGIONS := [
 		],
 		"labels": ["Tiền Sảnh", "Tiền Đài Thiên Cầu", "Cánh Tây · Giải Đố (-90°)", "Cánh Đông · Xung Đẩy (+90°)", "Đại Sảnh Thiên Cầu", "Cổng đến Pháo Đài Quỹ Đạo"],
 		"twists": [
-			{"room": 1, "zone": Rect2(-36, 7, 16, 19), "yaw": -90.0, "roll": -4.5, "start": Vector3(-28, 1, 4.5), "end": Vector3(-28, 1, 9.8), "tag": "⟲ Lối Xoay -90°"},
-			{"room": 2, "zone": Rect2(20, 7, 16, 19), "yaw": 90.0, "roll": 4.5, "start": Vector3(28, 1, 4.5), "end": Vector3(28, 1, 9.8), "tag": "⟳ Lối Xoay +90°"},
+			{"room": 1, "zone": Rect2(-36, 7, 16, 19), "yaw": -90.0, "roll": -4.5},
+			{"room": 2, "zone": Rect2(20, 7, 16, 19), "yaw": 90.0, "roll": 4.5},
 		],
 		"pulses": [
 			{"pos": Vector3(28, 1, 7), "size": Vector2(3.6, 3.6), "push": Vector3.BACK},
@@ -122,8 +123,8 @@ const REGIONS := [
 		],
 		"labels": ["Bệ Phóng Trọng Lực", "Trục Hấp Dẫn", "Vành Đai Xung Kích", "Phòng Thiên Thạch · Giải Đố (+90°)", "Kho Lõi Trọng Lực (-90°)", "Cổng đến Tâm Điểm Quỹ Đạo"],
 		"twists": [
-			{"room": 2, "zone": Rect2(-40, -14, 22, 20), "yaw": 90.0, "roll": 4.5, "start": Vector3(-13, 1, -4), "end": Vector3(-23, 1, -4), "tag": "⟳ Lối Xoay +90°"},
-			{"room": 3, "zone": Rect2(18, -14, 22, 20), "yaw": -90.0, "roll": -4.5, "start": Vector3(13, 1, -4), "end": Vector3(23, 1, -4), "tag": "⟲ Lối Xoay -90°"},
+			{"room": 2, "zone": Rect2(-40, -14, 22, 20), "yaw": 90.0, "roll": 4.5},
+			{"room": 3, "zone": Rect2(18, -14, 22, 20), "yaw": -90.0, "roll": -4.5},
 		],
 		"pulses": [
 			{"pos": Vector3(18, 1, -4), "size": Vector2(4.0, 3.6), "push": Vector3.RIGHT},
@@ -253,31 +254,17 @@ func _build() -> void:
 		GVFX.relic($Islands, GVFX.Relic.LAMP, Vector3(side * 6.4, 1.0, 32.0), 2.5, true)
 		GVFX.relic($Islands, GVFX.Relic.FLOWERS, Vector3(side * 6.8, 1.0, 39.2), 2.4)
 
-	# Room landmarks & labels
+	# Keep room names on the map and HUD, clear of the walking surface.
 	for i in data.rooms.size():
 		var room: Rect2 = data.rooms[i]
 		var center := room.get_center()
-		_label(Vector3(center.x, 1.0, room.end.y - 1.0), str(data.labels[i + 1]))
 		var is_puzzle := is_puzzle_room(i)
 		for side: int in [-1, 1]:
 			var lamp_at := Vector3(center.x + side * (room.size.x * 0.5 - 1.3), 1.0, room.position.y + 1.4)
 			GVFX.relic($Islands, GVFX.Relic.LAMP, lamp_at, 2.4, true)
 			if not is_puzzle:
 				ARCH.body($Islands, lamp_at + Vector3.UP * 0.55, Vector3(0.9, 1.1, 0.7))
-		if is_puzzle:
-			# Floating rotated corner monoliths reinforcing the shifted-gravity feel
-			for sx: int in [-1, 1]:
-				for sz: int in [-1, 1]:
-					var shard := ARCH.box($Islands, Vector3(center.x + sx * (room.size.x * 0.5 + 1.6), 2.6, center.y + sz * (room.size.y * 0.5 + 1.2)), Vector3(1.1, 2.8, 1.1), Color("4f3678"))
-					shard.rotation_degrees = Vector3(18.0 * sx, 25.0, 35.0 * sz)
-		elif i == 0 or (region == 1 and i == 3):
-			GVFX.relic($Islands, GVFX.Relic.ORRERY, Vector3(center.x, 1.0, room.position.y + 2.2), 3.6, true)
-		else:
-			GVFX.relic($Islands, GVFX.Relic.FLOWERS, Vector3(room.position.x + 1.8, 1.0, room.end.y - 2.0), 2.4)
-
-	# Twisted 90-degree Gravity Bridges (physically rotating arches & energy rails!)
-	for twist_cfg: Dictionary in data.twists:
-		_build_twisted_bridge(twist_cfg)
+		_decorate_rim(room, i)
 
 	# Bridge gravity pulse strips
 	for pulse_cfg: Dictionary in data.pulses:
@@ -290,37 +277,19 @@ func _build() -> void:
 	$WestCheckpoint.id = "orbit_crystal" if region == 0 else "orbit_region_%d_crystal" % region
 
 
-func _build_twisted_bridge(cfg: Dictionary) -> void:
-	var start: Vector3 = cfg.start
-	var finish: Vector3 = cfg.end
-	var target_yaw: float = float(cfg.yaw)
-	var span := finish - start
-	var forward := span.normalized()
-	var along_x := absf(forward.x) > absf(forward.z)
-	var ribs := 5
-	for i in ribs:
-		var frac := float(i) / float(ribs - 1)
-		var pos := start.lerp(finish, frac)
-		var twist_rad := deg_to_rad(target_yaw * frac)
-		var frame := Node3D.new()
-		frame.position = pos + Vector3.UP * 1.4
-		# Rotate frame progressively around the bridge travel axis from 0° -> ±90°!
-		if along_x:
-			frame.rotation.x = twist_rad
-		else:
-			frame.rotation.z = -twist_rad
-		$Islands.add_child(frame)
-		var rail_color := GVFX.PUSH_COLOR if target_yaw > 0.0 else GVFX.PULL_COLOR
-		var lateral := Vector3.BACK if along_x else Vector3.RIGHT
-		# Twin glowing gravity pillars + overhead twisted beam
-		for side: int in [-1, 1]:
-			ARCH.box(frame, lateral * (side * 2.15), Vector3(0.28, 3.0, 0.28), Color("5b4384"))
-			ARCH.box(frame, lateral * (side * 1.98), Vector3(0.10, 2.8, 0.10), rail_color)
-		var beam_size := Vector3(0.24, 0.22, 4.4) if along_x else Vector3(4.4, 0.22, 0.24)
-		ARCH.box(frame, Vector3.UP * 1.5, beam_size, Color("d9a34a"))
-		var glow_size := Vector3(0.10, 0.10, 4.2) if along_x else Vector3(4.2, 0.10, 0.10)
-		ARCH.box(frame, Vector3.UP * 1.35, glow_size, rail_color)
-	_label(start + Vector3.UP * 2.7, str(cfg.tag))
+func _decorate_rim(room: Rect2, index: int) -> void:
+	# Keep the center lines free for doorways, bridge landings and rewards.
+	# The long observatory hall has bridge mouths at both southern corners.
+	var hall := region == 1 and index == 3
+	var corner := Vector3(room.end.x - (6.0 if hall else 1.6), 1.0, room.end.y - 1.6)
+	GVFX.relic($Islands, GVFX.Relic.ORRERY, corner, 3.6, true)
+	if not is_puzzle_room(index) and not hall and index != 0:
+		GVFX.relic($Islands, GVFX.Relic.FLOWERS, Vector3(room.position.x + 1.8, 1.0, room.end.y - 2.0), 2.4)
+	var distant := [ART.Piece.PLANET, ART.Piece.GYROSCOPE, ART.Piece.RUINS]
+	var anchor := Vector3(room.position.x - 2.7, 1.6, room.position.y + 1.0)
+	ART.place($Islands, distant[(region + index) % distant.size()], anchor, 4.3)
+	var rocks := Vector3(room.end.x - (10.0 if hall else 4.8), 2.15, room.end.y + 2.0)
+	ART.place($Islands, ART.Piece.ROCKS, rocks, 2.8)
 
 
 func _cliffs(center: Vector3, span: Vector2) -> void:
@@ -540,11 +509,11 @@ func _update_gravity_camera(p: Vector3, delta: float) -> void:
 		_banner_time = 2.0
 		if is_instance_valid(_shift_banner):
 			if target_yaw > 0.0:
-				_shift_banner.text = "⟳ TRỌNG LỰC XOAY +90°"
+				_shift_banner.text = "TRỌNG LỰC XOAY +90°"
 			elif target_yaw < 0.0:
-				_shift_banner.text = "⟲ TRỌNG LỰC XOAY -90°"
+				_shift_banner.text = "TRỌNG LỰC XOAY -90°"
 			else:
-				_shift_banner.text = "✦ TRỌNG LỰC TRỞ VỀ 0°"
+				_shift_banner.text = "TRỌNG LỰC TRỞ VỀ 0°"
 			_shift_banner.show()
 	if _banner_time > 0.0:
 		_banner_time = maxf(0.0, _banner_time - delta)
@@ -589,7 +558,7 @@ func _physics_process(delta: float) -> void:
 			if battles.has(i):
 				_hint.text = _fight(i, delta)
 			elif puzzles.has(i):
-				_hint.text = puzzles[i].update_player(p, delta)
+				_hint.text = puzzles[i].update_player(player, delta)
 			else:
 				_hint.text = str(data.labels[i + 1]) + " · Hoàn thành · " + progress
 			return

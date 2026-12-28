@@ -145,8 +145,26 @@ func _process(delta: float) -> void:
 			_play_sound(TAP, 0.7 if _sound_index == 2 else 1.0)
 		elif shot == "bridge" and _sound_index < 8 and since_cut > 0.4 + _sound_index * 0.53:
 			_play_sound(TAP, 0.55 + 0.09 * (_sound_index % 2))
+		elif shot == "bell" and _sound_index == 0 and since_cut >= 1.35:
+			_play_sound(_bell(), 1.0)
 		elif shot == "latch" and _sound_index == 0 and since_cut > 0.28:
 			_play_sound(TAP, 0.53)
+
+
+# One bronze bell strike as the foundations land.
+func _bell() -> AudioStreamWAV:
+	var bell := AudioStreamWAV.new()
+	bell.mix_rate = 22050
+	bell.format = AudioStreamWAV.FORMAT_16_BITS
+	var samples := PackedByteArray()
+	samples.resize(bell.mix_rate * 4)
+	for i in bell.mix_rate * 2:
+		var t := float(i) / bell.mix_rate
+		var wave := sin(TAU * 420 * t) + 0.5 * sin(TAU * 843 * t)
+		wave += (0.36 * sin(TAU * 1113 * t) + 0.22 * sin(TAU * 1710 * t)) * exp(-6 * t)
+		samples.encode_s16(i * 2, int(15000 * wave * minf(1, t * 500) * exp(-3.6 * t)))
+	bell.data = samples
+	return bell
 
 
 func _play_sound(stream: AudioStream, pitch: float) -> void:

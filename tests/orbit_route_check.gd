@@ -7,6 +7,10 @@ const ORBIT_PATHS := ["orbit", "orbit_observatory", "orbit_foundry", "orbit_sanc
 
 
 func run() -> void:
+	if OS.get_cmdline_user_args().has("shots"):
+		get_window().mode = Window.MODE_WINDOWED
+		get_window().size = Vector2i(960, 540)
+		await frames(3)
 	SaveSystem.save_path = "user://orbit-route-check.json"
 	GameManager.reset()
 	GameManager._booted = true
@@ -14,6 +18,19 @@ func run() -> void:
 	GameManager.flags["castle_summit_chronos_defeated"] = true
 	GameManager.flags["space_visited"] = true
 	get_tree().current_scene = null
+	if OS.get_cmdline_user_args().has("sanctum-only"):
+		GameManager.unlock_door("space_regent_defeated")
+		GameManager.change_stage(BASE + "orbit_sanctum.tscn", "orbit_sanctum_entry")
+		await travel("orbit_sanctum")
+		if not failed:
+			await _sanctum()
+		if not failed:
+			GameManager.change_stage(BASE + "orbit_sanctum.tscn", "orbit_sanctum_entry")
+			await travel("orbit_sanctum")
+			check(stage.has_node("VictoryExit") and not stage.has_node("ChapterFilm") and not is_instance_valid(stage.boss), "return after victory skips both films and combat")
+		print("SANCTUM_RESULT ", passed, "/", passed + failed)
+		get_tree().quit(1 if failed else 0)
+		return
 	GameManager.change_stage(BASE + "garden.tscn", "garden_sealed")
 	await travel("garden")
 	if failed:
@@ -28,20 +45,12 @@ func run() -> void:
 	if failed:
 		get_tree().quit(1)
 		return
-	var film := stage.get_node_or_null("ChapterFilm")
-	if film != null:
-		film._skip.pressed.emit()
-		await frames(5)
+	await _skip_film("orbit_arrival")
 	check(stage.get_node("AreaNameHUD").stage_title == "Tower of Gravity" and _orbit_visited(), "Orbit I identified and registered")
 	await place(stage.get_node("WestCheckpoint").global_position + Vector3.BACK * 1.3)
 	check(SaveSystem.load_data().get("checkpoint") == "orbit_crystal", "Orbit I checkpoint auto-saves")
 
 	# Clear all 3 exploration/combat/puzzle regions (including 90-degree twisted wings) and walk forward through each gate.
-	var puzzle_solutions := [
-		[Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)],
-		[Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1)],
-		[Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)],
-	]
 	for r in 3:
 		check(stage.region == r, "gravity region " + str(r))
 		check(stage._exit.is_locked(), "region gate locked before room clears " + str(r))
@@ -52,11 +61,11 @@ func run() -> void:
 			await place(Vector3(center.x, 1.04, center.y))
 			if stage.is_puzzle_room(i):
 				check(absf(stage.camera_rig.stage_yaw_degrees) == 90.0, "puzzle room rotates screen 90 deg " + str(r))
-				var pz = stage.puzzles[i]
-				for step_dir: Vector2i in puzzle_solutions[r]:
-					pz._shift(step_dir)
-					await frames(22)
-				await frames(40)
+				await _play_board(stage.puzzles[i], r)
+				if failed:
+					get_tree().quit(1)
+					return
+				check(stage.has_node("Chest_orbit_zone_%d_%d" % [r, i]), "puzzle reward %d" % r)
 			else:
 				var waves: Array = stage.PATROLS[r][i]
 				for wave_idx in waves.size():
@@ -75,12 +84,138 @@ func run() -> void:
 			get_tree().quit(1)
 			return
 
+	await _sanctum()
+	if not failed:
+		await _check_astral_return()
+	print("ORBIT_ROUTE_RESULT ", passed, "/", passed + failed)
+	get_tree().quit(1 if failed else 0)
+
+
+func _key(key: Key, echo := false) -> void:
+	for down in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = key
+		event.physical_keycode = key
+		event.pressed = down
+		event.echo = echo and down
+		get_viewport().push_input(event, true)
+
+
+func _click(button: Button) -> void:
+	for down in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.position = button.get_global_rect().get_center()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = down
+		get_viewport().push_input(event, true)
+
+
+func _play_board(board: Node3D, region: int) -> void:
+	# Solutions in screen space for +90, -90 and +90 degree rooms.
+	var sequence: Array = [
+		[KEY_S, KEY_A, KEY_W, KEY_D],
+		[KEY_A, KEY_S, KEY_A, KEY_W, KEY_D],
+		[KEY_A, KEY_S, KEY_A, KEY_W, KEY_D],
+	][region]
+	var pad := board.get_node("ControlPad") as Sprite3D
+	var approach := Vector3.FORWARD if region == 1 else Vector3.RIGHT
+	var walk := "right" if region == 1 else "up"
+	var back := "left" if region == 1 else "down"
+	var hero: Player = stage.player
+	await frames(65)
+	if OS.get_cmdline_user_args().has("shots"):
+		await place(board.global_position + approach * 3.8)
+		await shot("gravity_map_%d" % region)
+	if region == 0:
+		var tablet := board.get_node("GravityTablet") as Node3D
+		await place(tablet.global_position + Vector3.BACK * 1.4)
+		_key(KEY_F)
+		await frames(12)
+		check(tablet._reading and get_tree().paused, "tablet opens separately")
+		if OS.get_cmdline_user_args().has("shots"):
+			await shot("gravity_tablet")
+		_click(tablet._close_btn)
+		await frames(5)
+		check(not get_tree().paused and hero.can_interact(), "tablet returns movement")
+		if failed:
+			return
+	# Walk in from the rotated part of each bridge, crossing the room threshold.
+	await place(pad.global_position + approach * 5.0)
+	if OS.get_cmdline_user_args().has("shots"):
+		await shot("gravity_bridge_%d" % region)
+	Input.action_press(walk)
+	await frames(85)
+	Input.action_release(walk)
+	var controls: CanvasLayer = board._controls
+	check(controls.visible and get_tree().paused and hero.is_talking and board._moves == 0, "walk onto pad without tilting %d" % region)
+	if failed:
+		return
+	if OS.get_cmdline_user_args().has("shots"):
+		await shot("gravity_board_%d" % region)
+	var at := hero.global_position
+	_key(sequence[0])
+	await frames(22)
+	_key(sequence[1], true)
+	await frames(22)
+	check(board._moves == 1 and hero.global_position == at, "one tilt per press, no movement")
+	var state: Array = board._cores.duplicate()
+	_click(controls._panel.get_node("Exit"))
+	await frames(10)
+	check(not controls.visible and hero.can_interact() and not get_tree().paused, "exit click releases and stays closed")
+	Input.action_press(back)
+	await frames(12)
+	Input.action_release(back)
+	check(hero.global_position.distance_to(at) > 0.25, "walk off the pad")
+	Input.action_press(walk)
+	await frames(35)
+	Input.action_release(walk)
+	check(controls.visible and board._cores == state, "walk back on with progress")
+	_key(KEY_R)
+	await frames(22)
+	check(board._cores == board._starts and board._moves == 0, "R resets")
+	_click(controls._panel.get_node(OS.get_keycode_string(sequence[0])))
+	await frames(22)
+	check(board._cores == state and board._moves == 1, "onscreen direction matches keyboard")
+	_click(controls._panel.get_node("Reset"))
+	await frames(22)
+	check(board._cores == board._starts and board._moves == 0, "reset click")
+	_key(KEY_ESCAPE)
+	await frames(7)
+	check(not controls.visible and hero.can_interact() and not get_tree().paused, "Escape closes only puzzle")
+	if failed:
+		return
+	await place(board.global_position)
+	await place(pad.global_position)
+	await frames(8)
+	for key: Key in sequence:
+		_key(key)
+		await frames(22)
+	await frames(40)
+	check(not get_tree().paused and hero.can_interact() and not is_instance_valid(board), "solved and released %d" % region)
+
+
+func _skip_film(key: String) -> void:
+	for i in 180:
+		if stage.has_node("ChapterFilm"):
+			break
+		await frames(1)
+	var film := stage.get_node_or_null("ChapterFilm")
+	check(film != null and film.key == key and get_tree().paused, "playing " + key)
+	if film != null:
+		film._skip.pressed.emit()
+		await frames(8)
+	check(GameManager.flags.get("story_" + key, false) and not get_tree().paused and not stage.player.is_talking, "saved and released " + key)
+
+
+func _sanctum() -> void:
 	# Khu IV · Tâm Điểm Quỹ Đạo (Boss Orbit 2-phase fight)
 	var hero: Player = stage.player
 	hero.invincible = true
 	await place(Vector3(0, 1.04, 5.5))
 	await frames(8)
 	var orbit_boss = stage.boss
+	check(is_instance_valid(orbit_boss) and not orbit_boss.active, "Orbit waits for intro")
+	await _skip_film("orbit_intro")
 	check(is_instance_valid(orbit_boss) and orbit_boss.active and orbit_boss.phase == 1, "Orbit activates in sanctum phase 1")
 	if is_instance_valid(orbit_boss):
 		var hud = orbit_boss.get_node_or_null("OrbitHUD")
@@ -93,11 +228,10 @@ func run() -> void:
 		orbit_boss.take_damage(9999)
 		await frames(12)
 		check(GameManager.is_door_unlocked("orbit_boss_defeated") and stage.has_node("VictoryExit"), "Defeating Orbit spawns VictoryExit")
-	await _use_gate("VictoryExit", "garden", GATE)
+		await _skip_film("orbit_ending")
+		check(stage.has_node("orbit_boss_defeated"), "Orbit chest available after ending")
 	if not failed:
-		await _check_astral_return()
-	print("ORBIT_ROUTE_RESULT ", passed, "/", passed + failed)
-	get_tree().quit(1 if failed else 0)
+		await _use_gate("VictoryExit", "garden", GATE)
 
 
 func _orbit_visited() -> bool:

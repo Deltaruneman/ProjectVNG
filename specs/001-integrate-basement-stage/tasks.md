@@ -4464,5 +4464,33 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [ ] Independent reviews, physical mobile, Web, continuous traversal and a full campaign remain unverified. New boss and story arc outside the requested merge.
 
 ### 2026-12-27 | Animated main story through Orbit
-- [ ] Narrative and map presentation scope for Lam/Quan review. User chose the playable route through Orbit. Integrate the authored story as timed 2D scenes with Vietnamese subtitles and Skip. Retain the opening movie, interactive NPCs, Space records, actual progression, existing saves and power grants. Consolidate repeated reminders, room jokes and the false forest ending. Keep existing 3D boss cinematics. No shared player, enemy, balance, reward or save schema edits. Gravity boss, Void and finale deferred by user. No independent approval inferred.
-- [ ] Validate rendering, readable subtitles, natural and skipped timing, locks and saved flags, actual story triggers, Chronos handoff, Space reward and Orbit route in private Godot with isolated saves.
+- [x] Integrated 17 timed 2D scenes through Orbit with Vietnamese subtitles and Skip. Retained the opening, NPC conversations, Space records, save flags, power grants and 3D boss presentations. Consolidated repeated directions, room jokes and the false forest ending. No shared player, enemy, balance, reward or save schema edits.
+- [x] Tested chapter rendering, subtitle fit, completion, Skip, control release, saved flags, selected story triggers, Chronos handoff, Space reward and the Gravity route in private Godot with isolated saves. See validation for coverage and limits.
+- [x] After the user confirmed Orbit was playable in 34ae9871, added pre-fight and post-victory scenes at the existing Khu IV hooks. Verified both phases, chest, Garden exit and revisit. Kept unrelated merge and cache changes separate.
+- [ ] Lam/Quan review of presentation and transitions, full uninterrupted campaign and device verification pending. The Void and the finale await maps and bosses. No independent approval inferred.
+
+### 2026-12-28 | Một ô điều khiển cho mỗi bàn Tower of Gravity
+- Người dùng xác nhận ba bàn Orbit I–III, bỏ khung trang trí và nhãn lối đi trên cầu. Lâm/Quân phụ trách map. Giới hạn ở gravity_puzzle, gravity_region, bia có sẵn trong cây làm việc, giao diện và hình riêng của Orbit, bài kiểm tra tuyến và hồ sơ. Dùng hợp đồng khóa hội thoại và pause hiện có, giữ nguyên Player của Bảo, camera chung, quái và boss của Duy, save, phần thưởng và tuyến truyện. Không có câu hỏi thiết kế còn chặn hoặc xác nhận review độc lập.
+- [x] Bước vào một ô, đổi chiều theo màn hình bằng từng lần nhấn WASD, đặt lại, thoát bằng nút hoặc Esc, bước ra rồi vào lại được. Giữ luật ba bàn và rương. Phân biệt ô thường, trụ, lõi, ô khớp và ô điều khiển. Trang trí trọng lực ngoài lối đi, giữ xoay và xung đẩy.
+- [x] Kiểm tra có render trong bản sao Godot và save riêng. Xem ảnh, kiểm bước chân, hướng theo hai góc xoay, khóa và trả điều khiển, bia, đặt lại, giải ba bàn, rương, cổng và đường về. Ghi giới hạn và tình trạng review.
+- [x] Đã bổ sung thiên cầu mẫu ở rìa map, tạo bộ hình theo relics.png và thay hình bia. Lượt cuối kiểm tra tuyến Orbit đạt 106/106 trong bản sao Godot có render.
+- [ ] Chờ review độc lập của Lâm/Quân, thử Web và thiết bị cảm ứng thật, chơi liên tục toàn chiến dịch.
+
+### 2026-12-28 | Cấp liên tục, Mana và các dạng chiêu
+- [x] Bảo phụ trách Player, kỹ năng, Sách và HUD theo yêu cầu trực tiếp. Review phần dùng chung giới hạn ở SkillProgression, thưởng EXP và phục hồi cấp qua GameManager, dữ liệu phân bổ hiện có, HUD, cheat, BattleVFX, phim C và kiểm thử. Giữ các thay đổi Orbit, truyện và cache, không sửa map, AI, vật phẩm hoặc schema. Chưa có review độc lập.
+- [x] Kiểm tra Godot riêng cho XP dư, lưu, checkpoint, HP/công tăng 5/1 mỗi cấp từ cấp 2 và 10/2 từ cấp 25, SP cuối ở 25 theo phản hồi. Thử mua, giới hạn và hoàn 5 bậc Mana (1 SP và +10 mỗi bậc theo phương án đề xuất), thanh Mana và hồi phục.
+- [x] Kiểm tra cả bốn hệ. Z/X đã nâng có hình mới, đủ nội tại focus 3/3 chuyển hình lần nữa. C gốc và nâng có hoạt ảnh 2D ngắn, giữ nhịp thi triển một lần, trả pause và điều khiển. Kiểm tra sheet, hình trong game, thao tác Sách và menu thử. Không thêm bậc sát thương.
+- [x] Đã triển khai. Godot riêng đạt 252/252 nâng cấp, 17/17 menu thử và 158/158 Sách sau khi cập nhật mô tả Z và cỡ chữ. Xem validation.md.
+- [ ] Chờ review độc lập, thử Web và cảm ứng thật, kiểm tra cân bằng chiến dịch dài.
+
+### 2026-12-28 | Hỏa thần đủ 10 giây và diễn hoạt C bốn hệ
+- [x] Yêu cầu trực tiếp thuộc phần Bảo. Sửa Player và mô tả Sách cho cả hai bậc Hỏa thần. Giữ điều kiện kích hoạt trên 10% HP, giữ đòn đấm và buff đủ 10 giây dù phí đòn đánh đã dừng ở 10%. Không tự hồi nếu sát thương ngoài làm HP thấp hơn. Giữ dọn hiệu ứng khi chết, đổi hệ, hoàn điểm hoặc rời cảnh.
+- [x] Phim C 2D cho cả hai dạng của bốn hệ. Dùng sprite và pixelfx hiện có. Kiểm tra cảnh lấy đà, bật nhảy, tung chiêu, nổ, vị trí thật và camera, pause, hủy, phí và hồi chiêu một lần. Không đổi AI, bản đồ, vị trí chiến đấu, công thức sát thương, save hay cache. Chạy bản sao Godot, xem khung hình, kiểm thời gian và ngưỡng HP. Review độc lập còn chờ.
+- [x] Godot riêng kiểm kỹ năng đạt 272/272 headless, Sách đạt 158/158 có render. Đã xem phim C1 dọc và C2 ngang của bốn hệ, 1,6 giây mỗi đoạn.
+- [ ] Chờ review của Bảo, thử Web, thiết bị cảm ứng thật và chiến dịch dài.
+
+### 2026-12-28 | Cổ Thư và dấu mực trên trang Thần Lực
+- [x] Bảo · UI Sách theo yêu cầu trực tiếp. Đổi giấy, gáy, nét khắc và điều hướng trong ui/skill_tree_layout.gd, ui/skill_tree_folio.gd cùng shader cục bộ. Giữ thao tác mở, lật, nâng kỹ năng và hai hướng màn hình. Xem hình Godot và chạy skill_tree_simplified_check trong bản sao riêng.
+- [x] Bảo · ui/divine_power_page.gd, ui/divine_power_sigil.gd và kiểm thử Sách. Bám mục 3–5 docs/cot-truyen-tower-of-arcana.md, dialog/chapter_script.gd và cờ hiện có. Thời Gian trên, Không Gian trái, Trọng Lực phải sau Orbit, Hư Không dưới. Giữ kín tâm trận. Đếm dấu độc lập với lựa chọn trang bị. Kiểm tra một đến ba dấu, hover, chọn, xác nhận, đóng và mở lại ở ngang, bố cục dọc. Không tạo chiêu, cờ, cơ chế hay thoại mới. Không sửa map, boss, phim, save, giao diện dùng chung hoặc cache. Phần The Void và cảnh tiết lộ còn chờ kịch bản và nội dung tương ứng. Chưa có review độc lập.
+- [x] Godot có render đạt 158/158 kiểm tra cây kỹ năng và 46/46 kiểm tra Thần Lực. Dữ liệu mốc truyện được giả lập trong Garden.
+- [ ] Còn chờ review của Bảo, thử cảm ứng thật, Web và chơi qua các mốc truyện liên tục.

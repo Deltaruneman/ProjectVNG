@@ -73,7 +73,7 @@ func run() -> void:
 		check(GameManager.weapon_evolution_tier() == 1 and GameManager.inventory.weapon_evolution_tier == 1 and player.sprite.texture == VISUALS.sheet(form,1), form + " form immediately changes Player/weapon to tier2")
 		check(GameManager.selected_ultimate_skill == "" and GameManager.active_skill_loadout() == ["", ""], form + " selection does not invent learned skills")
 		var nodes := skill_nodes()
-		check(nodes.size() == 3 and menu._active_graph._nodes.size() == 7, form + " book shows the element, three active skills and three passives")
+		check(nodes.size() == 3 and menu._active_graph._nodes.size() == 8, form + " book shows the element, three active skills, Mana and three passives")
 		check(not nodes[0].locked and nodes[1].locked and nodes[2].locked, form + " prerequisite locks follow three-skill chain")
 		for id in ["active_%s_3" % form, "active_%s_4" % form, "ultimate_%s_1" % form]:
 			check(not GameManager.can_purchase_skill(id) and not GameManager.spend_skill_point(id), id + " retired purchase rejected")
@@ -94,9 +94,9 @@ func run() -> void:
 		check(GameManager.skill_points == 16 and GameManager.selected_ultimate_skill == ultimate, form + " ultimate auto equipsC with exact cost")
 		check(GameManager.weapon_evolution_tier() == 2 and player.sprite.texture == VISUALS.sheet(form,2), form + " ultimate immediately changes Player to tier3")
 		check(not GameManager.can_purchase_skill(ultimate) and not GameManager.select_ultimate_skill("ultimate_" + form + "_1"), form + " no repeat spend or retired ultimate selection")
-		player.rage = player.MAX_RAGE
+		player.stamina = player.max_stamina
 		player._ultimate_cooldown_remaining = 0.0
-		check(player._is_ultimate_ready(ultimate), form + " retainedC is ready with existing rage/cooldown rules")
+		check(player._is_ultimate_ready(ultimate), form + " retainedC is ready with Mana and cooldown rules")
 		GameManager.save_game()
 		GameManager.load_game()
 		check(GameManager.skill_points == 16 and GameManager.selected_ultimate_skill == ultimate and GameManager.active_skill_loadout() == [first,second] and GameManager.weapon_evolution_tier() == 2, form + " save/load retains all three fixed slots/tier")
@@ -110,7 +110,7 @@ func run() -> void:
 		await frames()
 		check(GameManager.passive_rank(form, "focus") == 1 and GameManager.skill_points == 15, form + " buys projectile passive via book")
 		var original_weapon: String = GameManager.inventory.equipped.main
-		check(GameManager.equip_item(GameManager.grant_item("sword")), form + " equip fractional tier 2 weapon")
+		check(GameManager.equip_item(GameManager.grant_item("lightning_scepter")), form + " equip fractional tier 2 weapon")
 		var charm_uid := GameManager.inventory.grant("charm")
 		check(GameManager.inventory.equip(charm_uid), form + " equip +1 elemental damage charm")
 		player._temp_attack_bonus += 2
@@ -119,16 +119,18 @@ func run() -> void:
 		var first_text := DESCRIPTIONS.describe(first,player)
 		var second_text := DESCRIPTIONS.describe(second,player)
 		var ultimate_text := DESCRIPTIONS.describe(ultimate,player)
-		check(first_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(player.scaled_skill_damage(attack + (0.2 if form == "wind" else 0.3), form))) and first_text.contains("nội tại Z"), form + " projectile description includes actual ATK/element/sharpness/equipment/buff scale")
+		var z_factor := float({"wind": 0.45, "fire": 1.0, "ice": 0.85, "lightning": 0.55}[form])
+		var z_damage := (player.scaled_skill_damage(attack, form) + player.projectile_bonus(form)) * z_factor
+		check(first_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(z_damage)) and first_text.contains("nội tại Z"), form + " Z description matches initial hit with focus")
 		if form == "wind":
 			check(second_text.contains("Tăng 10 Tấn công") and not second_text.contains("Sát thương:"), "Wind buff described as buff, not damage")
 		else:
 			check(second_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(2 * player.scaled_skill_damage(attack, form))) and not second_text.contains("Sắc Bén"), form + " X description multiplies rank/gear bonus in correct order")
 		var multiplier := 4 if form == "fire" else (1 if form == "wind" else 2)
 		if form == "fire":
-			check(ultimate_text.contains("Hỏa thần") and ultimate_text.contains("5% HP tối đa") and ultimate_text.contains("10 giây") and ultimate_text.contains("100 Nộ"), "fire C describes coordinated stand, percentage fee and finite duration")
+			check(ultimate_text.contains("Hỏa thần") and ultimate_text.contains("5% HP tối đa") and ultimate_text.contains("10 giây") and ultimate_text.contains("%d Mana" % int(Player.STAMINA_ULTIMATE_COST)), "fire C describes coordinated stand, percentage fee and finite duration")
 		else:
-			check(ultimate_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(player.scaled_skill_damage(attack*multiplier, form))) and not ultimate_text.contains("Cộng Hưởng") and ultimate_text.contains("100 Nộ"), form + " C description uses actual ultimate multiplier/flat bonus without character element rank")
+			check(ultimate_text.contains("Sát thương: %s (" % DESCRIPTIONS.COMBAT_STATS.text(player.scaled_skill_damage(attack*multiplier, form))) and not ultimate_text.contains("Cộng Hưởng") and ultimate_text.contains("%d Mana" % int(Player.STAMINA_ULTIMATE_COST)), form + " C description uses actual ultimate multiplier/flat bonus without character element rank")
 		for id in [first,second,ultimate]:
 			check(DESCRIPTIONS.describe(id,player).contains("Hồi chiêu:") and DESCRIPTIONS.describe(id,player).length() < 500, id + " concise numeric cooldown description")
 		# Restore test-only ranks/buff/equipment without affecting recorded SP expectations.
@@ -165,8 +167,11 @@ func run() -> void:
 				get_viewport().get_texture().get_image().save_png("user://description-" + str(viewport_size.x) + ".png")
 				menu._refresh()
 			get_viewport().size = Vector2i(1280,720)
+		await choose(menu.ACTIVE_SHORT_NAMES[form][0])
+		var upgraded_text := DESCRIPTIONS.describe(first, player)
+		check(upgraded_text.contains(GameManager.PROGRESSION.UPGRADE_NAMES[form][0]) and upgraded_text.contains("nội tại Z"), form + " upgraded Z named and scaled in book")
 		GameManager.reset_skill_tree()
-		check(GameManager.skill_points == 20 and player.sprite.texture == VISUALS.DEFAULT and GameManager.selected_ultimate_skill == "", form + " respec refunds 5 SP and restores neutral")
+		check(GameManager.skill_points == 20 and player.sprite.texture == VISUALS.DEFAULT and GameManager.selected_ultimate_skill == "", form + " respec refunds 7 SP and restores neutral")
 	menu._turn_to_tab("character")
 	await frames(45)
 	check(menu._active_graph == null and not menu._confirm_button.visible and menu._description_body.text.contains("1 SP"), "read-only character stats replace the purchasing graph")

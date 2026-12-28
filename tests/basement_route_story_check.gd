@@ -36,7 +36,8 @@ func await_flag(flag: String) -> void:
 	for i in 600:
 		if manager.flags.get(flag, false):
 			return
-		var movie := get_tree().current_scene.get_node_or_null("ChapterFilm")
+		var current := get_tree().current_scene
+		var movie := current.get_node_or_null("ChapterFilm") if current != null else null
 		if movie != null:
 			movie._skip.pressed.emit()
 		elif dialogue.current_timeline != null:
@@ -72,7 +73,8 @@ func _run() -> void:
 	if b1 == null:
 		get_tree().quit(1)
 		return
-	check(manager.skill_points == 3 and manager.player_level == 1, "menu New Game enters B1 at level1 with3 points")
+	var starting_points := preload("res://scripts/skill_progression.gd").INITIAL_SKILL_POINTS
+	check(manager.skill_points == starting_points and manager.player_level == 1, "menu New Game enters B1 with the configured level-one skill budget")
 	for frame in 300:
 		if manager.flags.get("story_possession", false) or dialogue.current_timeline != null:
 			break
@@ -147,6 +149,7 @@ func _run() -> void:
 		await ticks()
 		check(boss_room.is_cleared and boss_room.clear_reward.get_child_count() == 1, "boss completion grants one chest after dialogue")
 		boss.queue_free()
+	await await_flag("story_basement_annex_opened")
 	var exit3 := b3.get_node("B3/ExitToGarden")
 	exit3._armed = true
 	exit3._on_body_entered(b3.player)

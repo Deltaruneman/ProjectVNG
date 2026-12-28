@@ -3,267 +3,276 @@ extends Node
 signal finished(skill_id: String)
 signal aborted
 
-const IMPACT_FRAME_SHEET: Texture2D = preload("res://assets/effects/pixelfx/impacts/impact-frame/impact-frame.png")
-const IMPACT_FRAME_MANIFEST := "res://assets/effects/pixelfx/impacts/impact-frame/impact-frame.json"
-
-const ZOOM_IN_DURATION := 0.95
-const IMPACT_HOLD_DURATION := 0.58
-const ZOOM_OUT_DURATION := 0.48
-const ZOOM_FOV_RATIO := 0.68
-
-enum Phase { ZOOM_IN, IMPACT_HOLD, ZOOM_OUT }
-
-var _player: Node3D
-var _camera: Camera3D
+const DURATION := 1.6
+const IMPACT := 0.66
+const BURSTS := {"wind": "arcane/mana-burst", "fire": "fire/fire-ring", "ice": "ice/frost-nova", "lightning": "lightning/thunderclap"}
+# Contact time in the source sheet, playback speed.
+const BURST_TIMING := {"wind": Vector2(0.22, 2.3), "fire": Vector2(0.32, 2.7), "ice": Vector2(0.52, 2.7), "lightning": Vector2(0.12, 1.65)}
+const FIRE_SPIRIT := preload("res://assets/effects/fire_god/fire_god_stand.png")
+const GOLD := Color("ffde93")
 var _tree: SceneTree
-var _skill_id := ""
-var _element := "wind"
-var _accent := Color("9dfff2")
-var _saved_player_pose: Dictionary = {}
-var _phase := Phase.ZOOM_IN
+var _player: Player
+var _camera: Camera3D
+var _skill_id: String
+var _accent: Color
+var _tier: int
 var _elapsed := 0.0
 var _resolved := false
 var _was_paused := false
-var _saved_camera_transform := Transform3D.IDENTITY
-var _saved_fov := 30.0
-
 var _overlay: CanvasLayer
-var _title_layer: CanvasLayer
-var _backdrop: ColorRect
-var _flash: ColorRect
-var _black_band: Polygon2D
-var _white_band: Polygon2D
-var _accent_band: Polygon2D
-var _impact_frame_sprite: AnimatedSprite2D
-var _impact_frame_size := Vector2(320.0, 180.0)
-var _title: Label
-var _subtitle: Label
+var _stage: Node2D
+var _hero: Sprite2D
+var _effect: AnimatedSprite2D
+var _form: String
+var _poses := {}
+var _guardian: Sprite2D
+var _burst: AnimatedSprite2D
+var _titles: Node2D
 
 
-func begin(player: Node3D, skill_id: String, camera: Camera3D) -> void:
-	if player == null or camera == null or not is_instance_valid(player) or not is_instance_valid(camera):
-		_abort()
+func begin(player: Player, skill_id: String, camera: Camera3D) -> void:
+	if not is_instance_valid(player) or not is_instance_valid(camera):
+		_resolve(false)
 		return
 	_player = player
 	_camera = camera
 	_tree = get_tree()
 	_skill_id = skill_id
-	_element = skill_id.get_slice("_", 1)
-	_accent = _element_color(_element)
-	if player.has_method("begin_ultimate_cinematic_pose"):
-		var saved_pose: Variant = player.call("begin_ultimate_cinematic_pose")
-		if saved_pose is Dictionary:
-			_saved_player_pose = saved_pose
 	_was_paused = _tree.paused
-	_saved_camera_transform = camera.global_transform
-	_saved_fov = camera.fov
-	_create_overlay()
 	_tree.paused = true
-	_camera.fov = _saved_fov
+	_form = skill_id.get_slice("_", 1)
+	_accent = _element_color(_form)
+	_tier = GameManager.skill_visual_tier(skill_id)
+	_overlay = CanvasLayer.new()
+	_overlay.name = "UltimateCinematicOverlay"
+	_overlay.layer = 42 # Above floating damage and combat HUD.
+	add_child(_overlay)
+	_stage = Node2D.new()
+	_stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_overlay.add_child(_stage)
+	_stage.draw.connect(_draw_backdrop)
+
+	_effect = _make_effect("%s/c%d" % [_form, _tier], 146.0)
+	_effect.name = "ElementalBurst"
+	_effect.play()
+	if _form == "fire":
+		_guardian = Sprite2D.new()
+		_guardian.texture = FIRE_SPIRIT
+		_guardian.hframes = 4
+		_guardian.vframes = 2
+		_guardian.scale = Vector2.ONE * (154.0 if _tier == 2 else 132.0) / (FIRE_SPIRIT.get_width() / 4.0)
+		_stage.add_child(_guardian)
+	_burst = _make_effect(BURSTS[_form], 404.0 if _tier == 2 else 322.0)
+	if _form == "wind":
+		_burst.modulate = _accent
+	_hero = Sprite2D.new()
+	_hero.texture = player.sprite.texture
+	_hero.hframes = player.sprite.hframes
+	_hero.vframes = player.sprite.vframes
+	_stage.add_child(_hero)
+	for clip in ["attack_right", "jump_right", "fall_right", "attack_down"]:
+		var anim := player.anim_player.get_animation(clip)
+		var track := anim.find_track(^"Sprite3D:frame", Animation.TYPE_VALUE)
+		var sequence: Array[int] = []
+		for i in anim.track_get_key_count(track):
+			sequence.append(int(anim.track_get_key_value(track, i)))
+		_poses[clip] = sequence
+
+	_titles = Node2D.new()
+	_stage.add_child(_titles)
+	var title := _ultimate_title(skill_id)
+	if _tier == 2:
+		title = GameManager.PROGRESSION.UPGRADE_NAMES[_form][2]
+	var band := ColorRect.new()
+	band.color = Color("090b20")
+	band.position = Vector2(-148, 58)
+	band.size = Vector2(296, 39)
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_titles.add_child(band)
+	for y in [57, 97]:
+		var trim := ColorRect.new()
+		trim.position = Vector2(-148, y)
+		trim.size = Vector2(296, 1)
+		trim.color = GOLD if _tier == 2 else _accent
+		trim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_titles.add_child(trim)
+	_caption(_element_title(_form) + ("  II" if _tier == 2 else "  I"), 58, 10, _accent)
+	_caption(title.to_upper(), 71, 18, Color("fff6d7"))
+	_animate(0.0)
+
+
+func _caption(text: String, y: int, font_size: int, color: Color) -> void:
+	var label := Label.new()
+	label.text = text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", font_size * 2)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color("090b20"))
+	label.add_theme_constant_override("outline_size", 5)
+	label.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	label.size = Vector2(640, 52)
+	label.scale = Vector2.ONE * 0.5
+	label.position = Vector2(-160, y)
+	_titles.add_child(label)
 
 
 func _process(delta: float) -> void:
 	if _resolved:
 		return
 	if not is_instance_valid(_player) or not is_instance_valid(_camera):
-		_abort()
+		_resolve(false)
 		return
 	_elapsed += delta
-	match _phase:
-		Phase.ZOOM_IN:
-			var progress := clampf(_elapsed / ZOOM_IN_DURATION, 0.0, 1.0)
-			_update_zoom_in(progress)
-			if progress >= 1.0:
-				_play_impact()
-				_phase = Phase.IMPACT_HOLD
-				_elapsed = 0.0
-		Phase.IMPACT_HOLD:
-			var appear := smoothstep(0.0, 0.12, _elapsed)
-			_set_impact_frame(appear)
-			_flash.color = Color(1.0, 1.0, 1.0, maxf(0.0, 0.55 - _elapsed * 7.0))
-			if _elapsed >= IMPACT_HOLD_DURATION:
-				_phase = Phase.ZOOM_OUT
-				_elapsed = 0.0
-		Phase.ZOOM_OUT:
-			var progress := clampf(_elapsed / ZOOM_OUT_DURATION, 0.0, 1.0)
-			_update_zoom_out(progress)
-			_set_impact_frame(1.0 - smoothstep(0.0, 1.0, progress))
-			_flash.color = Color(1.0, 1.0, 1.0, 0.0)
-			if progress >= 1.0:
-				_finish()
+	_animate(minf(1.0, _elapsed / DURATION))
+	if _elapsed >= DURATION:
+		_resolve(true)
 
 
-func _update_zoom_in(progress: float) -> void:
-	var eased := _ease_in_out(progress)
-	_camera.fov = lerpf(_saved_fov, maxf(_saved_fov * ZOOM_FOV_RATIO, 12.0), eased)
+func _make_effect(id: String, width: float) -> AnimatedSprite2D:
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = BattleVFX.prepare_frames("pixelfx", id)
+	var meta: Dictionary = BattleVFX._pixel_frames_cache[id + ":metadata"]
+	sprite.centered = false
+	sprite.offset = -Vector2(meta.pivot[0], meta.pivot[1])
+	sprite.scale = Vector2.ONE * width / float(meta.frameSize[0])
+	_stage.add_child(sprite)
+	return sprite
 
 
-func _update_zoom_out(progress: float) -> void:
-	var eased := _ease_in_out(progress)
-	_camera.fov = lerpf(maxf(_saved_fov * ZOOM_FOV_RATIO, 12.0), _saved_fov, eased)
+# Read only the frame tracks. No combat callbacks or movement on the real Player.
+func _pose(clip: String, progress: float) -> void:
+	var frames: Array = _poses[clip]
+	_hero.frame = frames[roundi(clampf(progress, 0.0, 1.0) * (frames.size() - 1))]
 
 
-func _play_impact() -> void:
-	_set_impact_frame(0.0)
-	_flash.color = Color(1.0, 1.0, 1.0, 0.55)
-	_play_fullscreen_impact_frame()
+func _animate(t: float) -> void:
+	var view := get_viewport().get_visible_rect().size
+	_stage.position = view * 0.5
+	_stage.scale = Vector2.ONE * minf(view.x / 320.0, view.y / 216.0)
+	_stage.modulate.a = smoothstep(0.0, 0.07, t) * (1.0 - smoothstep(0.91, 1.0, t))
+	var rise := clampf((t - 0.14) / 0.26, 0.0, 1.0)
+	var fall := clampf((t - 0.52) / (IMPACT - 0.52), 0.0, 1.0)
+	var lift := 1.0 - pow(1.0 - rise, 2.0) - fall * fall
+	var close_up := smoothstep(0.28, 0.43, t) - smoothstep(0.52, 0.61, t)
+	var recoil := sin(clampf((t - IMPACT) / 0.17, 0.0, 1.0) * PI)
+	var travel := smoothstep(0.11, IMPACT, t)
+	var x := -68.0 * (1.0 - travel)
+	match _form:
+		"wind": x -= 50.0 * sin(travel * TAU)
+		"fire": x += 45.0 * smoothstep(0.43, IMPACT, t)
+		"ice": x *= 0.25
+		"lightning": x += 72.0 * (smoothstep(0.21, 0.28, t) - smoothstep(0.49, 0.55, t))
+	var drop := 9.0 * sin(PI * minf(t / 0.14, 1.0))
+	var shake := 3.5 * maxf(0.0, 1.0 - absf(t - IMPACT - 0.025) * 17.0)
+	_hero.position = Vector2(x, 9.0 + drop - 67.0 * lift + 35.0 * close_up - 24.0 * fall * fall + recoil * 5.0)
+	_hero.position.y += shake * sin(t * 310.0)
+	_hero.scale = Vector2.ONE * (1.65 + close_up * 1.65 + 0.55 * travel)
+	if t < 0.14:
+		_pose("attack_right", t * 2.2)
+	elif t < 0.36:
+		_pose("jump_right", rise)
+	elif t < 0.54:
+		_pose("attack_down", (t - 0.36) * 3.5)
+	elif t < IMPACT:
+		_pose("fall_right", fall)
+	else:
+		_pose("attack_down", 0.65 + (t - IMPACT) * 1.9)
+
+	_effect.position = _hero.position + Vector2(0, 39 + 26 * close_up)
+	_effect.modulate.a = 1.0 - smoothstep(0.59, IMPACT, t) * 0.65
+	# Sample each sheet relative to its own contact frame, even if a render frame is skipped.
+	var timing: Vector2 = BURST_TIMING[_form]
+	var seconds := timing.x + (t - IMPACT) * DURATION * timing.y
+	_burst.visible = seconds >= 0.0
+	var frames := _burst.sprite_frames
+	_burst.frame = clampi(floori(seconds * frames.get_animation_speed("default")), 0, frames.get_frame_count("default") - 1)
+	_burst.position = Vector2(0, 28 + shake * sin(t * 310.0))
+	if _guardian:
+		_guardian.position = Vector2(-95 + 34 * fall, 32 - 60 * smoothstep(0.26, 0.51, t))
+		_guardian.modulate.a = smoothstep(0.29, 0.54, t)
+		_guardian.frame = clampi(floori((t - 0.53) * 16.0) + 4, 4, 7) if t >= 0.53 else int(t * 12) % 4
+	_titles.modulate.a = smoothstep(0.49, 0.7, t)
+	_titles.position.x = (1.0 - _titles.modulate.a) * -78
+	_stage.queue_redraw()
 
 
-func _play_fullscreen_impact_frame() -> void:
-	var sprite_frames := _load_impact_frame_animation()
-	if sprite_frames == null:
-		return
-	_impact_frame_sprite = AnimatedSprite2D.new()
-	_impact_frame_sprite.name = "UltimateFullscreenImpactFrame"
-	_impact_frame_sprite.sprite_frames = sprite_frames
-	_impact_frame_sprite.animation = "default"
-	_impact_frame_sprite.centered = true
-	_impact_frame_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_impact_frame_sprite.z_index = 1
-	_impact_frame_sprite.animation_finished.connect(_on_impact_frame_finished, CONNECT_ONE_SHOT)
-	_overlay.add_child(_impact_frame_sprite)
-	get_viewport().size_changed.connect(_fit_impact_frame_sprite)
-	_fit_impact_frame_sprite()
-	_impact_frame_sprite.play()
+func _draw_backdrop() -> void:
+	var t := _elapsed / DURATION
+	var half := get_viewport().get_visible_rect().size / _stage.scale * 0.5
+	var center := Vector2(0, -20)
+	var pulse := maxf(0.0, 1.0 - absf(t - IMPACT) * 11.0)
+	var sky: Color = {"fire": Color("631622"), "ice": Color("104675"), "wind": Color("065553"), "lightning": Color("451a6d")}[_form]
+	_stage.draw_rect(Rect2(-half, half * 2), Color("07071b"))
+	for i in 32:
+		_stage.draw_circle(center, (32 - i) * 8, Color(sky.lightened(pulse * 0.55), 0.095))
+	# Flecks and silhouettes drift in separate planes below the airborne caster.
+	for i in 70:
+		var star := Vector2(sin(i * 31.7) * half.x, fposmod(i * 91.3 - t * 65, half.y * 2) - half.y)
+		_stage.draw_rect(Rect2(star, Vector2.ONE * (1 + i % 2)), Color(_accent, 0.5 + 0.4 * sin(t * 17 + i)))
+	for layer in 2:
+		var ground := PackedVector2Array([Vector2(-half.x, half.y)])
+		for i in 81:
+			var x := lerpf(-half.x, half.x, i / 80.0)
+			var y := 26.0 + 17 * layer + 7 * sin(i * 0.64 + layer) - 16 * absf(sin(i * 2.11 + layer))
+			ground.append(Vector2(x, y - _hero.position.y * (0.1 + layer * 0.15)))
+		ground.append(Vector2(half.x, half.y))
+		_stage.draw_colored_polygon(ground, Color("0a0b21b0") if layer == 0 else Color("08091c"))
+	var radius := 64.0 + 14 * sin(t * PI) + pulse * 12
+	for ring in _tier:
+		var r := radius + 9 * ring
+		var spin := t * (1.2 if ring == 0 else -0.9)
+		var ink := _accent if ring == 0 else GOLD
+		for i in 12:
+			var angle := spin + i * TAU / 12.0
+			var point := center + Vector2.from_angle(angle) * r
+			_stage.draw_arc(center, r, angle + 0.05, angle + 0.47, 12, Color(ink, 0.6), 1.0)
+			_stage.draw_line(point - Vector2.UP * 3, point + Vector2.UP * 3, ink)
+			_stage.draw_line(point - Vector2.RIGHT * 2, point + Vector2.RIGHT * 2, ink)
+	_draw_element(t, center)
+	var wave := clampf((t - IMPACT) / 0.28, 0.0, 1.0)
+	if wave > 0.0 and wave < 1.0:
+		var origin := Vector2(0, 16)
+		var reach := sqrt(wave) * half.length()
+		for i in 58:
+			var ray := Vector2.from_angle(i * 2.4)
+			var tip := origin + ray * reach * (0.6 + fmod(i * 0.37, 0.4))
+			_stage.draw_line(tip, tip - ray * pulse * 55, Color(GOLD if i % 3 == 0 else _accent, 1.0 - wave), 1 + i % 3)
+		_stage.draw_arc(origin, reach * 0.75, 0, TAU, 96, Color(_accent, 1.0 - wave), 3)
+		_stage.draw_rect(Rect2(-half, half * 2), Color(_accent, pulse * 0.32))
 
 
-func _load_impact_frame_animation() -> SpriteFrames:
-	var manifest_file := FileAccess.open(IMPACT_FRAME_MANIFEST, FileAccess.READ)
-	if manifest_file == null:
-		push_warning("Ultimate cinematic: missing PixelFX impact-frame manifest")
-		return null
-	var document: Variant = JSON.parse_string(manifest_file.get_as_text())
-	if not document is Dictionary or not document.has("frames") or not document.has("meta"):
-		push_warning("Ultimate cinematic: invalid PixelFX impact-frame manifest")
-		return null
-	var metadata: Dictionary = document.meta.get("pixelfx", {})
-	var frame_size: Array = metadata.get("frameSize", [320, 180])
-	if frame_size.size() < 2:
-		return null
-	_impact_frame_size = Vector2(float(frame_size[0]), float(frame_size[1]))
-	if _impact_frame_size.x <= 0.0 or _impact_frame_size.y <= 0.0:
-		return null
-	var fps := maxf(float(metadata.get("fps", 30.0)), 1.0)
-	var sprite_frames := SpriteFrames.new()
-	if not sprite_frames.has_animation("default"):
-		sprite_frames.add_animation("default")
-	sprite_frames.set_animation_speed("default", fps)
-	sprite_frames.set_animation_loop("default", false)
-	for frame_data: Dictionary in document.frames:
-		var rect: Dictionary = frame_data.get("frame", {})
-		var atlas := AtlasTexture.new()
-		atlas.atlas = IMPACT_FRAME_SHEET
-		atlas.region = Rect2(float(rect.get("x", 0)), float(rect.get("y", 0)), float(rect.get("w", 1)), float(rect.get("h", 1)))
-		var frame_duration := maxf(float(frame_data.get("duration", 1000.0 / fps)), 1.0)
-		sprite_frames.add_frame("default", atlas, frame_duration / (1000.0 / fps))
-	return sprite_frames
-
-
-func _fit_impact_frame_sprite() -> void:
-	if not is_instance_valid(_impact_frame_sprite):
-		return
-	var viewport_size := get_viewport().get_visible_rect().size
-	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
-		return
-	var cover_scale := maxf(viewport_size.x / _impact_frame_size.x, viewport_size.y / _impact_frame_size.y)
-	_impact_frame_sprite.position = viewport_size * 0.5
-	_impact_frame_sprite.scale = Vector2.ONE * cover_scale
-
-
-func _on_impact_frame_finished() -> void:
-	if is_instance_valid(_impact_frame_sprite):
-		_impact_frame_sprite.queue_free()
-	_impact_frame_sprite = null
-
-
-func _create_overlay() -> void:
-	_overlay = CanvasLayer.new()
-	_overlay.name = "UltimateCinematicOverlay"
-	_overlay.layer = 20
-	_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(_overlay)
-	_title_layer = CanvasLayer.new()
-	_title_layer.name = "UltimateCinematicTitle"
-	_title_layer.layer = 22
-	_title_layer.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(_title_layer)
-
-	_backdrop = ColorRect.new()
-	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_backdrop.color = Color(0.01, 0.015, 0.025, 0.0)
-	_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_overlay.add_child(_backdrop)
-
-	_black_band = Polygon2D.new()
-	_black_band.color = Color(0.008, 0.01, 0.016, 0.98)
-	_overlay.add_child(_black_band)
-	_white_band = Polygon2D.new()
-	_white_band.color = Color(0.96, 0.97, 0.95, 1.0)
-	_overlay.add_child(_white_band)
-	_accent_band = Polygon2D.new()
-	_accent_band.color = _accent
-	_overlay.add_child(_accent_band)
-
-	_subtitle = Label.new()
-	_subtitle.text = _element_title(_element)
-	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_subtitle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_subtitle.add_theme_color_override("font_color", _accent)
-	_subtitle.add_theme_font_size_override("font_size", 11)
-	_subtitle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_title_layer.add_child(_subtitle)
-
-	_title = Label.new()
-	_title.text = _ultimate_title(_skill_id)
-	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_title.add_theme_color_override("font_color", Color("11151a"))
-	_title.add_theme_font_size_override("font_size", 24)
-	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_title_layer.add_child(_title)
-
-	_flash = ColorRect.new()
-	_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_flash.color = Color(1.0, 1.0, 1.0, 0.0)
-	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_overlay.add_child(_flash)
-	_set_impact_frame(0.0)
-
-
-func _set_impact_frame(strength: float) -> void:
-	if _overlay == null:
-		return
-	var amount := clampf(strength, 0.0, 1.0)
-	var viewport_size := get_viewport().get_visible_rect().size
-	var center := Vector2(viewport_size.x * 0.5, viewport_size.y * 0.69)
-	var scale_factor := 0.82 + amount * 0.18
-	var angle := deg_to_rad(-6.0)
-	var center_size := Vector2(viewport_size.x * 1.5 * scale_factor, 94.0 * amount)
-	_black_band.polygon = _rotated_rect(center, center_size, angle)
-	_white_band.polygon = _rotated_rect(center, Vector2(center_size.x - 16.0 * amount, 68.0 * amount), angle)
-	_accent_band.polygon = _rotated_rect(center + Vector2(0.0, 31.0 * amount), Vector2(center_size.x * 0.92, 4.0 * amount), angle)
-	_backdrop.color = Color(0.008, 0.012, 0.022, 0.86 * amount)
-	_black_band.visible = amount > 0.01
-	_white_band.visible = amount > 0.01
-	_accent_band.visible = amount > 0.01
-	_title.visible = amount > 0.01
-	_subtitle.visible = amount > 0.01
-	_title.modulate.a = amount
-	_subtitle.modulate.a = amount
-	_title.size = Vector2(viewport_size.x - 28.0, 38.0)
-	_title.position = Vector2(14.0, center.y - 20.0)
-	_subtitle.size = Vector2(viewport_size.x - 28.0, 20.0)
-	_subtitle.position = Vector2(14.0, center.y - 47.0)
-	_title.pivot_offset = _title.size * 0.5
-	_title.scale = Vector2.ONE * (0.86 + amount * 0.14)
-
-
-func _rotated_rect(center: Vector2, rect_size: Vector2, angle: float) -> PackedVector2Array:
-	var direction := Vector2.RIGHT.rotated(angle)
-	var normal := Vector2(-direction.y, direction.x)
-	var along := direction * rect_size.x * 0.5
-	var across := normal * rect_size.y * 0.5
-	return PackedVector2Array([center - along - across, center + along - across, center + along + across, center - along + across])
+func _draw_element(t: float, center: Vector2) -> void:
+	var power := smoothstep(0.13, 0.55, t)
+	if power < 0.01: return
+	match _form:
+		"wind":
+			for i in 5:
+				var angle := TAU * t + i * TAU / 5.0
+				for line in 5:
+					_stage.draw_arc(center, 105 - 8 * line, angle, angle + (1.2 - line * 0.21) * power, 28, Color(_accent, 0.85 - line * 0.14), 2)
+		"ice":
+			for i in 8:
+				var x := (i - 3.5) * 38.0
+				var root := Vector2(x * 0.8, 54)
+				var peak := root + Vector2(x * 0.36, -(70 + 35 * sin(i * 4.4))) * power
+				var ridge := root.lerp(peak, 0.72)
+				for side in [-1, 1]:
+					var points := PackedVector2Array([root, ridge + Vector2(14 * side * power, 0), peak, ridge])
+					_stage.draw_colored_polygon(points, Color(_accent, (0.5 + 0.3 * side) * power))
+		"lightning":
+			var tick := int(t * 16)
+			for side in [-1, 1]:
+				var last := center + Vector2(0, 50)
+				for j in range(1, 14):
+					var tip := last + Vector2(side * (12 + 9 * sin(j * 5 + tick)), -11 + 19 * sin(tick + j * 2 + side))
+					_stage.draw_line(last, tip, Color("b467ff", 0.55 * power), 6)
+					_stage.draw_line(last, tip, Color(GOLD, power), 1.7)
+					last = tip
+		"fire":
+			for i in 38:
+				var pos := Vector2(sin(i * 4.3 + t) * 168, 57 - fposmod(t * 190 + i * 29, 167))
+				_stage.draw_line(pos, pos + Vector2(2, -6), Color(GOLD, power), 2)
 
 
 func _element_color(element: String) -> Color:
@@ -296,48 +305,22 @@ func _ultimate_title(skill_id: String) -> String:
 	return str(names.get(skill_id, skill_id.replace("_", " ")))
 
 
-func _ease_in_out(value: float) -> float:
-	return value * value * (3.0 - 2.0 * value)
-
-
-func _finish() -> void:
+func _resolve(completed: bool) -> void:
 	if _resolved:
 		return
 	_resolved = true
-	_restore_game_state()
-	finished.emit(_skill_id)
-	queue_free()
-
-
-func _abort() -> void:
-	if _resolved:
-		return
-	_resolved = true
-	_restore_game_state()
-	aborted.emit()
-	queue_free()
-
-
-func _restore_game_state() -> void:
-	if is_instance_valid(_impact_frame_sprite):
-		_impact_frame_sprite.queue_free()
-	_impact_frame_sprite = null
-	if _overlay != null and is_instance_valid(_overlay):
-		_overlay.visible = false
-	if _title_layer != null and is_instance_valid(_title_layer):
-		_title_layer.visible = false
-	if is_instance_valid(_player) and not _saved_player_pose.is_empty() and _player.has_method("restore_ultimate_cinematic_pose"):
-		_player.call("restore_ultimate_cinematic_pose", _saved_player_pose)
-		_saved_player_pose.clear()
-	if is_instance_valid(_camera):
-		_camera.global_transform = _saved_camera_transform
-		_camera.fov = _saved_fov
+	if is_instance_valid(_overlay):
+		_overlay.hide()
 	if _tree != null:
 		_tree.paused = _was_paused
+	if completed:
+		finished.emit(_skill_id)
+	else:
+		aborted.emit()
+	if not is_queued_for_deletion() and is_inside_tree():
+		queue_free()
 
 
 func _exit_tree() -> void:
 	if not _resolved:
-		_restore_game_state()
-		_resolved = true
-		aborted.emit()
+		_resolve(false)
