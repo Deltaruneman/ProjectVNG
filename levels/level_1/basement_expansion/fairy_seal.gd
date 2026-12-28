@@ -1,10 +1,17 @@
 extends RoomGate
 ## Independent story seal: combat room gates never own this barrier.
 const LOCKED_MESSAGE := "Một sức mạnh kì lạ khiến bạn không thể bước qua"
+const ROUTE := preload("void_route.gd")
 var _unlocked := false
+var _legacy_exit := false
 var _seal_fx: Node3D
 
+
+func _open_for_route() -> bool:
+	return _legacy_exit or ROUTE.opened(1 if get_parent().name == &"B1" else 2)
+
 func _ready() -> void:
+	_legacy_exit = GameManager.pending_spawn in ["b1_annex_entry", "b2_annex_entry"]
 	super._ready()
 	$SealLabel.text = LOCKED_MESSAGE
 	$SealLabel.font = preload("res://ui/ui_fonts.gd").BODY
@@ -20,9 +27,14 @@ func _ready() -> void:
 	_sync()
 
 func _process(_delta: float) -> void:
-	if _unlocked != GameManager.is_door_unlocked("bsm3_boss"):
-		_sync()
+	# Let a save made inside the former optional area walk back out.
 	var stage := GameManager.current_stage
+	if is_instance_valid(stage) and stage.is_ancestor_of(self) and not GameManager.is_changing():
+		var p := stage.player.global_position
+		if _legacy_exit and p.x > global_position.x + 2:
+			_legacy_exit = false
+	if _unlocked != _open_for_route():
+		_sync()
 	$SealLabel.visible = not _unlocked and is_instance_valid(stage) and stage.is_ancestor_of(self) and stage.player.global_position.distance_to(global_position) < 14.0
 	# The annex lies west of the seal; keep the display on the public side only.
 	_seal_fx.visible = not _unlocked and is_instance_valid(stage) and stage.is_ancestor_of(self) \
@@ -63,7 +75,7 @@ func _build_seal_effect() -> void:
 		sprite.frame = (index * 37) % frames.get_frame_count("default")
 
 func _sync() -> void:
-	_unlocked = GameManager.is_door_unlocked("bsm3_boss")
+	_unlocked = _open_for_route()
 	if _unlocked and is_instance_valid(_seal_fx): _seal_fx.hide()
 	if _unlocked: open(false)
 	else: close(false)

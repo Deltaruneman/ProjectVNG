@@ -230,8 +230,11 @@ func _sanctum() -> void:
 		check(GameManager.is_door_unlocked("orbit_boss_defeated") and stage.has_node("VictoryExit"), "Defeating Orbit spawns VictoryExit")
 		await _skip_film("orbit_ending")
 		check(stage.has_node("orbit_boss_defeated"), "Orbit chest available after ending")
+		check(stage.has_node("DivinePowerReward") and "orbit" in preload("res://scripts/divine_powers.gd").owned(), "Orbit grants Core of Orbit after film")
 	if not failed:
 		await _use_gate("VictoryExit", "garden", GATE)
+		if not failed:
+			await _skip_film("void_call")
 
 
 func _orbit_visited() -> bool:

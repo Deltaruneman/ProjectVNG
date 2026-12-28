@@ -1,13 +1,13 @@
 extends "res://tests/basement_expansion_check.gd"
-## Real B1 wave-spawned boss; synthetic positioning isolates each combat contract.
+## Real B2 wave-spawned boss; synthetic positioning isolates each combat contract.
 var boss: Node
 var player: Node
 
-func prepare(target: Vector3 = Vector3(-46, 1.2, 43)) -> void:
+func prepare(target: Vector3 = Vector3(-46, 1.2, 45)) -> void:
 	boss._cancel_attack()
 	boss.state = &"idle"
 	boss.anim_player.play("idle")
-	boss.global_position = Vector3(-49, 1.2, 43)
+	boss.global_position = Vector3(-49, 1.2, 45)
 	boss.found_player = player
 	boss.velocity = Vector3.ZERO
 	boss.cooldown = 999
@@ -25,7 +25,7 @@ func prepare(target: Vector3 = Vector3(-46, 1.2, 43)) -> void:
 	stage.camera_rig.snap_to_target()
 
 func start() -> void:
-	boss.begin_attack()
+	boss.begin_attack(&"attack") # These probes measure the committed cleave, not the skill rotation.
 	boss.cooldown = 0
 	boss.set_physics_process(true)
 
@@ -39,12 +39,12 @@ func spawn_boss(room: Node) -> Node:
 	await wait_wave(room)
 	check(room.wave_spawner._remaining.size() == 2, "secret Slime arena starts with two guards")
 	for enemy in room.enemies.get_children():
-		if enemy.health > 0: lethal(enemy)
+		if "health" in enemy and enemy.health > 0: lethal(enemy)
 	for i in 1200:
 		if room.wave_spawner._active_wave == 1 and not room.wave_spawner._spawning_wave and room.wave_spawner._remaining.size() == 1: break
 		await ticks(1)
 	for enemy in room.enemies.get_children():
-		if enemy.health > 0:
+		if "health" in enemy and enemy.health > 0:
 			check(enemy.scene_file_path.ends_with("demon_slime.tscn"), "exact supplied-asset boss spawned by native wave")
 			return enemy
 	check(false, "Demon Slime spawned")
@@ -57,30 +57,30 @@ func run() -> void:
 	manager = root.get_node("GameManager")
 	root.get_node("SaveSystem").save_path = "user://n189-boss.json"
 	manager.reset()
-	manager.flags["bsm3_boss"] = true # Annex content is post-Dark-Fairy exploration.
+	manager.flags["bsm3_boss"] = true
 	manager.flags["story_basement_annex_opened"] = true
-	for key in ["story_possession", "story_basement_practice", "story_b1_clear"]: manager.flags[key] = true
+	for key in ["story_possession", "story_basement_practice", "story_b1_clear", "story_b2_arrival", "story_b2_clear", "story_void_descent", "orbit_boss_defeated", "story_void_roll"]: manager.flags[key] = true
 	Engine.time_scale = 3
-	manager.change_stage("res://levels/level_1/basement_1.tscn", "f1_start", false)
-	stage = await loaded("res://levels/level_1/basement_1.tscn")
+	manager.change_stage("res://levels/level_1/basement_2.tscn", "f2_start", false)
+	stage = await loaded("res://levels/level_1/basement_2.tscn")
 	var guide := get_first_node_in_group("control_guide")
 	if guide != null: guide._close.pressed.emit()
 	player = stage.player
 	player.invincible = true
 	player.set_physics_process(false)
-	var door = annex().get_node("SlimeArenaDoor")
-	await place(Vector3(-30.8, 1.2, 43))
-	check(not door._someone_can_interact() and not door.reveal_root.visible, "B1 Slime arena sealed before WardenStores clear")
+	var door = annex().get_node("SealedArenaDoor")
+	await place(Vector3(-30.8, 1.2, 45))
+	check(not door._someone_can_interact() and not door.reveal_root.visible, "B2 Slime arena sealed before RitualStudy clear")
 	await press_f()
 	check(not door.opened, "early F cannot reveal boss")
-	manager.flags["b1_annex_1"] = true
-	manager.flags["b1_annex_2"] = true
-	check(door._someone_can_interact(), "F discovery eligible after WardenStores")
+	manager.flags["b2_annex_1"] = true
+	manager.flags["b2_annex_2"] = true
+	check(door._someone_can_interact(), "F discovery eligible after RitualStudy")
 	check(player.test_move(player.global_transform, Vector3.LEFT * 3), "concealed wall physically blocks boss entrance")
 	await press_f()
-	check(door.opened and door.reveal_root.visible and manager.flags.get("b1_secret_slime_open", false), "actual F persistently reveals B1 boss arena")
-	await walk(PackedVector3Array([player.global_position, Vector3(-49, 1.2, 43)]), "B1 Slime entrance")
-	var room = annex().get_node("SlimeArena/DemonSlime")
+	check(door.opened and door.reveal_root.visible and manager.flags.get("b2_secret_warden_open", false), "actual F persistently reveals B2 boss arena")
+	await walk(PackedVector3Array([player.global_position, Vector3(-49, 1.2, 45)]), "B2 Slime entrance")
+	var room = annex().get_node("SealedArena/DemonSlime")
 	check(room._locked_in, "actual overlap locks Slime arena")
 	await probe(room.entry_gates[0], true, "Slime arena entrance")
 	boss = await spawn_boss(room)
@@ -91,8 +91,8 @@ func run() -> void:
 	prepare()
 	await ticks(4)
 	check(boss.max_health == 200 and boss.phase == 1 and boss.is_in_group("bosses"), "phase1 boss native HP/group")
-	var finder = stage.get_node("B1/Pathfinder")
-	check(GridPathfinder.find(boss) == finder and finder.find_path(Vector3(-57, 1, 43), Vector3(-49, 1, 43)).size() > 2, "B1 union navigation covers hidden boss arena inside locked combat gate")
+	var finder = stage.get_node("B2/Pathfinder")
+	check(GridPathfinder.find(boss) == finder and finder.find_path(Vector3(-57, 1, 45), Vector3(-49, 1, 45)).size() > 2, "B2 union navigation covers hidden boss arena inside locked combat gate")
 	var total := 0
 	for name in ["idle", "walk", "attack", "hurt", "death"]:
 		var animation: Animation = boss.anim_player.get_animation(name)
@@ -124,10 +124,10 @@ func run() -> void:
 	await finish_intro()
 	prepare()
 	start()
-	player.global_position = Vector3(-52, 1.2, 43)
+	player.global_position = Vector3(-52, 1.2, 45)
 	await done()
 	check(player.health == player.max_health, "dodge behind committed Cleave avoids damage")
-	prepare(Vector3(-41, 1.2, 43))
+	prepare(Vector3(-41, 1.2, 45))
 	start()
 	await done()
 	check(player.health == player.max_health, "out-of-range target is not hit")
@@ -146,7 +146,7 @@ func run() -> void:
 	shape.shape = box
 	blocker.add_child(shape)
 	stage.add_child(blocker)
-	blocker.global_position = Vector3(-47.5, 2.5, 43)
+	blocker.global_position = Vector3(-47.5, 2.5, 45)
 	await ticks(3)
 	start()
 	await done()
@@ -200,7 +200,7 @@ func run() -> void:
 	boss.apply_skill_burn(player)
 	await ticks(25)
 	check(is_equal_approx(boss.health, before - 0.5), "native burn damage reaches boss")
-	prepare(Vector3(-39, 1.2, 43))
+	prepare(Vector3(-39, 1.2, 45))
 	boss.set_physics_process(true)
 	var initial: Vector3 = boss.global_position
 	await ticks(20)
@@ -221,7 +221,7 @@ func run() -> void:
 	check(boss.phase == 2 and changes[0] == 1 and boss.health == 99, "phase2 transition is one-way and non-stacking")
 	await finish_intro()
 	prepare()
-	await ticks(3)
+	await ticks(10) # Allow the HUD drain tween to reach its target.
 	check(hud.title.text.ends_with("PHASE 2") and hud.bar.value == 99, "boss HP/name update to phase2")
 	await capture("demon-slime-phase2")
 	var count: int = boss.attack_count
@@ -230,13 +230,13 @@ func run() -> void:
 	check(boss.attack_count == count + 2, "phase2 performs two separately warned Cleaves")
 	check(is_equal_approx(player.health, player.max_health - 2), "phase2 has two distinct native impacts")
 	check(boss.cooldown > 0.5 and boss.cooldown <= boss.attack_cooldown * 0.7, "phase2 has shorter finite recovery")
-	prepare(Vector3(-39, 1.2, 43))
+	prepare(Vector3(-39, 1.2, 45))
 	boss.set_physics_process(true)
 	initial = boss.global_position
 	await ticks(20)
 	check(boss.global_position.distance_to(initial) > phase1_distance * 1.1, "phase2 natural chase is faster")
 	boss.set_physics_process(false)
-	await place(Vector3(-24, 1.2, 43))
+	await place(Vector3(-24, 1.2, 45))
 	await ticks(3)
 	check(not hud.bar.visible and not hud.title.visible, "boss HUD hides outside arena")
 	# Actual mid-boss death must not grant a false victory or lose the discovered passage.
@@ -246,6 +246,12 @@ func run() -> void:
 	player.set_physics_process(true)
 	var old_id: int = player.get_instance_id()
 	lethal(player)
+	for i in 200:
+		if stage.has_node("ReviveMenu"): break
+		await ticks(1)
+	check(stage.has_node("ReviveMenu"), "death offers revival")
+	if stage.has_node("ReviveMenu"):
+		stage.get_node("ReviveMenu")._revive.pressed.emit()
 	for i in 1800:
 		if is_instance_valid(manager.current_stage) and manager.current_stage.player.get_instance_id() != old_id and not manager.is_changing(): break
 		await ticks(1)
@@ -253,11 +259,11 @@ func run() -> void:
 	player = stage.player
 	player.invincible = true
 	player.set_physics_process(false)
-	room = annex().get_node("SlimeArena/DemonSlime")
-	check(manager.checkpoint_id == "f1_start" and player.get_instance_id() != old_id, "mid-boss death uses native B1 checkpoint")
-	check(annex().get_node("SlimeArenaDoor").opened and not room.is_cleared and not room.wave_spawner._started and room.clear_reward.get_child_count() == 0, "discovery persists while incomplete boss resets without rewards")
-	await place(Vector3(-30.8, 1.2, 43))
-	await walk(PackedVector3Array([player.global_position, Vector3(-49, 1.2, 43)]), "Slime retry")
+	room = annex().get_node("SealedArena/DemonSlime")
+	check(manager.checkpoint_id == "f2_start" and player.get_instance_id() != old_id, "mid-boss death uses native B2 checkpoint")
+	check(annex().get_node("SealedArenaDoor").opened and not room.is_cleared and not room.wave_spawner._started and room.clear_reward.get_child_count() == 0, "discovery persists while incomplete boss resets without rewards")
+	await place(Vector3(-30.8, 1.2, 45))
+	await walk(PackedVector3Array([player.global_position, Vector3(-49, 1.2, 45)]), "Slime retry")
 	boss = await spawn_boss(room)
 	check(boss.phase == 1 and boss.health == 200, "retry starts a fresh phase1 boss")
 	await finish_intro()
@@ -278,13 +284,13 @@ func run() -> void:
 	room.clear_reward.get_child(0)._open()
 	await ticks(30)
 	manager.save_game()
-	manager.flags.erase("b1_secret_slime_open")
+	manager.flags.erase("b2_secret_warden_open")
 	manager.load_game()
-	check(manager.flags.get("b1_secret_slime_open", false) and manager.flags.get("b1_secret_slime_clear", false) and manager.flags.has("chest_loot:b1_secret_slime_reward"), "native disk load restores discovery/defeat/unique loot")
+	check(manager.flags.get("b2_secret_warden_open", false) and manager.flags.get("b2_secret_warden_clear", false) and manager.flags.has("chest_loot:b2_secret_warden_reward"), "native disk load restores discovery/defeat/unique loot")
 	check(not manager.is_door_unlocked("bsm1_room3"), "secret Slime victory never bypasses main boss")
-	manager.change_stage(stage.scene_file_path, "f1_start", false)
-	stage = await loaded("res://levels/level_1/basement_1.tscn")
-	check(annex().get_node("SlimeArena/DemonSlime").is_cleared and annex().get_node("SlimeArena/DemonSlime/Enemies").get_child_count() == 0, "completed Slime never respawns after reload")
+	manager.change_stage(stage.scene_file_path, "f2_start", false)
+	stage = await loaded("res://levels/level_1/basement_2.tscn")
+	check(annex().get_node("SealedArena/DemonSlime").is_cleared and annex().get_node("SealedArena/DemonSlime/Enemies").get_child_count() == 0, "completed Slime never respawns after reload")
 	print("N189_CHECKS=", checks, " FAILURES=", failures)
 	quit(0 if failures == 0 else 1)
 

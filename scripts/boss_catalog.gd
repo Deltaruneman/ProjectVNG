@@ -1,6 +1,7 @@
 extends RefCounted
 ## Existing encounter identities shared by presentation and combat reward policy.
 const PROFILES := {
+	"res://levels/level_1/basement_expansion/the_void.tscn": ["THE VOID", "attack", 1.65, 10.0],
 	"res://scenes/enemies/chronos/chronos.tscn": ["CHRONOS THIÊN ĐỒNG", "attack", 1.6, 11.0],
 	"res://levels/level_1/orbit_art/orbit_boss.tscn": ["ORBIT", "attack", 1.7, 11.5],
 	"res://scenes/enemies/castle/bringer_of_death.tscn": ["BRINGER OF DEATH", "attack", 1.8, 9.0],

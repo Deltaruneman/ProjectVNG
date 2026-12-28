@@ -159,6 +159,7 @@ const LIGHTNING_BEAM_WIDTH := 1.6
 const MAX_STAMINA := 100.0
 const STAMINA_SKILL_COST := 15.0
 const STAMINA_ULTIMATE_COST := 25.0
+var orbit_core := preload("res://scenes/player/core_of_orbit.gd").new()
 var time_core := preload("res://scenes/player/core_of_time.gd").new()
 var astral_power := preload("res://scenes/player/portal_of_astral.gd").new()
 const STAMINA_DASH_COST := 20.0
@@ -295,6 +296,8 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	orbit_core.name = "CoreOfOrbit"
+	add_child(orbit_core)
 	time_core.name = "CoreOfTime"
 	add_child(time_core)
 	astral_power.name="PortalOfAstral"
@@ -792,10 +795,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("core_of_time") and not event.is_echo():
-		if preload("res://scripts/divine_powers.gd").equipped()=="astral":
-			astral_power.activate()
-		else:
-			time_core.activate()
+		match preload("res://scripts/divine_powers.gd").equipped():
+			"orbit": orbit_core.activate()
+			"astral": astral_power.activate()
+			"cronos": time_core.activate()
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("quick_item") and not event.is_echo():

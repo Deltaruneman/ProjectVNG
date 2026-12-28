@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/boss_room.tscn" id="room"]
+[ext_resource type="Resource" path="res://levels/level_1/basement_expansion/void_waves.tres" id="config"]
+
+[node name="TheVoid" instance=ExtResource("room")]
+
+[node name="WaveSpawner" parent="." index="5"]
+config = ExtResource("config")

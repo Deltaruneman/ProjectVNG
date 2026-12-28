@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RoomWaveConfig" format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/the_void.tscn" id="boss"]
+[ext_resource type="Script" path="res://levels/objects/room/room_wave_config.gd" id="config"]
+[ext_resource type="Script" path="res://levels/objects/room/wave_enemy_entry.gd" id="entry"]
+[ext_resource type="Script" path="res://levels/objects/room/wave_data.gd" id="wave"]
+
+[sub_resource type="Resource" id="boss_entry"]
+script = ExtResource("entry")
+enemy_scene = ExtResource("boss")
+
+[sub_resource type="Resource" id="ambush"]
+script = ExtResource("wave")
+entries = Array[ExtResource("entry")]([SubResource("boss_entry")])
+
+[resource]
+script = ExtResource("config")
+waves = Array[ExtResource("wave")]([SubResource("ambush")])

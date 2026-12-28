@@ -192,8 +192,29 @@ func _courtyard(stage: Node3D) -> void:
 	stage.add_child(yard)
 	yard.position = Vector3(32, 1, 0)
 	stage.get_node("Transitions/MossyGate").hide()
-	_cutout(stage.get_node("Transitions/Door_from_basement"), "bower", 4.55, Vector3(0, 0.04, 0.3))
-	stage.get_node("Transitions/Door_from_basement/InteractiveArea3D/Prompt").text = "F: Về Hầm ngục B3"
+	var door := stage.get_node("Transitions/Door_from_basement")
+	_cutout(door, "bower", 4.55, Vector3(0, 0.04, 0.3))
+	var prompt := door.get_node("InteractiveArea3D/Prompt") as Label3D
+	prompt.text = "F · Về Hầm ngục B3"
+	if preload("res://levels/level_1/basement_expansion/void_route.gd").unlocked():
+		var portal := preload("res://levels/level_1/space_castle/space_art.gd").portal(door, Vector3(0, 0.04, 0.49), true, 2.15, true)
+		portal.modulate = Color("b390ff")
+		portal.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		prompt.text = "F · Tower of Void"
+		var title := Label3D.new()
+		title.name = "VoidTitle"
+		title.text = "Tower of Void"
+		title.font = preload("res://ui/ui_fonts.gd").TITLE
+		title.position = Vector3(0, 4.2, 0.3)
+		title.pixel_size = 0.011
+		title.no_depth_test = true
+		title.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		title.font_size = 38
+		title.outline_size = 9
+		title.modulate = Color("e4cbff")
+		door.add_child(title)
+		title.visible = not prompt.visible
+		prompt.visibility_changed.connect(func(): title.visible = not prompt.visible)
 	stage.get_node("Signs/ToBasement").hide()
 	var boards: Array = Art.WALLS[Art.Zone.GARDEN]
 	for side in [-1.0, 1.0]:

@@ -29,13 +29,17 @@ static func build(book) -> void:
 	var equipped_id := POWERS.equipped()
 	var gravity := GameManager.is_door_unlocked("orbit_boss_defeated")
 	var show_print: bool = gravity and GameManager.flags.get("story_orbit_ending", false)
-	book._chapter_title.text = "III · Thần Lực   /   %d dấu ấn" % (owned.size() + int(gravity))
+	var fourth := GameManager.is_door_unlocked("void_defeated")
+	var revealed: bool = fourth and GameManager.flags.get("story_book_betrayal", false)
+	book._chapter_title.text = "III · Thần Lực   /   %d dấu ấn" % (owned.size() + int(fourth))
 	# Marginalia echo the last chapter, independently of the equipped power.
 	var line := "Đồng hồ chạy lại rồi."
 	if "astral" in owned:
 		line = "Một… hai… ba.\nNgười cuối cùng đã qua cổng."
 	if show_print:
 		line = "Tôi đã bảo họ cứ ký đi.\nTôi sẽ đưa họ về."
+	if revealed:
+		line = "Chỉ có bốn. Ở giữa là\nngười giữ chúng."
 	book._divine_note.text = "“%s”\n— Cổ Thư" % line
 	if book._divine_selection not in owned:
 		book._divine_selection = equipped_id
@@ -53,7 +57,7 @@ static func build(book) -> void:
 	book._description_scroll.scroll_vertical = 0
 
 	book._confirm_button.show()
-	var busy: bool = is_instance_valid(GameManager.current_stage) and (GameManager.current_stage.player.time_core.active or GameManager.current_stage.player.astral_power.active)
+	var busy: bool = is_instance_valid(GameManager.current_stage) and POWERS.busy(GameManager.current_stage.player)
 	book._confirm_button.disabled = busy or book._divine_selection == equipped_id
 	book._confirm_button.text = "CHỜ THẦN LỰC KẾT THÚC" if busy else ("✓ ĐANG MANG THEO" if book._divine_selection == equipped_id else "✦ MANG THEO THẦN LỰC")
 
@@ -61,6 +65,8 @@ static func build(book) -> void:
 	sigil.name = "DivineSigil"
 	sigil.owned = owned
 	sigil.gravity = gravity
+	sigil.fourth = fourth
+	sigil.revealed = revealed
 	sigil.show_print = show_print
 	sigil.selected = book._divine_selection
 	sigil.equipped = equipped_id

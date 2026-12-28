@@ -240,7 +240,7 @@ func inspect_floor(f: int) -> void:
 	if f == 2:
 		var boss_door = annex().get_node("SealedArenaDoor")
 		check(not boss_door.reveal_root.visible and not boss_door._someone_can_interact(), "secret boss stays sealed before RitualStudy clear")
-		check(not boss_door.reveal_root.get_node("Warden").wave_spawner._started, "concealed arena never starts combat before arrival")
+		check(not boss_door.reveal_root.get_node("DemonSlime").wave_spawner._started, "concealed arena never starts combat before arrival")
 
 func secret_boss() -> void:
 	var door = annex().get_node("SealedArenaDoor")
@@ -254,7 +254,7 @@ func secret_boss() -> void:
 	var route = finder.find_path(Vector3(-61, 1, 57), Vector3(-80, 1, 57))
 	check(not route.is_empty() and route[-1].distance_to(Vector3(-80, 1, 57)) < 3, "native B2 union navigation includes hidden arena")
 	await walk(PackedVector3Array([stage.player.global_position, Vector3(-80, 1.2, 57)]), "secret boss entrance")
-	var room = door.reveal_root.get_node("Warden")
+	var room = door.reveal_root.get_node("DemonSlime")
 	check(room._locked_in and room.wave_spawner._started, "actual hidden arena overlap starts fight")
 	await probe(room.entry_gates[0], true, "secret boss combat gate")
 	await wait_wave(room)
@@ -266,9 +266,9 @@ func secret_boss() -> void:
 		await ticks(1)
 	check(room.wave_spawner._active_wave == 1 and room.wave_spawner._remaining.size() == 1, "secret arena reaches living boss before death test")
 	check(manager.flags.get("story_b2_executioner_intro", false), "secret boss uses native B2 Executioner introduction")
-	await partial_death(2, "SealedArena/Warden")
+	await partial_death(2, "SealedArena/DemonSlime")
 	door = annex().get_node("SealedArenaDoor")
-	room = door.reveal_root.get_node("Warden")
+	room = door.reveal_root.get_node("DemonSlime")
 	finder = stage.get_node("B2/Pathfinder")
 	check(door.opened and not room.is_cleared and room.clear_reward.get_child_count() == 0, "death keeps secret discovered without granting boss reward")
 	await place(Vector3(-61.8, 1.2, 57))
@@ -287,12 +287,12 @@ func secret_boss() -> void:
 				for enemy in room.enemies.get_children():
 					if enemy.health > 0:
 						check(enemy._combat_room == room and GridPathfinder.find(enemy) == finder, "secret boss native AI uses authored arena")
-						if enemy.scene_file_path.ends_with("undead_executioner.tscn"): bosses += 1
+						if enemy.scene_file_path.ends_with("demon_slime.tscn"): bosses += 1
 				await capture("secret-boss-wave" + str(provider._active_wave + 1))
 			for enemy in room.enemies.get_children():
 				if enemy.health > 0: lethal(enemy)
 		await ticks(2)
-	check(room.is_cleared and waves.size() == 2 and bosses == 1, "two guards then exactly one real Executioner defeated")
+	check(room.is_cleared and waves.size() == 2 and bosses == 1, "two guards then exactly one real Demon Slime defeated")
 	await ticks(5)
 	check(room.entry_gates[0].is_open, "secret boss defeat opens combat gate")
 	await probe(room.entry_gates[0], false, "secret boss unlocked combat gate")

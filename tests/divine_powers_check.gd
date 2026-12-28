@@ -104,7 +104,7 @@ func run() -> void:
 	await tick(108)
 	sigil = book._content.get_node("DivineSigil")
 	check(sigil.gravity and sigil.show_print and book._chapter_title.text.contains("3 dấu") and book._divine_note.text.contains("ký"), "Orbit adds the third mark and the promise")
-	check(sigil.get_child_count() == 2 and POWERS.owned() == ["cronos", "astral"], "neither the ink stain nor the narrative seals grant a power")
+	check(sigil.get_child_count() == 3 and POWERS.owned() == ["cronos", "astral", "orbit"], "Orbit unlocks a third selectable seal")
 	var core := sigil.get_node("Power_cronos") as TextureButton
 	var astral := sigil.get_node("Power_astral") as TextureButton
 	check(core.position.y < astral.position.y and core.position.x > astral.position.x, "Time above and Space to the left")
@@ -114,7 +114,20 @@ func run() -> void:
 	core.mouse_exited.emit()
 	check(label.text.contains("Portal of Astral"), "leaving a seal restores the selection")
 	await tick(10)
+	sigil.get_node("Power_orbit").pressed.emit()
+	await tick(12)
+	book._confirm_button.pressed.emit()
+	await tick(16)
+	check(POWERS.equipped() == "orbit" and book._description_title.text == "Core of Orbit", "carry Core of Orbit")
+	GameManager.load_game()
+	check(POWERS.equipped() == "orbit", "Orbit survives reload")
 	await shot("orbit")
+	book._content.get_node("DivineSigil/Power_astral").pressed.emit()
+	await tick(12)
+	book._confirm_button.pressed.emit()
+	await tick(16)
+	sigil = book._content.get_node("DivineSigil")
+	label = book._content.get_node("DivineStatusBadge").get_child(0) as Label
 	get_window().size = Vector2i(540, 960)
 	await tick(12)
 	check(book._portrait_paper.visible and book._folio.stacked, "portrait uses a single leaf")
@@ -138,6 +151,18 @@ func run() -> void:
 	book._tabs.divine.pressed.emit()
 	await tick(80)
 	check(book._content.get_node("DivineSigil").show_print and POWERS.equipped() == "astral", "reopening restores the mark and the equipped power")
+	GameManager.flags["void_defeated"] = true
+	book._refresh()
+	check(book._chapter_title.text.contains("4 dấu") and not book._content.get_node("DivineSigil").revealed, "fourth mark precedes confession")
+	GameManager.flags["story_book_betrayal"] = true
+	book._refresh()
+	await tick(103)
+	sigil = book._content.get_node("DivineSigil")
+	check(sigil.fourth and sigil.revealed and book._divine_note.text.contains("Ở giữa"), "betrayal reveals the palm")
+	check(sigil.get_child_count() == 3 and POWERS.equipped() == "astral", "fourth mark and palm are not equipment")
+	await shot("void")
+	GameManager.flags.erase("void_defeated")
+	GameManager.flags.erase("story_book_betrayal")
 	book.set_open(false)
 	await tick(80)
 

@@ -29,7 +29,7 @@ func _verify_batch(current: int, total: int, provider: RoomWaveSpawner) -> void:
 		"bsm1_room2": [2, 3], "bsm1_room3": [3, 1],
 		"bsm2_room1": [3, 4], "bsm2_room2": [3, 3], "bsm2_room3": [4, 1],
 		"b1_annex_1": [3], "b2_annex_1": [4],
-		"b1_secret_slime_clear": [2, 1], "b2_secret_warden_clear": [2, 1],
+		"void_defeated": [1], "b2_secret_warden_clear": [2, 1],
 		"bsm3_boss": [1],
 	}
 	var sizes: Array = expected_sizes.get(flag, [])
@@ -144,10 +144,10 @@ func _run() -> void:
 			check(room.clear_reward.get_child_count() == chest_count, "repeated clear cannot duplicate chest")
 			for gate in room.entry_gates + room.exit_gates:
 				check(gate.is_open, "gate opens after final death")
-			if room.name in ["Room3", "BossRoom", "Warden", "DemonSlime"]:
+			if room.name in ["Room3", "BossRoom", "TheVoid", "DemonSlime"]:
 				var boss_count := 0
 				for path in seen.values():
-					if "executioner" in path or "necromancer.tscn" in path or "darkfairy.tscn" in path or "demon_slime.tscn" in path:
+					if "executioner" in path or "necromancer.tscn" in path or "darkfairy.tscn" in path or "demon_slime.tscn" in path or "the_void.tscn" in path:
 						boss_count += 1
 				check(boss_count == 1, "exactly one boss revealed")
 		stage.queue_free()

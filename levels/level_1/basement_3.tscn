@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" path="res://levels/objects/floor_merchant.tscn" id="n164_merchant"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
 [ext_resource type="Script" uid="uid://btuuo8tsu1m6d" path="res://ui/area_name_region.gd" id="n195_region"]
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/fairy_passage.tscn" id="n203_passage"]
+[ext_resource type="Script" path="res://levels/level_1/basement_expansion/arrival.gd" id="void_arrival"]
 [ext_resource type="Script" uid="uid://dp4aboey0iap3" path="res://levels/objects/npc/b3_rescue/rescue_drop.gd" id="rescue_drop"]
 [ext_resource type="PackedScene" path="res://levels/objects/npc/b3_rescue/rescue_prisoner.tscn" id="rescue_prisoner"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r_camera"]
@@ -293,11 +293,13 @@ id = "f3_start"
 [node name="Decor" parent="B3" unique_id=103761197 instance=ExtResource("n160_layout")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24, 1, 20)
 
-[node name="ToAnnexB2" parent="B3" unique_id=2028084604 instance=ExtResource("n203_passage")]
+[node name="VoidArrival" type="Node3D" parent="B3" unique_id=2028084604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 1, 32)
+script = ExtResource("void_arrival")
 id = "b3_annex_return"
-target_stage = "res://levels/level_1/basement_2.tscn"
-target_spawn = "b2_annex_from_b3"
+
+[node name="Spawn" type="Marker3D" parent="B3/VoidArrival"]
+position = Vector3(3, 0.2, 0)
 
 [node name="Spawn" type="Marker3D" parent="." unique_id=207308856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, -15)
@@ -345,6 +347,3 @@ floor_number = 3
 
 [node name="Exit" type="Marker3D" parent="RouteGuide" unique_id=1610429813]
 position = Vector3(63, 1, 11)
-
-[node name="Annex" type="Marker3D" parent="RouteGuide"]
-position = Vector3(39, 1, 33)

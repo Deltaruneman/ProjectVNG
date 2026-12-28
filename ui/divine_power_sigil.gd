@@ -1,5 +1,5 @@
 extends Control
-## The marks belong to the book. Only the two usable powers get input controls.
+## The marks belong to the book. Only the usable powers get input controls.
 signal power_selected(id: String)
 signal power_hovered(id: String)
 
@@ -9,9 +9,9 @@ const FONT := preload("res://ui/ui_fonts.gd").TITLE
 const CENTER := Vector2(202, 201)
 const SOCKETS := {
 	"cronos": Vector2(202, 57), "astral": Vector2(58, 201),
-	"gravity": Vector2(346, 201), "void": Vector2(202, 345)
+	"orbit": Vector2(346, 201), "void": Vector2(202, 345)
 }
-const TITLES := {"cronos": "Thời Gian", "astral": "Không Gian", "gravity": "Trọng Lực", "void": "Hư Không"}
+const TITLES := {"cronos": "Thời Gian", "astral": "Không Gian", "orbit": "Trọng Lực", "void": "Hư Không"}
 const INK := Color("5b2e1b")
 const FAINT := Color("6c391e80")
 const RED := Color("8d291d")
@@ -21,6 +21,8 @@ var selected := ""
 var equipped := ""
 var owned: Array[String] = []
 var gravity := false
+var fourth := false
+var revealed := false
 var show_print := false
 var _hovered_id := ""
 var _elapsed := 0.0
@@ -100,11 +102,19 @@ func _draw() -> void:
 	draw_circle(CENTER, 44, FAINT, false, 1.0, true)
 	for id: String in SOCKETS:
 		var pos: Vector2 = SOCKETS[id]
-		var marked := id in owned or (id == "gravity" and gravity)
+		var marked := id in owned or (id == "void" and fourth)
 		if marked:
 			_trace(pos, 0.2 * SOCKETS.keys().find(id))
 		_seal(id, pos, marked)
-	if show_print:
+	if revealed:
+		draw_circle(CENTER + Vector2(0, 5), 18, RED)
+		for i in 4:
+			var base := CENTER + Vector2(-12 + 8 * i, -3)
+			draw_line(base, base + Vector2(2 * i - 3, -30 + 4 * absi(i - 1)), RED, 6, true)
+		draw_line(CENTER + Vector2(-9, 11), CENTER + Vector2(-29, -8), RED, 7, true)
+		draw_rect(Rect2(CENTER + Vector2(-86, 45), Vector2(172, 24)), Color("efd295"))
+		draw_string(FONT, CENTER + Vector2(-86, 63), "Linh hồn con người", HORIZONTAL_ALIGNMENT_CENTER, 172, 16, RED)
+	elif show_print:
 		_ink_stain()
 
 
@@ -144,7 +154,7 @@ func _seal(id: String, pos: Vector2, marked: bool) -> void:
 
 func _engraving(id: String, pos: Vector2, ink: Color) -> void:
 	match id:
-		"gravity":
+		"orbit":
 			draw_circle(pos, 8, ink, true, -1, true)
 			for tilt in [-0.6, 0.6]:
 				var orbit := PackedVector2Array()

@@ -40,6 +40,8 @@ func _process(_delta: float) -> void:
 	if is_inside_tree() and not GameManager.is_changing():
 		GameManager.flags["story_" + key] = true
 		GameManager.save_game()
+		if key == "orbit_ending" and GameManager.is_door_unlocked("orbit_boss_defeated"):
+			preload("res://scripts/divine_powers.gd").announce(stage, "orbit")
 		set_process(not pending.is_empty())
 
 

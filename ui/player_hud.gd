@@ -1062,7 +1062,8 @@ func _refresh_skill_bar() -> void:
 		return
 	var powers := preload("res://scripts/divine_powers.gd")
 	var id := powers.equipped()
-	var core = player.astral_power if id=="astral" else player.time_core
+	var core = player.orbit_core if id == "orbit" else (player.astral_power if id == "astral" else player.time_core)
+	var shared_cd := powers.cooldown(player)
 	_core_badge.visible = not id.is_empty() and core.unlocked() and not _skill_tree_is_open
 	if _core_badge.visible:
 		var badge_anchor := _mana_meter if _mana_meter != null else (_bar as Control)
@@ -1072,10 +1073,10 @@ func _refresh_skill_bar() -> void:
 		var status := "Sẵn sàng" if core.COST <= 0.0 else ("%d Mana" % int(core.COST) if ready else "Thiếu Mana")
 		if core.active:
 			status = "Đang chọn" if id=="astral" else "%.1f s" % core.remaining
-		elif maxf(player.time_core.cooldown,player.astral_power.cooldown) > 0:
-			status = "%d s" % ceili(maxf(player.time_core.cooldown,player.astral_power.cooldown))
+		elif shared_cd > 0:
+			status = "%d s" % ceili(shared_cd)
 		_core_badge.text = "[%s] %s · %s" % [_input_hint("core_of_time", true), powers.DATA[id].name, status]
-		_core_badge.modulate = Color("80f6ff") if core.active else (Color("ffdb84") if ready and core.cooldown <= 0 else Color("bfc3d2"))
+		_core_badge.modulate = Color("80f6ff") if core.active else (Color("ffdb84") if ready and shared_cd <= 0 else Color("bfc3d2"))
 	for index in _input_key_labels.size():
 		var slot_action := _slot_input_action(index)
 		_input_key_labels[index].text = _input_hint(slot_action, true)

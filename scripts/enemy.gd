@@ -232,6 +232,11 @@ func _drop_exp_points(points: int, pickup_id: String = "") -> void:
 func apply_skill_stun(duration: float) -> void:
 	if status_effects_immune or is_heavy_attack_winding_up():
 		return
+	apply_gravity_stun(duration)
+
+
+# A divine slam can also stop enemies that resist ordinary status effects.
+func apply_gravity_stun(duration: float) -> void:
 	if duration <= 0.0 or health <= 0.0:
 		return
 	if not _skill_stun_running:

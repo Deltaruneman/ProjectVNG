@@ -33,7 +33,7 @@ func available_destinations() -> Array[Dictionary]:
 
 
 func activate() -> bool:
-	if active or _teleporting or cooldown > 0.0 or _hero.time_core.active or _hero.time_core.cooldown > 0.0:
+	if _hero.orbit_core.active or _hero.orbit_core.cooldown > 0.0 or active or _teleporting or cooldown > 0.0 or _hero.time_core.active or _hero.time_core.cooldown > 0.0:
 		return false
 	if POWERS.equipped() != "astral" or not unlocked():
 		return false

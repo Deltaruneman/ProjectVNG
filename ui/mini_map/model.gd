@@ -5,12 +5,12 @@ const TITLES := {
 	"garden": "GARDEN", "castle": "Tower of Time", "castle_b2": "Tower of Time B2",
 }
 const FOG_KEY := "exploration_v1:"
-const FAIRY_GATE := "bsm3_boss"
+const VOID_ROUTE := preload("res://levels/level_1/basement_expansion/void_route.gd")
 const FAIRY_PASSAGE := preload("res://levels/level_1/basement_expansion/fairy_passage.gd")
 const SECRET_WALL := preload("res://levels/level_1/secret_wall.gd")
 const RESCUE := preload("res://scripts/b3_rescue_quest.gd")
 const BOSSES := {
-	"b1_secret_slime_clear": "slime", "b2_secret_warden_clear": "executioner",
+	"void_defeated": "void", "b2_secret_warden_clear": "slime",
 	"bsm1_room3": "executioner", "bsm2_room3": "necromancer", "bsm3_boss": "fairy",
 	"castle_executioner_defeated": "executioner", "castle_f2_room_c": "necromancer",
 }
@@ -29,9 +29,9 @@ const APPROACH := {
 	"castle_b2_sanctum": ["Rooms/Hall/Gate_N", "Rooms/Hall/Gate_E"],
 }
 const EXITS := {
-	"basement_1": {"B1/ExitToB2": "B2", "B1/Expansion/SlimeArena/ExitToB3": "B3"},
-	"basement_2": {"B2/ExitToB3": "B3", "B2/Expansion/ToAnnexB1": "Annex B1"},
-	"basement_3": {"B3/ExitToGarden": "Garden", "B3/ToAnnexB2": "Annex B2"},
+	"basement_1": {"B1/ExitToB2": "B2", "B1/Expansion/SlimeArena/ExitToGarden": "Garden"},
+	"basement_2": {"B2/ExitToB3": "B3", "B2/Expansion/ToAnnexB1": "The Void II"},
+	"basement_3": {"B3/ExitToGarden": "Garden"},
 	"garden": {"Transitions/Door_from_basement": "B3", "Transitions/Door_to_castle": "Tower of Time F1", "Transitions/SpaceGate": "Tower of Space", "Transitions/SealedGate": "Niêm phong"},
 	"castle": {"F1/Transitions/Door_from_garden": "Garden", "F1/Stairs/AutoClimb": "F2", "F2/StairsDown": "F1", "F2/Transitions/Door_to_next": "Tower of Time B2"},
 	"castle_b2": {"Transitions/Door_from_castle": "Tower of Time F2"},
@@ -98,6 +98,8 @@ func setup(owner_stage: Node3D, selected_floor := -1) -> void:
 			var label: String = destinations[path]
 			if map_id == "garden" and path == "Transitions/SealedGate" and not door.is_locked():
 				label = "Tower of Gravity"
+			if map_id == "garden" and path == "Transitions/Door_from_basement" and VOID_ROUTE.unlocked():
+				label = "Tower of Void"
 			_marker(door, "stairs", label)
 	_marker(_seal, "seal")
 	match map_id:
@@ -368,7 +370,7 @@ static func cell_key(point: Vector3) -> String:
 
 func refresh(delta: float) -> void:
 	var history: Dictionary = GameManager.flags.get(history_key, {})
-	var annex_open := _seal != null and (bool(_seal.is_open) if preview_floor < 0 else GameManager.is_door_unlocked(FAIRY_GATE))
+	var annex_open := _seal != null and (bool(_seal.is_open) if preview_floor < 0 else VOID_ROUTE.opened(1 if map_id == "basement_1" else 2))
 	var level := deck()
 	var live := preview_floor < 0
 	var position := actor.global_position if live else Vector3.INF

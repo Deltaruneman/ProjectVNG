@@ -1,5 +1,6 @@
 extends "res://dialog/story_sprites.gd"
 ## 480 × 160 pixel stage. The film owns both clocks, including across subtitle changes.
+const HALLS := preload("vn/void_halls.png")
 const GUARD := preload("res://assets/monsters/undead/Undead executioner puppet/png/idle.png")
 const SCYTHE := preload("res://assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet.png")
 const NIGHT := preload("res://assets/monsters/NightBorne/NightBorne.png")
@@ -79,6 +80,10 @@ func _sheet(tex: Texture2D, columns: int, rows: int, index: int, center: Vector2
 	draw_texture_rect_region(tex, Rect2((center - dims / 2).round(), Vector2(-dims.x if flip else dims.x, dims.y)), src)
 
 
+func _sealed_door() -> void:
+	draw_texture_rect_region(HALLS, Rect2(0, 0, 480, 160), Rect2(0, 0, 1254, 415))
+
+
 func _crypt() -> void:
 	_background(CRYPT)
 	var walk := smoothstep(0, 1.65, elapsed)
@@ -122,14 +127,8 @@ func _crypt() -> void:
 					draw_line(Vector2(331, 66), end, Color(Color("ce7eff") if width > 3 else Color.WHITE, (1 - jump * 0.7) * (0.3 if width == 18 else 1.0)), width)
 				_ring(Vector2(211, 140), elapsed - 0.55, CYAN)
 		"stone", "web":
-			var x := 316.0
-			draw_circle(Vector2(x, 76), 56, Color("382e51"))
-			draw_rect(Rect2(x - 56, 76, 112, 65), Color("382e51"))
-			for i in 9:
-				draw_line(Vector2(x - 56, 76 + 8 * i), Vector2(x + 56, 76 + 8 * i), Color("211b39"), 1)
-			draw_circle(Vector2(x, 81), 46, Color("141125"))
-			draw_rect(Rect2(x - 46, 80, 92, 62), Color("141125"))
-			draw_line(Vector2(x, 35), Vector2(x, 140), Color("665681"), 2)
+			_sealed_door()
+			var x := 342.0
 			if shot == "web":
 				var center := Vector2(x, 85)
 				for i in 10:

@@ -113,6 +113,7 @@ func _build() -> void:
 		["Xóa hồi chiêu Thần lực", _clear_power_cooldowns],
 		["Mở & mang Core of Cronos", _unlock_and_equip_power.bind("cronos")],
 		["Mở & mang Portal of Astral", _unlock_and_equip_power.bind("astral")],
+		["Mở & mang Core of Orbit", _unlock_and_equip_power.bind("orbit")],
 	])
 	_add_section("Bản đồ & Thế giới", [
 		["Mở khóa tất cả điểm lưu", _unlock_all_checkpoints],
@@ -329,7 +330,7 @@ func _unlock_all_powers() -> void:
 	for id: String in POWERS.DATA:
 		GameManager.flags[str(POWERS.DATA[id].flag)] = true
 	GameManager.save_game()
-	_notify("Đã mở khóa Core of Cronos và Portal of Astral.")
+	_notify("Đã mở khóa Core of Cronos, Portal of Astral và Core of Orbit.")
 
 
 func _unlock_and_equip_power(id: String) -> void:
@@ -351,6 +352,7 @@ func _clear_power_cooldowns() -> void:
 		return
 	player.time_core.cooldown = 0.0
 	player.astral_power.cooldown = 0.0
+	player.orbit_core.cooldown = 0.0
 	_notify("Đã xóa toàn bộ thời gian hồi chiêu Thần lực.")
 
 

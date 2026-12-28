@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/room_b2.tscn" id="n187_room"]
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/secret.tscn" id="n187_secret"]
 [ext_resource type="Script" uid="uid://bx8kvngdcg8yb" path="res://levels/level_1/basement_expansion/navigation.gd" id="n188_navigation"]
-[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/boss_room.tscn" id="n188_room"]
+[ext_resource type="PackedScene" path="res://levels/level_1/basement_expansion/slime_room.tscn" id="n188_room"]
 [ext_resource type="Script" uid="uid://bu14ahiytxobr" path="res://levels/level_1/basement_compact/route_guide.gd" id="n190_guide"]
 [ext_resource type="PackedScene" path="res://levels/level_1/basement_compact/two_seal_room.tscn" id="n190_puzzle"]
 [ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="n195_hud"]
@@ -596,7 +596,7 @@ data = {
 "cells": PackedInt32Array(65502, 15, 1441974, 65502, 16, 1441974, 65502, 17, 1441974, 65502, 18, 1441974, 65502, 19, 1441974, 65502, 20, 1441974, 65502, 21, 1441974, 65502, 22, 1441974, 65502, 23, 1441974, 65502, 24, 1441974, 65502, 25, 1441974, 65502, 26, 1441974, 65502, 27, 1441974, 65502, 28, 1441974, 65502, 29, 1441974, 65503, 14, 182, 65503, 30, 182, 65504, 14, 182, 65504, 30, 182, 65505, 14, 182, 65505, 30, 182, 65506, 14, 182, 65506, 30, 182, 65507, 14, 182, 65507, 30, 182, 65508, 14, 182, 65508, 30, 182, 65509, 14, 182, 65509, 30, 182, 65510, 14, 182, 65510, 30, 182, 65511, 14, 182, 65511, 30, 182, 65512, 14, 182, 65512, 30, 182, 65513, 14, 182, 65513, 30, 182, 65514, 14, 182, 65514, 30, 182, 65515, 14, 182, 65515, 30, 182, 65516, 14, 182, 65516, 30, 182, 65517, 14, 182, 65517, 30, 182, 65518, 14, 182, 65518, 30, 182, 65519, 14, 182, 65519, 30, 182, 65520, 15, 1441974, 65520, 16, 1441974, 65520, 17, 1441974, 65520, 18, 1441974, 65520, 19, 1441974, 65520, 25, 1441974, 65520, 26, 1441974, 65520, 27, 1441974, 65520, 28, 1441974, 65520, 29, 1441974)
 }
 
-[node name="Warden" parent="B2/Expansion/SealedArena" unique_id=847164555 instance=ExtResource("n188_room")]
+[node name="DemonSlime" parent="B2/Expansion/SealedArena" unique_id=847164555 instance=ExtResource("n188_room")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49, 0, 45)
 clear_flag = "b2_secret_warden_clear"
 clear_reward_chest_id = "b2_secret_warden_reward"
@@ -618,7 +618,7 @@ id = "b2_annex_from_b1"
 target_stage = "res://levels/level_1/basement_1.tscn"
 target_spawn = "b1_annex_from_b2"
 required_clear_flag = "b2_secret_warden_clear"
-caption = "Xuống B1 · khu mở rộng"
+caption = "The Void II · Xưởng khắc đường"
 
 [node name="AnnexArrival" type="Node3D" parent="B2/Expansion" unique_id=1534737086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1, 45)
@@ -737,8 +737,8 @@ visible_with = NodePath("../../B2/Expansion/ForgottenCache")
 
 [node name="SecretBoss" type="Node3D" parent="AreaNames" unique_id=1367871025 node_paths=PackedStringArray("source_bounds")]
 script = ExtResource("n195_region")
-display_name = "Đấu trường ngục quan"
-source_bounds = NodePath("../../B2/Expansion/SealedArena/Warden/Trigger/CollisionShape3D")
+display_name = "Tế đàn Slime Quỷ"
+source_bounds = NodePath("../../B2/Expansion/SealedArena/DemonSlime/Trigger/CollisionShape3D")
 
 [node name="FloorHazards" type="Node3D" parent="B2/Room1"]
 

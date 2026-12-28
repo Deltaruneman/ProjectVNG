@@ -16,10 +16,10 @@ func fight(room: Node) -> void:
 				waves[provider._active_wave] = true
 				check(provider._remaining.size() > 0, str(room.name) + " native live wave")
 				for enemy in room.enemies.get_children():
-					if enemy.health > 0: check(enemy._combat_room == room and GridPathfinder.find(enemy) == stage.get_node("B%d/Pathfinder" % floor_number()), str(room.name) + " AI/union navigation")
+					if "health" in enemy and enemy.health > 0 and not enemy.invincible: check(enemy._combat_room == room and GridPathfinder.find(enemy) == stage.get_node("B%d/Pathfinder" % floor_number()), str(room.name) + " AI/union navigation")
 				await capture("b%d-%s-wave%d" % [floor_number(), room.name, provider._active_wave + 1])
 			for enemy in room.enemies.get_children():
-				if enemy.health > 0: lethal(enemy)
+				if "health" in enemy and enemy.health > 0 and not enemy.invincible: lethal(enemy)
 		await ticks(2)
 	check(room.is_cleared and waves.size() == room.wave_spawner.config.waves.size(), str(room.name) + " finite authored waves cleared by native damage")
 	await ticks(5)
@@ -65,11 +65,12 @@ func run() -> void:
 	manager = root.get_node("GameManager")
 	root.get_node("SaveSystem").save_path = "user://n190-compact.json"
 	manager.reset()
-	manager.flags["bsm3_boss"] = true # Annex content is post-Dark-Fairy exploration.
+	for flag in ["bsm3_boss", "orbit_boss_defeated", "story_void_descent", "story_void_roll", "story_void_imprint", "story_void_ascent"]:
+		manager.flags[flag] = true
 	manager.flags["story_basement_annex_opened"] = true
 	for flag in ["story_possession", "story_basement_practice", "story_b1_clear", "story_b2_arrival", "story_b2_clear", "story_b3_arrival", "story_b1_executioner_intro", "story_b2_executioner_intro", "story_b2_necromancer_intro_seen"]: manager.flags[flag] = true
 	Engine.time_scale = 3
-	for f in [1, 2]:
+	for f in [2, 1]:
 		var path := "res://levels/level_1/basement_%d.tscn" % f
 		manager.change_stage(path, "f%d_start" % f, false)
 		stage = await loaded(path)
@@ -85,7 +86,7 @@ func run() -> void:
 		var combat := "Ossuary" if f == 1 else "SealedArchive"
 		var puzzle := "WardenStores" if f == 1 else "RitualStudy"
 		var arena := "SlimeArena" if f == 1 else "SealedArena"
-		var boss := "DemonSlime" if f == 1 else "Warden"
+		var boss := "TheVoid" if f == 1 else "DemonSlime"
 		check(annex().get_node(combat).wave_spawner.config.waves.size() == 1 and annex().get_node(puzzle).wave_spawner == null, "one mixed fight plus mechanism replaces repeated wave rooms")
 		await place(Vector3(17 if f == 1 else 27, 1.2, z))
 		await measured_walk(PackedVector3Array([stage.player.global_position, Vector3(0, 1.2, z)]), "B%d-junction-to-entry" % f)
@@ -110,15 +111,15 @@ func run() -> void:
 		check(door._clue_ready and door._someone_can_interact(), "boss clue responds to solved mechanism")
 		await press_f()
 		check(door.opened, "real F opens preserved secret boss")
-		var shortcut = door.reveal_root.get_node("ExitToB3") if f == 1 else annex().get_node("ToAnnexB1")
+		var shortcut = door.reveal_root.get_node("ExitToGarden") if f == 1 else annex().get_node("ToAnnexB1")
 		check(not shortcut._someone_can_interact(), "boss portal unavailable before victory")
 		await walk(PackedVector3Array([stage.player.global_position, Vector3(-49, 1.2, z)]), "secret boss entrance")
 		await fight(door.reveal_root.get_node(boss))
 		await place(shortcut.global_position + Vector3.UP * 0.2)
 		check(shortcut._someone_can_interact(), "victory enables explicit F boss portal")
 		# Keep this local combat/puzzle fixture on its floor; the chain fixture exercises actual F travel.
-		var next_floor := 3 if f == 1 else 1
-		check(shortcut.target_stage == "res://levels/level_1/basement_%d.tscn" % next_floor and not shortcut.target_spawn.is_empty(), "one-way boss portal targets correct next floor")
+		var destination := "garden" if f == 1 else "basement_1"
+		check(shortcut.target_stage == "res://levels/level_1/%s.tscn" % destination and not shortcut.target_spawn.is_empty(), "one-way boss portal targets correct next floor")
 		check(not manager.is_door_unlocked("bsm%d_room3" % f), "optional content never bypasses main boss")
 		await capture("b%d-boss-exit" % f)
 		manager.save_game()

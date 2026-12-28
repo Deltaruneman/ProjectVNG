@@ -28,7 +28,7 @@ func unlocked() -> bool:
 
 
 func activate() -> bool:
-	if active or cooldown > 0 or not unlocked() or GameManager.is_changing() or _hero.astral_power.active or _hero.astral_power.cooldown>0:
+	if _hero.orbit_core.active or _hero.orbit_core.cooldown > 0 or active or cooldown > 0 or not unlocked() or GameManager.is_changing() or _hero.astral_power.active or _hero.astral_power.cooldown>0:
 		return false
 	if not _hero.can_interact() or not _hero._can_use_skills() or _hero._ultimate_cinematic_running:
 		return false

@@ -11,9 +11,6 @@ var _timer := 0.0
 var current_target: Node3D
 var _arrow: MeshInstance3D
 var _door: MeshInstance3D
-var _annex_arrow: MeshInstance3D
-var _annex_ring: MeshInstance3D
-const ANNEX_PURPLE := Color("ca92ff")
 var _route_point := Vector3.ZERO
 var _route_lead := 3.0
 var _rooms: Array[BasementRoom] = []
@@ -34,11 +31,6 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout_objective.call_deferred)
 	_arrow = _marker(false)
 	_door = _marker(true)
-	if floor_number == 3:
-		_annex_arrow = _marker(false, ANNEX_PURPLE)
-		_annex_ring = _marker(true, ANNEX_PURPLE)
-		_annex_arrow.hide()
-		_annex_ring.hide()
 	for node in _stage.find_children("*", "Node3D", true, false):
 		if node is BasementRoom:
 			_rooms.append(node)
@@ -62,13 +54,12 @@ func _layout_objective() -> void:
 		_objective.anchor_to(hud.health_frame_bounds(), hud.transform.x.length(), hud.active_effects_bottom())
 
 
-func _marker(ring: bool, color := Color(1, 0.78, 0.2)) -> MeshInstance3D:
-	var result := NAV_ART.marker(ring, color == ANNEX_PURPLE)
+func _marker(ring: bool) -> MeshInstance3D:
+	var result := NAV_ART.marker(ring, false)
 	add_child(result)
 	if not ring:
 		var trail := TRAIL.new()
 		trail.name = "NavigationTrail"
-		trail.alternate = color == ANNEX_PURPLE
 		result.add_child(trail)
 	return result
 
@@ -93,9 +84,13 @@ func _update_goal() -> void:
 	var active := actor.health > 0 and not actor.is_talking and Dialogic.current_timeline == null \
 		and not GameManager.is_changing() and not get_tree().paused
 	var arrow_was_visible := _arrow.visible
+	if floor_number in [1, 2]:
+		var hud := _stage.get_node_or_null("AreaNameHUD")
+		if hud != null:
+			var section := "THE VOID · II" if floor_number == 1 else "THE VOID · I"
+			hud.stage_title = section if _in_annex(actor) else "BASEMENT · B%d" % floor_number
 	_arrow.hide()
 	_door.hide()
-	_hide_b3_annex_route()
 	_objective.visible = active
 	if not active:
 		return
@@ -147,10 +142,10 @@ func _update_goal() -> void:
 
 
 func _in_annex(actor: Player) -> bool:
-	if not is_instance_valid(_annex_door) or not GameManager.is_door_unlocked("bsm3_boss"):
+	if not is_instance_valid(_annex_door):
 		return false
 	var seal := _stage.get_node_or_null("B%d/FairySeal" % floor_number) as Node3D
-	return seal != null and actor.global_position.x < seal.global_position.x \
+	return seal != null and seal.is_open and actor.global_position.x < seal.global_position.x \
 			and actor.global_position.z >= seal.global_position.z - 5.0 \
 			and actor.global_position.z < seal.global_position.z + 35.0
 
@@ -159,13 +154,13 @@ func _update_annex(actor: Player, arrow_was_visible: bool) -> void:
 	var annex := _annex_door.get_parent()
 	var first: BasementRoom = annex.get_node("Ossuary" if floor_number == 1 else "SealedArchive")
 	var mechanism := annex.get_node("WardenStores" if floor_number == 1 else "RitualStudy")
-	var boss: BasementRoom = _annex_door.reveal_root.get_node("DemonSlime" if floor_number == 1 else "Warden")
+	var boss: BasementRoom = _annex_door.reveal_root.get_node("TheVoid" if floor_number == 1 else "DemonSlime")
 	var instruction := ""
 	var destination := Vector3.INF
 	if not first.is_cleared:
 		current_target = first.get_node("Trigger")
 		destination = first.global_position + Vector3.UP
-		instruction = "Đến phòng chiến đấu khu mở rộng."
+		instruction = "The Void II · Vượt qua Hầm xương." if floor_number == 1 else "The Void I · Vượt qua Kho lưu trữ."
 	elif not _annex_door.opened and not mechanism.is_cleared:
 		current_target = null
 		for index in mechanism.seal_count:
@@ -180,11 +175,11 @@ func _update_annex(actor: Player, arrow_was_visible: bool) -> void:
 	elif not boss.is_cleared:
 		current_target = boss.get_node("Trigger")
 		destination = boss.global_position + Vector3.UP
-		instruction = "Đến phòng chiến đấu tiếp theo."
+		instruction = "Đối mặt The Void." if floor_number == 1 else "Đánh bại Demon Slime."
 	else:
-		current_target = (_annex_door.reveal_root.get_node("ExitToB3") if floor_number == 1
+		current_target = (_annex_door.reveal_root.get_node("ExitToGarden") if floor_number == 1
 			else annex.get_node("ToAnnexB1"))
-		instruction = "Quay về B3." if floor_number == 1 else "Xuống B1 mở rộng."
+		instruction = "Nhặt rương rồi lên cầu thang về Garden." if floor_number == 1 else "Xuống The Void II."
 	var has_route := _show_route(actor, arrow_was_visible, destination, true)
 	if has_route:
 		instruction = "Theo dấu vàng. " + instruction
@@ -203,18 +198,9 @@ func _update_b3_routes(actor: Player) -> void:
 			current_target = $Exit
 			var reachable := _draw_b3_route(actor, $Exit.global_position, _arrow, _door, 3.0)
 			text = "Theo dấu vàng tới lối lên Garden." if reachable else "Tìm lối lên Garden."
-		var annex := _stage.get_node("B3/ToAnnexB2")
-		if annex.is_unlocked() and ResourceLoader.exists(annex.target_stage):
-			_draw_b3_route(actor, $Annex.global_position, _annex_arrow, _annex_ring, 1.55)
 	if not quest.is_empty():
 		text += ("\n" if not text.is_empty() else "") + "Giải cứu tù nhân · " + quest
 	_objective.present(int(cleared), 1, text)
-
-
-func _hide_b3_annex_route() -> void:
-	if _annex_arrow != null:
-		_annex_arrow.hide()
-		_annex_ring.hide()
 
 
 func _draw_b3_route(actor: Player, destination: Vector3, arrow: MeshInstance3D, ring: MeshInstance3D, lead: float) -> bool:
@@ -319,7 +305,6 @@ func _process(delta: float) -> void:
 	if get_tree().paused:
 		_arrow.hide()
 		_door.hide()
-		_hide_b3_annex_route()
 		_timer = 0.0
 		return
 	var encounter: BasementRoom

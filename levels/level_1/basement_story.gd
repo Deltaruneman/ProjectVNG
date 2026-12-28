@@ -1,5 +1,6 @@
 extends Node
 ## Scene-local narrative adapter; combat systems keep their own state machines.
+const VOID_ROUTE := preload("basement_expansion/void_route.gd")
 const Film := preload("res://dialog/chapter_film.gd")
 # Their directions now appear in the adjacent film or on the actual gates.
 const MERGED := ["basement_2_arrival", "basement_2_clear", "basement_3_arrival", "dark_fairy_defeat"]
@@ -7,6 +8,7 @@ const TIMELINES := "res://dialog/timelines/"
 const OpeningMovie := preload("res://dialog/opening_movie.gd")
 @export_file("*.ogv") var opening_path := "res://dialog/vn/opening.ogv"
 var busy := false
+var _arrival: String
 var _needs_possession := false
 var _stage: Stage
 var _old_mode := Node.PROCESS_MODE_INHERIT
@@ -25,6 +27,7 @@ var _camera_tween: Tween
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_stage = get_parent() as Stage
+	_arrival = GameManager.pending_spawn
 	_needs_possession = _stage.has_node("B1") and GameManager.checkpoint_id.is_empty() and GameManager.player_level == 1 and GameManager.experience == 0 and not GameManager.is_door_unlocked("b1_split_cleared")
 	Dialogic.signal_event.connect(_on_story_signal)
 
@@ -82,8 +85,18 @@ func _next_route_event() -> PackedStringArray:
 				candidates.append(PackedStringArray(["basement_2_clear", "story_b2_clear"]))
 		"res://levels/level_1/basement_3.tscn":
 			candidates.append(PackedStringArray(["basement_3_arrival", "story_b3_arrival"]))
-	if GameManager.is_door_unlocked("bsm3_boss"):
+	if _stage.has_node("B3") and GameManager.is_door_unlocked("bsm3_boss") and not VOID_ROUTE.unlocked():
 		candidates.append(PackedStringArray(["basement_annex_opened", "story_basement_annex_opened"]))
+	if VOID_ROUTE.unlocked() and _stage.has_node("B2"):
+		if _arrival in ["b2_annex_from_b3", "b2_annex_entry"]:
+			candidates.append(PackedStringArray(["void_descent", "story_void_descent"]))
+		if VOID_ROUTE.opened(2) and GameManager.is_door_unlocked("b2_secret_warden_clear"):
+			candidates.append(PackedStringArray(["void_roll", "story_void_roll"]))
+	if _stage.has_node("B1") and VOID_ROUTE.opened(1):
+		if _arrival in ["b1_annex_from_b2", "b1_annex_entry"]:
+			candidates.append(PackedStringArray(["void_workshop", "story_void_workshop"]))
+		if GameManager.is_door_unlocked("b1_secret_slime_open") and not GameManager.is_door_unlocked("void_defeated"):
+			candidates.append(PackedStringArray(["void_imprint", "story_void_imprint"]))
 	for event in candidates:
 		if not GameManager.flags.get(event[1], false):
 			return event

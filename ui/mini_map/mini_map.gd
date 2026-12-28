@@ -40,6 +40,7 @@ const BOSS_LABELS := {
 	"executioner": "Executioner",
 	"necromancer": "Necromancer",
 	"slime": "Demon Slime",
+	"void": "The Void",
 }
 const VIEW_ORDER := ["basement_1", "basement_2", "basement_3", "garden", "castle:0", "castle:1", "castle_b2"]
 

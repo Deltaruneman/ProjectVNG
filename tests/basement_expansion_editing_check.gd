@@ -24,7 +24,8 @@ func run() -> void:
 	manager = root.get_node("GameManager")
 	root.get_node("SaveSystem").save_path = "user://n187-editing.json"
 	manager.reset()
-	manager.flags["bsm3_boss"] = true # Annex content is post-Dark-Fairy exploration.
+	for key in ["bsm3_boss", "orbit_boss_defeated", "story_void_descent", "b2_secret_warden_clear", "story_void_roll"]:
+		manager.flags[key] = true
 	manager.flags["story_basement_annex_opened"] = true
 	for key in ["story_possession", "story_basement_practice", "story_b1_clear", "story_b2_arrival", "story_b2_clear"]: manager.flags[key] = true
 	for f in [1, 2]:

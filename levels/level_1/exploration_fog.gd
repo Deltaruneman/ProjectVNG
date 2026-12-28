@@ -262,8 +262,12 @@ func _build_annex_regions() -> void:
 			var region: int = _regions.regions.get(_regions.cell(point), -1)
 			if region >= 0: _annex_regions[region] = true
 
+func _annex_accessible() -> bool:
+	return is_instance_valid(_seal) and _seal.is_open
+
+
 func _annex_locked(point: Vector3) -> bool:
-	return is_instance_valid(_seal) and not GameManager.is_door_unlocked("bsm3_boss") and (_annex_side(point) or _annex_cells.has(_regions.cell(point)))
+	return is_instance_valid(_seal) and not _annex_accessible() and (_annex_side(point) or _annex_cells.has(_regions.cell(point)))
 
 func is_visible_at(point: Vector3) -> bool:
 	if _annex_locked(point): return false
@@ -326,7 +330,7 @@ func _select_region() -> bool:
 		if bool(_visited_seeds.get(_regions.seed_key(region),false)): visible[region] = true
 	# The B1 north vault opens with the room. No extra threshold crossing or F.
 	var vault := _stage.get_node_or_null("B1/Expansion/RelicVaultDoor")
-	if vault != null and vault.opened and GameManager.is_door_unlocked("bsm3_boss"):
+	if vault != null and vault.opened and _annex_accessible():
 		visible[_regions.region_at(vault.global_position + Vector3.FORWARD * 5.0)] = true
 	if _cinematic_actor != null:
 		var actor: Node3D = _cinematic_actor.get_ref() as Node3D
@@ -555,7 +559,7 @@ func _update_visuals(_delta: float) -> void:
 		if not is_instance_valid(gate):
 			_annex_gates.erase(gate)
 			continue
-		gate.visible = bool(_annex_gates[gate]) and GameManager.is_door_unlocked("bsm3_boss") and (is_visible_at(gate.global_position) or is_content_visible_at(gate.get_parent().global_position))
+		gate.visible = bool(_annex_gates[gate]) and _annex_accessible() and (is_visible_at(gate.global_position) or is_content_visible_at(gate.get_parent().global_position))
 	# The seal sits on the public boundary. Keep only its separate warning;
 	# hiding generated art does not disable its physical barrier.
 	if is_instance_valid(_seal) and is_instance_valid(_seal._built):
@@ -648,7 +652,7 @@ func _process(delta: float) -> void:
 	_update_rooms()
 	if _select_region():
 		_visibility_due = true
-	var unlocked := GameManager.is_door_unlocked("bsm3_boss")
+	var unlocked := _annex_accessible()
 	var layer := floori(_stage.player.global_position.y / 4)
 	if unlocked != _annex_unlocked or layer != _player_layer:
 		_annex_unlocked = unlocked

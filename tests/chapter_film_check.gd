@@ -68,7 +68,8 @@ func _inspect(key: String) -> void:
 		if not seen.has(film.line) and film._subtitle.modulate.a > 0.95:
 			seen[film.line] = true
 			fits = fits and film._subtitle.get_line_count() <= 2 and film._subtitle.get_combined_minimum_size().y < 65
-		if not shots.has(film.shot) and film.since_cut > 0.72:
+		var sample_time := 1.82 if film.shot == "palm" else (3.21 if film.shot == "reverse" else 0.72)
+		if not shots.has(film.shot) and film.since_cut > sample_time:
 			shots[film.shot] = true
 			if OS.get_cmdline_user_args().has("shots"):
 				await shot(key + "-" + film.shot)
