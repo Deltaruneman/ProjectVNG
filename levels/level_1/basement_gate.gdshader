@@ -13,9 +13,14 @@ void fragment() {
 	} else if (min(UV.x, UV2.y - UV.y) < 0.055) {
 		tint += vec3(0.13, 0.095, 0.055);
 	}
-	// The seal's enamel and flame have their own steady core and soft pulse.
+	// Keep the seal readable while limiting its peak brightness.
 	if (COLOR.a < 0.5) {
 		tint = COLOR.rgb * (1.15 + 0.17 * sin(TIME * 4.0));
 	}
-	ALBEDO = tint;
+	// The surrounding masonry is cooler and darker than the gate's vertex
+	// palette. Compress the bright brass and bevels more than the stone.
+	float value = dot(tint, vec3(0.2126, 0.7152, 0.0722));
+	float shade = mix(0.79, 0.55, smoothstep(0.22, 0.72, value));
+	vec3 muted = mix(tint, vec3(value), 0.25);
+	ALBEDO = muted * shade * vec3(0.95, 0.98, 1.03);
 }

@@ -1,7 +1,7 @@
 extends "res://levels/sketch/farm_controller.gd"
 ## Trade-only reuse of Garden's native shop. No crop state or additional collision bodies.
 const FLOORS := ["res://levels/level_1/basement_1.tscn", "res://levels/level_1/basement_2.tscn", "res://levels/level_1/basement_3.tscn"]
-@export var local_charm_price := 0
+@export var sells_charms := false
 @export var garden_vendor := false
 var _owns_interaction := false
 func _ready() -> void:
@@ -42,16 +42,16 @@ func _apply_table_sprite() -> void:
 func offers_trading() -> bool:
 	return get_parent() != null and (get_parent().scene_file_path in FLOORS \
 		or (garden_vendor and get_parent().scene_file_path == GARDEN_SCENE) \
-		or (local_charm_price > 0 and get_parent().scene_file_path == "res://levels/level_1/castle_b2.tscn"))
+		or (sells_charms and get_parent().scene_file_path == "res://levels/level_1/castle_b2.tscn"))
 func trade_offers() -> Dictionary:
-	if local_charm_price <= 0:
+	if not sells_charms:
 		return super.trade_offers()
 	var offers := super.trade_offers().duplicate()
 	for id: String in ITEM_CATALOG.definitions():
 		var item := ITEM_CATALOG.item(id)
 		# Blood Rune is the fixed reward of the B3 prisoner quest.
 		if id != "blood_rune" and item.get("slot") == "charm" and not item.get("quest_only", false):
-			offers[id] = local_charm_price
+			offers[id] = GameManager.CHARM_TRADE_PRICE
 	return offers
 
 func offers_brewing() -> bool:

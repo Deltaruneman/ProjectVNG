@@ -9,6 +9,10 @@ extends Node3D
 @export var clear_reward: Marker3D
 ## Optional unique reward chest key; empty keeps the chest scene's existing default ID.
 @export var clear_reward_chest_id := ""
+## If enabled, save the final defeated actor's position for the unopened reward.
+@export var reward_at_defeat := false
+## Previous reward ID whose saved roll already represents this encounter.
+@export var previous_reward_id := ""
 @export var return_door: Node3D
 
 const B1_CHEST := preload("res://levels/objects/experience_point/floor_clear_chest.tscn")
@@ -73,6 +77,9 @@ func _record_defeat(enemy: EnemyCharacter) -> void:
 	GameManager.flags[_defeat_key(enemy)] = true
 	_remaining.erase(enemy)
 	if _remaining.is_empty():
+		if reward_at_defeat and is_instance_valid(clear_reward):
+			var at := enemy.global_position
+			GameManager.flags[_reward_position_key()] = [at.x, at.y, at.z]
 		_complete()
 	else:
 		GameManager.save_game()
@@ -91,13 +98,31 @@ func _open() -> void:
 	if is_instance_valid(_locked_interaction):
 		_locked_interaction.queue_free()
 	if clear_reward != null and _boss_encounter:
-		var chest := B1_CHEST.instantiate()
-		if not clear_reward_chest_id.is_empty():
-			chest.set("chest_id", clear_reward_chest_id)
-		clear_reward.add_child.call_deferred(chest)
+		_spawn_reward.call_deferred()
 	if _interaction != null:
 		show()
 		_interaction.set_deferred("monitoring", true)
+
+
+func _reward_position_key() -> String:
+	return "encounter_reward_position:" + clear_flag
+
+
+func _spawn_reward() -> void:
+	if not is_inside_tree() or not is_instance_valid(clear_reward):
+		return
+	if reward_at_defeat:
+		var stored: Variant = GameManager.flags.get(_reward_position_key())
+		if stored is Array and stored.size() == 3:
+			clear_reward.global_position = Vector3(float(stored[0]), float(stored[1]), float(stored[2]))
+		# Stage restores the remaining pickups of an opened roll independently.
+		if GameManager.flags.has("chest_loot:" + clear_reward_chest_id) \
+				or (not previous_reward_id.is_empty() and GameManager.flags.has("chest_loot:" + previous_reward_id)):
+			return
+	var chest := B1_CHEST.instantiate()
+	if not clear_reward_chest_id.is_empty():
+		chest.set("chest_id", clear_reward_chest_id)
+	clear_reward.add_child(chest)
 
 func _travel() -> void:
 	if visible:

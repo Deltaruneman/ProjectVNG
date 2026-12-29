@@ -1471,7 +1471,7 @@ script = ExtResource("n233_portal")
 [node name="FloorMerchant" parent="." instance=ExtResource("fix11_merchant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 1, 78)
 merchant_title = "Thương nhân Tower of Time B2"
-local_charm_price = 100
+sells_charms = true
 
 [node name="Checkpoint_entry" parent="Transitions" unique_id=360418892 instance=ExtResource("27_m2c8v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1, 80)

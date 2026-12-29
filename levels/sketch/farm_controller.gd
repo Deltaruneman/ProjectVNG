@@ -8,7 +8,8 @@ const HARVEST_ROUNDS := 3
 const GROW_SECONDS := 90.0
 const TUTORIAL_GROW_SECONDS := 8.0
 const TUTORIAL_ROUND_SECONDS := 3.2
-const SEED_OFFER := {"count": 1, "gold": 10}
+const SEED_OFFER := {"count": 1, "gold": 15}
+const SEED_SELL_PRICE := 3
 const INTERACTION_DISTANCE := 1.55
 enum GardenLesson { OFF, BUY, PLANT, GROW, HARVEST, TIMING, RESULT }
 var _lesson := GardenLesson.OFF
@@ -589,7 +590,7 @@ func _accept_trade() -> void:
 		_accept_sell()
 	elif _trade_confirmation == "buy":
 		_confirm_trade("buy", _buy_pending_id)
-	elif _trade_confirmation in ["seed", "brew"]:
+	elif _trade_confirmation in ["seed", "seed_sell", "brew"]:
 		_confirm_service()
 
 func _accept_sell() -> void:
@@ -883,7 +884,8 @@ func _build_item_trade() -> void:
 			if uid in GameManager.inventory.equipped.values(): continue
 			var item: Dictionary = GameManager.inventory.items[uid]
 			if str(item.definition) == "starter_blade" or not ITEM_CATALOG.item(item.definition).get("sellable", true): continue
-			var price := maxi(1, int(GameManager.TRADE_PRICES.get(str(item.definition), 40)) / 4)
+			var price := GameManager.trade_sell_price(str(item.definition))
+			if price <= 0: continue
 			_shop_card(uid, str(item.definition), price, true, int(item.get("count", 1)), not GameManager.has_checkpoint_conflict() and GameManager.flags.get("thrown_main_weapon", {}).is_empty())
 			count += 1
 		if count == 0:
@@ -971,6 +973,13 @@ func _build_seed_shop() -> void:
 		var card := _service_card(crop, "Hạt " + NAMES[index], InventoryMenu._farm_icon("seeds", crop), "Hạt giống", summary, available, "%d Vàng" % SEED_OFFER.gold, "MUA %d HẠT" % SEED_OFFER.count if available else ("THIẾU VÀNG" if GameManager.gold < SEED_OFFER.gold else "TẠM KHÓA"))
 		card.name = "Seed_" + crop
 		card.pressed.connect(_choose.bind(index))
+		if not tutorial and int(data.seeds.get(crop, 0)) > 0:
+			var sell_available := not GameManager.has_checkpoint_conflict() and not GameManager.is_changing()
+			var sell_card := _service_card(crop + "_sell", "Hạt " + NAMES[index],
+				InventoryMenu._farm_icon("seeds", crop), "Bán hạt", summary, sell_available,
+				"+%d Vàng" % SEED_SELL_PRICE, "BÁN 1 HẠT")
+			sell_card.name = "SellSeed_" + crop
+			sell_card.pressed.connect(_request_seed_sale.bind(crop))
 		if tutorial and available:
 			var arrow := Label.new()
 			arrow.name = "LessonArrow"
@@ -1022,15 +1031,17 @@ func _inventory_count(definition: String) -> int:
 func _preview_service(id: String) -> void:
 	shop_selection = id
 	if menu_page == "shop":
-		var index := CROPS.find(id)
+		var selling := id.ends_with("_sell")
+		var crop := id.trim_suffix("_sell") if selling else id
+		var index := CROPS.find(crop)
 		if index < 0:
 			return
-		shop_item_icon.texture = InventoryMenu._farm_icon("seeds", id)
+		shop_item_icon.texture = InventoryMenu._farm_icon("seeds", crop)
 		shop_item_type.text = "HẠT GIỐNG"
 		shop_item_name.text = "Hạt " + NAMES[index]
-		shop_item_price.text = "Mua: %d Vàng / %d hạt" % [SEED_OFFER.gold, SEED_OFFER.count]
-		shop_item_price.add_theme_color_override("font_color", ART.GREEN if GameManager.gold >= SEED_OFFER.gold else ART.RED)
-		shop_item_count.text = "Trong túi: %d hạt\nĐã thu hoạch: %d" % [int(data.seeds.get(id, 0)), _produce_count(id)]
+		shop_item_price.text = ("Bán: %d Vàng / 1 hạt" % SEED_SELL_PRICE) if selling else ("Mua: %d Vàng / %d hạt" % [SEED_OFFER.gold, SEED_OFFER.count])
+		shop_item_price.add_theme_color_override("font_color", ART.GREEN if selling or GameManager.gold >= SEED_OFFER.gold else ART.RED)
+		shop_item_count.text = "Trong túi: %d hạt\nĐã thu hoạch: %d" % [int(data.seeds.get(crop, 0)), _produce_count(crop)]
 		shop_item_description.text = "Hạt dành cho lượt hướng dẫn. Vàng được hoàn khi kết thúc." if _lesson == GardenLesson.BUY else "Gieo trên một ô đất trống. Cây lớn sau 90 giây. Thu hoạch nhận 1 nông sản; đúng cả 3 nhịp nhận 2."
 		_update_seed_arrow()
 	elif menu_page == "brew":
@@ -1091,6 +1102,8 @@ func _confirm_service() -> void:
 	if opened and not GameManager.has_checkpoint_conflict() and not GameManager.is_changing():
 		if mode == "seed" and menu_page == "shop":
 			_buy_seed(entry)
+		elif mode == "seed_sell" and menu_page == "shop":
+			_sell_seed(entry)
 		elif mode == "brew" and menu_page == "brew":
 			if not (_can_brew_moon() if entry == "moon_brew" else _can_brew(entry)):
 				trade_notice = "Thiếu nguyên liệu để điều chế."
@@ -1100,6 +1113,27 @@ func _confirm_service() -> void:
 			else:
 				_brew(entry)
 	_trade_busy = false
+
+
+func _request_seed_sale(crop: String) -> void:
+	if not opened or menu_page != "shop" or sell_modal.visible or _lesson == GardenLesson.BUY:
+		return
+	if crop not in CROPS or int(data.seeds.get(crop, 0)) <= 0:
+		return
+	_pending_service = crop
+	_open_trade_confirmation("seed_sell", "Bán 1 hạt %s lấy %d Vàng?" % [NAMES[CROPS.find(crop)], SEED_SELL_PRICE])
+
+
+func _sell_seed(crop: String) -> void:
+	if _lesson == GardenLesson.BUY or crop not in CROPS or int(data.seeds.get(crop, 0)) <= 0:
+		return
+	data.seeds[crop] = int(data.seeds[crop]) - 1
+	shop_selection = crop
+	trade_notice = "Đã bán 1 hạt %s." % NAMES[CROPS.find(crop)]
+	GameManager.gold += SEED_SELL_PRICE
+	GameManager.gold_changed.emit(GameManager.gold, SEED_SELL_PRICE)
+	_save()
+	_refresh_menu()
 
 
 func _buy_seed(crop: String) -> void:

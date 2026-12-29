@@ -362,7 +362,7 @@ func _build_rooms() -> void:
 		var at := Vector3(center.x, 1.0, center.y)
 		var key := "orbit_zone_%d_%d" % [region, i]
 		if GameManager.is_door_unlocked(key):
-			_reward(key, at)
+			_reward(key, at, is_puzzle_room(i))
 			continue
 		if is_puzzle_room(i):
 			var pz := PUZZLE.new()
@@ -470,7 +470,7 @@ func _defeated(i: int) -> void:
 func _solve_room(i: int, key: String, at: Vector3) -> void:
 	puzzles.erase(i)
 	GameManager.unlock_door(key)
-	_reward(key, at)
+	_reward(key, at, is_puzzle_room(i))
 	_refresh_exit()
 
 
@@ -481,11 +481,12 @@ func _refresh_exit() -> void:
 		_exit_seal.visible = _exit.is_locked()
 
 
-func _reward(key: String, at: Vector3) -> void:
+func _reward(key: String, at: Vector3, puzzle: bool) -> void:
 	if GameManager.flags.has("chest_loot:" + key):
 		return
 	var chest := CHEST.instantiate()
 	chest.chest_id = key
+	chest.loot_profile = "late_puzzle" if puzzle else "wave"
 	chest.use_map_art = true
 	chest.offscreen_indicator_enabled = false
 	chest.name = "Chest_" + key

@@ -6,7 +6,6 @@ const CHEST := preload("res://levels/objects/experience_point/floor_clear_chest.
 const EXTRAS := preload("res://levels/level_1/basement_practice_extras.gd")
 const CHEST_ID := "basement_b1_practice"
 const REWARD_KEY := "chest_loot:" + CHEST_ID
-const FIRST_WAVE_XP := "tutorial:b1_first_wave"
 const STATE_KEY := "b1_practice_v2"
 const FLOW_REVISION := 5
 const REQUIRED_HITS := 2
@@ -446,9 +445,8 @@ func _on_first_room_cleared() -> void:
 	if _first_wave_cleared or step != Lesson.DONE or not _first_room._locked_in:
 		return
 	_first_wave_cleared = true
-	if GameManager.player_level == 1:
-		GameManager.award_experience(GameManager.exp_to_next_level() - GameManager.experience, FIRST_WAVE_XP)
-	elif GameManager.collected_exp_points.has(FIRST_WAVE_XP) and GameManager.skill_points > 0:
+	# The first main wave now grants its fixed EXP through the wave spawner.
+	if GameManager.player_level >= 2 and GameManager.skill_points > 0:
 		_earned_point = true
 
 

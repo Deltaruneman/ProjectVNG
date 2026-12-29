@@ -1,12 +1,17 @@
 extends Node
 
 const TRADE_PRICES := {
-	"healing_potion": 40, "protection_potion": 35, "strength_potion": 35, "venom_potion": 30,
-	"lightning_scepter": 80, "lightning_lantern": 95,
-	"fire_staff": 80, "fire_grimoire": 100,
-	"ice_prism": 80, "ice_orb": 95,
-	"wind_wand": 80, "wind_harp": 95,
-	"armor_light": 60, "armor": 80, "armor_heavy": 100,
+	"healing_potion": 45, "protection_potion": 45, "strength_potion": 45, "venom_potion": 45,
+	"lightning_scepter": 130, "lightning_lantern": 165,
+	"fire_staff": 130, "fire_grimoire": 165,
+	"ice_prism": 130, "ice_orb": 165,
+	"wind_wand": 130, "wind_harp": 165,
+	"armor_light": 100, "armor": 130, "armor_heavy": 165,
+}
+
+const CHARM_TRADE_PRICE := 180
+const SELL_ONLY_PRICES := {
+	"moon_herb": 10, "bow": 12, "throwing_knife": 12, "blood_rune": 12,
 }
 
 func _migrate_economy(data: Dictionary) -> void:
@@ -48,6 +53,16 @@ func buy_trade_item(id: String, offers: Dictionary = TRADE_PRICES, origin := Vec
 	present_item_receipt(id, 1, origin)
 	return true
 
+func trade_sell_price(definition: String) -> int:
+	if SELL_ONLY_PRICES.has(definition):
+		return int(SELL_ONLY_PRICES[definition])
+	var item := INVENTORY_STATE.CATALOG.item(definition)
+	if item.is_empty() or definition == "starter_blade" or not item.get("sellable", true):
+		return 0
+	var buy_price := int(TRADE_PRICES.get(definition, CHARM_TRADE_PRICE if item.get("slot") == "charm" else 0))
+	return floori(buy_price / 5.0)
+
+
 func sell_trade_item(uid: String) -> bool:
 	if has_checkpoint_conflict() or not inventory.items.has(uid) or uid in inventory.equipped.values():
 		return false
@@ -56,7 +71,9 @@ func sell_trade_item(uid: String) -> bool:
 	var info := INVENTORY_STATE.CATALOG.item(definition)
 	if int(item.get("count", 1)) <= 0 or info.is_empty() or definition == "starter_blade" or not info.get("sellable", true):
 		return false
-	var value := maxi(1, int(TRADE_PRICES.get(definition, 40)) / 4)
+	var value := trade_sell_price(definition)
+	if value <= 0:
+		return false
 	if int(item.get("count", 1)) > 1:
 		item.count -= 1
 	else:

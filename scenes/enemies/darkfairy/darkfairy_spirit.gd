@@ -5,6 +5,8 @@ const CHASE_RANGE := 8.0
 var target: Node3D
 var state: StringName = &"summoned"
 var lifetime := 12.0
+## Stable across scene reloads. The encounter allocates this only to early summons.
+var gold_reward_slot := -1
 
 
 func _ready() -> void:
@@ -13,6 +15,21 @@ func _ready() -> void:
 	$HitArea3D.damage = attack_damage
 	anim_player.animation_finished.connect(_on_animation_finished)
 	anim_player.play("spirit_summoned")
+
+
+func _drop_gold_coins() -> void:
+	if _gold_dropped or gold_reward_slot < 0 or not is_inside_tree():
+		return
+	_gold_dropped = true
+	var source := "dark_fairy_spirit_gold:%d" % gold_reward_slot
+	if GameManager.collected_exp_points.has(source):
+		return
+	var coin := GOLD_COIN_SCENE.instantiate() as GoldCoinPickup
+	coin.amount = 1
+	coin.pickup_id = source
+	coin.burst = Vector3(0.7, 0.9, 0.6)
+	get_parent().add_child(coin)
+	coin.global_position = global_position + Vector3.UP * 0.25
 
 
 func _physics_process(delta: float) -> void:

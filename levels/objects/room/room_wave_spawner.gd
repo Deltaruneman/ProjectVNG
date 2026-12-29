@@ -6,6 +6,17 @@ signal wave_spawned(current: int, total_enemies: int)
 signal waves_completed
 
 @export var config: RoomWaveConfig
+## Only the five main Basement encounters opt in. One bonus per wave, in EXP.
+@export var basement_wave_exp_bonus: Array[int] = []
+
+const BASEMENT_ENEMY_REWARDS := {
+	"res://scenes/enemies/skeleton/skeleton_warrior.tscn": Vector2i(4, 3),
+	"res://scenes/enemies/skeleton/skeleton_mage.tscn": Vector2i(4, 3),
+	"res://scenes/enemies/arcane/evil_wizard_1.tscn": Vector2i(7, 6),
+	"res://scenes/enemies/arcane/evil_wizard_2.tscn": Vector2i(7, 6),
+	"res://scenes/enemies/arcane/undead_executioner.tscn": Vector2i(22, 20),
+	"res://scenes/enemies/arcane/necromancer.tscn": Vector2i(30, 24),
+}
 @export var spawn_points: Node3D
 @export var enemies_container: Node3D
 @export_range(0.0, 30.0, 0.25) var min_player_distance := 5.0
@@ -211,6 +222,10 @@ func _spawn_enemy(scene: PackedScene, position: Vector3) -> bool:
 		return false
 	var enemy := instance as EnemyCharacter
 	enemy._combat_wave_spawner = self
+	if not basement_wave_exp_bonus.is_empty() and BASEMENT_ENEMY_REWARDS.has(scene.resource_path):
+		var reward: Vector2i = BASEMENT_ENEMY_REWARDS[scene.resource_path]
+		enemy.gold_drop = reward.x
+		enemy.exp_point_drop = reward.y
 	# Boss _ready() must see the final position, never the scene origin.
 	enemy.position = enemies_container.to_local(position)
 	enemies_container.add_child(enemy)
@@ -273,6 +288,12 @@ func _advance_wave() -> void:
 			or _pending_spawns > 0 or not _remaining.is_empty():
 		return
 	_advancing_wave = true
+	if not basement_wave_exp_bonus.is_empty():
+		# Death handlers defer the pickup spawn. Settle pickups before the gates open.
+		await get_tree().process_frame
+		if _exiting or not is_inside_tree() or is_queued_for_deletion() or _completed:
+			return
+		_collect_basement_wave_rewards()
 	if _active_wave + 1 >= config.waves.size():
 		_finish_encounter()
 		return
@@ -281,6 +302,19 @@ func _advance_wave() -> void:
 	_advancing_wave = false
 	if is_inside_tree() and not _completed:
 		_run_wave(next_wave)
+
+
+func _collect_basement_wave_rewards() -> void:
+	var player := get_tree().get_first_node_in_group("player") as BaseCharacter
+	if player == null or player.health <= 0 or GameManager.is_changing():
+		return
+	for pickup in enemies_container.get_children():
+		if pickup is ExpPointPickup or pickup is GoldCoinPickup:
+			pickup._collect(player)
+	var room := get_parent() as BasementRoom
+	if room != null and _active_wave >= 0 and _active_wave < basement_wave_exp_bonus.size():
+		GameManager.award_experience(basement_wave_exp_bonus[_active_wave],
+			"basement_wave_exp:%s:%d" % [room.clear_flag, _active_wave])
 
 
 func _show_wave(current: int, total: int) -> void:
@@ -396,6 +430,10 @@ func _create_enemy_fall_area() -> void:
 
 func _on_enemy_fell(body: Node3D) -> void:
 	if body is EnemyCharacter and _remaining.has(body.get_instance_id()):
+		if not basement_wave_exp_bonus.is_empty() and body.health > 0:
+			# A fall already counts as a defeat. Let the regular reward handler
+			# create its pickups before the actor is removed.
+			body.health = 0
 		body.queue_free()
 
 

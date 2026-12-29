@@ -1311,14 +1311,13 @@ module_count = 2
 width = 8.0
 height = 7.8
 
-[node name="RoomC" type="Node3D" parent="F2/Rooms" unique_id=873875547 node_paths=PackedStringArray("boss", "enemies", "entry_gates", "clear_reward", "wave_spawner")]
+[node name="RoomC" type="Node3D" parent="F2/Rooms" unique_id=873875547 node_paths=PackedStringArray("boss", "enemies", "entry_gates", "wave_spawner")]
 script = ExtResource("n180_boss_room")
 boss = NodePath("../../../NecromancerEncounter/Necromancer")
 clear_flag = "castle_f2_room_c"
 enemies = NodePath("Enemies")
 entry_gates = [NodePath("../RoomB/Gates/Exit")]
-clear_reward = NodePath("ClearReward")
-clear_reward_chest_id = "castle_f2_room_c"
+clear_reward_chest_id = "castle_necromancer"
 wave_spawner = NodePath("WaveSpawner")
 wave_gate_drop_delay = 0.5
 
@@ -1443,6 +1442,8 @@ clear_flag = "castle_necromancer_defeated"
 encounters = NodePath("../NecromancerEncounter")
 clear_reward = NodePath("../NecromancerRewardSpawn")
 clear_reward_chest_id = "castle_necromancer"
+reward_at_defeat = true
+previous_reward_id = "castle_f2_room_c"
 
 [node name="CastleStory" type="Node" parent="." unique_id=614986181]
 script = ExtResource("castle_story")

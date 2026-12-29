@@ -198,7 +198,7 @@ func _build_rooms() -> void:
 		var at := Vector3(center.x,1,center.y)
 		var key := "space_zone_%d_%d" % [region,i]
 		if GameManager.is_door_unlocked(key):
-			_reward(key, at)
+			_reward(key, at, not is_combat_room(i))
 			continue
 		if is_combat_room(i):
 			battles[i] = {"wave": 0, "alive": 0, "wait": 0.45}
@@ -337,7 +337,7 @@ func _refresh_exit() -> void:
 func _solve(i: int, key: String, at: Vector3) -> void:
 	puzzles.erase(i)
 	GameManager.unlock_door(key)
-	_reward(key, at)
+	_reward(key, at, not is_combat_room(i))
 	_refresh_exit()
 
 
@@ -355,10 +355,11 @@ func _warp(at: Vector3) -> void:
 	camera_rig.snap_to_target()
 
 
-func _reward(key: String, at: Vector3) -> void:
+func _reward(key: String, at: Vector3, puzzle: bool) -> void:
 	if GameManager.flags.has("chest_loot:"+key): return
 	var chest := CHEST.instantiate()
 	chest.chest_id = key
+	chest.loot_profile = "late_puzzle" if puzzle else "wave"
 	chest.use_map_art = true
 	chest.offscreen_indicator_enabled = false
 	chest.position = at

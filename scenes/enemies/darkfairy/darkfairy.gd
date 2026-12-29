@@ -5,6 +5,8 @@ signal phase_changed(phase: int)
 
 const SPELL := preload("res://scenes/enemies/darkfairy/darkfairy_spell.tscn")
 const SPIRIT := preload("res://scenes/enemies/darkfairy/darkfairy_spirit.tscn")
+const SPIRIT_GOLD_SLOTS := 18
+var _next_spirit_gold_slot := 0
 const BOSS_CINEMATIC := preload("res://scenes/enemies/darkfairy/darkfairy_cinematic.gd")
 
 @export var detection_range := 18.0
@@ -261,6 +263,9 @@ func summon_spirits() -> void:
 	for i in range(mini(3, 6 - living)):
 		var spirit := SPIRIT.instantiate()
 		spirit.target = found_player
+		if _next_spirit_gold_slot < SPIRIT_GOLD_SLOTS:
+			spirit.gold_reward_slot = _next_spirit_gold_slot
+			_next_spirit_gold_slot += 1
 		get_parent().add_child(spirit)
 		spirit.global_position = global_position + Vector3(2.0, 0, 0).rotated(Vector3.UP, TAU * i / 3.0)
 		_track_effect(spirit)

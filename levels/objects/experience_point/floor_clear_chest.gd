@@ -4,12 +4,38 @@ const REWARD_ID := "floor_clear:basement_b1" # Preserve old opened chests.
 const MAP_ART := preload("res://assets/map/arcana_25d/atlas.gd")
 const B1_SECRET_CHEST := "basement_b1_secret"
 const B1_PRACTICE_CHEST := "basement_b1_practice"
+# Weights follow ITEM_SLOTS. Gold is the total value, not the number of coins.
+const ITEM_SLOTS := ["main", "armor", "charm", "consumable"]
+const LOOT_PROFILES := {
+	"practice": {"weights": [0, 0, 0, 100], "gold": 0, "exp": 0},
+	"early_boss": {"weights": [15, 10, 0, 75], "gold": 0, "exp": 0},
+	"early_secret": {"weights": [20, 20, 0, 60], "gold": 0, "exp": 0},
+	"early_mechanism": {"weights": [15, 20, 25, 40], "gold": 5, "exp": 60},
+	"cache": {"weights": [15, 20, 25, 40], "gold": 10, "exp": 60},
+	"wave": {"weights": [5, 5, 10, 80], "gold": 2, "exp": 70},
+	"late_puzzle": {"weights": [15, 20, 25, 40], "gold": 4, "exp": 60},
+	"annex_boss": {"weights": [35, 30, 25, 10], "gold": 15, "exp": 120},
+	"boss": {"weights": [35, 30, 25, 10], "gold": 20, "exp": 120},
+	"treasury_guard": {"weights": [35, 30, 25, 10], "gold": 5, "exp": 120},
+	"tower_boss": {"weights": [35, 30, 25, 10], "gold": 35, "exp": 120},
+}
+const AUTHORED_PROFILES := {
+	"basement_b1_practice": "practice",
+	"basement_1_clear": "early_boss", "basement_2_clear": "early_boss",
+	"basement_b1_secret": "early_secret",
+	"b1_annex_2_reward": "early_mechanism", "b2_annex_2_reward": "early_mechanism",
+	"b1_annex_secret_1": "cache", "b1_annex_secret_2": "cache",
+	"b2_annex_secret_1": "cache", "b2_annex_secret_2": "cache",
+	"b1_void_reward": "annex_boss", "b2_secret_warden_reward": "annex_boss",
+	"basement_3_clear": "boss", "basement_b3_dark_fairy": "boss",
+	"castle_undead_executioner": "boss", "castle_necromancer": "boss",
+	"castle_b2_secret_reliquary": "cache", "castle_b2_secret_scribe": "cache",
+	"castle_b2_secret_alchemy": "cache", "castle_b2_secret_treasury": "cache",
+	"space_treasury": "treasury_guard",
+	"space_regent": "tower_boss", "orbit_boss_defeated": "tower_boss",
+}
 const PRACTICE_POTIONS: Array[String] = [
 	"healing_potion", "protection_potion", "strength_potion", "venom_potion",
-]
-const B1_SECRET_POOL: Array[String] = [
-	"healing_potion", "protection_potion", "strength_potion", "venom_potion",
-	"sword", "axe", "spear", "dagger", "armor", "armor_light", "armor_heavy",
 ]
 const CATALOG := preload("res://scripts/item_catalog.gd")
 const DROP := preload("res://levels/objects/experience_point/chest_pickup.tscn")
@@ -35,6 +61,7 @@ const OPEN_FRAMES := [
 @export var offscreen_indicator_enabled := true
 ## Stages with custom scenery can still use the common closed and open sprites.
 var use_map_art := false
+var loot_profile := ""
 var _opening := false
 @onready var _interaction: InteractiveArea3D = $InteractiveArea3D
 var _indicator_layer: CanvasLayer
@@ -130,8 +157,8 @@ func _has_unclaimed_rewards() -> bool:
 	var claimed: Variant = state.get("claimed", [])
 	if not items is Array or not claimed is Array:
 		return false
-	var gold_coins := maxi(0, int(state.get("gold_coins", 0)))
-	var exp_drops := 0 if chest_id == B1_PRACTICE_CHEST else 10
+	var gold_coins := _gold_pickup_count(state)
+	var exp_drops := _exp_pickup_count(state, _key())
 	for index in items.size() + exp_drops + gold_coins:
 		if not claimed.has(str(index)):
 			return true
@@ -153,7 +180,7 @@ func _open() -> void:
 		return
 	_opening = true
 	# Roll and save before animation: a transition during opening cannot reroll loot.
-	GameManager.flags[_key()] = {"items": _roll_items(randi_range(1, 2)), "gold_coins": _roll_gold_coins(), "claimed": []}
+	GameManager.flags[_key()] = _roll_reward()
 	GameManager.save_game()
 	_interaction.set_process_unhandled_input(false)
 	_interaction.get_node("Prompt").hide()
@@ -162,27 +189,47 @@ func _open() -> void:
 	restore_pending(get_tree().current_scene, global_position + Vector3.UP * 0.8, _key())
 	queue_free()
 
-func _roll_items(count: int) -> Array[String]:
+func _roll_reward() -> Dictionary:
+	var profile: Dictionary = LOOT_PROFILES.get(loot_profile if not loot_profile.is_empty()
+		else AUTHORED_PROFILES.get(chest_id, ""), {})
+	if profile.is_empty():
+		# Unclassified scenes keep their legacy loot table.
+		return {"items": _roll_legacy_items(randi_range(1, 2)), "gold_coins": _roll_legacy_gold_coins(),
+			"exp_drops": 10, "claimed": []}
+	var items: Array[String] = []
 	if chest_id == B1_PRACTICE_CHEST:
-		return [PRACTICE_POTIONS.pick_random()]
-	if chest_id == B1_SECRET_CHEST:
-		# Keep quest and world-cycle rewards out of this specific loot roll.
-		var eligible := B1_SECRET_POOL.duplicate()
-		var rewards: Array[String] = []
-		for index in mini(count, eligible.size()):
-			rewards.append(eligible.pop_at(randi_range(0, eligible.size() - 1)))
-		return rewards
+		items.append(PRACTICE_POTIONS.pick_random())
+	else:
+		var roll := randi_range(1, 100)
+		for index in ITEM_SLOTS.size():
+			roll -= int(profile.weights[index])
+			if roll > 0:
+				continue
+			var pool := _item_pool(ITEM_SLOTS[index])
+			if not pool.is_empty():
+				items.append(pool.pick_random())
+			break
+		if chest_id != B1_SECRET_CHEST and GameManager.chest_has_night_herb(chest_id):
+			items.append("moon_herb")
+	return {"items": items, "gold_coins": 0, "gold_amount": int(profile.gold),
+		"exp_drops": int(profile.exp) / GameManager.PROGRESSION.EXP_PER_POINT, "claimed": []}
+
+
+func _item_pool(slot: String = "") -> Array[String]:
 	var pool: Array[String] = []
-	var weapons: Array[String] = []
 	for id: String in CATALOG.definitions():
 		var definition := CATALOG.item(id)
-		if id in ["starter_blade", "blood_rune"] or definition.get("night_only", false):
+		var item_slot := str(definition.get("slot", ""))
+		if id in ["starter_blade", "blood_rune"] or definition.get("night_only", false) or definition.get("quest_only", false):
 			continue
-		if definition.get("slot", "") not in ["main", "armor", "charm", "consumable"]:
-			continue
-		pool.append(id)
-		if definition.get("slot", "") == "main":
-			weapons.append(id)
+		if item_slot in ITEM_SLOTS and (slot.is_empty() or slot == item_slot):
+			pool.append(id)
+	return pool
+
+
+func _roll_legacy_items(count: int) -> Array[String]:
+	var pool := _item_pool()
+	var weapons := _item_pool("main")
 	var items: Array[String] = []
 	for index in count:
 		var choices := weapons if guaranteed_weapon and index == 0 else pool
@@ -194,9 +241,7 @@ func _roll_items(count: int) -> Array[String]:
 		items.append("moon_herb")
 	return items
 
-func _roll_gold_coins() -> int:
-	if chest_id == B1_PRACTICE_CHEST:
-		return 0
+func _roll_legacy_gold_coins() -> int:
 	if "clear" in chest_id or "boss" in chest_id or "slime" in chest_id or "warden" in chest_id:
 		return randi_range(10, 14)
 	return randi_range(6, 10)
@@ -258,8 +303,8 @@ static func restore_pending(stage: Node, origin: Vector3 = Vector3.INF, only_key
 		var state: Dictionary = GameManager.flags[key]
 		var items: Array = state.get("items", [])
 		var claimed: Array = state.get("claimed", [])
-		var gold_coins := maxi(0, int(state.get("gold_coins", 0)))
-		var exp_drops := 0 if key == "chest_loot:" + B1_PRACTICE_CHEST else 10
+		var gold_coins := _gold_pickup_count(state)
+		var exp_drops := _exp_pickup_count(state, key)
 		var total_drops := items.size() + exp_drops + gold_coins
 		for index in total_drops:
 			if claimed.has(str(index)):
@@ -277,9 +322,21 @@ static func restore_pending(stage: Node, origin: Vector3 = Vector3.INF, only_key
 			if index < items.size():
 				pickup.item_id = str(items[index])
 			elif index >= items.size() + exp_drops:
-				pickup.gold_amount = GOLD_PER_COIN
+				pickup.gold_amount = int(state.get("gold_amount", GOLD_PER_COIN))
 			var angle := TAU * float(index) / float(maxi(1, total_drops))
 			var radius_speed := 3.4 if pickup.gold_amount > 0 else 3.0
 			pickup.burst = Vector3(cos(angle) * radius_speed, 1.55 if pickup.gold_amount > 0 else 1.4, sin(angle) * radius_speed)
 			stage.add_child(pickup)
 			pickup.global_position = player.global_position + Vector3.UP if origin == Vector3.INF else origin
+
+
+static func _gold_pickup_count(state: Dictionary) -> int:
+	# Old rolls keep the same indices and denomination for all unclaimed coins.
+	if state.has("gold_amount"):
+		return 1 if int(state.gold_amount) > 0 else 0
+	return maxi(0, int(state.get("gold_coins", 0)))
+
+
+static func _exp_pickup_count(state: Dictionary, key: String) -> int:
+	var legacy_count := 0 if key == "chest_loot:" + B1_PRACTICE_CHEST else 10
+	return maxi(0, int(state.get("exp_drops", legacy_count)))

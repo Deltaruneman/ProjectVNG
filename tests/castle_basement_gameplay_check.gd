@@ -113,11 +113,17 @@ func run_room(room: Node, label: String) -> void:
 	for gate in room.entry_gates + room.exit_gates:
 		check(gate.is_open, label + " gates reopen")
 		await cross_gate(gate, false, label + " " + gate.name)
-	check(room.clear_reward.get_child_count() == 1, label + " exactly one reward chest")
 	stage.get_node("ArcanaRewards").scan_rooms()
 	check(room.clear_flag in stage.get_node("ArcanaRewards").pending, label + " native inscription reward queued")
 	await capture(label + "-clear")
-	var chest = room.clear_reward.get_child(0)
+	var reward: Node = stage.get_node("NecromancerRewardSpawn") if label == "F2-C" else room.clear_reward
+	if label != "F2-C":
+		check(reward.get_child_count() == 0, label + " ordinary room grants no chest")
+		return
+	check(room.clear_reward == null and reward.get_child_count() == 1, label + " only NightBorne grants a chest")
+	if reward.get_child_count() != 1:
+		return
+	var chest = reward.get_child(0)
 	chest._open()
 	await ticks(45)
 	check(manager.flags.has("chest_loot:" + room.clear_reward_chest_id), label + " actual chest open saved once")

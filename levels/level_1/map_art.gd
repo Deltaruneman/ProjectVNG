@@ -7,6 +7,7 @@ const CastleLights := preload("res://assets/map/arcana_25d/castle_lights.gd")
 const GARDEN_GATE := preload("res://assets/map/arcana_25d/garden_gate.png")
 const GARDEN_GATE_GLOW := preload("res://assets/map/arcana_25d/garden_gate_glow.png")
 const GARDEN_GATE_WIDTH := 4.1
+const GARDEN_BASEMENT_PORTAL := preload("res://levels/level_1/garden_basement_portal.gdshader")
 const CHASM := preload("res://assets/map/arcana_25d/chasm.gdshader")
 const GATE := preload("res://assets/map/arcana_25d/gate.gdshader")
 const UNDERGROWTH := [
@@ -78,6 +79,9 @@ var _flickers: Array[Dictionary] = []
 var _stage_omnis: Array[OmniLight3D] = []
 var _runes := {}
 var _gate_glows := {}
+var _garden_basement_gate: MagicDoorwayVisual
+var _garden_basement_door: Node3D
+var _garden_basement_surface: ShaderMaterial
 var _shadow := GradientTexture2D.new()
 var _glow_tex := GradientTexture2D.new()
 var _pool_tex := GradientTexture2D.new()
@@ -193,9 +197,10 @@ func _courtyard(stage: Node3D) -> void:
 	yard.name = "ArrivalYard"
 	stage.add_child(yard)
 	yard.position = Vector3(32, 1, 0)
-	stage.get_node("Transitions/MossyGate").hide()
+	var mossy_gate := stage.get_node("Transitions/MossyGate") as MagicDoorwayVisual
+	mossy_gate.hide()
 	var door := stage.get_node("Transitions/Door_from_basement")
-	_cutout(door, "bower", 4.55, Vector3(0, 0.04, 0.3))
+	var bower := _cutout(door, "bower", 4.55, Vector3(0, 0.04, 0.3))
 	var prompt := door.get_node("InteractiveArea3D/Prompt") as Label3D
 	prompt.text = "F · Về Hầm ngục B3"
 	if preload("res://levels/level_1/basement_expansion/void_route.gd").unlocked():
@@ -217,6 +222,8 @@ func _courtyard(stage: Node3D) -> void:
 		door.add_child(title)
 		title.visible = not prompt.visible
 		prompt.visibility_changed.connect(func(): title.visible = not prompt.visible)
+	else:
+		_add_garden_basement_surface(door, mossy_gate, bower)
 	stage.get_node("Signs/ToBasement").hide()
 	var boards: Array = Art.WALLS[Art.Zone.GARDEN]
 	for side in [-1.0, 1.0]:
@@ -799,7 +806,33 @@ func _sprite(parent: Node3D, texture: Texture2D, width: float, pos: Vector3) -> 
 	return sprite
 
 
+func _add_garden_basement_surface(door: Node3D, gate: MagicDoorwayVisual, bower: Sprite3D) -> void:
+	var panel := QuadMesh.new()
+	panel.size = bower.texture.get_size() * bower.pixel_size
+	var art := MeshInstance3D.new()
+	art.name = "BasementPortalSurface"
+	art.mesh = panel
+	art.position = bower.position
+	art.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_garden_basement_surface = ShaderMaterial.new()
+	_garden_basement_surface.shader = GARDEN_BASEMENT_PORTAL
+	_garden_basement_surface.set_shader_parameter("panel_height", panel.size.y)
+	art.material_override = _garden_basement_surface
+	door.add_child(art)
+	_garden_basement_door = door
+	_garden_basement_gate = gate
+	_update_garden_basement_surface()
+
+
+func _update_garden_basement_surface() -> void:
+	if not is_instance_valid(_garden_basement_gate) or not is_instance_valid(_garden_basement_door):
+		return
+	var usable: bool = _garden_basement_door.transition_enabled and not _garden_basement_door.is_locked()
+	_garden_basement_surface.set_shader_parameter("activation", _garden_basement_gate.energy() if usable else 0.0)
+
+
 func _process(delta: float) -> void:
+	_update_garden_basement_surface()
 	for glow: Sprite3D in _gate_glows:
 		glow.modulate.a = (_gate_glows[glow] as MagicDoorwayVisual).energy()
 	_flicker_time += delta

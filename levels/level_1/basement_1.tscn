@@ -303,6 +303,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 44)
 [node name="WaveSpawner" type="Node" parent="B1/Room2" unique_id=562490786 node_paths=PackedStringArray("spawn_points", "enemies_container")]
 script = ExtResource("r_wave_spawner")
 config = ExtResource("r_room1_waves")
+basement_wave_exp_bonus = Array[int]([60, 40])
 spawn_points = NodePath("../SpawnPoints")
 enemies_container = NodePath("../Enemies")
 
@@ -418,6 +419,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 90)
 [node name="WaveSpawner" type="Node" parent="B1/Room3" unique_id=682601126 node_paths=PackedStringArray("spawn_points", "enemies_container")]
 script = ExtResource("r_wave_spawner")
 config = ExtResource("r_room2_waves")
+basement_wave_exp_bonus = Array[int]([0, 140])
 spawn_points = NodePath("../SpawnPoints")
 enemies_container = NodePath("../Enemies")
 
