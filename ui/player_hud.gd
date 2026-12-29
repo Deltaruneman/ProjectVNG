@@ -8,8 +8,8 @@ const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
 
 const STATUS_ICONS := preload("res://scripts/status_icons.gd")
 const POISON_POTION := preload("res://scenes/objects/poison_potion.gd")
-const HUD_GOLD := Color("d8a75c")
-const MOBILE_ART := preload("res://ui/arcana_theme.gd")
+const HUD_GOLD := Color("ffcf78")
+const MOBILE_ART := preload("res://ui/pixel_theme.gd")
 const UI_FEEDBACK := preload("res://ui/ui_feedback.gd")
 const BATTLE_FX := preload("res://scenes/player/battle_vfx.gd")
 const HEALTH_ICON := preload("res://assets/ui/hud_symbols/health-heart-v1.png")
@@ -27,9 +27,9 @@ const REFERENCE_EXP_BAR_WIDTH := 212.0
 const REFERENCE_EXP_CENTER_RATIO := 0.473
 
 # Kích thước skill bar (chỉnh ở đây)
-const SLOT_INK := Color("21132d")
-const SLOT_EDGE := Color("b68a52")
-const SLOT_PRESSED := Color("58355c")
+const SLOT_INK := Color("321d28")
+const SLOT_EDGE := Color("d49850")
+const SLOT_PRESSED := Color("832526")
 const SLOT_W := 36.0
 const SLOT_H := 36.0
 const SLOT_GAP := 2
@@ -178,6 +178,12 @@ var _using_mobile_hud := false
 var _rage_ready_state := -1
 
 
+func _hud_label() -> Label:
+	var label := Label.new()
+	label.add_theme_font_override("font", MOBILE_ART.font())
+	return label
+
+
 func _ready() -> void:
 	# Legacy Stage._ready also mounts a HUD at the level root. The Player scene
 	# already owns one: keep a single HUD/input source instead of two overlapping
@@ -263,10 +269,10 @@ func _build_gold_counter() -> void:
 	_gold_panel.hide()
 	_gold_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.11, 0.08, 0.16, 0.82)
+	style.bg_color = Color(0.2, 0.11, 0.16, 0.82)
 	style.border_color = HUD_GOLD
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(4)
+	style.set_corner_radius_all(0)
 	style.set_content_margin_all(4)
 	style.content_margin_left = 6
 	style.content_margin_right = 8
@@ -292,7 +298,7 @@ func _build_gold_counter() -> void:
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(icon)
-	_gold_label = Label.new()
+	_gold_label = _hud_label()
 	_gold_label.custom_minimum_size.x = 26
 	_gold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_gold_label.add_theme_font_size_override("font_size", 11)
@@ -405,10 +411,10 @@ func _build_settings_gear() -> void:
 	_settings_gear.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state in ["normal", "hover", "pressed", "focus"]:
 		var style := StyleBoxFlat.new()
-		style.bg_color = Color("201d26") if state == "hover" else Color("09080c")
+		style.bg_color = Color("832526") if state == "hover" else Color("321d28")
 		style.border_color = HUD_GOLD
 		style.set_border_width_all(1)
-		style.set_corner_radius_all(4)
+		style.set_corner_radius_all(0)
 		_settings_gear.add_theme_stylebox_override(state, style)
 	_settings_gear.pressed.connect(PauseMenu.open_gameplay_pause)
 	_settings_gear.draw.connect(_draw_settings_gear)
@@ -502,10 +508,10 @@ func _show_chest_receipts() -> void:
 		var panel := PanelContainer.new()
 		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var skin := StyleBoxFlat.new()
-		skin.bg_color = Color("242032ee")
+		skin.bg_color = Color("321d28ee")
 		skin.border_color = HUD_GOLD
 		skin.set_border_width_all(1)
-		skin.set_corner_radius_all(3)
+		skin.set_corner_radius_all(0)
 		skin.content_margin_left = 6
 		skin.content_margin_right = 6
 		skin.content_margin_top = 3
@@ -523,11 +529,10 @@ func _show_chest_receipts() -> void:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(icon)
-		var caption := Label.new()
+		var caption := _hud_label()
 		caption.text = receipt.label
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		caption.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
 		caption.add_theme_font_size_override("font_size", 14)
 		caption.add_theme_color_override("font_color", MOBILE_ART.GOLD)
 		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -709,7 +714,7 @@ func _build_quick_item() -> void:
 	style.bg_color = SLOT_INK
 	style.border_color = SLOT_EDGE
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(3)
+	style.set_corner_radius_all(0)
 	_quick_panel.add_theme_stylebox_override("panel", style)
 	add_child(_quick_panel)
 	var content := Control.new()
@@ -724,14 +729,14 @@ func _build_quick_item() -> void:
 	_quick_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_quick_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.add_child(_quick_icon)
-	_quick_key = Label.new()
+	_quick_key = _hud_label()
 	_quick_key.position = Vector2(3, 22)
 	_quick_key.add_theme_font_size_override("font_size", 9)
 	_quick_key.add_theme_color_override("font_color", Color("ffffff"))
 	_quick_key.add_theme_color_override("font_outline_color", Color("10161b"))
 	_quick_key.add_theme_constant_override("outline_size", 2)
 	content.add_child(_quick_key)
-	_quick_count = Label.new()
+	_quick_count = _hud_label()
 	_quick_count.position = Vector2(18, 22)
 	_quick_count.size = Vector2(16, 12)
 	_quick_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -784,7 +789,7 @@ func _build_potion_hud() -> void:
 	_potion_shield_bar.add_theme_stylebox_override("fill", fill)
 	shield.add_child(_potion_shield_bar)
 
-	var notice := Label.new()
+	var notice := _hud_label()
 	notice.name = "PotionNotice"
 	notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -816,8 +821,8 @@ func _add_potion_badge(parent: Container, definition: String) -> VBoxContainer:
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	badge.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.07, 0.10, 0.16, 0.92)
-	style.set_corner_radius_all(3)
+	style.bg_color = Color(0.2, 0.11, 0.16, 0.92)
+	style.set_corner_radius_all(0)
 	style.content_margin_left = 3
 	style.content_margin_right = 3
 	style.content_margin_top = 2
@@ -839,7 +844,7 @@ func _add_potion_badge(parent: Container, definition: String) -> VBoxContainer:
 	icon.custom_minimum_size = Vector2(24, 24)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_child(icon)
-	var seconds := Label.new()
+	var seconds := _hud_label()
 	seconds.add_theme_font_size_override("font_size", 10)
 	line.add_child(seconds)
 	_potion_seconds[definition] = seconds
@@ -918,7 +923,7 @@ func _create_skill_group(parent: HBoxContainer, group_name: String, background: 
 	style.bg_color = background
 	style.border_color = border
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(4)
+	style.set_corner_radius_all(0)
 	style.set_content_margin_all(BAR_PAD)
 	panel.add_theme_stylebox_override("panel", style)
 	parent.add_child(panel)
@@ -939,7 +944,7 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 	slot_style.bg_color = SLOT_INK
 	slot_style.border_color = SLOT_EDGE
 	slot_style.set_border_width_all(1)
-	slot_style.set_corner_radius_all(3)
+	slot_style.set_corner_radius_all(0)
 	slot.add_theme_stylebox_override("panel", slot_style)
 	row.add_child(slot)
 	_skill_slot_panels.append(slot)
@@ -965,7 +970,7 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 	content.add_child(icon)
 	_skill_slot_icons.append(icon)
 
-	var placeholder := Label.new()
+	var placeholder := _hud_label()
 	placeholder.set_anchors_preset(Control.PRESET_FULL_RECT)
 	placeholder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	placeholder.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -983,7 +988,7 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 	content.add_child(overlay)
 	_skill_slot_cooldown_overlays.append(overlay)
 
-	var cooldown_label := Label.new()
+	var cooldown_label := _hud_label()
 	cooldown_label.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cooldown_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cooldown_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -1000,14 +1005,14 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 	content.add_child(cooldown_label)
 	_skill_slot_cooldown_labels.append(cooldown_label)
 
-	var key_label := Label.new()
+	var key_label := _hud_label()
 	if is_defense_slot:
 		key_label.position = Vector2(0.0, SLOT_H - 15.0)
 		key_label.size = Vector2(slot_width - 4, 13.0)
 	else:
 		key_label.position = Vector2(slot_width - 4.0 - 18.0, SLOT_H - 4.0 - 14.0)
 		key_label.size = Vector2(18.0, 14.0)
-	key_label.add_theme_font_size_override("font_size", 8)
+	key_label.add_theme_font_size_override("font_size", 9)
 	key_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	key_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	key_label.text = _input_hint(_slot_input_action(index), true)
@@ -1034,7 +1039,7 @@ func _create_skill_slot(index: int, row: HBoxContainer) -> void:
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
 		slot.tooltip_text = "T · Cây kỹ năng"
 		slot.gui_input.connect(_on_skill_tree_slot_input)
-		_book_badge = Label.new()
+		_book_badge = _hud_label()
 		_book_badge.name = "ExpPointBadge"
 		_book_badge.position = Vector2(slot_width - 15.0, -5.0)
 		_book_badge.custom_minimum_size = Vector2(13, 11)
@@ -1328,7 +1333,7 @@ func _build_low_health_warning() -> void:
 	vignette.material = _vignette_material
 	_low_health_vignette_layer.add_child(vignette)
 
-	_low_health_warning = Label.new()
+	_low_health_warning = _hud_label()
 	_low_health_warning.name = "LowHealthWarning"
 	_low_health_warning.text = "MÁU THẤP"
 	_low_health_warning.position = Vector2(margin.x, margin.y + 52.0)
@@ -1364,7 +1369,7 @@ func _build_status_strip() -> void:
 		style.bg_color = Color(0.025, 0.035, 0.05, 0.86)
 		style.border_color = border_colors[index]
 		style.set_border_width_all(1)
-		style.set_corner_radius_all(3)
+		style.set_corner_radius_all(0)
 		style.set_content_margin_all(3.0)
 		chip.add_theme_stylebox_override("panel", style)
 		_status_strip.add_child(chip)
@@ -1381,7 +1386,7 @@ func _build_status_strip() -> void:
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		line.add_child(icon)
 		_status_chip_icons.append(icon)
-		var label := Label.new()
+		var label := _hud_label()
 		label.add_theme_font_size_override("font_size", 10)
 		label.add_theme_color_override("font_color", border_colors[index])
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1532,15 +1537,14 @@ func _configure_mana_meter() -> void:
 	_mana_art = _meter_art(bar, false, true)
 	label.reparent(bar)
 	_meter_text(label, false)
-	_mana_value_label = Label.new()
+	_mana_value_label = _hud_label()
 	_mana_value_label.name = "ManaValue"
 	bar.add_child(_mana_value_label)
 	_meter_text(_mana_value_label, true)
 	_bind_meter_hover(bar, label, _mana_value_label)
-	_rage_ready_label = Label.new()
+	_rage_ready_label = _hud_label()
 	_rage_ready_label.text = "✦ Tuyệt kỹ sẵn sàng"
 	_rage_ready_label.position = Vector2(3, meter.size.y + 3)
-	_rage_ready_label.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
 	_rage_ready_label.add_theme_font_size_override("font_size", 9)
 	_rage_ready_label.add_theme_color_override("font_color", Color("ffe2a0"))
 	_rage_ready_label.add_theme_color_override("font_outline_color", Color("171019"))
@@ -1548,9 +1552,8 @@ func _configure_mana_meter() -> void:
 	_rage_ready_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rage_ready_label.hide()
 	meter.add_child(_rage_ready_label)
-	_core_badge = Label.new()
+	_core_badge = _hud_label()
 	_core_badge.name = "CoreOfTime"
-	_core_badge.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
 	_core_badge.add_theme_font_size_override("font_size", 10)
 	_core_badge.add_theme_color_override("font_outline_color", Color("100d22"))
 	_core_badge.add_theme_constant_override("outline_size", 3)
@@ -1735,11 +1738,8 @@ func _meter_art(bar: ProgressBar, rage: bool, mana: bool = false) -> METER:
 
 
 func _meter_text(label: Label, value: bool) -> void:
-	var font := FontVariation.new()
-	font.base_font = preload("res://ui/ui_fonts.gd").BODY
-	font.variation_embolden = 0.65
-	label.add_theme_font_override("font", font)
-	label.add_theme_font_size_override("font_size", 10 if value else 9)
+	label.add_theme_font_override("font", MOBILE_ART.font())
+	label.add_theme_font_size_override("font_size", 11 if value else 10)
 	label.add_theme_color_override("font_color", Color("fff4df"))
 	label.add_theme_color_override("font_outline_color", Color("191020"))
 	label.add_theme_constant_override("outline_size", 2)
@@ -1810,11 +1810,11 @@ class DialogueMeterHover extends Node:
 func _build_label() -> void:
 	if not show_label:
 		return
-	var title := Label.new()
+	var title := _hud_label()
 	title.text = "MÁU"
 	_bar.add_child(title)
 	_meter_text(title, false)
-	_label = Label.new()
+	_label = _hud_label()
 	_bar.add_child(_label)
 	_meter_text(_label, true)
 	_bind_meter_hover(_bar, title, _label)
@@ -2060,8 +2060,8 @@ func _build_experience_bar() -> void:
 	_experience_bar.show_percentage = false
 	_experience_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var background := StyleBoxFlat.new()
-	background.bg_color = Color("101820")
-	background.border_color = Color("74838c")
+	background.bg_color = Color("321d28")
+	background.border_color = Color("bf874f")
 	background.set_border_width_all(1)
 	background.set_corner_radius_all(2)
 	var fill := StyleBoxFlat.new()
@@ -2070,7 +2070,7 @@ func _build_experience_bar() -> void:
 	_experience_bar.add_theme_stylebox_override("background", background)
 	_experience_bar.add_theme_stylebox_override("fill", fill)
 	frame.add_child(_experience_bar)
-	_level_label = Label.new()
+	_level_label = _hud_label()
 	_level_label.name = "LevelLabel"
 	_level_label.anchor_left = REFERENCE_EXP_CENTER_RATIO
 	_level_label.anchor_right = REFERENCE_EXP_CENTER_RATIO
@@ -2082,11 +2082,11 @@ func _build_experience_bar() -> void:
 	_level_label.offset_bottom = -14.0
 	_level_label.add_theme_font_size_override("font_size", 7)
 	_level_label.add_theme_color_override("font_color", Color("ffffff"))
-	_level_label.add_theme_color_override("font_outline_color", Color("101820"))
+	_level_label.add_theme_color_override("font_outline_color", Color("321d28"))
 	_level_label.add_theme_constant_override("outline_size", 1)
 	_level_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(_level_label)
-	_experience_label = Label.new()
+	_experience_label = _hud_label()
 	_experience_label.name = "ExperienceLabel"
 	_experience_label.anchor_left = REFERENCE_EXP_CENTER_RATIO
 	_experience_label.anchor_right = REFERENCE_EXP_CENTER_RATIO
@@ -2099,7 +2099,7 @@ func _build_experience_bar() -> void:
 	_experience_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_experience_label.add_theme_font_size_override("font_size", 7)
 	_experience_label.add_theme_color_override("font_color", Color.WHITE)
-	_experience_label.add_theme_color_override("font_outline_color", Color("101820"))
+	_experience_label.add_theme_color_override("font_outline_color", Color("321d28"))
 	_experience_label.add_theme_constant_override("outline_size", 1)
 	_experience_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(_experience_label)
@@ -2121,7 +2121,7 @@ func _build_experience_bar() -> void:
 
 
 func _make_level_notice_label(label_name: String, text_color: Color, outline: int) -> Label:
-	var notice := Label.new()
+	var notice := _hud_label()
 	notice.name = label_name
 	notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2199,7 +2199,7 @@ func _build_inventory_shortcut(row: HBoxContainer) -> void:
 	style.bg_color = SLOT_INK
 	style.border_color = SLOT_EDGE
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(3)
+	style.set_corner_radius_all(0)
 	button.add_theme_stylebox_override("normal", style)
 	button.pressed.connect(func() -> void: InventoryMenu.open_menu())
 	row.add_child(button)
@@ -2212,11 +2212,11 @@ func _build_inventory_shortcut(row: HBoxContainer) -> void:
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(icon)
-	var key := Label.new()
+	var key := _hud_label()
 	key.text = _input_hint("inventory", true)
 	key.position = Vector2(3, SLOT_H - 14.0)
 	key.size = Vector2(18, 13)
-	key.add_theme_font_size_override("font_size", 8)
+	key.add_theme_font_size_override("font_size", 9)
 	key.add_theme_color_override("font_color", Color.WHITE)
 	key.add_theme_color_override("font_outline_color", Color("10161b"))
 	key.add_theme_constant_override("outline_size", 2)

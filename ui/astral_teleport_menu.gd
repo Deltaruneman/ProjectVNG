@@ -5,7 +5,7 @@ extends CanvasLayer
 signal destination_selected(stage_path: String, checkpoint_id: String)
 signal closed
 
-const ART := preload("res://ui/arcana_theme.gd")
+const ART := preload("res://ui/pixel_theme.gd")
 const POWERS := preload("res://scripts/divine_powers.gd")
 const CHECKPOINTS := preload("res://scripts/checkpoint_registry.gd")
 const SPACE_ART := preload("res://levels/level_1/space_castle/space_art.gd")
@@ -14,8 +14,8 @@ const NAV_ART := preload("res://ui/navigation_art.gd")
 
 const GOLD := Color("f1e2b6")
 const CYAN := Color("9befff")
-const MUTED := Color("c6bddb")
-const MAP_BG := Color("110f21")
+const MUTED := ART.GOLD
+const MAP_BG := Color("241820")
 const MAP_GRID := Color(0.45, 0.42, 0.65, 0.14)
 
 var _destinations: Array[Dictionary] = []
@@ -125,7 +125,7 @@ func _build() -> void:
 
 	_panel = PanelContainer.new()
 	_panel.name = "Panel"
-	_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 26))
+	_panel.add_theme_stylebox_override("panel", ART.skin("dark", 26))
 	_root.add_child(_panel)
 
 	var container := Control.new()
@@ -155,7 +155,7 @@ func _build() -> void:
 	header.add_child(title_col)
 	var title := Label.new()
 	title.text = "BẢN ĐỒ ASTRAL"
-	title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
+	title.add_theme_font_override("font", ART.font())
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", GOLD)
 	title_col.add_child(title)
@@ -254,7 +254,7 @@ func _build() -> void:
 	_dropdown_popup.name = "AreaDropdownPopup"
 	_dropdown_popup.z_index = 20
 	var popup_style := StyleBoxFlat.new()
-	popup_style.bg_color = Color("19142b")
+	popup_style.bg_color = ART.NIGHT
 	popup_style.border_color = Color("d8b272")
 	popup_style.set_border_width_all(2)
 	popup_style.set_corner_radius_all(4)
@@ -585,7 +585,7 @@ func _draw_map() -> void:
 	_draw_checkpoint_pins()
 
 	# Subtle compass badge top-right
-	var font := ThemeDB.fallback_font
+	var font := ART.font()
 	var compass := Vector2(rect.size.x - 24.0, 24.0)
 	_map_canvas.draw_circle(compass, 12.0, Color(0.11, 0.09, 0.19, 0.85))
 	_map_canvas.draw_arc(compass, 12.0, 0.0, TAU, 20, theme[0].darkened(0.2), 1.2, true)
@@ -726,7 +726,7 @@ func _draw_gravity_sanctum() -> void:
 
 
 func _draw_checkpoint_pins() -> void:
-	var font := ThemeDB.fallback_font
+	var font := ART.font()
 	var pulse := 0.5 + 0.5 * sin(_pulse_time * 4.2)
 	for pin in _pins:
 		var entry: Dictionary = pin.entry

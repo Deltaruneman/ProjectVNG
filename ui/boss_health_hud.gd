@@ -50,8 +50,9 @@ func _ready() -> void:
 	for label in [title,amount]:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		label.add_theme_font_size_override("font_size",10)
-		label.add_theme_color_override("font_color",Color.WHITE)
+		label.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
+		label.add_theme_font_size_override("font_size",11)
+		label.add_theme_color_override("font_color",Color("fff0c4"))
 		label.add_theme_color_override("font_shadow_color",Color.BLACK)
 		label.add_theme_constant_override("shadow_offset_x",1)
 		label.add_theme_constant_override("shadow_offset_y",1)

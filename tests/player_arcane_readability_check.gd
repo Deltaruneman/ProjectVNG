@@ -126,7 +126,7 @@ func run() -> void:
 	check(variants.keys().all(func(path): return path in necro.SUMMON_VARIANTS.map(func(scene): return scene.resource_path)), "random summons use only existing skeleton variants")
 	check(valid, "summons placed on floor and yield no XP")
 	necro._spawn_summon()
-	check(necro.summons.size() == 3 and is_equal_approx(necro.summon_timer,1), "live cap and faster cooldown enforced")
+	check(necro.summons.size() == 3 and is_equal_approx(necro.summon_timer,4.5), "live cap and authored summon cooldown enforced")
 	await capture("necro-army")
 	var blockers := StaticBody3D.new()
 	var block_shape := CollisionShape3D.new()
@@ -166,7 +166,7 @@ func run() -> void:
 	boss._play(&"attack")
 	boss.anim_player.pause()
 	check(is_instance_valid(boss.attack_warning), "Executioner normal attack has visible sector")
-	check(is_equal_approx(boss.attack_warning.mesh.get_aabb().end.z,boss.attack_range), "sector reaches exact damage range")
+	check(is_equal_approx(boss.attack_warning.mesh.get_aabb().end.z,boss.attack_range * 1.12), "sector reaches exact damage range")
 	await capture("executioner-sector")
 	var warning: Node = boss.attack_warning
 	var elapsed: float = warning._charge_elapsed
@@ -176,7 +176,7 @@ func run() -> void:
 	check(is_equal_approx(warning._charge_elapsed,elapsed), "pause holds danger warning")
 	boss.apply_skill_freeze(0.2)
 	boss._physics_process(0.1)
-	check(is_equal_approx(warning._charge_elapsed,elapsed), "freeze holds attack warning")
+	check(not boss.is_skill_frozen() and warning._charge_elapsed > elapsed, "freeze cannot stop Executioner's attack warning")
 	await frames(15)
 	var hits := [0]
 	player.get_node("Direction/HurtArea3D").hurt.connect(func(_dir,_damage): hits[0] += 1)
@@ -187,7 +187,7 @@ func run() -> void:
 	check(hits[0] == 1, "player behind sector escapes damage")
 	boss._play(&"skill")
 	boss.anim_player.pause()
-	check(is_equal_approx(boss.attack_warning.mesh.get_aabb().size.x,(boss.attack_range+1)*2), "skill ring matches full radial damage range")
+	check(is_equal_approx(boss.attack_warning.mesh.get_aabb().size.x,(boss.attack_range+1.1)*2), "skill ring matches full radial damage range")
 	boss.attack()
 	check(hits[0] == 2, "skill ring damages behind as authored")
 	await capture("executioner-ring")

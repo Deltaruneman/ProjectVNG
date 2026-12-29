@@ -65,6 +65,7 @@ var _tutorial_pressed := false
 
 
 func _ready() -> void:
+	theme = preload("res://ui/pixel_theme.gd").hud_theme()
 	# Child _ready runs before the duplicate HUD can free itself. Do not let its
 	# touch surface enter the input group or steal a finger even for that frame.
 	var actor := get_tree().get_first_node_in_group("player")
@@ -181,8 +182,26 @@ func map_captures_touch() -> bool:
 
 
 func _load_pack_texture(path: String) -> Texture2D:
-	# Imported resources survive PCK/Web export; raw Image.load(PNG) does not.
-	return load(path) as Texture2D
+	# Retain authored dimensions so touch shapes and drag origins never change.
+	var size := (load(path) as Texture2D).get_size()
+	var image := Image.create_empty(32, 32, false, Image.FORMAT_RGBA8)
+	var pressed := path == BUTTON_PRESSED_PATH or path == JOYSTICK_HANDLE_PATH
+	var face := Color("832526") if pressed else Color("321d28")
+	if path == JOYSTICK_BACKGROUND_PATH:
+		face.a = 0.65
+	var colors := [Color("29161e"), Color("d49850"), Color("491e24"), face]
+	# Quantize the silhouette before resizing to keep a stepped pixel edge.
+	for y in 32:
+		for x in 32:
+			var distance := Vector2(x - 15.5, y - 15.5).length()
+			if distance > 16.0:
+				continue
+			var color: Color = colors[mini(3, int(16 - distance))]
+			if distance > 13.0 and distance <= 15.0 and y < 8:
+				color = Color("ffda93")
+			image.set_pixel(x, y, color)
+	image.resize(int(size.x), int(size.y), Image.INTERPOLATE_NEAREST)
+	return ImageTexture.create_from_image(image)
 
 
 func _create_joystick() -> void:
@@ -264,8 +283,8 @@ func _create_action_buttons() -> void:
 			detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			detail.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			detail.add_theme_color_override("font_color", Color("f4dfac"))
-			detail.add_theme_color_override("font_outline_color", Color("190e23"))
+			detail.add_theme_color_override("font_color", Color("ffda93"))
+			detail.add_theme_color_override("font_outline_color", Color("321d28"))
 			detail.add_theme_constant_override("outline_size", 2)
 			detail.hide()
 			add_child(detail)
@@ -297,7 +316,7 @@ func _create_action_buttons() -> void:
 	_more_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_more_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_more_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_more_label.add_theme_color_override("font_color", Color("f4dfac"))
+	_more_label.add_theme_color_override("font_color", Color("ffda93"))
 	add_child(_more_label)
 	_watch_context_sources()
 

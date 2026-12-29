@@ -27,7 +27,7 @@ func _ready() -> void:
 	_arrow.pivot_offset = _arrow.size * 0.5
 	add_child(_arrow)
 	_make_panel(_callout)
-	_callout.add_theme_stylebox_override("panel", _style(Color("301d43"), Color("b186c7")))
+	_callout.add_theme_stylebox_override("panel", _style(Color("321d28"), Color("ffcf78")))
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 5)
@@ -84,6 +84,7 @@ func _make_label(label: Label, parent: Control, font_size: int) -> void:
 	label.clip_text = true
 	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	label.add_theme_font_size_override("font_size", font_size)
 	parent.add_child(label)
 

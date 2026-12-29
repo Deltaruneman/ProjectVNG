@@ -3,8 +3,8 @@ extends CanvasLayer
 
 signal completed
 
-const ART := preload("res://ui/arcana_theme.gd")
-const FONT := preload("res://assets/fonts/BeVietnamPro/BeVietnamPro-SemiBold.ttf")
+const ART := preload("res://ui/pixel_theme.gd")
+const FONT := preload("res://assets/fonts/VT323/VT323-Regular.ttf")
 const ASPECT := 16.0 / 9.0
 
 var video := VideoStreamPlayer.new()

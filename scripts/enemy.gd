@@ -30,6 +30,16 @@ const DAY_NIGHT_PROFILE := preload("res://scripts/day_night_enemy.gd")
 const BOSS_CATALOG := preload("res://scripts/boss_catalog.gd")
 const BASEMENT_MOB_BALANCE := preload("res://scripts/basement_mob_balance.gd")
 const CASTLE_MOB_BALANCE := preload("res://scripts/castle_mob_balance.gd")
+const REGULAR_HEALTH_SCALE := 1.2
+const OTHER_REGULAR_MOBS := [
+	"res://levels/level_1/space_castle/manta.tscn",
+	"res://levels/level_1/orbit_art/gravity_mob.tscn",
+	"res://scenes/enemies/crab/crab.tscn",
+	"res://scenes/enemies/zone_crab/zone_crab.tscn",
+	"res://scenes/enemies/mushroom/mushroom.tscn",
+	"res://scenes/enemies/pelican/pelican.tscn",
+	"res://scenes/enemies/starfish/starfish.tscn",
+]
 const MOB_DETECTION_SCALE := 1.35
 const RANGED_DETECTION_SCALE := 1.5
 const BOSS_DETECTION_SCALE := 1.75
@@ -69,8 +79,8 @@ var _pursuit_path := PackedVector3Array()
 var _pursuit_index := 1
 var _pursuit_refresh := 0.0
 var _pursuit_goal := Vector3.INF
-## Keep the committed swing and its stun resistance, but accept HP loss.
-@export var damageable_heavy_windup := false
+## Capture before stage scaling so the day/night profile rounds the original HP.
+var regular_base_health := 0.0
 var _heavy_attack_enabled := false
 var _heavy_attack_remaining := HEAVY_ATTACK_INTERVAL
 var _heavy_attack_windup := false
@@ -119,6 +129,10 @@ func _configure_basic_damage(stage_path: String) -> void:
 		_basic_damage_override = 1.8
 
 
+func scaled_mob_health(maximum: float) -> float:
+	return maximum * REGULAR_HEALTH_SCALE if regular_base_health > 0.0 else maximum
+
+
 func _ready() -> void:
 	var ancestor := get_parent()
 	while ancestor != null and not ancestor is Stage:
@@ -133,8 +147,13 @@ func _ready() -> void:
 	while stage != null and not stage is Stage:
 		stage = stage.get_parent()
 	if stage is Stage:
+		if not has_boss_pursuit() and (
+				scene_file_path in BASEMENT_MOB_BALANCE.REGULAR_MOBS or "evolved_phase_role" in self
+				or scene_file_path in OTHER_REGULAR_MOBS):
+			regular_base_health = max_health
 		BASEMENT_MOB_BALANCE.apply(self, stage.scene_file_path)
 		CASTLE_MOB_BALANCE.apply(self, stage.scene_file_path)
+		max_health = scaled_mob_health(max_health)
 		_configure_basic_damage(stage.scene_file_path)
 		projectile_speed_scale = stage.enemy_projectile_speed_scale * 1.4
 		# Instance values only: never mutate shared scenes/resources or Castle defaults.
@@ -264,8 +283,12 @@ func _update_skill_stun(delta: float) -> void:
 			if _stun_animation_playing and anim_player != null and not anim_player.is_playing():
 				anim_player.play()
 
+func is_freeze_immune() -> bool:
+	return status_effects_immune or BOSS_CATALOG.is_boss(self) or is_in_group("mini_bosses") or is_heavy_attack_winding_up()
+
+
 func apply_skill_freeze(duration: float) -> void:
-	if status_effects_immune or is_heavy_attack_winding_up():
+	if is_freeze_immune():
 		return
 	if duration <= 0.0 or health <= 0:
 		return
@@ -414,10 +437,6 @@ func setup_heavy_attack() -> void:
 
 func is_heavy_attacking() -> bool:
 	return _heavy_attack_enabled and get("state") == HEAVY_ATTACK_ANIMATION
-
-
-func blocks_windup_damage() -> bool:
-	return is_heavy_attack_winding_up() and not damageable_heavy_windup
 
 
 func is_heavy_attack_winding_up() -> bool:
@@ -717,12 +736,13 @@ func _play_damage_flinch() -> void:
 
 
 func take_damage(damage: float) -> void:
-	if blocks_windup_damage():
-		return
+	# A committed heavy swing resists flinch, but still loses HP.
 	if damage > 0.0 and not is_heavy_attack_winding_up():
 		cancel_heavy_attack()
 	var previous_health := health
 	super.take_damage(damage)
+	if health <= 0 and is_heavy_attack_winding_up():
+		cancel_heavy_attack()
 	if previous_health > 0 and health <= 0 and _skill_stun_running:
 		# A pending FSM Dead state still needs its physics ticks to enter/finish.
 		# Death replaces stun; never leave the corpse suspended in Hurt.

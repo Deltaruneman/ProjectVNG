@@ -23,6 +23,7 @@ func _ready() -> void:
 	layer.layer = 32
 	add_child(layer)
 	_status = Label.new()
+	_status.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	_status.add_theme_font_size_override("font_size",8)
 	_status.add_theme_color_override("font_outline_color",Color.BLACK)
 	_status.add_theme_constant_override("outline_size",2)

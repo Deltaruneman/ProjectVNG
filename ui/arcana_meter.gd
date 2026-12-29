@@ -1,7 +1,7 @@
 extends Control
 ## The existing Range owns values, animation and input. Draw within its exact bounds.
-const GOLD := Color("d5a756")
-const INK := Color("130f1b")
+const GOLD := Color("ffcf78")
+const INK := Color("311b26")
 var rage := false
 var mana := false
 var exhausted := false:

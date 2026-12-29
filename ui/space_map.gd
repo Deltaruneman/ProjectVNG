@@ -4,10 +4,10 @@ const ART := preload("res://ui/navigation_art.gd")
 const MOBILE := preload("res://ui/mobile_controls.gd")
 const UI_FEEDBACK := preload("res://ui/ui_feedback.gd")
 
-const TEXT := Color("#efe4cc")
-const TEXT_MUTED := Color("#b2a5c8")
-const GOLD := Color("#f4d68c")
-const GOLD_DIM := Color("#9c7e47")
+const TEXT := Color("#fff0c4")
+const TEXT_MUTED := Color("#dcba93")
+const GOLD := Color("#ffda93")
+const GOLD_DIM := Color("#b16f40")
 const CYAN := Color("#7ee8dd")
 const VIOLET := Color("#b895f5")
 const GREEN := Color("#7cdc92")
@@ -261,11 +261,11 @@ func _medallion(id: String, at: Vector2, span: float, rim: Color, tint := Color.
 func _draw() -> void:
 	_hits.clear()
 	var bg_rect := Rect2(Vector2(2, 2), size - Vector2(4, 4))
-	draw_rect(bg_rect, Color(0.055, 0.042, 0.115, 0.96 if expanded else 0.80))
+	draw_rect(bg_rect, Color(0.20, 0.11, 0.16, 0.96 if expanded else 0.80))
 	if expanded:
-		draw_rect(Rect2(5.0, 5.0, size.x - 10.0, 21.0), Color(0.088, 0.068, 0.165, 0.96))
+		draw_rect(Rect2(5.0, 5.0, size.x - 10.0, 21.0), Color(0.38, 0.16, 0.18, 0.96))
 		draw_line(Vector2(8.0, 25.5), Vector2(size.x - 8.0, 25.5), VIOLET.darkened(0.45), 0.9)
-		draw_rect(Rect2(5.0, size.y - 23.0, size.x - 10.0, 18.0), Color(0.045, 0.036, 0.095, 0.94))
+		draw_rect(Rect2(5.0, size.y - 23.0, size.x - 10.0, 18.0), Color(0.26, 0.14, 0.17, 0.94))
 		draw_line(Vector2(8.0, size.y - 23.0), Vector2(size.x - 8.0, size.y - 23.0), VIOLET.darkened(0.55), 0.8)
 
 	# Faint cosmic star-chart grid inside _area.
@@ -336,7 +336,7 @@ func _draw() -> void:
 
 
 func _draw_overlay() -> void:
-	var font := ThemeDB.fallback_font
+	var font := preload("res://ui/pixel_theme.gd").font()
 	if expanded:
 		_overlay.draw_texture_rect(ART.icon("compass"), Rect2(10.0, 10.0, 11.0, 11.0), false, Color.WHITE)
 		var title := "Tower of Space · " + str(stage.data.get("title", str(stage.region + 1)))
@@ -363,7 +363,7 @@ func _draw_overlay() -> void:
 func _draw_toggle() -> void:
 	if not expanded:
 		return
-	var font := ThemeDB.fallback_font
+	var font := preload("res://ui/pixel_theme.gd").font()
 	var rect := Rect2(Vector2.ZERO, _header.size)
 	_header.draw_rect(rect, Color("#3a2f22") if _hovered else Color("#1c1730"))
 	_header.draw_rect(rect, GOLD if _hovered else GOLD_DIM, false, 0.9)

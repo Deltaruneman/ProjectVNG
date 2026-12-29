@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Scene-local practice objective; never consumes gameplay input or owns pause.
-const ART := preload("res://ui/arcana_theme.gd")
+const ART := preload("res://ui/pixel_theme.gd")
 const KEYCAP := preload("res://ui/tutorial_keycap.gd")
 const ARROW := preload("res://assets/ui/hud_symbols/back-v1.png")
 const CARD_WIDTH := 148.0
@@ -81,9 +81,9 @@ void fragment() {
 	_card = PanelContainer.new()
 	_card.name = "PracticeObjective"
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_card.add_theme_stylebox_override("panel", ART.skin("panel-body", 13))
+	_card.add_theme_stylebox_override("panel", ART.skin("dark", 13))
 	var theme := Theme.new()
-	theme.default_font = preload("res://assets/fonts/Noto/NotoSans.ttf")
+	theme.default_font = ART.font()
 	theme.default_font_size = 15
 	_card.theme = theme
 	_root.theme = theme

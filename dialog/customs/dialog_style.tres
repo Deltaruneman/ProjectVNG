@@ -16,7 +16,9 @@ script = ExtResource("2_x1hkb")
 scene = ExtResource("1_4cx8l")
 overrides = {
 "canvas_layer": "105",
-"global_font": "res://assets/fonts/BeVietnamPro/BeVietnamPro-Regular.ttf"
+"global_font": "res://assets/fonts/VT323/VT323-Regular.ttf",
+"global_font_color": "Color(1, 0.94, 0.77, 1)",
+"global_bg_color": "Color(0.2, 0.11, 0.16, 0.98)"
 }
 
 [sub_resource type="Resource" id="Resource_da4gy"]
@@ -31,11 +33,14 @@ scene = ExtResource("4_sw7vm")
 script = ExtResource("2_x1hkb")
 scene = ExtResource("5_g7hg3")
 overrides = {
+"box_panel": "res://dialog/customs/pixel_box.tres",
+"box_modulate_global_color": "false",
+"box_modulate_custom_color": "Color(1, 1, 1, 1)",
 "box_size": "Vector2(440, 100)",
 "box_distance": "12",
-"name_label_custom_size": "12.0",
+"name_label_custom_size": "14",
 "name_label_use_global_size": "false",
-"text_custom_size": "12.0",
+"text_custom_size": "14",
 "text_use_global_size": "false"
 }
 
@@ -47,9 +52,15 @@ scene = ExtResource("6_y88y2")
 script = ExtResource("2_x1hkb")
 scene = ExtResource("7_qkvbk")
 overrides = {
+"boxes_stylebox_normal": "res://dialog/customs/pixel_box.tres",
+"boxes_stylebox_hovered": "res://dialog/customs/pixel_focus.tres",
+"boxes_stylebox_focused": "res://dialog/customs/pixel_focus.tres",
+"boxes_stylebox_pressed": "res://dialog/customs/pixel_focus.tres",
+"text_color_hovered": "Color(1, 0.855, 0.576, 1)",
+"text_color_focused": "Color(1, 0.855, 0.576, 1)",
 "boxes_offset": "Vector2(0, -55)",
 "boxes_v_separation": "6",
-"font_size_custom": "12.0",
+"font_size_custom": "14",
 "font_size_use_global": "false"
 }
 

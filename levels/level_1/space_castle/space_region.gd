@@ -86,6 +86,7 @@ func _ready() -> void:
 	_hint.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_hint.position.y = 8
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	_hint.add_theme_font_size_override("font_size",10)
 	_hint.add_theme_constant_override("outline_size",4)
 	guide.add_child(_hint)

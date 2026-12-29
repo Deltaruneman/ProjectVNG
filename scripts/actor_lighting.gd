@@ -7,6 +7,9 @@ extends Node
 const PLAYER_LIGHT_RANGE := 10.2
 const PLAYER_LIGHT_DAY_ENERGY := 3.5
 const PLAYER_LIGHT_NIGHT_ENERGY := 4.7
+const ENEMY_LIGHT_SCALE := 0.26
+const ENEMY_LIGHT_RANGE := 3.8
+const ENEMY_POOL_ALPHA := 0.42
 const PLAYER_LIGHT_COLOR := Color(1.0, 0.86, 0.68)
 const SPACE_PLAYER_LIGHT_COLOR := Color(0.84, 0.90, 1.0)
 const NO_PLAYER_GLOW_STAGES: Array[String] = []
@@ -32,9 +35,10 @@ void fragment() {
 var stage: Stage
 var player_light: OmniLight3D
 var _player_pool: Sprite3D
+var _enemy_pool_material: StandardMaterial3D
 var _shadow_shader: Shader
 var _shadow_mesh: PlaneMesh
-var _enemies: Dictionary = {} # EnemyCharacter -> Dictionary { mesh, mat, width, is_dummy }
+var _enemies: Dictionary = {} # Actor -> shadow data and optional aura
 var _env_lights: Array[OmniLight3D] = []
 var _time := 0.0
 var _light_scan_timer := 0.0
@@ -130,6 +134,29 @@ func _setup_player_lighting() -> void:
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_player_pool.material_override = mat
 	player.add_child(_player_pool)
+	_enemy_pool_material = mat.duplicate()
+	_enemy_pool_material.albedo_color = Color(_player_light_tint, mat.albedo_color.a * ENEMY_POOL_ALPHA)
+
+
+func _attach_enemy_glow(enemy: EnemyCharacter) -> void:
+	# Use the same tint and radial texture as the player, with a smaller footprint.
+	var light := OmniLight3D.new()
+	light.name = "EnemyAuraLight"
+	light.add_to_group(&"enemy_aura")
+	light.position = Vector3(0.0, 1.65, 0.45)
+	light.light_color = _player_light_tint
+	light.light_energy = player_light.light_energy * ENEMY_LIGHT_SCALE
+	light.omni_range = ENEMY_LIGHT_RANGE
+	light.omni_attenuation = player_light.omni_attenuation
+	light.shadow_enabled = false
+	var pool := _player_pool.duplicate() as Sprite3D
+	pool.name = "EnemyLightPool"
+	pool.position -= light.position
+	pool.pixel_size *= 0.65
+	pool.material_override = _enemy_pool_material
+	light.add_child(pool)
+	enemy.add_child(light)
+	_enemies[enemy].aura = light
 
 
 func _boost_stage_light(light: OmniLight3D) -> void:
@@ -146,7 +173,7 @@ func _refresh_env_lights() -> void:
 		return
 	for node in stage.find_children("*", "OmniLight3D", true, false):
 		var light := node as OmniLight3D
-		if light != null and light != player_light:
+		if light != null and light != player_light and not light.is_in_group(&"enemy_aura"):
 			_boost_stage_light(light)
 			_env_lights.append(light)
 
@@ -167,7 +194,7 @@ func _register_deferred(id: int) -> void:
 	var node := instance_from_id(id) as Node
 	if not is_instance_valid(node) or not node.is_inside_tree():
 		return
-	if node is OmniLight3D and node != player_light:
+	if node is OmniLight3D and node != player_light and not node.is_in_group(&"enemy_aura"):
 		_boost_stage_light(node as OmniLight3D)
 		if not _env_lights.has(node):
 			_env_lights.append(node)
@@ -215,6 +242,8 @@ func _register_enemy(enemy: EnemyCharacter) -> void:
 		return
 	_shade_actor_sprites(enemy)
 	_attach_shadow(enemy, _estimate_enemy_width(enemy), false)
+	if is_instance_valid(player_light) and not enemy.scene_file_path.ends_with("training_dummy.tscn"):
+		_attach_enemy_glow(enemy)
 
 
 func _attach_shadow(actor: Node3D, base_width: float, is_dummy: bool) -> void:
@@ -260,6 +289,7 @@ func _physics_process(delta: float) -> void:
 		var pmat := _player_pool.material_override as StandardMaterial3D
 		if pmat != null:
 			pmat.albedo_color = Color(_player_light_tint, lerpf(0.56, 0.78, _darkness) * (1.0 + 0.05 * sin(_time * 2.6)))
+			_enemy_pool_material.albedo_color = Color(_player_light_tint, pmat.albedo_color.a * ENEMY_POOL_ALPHA)
 
 	var has_player_light := is_instance_valid(player_light)
 	var player_pos := player.global_position
@@ -277,6 +307,11 @@ func _physics_process(delta: float) -> void:
 		var alive := true
 		if not bool(entry.is_dummy) and actor is EnemyCharacter:
 			alive = (actor as EnemyCharacter).health > 0.0
+		var aura := entry.get("aura") as OmniLight3D
+		if is_instance_valid(aura):
+			aura.visible = alive and actor.sprite.visible and has_player_light
+			if aura.is_visible_in_tree():
+				aura.light_energy = player_light.light_energy * ENEMY_LIGHT_SCALE
 		if not actor.visible or not alive:
 			shadow.hide()
 			continue

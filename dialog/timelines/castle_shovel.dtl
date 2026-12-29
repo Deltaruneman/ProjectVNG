@@ -1,11 +1,5 @@
-[signal arg="vn_21"]
-Dưới song sắt có một cái xẻng. Cán có vạch đỏ.
-[signal arg="vn_22"]
-Cô bé nắm lấy cán xẻng.
-[signal arg="vn_23"]
-Cô bé rút ra. Song sắt sập sau lưng.
-[signal arg="vn_24"]
-foxy: Tìm thấy xẻng rồi.
-[signal arg="vn_25"]
-mentor_book: Tôi tìm thấy chốt.
+foxy: Có vạch đỏ này. Xẻng của bác làm vườn!
+mentor_book: Cúi xuống!
+Cô bé rút xẻng. Song sắt sập ngay sau lưng.
+foxy: Suýt nữa thì phải trả bác mỗi cái cán.
 [end_timeline]

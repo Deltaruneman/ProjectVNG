@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-const ART := preload("res://ui/arcana_theme.gd")
+const ART := preload("res://ui/pixel_theme.gd")
 const FEEDBACK := preload("res://ui/ui_feedback.gd")
 
 var _root: Control
@@ -24,7 +24,7 @@ func _ready() -> void:
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(shade)
 	_card = PanelContainer.new()
-	_card.add_theme_stylebox_override("panel", ART.skin("panel-body", 24))
+	_card.add_theme_stylebox_override("panel", ART.skin("panel", 24))
 	_root.add_child(_card)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 15)
@@ -32,15 +32,16 @@ func _ready() -> void:
 	var title := Label.new()
 	title.text = "THE UNKNOWN ĐÃ GỤC NGÃ"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
+	title.add_theme_font_override("font", ART.font())
 	title.add_theme_font_size_override("font_size", 26)
-	title.add_theme_color_override("font_color", ART.GOLD)
+	title.add_theme_color_override("font_color", ART.RED)
 	column.add_child(title)
+	ART.add_seal(title)
 	var detail := Label.new()
 	detail.text = "Hồi sinh với tiến trình lúc vào phòng." if GameManager.has_room_entry_snapshot() else "Tiếp tục tại điểm lưu gần nhất."
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	detail.add_theme_font_size_override("font_size", 17)
-	detail.add_theme_color_override("font_color", ART.LIGHT)
+	detail.add_theme_color_override("font_color", ART.INK)
 	column.add_child(detail)
 	_revive = _button("Hồi sinh", _on_revive)
 	FEEDBACK.attach_button(_revive, {"spark": true, "hover_scale": 1.04})
@@ -67,14 +68,13 @@ func _button(label: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = label
 	button.custom_minimum_size.y = 44
-	ART.style_button(button)
+	ART.page_action(button)
 	button.pressed.connect(action)
 	return button
 
 
 func _layout() -> void:
 	var viewport := get_viewport().get_visible_rect().size
-	_root.size = viewport
 	var design := Vector2(520.0, 270.0)
 	var fit := minf(viewport.x * 0.86 / design.x, viewport.y * 0.85 / design.y)
 	_card.size = design

@@ -2,7 +2,7 @@ extends Control
 
 const FOREST := preload("res://dialog/vn/forest_path.png")
 const HERO := preload("res://assets/characters/elemental/default_tier1_v2.png")
-const FONT := preload("res://assets/fonts/BeVietnamPro/BeVietnamPro-Bold.ttf")
+const FONT := preload("res://assets/fonts/VT323/VT323-Regular.ttf")
 const STOPS := [Vector2(80, 115), Vector2(117, 115), Vector2(329, 145), Vector2(361, 116), Vector2(361, 116)]
 const DURATIONS := [0.8, 0.45, 1.6, 0.35, 0.85]
 

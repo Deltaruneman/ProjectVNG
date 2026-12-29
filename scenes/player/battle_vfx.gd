@@ -735,6 +735,8 @@ static func enemy_status(target: Node3D, status_id: String, duration: float) -> 
 				icon_position += target.global_basis.inverse() * view_camera.global_basis.x * 1.6
 			_attach_status_fx(target, "BattleStatusSlowClock", "pixelfx", "status/slowed", duration, 0.2, 0.96, icon_position)
 		"frozen":
+			if target is EnemyCharacter and target.is_freeze_immune():
+				return
 			_attach_status_one_shot(target, "BattleStatusFreezeHit", "ice/freeze-encase", 0.48, Vector3.UP * 0.9)
 		"electrified":
 			# The Pixelfx character pivot is near its feet; lift its centered frame to align that pivot with the enemy origin.

@@ -304,6 +304,7 @@ func _show_announcement(text: String) -> void:
 		_ui_layer.layer = 30
 		get_tree().current_scene.add_child(_ui_layer)
 		_wave_label = Label.new()
+		_wave_label.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 		_wave_label.name = "WaveAnnouncement"
 		_wave_label.add_to_group(&"wave_announcements")
 		_wave_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)

@@ -1,4 +1,8 @@
 extends Label
+
+func _init() -> void:
+	add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
+
 ## Scene-owned, bounded feedback survives the hit actor's death and pauses with gameplay.
 const STATS := preload("res://scripts/combat_stats.gd")
 const LIFETIME := 0.85
@@ -39,7 +43,7 @@ static func show_hit(actor: Node3D, lost_health: float, critical := false, eleme
 	label.drift_x = float((seq % 5) - 2) * 8.0
 	layer.set_meta("hit_sequence", seq + 1)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", 15 if critical else 12)
+	label.add_theme_font_size_override("font_size", 17 if critical else 14)
 	var color := Color("ff625a") if actor.is_in_group("player") else _element_color(element)
 	label.add_theme_color_override("font_color", Color("ffad32") if critical else color)
 	label.add_theme_color_override("font_outline_color", Color("561b16") if critical else Color("21121d"))
@@ -103,7 +107,7 @@ static func show_callout(actor: Node3D, text_label: String, tint: Color, outline
 	label.text = text_label
 	label.anchor = point
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", 14 if emphasized else 11)
+	label.add_theme_font_size_override("font_size", 16 if emphasized else 13)
 	label.add_theme_color_override("font_color", tint)
 	label.add_theme_color_override("font_outline_color", outline)
 	label.add_theme_constant_override("outline_size", 3 if emphasized else 2)

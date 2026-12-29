@@ -14,7 +14,7 @@ func _ready() -> void:
 	_legacy_exit = GameManager.pending_spawn in ["b1_annex_entry", "b2_annex_entry"]
 	super._ready()
 	$SealLabel.text = LOCKED_MESSAGE
-	$SealLabel.font = preload("res://ui/ui_fonts.gd").BODY
+	$SealLabel.font = preload("res://ui/pixel_theme.gd").font()
 	$SealLabel.font_size = 28
 	$SealLabel.width = 420.0
 	# Both annex entrances face the public approach on the +X side.

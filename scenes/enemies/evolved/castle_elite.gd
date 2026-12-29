@@ -411,7 +411,7 @@ func _can_stagger_from_damage() -> bool:
 	return super._can_stagger_from_damage()
 
 func _on_hurt_area_3d_hurt(direction: Vector3,damage: float) -> void:
-	if state==&"death" or blocks_windup_damage():return
+	if state==&"death":return
 	var stagger:=_can_stagger_from_damage()
 	take_damage(damage)
 	if health<=0:_die();return
@@ -434,7 +434,7 @@ func _enter_parry_hurt(direction: Vector3) -> void:
 	anim_player.play("hurt")
 
 func apply_skill_freeze(duration: float) -> void:
-	if is_heavy_attack_winding_up():return
+	if is_freeze_immune():return
 	if duration>0 and health>0:
 		_cancel_action()
 		state=&"idle"

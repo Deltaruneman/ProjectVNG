@@ -37,7 +37,7 @@ func _ready() -> void:
 	_sprite.animation_finished.connect(func() -> void:
 		_sprite.play("flap"))
 	_context_label = _speech_label("ContextHint",24,Color("fff3d2"))
-	_context_label.position.y = 1.25
+	_context_label.position.y = 1.92
 	_context_label.width = 420
 	_context_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_name_label = _speech_label("Name",18,Color("f1d481"))
@@ -52,12 +52,12 @@ func _speech_label(title: String, font_size: int, color: Color) -> Label3D:
 	var label := Label3D.new()
 	label.name = title
 	label.set_meta("mentor_guide_visual", true)
-	label.font = load("res://assets/fonts/Noto/NotoSans.ttf")
-	label.font_size = font_size
+	label.font = preload("res://ui/pixel_theme.gd").font()
+	label.font_size = font_size + 2
 	label.pixel_size = 0.0095
 	label.modulate = color
 	label.outline_size = 7
-	label.outline_modulate = Color("171222")
+	label.outline_modulate = Color("321d28")
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = true
 	add_child(label)

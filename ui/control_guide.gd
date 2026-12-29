@@ -3,7 +3,7 @@ extends Control
 
 static var _expanded := true
 const GOLD := Color("e2bf70")
-const CYAN := Color("a1e9f2")
+const KEY_COLOR := Color("ffda93")
 const CARD_WIDTH := 204.0
 var _card: PanelContainer
 var _reopen: Button
@@ -22,10 +22,10 @@ func _ready() -> void:
 
 func _style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.035, 0.025, 0.065, 0.89)
+	style.bg_color = Color(0.2, 0.11, 0.16, 0.89)
 	style.border_color = GOLD
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(3)
+	style.set_corner_radius_all(0)
 	style.content_margin_left = 5
 	style.content_margin_right = 5
 	style.content_margin_top = 4
@@ -37,7 +37,8 @@ func _label(text_value: String, color: Color, font_size: int = 7) -> Label:
 	label.text = text_value
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_color_override("font_color", color)
-	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
+	label.add_theme_font_size_override("font_size", font_size + 1)
 	return label
 
 func _button(caption: String, hint: String) -> Button:
@@ -46,11 +47,12 @@ func _button(caption: String, hint: String) -> Button:
 	button.tooltip_text = hint
 	button.focus_mode = Control.FOCUS_NONE
 	button.custom_minimum_size = Vector2(15, 15)
-	button.add_theme_font_size_override("font_size", 9)
+	button.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
+	button.add_theme_font_size_override("font_size", 10)
 	button.add_theme_color_override("font_color", GOLD)
 	button.add_theme_stylebox_override("normal", _style())
 	var hover := _style()
-	hover.bg_color = Color("353048")
+	hover.bg_color = Color("832526")
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", hover)
 	return button
@@ -78,9 +80,9 @@ func _build() -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_theme_constant_override("separation", 5)
 		column.add_child(row)
-		var label := _label(caption, Color("f4efff"))
+		var label := _label(caption, Color("fff0c4"))
 		row.add_child(label)
-		var value := _label("", CYAN)
+		var value := _label("", KEY_COLOR)
 		value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(value)

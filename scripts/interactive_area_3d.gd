@@ -51,6 +51,7 @@ func _someone_can_interact() -> bool:
 ## Hidden until the fox walks in.
 func _create_prompt() -> Label3D:
 	var prompt := Label3D.new()
+	prompt.font = preload("res://ui/pixel_theme.gd").font()
 	prompt.name = "Prompt"
 	prompt.text = "F"
 	prompt.font_size = 64

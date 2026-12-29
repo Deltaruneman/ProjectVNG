@@ -1,13 +1,13 @@
 extends CanvasLayer
 
-const ART := preload("res://ui/arcana_theme.gd")
+const ART := preload("res://ui/pixel_theme.gd")
 const CATALOG := preload("res://scripts/item_catalog.gd")
 const POWERS := preload("res://scripts/divine_powers.gd")
 const CHECKPOINTS := preload("res://scripts/checkpoint_registry.gd")
 const WORLD_CYCLE := preload("res://scripts/world_cycle.gd")
 const GOLD := Color("f1e2b6")
-const CYAN := Color("9befff")
-const MUTED := Color("c6bddb")
+const SUMMARY_COLOR := ART.LIGHT
+const MUTED := ART.GOLD
 
 var is_open := false
 var _closing := false
@@ -17,6 +17,7 @@ var _panel: PanelContainer
 var _actions: VBoxContainer
 var _summary: Label
 var _status: Label
+var _story := preload("res://ui/cheat_story.gd").new()
 
 
 func _ready() -> void:
@@ -43,7 +44,7 @@ func _build() -> void:
 	ART.add_background(_root)
 	_panel = PanelContainer.new()
 	_panel.name = "Panel"
-	_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 26))
+	_panel.add_theme_stylebox_override("panel", ART.skin("dark", 26))
 	_root.add_child(_panel)
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 8)
@@ -58,14 +59,14 @@ func _build() -> void:
 	header.add_child(title_col)
 	var title := Label.new()
 	title.text = "MENU THỬ NGHIỆM"
-	title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
+	title.add_theme_font_override("font", ART.font())
 	title.add_theme_font_size_override("font_size", 24)
 	title.add_theme_color_override("font_color", GOLD)
 	title_col.add_child(title)
 	_summary = Label.new()
 	_summary.name = "SummaryLabel"
 	_summary.add_theme_font_size_override("font_size", 14)
-	_summary.add_theme_color_override("font_color", CYAN)
+	_summary.add_theme_color_override("font_color", SUMMARY_COLOR)
 	title_col.add_child(_summary)
 	var close_btn := _make_button("Đóng · P / Esc", close_menu)
 	close_btn.name = "CloseButton"
@@ -94,6 +95,8 @@ func _build() -> void:
 	_actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_actions.add_theme_constant_override("separation", 10)
 	margin.add_child(_actions)
+	_actions.add_child(_story)
+	_story.setup(self, scroll)
 
 	_add_section("Cấp độ & Chỉ số", [
 		["+1 Cấp", _level_up.bind(1)],
@@ -240,6 +243,7 @@ func close_menu() -> void:
 		return
 	_root.hide()
 	_closing = true
+	_story.reset()
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await GameManager.set_pause_safely(false)

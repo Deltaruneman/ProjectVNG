@@ -1,4 +1,5 @@
 extends Node3D
+const PIXEL := preload("res://ui/pixel_theme.gd")
 const FONTS := preload("res://ui/ui_fonts.gd")
 var checks := 0
 var failed := 0
@@ -29,9 +30,9 @@ func run() -> void:
 	for code in range(0x1EA0, 0x1EFA): vietnamese += String.chr(code)
 	var missing := ""
 	for glyph in vietnamese:
-		if not FONTS.BODY.has_char(glyph.unicode_at(0)): missing += glyph
-	check(missing.is_empty(), "body font covers Vietnamese including all tone combinations: " + missing)
-	check(ThemeDB.fallback_font == FONTS.BODY and InventoryMenu._panel.theme.default_font == FONTS.BODY, "global and menu readable Noto Sans body font")
+		if not PIXEL.BOOK.PIXEL.has_char(glyph.unicode_at(0)): missing += glyph
+	check(missing.is_empty(), "VT323 covers Vietnamese including all tone combinations: " + missing)
+	check(ThemeDB.fallback_font == FONTS.BODY and InventoryMenu._panel.theme.default_font == PIXEL.font(), "local menu font preserves global book fallback")
 	var active_font: Font = FONTS.BODY
 	check(active_font.fallbacks.size() == 2 and active_font.has_char("⚡".unicode_at(0)), "bundled symbol fallback retained")
 	check(FONTS.TITLE.get_height(18) <= 40, "Cormorant heading fits the 40-unit title strip")
@@ -39,7 +40,7 @@ func run() -> void:
 	get_tree().root.add_child(menu)
 	await frames()
 	check(menu._sky.texture == preload("res://assets/ui/main_menu/day-night-tower.png"), "title uses illustrated day/night tower")
-	check(menu.new_button.get_theme_font("font").get_font_name() == "VT323" and ThemeDB.fallback_font == FONTS.BODY, "pixel type stays local to title menu")
+	check(menu.new_button.get_theme_font("font").get_font_name() == "VT323" and ThemeDB.fallback_font == FONTS.BODY, "pixel title preserves global font")
 	await capture("title-landscape")
 	get_window().size = Vector2i(720, 1280)
 	get_viewport().size = Vector2i(720, 1280)
@@ -61,20 +62,21 @@ func run() -> void:
 	var player: Player = stage.get_node("Player")
 	player.invincible = true
 	var sprite: Sprite3D = player.get_node("Sprite3D")
-	check(sprite.texture.resource_path.ends_with("foxy_hat_full_sheet.png") and sprite.vframes == 24, "actual Player restored to original Foxy sheet/animations")
+	check(sprite.texture == preload("res://ui/the_unknow_visuals.gd").DEFAULT, "fresh Player retains neutral sheet")
 	for guide in get_tree().get_nodes_in_group("control_guide"): guide._close.pressed.emit()
-	var farm = stage.get_node("Farm")
+	var farm = stage.get_node("ItemMerchant")
 	player.global_position = farm.get_node("SeedMerchant").global_position + Vector3(0, 0, 1)
 	player.stop_move()
 	GameManager.gold = 200
-	await capture("foxy-gameplay")
-	farm._start_interaction()
-	farm._show_panel(null, "trade")
+	await capture("gameplay")
+	var hud: PlayerHUD = player.get_node("Hud")
+	check(hud._quick_key.get_theme_font("font") == PIXEL.font() and hud._mana_label.get_theme_font("font") == PIXEL.font(), "quick item and mana use the local pixel font")
+	farm._talk()
 	await frames()
 	check(farm.opened and farm.choices.columns == 3, "real Garden trade opens 3-column cards")
 	check(farm.choices.get_child_count() == GameManager.TRADE_PRICES.size(), "all original offers retained")
 	check(farm.shop_wallet.text.contains("200"), "wallet pinned outside scroll")
-	check(farm.shop_backdrop.is_visible_in_tree(), "merchant shader visible only when panel opens")
+	check(farm.shop_backdrop.is_visible_in_tree(), "merchant tower visible only when panel opens")
 	await capture("shop-opening-landscape")
 	var buy: Button = farm.choices.get_node("Buy_armor_light")
 	buy.grab_focus()
@@ -93,7 +95,10 @@ func run() -> void:
 	mouse.pressed = false
 	get_viewport().push_input(mouse, true)
 	await frames()
-	check(GameManager.gold == 140, "actual pointer click purchases armor for original 60 gold")
+	check(farm.sell_modal.visible and farm.sell_no.has_focus() and GameManager.gold == 200, "pointer opens buy confirmation without spending")
+	farm._accept_trade()
+	await frames()
+	check(GameManager.gold == 140, "confirmed purchase spends original 60 gold")
 	var armor := ""
 	for uid: String in GameManager.inventory.items:
 		if GameManager.inventory.items[uid].definition == "armor_light": armor = uid
@@ -103,6 +108,9 @@ func run() -> void:
 	check(farm.choices.has_node("Sell_" + armor), "sell lists unequipped purchased item")
 	await capture("shop-sell-landscape")
 	(farm.choices.get_node("Sell_" + armor) as Button).pressed.emit()
+	await frames()
+	check(farm.sell_modal.visible and farm.sell_no.has_focus() and GameManager.gold == 140, "sell requires confirmation")
+	farm._accept_trade()
 	await frames()
 	check(GameManager.gold == 155 and not GameManager.inventory.items.has(armor), "sale grants original quarter price and removes exactly one")
 	check(farm.shop_item_name.text == "Không có đồ dư", "empty sell detail resets correctly")
@@ -134,10 +142,11 @@ func run() -> void:
 	farm._close()
 	await frames()
 	check(not farm.shop_backdrop.is_visible_in_tree() and not player.is_talking, "closing shop restores world and interaction")
+	farm = stage.get_node("Farm")
 	farm._start_interaction()
 	farm._show_panel(null, "shop")
 	await frames()
-	check(farm.choices.columns == 1 and farm.choices.get_child_count() == 4 and not farm.shop_detail.visible, "seed menu retains 4 native choices")
+	check(farm.choices.columns == 2 and farm.choices.get_child_count() == 4 and farm.shop_detail.visible, "seed menu retains 4 cards and preview")
 	farm._close()
 	farm._start_interaction()
 	farm._show_panel(null, "brew")
@@ -148,7 +157,11 @@ func run() -> void:
 	await frames()
 	check(InventoryMenu.open_menu(), "inventory opens normally")
 	await capture("inventory")
-	check(InventoryMenu._root.has_node("ArcanaMenuBackdrop"), "inventory shared shader")
+	for tab: Button in InventoryMenu._tabs.get_children():
+		var width := tab.get_theme_font("font").get_string_size(tab.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tab.get_theme_font_size("font_size")).x
+		var icon_width := tab.get_theme_constant("icon_max_width") + tab.get_theme_constant("h_separation")
+		check(width + icon_width + tab.get_theme_stylebox("normal").get_minimum_size().x <= tab.size.x, "tab label and count fit " + tab.text)
+	check(InventoryMenu._root.get_node("ArcanaMenuBackdrop") is TextureRect, "inventory uses tower")
 	InventoryMenu.close_menu()
 	await frames(20)
 	check(PauseMenu.open_menu(), "pause opens normally")
@@ -164,8 +177,12 @@ func run() -> void:
 		check(text_width <= brand.size.x, "ESC complete title text fits inner width " + str(resolution))
 		await capture("pause-" + str(resolution.x) + "x" + str(resolution.y))
 	PauseMenu.open_settings()
-	await capture("settings")
-	check(PauseMenu._root.has_node("ArcanaMenuBackdrop"), "settings shared shader")
+	for i in 4:
+		PauseMenu._show_tab(i)
+		await frames(12)
+		check(fits(PauseMenu._panel) and PauseMenu._panel.theme.default_font == PIXEL.font(), "settings page fits with pixel type " + str(i))
+		await capture("settings-" + str(i))
+	check(PauseMenu._root.get_node("ArcanaMenuBackdrop") is TextureRect, "settings use tower")
 	PauseMenu.close_menu()
 	await frames(30)
 	var book = stage.find_child("SkillTree", true, false)
@@ -177,14 +194,19 @@ func run() -> void:
 		book.set_open(true)
 		await frames(95)
 		await capture("book")
-		check(book._shade.has_node("ArcanaMenuBackdrop"), "book shared shader")
+		check(book._shade.get_node("ArcanaMenuBackdrop").material.shader == preload("res://ui/balatro_background.gdshader") and book.get_theme_default_font() != PIXEL.font(), "spellbook keeps original shader and typography")
 		book.set_open(false)
 		await frames(95)
 	var loading := preload("res://ui/scene_loading.gd").new()
 	add_child(loading)
 	loading._root.show()
+	loading._destination.text = "Tower of Gravity II · Đài Thiên Cầu"
+	loading._progress.value = 62
+	loading._percent.text = "62%"
 	await capture("loading")
-	check(loading._root.has_node("ArcanaMenuBackdrop"), "loading shared shader")
+	check(fits(loading._card) and loading._card.get_global_rect().encloses(loading._destination.get_global_rect()), "long loading destination contained")
+	check(loading._card.get_theme_stylebox("panel") == PIXEL.skin("panel", 24), "loader uses cached pixel parchment")
+	check(loading._root.get_node("ArcanaMenuBackdrop") is TextureRect, "loading uses tower")
 	loading.queue_free()
 	await frames()
 	print("PIXEL_UI_RESULT ", checks - failed, "/", checks, " failed=", failed)

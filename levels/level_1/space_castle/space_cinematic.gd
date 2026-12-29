@@ -18,6 +18,7 @@ var _king := Art.animation_frames(preload("regent.png"), 4)
 var _monster := Art.animation_frames(preload("regent_ascended.png"), 4)
 var _hero: Texture2D
 var _ending: bool
+var replay_only := false
 var _playing := false
 var _film: Film
 var _beat := 0
@@ -72,7 +73,7 @@ func _play() -> void:
 	_film.shot_changed.connect(_cue)
 	await _film.play(_stage, "space_farewell" if _ending else "space_arrival", _view)
 	set_process(false)
-	if is_inside_tree() and not GameManager.is_changing():
+	if not replay_only and is_inside_tree() and not GameManager.is_changing():
 		if _ending:
 			GameManager.flags[PENDING] = false
 			preload("res://scripts/divine_powers.gd").announce(_stage, "astral")

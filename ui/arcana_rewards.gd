@@ -266,14 +266,16 @@ func _refresh_badge() -> void:
 
 func _build_ui() -> void:
 	_badge = Button.new()
+	preload("res://ui/pixel_theme.gd").style_button(_badge, 3)
 	_badge.add_theme_font_size_override("font_size", 11)
 	_badge.add_theme_color_override("font_disabled_color", Color("e6d7b5"))
 	_badge.pressed.connect(open_choice)
 	add_child(_badge)
 	_toast = Label.new()
+	_toast.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	_toast.add_theme_font_size_override("font_size", 9)
 	_toast.add_theme_color_override("font_color", Color("ffdc94"))
-	_toast.add_theme_color_override("font_outline_color", Color("101522"))
+	_toast.add_theme_color_override("font_outline_color", Color("321d28"))
 	_toast.add_theme_constant_override("outline_size", 3)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

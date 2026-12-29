@@ -84,6 +84,7 @@ void fragment() {
 	_title = Label.new()
 	_title.text = "BƯỚC QUA GIỚI HẠN"
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	_title.add_theme_font_size_override("font_size", 13)
 	_title.add_theme_color_override("font_color", Color("d2ffb9"))
 	_title.add_theme_color_override("font_outline_color", Color("061e1b"))

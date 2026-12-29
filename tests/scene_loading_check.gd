@@ -58,18 +58,22 @@ func run() -> void:
 	await frames(5)
 	check(menu.continue_button.disabled,"new title disables Continue with no save")
 	menu.new_button.pressed.emit()
+	# The title fades out before handing off to the stage loader.
+	for i in 90:
+		if GameManager.is_changing(): break
+		await frames(1)
 	var loader = GameManager._scene_loading
-	check(loader.busy and loader._root.visible and get_tree().current_scene==menu,"New Game immediately covers old scene before replacing it")
+	check(loader.busy and loader._root.visible and get_tree().current_scene==menu,"New Game covers old scene before replacing it")
 	await frames(3)
-	check(loader._root.theme==InventoryMenu._panel.theme and loader._card.get_theme_stylebox("panel")==InventoryMenu._skin("panel_stone",30),"loading reuses title/inventory theme and stone skin")
-	check(loader._destination.text=="Hầm ngục","loading shows friendly destination name")
+	check(loader._root.theme==InventoryMenu._panel.theme and loader._card.get_theme_stylebox("panel")==preload("res://ui/pixel_theme.gd").skin("panel",24),"loading reuses title/inventory theme and parchment skin")
+	check(loader._destination.text=="Hầm ngục · Tầng 1","loading shows friendly destination name")
 	await capture("new-game")
 	var first_elapsed: float = loader._elapsed
 	await frames(3)
 	check(loader._elapsed>first_elapsed,"loading animation continues across rendered frames")
 	await wait_transition("New Game")
 	var stage: Stage = GameManager.current_stage
-	check(is_instance_valid(stage) and stage.scene_file_path==GameManager.FIRST_STAGE,"New Game enters retained basement")
+	check(is_instance_valid(stage) and stage.scene_file_path==GameManager.NEW_GAME_STAGE,"New Game enters the first basement")
 	check(not get_tree().paused and not loader._root.visible,"new stage releases pause/input and hides loading")
 	if Dialogic.current_timeline != null: Dialogic.end_timeline(true)
 	GameManager.checkpoint_stage = GameManager.FIRST_STAGE

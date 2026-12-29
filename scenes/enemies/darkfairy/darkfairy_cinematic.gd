@@ -266,6 +266,7 @@ func _create_overlay() -> void:
 	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_subtitle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_subtitle.add_theme_color_override("font_color", Color(0.78, 0.69, 1.0))
+	_subtitle.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	_subtitle.add_theme_font_size_override("font_size", 11)
 	_subtitle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title_layer.add_child(_subtitle)
@@ -274,6 +275,7 @@ func _create_overlay() -> void:
 	_boss_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_boss_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_boss_title.add_theme_color_override("font_color", Color("11121a"))
+	_boss_title.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	_boss_title.add_theme_font_size_override("font_size", 26)
 	_boss_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title_layer.add_child(_boss_title)

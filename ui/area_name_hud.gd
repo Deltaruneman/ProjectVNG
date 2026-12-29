@@ -22,7 +22,7 @@ func _ready() -> void:
 	_panel.resized.connect(_layout.call_deferred)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.025, 0.035, 0.045, 0.82)
+	style.bg_color = Color(0.2, 0.11, 0.16, 0.82)
 	style.border_color = Color(0.78, 0.61, 0.3)
 	style.border_width_left = 1
 	style.content_margin_left = 4
@@ -36,14 +36,16 @@ func _ready() -> void:
 	stack.add_theme_constant_override("separation", 0)
 	_panel.add_child(stack)
 	_section = Label.new()
-	_section.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
-	_section.add_theme_font_size_override("font_size", 6)
+	_section.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
+	_section.add_theme_font_size_override("font_size", 8)
 	_section.add_theme_color_override("font_color", Color(0.84, 0.71, 0.47))
+	_section.clip_text = true
+	_section.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_section.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stack.add_child(_section)
 	_title = Label.new()
-	_title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
-	_title.add_theme_font_size_override("font_size", 8)
+	_title.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
+	_title.add_theme_font_size_override("font_size", 9)
 	_title.add_theme_color_override("font_color", Color(0.96, 0.93, 0.85))
 	_title.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

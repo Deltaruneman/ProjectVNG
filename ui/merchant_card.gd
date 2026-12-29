@@ -1,6 +1,6 @@
 extends Button
 ## Native shop button: presentation only, transaction callbacks stay in FarmController.
-const ART := preload("res://ui/arcana_theme.gd")
+const ART := preload("res://ui/pixel_theme.gd")
 var _content: MarginContainer
 var _height_floor := 212.0
 
@@ -16,19 +16,8 @@ func configure(item_name: String, artwork: Texture2D, category: String, stats: S
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
-		var frame := StyleBoxFlat.new()
-		frame.bg_color = Color("162532") if state == "normal" else Color("243e49")
-		frame.border_color = Color("69818b")
-		if state in ["hover", "focus"]: frame.border_color = ART.GOLD
-		if state == "pressed": frame.bg_color = Color("324b53")
-		if state == "disabled":
-			frame.bg_color = Color("1c202c")
-			frame.border_color = Color("494351")
-		frame.set_border_width_all(2)
-		frame.shadow_color = Color(0.015, 0.02, 0.04, 0.8)
-		frame.shadow_size = 3
-		frame.shadow_offset = Vector2(0, 3)
-		add_theme_stylebox_override(state, frame)
+		var surface: String = "slot" if state == "normal" else "button-" + ("hover" if state == "focus" else state)
+		add_theme_stylebox_override(state, ART.skin(surface, 6))
 	var margin := MarginContainer.new()
 	_content = margin
 	margin.minimum_size_changed.connect(_fit_content.call_deferred)
@@ -41,7 +30,7 @@ func configure(item_name: String, artwork: Texture2D, category: String, stats: S
 	column.add_theme_constant_override("separation", 2 if compact else 3)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(column)
-	line(column, category.to_upper(), 12, Color("8db8bc"))
+	line(column, category.to_upper(), 12, ART.GOLD)
 	var image := TextureRect.new()
 	image.name = "ItemArtwork"
 	image.texture = artwork
@@ -52,7 +41,7 @@ func configure(item_name: String, artwork: Texture2D, category: String, stats: S
 	column.add_child(image)
 	var caption := line(column, item_name, 16 if compact else 18, ART.LIGHT)
 	caption.name = "ItemName"
-	var effect := line(column, stats if not stats.is_empty() else "Xem mô tả vật phẩm", 12 if compact else 14, Color("a9b6c4"))
+	var effect := line(column, stats if not stats.is_empty() else "Xem mô tả vật phẩm", 12 if compact else 14, Color("efc697"))
 	effect.max_lines_visible = 2
 	effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	effect.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -64,7 +53,7 @@ func configure(item_name: String, artwork: Texture2D, category: String, stats: S
 func line(parent: Node, value: String, font_size: int, color: Color) -> Label:
 	var label := Label.new()
 	label.text = value
-	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_font_size_override("font_size", font_size + 2)
 	label.add_theme_color_override("font_color", color)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

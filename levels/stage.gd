@@ -14,6 +14,10 @@ extends Node3D
 
 
 func _ready() -> void:
+	# Scene signs and interaction prompts are Label3D, outside the Control theme.
+	for label: Label3D in find_children("*", "Label3D", true, false):
+		if label.font == null:
+			label.font = preload("res://ui/pixel_theme.gd").font()
 	var story := preload("res://dialog/arcana_story.gd").new()
 	story.name = "ArcanaStory"
 	add_child(story)

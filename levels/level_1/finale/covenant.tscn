@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level_1/finale/covenant.gd" id="stage"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
+[ext_resource type="PackedScene" path="res://ui/area_name_hud.tscn" id="area"]
+
+[sub_resource type="Environment" id="space"]
+background_mode = 3
+ambient_light_source = 3
+ambient_light_color = Color(0.8, 0.8, 1, 1)
+ambient_light_energy = 0.85
+
+[node name="Stage" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("space")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-62, 26, 0)
+light_energy = 0.75
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0, 1.2, 4.2)
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("camera")]
+target = NodePath("../Player")
+
+[node name="Bullets" type="Node3D" parent="."]
+
+[node name="AreaNameHUD" parent="." instance=ExtResource("area")]
+stage_title = "Tower of Arcana"
+fallback_name = "Đài Giao Ước"
+
+[node name="AreaNames" type="Node3D" parent="."]
+
+[node name="Focus" type="Marker3D" parent="."]
+position = Vector3(0, 1, 0)

@@ -4520,3 +4520,28 @@ User correction (same task): preserve the original compact seven-node elemental 
 ### 2026-12-28 | Tích hợp sách pixel 04 và thanh chọn 01
 - [x] Bảo/UI · Tác giả chọn sách 04 và nút 01. Giới hạn ở ui/main_menu.gd, phần vẽ riêng cho màn chính và các phép kiểm menu. Thêm nền tháp dịch theo chuột, điểm sáng, dấu sách và mũi tên chuyển động. Giữ chữ và tâm bấm ổn định. Giữ nhân vật đổi dạng ở cảnh nền, chữ Việt, vị trí và ngày lưu, nút khi chưa lưu, xung đột, cài đặt, xác nhận và điều khiển. Không sửa theme chung, Player, tiến trình hoặc dữ liệu lưu. Không dùng nút Arcana ở màn chính. Kiểm bằng Godot riêng có và không có save, ngang, vuông, dọc, phản hồi, giới hạn chuyển động, xác nhận, focus, ảnh dựng và diff. Chưa có review độc lập.
 - [x] Menu chính và xác nhận đã tích hợp. Godot bản sao đạt 111/111 kiểm tra bố cục và 40/40 cho cài đặt, tiếp tục B2 và chơi mới B1. Ảnh và video thử riêng. Còn chờ kiểm Web, máy cảm ứng và duyệt kết quả.
+
+### 2026-12-28 | Cổ Thư · Người viết giao ước
+- [x] Nền 635c27c8, giữ thay đổi .godot/uid_cache.bin. Tác giả xác nhận đã thống nhất tích hợp với Duy (boss) và Bảo (tương tác với người chơi). Lam/Quan xem lối Garden và sàn đấu riêng. Không đổi cân bằng quái gốc, dữ liệu bia hay generator. Chưa có duyệt kết quả.
+- [x] Đã tích hợp cổng sau phản bội, ba hình thái, bốn phòng ký ức, năm đợt quái, quay về Garden và cờ chiến thắng. Đã dùng vật liệu, đồ cảnh và quái của từng tháp. Đã bỏ thùng, làm lại vệt chém và tách tên boss khỏi chữ báo đòn.
+- [x] Godot riêng kiểm tra 65/65 luồng chính và 14/14 sát thương, khống chế, chết và thử lại. Xem chi tiết và giới hạn tại validation.md.
+- [ ] Chờ chơi tay với trang bị cuối game, đánh giá cân bằng, Web và duyệt kết quả. Hậu cảnh về Rừng vẫn là đề xuất.
+
+### 2026-12-28 | Giao diện pixel ngoài Cổ Thư
+- [x] Bảo/UI · Theo yêu cầu tác giả, dùng phong cách menu 635c27c8 cho toàn bộ UI người chơi. Tách giao diện giấy, mực đỏ và vàng sang ui/pixel_theme.gd, không đổi theme toàn cục, ui/arcana_theme.gd, Cổ Thư (kỹ năng, nhân vật, Thần Lực, hoàn điểm) hoặc phần finale và boss đang làm song song. Giữ hai cache và các thay đổi Garden, boss, Covenant và tài liệu có trước.
+- [x] Màn tạm dừng, cài đặt, túi, cửa hàng, chế thuốc, gieo trồng, hồi sinh, tải cảnh, thử nghiệm và dịch chuyển dùng chung phần vẽ mới. HUD, mục tiêu, bản đồ, nhắc phím, cảm ứng, hội thoại, phụ đề, bảng giải đố dùng màu và chữ pixel, giữ tín hiệu phân biệt gameplay. Chỉ sửa trình bày, giữ giao diện lập trình, hành động, điều kiện, định dạng lưu và số liệu. Bảo xem UI, Lâm/Quân xem tích hợp hiển thị dịch vụ và bản đồ, Duy xem hiển thị boss. Không thay logic thuộc nhóm khác. Chưa có duyệt kết quả.
+- [x] Đã đối chiếu ảnh và kết quả Godot trong bản sao riêng, xem validation.md.
+- [ ] Chờ kiểm Web, thiết bị cảm ứng thật, chơi tay các tình huống còn lại, cập nhật ba bộ kiểm cũ và duyệt UI.
+
+### 2026-12-28 | Menu P · Tua cốt truyện
+- [x] Tích hợp menu thử nghiệm và trình chiếu. Giữ giao diện pixel đang chỉnh riêng. Chọn 17 mốc chơi có bước xác nhận ghi tiến trình chính và điểm lưu, xem lại 26 phim độc lập, kiểm cờ và đổi cảnh trong bản sao. Không chỉnh Player, boss, schema hay chỉ số.
+- [x] Kiểm menu cũ 17/17, chế độ phim 121/121 và chuyển mốc 60/60. Xác nhận vị trí khu ẩn và thử lại từ Garden. Xem validation.md về lần lỗi native khi kiểm kết hợp.
+- [ ] Chưa đi tay xuyên suốt từ cả 17 mốc. Bảo xem UI, Lam/Quan xem mốc bản đồ. Chưa có duyệt kết quả.
+
+### 2026-12-28 | Quái tụ lực, HP quái thường và thoại tháp Thời Gian
+- [x] Duy · theo yêu cầu tác giả trong phạm vi quái đã ghi nhận. Sửa đường nhận đòn nặng chung, Skeleton, Arcane và Castle, giữ chống choáng, parry và sát thương địch. Đòn thường trừ HP mà không hủy tụ lực, đòn kết liễu phải ngăn phát đòn. Tăng HP quái thường trong Stage đúng 1,2 lần sau hệ số tầng và ngày đêm, không cộng dồn, không hồi khi đổi pha. Giữ boss, mini-boss, hình nộm và thực thể triệu hồi riêng. Kiểm Godot với HurtArea3D, đợt quái và đối chứng.
+- [x] Lâm/Quân · chuyển hai lời giới thiệu Bringer of Death, NightBorne và nhặt xẻng sang Dialogic trong Castle, giữ lời và manh mối, các cờ đã xem, điều khiển, màn giới thiệu chiến đấu và phim ở menu P. Kiểm trong bản sao riêng, giữ phần pixel, finale, menu P, tài liệu và cache đang sửa. Không đổi Player của Bảo, lưu, tài nguyên bản đồ hay generator. Chưa có duyệt độc lập.
+- [x] Bổ sung theo tác giả · Duy kiểm miễn nhiễm trạng thái đóng băng ở boss và mini-boss, Bảo xem hiển thị lớp băng trong BattleFX. Không miễn sát thương, giữ hiệu ứng làm chậm, choáng, thiêu đốt và Thần Lực thời gian riêng. Kiểm với boss đang báo đòn và quái thường đối chứng. Các kỹ năng sét gọi cùng apply_skill_freeze cũng không khóa cử động boss.
+- [x] Bổ sung theo tác giả · ánh sáng địch trong ActorLighting, Lâm/Quân xem ánh sáng bản đồ, Duy/Bảo xem khả năng phân biệt địch và người chơi. Dùng chung màu, nhịp và quầng dưới chân với người chơi nhưng đèn yếu và hẹp hơn. Kiểm cả địch đặt sẵn, sinh sau, chết, nhóm đông và việc quét lại đèn. Không thêm vào hình nộm hay bật hệ ánh sáng ở Garden.
+- [x] Đã triển khai và kiểm các trường hợp trên trong bản sao Godot 4.7.2. Xem validation.md cho từng lượt và giới hạn.
+- [ ] Chờ đánh giá của Duy, Bảo, Lâm/Quân. Chưa đo hiệu năng ánh sáng trên Web hoặc máy cảm ứng, chưa chơi tay xuyên chiến dịch.

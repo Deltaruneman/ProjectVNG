@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const ART := preload("res://ui/pixel_theme.gd")
+
 var _was_paused := false
 var _closing := false
 
@@ -18,44 +20,41 @@ func _build_overlay() -> void:
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(shade)
-	preload("res://ui/arcana_theme.gd").add_background(shade)
+	shade.theme = ART.menu_theme()
+	ART.add_background(shade)
 
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(540, 260)
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color("101b2b")
-	panel_style.border_color = Color("e6bb62")
-	panel_style.set_border_width_all(3)
-	panel_style.set_corner_radius_all(10)
-	panel_style.content_margin_left = 28.0
-	panel_style.content_margin_right = 28.0
-	panel_style.content_margin_top = 26.0
-	panel_style.content_margin_bottom = 24.0
-	panel.add_theme_stylebox_override("panel", panel_style)
+	panel.custom_minimum_size = Vector2(360, 210)
+	var fit := func() -> void:
+		panel.custom_minimum_size.x = minf(360.0, get_viewport().get_visible_rect().size.x - 20.0)
+	get_viewport().size_changed.connect(fit)
+	fit.call()
+	panel.add_theme_stylebox_override("panel", ART.skin("panel", 18))
 	center.add_child(panel)
 
 	var content := VBoxContainer.new()
 	content.alignment = BoxContainer.ALIGNMENT_CENTER
-	content.add_theme_constant_override("separation", 20)
+	content.add_theme_constant_override("separation", 10)
 	panel.add_child(content)
 
 	var heading := Label.new()
 	heading.text = "COMING SOON"
-	heading.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
+	heading.add_theme_font_override("font", ART.font())
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	heading.add_theme_font_size_override("font_size", 38)
-	heading.add_theme_color_override("font_color", Color("ffe7ac"))
+	heading.add_theme_font_size_override("font_size", 30)
+	heading.add_theme_color_override("font_color", ART.RED)
 	content.add_child(heading)
 
 	var description := Label.new()
 	description.text = "Nội dung này sẽ sớm được tiếp tục.\nNhấn Esc hoặc chọn Đóng."
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	description.add_theme_font_size_override("font_size", 22)
-	description.add_theme_color_override("font_color", Color("e5edf8"))
+	description.add_theme_font_size_override("font_size", 18)
+	description.add_theme_color_override("font_color", ART.INK)
 	content.add_child(description)
 
 	var close_button := Button.new()

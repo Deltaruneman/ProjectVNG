@@ -8,7 +8,7 @@
 
 Một cô bé đánh thức cuốn sách biết nói dưới đáy hố. Cả hai đi tìm đường về nhà. Cô bé học phép, cứu người và dần đủ mạnh để mang quyền năng của bốn vị thần. Suốt hành trình, người bạn giữ hộ cô từng phép thuật cũng đang ghi tên cô vào giữa một pháp trận hiến tế.
 
-**Phạm vi.** Tuyến do tác giả đặt ra đi từ lần thức tỉnh đến trận cuối với Cổ Thư. Bốn boss trấn tháp là những người hùng đã hấp thụ thần lực để đẩy lùi Incursion. Trong thân xác bất tử, họ dần hóa điên và biến chất. Tài liệu chọn một phương án xuyên suốt cho những phần còn để ngỏ, gồm quá khứ của người viết giao ước, sự biến chất của từng người mang thần lực, hai người gác Hư Không và cái kết. Các chi tiết ấy đang chờ duyệt. Game đã có phim mở đầu và 25 hoạt cảnh từ Basement đến lúc Cổ Thư phản bội. Bản văn dưới đây giữ các chi tiết dàn dựng dài hơn. Mục 5 ghi rõ những gì đã vào game. Chương VIII là kịch bản cho đợt sau.
+**Phạm vi.** Tuyến do tác giả đặt ra đi từ lần thức tỉnh đến trận cuối với Cổ Thư. Bốn boss trấn tháp là những người hùng đã hấp thụ thần lực để đẩy lùi Incursion. Trong thân xác bất tử, họ dần hóa điên và biến chất. Tài liệu chọn một phương án xuyên suốt cho những phần còn để ngỏ, gồm quá khứ của người viết giao ước, sự biến chất của từng người mang thần lực, hai người gác Hư Không và cái kết. Các chi tiết ấy đang chờ duyệt. Game đã có phim mở đầu và 25 hoạt cảnh từ Basement đến lúc Cổ Thư phản bội. Bản văn dưới đây giữ các chi tiết dàn dựng dài hơn. Mục 5 ghi rõ những gì đã vào game. Chương VIII đã có trận cuối. Đoạn về Rừng vẫn là đề xuất.
 
 ## 1. Nhân vật và cách nói
 
@@ -88,7 +88,7 @@ Khi đủ bốn dấu, Cổ Thư có thể rút chúng về pháp trận và tá
 
 ## 4. Hành trình của The Unknown
 
-**Tuyến chính** — Rừng → Basement B1, B2, B3 → Garden → Time → Space → Gravity → Garden → Tower of Void qua cổng Basement → The Void I (Demon Slime ở B2) → The Void II (The Void ở B1) → Garden → Cổ Thư phản bội. Chương VIII dự kiến có trận cuối và đường về Rừng.
+**Tuyến chính** — Rừng → Basement B1, B2, B3 → Garden → Time → Space → Gravity → Garden → Tower of Void qua cổng Basement → The Void I (Demon Slime ở B2) → The Void II (The Void ở B1) → Garden → Cổ Thư phản bội → Đài Giao Ước → Garden. Đường về Rừng nằm trong phần kết dự kiến.
 
 Garden là nơi cả hai thường trở về. Lần đầu, cô bé tưởng mình đã thoát. Lần cuối, cô biết rõ mình còn ở trong tháp và nhận ra người bạn đồng hành đã biết điều đó từ đầu.
 
@@ -380,19 +380,44 @@ Cổ Thư tự mở trang Thần Lực. Bốn dấu ở vòng ngoài đã đủ.
 
 Cô bé đặt ngón tay lên đường vẽ ngược. Cổ Thư khép bìa. Nó không dám để vết rách mở thêm dù chỉ một lần. Bốn dấu rời trang giấy. Giữa Garden, người từng viết giao ước đứng dậy trong thân xác đầu tiên của mình sau hàng ngàn năm.
 
-**Điểm dừng trong game.** Cô bé nhận ra người đang đứng đối diện mình. Cổ Thư đã thu cả bốn thần lực. Người chơi tiếp tục tự do ở Garden. Bản hiện tại giữ các điểm lưu, đường về cũ qua Astral và phép đã học để có thể làm tiếp nhiệm vụ dở dang.
+**Cánh cổng ở Garden.** Bốn dấu theo Cổ Thư qua cổng Đài Giao Ước. Cô bé vẫn dùng được những phép đã học, kể cả ba kỹ năng thần lực đã mở. Cô tự quyết định khi nào bước qua cổng.
 
 ### Chương VIII · Trận cuối — Người viết giao ước
 
-**Nhịp một, bài học đầu tiên.** Cổ Thư giăng những đường phép từng dùng để dạy cô bé. Cô mất quyền mượn bốn thần lực, vẫn giữ phép đã học. Theo thói quen, cô bé đưa tay về phía Cổ Thư. Một đốm sáng xanh hiện ra giữa lòng bàn tay cô, hệt như lúc cô buông tay khỏi trang sách dưới hầm.
+**Pha I · Người viết giao ước**
 
-> **Cổ Thư** — Né sang bên!
+> **Cổ Thư** — Cậu còn nhớ bài học đầu tiên chứ?
 
-Cô thoát đòn. Cả hai cùng sững lại. Cổ Thư vừa tự phá cơ hội tốt nhất để kết thúc nghi lễ.
+Những giọt mực xòe ra như nan quạt. Cô bé lách vào khoảng trống giữa hai tia. Cô nhận ra từng phép Cổ Thư đã dạy mình. Kim đồng hồ khép lại, cổng xanh đổi vị trí người niệm và vòng trọng lực hất kẻ đứng bên trong lên cao rồi đập xuống.
 
-**Nhịp hai, bốn ký ức.** Cổ Thư định chuyển thần lực xuống nền tháp. Thay vì im lặng, nó bắt đầu đếm người qua cầu, ôm cả khu vườn vào ngực, cố ghim chân cô bé xuống đất rồi gọi một cái tên đã mất. Chỉ trong vài nhịp tim, nó sống lại hàng ngàn năm của cả bốn người. Những đòn tấn công sau cùng chồng lên nhau, xé rách trang ở giữa.
+**Pha II · Lưỡi bút phán quyết**
 
-**Nhịp ba, dòng chữ cuối.** Khi cô bé đánh bại Cổ Thư, hình người tan dần. Bốn dấu rơi quanh cô. Pháp trận vẫn tìm một bàn tay sống. Cô bé xoay cuốn sách lại, đặt bàn tay lên mặt sau, nơi Người Khắc Ấn đã in bản đồ ngược.
+> **Cổ Thư** — Vậy tôi sẽ viết lại con đường của cậu.
+
+Cổ Thư rút ngòi bút thành kiếm. Nét đầu xẻ đôi mặt sàn. Nét tiếp theo cắt ngang đường cũ. Khi cô bé đánh tan hình thái thứ hai, một cánh cổng hất cô ngược qua bốn trang ký ức.
+
+| Trang | Kẻ chặn lối | Số đợt |
+| --- | --- | --- |
+| Basement | Hai chiến binh xương và một pháp sư xương | 1 |
+| Tower of Time | Chiến binh và pháp sư tinh nhuệ của lâu đài | 1 |
+| Tower of Space | Hai cá đuối không gian | 1 |
+| Tower of Gravity | Hai vệ binh mở đường, sau đó đến biến thể thứ ba | 2 |
+
+Mỗi trang dùng lại quái và cảnh vật của nơi cô đã tới. Khi trang cuối khép lại, cô bị ném về Đài Giao Ước.
+
+**Pha III · Ngũ Thể**
+
+Bốn dấu đã rời sách ở Garden giờ hòa vào cơ thể người viết giao ước. Chính linh hồn Cổ Thư là phần thứ năm của hình thái này. Cô bé vẫn giữ linh hồn mình. Nhật thực phủ bóng lên đài, hai nhát chém giao nhau và một vòng tím khóa vị trí cũ của cô. Khi Phán quyết thiêu ba phần tư sàn, cô phải chạy về ngôi sao xanh.
+
+> **Cổ Thư** — Tôi đã hứa đưa họ về. Cả cậu nữa.
+>
+> **Cô bé** — Vậy lần này, để tôi mở sách.
+
+Hình người tan dần. Bản chơi lưu chiến thắng và đưa cô về Garden.
+
+#### Hậu cảnh dự kiến · Con đường về Rừng
+
+Bốn dấu rơi quanh cô. Pháp trận vẫn tìm một bàn tay sống. Cô bé xoay cuốn sách lại, đặt bàn tay lên mặt sau, nơi Người Khắc Ấn đã in bản đồ ngược.
 
 > **Cổ Thư** — Tôi chưa từng đưa cả một thế giới qua cổng.
 >
@@ -442,10 +467,11 @@ Trên trang đầu, cô vẽ một căn nhà. Cạnh đó là một khu vườn,
 | Tower of Space · 2 cảnh | [Lúc đến và chia tay Astral](../levels/level_1/space_castle/space_cinematic.gd) giải thích ba tiếng gõ và vì sao cô bé chưa thể đi thẳng về rừng. | Giữ [bốn ký ức tùy chọn](../dialog/timelines/space_memories.dtl), Portal of Astral và `space_regent_defeated`. |
 | Tower of Gravity · 3 cảnh | [Orbit](../levels/level_1/orbit.tscn) mở đầu bằng hòn đá rơi ngược. Qua [Khu II](../levels/level_1/orbit_observatory.tscn) và [Khu III](../levels/level_1/orbit_foundry.tscn) tới [Khu IV](../levels/level_1/orbit_sanctum.tscn). [Trước và sau trận](../levels/level_1/orbit_art/orbit_sanctum.gd) là vạch phấn, tiếng chuông và lời hứa trên phù điêu. | Orbit bắt đầu pha một sau cảnh. Khi boss tan biến, phát cảnh cuối rồi để người chơi nhận rương và đi về Garden. Ba dấu xuất hiện trong tranh. Thắng Orbit mở [Core of Orbit](../scenes/player/core_of_orbit.gd) ngay cả với save cũ. |
 | Tower of Void · 7 cảnh | [Cổng Garden](../levels/level_1/garden_story.gd) đổi sau `orbit_boss_defeated`. Hai khu dùng [B2 mở rộng](../levels/level_1/basement_2.tscn) và [B1 mở rộng](../levels/level_1/basement_1.tscn). [The Void](../levels/level_1/basement_expansion/void_encounter.gd) phục kích trong phòng cuối B1. | Sau hai lính gác và Demon Slime ở B2, đi qua xưởng khắc. Khi hạ The Void, `void_defeated` mở rương và lối về Garden. Bấm F ở cầu thang để xem cảnh ba tiếng gõ đáp, dấu thứ tư và hầm sập. |
-| Garden · 1 cảnh cuối chương VII | Sau `void_defeated`, Cổ Thư thú nhận đã gọi cô bé, hé lộ tâm trận, hấp thụ bốn dấu rồi hiện hình. | Ghi `story_book_betrayal` khi xem hết hoặc bỏ qua. Chưa có trận Cổ Thư và hậu cảnh. |
+| Garden · 1 cảnh cuối chương VII | Sau `void_defeated`, Cổ Thư thú nhận đã gọi cô bé, hé lộ tâm trận, hấp thụ bốn dấu rồi hiện hình. | Ghi `story_book_betrayal` khi xem hết hoặc bỏ qua. Mở cổng Đài Giao Ước ngay tại Garden. |
+| Đài Giao Ước · chương VIII | [Trận Cổ Thư](../levels/level_1/finale/covenant.gd) có ba pha, năm đợt quái qua bốn phòng ký ức, hai câu thoại kết trận. | Thua có thể thử lại từ Garden. Thắng ghi `scribe_defeated`, đóng cổng và về Garden. |
 | Thần lực | [Trang sách](../ui/divine_power_page.gd) và [pháp trận](../ui/divine_power_sigil.gd) có bốn dấu. Sau cảnh phản bội, dấu tay và dòng “Linh hồn con người” hiện ở giữa. | Có [ba quyền năng trang bị](../scripts/divine_powers.gd). Dấu thứ tư và tâm trận chỉ kể chuyện. |
 
-**Giới hạn bản chơi đến chương VII.** Hầm sập trong phim. Các bản đồ, bia dịch chuyển, nhiệm vụ và kỹ năng đã nhận vẫn dùng được. Sau cảnh phản bội, người chơi tiếp tục ở Garden.
+**Giới hạn bản chơi.** Hầm sập trong phim. Bia, bản đồ, nhiệm vụ và kỹ năng vẫn dùng được. Bốn phòng ký ức nằm trong cùng cảnh chiến đấu và không ghi đè tiến trình của bốn tháp. Hậu cảnh về Rừng chưa vào game.
 
 ### Điều kiện cần giữ khi dựng cảnh
 

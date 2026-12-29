@@ -33,7 +33,10 @@ static func apply(actor: EnemyCharacter, night: bool) -> void:
 		return # Preserve an already engaged non-room enemy's attack/stats as well.
 	var original: Dictionary = actor.get_meta("phase_baseline", {})
 	if original.is_empty():
-		original = {"speed": actor.movement_speed, "health": CASTLE_MOB_BALANCE.unscaled_health(actor, BASEMENT_MOB_BALANCE.unscaled_health(actor)), "interval": float(actor.get("attack_cooldown"))}
+		var base_hp := actor.regular_base_health
+		if base_hp <= 0.0:
+			base_hp = CASTLE_MOB_BALANCE.unscaled_health(actor, BASEMENT_MOB_BALANCE.unscaled_health(actor))
+		original = {"speed": actor.movement_speed, "health": base_hp, "interval": float(actor.get("attack_cooldown"))}
 		actor.set_meta("phase_baseline", original)
 	var speed_scale := 1.0
 	var interval_scale := 1.0
@@ -61,5 +64,6 @@ static func apply(actor: EnemyCharacter, night: bool) -> void:
 	actor.set_meta("phase_dash_scale", dash_scale)
 	actor.set_meta("phase_profile", archetype + ("_night" if night else "_day"))
 	# Round the original phase first, then apply the stage-specific stat factor.
-	actor.max_health = BASEMENT_MOB_BALANCE.phase_health(actor, maxi(1, roundi(float(original.health) * health_scale))) * CASTLE_MOB_BALANCE.multiplier(actor)
+	var phase_hp := maxi(1, roundi(float(original.health) * health_scale))
+	actor.max_health = actor.scaled_mob_health(BASEMENT_MOB_BALANCE.phase_health(actor, phase_hp) * CASTLE_MOB_BALANCE.multiplier(actor))
 	actor.health = minf(actor.health, actor.max_health) # A phase flip never heals an existing enemy.

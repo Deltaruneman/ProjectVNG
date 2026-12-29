@@ -1,9 +1,23 @@
 extends "res://tests/basement_fixture_helpers.gd"
+
+func check_dialogue(key: String) -> void:
+	var dialogue := root.get_node("Dialogic")
+	var timeline = dialogue.current_timeline
+	check(timeline != null and timeline.resource_path.ends_with("/" + key + ".dtl"), key + " uses Dialogic")
+	check(stage.player.is_talking and not stage.can_process() and not stage.has_node("ChapterFilm"), key + " holds combat without a film")
+	await finish_dialogue()
+	check(dialogue.current_timeline == null, key + " completes")
+
 func wait_intro(actor: Node,label: String,flag: String) -> void:
 	var saw_story := false
 	var saw_showcase := false
 	for frame in 1800:
+		if root.get_node("Dialogic").current_timeline != null:
+			saw_story = true
+			check(not actor.get_node("BossPresentation").active,label+" dialogue precedes showcase")
+			await check_dialogue("bringer_of_death_intro" if label == "UndeadExecutioner" else "nightborne_intro")
 		if stage.has_node("ChapterFilm"):
+			check(label == "Dark Fairy","only Fairy retains her intro film here")
 			saw_story = true
 			check(not actor.get_node("BossPresentation").active,label+" story film precedes showcase")
 			stage.get_node("ChapterFilm")._skip.pressed.emit()
@@ -15,7 +29,7 @@ func wait_intro(actor: Node,label: String,flag: String) -> void:
 			print("N199_WAIT_DIAGNOSTIC ",label," actor=",actor.global_position," player=",stage.player.global_position," floor=",actor.is_on_floor()," visible=",actor.is_visible_in_tree()," mode=",actor.process_mode," talking=",stage.player.is_talking," paused=",paused," eligible=",intro._eligible())
 		await ticks(1)
 	check(saw_story and manager.flags.get(flag,false),label+" native story completed and persisted")
-	check(saw_showcase and actor.get_node("BossPresentation").completed,label+" attack showcase follows film")
+	check(saw_showcase and actor.get_node("BossPresentation").completed,label+" attack showcase follows story")
 	check(not paused and not stage.player.is_talking and actor.is_physics_processing(),label+" native combat/control resumes after showcase")
 func run() -> void:
 	if not "BossN199" in OS.get_user_data_dir(): quit(3); return
@@ -47,11 +61,8 @@ func run() -> void:
 		lethal(actor)
 		await ticks(8)
 		if item[0] == "UndeadExecutioner":
-			var film := stage.get_node_or_null("ChapterFilm")
-			check(film != null and film.key == "castle_shovel", "red shovel follows the first chest")
-			if film != null:
-				film._skip.pressed.emit()
-				await ticks(5)
+			await check_dialogue("castle_shovel")
+			check(manager.flags.get("story_castle_shovel", false) and stage.can_process() and not stage.player.is_talking, "red shovel saved and control restored")
 		var reward = stage.get_node(item[0]+"RewardSpawn")
 		check(reward.get_child_count() == 1,item[0]+" native static ClearPortal retains exactly one boss chest")
 	manager.flags["story_b3_arrival"] = true

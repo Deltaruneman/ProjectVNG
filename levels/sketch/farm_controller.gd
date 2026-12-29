@@ -31,7 +31,7 @@ const RECIPES := {
 	"strength_potion": ["broccoli", "pineapple"],
 	"venom_potion": ["cucumber", "spinach"],
 }
-const ART := preload("res://ui/arcana_theme.gd")
+const ART := preload("res://ui/pixel_theme.gd")
 const MERCHANT_CARD := preload("res://ui/merchant_card.gd")
 const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
 @export var plots_path: NodePath = NodePath("../Markers")
@@ -123,7 +123,7 @@ func _build_lesson_overlay() -> void:
 	_lesson_marker.modulate = ART.GOLD
 	add_child(_lesson_marker)
 	_lesson_overlay = PanelContainer.new()
-	_lesson_overlay.add_theme_stylebox_override("panel", ART.skin("panel-body", 8))
+	_lesson_overlay.add_theme_stylebox_override("panel", ART.skin("dark", 8))
 	ui_root.add_child(_lesson_overlay)
 	_lesson_overlay.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	var row := HBoxContainer.new()
@@ -265,7 +265,8 @@ func _make_merchant() -> void:
 	label.text = merchant_title if offers_trading() else "Mushroom"
 	label.position.y = 1.65
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.font_size = 40
+	label.font_size = 42
+	label.font = ART.font()
 	label.outline_size = 10
 	merchant.add_child(label)
 
@@ -288,7 +289,8 @@ func _make_ui() -> void:
 	hint.name = "PlotHint"
 	hint.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	hint.no_depth_test = true
-	hint.font_size = 40
+	hint.font_size = 42
+	hint.font = ART.font()
 	hint.outline_size = 8
 	hint.pixel_size = 0.008
 	add_child(hint)
@@ -296,7 +298,7 @@ func _make_ui() -> void:
 	panel.name = "FarmPanel"
 	panel.visibility_changed.connect(func(): shop_backdrop.visible = panel.visible)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	panel.add_theme_stylebox_override("panel", InventoryMenu._skin("panel_stone", 18))
+	panel.add_theme_stylebox_override("panel", ART.skin("panel", 18))
 	panel.theme = InventoryMenu._panel.theme
 	ui_root.add_child(panel)
 	_build_sell_modal()
@@ -314,7 +316,7 @@ func _make_ui() -> void:
 	box.add_child(shop_body)
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	shop_body.add_child(scroll)
-	harvest_result = _shop_label(shop_body, "", 22, ART.LIGHT)
+	harvest_result = _shop_label(shop_body, "", 22, ART.INK)
 	harvest_result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	harvest_result.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	harvest_result.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -325,8 +327,8 @@ func _make_ui() -> void:
 	scroll.add_child(content)
 	title = Label.new()
 	title.add_theme_font_size_override("font_size", 26)
-	title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
-	title.add_theme_color_override("font_color", InventoryMenu.GOLD)
+	title.add_theme_font_override("font", ART.font())
+	title.add_theme_color_override("font_color", ART.RED)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(title)
 	box.move_child(title, 0) # Keep merchant name/Gold visible while item rows scroll.
@@ -362,7 +364,7 @@ func _make_ui() -> void:
 	shop_wallet = Label.new()
 	shop_wallet.name = "ShopWallet"
 	shop_wallet.add_theme_font_size_override("font_size", 20)
-	shop_wallet.add_theme_color_override("font_color", ART.GOLD)
+	shop_wallet.add_theme_color_override("font_color", ART.RED)
 	var shop_header := HBoxContainer.new()
 	shop_header.name = "ShopHeader"
 	shop_header.add_theme_constant_override("separation", 12)
@@ -417,12 +419,11 @@ func _layout_ui() -> void:
 	shop_wallet.visible = trading and menu_page != "brew"
 	shop_close.visible = trading
 	shop_notice.visible = trading
-	panel.add_theme_stylebox_override("panel", ART.skin("panel-body" if trading else "panel", 18))
 
 func _build_shop_detail() -> void:
 	shop_detail = PanelContainer.new()
 	shop_detail.name = "ShopItemDetail"
-	shop_detail.add_theme_stylebox_override("panel", ART.skin("panel-body", 14))
+	shop_detail.add_theme_stylebox_override("panel", ART.skin("panel", 14))
 	shop_body.add_child(shop_detail)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation", 8)
@@ -438,16 +439,16 @@ func _build_shop_detail() -> void:
 	var names := VBoxContainer.new()
 	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(names)
-	shop_item_type = _shop_label(names, "VẬT PHẨM", 12, Color("8db8bc"))
-	shop_item_name = _shop_label(names, "", 18, ART.GOLD)
-	shop_item_price = _shop_label(stack, "", 18, ART.GOLD)
-	shop_item_count = _shop_label(stack, "", 14, Color("a9b6c4"))
+	shop_item_type = _shop_label(names, "VẬT PHẨM", 12, ART.MUTED)
+	shop_item_name = _shop_label(names, "", 18, ART.RED)
+	shop_item_price = _shop_label(stack, "", 18, ART.RED)
+	shop_item_count = _shop_label(stack, "", 14, ART.MUTED)
 	stack.add_child(HSeparator.new())
 	var detail_scroll := ScrollContainer.new()
 	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	detail_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	stack.add_child(detail_scroll)
-	shop_item_description = _shop_label(detail_scroll, "", 16, ART.LIGHT)
+	shop_item_description = _shop_label(detail_scroll, "", 16, ART.INK)
 	shop_item_description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	shop_detail.hide()
 
@@ -455,7 +456,7 @@ func _shop_label(parent: Node, caption: String, font_size: int, color: Color) ->
 	var label := Label.new()
 	label.text = caption
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_font_size_override("font_size", font_size + 2)
 	label.add_theme_color_override("font_color", color)
 	parent.add_child(label)
 	return label
@@ -471,7 +472,7 @@ func _preview_shop_item(id: String, price: int, selling: bool, count: int) -> vo
 	shop_item_type.text = str(ITEM_CATALOG.SLOTS.get(str(info.get("slot", "")), "Vật phẩm")).to_upper()
 	shop_item_description.text = str(info.get("description", ""))
 	shop_item_price.text = ("Bán: +%d Vàng / món" if selling else "Mua: %d Vàng") % price
-	shop_item_price.add_theme_color_override("font_color", ART.GOLD if selling or GameManager.gold >= price else Color("f49186"))
+	shop_item_price.add_theme_color_override("font_color", ART.GREEN if selling or GameManager.gold >= price else ART.RED)
 	var owned := 0
 	for item: Dictionary in GameManager.inventory.items.values():
 		if str(item.definition) == definition: owned += int(item.get("count", 1))
@@ -509,7 +510,7 @@ func _build_sell_modal() -> void:
 	ui_root.add_child(sell_modal)
 	sell_dialog = PanelContainer.new()
 	sell_dialog.name = "Dialog"
-	sell_dialog.add_theme_stylebox_override("panel", ART.skin("panel-body", 18))
+	sell_dialog.add_theme_stylebox_override("panel", ART.skin("panel", 18))
 	sell_modal.add_child(sell_dialog)
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 12)
@@ -849,7 +850,7 @@ func _refresh_menu() -> void:
 	for tab: Button in trade_tabs.get_children():
 		tab.button_pressed = (tab.name == "BuyTab") == (trade_mode == "buy")
 		ART.style_tab(tab, tab.button_pressed)
-		(tab.get_node("CenteredText") as Label).add_theme_color_override("font_color", ART.DARK if tab.button_pressed else ART.LIGHT)
+		(tab.get_node("CenteredText") as Label).add_theme_color_override("font_color", ART.GOLD if tab.button_pressed else ART.LIGHT)
 	if menu_page == "harvest":
 		_build_harvesting()
 	elif menu_page == "brew":
@@ -869,7 +870,7 @@ func _build_item_trade() -> void:
 	title.text = merchant_title.to_upper()
 	shop_wallet.text = "VÍ VÀNG   %d" % GameManager.gold
 	shop_notice.text = trade_notice if not trade_notice.is_empty() else ("Chọn thẻ để mua 1 món · Rê chuột / phím hướng để xem" if trade_mode == "buy" else "Chọn thẻ để bán 1 món · Đồ đang trang bị được giữ lại")
-	shop_notice.add_theme_color_override("font_color", Color("b5d6b5") if not trade_notice.is_empty() else Color("a9b6c4"))
+	shop_notice.add_theme_color_override("font_color", ART.GREEN if not trade_notice.is_empty() else ART.MUTED)
 	shop_item_name.text = ""
 	if trade_mode == "buy":
 		var offers := trade_offers()
@@ -935,7 +936,7 @@ func _build_seed_choices() -> void:
 		var padding := MarginContainer.new()
 		padding.add_theme_constant_override("margin_left", 12)
 		choices.add_child(padding)
-		var empty_label := _shop_label(padding, "Không có hạt giống.", 18, ART.GOLD)
+		var empty_label := _shop_label(padding, "Không có hạt giống.", 18, ART.RED)
 		empty_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 		empty_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		empty_label.custom_minimum_size.x = 220.0
@@ -957,7 +958,7 @@ func _service_header(caption: String, instructions: String) -> void:
 	title.text = caption
 	shop_wallet.text = "VÍ VÀNG   %d" % GameManager.gold
 	shop_notice.text = trade_notice if not trade_notice.is_empty() else instructions
-	shop_notice.add_theme_color_override("font_color", Color("b5d6b5") if not trade_notice.is_empty() else Color("a9b6c4"))
+	shop_notice.add_theme_color_override("font_color", ART.GREEN if not trade_notice.is_empty() else ART.MUTED)
 	shop_item_name.text = ""
 
 func _build_seed_shop() -> void:
@@ -976,7 +977,7 @@ func _build_seed_shop() -> void:
 			arrow.text = "➜"
 			arrow.position = Vector2(10, 6)
 			arrow.add_theme_font_size_override("font_size", 23)
-			arrow.add_theme_color_override("font_color", ART.GOLD)
+			arrow.add_theme_color_override("font_color", ART.RED)
 			arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			card.add_child(arrow)
 	_update_seed_arrow()
@@ -1028,7 +1029,7 @@ func _preview_service(id: String) -> void:
 		shop_item_type.text = "HẠT GIỐNG"
 		shop_item_name.text = "Hạt " + NAMES[index]
 		shop_item_price.text = "Mua: %d Vàng / %d hạt" % [SEED_OFFER.gold, SEED_OFFER.count]
-		shop_item_price.add_theme_color_override("font_color", ART.GOLD if GameManager.gold >= SEED_OFFER.gold else Color("f49186"))
+		shop_item_price.add_theme_color_override("font_color", ART.GREEN if GameManager.gold >= SEED_OFFER.gold else ART.RED)
 		shop_item_count.text = "Trong túi: %d hạt\nĐã thu hoạch: %d" % [int(data.seeds.get(id, 0)), _produce_count(id)]
 		shop_item_description.text = "Hạt dành cho lượt hướng dẫn. Vàng được hoàn khi kết thúc." if _lesson == GardenLesson.BUY else "Gieo trên một ô đất trống. Cây lớn sau 90 giây. Thu hoạch nhận 1 nông sản; đúng cả 3 nhịp nhận 2."
 		_update_seed_arrow()
@@ -1041,7 +1042,7 @@ func _preview_service(id: String) -> void:
 		shop_item_type.text = "CÔNG THỨC ÁNH TRĂNG" if id == "moon_brew" else "CÔNG THỨC THUỐC"
 		shop_item_name.text = str(info.name)
 		shop_item_price.text = "Điều chế: nhận %d bình" % amount
-		shop_item_price.add_theme_color_override("font_color", ART.GOLD if available else Color("f49186"))
+		shop_item_price.add_theme_color_override("font_color", ART.GREEN if available else ART.RED)
 		shop_item_count.text = "Trong túi: %d bình" % _inventory_count(definition)
 		shop_item_description.text = "Nguyên liệu (đang có / cần)\n%s\n\n%s" % [_recipe_ingredients(id), str(info.get("description", ""))]
 

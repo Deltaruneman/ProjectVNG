@@ -2,23 +2,22 @@ extends CanvasLayer
 
 const COMBAT_STATS := preload("res://scripts/combat_stats.gd")
 
-const ART := preload("res://ui/arcana_theme.gd")
+const ART := preload("res://ui/pixel_theme.gd")
 const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const CATALOG := preload("res://scripts/item_catalog.gd")
 const CHEAT_MENU_SCRIPT := preload("res://ui/cheat_menu.gd")
 const RESCUE_QUEST := preload("res://scripts/b3_rescue_quest.gd")
 const FARM_CROPS := {"broccoli": "Bông cải", "cucumber": "Dưa leo", "spinach": "Rau bina", "pineapple": "Dứa"}
 const FARM_ICONS := "res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/"
-const GOLD := Color("f1e2b6")
-const INK := Color("3f2419")
-const SKIN_ROOT := "res://assets/ui/hearthmark/"
+const GOLD := ART.GOLD
+const INK := ART.INK
 
 class InventorySlotGlyph extends Control:
 	var kind: String = ""
 
 	func _draw() -> void:
 		var names := {"main":"combat","armor":"shield","consumable":"potion","charm":"celestial"}
-		var artwork: Texture2D = preload("res://ui/arcana_theme.gd").icon(str(names.get(kind,"inventory")))
+		var artwork: Texture2D = preload("res://ui/pixel_theme.gd").icon(str(names.get(kind,"inventory")))
 		draw_texture_rect(artwork, Rect2(Vector2(14, 2), Vector2(36, 36)), false, Color(1, 1, 1, 0.24))
 
 signal menu_opened
@@ -40,8 +39,6 @@ var _chip_values: Dictionary = {}
 var _status: Label
 var _tabs: HBoxContainer
 var _title: Label
-var _skin_data: Dictionary = {}
-var _skin_cache: Dictionary = {}
 var _cheat_menu: CanvasLayer
 var _grayscale_material: ShaderMaterial
 var _panel_tween: Tween
@@ -53,7 +50,6 @@ func _ready() -> void:
 	grayscale_shader.code = "shader_type canvas_item;\nvoid fragment() { vec4 texel = texture(TEXTURE, UV) * COLOR; float gray = dot(texel.rgb, vec3(0.299, 0.587, 0.114)); COLOR = vec4(vec3(gray), texel.a); }"
 	_grayscale_material = ShaderMaterial.new()
 	_grayscale_material.shader = grayscale_shader
-	_skin_data = JSON.parse_string(FileAccess.get_file_as_string(SKIN_ROOT + "slices.json"))
 	_build()
 	_cheat_menu = CHEAT_MENU_SCRIPT.new()
 	_cheat_menu.name = "CheatMenu"
@@ -66,29 +62,6 @@ func _ready() -> void:
 	_layout()
 	_root.hide()
 
-func _skin(asset: String, inset: float = 12.0) -> StyleBoxTexture:
-	var generated := ART.legacy_skin(asset, inset)
-	if generated != null: return generated
-	var key := asset + str(inset)
-	if _skin_cache.has(key):
-		return _skin_cache[key]
-	var data: Dictionary = _skin_data[asset]
-	var border: Dictionary = data.nineSlice
-	var style := StyleBoxTexture.new()
-	style.texture = load(SKIN_ROOT + str(data.file))
-	style.texture_margin_left = float(border.left)
-	style.texture_margin_top = float(border.top)
-	style.texture_margin_right = float(border.right)
-	style.texture_margin_bottom = float(border.bottom)
-	style.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
-	style.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
-	style.content_margin_left = inset
-	style.content_margin_right = inset
-	style.content_margin_top = inset
-	style.content_margin_bottom = inset
-	_skin_cache[key] = style
-	return style
-
 func _build() -> void:
 	_root = Control.new()
 	_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -100,52 +73,22 @@ func _build() -> void:
 	ART.add_background(_root)
 	_panel = PanelContainer.new()
 	_panel.minimum_size_changed.connect(_layout.call_deferred)
-	_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 18))
+	_panel.add_theme_stylebox_override("panel", ART.skin("panel", 18))
 	_root.add_child(_panel)
-	var theme := Theme.new()
-	theme.default_font = preload("res://ui/ui_fonts.gd").BODY
-	theme.default_font_size = 16
-	theme.set_color("font_color", "Label", Color("ece7dc"))
-	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var asset: String = "button_a_wood_" + ("hover" if state == "focus" else state)
-		theme.set_stylebox(state, "Button", _skin(asset, 10))
-	theme.set_color("font_color", "Button", GOLD)
-	theme.set_color("font_hover_color", "Button", Color.WHITE)
-	theme.set_color("font_disabled_color", "Button", Color("a49aa9"))
-	theme.set_stylebox("scroll", "VScrollBar", _skin("scroll_track", 3))
-	for state in ["grabber", "grabber_highlight", "grabber_pressed"]:
-		theme.set_stylebox(state, "VScrollBar", _skin("scroll_thumb", 3))
-	var focus_ring := ART.skin("button-hover",10).duplicate() as StyleBoxTexture
-	focus_ring.draw_center = false
-	theme.set_stylebox("focus","Button",focus_ring)
-	theme.set_stylebox("hover_pressed","Button",ART.skin("button-pressed",10))
-	theme.set_color("font_pressed_color","Button",ART.LIGHT)
-	theme.set_color("font_hover_pressed_color","Button",ART.LIGHT)
-	_panel.theme = theme
+	_panel.theme = ART.menu_theme()
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 10)
 	_panel.add_child(body)
 	# Give the decorative title strip its own layout row.
 	var header_frame := PanelContainer.new()
 	header_frame.name = "InventoryHeader"
-	var header_style := StyleBoxTexture.new()
-	header_style.texture = ART.texture("panel")
-	header_style.region_rect = Rect2(30, 8, 420, 46)
-	header_style.texture_margin_left = 12
-	header_style.texture_margin_right = 12
-	header_style.texture_margin_top = 8
-	header_style.texture_margin_bottom = 8
-	header_style.content_margin_left = 14
-	header_style.content_margin_right = 14
-	header_style.content_margin_top = 6
-	header_style.content_margin_bottom = 6
-	header_frame.add_theme_stylebox_override("panel", header_style)
+	header_frame.add_theme_stylebox_override("panel", ART.skin("heading", 7))
 	body.add_child(header_frame)
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 10)
 	header_frame.add_child(header)
 	_title = _label("TÚI ĐỒ", 26)
-	_title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
+	_title.add_theme_font_override("font", ART.font())
 	_title.add_theme_color_override("font_color", GOLD)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -165,6 +108,7 @@ func _build() -> void:
 	columns.add_theme_constant_override("separation", 12)
 	body.add_child(columns)
 	_loadout = _scroll_column(columns, 0.82)
+	_loadout.add_theme_constant_override("separation", 5)
 	_loadout.add_theme_constant_override("separation", 6)
 	_list = _scroll_column(columns, 1.35)
 	_detail = _scroll_column(columns, 1.08, true)
@@ -198,7 +142,7 @@ func _scroll_column(parent: Control, ratio: float, parchment: bool = false) -> V
 	var holder := PanelContainer.new()
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.size_flags_stretch_ratio = ratio
-	holder.add_theme_stylebox_override("panel", _skin("panel_parchment", 16) if parchment else StyleBoxEmpty.new())
+	holder.add_theme_stylebox_override("panel", ART.skin("panel", 16) if parchment else StyleBoxEmpty.new())
 	parent.add_child(holder)
 	var content: Node = holder
 	if parchment:
@@ -208,7 +152,7 @@ func _scroll_column(parent: Control, ratio: float, parchment: bool = false) -> V
 		holder.add_child(stack)
 		_detail_name = _label("", 18)
 		_detail_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_detail_name.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").BODY)
+		_detail_name.add_theme_font_override("font", ART.font())
 		stack.add_child(_detail_name)
 		_detail_actions = VBoxContainer.new()
 		_detail_actions.name = "PrimaryItemActions"
@@ -229,14 +173,14 @@ func _scroll_column(parent: Control, ratio: float, parchment: bool = false) -> V
 func _label(value: String, font_size: int = 16) -> Label:
 	var label := Label.new()
 	label.text = value
-	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_font_size_override("font_size", font_size + 2)
 	return label
 
 func _paragraph(parent: Control, value: String) -> void:
 	var label := _label(value, 14)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if parent == _detail:
-		label.add_theme_color_override("font_color", ART.LIGHT)
+		label.add_theme_color_override("font_color", ART.INK)
 	parent.add_child(label)
 
 func _button(parent: Control, value: String, action: Callable) -> Button:
@@ -245,6 +189,9 @@ func _button(parent: Control, value: String, action: Callable) -> Button:
 	ART.infer_icon(button, value)
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.clip_text = true
+	if parent == _detail_actions:
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.add_theme_font_size_override("font_size", 17)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.custom_minimum_size.y = 36
 	var click_sound := "equip" if value in ["Trang bị", "Sử dụng", "Gán vào ô dùng nhanh (Q)"] else ("cancel" if value.begins_with("Tháo") or value.begins_with("Bỏ") else "confirm")
@@ -255,7 +202,7 @@ func _button(parent: Control, value: String, action: Callable) -> Button:
 
 func _key_chip(parent: Control, value: String) -> void:
 	var chip := PanelContainer.new()
-	chip.add_theme_stylebox_override("panel", _skin("slot_normal", 6))
+	chip.add_theme_stylebox_override("panel", ART.skin("slot", 4))
 	# Longer keys such as "Esc" need a wider cap so the text stays inside the border.
 	chip.custom_minimum_size = Vector2(26 if value.length() <= 1 else 22 + value.length() * 10, 26)
 	parent.add_child(chip)
@@ -380,7 +327,7 @@ func _tab_icon(tab_id: String) -> Texture2D:
 func _stat_chip(parent: Control, key: String, icon_texture: Texture2D) -> void:
 	var chip := PanelContainer.new()
 	chip.name = key.capitalize() + "Chip"
-	chip.add_theme_stylebox_override("panel", _skin("slot_normal", 6))
+	chip.add_theme_stylebox_override("panel", ART.skin("slot", 6))
 	chip.custom_minimum_size = Vector2(0, 40)
 	parent.add_child(chip)
 	var pad := MarginContainer.new()
@@ -431,19 +378,16 @@ func _refresh() -> void:
 	_tabs.add_theme_constant_override("separation", 6)
 	_list.add_child(_tabs)
 	for entry in [["equipment", "Trang bị"], ["consumables", "Tiêu hao"], ["farm_items", "Nông sản"]]:
-		var tab := _button(_tabs, str(_tab_count(str(entry[0]))), _show_page.bind(entry[0]))
+		var caption := "%s %d" % [entry[1], _tab_count(str(entry[0]))]
+		var tab := _button(_tabs, caption, _show_page.bind(entry[0]))
 		tab.icon = _tab_icon(str(entry[0]))
-		tab.tooltip_text = str(entry[1])
-		tab.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tab.custom_minimum_size = Vector2(96, 46)
-		tab.add_theme_constant_override("icon_max_width", 32)
-		tab.add_theme_constant_override("h_separation", 8)
-		tab.add_theme_font_size_override("font_size", 18)
-		for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-			tab.add_theme_stylebox_override(state, _skin("tab_wood_active" if page == entry[0] else "tab_wood_inactive", 10))
-		tab.add_theme_color_override("font_disabled_color", GOLD)
+		tab.add_theme_constant_override("icon_max_width", 20)
+		tab.add_theme_constant_override("h_separation", 3)
+		tab.add_theme_font_size_override("font_size", 15)
 		tab.disabled = page == entry[0]
-		ART.style_tab(tab, page == entry[0], 10)
+		ART.style_tab(tab, page == entry[0], 5)
 	var rescue := RESCUE_QUEST.progress_text()
 	if not rescue.is_empty():
 		_paragraph(_list, "Giải cứu tù nhân · " + rescue)
@@ -513,7 +457,7 @@ func _empty_grid_tile(parent: Control, number: int) -> void:
 	parent.add_child(tile)
 
 func _empty_slot_style() -> StyleBoxTexture:
-	return ART.skin("panel-body",3)
+	return ART.skin("slot",3)
 
 func _build_loadout() -> void:
 	_paragraph(_loadout, "ĐANG TRANG BỊ")
@@ -538,7 +482,7 @@ func _build_loadout() -> void:
 			else:
 				_empty_equipment_slot(box, slot)
 	var stats_panel := PanelContainer.new()
-	stats_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 14))
+	stats_panel.add_theme_stylebox_override("panel", ART.skin("slot", 9))
 	stats_panel.size_flags_vertical = Control.SIZE_SHRINK_END
 	_loadout.add_child(stats_panel)
 	var summary := VBoxContainer.new()
@@ -546,6 +490,8 @@ func _build_loadout() -> void:
 	var player := get_tree().get_first_node_in_group("player") as Player
 	_paragraph(summary, "Sát thương  %s" % COMBAT_STATS.text(player.attack_damage if player != null else 0))
 	_paragraph(summary, "HP tối đa  %s" % COMBAT_STATS.text(player.max_health if player != null else 0))
+	for stat: Label in summary.get_children():
+		stat.add_theme_color_override("font_color", ART.LIGHT)
 
 func _empty_equipment_slot(parent: Control, slot: String) -> void:
 	var tile := PanelContainer.new()
@@ -564,7 +510,7 @@ func _empty_equipment_slot(parent: Control, slot: String) -> void:
 	empty.position = Vector2(0, 40)
 	empty.size.x = 64
 	empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	empty.add_theme_color_override("font_color", Color("cbbad6"))
+	empty.add_theme_color_override("font_color", ART.GOLD)
 	empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.add_child(empty)
 	parent.add_child(tile)
@@ -627,12 +573,12 @@ func _tile_region(control: Control, tile: Control, left: float, top: float, righ
 
 # Tile sized to its longest caption so no label is trimmed and no space is wasted.
 func _farm_tile_size() -> Vector2:
-	var font: Font = preload("res://ui/ui_fonts.gd").BODY
+	var font: Font = ART.font()
 	var widest := 0.0
 	for crop: String in FARM_CROPS:
 		for prefix in ["Hạt · ", "Nông · "]:
-			widest = maxf(widest, font.get_string_size(prefix + str(FARM_CROPS[crop]), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x)
-	return Vector2(maxf(88.0, ceilf(widest) + 12.0 + 10.0), 92.0)
+			widest = maxf(widest, font.get_string_size(prefix + str(FARM_CROPS[crop]), HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x)
+	return Vector2.ONE * maxf(92.0, ceilf(widest) + 22.0)
 
 func _farm_tile(parent: Control, kind: String, crop: String, count: int) -> void:
 	var id := "farm:%s:%s" % [kind, crop]
@@ -644,8 +590,8 @@ func _farm_tile(parent: Control, kind: String, crop: String, count: int) -> void
 		if count == 0:
 			tile.add_theme_stylebox_override(state, _empty_slot_style())
 		else:
-			var asset := "slot_selected" if selected == id or state in ["pressed", "focus"] else ("slot_hover" if state == "hover" else "slot_normal")
-			tile.add_theme_stylebox_override(state, _skin(asset, 6))
+			var asset := "slot_selected" if selected == id or state in ["pressed", "focus"] else ("slot_hover" if state == "hover" else "slot")
+			tile.add_theme_stylebox_override(state, ART.skin(asset, 6))
 	var icon := TextureRect.new()
 	icon.texture = _farm_icon(kind, crop)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -654,6 +600,7 @@ func _farm_tile(parent: Control, kind: String, crop: String, count: int) -> void
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var caption := _label(("Hạt · " if kind == "seeds" else "Nông · ") + str(FARM_CROPS[crop]), 11)
 	_tile_region(caption, tile, 6, -27, -6, -6, true)
+	caption.add_theme_color_override("font_color", GOLD)
 	caption.clip_text = true
 	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -683,8 +630,8 @@ func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 	tile.tooltip_text = ""
 	var equipped_highlight := equipment and is_equipped
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var art := "slot_selected" if selected == uid or equipped_highlight or state in ["pressed", "focus"] else ("slot_hover" if state == "hover" else "slot_normal")
-		tile.add_theme_stylebox_override(state, _skin(art, 6))
+		var art := "slot_selected" if selected == uid or equipped_highlight or state in ["pressed", "focus"] else ("slot_hover" if state == "hover" else "slot")
+		tile.add_theme_stylebox_override(state, ART.skin(art, 6))
 	var icon := TextureRect.new()
 	icon.texture = _equipment_texture(entry.definition)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -694,6 +641,7 @@ func _item_tile(parent: Control, uid: String, equipment: bool = false) -> void:
 	if not equipment:
 		var caption := _label(str(data.get("short_name", str(data.name).split(" · ")[0])), 10)
 		_tile_region(caption, tile, 6, -27, -6, -6, true)
+		caption.add_theme_color_override("font_color", GOLD)
 		caption.clip_text = true
 		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -796,7 +744,7 @@ func _show_equipment_stats(uid: String, data: Dictionary) -> void:
 			line = "%s · +%s → +%s%s" % [stats[key][0], _stat_text(key, before), _stat_text(key, value), stats[key][1]]
 			var change := _label(line, 14)
 			change.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			change.add_theme_color_override("font_color", Color("85efbf") if value > before else Color("ffab99"))
+			change.add_theme_color_override("font_color", Color("31562c") if value > before else Color("952626"))
 			_detail.add_child(change)
 		else:
 			_paragraph(_detail, line)

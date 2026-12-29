@@ -1,7 +1,7 @@
 extends PanelContainer
 ## Main route disclosure. The anchor is the displayed outer health frame.
 
-const FONT := preload("res://assets/fonts/Noto/NotoSans.ttf")
+const ART := preload("res://ui/pixel_theme.gd")
 const GOLD := Color("ffe8c0")
 const BORDER := Color("9e885f")
 const HEALTH_GAP := 72.0 # HUD design units below the outer HP frame.
@@ -20,13 +20,7 @@ var _expanded := false
 func _ready() -> void:
 	name = "MainObjective"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var panel := StyleBoxFlat.new()
-	panel.bg_color = Color("211b2df8")
-	panel.border_color = BORDER
-	panel.set_border_width_all(1)
-	panel.set_corner_radius_all(4)
-	panel.set_content_margin_all(1.0)
-	add_theme_stylebox_override("panel", panel)
+	add_theme_stylebox_override("panel", ART.skin("dark", 2))
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_theme_constant_override("separation", 0)
@@ -86,7 +80,7 @@ func _ready() -> void:
 	_count = _label("", 11, GOLD, true)
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	progress.add_child(_count)
-	_message = _label("", 11, Color("e1d9eb"))
+	_message = _label("", 11, Color("fff0c4"))
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# A wrapping Label reports a height for its current laid-out width.
 	# Keep that provisional minimum from resizing the parent before layout.
@@ -105,12 +99,12 @@ func _label(caption: String, font_size: int, color: Color, bold := false) -> Lab
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if bold:
 		var strong := FontVariation.new()
-		strong.base_font = FONT
-		strong.variation_embolden = 0.55
+		strong.base_font = ART.font()
+		strong.variation_embolden = 0.15
 		label.add_theme_font_override("font", strong)
 	else:
-		label.add_theme_font_override("font", FONT)
-	label.add_theme_font_size_override("font_size", font_size)
+		label.add_theme_font_override("font", ART.font())
+	label.add_theme_font_size_override("font_size", font_size + 1)
 	label.add_theme_color_override("font_color", color)
 	return label
 

@@ -1,6 +1,5 @@
 extends Node
 
-const Film := preload("res://dialog/chapter_film.gd")
 const EXECUTIONER_TIMELINE := "bringer_of_death_intro"
 const NECROMANCER_TIMELINE := "nightborne_intro"
 const EXECUTIONER_CLEAR_FLAG := "castle_executioner_defeated"
@@ -44,7 +43,7 @@ func _install_boss_trigger(boss_name: String, timeline: String, story_flag: Stri
 	shape.shape = radius
 	trigger.add_child(shape)
 	boss.add_child(trigger)
-	trigger.body_entered.connect(_on_boss_triggered.bind(boss, timeline, story_flag))
+	trigger.body_entered.connect(_on_boss_triggered.bind(boss, timeline, story_flag), CONNECT_DEFERRED)
 
 
 func _on_boss_triggered(body: Node3D, boss: EnemyCharacter, timeline: String, story_flag: String) -> void:
@@ -56,7 +55,7 @@ func _on_boss_triggered(body: Node3D, boss: EnemyCharacter, timeline: String, st
 	_intro_active = true
 	var previous_process_mode: Node.ProcessMode = boss.process_mode
 	boss.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
-	await Film.new().play(get_parent(), timeline)
+	await get_node("../ArcanaStory").play_dialogue(timeline)
 	if is_inside_tree() and not GameManager.is_changing():
 		GameManager.flags[story_flag] = true
 		GameManager.save_game()

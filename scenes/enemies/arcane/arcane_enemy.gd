@@ -642,7 +642,7 @@ func _can_stagger_from_damage() -> bool:
 
 
 func _on_hurt_area_3d_hurt(_hit_direction: Vector3, damage: float) -> void:
-	if invincible or blocks_windup_damage() or state in [&"death", &"appear"] or damage <= 0.0:
+	if invincible or state in [&"death", &"appear"] or damage <= 0.0:
 		return
 	var stagger := _can_stagger_from_damage()
 	if stagger:

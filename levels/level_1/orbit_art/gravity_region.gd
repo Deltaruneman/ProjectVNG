@@ -170,6 +170,7 @@ func _ready() -> void:
 	_hint.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_hint.position.y = 8
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	_hint.add_theme_font_size_override("font_size", 10)
 	_hint.add_theme_color_override("font_color", Color("e0f8ff"))
 	_hint.add_theme_color_override("font_outline_color", Color("120726"))
@@ -180,6 +181,7 @@ func _ready() -> void:
 	_shift_banner.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_shift_banner.position.y = 30
 	_shift_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_shift_banner.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	_shift_banner.add_theme_font_size_override("font_size", 12)
 	_shift_banner.add_theme_color_override("font_color", Color("ffd97d"))
 	_shift_banner.add_theme_color_override("font_outline_color", Color("18082b"))

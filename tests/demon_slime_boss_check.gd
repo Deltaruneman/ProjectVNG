@@ -179,7 +179,7 @@ func run() -> void:
 	boss.apply_skill_freeze(0.25)
 	var tell: float = boss._windup
 	await ticks(4)
-	check(is_equal_approx(boss._windup, tell), "freeze holds warning/impact clock")
+	check(not boss.is_skill_frozen() and boss._windup < tell, "freeze cannot stop the Slime warning")
 	await done()
 	await finish_intro()
 	prepare()

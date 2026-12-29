@@ -1,9 +1,9 @@
 extends CanvasLayer
 ## A single pause owner. Existing Skill Tree / cinematics keep their own pause.
-const ART := preload("res://ui/arcana_theme.gd")
+const ART := preload("res://ui/pixel_theme.gd")
 const FEEDBACK := preload("res://ui/ui_feedback.gd")
-const GOLD := Color("dbc38a")
-const INK := Color("101820")
+const GOLD := ART.GOLD
+const INK := ART.INK
 var is_open := false
 var _page := "home"
 var _previous_mouse := Input.MOUSE_MODE_VISIBLE
@@ -64,7 +64,7 @@ func _build_shell() -> void:
 	_root.add_child(shade)
 	ART.add_background(_root)
 	_panel = PanelContainer.new()
-	_panel.add_theme_stylebox_override("panel", ART.skin("panel-body", 24))
+	_panel.add_theme_stylebox_override("panel", ART.skin("panel", 24))
 	_root.add_child(_panel)
 	var theme: Theme = InventoryMenu._panel.theme
 	_panel.theme = theme
@@ -72,15 +72,17 @@ func _build_shell() -> void:
 	_body.add_theme_constant_override("separation", 16)
 	_panel.add_child(_body)
 	var eyebrow := _label("TOWER OF ARCANA", 26)
-	eyebrow.modulate = GOLD
+	eyebrow.add_theme_color_override("font_color", GOLD)
 	eyebrow.name = "PauseBrand"
 	eyebrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var brand_frame := ART.heading(eyebrow, 42)
 	brand_frame.name = "PauseBrandFrame"
 	_body.add_child(brand_frame)
 	_title = _label("Tạm dừng", 34)
-	_title.add_theme_font_override("font", preload("res://ui/ui_fonts.gd").TITLE)
+	_title.add_theme_font_override("font", ART.font())
+	_title.add_theme_color_override("font_color", ART.RED)
 	_body.add_child(_title)
+	ART.add_seal(_title)
 	_body.add_child(HSeparator.new())
 	_tabs = HBoxContainer.new()
 	_tabs.add_theme_constant_override("separation", 8)
@@ -113,7 +115,7 @@ func _build_shell() -> void:
 	_scroll_fade.anchor_bottom = 1.0
 	_scroll_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var fade_shader := Shader.new()
-	fade_shader.code = "shader_type canvas_item; void fragment() { float a = smoothstep(0.0, 1.0, UV.y) * 0.9; COLOR = vec4(0.063, 0.078, 0.129, a); }"
+	fade_shader.code = "shader_type canvas_item; void fragment() { float a = smoothstep(0.0, 1.0, UV.y) * 0.9; COLOR = vec4(0.976, 0.851, 0.580, a); }"
 	var fade_material := ShaderMaterial.new()
 	fade_material.shader = fade_shader
 	_scroll_fade.material = fade_material
@@ -121,7 +123,7 @@ func _build_shell() -> void:
 	_status = _label("", 18)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.custom_minimum_size.y = 44
-	_status.add_theme_color_override("font_color", Color("f1e2b6"))
+	_status.add_theme_color_override("font_color", ART.INK)
 	_body.add_child(_status)
 	_footer = HBoxContainer.new()
 	_footer.add_theme_constant_override("separation", 10)
@@ -132,7 +134,7 @@ func _build_shell() -> void:
 	_root.add_child(_modal_shade)
 	_modal_shade.hide()
 	_dialog = PanelContainer.new()
-	_dialog.add_theme_stylebox_override("panel", InventoryMenu._skin("panel_stone", 24))
+	_dialog.add_theme_stylebox_override("panel", ART.skin("panel", ART.CONFIRMATION_PADDING))
 	_dialog.theme = theme
 	_root.add_child(_dialog)
 	var dialog_body := VBoxContainer.new()
@@ -259,7 +261,7 @@ func _input(event: InputEvent) -> void:
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 			var error := GameSettings.bind_event(_binding_action, _binding_slot, event)
 			_status.text = error if not error.is_empty() else "Đã đổi phím. Chọn Áp dụng để lưu."
-			_status.add_theme_color_override("font_color", Color("f28a72") if not error.is_empty() else Color("c9e8b2"))
+			_status.add_theme_color_override("font_color", ART.RED if not error.is_empty() else ART.GREEN)
 			FEEDBACK.play(self, "error" if not error.is_empty() else "equip")
 			if error.is_empty():
 				_cancel_binding()
@@ -349,6 +351,7 @@ func _show_home() -> void:
 	for item in [["Tiếp tục hành trình", close_menu], ["Cài đặt", open_settings], ["Hướng dẫn điều khiển", _show_help], ["Về menu chính", _ask_main_menu]]:
 		var button := _button(item[0], item[1])
 		button.icon = null
+		ART.page_action(button)
 		button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_content.add_child(button)
 	var stage := GameManager.current_stage
@@ -359,6 +362,7 @@ func _show_home() -> void:
 			close_menu()
 		)
 		skip.name = "SkipPractice"
+		ART.page_action(skip)
 		_content.add_child(skip)
 	_status.text = "Lần đầu tự lưu và hồi máu. Khi quay lại, nhấn %s tại tinh thể để hồi máu.\nEsc để tiếp tục · Camera chéo cố định." % GameSettings.primary_binding_text("interact")
 	_scroll.scroll_vertical = 0
@@ -433,7 +437,7 @@ func _show_tab(index: int) -> void:
 			_group_heading("Tùy chọn chiến đấu")
 			_toggle("Tự ngắm khi đánh thường (Tắt = ngắm theo chuột)", "auto_aim_basic")
 			var note := _label("Chọn ô phím rồi nhấn phím hoặc nút chuột. Esc hủy gán.", 17)
-			note.add_theme_color_override("font_color", Color("ffe2a0"))
+			note.add_theme_color_override("font_color", ART.MUTED)
 			_content.add_child(note)
 			_add_binding_header()
 			for group in _binding_groups():
@@ -460,7 +464,7 @@ func _show_tab(index: int) -> void:
 			_toggle("Hiện bộ đếm FPS", "show_fps")
 		3:
 			var language_note := _label("Ngôn ngữ hiện tại: Tiếng Việt", 19)
-			language_note.modulate = GOLD
+			language_note.add_theme_color_override("font_color", ART.MUTED)
 			_content.add_child(language_note)
 			_content.add_child(_label("Bản dịch English chưa có trong bản hiện tại.", 16))
 			_content.add_child(_label("Khi có gói ngôn ngữ, lựa chọn sẽ xuất hiện tại đây.", 14))
@@ -492,7 +496,7 @@ func _row(text: String) -> HBoxContainer:
 
 func _group_heading(text: String) -> void:
 	var heading := _label(text.to_upper(), 16)
-	heading.add_theme_color_override("font_color", Color("e4a356"))
+	heading.add_theme_color_override("font_color", ART.RED)
 	_content.add_child(heading)
 
 func _binding_groups() -> Array:
@@ -510,7 +514,7 @@ func _add_binding_header() -> void:
 	for heading in ["Phím chính", "Phím phụ"]:
 		var label := _label(heading, 14)
 		label.custom_minimum_size.x = 205
-		label.add_theme_color_override("font_color", Color("f1e2b6"))
+		label.add_theme_color_override("font_color", ART.INK)
 		header.add_child(label)
 	_content.add_child(header)
 
@@ -555,7 +559,7 @@ func _set_tab_hint(index: int) -> void:
 		"Ngôn ngữ hiện tại là Tiếng Việt; chưa có bảng dịch khác.",
 	]
 	_status.text = hints[index]
-	_status.add_theme_color_override("font_color", Color("f1e2b6"))
+	_status.add_theme_color_override("font_color", ART.INK)
 
 func _is_dirty() -> bool:
 	return not _baseline.is_empty() and (GameSettings.values != _baseline.values or GameSettings.bindings != _baseline.bindings)
@@ -564,9 +568,9 @@ func _refresh_apply_button() -> void:
 	if not is_instance_valid(_apply_button): return
 	var dirty := _is_dirty()
 	_apply_button.disabled = not dirty
-	var skin := "button_a_wood_hover" if dirty else "button_a_wood_disabled"
+	var skin := "button-hover" if dirty else "button-disabled"
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		_apply_button.add_theme_stylebox_override(state, InventoryMenu._skin(skin, 8))
+		_apply_button.add_theme_stylebox_override(state, ART.skin(skin, 8))
 	_apply_button.add_theme_color_override("font_color", Color("fff0c9") if dirty else Color("b98e5a"))
 
 func _animate_root(showing: bool) -> void:
@@ -653,7 +657,7 @@ func _start_binding(action: String, slot: int) -> void:
 	_binding_button.text = "Nhấn phím…"
 	_binding_button.add_theme_color_override("font_color", Color("fff0c9"))
 	for state in ["normal", "hover", "pressed", "focus"]:
-		_binding_button.add_theme_stylebox_override(state, InventoryMenu._skin("button_a_wood_hover", 8))
+		_binding_button.add_theme_stylebox_override(state, ART.skin("button-hover", 8))
 	if is_instance_valid(_binding_tween): _binding_tween.kill()
 	_binding_tween = create_tween().set_loops()
 	_binding_tween.tween_property(_binding_button, "modulate", Color(1.25, 1.12, 0.82), 0.38)
@@ -675,7 +679,7 @@ func _cancel_binding() -> void:
 func _clear_binding(action: String, slot: int) -> void:
 	var message := GameSettings.clear_binding(action, slot)
 	_status.text = message if not message.is_empty() else "Đã xóa phím gán."
-	_status.add_theme_color_override("font_color", Color("f28a72") if not message.is_empty() else Color("f1e2b6"))
+	_status.add_theme_color_override("font_color", ART.RED if not message.is_empty() else ART.INK)
 	(_binding_buttons[action + str(slot)] as Button).text = _binding_display(GameSettings.bindings[action][slot])
 	_refresh_apply_button()
 
@@ -707,7 +711,7 @@ func _save_settings() -> void:
 		return
 	_baseline = GameSettings.snapshot()
 	_status.text = "Đã áp dụng và lưu cài đặt."
-	_status.add_theme_color_override("font_color", Color("c9e8b2"))
+	_status.add_theme_color_override("font_color", ART.GREEN)
 	_refresh_apply_button()
 
 func _show_confirmation(kind: String, text: String, accept_text: String) -> void:
@@ -716,9 +720,6 @@ func _show_confirmation(kind: String, text: String, accept_text: String) -> void
 	_dialog_heading.visible = kind == "main_menu" or display
 	_dialog_title.text = text if display else "Về Menu Chính?"
 	_dialog_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if display else HORIZONTAL_ALIGNMENT_LEFT
-	var style := ART.skin("panel-body", ART.CONFIRMATION_PADDING) if kind == "main_menu" \
-			else InventoryMenu._skin("panel_stone", ART.CONFIRMATION_PADDING)
-	_dialog.add_theme_stylebox_override("panel", style)
 	if display:
 		_update_display_countdown()
 	else:

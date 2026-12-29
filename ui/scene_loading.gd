@@ -3,7 +3,7 @@ extends CanvasLayer
 signal finished(success: bool)
 signal processing_frame
 const VISUALS := preload("res://ui/the_unknow_visuals.gd")
-const ART := preload("res://ui/arcana_theme.gd")
+const ART := preload("res://ui/pixel_theme.gd")
 const COMBAT_WARMUP := preload("res://ui/combat_warmup.gd")
 const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const MIN_DISPLAY_SECONDS := 0.45
@@ -38,7 +38,7 @@ func _ready() -> void:
 	_root.theme = InventoryMenu._panel.theme
 	add_child(_root)
 	var shade := ColorRect.new()
-	shade.color = Color("101421")
+	shade.color = ART.NIGHT
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(shade)
 	ART.add_background(_root)
@@ -52,7 +52,7 @@ func _ready() -> void:
 	_card = PanelContainer.new()
 	_card.position = Vector2(150,120)
 	_card.size = Vector2(660,310)
-	_card.add_theme_stylebox_override("panel",ART.skin("panel-body",24))
+	_card.add_theme_stylebox_override("panel",ART.skin("panel",24))
 	_design.add_child(_card)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation",14)
@@ -78,11 +78,11 @@ func _ready() -> void:
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	details.add_theme_constant_override("separation",10)
 	row.add_child(details)
-	_destination = _label("",24,Color("fff0c9"))
+	_destination = _label("",24,ART.RED)
 	_destination.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_destination.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.add_child(_destination)
-	_status = _label("Đang chuẩn bị…",16,Color("cbbbdc"))
+	_status = _label("Đang chuẩn bị…",16,ART.INK)
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.custom_minimum_size.y = 28
@@ -95,10 +95,10 @@ func _ready() -> void:
 	_progress.custom_minimum_size = Vector2(0,14)
 	_progress.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_progress.show_percentage = false
-	_progress.add_theme_stylebox_override("background",PauseMenu._style(Color("101421"),Color("76634f"),0))
-	_progress.add_theme_stylebox_override("fill",PauseMenu._style(Color("dbc38a"),InventoryMenu.GOLD,0))
+	_progress.add_theme_stylebox_override("background",PauseMenu._style(ART.NIGHT,Color("76634f"),0))
+	_progress.add_theme_stylebox_override("fill",PauseMenu._style(ART.RED,ART.INK,0))
 	meter.add_child(_progress)
-	_percent = _label("0%",15,InventoryMenu.GOLD)
+	_percent = _label("0%",17,ART.RED)
 	_percent.custom_minimum_size.x = 46
 	_percent.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	meter.add_child(_percent)
@@ -109,7 +109,7 @@ func _ready() -> void:
 	_back.pressed.connect(_cancel_failed_load)
 	column.add_child(_back)
 	_back.hide()
-	var footer := _label("D A Y   &   N I G H T",14,Color("b0aabf"))
+	var footer := _label("D A Y   &   N I G H T",14,ART.LIGHT)
 	footer.position = Vector2(0,470)
 	footer.size.x = 960
 	_design.add_child(footer)

@@ -12,7 +12,7 @@ func _ready() -> void:
 func mob(path: String):
 	return spawn_actor("res://scenes/enemies/" + path + ".tscn", Vector3(2, 0, 0))
 
-func hit(actor, damage := 0.25) -> void:
+func hit(actor, damage := 0.5) -> void:
 	actor.get_node("Direction/HurtArea3D").take_damage(Vector3.RIGHT, damage, player)
 
 func run_flinch() -> void:
@@ -38,6 +38,7 @@ func run_flinch() -> void:
 	await check_combo_parry()
 	await check_charge()
 	await check_heavy()
+	await check_freeze()
 	for path in [WARRIOR, "skeleton/skeleton_mage", "arcane/evil_wizard_1", "arcane/evil_wizard_2",
 			"arcane/executioner_summon", "evolved/castle_grandwarrior", "evolved/castle_lunar",
 			"evolved/castle_grandmage", "evolved/castle_solar"]:
@@ -48,6 +49,7 @@ func run_flinch() -> void:
 
 func measure_contact(phase_name: String) -> void:
 	var actor = mob(WARRIOR)
+	actor.position.x = 4.0 # The three-unit dash must end in front of the player.
 	await frames(5 if phase_name == "warning" else 32)
 	var warning := phase_name == "warning"
 	check(actor.state == (&"windup" if warning else &"attack"), "natural " + phase_name)
@@ -59,20 +61,22 @@ func measure_contact(phase_name: String) -> void:
 		await frames()
 		ticks += 1
 	print(phase_name, " hit to first contact ticks=", ticks)
-	check(contacts == 1 and (abs(ticks - 76) <= 3 if warning else ticks < 40), "first contact after " + phase_name)
+	# 0.20 s flinch + 0.26 s warning + 0.70 s to contact at 1.25x playback.
+	check(contacts == 1 and (abs(ticks - 61) <= 3 if warning else ticks < 40), "first contact after " + phase_name)
 	actor.queue_free()
 	await frames(3)
 
 func check_combo_parry() -> void:
 	var actor = mob(WARRIOR)
+	actor.position.x = 4.0
 	var hp: float = actor.health
 	var player_hp := player.health
 	contacts = 0
-	await frames(32)
+	await frames(26)
 	for i in 3:
 		hit(actor)
 		await frames(8)
-	check(actor.state == &"attack" and actor.health == hp - 0.75, "three hits during one swing still remove HP")
+	check(actor.state == &"attack" and actor.health == hp - 1.5, "three hits during one swing still remove HP")
 	player.invincible = false
 	player.is_invulnerable = false
 	player.fsm.change_state(player.fsm.states.parry)
@@ -92,13 +96,13 @@ func check_charge() -> void:
 		var hp: float = actor.health
 		var attack = actor.fsm.states.attack
 		check(actor.fsm.current_state == attack and attack._charging == (phase_name != "warning"), "starfish reaches " + phase_name)
-		hit(actor, hp if phase_name == "lethal" else 0.25)
+		hit(actor, hp if phase_name == "lethal" else 0.5)
 		await frames(1)
 		match phase_name:
 			"warning":
 				check(actor.fsm.current_state == actor.fsm.states.hurt, "starfish warning can be interrupted")
 			"charge":
-				check(actor.fsm.current_state == attack and actor.health == hp - 0.25, "charge continues through damage")
+				check(actor.fsm.current_state == attack and actor.health == hp - 0.5, "charge continues through damage")
 				actor.on_parried(Vector3.RIGHT)
 				await frames(1)
 				check(actor.fsm.current_state == actor.fsm.states.hurt, "parry breaks charge")
@@ -108,16 +112,52 @@ func check_charge() -> void:
 		await frames(3)
 
 func check_heavy() -> void:
-	var actor = mob(WARRIOR)
-	actor._heavy_attack_remaining = 0.0
-	await frames(4)
+	for path in [WARRIOR, "arcane/evil_wizard_2", "evolved/castle_lunar"]:
+		for outcome in ["parry", "lethal", "impact"]:
+			var actor = mob(path)
+			actor._heavy_attack_remaining = 0.0
+			await frames(4)
+			var hp: float = actor.health
+			hit(actor)
+			actor.apply_skill_stun(0.2)
+			await frames(2)
+			hit(actor)
+			check(actor.is_heavy_attack_winding_up() and actor.health == hp - 1.0 and not actor._skill_stun_running, path + " loses HP twice without flinching")
+			contacts = 0
+			match outcome:
+				"parry":
+					actor.on_parried(Vector3.RIGHT)
+					check(actor.state == &"hurt", path + " heavy still yields to parry")
+				"lethal":
+					hit(actor, hp)
+					actor.heavy_attack_impact()
+					check(actor.state == &"death" and actor._heavy_tell == null and contacts == 0, path + " death clears warning and prevents impact")
+				"impact":
+					await frames(ceili(actor._heavy_contact * 60))
+					check(contacts == 1, path + " damaged swing lands once")
+			actor.queue_free()
+			await frames(3)
+
+func check_freeze() -> void:
+	var paths := EnemyCharacter.BOSS_CATALOG.PROFILES.keys()
+	paths.append("res://levels/level_1/space_castle/regent.tscn")
+	paths.append("res://scenes/enemies/ninja_baby/ninja_baby.tscn")
+	for path in paths:
+		var boss := load(path).instantiate() as EnemyCharacter
+		boss.apply_skill_freeze(2.0)
+		check(not boss.is_skill_frozen() and not boss._skill_freeze_running, path.get_file() + " rejects freeze")
+		boss.free()
+	var actor = mob("arcane/undead_executioner")
 	var hp: float = actor.health
-	hit(actor, hp)
-	actor.apply_skill_stun(0.2)
-	check(actor.is_heavy_attack_winding_up() and actor.health == hp and not actor._skill_stun_running, "heavy protection preserved")
-	actor.on_parried(Vector3.RIGHT)
-	check(actor.state == &"hurt", "heavy still yields to parry")
+	actor.get_node("Direction/HurtArea3D").take_damage(Vector3.RIGHT, 1.0, player, false, "ice")
+	actor.apply_skill_freeze(1.0)
+	EnemyCharacter.BattleFX.enemy_status(actor, "frozen", 1.0)
+	check(actor.health == hp - 1.0 and not actor.is_skill_frozen() and not actor.has_node("BattleStatusFreezeHit"), "ice damages Executioner without encasing him")
 	actor.queue_free()
+	var guard = mob(WARRIOR)
+	guard.apply_skill_freeze(1.0)
+	check(guard.is_skill_frozen() and not guard.movement_enabled, "ordinary guard still freezes")
+	guard.queue_free()
 	await frames(3)
 
 func check_reaction(path: String) -> void:
@@ -129,7 +169,7 @@ func check_reaction(path: String) -> void:
 	hit(actor)
 	await frames(6)
 	hit(actor)
-	check(actor.state == &"hurt" and actor.health == hp - 0.5, path + " repeat hit deals damage")
+	check(actor.state == &"hurt" and actor.health == hp - 1.0, path + " repeat hit deals damage")
 	await frames(8)
 	check(actor.state != &"hurt", path + " flinch ends without restart")
 	var strike := &"attack2" if path in ["arcane/evil_wizard_2", "evolved/castle_lunar"] else &"attack"
@@ -141,7 +181,7 @@ func check_reaction(path: String) -> void:
 	var position_before: float = actor.anim_player.current_animation_position
 	hit(actor)
 	await frames(2)
-	check(actor.health == hp - 0.75 and actor.state == strike and actor.anim_player.current_animation_position > position_before, path + " strike advances despite damage")
+	check(actor.health == hp - 1.5 and actor.state == strike and actor.anim_player.current_animation_position > position_before, path + " strike advances despite damage")
 	actor.apply_skill_stun(0.25)
 	position_before = actor.anim_player.current_animation_position
 	await frames(6)

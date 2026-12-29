@@ -17,7 +17,7 @@ func _ready() -> void:
 	_space_key = Label.new()
 	_space_key.text = "Space"
 	_space_key.add_theme_font_size_override("font_size", 15)
-	_space_key.add_theme_color_override("font_color", Color("e4f3e8"))
+	_space_key.add_theme_color_override("font_color", Color("ffda93"))
 	_space_key.add_theme_stylebox_override("normal", _track_style())
 	_space_key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_space_key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -78,8 +78,8 @@ func _position_keycap() -> void:
 
 func _track_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("182a2d")
-	style.border_color = Color("94ac98")
+	style.bg_color = Color("321d28")
+	style.border_color = Color("d49850")
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(6)
 	return style

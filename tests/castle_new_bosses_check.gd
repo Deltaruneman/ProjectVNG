@@ -59,7 +59,7 @@ func test_boss(boss: Node,at: Vector3,label: String) -> void:
 	var target := at+Vector3(3,0,0)
 	ready_boss(boss,at,target)
 	await ticks(5)
-	check(boss.max_health == 150 and boss.is_in_group("bosses"),label+" real boss stats/group")
+	check(boss.max_health == 180 and boss.is_in_group("bosses"),label+" Castle boss HP excludes regular mob bonus")
 	check(boss.get_node("BossHUD").panel.visible and boss.get_node("BossHUD").title.text.begins_with(boss.boss_title.to_upper()),label+" named HP HUD visible in actual chamber")
 	check(boss.get_node("BossHUD").panel.size.y <= 44 and boss.get_node("BossHUD").panel.get_global_rect().end.x <= root.get_visible_rect().size.x,label+" boss HUD compact and inside viewport")
 	for name in ["idle","walk","attack","cast","hurt","death"]:
@@ -107,7 +107,7 @@ func test_boss(boss: Node,at: Vector3,label: String) -> void:
 	boss.apply_skill_freeze(0.25)
 	var windup: float = boss._windup
 	await ticks(4)
-	check(is_equal_approx(boss._windup,windup),label+" freeze holds windup and damage timing")
+	check(not boss.is_skill_frozen() and boss._windup < windup,label+" freeze cannot stop the windup")
 	await wait_done(boss)
 	ready_boss(boss,at,target)
 	boss.apply_skill_slow(0.2,0.5)
@@ -118,8 +118,8 @@ func test_boss(boss: Node,at: Vector3,label: String) -> void:
 	boss.apply_skill_burn(player)
 	await ticks(45)
 	check(is_equal_approx(boss.health,hp-0.5),label+" native burn deals fractional damage")
-	boss.get_node("Direction/HurtArea3D").take_damage(Vector3.LEFT,80,player)
-	check(boss.enraged and boss.health < 75,label+" below-half phase without healing")
+	boss.get_node("Direction/HurtArea3D").take_damage(Vector3.LEFT,boss.max_health * 0.5,player)
+	check(boss.enraged and boss.health < boss.max_health * 0.5,label+" below-half phase without healing")
 	var phase_hp: float = boss.health
 	boss.get_node("Direction/HurtArea3D").take_damage(Vector3.LEFT,1,player)
 	check(boss.enraged and is_equal_approx(boss.health,phase_hp-1),label+" phase remains one-way without stat stacking")
@@ -211,7 +211,7 @@ func run() -> void:
 	manager = root.get_node("GameManager")
 	root.get_node("SaveSystem").save_path = "user://n181-fixture.json"
 	manager.reset()
-	for flag in ["story_castle_first_arrival_seen","story_castle_executioner_intro_seen","story_castle_necromancer_intro_seen"]: manager.flags[flag] = true
+	for flag in ["story_castle_first_arrival_seen","story_castle_executioner_intro_seen","story_castle_necromancer_intro_seen","story_castle_shovel","story_castle_map"]: manager.flags[flag] = true
 	Engine.time_scale = 2
 	if OS.get_cmdline_user_args().has("--story-checks"):
 		manager.flags.erase("story_castle_executioner_intro_seen")
@@ -248,6 +248,10 @@ func run() -> void:
 	check(bringer.scene_file_path.ends_with("bringer_of_death.tscn") and nightborne.scene_file_path.ends_with("nightborne.tscn"),"actual Castle replaces both boss instances at stable encounter paths")
 	await test_boss(bringer,Vector3(52,1.1,32),"bringer")
 	check(manager.flags.get("castle_executioner_defeated",false) and stage.get_node("UndeadExecutionerRewardSpawn").get_child_count() == 1,"Bringer keeps existing clear flag and exactly one boss chest")
+	var chamber := stage.get_node("F2/Rooms/RoomC")
+	var count: int = chamber.wave_spawner.config.waves.size()
+	chamber.wave_spawner.wave_changed.emit(count, count)
+	await ticks(90)
 	await test_boss(nightborne,Vector3(90,9.1,32),"nightborne")
 	check(manager.flags.get("castle_necromancer_defeated",false) and stage.get_node("NecromancerRewardSpawn").get_child_count() == 1,"NightBorne keeps existing clear flag and exactly one boss chest")
 	print("N181_CHECKS=",checks," FAILURES=",failures)
@@ -360,7 +364,7 @@ func test_presentation(bringer: Node,nightborne: Node) -> void:
 		paused = false
 		boss.apply_skill_freeze(0.2)
 		await ticks(3)
-		check(is_equal_approx(warning.material_override.albedo_color.a,pulse_alpha),label+" frozen warning holds pulse")
+		check(not boss.is_skill_frozen() and not is_equal_approx(warning.material_override.albedo_color.a,pulse_alpha),label+" warning keeps pulsing through freeze")
 		await ticks(15)
 		boss._windup = 0.01
 		for i in 100:

@@ -111,18 +111,8 @@ func _build_overlay() -> void:
 
 	var plaque := PanelContainer.new()
 	plaque.custom_minimum_size = Vector2(360.0, 0.0)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.11, 0.07, 0.21, 0.97)
-	style.border_color = Color("e5b259")
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(6)
-	style.content_margin_left = 20
-	style.content_margin_right = 20
-	style.content_margin_top = 16
-	style.content_margin_bottom = 16
-	style.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
-	style.shadow_size = 10
-	plaque.add_theme_stylebox_override("panel", style)
+	plaque.theme = preload("res://ui/pixel_theme.gd").hud_theme()
+	plaque.add_theme_stylebox_override("panel", preload("res://ui/pixel_theme.gd").skin("dark", 16))
 	center.add_child(plaque)
 
 	var box := VBoxContainer.new()
@@ -147,16 +137,16 @@ func _build_overlay() -> void:
 	rules.text = CONTROLS + "\n" + str(cfg.rules)
 	rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rules.add_theme_font_size_override("font_size", 10)
-	rules.add_theme_color_override("font_color", Color("ece6ff"))
+	rules.add_theme_color_override("font_color", Color("fff0c4"))
 	rules.add_theme_constant_override("line_spacing", 2)
 	box.add_child(rules)
 
 	var clue_box := PanelContainer.new()
 	var clue_style := StyleBoxFlat.new()
-	clue_style.bg_color = Color(0.17, 0.10, 0.30, 0.92)
-	clue_style.border_color = Color("9a6bff")
+	clue_style.bg_color = Color(0.4, 0.18, 0.22, 0.92)
+	clue_style.border_color = Color("d49850")
 	clue_style.set_border_width_all(1)
-	clue_style.set_corner_radius_all(4)
+	clue_style.set_corner_radius_all(0)
 	clue_style.content_margin_left = 12
 	clue_style.content_margin_right = 12
 	clue_style.content_margin_top = 8
@@ -178,18 +168,7 @@ func _build_overlay() -> void:
 	_close_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_close_btn.add_theme_font_size_override("font_size", 10)
 	_close_btn.add_theme_color_override("font_color", Color("ffe7a3"))
-	var btn_style := StyleBoxFlat.new()
-	btn_style.bg_color = Color(0.24, 0.16, 0.38, 1.0)
-	btn_style.border_color = Color("e5b259")
-	btn_style.set_border_width_all(1)
-	btn_style.set_corner_radius_all(4)
-	btn_style.content_margin_top = 5
-	btn_style.content_margin_bottom = 5
-	_close_btn.add_theme_stylebox_override("normal", btn_style)
-	var btn_hover := btn_style.duplicate() as StyleBoxFlat
-	btn_hover.bg_color = Color(0.35, 0.24, 0.52, 1.0)
-	_close_btn.add_theme_stylebox_override("hover", btn_hover)
-	_close_btn.add_theme_stylebox_override("pressed", btn_hover)
+	preload("res://ui/pixel_theme.gd").style_button(_close_btn, 4)
 	_close_btn.pressed.connect(_close)
 	box.add_child(_close_btn)
 

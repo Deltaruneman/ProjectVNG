@@ -17,15 +17,17 @@ func setup(boss_name: String, tint: Color) -> void:
 	accent.color = tint.lightened(0.7)
 	add_child(accent)
 	subtitle = Label.new()
+	subtitle.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	subtitle.text = "BOSS ENCOUNTER"
 	subtitle.add_theme_color_override("font_color",tint)
-	subtitle.add_theme_color_override("font_shadow_color",Color("11121a"))
+	subtitle.add_theme_color_override("font_shadow_color",Color("321d28"))
 	subtitle.add_theme_constant_override("shadow_offset_y",1)
 	subtitle.add_theme_font_size_override("font_size",11)
 	add_child(subtitle)
 	title = Label.new()
+	title.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	title.text = boss_name
-	title.add_theme_color_override("font_color",Color("11121a"))
+	title.add_theme_color_override("font_color",Color("321d28"))
 	title.add_theme_font_size_override("font_size",26)
 	add_child(title)
 	for label in [title,subtitle]:

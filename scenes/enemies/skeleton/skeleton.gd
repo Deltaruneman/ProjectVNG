@@ -117,7 +117,7 @@ func _can_stagger_from_damage() -> bool:
 
 
 func _on_hurt_area_3d_hurt(hit_direction: Vector3, damage: float) -> void:
-	if state == &"death" or is_heavy_attack_winding_up():
+	if state == &"death":
 		return
 	var stagger := _can_stagger_from_damage()
 	take_damage(damage)

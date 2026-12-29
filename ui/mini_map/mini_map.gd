@@ -5,12 +5,12 @@ const NAV_ART := preload("res://ui/navigation_art.gd")
 const MOBILE := preload("res://ui/mobile_controls.gd")
 const UI_FEEDBACK := preload("res://ui/ui_feedback.gd")
 
-const PANEL_DARK := Color(0.055, 0.062, 0.105, 0.80)
-const PANEL_EXPANDED := Color(0.058, 0.060, 0.102, 0.96)
-const TEXT := Color("#efe4cc")
-const TEXT_MUTED := Color("#a9a2b8")
-const GOLD := Color("#f4d68c")
-const GOLD_DIM := Color("#9c7e47")
+const PANEL_DARK := Color(0.20, 0.11, 0.16, 0.80)
+const PANEL_EXPANDED := Color(0.20, 0.11, 0.16, 0.96)
+const TEXT := Color("#fff0c4")
+const TEXT_MUTED := Color("#dcba93")
+const GOLD := Color("#ffda93")
+const GOLD_DIM := Color("#b16f40")
 const GREY := Color("#7c8094")
 const CYAN := Color("#7ee8dd")
 const BLUE := Color("#78b6ff")
@@ -100,6 +100,7 @@ static func attach(stage: Node3D) -> void:
 
 
 func _ready() -> void:
+	theme = preload("res://ui/pixel_theme.gd").hud_theme()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -628,7 +629,7 @@ func _draw_cartography() -> void:
 
 
 func _draw_overlay() -> void:
-	var font := ThemeDB.fallback_font
+	var font := preload("res://ui/pixel_theme.gd").font()
 	var theme := _theme()
 	var accent: Color = theme[0]
 	if expanded:
@@ -669,7 +670,7 @@ func _draw_overlay() -> void:
 func _draw_toggle() -> void:
 	if not expanded:
 		return
-	var font := ThemeDB.fallback_font
+	var font := preload("res://ui/pixel_theme.gd").font()
 	var rect := Rect2(Vector2.ZERO, toggle.size)
 	var bg := Color("#3a2f22") if _hover_compact else Color("#1c1a2c")
 	var edge := GOLD if _hover_compact else GOLD_DIM
@@ -853,10 +854,10 @@ func _draw_room(room: Dictionary) -> void:
 		var caption := String(room.node.name).replace("Room", "Phòng ")
 		if room.boss != "":
 			caption = str(BOSS_LABELS.get(room.boss, caption))
-		var tw := ThemeDB.fallback_font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
+		var tw := preload("res://ui/pixel_theme.gd").font().get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
 		if tw < rect.size.x - 6.0:
 			var label_y := rect.end.y - 3.0
-			_canvas.draw_string(ThemeDB.fallback_font, Vector2(at.x - tw * 0.5, label_y), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, Color(0.95, 0.90, 0.78, 0.82))
+			_canvas.draw_string(preload("res://ui/pixel_theme.gd").font(), Vector2(at.x - tw * 0.5, label_y), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, Color(0.95, 0.90, 0.78, 0.82))
 
 
 func _marker_icon_and_label(marker: Dictionary, done: bool) -> Array:
@@ -925,13 +926,13 @@ func _draw_marker(marker: Dictionary) -> void:
 		if marker.kind in ["stairs", "heaven"]:
 			var cap := "Đỉnh tháp" if marker.kind == "heaven" else str(marker.info)
 			if not cap.is_empty():
-				var tw := ThemeDB.fallback_font.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
+				var tw := preload("res://ui/pixel_theme.gd").font().get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
 				var lx := clampf(at.x - tw * 0.5, 2.0, _area.size.x - tw - 2.0)
 				var ly := at.y + span * 0.5 + 7.0
 				if ly > _area.size.y - 2.0:
 					ly = at.y - span * 0.5 - 2.0
 				_canvas.draw_rect(Rect2(lx - 2.0, ly - 6.5, tw + 4.0, 8.0), Color(0.04, 0.045, 0.08, 0.80))
-				_canvas.draw_string(ThemeDB.fallback_font, Vector2(lx, ly), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, TEXT)
+				_canvas.draw_string(preload("res://ui/pixel_theme.gd").font(), Vector2(lx, ly), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, TEXT)
 
 
 func _theme() -> Array[Color]:

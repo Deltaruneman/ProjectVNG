@@ -36,13 +36,25 @@ func _process(_delta: float) -> void:
 		return
 	set_process(false)
 	var key: String = pending.pop_front()
-	await Film.new().play(stage, key)
+	if key == "castle_shovel":
+		await play_dialogue(key)
+	else:
+		await Film.new().play(stage, key)
 	if is_inside_tree() and not GameManager.is_changing():
 		GameManager.flags["story_" + key] = true
 		GameManager.save_game()
 		if key == "orbit_ending" and GameManager.is_door_unlocked("orbit_boss_defeated"):
 			preload("res://scripts/divine_powers.gd").announce(stage, "orbit")
 		set_process(not pending.is_empty())
+
+
+func play_dialogue(key: String) -> void:
+	# GameManager owns Dialogic's world pause and closes it on stage changes.
+	stage.player.start_talk()
+	Dialogic.start(key)
+	await Dialogic.timeline_ended
+	if is_inside_tree():
+		stage.player.finish_talk()
 
 
 func _clear_picture() -> void:

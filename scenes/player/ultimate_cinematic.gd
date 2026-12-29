@@ -106,6 +106,7 @@ func _caption(text: String, y: int, font_size: int, color: Color) -> void:
 	label.text = text
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
 	label.add_theme_font_size_override("font_size", font_size * 2)
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", Color("090b20"))

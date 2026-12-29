@@ -48,6 +48,17 @@ func animation_started(animation: StringName, actor_name: String) -> void:
 	if "attack" in str(animation) or "cast" in str(animation):
 		attacks[actor_name] = true
 
+func check_glow(actor: EnemyCharacter, stage: Stage) -> void:
+	var light := actor.get_node_or_null("EnemyAuraLight") as OmniLight3D
+	var pool := actor.get_node_or_null("EnemyAuraLight/EnemyLightPool") as Sprite3D
+	var hero := stage.player.get_node("PlayerAuraLight") as OmniLight3D
+	var hero_pool := stage.player.get_node("PlayerLightPool") as Sprite3D
+	check(light != null and pool != null, str(actor.name) + " light and pool present")
+	if light == null or pool == null: return
+	check(light.light_color == hero.light_color and light.light_energy > 0 and light.light_energy < hero.light_energy and light.omni_range < hero.omni_range, "enemy light weaker and narrower")
+	check(pool.pixel_size < hero_pool.pixel_size and pool.material_override.albedo_color.a < hero_pool.material_override.albedo_color.a, "smaller, dimmer ground glow")
+	check(not stage.get_node("WorldCycle/ActorLighting")._env_lights.has(light) and not stage.get_node("MapArt")._stage_omnis.has(light), "enemy light excluded from torch scans")
+
 func run() -> void:
 	SaveSystem.save_path = "user://castle-banquet-fixture.json"
 	Engine.time_scale = 3.0
@@ -63,11 +74,12 @@ func run() -> void:
 	var alive: Array[EnemyCharacter] = []
 	for actor: EnemyCharacter in room.enemies.get_children():
 		alive.append(actor)
+		check_glow(actor, stage)
 		seen_ids.append(actor.get_instance_id())
 		check(actor.is_visible_in_tree() and actor.scale.is_equal_approx(Vector3.ONE), str(actor.name) + " visible without spawn reveal")
 		check(actor.found_player == null and actor._combat_room == room, str(actor.name) + " waits in its own room")
-		var base_hp := 30.0 if "Guard" in str(actor.name) else 2.0
-		check(is_equal_approx(actor.max_health, base_hp * 1.2) and is_equal_approx(actor.health, base_hp * 1.2) and is_equal_approx(actor.attack_damage, 2.4), str(actor.name) + " exact HP/ATK x1.2 at ready and phase init")
+		var base_hp := BALANCE.unscaled_health(actor, 0.0)
+		check(is_equal_approx(actor.max_health, base_hp * 1.2 * 1.2) and is_equal_approx(actor.health, actor.max_health) and is_equal_approx(actor.attack_damage, 2.4), str(actor.name) + " extra 20% only on HP at ready and phase init")
 		var collider := actor.get_node("CollisionShape3D") as CollisionShape3D
 		var query := PhysicsShapeQueryParameters3D.new()
 		query.shape = collider.shape
@@ -88,11 +100,15 @@ func run() -> void:
 		await frames(2)
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("user://banquet-before-entry.png")
-	hero.global_position = Vector3(87, 1.04, 20)
+	hero.global_position = Vector3(87, 1.04, 29)
 	hero.velocity = Vector3.ZERO
 	stage.camera_rig.snap_to_target()
 	await frames(15)
 	check(room._locked_in, "real Area3D arrival starts preplaced encounter immediately")
+	# The authored ambush pauses the guards until they gather around the table.
+	for frame in 120:
+		if alive.all(func(actor): return actor.can_process()): break
+		await frames(1)
 	for actor in alive:
 		check(actor.found_player == hero and actor.has_wave_pursuit(), str(actor.name) + " acquires arriving player without two-mob cap")
 	for frame in 600:
@@ -102,6 +118,7 @@ func run() -> void:
 		print("BANQUET_ACTOR ", actor.name, " pos=", actor.global_position, " target=", actor.found_player == hero, " state=", actor.get("state"), " action=", actor.get("action"), " cooldown=", actor.get("cooldown"), " player=", hero.global_position)
 		check(attacks.has(str(actor.name)), str(actor.name) + " approaches and performs native attack")
 	check(contacts.size() > 0, "native banquet attack reaches actual Player HurtArea")
+	check_glow(alive[0], stage)
 	print("BANQUET_CONTACTS ", contacts)
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
@@ -164,17 +181,21 @@ func profile_checks(stage: Stage) -> void:
 	lunar.process_mode = Node.PROCESS_MODE_DISABLED
 	stage.add_child(lunar)
 	await frames(2)
+	check_glow(lunar, stage)
 	lunar.found_player = null
 	PHASE.apply(lunar, true)
-	check(is_equal_approx(lunar.max_health, 34.0 * 1.2), "lunar night original round(45x0.75)=34 then x1.2")
+	check(is_equal_approx(lunar.max_health, 34.0 * 1.2 * 1.2), "Lunar rounds night HP before Castle and regular scaling")
 	lunar.health = 4.0
 	PHASE.apply(lunar, false)
 	PHASE.apply(lunar, false)
-	check(is_equal_approx(lunar.max_health, 54.0) and is_equal_approx(lunar.health, 4.0), "day return does not heal or stack buff")
+	check(is_equal_approx(lunar.max_health, 54.0 * 1.2) and is_equal_approx(lunar.health, 4.0), "day return does not heal or stack buff")
+	lunar.health = 0.0
+	await frames(2)
+	check(not lunar.get_node("EnemyAuraLight").visible, "no lingering glow on death")
 	lunar.queue_free()
 	for stage_path in ["basement_1", "basement_2", "basement_3", "garden", "tutorial"]:
 		var actor := load(paths[0]).instantiate() as EnemyCharacter
-		check(not BALANCE.apply(actor, "res://levels/level_1/%s.tscn" % stage_path) and is_equal_approx(actor.max_health, 30.0) and is_equal_approx(actor.attack_damage, 2.0), stage_path + " Castle profile excluded")
+		check(not BALANCE.apply(actor, "res://levels/level_1/%s.tscn" % stage_path) and is_equal_approx(actor.max_health, 27.0) and is_equal_approx(actor.attack_damage, 2.0), stage_path + " Castle profile excluded")
 		actor.free()
 	# Actual Chronos method emits scaled percent damage through the real HurtArea.
 	var chronos := load(paths[6]).instantiate() as EnemyCharacter
@@ -182,7 +203,7 @@ func profile_checks(stage: Stage) -> void:
 	chronos.process_mode = Node.PROCESS_MODE_DISABLED
 	stage.add_child(chronos)
 	await frames(2)
-	check(is_equal_approx(chronos.max_health, 216.0), "Chronos actual ready HP 180 to 216")
+	check(is_equal_approx(chronos.max_health, 312.0), "Chronos receives only the Castle multiplier on 260 HP")
 	chronos.set("active", true)
 	chronos.set("_hero", stage.player)
 	var hurt := stage.player.get_node("Direction/HurtArea3D") as HurtArea3D

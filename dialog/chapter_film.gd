@@ -5,8 +5,8 @@ signal shot_changed(index: int, shot: String)
 const SCRIPT := preload("chapter_script.gd")
 const VOID_ART := preload("void_art.gd")
 const PAINTER := preload("chapter_art.gd")
-const THEME := preload("res://ui/arcana_theme.gd")
-const FONT := preload("res://assets/fonts/BeVietnamPro/BeVietnamPro-SemiBold.ttf")
+const THEME := preload("res://ui/pixel_theme.gd")
+const FONT := preload("res://assets/fonts/VT323/VT323-Regular.ttf")
 const TAP := preload("res://assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Chopping and Mining/chop 2.ogg")
 
 var key: String
@@ -59,7 +59,7 @@ func play(stage: Stage, chapter: String, custom_view: Control = null) -> void:
 		_art = VOID_ART.new() if key.begins_with("void_") or key == "book_betrayal" else PAINTER.new()
 		picture.add_child(_art)
 		_art.set_process(false)
-	_label(_speaker, 170, 21, 11, Color("efc77b"))
+	_label(_speaker, 170, 21, 11, Color("ffda93"))
 	_label(_subtitle, 194, 56, 14, Color("fff8e8"))
 	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_shade.color = Color.BLACK

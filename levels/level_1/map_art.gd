@@ -131,6 +131,8 @@ func _ready() -> void:
 		Color(1.0, 0.78, 0.46, 0.34), Color(1.0, 0.55, 0.22, 0.14), Color(1.0, 0.4, 0.1, 0.0)
 	])
 	for light: OmniLight3D in stage.find_children("*", "OmniLight3D", true, false):
+		if light.is_in_group(&"enemy_aura"):
+			continue # A moving actor light must never be reused as a torch.
 		_stage_omnis.append(light)
 	for grid: GridMap in stage.find_children("*", "GridMap", true, false):
 		_repaint(grid)
@@ -204,7 +206,7 @@ func _courtyard(stage: Node3D) -> void:
 		var title := Label3D.new()
 		title.name = "VoidTitle"
 		title.text = "Tower of Void"
-		title.font = preload("res://ui/ui_fonts.gd").TITLE
+		title.font = preload("res://ui/pixel_theme.gd").font()
 		title.position = Vector3(0, 4.2, 0.3)
 		title.pixel_size = 0.011
 		title.no_depth_test = true

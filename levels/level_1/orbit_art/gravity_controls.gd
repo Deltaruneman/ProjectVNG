@@ -31,6 +31,7 @@ func _ready() -> void:
 	var center := CenterContainer.new()
 	shade.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_panel.theme = preload("res://ui/pixel_theme.gd").hud_theme()
 	_panel.custom_minimum_size = Vector2(402, 228)
 	_panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	center.add_child(_panel)
@@ -67,7 +68,7 @@ func _style(fill: Color, edge: Color) -> StyleBoxFlat:
 	style.bg_color = fill
 	style.border_color = edge
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(4)
+	style.set_corner_radius_all(0)
 	return style
 
 
@@ -80,9 +81,9 @@ func _button(caption: String, pos: Vector2, width: int, tint: Color) -> Button:
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.add_theme_font_size_override("font_size", 11)
 	button.add_theme_color_override("font_color", tint)
-	button.add_theme_stylebox_override("normal", _style(Color("352453"), tint.darkened(0.35)))
-	button.add_theme_stylebox_override("hover", _style(Color("59417b"), tint))
-	button.add_theme_stylebox_override("pressed", _style(Color("211638"), tint))
+	button.add_theme_stylebox_override("normal", _style(Color("663039"), tint.darkened(0.35)))
+	button.add_theme_stylebox_override("hover", _style(Color("884038"), tint))
+	button.add_theme_stylebox_override("pressed", _style(Color("832526"), tint))
 	_panel.add_child(button)
 	return button
 
@@ -117,8 +118,8 @@ func refresh(matched: int, count: int, moves: int) -> void:
 
 
 func _draw_board() -> void:
-	_panel.draw_style_box(_style(Color("1c112f"), Color("d29c52")), Rect2(Vector2.ZERO, _panel.size))
-	_panel.draw_line(Vector2(227, 15), Vector2(227, 213), Color("755381"))
+	_panel.draw_style_box(_style(Color("321d28"), Color("d29c52")), Rect2(Vector2.ZERO, _panel.size))
+	_panel.draw_line(Vector2(227, 15), Vector2(227, 213), Color("d49850"))
 	for x in board.GRID_W:
 		for y in board.GRID_H:
 			var cell := Vector2i(x, y)

@@ -40,7 +40,7 @@ func _verify_batch(current: int, total: int, provider: RoomWaveSpawner) -> void:
 		composition[kind] = composition.get(kind, 0) + 1
 		if actor.scene_file_path in EnemyCharacter.BASEMENT_MOB_BALANCE.REGULAR_MOBS:
 			var base_hp := EnemyCharacter.BASEMENT_MOB_BALANCE.unscaled_health(actor)
-			check(is_equal_approx(actor.max_health, base_hp * 0.6) and is_equal_approx(actor.health, actor.max_health), kind + " spawns at full reduced HP")
+			check(is_equal_approx(actor.max_health, base_hp * 0.6 * 1.2) and is_equal_approx(actor.health, actor.max_health), kind + " spawns full with 20% more HP")
 			check(is_equal_approx(actor.basic_attack_damage(), 1.2), kind + " keeps Basement basic damage")
 	if flag == "bsm2_room2":
 		var expected := [
