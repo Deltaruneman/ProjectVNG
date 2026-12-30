@@ -12,6 +12,17 @@ const GARDEN_MUSIC = preload("res://assets/music/fairy_adventure_loop_fixed.mp3"
 const BATTLE_MUSIC = preload("res://assets/music/heartfelt-battle_fixed.mp3")
 const BOSS_STINGER = preload("res://assets/music/heavy_concept_b_trimmed.mp3")
 
+const CHRONOS_MUSIC = preload("res://assets/music/chronos_battle.ogg")
+## Điểm quay lại khi lặp: bỏ qua đoạn mở đầu nhỏ tiếng.
+const CHRONOS_LOOP_OFFSET := 13.665
+
+const CASTLE_MUSIC = preload("res://assets/music/castle_theme.ogg")
+const ORBIT_MUSIC = preload("res://assets/music/orbit_ambient.ogg")
+const ORBIT_BOSS_MUSIC = preload("res://assets/music/orbit_boss_battle.ogg")
+const SPACE_MUSIC = preload("res://assets/music/space_castle.ogg")
+
+const REGENT_MUSIC = preload("res://assets/music/regent_battle.ogg")
+
 const SILENT_DB := -60.0
 ## Fade out bài cũ rồi fade in bài mới khi vào hoặc ra trận.
 const FADE_OUT_SECONDS := 0.6
@@ -42,6 +53,12 @@ func _ready() -> void:
 	# The new tracks are imported with loop off; looping is turned on here.
 	for track in [BASEMENT_1_MUSIC, GARDEN_MUSIC, BATTLE_MUSIC]:
 		track.loop = true
+	CHRONOS_MUSIC.loop = true
+	CHRONOS_MUSIC.loop_offset = CHRONOS_LOOP_OFFSET
+	# Mỗi bài quay lại sau đoạn mở đầu (giây).
+	for entry in [[CASTLE_MUSIC, 8.580], [ORBIT_MUSIC, 30.081], [ORBIT_BOSS_MUSIC, 4.818], [SPACE_MUSIC, 3.309], [REGENT_MUSIC, 16.312]]:
+		entry[0].loop = true
+		entry[0].loop_offset = entry[1]
 	_trace = "--audio-trace" in OS.get_cmdline_user_args()
 	volume_db = SILENT_DB
 	_stinger = AudioStreamPlayer.new()
@@ -73,7 +90,7 @@ func is_in_battle() -> bool:
 	return _battle_depth > 0
 
 
-func enter_battle(is_boss := false) -> void:
+func enter_battle(is_boss := false, track: AudioStream = BATTLE_MUSIC) -> void:
 	_battle_depth += 1
 	_log("enter_battle depth=%d boss=%s" % [_battle_depth, is_boss])
 	if is_boss:
@@ -81,7 +98,7 @@ func enter_battle(is_boss := false) -> void:
 	if _battle_depth == 1:
 		if _is_audible() and stream == _scene_music:
 			_resume_position = get_playback_position()
-		_set_target(BATTLE_MUSIC)
+		_set_target(track)
 
 
 func exit_battle() -> void:
@@ -111,6 +128,20 @@ func _update_music() -> void:
 			next_stream = BASEMENT_MUSIC
 		"res://levels/level_1/garden.tscn":
 			next_stream = GARDEN_MUSIC
+		"res://levels/level_1/castle.tscn", \
+		"res://levels/level_1/castle_b2.tscn", \
+		"res://levels/level_1/castle_summit.tscn":
+			next_stream = CASTLE_MUSIC
+		"res://levels/level_1/orbit.tscn", \
+		"res://levels/level_1/orbit_foundry.tscn", \
+		"res://levels/level_1/orbit_observatory.tscn", \
+		"res://levels/level_1/orbit_sanctum.tscn":
+			next_stream = ORBIT_MUSIC
+		"res://levels/level_1/space_archive.tscn", \
+		"res://levels/level_1/space_bastion.tscn", \
+		"res://levels/level_1/space_castle.tscn", \
+		"res://levels/level_1/space_throne.tscn":
+			next_stream = SPACE_MUSIC
 
 	_scene_music = next_stream
 	if _battle_depth == 0:

@@ -113,8 +113,10 @@ void fragment() {
 	_counter = _label(title_row, 9, ART.GOLD)
 	_counter.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_counter.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_collapse = _icon_button(preload("res://assets/ui/hud_symbols/close-v1.png"), "Thu gọn hướng dẫn", "CollapseTutorial")
+	_collapse = _icon_button(preload("res://assets/ui/inventory_tabs_v1/close_red.png"), "Thu gọn hướng dẫn", "CollapseTutorial")
 	_collapse.custom_minimum_size = Vector2(HEADER_EDGE, HEADER_EDGE)
+	for state in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+		_collapse.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	var trailing_space := CenterContainer.new()
 	trailing_space.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	trailing_space.custom_minimum_size.x = HEADER_EDGE
