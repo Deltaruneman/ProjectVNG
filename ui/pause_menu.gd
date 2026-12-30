@@ -364,7 +364,10 @@ func _show_home() -> void:
 		skip.name = "SkipPractice"
 		ART.page_action(skip)
 		_content.add_child(skip)
-	_status.text = "Lần đầu tự lưu và hồi máu. Khi quay lại, nhấn %s tại tinh thể để hồi máu.\nEsc để tiếp tục · Camera chéo cố định." % GameSettings.primary_binding_text("interact")
+	if preload("res://ui/mobile_controls.gd").is_mobile_device():
+		_status.text = "Bia hồi sinh tự lưu và hồi máu lần đầu. Khi quay lại, chạm DÙNG để hồi máu."
+	else:
+		_status.text = "Lần đầu tự lưu và hồi máu. Khi quay lại, nhấn %s tại tinh thể để hồi máu.\nEsc để tiếp tục · Camera chéo cố định." % GameSettings.primary_binding_text("interact")
 	_scroll.scroll_vertical = 0
 	(_content.get_child(0) as Button).grab_focus()
 	_layout.call_deferred()
@@ -377,6 +380,27 @@ func _show_help() -> void:
 	_title.text = "Hướng dẫn điều khiển"
 	_clear(_content)
 	_clear(_footer)
+	if preload("res://ui/mobile_controls.gd").is_mobile_device():
+		for entry in [
+			["Di chuyển", "Giữ và kéo ở góc dưới bên trái"],
+			["Đánh liên tục", "Giữ ĐÁNH, kéo để đổi hướng"],
+			["Né và đỡ đòn", "Chạm LƯỚT hoặc giữ THỦ"],
+			["Kỹ năng", "Giữ Z hoặc X để ngắm, thả để dùng"],
+			["Tuyệt kỹ", "Chạm C khi đủ điều kiện"],
+			["Thần lực", "Chạm THẦN LỰC phía trên ĐÁNH"],
+			["Tương tác", "Chạm DÙNG khi đến gần"],
+			["Mang vật", "Giữ MANG cạnh vật có thể nhấc"],
+			["Túi đồ và Cổ Thư", "Chạm biểu tượng túi hoặc sách"],
+			["Vật tiêu hao", "Chạm biểu tượng bình thuốc"],
+			["Bản đồ và tạm dừng", "Chạm bản đồ hoặc bánh răng góc trên"],
+			["Dừng leo tháp", "Chạm vào màn hình"],
+		]:
+			_row(entry[0]).add_child(_label(entry[1]))
+		_status.text = "Đánh thường tầm xa tiêu hao Mana."
+		_footer.add_child(_button("Quay lại", _show_home))
+		_scroll.scroll_vertical = 0
+		_layout.call_deferred()
+		return
 	for action: String in GameSettings.ACTIONS:
 		var row := _row(GameSettings.ACTIONS[action])
 		var slots: Array = GameSettings.bindings[action]

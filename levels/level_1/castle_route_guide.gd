@@ -36,6 +36,7 @@ func _ready() -> void:
 	_ring = _make_marker(true)
 	var layer := CanvasLayer.new()
 	layer.name = "ObjectiveHUD"
+	layer.visible = not preload("res://ui/mobile_controls.gd").is_mobile_device()
 	layer.layer = 27
 	add_child(layer)
 	_panel = OBJECTIVE_PANEL.new()

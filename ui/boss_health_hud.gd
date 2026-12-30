@@ -57,7 +57,7 @@ func _ready() -> void:
 		label.add_theme_constant_override("shadow_offset_x",1)
 		label.add_theme_constant_override("shadow_offset_y",1)
 		label.clip_text = true
-	get_viewport().size_changed.connect(_layout)
+	get_viewport().size_changed.connect(_layout.call_deferred)
 	_layout()
 	if is_instance_valid(actor):
 		sync_health(actor.health, actor.max_health, false)
@@ -71,7 +71,19 @@ func sync_health(current: float, maximum: float, animate: bool = true) -> void:
 func _layout() -> void:
 	var viewport := get_viewport().get_visible_rect().size
 	var width := minf(280, viewport.x * 0.62)
-	panel.position = Vector2((viewport.x-width)*0.5,44)
+	var top := 44.0
+	if preload("res://ui/mobile_controls.gd").is_mobile_device():
+		width = minf(190.0, viewport.x * 0.32)
+		var hud := get_tree().get_first_node_in_group("hud") as PlayerHUD
+		if hud != null:
+			var health := hud.health_frame_bounds()
+			var clearance := viewport.x - 2.0 * (health.end.x + 10.0)
+			if clearance >= 138.0:
+				width = minf(width, clearance)
+			else:
+				top = health.end.y + health.size.y * 2.0 + 14.0
+				width = minf(180.0, viewport.x * 0.52)
+	panel.position = Vector2((viewport.x-width)*0.5,top)
 	panel.size = Vector2(width,34)
 	for control in [bar,title,amount]: control.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	title.position = panel.position + Vector2(0,17)

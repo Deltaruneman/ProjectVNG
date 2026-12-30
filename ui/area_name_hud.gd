@@ -13,6 +13,7 @@ var _regions: Array[Node] = []
 var _timer := 0.0
 
 func _ready() -> void:
+	visible = not preload("res://ui/mobile_controls.gd").is_mobile_device()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 28
 	_stage = get_parent()

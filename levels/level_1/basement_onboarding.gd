@@ -11,7 +11,10 @@ const FLOW_REVISION := 5
 const REQUIRED_HITS := 2
 const ACTION_GRACE := 0.45
 const GUARD_SWING_SPEED := 0.55
-enum Lesson { MOVE, JUMP, MELEE, DASH, PARRY, BOOK, CAST, INTERACT, WAVE, DONE, SPIKE, LAVA, SECRET, BAG, REWARD }
+enum Lesson { MOVE, JUMP, MELEE, DASH, PARRY, BOOK, CAST, INTERACT, WAVE, DONE, SPIKE, LAVA, SECRET, BAG, REWARD, RECOVER }
+
+var _practice_injury := false
+var _last_player_hp := 0.0
 
 var step := Lesson.MOVE
 var _stage: Stage
@@ -64,12 +67,17 @@ func setup() -> void:
 	_stage = get_parent().get_parent() as Stage
 	_player = _stage.player
 	_mobile = _player.get_node_or_null("Hud/MobileLayer/MobileControls") as Control
+	if is_instance_valid(_mobile) and _mobile._button_nodes.has("skill_tree"):
+		# A touch may begin and end between two paused tutorial frames.
+		_mobile._button_nodes.skill_tree.pressed.connect(_open_point_book, CONNECT_DEFERRED)
 	_dummy = get_parent().get_node("TrainingDummy")
 	_target_label = _dummy.get_node("TrainingDummyLabel")
 	_gate = get_parent().get_node("Room1/Gates/Exit1")
 	_spawner = $WaveSpawner
 	_enemies = get_parent().get_node("Room1/Enemies")
 	_first_room = get_parent().get_node("Room2")
+	_last_player_hp = _player.health
+	_player.health_changed.connect(_track_practice_health)
 	_player.basic_attack_landed.connect(_on_practice_hit)
 	_player.get_node("Direction/HurtArea3D").hurt.connect(_on_player_hit)
 	_spawner.waves_completed.connect(_on_wave_completed)
@@ -111,6 +119,7 @@ func setup() -> void:
 func _restore_step() -> void:
 	var saved: Dictionary = GameManager.flags.get(STATE_KEY, {})
 	step = int(saved.get("step", Lesson.MOVE))
+	_practice_injury = bool(saved.get("injured", false))
 	_hits = clampi(int(saved.get("hits", 0)), 0, REQUIRED_HITS)
 	var reward: Dictionary = GameManager.flags.get(REWARD_KEY, {})
 	var saved_position: Array = saved.get("reward_position", [])
@@ -121,7 +130,7 @@ func _restore_step() -> void:
 	if _bypassed or step == Lesson.DONE:
 		step = Lesson.DONE
 	elif _claimed_potion():
-		step = Lesson.BAG
+		step = Lesson.RECOVER if step == Lesson.RECOVER else Lesson.BAG
 	elif not reward.is_empty():
 		step = Lesson.REWARD
 	elif step == Lesson.JUMP:
@@ -154,7 +163,7 @@ func _book_open() -> bool:
 
 func _save_state() -> void:
 	GameManager.flags[STATE_KEY] = {
-		"step": step, "hits": _hits, "flow": FLOW_REVISION,
+		"step": step, "hits": _hits, "flow": FLOW_REVISION, "injured": _practice_injury,
 		"reward_position": [_reward_position.x, _reward_position.y, _reward_position.z],
 	}
 	GameManager.save_game()
@@ -192,8 +201,18 @@ func _on_practice_hit(target: EnemyCharacter) -> void:
 	_save_state()
 
 
+func _track_practice_health(current: float, _maximum: float) -> void:
+	if step in [Lesson.CAST, Lesson.PARRY, Lesson.WAVE] and current < _last_player_hp:
+		_practice_injury = true
+	_last_player_hp = current
+
+
 func _on_bag_opened() -> void:
-	if step == Lesson.BAG:
+	if step != Lesson.BAG:
+		return
+	if _practice_injury and _player.health < _player.max_health:
+		_go_to(Lesson.RECOVER)
+	else:
 		_finish()
 
 
@@ -468,8 +487,7 @@ func _update_room_hints(delta: float, playable: bool) -> void:
 		GameManager.flags["b1_wave_mana_hint"] = true
 	if _point_prompt:
 		if Input.is_action_just_pressed("skill_tree"):
-			_close_point_prompt()
-			_player.get_node("Hud/SkillTreeLayer/SkillTree").set_open.call_deferred(true)
+			_open_point_book()
 		elif Input.is_action_just_pressed("ui_accept") or GameManager.is_changing():
 			_close_point_prompt()
 		return
@@ -482,6 +500,13 @@ func _update_room_hints(delta: float, playable: bool) -> void:
 				return
 		_point_prompt = true
 		get_tree().paused = true
+
+
+func _open_point_book() -> void:
+	if not _point_prompt:
+		return
+	_close_point_prompt()
+	_player.get_node("Hud/SkillTreeLayer/SkillTree").set_open.call_deferred(true)
 
 
 func _close_point_prompt() -> void:
@@ -533,6 +558,9 @@ func _process(delta: float) -> void:
 			Lesson.REWARD:
 				if _claimed_potion():
 					_go_to(Lesson.BAG)
+			Lesson.RECOVER:
+				if _player.health >= _player.max_health:
+					_finish()
 			Lesson.DONE:
 				_show_dummy()
 	if step == Lesson.DONE:
@@ -549,8 +577,9 @@ func _draw_guide(delta: float, playable: bool) -> void:
 		Lesson.MELEE: target = _dummy
 		Lesson.CAST, Lesson.PARRY, Lesson.WAVE: target = _sample
 		Lesson.REWARD: target = _chest
+		Lesson.RECOVER: target = get_parent().get_node("Checkpoint_start")
 	_goal.visible = playable and is_instance_valid(target) and not _intro_active
-	_trail.visible = _goal.visible and step == Lesson.MOVE
+	_trail.visible = _goal.visible and step in [Lesson.MOVE, Lesson.RECOVER]
 	_target_label.visible = playable and step == Lesson.MELEE
 	if _goal.visible:
 		_goal.global_position = target.global_position + Vector3.UP * 0.05
@@ -568,6 +597,7 @@ func _draw_guide(delta: float, playable: bool) -> void:
 
 func _update_hud() -> void:
 	var playable := _playable()
+	var mobile := is_instance_valid(_mobile) and _mobile.is_visible_in_tree()
 	var title := ""
 	var hint := ""
 	var action := ""
@@ -575,7 +605,7 @@ func _update_hud() -> void:
 	match step:
 		Lesson.MOVE:
 			title = "Di chuyển"
-			hint = "Theo dấu vàng đến vòng đánh dấu."
+			hint = "Kéo ở góc dưới bên trái để đi theo dấu vàng." if mobile else "Theo dấu vàng đến vòng đánh dấu."
 			action = "move"
 		Lesson.MELEE:
 			title = "Đánh hình nộm"
@@ -611,10 +641,19 @@ func _update_hud() -> void:
 			title = "Xem potion trong túi"
 			hint = "Mở Túi đồ để xem potion vừa nhận."
 			action = "inventory"
+		Lesson.RECOVER:
+			title = "Hồi đầy máu"
+			var stone := get_parent().get_node("Checkpoint_start") as Area3D
+			if stone.overlaps_body(_player):
+				hint = "Tương tác với bia để hồi đầy máu."
+				action = "interact"
+			else:
+				hint = "Theo mũi tên đến bia hồi sinh."
+				action = "move"
 		Lesson.DONE:
 			if _point_prompt:
 				title = "Bạn có điểm nâng"
-				hint = "Bấm nút Sách hoặc Enter để tiếp tục."
+				hint = "Chạm vào Sách để tiếp tục." if mobile else "Bấm nút Sách hoặc Enter để tiếp tục."
 				action = "skill_tree"
 			elif _mana_hint > 0.0:
 				title = "Cạn năng lượng"
@@ -624,7 +663,6 @@ func _update_hud() -> void:
 	var menu_skip := is_practice_active() and (_book_open() or InventoryMenu.is_open)
 	_hud.set_dialogue_mode(in_dialogue, menu_skip)
 	_hud.visible = _point_prompt or menu_skip or in_dialogue or (playable and (is_practice_active() or _mana_hint > 0.0))
-	var mobile := is_instance_valid(_mobile) and _mobile.is_visible_in_tree()
 	var binding := _binding(action, mobile)
 	_hud.present(is_practice_active(), title, hint, "", binding,
 		not action.is_empty() and action != "move" and Input.is_action_pressed(action),

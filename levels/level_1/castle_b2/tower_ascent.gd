@@ -7,10 +7,12 @@ extends InteractiveArea3D
 @export var required_clear_flag := "castle_b2_cleared"
 var _ascending := true
 var _was_climbing := false
-var _trip_ascending := true
 var _actor: Player
 var _active_elapsed := 0.0
-var _status: Label
+var _hidden_layers: Array[CanvasLayer] = []
+var _hidden_clouds: Array[GridMap] = []
+var _lit_sprites: Array[Sprite3D] = []
+var _fill: OmniLight3D
 
 func _ready() -> void:
 	if is_instance_valid(route_points):
@@ -19,24 +21,62 @@ func _ready() -> void:
 			if point is Marker3D: route.append(point.global_position)
 	super._ready()
 	interacted.connect(_climb)
-	var layer := CanvasLayer.new()
-	layer.layer = 32
-	add_child(layer)
-	_status = Label.new()
-	_status.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
-	_status.add_theme_font_size_override("font_size",8)
-	_status.add_theme_color_override("font_outline_color",Color.BLACK)
-	_status.add_theme_constant_override("outline_size",2)
-	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_status.hide()
-	layer.add_child(_status)
-	get_viewport().size_changed.connect(_layout)
-	_layout()
+	_fill = OmniLight3D.new()
+	_fill.light_color = Color("c2e2ff")
+	_fill.omni_range = 9.0
+	_fill.light_energy = 1.1
+	_fill.hide()
+	add_child(_fill)
 
-func _layout() -> void:
-	_status.position = Vector2(0,60)
-	_status.size.x = get_viewport().get_visible_rect().size.x
+
+func _begin_view() -> void:
+	var hud := _actor.get_node("Hud")
+	var layers := hud.find_children("*", "CanvasLayer", true, false)
+	layers.append(hud)
+	for path in ["MiniMapHUD", "AreaNameHUD", "RouteGuide/ObjectiveHUD", "WorldCycle/ClockHUD"]:
+		var overlay := get_parent().get_node_or_null(path)
+		if overlay is CanvasLayer:
+			layers.append(overlay)
+	for layer: CanvasLayer in layers:
+		if layer.visible and layer.name != "SkillTreeLayer":
+			_hidden_layers.append(layer)
+			layer.hide()
+	# Only the decorative banks beneath the flights intersect the moving camera.
+	for cloud: GridMap in get_parent().get_node("TowerFlights").find_children("CloudBed", "GridMap", true, false):
+		if cloud.visible:
+			_hidden_clouds.append(cloud)
+			cloud.hide()
+	# The rotating camera can put the billboard normal opposite the fixed sun.
+	for path in ["Sprite3D", "Direction/Blade/Sprite3D"]:
+		var sprite := _actor.get_node_or_null(path) as Sprite3D
+		if sprite != null and sprite.shaded:
+			_lit_sprites.append(sprite)
+			sprite.shaded = false
+	_fill.global_position = _actor.global_position + Vector3.UP * 3.0
+	_fill.show()
+
+
+func _end_view() -> void:
+	for layer in _hidden_layers:
+		if is_instance_valid(layer):
+			layer.show()
+	_hidden_layers.clear()
+	for cloud in _hidden_clouds:
+		if is_instance_valid(cloud):
+			cloud.show()
+	_hidden_clouds.clear()
+	for sprite in _lit_sprites:
+		if is_instance_valid(sprite):
+			sprite.shaded = true
+	_lit_sprites.clear()
+	_fill.hide()
+
+
+func _input(event: InputEvent) -> void:
+	if _was_climbing and event is InputEventScreenTouch and event.pressed and is_instance_valid(_actor):
+		_actor.stop_automatic_stairs()
+		get_viewport().set_input_as_handled()
+
 
 func _player() -> Player:
 	return get_tree().get_first_node_in_group("player") as Player
@@ -74,7 +114,8 @@ func _process(_delta: float) -> void:
 	var eligible := _someone_can_interact()
 	_prompt.visible = eligible
 	_prompt.font_size = 25
-	_prompt.text = "F: Lên đỉnh tháp (~30 giây)" if _ascending else "F: Xuống tháp (~30 giây)"
+	var key := "DÙNG" if preload("res://ui/mobile_controls.gd").is_mobile_device() else GameSettings.primary_binding_text("interact")
+	_prompt.text = key + (" · Lên đỉnh tháp (~30 giây)" if _ascending else " · Xuống tháp (~30 giây)")
 	if eligible:
 		var actor := _player()
 		_prompt.global_position = actor.global_position+Vector3.UP*2.5
@@ -98,21 +139,16 @@ func _climb() -> void:
 	if actor.start_automatic_stairs(remaining,false,duration_seconds*fraction):
 		_actor = actor
 		_was_climbing = true
-		_trip_ascending = _ascending
+		_begin_view()
 		_active_elapsed = 0
 		_prompt.hide()
 
 func _physics_process(delta: float) -> void:
-	if not _was_climbing or not is_instance_valid(_actor):
-		_status.hide()
+	if not _was_climbing:
 		return
-	if _actor.is_climbing_stairs():
+	if is_instance_valid(_actor) and _actor.is_climbing_stairs():
 		_active_elapsed += delta
-		_status.show()
-		_status.text = ("Đang lên tháp" if _ascending else "Đang xuống tháp")+" · F / di chuyển để dừng"
+		_fill.global_position = _actor.global_position + Vector3.UP * 3.0
 		return
 	_was_climbing = false
-	_status.hide()
-	if _trip_ascending and _actor.health > 0 and _actor.global_position.distance_to(route[-1]) < 0.9 and not GameManager.is_changing():
-		# Finishing the route only reaches the landing.
-		_status.text = "Đã tới cổng mây · Tiến vào màn sương"
+	_end_view()

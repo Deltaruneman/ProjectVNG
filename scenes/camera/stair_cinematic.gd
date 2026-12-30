@@ -11,7 +11,6 @@ var _layer: CanvasLayer
 var _frame: AscentFrame
 var _grade: ColorRect
 var _material: ShaderMaterial
-var _title: Label
 
 class AscentFrame extends Control:
 	var strength := 0.0
@@ -81,16 +80,6 @@ void fragment() {
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_layer.add_child(_frame)
-	_title = Label.new()
-	_title.text = "BƯỚC QUA GIỚI HẠN"
-	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.add_theme_font_override("font", preload("res://ui/pixel_theme.gd").font())
-	_title.add_theme_font_size_override("font_size", 13)
-	_title.add_theme_color_override("font_color", Color("d2ffb9"))
-	_title.add_theme_color_override("font_outline_color", Color("061e1b"))
-	_title.add_theme_constant_override("outline_size", 3)
-	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_layer.add_child(_title)
 	_layer.hide()
 	_world.hide()
 
@@ -144,7 +133,4 @@ func _process(delta: float) -> void:
 	_frame.age = _age
 	_frame.size = get_viewport().get_visible_rect().size
 	_grade.size = _frame.size
-	_title.position = Vector2(0, _frame.size.y * 0.14)
-	_title.size.x = _frame.size.x
-	_title.modulate.a = strength * (1.0 - smoothstep(1.4, 3.0, _age))
 	_frame.queue_redraw()

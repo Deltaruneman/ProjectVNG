@@ -220,7 +220,7 @@ func _on_toggle_hover(entered: bool) -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if visible and MODEL.tutorial_complete() and event.is_action_pressed("mini_map") and not event.is_echo():
+	if is_visible_in_tree() and MODEL.tutorial_complete() and event.is_action_pressed("mini_map") and not event.is_echo():
 		_toggle_map()
 		get_viewport().set_input_as_handled()
 	elif expanded and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:

@@ -403,7 +403,7 @@ func _decorate_castle_b2_ascent(stage: Node3D) -> void:
 		if pt.distance_to(last_at) < 11.5:
 			continue
 		var side := -1.0 if (placed % 2) == 0 else 1.0
-		var pos := pt + Vector3(side * 2.2, 0.0, 0.0)
+		var pos := pt + Vector3(0.0, 0.0, 2.2) if i == 1 else pt + Vector3(side * 2.2, 0.0, 0.0)
 		var key: String = keys[placed % keys.size()]
 		_cutout(beacon_root, key, _fixture_width(key), beacon_root.to_local(pos))
 		last_at = pt

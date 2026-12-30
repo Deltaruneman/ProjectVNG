@@ -4,14 +4,14 @@ const ART := preload("res://ui/pixel_theme.gd")
 var _content: MarginContainer
 var _height_floor := 212.0
 
-func configure(item_name: String, artwork: Texture2D, category: String, stats: String, price: int, selling: bool, affordable: bool, count: int, cost_caption: String = "", action_caption: String = "", compact := false) -> void:
+func configure(item_name: String, artwork: Texture2D, category: String, stats: String, price: int, selling: bool, affordable: bool, count: int, cost_caption: String = "", action_caption: String = "", compact := false, touch_trade := false) -> void:
 	# Preserve a native accessible button caption; the authored child labels render it.
 	text = item_name
 	clip_text = true
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color", "font_hover_pressed_color"]:
 		add_theme_color_override(state, Color.TRANSPARENT)
 	add_theme_constant_override("outline_size", 0)
-	_height_floor = 150.0 if compact else 212.0
+	_height_floor = 112.0 if touch_trade else (150.0 if compact else 212.0)
 	custom_minimum_size = Vector2(0, _height_floor)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -30,7 +30,8 @@ func configure(item_name: String, artwork: Texture2D, category: String, stats: S
 	column.add_theme_constant_override("separation", 2 if compact else 3)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(column)
-	line(column, category.to_upper(), 12, ART.GOLD)
+	if not touch_trade:
+		line(column, category.to_upper(), 12, ART.GOLD)
 	var image := TextureRect.new()
 	image.name = "ItemArtwork"
 	image.texture = artwork
@@ -41,6 +42,11 @@ func configure(item_name: String, artwork: Texture2D, category: String, stats: S
 	column.add_child(image)
 	var caption := line(column, item_name, 16 if compact else 18, ART.LIGHT)
 	caption.name = "ItemName"
+	if touch_trade:
+		caption.max_lines_visible = 1
+		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		line(column, ("+%d Vàng" if selling else "%d Vàng") % price, 16, ART.GOLD if affordable else Color("f49186"))
+		return
 	var effect := line(column, stats if not stats.is_empty() else "Xem mô tả vật phẩm", 12 if compact else 14, Color("efc697"))
 	effect.max_lines_visible = 2
 	effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

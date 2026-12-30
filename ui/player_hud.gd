@@ -1069,7 +1069,7 @@ func _refresh_skill_bar() -> void:
 	var id := powers.equipped()
 	var core = player.orbit_core if id == "orbit" else (player.astral_power if id == "astral" else player.time_core)
 	var shared_cd := powers.cooldown(player)
-	_core_badge.visible = not id.is_empty() and core.unlocked() and not _skill_tree_is_open
+	_core_badge.visible = not _using_mobile_hud and not id.is_empty() and core.unlocked() and not _skill_tree_is_open
 	if _core_badge.visible:
 		var badge_anchor := _mana_meter if _mana_meter != null else (_bar as Control)
 		var badge_y := (badge_anchor.position.y + badge_anchor.size.y + (16.0 if _rage_ready_label != null and _rage_ready_label.visible else 4.0)) if not _using_mobile_hud else (badge_anchor.position.y + badge_anchor.size.y + 34.0)
@@ -1174,6 +1174,14 @@ func _slot_input_action(index: int) -> String:
 
 ## Share the PC HUD's resolved art and cooldowns; mobile never duplicates skill rules.
 func get_mobile_action_presentation(action: String) -> Dictionary:
+	if action == "core_of_time" and _player is Player:
+		var powers := preload("res://scripts/divine_powers.gd")
+		var id := powers.equipped()
+		if id.is_empty():
+			return {}
+		var cooldown := powers.cooldown(_player)
+		return {"icon": powers.DATA[id].icon, "cooldown": str(ceili(cooldown)) if cooldown > 0.0 else "",
+			"dim": powers.busy(_player) or _player.stamina < powers.DATA[id].cost}
 	var lookup := "defend" if action == "parry" else action
 	var index := ["active_skill_1", "active_skill_2", "ultimate", "dash", "defend"].find(lookup)
 	if index >= 0 and _skill_slot_icons.size() > index:

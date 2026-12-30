@@ -123,6 +123,7 @@ func _build() -> void:
 	var hint_margin := Control.new()
 	hint_margin.custom_minimum_size = Vector2(16, 0)
 	shortcut_hint.add_child(hint_margin)
+	shortcut_hint.visible = not preload("res://ui/mobile_controls.gd").is_mobile_device()
 	for shortcut in [["B", "Túi đồ"], ["Esc", "Đóng túi"]]:
 		var group := HBoxContainer.new()
 		group.add_theme_constant_override("separation", 4)
@@ -473,8 +474,10 @@ func _build_loadout() -> void:
 			heading_row.alignment = BoxContainer.ALIGNMENT_CENTER
 			heading_row.custom_minimum_size.y = 28
 			box.add_child(heading_row)
-			heading_row.add_child(_label("Tiêu hao" if slot == "consumable" else str(CATALOG.SLOTS[slot]).replace(" · Q", ""), 12))
-			if slot == "consumable":
+			var mobile := preload("res://ui/mobile_controls.gd").is_mobile_device()
+			var consumable := "Vật tiêu hao" if mobile else "Tiêu hao"
+			heading_row.add_child(_label(consumable if slot == "consumable" else str(CATALOG.SLOTS[slot]).replace(" · Q", ""), 12))
+			if slot == "consumable" and not mobile:
 				_key_chip(heading_row, "Q")
 			var uid := str(GameManager.inventory.equipped.get(slot, ""))
 			if GameManager.inventory.items.has(uid):

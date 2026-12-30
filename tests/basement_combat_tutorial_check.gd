@@ -156,11 +156,28 @@ func run() -> void:
 	check(shown.z > shown.x and shown.w > shown.y and shown.x > 0.0, "Bag spotlight leaves the right-side receipt lit")
 	await capture("15B-inventory")
 	await key(KEY_B, 2)
-	check(lesson.step == 9 and lesson._gate.is_open and manager.flags.get("bsm1_room1"), "B opens bag and unlocks exit")
+	var needs_heal: bool = actor.health < actor.max_health
+	if needs_heal:
+		check(lesson.step == 15 and not lesson._gate.is_open, "injured player gets a final recovery step")
+	else:
+		check(lesson.step == 9 and lesson._gate.is_open and manager.flags.get("bsm1_room1"), "full health skips recovery")
 	if root.get_node("InventoryMenu").is_open:
 		root.get_node("InventoryMenu").close_menu()
 	await until(func(): return not paused, 160)
-	await until(func(): return not is_instance_valid(chest_receipt), 120)
+	if needs_heal:
+		await ticks(6)
+		var stone := stage.get_node("B1/Checkpoint_start")
+		check(lesson._trail.visible and lesson._hud._target_arrow.visible and lesson._goal.global_position.distance_to(stone.global_position) < 0.1, "route to checkpoint")
+		await capture("17-recovery")
+		await place(stone.global_position + Vector3.BACK * 0.9)
+		await ticks(12)
+		if actor.health < actor.max_health:
+			await press_f()
+		await ticks(8)
+		check(actor.health == actor.max_health and lesson.step == 9 and lesson._gate.is_open, "checkpoint heals and opens exit")
+	for frame in 120:
+		if not is_instance_valid(chest_receipt): break
+		await ticks(1)
 	check(not is_instance_valid(chest_receipt), "extended receipt still dismisses")
 	await exercise_shared_receipts()
 	check(stage.get_node("RouteGuide").current_target.name == "Main1", "route points to first wave room")
@@ -191,9 +208,20 @@ func run() -> void:
 	await until(func(): return lesson._point_prompt, 420)
 	check(lesson._point_prompt and paused and manager.player_level == 2 and manager.skill_points > 0, "earned point after first wave pauses for Book cue")
 	check(room.wave_spawner._active_wave == 0, "Book prompt pauses in the gap before the second wave")
+	await ticks(3)
 	await capture("15C-points")
-	await key(KEY_T, 2)
-	check(not lesson._point_prompt and manager.flags.get("b1_wave_point_hint", false), "T dismisses point hint")
+	if lesson._mobile.visible:
+		var book_button = lesson._mobile._button_nodes.skill_tree
+		check(book_button.is_visible_in_tree(), "book remains tappable in paused lesson")
+		for pressed in [true, false]:
+			var tap := InputEventScreenTouch.new()
+			tap.pressed = pressed
+			tap.position = lesson._mobile._button_centers.skill_tree
+			root.push_input(tap, true)
+			await ticks(3)
+	else:
+		await key(KEY_T, 2)
+	check(not lesson._point_prompt and manager.flags.get("b1_wave_point_hint", false) and tree._is_open, "Book dismisses point hint")
 	tree.set_open(false)
 	await ticks(50)
 	manager.continue_game()

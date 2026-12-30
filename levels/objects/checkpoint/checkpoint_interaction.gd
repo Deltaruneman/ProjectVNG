@@ -33,7 +33,7 @@ func _ready() -> void:
 
 
 func _refresh_prompt() -> void:
-	var key := GameSettings.primary_binding_text(interact_input_action)
+	var key := "DÙNG" if preload("res://ui/mobile_controls.gd").is_mobile_device() else GameSettings.primary_binding_text(interact_input_action)
 	_prompt.text = "%s · Lưu và hồi máu" % key
 	if is_instance_valid(_stage) and GameManager.is_checkpoint_reference(_stage.scene_file_path, id):
 		_prompt.text = "%s · Hồi máu" % key

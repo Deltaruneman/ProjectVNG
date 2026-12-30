@@ -5,7 +5,7 @@ const JOYSTICK_BACKGROUND_PATH := "res://assets/ui/mobile_arcana_v1/joystick-bas
 const JOYSTICK_HANDLE_PATH := "res://assets/ui/mobile_arcana_v1/joystick-handle.png"
 const BUTTON_NORMAL_PATH := "res://assets/ui/mobile_arcana_v1/button-normal.png"
 const BUTTON_PRESSED_PATH := "res://assets/ui/mobile_arcana_v1/button-pressed.png"
-const JOYSTICK_DIAMETER := 100.0
+const JOYSTICK_DIAMETER := 76.0
 const JOYSTICK_DEADZONE := 0.12
 const ATTACK_AIM_DEADZONE := 0.3
 const FARM_CONTROLLER_PATH := "res://levels/sketch/farm_controller.gd"
@@ -20,6 +20,7 @@ const ACTION_BUTTONS := [
 	{"action": "active_skill_1", "label": "Z", "size": 44.0, "group": "skills", "column": 0},
 	{"action": "active_skill_2", "label": "X", "size": 44.0, "group": "skills", "column": 1},
 	{"action": "ultimate", "label": "C", "size": 48.0, "group": "skills", "column": 2},
+	{"action": "core_of_time", "label": "THẦN LỰC", "size": 43.0, "group": "skills", "column": 3},
 	{"action": "interact", "label": "DÙNG", "size": 40.0, "group": "context", "column": 0},
 	{"action": "carry", "label": "MANG", "size": 40.0, "group": "context", "column": 1},
 	{"action": "attack", "label": "ĐÁNH", "size": 66.0, "group": "combat", "column": 0},
@@ -115,7 +116,10 @@ func _input(event: InputEvent) -> void:
 			if touch.index == _aim_touch_index:
 				_aim_touch_index = -1
 			return
-		if _joystick_touch_index == -1 and _joystick_zone.get_global_rect().has_point(touch.position):
+		if _joystick_touch_index == -1 and touch.position.x < size.x * 0.42 \
+				and touch.position.y > size.y * 0.38 and not _is_on_control_button(touch.position):
+			_joystick_zone.global_position = touch.position - _joystick_zone.size * 0.5
+			_joystick_zone.show()
 			_joystick_touch_index = touch.index
 			_set_joystick_from_local(touch.position - _joystick_zone.global_position)
 			get_viewport().set_input_as_handled()
@@ -213,12 +217,22 @@ func _create_joystick() -> void:
 	var background := TextureRect.new()
 	background.name = "Background"
 	background.texture = _base_texture
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	background.stretch_mode = TextureRect.STRETCH_SCALE
-	background.modulate = Color(1.0, 1.0, 1.0, 0.72)
+	background.self_modulate = Color(1.0, 1.0, 1.0, 0.84)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_joystick_zone.add_child(background)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_joystick_zone.modulate.a = 0.62
+	background.draw.connect(func() -> void:
+		var radius := background.size.x * 0.5
+		for i in 8:
+			var axis := Vector2.RIGHT.rotated(i * TAU / 8.0)
+			var point := background.size * 0.5 + axis * radius * 0.84
+			var wing := axis.orthogonal() * radius * 0.10
+			var base := point - axis * radius * 0.13
+			background.draw_colored_polygon(PackedVector2Array([point, base + wing, base - wing]), Color("ffda93"))
+	)
 
 	_joystick_handle = TextureRect.new()
 	_joystick_handle.name = "Handle"
@@ -333,7 +347,7 @@ func set_tutorial_action(action: String) -> void:
 func _refresh_tutorial_highlight(available: bool) -> void:
 	if _tutorial_highlight == null:
 		return
-	var is_move := _tutorial_action == "move"
+	var is_move := _tutorial_action == "move" and _joystick_touch_index != -1
 	var button := _button_nodes.get(_tutorial_action) as TouchScreenButton
 	_tutorial_highlight.visible = available and (is_move or (button != null and button.visible))
 	if not _tutorial_highlight.visible:
@@ -386,6 +400,8 @@ func _layout_controls() -> void:
 	var bottom_band := 54.0 * ui_scale if portrait else 0.0
 	var attack_center := viewport_size - Vector2(42.0 * ui_scale, 55.0 * ui_scale + bottom_band)
 	var dock_center := Vector2(viewport_size.x * 0.5, viewport_size.y - 22.0 * ui_scale)
+	if not portrait:
+		dock_center.x = minf(dock_center.x, attack_center.x - 240.0 * ui_scale)
 	var joystick_diameter := JOYSTICK_DIAMETER * ui_scale
 	_joystick_zone.size = Vector2.ONE * joystick_diameter
 	_joystick_zone.position = Vector2(12.0 * ui_scale, viewport_size.y - joystick_diameter - 25.0 * ui_scale - bottom_band)
@@ -404,7 +420,7 @@ func _layout_controls() -> void:
 			"skills":
 				# MOBA arc: skill 1 left of ATK, skill 2 upper-left, ultimate
 				# at the top. Keep the equipped skills close to the right thumb.
-				var arc_offsets := [Vector2(-80, -46), Vector2(-55, -105), Vector2(5, -124), Vector2(-129, -36)]
+				var arc_offsets := [Vector2(-80, -46), Vector2(-55, -105), Vector2(5, -124), Vector2(-13, -62)]
 				center = attack_center + arc_offsets[column] * ui_scale
 			"context":
 				center = Vector2(viewport_size.x * 0.5, viewport_size.y - (262.0 + 50.0 * column if portrait else 76.0 + 50.0 * column) * ui_scale)
@@ -412,7 +428,7 @@ func _layout_controls() -> void:
 				match action:
 					"attack": center = attack_center
 					"dash": center = attack_center + Vector2(-67, 29) * ui_scale
-					"defend": center = attack_center + Vector2(-126, -94) * ui_scale
+					"defend": center = attack_center + Vector2(-115, 29) * ui_scale
 		var button := _button_nodes[action] as TouchScreenButton
 		button.position = center - Vector2.ONE * button_size * 0.5
 		button.scale = Vector2.ONE * (button_size / maxf(float(_button_texture.get_width()) if _button_texture != null else 1.0, 1.0))
@@ -449,10 +465,15 @@ func _refresh_button_visuals() -> void:
 		if not _button_centers.has(action):
 			continue
 		var data: Dictionary = _presentation_hud.call("get_mobile_action_presentation", action)
-		var presentation := [data, _button_nodes[action].visible, _tutorial_action == action]
+		var pressed: bool = _repeat_attack_held if action == "attack" else _button_nodes[action].is_pressed()
+		var presentation := [data, _button_nodes[action].visible, _tutorial_action == action, pressed]
 		if _button_presentations.get(action) == presentation:
 			continue
 		_button_presentations[action] = presentation
+		var highlight := pressed or _tutorial_action == action
+		_button_nodes[action].modulate.a = 0.86 if highlight else 0.43
+		_button_labels[action].modulate.a = 1.0 if highlight else 0.76
+		_button_badges[action].modulate.a = 1.0 if highlight else 0.76
 		var center: Vector2 = _button_centers[action]
 		var diameter := float(_button_sizes[action])
 		var icon := _button_icons[action] as TextureRect
@@ -464,6 +485,7 @@ func _refresh_button_visuals() -> void:
 		icon.position = center - icon.size * 0.5 - Vector2(0.0, diameter * 0.08)
 		var cooldown := str(data.get("cooldown", ""))
 		icon.modulate = Color(0.45, 0.38, 0.5) if not cooldown.is_empty() or bool(data.get("dim", false)) else Color.WHITE
+		icon.modulate.a = 1.0 if highlight else 0.72
 		icon.visible = _button_nodes[action].visible and icon.texture != null
 		var label := _button_labels[action] as Label
 		label.visible = _button_nodes[action].visible and action not in ["inventory", "skill_tree"]
@@ -511,12 +533,14 @@ func _update_joystick_handle() -> void:
 
 func _reset_joystick() -> void:
 	_joystick_touch_index = -1
+	if _joystick_zone != null:
+		_joystick_zone.hide()
 	_joystick_vector = Vector2.ZERO
 	_update_joystick_handle()
 
 
 func _is_on_control_button(point: Vector2) -> bool:
-	if _joystick_zone.get_global_rect().has_point(point):
+	if _joystick_zone.visible and _joystick_zone.get_global_rect().has_point(point):
 		return true
 	for action in _button_centers:
 		if not _button_nodes[action].visible:
@@ -638,14 +662,19 @@ func _refresh_controls() -> void:
 	var available := _mobile_combat_available()
 	var context := _context_actions_available() if available else {"interact": false, "carry": false}
 	if _joystick_zone != null:
-		_joystick_zone.visible = available
+		_joystick_zone.visible = available and _joystick_touch_index != -1
 	if _more_button != null:
 		_more_button.visible = available
 		_more_label.visible = available
+		_more_button.modulate.a = 0.86 if _more_button.is_pressed() else 0.43
+		_more_label.modulate.a = 0.76
 	for action: String in _button_nodes:
-		# Utility panels remain tappable while gameplay is blocked, except under the map.
-		var utility := not _map_captures_touch and is_visible_in_tree() and _has_focus and action in ["inventory", "skill_tree"]
-		var enabled := (available and (_more_expanded or _is_primary_action(action))) or utility
+		var enabled := available and (_more_expanded or _is_primary_action(action))
+		# B1 pauses between waves until the player acknowledges the book cue.
+		if action == "skill_tree" and _tutorial_action == action and get_tree().paused:
+			enabled = _has_focus and is_visible_in_tree() and not _map_captures_touch
+		if action == "core_of_time":
+			enabled = available and not preload("res://scripts/divine_powers.gd").equipped().is_empty()
 		if action in ["interact", "carry"]:
 			enabled = available and bool(context[action])
 		_button_nodes[action].visible = enabled

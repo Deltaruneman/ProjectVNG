@@ -669,6 +669,7 @@ func _build() -> void:
 
 	var drag_handle := Control.new()
 	drag_handle.name = "BookDragHandle"
+	drag_handle.visible = not preload("res://ui/mobile_controls.gd").is_mobile_device()
 	drag_handle.position = Vector2(100, 316)
 	drag_handle.size = Vector2(880, 38)
 	drag_handle.mouse_default_cursor_shape = Control.CURSOR_MOVE
@@ -944,7 +945,7 @@ func _stack_pages(stacked: bool) -> void:
 	var right := _page_content.get_node("RightPage") as VBoxContainer
 	_portrait_paper.visible = stacked
 	_folio.stacked = stacked
-	_page_content.get_node("BookDragHandle").visible = not stacked
+	_page_content.get_node("BookDragHandle").visible = not stacked and not preload("res://ui/mobile_controls.gd").is_mobile_device()
 	_book_art.visible = not stacked
 	_page_number.visible = not stacked
 	_folio_hint.visible = not stacked and not preload("res://ui/mobile_controls.gd").is_mobile_device()
@@ -977,6 +978,9 @@ func _layout_book() -> void:
 			var fit_page := minf(safe.size.x / _portrait_paper.size.x, safe.size.y / _portrait_paper.size.y)
 			_book_body.scale = Vector2.ONE * fit_page
 			_book_body.position = safe.get_center() - BOOK_PIVOT
+			if preload("res://ui/mobile_controls.gd").is_mobile_device():
+				_book_close.size = _book_close.get_combined_minimum_size()
+				_book_close.position = Vector2(safe.end.x - _book_close.size.x, safe.position.y)
 			return
 	var close_size := _book_close.get_combined_minimum_size()
 	var gutter := close_size.x + 8.0
@@ -1012,7 +1016,7 @@ func _layout_book() -> void:
 func _sync_book_close() -> void:
 	if is_instance_valid(_book_close):
 		_book_close.visible = _is_open and not _transitioning and not _guided_tutorial_active \
-			and _tab != "arcana" and not _reset_shade.visible and not _portrait_paper.visible
+			and _tab != "arcana" and not _reset_shade.visible and (not _portrait_paper.visible or preload("res://ui/mobile_controls.gd").is_mobile_device())
 
 
 func _refresh() -> void:
@@ -1617,7 +1621,7 @@ func _progress_style(color: Color) -> StyleBoxFlat:
 
 
 func _on_book_drag_input(event: InputEvent) -> void:
-	if _transitioning or not _is_open:
+	if _transitioning or not _is_open or preload("res://ui/mobile_controls.gd").is_mobile_device():
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_book_dragging = event.pressed

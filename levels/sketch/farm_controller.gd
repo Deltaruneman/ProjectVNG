@@ -33,6 +33,7 @@ const RECIPES := {
 	"venom_potion": ["cucumber", "spinach"],
 }
 const ART := preload("res://ui/pixel_theme.gd")
+const MOBILE := preload("res://ui/mobile_controls.gd")
 const MERCHANT_CARD := preload("res://ui/merchant_card.gd")
 const ITEM_CATALOG := preload("res://scripts/item_catalog.gd")
 @export var plots_path: NodePath = NodePath("../Markers")
@@ -46,6 +47,10 @@ var trade_notice := ""
 var trade_mode := "buy"
 var trade_tabs: HBoxContainer
 var scroll: ScrollContainer
+var _trade_finger := -1
+var _trade_origin := Vector2.ZERO
+var _trade_scroll_start := 0
+var _trade_dragged := false
 var close_button: Button
 var shop_close: Button
 var data: Dictionary
@@ -358,8 +363,6 @@ func _make_ui() -> void:
 	choices = GridContainer.new()
 	choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	choices.columns = 1
-	choices.add_theme_constant_override("h_separation", 10)
-	choices.add_theme_constant_override("v_separation", 10)
 	content.add_child(choices)
 	_build_shop_detail()
 	shop_wallet = Label.new()
@@ -407,6 +410,9 @@ func _layout_ui() -> void:
 		sell_dialog.size = Vector2(minf(480, ui_root.size.x - 48), 156)
 		sell_dialog.position = (ui_root.size - sell_dialog.size) * 0.5
 	shop_body.vertical = not trading or portrait
+	var gap := 22 if menu_page == "trade" and MOBILE.is_mobile_device() else 10
+	choices.add_theme_constant_override("h_separation", gap)
+	choices.add_theme_constant_override("v_separation", gap)
 	choices.columns = (2 if portrait or menu_page == "shop" else 3) if trading else 1
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER if menu_page == "shop" else ScrollContainer.SCROLL_MODE_AUTO
 	# ScrollContainer must reserve actual width for the one-column plot menu.
@@ -487,7 +493,7 @@ func _shop_card(id: String, definition: String, price: int, selling: bool, count
 	var category := str(ITEM_CATALOG.SLOTS.get(str(info.get("slot", "")), "Vật phẩm"))
 	var stats := str(info.get("short_stats", info.get("effect", "")))
 	if str(info.get("slot", "")) == "consumable": stats = str(info.get("description", "")).get_slice(".", 0)
-	card.configure(str(info.name), _equipment_texture(definition), category, stats, price, selling, available, count)
+	card.configure(str(info.name), _equipment_texture(definition), category, stats, price, selling, available, count, "", "", false, MOBILE.is_mobile_device())
 	card.disabled = not available
 	choices.add_child(card)
 	card.mouse_entered.connect(_preview_shop_item.bind(id, price, selling, count))
@@ -662,7 +668,50 @@ func _nearest() -> Node3D:
 			nearest = node
 	return nearest
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_trade_finger = -1
+
+
+# Capture above Button so a swipe starting on artwork never opens a purchase.
+func _trade_touch(event: InputEvent) -> bool:
+	if not (event is InputEventScreenTouch or event is InputEventScreenDrag):
+		return false
+	var local: Vector2 = scroll.get_global_transform_with_canvas().affine_inverse() * event.position
+	if event is InputEventScreenTouch and event.pressed and not event.canceled:
+		if not Rect2(Vector2.ZERO, scroll.size).has_point(local):
+			return false
+		if _trade_finger == -1:
+			_trade_finger = event.index
+			_trade_origin = local
+			_trade_scroll_start = scroll.scroll_vertical
+			_trade_dragged = false
+		return true
+	if event.index != _trade_finger:
+		return false
+	var offset := local - _trade_origin
+	_trade_dragged = _trade_dragged or offset.length() > 10.0
+	if event is InputEventScreenDrag:
+		if _trade_dragged:
+			scroll.scroll_vertical = _trade_scroll_start - roundi(offset.y)
+		return true
+	_trade_finger = -1
+	if not event.canceled and not _trade_dragged and Rect2(Vector2.ZERO, scroll.size).has_point(local):
+		for card in choices.get_children():
+			if card is Button and card.is_visible_in_tree():
+				var point: Vector2 = card.get_global_transform_with_canvas().affine_inverse() * event.position
+				if Rect2(Vector2.ZERO, card.size).has_point(point):
+					card.mouse_entered.emit()
+					if not card.disabled:
+						card.pressed.emit()
+					break
+	return true
+
+
 func _input(event: InputEvent) -> void:
+	if opened and menu_page == "trade" and not sell_modal.visible and MOBILE.is_mobile_device() and _trade_touch(event):
+		get_viewport().set_input_as_handled()
+		return
 	# F opens the merchant. Once the shop is up, selection uses click or ui_accept.
 	if opened and (menu_page == "trade" or sell_modal.visible) and event.is_action("interact"):
 		get_viewport().set_input_as_handled()
@@ -811,6 +860,7 @@ func _close() -> void:
 	if not opened:
 		return
 	opened = false
+	_trade_finger = -1
 	_cancel_sell()
 	if is_instance_valid(timing):
 		timing.running = false
@@ -846,6 +896,7 @@ func _refresh_menu() -> void:
 	close_button.text = "Quay lại · Esc" if menu_page in ["shop", "trade"] else "Đóng · Esc"
 	close_button.focus_neighbor_top = NodePath()
 	close_button.focus_neighbor_bottom = NodePath()
+	_trade_finger = -1
 	scroll.scroll_vertical = 0
 	trade_tabs.visible = menu_page == "trade"
 	for tab: Button in trade_tabs.get_children():
@@ -871,6 +922,10 @@ func _build_item_trade() -> void:
 	title.text = merchant_title.to_upper()
 	shop_wallet.text = "VÍ VÀNG   %d" % GameManager.gold
 	shop_notice.text = trade_notice if not trade_notice.is_empty() else ("Chọn thẻ để mua 1 món · Rê chuột / phím hướng để xem" if trade_mode == "buy" else "Chọn thẻ để bán 1 món · Đồ đang trang bị được giữ lại")
+	if MOBILE.is_mobile_device() and trade_notice.is_empty():
+		shop_notice.text = "Vuốt để xem thêm · Chạm một món để xác nhận mua hoặc bán"
+	if MOBILE.is_mobile_device():
+		close_button.text = "Quay lại"
 	shop_notice.add_theme_color_override("font_color", ART.GREEN if not trade_notice.is_empty() else ART.MUTED)
 	shop_item_name.text = ""
 	if trade_mode == "buy":
