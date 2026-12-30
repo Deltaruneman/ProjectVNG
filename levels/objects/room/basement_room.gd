@@ -41,6 +41,7 @@ var night_at_entry := false
 
 
 func _ready() -> void:
+	add_to_group(&"world_cycle_rooms")
 	# Classify before restored enemies are removed; secret/puzzle chests use their own flow.
 	_boss_encounter = preload("res://scripts/boss_catalog.gd").room_has_boss(self)
 	if clear_flag.is_empty():

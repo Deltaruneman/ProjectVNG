@@ -91,8 +91,7 @@ func attack() -> void:
 	if ranged:
 		if not can_cast_at(found_player, attack_range):
 			return
-		var bullet := BULLET_SCENE.instantiate() as RigidBody3D
-		get_tree().current_scene.add_child(bullet)
+		var bullet := preload("res://scenes/enemies/skeleton/skeleton_bullet.gd").spawn(get_tree().current_scene, BULLET_SCENE)
 		bullet.global_position = global_position + Vector3.UP * 0.7
 		bullet.linear_velocity = bullet.global_position.direction_to(attack_target) * 7.0 * projectile_speed_scale
 		bullet.get_node("HitArea3D").damage = basic_attack_damage()

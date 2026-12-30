@@ -137,8 +137,8 @@ func _refresh_indicator(data: Dictionary) -> void:
 	var phase := "ĐÊM" if bool(data.night) else "NGÀY"
 	var next := "ngày" if bool(data.night) else "đêm"
 	var detail := "Sang %s sau %02d:%02d" % [next, seconds / 60, seconds % 60]
-	for node in stage.find_children("*", "Node3D", true, false):
-		if node is BasementRoom and node._locked_in and not node.is_cleared:
+	for node in get_tree().get_nodes_in_group(&"world_cycle_rooms"):
+		if node._locked_in and not node.is_cleared and stage.is_ancestor_of(node):
 			var trigger := node.get_node_or_null("Trigger") as Area3D
 			if trigger != null and trigger.get_overlapping_bodies().has(stage.player) and node.night_at_entry != bool(data.night):
 				detail = "Trận này giữ pha " + ("đêm" if node.night_at_entry else "ngày")

@@ -8,6 +8,7 @@ const EMBER_RING: PackedScene = preload("res://assets/effects/emberline/effects/
 const PIXELFX_ROOT := "res://assets/effects/pixelfx/"
 const PVFX_ROOT := "res://assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/"
 const WORLD_VFX_ANCHOR = preload("res://scenes/player/world_vfx_anchor.gd")
+const POOL := preload("res://scripts/scene_node_pool.gd")
 const ATTACK_FX_AXIS_OFFSET := -PI / 2.0
 const SKILL_VFX_SPEED_SCALE := 1.2
 const SOUND_ROOT := "res://assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/"
@@ -310,7 +311,11 @@ static func _spawn_footstep_dust(player: Node3D, direction: Vector3) -> void:
 	var frames := _load_pvfx_frames("smoke/dash-dust")
 	if frames == null:
 		return
-	var dust := _make_status_sprite("FootstepDust", frames, 0.16, 0.55, Vector3.ZERO)
+	var dust := POOL.take(stage, &"dust") as AnimatedSprite3D
+	if dust == null:
+		dust = _make_status_sprite("FootstepDust", frames, 0.16, 0.55, Vector3.ZERO)
+	dust.stop()
+	dust.rotation = Vector3.ZERO
 	dust.top_level = true
 	stage.add_child(dust)
 	dust.global_position = player.global_position + Vector3.UP * 0.05
@@ -321,7 +326,7 @@ static func _spawn_footstep_dust(player: Node3D, direction: Vector3) -> void:
 		if screen_direction.length_squared() > 0.001:
 			dust.rotation.z = screen_direction.angle()
 	dust.speed_scale = 1.35
-	dust.animation_finished.connect(dust.queue_free, CONNECT_ONE_SHOT)
+	dust.animation_finished.connect(POOL.recycle.bind(dust, &"dust", 8), CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 	dust.play("default")
 
 
@@ -355,7 +360,7 @@ static func gold_pickup(player: Node3D) -> void:
 		sprite.speed_scale = 1.35
 
 
-static func enemy_cleave(parent: Node3D, at: Vector3, direction: Vector3, world_width: float = 3.4, tint: Color = Color.WHITE) -> AnimatedSprite3D:
+static func enemy_cleave(parent: Node3D, at: Vector3, direction: Vector3, world_width: float = 3.4, tint: Color = Color.WHITE, reusable := true) -> AnimatedSprite3D:
 	if not is_instance_valid(parent) or not parent.is_inside_tree():
 		return null
 	var frames := _load_pixelfx_frames("melee/enemy-cleave")
@@ -366,7 +371,10 @@ static func enemy_cleave(parent: Node3D, at: Vector3, direction: Vector3, world_
 	var pivot: Array = meta.get("pivot", [62, 64])
 	var stage := parent.get_tree().current_scene as Node3D
 	var host: Node3D = stage if stage != null else parent
-	var slash_sprite := AnimatedSprite3D.new()
+	var slash_sprite := POOL.take(host, &"cleave") as AnimatedSprite3D if reusable else null
+	if slash_sprite == null:
+		slash_sprite = AnimatedSprite3D.new()
+	slash_sprite.stop()
 	slash_sprite.name = "EnemyCleaveFX"
 	slash_sprite.sprite_frames = frames
 	slash_sprite.pixel_size = world_width / maxf(1.0, float(frame_size[0]))
@@ -387,7 +395,10 @@ static func enemy_cleave(parent: Node3D, at: Vector3, direction: Vector3, world_
 	# Lay the wide cleave slightly tilted along the swing plane so it reads vividly in 2.5D top-down perspective.
 	var yaw := atan2(-flat_dir.z, flat_dir.x)
 	slash_sprite.rotation = Vector3(-deg_to_rad(72.0), yaw, 0.0)
-	slash_sprite.animation_finished.connect(slash_sprite.queue_free, CONNECT_ONE_SHOT)
+	if reusable:
+		slash_sprite.animation_finished.connect(POOL.recycle.bind(slash_sprite, &"cleave", 12), CONNECT_ONE_SHOT | CONNECT_DEFERRED)
+	else:
+		slash_sprite.animation_finished.connect(slash_sprite.queue_free, CONNECT_ONE_SHOT)
 	slash_sprite.play("default")
 	return slash_sprite
 

@@ -47,7 +47,8 @@ const CUSTOM_SHADERS := [
 	preload("res://scenes/player/ultimate_screen_glow.gdshader"),
 ]
 const VISUAL_SCENES := [FX.SLASH, FX.SHIELD, FX.EMBER_SLASH, FX.EMBER_RING]
-const SHADER_STEPS := 7 # Three custom shaders and four visual scenes.
+const TELEGRAPH := preload("res://scenes/enemies/castle/boss_telegraph.gd")
+const SHADER_STEPS := 8 # Three custom shaders, one dash warning and four visual scenes.
 # Keys match the attack pattern in ItemCatalog and the skill IDs returned by GameManager.
 const LOADOUT_EFFECTS := {
 	"charge_orb": ["fire/fireball", "explosions/small-explosion", "fire/magma-sigil"],
@@ -70,6 +71,10 @@ const WAVE_EFFECTS := {
 	"necromancer.tscn": ["bosses/necro-skull-bolt", "bosses/necro-soul-nova"],
 }
 var prepared := false
+# Keep both rendered materials across attacks. The renderer can discard the
+# generated StandardMaterial3D programs when the last warning disappears.
+var _warning_material: StandardMaterial3D
+var _warning_halo: StandardMaterial3D
 var _scoped_draws: Dictionary = {}
 var _owned: Dictionary = {}
 
@@ -174,6 +179,25 @@ func prepare(stage: Stage) -> void:
 		return
 	flat.hide()
 	world.hide()
+	# Use the same outline, halo, floor shader and rune as an actual melee dash.
+	# Never share live tint/progress between simultaneous warnings.
+	var warning := TELEGRAPH.new()
+	warning.setup_rectangle(1.25, 2.0, Color(1.0, 0.36, 0.14))
+	warning.add_charge(2.0, false)
+	# Draw with the real viewport's lighting variants under the opaque loading
+	# cover. Parent outside Stage to avoid fog, actor and room registration.
+	var main_camera := get_viewport().get_camera_3d()
+	if main_camera != null and get_tree().paused:
+		add_child(warning)
+		warning.global_position = main_camera.project_position(get_viewport().get_visible_rect().get_center(), 5.0)
+	else:
+		viewport.add_child(warning)
+	await RenderingServer.frame_post_draw
+	_warning_material = warning.material_override as StandardMaterial3D
+	_warning_halo = warning._glow.material_override as StandardMaterial3D
+	warning.queue_free()
+	completed += 1
+	progressed.emit(completed, total)
 	# Use the already-cached combat atlas; no additional large sheet is pinned.
 	var slash_frames := FX.prepare_frames("pixelfx", "melee/sword-slash")
 	var slash_texture: Texture2D = slash_frames.get_frame_texture("default", 0) if slash_frames != null else null

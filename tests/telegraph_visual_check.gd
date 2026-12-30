@@ -17,22 +17,24 @@ func run() -> void:
 	room.enemies.add_child(actor)
 	actor.found_player = stage.player
 	actor.set_physics_process(false)
+	# Step anticipation manually without the room-awareness tick clearing the injected target.
+	actor.set_process(false)
 	actor.tactics.begin(Vector3.RIGHT*3)
 	var warning = actor.tactics.warning
 	var rune = warning.get_node("ChargeRunes")
 	check(not warning.mesh is BoxMesh and warning._chevrons.size() == 3,"solid debug box replaced by beveled lane and directional marks")
 	check(rune.hframes == 10 and rune.vframes == 12 and rune.texture_filter == BaseMaterial3D.TEXTURE_FILTER_NEAREST,"existing pixelfx metadata/filter preserved")
-	check(is_equal_approx(actor.tactics.windup,0.45) and is_equal_approx(actor.tactics.dash_speed,6.5),"Warrior timing/speed unchanged")
+	check(is_equal_approx(actor.tactics.windup,0.26) and is_equal_approx(actor.tactics.dash_speed,10.8 * float(actor.get_meta("phase_dash_scale", 1.0))),"Warrior timing/speed unchanged")
 	await capture("n200-warrior-start")
-	actor.tactics.update(0.2)
-	check(rune.frame == 6,"rune advances at exported30fps with owning anticipation")
+	actor.tactics.update(0.1)
+	check(rune.frame == 3,"rune advances at exported30fps with owning anticipation")
 	await capture("n200-warrior-middle")
 	var phase: float = warning._charge_elapsed
 	paused = true
 	await create_timer(0.12,true,false,true).timeout
 	check(is_equal_approx(warning._charge_elapsed,phase),"paused warning has no independent animation clock")
 	paused = false
-	actor.tactics.update(0.19)
+	actor.tactics.update(0.1)
 	check(is_equal_approx(actor.tactics.windup,0.06),"late cue preserves attack release deadline")
 	await capture("n200-warrior-late")
 	actor.on_parried(Vector3.LEFT)

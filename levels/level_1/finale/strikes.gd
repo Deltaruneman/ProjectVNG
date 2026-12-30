@@ -153,7 +153,8 @@ func fire(final: bool) -> void:
 		if size.x > 20:
 			var along := mark.global_basis.x
 			for side in [-1,1]:
-				var slash := BattleFX.enemy_cleave(self,CENTER+Vector3.UP*0.34,along*side,5.1,Color("ffdaa4"))
+				# This sweep owns a position tween beyond the ordinary animation lifetime.
+				var slash := BattleFX.enemy_cleave(self,CENTER+Vector3.UP*0.34,along*side,5.1,Color("ffdaa4"),false)
 				if slash:
 					var sweep := slash.create_tween()
 					sweep.tween_property(slash,"global_position",slash.global_position+along*side*8.65,0.25)

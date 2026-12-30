@@ -303,7 +303,7 @@ func _ready() -> void:
 	astral_power.name="PortalOfAstral"
 	add_child(astral_power)
 	maxjump = 1
-	fsm = FSM.new(self, $States, $States/Idle, true)
+	fsm = FSM.new(self, $States, $States/Idle, OS.is_debug_build())
 	if fsm.states.has("defend") and not fsm.states.has("parry"):
 		fsm.states["parry"] = fsm.states["defend"]
 	defend_shield_vfx = DEFEND_SHIELD_VFX_SCRIPT.new()

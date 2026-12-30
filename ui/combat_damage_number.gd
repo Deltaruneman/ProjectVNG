@@ -5,6 +5,7 @@ func _init() -> void:
 
 ## Scene-owned, bounded feedback survives the hit actor's death and pauses with gameplay.
 const STATS := preload("res://scripts/combat_stats.gd")
+const POOL := preload("res://scripts/scene_node_pool.gd")
 const LIFETIME := 0.85
 const MAX_NUMBERS := 64
 const GROUP := &"combat_damage_numbers"
@@ -14,6 +15,36 @@ var lane := 0.0
 var drift_x := 0.0
 var is_critical := false
 var is_heal := false
+
+static func _acquire(layer: CanvasLayer) -> Label:
+	# Children are in spawn order. The spare bin is internal and never counted.
+	var label: Label
+	if layer.get_child_count() >= MAX_NUMBERS:
+		label = layer.get_child(0) as Label
+		label.remove_from_group(GROUP)
+		layer.remove_child(label)
+	else:
+		label = POOL.take(layer, GROUP) as Label
+	if label == null:
+		return new()
+	label.age = 0.0
+	label.lane = 0.0
+	label.drift_x = 0.0
+	label.is_critical = false
+	label.is_heal = false
+	label.self_modulate = Color.WHITE
+	label.modulate = Color.WHITE
+	if label.has_meta("lost_health"):
+		label.remove_meta("lost_health")
+	return label
+
+
+static func _present(layer: CanvasLayer, label: Label) -> void:
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(label)
+	label.reset_size()
+	label.add_to_group(GROUP)
+	label._process(0.0)
 
 static func show_hit(actor: Node3D, lost_health: float, critical := false, element := "") -> void:
 	if lost_health <= 0.0 or not actor.is_inside_tree() or not actor.is_visible_in_tree():
@@ -29,11 +60,7 @@ static func show_hit(actor: Node3D, lost_health: float, critical := false, eleme
 	if camera.is_position_behind(point) or not actor.get_viewport().get_visible_rect().has_point(camera.unproject_position(point)):
 		return
 	var layer := _ensure_layer(scene)
-	var live := actor.get_tree().get_nodes_in_group(GROUP)
-	if live.size() >= MAX_NUMBERS:
-		# Remove the oldest immediately, so a same-frame burst is bounded too.
-		live[0].free()
-	var label := new()
+	var label = _acquire(layer)
 	label.name = "DamageNumber"
 	label.is_critical = critical
 	label.text = str(maxi(1, STATS.whole(lost_health))) + ("!" if critical else "")
@@ -42,16 +69,13 @@ static func show_hit(actor: Node3D, lost_health: float, critical := false, eleme
 	label.lane = float(seq % 3 - 1) * 12.0
 	label.drift_x = float((seq % 5) - 2) * 8.0
 	layer.set_meta("hit_sequence", seq + 1)
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", 17 if critical else 14)
 	var color := Color("ff625a") if actor.is_in_group("player") else _element_color(element)
 	label.add_theme_color_override("font_color", Color("ffad32") if critical else color)
 	label.add_theme_color_override("font_outline_color", Color("561b16") if critical else Color("21121d"))
 	label.add_theme_constant_override("outline_size", 3 if critical else 2)
 	label.set_meta("lost_health", lost_health)
-	layer.add_child(label)
-	label.add_to_group(GROUP)
-	label._process(0.0)
+	_present(layer, label)
 
 
 static func show_heal(actor: Node3D, healed_amount: float) -> void:
@@ -68,19 +92,16 @@ static func show_heal(actor: Node3D, healed_amount: float) -> void:
 	if camera.is_position_behind(point):
 		return
 	var layer := _ensure_layer(scene)
-	var label := new()
+	var label = _acquire(layer)
 	label.name = "HealNumber"
 	label.is_heal = true
 	label.text = "+" + str(maxi(1, STATS.whole(healed_amount)))
 	label.anchor = point
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", 13)
 	label.add_theme_color_override("font_color", Color("72ffa8"))
 	label.add_theme_color_override("font_outline_color", Color("103121"))
 	label.add_theme_constant_override("outline_size", 2)
-	layer.add_child(label)
-	label.add_to_group(GROUP)
-	label._process(0.0)
+	_present(layer, label)
 
 
 static func show_callout(actor: Node3D, text_label: String, tint: Color, outline: Color = Color("161224"), emphasized := false) -> void:
@@ -97,23 +118,17 @@ static func show_callout(actor: Node3D, text_label: String, tint: Color, outline
 	if camera.is_position_behind(point):
 		return
 	var layer := _ensure_layer(scene)
-	var live := actor.get_tree().get_nodes_in_group(GROUP)
-	if live.size() >= MAX_NUMBERS:
-		live[0].free()
-	var label := new()
+	var label = _acquire(layer)
 	label.name = "CombatCallout"
 	label.is_critical = emphasized
 	label.is_heal = not emphasized
 	label.text = text_label
 	label.anchor = point
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", 16 if emphasized else 13)
 	label.add_theme_color_override("font_color", tint)
 	label.add_theme_color_override("font_outline_color", outline)
 	label.add_theme_constant_override("outline_size", 3 if emphasized else 2)
-	layer.add_child(label)
-	label.add_to_group(GROUP)
-	label._process(0.0)
+	_present(layer, label)
 
 
 static func _ensure_layer(scene: Node) -> CanvasLayer:
@@ -137,7 +152,8 @@ static func _element_color(element: String) -> Color:
 func _process(delta: float) -> void:
 	age += delta
 	if age >= LIFETIME:
-		queue_free()
+		remove_from_group(GROUP)
+		POOL.recycle(self, GROUP, MAX_NUMBERS)
 		return
 	var camera := get_viewport().get_camera_3d()
 	visible = camera != null and not camera.is_position_behind(anchor)

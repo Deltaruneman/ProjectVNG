@@ -5,6 +5,9 @@ const CORE := preload("res://scenes/player/arcane_combat_core.gd")
 const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const COIN := preload("res://levels/objects/experience_point/gold_coin.tscn")
 const ORB := preload("res://levels/objects/experience_point/exp_point.tscn")
+const NUMBERS := preload("res://ui/combat_damage_number.gd")
+const SHOT := preload("res://scenes/enemies/skeleton/skeleton_bullet.gd")
+const SHOT_SCENE := preload("res://scenes/enemies/skeleton/skeleton_bullet.tscn")
 var checks := 0
 var failures := 0
 var style_changes := 0
@@ -137,6 +140,71 @@ func check_feedback_pool(stage: Stage) -> void:
 	FEEDBACK.play(stage, "pickup", 1.0, -12.0, "UI")
 	check(idle != null and idle.playing and idle.stream == FEEDBACK._streams.pickup and idle.volume_db == -12.0, "idle voice reused with new cue and gain")
 
+func check_reuse(stage: Stage) -> void:
+	var hero := stage.player
+	NUMBERS.show_hit(hero, 100, true)
+	var label = get_tree().get_first_node_in_group(NUMBERS.GROUP)
+	check(label != null, "visible hit creates a label")
+	if label != null:
+		label._process(NUMBERS.LIFETIME)
+		check(not label.is_inside_tree(), "expired hit leaves the scene")
+		NUMBERS.show_heal(hero, 3)
+		check(label.is_inside_tree() and label.text == "+" + NUMBERS.STATS.text(3.0) and not label.is_critical and label.is_heal and not label.has_meta("lost_health") and label.self_modulate == Color.WHITE, "healing reuses hit label without critical state")
+		for i in NUMBERS.MAX_NUMBERS + 4:
+			NUMBERS.show_callout(hero, str(i), Color.WHITE)
+		var live := get_tree().get_nodes_in_group(NUMBERS.GROUP)
+		check(live.size() == NUMBERS.MAX_NUMBERS and live.back().text == str(NUMBERS.MAX_NUMBERS + 3), "same-frame burst keeps newest labels within cap")
+		for item in live:
+			item._process(NUMBERS.LIFETIME)
+
+	var host := Node3D.new()
+	stage.add_child(host)
+	var origin := hero.global_position + Vector3.UP * 20.0
+	var shot := SHOT.spawn(host, SHOT_SCENE)
+	shot.global_position = origin
+	shot.add_to_group("hostile_projectiles")
+	var area := shot.get_node("HitArea3D") as HitArea3D
+	area.attacker = hero
+	check(shot.destroy_by_melee() and area.projectile_consumed and not shot.destroy_by_melee(), "pooled shot disarms immediately and only once")
+	await get_tree().process_frame
+	check(not shot.is_inside_tree() and not shot.is_in_group("hostile_projectiles") and area.attacker == null, "retired shot detached and source cleared")
+	var again := SHOT.spawn(host, SHOT_SCENE)
+	again.global_position = origin
+	again.add_to_group("hostile_projectiles")
+	check(again == shot and area.monitoring and not area.projectile_consumed and again._expiry.time_left > 0.0, "reuse restores monitoring and lifetime")
+	again.linear_velocity = Vector3.RIGHT
+	again.parry_from_player(hero)
+	await get_tree().process_frame
+	check(again.linear_velocity.x < 0.0 and area.collision_mask == 16 and not again.destroy_by_melee(), "reflected pooled shot travels back and resists melee")
+	again._consume()
+	await get_tree().process_frame
+	check(not is_instance_valid(again), "reflected shot cannot enter the spare list")
+	var expiry := SHOT.spawn(host, SHOT_SCENE)
+	expiry.global_position = origin
+	expiry.add_to_group("hostile_projectiles")
+	expiry._expiry.start(0.01)
+	await get_tree().create_timer(0.1).timeout
+	check(is_instance_valid(expiry) and not expiry.is_inside_tree(), "timeout returns ordinary shot")
+	host.free()
+	check(not is_instance_valid(expiry), "scene exit frees spare bodies")
+
+	var slash := FX.enemy_cleave(hero, hero.global_position, Vector3.RIGHT, 2.0, Color.RED)
+	await get_tree().create_timer(1.0).timeout
+	var next := FX.enemy_cleave(hero, hero.global_position, Vector3.LEFT, 3.0)
+	check(is_instance_valid(next) and slash == next and next.frame == 0 and next.modulate == Color.WHITE, "cleave replays from frame zero with fresh tint")
+	var lighting := stage.get_node("WorldCycle/ActorLighting")
+	var torch := OmniLight3D.new()
+	stage.add_child(torch)
+	await get_tree().process_frame
+	check(lighting._env_lights.count(torch) == 1, "new environmental light registered once")
+	stage.remove_child(torch)
+	check(not lighting._env_lights.has(torch), "light removed without full stage rescan")
+	torch.free()
+	var art := stage.get_node("MapArt")
+	var planes := stage.get_viewport().get_camera_3d().get_frustum()
+	check(not art._outside_view(hero.global_position, 0.0, planes) and art._outside_view(origin + Vector3.RIGHT * 500.0, 6.0, planes), "flicker volume keeps player area and skips distant decorations")
+
+
 func run() -> void:
 	SaveSystem.save_path = "user://web-perf-fixture.json"
 	GameManager.reset()
@@ -176,13 +244,19 @@ func run() -> void:
 	print("PERF entry_ms=", Time.get_ticks_msec() - started, " warmup_steps=", preparation_steps)
 	check(loader._combat_warmup.prepared, "combat warmup completes before gameplay")
 	var common_steps := WARMUP.PIXEL_EFFECTS.size() + WARMUP.PVFX_EFFECTS.size() + WARMUP.SOUNDS.size() + WARMUP.SHADER_STEPS
-	var first_wave_fx := ["bosses/slime-magma-wave", "fire/fireball", "bosses/reaper-scythe-wave", "bosses/reaper-void-spikes"]
+	var first_wave_fx := ["bosses/reaper-scythe-wave", "bosses/reaper-void-spikes"]
 	check(preparation_steps == common_steps + first_wave_fx.size(), "B1 prepares common and configured wave effects once")
 	for id in first_wave_fx + ["pickups/gold-coin", "pickups/gold-burst", "pickups/exp-orb", "melee/enemy-cleave", "ui/skill-select", "ui/skill-upgrade", "explosions/plasma-explosion"]:
 		check(FX._pixel_frames_cache.has(id), "cached before gameplay probe: " + id)
-	check(not FX._pixel_frames_cache.has("fire/meteor") and not FX._pixel_frames_cache.has("bosses/necro-skull-bolt"), "starter B1 skips heavy weapon and B2 boss")
+	check(not FX._pixel_frames_cache.has("fire/meteor") and not FX._pixel_frames_cache.has("bosses/necro-skull-bolt") and not FX._pixel_frames_cache.has("bosses/slime-magma-wave"), "starter B1 skips heavy weapon and B2 bosses")
 	check(covered_steps == preparation_steps, "all preparation happens paused behind visible loading cover")
 	check(loader._combat_warmup.get_child_count() == 0, "temporary render viewport freed")
+	var retained_id: int = loader._combat_warmup._warning_material.get_instance_id()
+	var halo_id: int = loader._combat_warmup._warning_halo.get_instance_id()
+	var warning := WARMUP.TELEGRAPH.new()
+	warning.setup_rectangle(1.25, 2.0, Color.RED)
+	check(warning.material_override != loader._combat_warmup._warning_material, "attacks own their animated material")
+	warning.free()
 	var texture_bytes := 0
 	for source: String in ["pixelfx", "pvfx"]:
 		var effects: Array = WARMUP.PIXEL_EFFECTS if source == "pixelfx" else WARMUP.PVFX_EFFECTS
@@ -227,6 +301,7 @@ func run() -> void:
 	check(hud._skill_slot_styles[hud.DASH_SLOT].border_width_left == 1, "released style updates immediately")
 	await measure_pickups(stage)
 	await check_feedback_pool(stage)
+	await check_reuse(stage)
 	var first_voice := FEEDBACK._voices[0]
 	var previous_steps := preparation_steps
 	GameManager.return_to_main_menu()
@@ -235,6 +310,7 @@ func run() -> void:
 	GameManager.change_stage(GameManager.NEW_GAME_STAGE, "", false)
 	await wait_loading()
 	check(preparation_steps == previous_steps, "repeat entry reuses prepared combat resources")
+	check(loader._combat_warmup._warning_material.get_instance_id() == retained_id and loader._combat_warmup._warning_halo.get_instance_id() == halo_id, "both warning materials kept through title and reentry")
 	check(FEEDBACK._voices.size() == FEEDBACK.VOICE_COUNT and FEEDBACK._voices[0] == first_voice, "same voice pool after title and reentry")
 	var common_frames: SpriteFrames = FX._pixel_frames_cache.get("pickups/gold-coin")
 	check(GameManager.inventory.equip(GameManager.inventory.grant("fire_grimoire")), "equip meteor weapon")
@@ -243,10 +319,12 @@ func run() -> void:
 	GameManager.flags["story_b2_arrival"] = true
 	GameManager.change_stage("res://levels/level_1/basement_2.tscn", "", false)
 	await wait_loading()
-	for id in ["fire/magma-sigil", "fire/meteor", "fire/fire-charge", "fire/flame-pillar", "bosses/necro-skull-bolt", "bosses/necro-soul-nova"]:
+	var second_wave_fx := ["fire/magma-sigil", "fire/meteor", "fire/fire-charge", "fire/flame-pillar", "bosses/necro-skull-bolt", "bosses/necro-soul-nova", "bosses/slime-magma-wave", "fire/fireball"]
+	for id in second_wave_fx:
 		check(FX._pixel_frames_cache.has(id), "B2 cache populated: " + id)
-	check(preparation_steps == previous_steps + 6 and covered_steps == preparation_steps, "only new effects drawn under paused cover, shared sigil deduplicated")
-	check(not FX._pixel_frames_cache.has("bosses/slime-magma-wave") and not FX._pixel_frames_cache.has("bosses/slime-magma-wave:metadata"), "B1-only cache pair released")
+	check(preparation_steps == previous_steps + second_wave_fx.size() and covered_steps == preparation_steps, "only new effects drawn under paused cover, shared sigil deduplicated")
+	for id in first_wave_fx:
+		check(not FX._pixel_frames_cache.has(id) and not FX._pixel_frames_cache.has(id + ":metadata"), "B1-only cache pair released: " + id)
 	check(not FX._pixel_frames_cache.has("explosions/small-explosion"), "inactive staff explosion excluded")
 	check(common_frames != null and FX._pixel_frames_cache.get("pickups/gold-coin") == common_frames, "global cache identity preserved")
 	check(loader._combat_warmup.get_child_count() == 0, "incremental viewport freed")

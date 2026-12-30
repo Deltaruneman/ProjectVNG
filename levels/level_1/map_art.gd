@@ -831,7 +831,20 @@ func _update_garden_basement_surface() -> void:
 	_garden_basement_surface.set_shader_parameter("activation", _garden_basement_gate.energy() if usable else 0.0)
 
 
+## Frustum planes face outwards. Keep a margin for the halo, ground pool and
+## torch range. Only skip animation writes, never toggle a light or fog layer.
+func _outside_view(point: Vector3, radius: float, planes: Array[Plane]) -> bool:
+	for plane in planes:
+		if plane.distance_to(point) > radius:
+			return true
+	return false
+
+
 func _process(delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	var planes: Array[Plane] = []
+	if camera:
+		planes = camera.get_frustum()
 	_update_garden_basement_surface()
 	for glow: Sprite3D in _gate_glows:
 		glow.modulate.a = (_gate_glows[glow] as MagicDoorwayVisual).energy()
@@ -839,18 +852,25 @@ func _process(delta: float) -> void:
 	if _firefly_brightness > 0.0:
 		for i in _fireflies.size():
 			var fly := _fireflies[i]
+			if _outside_view(fly.global_position, 4.0, planes):
+				continue
 			var phase := _flicker_time * (0.8 + 0.07 * (i % 5)) + i * 2.4
 			fly.position = Vector3(1.1 * sin(phase), 0.92 + 0.48 * sin(phase * 1.7), 0.52 + 0.42 * cos(phase))
 			var glow := fly.material_override as StandardMaterial3D
 			glow.albedo_color = Color(1.1, 1.6, 0.58, _firefly_brightness * (0.56 + 0.44 * sin(phase * 2.3)))
 	for entry: Dictionary in _flickers:
+		var light := entry.light as OmniLight3D
+		var halo := entry.halo as Sprite3D
+		if is_instance_valid(light):
+			if _outside_view(light.global_position, maxf(light.omni_range, 6.0), planes):
+				continue
+		elif is_instance_valid(halo) and _outside_view(halo.global_position, 6.0, planes):
+			continue
 		var t: float = _flicker_time * float(entry.speed) + float(entry.phase)
 		var wave := 0.65 * sin(t) + 0.35 * sin(t * 2.37 + 1.1)
 		var mult := 1.0 + wave * float(entry.amp)
-		var light := entry.light as OmniLight3D
 		if is_instance_valid(light):
 			light.light_energy = float(entry.base_energy) * _night_boost * mult
-		var halo := entry.halo as Sprite3D
 		if is_instance_valid(halo):
 			var mat := halo.material_override as StandardMaterial3D
 			var c: Color = entry.color
@@ -861,7 +881,6 @@ func _process(delta: float) -> void:
 			var pc: Color = entry.color
 			pmat.albedo_color = Color(pc.r, pc.g, pc.b, clampf(float(entry.pool_base) * _night_boost * mult, 0.18, 0.92))
 	var player := get_parent().get_node_or_null("Player") as Node3D
-	var camera := get_viewport().get_camera_3d()
 	if not player or not camera:
 		return
 	var tint := _zone_tint()
@@ -871,6 +890,10 @@ func _process(delta: float) -> void:
 		if not is_instance_valid(sprite):
 			continue
 		var diff := sprite.global_position - target
+		# Daylight updates static tint separately. Always restore a previously
+		# faded cutout, even after teleporting away from it.
+		if diff.length_squared() >= 25.0 and sprite.alpha_cut == SpriteBase3D.ALPHA_CUT_DISCARD and not _runes.has(sprite):
+			continue
 		var fade := false
 		if diff.length_squared() < 25.0 and diff.dot(eye.z) > 0.0:
 			var size := sprite.texture.get_size() * sprite.pixel_size

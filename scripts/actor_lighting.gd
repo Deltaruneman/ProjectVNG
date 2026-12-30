@@ -41,7 +41,6 @@ var _shadow_mesh: PlaneMesh
 var _enemies: Dictionary = {} # Actor -> shadow data and optional aura
 var _env_lights: Array[OmniLight3D] = []
 var _time := 0.0
-var _light_scan_timer := 0.0
 var _darkness := 0.0
 
 
@@ -174,8 +173,21 @@ func _refresh_env_lights() -> void:
 	for node in stage.find_children("*", "OmniLight3D", true, false):
 		var light := node as OmniLight3D
 		if light != null and light != player_light and not light.is_in_group(&"enemy_aura"):
-			_boost_stage_light(light)
-			_env_lights.append(light)
+			_track_light(light)
+
+
+func _track_light(light: OmniLight3D) -> void:
+	if _env_lights.has(light):
+		return
+	_boost_stage_light(light)
+	_env_lights.append(light)
+	var forget := _forget_light.bind(light)
+	if not light.tree_exiting.is_connected(forget):
+		light.tree_exiting.connect(forget, CONNECT_ONE_SHOT)
+
+
+func _forget_light(light: OmniLight3D) -> void:
+	_env_lights.erase(light)
 
 
 func _scan_stage_actors() -> void:
@@ -192,12 +204,10 @@ func _on_node_added(node: Node) -> void:
 
 func _register_deferred(id: int) -> void:
 	var node := instance_from_id(id) as Node
-	if not is_instance_valid(node) or not node.is_inside_tree():
+	if not is_instance_valid(node) or not node.is_inside_tree() or not stage.is_ancestor_of(node):
 		return
 	if node is OmniLight3D and node != player_light and not node.is_in_group(&"enemy_aura"):
-		_boost_stage_light(node as OmniLight3D)
-		if not _env_lights.has(node):
-			_env_lights.append(node)
+		_track_light(node as OmniLight3D)
 		return
 	_register_node(node)
 
@@ -275,10 +285,6 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(stage) or not is_instance_valid(stage.player):
 		return
 	_time += delta
-	_light_scan_timer += delta
-	if _light_scan_timer >= 2.0:
-		_light_scan_timer = 0.0
-		_refresh_env_lights()
 
 	var player := stage.player
 	if is_instance_valid(player_light):
@@ -312,7 +318,7 @@ func _physics_process(delta: float) -> void:
 			aura.visible = alive and actor.sprite.visible and has_player_light
 			if aura.is_visible_in_tree():
 				aura.light_energy = player_light.light_energy * ENEMY_LIGHT_SCALE
-		if not actor.visible or not alive:
+		if not actor.is_visible_in_tree() or not alive:
 			shadow.hide()
 			continue
 		shadow.show()
