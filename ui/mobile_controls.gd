@@ -45,6 +45,8 @@ var _aim_touch_index := -1
 var _button_nodes: Dictionary = {}
 var _button_labels: Dictionary = {}
 var _button_presentations: Dictionary = {}
+var _charge_progress := 0.0
+var _attack_color := Color.WHITE
 var _last_controls_frame := -1
 var _button_icons: Dictionary = {}
 var _button_badges: Dictionary = {}
@@ -450,6 +452,14 @@ func _layout_controls() -> void:
 	# their touch ownership. Desktop controls are still created only on mobile.
 	_refresh_controls()
 
+func _draw() -> void:
+	if _charge_progress <= 0.0 or not _button_nodes.attack.visible:
+		return
+	var radius := float(_button_sizes.attack) * 0.5 + 2.0
+	var color := Color("fff2b2") if _charge_progress >= 1.0 else _attack_color
+	draw_arc(_button_centers.attack, radius, -PI / 2, TAU * _charge_progress - PI / 2, 48, color, 3.0, true)
+
+
 func _refresh_button_visuals() -> void:
 	if not is_instance_valid(_presentation_hud):
 		var ancestor := get_parent()
@@ -484,6 +494,34 @@ func _refresh_button_visuals() -> void:
 		icon.size = Vector2.ONE * diameter * 0.5
 		icon.position = center - icon.size * 0.5 - Vector2(0.0, diameter * 0.08)
 		var cooldown := str(data.get("cooldown", ""))
+		var low_mana := bool(data.get("low_mana", false))
+		if action == "attack":
+			_charge_progress = float(data.get("charge", 0.0))
+			_attack_color = preload("res://scenes/player/arcane_combat_core.gd").element_color(str(data.get("element", "")))
+			queue_redraw()
+		if action in ["attack", "active_skill_1", "active_skill_2", "ultimate", "core_of_time"]:
+			# Animate only the art. Scaling TouchScreenButton would move its hit area.
+			icon.pivot_offset = icon.size * 0.5
+			var timer_label := _button_cooldowns[action] as Label
+			var ready_now := cooldown.is_empty() and not timer_label.text.is_empty() and timer_label.visible
+			if pressed or ready_now:
+				var tint := _attack_color if action == "attack" else Color("ffe09a")
+				_button_nodes[action].self_modulate = Color("ff7468") if low_mana and pressed else tint
+			else:
+				_button_nodes[action].self_modulate = Color.WHITE
+			if icon.has_meta(&"pulse"):
+				(icon.get_meta(&"pulse") as Tween).kill()
+				icon.remove_meta(&"pulse")
+			if pressed:
+				icon.scale = Vector2.ONE * 0.89
+			elif ready_now or icon.scale != Vector2.ONE:
+				if ready_now:
+					icon.scale = Vector2.ONE * 1.22
+				var pulse := icon.create_tween()
+				icon.set_meta(&"pulse", pulse)
+				pulse.tween_property(icon, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				pulse.tween_property(_button_nodes[action], "self_modulate", Color.WHITE, 0.10)
+				pulse.tween_callback(icon.remove_meta.bind(&"pulse"))
 		icon.modulate = Color(0.45, 0.38, 0.5) if not cooldown.is_empty() or bool(data.get("dim", false)) else Color.WHITE
 		icon.modulate.a = 1.0 if highlight else 0.72
 		icon.visible = _button_nodes[action].visible and icon.texture != null

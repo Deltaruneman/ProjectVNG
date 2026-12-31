@@ -111,21 +111,28 @@ func project_aim_ray_origin(point: Vector2) -> Vector3:
 	# cosmetic offset so mouse/touch attacks, skills and throws keep stable aim.
 	return camera.project_ray_origin(point) - _shake_offset - _kick_offset
 
+func _shake_gain() -> float:
+	return clampf(screen_shake_intensity * float(GameSettings.values.get("screen_shake", 1.0)), 0.0, 1.0)
+
 func add_screen_shake(strength: float, duration: float) -> void:
-	if not _can_control() or screen_shake_intensity <= 0.0:
+	if not _can_control() or _shake_gain() <= 0.0:
 		return
-	_shake_strength = maxf(_shake_strength, clampf(strength, 0.0, 0.18))
-	_shake_duration = maxf(_shake_remaining, clampf(duration, 0.01, 0.3))
+	# A weaker hit must never restart the full peak of a fading ultimate.
+	var residual := _shake_strength * pow(_shake_remaining / maxf(_shake_duration, 0.001), 2.0)
+	if strength <= residual:
+		return
+	_shake_strength = clampf(strength, 0.0, 0.18)
+	_shake_duration = clampf(duration, 0.01, 0.3)
 	_shake_remaining = _shake_duration
 	_shake_elapsed = 0.0
 
 func add_directional_kick(world_direction: Vector3, strength: float, duration: float = 0.12) -> void:
-	if not _can_control() or screen_shake_intensity <= 0.0:
+	if not _can_control() or _shake_gain() <= 0.0:
 		return
 	var dir := Vector3(world_direction.x, 0.0, world_direction.z)
 	if dir.length_squared() < 0.0001:
 		return
-	_kick_peak = dir.normalized() * clampf(strength, 0.0, 0.22) * clampf(screen_shake_intensity, 0.0, 1.0)
+	_kick_peak = dir.normalized() * clampf(strength, 0.0, 0.22)
 	_kick_duration = clampf(duration, 0.04, 0.28)
 	_kick_remaining = _kick_duration
 
@@ -138,7 +145,8 @@ func clear_screen_shake() -> void:
 	_kick_offset = Vector3.ZERO
 
 func _update_screen_shake(delta: float) -> void:
-	if not _can_control() or screen_shake_intensity <= 0.0 \
+	var gain := _shake_gain()
+	if not _can_control() or gain <= 0.0 \
 			or (target.has_method("_is_gameplay_menu_open") and target.call("_is_gameplay_menu_open")):
 		clear_screen_shake()
 		return
@@ -146,7 +154,7 @@ func _update_screen_shake(delta: float) -> void:
 		_kick_remaining = maxf(0.0, _kick_remaining - delta)
 		var progress := 1.0 - (_kick_remaining / maxf(_kick_duration, 0.001))
 		var pulse := sin(clampf(progress, 0.0, 1.0) * PI) * (1.0 - progress * 0.45)
-		_kick_offset = _kick_peak * pulse
+		_kick_offset = _kick_peak * pulse * gain
 	else:
 		_kick_offset = Vector3.ZERO
 	_shake_remaining = maxf(0.0, _shake_remaining - delta)
@@ -156,7 +164,7 @@ func _update_screen_shake(delta: float) -> void:
 		return
 	_shake_elapsed += delta
 	var envelope := pow(_shake_remaining / _shake_duration, 2.0)
-	var strength := _shake_strength * clampf(screen_shake_intensity, 0.0, 1.0) * envelope
+	var strength := _shake_strength * gain * envelope
 	var local_offset := Vector2(sin(_shake_elapsed * 79.0), sin(_shake_elapsed * 103.0 + 0.7)).limit_length()
 	_shake_offset = (camera.global_basis.x * local_offset.x + camera.global_basis.y * local_offset.y) * strength
 

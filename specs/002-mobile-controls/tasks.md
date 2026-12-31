@@ -217,3 +217,9 @@ Known diagnostics retained: vendor UID/anchor/duplicate snapshot UID warnings; n
 - [x] Bảo · HUD và thao tác theo hình 1, 3–10, 14. Nhận diện theo nền tảng có sẵn, tách hướng dẫn chạm, giữ phím PC. Di chuyển theo điểm chạm, tách Thủ khỏi vùng hướng dẫn, hỗ trợ Thần lực đang trang bị. Kiểm thẻ thương nhân, Cổ Thư, thanh boss và menu trên bản sao có mô phỏng chạm.
 - [x] Lâm/Quân · tích hợp hướng dẫn hồi máu, hai sàn ẩn, HUD và ánh sáng leo tháp ở hình 2, 11–13. Giữ nguồn HP, AI, cờ nhận thưởng và InputMap. Xem validation.md và nhật ký dự án cho phạm vi kiểm.
 - [ ] Chưa thử Android/iOS thật hay bản xuất Web, chưa có review riêng của các chủ sở hữu.
+
+### 2026-12-31 | Combat Game Feel
+- [x] Bảo · Yêu cầu của tác giả bao gồm phản hồi trên mobile. Kiểm biểu tượng khi nhấn/nhả, tích lực, hồi chiêu và giới hạn rung thiết bị. Giữ vùng chạm, InputMap, ngắm và HUD, kiểm mô phỏng tách biệt thiết bị thật. Chưa có duyệt riêng.
+
+- [x] Hoàn thành phần mã, kiểm 9/9 ở bản mô phỏng, xem validation.md. Android có quyền vibrate, cài đặt rung thiết bị mặc định tắt.
+- [ ] Cần thử rung và phản hồi tay trên thiết bị thực, Web và xem lại bởi Bảo.

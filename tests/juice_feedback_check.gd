@@ -26,6 +26,7 @@ func _ready() -> void:
 
 
 func run() -> void:
+	get_window().mode = Window.MODE_WINDOWED
 	get_window().size = Vector2i(1152, 648)
 	SaveSystem.save_path = "user://juice-feedback-fixture.json"
 	get_tree().current_scene = null
@@ -174,29 +175,19 @@ func run() -> void:
 		check(boss_hud._drain._trail_ratio > boss_hud.bar.ratio + 0.01, "BossHUD keeps golden lag trail during drain")
 		boss_hud.queue_free()
 
-		# Normal attack combo finisher does NOT shake screen or spawn CombatImpactScreen
+		# A confirmed finisher shakes locally without the incoming damage overlay.
 		dummy_target.health = dummy_target.max_health
 		await wait_frames(2)
 		player.face_movement(Vector3.BACK)
 		if stage.has_node("CombatImpactScreen"):
 			stage.get_node("CombatImpactScreen").queue_free()
 			await wait_frames(2)
-		var attack_state: PlayerState = player.fsm.states.attack
-		player.fsm.change_state(attack_state)
-		await wait_frames(2)
-		attack_state.set("_combo_count", 3)
-		attack_state.set("_strike_index", 2)
-		attack_state.set("_phase", 1)
-		attack_state.set("_hit_active", true)
-		attack_state.set("_impact_played", false)
-		var dummy_hurt := dummy_target.get_node("Direction/HurtArea3D") as HurtArea3D
-		attack_state.get("_contact_health")[dummy_hurt.get_instance_id()] = dummy_target.health + 10.0
+		const CORE := preload("res://scenes/player/arcane_combat_core.gd")
 		rig.clear_screen_shake()
-		attack_state.on_melee_contact(dummy_hurt)
+		var landed := CORE.deliver_basic_hit(player, dummy_target, 1.0, Vector3.BACK, "", -1.0, true, 0.0, CORE.Volley.new(2))
 		await wait_frames(2)
-		check(rig._shake_remaining == 0.0 and rig._kick_remaining == 0.0, "Normal attack combo finisher does not shake or kick camera")
+		check(landed and rig._shake_remaining > 0.0, "Normal attack finisher shakes on damage")
 		check(stage.get_node_or_null("CombatImpactScreen") == null, "Normal attack combo finisher does not spawn CombatImpactScreen")
-		player.fsm.change_state(player.fsm.states.idle)
 		dummy_target.queue_free()
 		await wait_frames(3)
 
@@ -258,15 +249,15 @@ func run() -> void:
 		check(UI_FEEDBACK._exp_streak == first_streak + 1, "EXP pickup streak increments pitch climb")
 
 		# Parry success triggers hit-stop, camera kick, screen flash, and preserves sprite scale
-		var parry_state := player.get_node_or_null("States/Parry")
-		check(parry_state != null, "Player has Parry state")
+		var parry_state := player.get_node_or_null("States/Defend")
+		check(parry_state != null, "Player has Defend state")
 		if parry_state != null:
 			var base_player_scale := player.sprite.scale
 			player.fsm.change_state(parry_state)
 			await wait_frames(2)
 			var parried: bool = parry_state.try_parry()
 			check(parried, "Parry try_parry succeeds in guard window")
-			check(float(parry_state.get("_parry_hitstop")) > 0.01, "Parry success activates localized hit-stop")
+			check(float(parry_state.get("_hitstop")) > 0.01, "Parry success activates localized hit-stop")
 			check(stage.get_node_or_null("CombatImpactScreen") != null, "Parry success spawns CombatImpactScreen")
 			await get_tree().create_timer(0.55, false).timeout
 			check(player.sprite.scale.is_equal_approx(base_player_scale), "Player sprite scale restored after parry exit")

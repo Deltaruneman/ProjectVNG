@@ -55,7 +55,10 @@ func _enter() -> void:
 			_cast_blade_suppressed = true
 		if not obj.consume_active_skill_cooldown_reset(selected_skill_id):
 			obj.start_active_skill_cooldown(selected_skill_id)
-		BattleFX.play_skill_sound(obj, selected_skill_id)
+		# Z creates its own sound and recoil when its actor is placed.
+		if selected_skill_id not in ["active_wind_1", "active_ice_1", "active_fire_1", "active_lightning_1"]:
+			BattleFX.play_skill_sound(obj, selected_skill_id)
+			BattleFX.skill_release(obj, cast_aim, selected_skill_id)
 		if selected_skill_id in ["active_wind_3", "active_ice_2"]:
 			BattleFX.emberline_slash(obj, obj.skill_effect_position(cast_aim, 1.2, 0.8), GameManager.weapon_form, cast_aim, 1.0)
 		_play_one_shot("attack")
@@ -72,6 +75,7 @@ func _enter() -> void:
 	_play_one_shot("throw")
 	var elemental_form: String = GameManager.weapon_form if obj.selected_active_slot == 1 else ""
 	BattleFX.play_skill_sound(obj, selected_skill_id if selected_skill_id != "" else "orb_white")
+	BattleFX.skill_release(obj, flat_dir, selected_skill_id)
 	if elemental_form == "wind":
 		BattleFX.slash(obj, spawn_position, elemental_form, flat_dir, 0.34)
 		BattleFX.emberline_slash(obj, spawn_position, elemental_form, flat_dir, 0.7)

@@ -4567,3 +4567,10 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [x] Theo yêu cầu tác giả, giữ các thay đổi về nhịp đọc và bảy kết thúc. Chỉ đọc weapon_form và weapon_evolution_tier. Không sửa hệ thống nhân vật, kỹ năng, AI, bản đồ, lựa chọn, input hay save.
 - [x] Sáu sắc thái cho mỗi dạng The Unknown và Cổ Thư, chín trang phục với hai tư thế toàn thân, nền phòng sách và vườn, ánh sao lúc nhận phép. Kiểm vùng ảnh, đổi dạng, tải lại, đọc và bỏ qua, mở đầu và nhánh kết trong bản sao Godot. Xem validation.md.
 - [ ] Lâm/Quân xem hình hoạt cảnh và hội thoại, Bảo xem tích hợp giao diện. Chưa có duyệt độc lập, thử Web, thiết bị cảm ứng thật hoặc chơi tay trọn chiến dịch.
+
+### 2026-12-31 | Combat Game Feel
+- [x] Bảo · Tác giả yêu cầu triển khai phản hồi combat. Phạm vi gồm Player, các phép, BattleFX, CameraRig, cài đặt và HUD. Giữ nguyên xử lý sát thương, thời gian gameplay, AI, kỹ năng, map và save. Chỉ dùng phản hồi hình ảnh sẵn có phía quái, không sửa hệ thống của Duy. Bảo xem lại phần tích hợp, Lâm/Quân xem camera chung và Duy xem hiệu ứng boss. Chưa ghi nhận duyệt độc lập.
+- [x] Kiểm trên bản sao Godot có hình ảnh và dữ liệu riêng. Phân biệt giật khi phóng với rung khi mất HP, nhịp 1–3, hụt, nhiều mục tiêu, laser, tích lực, Z, tuyệt kỹ, ngắm, tạm dừng, tắt và lưu mức rung. Chỉ giữ tư thế hiệu ứng, không ngưng cây cảnh. Thử lại vũ khí và điều khiển. Mức rung cuối chờ người chơi đánh giá.
+- [x] Bổ sung kiểm tích hợp âm thanh. Godot 4.7.2 không nạp được scripts/autoload/background_music.gd dòng 56–57 vì ghi trực tiếp thuộc tính hằng. Dùng cùng vòng lặp khởi tạo của các bài khác, giữ nguyên tệp, điểm lặp, âm lượng và logic chọn nhạc. Bảo xem lại phần âm thanh chiến đấu dùng chung. Kiểm nạp autoload và thông số Chronos trong bản sao.
+- [x] Đã tích hợp, xử lý cả trường hợp nhạc chưa phát để tránh tween trống. Kiểm 39/39 PC, 9/9 chạm mô phỏng, 68/68 tích hợp và 181/181 vũ khí. Phạm vi thực tế và giới hạn ở validation.md.
+- [ ] Cần đánh giá độ rung với người chơi, nghe âm thanh thực, thử mobile/Web và review của các chủ sở hữu.

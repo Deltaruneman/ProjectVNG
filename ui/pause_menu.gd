@@ -460,6 +460,8 @@ func _show_tab(index: int) -> void:
 		0:
 			_group_heading("Tùy chọn chiến đấu")
 			_toggle("Tự ngắm khi đánh thường (Tắt = ngắm theo chuột)", "auto_aim_basic")
+			if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"):
+				_toggle("Rung thiết bị khi đánh mạnh", "combat_vibration")
 			var note := _label("Chọn ô phím rồi nhấn phím hoặc nút chuột. Esc hủy gán.", 17)
 			note.add_theme_color_override("font_color", ART.MUTED)
 			_content.add_child(note)
@@ -479,6 +481,7 @@ func _show_tab(index: int) -> void:
 			_content.add_child(_button("Nghe thử giao diện", _preview_sound.bind("UI")))
 			_content.add_child(_label("Giọng nói / Ambient: chưa có kênh riêng trong bản hiện tại.", 14))
 		2:
+			_slider("Độ rung màn hình", "screen_shake", 0.0, 1.0, 0.05)
 			_option("Chế độ màn hình", "window_mode", ["Cửa sổ", "Cửa sổ không viền", "Toàn màn hình"], [0, 1, 2])
 			_option("Kích thước cửa sổ", "resolution", ["960 × 540", "1280 × 720", "1600 × 900", "1920 × 1080", "2560 × 1440"], [0, 1, 2, 3, 4])
 			_toggle("Đồng bộ dọc (VSync)", "vsync")

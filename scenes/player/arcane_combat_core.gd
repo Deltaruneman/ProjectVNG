@@ -172,7 +172,35 @@ static func spawn_bolt_line(root: Node3D, from: Vector3, to: Vector3, color: Col
 	arc.setup(from, to, color, duration)
 
 
-static func deliver_basic_hit(player: Player, enemy: EnemyCharacter, base_damage: float, hit_dir: Vector3, element: String, crit_bonus: float = 0.0, big_hit: bool = false, knockback: float = 0.0) -> bool:
+## One instance per release, shared by every projectile, bounce and tick.
+## The player may already be casting the next beat when the first hit lands.
+class Volley:
+	var beat: int
+	var confirmed := false
+	var charged: bool
+
+	func _init(index: int, is_charge := false) -> void:
+		beat = clampi(index, 0, 2)
+		charged = is_charge
+
+	func confirm(player: Player, enemy: EnemyCharacter, critical: bool) -> void:
+		if confirmed:
+			return
+		confirmed = true
+		var strength: float = [0.038, 0.058, 0.094][beat]
+		var duration: float = [0.08, 0.10, 0.15][beat]
+		if charged and beat == 2:
+			strength = 0.13
+			duration = 0.22
+		BattleFX.camera_impulse(enemy, maxf(0.105, strength) if critical else strength, maxf(0.16, duration) if critical else duration)
+		if beat == 2 or critical:
+			BattleFX.hold_impact_pose(enemy, 0.05 if critical else 0.04)
+			BattleFX.combat_vibration(24 if critical else 18)
+			if not charged:
+				BattleFX.play_skill_sound(player, "heavy_contact", -0.10 if critical else 0.0)
+
+
+static func deliver_basic_hit(player: Player, enemy: EnemyCharacter, base_damage: float, hit_dir: Vector3, element: String, crit_bonus: float = 0.0, big_hit: bool = false, knockback: float = 0.0, volley: Volley = null) -> bool:
 	if not is_instance_valid(player) or not is_instance_valid(enemy) or enemy.is_queued_for_deletion() or enemy.health <= 0.0:
 		return false
 	var hurt_area := enemy.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
@@ -204,6 +232,8 @@ static func deliver_basic_hit(player: Player, enemy: EnemyCharacter, base_damage
 	if not is_instance_valid(enemy) or enemy.health >= before_hp:
 		return false
 
+	if volley != null:
+		volley.confirm(player, enemy, is_crit)
 	player.basic_attack_landed.emit(enemy)
 	player._melee_combo(hurt_area)
 	player._try_blood_charm_heal()
@@ -217,7 +247,7 @@ static func deliver_basic_hit(player: Player, enemy: EnemyCharacter, base_damage
 		enemy.velocity.x += dir.x * knockback
 		enemy.velocity.z += dir.z * knockback
 
-	BattleFX.melee_contact(player, enemy.global_position + Vector3.UP * 0.8, element, dir, big_hit or is_crit)
+	BattleFX.melee_contact(player, enemy.global_position + Vector3.UP * 0.8, element, dir, big_hit or is_crit or (volley != null and volley.beat == 2))
 	if element == "lightning":
 		spawn_pixelfx_burst(stage_root(player), "lightning/zap-hit", enemy.global_position + Vector3.UP * 0.85, 2.2, 1.8, Color.WHITE, 0.55)
 

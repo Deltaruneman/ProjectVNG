@@ -1189,7 +1189,9 @@ func get_mobile_action_presentation(action: String) -> Dictionary:
 		var presentation_icon := _skill_slot_icons[index].texture
 		if presentation_icon == EMPTY_ACTIVE_ICON or presentation_icon == EMPTY_ULTIMATE_ICON:
 			presentation_icon = null
+		var cost := Player.STAMINA_ULTIMATE_COST if index == 2 else Player.STAMINA_SKILL_COST
 		return {"icon": presentation_icon,
+			"low_mana": index < 3 and _player is Player and (_player.stamina_exhausted or _player.stamina < cost),
 			"cooldown": _skill_slot_cooldown_labels[index].text,
 			"dim": _skill_slot_cooldown_overlays[index].visible,
 			"badge": str(index + 1) if index < 2 else ""}
@@ -1197,7 +1199,15 @@ func get_mobile_action_presentation(action: String) -> Dictionary:
 		"inventory": return {"icon": MOBILE_ART.icon("inventory")}
 		"skill_tree": return {"icon": MOBILE_ART.icon("book"), "badge": str(GameManager.skill_points) if GameManager.skill_points > 0 else ""}
 		"quick_item": return {"icon": _quick_icon.texture if _quick_icon != null and _quick_icon.texture != null else MOBILE_ART.icon("potion"), "badge": _quick_count.text if _quick_count != null else "0"}
-		"attack": return {"icon": GameManager.inventory.texture_for_slot("main") if not GameManager.inventory.id_for_slot("main").is_empty() else MOBILE_ART.icon("combat")}
+		"attack":
+			var charge := 0.0
+			var element: String = GameManager.weapon_form
+			if _player is Player and _player.fsm != null and _player.fsm.current_state == _player.fsm.states.attack:
+				charge = _player.fsm.states.attack.charge_progress()
+				element = _player.fsm.states.attack._element
+			return {"icon": GameManager.inventory.texture_for_slot("main") if not GameManager.inventory.id_for_slot("main").is_empty() else MOBILE_ART.icon("combat"),
+				"charge": charge, "element": element,
+				"low_mana": _player is Player and (_player.stamina_exhausted or _player.stamina <= 0.0)}
 		"skill": return {"icon": _load_basic_projectile_icon(""), "cooldown": str(ceili((_player as Player).get_active_skill_cooldown_for_id(""))) if _player is Player and (_player as Player).get_active_skill_cooldown_for_id("") > 0.0 else ""}
 	return {}
 

@@ -26,6 +26,7 @@ const BASE := {
 	"background_mute": true, "window_mode": 2, "resolution": 1,
 	"vsync": true, "fps_limit": 0, "render_scale": 1.0, "msaa": 0, "show_fps": false,
 	"auto_aim_basic": true,
+	"screen_shake": 1.0, "combat_vibration": false,
 }
 var values: Dictionary = {}
 var defaults: Dictionary = {}
@@ -90,7 +91,7 @@ func load_settings() -> void:
 		var value: Variant = config.get_value("settings", key, defaults[key])
 		if typeof(value) == typeof(defaults[key]) or (defaults[key] is float and value is int):
 			values[key] = value
-	for key in ["master", "music", "sfx", "ui"]:
+	for key in ["master", "music", "sfx", "ui", "screen_shake"]:
 		values[key] = _finite_clamp(values[key], 0.0, 1.0, defaults[key])
 	values.render_scale = _finite_clamp(values.render_scale, 0.5, 1.0, 1.0)
 	values.window_mode = clampi(values.window_mode, 0, 2)

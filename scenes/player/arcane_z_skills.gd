@@ -22,16 +22,12 @@ static func cast_z_skill(player: Player, skill_id: String, aim_dir: Vector3) -> 
 			vortex.configure(player, center, base_power + player.projectile_bonus("wind"), upgraded)
 			root.add_child(vortex)
 			vortex.global_position = center
-			BattleFX.play_skill_sound(player, "active_wind_1")
-			return true
 		"active_fire_1":
 			var center := _resolve_target_point(player, aim_dir, 8.5)
 			var sigil := _FireMagmaSigil.new()
 			sigil.configure(player, center, base_power + player.projectile_bonus("fire"), upgraded)
 			root.add_child(sigil)
 			sigil.global_position = center
-			BattleFX.play_skill_sound(player, "active_fire_1")
-			return true
 		"active_ice_1":
 			var target := _resolve_target_point(player, aim_dir, 7.5)
 			var offset := target - player.global_position
@@ -46,8 +42,6 @@ static func cast_z_skill(player: Player, skill_id: String, aim_dir: Vector3) -> 
 			root.add_child(pillar)
 			pillar.global_position = place
 			pillar.emit_spawn_burst()
-			BattleFX.play_skill_sound(player, "active_ice_1")
-			return true
 		"active_lightning_1":
 			var center := _resolve_target_point(player, aim_dir, 8.5)
 			var max_rods := 2 if upgraded else 1
@@ -60,9 +54,11 @@ static func cast_z_skill(player: Player, skill_id: String, aim_dir: Vector3) -> 
 			rod.configure(player, base_power + player.projectile_bonus("lightning"), upgraded)
 			root.add_child(rod)
 			rod.global_position = center
-			BattleFX.play_skill_sound(player, "active_lightning_1")
-			return true
-	return false
+		_:
+			return false
+	BattleFX.play_skill_sound(player, skill_id)
+	BattleFX.skill_release(player, aim_dir, skill_id)
+	return true
 
 
 static func _resolve_target_point(player: Player, aim_dir: Vector3, max_range: float) -> Vector3:
@@ -194,6 +190,8 @@ class _FireMagmaSigil extends Node3D:
 		CORE.spawn_pixelfx_burst(root, "fire/flame-pillar", _center + Vector3.UP * 0.06, _radius * 1.65, 2.8, Color.WHITE, 1.5, true)
 		CORE.spawn_ring_burst(root, _center + Vector3.UP * 0.1, _radius, CORE.COLORS["fire"], 0.35, "fire")
 		BattleFX.play_skill_sound(_player, "fire_impact")
+		BattleFX.camera_impulse(self, 0.12, 0.19)
+		BattleFX.combat_vibration(26)
 		for node: Node in get_tree().get_nodes_in_group("enemies"):
 			var e := node as EnemyCharacter
 			if e == null or e.health <= 0.0:
@@ -201,7 +199,10 @@ class _FireMagmaSigil extends Node3D:
 			if Vector2(e.global_position.x - _center.x, e.global_position.z - _center.z).length() <= _radius:
 				var hurt := e.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
 				if hurt != null:
+					var before := e.health
 					hurt.take_damage((e.global_position - _center).normalized(), _damage, _player, false, "fire")
+					if e.health < before:
+						BattleFX.hold_impact_pose(e, 0.06)
 					_player._prime_combo(e, "fire")
 					e.apply_skill_burn(_player)
 					BattleFX.enemy_status(e, "burning", 2.0 if _upgraded else 1.0)
@@ -300,6 +301,8 @@ class _IceCrystalPillar extends StaticBody3D:
 		else:
 			CORE.spawn_pixelfx_burst(root, "ice/ice-shatter", global_position + Vector3.UP * 0.06, 4.4, 2.0, Color.WHITE, 1.1, true)
 			BattleFX.play_skill_sound(player, "active_ice_2")
+			BattleFX.camera_impulse(self, 0.115, 0.125)
+			BattleFX.combat_vibration(22)
 			for i in 6:
 				var ang := TAU * float(i) / 6.0
 				var d := Vector3(cos(ang), 0.0, sin(ang))
@@ -320,6 +323,7 @@ class _LightningVoltaicRod extends Node3D:
 	var _life: float
 	var _zap_cd := 0.08
 	var _amp_cd := 0.0
+	var _first_zap := true
 
 	func configure(p: Player, dmg: float, up: bool) -> void:
 		_player = p
@@ -351,7 +355,12 @@ class _LightningVoltaicRod extends Node3D:
 					CORE.spawn_pixelfx_burst(root, "lightning/zap-hit", e.global_position + Vector3.UP * 0.85, 2.2, 1.8, Color.WHITE, 0.55)
 					var hurt := e.get_node_or_null("Direction/HurtArea3D") as HurtArea3D
 					if hurt != null:
+						var before := e.health
 						hurt.take_damage((e.global_position - global_position).normalized(), _damage * 0.55, _player, false, "lightning")
+						if _first_zap and e.health < before:
+							_first_zap = false
+							BattleFX.camera_impulse(e, 0.095, 0.105)
+							BattleFX.hold_impact_pose(e, 0.035)
 						_player._prime_combo(e, "lightning")
 						e.apply_skill_stun(0.25)
 						BattleFX.enemy_status(e, "electrified", 0.35)

@@ -1380,6 +1380,8 @@ func cast_active_skill(active_id: String) -> bool:
 					var blast_center := global_position
 					BattleFX.fire_eruption(self, blast_center, blast_radius)
 					BattleFX.play_skill_sound(self, "fire_impact")
+					BattleFX.camera_impulse(self, 0.125, 0.20)
+					BattleFX.combat_vibration(26)
 					_damage_enemies_in_shape(blast_center, aim, "circle", blast_radius, 0.0, 360.0, damage * (3 if upgraded else 2), 0.0, 0.0, 0, 2.0 if upgraded else 0.0, EnemyCharacter.BURN_DAMAGE))
 		"active_fire_3":
 			if health <= 1:
@@ -1651,6 +1653,8 @@ func _damage_enemies_in_shape(center: Vector3, aim: Vector3, shape: String, reac
 			if bonus_vs_frozen > 0 and enemy.is_skill_frozen():
 				final_damage += bonus_vs_frozen
 			hurt_area.take_damage(impact_direction, final_damage, self)
+			if enemy.health < health_before_hit:
+				BattleFX.hold_impact_pose(enemy, 0.06)
 			if health_before_hit > 0.0 and enemy.health <= 0.0:
 				if kill_state is Dictionary:
 					kill_state["any"] = true
@@ -1959,6 +1963,8 @@ func _ultimate_presentation_duration(skill_id: String) -> float:
 
 func _start_ultimate_presentation(skill_id: String, duration: float) -> void:
 	_finish_ultimate_presentation()
+	BattleFX.camera_impulse(self, 0.165, 0.275)
+	BattleFX.combat_vibration(42)
 	_ultimate_visual_remaining = maxf(duration, 0.1)
 	_ultimate_visual_elapsed = 0.0
 	var element_color := _ultimate_element_color(skill_id)
@@ -2432,6 +2438,8 @@ func _get_mouse_ground_point() -> Vector3:
 		return global_position + forward().normalized() * 6.0
 	var mouse := get_viewport().get_mouse_position()
 	var from := camera.project_ray_origin(mouse)
+	if camera.get_parent() is CameraRig:
+		from = (camera.get_parent() as CameraRig).project_aim_ray_origin(mouse)
 	var ray := camera.project_ray_normal(mouse)
 	var ground: Variant = Plane(Vector3.UP, global_position.y).intersects_ray(from, ray)
 	if ground is Vector3:

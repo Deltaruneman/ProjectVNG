@@ -248,6 +248,49 @@ static func camera_kick(source: Node3D, world_direction: Vector3, strength: floa
 	(camera.get_parent() as CameraRig).add_directional_kick(world_direction, strength, duration)
 
 
+static func combat_vibration(milliseconds: int) -> void:
+	if GameSettings.values.get("combat_vibration", false) and (OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")):
+		Input.vibrate_handheld(milliseconds)
+
+
+static func cast_recoil(player: Node3D, direction: Vector3, beat: int) -> void:
+	camera_kick(player, -direction, [0.040, 0.060, 0.100][beat], [0.085, 0.10, 0.135][beat])
+
+
+static func skill_release(player: Node3D, direction: Vector3, skill_id: String) -> void:
+	# Delayed spells get their main impulse from the eruption or the first arc.
+	var delayed := skill_id in ["active_fire_1", "active_fire_2", "active_lightning_1"]
+	camera_kick(player, -direction, 0.05 if delayed else 0.085, 0.13)
+	if delayed:
+		return
+	if skill_id.begins_with("active_wind"):
+		camera_impulse(player, 0.046, 0.13)
+	elif skill_id.begins_with("active_ice"):
+		camera_impulse(player, 0.078, 0.115)
+	elif skill_id.begins_with("active_lightning"):
+		camera_impulse(player, 0.095, 0.105)
+	else:
+		camera_impulse(player, 0.085, 0.16)
+
+
+## Hold only the cosmetic squash at its peak. Never pause the actor, its
+## AnimationPlayer (which can drive damage), or the simulation. A later hit
+## can kill and replace the tween before the hold expires.
+static func hold_impact_pose(actor: Node3D, seconds: float) -> void:
+	var sprite := actor.get_node_or_null("Sprite3D") as Sprite3D
+	if sprite == null or not sprite.has_meta(&"vfx_squash_tween"):
+		return
+	var squash := sprite.get_meta(&"vfx_squash_tween") as Tween
+	if squash == null or not squash.is_valid() or not squash.is_running():
+		return
+	squash.pause()
+	var hold := sprite.create_tween()
+	hold.tween_interval(seconds)
+	hold.tween_callback(func() -> void:
+		if squash.is_valid():
+			squash.play())
+
+
 static func hit_flash_and_squash(actor: Node3D, _impact_dir: Vector3 = Vector3.ZERO, heavy: bool = false, mild: bool = false, apply_squash: bool = true) -> void:
 	if not is_instance_valid(actor) or not actor.is_inside_tree():
 		return
@@ -529,7 +572,12 @@ static func enemy_death(enemy: Node3D) -> Node2D:
 		effect.name = "EnemyDeathPoof"
 		effect.set_meta("enemy_death_feedback", true)
 		(effect.get_child(0) as AnimatedSprite2D).speed_scale = 1.8 if magical else 2.2
-	camera_impulse(enemy, 0.055, 0.14)
+	if preload("res://scripts/boss_catalog.gd").is_boss(enemy):
+		camera_impulse(enemy, 0.18, 0.30)
+		if effect != null:
+			(effect.get_child(0) as AnimatedSprite2D).speed_scale = 1.1
+	else:
+		camera_impulse(enemy, 0.055, 0.14)
 	return effect
 
 
@@ -830,6 +878,10 @@ static func play_skill_sound(parent: Node3D, skill_id: String, pitch_offset: flo
 	var pitch_jitter := 0.065
 	match skill_id:
 		"orb_white": relative_path = _pick_variant(["Spells/Spell Impact 1.ogg", "Spells/Spell Impact 2.ogg"])
+		"heavy_contact":
+			relative_path = "Spells/Spell Impact 2.ogg"
+			pitch_scale = 0.73
+			volume_db = -12.0
 		"weapon_attack":
 			relative_path = _pick_variant(["Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg", "Attacks/Sword Attacks Hits and Blocks/Sword Attack 3.ogg"])
 			volume_db = -8.0

@@ -36,12 +36,14 @@ static func _dist_to_segment_xz(pt: Vector3, a: Vector3, b: Vector3) -> float:
 # 1. ARCANE BOLT (Starter Wand) & FROST SHARD (Ice Orb) & HOMING WAVE (Harp)
 # =============================================================================
 static func fire_arcane_bolt(player: Player, dir: Vector3, damage: float, element: String, beat: int, max_range: float) -> void:
+	var volley := CORE.Volley.new(beat)
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
 	var origin := player.weapon_cast_origin()
 	dir = player.weapon_cast_direction(origin, dir, max_range)
 	var proj := _ArcaneProjectile.new()
+	proj.volley = volley
 	var is_finisher := beat == 2
 	var fx_id := "projectiles/orb-" + (element if element in ["fire", "ice", "lightning"] else "white")
 	proj.configure(player, dir, 17.5 if not is_finisher else 14.5, max_range, damage * (1.25 if is_finisher else 0.9),
@@ -51,6 +53,7 @@ static func fire_arcane_bolt(player: Player, dir: Vector3, damage: float, elemen
 
 
 static func fire_frost_fan(player: Player, dir: Vector3, damage: float, element: String, beat: int, tier: int, max_range: float) -> void:
+	var volley := CORE.Volley.new(beat)
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
@@ -64,26 +67,29 @@ static func fire_frost_fan(player: Player, dir: Vector3, damage: float, element:
 			var frac := (float(i) / float(count - 1) - 0.5) if count > 1 else 0.0
 			var shard_dir := dir.rotated(Vector3.UP, frac * deg_to_rad(36.0)).normalized()
 			var proj := _ArcaneProjectile.new()
+			proj.volley = volley
 			proj.configure(player, shard_dir, 18.0, max_range, damage * 0.55, element, 0.30, 0.0, false, false, true, "ice/ice-lance", 2.7)
 			root.add_child(proj)
 			proj.global_position = origin
 	else:
-		var volley := maxi(2, stored + (2 if tier >= 2 else 1))
+		var shard_count := maxi(2, stored + (2 if tier >= 2 else 1))
 		player.set_meta("ice_orb_shards", 0)
 		var right := Vector3(-dir.z, 0.0, dir.x).normalized()
 		var target_pt := player.get_basic_attack_target_point(max_range)
-		for i in volley:
-			var lateral := (float(i) - float(volley - 1) * 0.5) * 0.55
+		for i in shard_count:
+			var lateral := (float(i) - float(shard_count - 1) * 0.5) * 0.55
 			var aim_dir := target_pt + right * lateral * 0.45 - origin
 			aim_dir.y = 0.0
 			aim_dir = aim_dir.normalized() if aim_dir.length_squared() > 0.01 else dir
 			var proj := _ArcaneProjectile.new()
+			proj.volley = volley
 			proj.configure(player, aim_dir, 20.5, max_range + 1.5, damage * 0.72, element, 0.36, 0.0, false, false, true, "ice/ice-lance", 3.4)
 			root.add_child(proj)
 			proj.global_position = origin
 
 
 static func fire_homing_wave(player: Player, dir: Vector3, damage: float, element: String, beat: int, tier: int, max_range: float) -> void:
+	var volley := CORE.Volley.new(beat)
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
@@ -94,6 +100,7 @@ static func fire_homing_wave(player: Player, dir: Vector3, damage: float, elemen
 		var offset_ang := (deg_to_rad(-10.0) if i == 0 else deg_to_rad(10.0)) if pairs == 2 else 0.0
 		var wave_dir := dir.rotated(Vector3.UP, offset_ang).normalized()
 		var proj := _ArcaneProjectile.new()
+		proj.volley = volley
 		proj.configure(player, wave_dir, 14.5, max_range, damage * (0.95 if beat == 2 else 0.75), element, 0.44, 0.0, true, true, false, "wind/sound-wave", 3.1)
 		root.add_child(proj)
 		proj.global_position = origin
@@ -106,7 +113,7 @@ static func fire_homing_wave(player: Player, dir: Vector3, damage: float, elemen
 			var delta := enemy.global_position - player.global_position
 			delta.y = 0.0
 			if delta.length() <= 3.2 and delta.length() > 0.05:
-				CORE.deliver_basic_hit(player, enemy, damage * 0.55, delta.normalized(), element, 0.0, false, 4.5)
+				CORE.deliver_basic_hit(player, enemy, damage * 0.55, delta.normalized(), element, 0.0, false, 4.5, volley)
 		if tier >= 1 and player.has_method("_apply_timed_buff"):
 			player._apply_timed_buff(0.75, 0.0, 1.5)
 
@@ -115,6 +122,7 @@ static func fire_homing_wave(player: Player, dir: Vector3, damage: float, elemen
 # 2. SUMMON FLYING SWORDS (Lightning Scepter -> projectiles/lightning-sword)
 # =============================================================================
 static func fire_summon_swords(player: Player, dir: Vector3, damage: float, element: String, beat: int, tier: int, max_range: float) -> void:
+	var volley := CORE.Volley.new(beat)
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
@@ -124,6 +132,7 @@ static func fire_summon_swords(player: Player, dir: Vector3, damage: float, elem
 	for i in count:
 		var spread := (float(i) / float(count - 1) - 0.5) if count > 1 else 0.0
 		var sword := _SummonedSword.new()
+		sword.volley = volley
 		var spawn_offset := -dir * 0.75 + right * (spread * 1.9) + Vector3.UP * (1.25 + (0.25 if absf(spread) < 0.2 else 0.0))
 		sword.configure(player, dir, damage * (0.95 if beat == 2 else 0.82), element, 0.13 + i * 0.055,
 			max_range, 1 if beat == 2 else 0, tier)
@@ -136,6 +145,7 @@ static func fire_summon_swords(player: Player, dir: Vector3, damage: float, elem
 # 3. CHAIN ARC LIGHTNING (Lightning Lantern -> lightning/spark-arc + zap-hit)
 # =============================================================================
 static func fire_chain_arc(player: Player, dir: Vector3, damage: float, element: String, beat: int, tier: int, max_range: float) -> void:
+	var volley := CORE.Volley.new(beat)
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
@@ -195,7 +205,7 @@ static func fire_chain_arc(player: Player, dir: Vector3, damage: float, element:
 		var target := hit_list[idx]
 		var t_pt := target.global_position + Vector3.UP * 0.85
 		CORE.spawn_bolt_line(root, prev_pt, t_pt, CORE.element_color(element) if idx == 0 else CORE.element_accent(element), 0.14, 0.26)
-		CORE.deliver_basic_hit(player, target, cur_dmg, t_pt - prev_pt, element, 0.0, idx == 0 and beat == 2)
+		CORE.deliver_basic_hit(player, target, cur_dmg, t_pt - prev_pt, element, 0.0, idx == 0 and beat == 2, 0.0, volley)
 		prev_pt = t_pt
 		cur_dmg *= falloff
 	if beat == 2 and tier >= 2 and not hit_list.is_empty():
@@ -207,12 +217,14 @@ static func fire_chain_arc(player: Player, dir: Vector3, damage: float, element:
 # 4. CHARGED EXPLOSIVE ORB (Fire Greatstaff -> fire/fireball + small-explosion)
 # =============================================================================
 static func fire_charged_orb(player: Player, dir: Vector3, damage: float, element: String, stage: int, tier: int, max_range: float) -> void:
+	var volley := CORE.Volley.new(stage - 1, true)
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
 	var origin := player.weapon_cast_origin()
 	dir = player.weapon_cast_direction(origin, dir, max_range)
 	var orb := _ExplosiveOrb.new()
+	orb.volley = volley
 	var spd := 16.0 if stage == 1 else (13.5 if stage == 2 else 11.5)
 	var radius := 0.32 if stage == 1 else (0.50 if stage == 2 else 0.72)
 	var blast_r := 1.8 if stage == 1 else (3.2 if stage == 2 else 4.4)
@@ -226,6 +238,7 @@ static func fire_charged_orb(player: Player, dir: Vector3, damage: float, elemen
 # 5. METEOR RUNE ARTILLERY (Fire Grimoire -> fire/magma-sigil + fire/meteor)
 # =============================================================================
 static func fire_meteor_rune(player: Player, target_pos: Vector3, damage: float, element: String, beat: int, tier: int) -> void:
+	var volley := CORE.Volley.new(beat)
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
@@ -239,6 +252,7 @@ static func fire_meteor_rune(player: Player, target_pos: Vector3, damage: float,
 			var ang := (TAU * float(i) / float(count)) + randf() * 0.5
 			pos += Vector3(cos(ang), 0.0, sin(ang)) * 1.45
 		var strike := _MeteorRuneStrike.new()
+		strike.volley = volley
 		strike.configure(player, pos, base_r, damage * (1.2 if beat == 2 else 0.95), element, delay_base + i * 0.11)
 		root.add_child(strike)
 		strike.global_position = pos
@@ -248,6 +262,7 @@ static func fire_meteor_rune(player: Player, target_pos: Vector3, damage: float,
 # 6. BOOMERANG WIND CHAKRAM (Wind Chakram Wand -> wind/wind-chakram)
 # =============================================================================
 static func fire_boomerang_chakram(player: Player, dir: Vector3, damage: float, element: String, beat: int, tier: int, max_range: float) -> void:
+	var volley := CORE.Volley.new(beat)
 	var root := CORE.stage_root(player)
 	if root == null:
 		return
@@ -258,6 +273,7 @@ static func fire_boomerang_chakram(player: Player, dir: Vector3, damage: float, 
 		var c_dir := dir.rotated(Vector3.UP, float(angles[idx])).normalized()
 		var sign_curve := (1.0 if idx == 0 else -1.0) if beat == 2 else (1.0 if beat == 0 else -1.0)
 		var chakram := _BoomerangChakram.new()
+		chakram.volley = volley
 		chakram.configure(player, origin, c_dir, max_range + tier * 0.65, damage * (0.78 if beat == 2 else 0.85), element, sign_curve, tier)
 		root.add_child(chakram)
 		chakram.global_position = origin
@@ -276,7 +292,7 @@ static func create_laser_beam(player: Player, element: String) -> Node3D:
 	return beam
 
 
-static func apply_laser_tick(player: Player, origin: Vector3, dir: Vector3, max_range: float, damage: float, element: String, stage: int, tier: int, can_shatter: bool) -> bool:
+static func apply_laser_tick(player: Player, origin: Vector3, dir: Vector3, max_range: float, damage: float, element: String, stage: int, tier: int, can_shatter: bool, volley: CORE.Volley = null) -> bool:
 	var end_pt := origin + dir * max_range
 	var wall := player.attack_obstruction(origin, end_pt)
 	if not wall.is_empty():
@@ -301,7 +317,7 @@ static func apply_laser_tick(player: Player, origin: Vector3, dir: Vector3, max_
 		if absf(enemy.global_position.y - player.global_position.y) > 2.2:
 			continue
 		if CORE.dist_to_segment_xz(enemy.global_position, origin, end_pt) <= half_w + 0.65:
-			if CORE.deliver_basic_hit(player, enemy, damage * mult, dir, element, 0.0, stage >= 3):
+			if CORE.deliver_basic_hit(player, enemy, damage * mult, dir, element, 0.0, stage >= 3, 0.0, volley):
 				enemy.apply_skill_slow(1.2, 0.55)
 				if can_shatter and stage >= 3 and tier >= 1 and not shattered_any:
 					shattered_any = true
@@ -309,7 +325,7 @@ static func apply_laser_tick(player: Player, origin: Vector3, dir: Vector3, max_
 					for other_n: Node in player.get_tree().get_nodes_in_group("enemies"):
 						var other := other_n as EnemyCharacter
 						if other != null and other != enemy and other.health > 0.0 and other.global_position.distance_to(enemy.global_position) <= 2.8:
-							CORE.deliver_basic_hit(player, other, damage * 0.5, other.global_position - enemy.global_position, element, 0.0, false, 3.0)
+							CORE.deliver_basic_hit(player, other, damage * 0.5, other.global_position - enemy.global_position, element, 0.0, false, 3.0, volley)
 	if actual_len > 0.4:
 		CORE.check_destructible_bodies(player, origin + dir * minf(actual_len, 2.0), 0.75, element)
 	return shattered_any
@@ -319,6 +335,7 @@ static func apply_laser_tick(player: Player, origin: Vector3, dir: Vector3, max_
 # INTERNAL 3D PIXELFX ACTOR CLASSES
 # =============================================================================
 class _ArcaneProjectile extends Node3D:
+	var volley: CORE.Volley
 	var _player: Player
 	var _dir: Vector3
 	var _speed: float
@@ -397,7 +414,7 @@ class _ArcaneProjectile extends Node3D:
 			var flat := Vector2(enemy.global_position.x - global_position.x, enemy.global_position.z - global_position.z)
 			if flat.length() <= _radius + 0.68 and absf(enemy.global_position.y + 0.75 - global_position.y) <= 1.8:
 				_hit_ids[enemy.get_instance_id()] = true
-				CORE.deliver_basic_hit(_player, enemy, _damage, _dir, _element, 0.0, _blast_radius > 0.0)
+				CORE.deliver_basic_hit(_player, enemy, _damage, _dir, _element, 0.0, _blast_radius > 0.0, 0.0, volley)
 				if _chill:
 					enemy.apply_skill_slow(1.0, 0.55)
 				if not _pierce:
@@ -415,11 +432,12 @@ class _ArcaneProjectile extends Node3D:
 				if e == null or e.health <= 0.0 or _hit_ids.has(e.get_instance_id()):
 					continue
 				if e.global_position.distance_to(global_position) <= _blast_radius:
-					CORE.deliver_basic_hit(_player, e, _damage * 0.55, e.global_position - global_position, _element, 0.0, false)
+					CORE.deliver_basic_hit(_player, e, _damage * 0.55, e.global_position - global_position, _element, 0.0, false, 0.0, volley)
 		queue_free()
 
 
 class _SummonedSword extends Node3D:
+	var volley: CORE.Volley
 	func form_up(at: Vector3) -> void:
 		if _player.attack_path_clear(global_position, at):
 			create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(self, "global_position", at, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -492,13 +510,13 @@ class _SummonedSword extends Node3D:
 			var flat := Vector2(enemy.global_position.x - global_position.x, enemy.global_position.z - global_position.z)
 			if flat.length() <= 0.85 and absf(enemy.global_position.y + 0.85 - global_position.y) <= 1.8:
 				_hit_ids[enemy.get_instance_id()] = true
-				CORE.deliver_basic_hit(_player, enemy, _damage, _dir, _element, 0.0, _pierce_left > 0)
+				CORE.deliver_basic_hit(_player, enemy, _damage, _dir, _element, 0.0, _pierce_left > 0, 0.0, volley)
 				if _tier >= 2:
 					for other_n: Node in get_tree().get_nodes_in_group("enemies"):
 						var other := other_n as EnemyCharacter
 						if other != null and other != enemy and other.health > 0.0 and other.global_position.distance_to(enemy.global_position) <= 4.0:
 							CORE.spawn_bolt_line(CORE.stage_root(_player), enemy.global_position + Vector3.UP * 0.85, other.global_position + Vector3.UP * 0.85, CORE.ACCENTS["lightning"], 0.1, 0.22)
-							CORE.deliver_basic_hit(_player, other, _damage * 0.45, other.global_position - enemy.global_position, _element)
+							CORE.deliver_basic_hit(_player, other, _damage * 0.45, other.global_position - enemy.global_position, _element, 0.0, false, 0.0, volley)
 							break
 				if _pierce_left > 0:
 					_pierce_left -= 1
@@ -510,6 +528,7 @@ class _SummonedSword extends Node3D:
 
 
 class _ExplosiveOrb extends Node3D:
+	var volley: CORE.Volley
 	var _player: Player
 	var _dir: Vector3
 	var _speed: float
@@ -577,15 +596,13 @@ class _ExplosiveOrb extends Node3D:
 				CORE.spawn_pixelfx_burst(root, "explosions/small-explosion", ground_pt, _blast_r * 2.1, 2.4, Color.WHITE, 1.4, true)
 			CORE.spawn_ring_burst(root, ground_pt + Vector3.UP * 0.1, _blast_r, CORE.COLORS["fire"], 0.34, "fire")
 			BattleFX.play_skill_sound(_player, "fire_impact")
-			if _stage >= 2:
-				BattleFX.camera_impulse(_player, 0.08 if _stage == 3 else 0.045, 0.16)
 			CORE.check_destructible_bodies(_player, global_position, _blast_r, _element)
 			for node: Node in get_tree().get_nodes_in_group("enemies"):
 				var e := node as EnemyCharacter
 				if e == null or e.health <= 0.0:
 					continue
 				if Vector2(e.global_position.x - global_position.x, e.global_position.z - global_position.z).length() <= _blast_r + 0.55:
-					CORE.deliver_basic_hit(_player, e, _damage, e.global_position - global_position, _element, 0.0, _stage >= 2, _stage * 1.8)
+					CORE.deliver_basic_hit(_player, e, _damage, e.global_position - global_position, _element, 0.0, _stage >= 2, _stage * 1.8, volley)
 					if _stage >= 2:
 						e.apply_skill_burn(_player)
 			if _stage >= 2 and _tier >= 1 and is_instance_valid(root):
@@ -598,6 +615,7 @@ class _ExplosiveOrb extends Node3D:
 					var ang := TAU * float(i) / 3.0 + randf() * 0.5
 					var ember_dir := Vector3(cos(ang), 0.0, sin(ang))
 					var mini := _ExplosiveOrb.new()
+					mini.volley = volley
 					mini.configure(_player, ember_dir, 9.5, 2.6, _damage * 0.32, _element, 0.2, 1.5, 1, 0)
 					root.add_child(mini)
 					mini.global_position = global_position
@@ -605,6 +623,7 @@ class _ExplosiveOrb extends Node3D:
 
 
 class _MeteorRuneStrike extends Node3D:
+	var volley: CORE.Volley
 	var _player: Player
 	var _center: Vector3
 	var _radius: float
@@ -638,12 +657,13 @@ class _MeteorRuneStrike extends Node3D:
 					if e == null or e.health <= 0.0:
 						continue
 					if Vector2(e.global_position.x - _center.x, e.global_position.z - _center.z).length() <= _radius + 0.5:
-						CORE.deliver_basic_hit(_player, e, _damage, e.global_position - _center, _element, 0.0, true)
+						CORE.deliver_basic_hit(_player, e, _damage, e.global_position - _center, _element, 0.0, true, 0.0, volley)
 						e.apply_skill_burn(_player)
 			queue_free()
 
 
 class _BoomerangChakram extends Node3D:
+	var volley: CORE.Volley
 	var _player: Player
 	var _origin: Vector3
 	var _dir: Vector3
@@ -706,7 +726,7 @@ class _BoomerangChakram extends Node3D:
 				continue
 			if Vector2(e.global_position.x - global_position.x, e.global_position.z - global_position.z).length() <= 1.25:
 				hit_dict[e.get_instance_id()] = true
-				CORE.deliver_basic_hit(_player, e, _damage, _dir if u < 0.5 else -_dir, _element)
+				CORE.deliver_basic_hit(_player, e, _damage, _dir if u < 0.5 else -_dir, _element, 0.0, false, 0.0, volley)
 		if u >= 1.0:
 			_player.restore_stamina(3.0 if _tier >= 1 else 2.0)
 			queue_free()

@@ -47,6 +47,7 @@ var _charge_ring_fx: AnimatedSprite3D
 # Laser beam state (Ice Prism Staff)
 var _channel_elapsed := 0.0
 var _laser_beam: Node3D
+var _laser_volley: ARCANE.CORE.Volley
 var _laser_tick_cd := 0.0
 var _laser_shatter_cd := 0.0
 
@@ -186,6 +187,7 @@ func _fire_combo_projectile(aim: Vector3) -> void:
 	var dir := Vector3(aim.x, 0.0, aim.z)
 	dir = dir.normalized() if dir.length_squared() > 0.001 else player.forward().normalized()
 	fired.emit(dir, _max_range)
+	BattleFX.cast_recoil(obj, dir, _strike_index)
 
 	match _pattern:
 		"summon_swords":
@@ -260,6 +262,12 @@ func _start_charge_phase() -> void:
 	_spawn_charge_visuals()
 
 
+func charge_progress() -> float:
+	if _phase != PHASE_CHARGE or fsm.current_state != self:
+		return 0.0
+	return clampf(_charge_elapsed / (CHARGE_STAGE3_TIME if _tier >= 1 else CHARGE_STAGE2_TIME), 0.0, 1.0)
+
+
 func _update_charge(delta: float) -> void:
 	var player := obj as Player
 	_charge_elapsed += delta
@@ -283,6 +291,7 @@ func _update_charge(delta: float) -> void:
 			var dir := Vector3(aim.x, 0.0, aim.z).normalized() if aim.length_squared() > 0.01 else player.forward().normalized()
 			BattleFX.play_skill_sound(obj, "active_fire_1")
 			fired.emit(dir, _max_range)
+			BattleFX.cast_recoil(obj, dir, stage - 1)
 			ARCANE.fire_charged_orb(player, dir, base_dmg, _element, stage, _tier, _max_range)
 			player.attack_input_cooldown = maxf(player.attack_input_cooldown, (0.38 if stage == 1 else 0.50) / _normal_speed_multiplier)
 		_finish_and_exit(player.stamina <= 0.0001)
@@ -334,11 +343,13 @@ func _start_channel_phase() -> void:
 	_laser_tick_cd = 0.0
 	_laser_shatter_cd = 0.0
 	_laser_beam = ARCANE.create_laser_beam(player, _element)
+	_laser_volley = ARCANE.CORE.Volley.new(0)
 	BattleFX.play_skill_sound(obj, "active_ice_1")
 	# Immediate tap pulse so quick clicks always deal crisp laser damage!
 	var aim := player.get_melee_attack_direction()
 	if aim.length_squared() > 0.01:
 		obj.face_movement(aim)
+	BattleFX.cast_recoil(obj, aim, 0)
 	_update_laser_visual(aim, 1)
 	_tick_laser_beam(aim, 1)
 	if player.stamina <= 0.0001:
@@ -387,7 +398,7 @@ func _tick_laser_beam(aim: Vector3, stage: int) -> bool:
 	dir = player.weapon_cast_direction(origin, dir, _max_range)
 	var base_dmg := player.attack_damage * player.begin_fire_god_swing()
 	fired.emit(dir, _max_range)
-	return ARCANE.apply_laser_tick(player, origin, dir, _max_range, base_dmg, _element, stage, _tier, _laser_shatter_cd <= 0.0)
+	return ARCANE.apply_laser_tick(player, origin, dir, _max_range, base_dmg, _element, stage, _tier, _laser_shatter_cd <= 0.0, _laser_volley)
 
 
 func _update_laser_visual(aim: Vector3, stage: int) -> void:
@@ -405,6 +416,7 @@ func _update_laser_visual(aim: Vector3, stage: int) -> void:
 
 
 func _cleanup_laser_beam() -> void:
+	_laser_volley = null
 	if is_instance_valid(_laser_beam):
 		_laser_beam.queue_free()
 	_laser_beam = null

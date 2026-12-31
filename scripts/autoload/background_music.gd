@@ -53,10 +53,8 @@ func _ready() -> void:
 	# The new tracks are imported with loop off; looping is turned on here.
 	for track in [BASEMENT_1_MUSIC, GARDEN_MUSIC, BATTLE_MUSIC]:
 		track.loop = true
-	CHRONOS_MUSIC.loop = true
-	CHRONOS_MUSIC.loop_offset = CHRONOS_LOOP_OFFSET
 	# Mỗi bài quay lại sau đoạn mở đầu (giây).
-	for entry in [[CASTLE_MUSIC, 8.580], [ORBIT_MUSIC, 30.081], [ORBIT_BOSS_MUSIC, 4.818], [SPACE_MUSIC, 3.309], [REGENT_MUSIC, 16.312]]:
+	for entry in [[CHRONOS_MUSIC, CHRONOS_LOOP_OFFSET], [CASTLE_MUSIC, 8.580], [ORBIT_MUSIC, 30.081], [ORBIT_BOSS_MUSIC, 4.818], [SPACE_MUSIC, 3.309], [REGENT_MUSIC, 16.312]]:
 		entry[0].loop = true
 		entry[0].loop_offset = entry[1]
 	_trace = "--audio-trace" in OS.get_cmdline_user_args()
@@ -172,13 +170,15 @@ func _gain_db(track: AudioStream) -> float:
 func _transition(want: AudioStream) -> void:
 	if _tween != null:
 		_tween.kill()
-	_tween = create_tween()
 	var audible := _is_audible()
+	if want == null and not audible:
+		_tween = null
+		return
+	_tween = create_tween()
 	_log("transition -> %s (audible=%s, current=%s)" % [_name_of(want), audible, _name_of(stream)])
 	if want == null:
-		if audible:
-			_tween.tween_property(self, "volume_db", SILENT_DB, LOADING_FADE_OUT_SECONDS)
-			_tween.tween_callback(_pause_for_hold)
+		_tween.tween_property(self, "volume_db", SILENT_DB, LOADING_FADE_OUT_SECONDS)
+		_tween.tween_callback(_pause_for_hold)
 		return
 	if stream == want and (audible or _paused_by_hold):
 		# Bài đã nằm trong player (đang phát, đang fade out dở hoặc đang tạm dừng):
