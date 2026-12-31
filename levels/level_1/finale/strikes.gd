@@ -2,6 +2,7 @@ extends Node3D
 ## Every warning owns its actual damaging footprint. Everything in world space.
 const BattleFX := preload("res://scenes/player/battle_vfx.gd")
 const FX := preload("res://scenes/enemies/spell_fx.gd")
+const Impact := preload("res://scenes/enemies/boss_impact.gd")
 const G := preload("../orbit_art/gravity_vfx.gd")
 const SPACE := preload("../space_castle/space_art.gd")
 const HUES := [Color("ffcb56"), Color("4ddfff"), Color("ff4868"), Color("bd64ff")]
@@ -147,6 +148,8 @@ func _contains(mark: MeshInstance3D) -> bool:
 
 func fire(final: bool) -> void:
 	var caught := false
+	if spell == "judgment":
+		BattleFX.play_skill_sound(self, "fire_impact", -0.2)
 	for mark in marks:
 		caught = caught or _contains(mark)
 		var size: Vector2 = mark.mesh.size
@@ -163,6 +166,13 @@ func fire(final: bool) -> void:
 				var sparks := BattleFX.boss_fx(self,"impacts/hit-spark",point,2.6,Color("ffcd86"),false,1.15)
 				if sparks: sparks.flip_h = j < 0
 		else:
+			match spell:
+				"judgment":
+					Impact.lance(self, mark.global_position, 5.6, tint)
+				"clock":
+					Impact.floor_burst(self, Impact.DIAL, mark.global_position, size.x * 0.5, tint)
+				"orbit", "eclipse":
+					Impact.floor_burst(self, Impact.COLLAPSE, mark.global_position, size.x * 0.5, tint)
 			G.slam(self,mark.global_position,size.x*1.32,tint,0.62)
 	match spell:
 		"ink":

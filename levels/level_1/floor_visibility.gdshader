@@ -42,7 +42,8 @@ void fragment() {
 	EMISSION = mist * covered * cloud * 0.028;
 	if (paving) {
 		ALBEDO *= 0.80;
-		EMISSION += surface.rgb * 0.24;
+		// Keep undiscovered tiles at their original level under the mist.
+		EMISSION += surface.rgb * mix(0.31, 0.24, covered);
 		SPECULAR = 0.0;
 	}
 	ROUGHNESS = floor_roughness;

@@ -1,4 +1,5 @@
 extends Node3D
+const Impact := preload("res://scenes/enemies/boss_impact.gd")
 
 var phase := 1
 var radius := 1.25
@@ -38,7 +39,9 @@ func _physics_process(delta: float) -> void:
 	if elapsed >= impact_time and not impacted:
 		impacted = true
 		_tell.hide()
-		preload("res://scenes/enemies/spell_fx.gd").burst(get_parent(),global_position+Vector3.UP*0.55,radius*3.4,Color("e3a2ff"))
+		Impact.floor_burst(self, Impact.BLOOM, global_position, radius, Color("eb9aff") if phase == 1 else Color("ff65bd"))
+		if radius > 2.0:
+			Impact.lance(self, global_position, 4.2, Color("f2bcff"))
 		for area in hit.get_overlapping_areas():
 			if area is HurtArea3D:
 				var direction := area.global_position - global_position

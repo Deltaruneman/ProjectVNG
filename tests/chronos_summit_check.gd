@@ -123,6 +123,7 @@ func run() -> void:
 	await ticks(4)
 	check(boss._transition_type == &"form" and boss.anim_player.current_animation == &"day_to_night", "natural tick starts Day to Night")
 	check(not boss._effects.is_casting() and boss._effects._warnings.is_empty(), "form transition cancels a pending heavy and its warning")
+	check(root.find_child("BossFX_dial", true, false) == null, "cancelled heavy has no impact dial")
 	before = boss.health
 	area.take_damage(Vector3.LEFT, 0.2, hero)
 	check(is_equal_approx(boss.health, before - 0.3), "exposed-core window takes 50 percent extra")
@@ -284,11 +285,18 @@ func _check_heavy() -> void:
 	boss.on_parried(Vector3.RIGHT)
 	check(animator.current_animation == &"day_heavy_attack", "parry callback from a different hazard leaves the heavy winding up")
 	await capture("chronos-heavy-charge")
+	check(root.find_child("BossFX_dial", true, false) == null, "impact dial stays hidden during windup")
 	await place(outside)
-	await ticks(47)
+	await ticks(33)
+	var dial := root.find_child("BossFX_dial", true, false) as AnimatedSprite3D
+	check(is_instance_valid(dial) and dial.global_position.distance_to(boss.global_position) < 0.1
+		and dial.top_level and dial.billboard == BaseMaterial3D.BILLBOARD_DISABLED, "dodged heavy still lands at the clock centre")
+	await capture("chronos-heavy-impact")
+	await ticks(14)
 	check(boss._effects.cast_name != &"heavy" and is_equal_approx(hero.health, health_before), "leaving the warning radius avoids impact")
 	await place(near)
 	await ticks(105)
+	check(not is_instance_valid(dial), "dial is gone before the next heavy")
 	check(boss._effects.cast_name != &"heavy" and boss._heavy_cooldown > 0.0, "cooldown prevents another heavy from camping immediately")
 
 	hero.invincible = false

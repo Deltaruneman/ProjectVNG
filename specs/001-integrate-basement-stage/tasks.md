@@ -4586,3 +4586,15 @@ User correction (same task): preserve the original compact seven-node elemental 
 - Tác giả yêu cầu làm rõ hướng kim trong chiêu cuối. Lâm/Quân phụ trách hiển thị sân Summit, Duy phụ trách Chronos. Chỉ đọc mốc hiện có của boss trong summit_landing.gd, kiểm bằng chronos_summit_check.gd. Không sửa AI, vùng an toàn, sát thương, nhịp chiêu, camera, va chạm hay lưu. Không còn câu hỏi về luật chơi.
 - [x] Khi Giờ Tận chạy, chỉ hiện kim phút dài trỏ vào bánh răng sáng theo từng nấc. Kiểm đủ 12 hướng, trạng thái không thể phá kim, mốc cuối bảo vệ người chơi và trả hai kim về bình thường sau nổ trong bản sao Godot riêng có hình ảnh. Đạt 97/97 kiểm tra Summit.
 - [ ] Lâm/Quân và Duy xem lại độ dễ nhận biết trong trận. Chưa ghi nhận duyệt riêng.
+
+### 2027-01-01 | Hiệu ứng đòn đặc trưng của boss
+- Duy phụ trách hình ảnh đòn đánh của các boss theo yêu cầu tác giả. Phạm vi gồm PixelFX riêng, các điểm phát trong script đòn đánh và bài thử. Giữ nguyên AI, sát thương, vùng cảnh báo, cửa sổ né/đỡ, camera, bản đồ, tài nguyên người chơi và lưu game. Chỉ dùng giao diện trình diễn có sẵn. Không có câu hỏi về luật chơi, chưa có duyệt độc lập.
+- [x] Đã tích hợp năm hình đập, hút, phép hoa, đồng hồ và đòn thẳng đứng. Đối chiếu tâm khi né, hủy chiêu và thu hồi hình ở Chronos. Kiểm PixelFX, Godot, ảnh và giới hạn trong validation.md.
+- [ ] Duy và người chơi xem lại độ ấn tượng, độ dễ đọc khi nhiều chiêu chồng nhau.
+- [x] Nhấn âm khi tiếp đất qua BattleFX.play_skill_sound, tối đa một tiếng mới cho cả loạt. Đã kiểm việc tạo, chống lặp và kết thúc âm của Demon Slime bằng Dummy. Chưa nghe thử phối âm.
+
+### 2027-01-01 | Tăng nhẹ ánh sáng Basement và Tower of Time
+- Lâm/Quân phụ trách hiển thị bản đồ theo yêu cầu tác giả. Phạm vi là thông số ánh sáng trong scripts/world_cycle_stage.gd, màu cảnh vật trong levels/level_1/map_art.gd và kiểm tra ánh sáng. Giới hạn ở basement_1/2/3, castle F1/F2, castle_b2 và castle_summit. Giữ nguyên Garden, Space, Orbit, nhịp ngày đêm, đèn cục bộ, sương khám phá, giao diện, chiến đấu, camera và va chạm. Không thay giao diện hệ thống chung hay chạy generator. Lâm/Quân xem phần hiển thị, chưa có duyệt riêng.
+- [x] So sánh 10 góc lúc trưa và nửa đêm bằng Godot trong bản sao riêng. Phần nền lấy mẫu sáng hơn, đuốc và vùng báo đòn vẫn nổi. Không đổi mức nền ở ba cảnh đối chứng. Không có câu hỏi về luật chơi.
+- [x] Sau ảnh thử đầu, bổ sung phần sàn trong levels/level_1/floor_visibility.gdshader cho gạch đã khám phá, assets/map/arcana_25d/surface.gdshader và levels/level_1/castle_b2/summit_dial.gdshader cho Tower. Tham số tùy chọn chỉ bật ở Tower trong map_art.gd, mặc định bằng 0 để giữ nguyên sàn Finale dùng chung shader. Giữ mask, ranh giới và hiệu ứng đổi pha.
+- [ ] Chờ Lâm/Quân và người chơi xem lại độ sáng trên màn hình thật. Năm lỗi của bài ngày đêm đã tái hiện trước thay đổi, ghi riêng trong validation.md.

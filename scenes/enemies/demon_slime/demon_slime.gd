@@ -8,6 +8,7 @@ const BULLET := preload("res://scenes/enemies/skeleton/skeleton_bullet.tscn")
 const PROJECTILE_SCRIPT := preload("res://scenes/enemies/evolved/elite_projectile.gd")
 const BOSS_HAZARD := preload("res://scenes/enemies/arcane/boss_hazard.gd")
 const SPELL := preload("res://scenes/enemies/spell_fx.gd")
+const Impact := preload("res://scenes/enemies/boss_impact.gd")
 
 @export var attack_range := 5.2
 @export var attack_cooldown := 0.95
@@ -290,6 +291,8 @@ func leap_impact() -> void:
 	_clear_warning()
 	if sprite != null:
 		sprite.position.y = _sprite_base_y
+	BattleFX.play_skill_sound(self, "heavy_contact")
+	Impact.floor_burst(self, Impact.FRACTURE, global_position, 3.5, Color("ff8236"))
 	BattleFX.boss_fx(self, "bosses/slime-magma-wave", global_position + Vector3.UP * 0.08, 6.4, Color.WHITE, false, 1.1)
 	BattleFX.camera_impulse(self, 0.09, 0.22)
 	if _has_target():
@@ -344,6 +347,9 @@ func eruption_impact() -> void:
 		return
 	_impacted = true
 	_clear_warning()
+	BattleFX.play_skill_sound(self, "fire_impact", -0.18)
+	Impact.floor_burst(self, Impact.FRACTURE, global_position, 4.2, Color("ff5726"), 1.25)
+	Impact.lance(self, global_position, 4.0, Color("ffbb47"))
 	BattleFX.boss_fx(self, "bosses/slime-magma-wave", global_position + Vector3.UP * 0.08, 6.8, Color.WHITE, false, 1.1)
 	BattleFX.camera_impulse(self, 0.085, 0.22)
 	# Immediate close-range slam damage

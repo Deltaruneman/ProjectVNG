@@ -1,5 +1,6 @@
 extends Node3D
 const Spell := preload("res://scenes/enemies/spell_fx.gd")
+const Impact := preload("res://scenes/enemies/boss_impact.gd")
 
 const SPRITES := preload("res://assets/bosses/chronos/chronos_effects.tres")
 const WARN := preload("res://scenes/enemies/castle/boss_telegraph.gd")
@@ -146,9 +147,10 @@ func advance(delta: float) -> void:
 
 func resolve_heavy_impact() -> void:
 	_clear_warnings()
-	var impact := _make_ring(global_position, HEAVY_RADIUS, Color("fff0bc") if not boss.night else Color("d4dbff"))
-	_visuals.append({"node": impact, "left": 0.28})
-	spawn_fx(&"night_warning" if boss.night else &"day_warning", global_position, 0.1, 0.3)
+	var tint := NIGHT if boss.night else DAY
+	boss._sound("heavy_contact")
+	Impact.floor_burst(self, Impact.DIAL, global_position, HEAVY_RADIUS, tint, 1.2)
+	Impact.lance(self, global_position, 3.8, tint)
 	if flat_distance(hero.global_position, global_position) <= HEAVY_RADIUS:
 		resolving_heavy = true
 		boss.strike(0.30 if not boss.night else 0.12)
@@ -173,8 +175,10 @@ func _resolve_cast() -> void:
 		&"solar":
 			_solar_gears()
 		&"meteor":
+			boss._sound("fire_impact")
 			for point in _targets:
-				Spell.burst(self,point+Vector3.UP*0.6,4.2,DAY)
+				Impact.floor_burst(self, Impact.FRACTURE, point, 1.35, DAY, 1.85)
+				Impact.lance(self, point, 2.1, Color("ffe79b"))
 				if flat_distance(hero.global_position, point) <= 1.35:
 					boss.strike(0.15)
 		&"noon":

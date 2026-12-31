@@ -1,5 +1,6 @@
 extends EnemyCharacter
 const Spell := preload("res://scenes/enemies/spell_fx.gd")
+const Impact := preload("res://scenes/enemies/boss_impact.gd")
 
 signal defeated
 
@@ -395,6 +396,8 @@ func _executioner_attack_impact() -> void:
 			_clear_attack_warning()
 			_warning_impact_cleared = true
 			var ring_radius := attack_range + 1.1
+			BattleFX.play_skill_sound(self, "heavy_contact")
+			Impact.floor_burst(self, Impact.FRACTURE, global_position, ring_radius, Color("ff3359"))
 			for i in 6:
 				var a := TAU * float(i) / 6.0
 				var pt := global_position + Vector3(cos(a) * (ring_radius * 0.68), 0.05, sin(a) * (ring_radius * 0.68))
@@ -465,6 +468,8 @@ func _necromancer_attack_impact() -> void:
 				_spawn_boss_hazard(spec.point, spec.radius, attack_damage * 1.1, 0.62, spec.delay, Color("79e8b0"), "bosses/necro-soul-nova", 3.8)
 		&"soul_nova":
 			var nova_radius := 4.2
+			BattleFX.play_skill_sound(self, "ice_hit", -0.22)
+			Impact.floor_burst(self, Impact.BLOOM, global_position, nova_radius, Color("50ffb1"), 1.2)
 			BattleFX.boss_fx(self, "bosses/necro-soul-nova", global_position + Vector3.UP * 0.08, 6.2, Color.WHITE, false, 1.15)
 			BattleFX.camera_impulse(self, 0.065, 0.16)
 			if _has_target() and _has_line_of_sight():

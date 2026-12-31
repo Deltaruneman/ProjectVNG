@@ -20,6 +20,7 @@ const VOLLEY_FLIGHT := 0.86
 const VOLLEY_WIDTH := 0.60
 const ATLAS := preload("regent.png")
 const FX := preload("res://scenes/enemies/spell_fx.gd")
+const Impact := preload("res://scenes/enemies/boss_impact.gd")
 const SCREEN := preload("res://scenes/player/combat_screen.gd")
 # Row four of the first sheet transforms. Row four of the second collapses.
 var _frames := Art.animation_frames(ATLAS, 4)
@@ -257,6 +258,7 @@ func _physics_process(delta: float) -> void:
 				if _flat_distance(_hero.global_position, _to) <= BLAST:
 					_hit(_to)
 				_recover(0.9)
+				Impact.floor_burst(self, Impact.COLLAPSE, _to, BLAST, Color("ff67c5"))
 				_burst(_to)
 		Move.RELAY:
 			# The orb disappears into one gate, then resumes on a new axis.
@@ -540,6 +542,8 @@ func _update_combo(t: float) -> void:
 		_release_capture()
 		_recover(1.15)
 		SCREEN.play(_hero,1.0)
+		BattleFX.play_skill_sound(self, "heavy_contact")
+		Impact.lance(self, _capture_at, 4.8, Color("8dfaff"))
 		_burst(_capture_at)
 
 

@@ -78,6 +78,14 @@ func _validate_atlas_rects(sheet: Texture2D, rects: Dictionary, label: String) -
 	check(all_non_empty, label + " all Rect2 cuts contain opaque sprite pixels")
 
 
+func check_tower_ambient(stage: Stage) -> void:
+	var cycle := stage.get_node("WorldCycle")
+	var env := (stage.get_node("WorldEnvironment") as WorldEnvironment).environment
+	var expected := lerpf(0.38, 0.30, cycle.darkness)
+	check(is_equal_approx(env.ambient_light_energy, expected),
+		"%s keeps soft ambient fill at the current hour (energy=%.3f)" % [stage.scene_file_path.get_file(), env.ambient_light_energy])
+
+
 func run() -> void:
 	get_window().size = Vector2i(1152, 648)
 	SaveSystem.save_path = "user://dark-time-space-atmosphere-check.json"
@@ -105,7 +113,7 @@ func run() -> void:
 	_validate_atlas_rects(SPACE_ART.SHEET, SPACE_ART.CUTS, "space.png")
 	check(ART.HORIZONS != null and ART.HORIZONS.get_width() == 1536 and ART.HORIZONS.get_height() == 1024, "horizons.png keeps exact 1536x1024 layout")
 
-	# 2. Basement baseline (must stay untouched)
+	# 2. Basement retains the local aura alongside the brighter ambient light.
 	var b1 := await load_stage("res://levels/level_1/basement_1.tscn", "f1_start")
 	check(b1 != null, "Basement B1 loads")
 	if b1 != null:
@@ -119,9 +127,8 @@ func run() -> void:
 	if castle != null:
 		castle.player.invincible = true
 		var sun := castle.get_node_or_null("Sun") as DirectionalLight3D
-		var env := (castle.get_node("WorldEnvironment") as WorldEnvironment).environment
 		check(sun != null and sun.light_energy <= 0.35, "Time Castle Sun dimmed for gloomy mood (energy=%.3f)" % (sun.light_energy if sun else -1.0))
-		check(env.ambient_light_energy <= 0.30, "Time Castle ambient dimmed (energy=%.3f)" % env.ambient_light_energy)
+		check_tower_ambient(castle)
 		check(castle.player.get_node_or_null("PlayerAuraLight") != null, "Time Castle mounts Basement PlayerAuraLight")
 		check(castle.player.get_node_or_null("PlayerLightPool") != null, "Time Castle mounts Basement PlayerLightPool")
 		var omnis := castle.find_children("*", "OmniLight3D", true, false)
@@ -141,6 +148,7 @@ func run() -> void:
 	check(b2 != null, "Castle B2 loads")
 	if b2 != null:
 		b2.player.invincible = true
+		check_tower_ambient(b2)
 		var sky := b2.get_node("SkyAscent")
 		check((sky.sky_color as Color).v < 0.2, "Castle B2 SkyAscent uses dark nocturnal storm color")
 		var sun_b2 := b2.get_node_or_null("Sun") as DirectionalLight3D
@@ -161,9 +169,8 @@ func run() -> void:
 	if summit != null:
 		summit.player.invincible = true
 		var sun_s := summit.get_node_or_null("Sun") as DirectionalLight3D
-		var env_s := (summit.get_node("WorldEnvironment") as WorldEnvironment).environment
 		check(sun_s != null and sun_s.light_energy <= 0.35, "Castle Summit Sun dimmed (energy=%.3f)" % (sun_s.light_energy if sun_s else -1.0))
-		check(env_s.ambient_light_energy <= 0.30, "Castle Summit ambient dimmed (energy=%.3f)" % env_s.ambient_light_energy)
+		check_tower_ambient(summit)
 		var s_omnis := summit.find_children("*", "OmniLight3D", true, false)
 		check(s_omnis.size() >= 8, "Castle Summit mounts perimeter gothic time light fixtures (count=%d)" % s_omnis.size())
 		check(summit.player.get_node_or_null("PlayerAuraLight") != null and summit.player.get_node_or_null("PlayerLightPool") != null, "Castle Summit mounts Basement player glow")
@@ -205,6 +212,11 @@ func run() -> void:
 		await capture("shot_space_throne.png")
 
 	# 8. Garden (must remain bright & cozy)
+	# Begin this daylight check at noon, independent of the previous stages' load times.
+	var clock := GameManager.cycle_state()
+	clock.elapsed = GameManager.WORLD_CYCLE.CYCLE_SECONDS * 0.25
+	clock.night = false
+	GameManager.flags[GameManager.WORLD_CYCLE.KEY] = clock
 	var garden := await load_stage("res://levels/level_1/garden.tscn", "garden_start")
 	check(garden != null, "Garden loads cleanly")
 	if garden != null:

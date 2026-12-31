@@ -6,6 +6,7 @@ const SHEET := preload("void_combat.png")
 const FX := preload("res://scenes/enemies/spell_fx.gd")
 const MARK := preload("res://levels/level_1/orbit_art/gravity_vfx.gd")
 const VIOLET := Color("d479ff")
+const Impact := preload("res://scenes/enemies/boss_impact.gd")
 const RADIUS := 2.65
 # Uneven padding around claws. Feet are at the bottom of each cut.
 const CELLS := [
@@ -103,7 +104,9 @@ func _begin(next: Step) -> void:
 	elif next == Step.SLASH:
 		sprite.texture = _poses[4]
 		_clear_warning()
-		FX.burst(self, _target + Vector3.UP, RADIUS * 2.0, VIOLET)
+		BattleFX.play_skill_sound(self, "weapon_throw", -0.3)
+		Impact.floor_burst(self, Impact.COLLAPSE, _target, RADIUS, VIOLET)
+		FX.burst(self, _target + Vector3.UP, RADIUS * 1.5, VIOLET)
 		var offset := _hero.global_position - _target
 		if Vector2(offset.x, offset.z).length() <= RADIUS and absf(offset.y) < 2.4:
 			var dir := _target - _start

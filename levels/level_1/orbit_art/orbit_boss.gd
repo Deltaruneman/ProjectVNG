@@ -6,6 +6,7 @@ signal defeated
 signal singularity_changed(intensity: float)
 
 const GVFX := preload("res://levels/level_1/orbit_art/gravity_vfx.gd")
+const Impact := preload("res://scenes/enemies/boss_impact.gd")
 const SCREEN := preload("res://scenes/player/combat_screen.gd")
 const ATLAS := preload("res://levels/level_1/orbit_art/orbit_boss.png")
 const ASCENDED := preload("res://levels/level_1/orbit_art/orbit_boss_ascended.png")
@@ -343,7 +344,8 @@ func _update_gravity_pull(delta: float, t: float) -> void:
 	_pose("attack")
 	var inner := 4.1 if phase == 2 else 3.7
 	GVFX.slam(get_parent(), global_position, inner * 2.2, GVFX.PULL_COLOR, 0.62)
-	GVFX.burst(get_parent(), global_position, inner * 2.3, GVFX.PULL_COLOR)
+	BattleFX.play_skill_sound(self, "heavy_contact", -0.1)
+	Impact.floor_burst(self, Impact.COLLAPSE, global_position, inner, GVFX.PULL_COLOR, 2.1)
 	SCREEN.play(self, 0.55)
 	if _flat_dist(_hero.global_position, global_position) <= inner:
 		_hit(global_position, attack_damage)
@@ -364,7 +366,8 @@ func _update_pull_push_followup(t: float) -> void:
 		return
 	_pose("attack")
 	GVFX.slam(get_parent(), global_position, 9.2, GVFX.PUSH_COLOR, 0.6)
-	GVFX.burst(get_parent(), global_position, 8.8, GVFX.PUSH_COLOR)
+	BattleFX.play_skill_sound(self, "heavy_contact", 0.18)
+	Impact.floor_burst(self, Impact.FRACTURE, global_position, 5.9, GVFX.PUSH_COLOR)
 	SCREEN.play(self, 0.72)
 	var offset := (_hero.global_position - global_position).slide(Vector3.UP)
 	if offset.length() <= 5.9:
@@ -697,7 +700,9 @@ func _update_singularity_slam(delta: float, t: float) -> void:
 	_pose("attack")
 	SCREEN.play(self, 0.98)
 	GVFX.slam(get_parent(), arena_center, 12.2, GVFX.GOLD_COLOR, 0.82)
-	GVFX.burst(get_parent(), arena_center, 11.8, GVFX.PULL_COLOR)
+	BattleFX.play_skill_sound(self, "fire_impact", -0.24)
+	Impact.floor_burst(self, Impact.FRACTURE, arena_center, 5.5, GVFX.GOLD_COLOR, 1.15)
+	Impact.lance(self, arena_center, 5.4, GVFX.PULL_COLOR)
 	GVFX.vortex(get_parent(), arena_center, 12.0, GVFX.PUSH_COLOR, 0.7, true)
 
 	var offset := (_hero.global_position - arena_center).slide(Vector3.UP)

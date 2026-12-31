@@ -8,6 +8,7 @@ signal defeated
 const ANIMATIONS := preload("res://scenes/enemies/castle/castle_boss_animations.gd")
 const TELEGRAPH := preload("res://scenes/enemies/castle/boss_telegraph.gd")
 const PILLAR := preload("res://scenes/enemies/castle/shadow_pillar.gd")
+const Impact := preload("res://scenes/enemies/boss_impact.gd")
 var state: StringName = &"idle"
 var action := "slash"
 var cooldown := 0.8
@@ -140,6 +141,11 @@ func _make_warning() -> void:
 func impact(index: int) -> void:
 	if state not in [&"attack",&"cast"] or health <= 0 or is_skill_frozen() or _impacts.has(index): return
 	_impacts[index] = true
+	if action == "dash" or (action == "combo" and index == 2):
+		var contact := global_position + attack_direction * 1.35
+		BattleFX.play_skill_sound(self, "lightning_hit", -0.38)
+		Impact.lance(self, contact, 3.1, Color("85dfff"))
+		BattleFX.boss_fx(self, "lightning/thunderclap", contact, 5.0, Color("a2cbff"), false, 3.2)
 	if action != "pillar":
 		BattleFX.skill_hit(self, global_position + Vector3.UP + attack_direction * 1.35, "lightning" if archetype=="nightborne" else "fire", attack_direction)
 	if action == "pillar":

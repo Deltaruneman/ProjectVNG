@@ -17,12 +17,13 @@ const UNDERGROWTH := [
 	[6, 13, 9]
 ]
 const ZONE_TINT := [
-	Color(0.84, 0.85, 0.90),
+	Color(0.90, 0.91, 0.96),
 	Color.WHITE,
-	Color(0.80, 0.78, 0.86),
-	Color(0.78, 0.80, 0.88),
+	Color(0.87, 0.85, 0.93),
+	Color(0.85, 0.87, 0.95),
 ]
 const RIM_GLOOM := Color(0.72, 0.73, 0.78)
+const TOWER_FLOOR_FILL := 0.075
 const LIGHT_FIXTURES := {
 	# key: [color, omni_energy, omni_range, flame_y_ratio, flame_x_ratio, halo_size, pool_size, flicker_amp]
 	"gothic_candelabra": [Color(1.0, 0.68, 0.30), 5.2, 10.4, 0.87, 0.0, 1.65, 4.2, 0.14],
@@ -183,6 +184,7 @@ func _ready() -> void:
 			_cutout(arena, str(spec[0]), float(spec[1]), axis * 10.85)
 		var dial := stage.get_node("Arena/Platform/Surface") as MeshInstance3D
 		dial.material_override.set_shader_parameter("summit_tiles", Art.GROUNDS)
+		dial.material_override.set_shader_parameter("floor_fill", TOWER_FLOOR_FILL)
 		dial.material_override.set_shader_parameter("tile_region", _rect(Art.FLOORS[_zone]))
 	if stage.scene_file_path.get_file() == "castle_b2.tscn":
 		_decorate_castle_b2_ascent(stage)
@@ -260,6 +262,8 @@ func _surface() -> ShaderMaterial:
 	else:
 		mat.set_shader_parameter("sheet", Art.GROUNDS)
 		mat.set_shader_parameter("region", _rect(Art.FLOORS[_zone]))
+		if _zone in [Art.Zone.CASTLE, Art.Zone.SUMMIT]:
+			mat.set_shader_parameter("floor_fill", TOWER_FLOOR_FILL)
 	return mat
 
 

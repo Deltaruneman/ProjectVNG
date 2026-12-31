@@ -1,4 +1,5 @@
 extends Node3D
+const Impact := preload("res://scenes/enemies/boss_impact.gd")
 ## A single warned strike using the supplied Bringer spell art; owned by the boss.
 var source: EnemyCharacter
 var damage := 1.0
@@ -44,7 +45,8 @@ func _physics_process(delta: float) -> void:
 	if not impacted and elapsed >= warning_seconds + 0.34:
 		impacted = true
 		_warning.hide()
-		preload("res://scenes/enemies/spell_fx.gd").burst(self,global_position + Vector3.UP,5.4,Color("cb7aff"))
+		Impact.floor_burst(self, Impact.COLLAPSE, global_position, radius, Color("b251ff"))
+		Impact.lance(self, global_position, 3.3, Color("d093ff"))
 		var player := get_tree().get_first_node_in_group("player") as Player
 		if player != null and player.health > 0 and absf(player.global_position.y-global_position.y) < 1.5:
 			var offset := player.global_position-global_position

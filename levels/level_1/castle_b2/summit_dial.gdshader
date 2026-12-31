@@ -5,6 +5,7 @@ uniform vec4 day_tint : source_color = vec4(0.34, 0.29, 0.26, 1.0);
 uniform vec4 night_tint : source_color = vec4(0.17, 0.19, 0.29, 1.0);
 uniform vec2 clock_normal = vec2(1.0, 0.0);
 uniform float chaos_amount = 0.0;
+uniform float floor_fill = 0.0;
 uniform sampler2D summit_tiles : source_color, filter_nearest, repeat_disable;
 uniform vec4 tile_region;
 varying vec2 floor_uv;
@@ -25,7 +26,7 @@ void fragment() {
 	float border = 1.0 - smoothstep(0.055, 0.12, abs(half_space));
 	vec3 base = mix(tint, paving, 0.54) * (0.94 + inlay - edge_band);
 	ALBEDO = base * 0.86;
-	EMISSION = base * 0.14 + vec3(0.24, 0.16, 0.07) * border * chaos_amount;
+	EMISSION = base * (0.14 + floor_fill) + vec3(0.24, 0.16, 0.07) * border * chaos_amount;
 	ROUGHNESS = 0.95;
 	SPECULAR = 0.0;
 }

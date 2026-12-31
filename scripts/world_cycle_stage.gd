@@ -172,10 +172,13 @@ func _configure_lighting(file: String) -> void:
 		_night_ambient = Color(0.60, 0.72, 0.94)
 		_ambient_energy = Vector2(0.56, 0.30)
 		_sun_multiplier = Vector2(1.0, 0.22)
+	elif file in ["basement_1.tscn", "basement_2.tscn", "basement_3.tscn"]:
+		# Lift unlit passages without changing the torch pools or the outdoor defaults.
+		_ambient_energy = Vector2(0.46, 0.33)
 	elif file in ["castle.tscn", "castle_b2.tscn", "castle_summit.tscn"]:
 		_day_ambient = Color(0.62, 0.60, 0.72)
 		_night_ambient = Color(0.46, 0.48, 0.62)
-		_ambient_energy = Vector2(0.28, 0.21)
+		_ambient_energy = Vector2(0.38, 0.30)
 		_sun_multiplier = Vector2(0.36, 0.22)
 		_day_sun = Color(0.80, 0.76, 0.86)
 		_night_sun = Color(0.58, 0.66, 0.86)

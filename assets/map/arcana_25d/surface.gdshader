@@ -8,6 +8,7 @@ uniform bool path = false;
 uniform bool soil = false;
 uniform bool garden = false;
 uniform int deck_theme = 0;
+uniform float floor_fill = 0.0;
 uniform bool crop_floor = false;
 uniform vec4 playable_bounds;
 uniform bool mask_ascent = false;
@@ -89,10 +90,10 @@ void fragment() {
 		EMISSION = color * 0.32;
 	} else if (deck_theme > 0) {
 		ALBEDO = color * 0.84;
-		EMISSION = color * 0.14;
+		EMISSION = color * (0.14 + floor_fill);
 	} else {
 		ALBEDO = color * 0.80;
-		EMISSION = color * 0.24;
+		EMISSION = color * (0.24 + floor_fill);
 	}
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
