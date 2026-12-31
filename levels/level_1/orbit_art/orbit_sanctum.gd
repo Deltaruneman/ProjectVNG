@@ -209,6 +209,7 @@ func _reward(key: String, at: Vector3) -> void:
 
 func _victory() -> void:
 	_cleared = true
+	BackgroundMusic.exit_battle()
 	_set_lock(false)
 	_set_singularity(0.0)
 	GameManager.unlock_door(CLEAR)
@@ -238,6 +239,7 @@ func _physics_process(_delta: float) -> void:
 				return
 			_set_lock(true)
 			boss.begin(player)
+			BackgroundMusic.enter_battle(false, BackgroundMusic.ORBIT_BOSS_MUSIC)
 		if boss.active:
 			hint.text = boss.hint if not boss.hint.is_empty() else "Orbit · Người Giữ Trọng Lực"
 			return

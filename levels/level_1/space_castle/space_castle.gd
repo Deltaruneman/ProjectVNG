@@ -318,6 +318,7 @@ func _physics_process(delta: float) -> void:
 	if p.z < 7.6 and absf(p.x)<11 and not _cleared and player.is_on_floor():
 		_set_lock(true)
 		boss.begin(player)
+		BackgroundMusic.enter_battle(false, BackgroundMusic.REGENT_MUSIC)
 	if p.z < 13:
 		hint.text = "Tinh điện đã yên · Quay về phía nam" if _cleared else "Astral Regent"
 	elif absf(p.x) < 9 and p.z < 22:
@@ -332,6 +333,7 @@ func _physics_process(delta: float) -> void:
 
 func _victory() -> void:
 	_cleared = true
+	BackgroundMusic.exit_battle()
 	_set_lock(false)
 	GameManager.flags[Cinematic.PENDING] = true
 	GameManager.unlock_door(CLEAR)

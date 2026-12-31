@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const ART := preload("res://ui/pixel_theme.gd")
 const FEEDBACK := preload("res://ui/ui_feedback.gd")
+const DEATH_MUSIC := preload("res://assets/music/player_death.mp3")
 
 var _root: Control
 var _card: PanelContainer
@@ -55,6 +56,13 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
 	_revive.grab_focus()
+	# Phát một lần; menu đóng thì nhạc dừng theo. BackgroundMusic tự ngưng khi game pause.
+	var jingle := AudioStreamPlayer.new()
+	jingle.stream = DEATH_MUSIC
+	jingle.bus = BackgroundMusic.bus
+	jingle.volume_db = -3.0
+	add_child(jingle)
+	jingle.play()
 
 
 func _animate_intro() -> void:

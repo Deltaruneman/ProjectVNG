@@ -20,6 +20,7 @@ var minute_hand: Node3D
 var hand_target: HurtArea3D
 var hand_shadow: Node3D
 var _cleared := false
+var _battle_music_on := false
 var _court_material: ShaderMaterial
 var _court_tint := DAY_STONE
 var _portal_material: ShaderMaterial
@@ -67,6 +68,10 @@ func _physics_process(delta: float) -> void:
 			return
 		_update_gate(true)
 		boss.begin_encounter(player)
+		# Hồi sinh bằng bùa sẽ vào trận lại, chỉ đăng ký nhạc một lần.
+		if not _battle_music_on:
+			_battle_music_on = true
+			BackgroundMusic.enter_battle(false, BackgroundMusic.CHRONOS_MUSIC)
 		$MentorGuide.set_process(false)
 		$MentorGuide.hide()
 	if not boss.active:
@@ -155,6 +160,9 @@ func _portal_piece(parent: Node3D, label: String, mesh: Mesh, at: Vector3, mater
 
 func _on_chronos_defeated() -> void:
 	_cleared = true
+	if _battle_music_on:
+		_battle_music_on = false
+		BackgroundMusic.exit_battle()
 	_update_gate(false)
 	_court_material.set_shader_parameter("chaos_amount", 0.0)
 	_court_material.set_shader_parameter("stone_tint", DAY_STONE)
