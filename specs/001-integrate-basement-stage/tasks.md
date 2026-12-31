@@ -4552,3 +4552,13 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [x] P1 · Bảo xem tái sử dụng nhãn sát thương và hiệu ứng ngắn, Duy xem đạn Skeleton, Lâm/Quân xem map_art và actor_lighting. Giới hạn số đối tượng nhàn rỗi theo cảnh, đặt lại trạng thái, giữ nguồn sát thương, phản đòn và thu dọn khi đổi cảnh. Giảm cập nhật trang trí và đèn xa, tránh bỏ đèn có ảnh hưởng trong khung nhìn. Kiểm tình huống liên tiếp, đạn bị phản, hết hạn và ánh sáng khi quay lại.
 - [x] P2 · Lâm/Quân xem tìm phòng và đèn, Bảo xem log FSM của Player. Thay quét định kỳ bằng theo dõi vòng đời khi có thể, giữ đúng dữ liệu khi sinh và xóa node. Tắt log chẩn đoán Player ở release. Kiểm bản Web B1, Castle và Godot riêng. Chưa rõ hiệu quả trên thiết bị khác, không suy ra cải thiện toàn chiến dịch.
 - [ ] Chờ Duy, Bảo và Lâm/Quân xem kết quả. Đo thêm khi lần đầu vào vùng mới và đi qua nhiều phòng. Theo dõi các lỗi kiểm tra cũ và cảnh báo khi thoát trong validation.md. Dấu hoàn thành P0–P2 ở trên chỉ ghi nhận triển khai và kiểm trong phạm vi đã nêu.
+
+### 2026-12-30 | Nhịp đọc hội thoại
+- [x] Lâm/Quân · trình bày cốt truyện trong dialog, tích hợp New Game và xem lại ở giao diện phim theo yêu cầu tác giả. Bảo xem tương tác UI. Giữ Player, InputMap, bản đồ, AI, quyền lợi, cờ lưu và Dialogic.
+- [x] Dùng chữ Bỏ qua và giữ Esc. Một lần bấm hiện hết câu, lần kế chuyển một câu. Hoạt ảnh không lời còn chạy theo thời gian. Chuyển từ video sang hội thoại ở giây 12,4. Thêm hai chân dung The Unknown và Cổ Thư, giữ lựa chọn phim gốc trong P. Kiểm chuột, bàn phím, chạm giả lập, câu cuối, chữ tiếng Việt, nhả khóa, Continue và xem lại trong bản sao Godot. Xem validation.md.
+- [ ] Chưa thử thiết bị thật, Web hay chơi tay xuyên chiến dịch. Chờ review riêng của Lâm/Quân và Bảo.
+
+### 2026-12-31 | Chân dung và biểu cảm nguyên tố
+- [x] Theo yêu cầu tác giả, giữ các thay đổi về nhịp đọc và bảy kết thúc. Chỉ đọc weapon_form và weapon_evolution_tier. Không sửa hệ thống nhân vật, kỹ năng, AI, bản đồ, lựa chọn, input hay save.
+- [x] Sáu sắc thái cho mỗi dạng The Unknown và Cổ Thư, chín trang phục với hai tư thế toàn thân, nền phòng sách và vườn, ánh sao lúc nhận phép. Kiểm vùng ảnh, đổi dạng, tải lại, đọc và bỏ qua, mở đầu và nhánh kết trong bản sao Godot. Xem validation.md.
+- [ ] Lâm/Quân xem hình hoạt cảnh và hội thoại, Bảo xem tích hợp giao diện. Chưa có duyệt độc lập, thử Web, thiết bị cảm ứng thật hoặc chơi tay trọn chiến dịch.

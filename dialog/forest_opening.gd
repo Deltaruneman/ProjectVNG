@@ -1,13 +1,14 @@
 extends Control
 
 const FOREST := preload("res://dialog/vn/forest_path.png")
-const HERO := preload("res://assets/characters/elemental/default_tier1_v2.png")
+const Visuals := preload("res://ui/the_unknow_visuals.gd")
 const FONT := preload("res://assets/fonts/VT323/VT323-Regular.ttf")
 const STOPS := [Vector2(80, 115), Vector2(117, 115), Vector2(329, 145), Vector2(361, 116), Vector2(361, 116)]
 const DURATIONS := [0.8, 0.45, 1.6, 0.35, 0.85]
 
 var beat := 0
 var elapsed := 0.0
+@onready var hero_sheet: Texture2D = Visuals.current_sheet()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # B1 is paused during Dialogic.
@@ -55,7 +56,7 @@ func _draw() -> void:
 			row = 2 + int(elapsed * 10) % 6
 	# The neutral sheet's boots rest on pixel 54. Clip below the front rim.
 	var height := minf(64, 54 + (137 - feet.y) / 3) if beat == 4 else 64.0
-	draw_texture_rect_region(HERO, Rect2(feet.round() - Vector2(96, 162), Vector2(192, height * 3)), Rect2(facing * 64, row * 64, 64, height))
+	draw_texture_rect_region(hero_sheet, Rect2(feet.round() - Vector2(96, 162), Vector2(192, height * 3)), Rect2(facing * 64, row * 64, 64, height))
 
 func _draw_sign() -> void:
 	var ink := Color("3a1c23")

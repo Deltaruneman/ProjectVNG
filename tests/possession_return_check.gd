@@ -67,15 +67,27 @@ func movie_case(mode: String) -> void:
 	await capture("film-" + mode)
 	var bounds := get_viewport().get_visible_rect()
 	check(bounds.encloses(button.get_global_rect()) and button.is_visible_in_tree(), "Skip button visible inside viewport")
-	check(button.text.is_empty() and button.icon != null and button.size.x <= 44.0, "opening uses a compact icon-only close button")
+	check(button.text == "Bỏ qua" and button.icon == null, "opening labels the skip action")
 	check(bounds.grow(0.1).encloses(player.get_global_rect()) and absf(player.size.x / player.size.y - 16.0 / 9.0) < 0.001, "Movie fits the viewport without stretching")
 	if mode == "finish":
-		for second in [12, 105, 129]:
-			while is_instance_valid(player) and player.stream_position < second:
-				await frames(2)
-			if is_instance_valid(player):
-				await capture("film-%d" % second)
-		await wait_for(func(): return not story.busy, "Movie ends naturally")
+		await wait_for(func(): return stage.has_node("ChapterFilm"), "Landing hands off to interactive dialogue")
+		var film = stage.get_node("ChapterFilm")
+		await frames(260)
+		check(film.key == "opening" and film.line == 0 and story.busy and not player.is_playing(), "First line waits with the movie stopped")
+		await capture("book")
+		for i in 70:
+			if not is_instance_valid(film): break
+			if film.line == 1 and film._subtitle.visible_characters == -1:
+				await capture("hero")
+			var press := InputEventMouseButton.new()
+			press.position = Vector2(240, 215)
+			press.button_index = MOUSE_BUTTON_LEFT
+			press.pressed = true
+			get_viewport().push_input(press, true)
+			press.pressed = false
+			get_viewport().push_input(press, true)
+			await frames(2)
+		check(not story.busy, "Clicking through the last line releases the opening")
 	elif mode == "escape":
 		var key := InputEventKey.new()
 		key.keycode = KEY_ESCAPE

@@ -53,11 +53,14 @@ func run() -> void:
 		click("Xem lại hoạt cảnh")
 		click(page.MOVIES[key])
 		await ticks(8)
-		var film = stage.get_node_or_null("OpeningMovie" if key == "opening" else "ChapterFilm")
+		var opening := key in ["opening", "opening_original"]
+		var film = stage.get_node_or_null("OpeningMovie" if opening else "ChapterFilm")
 		check(film != null and paused and not menu.is_open,"playing "+key)
 		if film == null:
 			quit(1)
 			return
+		if opening:
+			check(film.interactive == (key == "opening"), "correct replay mode " + key)
 		film._finish()
 		await ticks(8)
 		# Ordinary gameplay frames after skipping advance the day/night clock.

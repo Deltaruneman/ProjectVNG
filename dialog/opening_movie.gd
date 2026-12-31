@@ -3,12 +3,14 @@ extends CanvasLayer
 
 signal completed
 
-const ART := preload("res://ui/pixel_theme.gd")
-const FONT := preload("res://assets/fonts/VT323/VT323-Regular.ttf")
+const Film := preload("chapter_film.gd")
+# The fall ends here, before the first subtitles baked into opening.ogv.
+const LANDING := 12.4
 const ASPECT := 16.0 / 9.0
 
 var video := VideoStreamPlayer.new()
 var skip := Button.new()
+var interactive := true
 var _closing := false
 
 
@@ -27,16 +29,7 @@ func _ready() -> void:
 	video.finished.connect(_finish)
 	background.add_child(video)
 	skip.name = "SkipMovie"
-	skip.icon = preload("res://assets/ui/hud_symbols/close-v1.png")
-	skip.expand_icon = true
-	skip.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	skip.add_theme_constant_override("icon_max_width", 15)
-	skip.tooltip_text = "Bỏ qua phim (Esc)"
-	skip.add_theme_font_override("font", FONT)
-	skip.add_theme_font_size_override("font_size", 10)
-	skip.custom_minimum_size = Vector2.ONE * (44.0 if DisplayServer.is_touchscreen_available() else 32.0)
-	skip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	ART.style_button(skip, 5)
+	Film.style_skip(skip)
 	skip.pressed.connect(_finish)
 	background.add_child(skip)
 	background.resized.connect(_layout)
@@ -52,7 +45,22 @@ func _layout() -> void:
 	skip.position = Vector2(bounds.x - skip.size.x - 8, 8)
 
 
+func _process(_delta: float) -> void:
+	if not interactive or _closing or video.stream_position < LANDING:
+		return
+	set_process(false)
+	set_process_input(false)
+	video.stop()
+	hide()
+	await Film.new().play(GameManager.current_stage, "opening")
+	_finish()
+
+
 func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.pressed and not event.canceled and skip.get_global_rect().has_point(event.position):
+		get_viewport().set_input_as_handled()
+		_finish()
+		return
 	if event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE):
 		get_viewport().set_input_as_handled()
 		_finish()

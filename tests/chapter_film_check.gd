@@ -12,6 +12,10 @@ func run() -> void:
 	GameManager._booted = true
 	get_tree().current_scene = null
 	GameManager.change_stage(BASE + "garden.tscn", "garden_sealed")
+	# With fixed FPS the inherited 900 ticks can pass before threaded loading finishes.
+	var deadline := Time.get_ticks_msec() + 90000
+	while GameManager.is_changing() and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
 	await travel("garden")
 	if failed:
 		get_tree().quit(1)
@@ -30,6 +34,8 @@ func run() -> void:
 			Film.new().play(stage, key)
 		await _inspect(key)
 	check(GameManager.flags.get(Space.ARRIVAL, false) and not GameManager.flags.get(Space.PENDING, true), "Space flags complete")
+	await _expressions()
+	await _read_inputs()
 	for escape in [true, false]:
 		var film := Film.new()
 		film.play(stage, "chronos_ending")
@@ -53,6 +59,127 @@ func run() -> void:
 	get_tree().quit(1 if failed else 0)
 
 
+func _expressions() -> void:
+	var original_form := GameManager.weapon_form
+	var original_skills := GameManager.unlocked_skills
+	var samples := {}
+	for rows: Array in Film.SCRIPT.SCENES.values():
+		for row: Array in rows:
+			if row[1] not in [Film.SCRIPT.GIRL, Film.SCRIPT.BOOK]:
+				continue
+			var mood: int = row[4] if row.size() > 4 else 0
+			var index := mood + (6 if row[1] == Film.SCRIPT.BOOK else 0)
+			if not samples.has(index):
+				samples[index] = row
+	check(samples.size() == 12, "both speakers have six authored expressions")
+	if samples.size() != 12:
+		return
+	var spell: Array = Film.SCRIPT.SCENES.opening.filter(func(row: Array) -> bool: return row[0] == "first_light")
+	for slot in 9:
+		var element: String = "" if not slot else ["fire", "ice", "lightning", "wind"][(slot - 1) / 2]
+		var evolved := slot > 0 and slot % 2 == 0
+		GameManager.weapon_form = element
+		GameManager.unlocked_skills = []
+		if evolved:
+			GameManager.unlocked_skills.append("ultimate_" + element + "_2")
+		var lines := []
+		for i in (12 if slot == 0 else 6):
+			lines.append(samples[i])
+		var film := Film.new()
+		film.play(stage, "expressions", null, lines)
+		await frames(2)
+		check(film._art.costume_index == slot and film._art.hero_sheet == preload("res://ui/the_unknow_visuals.gd").current_sheet(), "stage costume %d" % slot)
+		for i in lines.size():
+			film._process(1.5)
+			if film._subtitle.visible_characters >= 0:
+				_click()
+			var texture := film._portrait.texture as AtlasTexture
+			var expected := "book" if i >= 6 else ("base" if slot == 0 else element)
+			var y := (i % 6) / 3 + (2 if evolved else 0)
+			var rect := Rect2((i % 3) * 256, y * 256, 256, 256)
+			check(texture != null and texture.atlas.resource_path.ends_with("/" + expected + "_faces.png")
+				and texture.region == rect and not texture.get_image().is_invisible(), "portrait %d mood %d" % [slot, i])
+			if OS.get_cmdline_user_args().has("faces"):
+				await shot("face-%d-%d" % [slot, i])
+			_click()
+		await frames(3)
+		var magic := Film.new()
+		magic.play(stage, "magic", null, [spell.front()])
+		await frames(2)
+		magic._process(2.0)
+		check(magic._art.costume_index == slot and magic._art.shot == "first_light", "magic costume %d" % slot)
+		if OS.get_cmdline_user_args().has("faces"):
+			await shot("spell-%d" % slot)
+		_click()
+		await frames(3)
+	GameManager.weapon_form = original_form
+	GameManager.unlocked_skills = original_skills
+
+
+func _click() -> void:
+	for down in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = Vector2(240, 80)
+		click.pressed = down
+		get_viewport().push_input(click, true)
+
+
+func _read_inputs() -> void:
+	var film := Film.new()
+	film.play(stage, "basement_1_clear")
+	await frames(2)
+	check(film._skip.text == "Bỏ qua" and not film._hint.visible, "silent shot has skip but no reading hint")
+	film._process(2.5)
+	film._process(0.15)
+	check(film.line == 1 and film._subtitle.visible_characters > 0, "silent shot leads to partial text")
+	_click()
+	check(film.line == 1 and film._subtitle.visible_characters == -1, "one click reveals only")
+	film._process(12.0)
+	check(film.line == 1 and film._shade.modulate.a == 0, "full text waits")
+	_click()
+	check(film.line == 2 and film._subtitle.visible_characters == 0, "second click advances one line")
+	for down in [true, false]:
+		var touch := InputEventScreenTouch.new()
+		touch.position = Vector2(150, 190)
+		touch.pressed = down
+		get_viewport().push_input(touch, true)
+		var emulated := InputEventMouseButton.new()
+		emulated.device = InputEvent.DEVICE_ID_EMULATION
+		emulated.button_index = MOUSE_BUTTON_LEFT
+		emulated.position = touch.position
+		emulated.pressed = down
+		get_viewport().push_input(emulated, true)
+	check(film.line == 2 and film._subtitle.visible_characters == -1, "tap reveals once")
+	var space := InputEventKey.new()
+	space.keycode = KEY_SPACE
+	space.pressed = true
+	get_viewport().push_input(space)
+	space.echo = true
+	get_viewport().push_input(space)
+	check(film.line == 3 and film._subtitle.visible_characters == 0, "space advances and ignores repeats")
+	film._process(12.0)
+	check(not film._closed and film._shade.modulate.a == 0 and film._subtitle.visible_characters == -1, "last line stays readable")
+	_click()
+	await frames(4)
+	check(not is_instance_valid(film) and not get_tree().paused, "last click releases pause")
+	get_window().size = Vector2i(540, 960)
+	await frames(4)
+	film = Film.new()
+	film.play(stage, "opening")
+	await frames(5)
+	var bounds := get_viewport().get_visible_rect().grow(0.1)
+	check(bounds.encloses(film._skip.get_global_rect()) and bounds.encloses(film._frame.get_global_rect()), "portrait layout fits")
+	var skip_touch := InputEventScreenTouch.new()
+	skip_touch.position = film._skip.get_global_rect().get_center()
+	skip_touch.pressed = true
+	get_viewport().push_input(skip_touch, true)
+	await frames(4)
+	check(not is_instance_valid(film) and not get_tree().paused and stage.player.can_interact(), "touch skips whole chapter")
+	get_window().size = Vector2i(960, 540)
+	await frames(4)
+
+
 func _inspect(key: String) -> void:
 	var film := stage.get_node_or_null("ChapterFilm") as Film
 	check(film != null and film.key == key and stage.player.is_talking and get_tree().paused and Dialogic.current_timeline == null, key + " owns input")
@@ -65,9 +192,11 @@ func _inspect(key: String) -> void:
 		await get_tree().process_frame
 		if not is_instance_valid(film) or film._closed:
 			break
-		if not seen.has(film.line) and film._subtitle.modulate.a > 0.95:
+		if not seen.has(film.line) and (film._subtitle.text.is_empty() or film._subtitle.visible_characters == -1):
 			seen[film.line] = true
-			fits = fits and film._subtitle.get_line_count() <= 2 and film._subtitle.get_combined_minimum_size().y < 65
+			if film._subtitle.get_line_count() > 2 or film._subtitle.get_combined_minimum_size().y > 52:
+				print("overflow ", key, " ", film.line, " ", film._subtitle.text)
+				fits = false
 		var sample_time := 1.82 if film.shot == "palm" else (3.21 if film.shot == "reverse" else 0.72)
 		if not shots.has(film.shot) and film.since_cut > sample_time:
 			shots[film.shot] = true
@@ -75,7 +204,10 @@ func _inspect(key: String) -> void:
 				await shot(key + "-" + film.shot)
 		# Advance the film clock alone so the stage and input timing remain native.
 		if is_instance_valid(film) and not film._closed:
-			film._process(0.12)
+			if film._subtitle.visible_characters == -1 and film.since_cut > sample_time:
+				_click()
+			else:
+				film._process(0.24)
 	await frames(5)
 	check(seen.size() == Film.SCRIPT.SCENES[key].size() and fits, key + " every subtitle fits")
-	check(not stage.has_node("ChapterFilm") and not get_tree().paused and stage.player.can_interact(), key + " natural finish")
+	check(not stage.has_node("ChapterFilm") and not get_tree().paused and stage.player.can_interact(), key + " reader finish")

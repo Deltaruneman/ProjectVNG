@@ -6,7 +6,10 @@ const SCRIPT := preload("chapter_script.gd")
 const VOID_ART := preload("void_art.gd")
 const PAINTER := preload("chapter_art.gd")
 const THEME := preload("res://ui/pixel_theme.gd")
-const FONT := preload("res://assets/fonts/VT323/VT323-Regular.ttf")
+const FONT := preload("res://ui/ui_fonts.gd").BODY
+const BOLD := preload("res://assets/fonts/BeVietnamPro/BeVietnamPro-SemiBold.ttf")
+const Faces := preload("portraits/story_faces.gd")
+const LETTERS_PER_SECOND := 32.0
 const TAP := preload("res://assets/sfx/Free Fantasy SFX Pack By TomMusic/OGG Files/SFX/Chopping and Mining/chop 2.ogg")
 
 var key: String
@@ -19,6 +22,9 @@ var _remaining := 0.0
 var _rows: Array
 var _speaker := Label.new()
 var _subtitle := Label.new()
+var _hint := Label.new()
+var _portrait := TextureRect.new()
+var _letter_time := 0.0
 var _frame := Control.new()
 var _shade := ColorRect.new()
 var _skip := Button.new()
@@ -30,12 +36,12 @@ var _actor: Player
 var _sound_index := 0
 
 
-func play(stage: Stage, chapter: String, custom_view: Control = null) -> void:
+func play(stage: Stage, chapter: String, custom_view: Control = null, rows: Array = []) -> void:
 	name = "ChapterFilm"
 	layer = 111
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	key = chapter
-	_rows = SCRIPT.SCENES[key]
+	_rows = SCRIPT.SCENES[key] if rows.is_empty() else rows
 	if not stage.player.is_talking:
 		_actor = stage.player
 		_actor.start_talk()
@@ -47,7 +53,7 @@ func play(stage: Stage, chapter: String, custom_view: Control = null) -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	background.add_child(_frame)
-	_frame.size = Vector2(480, 260)
+	_frame.size = Vector2(480, 270)
 	var picture := Control.new()
 	picture.size = Vector2(480, 160)
 	picture.clip_contents = true
@@ -59,20 +65,26 @@ func play(stage: Stage, chapter: String, custom_view: Control = null) -> void:
 		_art = VOID_ART.new() if key.begins_with("void_") or key == "book_betrayal" else PAINTER.new()
 		picture.add_child(_art)
 		_art.set_process(false)
-	_label(_speaker, 170, 21, 11, Color("ffda93"))
-	_label(_subtitle, 194, 56, 14, Color("fff8e8"))
+	_frame.draw.connect(_draw_trim)
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_portrait.position = Vector2(5, 159)
+	_portrait.size = Vector2(108, 108)
+	_frame.add_child(_portrait)
+	_label(_speaker, 171, 18, 11, Color("ffda93"))
+	_speaker.add_theme_font_override("font", BOLD)
+	_label(_subtitle, 195, 47, 13, Color("fff8e8"))
 	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_subtitle.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	_label(_hint, 248, 16, 9, Color("e7c38d"))
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_shade.color = Color.BLACK
 	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(_shade)
 	_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_skip.name = "SkipFilm"
-	_skip.text = "Bỏ qua" if DisplayServer.is_touchscreen_available() else "Bỏ qua  ·  Esc"
-	_skip.add_theme_font_override("font", FONT)
-	_skip.add_theme_font_size_override("font_size", 10)
-	_skip.custom_minimum_size = Vector2(88, 26)
-	_skip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	THEME.style_button(_skip, 7)
+	style_skip(_skip)
 	_skip.pressed.connect(_finish)
 	background.add_child(_skip)
 	background.resized.connect(_layout)
@@ -87,14 +99,33 @@ func play(stage: Stage, chapter: String, custom_view: Control = null) -> void:
 
 func _layout() -> void:
 	var size := get_viewport().get_visible_rect().size
-	_frame.scale = Vector2.ONE * minf(size.x / 480.0, size.y / 260.0)
+	_frame.scale = Vector2.ONE * minf(size.x / _frame.size.x, size.y / _frame.size.y)
 	_frame.position = (size - _frame.size * _frame.scale) * 0.5
 	_skip.size = _skip.get_combined_minimum_size()
 	_skip.position = Vector2(size.x - _skip.size.x - 8, 8)
 
 
+static func style_skip(button: Button) -> void:
+	THEME.style_button(button, 5)
+	button.text = "Bỏ qua"
+	button.tooltip_text = "Bỏ qua cả cảnh (Esc)" if not DisplayServer.is_touchscreen_available() else ""
+	button.add_theme_font_override("font", BOLD)
+	button.add_theme_font_size_override("font_size", 11)
+	button.custom_minimum_size = Vector2(68, 36 if DisplayServer.is_touchscreen_available() else 27)
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+
+func _draw_trim() -> void:
+	_frame.draw_rect(Rect2(0, 160, 480, 1), Color("9b754a"))
+	if _subtitle.text.is_empty():
+		return
+	var origin := _speaker.position + Vector2(0, 19)
+	_frame.draw_line(origin, Vector2(458, origin.y), Color("453348"))
+	_frame.draw_line(origin, origin + Vector2(32, 0), _speaker.get_theme_color("font_color"))
+
+
 func _label(label: Label, y: int, h: int, points: int, color: Color) -> void:
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_override("font", FONT)
 	label.add_theme_font_size_override("font_size", points)
 	label.add_theme_color_override("font_color", color)
@@ -110,8 +141,21 @@ func _next() -> void:
 		return
 	var cue: Array = _rows[line]
 	_remaining = cue[3]
-	_speaker.text = str(cue[1]).to_upper()
+	var speaker: String = cue[1]
+	_speaker.text = speaker
+	_speaker.add_theme_color_override("font_color", Color("8de4ff") if speaker == SCRIPT.GIRL else Color("ffda93"))
+	var mood: int = cue[4] if cue.size() > 4 else SCRIPT.Mood.CALM
+	_portrait.texture = Faces.current(speaker, mood)
+	_portrait.visible = _portrait.texture != null
+	for label: Label in [_speaker, _subtitle]:
+		label.position.x = 119 if _portrait.visible else 22
+		label.size.x = 458 - label.position.x
+	_frame.queue_redraw()
 	_subtitle.text = cue[2]
+	_subtitle.visible_characters = 0
+	_letter_time = 0.0
+	_hint.visible = not _subtitle.text.is_empty()
+	_hint.text = "Chạm để hiện hết" if DisplayServer.is_touchscreen_available() else "Nhấp để hiện hết"
 	if shot != cue[0]:
 		shot = cue[0]
 		shot_index += 1
@@ -119,8 +163,16 @@ func _next() -> void:
 		since_cut = 0
 		shot_changed.emit(shot_index, shot)
 	if _art:
-		_art.speaking = cue[1] == SCRIPT.BOOK
+		_art.speaking = speaker == SCRIPT.BOOK
+		_art.surprised = speaker == SCRIPT.GIRL and mood == SCRIPT.Mood.SURPRISED
 		_art.shot = shot
+
+
+func _reveal() -> void:
+	_subtitle.visible_characters = -1
+	_hint.text = "Tiếp tục   ▸" if line < _rows.size() - 1 else "Kết thúc   ▸"
+	if _art:
+		_art.speaking = false
 
 
 func _process(delta: float) -> void:
@@ -128,20 +180,22 @@ func _process(delta: float) -> void:
 		return
 	time += delta
 	since_cut += delta
-	_remaining -= delta
-	if _remaining <= 0:
-		_next()
-		if _closed:
-			return
-	var fade := clampf(1.0 - time / 0.36, 0, 1)
-	if line == _rows.size() - 1:
-		fade = maxf(fade, 1.0 - _remaining / 0.38)
-	_shade.modulate.a = fade
-	_subtitle.modulate.a = clampf((float(_rows[line][3]) - _remaining) * 6.0, 0, 1)
+	if _subtitle.text.is_empty():
+		_remaining -= delta
+		if _remaining <= 0:
+			_next()
+			if _closed:
+				return
+	elif _subtitle.visible_characters >= 0:
+		_letter_time += delta
+		var letters := int(_letter_time * LETTERS_PER_SECOND)
+		if letters >= _subtitle.text.length():
+			_reveal()
+		else:
+			_subtitle.visible_characters = letters
+	_shade.modulate.a = clampf(1.0 - time / 0.25, 0, 1)
 	if _art:
-		_art.elapsed = since_cut
-		_art.clock = time
-		_art.queue_redraw()
+		_art.show_frame(time, since_cut)
 		if shot == "knock" and _sound_index < 3 and since_cut >= [0.4, 0.82, 1.74][_sound_index]:
 			_play_sound(TAP, 0.7 if _sound_index == 2 else 1.0)
 		elif shot == "bridge" and _sound_index < 8 and since_cut > 0.4 + _sound_index * 0.53:
@@ -182,9 +236,31 @@ func _play_sound(stream: AudioStream, pitch: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _closed:
+		return
 	if event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE):
 		get_viewport().set_input_as_handled()
 		_finish()
+		return
+	if event is InputEventMouseButton:
+		if event.button_index != MOUSE_BUTTON_LEFT or not event.pressed or _skip.get_global_rect().has_point(event.position):
+			return
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			return
+	elif event is InputEventScreenTouch:
+		if not event.pressed or event.index != 0 or event.canceled or event.device == InputEvent.DEVICE_ID_EMULATION:
+			return
+		if _skip.get_global_rect().has_point(event.position):
+			get_viewport().set_input_as_handled()
+			_finish()
+			return
+	elif not event.is_action_pressed("dialogic_default_action") and not event.is_action_pressed("ui_accept"):
+		return
+	get_viewport().set_input_as_handled()
+	if not _subtitle.text.is_empty() and _subtitle.visible_characters >= 0:
+		_reveal()
+	else:
+		_next()
 
 
 func _finish() -> void:

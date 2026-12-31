@@ -1,5 +1,6 @@
 extends Node3D
 const VISUALS := preload("res://ui/the_unknow_visuals.gd")
+const Faces := preload("res://dialog/portraits/story_faces.gd")
 var checks := 0
 var failures := 0
 var menu: Control
@@ -43,7 +44,8 @@ func check_dialogue(label: String) -> void:
 	check(is_instance_valid(sprite), label + " actual Dialogic custom speaker portrait mounted")
 	if is_instance_valid(sprite):
 		var atlas := sprite.texture as AtlasTexture
-		check(atlas != null and atlas.atlas == player.sprite.texture, label + " textbox sheet matches actual Player")
+		var expected := Faces.current(VISUALS.DISPLAY_NAME, Faces.Mood.HAPPY)
+		check(atlas != null and atlas.atlas == expected.atlas and atlas.region == expected.region and player.sprite.texture == VISUALS.current_sheet(), label + " happy portrait matches actual Player form")
 		check(atlas != null and not atlas.get_image().is_invisible(), label + " portrait contains visible pixels")
 		var rect := sprite.get_global_transform_with_canvas() * sprite.get_rect()
 		check(get_viewport().get_visible_rect().encloses(rect) and rect.size.y >= 30, label + " portrait readable and within viewport")
@@ -110,7 +112,7 @@ func run() -> void:
 	await frames(5)
 	player.set_physics_process(false)
 	player.get_node("Hud").hide()
-	Dialogic.start("basement_2_arrival")
+	Dialogic.start("castle_shovel")
 	await check_dialogue("neutral")
 	await capture("dialogue-neutral")
 	for element: String in VISUALS.ELEMENTS:
@@ -132,7 +134,7 @@ func run() -> void:
 	# End/restart uses the same legacy timeline without changing NPC portrait resources.
 	Dialogic.end_timeline(true)
 	await frames()
-	Dialogic.start("basement_2_arrival")
+	Dialogic.start("castle_shovel")
 	await check_dialogue("reopened wind")
 	var original_save := FileAccess.get_file_as_string(SaveSystem.save_path)
 	GameManager.reset_skill_tree()

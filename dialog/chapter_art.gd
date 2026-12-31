@@ -19,8 +19,23 @@ var speaking := false
 var pages := Mentor.frames()
 
 
+func show_frame(seconds: float, shot_seconds: float) -> void:
+	clock = seconds
+	elapsed = shot_seconds
+	if shot == "first_light":
+		# Start after the four-second transfer, even if the reader clicked ahead.
+		_released_at = 4.0
+		elapsed += _released_at
+	queue_redraw()
+
+
 func _draw() -> void:
 	match shot:
+		"waking", "first_meeting", "first_magic", "first_light":
+			var scene := 6 if shot == "waking" else (7 if shot == "first_meeting" else 8)
+			_basement(scene, smoothstep(0.0, 0.7, elapsed))
+		"garden_memory":
+			_background(GARDEN)
 		"guard", "scythe", "night":
 			_background(CRYPT if shot == "guard" else SUMMIT)
 			_hero(108)

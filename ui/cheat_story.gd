@@ -30,6 +30,7 @@ const STOPS := [
 ]
 const MOVIES := {
 	"opening":"Rừng · Đánh thức Cổ Thư",
+	"opening_original":"Rừng · Phim gốc",
 	"basement_executioner_intro":"B1 · Cai ngục",
 	"basement_1_clear":"B1 · Qua cửa hầm",
 	"basement_necromancer_intro":"B2 · Pháp sư gọi hồn",
@@ -188,10 +189,11 @@ func _replay(key: String) -> void:
 	var stage := GameManager.current_stage
 	await _menu.close_menu()
 	if not is_instance_valid(stage) or GameManager.current_stage != stage or GameManager.is_changing(): return
-	if key == "opening":
+	if key in ["opening", "opening_original"]:
 		var stream := load("res://dialog/vn/opening.ogv") as VideoStream
 		if stream == null: return
 		var movie := OPENING.new()
+		movie.interactive = key == "opening"
 		stage.add_child(movie)
 		get_tree().paused = true
 		movie.video.stream = stream

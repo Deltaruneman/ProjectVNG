@@ -1,7 +1,10 @@
 extends "res://dialog/forest_opening.gd"
 
 const CRYPT := preload("res://dialog/vn/crypt.png")
-const GARDEN := preload("res://dialog/vn/garden.png")
+const GARDEN := preload("res://dialog/vn/orchard.png")
+const ARCHIVE := preload("res://dialog/vn/awakening_hall.png")
+const COSTUMES := preload("res://dialog/vn/costumes.png")
+const CASTING := preload("res://dialog/vn/casting.png")
 const SUMMIT := preload("res://dialog/vn/summit.png")
 const FAIRY := preload("res://assets/monsters/darkfairy/darkfairy_full_version/darkfairy_phase1/spritesheets/darkfairy_phase1_idle.png")
 const CLOCK := preload("res://assets/bosses/chronos/chronos_body.png")
@@ -14,6 +17,13 @@ const SHOVEL := preload("res://assets/vendor/free_pixel_farm_crops/icons/32px/x1
 const CAN := preload("res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/tools/watering_can.png")
 const GREENS := preload("res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/products/spinach.png")
 var _released_at := -1.0
+var surprised := false
+@onready var costume_index := _current_costume()
+
+func _current_costume() -> int:
+	var element := Visuals.ELEMENTS.find(GameManager.weapon_form)
+	var tier := GameManager.weapon_evolution_tier()
+	return 0 if element < 0 or tier <= 0 else element * 2 + mini(tier, 2)
 
 # The first five beats are the original forest walk. The rest follow vn_06–39.
 func _process(delta: float) -> void:
@@ -52,11 +62,20 @@ func _shadow(x: float, y: float, radius := 31) -> void:
 	for i in 5:
 		draw_rect(Rect2(x - radius + absi(2-i)*4, y-5+i*2, radius*2-absi(2-i)*8, 2), Color("170f2d88"))
 
-func _hero(x: float, row := 0, face := 1, feet := 137.0, clip := 160.0) -> void:
+func _hero(x: float, row := 0, face := 1, feet := 137.0, clip := 160.0, casting := false) -> void:
 	if clip == 160:
 		_shadow(x, feet)
+	# Both illustrated poses share boot positions. Keep the gameplay frames for motion.
+	if row == 0 and face == 1 and clip == 160:
+		var col := costume_index % 3
+		var line := floori(costume_index / 3.0)
+		var source := Rect2(col * 418, line * 418, 418, 410)
+		var pivot := Vector2([240, 212, 209][col], 400 + line * 2)
+		var target := Rect2(Vector2(x, feet) - pivot * 0.25, source.size * 0.25)
+		draw_texture_rect_region(CASTING if casting else COSTUMES, target, source)
+		return
 	var h := minf(64, 54 + (clip - feet) / 3)
-	draw_texture_rect_region(HERO, Rect2(roundf(x)-96, feet-162, 192, h*3), Rect2(face*64, row*64, 64, h))
+	draw_texture_rect_region(hero_sheet, Rect2(roundf(x)-96, feet-162, 192, h*3), Rect2(face*64, row*64, 64, h))
 
 func _book(x: float, y: float, width := 60.0) -> void:
 	_icon(BOOK, x, y + roundf(4*sin(4*elapsed)), width)
@@ -78,10 +97,10 @@ func release_book() -> void:
 func _first_magic(n: int, t: float) -> void:
 	# Keep the center free for Dialogic's choices until the player accepts.
 	var hero_x := 150.0
-	var hand := Vector2(hero_x + 25, 116)
+	var hand := Vector2(hero_x + 28, 72)
 	var book_position := Vector2(326, 68 + Mentor.lift(elapsed) * 4)
 	var pose := Mentor.flight_pose(elapsed)
-	var row: int = [4, 31, 32, 5, 33, 34][int(elapsed * 10) % 6]
+	var row := 0
 	if n == 6:
 		row = 35
 		book_position = Vector2(hero_x + 61, 122).lerp(book_position, t)
@@ -99,7 +118,7 @@ func _first_magic(n: int, t: float) -> void:
 		if fade > 0.0:
 			draw_texture_rect_region(RUNE, Rect2(hero_x - 68, 57, 136, 100),
 				Rect2(frame % 10 * 136, floori(frame / 10.0) * 100, 136, 100), Color(1, 1, 1, fade))
-	_hero(hero_x, row, 1, 144 if n == 6 else 137)
+	_hero(hero_x, row, 1, 144 if n == 6 else 137, 160, n == 8 or (n == 7 and surprised))
 	draw_texture_rect_region(Mentor.SHEET, Rect2(book_position.round() - Vector2(40, 29), Vector2(80, 58)),
 		Rect2(pose % 4 * 320, floori(pose / 4.0) * 232, 320, 232))
 	if n != 8:
@@ -113,15 +132,30 @@ func _first_magic(n: int, t: float) -> void:
 	if flash >= 0 and flash < 55:
 		draw_texture_rect_region(BURST, Rect2(hand - Vector2(104, 124), Vector2(208, 150)),
 			Rect2(flash % 7 * 208, floori(flash / 7.0) * 150, 208, 150))
-	for radius in [19, 13, 8]:
-		draw_circle(light, radius + sin(elapsed * 4), Color(0.25, 0.91, 1.0, 0.19 * intensity))
-	draw_rect(Rect2(light - Vector2(4, 4), Vector2(8, 8)), Color(0.88, 1, 1, intensity))
+	if intensity > 0:
+		_spell_light(light, intensity)
+
+func _spell_light(light: Vector2, intensity: float) -> void:
+	# Echo the four-point star above the book's pages.
+	var pulse := sin(elapsed * 4)
+	for radius in range(18, 2, -2):
+		draw_circle(light, radius + pulse, Color(0.13, 0.83, 1, 0.12 * intensity))
+	for i in 5:
+		var age := fposmod(elapsed * 0.8 + i * 0.2, 1.0)
+		var offset := Vector2(10 * sin(i * 4.2 + age * 2), 3 - age * 19)
+		draw_circle(light + offset, 0.9, Color(0.8, 1, 1, sin(age * PI) * intensity))
+	var star := PackedVector2Array()
+	for i in 8:
+		var radius := (8.0 + pulse) if i % 2 == 0 else 2.7
+		star.append(light + Vector2.UP.rotated(i * TAU / 8) * radius * Vector2(0.8, 1))
+	draw_colored_polygon(star, Color(0.92, 1, 1, intensity))
 
 func _basement(n: int, t: float) -> void:
-	_background(CRYPT)
 	if n <= 8:
+		_background(ARCHIVE)
 		_first_magic(n, t)
 		return
+	_background(CRYPT)
 	var frame := int(elapsed * 10) % 8
 	var fairy_x := 364.0 if n == 9 else 364-88*(t if n == 10 else 1.0)
 	draw_colored_polygon(PackedVector2Array([Vector2(fairy_x-30,0),Vector2(fairy_x+30,0),Vector2(fairy_x+81,141),Vector2(fairy_x-81,141)]), Color("fff0b94d"))
