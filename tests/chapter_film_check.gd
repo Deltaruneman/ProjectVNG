@@ -21,6 +21,10 @@ func run() -> void:
 		get_tree().quit(1)
 		return
 	await _inspect("garden_arrival")
+	check(stage.has_node("StoryChoice") and get_tree().paused, "bread is a player choice")
+	stage.get_node("StoryChoice").find_child("share", true, false).pressed.emit()
+	await frames(4)
+	await _inspect("bread")
 	check(GameManager.flags.get("story_garden_first_arrival_seen", false), "new arrival saved")
 	for key: String in Film.SCRIPT.SCENES:
 		if key == "garden_arrival":
@@ -186,6 +190,7 @@ func _inspect(key: String) -> void:
 	if film == null:
 		return
 	var seen := {}
+	var expected_lines := film._rows.size()
 	var shots := {}
 	var fits := true
 	for i in 900:
@@ -209,5 +214,6 @@ func _inspect(key: String) -> void:
 			else:
 				film._process(0.24)
 	await frames(5)
-	check(seen.size() == Film.SCRIPT.SCENES[key].size() and fits, key + " every subtitle fits")
-	check(not stage.has_node("ChapterFilm") and not get_tree().paused and stage.player.can_interact(), key + " reader finish")
+	check(seen.size() == expected_lines and fits, key + " every subtitle fits")
+	if key != "garden_arrival":
+		check(not stage.has_node("ChapterFilm") and not get_tree().paused and stage.player.can_interact(), key + " reader finish")

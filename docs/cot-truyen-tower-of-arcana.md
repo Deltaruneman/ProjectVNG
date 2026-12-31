@@ -1,5 +1,30 @@
 # Tower of Arcana · Người cuối cùng qua cổng
 
+<a id="bay-ket-thuc"></a>
+## Bảy kết thúc · 30/12/2026
+
+Phần này cập nhật tuyến kết thúc cho bản đang phát triển. Bản 2 bên dưới lưu lại kịch bản gốc, gồm cả phương án một kết thúc trước đây. Lời thoại và cách dựng hiện tại nằm trong [các cảnh phân nhánh](../dialog/ending_script.gd) và [quy tắc chọn nhánh](../dialog/ending_rules.gd).
+
+Ở Garden, chia ổ bánh hoặc để dành. Sau mỗi trận với người giữ tháp, trở về Garden để mở dấu ấn. Chọn ký ức của Chronos, Astral, Orbit và Void sẽ ghép bốn nét của bản đồ ngược. Ép dấu ấn lấy sức mạnh sẽ đánh mất ký ức tương ứng. Lựa chọn này chỉ tác động đến truyện. Phép trang bị, sát thương và phần thưởng của boss vẫn như cũ.
+
+| Kết thúc | Điều kiện trong lượt chơi |
+| --- | --- |
+| 01 · Người gác tháp cuối cùng | Sau lời thú nhận ở Garden, đồng ý ở lại thay những người đã ký. |
+| 02 · Đường về nhà | Khi mở dấu Astral, dò vết nứt về rừng. Sau lời thú nhận, đi một mình. |
+| 03 · Giao ước tan vỡ | Từ chối giao ước, thắng Cổ Thư ở Đài, thiêu cuốn sách. |
+| 04 · Vị thần thứ năm | Ép ít nhất hai dấu ấn, thắng Cổ Thư rồi hấp thụ cả bốn thần lực. |
+| 05 · Lại một lần nữa | Thắng Cổ Thư, tha thứ khi thiếu ít nhất một ký ức. |
+| 06 · Người cuối cùng qua cổng | Thắng Cổ Thư, tha thứ khi có đủ bốn ký ức. Nếu có trang thứ năm, chọn để bạn yên nghỉ. |
+| 07 · Một chương mới | Đã mở 06 ở lượt trước. Chọn New Game+, chia bánh, hoàn thành cứu và tiếp tế tù nhân B3 trước khi xuống Hư Không, chọn cả bốn ký ức, thắng Cổ Thư, tha thứ và viết tên An. |
+
+**Trang thứ năm.** Trong New Game+ sau kết 06, Chronos nhớ chữ ký hai chữ cái. Astral nhận ra chữ A, Orbit nhớ nét cuối của chữ n và Void gọi tên An. Tù nhân trả lại trang viết cách gọi một linh hồn về. Lời mời chia bánh ở Garden được đáp lại bằng lời mời ăn cơm ở cuối rừng.
+
+**Lưu và chơi lại.** Kết 01 và 02 khép truyện trước trận Đài, không ghi chiến thắng giả. Các nhánh khác mở lựa chọn khi trở về Garden sau khi thắng. Sau mỗi kết có thể khám phá tiếp hoặc về menu. Cảnh kết bị ngắt giữa chừng phát lại khi vào Garden. Chọn Chơi mới sau kết 05 hoặc 06 để thấy tùy chọn New Game+. Cả hai chế độ bắt đầu lại ở B1, chỉ giữ danh sách kết thúc. Bản lưu cũ đã mở cổng Đài tiếp tục vào trận, bản đã thắng được chọn hậu cảnh khi về Garden. Các ký ức chưa chọn ở những bản đã qua lời thú nhận tính là thiếu.
+
+**Xem lại.** Trên PC, vào P → Xem lại hoạt cảnh. Phim gốc về Garden và sự phản bội giữ nguyên bản tuyến tính để xem lại. Các đoạn kết đã mở nằm cuối danh sách. Tua cốt truyện sẽ thay đổi bản lưu, giữ quyết định đã có trước mốc đến và đánh dấu các tháp nhảy qua là thiếu ký ức.
+
+---
+
 **Kịch bản toàn game và quy ước xưng hô** · Bản 2 để duyệt · 28/12/2026 · Có tiết lộ kết thúc
 
 > **Cô bé** — Cậu có muốn về nhà với tôi không?

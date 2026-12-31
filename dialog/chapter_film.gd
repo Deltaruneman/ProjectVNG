@@ -36,7 +36,7 @@ var _actor: Player
 var _sound_index := 0
 
 
-func play(stage: Stage, chapter: String, custom_view: Control = null, rows: Array = []) -> void:
+func play(stage: Stage, chapter: String, custom_view: Control = null, rows: Array = [], painter: PAINTER = null) -> void:
 	name = "ChapterFilm"
 	layer = 111
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -62,7 +62,9 @@ func play(stage: Stage, chapter: String, custom_view: Control = null, rows: Arra
 		picture.add_child(custom_view)
 		custom_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	else:
-		_art = VOID_ART.new() if key.begins_with("void_") or key == "book_betrayal" else PAINTER.new()
+		_art = painter
+		if _art == null:
+			_art = VOID_ART.new() if key.begins_with("void_") or key == "book_betrayal" else PAINTER.new()
 		picture.add_child(_art)
 		_art.set_process(false)
 	_frame.draw.connect(_draw_trim)
@@ -196,7 +198,7 @@ func _process(delta: float) -> void:
 	_shade.modulate.a = clampf(1.0 - time / 0.25, 0, 1)
 	if _art:
 		_art.show_frame(time, since_cut)
-		if shot == "knock" and _sound_index < 3 and since_cut >= [0.4, 0.82, 1.74][_sound_index]:
+		if (shot == "knock" or shot.begins_with("knock_")) and _sound_index < 3 and since_cut >= [0.4, 0.82, 1.74][_sound_index]:
 			_play_sound(TAP, 0.7 if _sound_index == 2 else 1.0)
 		elif shot == "bridge" and _sound_index < 8 and since_cut > 0.4 + _sound_index * 0.53:
 			_play_sound(TAP, 0.55 + 0.09 * (_sound_index % 2))
@@ -276,6 +278,8 @@ func _complete() -> void:
 		return
 	hide()
 	_release()
+	# A follow-up reel may start before this node leaves the stage.
+	name = "ClosedFilm"
 	finished.emit()
 	queue_free()
 

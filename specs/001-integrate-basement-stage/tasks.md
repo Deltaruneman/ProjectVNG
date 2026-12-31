@@ -4558,6 +4558,11 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [x] Dùng chữ Bỏ qua và giữ Esc. Một lần bấm hiện hết câu, lần kế chuyển một câu. Hoạt ảnh không lời còn chạy theo thời gian. Chuyển từ video sang hội thoại ở giây 12,4. Thêm hai chân dung The Unknown và Cổ Thư, giữ lựa chọn phim gốc trong P. Kiểm chuột, bàn phím, chạm giả lập, câu cuối, chữ tiếng Việt, nhả khóa, Continue và xem lại trong bản sao Godot. Xem validation.md.
 - [ ] Chưa thử thiết bị thật, Web hay chơi tay xuyên chiến dịch. Chờ review riêng của Lâm/Quân và Bảo.
 
+### 2026-12-30 | Bảy kết thúc của The Unknown
+- [x] Tác giả yêu cầu đưa cả bảy nhánh vào game. Phạm vi truyện Garden và trình chiếu (Lâm/Quân xem tích hợp), lựa chọn và menu mới (Bảo xem tương tác), đọc cờ sau chiến thắng (Duy xem ranh giới). Không đổi Player, trận đấu, AI, map, generator hoặc định dạng SaveSystem. Giữ chỉnh sửa hội thoại đang có.
+- [x] Bảy hậu cảnh, lưu lựa chọn, phát lại, NG+ sau 05 hoặc 06 và trang bí mật sau 06. Đã kiểm nhánh với cờ dựng sẵn, chạm giả lập, phím, đọc lại dữ liệu, phim, tua mốc và B1 trong bản sao Godot. Xem validation.md.
+- [ ] Chờ tác giả xem tên An, ngưỡng hai lần ép dấu và điều kiện trang ẩn. Chưa có duyệt độc lập, thử Web, thiết bị cảm ứng thật hoặc chơi tay từ đầu tới cuối.
+
 ### 2026-12-31 | Chân dung và biểu cảm nguyên tố
 - [x] Theo yêu cầu tác giả, giữ các thay đổi về nhịp đọc và bảy kết thúc. Chỉ đọc weapon_form và weapon_evolution_tier. Không sửa hệ thống nhân vật, kỹ năng, AI, bản đồ, lựa chọn, input hay save.
 - [x] Sáu sắc thái cho mỗi dạng The Unknown và Cổ Thư, chín trang phục với hai tư thế toàn thân, nền phòng sách và vườn, ánh sao lúc nhận phép. Kiểm vùng ảnh, đổi dạng, tải lại, đọc và bỏ qua, mở đầu và nhánh kết trong bản sao Godot. Xem validation.md.

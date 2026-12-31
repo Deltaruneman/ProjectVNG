@@ -81,6 +81,13 @@ func run() -> void:
 		quit(1)
 		return
 	film._finish()
+	await ticks(5)
+	check(stage.has_node("StoryChoice") and not stage.has_node("Transitions/Covenant"), "skip waits for decision")
+	stage.get_node("StoryChoice").find_child("fight",true,false).pressed.emit()
+	await ticks(4)
+	stage.get_node("StoryChoice").find_child("confirm",true,false).pressed.emit()
+	await ticks(4)
+	stage.get_node("ChapterFilm")._finish()
 	await ticks(12)
 	check(stage.has_node("Transitions/Covenant") and manager.flags.story_book_betrayal,"final gate")
 	await jump("Trận cuối",page.BASE+"finale/covenant.tscn")

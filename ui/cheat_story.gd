@@ -1,6 +1,7 @@
 extends VBoxContainer
 ## The cheat menu owns pause. Replays never use the campaign's completion callbacks.
 const FILM := preload("res://dialog/chapter_film.gd")
+const ENDINGS := preload("res://dialog/ending_rules.gd")
 const SPACE := preload("res://levels/level_1/space_castle/space_cinematic.gd")
 const OPENING := preload("res://dialog/opening_movie.gd")
 const POWERS := preload("res://scripts/divine_powers.gd")
@@ -117,6 +118,8 @@ func _choose(replay: bool) -> void:
 		_menu._notify("Xem lại phim rồi trở về vị trí hiện tại. Tiến trình giữ nguyên.")
 		for key: String in MOVIES:
 			_button(grid,MOVIES[key],_replay.bind(key))
+		for key: String in ENDINGS.history(GameManager.flags):
+			_button(grid,ENDINGS.TITLES[key],_replay.bind(key))
 	else:
 		_menu._notify("Chọn mốc để chơi tiếp. Bạn sẽ xác nhận trước khi đổi bản lưu.")
 		for i in STOPS.size():
@@ -169,6 +172,16 @@ func _jump(index: int) -> void:
 		return
 	var previous := GameManager.flags.duplicate(true)
 	GameManager.flags.merge(progress(index),true)
+	# Drop decisions after the destination. Skipping a tower via the test
+	# menu does not grant its memory or count as drawing extra power.
+	var route: Dictionary = previous.get(ENDINGS.ROUTE, {})
+	var retained := {}
+	if GameManager.flags.story_garden_first_arrival_seen:
+		retained.bread = route.get("bread", "share")
+	for seal in ENDINGS.SEALS:
+		if GameManager.flags.get(ENDINGS.SEALS[seal], false):
+			retained[seal] = route.get(seal, "skipped")
+	GameManager.flags[ENDINGS.ROUTE] = retained
 	# The first physics overlap on a split floor may still point at its entrance.
 	# Mark only the skipped main-path stones, never any unvisited side rooms.
 	for i in index:
@@ -202,6 +215,9 @@ func _replay(key: String) -> void:
 		movie.video.stop()
 		movie.queue_free()
 		get_tree().paused = false
+	elif key in ENDINGS.history(GameManager.flags):
+		var lines := preload("res://dialog/ending_script.gd").epilogue(key)
+		FILM.new().play(stage, key, null, lines, preload("res://dialog/ending_art.gd").new())
 	elif key.begins_with("space_"):
 		var scene := SPACE.new(key == "space_farewell")
 		scene.replay_only = true

@@ -5,6 +5,8 @@ const SKY := preload("res://assets/ui/main_menu/day-night-tower.png")
 const FEEDBACK := preload("res://ui/ui_feedback.gd")
 const VISUALS := preload("res://ui/the_unknow_visuals.gd")
 const FORM_SECONDS := 3.6
+const ENDINGS := preload("res://dialog/ending_rules.gd")
+const STORY_CHOICE := preload("res://dialog/story_choice.gd")
 
 var continue_button: Button
 var new_button: Button
@@ -444,6 +446,19 @@ func _ask_new_game() -> void:
 	if _starting: return
 	_return_focus = get_viewport().gui_get_focus_owner()
 	if SaveSystem.has_save():
+		if ENDINGS.plus_available(GameManager.flags):
+			var mode := await STORY_CHOICE.new().ask(self, "Chọn hành trình", "Cả hai chế độ đều bắt đầu lại ở cấp 1 và giữ các kết thúc đã mở. New Game+ mở thêm ký ức.",
+				{"plus":"New Game+   ·   Mang theo ký ức", "normal":"Chơi mới từ đầu", "cancel":"Quay lại"}, "cancel")
+			if mode == "cancel":
+				new_button.grab_focus()
+				return
+			_set_confirmation_copy("Bắt đầu hành trình mới?", "Lượt chơi hiện tại sẽ bị xóa vĩnh viễn. Chỉ các kết thúc đã mở được giữ lại.", "New Game+" if mode == "plus" else "Chơi mới")
+			_show_confirmation(mode)
+			return
+		if not ENDINGS.history(GameManager.flags).is_empty():
+			_set_confirmation_copy("Bắt đầu hành trình mới?", "Lượt chơi hiện tại sẽ bị xóa vĩnh viễn. Chỉ các kết thúc đã mở được giữ lại.", "Chơi mới")
+			_show_confirmation("new_game")
+			return
 		_set_confirmation_copy("Bắt đầu hành trình mới?", "Tiến trình hiện tại của The Unknown sẽ bị xóa vĩnh viễn và không thể khôi phục.", "Chơi mới")
 		_show_confirmation("new_game")
 	else:
@@ -464,7 +479,8 @@ func _confirm_new_game() -> void:
 	_close_confirmation()
 	match action:
 		"quit": get_tree().quit()
-		"new_game": _begin_transition(_new_game)
+		"new_game", "normal": _begin_transition(_new_game)
+		"plus": _begin_transition(_new_game.bind(true))
 
 func _set_confirmation_copy(title: String, message: String, action_text: String) -> void:
 	_confirmation_title.text = title
@@ -526,8 +542,13 @@ func _animate_panel_in() -> void:
 	tween.tween_property(_title_panel, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_title_panel, "modulate:a", 1.0, 0.24)
 
-func _new_game() -> void:
+func _new_game(plus := false) -> void:
+	var seen := ENDINGS.history(GameManager.flags) if SaveSystem.has_save() else []
 	GameManager.new_game()
+	if GameManager.is_changing() and not seen.is_empty():
+		GameManager.flags[ENDINGS.HISTORY] = seen
+		GameManager.flags[ENDINGS.PLUS] = plus and ENDINGS.plus_available(GameManager.flags)
+		GameManager.save_game()
 
 func _settings() -> void:
 	if not _starting:

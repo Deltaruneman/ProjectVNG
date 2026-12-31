@@ -1,8 +1,8 @@
 # Tower of Arcana
 
 **Tower of Arcana** là game nhập vai hành động kết hợp nhân vật pixel art với bản đồ 3D.
-Bạn điều khiển **The Unknown** vượt qua các tầng hầm, khám phá khu vườn và tiến vào
-lâu đài để đối đầu với Chronos trên đỉnh tháp.
+Bạn điều khiển **The Unknown** cùng Cổ Thư tìm đường về nhà qua bốn tháp.
+Những quyết định ở Garden dẫn tới **bảy kết thúc**.
 
 ![Menu chính của Tower of Arcana với nhân vật The Unknown và các lựa chọn chơi](docs/validation/feature-removal-2026-12-12/main-menu.png)
 
@@ -17,12 +17,14 @@ Dùng **Godot 4.7.2** để khớp với phiên bản nhóm đã kiểm thử. D
 4. Chọn **Chơi mới** để bắt đầu tại [Basement B1](levels/level_1/basement_1.tscn), hoặc **Tiếp tục** để trở lại checkpoint đã lưu. Nếu chưa có bản lưu hoặc checkpoint không tương thích, nút **Tiếp tục** sẽ bị khóa.
 
 > [!WARNING]
-> **Chơi mới** sẽ xóa tiến trình cũ sau khi bạn xác nhận ở menu.
+> **Chơi mới** và **New Game+** sẽ xóa tiến trình lượt cũ sau khi bạn xác nhận ở menu. Danh sách kết thúc đã mở được giữ lại.
 > Phím F9 không còn đặt lại tiến trình. Cài đặt cá nhân nằm riêng trong `user://settings.cfg`.
 
 ## Hành trình
 
-**Basement B1 → B2 → B3 → Garden → Castle F1 và F2 → Castle B2 → Summit**
+**Basement B1 → B2 → B3 → Garden → Thời Gian → Không Gian → Trọng Lực → Hư Không → Garden**
+
+Khi về Garden, bạn có thể đọc lại ký ức trong từng dấu ấn. Bỏ qua phim vẫn cho bạn tự chọn. Sau khi mở kết thúc 05 hoặc 06, chọn **Chơi mới → New Game+** để bắt đầu từ cấp 1 với lời thoại mới. Trên PC, nhấn **P → Xem lại hoạt cảnh** để xem lại các kết thúc đã mở. [Điều kiện của cả bảy kết thúc, có tiết lộ cốt truyện](docs/cot-truyen-tower-of-arcana.md#bay-ket-thuc).
 
 - **Basement** có các phòng chiến đấu theo đợt, bẫy và rương thưởng. Từ B3, bạn có thể đi qua nhánh Annex ở B2 và B1 rồi trở lại B3. Sau khi hạ boss B3, nhấn `F` tại cổng Garden để kích hoạt, thả phím và nhấn lại khi cổng sẵn sàng.
 - **Garden** có điểm nghỉ để chuyển giữa ngày và đêm. Một số loại quái thay đổi tốc độ và nhịp tấn công theo thời điểm bạn vào phòng.
