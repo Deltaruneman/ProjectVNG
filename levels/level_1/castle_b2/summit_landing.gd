@@ -84,8 +84,15 @@ func _physics_process(delta: float) -> void:
 	hour_hand.rotation.y = PI / 2.0 - hour_angle
 	hand_shadow.rotation.y = hour_hand.rotation.y
 	hand_shadow.visible = boss.shadow_visible()
+	var final_mark := boss._final_mark
+	hour_hand.visible = final_mark < 0
 	minute_hand.visible = boss.phase >= 2 and boss._transition_type != &"install"
-	minute_hand.rotation.y = PI / 2.0 - boss.minute_angle()
+	if final_mark >= 0:
+		# Giờ Tận freezes the clock. Aim the long hand's +X axis at the lit gear.
+		var gear := marks[final_mark].position
+		minute_hand.rotation.y = atan2(-gear.z, gear.x)
+	else:
+		minute_hand.rotation.y = PI / 2.0 - boss.minute_angle()
 	# The hour hand remains breakable after the minute hand arrives.
 	hand_target.collision_layer = 16 if boss.can_break_hand() else 0
 	for i in marks.size():

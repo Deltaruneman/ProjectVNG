@@ -4581,3 +4581,8 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [x] Giảm hình ảnh phòng xa tại B1–B3, giữ vùng gần cửa, camera đặc biệt, màn sương, lịch sử khám phá và vật lý. Kiểm số ô được vẽ, đi qua cửa và trở về trong Godot, thử hiệu ứng sương, cảnh boss và trạng thái phòng. Map không có dữ liệu phân vùng chỉ tối ưu trang trí khi có thể làm an toàn. Chưa quyết định tách gói tải theo tiến độ.
 - [x] Đã xuất và kiểm hai gói release, kết quả thử và giới hạn ghi trong validation.md. Phần hướng dẫn B1 dùng kiểu Texture2D chung cho icon đã nén và icon gốc.
 - [ ] Chưa đạt mục tiêu đề xuất ZIP Web 150 MB. Chưa đo FPS trên thiết bị thật, thử trọn tuyến, triển khai tải từng gói hay có duyệt độc lập.
+
+### 2027-01-01 | Kim chỉ bánh răng Giờ Tận của Chronos
+- Tác giả yêu cầu làm rõ hướng kim trong chiêu cuối. Lâm/Quân phụ trách hiển thị sân Summit, Duy phụ trách Chronos. Chỉ đọc mốc hiện có của boss trong summit_landing.gd, kiểm bằng chronos_summit_check.gd. Không sửa AI, vùng an toàn, sát thương, nhịp chiêu, camera, va chạm hay lưu. Không còn câu hỏi về luật chơi.
+- [x] Khi Giờ Tận chạy, chỉ hiện kim phút dài trỏ vào bánh răng sáng theo từng nấc. Kiểm đủ 12 hướng, trạng thái không thể phá kim, mốc cuối bảo vệ người chơi và trả hai kim về bình thường sau nổ trong bản sao Godot riêng có hình ảnh. Đạt 97/97 kiểm tra Summit.
+- [ ] Lâm/Quân và Duy xem lại độ dễ nhận biết trong trận. Chưa ghi nhận duyệt riêng.

@@ -185,22 +185,37 @@ func run() -> void:
 	await ticks(5)
 	check(boss._minute < minute_before, "minute hand reverses in phase 3")
 	boss._effects.clear()
+	boss.hour = 11 # Include the 11 -> 12 -> 1 wrap during Giờ Tận.
 	area.take_damage(Vector3.LEFT, boss.health - boss.max_health * 0.16, hero)
+	# As at 30%, the rounded hit can leave a fraction above the 18% gate.
+	var threshold: float = boss.max_health * 0.18
+	if boss.health > threshold and boss.health <= threshold + 0.05:
+		area.take_damage(Vector3.LEFT, 0.1, hero)
 	await ticks(4)
 	check(boss._final_mark >= 0 and boss._final_started, "Giờ Tận starts once below threshold")
 	var final_first: int = boss._final_mark
-	await ticks(64)
-	check(boss._final_mark == (final_first + 1) % 12, "Giờ Tận advances one mark per second")
+	for step in 12:
+		if step > 0:
+			await ticks(60)
+		var index := (final_first + step) % 12
+		var direction: Vector3 = boss.mark_position(index) - boss.global_position
+		var pointer: Vector3 = stage.minute_hand.global_basis.x
+		check(boss._final_mark == index and stage.marks[index].texture == stage.EFFECTS.get_frame_texture(&"switch_active", 0)
+				and stage.minute_hand.visible and not stage.hour_hand.visible and stage.hand_target.collision_layer == 0
+				and pointer.dot(direction.normalized()) > 0.9999, "Giờ Tận points at lit gear %d" % index)
+		if step == 3:
+			await capture("chronos-gear-pointer")
 	var last_mark: int = (final_first + 11) % 12
 	await place(boss.mark_position(last_mark) + Vector3.UP * 0.1)
 	await ticks(12)
 	check(hero.is_on_floor() and hero.global_position.distance_to(boss.mark_position(last_mark)) < 1.0, "standing on final lit mark")
-	boss._final_elapsed = 11.72
-	await ticks(4)
 	await capture("chronos-last-hour")
 	var unchanged_hour: int = boss.hour
-	await ticks(23)
+	await ticks(45)
 	check(boss._final_mark == -1 and boss._hint.contains("Đã vượt qua"), "final lit mark survives last-hour burst")
+	check(stage.hour_hand.visible and stage.minute_hand.visible and stage.hand_target.collision_layer == 16
+			and absf(angle_difference(stage.minute_hand.rotation.y, PI / 2.0 - boss.minute_angle())) < 0.02,
+			"normal hands and breakable tip return after Giờ Tận")
 	check(boss.hour == unchanged_hour, "final safe mark does not immediately trigger normal Tua Kim")
 	await place(Vector3(2.8, 1.2, 5.0))
 	area.take_damage(Vector3.RIGHT, 999.0, hero)
