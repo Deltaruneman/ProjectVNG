@@ -112,7 +112,6 @@ func value(floor: Dictionary, cell: Vector2i) -> float:
 	return shown
 
 func _quiet(scene: Node) -> void:
-	scene.get_node("ArcanaRewards").set_process(false)
 	scene.get_node("BasementStory").set_process(false)
 	scene.child_entered_tree.connect(func(child: Node) -> void:
 		if child.name == "MentorGuide": child._automatic_dialogue = false)

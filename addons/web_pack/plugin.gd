@@ -16,6 +16,23 @@ func _exit_tree() -> void:
 class WebPack extends EditorExportPlugin:
 	const VILLAGE := "res://assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/"
 	const PVFX := "res://assets/vendor/pvfx-foundry-thirteen-spritesheets/effects/"
+	const OPENING := "res://dialog/vn/opening.ogv"
+	const MOVIE_CACHE := "res://exported/opening.ogv"
+	const ART_FOLDERS := [
+		"res://dialog/vn/",
+		"res://levels/level_1/finale/",
+		"res://levels/level_1/orbit_art/",
+		"res://levels/level_1/space_castle/",
+		"res://assets/ui/divine_powers/",
+		"res://assets/ui/inscriptions/",
+		"res://assets/ui/hud_symbols/",
+	]
+	const ART_FILES := [
+		"res://levels/level_1/basement_expansion/void_combat.png",
+		"res://assets/ui/main_menu/day-night-tower.png",
+		"res://assets/ui/arcana/source/background.png",
+		"res://assets/map/arcana_25d/horizons.png",
+	]
 	const LIBRARIES := [
 		"res://assets/meshes/KKD_library.tres",
 		"res://assets/meshes/MVP_library.tres",
@@ -25,7 +42,7 @@ class WebPack extends EditorExportPlugin:
 		return "ArcanaWebPack"
 
 	func _export_file(path: String, _type: String, features: PackedStringArray) -> void:
-		if not features.has("web"):
+		if not features.has("web") and not features.has("windows"):
 			return
 		# BattleVFX loads lit/grid dynamically. Both venom-zone resources also use rune-trap.
 		if path.begins_with(PVFX) and "/strict/packed/" in path and "/arcane/rune-trap/" not in path:
@@ -37,19 +54,50 @@ class WebPack extends EditorExportPlugin:
 			var kind := path.get_file().get_basename().get_slice("_", 2)
 			if kind not in ["BaseColor", "Normal", "Roughness", "ORM"]:
 				return
-			_pack_material(path)
+			_pack_texture(path, 0.94)
+		elif path == OPENING:
+			_pack_movie()
+		elif path.get_extension() == "png" and (path.get_base_dir() + "/" in ART_FOLDERS or path in ART_FILES):
+			_pack_texture(path, 0.88, true)
 
-	func _pack_material(path: String) -> void:
-		# Only the environment maps use lossy encoding. Keep source resolution and alpha.
+	func _pack_movie() -> void:
+		# Optional cache from tools/prepare_export_movie.py. A fresh checkout or
+		# a revised source always retains the complete original movie.
+		if not FileAccess.file_exists(MOVIE_CACHE) or not FileAccess.file_exists("res://exported/opening.sha256"):
+			return
+		if FileAccess.get_sha256(OPENING) != "3b03190106f2e1b90d31048472ae05a1b65b0285e6e8380a4ed3171e53769e38":
+			return
+		if FileAccess.get_sha256(MOVIE_CACHE) != FileAccess.get_file_as_string("res://exported/opening.sha256").strip_edges():
+			return
+		var data := FileAccess.get_file_as_bytes(MOVIE_CACHE)
+		if data.size() > 0 and data.size() < FileAccess.get_size(OPENING):
+			add_file(OPENING, data, false)
+			skip()
+
+	func _pack_texture(path: String, quality: float, illustration := false) -> void:
+		if illustration and FileAccess.get_size(path) < 200000:
+			return
 		var image := Image.new()
 		if image.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) != OK:
-			push_warning("Web export kept original texture " + path)
+			push_warning("Export kept original texture " + path)
 			return
+		if illustration:
+			# Preserve imported atlas dimensions, edge treatment and mip levels.
+			var imported := ResourceLoader.load(path) as Texture2D
+			var settings := ConfigFile.new()
+			if imported == null or imported.get_width() <= 0 or imported.get_height() <= 0 or settings.load(path + ".import") != OK:
+				return
+			if imported.get_size() != Vector2(image.get_size()):
+				image.resize(imported.get_width(), imported.get_height(), Image.INTERPOLATE_LANCZOS)
+			if settings.get_value("params", "process/fix_alpha_border", false):
+				image.fix_alpha_edges()
+			if settings.get_value("params", "mipmaps/generate", false):
+				image.generate_mipmaps()
 		var texture := PortableCompressedTexture2D.new()
 		texture.keep_compressed_buffer = true
-		texture.create_from_image(image, PortableCompressedTexture2D.COMPRESSION_MODE_LOSSY, false, 0.94)
+		texture.create_from_image(image, PortableCompressedTexture2D.COMPRESSION_MODE_LOSSY, false, quality)
 		if texture.get_size() != Vector2(image.get_size()):
-			push_warning("Web export kept original texture " + path)
+			push_warning("Export kept original texture " + path)
 			return
 		_pack_resource(path, texture)
 

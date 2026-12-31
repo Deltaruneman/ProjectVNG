@@ -18,6 +18,7 @@ func run() -> void:
 		await ticks(35)
 		stage.player.set_physics_process(false)
 		fog = stage.get_node("ExplorationFog")
+		check_mist_batches(f)
 		check(not stage.camera_rig.wall_occlusion_fade_enabled,"low opaque walls retained B%d" % f)
 		var main: Node = stage.get_node("B%d" % f)
 		var gate_count := 0
@@ -57,6 +58,14 @@ func run() -> void:
 		check(torch != null and torch.light_cull_mask != 0,"actual room torch illuminates active room B%d" % f)
 		await capture("n230-B%d-room" % f)
 		await dynamic_content(b,a,f)
+		# Before crossing, even B3 still has a real unvisited corridor.
+		# Single-cell corner supports can inherit a diagonal room's mask.
+		var prior_regions: Dictionary = fog._visible_regions.duplicate()
+		var prior_masks := floor_masks()
+		fog.reveal_region(AABB(Vector3(-200,-10,-200),Vector3(500,30,500)))
+		fog._update_discovery(); fog._visibility_due = true; fog._update_visuals(1)
+		check(prior_regions == fog._visible_regions and floor_state(corridor_region,1),"legacy cell reveal cannot unlock an unentered area B%d" % f)
+		check(prior_masks == floor_masks(), "legacy reveal keeps every tile including corner supports B%d" % f)
 		# Walk actual opened doorway in both directions using Player body and floor physics.
 		await walk(PackedVector3Array([a,b]),"B%d room to corridor" % f)
 		await ticks(3)
@@ -66,12 +75,6 @@ func run() -> void:
 		check(torch != null and torch.light_cull_mask != 0,"visited room torch retains illumination B%d" % f)
 		print("HISTORY_DIAG B",f," far=",far," history=",fog.is_discovered(far)," visible=",fog.is_visible_at(far)," active=",fog._active_region)
 		check(fog.is_discovered(far) and fog.is_visible_at(far),"entered room remains visible from stored area vision B%d" % f)
-		fog.reveal_region(AABB(Vector3(-200,-10,-200),Vector3(500,30,500)))
-		fog._update_discovery(); fog._visibility_due = true; fog._update_visuals(1)
-		var unknown := -1
-		for id in fog._regions.counts.size():
-			if not fog._visible_regions.has(id): unknown=id; break
-		check(unknown>=0 and floor_state(unknown,1),"legacy cell reveal cannot unlock an unentered area B%d" % f)
 		await capture("n230-B%d-corridor" % f)
 		await walk(PackedVector3Array([b,a]),"B%d corridor to room" % f)
 		await ticks(3)
@@ -82,9 +85,11 @@ func run() -> void:
 		check(not art.is_visible_in_tree(),"region visibility preserves authored hidden parent B%d" % f)
 		prop.show()
 		# Pause leaves a stable frame, not a second revealed area.
+		var entered_masks := floor_masks()
+		var entered_regions: Dictionary = fog._visible_regions.duplicate()
 		paused = true
 		await process_frame
-		check(floor_state(unknown,1),"pause does not reveal an unentered area B%d" % f)
+		check(entered_masks == floor_masks() and entered_regions == fog._visible_regions,"pause preserves all area masks B%d" % f)
 		paused = false
 		var entered_snapshot: Dictionary = fog._visited_seeds.duplicate()
 		manager.save_game()
@@ -94,7 +99,7 @@ func run() -> void:
 		manager.load_game()
 		check(not entered_snapshot.is_empty() and manager.flags.get(fog._visited_key,{})==entered_snapshot,"real disk file restores entered-region seeds after memory is cleared B%d" % f)
 		fog._update_discovery(); fog._visibility_due = true; fog._update_visuals(1)
-		check(floor_state(room_region,0) and floor_state(corridor_region,0) and floor_state(unknown,1),"live reload preserves entered areas and unknown masks B%d" % f)
+		check(floor_state(room_region,0) and floor_state(corridor_region,0) and entered_masks == floor_masks() and entered_regions == fog._visible_regions,"live reload preserves entered areas and unknown masks B%d" % f)
 		if f==1: await secret_visibility()
 		manager.save_game()
 		manager.change_stage(path,"f%d_start" % f,false)
@@ -110,6 +115,32 @@ func run() -> void:
 	print("N230_ROOM_RESULT ",checks-failures,"/",checks," FAILURES=",failures)
 	quit(0 if failures == 0 else 1)
 
+func floor_masks() -> Array:
+	var masks := []
+	for floor in fog._floors: masks.append(floor.mask_image.get_data())
+	return masks
+
+func check_mist_batches(f: int) -> void:
+	var total := 0
+	var in_view := 0
+	var camera: Camera3D = stage.camera_rig.camera
+	var planes := camera.get_frustum()
+	for floor in fog._floors:
+		var tiles := 0
+		for sheet: MultiMeshInstance3D in floor.fog.get_children():
+			tiles += sheet.multimesh.instance_count
+			var bounds: AABB = sheet.global_transform * sheet.get_aabb()
+			var outside := false
+			for plane in planes:
+				if plane.distance_to(bounds.get_center()) > bounds.size.length() * 0.5:
+					outside = true
+					break
+			if not outside: in_view += sheet.multimesh.instance_count
+		check(tiles == 2 * floor.points.size(), "both mist layers cover each grid B%d" % f)
+		total += tiles
+	print("MIST_BOUNDS B%d candidate tiles %d/%d" % [f, in_view, total])
+	check(in_view > 0 and in_view < total, "distant batches outside camera B%d" % f)
+
 func floor_state(region: int, alpha: float) -> bool:
 	var count := 0
 	for floor in fog._floors:
@@ -118,7 +149,9 @@ func floor_state(region: int, alpha: float) -> bool:
 			var key: Vector3i = fog._regions.cell(floor.points[i])
 			if fog._regions.regions.get(key,-1) != region: continue
 			count += 1
-			if absf(float(floor.alpha[i])-alpha)>0.01 or absf(floor.fog.multimesh.get_instance_color(i).a-alpha)>0.01:
+			var cell := Vector2i(key.x, key.z) - (floor.mask_origin as Vector2i)
+			var revealed := (floor.mask_image as Image).get_pixelv(cell).r
+			if absf(float(floor.alpha[i])-alpha)>0.01 or absf(1.0-revealed-alpha)>0.01:
 				print("FLOOR_DIAG ",floor.points[i]," region=",region," alpha=",floor.alpha[i]," wanted=",alpha)
 				return false
 	return count > 0
@@ -232,7 +265,6 @@ func cinematic_visibility() -> void:
 	check(not paused and not stage.player.is_talking and fog._cinematic_actor == null and fog._visible_regions==normal_visibility and fog._visited_seeds==normal_seeds,"boss removal releases focus without visiting boss area")
 
 func _quiet(scene: Node) -> void:
-	scene.get_node("ArcanaRewards").set_process(false)
 	scene.get_node("BasementStory").set_process(false)
 	scene.child_entered_tree.connect(func(child: Node) -> void:
 		if child.name == "MentorGuide": child._automatic_dialogue = false)

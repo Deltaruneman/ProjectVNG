@@ -4574,3 +4574,10 @@ User correction (same task): preserve the original compact seven-node elemental 
 - [x] Bổ sung kiểm tích hợp âm thanh. Godot 4.7.2 không nạp được scripts/autoload/background_music.gd dòng 56–57 vì ghi trực tiếp thuộc tính hằng. Dùng cùng vòng lặp khởi tạo của các bài khác, giữ nguyên tệp, điểm lặp, âm lượng và logic chọn nhạc. Bảo xem lại phần âm thanh chiến đấu dùng chung. Kiểm nạp autoload và thông số Chronos trong bản sao.
 - [x] Đã tích hợp, xử lý cả trường hợp nhạc chưa phát để tránh tween trống. Kiểm 39/39 PC, 9/9 chạm mô phỏng, 68/68 tích hợp và 181/181 vũ khí. Phạm vi thực tế và giới hạn ở validation.md.
 - [ ] Cần đánh giá độ rung với người chơi, nghe âm thanh thực, thử mobile/Web và review của các chủ sở hữu.
+
+### 2026-12-31 | Dung lượng Web, Windows và hiển thị theo phòng
+- Theo yêu cầu tác giả. Lâm/Quân xem phần hiển thị map và đóng gói. Ranh giới dùng chung là preset Web/Windows, plugin export, bản phim dẫn xuất và mặt nạ render tầng hầm. Bảo và Duy xem kết quả hình ảnh có liên quan. Không sửa Player, AI, camera, cơ chế thưởng, cổng, lưu, asset gốc hay generator. Chưa có duyệt độc lập.
+- [x] Đo release cùng nguồn trước và sau. Cả hai PCK cần nhỏ hơn, tải được tài nguyên động, MeshLibrary, nhạc, phim mở đầu đủ thời lượng, cảnh chính. Ưu tiên giữ chất lượng và chức năng xem lại. Kiểm tra gói, nạp trong Godot, thử Web cục bộ nếu khả thi.
+- [x] Giảm hình ảnh phòng xa tại B1–B3, giữ vùng gần cửa, camera đặc biệt, màn sương, lịch sử khám phá và vật lý. Kiểm số ô được vẽ, đi qua cửa và trở về trong Godot, thử hiệu ứng sương, cảnh boss và trạng thái phòng. Map không có dữ liệu phân vùng chỉ tối ưu trang trí khi có thể làm an toàn. Chưa quyết định tách gói tải theo tiến độ.
+- [x] Đã xuất và kiểm hai gói release, kết quả thử và giới hạn ghi trong validation.md. Phần hướng dẫn B1 dùng kiểu Texture2D chung cho icon đã nén và icon gốc.
+- [ ] Chưa đạt mục tiêu đề xuất ZIP Web 150 MB. Chưa đo FPS trên thiết bị thật, thử trọn tuyến, triển khai tải từng gói hay có duyệt độc lập.

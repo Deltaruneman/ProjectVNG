@@ -39,7 +39,6 @@ func run() -> void:
 	print("N230_EDGE_RESULT ",checks-failures,"/",checks," FAILURES=",failures)
 	quit(0 if failures==0 else 1)
 func _quiet(scene: Node) -> void:
-	scene.get_node("ArcanaRewards").set_process(false)
 	scene.get_node("BasementStory").set_process(false)
 	scene.child_entered_tree.connect(func(child: Node) -> void:
 		if child.name=="MentorGuide": child._automatic_dialogue=false)

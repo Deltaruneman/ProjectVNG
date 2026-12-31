@@ -126,7 +126,7 @@ func update(delta: float, playable: bool, practicing: bool, in_wave: bool, kind:
 	var on_trap := _traps.any(func(tile: Area3D) -> bool: return tile.is_player_in_danger(_actor))
 	_update_recovery(delta, practicing and in_room and not in_wave and not on_trap)
 	var caption := ""
-	var icon := WARNING
+	var icon: Texture2D = WARNING
 	var color := Color("ff9e67")
 	match kind:
 		"spike", "lava":

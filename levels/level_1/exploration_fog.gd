@@ -12,6 +12,10 @@ var _seal: Node3D
 var _annex_regions: Dictionary = {}
 var _annex_cells: Dictionary = {}
 var _visible_regions: Dictionary = {}
+# Visibility history and combat still use _visible_regions. Only scenery is culled.
+var _render_regions: Dictionary = {}
+var _region_bounds: Dictionary[int, AABB] = {}
+const MIST_CHUNK := 16.0
 const HIDDEN_PASSAGE := preload("res://levels/level_1/basement_expansion/hidden_passage.gd")
 var _connector_doors: Array[HIDDEN_PASSAGE] = []
 var _visible_connectors: Array[HIDDEN_PASSAGE] = []
@@ -78,7 +82,6 @@ func setup() -> void:
 		var grid := candidate as GridMap
 		if not "floor" in str(grid.name).to_lower() or grid.mesh_library == null: continue
 		var centers: Array[Vector3] = []
-		var transforms: Array[Transform3D] = []
 		for cell in grid.get_used_cells():
 			var item := grid.get_cell_item(cell)
 			if not grid.mesh_library.get_item_list().has(item): continue
@@ -88,36 +91,17 @@ func setup() -> void:
 			var bounds: AABB = grid.global_transform * local * mesh.get_aabb()
 			var point := Vector3(bounds.get_center().x, bounds.end.y + 0.045, bounds.get_center().z)
 			centers.append(point)
-			transforms.append(Transform3D(Basis.IDENTITY, point))
 		if centers.is_empty(): continue
-		var fog := MultiMeshInstance3D.new()
+		var fog := Node3D.new()
 		fog.name = "UnexploredFloor"
-		fog.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var plane := PlaneMesh.new()
 		plane.size = Vector2(grid.cell_size.x, grid.cell_size.z)
 		var material := ShaderMaterial.new()
 		material.shader = MIST_SHADER
 		plane.material = material
-		var multi := MultiMesh.new()
-		multi.transform_format = MultiMesh.TRANSFORM_3D
-		multi.use_colors = true
-		multi.mesh = plane
-		multi.instance_count = centers.size()
-		for i in centers.size():
-			multi.set_instance_transform(i, transforms[i])
-			# MultiMesh colors start transparent; masks must start fully covered
-			# before alpha bookkeeping skips unchanged hidden tiles.
-			multi.set_instance_color(i,Color.WHITE)
-		fog.multimesh = multi
 		add_child(fog)
-		# Offset translucent sheets add depth without changing floor collision.
 		fog.position.y = 0.65
-		var canopy := MultiMeshInstance3D.new()
-		canopy.name = "MistCanopy"
-		canopy.multimesh = multi
-		canopy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		canopy.position.y = 0.55
-		fog.add_child(canopy)
+		_build_mist_chunks(fog, plane, centers)
 		var floor_data := _clip_floor(grid, centers)
 		material.set_shader_parameter("visibility_mask", floor_data.mist_texture)
 		material.set_shader_parameter("mask_origin", Vector2(floor_data.mask_origin))
@@ -137,6 +121,11 @@ func setup() -> void:
 	# Use the whole floor footprint, not the room origin (often the map origin).
 	for key: Vector3i in _regions.regions:
 		var region: int = _regions.regions[key]
+		var point: Vector3 = _regions.points[key]
+		if not _region_bounds.has(region):
+			_region_bounds[region] = AABB(point, Vector3.ZERO)
+		else:
+			_region_bounds[region] = _region_bounds[region].expand(point)
 		if _room_bounds.has(region):
 			_room_bounds[region] = _room_bounds[region].expand(_regions.points[key])
 	for room in _room_regions:
@@ -178,6 +167,29 @@ func setup() -> void:
 	_scan_visuals()
 	_update_visuals(1.0)
 	_mist_initialized = true
+
+
+func _build_mist_chunks(root: Node3D, plane: PlaneMesh, centers: Array[Vector3]) -> void:
+	# One floor-wide MultiMesh submits every quad even if only a corner is
+	# on screen. Share the shader/mask but give the renderer local bounds.
+	var chunks: Dictionary = {}
+	for point in centers:
+		var key := Vector2i(floori(point.x / MIST_CHUNK), floori(point.z / MIST_CHUNK))
+		if not chunks.has(key): chunks[key] = []
+		chunks[key].append(point)
+	for points: Array in chunks.values():
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = plane
+		multi.instance_count = points.size()
+		for i in points.size():
+			multi.set_instance_transform(i, Transform3D(Basis.IDENTITY, points[i]))
+		for height in [0.0, 0.55]:
+			var sheet := MultiMeshInstance3D.new()
+			sheet.multimesh = multi
+			sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			sheet.position.y = height
+			root.add_child(sheet)
 
 
 func _clip_floor(grid: GridMap, points: Array[Vector3]) -> Dictionary:
@@ -354,11 +366,30 @@ func _select_region() -> bool:
 		connectors.append(door)
 	for room in _sleeping:
 		visible.erase(_room_regions[room])
-	var changed := next != _active_region or visible != _visible_regions or connectors != _visible_connectors
+	var render := _nearby_regions(visible, next)
+	var changed := next != _active_region or visible != _visible_regions or connectors != _visible_connectors or render != _render_regions
+	_render_regions = render
 	_visible_connectors = connectors
 	_active_region = next
 	_visible_regions = visible
 	return changed
+
+func _nearby_regions(visible: Dictionary, active: int) -> Dictionary:
+	# Show the whole current room and a buffer around doors. Leave cinematic
+	# cameras unrestricted and allow more room for wide screens.
+	var camera := get_viewport().get_camera_3d()
+	if _cinematic_actor != null or camera == null or camera != _stage.camera_rig.camera:
+		return visible
+	var viewport_size := get_viewport().get_visible_rect().size
+	var margin := maxf(22.0, 12.0 * viewport_size.x / maxf(viewport_size.y, 1.0))
+	var position := _stage.player.global_position
+	var result := {}
+	for region: int in visible:
+		if region != active and _region_bounds.has(region):
+			var radius := margin + (4.0 if _render_regions.has(region) else 0.0)
+			if not _region_bounds[region].grow(radius).has_point(position): continue
+		result[region] = true
+	return result
 
 func _connector_contains(point: Vector3, half_width: float) -> bool:
 	for door in _visible_connectors:
@@ -519,14 +550,15 @@ func _visual_is_shown(visual: VisualInstance3D) -> bool:
 	# independent of which side is nearer to the snapped paving joint.
 	if visual.has_meta("basement_threshold"):
 		return is_visible_at(point)
-	return _visible_regions.has(_regions.region_at(point))
+	var region := _regions.region_at(point)
+	return _render_regions.has(region) if _static_visuals.has(visual) else _visible_regions.has(region)
 
 ## Wall visibility uses its authored cell faces, never a nearest-room fallback.
 func _wall_borders_visible_floor(visual: VisualInstance3D) -> bool:
 	var center: Vector3 = visual.get_meta("camera_wall_cell_center",visual.global_position)
 	if _connector_contains(center, 5.1): return true
 	for owner: int in _regions.wall_owners(_regions.cell(center)):
-		if _visible_regions.has(owner): return true
+		if _render_regions.has(owner): return true
 	return false
 
 ## Keep only the floor tile beneath this revealed wall, not its mesh overhang.
@@ -614,7 +646,6 @@ func _update_floor_masks() -> void:
 			var next_alpha := 0.0 if shown else 1.0
 			if next_alpha == floor.alpha[i]: continue
 			floor.alpha[i] = next_alpha
-			floor.fog.multimesh.set_instance_color(i, Color(1,1,1,floor.alpha[i]))
 			var cell := Vector2i(floori(floor.points[i].x / 2), floori(floor.points[i].z / 2)) - (floor.mask_origin as Vector2i)
 			(floor.mask_image as Image).set_pixelv(cell, Color.WHITE if next_alpha == 0.0 else Color.BLACK)
 			mask_changed = true

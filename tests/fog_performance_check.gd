@@ -29,6 +29,7 @@ func run() -> void:
 		await dynamic_and_static_checks()
 		await annex_checks()
 		await distant_room_checks()
+		await scenery_checks()
 	FileAccess.open("user://fog-performance-results.json", FileAccess.WRITE).store_string(JSON.stringify({"baseline": baseline, "checks": checks, "failures": failures, "measurements": measurements}, "\t"))
 	print("FOG_PERFORMANCE_RESULT ", checks - failures, "/", checks, " FAILURES=", failures)
 	quit(1 if failures else 0)
@@ -57,6 +58,39 @@ func distant_room_checks() -> void:
 		fog._process(0.0)
 		check(room.is_cleared and gate.is_open == opened and room.enemies.get_child_count() == count, "gate and enemies unchanged on return")
 		check(room.clear_reward.get_child_count() == 1 and room.clear_reward.get_child(0) == chest and chest.can_process(), "same single reward resumes on return")
+
+func scenery_checks() -> void:
+	# Leave a visited corridor in memory while only its decorative layers sleep.
+	var start: Vector3 = stage.player.global_position
+	var destination := start
+	for key in fog._regions.regions:
+		var point: Vector3 = fog._regions.points[key]
+		var id: int = fog._regions.regions[key]
+		if id in fog._room_regions.values() or fog._annex_locked(point): continue
+		if fog._region_bounds[id].grow(36.0).has_point(start): continue
+		destination = point
+		break
+	check(destination != start, "found distant corridor outside cleared room sleep")
+	if destination == start: return
+	var prop: Node3D = load("res://levels/objects/decor/decor_prop.gd").new()
+	stage.add_child(prop)
+	prop.global_position = destination
+	var art := MeshInstance3D.new()
+	art.mesh = BoxMesh.new()
+	art.layers = 5
+	prop.add_child(art)
+	await place(destination)
+	fog._process(0.0)
+	var id: int = fog._active_region
+	check(art.layers == 5 and fog._render_regions.has(id), "current area retains scenery layers")
+	await place(start)
+	fog._process(0.0)
+	check(fog._visible_regions.has(id) and fog.is_discovered(destination), "distant area remains discovered")
+	check(not fog._render_regions.has(id) and art.layers == 0, "distant scenery leaves render layers")
+	await place(destination)
+	fog._process(0.0)
+	check(art.layers == 5 and fog._render_regions.has(id), "return restores original scenery layers")
+	prop.queue_free()
 
 func benchmark() -> void:
 	for i in 30: fog._process(1.0 / 60.0)
@@ -149,7 +183,10 @@ func dynamic_and_static_checks() -> void:
 	await capture("fog-optimized-B1")
 
 func annex_checks() -> void:
-	manager.flags["bsm3_boss"] = false
+	manager.flags["orbit_boss_defeated"] = true
+	manager.flags["story_void_descent"] = true
+	manager.flags["b2_secret_warden_clear"] = false
+	await ticks(2)
 	fog._process(0.0)
 	var annex_region := -1
 	for id in fog._annex_regions:
@@ -164,11 +201,13 @@ func annex_checks() -> void:
 	fog._process(0.0)
 	check(annex_alpha(annex_region, 1.0), "locked annex remains masked even with entered history")
 	assert_full_refresh_parity("locked annex")
-	manager.flags["bsm3_boss"] = true
+	manager.flags["b2_secret_warden_clear"] = true
+	await ticks(2)
 	fog._process(0.0)
 	check(annex_alpha(annex_region, 0.0), "annex unlock refreshes mask without player movement")
 	assert_full_refresh_parity("annex unlock")
-	manager.flags["bsm3_boss"] = false
+	manager.flags["b2_secret_warden_clear"] = false
+	await ticks(2)
 	fog._process(0.0)
 	check(annex_alpha(annex_region, 1.0), "annex relock restores mask")
 	assert_full_refresh_parity("annex relock")
@@ -203,7 +242,6 @@ func assert_full_refresh_parity(label: String) -> void:
 	check(snapshot() == before, label + " matches forced full visibility/floor-mask refresh")
 
 func _quiet(scene: Node) -> void:
-	scene.get_node("ArcanaRewards").set_process(false)
 	scene.get_node("BasementStory").set_process(false)
 	scene.child_entered_tree.connect(func(child: Node) -> void:
 		if child.name == "MentorGuide": child._automatic_dialogue = false)
