@@ -1,0 +1,42 @@
+extends SceneTree
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	if ProjectSettings.get_setting("application/config/custom_user_dir_name", "") != "ArcanaP0-41a1730e" or not ProjectSettings.get_setting("application/config/use_custom_user_dir", false):
+		quit(2)
+		return
+	var gm = root.get_node_or_null("GameManager")
+	if not gm:
+		print("Missing autoload")
+		quit(3)
+		return
+	var settings = root.get_node("GameSettings")
+	settings.values.window_mode = 0
+	settings.values.resolution = 1
+	settings.apply_display()
+	var saves = root.get_node("SaveSystem")
+	saves.save_path = "user://shots.json"
+	saves.delete_save()
+	gm.reset()
+	for flag in ["story_possession","story_basement_practice","story_b1_clear","story_b2_arrival","story_b2_clear","story_b3_arrival","story_castle_first_arrival_seen","story_castle_executioner_intro_seen","story_castle_necromancer_intro_seen"]:
+		gm.flags[flag] = true
+	gm.flags["b1_practice_v2"] = {"step":9}
+	gm.save_game()
+	for level in ["basement_1", "basement_2", "basement_3", "castle"]:
+		var path: String = "res://levels/level_1/" + level + ".tscn"
+		gm.change_stage(path, "", false)
+		while gm.is_changing():
+			await process_frame
+		if not current_scene or current_scene.scene_file_path != path or paused:
+			quit(4)
+			return
+		for i in 20:
+			await RenderingServer.frame_post_draw
+		var screenshot := root.get_texture().get_image()
+		print("SHOT ", level, " ", screenshot.get_size(), " ", gm.current_stage.player.global_position)
+		if screenshot.save_png("user://" + level + ".png") != OK:
+			quit(5)
+			return
+	quit()

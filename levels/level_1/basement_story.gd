@@ -5,7 +5,7 @@ const Film := preload("res://dialog/chapter_film.gd")
 # Their directions now appear in the adjacent film or on the actual gates.
 const MERGED := ["basement_2_arrival", "basement_2_clear", "basement_3_arrival", "dark_fairy_defeat"]
 const TIMELINES := "res://dialog/timelines/"
-const OpeningMovie := preload("res://dialog/opening_movie.gd")
+const OPENING_MOVIE_PATH := "res://dialog/opening_movie.gd"
 @export_file("*.ogv") var opening_path := "res://dialog/vn/opening.ogv"
 var busy := false
 var _arrival: String
@@ -173,7 +173,7 @@ func _play_opening() -> void:
 		play_event("possession", "story_possession")
 		return
 	_lock_stage("opening_movie")
-	var movie := OpeningMovie.new()
+	var movie: CanvasLayer = (load(OPENING_MOVIE_PATH) as Script).new()
 	add_child(movie)
 	movie.video.stream = stream
 	movie.video.play()

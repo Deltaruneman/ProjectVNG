@@ -1,0 +1,154 @@
+extends SceneTree
+
+var pending: Array[int] = []
+var draws := 0
+var rings := 0
+var pillars := 0
+var errors := 0
+var revisiting := false
+var born := 0
+var covered := 0
+var reference := OS.get_cmdline_user_args().has("reference")
+
+func inspect_walls(level: String) -> void:
+	var rows := []
+	var actor = current_scene.player
+	var camera = current_scene.camera_rig
+	for wall in current_scene.find_children("*", "MeshInstance3D", true, false):
+		if wall.has_meta("camera_wall_visual"):
+			rows.append(str(wall.get_meta("camera_wall_cell_center"), wall.global_transform,
+				wall.get_aabb(), wall.layers, wall.is_visible_in_tree()))
+	rows.sort()
+	check(born == rows.size(), "wall rebuilt after loading " + level)
+	if level != "castle":
+		check(born > 100, "missing walls " + level)
+		if not reference:
+			check(covered == born, "wall outside cover " + level)
+	print("WALL ",level," born=",born," covered=",covered," hash=",hash(rows),
+		" actor=",actor.global_position," camera=",camera.camera.global_position)
+
+
+func check(ok: bool, label: String) -> void:
+	if not ok:
+		print("FAIL ", label)
+		errors += 1
+
+func track(node: Node) -> void:
+	if node is MeshInstance3D and node.has_meta("camera_wall_visual"):
+		born += 1
+		var manager = root.get_node("GameManager")
+		var cover = manager._scene_loading._root
+		if paused and manager.is_changing() and cover.is_visible_in_tree() and is_equal_approx(cover.modulate.a, 1.0):
+			covered += 1
+	var key := str(node.name)
+	if key.begins_with("MapShaderWarmup") or key == "CrackWarmup":
+		pending.append(node.get_instance_id())
+		check(paused, "preview created without pause")
+	# Two ripples request the same node name. Godot may assign the second a generated name.
+	if node is MeshInstance3D and node.get_parent().name == &"SaveBurstEffects" and node.mesh is QuadMesh:
+		print("BURST ", key, " orientation=", node.mesh.orientation)
+		check(not root.get_node("GameManager").is_changing(), "save effect during loading")
+		if node.mesh.orientation == PlaneMesh.FACE_Z:
+			pillars += 1
+		else:
+			rings += 1
+
+func inspect_draw() -> void:
+	if pending.is_empty() or not is_instance_id_valid(pending[0]):
+		return
+	draws += 1
+	var gm = root.get_node("GameManager")
+	var cover = gm._scene_loading._root
+	check(paused and gm.is_changing() and cover.is_visible_in_tree() and is_equal_approx(cover.modulate.a,1.0), "preview outside cover")
+	for id in pending:
+		var mesh := instance_from_id(id) as GeometryInstance3D
+		check(mesh != null and mesh.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "preview cast shadow")
+	if not revisiting and current_scene and current_scene.scene_file_path.ends_with("basement_1.tscn"):
+		check(not gm.is_checkpoint_saved(current_scene.scene_file_path, "f1_start"), "saved during preview")
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	if ProjectSettings.get_setting("application/config/custom_user_dir_name", "") != "ArcanaP0-41a1730e" or not ProjectSettings.get_setting("application/config/use_custom_user_dir", false):
+		quit(2)
+		return
+	var gm = root.get_node_or_null("GameManager")
+	if not gm:
+		print("Missing autoload")
+		quit(3)
+		return
+	var settings = root.get_node("GameSettings")
+	settings.values.window_mode = 0
+	settings.values.resolution = 1
+	settings.apply_display()
+	var saves = root.get_node("SaveSystem")
+	saves.save_path = "user://p3-check.json"
+	saves.delete_save()
+	gm.reset()
+	for flag in ["story_possession","story_basement_practice","story_b1_clear","story_b2_arrival","story_b2_clear","story_b3_arrival","story_castle_first_arrival_seen","story_castle_executioner_intro_seen","story_castle_necromancer_intro_seen"]:
+		gm.flags[flag] = true
+	gm.flags["b1_practice_v2"] = {"step":9}
+	gm.save_game()
+	node_added.connect(track)
+	RenderingServer.frame_pre_draw.connect(inspect_draw)
+	for action in ["basement_1", "respawn", "continue"]:
+		revisiting = action != "basement_1"
+		var level := "basement_1"
+		var previous := current_scene
+		pending.clear()
+		born = 0
+		covered = 0
+		draws = 0
+		rings = 0
+		pillars = 0
+		var path: String = "res://levels/level_1/" + level + ".tscn"
+		if action == "respawn":
+			gm.respawn()
+		elif action == "continue":
+			gm.continue_game()
+		else:
+			gm.change_stage(path, "", false)
+		check(gm.is_changing(), "transition started " + action)
+		while gm.is_changing():
+			await process_frame
+		if not current_scene or current_scene.scene_file_path != path or paused:
+			quit(4)
+			return
+		check(pending.size() == (3 if level == "castle" else 4), "preview count " + level)
+		check(draws == 1, "preview frame count " + level)
+		for id in pending:
+			check(not is_instance_id_valid(id), "preview survived " + level)
+		for i in 20:
+			await RenderingServer.frame_post_draw
+		inspect_walls(action)
+		check(not is_instance_valid(previous), "previous stage released " + action)
+		check(gm.current_stage == current_scene and current_scene.camera_rig.camera.is_current(), "stage and camera " + action)
+		var spawn := Vector3.ZERO
+		for point in get_nodes_in_group("spawn_points"):
+			if point.get("id") == "f1_start":
+				spawn = point.get_node("Spawn").global_position
+		# Fresh B1 uses the authored Player position. Only reloads request f1_start/Spawn.
+		var expected := spawn if revisiting else Vector3(11, 1, 13)
+		check(not spawn.is_zero_approx() and current_scene.player.global_position.distance_to(expected) < 0.4, "spawn position " + action)
+		if revisiting:
+			check(pillars == 0 and rings == 0, "duplicate checkpoint " + action)
+			continue
+		var shadow = current_scene.get_node("WorldCycle/ContactShadow")
+		check(shadow.surface_found and shadow._plane.is_visible_in_tree(), "missing shadow " + level)
+		check(shadow._material.get_shader_parameter("opacity") > 0.0, "shadow transparent " + level)
+		var cracks = current_scene.get_node("FloorCracks")
+		check(not cracks._placed.is_empty() and not get_nodes_in_group("floor_cracks").is_empty(), "missing cracks " + level)
+		print("CHECK ", level, " previews=", pending.size(), " draws=", draws, " rings=", rings, " pillars=", pillars, " marks=", cracks._placed.size(), " opacity=", shadow._material.get_shader_parameter("opacity"))
+		if level == "basement_1":
+			check(gm.is_checkpoint_saved(path,"f1_start"), "missing real checkpoint save")
+			check(rings == 2 and pillars == 1, "expected a single save burst")
+			root.get_texture().get_image().save_png("user://arrival.png")
+			for i in 100:
+				await RenderingServer.frame_post_draw
+			check(pillars == 1, "duplicate activation")
+			check(not current_scene.find_child("OriSpiritPillar", true, false), "pillar not released")
+		if level == "basement_3":
+			root.get_texture().get_image().save_png("user://b3.png")
+	print("CHECK_ERRORS ",errors)
+	quit(1 if errors else 0)

@@ -1,0 +1,46 @@
+extends SceneTree
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func _vis_map(node: Node, out: Dictionary) -> void:
+	if node is VisualInstance3D and node.is_visible_in_tree():
+		out[node.get_instance_id()] = node
+	for c in node.get_children():
+		_vis_map(c, out)
+
+func run() -> void:
+	var gm = root.get_node("GameManager")
+	var saves = root.get_node("SaveSystem")
+	saves.save_path = "user://p6-visdiff.json"
+	saves.delete_save()
+	gm.reset()
+	for flag in ["story_possession","story_basement_practice","story_b1_clear","story_b2_arrival","story_b2_clear","story_b3_arrival"]:
+		gm.flags[flag] = true
+	gm.flags["b1_practice_v2"] = {"step":9}
+	gm.save_game()
+	gm.change_stage("res://levels/level_1/basement_1.tscn", "", false)
+	var before := {}
+	while gm.is_changing():
+		await process_frame
+		if current_scene and current_scene.scene_file_path.ends_with("basement_1.tscn"):
+			before.clear()
+			_vis_map(root, before)
+	# Frame 1 after control returns
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var after := {}
+	_vis_map(root, after)
+	print("NEWLY_VISIBLE_ON_B1_F1:")
+	for id in after:
+		if not before.has(id):
+			var n: Node = after[id]
+			var info := "%s %s (%s)" % [n.get_class(), n.get_path(), n.name]
+			if n is SpriteBase3D:
+				info += " bill=%d filter=%d shaded=%s cut=%d depth=%s mat=%s" % [n.billboard, n.texture_filter, str(n.shaded), n.alpha_cut, str(n.no_depth_test), str(n.material_override)]
+			elif n is Label3D:
+				info += " text='%s' bill=%d filter=%d shaded=%s cut=%d depth=%s outline=%d font=%s" % [n.text, n.billboard, n.texture_filter, str(n.shaded), n.alpha_cut, str(n.no_depth_test), n.outline_size, str(n.font)]
+			elif n is MeshInstance3D:
+				info += " mat=%s" % [str(n.material_override)]
+			print("  ", info)
+	quit(0)

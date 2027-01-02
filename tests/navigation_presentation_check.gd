@@ -156,6 +156,21 @@ func run() -> void:
 		stage.player.set_physics_process(false)
 		await frames(10)
 		var chart: Control = stage._chart
+		if region_index == 0:
+			# The arrival film owns input and hides the chart until the reader exits.
+			for i in 120:
+				if stage.has_node("ChapterFilm") and not chart.visible:
+					break
+				await get_tree().process_frame
+			var film = stage.get_node_or_null("ChapterFilm")
+			check(film != null and film.key == "space_arrival" and get_tree().paused and not chart.visible, "arrival hides Space chart")
+			if film != null:
+				film._skip.pressed.emit()
+			for i in 120:
+				if chart.visible and not get_tree().paused:
+					break
+				await get_tree().process_frame
+			check(chart.visible and not get_tree().paused and GameManager.flags.get("story_space_arrival_seen", false), "skip restores Space chart before M")
 		check(chart.get_parent().layer == 28,"expanded Space chart renders above gameplay HUD " + str(region_index))
 		check(not chart.expanded,"Space starts compact " + str(region_index))
 		var fits := true
@@ -180,10 +195,12 @@ func run() -> void:
 			get_window().size = Vector2i(1152,648)
 			await frames(8)
 		stage.player.is_talking = true
-		await frames(3)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
 		check(not chart.visible and not chart.expanded,"dialogue hides and closes Space chart " + str(region_index))
 		stage.player.is_talking = false
-		await frames(3)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
 		check(chart.visible,"Space chart restores " + str(region_index))
 	print("NAVIGATION_RESULT ",passed,"/",passed+failed," FAILURES=",failed)
 	get_tree().quit(0 if failed == 0 else 1)

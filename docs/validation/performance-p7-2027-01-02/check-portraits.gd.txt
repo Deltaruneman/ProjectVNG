@@ -1,0 +1,101 @@
+extends SceneTree
+## Run with --script in a disposable P0 profile. Keep only IDs and paths, never resources.
+var failures := 0
+
+func check(ok: bool, reason: String) -> void:
+	if not ok:
+		print("FAIL ", reason)
+		failures += 1
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func texture_mib() -> float:
+	return Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0
+
+func run() -> void:
+	if ProjectSettings.get_setting("application/config/custom_user_dir_name", "") != "ArcanaP0-41a1730e" or not ProjectSettings.get_setting("application/config/use_custom_user_dir", false):
+		quit(2)
+		return
+	var gm = root.get_node("GameManager")
+	var settings = root.get_node("GameSettings")
+	settings.values.window_mode = 0
+	settings.values.resolution = 1
+	settings.apply_display()
+	root.get_node("SaveSystem").save_path = "user://p7-portrait.json"
+	gm.reset()
+	for flag in ["story_possession","story_basement_practice","story_b1_clear"]:
+		gm.flags[flag] = true
+	gm.flags["b1_practice_v2"] = {"step":9}
+	gm.save_game()
+	gm.change_stage("res://levels/level_1/basement_1.tscn", "", false)
+	while gm.is_changing():
+		await process_frame
+	if not current_scene or not current_scene.has_method("get_tree") or paused:
+		quit(3)
+		return
+	var Film = load("res://dialog/chapter_film.gd")
+	var rows: Array = Film.SCRIPT.SCENES["opening"]
+	for i in 25:
+		await RenderingServer.frame_post_draw
+	for n in 4:
+		var skipping := n == 3
+		var film = Film.new()
+		var ids := {}
+		var paths := {}
+		var us: Array[int] = []
+		var first_other := 0
+		var before := texture_mib()
+		var peak := before
+		var count := 3 if skipping else rows.size()
+		film.play(current_scene, "opening")
+		for k in count:
+			if k > 0:
+				var start := Time.get_ticks_usec()
+				film._next()
+				var cost := Time.get_ticks_usec() - start
+				if k == 1:
+					first_other = cost
+				else:
+					us.append(cost)
+			check(film.line == k and paused, "line or pause")
+			var row: Array = rows[k]
+			var expected := ""
+			if row[1] == Film.SCRIPT.GIRL:
+				expected = "res://dialog/vn/base_faces.png"
+			elif row[1] == Film.SCRIPT.BOOK:
+				expected = "res://dialog/vn/book_faces.png"
+			if expected.is_empty():
+				check(film._portrait.texture == null and not film._portrait.visible, "unexpected portrait")
+			else:
+				inspect_face(film, expected, row, ids, paths)
+			for j in 4:
+				await RenderingServer.frame_post_draw
+			peak = maxf(peak, texture_mib())
+		if skipping:
+			film._skip.pressed.emit()
+		else:
+			film._next()
+		for j in 12:
+			await RenderingServer.frame_post_draw
+		check(not is_instance_valid(film) and not paused, "film survived or pause stuck")
+		for path in paths:
+			check(not ResourceLoader.has_cached(path), "retained " + path)
+		check(paths.size() == 2, "missing speaker")
+		if OS.get_cmdline_user_args().has("verify"):
+			check(ids.size() == paths.size(), "reloaded sheet")
+		print("RESULT ", JSON.stringify({"run":n+1, "skip":skipping, "lines":count, "ids":ids.size(), "paths":paths.size(), "first_other_us":first_other, "next_us":us, "before_mib":before, "peak_mib":peak, "after_mib":texture_mib()}))
+	print("CHECK failures=", failures)
+	quit(1 if failures else 0)
+
+func inspect_face(film, expected: String, row: Array, ids: Dictionary, paths: Dictionary) -> void:
+	var texture := film._portrait.texture as AtlasTexture
+	if texture == null or texture.atlas == null:
+		check(false, "missing portrait")
+		return
+	var mood: int = row[4] if row.size() > 4 else 0
+	var size := texture.atlas.get_width() / 3.0
+	check(texture.atlas.resource_path == expected and film._portrait.visible, "path or hidden")
+	check(texture.region == Rect2((mood % 3) * size, floori(mood / 3.0) * size, size, size) and texture.filter_clip, "wrong mood")
+	ids[texture.atlas.get_instance_id()] = true
+	paths[texture.atlas.resource_path] = true

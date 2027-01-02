@@ -3,33 +3,107 @@ extends Node3D
 const SHEET := preload("res://assets/effects/pixelfx/ui/navigation-trail/navigation-trail.png")
 const LIMIT := 256
 const SPACING := 0.75
+const QUAD_SIZE := Vector2(32.0 * 0.023, 32.0 * 0.023)
+const TRAIL_SHADER_CODE := """
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+
+uniform sampler2D sheet : source_color, filter_nearest, repeat_disable;
+uniform vec4 tint : source_color = vec4(1.0, 1.0, 1.0, 0.88);
+varying float v_index;
+
+void vertex() {
+	v_index = INSTANCE_CUSTOM.x;
+}
+
+void fragment() {
+	int tick = int(floor(mod(TIME, 1.5) * 12.0));
+	int idx = int(round(v_index));
+	// Keep numerator strictly positive for GLSL ES 3.0 modulo.
+	int frame = (tick + 540 - (idx % 18) * 2) % 18;
+	vec2 cell = vec2(float(frame % 5), float(frame / 5));
+	vec2 uv = (cell + UV) / vec2(5.0, 4.0);
+	vec4 tex = texture(sheet, uv);
+	ALBEDO = tex.rgb * tint.rgb;
+	ALPHA = tex.a * tint.a;
+}
+"""
+
+static var _shader: Shader
+static var _quad: QuadMesh
+
 var points := PackedVector3Array()
-var _sprites: Array[Sprite3D] = []
-var _phase := 0.0
-var _last_frame := -1
-var alternate := false
+var _batch: MultiMeshInstance3D
+var _multimesh: MultiMesh
+var _material: ShaderMaterial
+var alternate := false:
+	set(value):
+		alternate = value
+		_sync_tint()
+
+
+static func _ensure_shared_resources() -> void:
+	if _shader == null:
+		_shader = Shader.new()
+		_shader.code = TRAIL_SHADER_CODE
+	if _quad == null:
+		_quad = QuadMesh.new()
+		_quad.size = QUAD_SIZE
+		_quad.orientation = PlaneMesh.FACE_Y
+
+
+static func create_warmup_instance() -> MultiMeshInstance3D:
+	_ensure_shared_resources()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = _quad
+	mm.instance_count = 1
+	mm.visible_instance_count = 1
+	mm.set_instance_transform(0, Transform3D.IDENTITY)
+	mm.set_instance_custom_data(0, Color(0.0, 0.0, 0.0, 0.0))
+	var mat := ShaderMaterial.new()
+	mat.shader = _shader
+	mat.set_shader_parameter("sheet", SHEET)
+	mat.set_shader_parameter("tint", Color(1.0, 1.0, 1.0, 0.0))
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = mm
+	node.material_override = mat
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
+
 
 func _ready() -> void:
 	top_level = true
 	global_transform = Transform3D.IDENTITY
-	_ensure_capacity(12)
+	_ensure_shared_resources()
+	_material = ShaderMaterial.new()
+	_material.shader = _shader
+	_material.set_shader_parameter("sheet", SHEET)
+	_sync_tint()
+	_multimesh = MultiMesh.new()
+	_multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	_multimesh.use_custom_data = true
+	_multimesh.mesh = _quad
+	_multimesh.instance_count = LIMIT
+	_multimesh.visible_instance_count = 0
+	for i in LIMIT:
+		_multimesh.set_instance_custom_data(i, Color(float(i), 0.0, 0.0, 0.0))
+	_batch = MultiMeshInstance3D.new()
+	_batch.name = "TrailBatch"
+	_batch.multimesh = _multimesh
+	_batch.material_override = _material
+	_batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_batch.set_meta("mentor_route_direction", true)
+	_batch.visible = false
+	add_child(_batch)
 
-func _ensure_capacity(count: int) -> void:
-	while _sprites.size() < mini(count, LIMIT):
-		var sprite := Sprite3D.new()
-		sprite.texture = SHEET
-		sprite.hframes = 5
-		sprite.vframes = 4
-		sprite.pixel_size = 0.023
-		sprite.rotation.x = -PI / 2.0
-		sprite.shaded = false
-		sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		sprite.modulate = Color("c69aff") if alternate else Color.WHITE
-		sprite.set_meta("mentor_route_direction", true)
-		sprite.hide()
-		add_child(sprite)
-		_sprites.append(sprite)
+
+func _sync_tint() -> void:
+	if _material != null:
+		var base := Color("c69aff") if alternate else Color.WHITE
+		_material.set_shader_parameter("tint", Color(base.r, base.g, base.b, 0.88))
+
 
 func set_path(path: PackedVector3Array, origin: Vector3) -> void:
 	points.clear()
@@ -70,20 +144,19 @@ func set_path(path: PackedVector3Array, origin: Vector3) -> void:
 				points[-1] = destination
 			else:
 				points.append(destination)
-	_ensure_capacity(points.size())
-	for i in _sprites.size():
-		_sprites[i].visible = i < points.size()
-		if i < points.size():
-			_sprites[i].global_position = points[i]
-			_sprites[i].modulate.a = 0.88
-
-func _process(delta: float) -> void:
-	if not is_visible_in_tree():
+	if _multimesh == null or _batch == null:
 		return
-	_phase = fmod(_phase + delta, 1.5)
-	var frame := int(_phase * 12.0)
-	if frame == _last_frame:
+	var count := mini(points.size(), LIMIT)
+	_multimesh.visible_instance_count = count
+	_batch.visible = count > 0
+	if count <= 0:
 		return
-	_last_frame = frame
-	for i in points.size():
-		_sprites[i].frame = ((frame - i * 2) % 18 + 18) % 18
+	var min_p := points[0]
+	var max_p := points[0]
+	for i in count:
+		var p := points[i]
+		_multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, p))
+		min_p = min_p.min(p)
+		max_p = max_p.max(p)
+	var margin := Vector3(QUAD_SIZE.x, 0.5, QUAD_SIZE.y)
+	_batch.custom_aabb = AABB(min_p - margin, (max_p - min_p) + margin * 2.0)

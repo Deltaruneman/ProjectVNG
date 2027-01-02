@@ -1,11 +1,9 @@
 extends "res://dialog/forest_opening.gd"
 
 const CRYPT := preload("res://dialog/vn/crypt.png")
-const GARDEN := preload("res://dialog/vn/orchard.png")
-const ARCHIVE := preload("res://dialog/vn/awakening_hall.png")
-const COSTUMES := preload("res://dialog/vn/costumes.png")
-const CASTING := preload("res://dialog/vn/casting.png")
-const SUMMIT := preload("res://dialog/vn/summit.png")
+const GARDEN_PATH := "res://dialog/vn/orchard.png"
+const ARCHIVE_PATH := "res://dialog/vn/awakening_hall.png"
+const SUMMIT_PATH := "res://dialog/vn/summit.png"
 const FAIRY := preload("res://assets/monsters/darkfairy/darkfairy_full_version/darkfairy_phase1/spritesheets/darkfairy_phase1_idle.png")
 const CLOCK := preload("res://assets/bosses/chronos/chronos_body.png")
 const GARDENER := preload("res://assets/monsters/mushroom/mushroom_sprite_sheet.png")
@@ -16,14 +14,17 @@ const BOOK := preload("res://dialog/portraits/mentor_book.tres")
 const SHOVEL := preload("res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/tools/shovel.png")
 const CAN := preload("res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/tools/watering_can.png")
 const GREENS := preload("res://assets/vendor/free_pixel_farm_crops/icons/32px/x1/products/spinach.png")
+
+# Keep the common forest and crypt backdrops ready.
+# The playback node releases the other illustrations when it leaves the story.
+var _illustrations: Dictionary[String, Texture2D] = {}
 var _released_at := -1.0
 var surprised := false
-@onready var costume_index := _current_costume()
 
-func _current_costume() -> int:
-	var element := Visuals.ELEMENTS.find(GameManager.weapon_form)
-	var tier := GameManager.weapon_evolution_tier()
-	return 0 if element < 0 or tier <= 0 else element * 2 + mini(tier, 2)
+func _illustration(path: String) -> Texture2D:
+	if not _illustrations.has(path):
+		_illustrations[path] = load(path) as Texture2D
+	return _illustrations[path]
 
 # The first five beats are the original forest walk. The rest follow vn_06–39.
 func _process(delta: float) -> void:
@@ -62,18 +63,11 @@ func _shadow(x: float, y: float, radius := 31) -> void:
 	for i in 5:
 		draw_rect(Rect2(x - radius + absi(2-i)*4, y-5+i*2, radius*2-absi(2-i)*8, 2), Color("170f2d88"))
 
-func _hero(x: float, row := 0, face := 1, feet := 137.0, clip := 160.0, casting := false) -> void:
+func _hero(x: float, row := 0, face := 1, feet := 137.0, clip := 160.0) -> void:
 	if clip == 160:
 		_shadow(x, feet)
-	# Both illustrated poses share boot positions. Keep the gameplay frames for motion.
-	if row == 0 and face == 1 and clip == 160:
-		var col := costume_index % 3
-		var line := floori(costume_index / 3.0)
-		var source := Rect2(col * 418, line * 418, 418, 410)
-		var pivot := Vector2([240, 212, 209][col], 400 + line * 2)
-		var target := Rect2(Vector2(x, feet) - pivot * 0.25, source.size * 0.25)
-		draw_texture_rect_region(CASTING if casting else COSTUMES, target, source)
-		return
+	if row == 0 and face == 1:
+		row = Visuals.IDLE_ROWS[int(elapsed * 10) % Visuals.IDLE_ROWS.size()]
 	var h := minf(64, 54 + (clip - feet) / 3)
 	draw_texture_rect_region(hero_sheet, Rect2(roundf(x)-96, feet-162, 192, h*3), Rect2(face*64, row*64, 64, h))
 
@@ -97,10 +91,11 @@ func release_book() -> void:
 func _first_magic(n: int, t: float) -> void:
 	# Keep the center free for Dialogic's choices until the player accepts.
 	var hero_x := 150.0
-	var hand := Vector2(hero_x + 28, 72)
+	# Row 20 raises the hand at (42, 41) in the 64 px gameplay frame.
+	var hand := Vector2(hero_x + 30, 98)
 	var book_position := Vector2(326, 68 + Mentor.lift(elapsed) * 4)
 	var pose := Mentor.flight_pose(elapsed)
-	var row := 0
+	var row := 20 if n == 8 or (n == 7 and surprised) else 0
 	if n == 6:
 		row = 35
 		book_position = Vector2(hero_x + 61, 122).lerp(book_position, t)
@@ -118,7 +113,7 @@ func _first_magic(n: int, t: float) -> void:
 		if fade > 0.0:
 			draw_texture_rect_region(RUNE, Rect2(hero_x - 68, 57, 136, 100),
 				Rect2(frame % 10 * 136, floori(frame / 10.0) * 100, 136, 100), Color(1, 1, 1, fade))
-	_hero(hero_x, row, 1, 144 if n == 6 else 137, 160, n == 8 or (n == 7 and surprised))
+	_hero(hero_x, row, 1, 144 if n == 6 else 137)
 	draw_texture_rect_region(Mentor.SHEET, Rect2(book_position.round() - Vector2(40, 29), Vector2(80, 58)),
 		Rect2(pose % 4 * 320, floori(pose / 4.0) * 232, 320, 232))
 	if n != 8:
@@ -152,7 +147,7 @@ func _spell_light(light: Vector2, intensity: float) -> void:
 
 func _basement(n: int, t: float) -> void:
 	if n <= 8:
-		_background(ARCHIVE)
+		_background(_illustration(ARCHIVE_PATH))
 		_first_magic(n, t)
 		return
 	_background(CRYPT)
@@ -164,7 +159,7 @@ func _basement(n: int, t: float) -> void:
 	_book(43, 24, 46)
 
 func _garden(n: int, t: float) -> void:
-	_background(GARDEN)
+	_background(_illustration(GARDEN_PATH))
 	var posing := n == 17 or n == 18
 	var x := 125.0 if n < 15 else 163.0
 	var row := 24 if n == 19 else (20 if posing else (10 if n == 16 else 0))
@@ -226,7 +221,7 @@ func _castle(n: int, t: float) -> void:
 	_book(263 if n == 26 else 177, 47 if n != 28 else 47+33*t)
 
 func _summit(n: int, t: float) -> void:
-	_background(SUMMIT)
+	_background(_illustration(SUMMIT_PATH))
 	var frame := int(elapsed * 4) % 4
 	if n == 33:
 		frame = 4 + int(t * 3)

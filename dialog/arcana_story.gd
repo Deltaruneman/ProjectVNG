@@ -1,13 +1,13 @@
 extends CanvasLayer
 
-const StorySprites := preload("res://dialog/story_sprites.gd")
+const STORY_SPRITES_PATH := "res://dialog/story_sprites.gd"
 
 const Film := preload("res://dialog/chapter_film.gd")
 const PICTURE_HEIGHT := 0.69 # Dialogic fallback when the opening movie is unavailable.
 
 @onready var stage: Stage = get_parent()
 var picture: TextureRect
-var sprites: StorySprites
+var sprites: Control
 var pending: Array[String] = []
 
 func _ready() -> void:
@@ -94,5 +94,5 @@ func _create_picture() -> void:
 	backing.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backing.anchor_bottom = 1.0 / PICTURE_HEIGHT
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sprites = StorySprites.new()
+	sprites = (load(STORY_SPRITES_PATH) as Script).new()
 	picture.add_child(sprites)

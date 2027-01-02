@@ -1,0 +1,77 @@
+P0 {"label":"load_b1","nodes":3075,"objects":11720.0,"path":"res://levels/level_1/basement_1.tscn","paused":false,"pixel":39,"pvfx":15,"resources":2863.0,"t_ms":26486.4,"textures":758741284,"unix_ms":1798848531984,"us":26398500}
+RAF {"label":"load_b1","count":114,"maxGap":18325.90000000596,"at":33229}
+API 28 getShaderParameter 5.2
+SOURCE 90339  16751 -1
+API 35 getShaderParameter 6.7
+API 48 getShaderParameter 2.5
+SOURCE 90362  16774 -1
+API 53 getShaderParameter 6.6
+API 67 getShaderParameter 2.7
+SOURCE 90364  16776 -1
+API 72 getShaderParameter 3.1
+API 76 getShaderParameter 3.0
+SOURCE 90388  16800 -1
+API 80 getShaderParameter 2.9
+API 85 getShaderParameter 2.7
+SOURCE 90447  16859 -1
+API 89 getShaderParameter 3.9
+API 96 getParameter 4.5
+FRAME 104 {"createBuffer":[242,0.3999999761581421],"bufferData":[443,0.699999988079071],"bufferSubData":[287,0],"bindTexture":[754,0.19999998807907104],"texImage2D":[15,0.6000000238418579],"drawElementsInstanced":[123,0],"drawElements":[195,0.09999999403953552],"drawArrays":[2,0],"createProgram":[5,0],"createShader":[10,0],"shaderSource":[10,2.399999976158142],"compileShader":[10,0],"getShaderParameter":[10,39.29999998211861],"linkProgram":[5,0],"getProgramParameter":[10,7.9000000059604645],"getActiveUniform":[3630,2.5999999940395355],"getUniformLocation":[40,0],"getUniformBlockIndex":[65,0.8999999463558197],"uniformBlockBinding":[28,0],"getParameter":[2,4.5]}
+API 163 getParameter 20.3
+FRAME 184 {"createTexture":[5,0],"bindTexture":[754,0.29999998211860657],"texImage2D":[5,0],"createBuffer":[66,0.09999999403953552],"bufferData":[449,0.20000001788139343],"bufferSubData":[553,0.8000000417232513],"drawElementsInstanced":[126,0],"drawElements":[195,0],"drawArrays":[2,0],"getParameter":[2,20.299999982118607]}
+API 199 getParameter 4.4
+FRAME 205 {"bufferSubData":[233,0.09999999403953552],"createBuffer":[95,0.20000001788139343],"bufferData":[328,0.30000001192092896],"bindTexture":[749,0.09999999403953552],"drawElementsInstanced":[126,0],"drawElements":[195,0.09999999403953552],"drawArrays":[2,0],"getParameter":[2,4.399999976158142]}
+API 214 getParameter 3.7
+FRAME 219 {"bufferSubData":[29,0.09999999403953552],"createBuffer":[22,0],"bufferData":[153,0],"bindTexture":[749,0],"drawElementsInstanced":[126,0.09999999403953552],"drawElements":[195,0.09999999403953552],"drawArrays":[2,0],"getParameter":[2,3.699999988079071]}
+API 227 getParameter 2.9
+FRAME 231 {"bufferSubData":[19,0],"createBuffer":[22,0.09999999403953552],"bufferData":[148,0],"bindTexture":[749,0],"drawElementsInstanced":[126,0],"drawElements":[195,0.09999999403953552],"drawArrays":[2,0],"getParameter":[1,2.9000000059604645]}
+FRAME 245 {}
+FRAME 260 {}
+FRAME 275 {}
+FRAME 295 {}
+FRAME 308 {}
+FRAME 325 {}
+FRAME 343 {}
+FRAME 362 {}
+FRAME 375 {}
+FRAME 393 {}
+P0 {"label":"entry_phases_us","nodes":3092,"objects":11776.0,"phases":[[24000,76600,30300],[27900,24100,4000],[9500,6900,3000],[5500,5800,1700],[5500,5400,1500],[5200,7600,1500],[5600,7600,1600],[5000,5800,4400]],"pixel":39,"pvfx":15,"resources":2868.0,"t_ms":29493.0,"textures":758724894,"unix_ms":1798848534991}
+P0F entry [130900,56000,19400,13000,12400,14300,14800,15200,20100,13100,16600,18700,18400,14800,15900,16900,17200,16300,15000,13200,20800,13900,16400,16600,16600,16800,16600,16800,16800,17600,17000,16100,17000,15500,17400,15700,17000,16500,20600,12600,16700,16900,16600,16500,16900,16400,18100,19200,13000,16400,16600,16600,17100,16200,16800,17800,18900,14400,15700,16500,16800,16600,19500,14200,17500,18900,13200,16500,16800,16600,16800,17100,16100,16700,22100,13900,14200,16400,18400,15100,16700,16400,16800,17200,16000,16600,16800,16800,16700,16400,17300,15900,21800,14400,15500,15100,16700,16800,17900,15800,16300,19500,13900,17400,16400,16600,16000,16600,16700,16800,21600,12900,15400,16800,16600,16500,17000,16600,16400,17500,15800,16900,16700,16600,16600,17000,19000,18100,19500,13000,13500,16900,16900,16300,16200,17100,18600,18400,12600,16600,16800,17700,17900,14300,16800,16700,19600,13900,16800,16300,17900,15500,17900,15700,17800,18400,13500,16600,17800,15500,16700,18100,15400,16600,20400,13400,16200,16900,16300,16700,16700,16500]
+P0 {"contacts":0,"distance":0.0,"draws":267.872093023256,"label":"entry","n":172,"nodes":3092,"objects":11776.0,"paused_frames":0,"pixel":39,"pos":"(11.05344, 0.95283, 13.0)","pvfx":15,"resources":2868.0,"scene":"res://levels/level_1/basement_1.tscn","size":"(1246, 623)","t_ms":29493.5,"textures":758724894,"unix_ms":1798848534992,"us":3005900}
+P0 {"label":"load_b2","nodes":2686,"objects":11390.0,"path":"res://levels/level_1/basement_2.tscn","paused":false,"pixel":46,"pvfx":15,"resources":2850.0,"t_ms":50961.1,"textures":838201534,"unix_ms":1798848556459,"us":2117000}
+RAF {"label":"load_b2","count":85,"maxGap":1222.199999988079,"at":57704}
+API 17 getParameter 7.4
+FRAME 27 {"createBuffer":[220,0.4000000059604645],"bufferData":[335,0.20000001788139343],"bufferSubData":[125,0.09999999403953552],"bindTexture":[597,0.09999999403953552],"drawElementsInstanced":[108,0.09999999403953552],"drawElements":[122,0],"drawArrays":[3,0],"getParameter":[2,7.4000000059604645]}
+API 72 getParameter 5.1
+FRAME 78 {"createTexture":[5,0],"bindTexture":[606,0.19999998807907104],"texImage2D":[5,0],"createBuffer":[74,0],"bufferData":[221,0.10000002384185791],"bufferSubData":[103,0.19999998807907104],"drawElementsInstanced":[110,0],"drawElements":[123,0],"drawArrays":[3,0],"getParameter":[2,5.200000017881393]}
+API 89 getParameter 5.8
+FRAME 96 {"bufferSubData":[239,0.20000001788139343],"createBuffer":[22,0],"bufferData":[253,0.19999998807907104],"bindTexture":[602,0.10000002384185791],"drawElementsInstanced":[110,0.09999999403953552],"drawElements":[123,0],"drawArrays":[3,0],"getParameter":[2,5.800000011920929]}
+API 104 getParameter 4.4
+FRAME 109 {"bufferSubData":[69,0.10000002384185791],"createBuffer":[22,0],"bufferData":[168,0],"bindTexture":[602,0.09999999403953552],"drawElementsInstanced":[110,0],"drawElements":[123,0],"drawArrays":[3,0],"getParameter":[2,4.4000000059604645]}
+API 117 getParameter 4.0
+FRAME 126 {"bufferSubData":[23,0.09999999403953552],"createBuffer":[22,0],"bufferData":[145,0],"bindTexture":[602,0],"drawElementsInstanced":[110,0.10000002384185791],"drawElements":[123,0],"drawArrays":[3,0.10000002384185791],"getParameter":[2,4]}
+API 136 getParameter 4.0
+FRAME 143 {"bufferSubData":[29,0],"createBuffer":[22,0],"bufferData":[148,0.09999999403953552],"bindTexture":[602,0.09999999403953552],"drawElementsInstanced":[110,0],"drawElements":[123,0.09999999403953552],"drawArrays":[3,0],"getParameter":[2,4]}
+API 157 getParameter 5.9
+FRAME 163 {"bufferSubData":[21,0],"createBuffer":[73,0.09999999403953552],"bufferData":[195,0.10000002384185791],"bindTexture":[602,0.09999999403953552],"drawElementsInstanced":[110,0],"drawElements":[123,0],"drawArrays":[3,0],"getParameter":[2,5.9000000059604645]}
+API 171 getParameter 4.8
+FRAME 176 {"bufferSubData":[21,0.09999999403953552],"createBuffer":[22,0],"bufferData":[144,0],"bindTexture":[602,0],"drawElementsInstanced":[110,0],"drawElements":[123,0],"drawArrays":[3,0],"getParameter":[2,4.799999982118607]}
+API 185 getParameter 4.5
+FRAME 193 {"bufferSubData":[69,0],"createBuffer":[22,0],"bufferData":[168,0.09999999403953552],"bindTexture":[602,0],"drawElementsInstanced":[110,0],"drawElements":[123,0.19999998807907104],"drawArrays":[3,0],"getParameter":[2,4.5]}
+API 201 getParameter 3.3
+FRAME 209 {"bufferSubData":[25,0.10000002384185791],"createBuffer":[22,0],"bufferData":[146,0],"bindTexture":[602,0.09999999403953552],"drawElementsInstanced":[110,0],"drawElements":[123,0.09999999403953552],"drawArrays":[3,0],"getParameter":[2,3.300000011920929]}
+API 219 getParameter 3.1
+FRAME 226 {"bufferSubData":[23,0.09999999403953552],"createBuffer":[22,0],"bufferData":[145,0.09999999403953552],"bindTexture":[602,0.20000001788139343],"drawElementsInstanced":[110,0],"drawElements":[123,0],"drawArrays":[3,0],"getParameter":[2,3.100000023841858]}
+FRAME 243 {}
+FRAME 259 {}
+FRAME 276 {}
+FRAME 293 {}
+FRAME 315 {}
+FRAME 331 {}
+FRAME 346 {}
+FRAME 361 {}
+FRAME 376 {}
+FRAME 393 {}
+P0F b2_walk [47200,32800,17300,13000,19100,15500,19600,12900,16700,16500,17500,16000,16500,16400,18000,22000,15100,15200,15200,14500,19100,14200,18500,14700,19500,14000,17300,16400,16100,16700,17800,15800,17300,21600,13400,14300,19400,13600,17900,16800,16500,16600,20400,14300,14500,17200,16500,16200,17200,16500,17000,20600,14700,14000,18100,15600,17500,15800,16900,16800,17900,15100,16900,16000,16800,17400,15800,18100,17200,17700,13900,17100,16800,15900,17800,16300,16300,16500,22300,15300,13900,15100,16900,17000,18300,14300,16500,19900,13200,18000,15800,17200,16000,16400,17500,16300,21700,12400,16800,15900,19200,15000,16800,16100,16700,20100,12800,16500,17200,15700,17000,16600,16500,16800,21100,11900,19100,14600,16500,17400,16800,16200,16900,19100,13500,17700,15900,17400,16600,16900,16000,16100,19300,14100,17700,15600,17100,16300,16500,17200,17200,16400,16400,16500,16700,17000,17200,17300,18300,14100,18700,14000,16500,16600,17000,16600,16800,17000,16400,27000,14900,12900,12500,15800,17900,16000,16100,17000,20200,13500,15600,17700,16300,16900,17300,15600,16500,16600,16900,16200,17900,15400,17200,16300,17200,17000,15800,17300,16800,15700,16900,17100,16900,16700,16900,17900,15600,16500,17000,15300]
+P0F b2_walk [16800,16500,17500,17000,21400,15600,12000,17400,15700,17300,17700,15700,18900,15200,16700,15500,17400,15300,17900,15800,17500,16600,18300,14700,17100,16800,16500,16000,19000,13900,17700,20100,12000,17600,15700,17400,16100,18700]
+P0 {"contacts":0,"distance":3.71192465722561,"draws":203.983193277311,"label":"b2_walk","n":238,"nodes":2711,"objects":11456.0,"paused_frames":0,"pixel":46,"pos":"(-12.94647, 0.953811, 13.0)","pvfx":15,"resources":2855.0,"scene":"res://levels/level_1/basement_2.tscn","size":"(1246, 623)","t_ms":54973.6,"textures":838228834,"unix_ms":1798848560472,"us":4011500}

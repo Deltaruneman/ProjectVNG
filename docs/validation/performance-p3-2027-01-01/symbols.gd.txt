@@ -1,0 +1,52 @@
+extends SceneTree
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	if ProjectSettings.get_setting("application/config/custom_user_dir_name", "") != "ArcanaP0-41a1730e":
+		quit(2)
+		return
+	var control := OS.get_cmdline_user_args().has("control")
+	var expected := Vector2i(1536, 1024) if control else Vector2i(384, 256)
+	var reset := Vector2i(1261, 1247) if control else Vector2i(384, 380)
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(640, 220)
+	viewport.disable_3d = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(viewport)
+	var background := ColorRect.new()
+	background.size = Vector2(viewport.size)
+	background.color = Color("291e2a")
+	viewport.add_child(background)
+	var column := 0
+	var errors := 0
+	for key in ["back", "check", "close", "reset", "warning", "health-heart", "empty-active", "empty-ultimate"]:
+		var tex := load("res://assets/ui/hud_symbols/" + key + "-v1.png") as Texture2D
+		var size := expected if column < 5 else Vector2i(64, 64)
+		if key == "reset":
+			size = reset
+		if not tex or tex.get_size() != Vector2(size):
+			print("FAIL ", key, " expected ", size, " actual ", tex.get_size() if tex else "missing")
+			errors += 1
+			continue
+		print("ICON ", key, " ", tex.get_size())
+		var y := 10
+		for extent in [22,28,38,64]:
+			var rect := TextureRect.new()
+			rect.texture = tex
+			rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			rect.size = Vector2(extent,extent)
+			rect.position = Vector2(column * 80 + (80 - extent) / 2, y)
+			viewport.add_child(rect)
+			y += extent + 12
+		column += 1
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		if viewport.get_texture().get_image().save_png("user://icons.png") != OK:
+			errors += 1
+	print("ICON_ERRORS ", errors)
+	quit(0 if errors == 0 else 1)

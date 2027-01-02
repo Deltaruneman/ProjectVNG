@@ -1,0 +1,25 @@
+extends SceneTree
+
+func _initialize() -> void:
+	var dirs := OS.get_cmdline_user_args()
+	for level in ["basement_1", "basement_2", "basement_3", "castle"]:
+		var a := Image.load_from_file(dirs[0].path_join(level + ".png"))
+		var b := Image.load_from_file(dirs[1].path_join(level + ".png"))
+		if not a or not b or a.get_size() != b.get_size():
+			quit(1)
+			return
+		a.convert(Image.FORMAT_RGB8)
+		b.convert(Image.FORMAT_RGB8)
+		var x := a.get_data()
+		var y := b.get_data()
+		var err := 0
+		var changed := 0
+		for i in range(0,x.size(),3):
+			var d0 := absi(x[i]-y[i])
+			var d1 := absi(x[i+1]-y[i+1])
+			var d2 := absi(x[i+2]-y[i+2])
+			err += d0 + d1 + d2
+			if maxi(d0,maxi(d1,d2)) > 8:
+				changed += 1
+		print(level, " mean absolute channel error=", float(err)/x.size(), " pixels with a channel delta>8 (%)=", 300.0*changed/x.size())
+	quit()

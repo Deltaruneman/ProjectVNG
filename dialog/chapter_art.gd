@@ -1,14 +1,14 @@
 extends "res://dialog/story_sprites.gd"
 ## 480 × 160 pixel stage. The film owns both clocks, including across subtitle changes.
-const HALLS := preload("vn/void_halls.png")
+const HALLS_PATH := "res://dialog/vn/void_halls.png"
 const GUARD := preload("res://assets/monsters/undead/Undead executioner puppet/png/idle.png")
 const SCYTHE := preload("res://assets/monsters/Bringer-Of-Death/SpriteSheet/Bringer-of-Death-SpritSheet.png")
 const NIGHT := preload("res://assets/monsters/NightBorne/NightBorne.png")
 const FALLEN := preload("res://assets/monsters/undead/Undead executioner puppet/png/death.png")
 const BONE := preload("res://assets/monsters/skeleton/Fantasy Skeleton Enemies/Skeleton Warrior.png")
-const MAGE := preload("res://assets/monsters/necromancer/Necromancer_creativekind-Sheet.png")
-const SKY := preload("res://levels/level_1/space_castle/space_horizons.png")
-const ORBIT := preload("res://levels/level_1/orbit_art/orbit_boss.png")
+const MAGE_PATH := "res://assets/monsters/necromancer/Necromancer_creativekind-Sheet.png"
+const SKY_PATH := "res://levels/level_1/space_castle/space_horizons.png"
+const ORBIT_PATH := "res://levels/level_1/orbit_art/orbit_boss.png"
 const RELICS := preload("res://levels/level_1/orbit_art/relics.png")
 const CORE := preload("res://assets/ui/divine_powers/core_of_cronos.png")
 const GOLD := Color("ffda84")
@@ -35,9 +35,9 @@ func _draw() -> void:
 			var scene := 6 if shot == "waking" else (7 if shot == "first_meeting" else 8)
 			_basement(scene, smoothstep(0.0, 0.7, elapsed))
 		"garden_memory":
-			_background(GARDEN)
+			_background(_illustration(GARDEN_PATH))
 		"guard", "scythe", "night":
-			_background(CRYPT if shot == "guard" else SUMMIT)
+			_background(CRYPT if shot == "guard" else _illustration(SUMMIT_PATH))
 			_hero(108)
 			_book(47, 63)
 			var x := 377.0 - 66.0 * smoothstep(0, 1.12, elapsed)
@@ -96,7 +96,7 @@ func _sheet(tex: Texture2D, columns: int, rows: int, index: int, center: Vector2
 
 
 func _sealed_door() -> void:
-	draw_texture_rect_region(HALLS, Rect2(0, 0, 480, 160), Rect2(0, 0, 1254, 415))
+	draw_texture_rect_region(_illustration(HALLS_PATH), Rect2(0, 0, 480, 160), Rect2(0, 0, 1254, 415))
 
 
 func _crypt() -> void:
@@ -132,7 +132,7 @@ func _crypt() -> void:
 			draw_line(Vector2(268, 94), hand, Color("ecdbbe"), 4)
 			_ring(Vector2(312, 69), elapsed - 0.79, GOLD)
 		"dodge", "mage":
-			_sheet(MAGE, 17, 7, idle, Vector2(352, 56), 265, true)
+			_sheet(_illustration(MAGE_PATH), 17, 7, idle, Vector2(352, 56), 265, true)
 			var jump := smoothstep(0.15, 0.78, elapsed) if shot == "dodge" else 1.0
 			_hero(215 - jump * 113, 10 if jump < 1 else 0, 1, 137 - 17 * sin(jump * PI))
 			_book(164, 54)
@@ -156,7 +156,7 @@ func _crypt() -> void:
 
 
 func _garden_scene() -> void:
-	_background(GARDEN)
+	_background(_illustration(GARDEN_PATH))
 	var t := smoothstep(0, 0.96, elapsed)
 	var moving := shot == "cabbage" and t < 1.0
 	var x := 140.0 if not moving else 50 + 90 * t
@@ -180,7 +180,7 @@ func _garden_scene() -> void:
 
 
 func _place_settings() -> void:
-	_background(GARDEN)
+	_background(_illustration(GARDEN_PATH))
 	draw_rect(Rect2(0, 0, 480, 160), Color("1812248c"))
 	for i in 5:
 		draw_rect(Rect2(21, 52 + 19 * i, 438, 18), Color("9b563a") if i % 2 == 0 else Color("a56340"))
@@ -218,7 +218,7 @@ func _place_settings() -> void:
 
 
 func _minute() -> void:
-	_background(SUMMIT)
+	_background(_illustration(SUMMIT_PATH))
 	var finish := shot == "release"
 	var passage := fmod(elapsed, 2.75)
 	var center := Vector2(335, 79)
@@ -265,7 +265,7 @@ func _memory() -> void:
 			draw_line(Vector2(0, i), Vector2(480, i), Color("2a214c33"), 1)
 		draw_rect(Rect2(0, 0, 480, 160), Color(GOLD, smoothstep(2.32, 2.65, cycle)))
 		return
-	_background(SUMMIT)
+	_background(_illustration(SUMMIT_PATH))
 	var lift := smoothstep(0, 1.5, elapsed)
 	_hero(148, 5 if lift < 1 else 0)
 	_book(68 if shot != "core" else 279, 78, 80)
@@ -285,7 +285,7 @@ func _memory() -> void:
 
 
 func _bearers() -> void:
-	draw_texture_rect_region(SKY, Rect2(0, 0, 480, 160), Rect2(0, 0, 1536, 510))
+	draw_texture_rect_region(_illustration(SKY_PATH), Rect2(0, 0, 480, 160), Rect2(0, 0, 1536, 510))
 	draw_rect(Rect2(0, 0, 480, 160), Color("130d29bd"))
 	# Light travels from four emblems to the people beneath them.
 	for i in 4:
@@ -320,7 +320,7 @@ func _bearers() -> void:
 
 
 func _orbit() -> void:
-	draw_texture_rect_region(SKY, Rect2(0,0,480,160), Rect2(0,0,1536,510))
+	draw_texture_rect_region(_illustration(SKY_PATH), Rect2(0,0,480,160), Rect2(0,0,1536,510))
 	var drift := smoothstep(0, 3.0, elapsed)
 	for i in 5:
 		var pos := Vector2(29 + 106 * i - 22 * drift, 65 + sin(clock + i * 3) * 9 + (i % 2) * 40)
@@ -353,7 +353,7 @@ func _sanctum() -> void:
 		_bearers()
 		_book(240, 102 - 23 * smoothstep(0.4, 1.75, elapsed), 80)
 		return
-	draw_texture_rect_region(SKY, Rect2(0, 0, 480, 160), Rect2(0, 0, 1536, 510))
+	draw_texture_rect_region(_illustration(SKY_PATH), Rect2(0, 0, 480, 160), Rect2(0, 0, 1536, 510))
 	var peace := shot in ["promise", "return"]
 	var drop := 1.0 if peace or shot == "open_hand" else 0.0
 	if shot == "bell":
@@ -388,7 +388,7 @@ func _sanctum() -> void:
 	var tremble := 2.0 * sin(41 * elapsed) if shot == "tremor" else 0.0
 	var pose := 4 + int(clock * 5) % 4 if drop == 0 else int(clock * 4) % 4
 	var center := Vector2(324 + tremble, 65 + 3 * sin(clock * 3))
-	_sheet(ORBIT, 4, 4, pose, center, 158)
+	_sheet(_illustration(ORBIT_PATH), 4, 4, pose, center, 158)
 	if shot == "open_hand":
 		var t := smoothstep(3.55, 5.45, elapsed)
 		var chalk := Vector2(280, 75).lerp(Vector2(174, 107), t) + Vector2.UP * 40 * sin(PI * t)

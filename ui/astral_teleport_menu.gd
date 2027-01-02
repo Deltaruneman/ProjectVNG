@@ -8,7 +8,7 @@ signal closed
 const ART := preload("res://ui/pixel_theme.gd")
 const POWERS := preload("res://scripts/divine_powers.gd")
 const CHECKPOINTS := preload("res://scripts/checkpoint_registry.gd")
-const SPACE_ART := preload("res://levels/level_1/space_castle/space_art.gd")
+const SPACE_ART_PATH := "res://levels/level_1/space_castle/space_art.gd"
 const MODEL := preload("res://ui/mini_map/model.gd")
 const NAV_ART := preload("res://ui/navigation_art.gd")
 
@@ -79,9 +79,10 @@ func setup(destinations: Array[Dictionary], current_stage: Stage, active_stage: 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 125
+	var space_art := load(SPACE_ART_PATH)
 	_crystal_icon = AtlasTexture.new()
-	_crystal_icon.atlas = SPACE_ART.SHEET
-	_crystal_icon.region = SPACE_ART.CUTS["crystal"]
+	_crystal_icon.atlas = space_art.SHEET
+	_crystal_icon.region = space_art.CUTS["crystal"]
 	_crystal_icon.filter_clip = true
 	_build()
 	get_viewport().size_changed.connect(_layout)

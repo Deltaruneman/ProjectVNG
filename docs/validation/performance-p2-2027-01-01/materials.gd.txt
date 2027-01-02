@@ -1,0 +1,20 @@
+extends SceneTree
+# Check the actual remapped textures in a Windows or Web PCK via --main-pack.
+const DIR := "res://assets/vendor/Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/glTF/"
+
+func _initialize() -> void:
+	var size := 2048 if OS.get_cmdline_user_args().has("control") else 1024
+	var files := {"MetalOrnaments_BaseColor":1024, "MetalOrnaments_Roughness":512, "VineLeaf_png":512, "RedBrick_BaseColor":size}
+	for group in ["Brick", "Plaster", "RockTrim", "RoundTiles", "UnevenBrick", "WoodTrim"]:
+		for kind in ["BaseColor", "Normal", "ORM" if group in ["Plaster", "RockTrim"] else "Roughness"]:
+			files[group + "_" + kind] = size
+	var passed := 0
+	for key in files:
+		var path := DIR + "T_" + str(key) + ".png"
+		var tex := load(path) as Texture2D
+		if not tex or tex.get_width() != files[key] or tex.get_height() != files[key]:
+			print("FAIL ", path, " expected ", files[key], " got ", tex.get_size() if tex else "missing")
+		else:
+			passed += 1
+	print("MATERIALS ", passed, "/", files.size(), " target=", size)
+	quit(0 if passed == 22 else 1)

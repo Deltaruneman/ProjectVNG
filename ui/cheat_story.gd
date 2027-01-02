@@ -2,8 +2,6 @@ extends VBoxContainer
 ## The cheat menu owns pause. Replays never use the campaign's completion callbacks.
 const FILM := preload("res://dialog/chapter_film.gd")
 const ENDINGS := preload("res://dialog/ending_rules.gd")
-const SPACE := preload("res://levels/level_1/space_castle/space_cinematic.gd")
-const OPENING := preload("res://dialog/opening_movie.gd")
 const POWERS := preload("res://scripts/divine_powers.gd")
 const CHECKPOINTS := preload("res://scripts/checkpoint_registry.gd")
 const BASE := "res://levels/level_1/"
@@ -205,7 +203,8 @@ func _replay(key: String) -> void:
 	if key in ["opening", "opening_original"]:
 		var stream := load("res://dialog/vn/opening.ogv") as VideoStream
 		if stream == null: return
-		var movie := OPENING.new()
+		var opening_script := load("res://dialog/opening_movie.gd")
+		var movie: CanvasLayer = opening_script.new()
 		movie.interactive = key == "opening"
 		stage.add_child(movie)
 		get_tree().paused = true
@@ -216,10 +215,10 @@ func _replay(key: String) -> void:
 		movie.queue_free()
 		get_tree().paused = false
 	elif key in ENDINGS.history(GameManager.flags):
-		var lines := preload("res://dialog/ending_script.gd").epilogue(key)
-		FILM.new().play(stage, key, null, lines, preload("res://dialog/ending_art.gd").new())
+		var lines: Array = load("res://dialog/ending_script.gd").epilogue(key)
+		FILM.new().play(stage, key, null, lines, load("res://dialog/ending_art.gd").new())
 	elif key.begins_with("space_"):
-		var scene := SPACE.new(key == "space_farewell")
+		var scene: Node = load("res://levels/level_1/space_castle/space_cinematic.gd").new(key == "space_farewell")
 		scene.replay_only = true
 		stage.add_child(scene)
 	else:

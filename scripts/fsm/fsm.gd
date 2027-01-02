@@ -17,6 +17,8 @@ func _init(target_obj: Node, states_parent_node: Node, initial_state: FSMState, 
 	_set_states_parent_node(states_parent_node)
 	_next_state = initial_state
 	default_state = initial_state
+	# Follow the actor through reparenting and free with it. BaseCharacter still drives updates.
+	target_obj.add_child(self, false, Node.INTERNAL_MODE_BACK)
 
 
 func _set_states_parent_node(parent_node: Node) -> void:

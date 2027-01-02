@@ -1,0 +1,37 @@
+extends SceneTree
+# Run in a private benchmark pack. Read each dynamic import after the autoloads settle.
+const PATHS := [
+	"res://dialog/vn/orchard.png",
+	"res://dialog/vn/awakening_hall.png",
+	"res://dialog/vn/summit.png",
+	"res://dialog/vn/void_halls.png",
+	"res://dialog/vn/void_knight.png",
+	"res://dialog/vn/pact_scribe.png",
+	"res://dialog/vn/pact_folio.png",
+	"res://assets/monsters/necromancer/Necromancer_creativekind-Sheet.png",
+	"res://levels/level_1/space_castle/space_horizons.png",
+	"res://levels/level_1/orbit_art/orbit_boss.png",
+]
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	if ProjectSettings.get_setting("application/config/custom_user_dir_name", "") != "ArcanaP0-41a1730e" or not ProjectSettings.get_setting("application/config/use_custom_user_dir", false):
+		quit(2)
+		return
+	for i in 5:
+		await RenderingServer.frame_post_draw
+	for path in PATHS:
+		var cached := ResourceLoader.has_cached(path)
+		var texture := load(path) as Texture2D
+		if texture == null:
+			quit(3)
+			return
+		var image := texture.get_image()
+		if image == null or image.is_empty():
+			quit(4)
+			return
+		print("ART_IMAGE ", path, " ", image.get_size(), " ", image.get_format(), " ", hash(image.get_data()), " cached=", cached)
+	print("ART_IMAGES_END ", PATHS.size())
+	quit()

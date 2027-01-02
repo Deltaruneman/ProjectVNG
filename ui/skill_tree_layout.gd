@@ -1890,7 +1890,6 @@ func _choose_arcana_line(index: int) -> void:
 
 
 func _build_reward_panel() -> void:
-	_ensure_inscription_art()
 	_content_home = _content.get_parent()
 	_confirm_home = _confirm_button.get_parent()
 	_confirm_home_index = _confirm_button.get_index()
@@ -1921,6 +1920,7 @@ func _build_reward_panel() -> void:
 	_reward_detail = _label("",18,Color("ded2e9"))
 	_reward_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_reward_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_reward_stack.add_child(_reward_detail)
 	var bottom := VBoxContainer.new()
 	bottom.name = "RewardActions"
 	bottom.add_theme_constant_override("separation",14)
@@ -1955,8 +1955,6 @@ func _route_reward_controls(reward: bool) -> void:
 			_reward_stack.move_child(_content,2)
 			if _arcana_lines.get_parent() != _reward_stack: _arcana_lines.reparent(_reward_stack,false)
 			_reward_stack.move_child(_arcana_lines,3)
-			if _reward_detail.get_parent() == null: _reward_stack.add_child(_reward_detail)
-			_reward_stack.move_child(_reward_detail,4)
 			_confirm_button.reparent(_reward_stack.get_node("RewardActions"),false)
 			_confirm_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			_confirm_button.custom_minimum_size.y = 48

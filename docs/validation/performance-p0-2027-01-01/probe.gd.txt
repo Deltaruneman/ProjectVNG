@@ -1,0 +1,183 @@
+extends Node
+# In a disposable project only. Never run against the player's save.
+const FX := preload("res://scenes/player/battle_vfx.gd")
+const B2 := "res://levels/level_1/basement_2.tscn"
+const B3 := "res://levels/level_1/basement_3.tscn"
+const CASTLE := "res://levels/level_1/castle.tscn"
+var hits := 0
+var args := OS.get_cmdline_user_args()
+var long_run := false
+var started := 0
+var pre_draw := 0
+var post_draw := 0
+
+func mark_pre() -> void:
+	pre_draw = Time.get_ticks_usec()
+
+func mark_post() -> void:
+	post_draw = Time.get_ticks_usec()
+
+func _ready() -> void:
+	if ProjectSettings.get_setting("application/config/custom_user_dir_name", "") != "ArcanaP0-41a1730e" or not ProjectSettings.get_setting("application/config/use_custom_user_dir", false):
+		get_tree().quit(2)
+		return
+	process_mode = PROCESS_MODE_ALWAYS
+	get_tree().current_scene = null
+	started = Time.get_ticks_usec()
+	run.call_deferred()
+
+func report(label: String, data: Dictionary = {}) -> void:
+	data["label"] = label
+	data["t_ms"] = (Time.get_ticks_usec() - started) / 1000.0
+	data["unix_ms"] = int(Time.get_unix_time_from_system() * 1000.0)
+	data["nodes"] = get_tree().get_node_count()
+	data["objects"] = Performance.get_monitor(Performance.OBJECT_COUNT)
+	data["resources"] = Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)
+	data["textures"] = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED)
+	data["pixel"] = FX._pixel_frames_cache.size() / 2
+	data["pvfx"] = FX._pvfx_frames_cache.size() / 2
+	print("P0 ", JSON.stringify(data))
+
+func fail(reason: String) -> void:
+	report("failed", {"reason":reason})
+	get_tree().quit(1)
+	await get_tree().create_timer(10.0).timeout
+
+func go(path: String, label: String, action := "") -> void:
+	var start := Time.get_ticks_usec()
+	if action == "continue":
+		GameManager.continue_game()
+	elif action == "respawn":
+		GameManager.respawn()
+	elif path == GameManager.MAIN_MENU:
+		GameManager.return_to_main_menu()
+	else:
+		GameManager.change_stage(path, "", false)
+	while GameManager.is_changing() and Time.get_ticks_usec() - start < 150000000:
+		await get_tree().process_frame
+	var scene := get_tree().current_scene
+	if GameManager.is_changing() or not is_instance_valid(scene) or scene.scene_file_path != path:
+		await fail("bad transition " + label)
+	var elapsed := Time.get_ticks_usec() - start
+	report("load_" + label, {"us":elapsed, "path":path, "paused":get_tree().paused})
+
+func sample(label: String, seconds: float, walk := false) -> void:
+	var stage := GameManager.current_stage
+	var pos := stage.player.global_position
+	var distance := 0.0
+	var contacts := hits
+	var frames := PackedInt32Array()
+	var phases := []
+	if label == "entry":
+		RenderingServer.frame_pre_draw.connect(mark_pre)
+		RenderingServer.frame_post_draw.connect(mark_post)
+	var calls := 0
+	var paused := 0
+	var begin := Time.get_ticks_usec()
+	var last := begin
+	while last - begin < seconds * 1000000:
+		if walk:
+			var right := int((last - begin) / 400000.0) % 2 == 0
+			Input.action_release("left" if right else "right")
+			Input.action_press("right" if right else "left")
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		frames.append(now - last)
+		if label == "entry" and frames.size() <= 8:
+			phases.append([pre_draw-last, post_draw-pre_draw, now-post_draw])
+		last = now
+		if get_tree().paused:
+			paused += 1
+		calls += RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+		distance += pos.distance_to(stage.player.global_position)
+		pos = stage.player.global_position
+	if label == "entry":
+		RenderingServer.frame_pre_draw.disconnect(mark_pre)
+		RenderingServer.frame_post_draw.disconnect(mark_post)
+		report("entry_phases_us", {"phases":phases})
+	if walk:
+		Input.action_release("left")
+		Input.action_release("right")
+	# Keep each log line small on both native and browser consoles.
+	for offset in range(0, frames.size(), 200):
+		print("P0F ", label, " ", JSON.stringify(Array(frames.slice(offset, offset + 200))))
+	report(label, {"n":frames.size(), "us":last-begin, "distance":distance, "pos":str(pos),
+		"draws":float(calls)/frames.size(), "paused_frames":paused, "contacts":hits-contacts,
+		"size":str(DisplayServer.window_get_size()), "scene":stage.scene_file_path})
+	if paused > 0 or (walk and distance < 0.2):
+		await fail("invalid sample " + label)
+
+func effects() -> void:
+	var stage := GameManager.current_stage
+	for id: String in ["bosses/dial","bosses/fracture","bosses/lance","bosses/bloom","bosses/collapse"]:
+		for i in 2:
+			await get_tree().process_frame
+			var cached := FX._pixel_frames_cache.has(id)
+			var start := Time.get_ticks_usec()
+			var sprite := FX.boss_fx(stage, id, stage.player.global_position + Vector3.UP * 0.08, 3.0, Color.WHITE, id != "bosses/lance", 1.8)
+			var setup := Time.get_ticks_usec() - start
+			if sprite == null:
+				await fail("missing " + id)
+			await RenderingServer.frame_post_draw
+			await get_tree().process_frame
+			report(id, {"attempt":i+1, "cached":cached, "setup_us":setup, "us":Time.get_ticks_usec()-start})
+			await get_tree().create_timer(0.8).timeout
+
+func run() -> void:
+	if OS.has_feature("web"):
+		args = PackedStringArray(str(JavaScriptBridge.eval("location.search.substring(1)", true)).split(","))
+	long_run = args.has("long")
+	SaveSystem.save_path = "user://p0.json"
+	SaveSystem.delete_save()
+	GameManager.reset()
+	if not OS.has_feature("web"):
+		GameSettings.values.window_mode = 0
+		GameSettings.values.resolution = 3 if args.has("1080") else 1
+		GameSettings.apply_display()
+	for flag in ["story_possession","story_basement_practice","story_b1_clear","story_b2_arrival","story_b2_clear","story_b3_arrival","story_castle_first_arrival_seen","story_castle_executioner_intro_seen","story_castle_necromancer_intro_seen"]:
+		GameManager.flags[flag] = true
+	GameManager.flags["b1_practice_v2"] = {"step":9}
+	GameManager.stage_changed.connect(func(stage: Stage) -> void: stage.player.invincible = true)
+	GameManager.save_game()
+	report("start", {"gpu":RenderingServer.get_video_adapter_name(), "args":Array(args),
+		"scale":get_viewport().scaling_3d_scale, "audio":AudioServer.get_output_device(),
+		"cpu":OS.get_processor_name(), "version":Engine.get_version_info().string})
+	await go(GameManager.NEW_GAME_STAGE, "b1")
+	await sample("entry", 10.0 if long_run else 3.0)
+	await sample("idle", 90.0 if long_run else 5.0)
+	await sample("walk", 90.0 if long_run else 6.0, true)
+	var reference := SaveSystem.load_data()
+	await effects()
+	await go(B2, "b2")
+	await sample("b2_walk", 90.0 if long_run else 4.0, true)
+	await go(B3, "b3")
+	await sample("b3_walk", 90.0 if long_run else 4.0, true)
+	await go(CASTLE, "castle")
+	var stage := GameManager.current_stage
+	stage.player.set_physics_process(false)
+	stage.player.global_position = Vector3(87,1.04,29)
+	stage.player.velocity = Vector3.ZERO
+	stage.camera_rig.snap_to_target()
+	var hurt := stage.player.get_node("Direction/HurtArea3D") as HurtArea3D
+	hurt.hurt.connect(func(_d:Vector3, _v:float) -> void: hits += 1)
+	await get_tree().create_timer(3.0).timeout
+	var room := stage.get_node("F1/BanquetEncounter") as BasementRoom
+	report("banquet", {"enemies":room.enemies.get_child_count(), "locked":room._locked_in})
+	await sample("fight", 90.0 if long_run else 12.0)
+	if long_run or args.has("loops"):
+		for i in 12:
+			var tag := str(i+1)
+			await go(B2, "b2_" + tag)
+			await go(GameManager.MAIN_MENU, "menu_" + tag)
+			# Entering B2 can automatically replace f1_start. Replay the same B1 save.
+			if reference.get("checkpoint", "") != "f1_start":
+				await fail("expected B1 checkpoint")
+			SaveSystem.save_data(reference)
+			await go(GameManager.NEW_GAME_STAGE, "back_" + tag, "continue")
+			await go(GameManager.NEW_GAME_STAGE, "spawn_" + tag, "respawn")
+			await sample("settle_" + tag, 10.0)
+			await sample("stable_" + tag, 10.0)
+		while long_run and Time.get_ticks_usec() - started < 1800000000:
+			await sample("extra_" + str(Time.get_ticks_msec()), 30.0, true)
+	report("end")
+	get_tree().quit()

@@ -1,8 +1,8 @@
 extends "chapter_art.gd"
 ## The tag and the three knocks pass from the guest's plate to his gauntlet.
-const KNIGHT := preload("vn/void_knight.png")
-const SCRIBE := preload("vn/pact_scribe.png")
-const FOLIO := preload("vn/pact_folio.png")
+const KNIGHT_PATH := "res://dialog/vn/void_knight.png"
+const SCRIBE_PATH := "res://dialog/vn/pact_scribe.png"
+const FOLIO_PATH := "res://dialog/vn/pact_folio.png"
 # Each side of a pose has different padding. Anchor the faces and the hem.
 const WRITER_CELLS := [
 	Rect2(42, 35, 554, 570), Rect2(638, 35, 554, 570),
@@ -87,14 +87,14 @@ func _entrance() -> void:
 	for i in 18:
 		var spark := at + Vector2(i * 8, 25 * sin(i + clock * 4))
 		draw_line(spark, spark + Vector2(48, 0), Color(LILAC, 0.4), 1.5)
-	draw_texture_rect_region(KNIGHT, Rect2(at - Vector2(100, 61), Vector2(200, 122)), Rect2(538, 90, 690, 424))
+	draw_texture_rect_region(_illustration(KNIGHT_PATH), Rect2(at - Vector2(100, 61), Vector2(200, 122)), Rect2(538, 90, 690, 424))
 	_shade(smoothstep(0.83, 1.4, elapsed))
 
 
 func _depths() -> void:
 	var hall := shot in ["roll", "register", "blank_tag"]
 	var source := Rect2(0, 423, 1254, 402) if hall else Rect2(0, 834, 1254, 419)
-	draw_texture_rect_region(HALLS, Rect2(0, 0, 480, 160), source)
+	draw_texture_rect_region(_illustration(HALLS_PATH), Rect2(0, 0, 480, 160), source)
 	_shade(0.26 if hall else 0.36)
 	var center := Vector2(320, 81)
 	var walking := shot == "stairs"
@@ -172,7 +172,7 @@ func _depths() -> void:
 			source_pose = Rect2(18, 648, 593, 570) if pose == 2 else Rect2(636, 648, 593, 570)
 			rect = Rect2(257, 19, 134, 129)
 		rect.position.y += roundf(1.4 * sin(clock * 2))
-		draw_texture_rect_region(KNIGHT, rect, source_pose, Color(1, 1, 1, 1 - fade))
+		draw_texture_rect_region(_illustration(KNIGHT_PATH), rect, source_pose, Color(1, 1, 1, 1 - fade))
 		if shot in ["blank_tag", "lost_name"]:
 			_shade(0.45)
 			var tag := Vector2(239, 77 + 2 * sin(clock * 3))
@@ -208,9 +208,9 @@ func _mark(at: Vector2, index: int, radius: float) -> void:
 
 
 func _page() -> void:
-	_background(GARDEN if shot != "reverse" else CRYPT)
+	_background(_illustration(GARDEN_PATH) if shot != "reverse" else CRYPT)
 	_shade(0.68)
-	draw_texture_rect(FOLIO, Rect2(29, -6, 422, 187), false)
+	draw_texture_rect(_illustration(FOLIO_PATH), Rect2(29, -6, 422, 187), false)
 	var center := Vector2(148, 76)
 	for r in [38, 44, 48]:
 		draw_arc(center, r, 0, TAU, 48, Color("b1794c"), 1)
@@ -247,7 +247,7 @@ func _page() -> void:
 
 
 func _garden_night() -> void:
-	_background(GARDEN)
+	_background(_illustration(GARDEN_PATH))
 	var late := shot in ["snap", "absorb", "scribe"]
 	_shade(0.74 if late else 0.36)
 	var t := smoothstep(0, 0.77, elapsed)
@@ -317,7 +317,7 @@ func _writer(at: Vector2, rise: float) -> void:
 	var cell: Rect2 = WRITER_CELLS[frame]
 	var dims := (cell.size * 0.25).round()
 	var center := Vector2(1, 1) if frame == 0 else Vector2(0, 0)
-	draw_texture_rect_region(SCRIBE, Rect2(center - (dims / 2).round(), dims), cell, Color(1, 1, 1, smoothstep(0, 0.42, rise)))
+	draw_texture_rect_region(_illustration(SCRIBE_PATH), Rect2(center - (dims / 2).round(), dims), cell, Color(1, 1, 1, smoothstep(0, 0.42, rise)))
 	for i in 4:
 		var p: Vector2 = Vector2.UP.rotated(clock * 0.6 + i * PI / 2) * Vector2(88, 56)
 		draw_circle(p, 4, DUSK)

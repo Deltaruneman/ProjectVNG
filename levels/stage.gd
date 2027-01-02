@@ -21,7 +21,8 @@ func _ready() -> void:
 	var story := preload("res://dialog/arcana_story.gd").new()
 	story.name = "ArcanaStory"
 	add_child(story)
-	if get_node_or_null("Hud") == null:
+	# PlayerHUD would discard a duplicate only after its children built the full UI.
+	if not player.has_node("Hud") and not has_node("Hud"):
 		add_child(preload("res://ui/hud.tscn").instantiate())
 	# Divine powers replace the former random inscription reward system.
 	GameManager.register_stage(self)
@@ -45,7 +46,27 @@ func _ready() -> void:
 	var map_art := preload("res://levels/level_1/map_art.gd").new()
 	map_art.name = "MapArt"
 	add_child(map_art)
+	if get_tree().paused and GameManager.is_changing() and DisplayServer.get_name() != "headless":
+		# The low walls switch from GridMap to individual meshes on the first physics tick.
+		if camera_rig.waist_high_dungeon_walls:
+			var gap := ShaderMaterial.new()
+			gap.shader = map_art.CHASM
+			warm_up_mesh(PlaneMesh.new(), gap)
+		if get_tree().has_group("checkpoints"):
+			preload("res://levels/objects/checkpoint/checkpoint_save_vfx.gd").warm_up(self)
 	load("res://levels/objects/experience_point/floor_clear_chest.gd").restore_pending.call_deferred(self)
+
+
+## Submit the real material variant once while the opaque loading screen is up.
+func warm_up_mesh(mesh: Mesh, material: Material) -> void:
+	var preview := MeshInstance3D.new()
+	preview.name = "MapShaderWarmup"
+	preview.mesh = mesh
+	preview.material_override = material
+	preview.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(preview, true, Node.INTERNAL_MODE_BACK)
+	preview.global_position = player.global_position
+	RenderingServer.frame_post_draw.connect(preview.queue_free, CONNECT_ONE_SHOT)
 
 
 ## Moves the fox to the spawn point `spawn_name`. Every door and checkpoint joins the

@@ -29,6 +29,10 @@ void fragment() {
 	_material.shader = shader
 	_plane.material_override = _material
 	add_child(_plane)
+	# Let the camera see the shader under the loading cover before the first floor query.
+	if is_instance_valid(target) and get_tree().paused and GameManager.is_changing():
+		_plane.global_position = target.global_position
+		_material.set_shader_parameter("opacity", 0.0)
 
 func _physics_process(_delta: float) -> void:
 	if not is_instance_valid(target):

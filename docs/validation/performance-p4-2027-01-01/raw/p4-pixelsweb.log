@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)
+
+ART_IMAGE res://dialog/vn/orchard.png (1536, 512) 4 2001983504 cached=false
+ART_IMAGE res://dialog/vn/awakening_hall.png (1536, 512) 4 1450987668 cached=false
+ART_IMAGE res://dialog/vn/summit.png (2172, 724) 4 851061906 cached=false
+ART_IMAGE res://dialog/vn/void_halls.png (1254, 1254) 4 1925618971 cached=false
+ART_IMAGE res://dialog/vn/void_knight.png (1254, 1254) 5 3978676782 cached=false
+ART_IMAGE res://dialog/vn/pact_scribe.png (1254, 1254) 5 2656111888 cached=false
+ART_IMAGE res://dialog/vn/pact_folio.png (1536, 1024) 5 1220248774 cached=false
+ART_IMAGE res://assets/monsters/necromancer/Necromancer_creativekind-Sheet.png (2720, 896) 5 3268145194 cached=false
+ART_IMAGE res://levels/level_1/space_castle/space_horizons.png (1536, 1024) 4 474804178 cached=true
+ART_IMAGE res://levels/level_1/orbit_art/orbit_boss.png (1280, 1280) 5 1075925035 cached=false
+ART_IMAGES_END 10

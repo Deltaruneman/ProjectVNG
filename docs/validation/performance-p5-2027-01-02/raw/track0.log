@@ -1,0 +1,24 @@
+SPAWN 16 { "Sprite3D": 88 }
+CONTROL basement_1 17
+SPAWN 17 { "Node3D": 5, "MeshInstance3D": 440 }
+SPAWN 18 { "MeshInstance3D": 3, "AnimatedSprite3D": 2, "Sprite3D": 26 }
+SPAWN 19 { "MultiMeshInstance3D": 20 }
+CHECK basement_1 previews=4 draws=1 rings=2 pillars=1 marks=39 opacity=0.42
+SPAWN 17 { "Sprite3D": 8 }
+CONTROL basement_2 18
+SPAWN 18 { "Node3D": 4, "MeshInstance3D": 406 }
+SPAWN 19 { "MeshInstance3D": 3, "AnimatedSprite3D": 2, "Sprite3D": 26 }
+SPAWN 20 { "MultiMeshInstance3D": 26 }
+SPAWN 22 { "CanvasLayer": 1, "Node2D": 1, "AnimatedSprite2D": 1, "Timer": 1 }
+CHECK basement_2 previews=4 draws=1 rings=2 pillars=1 marks=41 opacity=0.42
+CONTROL basement_3 18
+SPAWN 18 { "Node3D": 1, "MeshInstance3D": 125 }
+SPAWN 20 { "MultiMeshInstance3D": 7 }
+SPAWN 22 { "CanvasLayer": 1, "Node2D": 1, "AnimatedSprite2D": 1, "Timer": 1 }
+CHECK basement_3 previews=4 draws=1 rings=0 pillars=0 marks=12 opacity=0.42
+SPAWN 17 { "Control": 5, "Sprite3D": 66 }
+CONTROL castle 18
+SPAWN 20 { "MultiMeshInstance3D": 12 }
+SPAWN 26 { "CanvasLayer": 1, "Node2D": 1, "AnimatedSprite2D": 1, "Timer": 1 }
+CHECK castle previews=3 draws=1 rings=0 pillars=0 marks=31 opacity=0.42
+CHECK_ERRORS 0

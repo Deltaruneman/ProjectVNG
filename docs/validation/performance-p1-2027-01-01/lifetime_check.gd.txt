@@ -1,0 +1,39 @@
+extends "res://lifetime.gd"
+# Run only in the isolated P0 project, with its original lifecycle probe.
+var errors := 0
+var checks := 0
+
+func expect(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok:
+		push_error(label)
+		errors += 1
+
+func snapshot(tag: String) -> void:
+	await super.snapshot(tag)
+	expect(Node.get_orphan_node_ids().is_empty(), tag + ": orphan nodes")
+	if tag == "start":
+		return
+	if tag.ends_with("main_menu.tscn"):
+		for pair in owners:
+			expect(not is_instance_id_valid(pair[0]) and not is_instance_id_valid(pair[1]), tag + ": player and FSM freed")
+		for id in rewards:
+			expect(not is_instance_id_valid(id), tag + ": reward label freed")
+		expect(rewards.size() == owners.size(), tag + ": one SkillTree per player")
+		print("LIFETIME_CHECK ", checks, " errors=", errors)
+		if errors:
+			await fail(tag)
+		return
+	var stage := GameManager.current_stage
+	expect(stage.player.has_node("Hud") and not stage.has_node("Hud"), tag + ": single player HUD")
+	expect(stage.player.fsm.get_parent() == stage.player and stage.player.fsm.current_state != null, tag + ": player FSM")
+	if tag.ends_with("basement_1.tscn"):
+		var dummy := stage.get_node("B1/TrainingDummy") as BaseCharacter
+		expect(dummy.fsm.get_parent() == dummy, tag + ": training dummy FSM")
+	var tree = stage.player.get_node("Hud/SkillTreeLayer/SkillTree")
+	expect(tree._reward_detail.get_parent() == tree._reward_stack, tag + ": label owned before opening")
+	for i in 2:
+		tree._route_reward_controls(true)
+		expect(tree._reward_detail.get_index() == 4 and tree._reward_stack.get_child(5).name == "RewardActions", tag + ": reward order")
+		tree._route_reward_controls(false)
+		expect(tree._content.get_parent() == tree._content_home, tag + ": content restored")

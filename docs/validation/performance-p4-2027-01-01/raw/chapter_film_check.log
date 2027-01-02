@@ -1,0 +1,213 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS garden_arrival owns input
+PASS garden_arrival every subtitle fits
+PASS bread is a player choice
+PASS bread owns input
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS bread every subtitle fits
+PASS bread reader finish
+PASS new arrival saved
+PASS opening owns input
+Player: changing from state Fall to Idle
+PASS opening every subtitle fits
+PASS opening reader finish
+PASS basement_executioner_intro owns input
+PASS basement_executioner_intro every subtitle fits
+PASS basement_executioner_intro reader finish
+PASS bringer_of_death_intro owns input
+PASS bringer_of_death_intro every subtitle fits
+PASS bringer_of_death_intro reader finish
+PASS nightborne_intro owns input
+PASS nightborne_intro every subtitle fits
+PASS nightborne_intro reader finish
+PASS basement_1_clear owns input
+PASS basement_1_clear every subtitle fits
+PASS basement_1_clear reader finish
+PASS basement_necromancer_intro owns input
+PASS basement_necromancer_intro every subtitle fits
+PASS basement_necromancer_intro reader finish
+PASS dark_fairy_intro owns input
+PASS dark_fairy_intro every subtitle fits
+PASS dark_fairy_intro reader finish
+PASS basement_annex_opened owns input
+PASS basement_annex_opened every subtitle fits
+PASS basement_annex_opened reader finish
+PASS castle_shovel owns input
+PASS castle_shovel every subtitle fits
+PASS castle_shovel reader finish
+PASS castle_map owns input
+PASS castle_map every subtitle fits
+PASS castle_map reader finish
+PASS chronos_arrival owns input
+PASS chronos_arrival every subtitle fits
+PASS chronos_arrival reader finish
+PASS chronos_ending owns input
+PASS chronos_ending every subtitle fits
+PASS chronos_ending reader finish
+PASS space_arrival owns input
+PASS space_arrival every subtitle fits
+PASS space_arrival reader finish
+PASS space_farewell owns input
+PASS space_farewell every subtitle fits
+PASS space_farewell reader finish
+PASS orbit_arrival owns input
+PASS orbit_arrival every subtitle fits
+PASS orbit_arrival reader finish
+PASS orbit_intro owns input
+PASS orbit_intro every subtitle fits
+PASS orbit_intro reader finish
+PASS orbit_ending owns input
+PASS orbit_ending every subtitle fits
+PASS orbit_ending reader finish
+PASS void_call owns input
+PASS void_call every subtitle fits
+PASS void_call reader finish
+PASS void_descent owns input
+PASS void_descent every subtitle fits
+PASS void_descent reader finish
+PASS void_roll owns input
+PASS void_roll every subtitle fits
+PASS void_roll reader finish
+PASS void_workshop owns input
+PASS void_workshop every subtitle fits
+PASS void_workshop reader finish
+PASS void_imprint owns input
+PASS void_imprint every subtitle fits
+PASS void_imprint reader finish
+PASS void_ascent owns input
+PASS void_ascent every subtitle fits
+PASS void_ascent reader finish
+PASS void_release owns input
+PASS void_release every subtitle fits
+PASS void_release reader finish
+PASS book_betrayal owns input
+PASS book_betrayal every subtitle fits
+PASS book_betrayal reader finish
+PASS Space flags complete
+PASS both speakers have six authored expressions
+PASS stage costume 0
+PASS portrait 0 mood 0
+PASS portrait 0 mood 1
+PASS portrait 0 mood 2
+PASS portrait 0 mood 3
+PASS portrait 0 mood 4
+PASS portrait 0 mood 5
+PASS portrait 0 mood 6
+PASS portrait 0 mood 7
+PASS portrait 0 mood 8
+PASS portrait 0 mood 9
+PASS portrait 0 mood 10
+PASS portrait 0 mood 11
+PASS magic costume 0
+PASS stage costume 1
+PASS portrait 1 mood 0
+PASS portrait 1 mood 1
+PASS portrait 1 mood 2
+PASS portrait 1 mood 3
+PASS portrait 1 mood 4
+PASS portrait 1 mood 5
+PASS magic costume 1
+PASS stage costume 2
+PASS portrait 2 mood 0
+PASS portrait 2 mood 1
+PASS portrait 2 mood 2
+PASS portrait 2 mood 3
+PASS portrait 2 mood 4
+PASS portrait 2 mood 5
+PASS magic costume 2
+PASS stage costume 3
+PASS portrait 3 mood 0
+PASS portrait 3 mood 1
+PASS portrait 3 mood 2
+PASS portrait 3 mood 3
+PASS portrait 3 mood 4
+PASS portrait 3 mood 5
+PASS magic costume 3
+PASS stage costume 4
+PASS portrait 4 mood 0
+PASS portrait 4 mood 1
+PASS portrait 4 mood 2
+PASS portrait 4 mood 3
+PASS portrait 4 mood 4
+PASS portrait 4 mood 5
+PASS magic costume 4
+PASS stage costume 5
+PASS portrait 5 mood 0
+PASS portrait 5 mood 1
+PASS portrait 5 mood 2
+PASS portrait 5 mood 3
+PASS portrait 5 mood 4
+PASS portrait 5 mood 5
+PASS magic costume 5
+PASS stage costume 6
+PASS portrait 6 mood 0
+PASS portrait 6 mood 1
+PASS portrait 6 mood 2
+PASS portrait 6 mood 3
+PASS portrait 6 mood 4
+PASS portrait 6 mood 5
+PASS magic costume 6
+PASS stage costume 7
+PASS portrait 7 mood 0
+PASS portrait 7 mood 1
+PASS portrait 7 mood 2
+PASS portrait 7 mood 3
+PASS portrait 7 mood 4
+PASS portrait 7 mood 5
+PASS magic costume 7
+PASS stage costume 8
+PASS portrait 8 mood 0
+PASS portrait 8 mood 1
+PASS portrait 8 mood 2
+PASS portrait 8 mood 3
+PASS portrait 8 mood 4
+PASS portrait 8 mood 5
+PASS magic costume 8
+PASS silent shot has skip but no reading hint
+PASS silent shot leads to partial text
+PASS one click reveals only
+PASS full text waits
+PASS second click advances one line
+PASS tap reveals once
+PASS space advances and ignores repeats
+PASS last line stays readable
+PASS last click releases pause
+PASS portrait layout fits
+PASS touch skips whole chapter
+PASS skip restores controls, escape=true
+PASS skip restores controls, escape=false
+CHAPTER_FILM_RESULT 175/175

@@ -1,0 +1,69 @@
+# Kế hoạch giảm khựng hình và RAM khi chơi Tower of Arcana
+
+**Cập nhật 02/01/2027 · P7** · [Đổi câu, 12 vòng và kiểm tra cài đặt](validation/performance-p7-2027-01-02/README.md). Dùng lại ảnh nguồn trong từng phim giảm thời gian đổi câu trung vị từ 19,58 xuống 0,40 ms. Sau 12 vòng trên Windows, số đối tượng ở B1 giữ nguyên, Private Bytes tăng 1,42% giữa hai nhóm vòng. Trên Radeon 780M thử ở 1080p, cả hai lượt kết xuất 100% đều mượt hơn 75%. Giữ nguyên cài đặt người dùng. Ưu tiên đo lại lúc máy rảnh hai khung đầu B1 Web (134,1 và 115,1 ms), thời gian vào Garden và xu hướng RAM trong phiên 30 phút. Chưa có duyệt đội.
+
+**Cập nhật 02/01/2027 · P6** · [Khử 5 chương trình WebGL khung đầu B1, gộp NavigationTrail vào MultiMesh và cắt texture nạp sớm](validation/performance-p6-2027-01-02/README.md). Khung đầu B1 Web còn **0 chương trình WebGL mới** (từ 10 ở P4 → 5 ở P5 → 0 ở P6), pha vẽ giảm **82,4 → 16,6 ms** (`14,7 ms` trong lượt truy vết) và tổng khung 1 B1 giảm **120,8 → 53,4 ms** trong cặp A/B cùng buổi (máy có tải nền GPU/CPU ~48%). Texture B1 giảm thêm **117,66 MiB** còn **607,03 MiB** Windows / **605,93 MiB** Web (tổng giảm **438,87 MiB, -42,0%** so với P0); cặp A/B Windows giảm **118,52 MiB** Private Bytes đứng yên B1 và **111,78 MiB** đỉnh Private Bytes, giảm 19 draw/khung ở B1/B2, đạt 0 khung > 50 ms trên Windows. Kiểm hồi quy 771/771, 0 node ngoài cây qua 3 vòng và 4/4 mã băm tường/sàn khớp P5. Cần chạy lại khi máy rảnh để chốt B1 Web < 50 ms, p95 ≤ 18 ms và phiên dài.
+
+**Cập nhật 02/01/2027 · P5** · [Đưa một phần công việc vẽ tường, sàn và nhãn checkpoint vào lúc tải](validation/performance-p5-2027-01-02/README.md). Web giảm khung đầu B1 từ 186 xuống 101,2 ms và B2 từ 76,8 xuống 32,2 ms. Windows 720p có cache, khung dài nhất 32,24 ms trong sáu đoạn. Texture B1 giữ nguyên mức P4, chưa xác nhận giảm thêm đỉnh RAM. Vẫn cần xử lý khung đầu B1 Web và p95, đo phiên dài và kiểm tra lại Castle.
+
+**Cập nhật 02/01/2027** · [P4 quản lý ảnh theo từng cảnh truyện](validation/performance-p4-2027-01-01/README.md) giảm thêm 62,71 MiB texture tại B1 trên Windows và Web. Tổng giảm từ P2 đến P4 so với trước P2 khoảng 321,21 MiB tại B1. Hai cặp đo có cache giảm 83,49–86,43 MiB Private Bytes khi đứng yên ở B1. Đỉnh bộ nhớ riêng còn dao động. Đã kiểm 131 khung, 10 ảnh, 175/175 kiểm tra hội thoại và 51/51 kiểm tra kết thúc. Cần theo dõi thời gian vẽ ảnh lần đầu, hai khung trên 150 ms ở một lượt Castle, khung 186 ms tại B1 và 76,8 ms ở B2 trên Web. Chưa đạt tiêu chí độ mượt hoặc xác nhận RAM phiên dài.
+
+**Cập nhật 01/01/2027** · Trên `feature/maptexture`, đã [đo mốc 41a1730e](validation/performance-p0-2027-01-01/ket-qua.md), [sửa vòng đời FSM, nhãn và HUD](validation/performance-p1-2027-01-01/README.md), [giảm bộ nhớ vật liệu](validation/performance-p2-2027-01-01/README.md) và [chuẩn bị shader trước khi trao điều khiển, giảm bộ nhớ biểu tượng](validation/performance-p3-2027-01-01/README.md). Ở B1, P2 và P3 giảm tổng cộng 258,5 MiB texture. Khung đầu Windows với cache trống giảm từ 650 ms ở P2 xuống 40 ms ở P3. Còn thời gian tải dài khi chưa có cache và khung trên 50 ms trên Web. Chưa xác nhận đạt mục tiêu phiên dài hoặc có duyệt kết quả của đội. Chưa ấn định ngày phát hành.
+
+**Quyết định đầu tiên** · Đo hai tình huống riêng trước khi sửa. Nếu chỉ lần đầu boss ra đòn bị khựng, kiểm tra lúc nạp và vẽ hiệu ứng lần đầu. Nếu chơi càng lâu càng nặng, theo dõi bộ nhớ sau mỗi lượt quay về cùng phòng. Đo cả hai để tránh giảm RAM bằng cách đẩy việc tải tài nguyên vào giữa trận.
+
+## 1. Đích kiểm thử đề xuất
+
+Tạm ưu tiên bản Windows và Web vì cả hai có quy trình xuất và kiểm thử trong dự án. Chốt máy yếu nhất cần hỗ trợ, độ phân giải, nền tảng chính và trần RAM tuyệt đối sau lượt đo đầu, trước khi đánh giá bản sửa. Mốc dưới đây là mục tiêu thử nghiệm cho máy 60 Hz, chưa phải cam kết trên mọi thiết bị.
+
+| Chỉ số | Mục tiêu trên từng cảnh, từng nền tảng |
+|---|---|
+| Độ đều khung hình | Hướng đến 60 FPS, ngân sách 16,67 ms/khung. 95% số khung ≤ 18 ms, 99% ≤ 25 ms. Ghi số khung > 33,3 ms/phút và mọi khung > 50 ms. Mục tiêu 0 khung > 50 ms trong đoạn chơi, kể cả lần đầu tung chiêu. |
+| RAM đỉnh | Nếu vượt ngân sách máy đích, thử giảm ≥ 15% so với bản gốc cùng tuyến. Báo cả số MiB, phần trăm và khoảng cách tới trần RAM. Nếu đã trong ngân sách và ổn định, ưu tiên độ mượt. |
+| RAM sau nhiều lượt | Sau hai vòng làm nóng, mỗi lần về B1 đứng yên 20 giây, lấy trung vị 10 giây cuối. So trung vị ba vòng cuối với ba vòng đầu trong 10 vòng đo. Chênh tăng ≤ 5% và không có nhóm tài nguyên tăng đều theo vòng. Điều tra riêng nếu có xu hướng tăng dù chưa vượt 5%. |
+| Thời gian tải | Đo từ yêu cầu chuyển cảnh đến lúc nhận điều khiển, tách khởi động nguội và quay lại. Không để trung vị tăng quá 5% khi giảm RAM. Giữ nguyên hành vi tạm dừng và khôi phục khi tải lỗi. |
+
+## 2. Căn cứ để chọn nơi đo
+
+- **Hiệu ứng dùng chung.** Đối chiếu `ui/combat_warmup.gd` và `scenes/player/battle_vfx.gd` với kích thước PNG. Hai danh sách nạp chung có 36 PixelFX và 15 PVFX. Tổng diện tích × 4 byte/pixel tương đương **156,60 MiB** ở RGBA8 một mức. Riêng `ice/frost-nova`, `spawn/respawn-beam` và `fire/fire-ring` chiếm khoảng **55,24 MiB** theo cách tính này. Đây là ước lượng kích thước ảnh, chưa tính định dạng nhập, mipmap, bản sao hoặc tài nguyên khác. Không dùng số này làm RAM, VRAM thực đo hay dung lượng có thể thu hồi.
+- **Đòn boss mới.** Năm bộ ảnh dial, fracture, bloom, collapse và lance trong `scenes/enemies/boss_impact.gd` có tổng quy đổi 16,69 MiB riêng. Không thấy năm ID trong danh sách chuẩn bị của `ui/combat_warmup.gd`. `BattleVFX.boss_fx()` gọi bộ nạp có cache và đọc PNG/JSON khi thiếu. Cần ghi lần cache trượt và thời gian vẽ đầu tiên trước khi kết luận có khựng.
+- **Nhịp khựng định kỳ.** `levels/level_1/exploration_fog.gd::_process` quét hình ảnh mỗi 0,5 giây và gọi lưu khi dữ liệu khám phá thay đổi và bộ đếm đạt 4 giây. `scripts/autoload/game_manager.gd` lưu theo thay đổi chu kỳ hoặc mốc 15 giây khi đồng hồ hoạt động. `save_game()` sao chép dữ liệu, `scripts/autoload/save_system.gd` ghi JSON đồng bộ. Đây là mốc để đối chiếu với khung chậm.
+- **Vòng đời tài nguyên.** `ui/scene_loading.gd` yêu cầu tải cảnh mới trước khi đổi cảnh. Cần tách đỉnh bộ nhớ lúc giao nhau khỏi lượng còn giữ sau khi đã vào phòng. `scripts/scene_node_pool.gd` đã giới hạn số đối tượng dự phòng và dọn khi rời cây. `scripts/autoload/background_music.gd` nạp trước 12 tệp nhạc, tổng tệp nguồn khoảng 28,43 MiB. Chỉ xét đổi cách nạp nhạc khi có số đo bộ nhớ tương ứng.
+- **Bằng chứng cũ.** [Validation 001](../specs/001-integrate-basement-stage/validation.md) ghi ba mẫu Web ngắn tại Castle F1 với đỉnh 35,2 / 19,8 / 22,6 ms sau khi giữ hai vật liệu báo đòn. B1–B3 đã có chia cụm sương và cho phòng nghỉ. Các cảnh báo RID, ObjectDB và tài nguyên lúc thoát cần kiểm tra riêng. Chưa có bằng chứng từ đó rằng RAM tăng liên tục trong trận. [Validation 002](../specs/002-mobile-controls/validation.md) ghi mô phỏng cảm ứng, chưa đại diện máy thật.
+
+## 3. P0 · Lập đường cơ sở có thể lặp lại
+
+Lâm/Quân điều phối tuyến bản đồ, Bảo xác nhận chuỗi kỹ năng, Duy xác nhận kịch bản boss. Đề xuất mở rộng đo trong bản sao riêng dựa trên `tests/web_performance_check.gd` và `tools/check_web_performance.cjs`. Giữ nguyên các kiểm tra chức năng hiện có. Cần thống nhất người duyệt phần đo dùng chung trước khi sửa.
+
+1. Dùng Godot 4.7.2, GL Compatibility như dự án, bản release có hình ảnh và âm thanh thật. Dùng dữ liệu người dùng riêng, cùng save khởi đầu cho từng cặp trước/sau. Không chạy generator, không sửa cache gốc. Ghi commit, CPU/GPU, RAM máy, driver, trình duyệt, VSync, độ phân giải thực. Bắt đầu với 1280×720 rồi thử 1920×1080 trên cùng máy. Web giữ preset một luồng. Không lấy FPS từ chế độ fixed-fps hoặc headless.
+2. Ghi thời gian thực giữa các khung bằng đồng hồ đơn điệu, trên Web đối chiếu với requestAnimationFrame. Đánh dấu sự kiện tải, lần đầu dùng chiêu, lưu, chuyển phòng, chết và hồi sinh. Tách thời gian màn tải, phim và menu khỏi thống kê chơi nhưng vẫn tính vào đỉnh RAM toàn phiên. Không loại bỏ cú khựng ngay sau khi trả điều khiển. Phân biệt hiệu ứng dừng đòn có chủ ý với khung hình đến muộn.
+3. Windows lấy Private Bytes và Working Set mỗi giây theo PID, lấy dày hơn lúc chuyển cảnh. Web dùng một hồ sơ riêng, một tab, báo riêng bộ nhớ tiến trình trang, GPU và dung lượng bộ nhớ WebAssembly nếu đọc được. Không lấy riêng JS heap đại diện cả game. Ghi riêng VRAM nếu công cụ hỗ trợ. Ghi số node, tài nguyên, đối tượng dự phòng và số atlas duy nhất. Dùng bản có profiler để điều tra CPU/GPU, xác nhận lại trên release không gắn profiler.
+4. Chạy ba lượt độc lập cho mỗi tuyến ở cùng cấu hình, không xuất game đồng thời. Ghi trung vị từng chỉ số và lượt tệ nhất. Có ít nhất một phiên kéo dài 30 phút mỗi nền tảng. Giữ số liệu thô theo lượt, không ghi log ra đĩa từng khung. Nếu cần hỗ trợ mobile, chạy lại trên máy thật đủ lâu để kiểm tra nóng máy và tụt xung.
+
+| Tuyến | Thao tác lặp lại | Câu hỏi cần trả lời |
+|---|---|---|
+| A · Khởi động | Menu → chơi mới → B1, sau đó về menu và tiếp tục. Ghi riêng phim, tải cảnh và 10 giây đầu điều khiển. | Đỉnh RAM ở pha nào, bao nhiêu còn lại sau tải? |
+| B · Khám phá | B1–B3, đi qua cửa hai chiều, mở sương, quay lại phòng đã dọn. So đứng yên và di chuyển, mỗi đoạn 90 giây. | Khung chậm trùng quét sương, ghi save hay lúc nhiều đèn và vật thể hiện ra? |
+| C · Giao chiến | Castle F1 phòng tiệc sáu địch, nhặt vật phẩm, đổi vũ khí, tung chiêu lần đầu rồi lặp lại. Thử riêng Chronos và từng kiểu đòn mới, ngày và đêm. | Tách tải lần đầu khỏi chi phí duy trì khi nhiều hiệu ứng chồng nhau. |
+| D · Chơi lâu | Từ dữ liệu thử đã mở đường, lặp B1 → B2 → menu → tiếp tục về B1 bằng luồng chuyển cảnh thật với checkpoint B1. Thêm lượt chết/hồi sinh cố định. Kiểm tra đúng cảnh, phòng, số địch và trang bị trước khi so. | Bộ nhớ tăng theo vòng, đạt mức ổn định hay chỉ tăng ngắn khi tải? |
+
+**Đầu ra P0** · Mỗi dòng kết quả ghi bản dựng, thiết bị, tuyến, lượt, p95/p99/đỉnh ms, số khung trên 33,3 và 50 ms, RAM đỉnh/ổn định MiB, thời gian tải và sự kiện liên quan. Chọn một nguyên nhân tái hiện được để thử trước. Nếu chưa tái hiện, lấy lại tuyến và cấu hình người chơi gặp lỗi.
+
+## 4. Thứ tự thử sau khi có số đo
+
+Mỗi lần chỉ thay một yếu tố, đối chiếu với bản gốc cùng điều kiện. Thứ tự dưới đây có thể đổi theo kết quả P0. Mỗi hàng là một việc riêng, chỉ triển khai khi có dấu hiệu tương ứng và chủ sở hữu liên quan đồng ý.
+
+| Việc và người xem xét | Điều kiện và phạm vi thử | Điều kiện giữ thay đổi |
+|---|---|---|
+| P1a · Duy, Bảo và Lâm/Quân | Nếu lần đầu đòn boss trùng tải hoặc biên dịch, chuẩn bị riêng hiệu ứng của boss sắp gặp trong `ui/combat_warmup.gd` khi màn tải đang che. Dùng lại cache của `scenes/player/battle_vfx.gd`, giữ hai vật liệu báo đòn. | So lần đầu với lần lặp. Không còn khung > 50 ms do nạp đòn, không giữ thêm bộ ảnh boss ở B1, không sai thời điểm báo đòn hay sát thương. |
+| P1b · Bảo, Duy và Lâm/Quân | Nếu atlas chiếm phần lớn RAM giữ lại, thống kê theo ID, nguồn, lần dùng cuối và cảnh sở hữu. Thử chuyển từng bộ ít dùng sang nhóm theo màn/trang bị. Kiểm tra cả đổi đồ giữa phòng và hiệu ứng dùng chung với boss. Chỉ thu hồi mục thuộc phạm vi đã kết thúc cùng metadata, giữ đối tượng đang dùng. | Giảm MiB thực đo, đạt tiêu chí chơi lâu và không tái xuất hiện giật lần đầu, kể cả hồi sinh. Nếu đỉnh chỉ xuất hiện khi đổi cảnh, ưu tiên đo từng pha trong `ui/scene_loading.gd` và dọn tham chiếu cũ sau khi đổi thành công. Giữ cảnh cũ khi tải lỗi. |
+| P1c · Lâm/Quân và người phụ trách dữ liệu lưu, Bảo/Duy rà phần liên quan | Nếu khung chậm trùng save, đo riêng bước tạo dữ liệu, JSON và ghi tệp. Thử loại bản sao dư hoặc gộp yêu cầu lưu nền trùng cùng khung khi nội dung tương đương. Không trì hoãn checkpoint, nhận thưởng, chết hay rời cảnh. | Giảm đỉnh thời gian lưu. Tải lại ngay sau mỗi mốc vẫn đúng phòng, HP, vàng, đồ, sương và cờ nhiệm vụ. Giữ tương thích save cũ và cơ chế chặn xung đột. |
+| P2a · Lâm/Quân | Nếu CPU tăng đúng nhịp quét, đo `_scan_visuals` và `_update_visuals` trong `levels/level_1/exploration_fog.gd`. Thử chia lượt rà vật tĩnh. Nếu GPU tăng theo độ phân giải, đo riêng sương, nguồn sáng và lớp trong suốt trước khi giảm chi tiết trang trí. | Cải thiện p99 ở tuyến B, không lộ phòng kín, mất đạn, ẩn địch, sai camera hay giảm độ rõ vùng báo đòn. Không tự thay AI hoặc vật lý. |
+| P2b · Chủ hệ thống âm thanh và các bên liên quan | Nếu nhạc chiếm lượng RAM đáng kể, thử giữ bài đang phát và chuẩn bị bài kế tiếp theo cảnh trong `scripts/autoload/background_music.gd`. Nếu node tăng sau mỗi vòng, truy chủ sở hữu node và kiểm tra pool, tín hiệu, tween trước khi đổi giới hạn. | RAM ổn định qua 10 vòng, không ngắt nhạc, lặp sai, mất âm đầu, nhân đôi đối tượng hoặc phát sinh lỗi khi thoát. |
+
+## 5. Kiểm tra trước khi hợp nhất
+
+- Chạy lại đúng tuyến P0 trên phiên bản gốc và bản thử. Loại thay đổi nếu lợi ích nằm trong dao động giữa các lượt hoặc chuyển khựng sang thao tác khác. Ghi riêng các máy và nền tảng chưa thử.
+- Tải và cache dùng `tests/web_performance_check.tscn`, `tests/scene_loading_check.tscn`, `tests/scene_loading_suspend_check.gd`. Bản đồ dùng `tests/fog_performance_check.gd`, `tests/room_visibility_check.gd` và `tests/day_night_gameplay_check.tscn`. Đối chiếu năm lỗi ngày đêm đã ghi trước đây bằng cách chạy lại bản gốc.
+- Chiến đấu dùng `tests/combat_feel_check.tscn`, `tests/chronos_summit_check.gd` và `tests/castle_new_bosses_check.gd`. Chơi tay trong Godot các phần ảnh hưởng đến camera, di chuyển, va chạm và hồi sinh. Xác nhận hình ảnh, âm thanh và phản hồi điều khiển trong trận thực.
+- Ghi phạm vi từng thay đổi, người phụ trách, quyết định duyệt, bằng chứng trước/sau, lỗi còn lại và cách hoàn tác trong task, validation tương ứng và nhật ký dự án. Không coi việc vượt qua bài kiểm chức năng là bằng chứng đạt chỉ tiêu hiệu năng.

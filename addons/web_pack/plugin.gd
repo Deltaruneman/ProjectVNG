@@ -81,14 +81,28 @@ class WebPack extends EditorExportPlugin:
 		if image.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) != OK:
 			push_warning("Export kept original texture " + path)
 			return
+		# Only these 2K material maps use normalized mesh UVs. Keep pixel atlases intact.
+		if path.begins_with(VILLAGE) and image.get_size() == Vector2i(2048, 2048):
+			image.shrink_x2()
 		if illustration:
 			# Preserve imported atlas dimensions, edge treatment and mip levels.
 			var imported := ResourceLoader.load(path) as Texture2D
 			var settings := ConfigFile.new()
 			if imported == null or imported.get_width() <= 0 or imported.get_height() <= 0 or settings.load(path + ".import") != OK:
 				return
-			if imported.get_size() != Vector2(image.get_size()):
-				image.resize(imported.get_width(), imported.get_height(), Image.INTERPOLATE_LANCZOS)
+			# Standalone button/divine-power symbols draw at UI size. Never rescale an atlas here.
+			var size := Vector2i(imported.get_width(), imported.get_height())
+			var dir := path.get_base_dir()
+			var file := path.get_file()
+			var is_standalone_icon := (dir == "res://assets/ui/hud_symbols" and file in [
+				"back-v1.png", "check-v1.png", "close-v1.png", "reset-v1.png", "warning-v1.png"
+			]) or (dir == "res://assets/ui/divine_powers" and file in [
+				"core_of_cronos.png", "portal_of_astral.png", "core_of_orbit.png"
+			])
+			if is_standalone_icon and maxi(size.x, size.y) > 384:
+				size = Vector2i((Vector2(size) * (384.0 / maxi(size.x, size.y))).round())
+			if size != image.get_size():
+				image.resize(size.x, size.y, Image.INTERPOLATE_LANCZOS)
 			if settings.get_value("params", "process/fix_alpha_border", false):
 				image.fix_alpha_edges()
 			if settings.get_value("params", "mipmaps/generate", false):

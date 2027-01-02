@@ -92,7 +92,8 @@ func _expressions() -> void:
 		var film := Film.new()
 		film.play(stage, "expressions", null, lines)
 		await frames(2)
-		check(film._art.costume_index == slot and film._art.hero_sheet == preload("res://ui/the_unknow_visuals.gd").current_sheet(), "stage costume %d" % slot)
+		var expected_sheet := preload("res://ui/the_unknow_visuals.gd").sheet(element, 2 if evolved else 1)
+		check(film._art.hero_sheet == expected_sheet, "stage gameplay sprite %d" % slot)
 		for i in lines.size():
 			film._process(1.5)
 			if film._subtitle.visible_characters >= 0:
@@ -111,7 +112,7 @@ func _expressions() -> void:
 		magic.play(stage, "magic", null, [spell.front()])
 		await frames(2)
 		magic._process(2.0)
-		check(magic._art.costume_index == slot and magic._art.shot == "first_light", "magic costume %d" % slot)
+		check(magic._art.hero_sheet == expected_sheet and magic._art.shot == "first_light", "magic gameplay sprite %d" % slot)
 		if OS.get_cmdline_user_args().has("faces"):
 			await shot("spell-%d" % slot)
 		_click()
@@ -207,6 +208,8 @@ func _inspect(key: String) -> void:
 			shots[film.shot] = true
 			if OS.get_cmdline_user_args().has("shots"):
 				await shot(key + "-" + film.shot)
+				# Text can finish revealing during capture. Inspect it before clicking.
+				continue
 		# Advance the film clock alone so the stage and input timing remain native.
 		if is_instance_valid(film) and not film._closed:
 			if film._subtitle.visible_characters == -1 and film.since_cut > sample_time:

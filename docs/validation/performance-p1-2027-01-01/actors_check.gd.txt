@@ -1,0 +1,30 @@
+extends Node
+# Run in a private project on the real enemy scenes, without advancing combat.
+const ACTORS := {
+	"crab/barrel": "Idle", "crab/crab": "Run", "zone_crab/zone_crab": "Wander",
+	"starfish/starfish": "Run", "mushroom/mushroom": "Run"
+}
+
+func _ready() -> void:
+	if not OS.get_user_data_dir().contains("ArcanaVisualTrial-P1-"):
+		get_tree().quit(2)
+		return
+	var alternate := Node3D.new()
+	add_child(alternate)
+	var failures := 0
+	for key in ACTORS:
+		var actor := load("res://scenes/enemies/" + key + ".tscn").instantiate() as EnemyCharacter
+		actor.process_mode = PROCESS_MODE_DISABLED
+		add_child(actor)
+		var state := actor.fsm
+		var ok: bool = state.get_parent() == actor and state.default_state.name == ACTORS[key]
+		ok = ok and not actor.get_children().has(state) and actor.get_children(true).has(state)
+		actor.reparent(alternate)
+		ok = ok and is_instance_valid(state) and actor.fsm == state and state.obj == actor
+		actor.free()
+		ok = ok and not is_instance_valid(state)
+		if not ok:
+			failures += 1
+		print("ACTOR ", key, " ", ok)
+	print("ACTORS_RESULT ", ACTORS.size() - failures, "/", ACTORS.size())
+	get_tree().quit(1 if failures else 0)

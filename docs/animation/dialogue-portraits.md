@@ -14,7 +14,7 @@
 
 - Đọc mỗi bộ sáu ô từ trái sang phải, hàng trên là bình tĩnh, vui, ngạc nhiên. Hàng dưới là lo, buồn, quyết tâm. Cổ Thư thể hiện cảm xúc bằng sắc sáng, độ xòe trang sách và dải ruy băng.
 - Hai ảnh chân dung gốc nhập ở 768 × 512. Mỗi ảnh nguyên tố nhập ở 768 × 1024, hai hàng trên cho cấp tiến hóa 1, hai hàng dưới cho cấp 2. Mỗi ô 256 × 256. Các ảnh chân dung có mipmap.
-- Hai bảng nhân vật toàn thân 1254 × 1254 dùng cùng thứ tự 3 × 3. Hàng một có nguyên bản và hai cấp Lửa. Hàng hai gồm hai cấp Băng và Sét cấp 1. Hàng ba gồm Sét cấp 2 và hai cấp Gió. [StorySprites](../../dialog/story_sprites.gd) căn hình theo đế giày. Tư thế đưa tay xuất hiện khi ngạc nhiên lúc gặp Cổ Thư và khi nhận phép. Khung động di chuyển dùng sprite của Player.
+- Từ 02-01-2027, [StorySprites](../../dialog/story_sprites.gd) dùng sprite hiện tại của Player cả khi đứng, di chuyển và nhận phép. Nhân vật giơ tay ở hàng 20 khi ngạc nhiên lúc gặp Cổ Thư và khi nhận phép. Ảnh biểu cảm chỉ hiện trong khung thoại. Hai bảng toàn thân `costumes.png` và `casting.png` được giữ làm tư liệu.
 - Hai nền tỉ lệ 3:1 nhập với cạnh dài 1536 px cho cảnh thức dậy, gặp Cổ Thư và vườn. Video, cảnh hành động và bộ vẽ riêng của Space giữ hoạt ảnh có sẵn.
 
 ## Yêu cầu tạo hình bằng imagegen tích hợp

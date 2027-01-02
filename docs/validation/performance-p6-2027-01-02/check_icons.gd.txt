@@ -1,0 +1,10 @@
+extends SceneTree
+func _initialize() -> void:
+	for p in [
+		"res://assets/ui/divine_powers/core_of_cronos.png",
+		"res://assets/ui/divine_powers/portal_of_astral.png",
+		"res://assets/ui/divine_powers/core_of_orbit.png",
+	]:
+		var tex := load(p) as Texture2D
+		print("PACK_ICON ", p.get_file(), " ", tex.get_class() if tex else "NULL", " ", tex.get_size() if tex else Vector2.ZERO)
+	quit(0)

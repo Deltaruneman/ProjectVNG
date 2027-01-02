@@ -32,18 +32,28 @@ func _ready() -> void:
 	var filename: String = stage.scene_file_path.get_file()
 	if not ROOM_BUDGET.has(filename):
 		return
-	# The loader suspends stage collisions while warming up the incoming scene.
-	while is_inside_tree() and GameManager.is_changing():
+	# Draw the lit alpha material once under the opaque loader. Physics is still
+	# suspended here, so placement and floor raycasts must stay after the wait.
+	var warming: bool = stage is Stage and get_tree().paused and GameManager.is_changing() and DisplayServer.get_name() != "headless"
+	if warming:
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.mesh = _mesh(STONE[0])
+		batch.instance_count = 1
+		batch.set_instance_transform(0, Transform3D.IDENTITY)
+		var warmup := MultiMeshInstance3D.new()
+		warmup.name = "CrackWarmup"
+		warmup.multimesh = batch
+		warmup.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(warmup)
+		warmup.global_position = stage.player.global_position
+		RenderingServer.frame_post_draw.connect(warmup.queue_free, CONNECT_ONE_SHOT)
+		# Map art and deferred fog setup must finish before reading the static cells.
 		await get_tree().process_frame
+	else:
+		await _wait_for_floor()
 	if not is_inside_tree():
 		return
-	# Wait for the GridMap and its fog materials to finish updating physics.
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	if not is_inside_tree():
-		return
-	_rng.seed = hash(stage.scene_file_path)
-	_fog = stage.get_node_or_null("ExplorationFog")
 	_collect_layout(stage)
 	var room_points: Array[Dictionary] = []
 	var hall_points: Array[Dictionary] = []
@@ -64,9 +74,28 @@ func _ready() -> void:
 	for shape: CollisionShape3D in stage.find_children("Floor", "CollisionShape3D", true, false):
 		for point in _shape_points(shape):
 			room_points.append({"owner": shape.get_parent(), "point": point})
+	_room_shapes.clear()
+	if warming:
+		await _wait_for_floor()
+		if not is_inside_tree():
+			return
+	_rng.seed = hash(stage.scene_file_path)
+	_fog = stage.get_node_or_null("ExplorationFog")
 	_scatter(room_points, ROOM_BUDGET[filename])
 	_scatter(hall_points, 2 if filename == "basement_3.tscn" else 3)
 	_build_batches()
+	_avoid.clear()
+
+
+func _wait_for_floor() -> void:
+	# The loader suspends stage collisions while warming up the incoming scene.
+	while is_inside_tree() and GameManager.is_changing():
+		await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	# Wait for the GridMap and its fog materials to finish updating physics.
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 
 
 func _collect_layout(node: Node) -> void:
@@ -132,6 +161,8 @@ func _scatter(candidates: Array[Dictionary], budget: int) -> void:
 		if count >= budget:
 			return
 		var point: Vector3 = candidate.point
+		if not is_instance_valid(candidate.owner):
+			continue
 		var floor_node: Node3D = candidate.owner
 		if _avoid.any(func(a: Vector3): return absf(a.y - point.y) < 3.0 and Vector2(a.x - point.x, a.z - point.z).length_squared() < 11.56):
 			continue

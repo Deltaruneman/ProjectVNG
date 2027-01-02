@@ -48,6 +48,7 @@ const CUSTOM_SHADERS := [
 ]
 const VISUAL_SCENES := [FX.SLASH, FX.SHIELD, FX.EMBER_SLASH, FX.EMBER_RING]
 const TELEGRAPH := preload("res://scenes/enemies/castle/boss_telegraph.gd")
+const TRAIL := preload("res://ui/navigation_trail.gd")
 const SHADER_STEPS := 8 # Three custom shaders, one dash warning and four visual scenes.
 # Keys match the attack pattern in ItemCatalog and the skill IDs returned by GameManager.
 const LOADOUT_EFFECTS := {
@@ -75,6 +76,8 @@ var prepared := false
 # generated StandardMaterial3D programs when the last warning disappears.
 var _warning_material: StandardMaterial3D
 var _warning_halo: StandardMaterial3D
+var _prompt_label: Label3D
+var _overlay_sprite: Sprite3D
 var _scoped_draws: Dictionary = {}
 var _owned: Dictionary = {}
 
@@ -186,16 +189,56 @@ func prepare(stage: Stage) -> void:
 	warning.add_charge(2.0, false)
 	# Draw with the real viewport's lighting variants under the opaque loading
 	# cover. Parent outside Stage to avoid fog, actor and room registration.
+	var trail_warmup := TRAIL.create_warmup_instance()
+	if _prompt_label == null:
+		_prompt_label = Label3D.new()
+		_prompt_label.name = "WarmupPromptLabel"
+		_prompt_label.font = preload("res://ui/pixel_theme.gd").font()
+		_prompt_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_prompt_label.no_depth_test = true
+		_prompt_label.font_size = 32
+		_prompt_label.outline_size = 8
+		_prompt_label.text = "F"
+		_prompt_label.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_prompt_label, false, Node.INTERNAL_MODE_BACK)
+	if _overlay_sprite == null:
+		# Matches MentorGuide/FlyingBook (unshaded nearest billboard with no_depth_test).
+		_overlay_sprite = Sprite3D.new()
+		_overlay_sprite.name = "WarmupOverlaySprite"
+		_overlay_sprite.texture = TRAIL.SHEET
+		_overlay_sprite.pixel_size = 0.005
+		_overlay_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_overlay_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		_overlay_sprite.shaded = false
+		_overlay_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		_overlay_sprite.no_depth_test = true
+		_overlay_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_overlay_sprite, false, Node.INTERNAL_MODE_BACK)
 	var main_camera := get_viewport().get_camera_3d()
 	if main_camera != null and get_tree().paused:
+		var focus_pos := main_camera.project_position(get_viewport().get_visible_rect().get_center(), 5.0)
 		add_child(warning)
-		warning.global_position = main_camera.project_position(get_viewport().get_visible_rect().get_center(), 5.0)
+		warning.global_position = focus_pos
+		add_child(trail_warmup)
+		trail_warmup.global_position = focus_pos
+		_prompt_label.global_position = focus_pos
+		_overlay_sprite.global_position = focus_pos
 	else:
 		viewport.add_child(warning)
+		viewport.add_child(trail_warmup)
+		_prompt_label.global_position = Vector3.ZERO
+		_overlay_sprite.global_position = Vector3.ZERO
+	_prompt_label.visible = true
+	_overlay_sprite.visible = true
 	await RenderingServer.frame_post_draw
 	_warning_material = warning.material_override as StandardMaterial3D
 	_warning_halo = warning._glow.material_override as StandardMaterial3D
+	# Keep both warmed overlay nodes hidden in tree so their generated
+	# StandardMaterial3D keys stay referenced and WebGL never recompiles them on arrival.
+	_prompt_label.visible = false
+	_overlay_sprite.visible = false
 	warning.queue_free()
+	trail_warmup.queue_free()
 	completed += 1
 	progressed.emit(completed, total)
 	# Use the already-cached combat atlas; no additional large sheet is pinned.

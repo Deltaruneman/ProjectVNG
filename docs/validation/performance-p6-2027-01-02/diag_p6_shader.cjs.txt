@@ -1,0 +1,125 @@
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const {spawn} = require('node:child_process');
+const [trial, name, edge] = process.argv.slice(2);
+const log = path.join(trial, name + '.log');
+const profile = path.resolve(trial, name + '-edge');
+fs.rmSync(profile, {recursive: true, force: true});
+fs.mkdirSync(profile, {recursive: true});
+const root = path.join(trial, 'web');
+const hook = `<script>
+(() => {
+  const lines = [];
+  const gl = WebGL2RenderingContext.prototype;
+  const seen = new Map();
+  let phase = 'boot';
+  const origSource = gl.shaderSource;
+  gl.shaderSource = function(shader, text) {
+    if (text.length >= 90000 && text.length <= 90500) {
+      // Extract the user shader body after the built-in header (around #ifdef VERTEX_SHADER / #ifdef FRAGMENT_SHADER or void vertex/fragment)
+      const vi = text.indexOf('void vertex_shader');
+      const fi = text.indexOf('void fragment_shader');
+      const snippet = (vi >= 0 ? text.slice(vi, vi + 900) : '') + ' ||| ' + (fi >= 0 ? text.slice(fi, fi + 900) : '');
+      const hasVertex = text.indexOf('#define VERTEX_SHADER') >= 0 || text.indexOf('gl_Position') >= 0;
+      const key = text.length + ':' + snippet;
+      const prev = seen.get(key);
+      if (phase === 'b1_f1' || !prev) {
+        if (!prev) seen.set(key, phase);
+        if (phase === 'b1_f1' && text.length === 90339) {
+          // Dump all differences from earlier 90339 shaders
+          lines.push('B1_F1_SHADER len=' + text.length + ' isVert=' + hasVertex + ' seenBefore=' + (prev || 'NO'));
+          lines.push('B1_F1_SNIP ' + snippet.replace(/\\s+/g, ' '));
+          // Also check render modes / defines / samplers
+          const samplers = text.match(/uniform sampler2D [^;]+;/g) || [];
+          const modes = text.match(/#(define|undef) [A-Z0-9_]+/g) || [];
+          lines.push('B1_F1_SAMPLERS ' + JSON.stringify(samplers.slice(0, 12)));
+          // Compare against the last pre-b1 90339
+          if (window._lastPre90339) {
+            const a = window._lastPre90339.split('\\n');
+            const b = text.split('\\n');
+            const diffs = [];
+            for (let i = 0; i < Math.max(a.length, b.length); i++) {
+              if (a[i] !== b[i]) diffs.push(i + ': -' + (a[i] || '') + ' +' + (b[i] || ''));
+              if (diffs.length >= 25) break;
+            }
+            lines.push('DIFF_VS_PRE90339 ' + JSON.stringify(diffs));
+          }
+          // Check all stored pre-b1 90339s
+          if (window._allPre90339) {
+            let exact = 0;
+            for (const s of window._allPre90339) if (s === text) exact++;
+            lines.push('EXACT_MATCH_IN_PRE90339=' + exact + ' totalPre=' + window._allPre90339.length);
+          }
+        }
+        if (phase !== 'b1_f1' && text.length === 90339) {
+          window._lastPre90339 = text;
+          (window._allPre90339 ||= []).push(text);
+        }
+      }
+    }
+    return origSource.apply(this, arguments);
+  };
+  let b1Frames = 0;
+  function raf() {
+    if (phase === 'b1_f1') {
+      b1Frames++;
+      if (b1Frames > 2) phase = 'b1_later';
+    }
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+  for (const kind of ['log', 'error', 'warn']) {
+    const orig = console[kind];
+    console[kind] = (...parts) => {
+      orig(...parts);
+      const line = parts.join(' ');
+      if (line.startsWith('P0 ')) {
+        lines.push(line);
+        const ev = JSON.parse(line.slice(3));
+        if (ev.label === 'load_b1') { phase = 'b1_f1'; b1Frames = 0; }
+        if (ev.label === 'entry' || ev.label === 'failed') {
+          fetch('/result', {method: 'POST', body: lines.join('\\n') + '\\n'});
+        }
+      }
+    };
+  }
+})();
+</script>`;
+let child;
+function finish(status) {
+  clearTimeout(timer);
+  server.close();
+  server.closeAllConnections();
+  if (child && child.exitCode === null) child.kill();
+  process.exitCode = status;
+}
+const server = http.createServer((req, res) => {
+  if (req.url === '/result' && req.method === 'POST') {
+    let text = '';
+    req.setEncoding('utf8');
+    req.on('data', c => text += c);
+    req.on('end', () => {
+      fs.writeFileSync(log, text);
+      res.writeHead(204).end();
+      finish(0);
+    });
+    return;
+  }
+  const file = req.url === '/' ? 'index.html' : req.url.slice(1);
+  if (!/^index[.a-z0-9_-]+$/.test(file) || !fs.existsSync(path.join(root, file))) {
+    res.writeHead(404).end(); return;
+  }
+  const types = {'.html':'text/html','.js':'application/javascript','.wasm':'application/wasm','.png':'image/png'};
+  res.writeHead(200, {'Content-Type': types[path.extname(file)] || 'application/octet-stream'});
+  if (file === 'index.html') res.end(fs.readFileSync(path.join(root, file), 'utf8').replace('</head>', hook + '</head>'));
+  else fs.createReadStream(path.join(root, file)).pipe(res);
+});
+const timer = setTimeout(() => finish(2), 180000);
+server.listen(0, '127.0.0.1', () => {
+  child = spawn(edge, ['--headless=new','--no-first-run','--disable-extensions','--disable-background-networking',
+    '--no-default-browser-check','--autoplay-policy=no-user-gesture-required','--use-angle=d3d11',
+    '--force-device-scale-factor=1','--window-size=1280,720','--user-data-dir=' + profile,
+    'http://127.0.0.1:' + server.address().port + '/'], {windowsHide: true, stdio: 'ignore'});
+  child.once('error', () => finish(1));
+});

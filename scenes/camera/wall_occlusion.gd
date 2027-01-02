@@ -6,11 +6,35 @@ const RESTORE_SPEED := 5.0
 var rig: Node3D
 var _grids: Dictionary = {}
 var _meshes: Dictionary = {}
-var _scan_timer := 0.0
+var _scan_dirty := true
 var _fade_was_enabled := false
+var _last_scan_fade := false
 
 func _ready() -> void:
 	process_physics_priority = 110
+	get_tree().node_added.connect(_on_node_added)
+	if not get_tree().paused or not GameManager.is_changing():
+		return
+	if not is_instance_valid(rig) or not rig.waist_high_dungeon_walls:
+		return
+	# Wait for map art and deferred fog setup, while the loader still covers the stage.
+	await get_tree().process_frame
+	if not is_inside_tree() or not get_tree().paused or not GameManager.is_changing():
+		return
+	if not is_instance_valid(rig) or not is_instance_valid(rig.target):
+		return
+	if not rig.is_physics_processing() or not rig.camera.is_current() or rig.wall_occlusion_fade_enabled:
+		return
+	_scan()
+	for map: GridMap in _grids:
+		if map.name == &"Wall":
+			_update_grid(map, rig.camera.global_position, [], 0.0)
+
+func _on_node_added(node: Node) -> void:
+	if node is GridMap:
+		_scan_dirty = true
+	elif is_instance_valid(rig) and rig.wall_occlusion_fade_enabled and node is MeshInstance3D and not node.has_meta("camera_wall_visual"):
+		_scan_dirty = true
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(rig) or not is_instance_valid(rig.target):
@@ -20,9 +44,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if get_tree().paused:
 		return
-	_scan_timer -= delta
-	if _scan_timer <= 0.0:
-		_scan_timer = 0.25
+	if _scan_dirty or _last_scan_fade != rig.wall_occlusion_fade_enabled:
 		_scan()
 	var camera: Camera3D = rig.camera
 	var anchors: Array[Vector3] = []
@@ -54,6 +76,8 @@ func _physics_process(delta: float) -> void:
 		_apply_alpha(mesh, entry, entry.blend)
 
 func _scan() -> void:
+	_scan_dirty = false
+	_last_scan_fade = rig.wall_occlusion_fade_enabled
 	var root := rig.get_parent()
 	for candidate: Node in root.find_children("*", "GridMap", true, false):
 		var map := candidate as GridMap
@@ -127,7 +151,7 @@ func _update_grid(map: GridMap, origin: Vector3, anchors: Array[Vector3], delta:
 	var cells: Array[Vector3i] = []
 	var signature: int = state.signature
 	if state.poll <= 0.0:
-		state.poll = 0.1
+		state.poll = 0.1 if (update_fade or state.signature == 0) else 1.0
 		cells = map.get_used_cells()
 		signature = hash(cells)
 	if state.signature != signature:
@@ -272,6 +296,8 @@ func restore() -> void:
 			_apply_alpha(mesh, entry, 0.0)
 
 func _exit_tree() -> void:
+	if get_tree().node_added.is_connected(_on_node_added):
+		get_tree().node_added.disconnect(_on_node_added)
 	restore()
 	for state: Dictionary in _grids.values():
 		if is_instance_valid(state.visuals):

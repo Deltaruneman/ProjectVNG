@@ -1,0 +1,358 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)
+
+Godot_v4.7.2-stable_win64_console.exe : WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - 
+ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+At line:24 char:5
++     & $godot @allArgs > $log 2>&1
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: res://...XBattleSlash.gd:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - 
+ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - 
+ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 
+- ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 
+- ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 
+- ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 
+- ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 
+- ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+PASS device-specific fresh render scale
+PASS 2D HUD retains native resolution
+PASS fresh device render scale applied to viewport
+PERF device_mobile=false default_render_scale=1.0 applied_render_scale=1.0
+PASS save explicit render preference
+PASS saved render preference survives mobile defaults
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS loading releases pause and cover
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS scene transition completes
+PERF entry_ms=44723 warmup_steps=83
+PASS combat warmup completes before gameplay
+PASS B1 prepares common and configured wave effects once
+PASS cached before gameplay probe: bosses/reaper-scythe-wave
+PASS cached before gameplay probe: bosses/reaper-void-spikes
+PASS cached before gameplay probe: pickups/gold-coin
+PASS cached before gameplay probe: pickups/gold-burst
+PASS cached before gameplay probe: pickups/exp-orb
+PASS cached before gameplay probe: melee/enemy-cleave
+PASS cached before gameplay probe: ui/skill-select
+PASS cached before gameplay probe: ui/skill-upgrade
+PASS cached before gameplay probe: explosions/plasma-explosion
+PASS starter B1 skips heavy weapon and B2 bosses
+PASS all preparation happens paused behind visible loading cover
+PASS temporary render viewport freed
+PASS attacks own their animated material
+PASS cached frames reused: pickups/exp-orb
+PERF cached_us=17 effect=pickups/exp-orb
+PASS cached frames reused: pickups/gold-coin
+PERF cached_us=3 effect=pickups/gold-coin
+PASS cached frames reused: pickups/gold-burst
+PERF cached_us=7 effect=pickups/gold-burst
+PASS cached frames reused: melee/enemy-cleave
+PERF cached_us=3 effect=melee/enemy-cleave
+PASS cached frames reused: ui/skill-select
+PERF cached_us=3 effect=ui/skill-select
+PASS cached frames reused: ui/skill-upgrade
+PERF cached_us=6 effect=ui/skill-upgrade
+PASS cached frames reused: explosions/plasma-explosion
+PERF cached_us=4 effect=explosions/plasma-explosion
+PASS cached frames reused: melee/sword-slash
+PERF cached_us=2 effect=melee/sword-slash
+PASS cached frames reused: melee/spear-sweep
+PERF cached_us=4 effect=melee/spear-sweep
+PASS cached frames reused: nature/leaf-storm
+PERF cached_us=3 effect=nature/leaf-storm
+PASS cached frames reused: fire/fire-ring
+PERF cached_us=4 effect=fire/fire-ring
+PASS cached frames reused: arcane/mana-burst
+PERF cached_us=4 effect=arcane/mana-burst
+PASS cached frames reused: ice/frost-breath
+PERF cached_us=3 effect=ice/frost-breath
+PASS cached frames reused: ice/snowflake-burst
+PERF cached_us=3 effect=ice/snowflake-burst
+PASS cached frames reused: lightning/zap-hit
+PERF cached_us=3 effect=lightning/zap-hit
+PASS cached frames reused: lightning/lightning-strike
+PERF cached_us=3 effect=lightning/lightning-strike
+PASS cached frames reused: lightning/thunderclap
+PERF cached_us=2 effect=lightning/thunderclap
+PASS cached frames reused: impacts/hit-spark
+PERF cached_us=3 effect=impacts/hit-spark
+PASS cached frames reused: impacts/impact-frame
+PERF cached_us=3 effect=impacts/impact-frame
+PASS cached frames reused: impacts/parry
+PERF cached_us=3 effect=impacts/parry
+PASS cached frames reused: spawn/poof
+PERF cached_us=2 effect=spawn/poof
+PASS cached frames reused: spawn/soul-rise
+PERF cached_us=2 effect=spawn/soul-rise
+PASS cached frames reused: spawn/respawn-beam
+PERF cached_us=2 effect=spawn/respawn-beam
+PASS cached frames reused: pickups/collect-burst
+PERF cached_us=2 effect=pickups/collect-burst
+PASS cached frames reused: arcane/spell-charge
+PERF cached_us=1 effect=arcane/spell-charge
+PASS cached frames reused: arcane/rune-shield
+PERF cached_us=4 effect=arcane/rune-shield
+PASS cached frames reused: arcane/rune-ground
+PERF cached_us=3 effect=arcane/rune-ground
+PASS cached frames reused: arcane/rune-shield-perfect
+PERF cached_us=3 effect=arcane/rune-shield-perfect
+PASS cached frames reused: arcane/rune-shield-break
+PERF cached_us=3 effect=arcane/rune-shield-break
+PASS cached frames reused: ice/frost-nova
+PERF cached_us=2 effect=ice/frost-nova
+PASS cached frames reused: lightning/electrified
+PERF cached_us=2 effect=lightning/electrified
+PASS cached frames reused: status/slowed
+PERF cached_us=3 effect=status/slowed
+PASS cached frames reused: projectiles/orb-white
+PERF cached_us=3 effect=projectiles/orb-white
+PASS cached frames reused: projectiles/orb-fire
+PERF cached_us=2 effect=projectiles/orb-fire
+PASS cached frames reused: projectiles/orb-ice
+PERF cached_us=2 effect=projectiles/orb-ice
+PASS cached frames reused: projectiles/orb-lightning
+PERF cached_us=3 effect=projectiles/orb-lightning
+PASS cached frames reused: smoke/dash-dust
+PERF cached_us=7 effect=smoke/dash-dust
+PASS cached frames reused: status/burning-aura
+PERF cached_us=3 effect=status/burning-aura
+PASS cached frames reused: status/frozen-chill
+PERF cached_us=9 effect=status/frozen-chill
+PASS cached frames reused: ice/freeze-encase
+PERF cached_us=4 effect=ice/freeze-encase
+PASS cached frames reused: wind/wind-blade
+PERF cached_us=3 effect=wind/wind-blade
+PASS cached frames reused: wind/whirlwind
+PERF cached_us=3 effect=wind/whirlwind
+PASS cached frames reused: wind/wind-gust
+PERF cached_us=3 effect=wind/wind-gust
+PASS cached frames reused: explosions/fire-nova
+PERF cached_us=3 effect=explosions/fire-nova
+PASS cached frames reused: fire/lava-burst
+PERF cached_us=2 effect=fire/lava-burst
+PASS cached frames reused: fire/fire-pillar
+PERF cached_us=3 effect=fire/fire-pillar
+PASS cached frames reused: fire/meteor-strike
+PERF cached_us=3 effect=fire/meteor-strike
+PASS cached frames reused: ice/ice-spike
+PERF cached_us=3 effect=ice/ice-spike
+PASS cached frames reused: lightning/static-burst
+PERF cached_us=2 effect=lightning/static-burst
+PASS cached frames reused: lightning/lightning-strike
+PERF cached_us=3 effect=lightning/lightning-strike
+PASS cached frames reused: impacts/shockwave-ring
+PERF cached_us=3 effect=impacts/shockwave-ring
+PERF combat_texture_rgba_estimate_bytes=164207744
+PASS cached audio reused: Attacks/Sword Attacks Hits and Blocks/Sword Attack 1.ogg
+PASS cached audio reused: Attacks/Sword Attacks Hits and Blocks/Sword Attack 2.ogg
+PASS cached audio reused: Attacks/Sword Attacks Hits and Blocks/Sword Attack 3.ogg
+PASS cached audio reused: Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 1.ogg
+PASS cached audio reused: Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 2.ogg
+PASS cached audio reused: Attacks/Sword Attacks Hits and Blocks/Sword Impact Hit 3.ogg
+PASS cached audio reused: Attacks/Sword Attacks Hits and Blocks/Sword Parry 1.ogg
+PASS cached audio reused: Attacks/Sword Attacks Hits and Blocks/Sword Blocked 1.ogg
+PASS cached audio reused: Chopping and Mining/chop 1.ogg
+PASS cached audio reused: Spells/Spell Impact 1.ogg
+PASS cached audio reused: Spells/Spell Impact 2.ogg
+PASS cached audio reused: Spells/Spell Impact 3.ogg
+PASS cached audio reused: Spells/Fireball 1.ogg
+PASS cached audio reused: Spells/Fireball 3.ogg
+PASS cached audio reused: Spells/Firespray 1.ogg
+PASS cached audio reused: Spells/Ice Throw 1.ogg
+PASS cached audio reused: Spells/Ice Freeze 1.ogg
+PASS cached audio reused: Spells/Ice Wall 1.ogg
+PASS cached audio reused: Attacks/Sword Attacks Hits and Blocks/Sword Unsheath 2.ogg
+PASS cached audio reused: Spells/Wave Attack 1.ogg
+PASS cached audio reused: Spells/Rock Meteor Swarm 1.ogg
+PASS cached audio reused: Spells/Ice Barrage 1.ogg
+PERF burst=pickups/gold-burst attempt=1 setup_us=818 frame_us=18223
+PERF burst=pickups/gold-burst attempt=2 setup_us=388 frame_us=27760
+PERF hud_600_refresh_us=63774 style_changes=0
+PASS idle HUD emits no redundant StyleBox changes
+PASS idle HUD retains rage readiness
+PASS pressed style updates immediately
+PASS released style updates immediately
+Player: changing from state Idle to Dash
+PERF pickups=0 spawn_us=1722 coins_us=56534 orb_us=16036 frame_us=129129
+PASS eight coins and one orb award exactly once
+PASS gold and inventory observers receive each pickup
+PASS only EXP notifies skill observers
+PASS pickup balance persisted
+PASS collected areas removed
+Player: changing from state Dash to Idle
+PERF pickups=1 spawn_us=1153 coins_us=53271 orb_us=10118 frame_us=85699
+PASS eight coins and one orb award exactly once
+PASS gold and inventory observers receive each pickup
+PASS only EXP notifies skill observers
+PASS pickup balance persisted
+PASS collected areas removed
+PASS named gold cannot be awarded twice
+PASS gold-only save persists amount and claim immediately
+PERF sound=level_up prepare_us=28
+PASS feedback stream cached: level_up
+PERF sound=checkpoint_save prepare_us=23
+PASS feedback stream cached: checkpoint_save
+PERF sound=upgrade prepare_us=22
+PASS feedback stream cached: upgrade
+PERF sound=cooldown_ready prepare_us=20
+PASS feedback stream cached: cooldown_ready
+PERF sound=heal prepare_us=26
+PASS feedback stream cached: heal
+PASS bounded voice pool available
+PASS shared sound prepared: coin_pickup
+PASS shared sound prepared: pickup
+PASS shared sound prepared: level_up
+PASS shared sound prepared: heal
+PASS shared sound prepared: cooldown_ready
+PASS shared sound prepared: upgrade
+PASS shared sound prepared: checkpoint_save
+PASS shared sound prepared: footstep_stone
+PASS shared sound prepared: footstep_dirt
+PASS shared sound prepared: equip
+PASS shared sound prepared: error
+PASS overlapping pickup cues occupy distinct voices
+PASS first pickup retains requested volume
+PASS only Web attenuates stacked pickup sounds
+PASS overflow uses transient audio player
+PASS overflow player reclaimed
+PASS idle voice reused with new cue and gain
+PASS visible hit creates a label
+PASS expired hit leaves the scene
+PASS healing reuses hit label without critical state
+PASS same-frame burst keeps newest labels within cap
+PASS pooled shot disarms immediately and only once
+PASS retired shot detached and source cleared
+PASS reuse restores monitoring and lifetime
+PASS reflected pooled shot travels back and resists melee
+PASS reflected shot cannot enter the spare list
+PASS timeout returns ordinary shot
+PASS scene exit frees spare bodies
+PASS cleave replays from frame zero with fresh tint
+PASS new environmental light registered once
+PASS light removed without full stage rescan
+PASS flicker volume keeps player area and skips distant decorations
+PASS loading releases pause and cover
+PASS scene transition completes
+PASS return to title skips combat preparation
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS loading releases pause and cover
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS scene transition completes
+PASS repeat entry reuses prepared combat resources
+PASS both warning materials kept through title and reentry
+PASS same voice pool after title and reentry
+PASS equip meteor weapon
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS loading releases pause and cover
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS scene transition completes
+PASS B2 cache populated: fire/magma-sigil
+PASS B2 cache populated: fire/meteor
+PASS B2 cache populated: fire/fire-charge
+PASS B2 cache populated: fire/flame-pillar
+PASS B2 cache populated: bosses/necro-skull-bolt
+PASS B2 cache populated: bosses/necro-soul-nova
+PASS B2 cache populated: bosses/slime-magma-wave
+PASS B2 cache populated: fire/fireball
+PASS only new effects drawn under paused cover, shared sigil deduplicated
+PASS B1-only cache pair released: bosses/reaper-scythe-wave
+PASS B1-only cache pair released: bosses/reaper-void-spikes
+PASS inactive staff explosion excluded
+PASS global cache identity preserved
+PASS incremental viewport freed
+Player: changing from state Fall to Idle
+PERF burst=fire/meteor attempt=1 setup_us=1072 frame_us=20920
+PERF burst=fire/meteor attempt=2 setup_us=786 frame_us=21958
+PERF burst=fire/flame-pillar attempt=1 setup_us=1078 frame_us=22846
+PERF burst=fire/flame-pillar attempt=2 setup_us=1032 frame_us=18816
+PASS B2 running before failed transition
+WARNING: Scene loading failed: res://icon.svg
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _fail (res://ui/scene_loading.gd:250)
+       [1] _load (res://ui/scene_loading.gd:210)
+PASS invalid scene retains paused outgoing stage
+PASS failure return releases pause and transition lock
+WEB_PERFORMANCE_RESULT 177/177
+WARNING: 18 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

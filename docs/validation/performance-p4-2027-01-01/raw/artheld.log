@@ -1,0 +1,148 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)
+
+ART_MEM retain_costumes 339848134 ["costumes"]
+ART_MEM retain_casting 348232206 ["costumes", "casting"]
+ART_MEM retain_forest_path 354521250 ["forest_path", "costumes", "casting"]
+ART_MEM retain_crypt 360810294 ["forest_path", "crypt", "costumes", "casting"]
+ART_MEM start 360810294 ["forest_path", "crypt", "costumes", "casting"]
+ART_FRAME story_sprites 0 2693251335 19233
+ART_FRAME story_sprites 1 3189224486 12076
+ART_FRAME story_sprites 2 1299322309 11853
+ART_FRAME story_sprites 3 2146021254 11034
+ART_FRAME story_sprites 4 3508671658 9291
+ART_FRAME story_sprites 5 3967144057 26088
+ART_FRAME story_sprites 6 3961785621 18409
+ART_FRAME story_sprites 7 1038132757 5915
+ART_FRAME story_sprites 8 1061352803 3945
+ART_FRAME story_sprites 9 866868367 14993
+ART_FRAME story_sprites 10 588933431 5249
+ART_FRAME story_sprites 11 4073688042 20223
+ART_FRAME story_sprites 12 3239556318 8547
+ART_FRAME story_sprites 13 2767892705 5309
+ART_FRAME story_sprites 14 2118146277 13450
+ART_FRAME story_sprites 15 1047747494 7502
+ART_FRAME story_sprites 16 2979877154 14719
+ART_FRAME story_sprites 17 4201829194 14332
+ART_FRAME story_sprites 18 246791978 3773
+ART_FRAME story_sprites 19 2118146277 14072
+ART_FRAME story_sprites 20 420148846 5482
+ART_FRAME story_sprites 21 794837729 19733
+ART_FRAME story_sprites 22 2852776225 13698
+ART_FRAME story_sprites 23 3805060054 12493
+ART_FRAME story_sprites 24 3523983617 14451
+ART_FRAME story_sprites 25 2667735633 13477
+ART_FRAME story_sprites 26 3291935085 16621
+ART_FRAME story_sprites 27 93687557 7111
+ART_FRAME story_sprites 28 2980930182 30039
+ART_FRAME story_sprites 29 4291798652 4230
+ART_FRAME story_sprites 30 2498094272 14802
+ART_FRAME story_sprites 31 2880978455 12557
+ART_FRAME story_sprites 32 1850923506 14428
+ART_FRAME story_sprites 33 2985897345 2649
+ART_FRAME story_sprites 34 2113632705 15138
+ART_FRAME story_sprites 35 3345554545 16493
+ART_FRAME story_sprites 36 876053028 12062
+ART_FRAME story_sprites 37 3892719942 7542
+ART_FRAME story_sprites 38 2408628017 15229
+ART_MEM story_sprites 373696628 ["forest_path", "crypt", "orchard", "awakening_hall", "summit", "costumes", "casting"]
+ART_MEM story_sprites_freed 361116128 ["forest_path", "crypt", "costumes", "casting"]
+ART_FRAME chapter_art waking 2847070596 22436
+ART_FRAME chapter_art first_meeting 2421468452 7893
+ART_FRAME chapter_art first_magic 41768173 8815
+ART_FRAME chapter_art first_light 866090545 18598
+ART_FRAME chapter_art garden_memory 2757022975 19702
+ART_FRAME chapter_art guard 4290582410 10480
+ART_FRAME chapter_art scythe 92878208 33140
+ART_FRAME chapter_art night 1063637358 13472
+ART_FRAME chapter_art knock 2761878158 5343
+ART_FRAME chapter_art ladder 1018038545 17074
+ART_FRAME chapter_art brothers 3025313932 14227
+ART_FRAME chapter_art dodge 2460302113 11350
+ART_FRAME chapter_art mage 1157008220 18392
+ART_FRAME chapter_art stone 3689371176 34527
+ART_FRAME chapter_art web 241470068 4567
+ART_FRAME chapter_art fairy 838004073 15346
+ART_FRAME chapter_art beam 2025834375 13080
+ART_FRAME chapter_art cabbage 2087120621 7829
+ART_FRAME chapter_art garden 243735460 2411
+ART_FRAME chapter_art bread 4181622244 15655
+ART_FRAME chapter_art table 1152824945 13436
+ART_FRAME chapter_art still 1213273900 14881
+ART_FRAME chapter_art watch 3962723146 14053
+ART_FRAME chapter_art lift 459638458 16732
+ART_FRAME chapter_art pull 2280074958 7854
+ART_FRAME chapter_art latch 2511329412 2771
+ART_FRAME chapter_art hinge 4145517137 15353
+ART_FRAME chapter_art blueprint 3074664325 14911
+ART_FRAME chapter_art bridge 2495800485 9305
+ART_FRAME chapter_art reach 1765893354 19883
+ART_FRAME chapter_art stop 1920063710 12658
+ART_FRAME chapter_art release 265480473 10314
+ART_FRAME chapter_art lever 3245761000 20337
+ART_FRAME chapter_art loop 1287585292 11993
+ART_FRAME chapter_art close 3622759221 7076
+ART_FRAME chapter_art core 3901227233 13577
+ART_FRAME chapter_art chalk 411137733 25302
+ART_FRAME chapter_art hold 3954152200 9166
+ART_FRAME chapter_art tremor 3954152200 6124
+ART_FRAME chapter_art bell 1970315176 18894
+ART_FRAME chapter_art open_hand 1179440178 11828
+ART_FRAME chapter_art relief 2039699363 18398
+ART_FRAME chapter_art promise 2716094479 14588
+ART_FRAME chapter_art return 3985520489 11313
+ART_FRAME chapter_art bearers 1032991016 14949
+ART_FRAME chapter_art orbit 4135945587 10397
+ART_FRAME chapter_art wall 2599435854 19404
+ART_MEM chapter_art 401720694 ["forest_path", "crypt", "orchard", "awakening_hall", "summit", "costumes", "casting", "void_halls"]
+ART_MEM chapter_art_freed 361116128 ["forest_path", "crypt", "costumes", "casting"]
+ART_FRAME void_art fourth_plate 2467687072 22479
+ART_FRAME void_art threshold 1601760737 8950
+ART_FRAME void_art landing 1318236444 4487
+ART_FRAME void_art confess 4194029299 14099
+ART_FRAME void_art vow 227438610 17203
+ART_FRAME void_art snap 158799010 14264
+ART_FRAME void_art absorb 589122594 12204
+ART_FRAME void_art scribe 179860553 28542
+ART_FRAME void_art echo 2737016502 35233
+ART_FRAME void_art snatch 1502031056 29207
+ART_FRAME void_art roll 4038159882 7577
+ART_FRAME void_art register 4038159882 14475
+ART_FRAME void_art blank_tag 2622859107 15853
+ART_FRAME void_art cut 3631998403 13922
+ART_FRAME void_art stamp 3742384713 11013
+ART_FRAME void_art stairs 3523873657 9298
+ART_FRAME void_art masks 862711734 7421
+ART_FRAME void_art empty_armor 2114361296 3449
+ART_FRAME void_art lost_name 1633176784 14372
+ART_FRAME void_art answer 2836160615 12487
+ART_FRAME void_art fourth_seal 275342488 9069
+ART_FRAME void_art ruin 2418761988 6190
+ART_FRAME void_art forest_call 1344006401 14239
+ART_FRAME void_art reverse 2297916204 26041
+ART_FRAME void_art folio 1345267951 17332
+ART_FRAME void_art palm 75490670 9445
+ART_FRAME void_art blackout 3972709491 14644
+ART_MEM void_art 395968802 ["forest_path", "crypt", "orchard", "costumes", "casting", "pact_scribe", "pact_folio", "void_halls", "void_knight"]
+ART_MEM void_art_freed 361378272 ["forest_path", "crypt", "costumes", "casting"]
+ART_FRAME ending_art bridge 1811498317 32673
+ART_FRAME ending_art release 1309946127 13154
+ART_FRAME ending_art open_hand 2151052569 25368
+ART_FRAME ending_art promise 2753940898 17669
+ART_FRAME ending_art table 2570477855 22538
+ART_FRAME ending_art starport 3372981280 2540
+ART_FRAME ending_art guardian 34888878 16959
+ART_FRAME ending_art god 1449857867 11032
+ART_FRAME ending_art seal 988646122 15703
+ART_FRAME ending_art escape 3928549098 15111
+ART_FRAME ending_art tear 852323788 15247
+ART_FRAME ending_art again 2052590131 6927
+ART_FRAME ending_art friends 3248224603 15394
+ART_FRAME ending_art ashes 1576395 15610
+ART_FRAME ending_art knock 2317713167 23915
+ART_FRAME ending_art answer 2072816199 13168
+ART_FRAME ending_art drawing 2552536895 12823
+ART_FRAME ending_art signature 3576396824 7831
+ART_MEM ending_art 388245602 ["forest_path", "crypt", "orchard", "summit", "costumes", "casting", "pact_folio"]
+ART_MEM ending_art_freed 361684106 ["forest_path", "crypt", "costumes", "casting"]
+ART_END 131

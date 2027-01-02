@@ -1,0 +1,42 @@
+-- navtrace --
+TRACE before M 0 visible=false paused=true talking=true film=true action=true
+FAIL M expands Space chart 0
+TRACE after dialogue 0 visible=false expanded=false talking=true paused=true
+PASS dialogue hides and closes Space chart 0
+FAIL Space chart restores 0
+TRACE before M 1 visible=true paused=false talking=false film=false action=true
+PASS M expands Space chart 1
+TRACE after dialogue 1 visible=false expanded=false talking=true paused=false
+PASS dialogue hides and closes Space chart 1
+PASS Space chart restores 1
+TRACE before M 2 visible=true paused=false talking=false film=false action=true
+PASS M expands Space chart 2
+TRACE after dialogue 2 visible=false expanded=false talking=true paused=false
+PASS dialogue hides and closes Space chart 2
+PASS Space chart restores 2
+NAVIGATION_RESULT 59/61 FAILURES=2
+-- navfix --
+PASS arrival hides Space chart
+PASS skip restores Space chart before M
+PASS M expands Space chart 0
+PASS dialogue hides and closes Space chart 0
+PASS Space chart restores 0
+PASS M expands Space chart 1
+PASS dialogue hides and closes Space chart 1
+PASS Space chart restores 1
+PASS M expands Space chart 2
+PASS dialogue hides and closes Space chart 2
+PASS Space chart restores 2
+NAVIGATION_RESULT 63/63 FAILURES=0
+-- chapter --
+CHAPTER_FILM_RESULT 175/175
+-- hero --
+THE_UNKNOWN_UI_RESULT 122/122 FAILURES=0
+-- newchapter-timeout --
+FAIL travel timeout garden
+-- newchapter --
+PASS garden_arrival owns input
+PASS garden_arrival every subtitle fits
+PASS skip restores controls, escape=true
+PASS skip restores controls, escape=false
+CHAPTER_FILM_RESULT 175/175

@@ -16,6 +16,11 @@ var _route_lead := 3.0
 var _rooms: Array[BasementRoom] = []
 var _active_encounter: BasementRoom
 var _annex_door: Node3D
+var _route_dirty := true
+var _cached_origin := Vector3.INF
+var _cached_destination := Vector3.INF
+var _cached_annex := false
+var _cached_path := PackedVector3Array()
 const ARROW_TURN_RESPONSE := 12.0
 
 func _ready() -> void:
@@ -69,6 +74,8 @@ func _invalidate() -> void:
 	finder._built = false
 	finder._astar.clear()
 	finder._ids.clear()
+	_route_dirty = true
+	_cached_path.clear()
 	_timer = 0
 
 func _update_goal() -> void:
@@ -258,17 +265,30 @@ func _show_route(actor: Node3D, arrow_was_visible: bool, destination := Vector3.
 		return false
 	if not destination.is_finite():
 		destination = current_target.global_position
-	var path: PackedVector3Array = finder.find_path(actor.global_position, destination)
-	# The pathfinder snaps both endpoints to the nearest grid cell.
-	if path.is_empty() or path[-1].distance_to(destination) > 3.0:
-		return false
-	# Grid endpoints snap to cell centres; finish at the actual goal when the
-	# short final segment is clear, preserving walls and locked gates.
-	var finish := actor.global_transform
-	finish.origin = path[-1]
-	var offset := destination - path[-1]
-	if offset.length() > 0.05 and absf(offset.y) < 1.25 and not actor.test_move(finish, offset):
-		path.append(destination)
+	var origin := actor.global_position
+	var path: PackedVector3Array
+	if not _route_dirty and not _cached_path.is_empty() and _cached_annex == annex_route \
+			and _cached_destination.distance_squared_to(destination) < 0.0025 \
+			and _cached_origin.distance_squared_to(origin) < 0.0225:
+		path = _cached_path
+	else:
+		path = finder.find_path(origin, destination)
+		# The pathfinder snaps both endpoints to the nearest grid cell.
+		if path.is_empty() or path[-1].distance_to(destination) > 3.0:
+			_cached_path.clear()
+			return false
+		# Grid endpoints snap to cell centres; finish at the actual goal when the
+		# short final segment is clear, preserving walls and locked gates.
+		var finish := actor.global_transform
+		finish.origin = path[-1]
+		var offset := destination - path[-1]
+		if offset.length() > 0.05 and absf(offset.y) < 1.25 and not actor.test_move(finish, offset):
+			path.append(destination)
+		_cached_origin = origin
+		_cached_destination = destination
+		_cached_annex = annex_route
+		_cached_path = path
+		_route_dirty = false
 	_door.global_position = destination + Vector3.UP * 0.08
 	_door.show()
 	_set_arrow_route(path, actor, arrow_was_visible, annex_route)

@@ -1,0 +1,47 @@
+extends "res://probe.gd"
+# Check that the warm-up stays under an opaque loading screen.
+var previews := 0
+var draws := 0
+var invalid := false
+var warmup_id := 0
+
+func saw_node(node: Node) -> void:
+	if node.name == &"CrackWarmup":
+		previews += 1
+		warmup_id = node.get_instance_id()
+
+func before_draw() -> void:
+	if not is_instance_id_valid(warmup_id):
+		return
+	draws += 1
+	var cover = GameManager._scene_loading._root
+	if not (GameManager.is_changing() and get_tree().paused and cover.is_visible_in_tree() and is_equal_approx(cover.modulate.a, 1.0)):
+		invalid = true
+
+func run() -> void:
+	SaveSystem.save_path = "user://check-warmup.json"
+	SaveSystem.delete_save()
+	GameManager.reset()
+	GameSettings.values.window_mode = 0
+	GameSettings.values.resolution = 1
+	GameSettings.apply_display()
+	for flag in ["story_possession","story_basement_practice","story_b1_clear","story_b2_arrival","story_b2_clear","story_b3_arrival","story_castle_first_arrival_seen","story_castle_executioner_intro_seen","story_castle_necromancer_intro_seen"]:
+		GameManager.flags[flag] = true
+	GameManager.flags["b1_practice_v2"] = {"step":9}
+	GameManager.save_game()
+	get_tree().node_added.connect(saw_node)
+	RenderingServer.frame_pre_draw.connect(before_draw)
+	for path in [GameManager.NEW_GAME_STAGE, B2, B3, CASTLE, GameManager.NEW_GAME_STAGE]:
+		var prev := previews
+		var old := draws
+		await go(path, path.get_file())
+		if invalid or previews != prev + 1 or draws != old + 1 or is_instance_id_valid(warmup_id) or get_tree().paused:
+			await fail("preview visibility or cleanup " + str(path))
+		for i in 10:
+			await get_tree().physics_frame
+		var cracks = GameManager.current_stage.get_node("FloorCracks")
+		print("WARMUP ", path, " previews=", previews, " draws=", draws, " marks=", cracks._placed.size())
+		if cracks._placed.is_empty() or get_tree().get_nodes_in_group("floor_cracks").is_empty():
+			await fail("missing cracks " + str(path))
+	report("end")
+	get_tree().quit()

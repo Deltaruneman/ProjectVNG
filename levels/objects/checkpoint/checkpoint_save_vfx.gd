@@ -102,6 +102,16 @@ static func _ensure_shared_resources() -> void:
 		_pillar_quad.size = Vector2(2.6, 5.8)
 
 
+static func warm_up(stage: Stage) -> void:
+	# Compile the two transparent passes without firing checkpoint logic or sound.
+	_ensure_shared_resources()
+	for shader in [_ring_shader, _pillar_shader]:
+		var mat := ShaderMaterial.new()
+		mat.shader = shader
+		mat.set_shader_parameter("alpha_scale", 0.0)
+		stage.warm_up_mesh(_ring_quad if shader == _ring_shader else _pillar_quad, mat)
+
+
 func _ready() -> void:
 	_ensure_shared_resources()
 	_rng.randomize()

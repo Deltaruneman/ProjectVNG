@@ -1,0 +1,65 @@
+extends "res://probe.gd"
+# Inspect debug orphan nodes and captured player IDs after real scene changes.
+var owners := []
+var previous := {}
+var rewards := {}
+
+func watch(node: Node) -> void:
+	if node.name == "SkillTree" and "_reward_detail" in node:
+		node.ready.connect(record_reward.bind(node), CONNECT_ONE_SHOT)
+
+func record_reward(node: Node) -> void:
+	var detail := node.get("_reward_detail") as Label
+	if is_instance_valid(detail):
+		rewards[detail.get_instance_id()] = str(node.get_path())
+
+func snapshot(tag: String) -> void:
+	for frame in 6:
+		await get_tree().process_frame
+	var newly_orphaned := {}
+	var current := {}
+	for id in Node.get_orphan_node_ids():
+		current[id] = true
+		if previous.has(id):
+			continue
+		var node := instance_from_id(id) as Node
+		if node == null:
+			continue
+		var script := node.get_script() as Script
+		var key := node.get_class() if script == null else script.resource_path
+		newly_orphaned[key] = newly_orphaned.get(key,0) + 1
+		if node is Label:
+			print("ORPHAN label ", id, " source=", rewards.get(id,"unknown"))
+		elif node is FSM and is_instance_valid(node.obj):
+			print("ORPHAN fsm owner ", node.obj.get_path())
+	previous = current
+	var stale := 0
+	var alive := 0
+	for pair in owners:
+		if is_instance_id_valid(pair[0]):
+			alive += 1
+		elif current.has(pair[1]) and is_instance_id_valid(pair[1]):
+			stale += 1
+	print("LIFE ", JSON.stringify({"step":tag, "orphan_total":current.size(), "new":newly_orphaned,
+		"players_observed":owners.size(),"players_alive":alive,"dead_player_fsm_orphans":stale}))
+
+func run() -> void:
+	get_tree().node_added.connect(watch)
+	SaveSystem.save_path = "user://lifetime.json"
+	SaveSystem.delete_save()
+	GameManager.reset()
+	for flag in ["story_possession","story_basement_practice","story_b1_clear","story_b2_arrival","story_b2_clear"]:
+		GameManager.flags[flag] = true
+	GameManager.flags["b1_practice_v2"] = {"step":9}
+	GameManager.save_game()
+	await snapshot("start")
+	for i in 3:
+		for path: String in [GameManager.NEW_GAME_STAGE,B2,GameManager.MAIN_MENU]:
+			var tag := str(i+1)+"_"+path.get_file()
+			await go(path,tag)
+			if path != GameManager.MAIN_MENU:
+				var player := GameManager.current_stage.player
+				owners.append([player.get_instance_id(),player.fsm.get_instance_id()])
+			await snapshot(tag)
+	report("end")
+	get_tree().quit()

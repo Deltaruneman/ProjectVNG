@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)
+
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 - ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 - ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 - ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 - ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 - ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+P0 {"args":[],"audio":"Default","cpu":"AMD Ryzen 7 8845H w/ Radeon 780M Graphics","gpu":"ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)","label":"start","nodes":214,"objects":4184.0,"pixel":0,"pvfx":0,"resources":1837.0,"scale":1.0,"t_ms":123.389,"textures":399722328,"unix_ms":1798819282550,"version":"4.7.2-stable (official)"}
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+P0 {"label":"load_b1","nodes":3073,"objects":11910.0,"path":"res://levels/level_1/basement_1.tscn","paused":false,"pixel":39,"pvfx":15,"resources":2872.0,"t_ms":32842.627,"textures":1096722230,"unix_ms":1798819315269,"us":32719053}
+Player: changing from state Fall to Idle
+P0 {"label":"entry_phases_us","nodes":3090,"objects":11962.0,"phases":[[12346,18552,23200],[26922,10080,2530],[13846,12350,1704],[6145,10007,938],[7415,9620,3665],[5182,7852,988],[14828,10560,1037],[6464,7859,944]],"pixel":39,"pvfx":15,"resources":2877.0,"t_ms":35847.624,"textures":1096705840,"unix_ms":1798819318274}
+P0F entry [54098,39532,27900,17090,20700,14022,26425,15267,24709,16646,20304,16262,12785,17435,23896,14302,17219,27441,18189,18580,14657,18023,30689,16097,18613,18398,14903,15330,16662,16258,27204,14393,17249,27607,19155,28246,15984,23203,14017,18675,28061,15787,19611,13945,18804,26273,19815,18983,16231,17156,15985,18811,15421,22477,13651,17272,16154,16276,14352,15299,17081,19033,19517,28104,16950,17195,15913,16754,16692,16626,19707,14125,16031,17330,16000,16200,20370,14005,33006,24170,18942,13304,27265,15690,17060,16884,16231,20789,15395,15740,14365,19890,16147,16555,14478,17483,17442,15856,15417,17525,15677,17319,16668,17552,15296,19154,14617,19777,17487,14792,18498,12891,19510,14937,21491,12254,15582,18289,30869,17408,17424,15604,26373,15959,11049,14666,15623,19099,16297,14129,31090,18329,17201,17180,15779,17924,15701,20860,21587,13580,15767,14955,13632,15982,17384,17540,15624,22909,12654,15330,32491,17306,19700,17554,13812,20492,11997,19231,12612,16725,16501,17951,15276]
+P0 {"contacts":0,"distance":0.0,"draws":256.030674846626,"label":"entry","n":163,"nodes":3090,"objects":11962.0,"paused_frames":0,"pixel":39,"pos":"(11.05344, 0.95283, 13.0)","pvfx":15,"resources":2877.0,"scene":"res://levels/level_1/basement_1.tscn","size":"(1280, 720)","t_ms":35848.183,"textures":1096705840,"unix_ms":1798819318275,"us":3004743}
+P0 {"label":"end","nodes":3090,"objects":11962.0,"pixel":39,"pvfx":15,"resources":2877.0,"t_ms":35848.311,"textures":1096705840,"unix_ms":1798819318275}

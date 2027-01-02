@@ -1,0 +1,331 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Godot_v4.7.2-stable_win64_console.exe : ERROR: Condition "err != OK" is true.
+At line:24 char:5
++     & $godot @allArgs > $log 2>&1
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Condition "err != OK" is true.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:802)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (AMD) - ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)
+
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:3 - 
+ext_resource, invalid UID: uid://skjeqp2xi15j - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:4 - 
+ext_resource, invalid UID: uid://cmtqdmo1ws1kp - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn:5 - 
+ext_resource, invalid UID: uid://4q44chonwcdf - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:3 
+- ext_resource, invalid UID: uid://8osc0nd6m8n7 - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:4 
+- ext_resource, invalid UID: uid://jc8qo48jsar1 - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:5 
+- ext_resource, invalid UID: uid://cs3pushk8s5es - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:6 
+- ext_resource, invalid UID: uid://4sali0d7rugj - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+WARNING: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn:7 
+- ext_resource, invalid UID: uid://bgx3u5wl4xom0 - using text path instead: 
+res://assets/vendor/BattleFXFree/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader
+   at: load (scene/resources/resource_format_text.cpp:501)
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+PASS film opening
+PASS film basement_executioner_intro
+PASS film bringer_of_death_intro
+PASS film nightborne_intro
+PASS film basement_1_clear
+PASS film basement_necromancer_intro
+PASS film dark_fairy_intro
+PASS film basement_annex_opened
+PASS film garden_arrival
+PASS film castle_shovel
+PASS film castle_map
+PASS film chronos_arrival
+PASS film chronos_ending
+PASS film space_arrival
+PASS film space_farewell
+PASS film orbit_arrival
+PASS film orbit_intro
+PASS film orbit_ending
+PASS film void_call
+PASS film void_descent
+PASS film void_roll
+PASS film void_workshop
+PASS film void_imprint
+PASS film void_ascent
+PASS film void_release
+PASS film book_betrayal
+PASS B1 · Khu hướng dẫn
+PASS B2 · Hầm ngục
+PASS B3 · Dark Fairy
+PASS Garden · Lần đầu gặp bác làm vườn
+PASS Time · Vào lâu đài
+PASS Time · Đỉnh tháp Chronos
+PASS Space · Đến tháp Không Gian
+PASS Space · Đối đầu Astral
+PASS Gravity · Đến tháp Trọng Lực
+PASS Gravity · Khu IV gặp Orbit
+PASS Garden · Tiếng gọi Hư Không
+PASS Void · B2 gặp Demon Slime
+PASS Void · B1 gặp The Void
+PASS Garden · Hầm sụp đổ
+PASS Garden · Cổ Thư phản bội
+PASS Garden · Mở cổng Đài Giao Ước
+PASS Trận cuối · Cổ Thư
+Player: changing from state Fall to Idle
+PASS cancel untouched
+PASS playing opening
+PASS correct replay mode opening
+PASS released opening
+PASS replay state opening
+PASS playing opening_original
+PASS correct replay mode opening_original
+PASS released opening_original
+PASS replay state opening_original
+PASS playing basement_executioner_intro
+PASS released basement_executioner_intro
+PASS replay state basement_executioner_intro
+PASS playing basement_1_clear
+PASS released basement_1_clear
+PASS replay state basement_1_clear
+PASS playing basement_necromancer_intro
+PASS released basement_necromancer_intro
+PASS replay state basement_necromancer_intro
+PASS playing dark_fairy_intro
+PASS released dark_fairy_intro
+PASS replay state dark_fairy_intro
+PASS playing basement_annex_opened
+PASS released basement_annex_opened
+PASS replay state basement_annex_opened
+PASS playing garden_arrival
+PASS released garden_arrival
+PASS replay state garden_arrival
+PASS playing bringer_of_death_intro
+PASS released bringer_of_death_intro
+PASS replay state bringer_of_death_intro
+PASS playing castle_shovel
+PASS released castle_shovel
+PASS replay state castle_shovel
+PASS playing nightborne_intro
+PASS released nightborne_intro
+PASS replay state nightborne_intro
+PASS playing castle_map
+PASS released castle_map
+PASS replay state castle_map
+PASS playing chronos_arrival
+PASS released chronos_arrival
+PASS replay state chronos_arrival
+PASS playing chronos_ending
+PASS released chronos_ending
+PASS replay state chronos_ending
+PASS playing space_arrival
+PASS released space_arrival
+PASS replay state space_arrival
+PASS playing space_farewell
+PASS released space_farewell
+PASS replay state space_farewell
+PASS playing orbit_arrival
+PASS released orbit_arrival
+PASS replay state orbit_arrival
+PASS playing orbit_intro
+PASS released orbit_intro
+PASS replay state orbit_intro
+PASS playing orbit_ending
+PASS released orbit_ending
+PASS replay state orbit_ending
+PASS playing void_call
+PASS released void_call
+PASS replay state void_call
+PASS playing void_descent
+PASS released void_descent
+PASS replay state void_descent
+PASS playing void_roll
+PASS released void_roll
+PASS replay state void_roll
+PASS playing void_workshop
+PASS released void_workshop
+PASS replay state void_workshop
+PASS playing void_imprint
+PASS released void_imprint
+PASS replay state void_imprint
+PASS playing void_ascent
+PASS released void_ascent
+PASS replay state void_ascent
+PASS playing void_release
+PASS released void_release
+PASS replay state void_release
+PASS playing book_betrayal
+PASS released book_betrayal
+PASS replay state book_betrayal
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS jump Cổ Thư phản bội
+PASS betrayal starts automatically
+PASS skip waits for decision
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS final gate
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS jump Trận cuối
+PASS final retry
+Player: starting with state Idle
+PASS real fight
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS jump B1 gặp The Void
+PASS rewind
+PASS B1 intro
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS B1 checkpoint
+PASS annex position
+PASS persist
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+PASS jump B2 gặp Demon Slime
+PASS B2 annex checkpoint
+PASS B2 intro
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+Found 14 states
+adding state: Idle
+adding state: Run
+adding state: Jump
+adding state: Fall
+adding state: Attack
+adding state: Hurt
+adding state: Dead
+adding state: Carry
+adding state: Throw
+adding state: Skill
+adding state: Dash
+adding state: Defend
+adding state: WindUltimate
+adding state: StaminaExhausted
+Player: starting with state Idle
+Player: changing from state Idle to Fall
+Player: changing from state Fall to Idle
+PASS jump Khu IV gặp Orbit
+PASS pre-Orbit powers
+STORY_JUMP 145 FAILURES=0
+WARNING: 63 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

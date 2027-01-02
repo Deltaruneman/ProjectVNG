@@ -14,7 +14,7 @@ func _draw() -> void:
 		"table":
 			_place_settings()
 		"starport":
-			draw_texture_rect_region(SKY, Rect2(0, 0, 480, 160), Rect2(0, 0, 1536, 510))
+			draw_texture_rect_region(_illustration(SKY_PATH), Rect2(0, 0, 480, 160), Rect2(0, 0, 1536, 510))
 			_shade(0.43)
 			_hero(104)
 			for i in 2:
@@ -25,7 +25,7 @@ func _draw() -> void:
 				_ring(center, fmod(clock, 1.7), CYAN)
 			_book(230 + t * 135, 80 - sin(PI * t) * 50)
 		"guardian", "god", "seal":
-			_background(SUMMIT if scene == "god" else GARDEN)
+			_background(_illustration(SUMMIT_PATH if scene == "god" else GARDEN_PATH))
 			_shade(0.65)
 			var center := Vector2(240, 79)
 			var r := 55.0 * (1 - t if shot == "seal" else 1.0)
@@ -65,7 +65,7 @@ func _draw() -> void:
 					draw_circle(Vector2(240, 80), 63, Color(DUSK, 0.7 * (1 - t)))
 					draw_line(Vector2(240, 80), Vector2(240, 80) + Vector2.UP.rotated(-TAU * t * 2) * 59, Color(GOLD, 1 - t), 3)
 		"ashes":
-			_background(GARDEN)
+			_background(_illustration(GARDEN_PATH))
 			draw_rect(Rect2(0, 0, 480, 160), Color("600722a6"))
 			_crack(t)
 			for i in 100:
@@ -76,7 +76,7 @@ func _draw() -> void:
 		"knock", "answer", "drawing", "signature":
 			_background(FOREST)
 			_shade(0.52)
-			draw_texture_rect(FOLIO, Rect2(29, -6, 422, 187), false)
+			draw_texture_rect(_illustration(FOLIO_PATH), Rect2(29, -6, 422, 187), false)
 			if shot == "signature" or shot == "answer":
 				draw_string(PEN, Vector2(98, 83), "An", HORIZONTAL_ALIGNMENT_CENTER, 106, 23, Color(INK, t if shot == "signature" else 1.0))
 			if shot == "drawing":

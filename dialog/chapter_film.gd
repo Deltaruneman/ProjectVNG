@@ -3,8 +3,8 @@ extends CanvasLayer
 signal finished
 signal shot_changed(index: int, shot: String)
 const SCRIPT := preload("chapter_script.gd")
-const VOID_ART := preload("void_art.gd")
-const PAINTER := preload("chapter_art.gd")
+const VOID_ART_PATH := "res://dialog/void_art.gd"
+const PAINTER_PATH := "res://dialog/chapter_art.gd"
 const THEME := preload("res://ui/pixel_theme.gd")
 const FONT := preload("res://ui/ui_fonts.gd").BODY
 const BOLD := preload("res://assets/fonts/BeVietnamPro/BeVietnamPro-SemiBold.ttf")
@@ -24,19 +24,20 @@ var _speaker := Label.new()
 var _subtitle := Label.new()
 var _hint := Label.new()
 var _portrait := TextureRect.new()
+var _portrait_sheets: Dictionary[String, Texture2D] = {}
 var _letter_time := 0.0
 var _frame := Control.new()
 var _shade := ColorRect.new()
 var _skip := Button.new()
 var _sound := AudioStreamPlayer.new()
-var _art: PAINTER
+var _art: Control
 var _closed := false
 var _owns_pause := false
 var _actor: Player
 var _sound_index := 0
 
 
-func play(stage: Stage, chapter: String, custom_view: Control = null, rows: Array = [], painter: PAINTER = null) -> void:
+func play(stage: Stage, chapter: String, custom_view: Control = null, rows: Array = [], painter: Control = null) -> void:
 	name = "ChapterFilm"
 	layer = 111
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -64,7 +65,8 @@ func play(stage: Stage, chapter: String, custom_view: Control = null, rows: Arra
 	else:
 		_art = painter
 		if _art == null:
-			_art = VOID_ART.new() if key.begins_with("void_") or key == "book_betrayal" else PAINTER.new()
+			var art_script: Script = load(VOID_ART_PATH if key.begins_with("void_") or key == "book_betrayal" else PAINTER_PATH)
+			_art = art_script.new()
 		picture.add_child(_art)
 		_art.set_process(false)
 	_frame.draw.connect(_draw_trim)
@@ -147,8 +149,12 @@ func _next() -> void:
 	_speaker.text = speaker
 	_speaker.add_theme_color_override("font_color", Color("8de4ff") if speaker == SCRIPT.GIRL else Color("ffda93"))
 	var mood: int = cue[4] if cue.size() > 4 else SCRIPT.Mood.CALM
-	_portrait.texture = Faces.current(speaker, mood)
-	_portrait.visible = _portrait.texture != null
+	var portrait := Faces.current(speaker, mood)
+	if portrait != null:
+		# Keep Godot's resource cache warm across speaker changes, only for this reel.
+		_portrait_sheets[speaker] = portrait.atlas
+	_portrait.texture = portrait
+	_portrait.visible = portrait != null
 	for label: Label in [_speaker, _subtitle]:
 		label.position.x = 119 if _portrait.visible else 22
 		label.size.x = 458 - label.position.x
@@ -202,7 +208,7 @@ func _process(delta: float) -> void:
 			_play_sound(TAP, 0.7 if _sound_index == 2 else 1.0)
 		elif shot == "bridge" and _sound_index < 8 and since_cut > 0.4 + _sound_index * 0.53:
 			_play_sound(TAP, 0.55 + 0.09 * (_sound_index % 2))
-		elif shot == "answer" and _sound_index < VOID_ART.TAPS.size() and since_cut >= VOID_ART.TAPS[_sound_index]:
+		elif shot == "answer" and _sound_index < _art.TAPS.size() and since_cut >= _art.TAPS[_sound_index]:
 			_play_sound(TAP, 1.0 if _sound_index < 3 else 0.67)
 		elif shot in ["stamp", "snap", "snatch"] and _sound_index == 0 and since_cut >= 0.72:
 			_play_sound(TAP, 0.55 if shot == "snatch" else 0.83)
@@ -285,6 +291,8 @@ func _complete() -> void:
 
 
 func _release() -> void:
+	_portrait_sheets.clear()
+	_portrait.texture = null
 	if is_instance_valid(_actor):
 		_actor.finish_talk()
 		_actor = null
